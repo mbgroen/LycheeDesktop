@@ -29,3 +29,7 @@ work/
 # Local settings (e.g. address of the test Pi)
 .env
 *.local
+
+# Test Pi settings and screenshots
+tools/pi.env
+shots/

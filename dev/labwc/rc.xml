@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!-- labwc settings for the LycheeOS test session -->
+<labwc_config>
+  <core>
+    <gap>8</gap>
+  </core>
+  <theme>
+    <cornerRadius>12</cornerRadius>
+    <font place="ActiveWindow" name="Inter" size="10" weight="bold"/>
+    <font place="InactiveWindow" name="Inter" size="10" weight="bold"/>
+  </theme>
+  <keyboard>
+    <default/>
+  </keyboard>
+  <mouse>
+    <default/>
+  </mouse>
+</labwc_config>
