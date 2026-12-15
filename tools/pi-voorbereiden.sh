@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Prepares a Raspberry Pi running Raspberry Pi OS (trixie) for LycheeOS testing:
-# adds trixie-backports and installs Quickshell, grim and the Inter font.
+# adds trixie-backports and installs Quickshell, grim, wtype (typing in tests)
+# and the Inter font.
 # Safe to run more than once. Nothing from backports is installed unless asked.
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
@@ -17,5 +18,5 @@ EOF
 fi
 sudo apt-get update -qq
 sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq -t trixie-backports quickshell
-sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq grim fonts-inter rsync
+sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq grim wtype fonts-inter rsync
 qs --version'

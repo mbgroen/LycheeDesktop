@@ -9,11 +9,14 @@ Item {
 
     property string name
     property string desktopId      // e.g. "chromium" for chromium.desktop
-    property string appId: desktopId  // the window's app id, to show the dot
+    property string appId: ""         // the window's app id, if it differs from the names below
     property string iconPath
     property color tint
 
-    readonly property bool running: ToplevelManager.toplevels.values.some(t => t.appId.toLowerCase() === appId.toLowerCase())
+    // An app counts as open when a window's app id matches its id, e.g.
+    // "org.xfce.mousepad" matches a window of "mousepad".
+    readonly property var ids: [appId, desktopId, desktopId.split(".").pop()].filter(x => x).map(x => x.toLowerCase())
+    readonly property bool running: ToplevelManager.toplevels.values.some(t => ids.includes(t.appId.toLowerCase()))
 
     implicitWidth: 50
     implicitHeight: 64
