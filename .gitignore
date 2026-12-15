@@ -1,0 +1,31 @@
+# macOS
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Qt / QML
+*.qmlc
+*.jsc
+.qmlls.ini
+
+# Build output (images, packages)
+build/
+deploy/
+work/
+*.img
+*.img.xz
+*.deb
+*.changes
+*.buildinfo
+
+# Local settings (e.g. address of the test Pi)
+.env
+*.local
