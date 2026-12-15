@@ -16,16 +16,14 @@ case "${1:-status}" in
     "$TOOLS_DIR/naar-pi.sh"
     pi 'sudo install -m 755 ~/lycheeos/session/lycheeos-session /usr/local/bin/lycheeos-session
         sudo install -m 755 ~/lycheeos/session/lycheeos-wissel /usr/local/bin/lycheeos-wissel
+        sudo install -m 755 ~/lycheeos/session/lycheeos-inlogkeuze /usr/local/sbin/lycheeos-inlogkeuze
+        sudo install -m 440 ~/lycheeos/session/lycheeos-inlogkeuze.sudoers /etc/sudoers.d/lycheeos-inlogkeuze
+        sudo visudo -c -q -f /etc/sudoers.d/lycheeos-inlogkeuze || { sudo rm -f /etc/sudoers.d/lycheeos-inlogkeuze; echo "Fout in sudoers-bestand, niet geïnstalleerd." >&2; exit 1; }
         sudo install -m 644 ~/lycheeos/session/lycheeos.desktop /usr/share/wayland-sessions/lycheeos.desktop
         sudo install -m 644 ~/lycheeos/session/lycheeos-wissel.desktop /usr/share/applications/lycheeos-wissel.desktop
         sudo install -D -m 644 ~/lycheeos/branding/lycheeos.svg /usr/share/icons/hicolor/scalable/apps/lycheeos.svg
         sudo gtk-update-icon-cache -q /usr/share/icons/hicolor 2>/dev/null || true
         sudo rm -f /usr/local/bin/lycheeos-kies   # replaced by lycheeos-wissel
-        # Let the remembered choice of your account decide, also when logging in
-        # automatically: remove the fixed autologin desktop.
-        conf=/etc/lightdm/lightdm.conf
-        [ -f $conf.voor-lycheeos ] || sudo cp $conf $conf.voor-lycheeos
-        sudo sed -i "/^autologin-session=/d; s/^user-session=.*/user-session=rpd-labwc/" $conf
         echo "LycheeOS staat nu tussen de bureaubladen om in te loggen."'
     ;;
   lycheeos|pi)

@@ -1,26 +1,31 @@
 #!/bin/sh
 # Switches between LycheeOS and the normal Raspberry Pi desktop.
-# It remembers your choice for the login screen and then logs you out.
 #
-#   lycheeos-wissel lycheeos           choose LycheeOS and log out
-#   lycheeos-wissel pi                 choose the Raspberry Pi desktop and log out
+#   lycheeos-wissel lycheeos           switch to LycheeOS now
+#   lycheeos-wissel pi                 switch to the Raspberry Pi desktop now
 #   lycheeos-wissel --vraag lycheeos   ask first (used by the menu item)
-#   lycheeos-wissel --alleen-kiezen pi only remember the choice, stay logged in
+#   lycheeos-wissel --alleen-kiezen pi only remember the choice
 #   lycheeos-wissel                    show the current choice
+#
+# Switching closes all apps, restarts the login system and, with automatic
+# login, logs you straight back in to the chosen desktop.
 set -e
 
 ask=no
-logout=yes
+now=yes
 case "$1" in
   --vraag) ask=yes; shift ;;
-  --alleen-kiezen) logout=no; shift ;;
+  --alleen-kiezen) now=no; shift ;;
 esac
 
 user_path="/org/freedesktop/Accounts/User$(id -u)"
+log="$HOME/.cache/lycheeos-wissel.log"
+mkdir -p "$(dirname "$log")"
+note() { echo "$(date '+%F %T') $*" >> "$log"; }
 
 case "${1:-}" in
   "")
-    busctl get-property org.freedesktop.Accounts "$user_path" org.freedesktop.Accounts.User XSession | sed 's/^s /Gekozen bureaublad: /'
+    sed -n 's/^user-session=/Gekozen bureaublad: /p' /etc/lightdm/lightdm.conf
     exit 0 ;;
   lycheeos) session=lycheeos; label="LycheeOS" ;;
   pi)       session=rpd-labwc; label="het Raspberry Pi-bureaublad" ;;
@@ -29,21 +34,25 @@ esac
 
 if [ "$ask" = yes ]; then
   zenity --question --title="Wisselen van bureaublad" --width=360 \
-    --text="Je wordt afgemeld. Daarna log je opnieuw in en kom je in $label.\n\nSla eerst je werk op." \
-    --ok-label="Afmelden en wisselen" --cancel-label="Annuleren" || exit 0
+    --text="Alle apps worden gesloten en daarna start $label.\n\nSla eerst je werk op." \
+    --ok-label="Wisselen" --cancel-label="Annuleren" || exit 0
 fi
 
-# The login screen starts the desktop that is remembered for your account.
-# LightDM reads the older "XSession" field, newer tools read "Session": set both.
-busctl call org.freedesktop.Accounts "$user_path" org.freedesktop.Accounts.User SetXSession s "$session"
-busctl call org.freedesktop.Accounts "$user_path" org.freedesktop.Accounts.User SetSession s "$session"
+note "wissel naar $session (nu=$now)"
 
-if [ "$logout" = yes ]; then
-  if [ -n "$LABWC_PID" ]; then
-    labwc --exit
-  else
-    loginctl terminate-session "${XDG_SESSION_ID:-}"
-  fi
+# Remember the choice for your account.
+busctl call org.freedesktop.Accounts "$user_path" org.freedesktop.Accounts.User SetXSession s "$session" || true
+busctl call org.freedesktop.Accounts "$user_path" org.freedesktop.Accounts.User SetSession s "$session" || true
+printf '[Desktop]\nSession=%s\n' "$session" > "$HOME/.dmrc"
+
+# Set it for the login screen; --herstart also switches right away.
+if [ "$now" = yes ]; then
+  note "inlogsysteem herstarten"
+  sudo -n /usr/local/sbin/lycheeos-inlogkeuze "$session" --herstart && exit 0
 else
-  echo "Gekozen: $label. Dit werkt vanaf de volgende keer inloggen."
+  sudo -n /usr/local/sbin/lycheeos-inlogkeuze "$session" && { echo "Gekozen: $label. Dit werkt vanaf de volgende keer opstarten."; exit 0; }
 fi
+
+note "mislukt: geen rechten om het inlogscherm bij te werken"
+echo "Kon niet wisselen: geen rechten om het inlogscherm bij te werken." >&2
+exit 1

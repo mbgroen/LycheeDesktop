@@ -1,0 +1,3 @@
+# Lets users in the sudo group switch between LycheeOS and the Raspberry Pi
+# desktop without a password. Only these exact commands are allowed.
+%sudo ALL=(root) NOPASSWD: /usr/local/sbin/lycheeos-inlogkeuze lycheeos, /usr/local/sbin/lycheeos-inlogkeuze rpd-labwc, /usr/local/sbin/lycheeos-inlogkeuze lycheeos --herstart, /usr/local/sbin/lycheeos-inlogkeuze rpd-labwc --herstart
