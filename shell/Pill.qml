@@ -8,6 +8,7 @@ Rectangle {
     property int padding: 14
     signal clicked()
     property bool clickable: false
+    readonly property bool hovered: mouse.containsMouse
 
     implicitHeight: 34
     implicitWidth: row.implicitWidth + padding * 2

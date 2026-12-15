@@ -1,0 +1,326 @@
+import QtQuick
+import Quickshell
+import Quickshell.Wayland
+
+// The quick panel: opens from the status pill at the top right.
+// Wi-Fi, Do not disturb, volume, how the Pi is doing, and notifications.
+PanelWindow {
+    id: root
+
+    visible: ShellState.quickOpen
+    WlrLayershell.layer: WlrLayer.Overlay
+    WlrLayershell.namespace: "lychee-snelpaneel"
+    WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
+    exclusionMode: ExclusionMode.Ignore
+    anchors { top: true; bottom: true; left: true; right: true }
+    color: "transparent"
+
+    property var askPassword: null     // the network we ask a password for
+
+    onVisibleChanged: {
+        if (visible) {
+            Notifs.markRead();
+            Notifs.popups = [];
+        } else {
+            ShellState.wifiListOpen = false;
+            askPassword = null;
+        }
+    }
+    readonly property bool scanning: ShellState.wifiListOpen && visible
+    onScanningChanged: Wifi.scanning = scanning
+
+    function close() { ShellState.quickOpen = false; }
+
+    MouseArea { anchors.fill: parent; onClicked: root.close() }
+
+    Rectangle {
+        id: panel
+        anchors { top: parent.top; right: parent.right; topMargin: 52; rightMargin: 12 }
+        width: 380
+        height: Math.min(col.implicitHeight + 28, root.height - 52 - 12)
+        radius: 22
+        color: Qt.rgba(250 / 255, 250 / 255, 252 / 255, 0.97)
+        border.color: Theme.glassBorder
+        clip: true
+
+        MouseArea { anchors.fill: parent }   // clicks inside do not close the panel
+
+        Keys.onEscapePressed: root.close()
+
+        Flickable {
+            anchors { fill: parent; margins: 14 }
+            contentHeight: col.implicitHeight
+            boundsBehavior: Flickable.StopAtBounds
+
+            Column {
+                id: col
+                width: parent.width
+                spacing: 12
+
+                // ---------- Tiles ----------
+                Row {
+                    width: parent.width
+                    spacing: 10
+                    Tile {
+                        width: (parent.width - 10) / 2
+                        icon: !Wifi.enabled ? Icons.wifiOff : Wifi.current ? Icons.wifi : Wifi.wiredConnected ? Icons.cable : Icons.wifiOff
+                        title: "Wi-Fi"
+                        subtitle: Wifi.summary
+                        on: Wifi.enabled
+                        expandable: true
+                        onToggled: Wifi.setEnabled(!Wifi.enabled)
+                        onExpand: ShellState.wifiListOpen = !ShellState.wifiListOpen
+                    }
+                    Tile {
+                        width: (parent.width - 10) / 2
+                        icon: Icons.moon
+                        title: "Niet storen"
+                        subtitle: Notifs.doNotDisturb ? "Aan" : "Uit"
+                        on: Notifs.doNotDisturb
+                        onToggled: Notifs.doNotDisturb = !Notifs.doNotDisturb
+                    }
+                }
+
+                // ---------- Wi-Fi networks ----------
+                Rectangle {
+                    visible: ShellState.wifiListOpen
+                    width: parent.width
+                    height: wifiCol.implicitHeight + 16
+                    radius: 16
+                    color: "white"
+                    border.color: "#ECEEF3"
+
+                    Column {
+                        id: wifiCol
+                        x: 8; y: 8
+                        width: parent.width - 16
+
+                        Text {
+                            leftPadding: 8; topPadding: 4; bottomPadding: 6
+                            text: !Wifi.enabled ? "Wi-Fi staat uit." : Wifi.sorted.length === 0 ? "Netwerken zoeken…" : "Netwerken"
+                            color: Theme.inkMuted
+                            font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
+                        }
+
+                        Repeater {
+                            model: Wifi.enabled ? Wifi.sorted.slice(0, 8) : []
+                            Column {
+                                id: net
+                                required property var modelData
+                                width: wifiCol.width
+
+                                Rectangle {
+                                    width: parent.width; height: 40; radius: 10
+                                    color: netMouse.containsMouse ? "#F3F4F8" : "transparent"
+
+                                    Row {
+                                        x: 8; anchors.verticalCenter: parent.verticalCenter
+                                        spacing: 10
+                                        // signal strength as three bars
+                                        Row {
+                                            spacing: 2
+                                            anchors.verticalCenter: parent.verticalCenter
+                                            Repeater {
+                                                model: 3
+                                                Rectangle {
+                                                    required property int index
+                                                    width: 4; height: 6 + index * 4; radius: 1.5
+                                                    anchors.bottom: parent.bottom
+                                                    color: index < Wifi.bars(net.modelData) ? Theme.ink : "#D5D8E0"
+                                                }
+                                            }
+                                        }
+                                        Text {
+                                            width: wifiCol.width - 120; elide: Text.ElideRight
+                                            text: net.modelData.name
+                                            color: Theme.ink
+                                            font { family: Theme.font; pixelSize: 13; weight: net.modelData.connected ? Font.Bold : Font.Medium }
+                                            anchors.verticalCenter: parent.verticalCenter
+                                        }
+                                    }
+                                    Row {
+                                        anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
+                                        spacing: 6
+                                        Text {
+                                            text: net.modelData.stateChanging ? "bezig…" : net.modelData.connected ? "verbonden" : ""
+                                            color: Theme.accentDark
+                                            font { family: Theme.font; pixelSize: 11; weight: Font.DemiBold }
+                                            anchors.verticalCenter: parent.verticalCenter
+                                        }
+                                        Icon { visible: !Wifi.isOpen(net.modelData); path: Icons.lock; size: 13; color: Theme.inkMuted }
+                                    }
+                                    MouseArea {
+                                        id: netMouse
+                                        anchors.fill: parent
+                                        hoverEnabled: true
+                                        cursorShape: Qt.PointingHandCursor
+                                        onClicked: {
+                                            const n = net.modelData;
+                                            if (n.connected) return;
+                                            if (n.known || Wifi.isOpen(n)) { n.connect(); root.askPassword = null; }
+                                            else root.askPassword = (root.askPassword === n ? null : n);
+                                        }
+                                    }
+                                }
+
+                                // Password for a new network
+                                Row {
+                                    visible: root.askPassword === net.modelData
+                                    x: 8
+                                    spacing: 8
+                                    topPadding: 2; bottomPadding: 8
+                                    Rectangle {
+                                        width: wifiCol.width - 16 - 90 - 8; height: 34; radius: 10
+                                        color: "#F3F4F8"
+                                        border.color: pw.activeFocus ? Theme.accent : "transparent"
+                                        TextInput {
+                                            id: pw
+                                            anchors { fill: parent; leftMargin: 10; rightMargin: 10 }
+                                            verticalAlignment: TextInput.AlignVCenter
+                                            echoMode: TextInput.Password
+                                            font { family: Theme.font; pixelSize: 13 }
+                                            color: Theme.ink
+                                            clip: true
+                                            onVisibleChanged: if (visible) { text = ""; forceActiveFocus(); }
+                                            onAccepted: connectBtn.go()
+                                            Text { visible: pw.text === ""; text: "Wachtwoord"; color: Theme.inkMuted; font: pw.font; anchors.verticalCenter: parent.verticalCenter }
+                                        }
+                                    }
+                                    Rectangle {
+                                        id: connectBtn
+                                        width: 90; height: 34; radius: 10
+                                        color: Theme.accent
+                                        function go() {
+                                            if (pw.text.length < 8) return;
+                                            net.modelData.connectWithPsk(pw.text);
+                                            pw.text = "";
+                                            root.askPassword = null;
+                                        }
+                                        Text { anchors.centerIn: parent; text: "Verbind"; color: "white"; font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold } }
+                                        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: connectBtn.go() }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // ---------- Volume ----------
+                Rectangle {
+                    width: parent.width
+                    height: 74
+                    radius: 16
+                    color: "#F3F4F8"
+
+                    Text {
+                        x: 14; y: 10
+                        width: parent.width - 28; elide: Text.ElideRight
+                        text: "Geluid  ·  " + Audio.deviceName
+                        color: Theme.inkMuted
+                        font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
+                    }
+                    Row {
+                        x: 8; y: 32
+                        spacing: 8
+                        Rectangle {
+                            width: 32; height: 32; radius: 16
+                            color: muteMouse.containsMouse ? "white" : "transparent"
+                            Icon { anchors.centerIn: parent; path: Audio.muted ? Icons.volumeOff : Icons.volume; size: 18 }
+                            MouseArea { id: muteMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Audio.toggleMute() }
+                        }
+                        Slider {
+                            width: panel.width - 28 - 16 - 32 - 8 - 44 - 8
+                            anchors.verticalCenter: parent.verticalCenter
+                            value: Audio.muted ? 0 : Audio.volume
+                            opacity: Audio.ready ? 1 : 0.4
+                            onMoved: v => Audio.setVolume(v)
+                        }
+                        Text {
+                            width: 44
+                            horizontalAlignment: Text.AlignRight
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: Audio.muted ? "uit" : Math.round(Audio.volume * 100) + "%"
+                            color: Theme.ink
+                            font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+                        }
+                    }
+                }
+
+                // ---------- The Pi ----------
+                Rectangle {
+                    width: parent.width
+                    height: 92
+                    radius: 16
+                    color: "#F3F4F8"
+
+                    Row {
+                        x: 14; y: 12
+                        spacing: 8
+                        Icon { path: Icons.chip; size: 16; color: "#2F7D5B" }
+                        Text {
+                            text: SystemInfo.model
+                            color: Theme.ink
+                            font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+                        }
+                    }
+                    Row {
+                        x: 14; y: 42
+                        spacing: 0
+                        Repeater {
+                            model: [
+                                [SystemInfo.cpu + "%", "Processor"],
+                                [SystemInfo.temperature + "°C", "Temperatuur"],
+                                [SystemInfo.memUsed.toFixed(1).replace(".", ",") + " GB", "van " + Math.round(SystemInfo.memTotal) + " GB geheugen"]
+                            ]
+                            Column {
+                                required property var modelData
+                                width: (panel.width - 28 - 28) / 3
+                                Text { text: modelData[0]; color: Theme.ink; font { family: Theme.font; pixelSize: 18; weight: Font.Bold } }
+                                Text { text: modelData[1]; color: Theme.inkMuted; font { family: Theme.font; pixelSize: 11 } }
+                            }
+                        }
+                    }
+                }
+
+                // ---------- Notifications ----------
+                Item {
+                    width: parent.width
+                    height: 24
+                    Text {
+                        anchors { left: parent.left; leftMargin: 4; verticalCenter: parent.verticalCenter }
+                        text: "Meldingen"
+                        color: Theme.ink
+                        font { family: Theme.font; pixelSize: 14; weight: Font.Bold }
+                    }
+                    Text {
+                        visible: Notifs.list.length > 0
+                        anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
+                        text: "Wis alles"
+                        color: clearMouse.containsMouse ? Theme.accentDark : Theme.accent
+                        font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
+                        MouseArea { id: clearMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Notifs.clearAll() }
+                    }
+                }
+
+                Text {
+                    visible: Notifs.list.length === 0
+                    width: parent.width
+                    horizontalAlignment: Text.AlignHCenter
+                    topPadding: 6; bottomPadding: 10
+                    text: "Geen meldingen"
+                    color: Theme.inkMuted
+                    font { family: Theme.font; pixelSize: 13 }
+                }
+
+                Repeater {
+                    model: Notifs.list
+                    NotificationCard {
+                        required property var modelData
+                        notification: modelData
+                        width: col.width
+                    }
+                }
+            }
+        }
+    }
+}

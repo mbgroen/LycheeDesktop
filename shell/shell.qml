@@ -37,6 +37,17 @@ ShellRoot {
     }
 
     Kompas { screen: Quickshell.screens[0] }
+    QuickPanel { screen: Quickshell.screens[0] }
+    Toasts { screen: Quickshell.screens[0] }
+
+    // Open or close the quick panel:  qs -p <folder> ipc call snelpaneel toggle
+    IpcHandler {
+        target: "snelpaneel"
+        function toggle(): void { ShellState.toggleQuick(); }
+        function open(): void { ShellState.kompasOpen = false; ShellState.quickOpen = true; }
+        function close(): void { ShellState.quickOpen = false; }
+        function wifi(): void { ShellState.wifiListOpen = !ShellState.wifiListOpen; }
+    }
 
     Variants {
         model: Quickshell.screens
