@@ -6,7 +6,9 @@ Een vrolijke, eenvoudige desktop voor de Raspberry Pi 4 en nieuwer, gebaseerd op
 - **Voor makers en hobbyisten:** Pi Lab maakt GPIO-pinnen, sensoren en de camera begrijpelijk.
 - **Fruitig:** kies je kleurthema, zoals Lychee, Blueberry of Kiwi.
 
-> **Status:** vroege ontwikkeling (fase 0). Nog niet bruikbaar als dagelijks systeem.
+> **Status:** vroege ontwikkeling (fase 0a). De eerste bovenbalk en plank draaien als testvenster op een Pi.
+
+![LycheeOS in het thema Lychee](docs/screenshots/fase-0a-lychee.png)
 
 ## Techniek in het kort
 
@@ -19,6 +21,7 @@ Een vrolijke, eenvoudige desktop voor de Raspberry Pi 4 en nieuwer, gebaseerd op
 | Images | [rpi-image-gen](https://github.com/raspberrypi/rpi-image-gen) |
 
 Meer hierover: [docs/technische-opzet.md](docs/technische-opzet.md).
+Zelf testen op een Pi: [docs/testen-op-de-pi.md](docs/testen-op-de-pi.md).
 Ontwerp en mock-ups: [LycheeOS — concept en mock-ups](https://claude.ai/artifact/Sxy8yPUpuwjBitMoq8neu1).
 
 ## Hoe we werken
