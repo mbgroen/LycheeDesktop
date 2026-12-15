@@ -16,14 +16,6 @@ PanelWindow {
 
     SystemClock { id: clock; precision: SystemClock.Minutes }
 
-    // CPU temperature, read every 5 seconds.
-    property int temperature: 0
-    FileView { id: tempFile; path: "/sys/class/thermal/thermal_zone0/temp" }
-    Timer {
-        interval: 5000; running: true; repeat: true; triggeredOnStart: true
-        onTriggered: { tempFile.reload(); root.temperature = Math.round(parseInt(tempFile.text()) / 1000) || 0; }
-    }
-
     // Left: logo. A click opens Kompas (search and launch).
     Pill {
         anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
@@ -57,23 +49,43 @@ PanelWindow {
         }
     }
 
-    // Right: status.
+    // Right: status. A click opens the quick panel.
     Pill {
         anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
         padding: 12
+        clickable: true
+        color: ShellState.quickOpen ? "white" : (hovered ? Qt.rgba(1, 1, 1, 0.95) : Theme.glass)
+        onClicked: ShellState.toggleQuick()
+
         Row {
             spacing: 3
             anchors.verticalCenter: parent.verticalCenter
-            Icon { path: Icons.thermometer; color: Theme.accentDark; size: 16 }
+            Icon { path: Icons.thermometer; color: SystemInfo.temperature >= 75 ? "#C93C3C" : Theme.accentDark; size: 16 }
             Text {
-                text: root.temperature + "°"
+                text: SystemInfo.temperature + "°"
                 font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
-                color: Theme.accentDark
+                color: SystemInfo.temperature >= 75 ? "#C93C3C" : Theme.accentDark
                 anchors.verticalCenter: parent.verticalCenter
             }
         }
-        Icon { path: Icons.wifi; size: 17 }
-        Icon { path: Icons.volume; size: 17 }
-        Icon { path: Icons.bell; size: 17 }
+        Icon {
+            path: !Wifi.enabled ? Icons.wifiOff : Wifi.current ? Icons.wifi : Wifi.wiredConnected ? Icons.cable : Icons.wifiOff
+            opacity: Wifi.enabled && !Wifi.current && !Wifi.wiredConnected ? 0.45 : 1
+            size: 17
+        }
+        Icon { path: Audio.muted || (Audio.ready && Audio.volume === 0) ? Icons.volumeOff : Icons.volume; size: 17 }
+        Item {
+            width: 17; height: 17
+            anchors.verticalCenter: parent.verticalCenter
+            Icon { anchors.centerIn: parent; path: Notifs.doNotDisturb ? Icons.moon : Icons.bell; size: 17 }
+            Rectangle {   // number of new notifications
+                visible: Notifs.unread > 0 && !Notifs.doNotDisturb
+                x: 9; y: -5
+                width: Math.max(16, badge.implicitWidth + 8); height: 16; radius: 8
+                color: Theme.accent
+                border.color: "white"
+                Text { id: badge; anchors.centerIn: parent; text: Notifs.unread > 9 ? "9+" : Notifs.unread; color: "white"; font { family: Theme.font; pixelSize: 10; weight: Font.Bold } }
+            }
+        }
     }
 }

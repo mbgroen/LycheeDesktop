@@ -1,0 +1,105 @@
+import QtQuick
+import Quickshell
+import Quickshell.Widgets
+
+// One notification: app icon, title, text, buttons and a close cross.
+Rectangle {
+    id: root
+
+    required property var notification
+    property bool popup: false
+
+    implicitHeight: content.implicitHeight + 24
+    radius: 16
+    color: popup ? Qt.rgba(250 / 255, 250 / 255, 252 / 255, 0.97) : "white"
+    border.color: popup ? Theme.glassBorder : "#ECEEF3"
+
+    readonly property string iconSource: {
+        const n = notification;
+        if (!n) return "";
+        if (n.image) return n.image;
+        if (n.appIcon) return n.appIcon.startsWith("/") || n.appIcon.startsWith("file:") ? n.appIcon : Quickshell.iconPath(n.appIcon, true);
+        return "";
+    }
+
+    MouseArea {   // clicking the card runs its default action, if it has one
+        anchors.fill: parent
+        cursorShape: root.notification && root.notification.actions.some(a => a.identifier === "default") ? Qt.PointingHandCursor : Qt.ArrowCursor
+        onClicked: {
+            const a = root.notification.actions.find(x => x.identifier === "default");
+            if (a) a.invoke();
+        }
+    }
+
+    Row {
+        id: content
+        x: 12; y: 12
+        width: parent.width - 24
+        spacing: 12
+
+        Item {
+            width: 36; height: 36
+            IconImage { anchors.fill: parent; visible: root.iconSource !== ""; source: root.iconSource; implicitSize: 36 }
+            Rectangle {
+                anchors.fill: parent; visible: root.iconSource === ""
+                radius: 11; color: Theme.accentSoft
+                Icon { anchors.centerIn: parent; path: Icons.bell; color: Theme.accentDark; size: 18 }
+            }
+        }
+
+        Column {
+            width: parent.width - 36 - 12 - 24
+            spacing: 2
+            Text {
+                width: parent.width; elide: Text.ElideRight
+                text: root.notification ? (root.notification.appName || "Melding") + "  ·  " + Notifs.timeAgo(Notifs.times[root.notification.id]) : ""
+                color: Theme.inkMuted
+                font { family: Theme.font; pixelSize: 11; weight: Font.Medium }
+            }
+            Text {
+                width: parent.width; wrapMode: Text.WordWrap; maximumLineCount: 2; elide: Text.ElideRight
+                text: root.notification ? root.notification.summary : ""
+                color: Theme.ink
+                font { family: Theme.font; pixelSize: 14; weight: Font.DemiBold }
+            }
+            Text {
+                width: parent.width; wrapMode: Text.WordWrap; maximumLineCount: 4; elide: Text.ElideRight
+                visible: text !== ""
+                text: root.notification ? root.notification.body : ""
+                textFormat: Text.StyledText
+                color: Theme.ink
+                font { family: Theme.font; pixelSize: 13 }
+            }
+            Flow {
+                width: parent.width
+                spacing: 6
+                topPadding: 4
+                visible: buttons.count > 0
+                Repeater {
+                    id: buttons
+                    model: root.notification ? root.notification.actions.filter(a => a.identifier !== "default") : []
+                    Rectangle {
+                        required property var modelData
+                        width: label.implicitWidth + 20; height: 28; radius: 9
+                        color: btn.containsMouse ? Theme.accentSoft : "#F1F2F6"
+                        Text { id: label; anchors.centerIn: parent; text: modelData.text; color: Theme.accentDark; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold } }
+                        MouseArea { id: btn; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: modelData.invoke() }
+                    }
+                }
+            }
+        }
+
+        Rectangle {
+            width: 24; height: 24; radius: 12
+            color: closeMouse.containsMouse ? "#ECEEF3" : "transparent"
+            Icon { anchors.centerIn: parent; path: Icons.close; size: 14; color: Theme.inkMuted }
+            MouseArea {
+                id: closeMouse
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onClicked: root.popup ? Notifs.hidePopup(root.notification) : root.notification.dismiss()
+            }
+        }
+    }
+}

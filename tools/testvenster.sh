@@ -13,7 +13,7 @@ case "${1:-start}" in
     "$TOOLS_DIR/naar-pi.sh"
     pi 'pkill -f "^labwc -C /.*/lycheeos/dev/labwc" || true; sleep 1
         export XDG_RUNTIME_DIR=/run/user/$(id -u) WAYLAND_DISPLAY=wayland-0
-        nohup labwc -C "$HOME/lycheeos/dev/labwc" > "$HOME/lycheeos/labwc.log" 2>&1 < /dev/null &
+        nohup dbus-run-session -- labwc -C "$HOME/lycheeos/dev/labwc" > "$HOME/lycheeos/labwc.log" 2>&1 < /dev/null &
         sleep 3; echo "Testvenster gestart op $(cat ~/lycheeos/.display 2>/dev/null)"'
     ;;
   stop)
