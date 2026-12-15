@@ -7,5 +7,6 @@ set -euo pipefail
 pi 'mkdir -p ~/lycheeos'
 rsync -az --delete -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/shell/" "$PI:lycheeos/shell/"
 rsync -az --delete -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/session/" "$PI:lycheeos/session/"
+rsync -az --delete -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/branding/" "$PI:lycheeos/branding/"
 pi 'rm -rf ~/lycheeos/dev'   # old location, before the login session existed
 echo "Bijgewerkt op $PI_HOST."

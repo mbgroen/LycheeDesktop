@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Wissel naar LycheeOS
+Comment=Afmelden en opnieuw inloggen in LycheeOS
+Exec=/usr/local/bin/lycheeos-wissel --vraag lycheeos
+Icon=lycheeos
+Terminal=false
+Categories=Settings;DesktopSettings;
+NotShowIn=LycheeOS;

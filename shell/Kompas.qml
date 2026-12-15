@@ -50,7 +50,7 @@ PanelWindow {
     function appItems(q) {
         const out = [];
         for (const e of DesktopEntries.applications.values) {
-            if (e.noDisplay) continue;
+            if (e.noDisplay || e.id === "lycheeos-wissel") continue;   // that one is for the Pi desktop
             const k = Apps.info(e.id);
             const name = k ? k.name : e.name;
             let s = 1;
@@ -116,14 +116,14 @@ PanelWindow {
               desc: "Sluit LycheeOS af en ga terug naar het inlogscherm.", glyph: Icons.logout,
               run: () => Quickshell.execDetached(["labwc", "--exit"]) },
             { name: "Opnieuw opstarten", words: "opnieuw opstarten herstarten reboot restart",
-              desc: "Start de Raspberry Pi opnieuw op.", glyph: Icons.power,
+              desc: "Start de Raspberry Pi opnieuw op.", glyph: Icons.restart,
               run: () => Quickshell.execDetached(["systemctl", "reboot"]) },
             { name: "Uitschakelen", words: "uitschakelen afsluiten uitzetten shutdown power off",
               desc: "Zet de Raspberry Pi uit. Haal daarna pas de stroom eraf.", glyph: Icons.power,
               run: () => Quickshell.execDetached(["systemctl", "poweroff"]) },
-            { name: "Terug naar het Raspberry Pi-bureaublad", words: "raspberry pi bureaublad desktop terug gewone sessie wisselen",
-              desc: "Kies weer het gewone Raspberry Pi-bureaublad bij het inloggen en meld af. Vraagt je wachtwoord.", glyph: Icons.logout,
-              run: () => Quickshell.execDetached(["sh", "-c", "pkexec /usr/local/bin/lycheeos-kies pi && labwc --exit"]) }
+            { name: "Wissel naar Raspberry Pi-bureaublad", words: "raspberry pi bureaublad desktop terug gewone sessie wisselen",
+              desc: "Meldt je af. Daarna start het gewone Raspberry Pi-bureaublad.", glyph: Icons.swap,
+              run: () => Quickshell.execDetached(["lycheeos-wissel", "pi"]) }
         );
         if (!q) return [];
         return actions

@@ -29,5 +29,7 @@ Singleton {
     readonly property string chip: "M8 4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zM9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"
     readonly property string logout: "M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"
     readonly property string power: "M12 3v8M7.5 6.2a7 7 0 1 0 9 0"
+    readonly property string restart: "M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"
+    readonly property string swap: "M7 7h12l-3-3M17 17H5l3 3"
     readonly property string thermometer: "M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"
 }

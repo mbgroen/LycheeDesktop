@@ -16,6 +16,22 @@ PanelWindow {
     color: "transparent"
 
     property var askPassword: null     // the network we ask a password for
+    property var confirm: null         // the power action waiting for "yes"
+
+    readonly property var powerActions: [
+        { key: "wissel", icon: Icons.swap, label: "Pi-bureaublad",
+          question: "Afmelden en wisselen naar het Raspberry Pi-bureaublad?", yes: "Wisselen",
+          command: ["lycheeos-wissel", "pi"] },
+        { key: "afmelden", icon: Icons.logout, label: "Afmelden",
+          question: "Afmelden? Open apps worden gesloten.", yes: "Afmelden",
+          command: ["labwc", "--exit"] },
+        { key: "herstarten", icon: Icons.restart, label: "Herstarten",
+          question: "De Raspberry Pi opnieuw opstarten?", yes: "Herstarten",
+          command: ["systemctl", "reboot"] },
+        { key: "uit", icon: Icons.power, label: "Uitzetten",
+          question: "De Raspberry Pi uitzetten? Haal daarna pas de stroom eraf.", yes: "Uitzetten",
+          command: ["systemctl", "poweroff"] }
+    ]
 
     onVisibleChanged: {
         if (visible) {
@@ -24,6 +40,7 @@ PanelWindow {
         } else {
             ShellState.wifiListOpen = false;
             askPassword = null;
+            confirm = null;
         }
     }
     readonly property bool scanning: ShellState.wifiListOpen && visible
@@ -277,6 +294,93 @@ PanelWindow {
                                 width: (panel.width - 28 - 28) / 3
                                 Text { text: modelData[0]; color: Theme.ink; font { family: Theme.font; pixelSize: 18; weight: Font.Bold } }
                                 Text { text: modelData[1]; color: Theme.inkMuted; font { family: Theme.font; pixelSize: 11 } }
+                            }
+                        }
+                    }
+                }
+
+                // ---------- Switch desktop, log out, restart, turn off ----------
+                Rectangle {
+                    width: parent.width
+                    height: 76
+                    radius: 16
+                    color: "#F3F4F8"
+
+                    Row {
+                        visible: root.confirm === null
+                        anchors.centerIn: parent
+                        spacing: 6
+                        Repeater {
+                            model: root.powerActions
+                            Item {
+                                id: action
+                                required property var modelData
+                                width: (panel.width - 28 - 16 - 18) / 4
+                                height: 60
+                                Rectangle {
+                                    anchors.horizontalCenter: parent.horizontalCenter
+                                    width: 36; height: 36; radius: 18
+                                    color: actMouse.containsMouse ? Theme.accentSoft : "white"
+                                    Icon {
+                                        anchors.centerIn: parent
+                                        path: action.modelData.icon
+                                        size: 17
+                                        color: actMouse.containsMouse ? Theme.accentDark : Theme.ink
+                                    }
+                                }
+                                Text {
+                                    anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom }
+                                    text: action.modelData.label
+                                    color: Theme.ink
+                                    font { family: Theme.font; pixelSize: 11; weight: Font.Medium }
+                                }
+                                MouseArea {
+                                    id: actMouse
+                                    anchors.fill: parent
+                                    hoverEnabled: true
+                                    cursorShape: Qt.PointingHandCursor
+                                    onClicked: root.confirm = action.modelData
+                                }
+                            }
+                        }
+                    }
+
+                    // "Are you sure?"
+                    Column {
+                        visible: root.confirm !== null
+                        anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; margins: 14 }
+                        spacing: 8
+                        Text {
+                            width: parent.width; elide: Text.ElideRight
+                            text: root.confirm ? root.confirm.question : ""
+                            color: Theme.ink
+                            font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+                        }
+                        Row {
+                            anchors.right: parent.right
+                            spacing: 8
+                            Rectangle {
+                                width: 100; height: 30; radius: 10
+                                color: noMouse.containsMouse ? "#E6E8EE" : "white"
+                                Text { anchors.centerIn: parent; text: "Annuleren"; color: Theme.ink; font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold } }
+                                MouseArea { id: noMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.confirm = null }
+                            }
+                            Rectangle {
+                                width: 110; height: 30; radius: 10
+                                color: yesMouse.containsMouse ? Theme.accentDark : Theme.accent
+                                Text { anchors.centerIn: parent; text: root.confirm ? root.confirm.yes : ""; color: "white"; font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold } }
+                                MouseArea {
+                                    id: yesMouse
+                                    anchors.fill: parent
+                                    hoverEnabled: true
+                                    cursorShape: Qt.PointingHandCursor
+                                    onClicked: {
+                                        const cmd = root.confirm.command;
+                                        root.confirm = null;
+                                        root.close();
+                                        Quickshell.execDetached(cmd);
+                                    }
+                                }
                             }
                         }
                     }

@@ -28,7 +28,13 @@ tools/inlogsessie.sh pi           # voortaan weer in het gewone Raspberry Pi-bur
 tools/inlogsessie.sh status       # welk bureaublad is gekozen
 ```
 
-De keuze werkt vanaf de volgende keer inloggen of opnieuw opstarten. Op de Pi zelf kan het ook: `sudo lycheeos-kies pi`. In LycheeOS typ je in Kompas "terug" voor de actie **Terug naar het Raspberry Pi-bureaublad**.
+De keuze werkt vanaf de volgende keer inloggen of opnieuw opstarten, ook als de Pi automatisch inlogt.
+
+Op de Pi zelf wissel je met een knop. Je wordt dan afgemeld en logt opnieuw in met je wachtwoord:
+
+- **In LycheeOS:** snelpaneel rechtsboven → **Pi-bureaublad**. Of typ "wissel" in Kompas.
+- **In het Raspberry Pi-bureaublad:** menu → Voorkeuren → **Wissel naar LycheeOS**.
+- **In een terminal:** `lycheeos-wissel lycheeos` of `lycheeos-wissel pi`.
 
 Wijzigingen aan de shell zet je met `tools/naar-pi.sh` op de Pi; LycheeOS herlaadt ze meteen, ook in de echte sessie.
 
@@ -47,7 +53,7 @@ Je ziet het testvenster op het scherm van de Pi, of via VNC.
 
 ## Kompas
 
-Kompas opent met een klik op het zoekveld in de plank of op het LycheeOS-logo, of met **Super+Spatie** of **Alt+Spatie**. Alleen de Super-toets indrukken en loslaten werkt ook, maar alleen als het gewone bureaublad die toets niet zelf gebruikt.
+Kompas opent met een klik op het zoekveld in de plank of op het LycheeOS-logo, of met **Super+Spatie** of **Alt+Spatie**. Alleen de Super-toets (Windows- of Command-toets) indrukken en loslaten werkt ook, maar in het testvenster alleen als het gewone bureaublad die toets niet zelf gebruikt. Via VNC vanaf een Mac hangt het van de VNC-app af of de Command-toets doorkomt.
 
 Typ om te zoeken, kies met de pijltjes en open met Enter. Een som zoals `12*7` rekent Kompas uit; Enter kopieert de uitkomst.
 
