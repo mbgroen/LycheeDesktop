@@ -1,7 +1,0 @@
-# Started by labwc when the LycheeOS test session starts.
-# Remember which Wayland display this session uses, so screenshots find it.
-echo "$WAYLAND_DISPLAY" > "$HOME/lycheeos/.display"
-# The test session has its own D-Bus, so notifications from apps in it reach
-# Lychee Shell instead of the normal desktop. Remember it for tests over SSH.
-echo "$DBUS_SESSION_BUS_ADDRESS" > "$HOME/lycheeos/.dbus"
-qs -p "$HOME/lycheeos/shell" > "$HOME/lycheeos/shell.log" 2>&1 &

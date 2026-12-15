@@ -1,6 +1,11 @@
 # Testen op de Pi
 
-Tijdens fase 0a draait LycheeOS als **testvenster** binnen het gewone bureaublad van Raspberry Pi OS: een tweede labwc met de Lychee Shell erin. Je gewone bureaublad blijft gewoon werken.
+LycheeOS kun je op twee manieren testen op een Pi met Raspberry Pi OS:
+
+- als **eigen bureaublad** op het hele scherm, gekozen bij het inloggen;
+- als **testvenster** binnen het gewone bureaublad: een tweede labwc met de Lychee Shell erin. Handig om snel iets te bekijken.
+
+Het gewone Raspberry Pi-bureaublad blijft er altijd naast staan.
 
 ## Eenmalig
 
@@ -14,7 +19,20 @@ Tijdens fase 0a draait LycheeOS als **testvenster** binnen het gewone bureaublad
    tools/pi-voorbereiden.sh
    ```
 
-## Elke keer
+## LycheeOS als eigen bureaublad
+
+```bash
+tools/inlogsessie.sh installeer   # LycheeOS toevoegen als bureaublad (eenmalig, en na wijzigingen in session/)
+tools/inlogsessie.sh lycheeos     # voortaan opstarten in LycheeOS
+tools/inlogsessie.sh pi           # voortaan weer in het gewone Raspberry Pi-bureaublad
+tools/inlogsessie.sh status       # welk bureaublad is gekozen
+```
+
+De keuze werkt vanaf de volgende keer inloggen of opnieuw opstarten. Op de Pi zelf kan het ook: `sudo lycheeos-kies pi`. In LycheeOS typ je in Kompas "terug" voor de actie **Terug naar het Raspberry Pi-bureaublad**.
+
+Wijzigingen aan de shell zet je met `tools/naar-pi.sh` op de Pi; LycheeOS herlaadt ze meteen, ook in de echte sessie.
+
+## Elke keer (testvenster)
 
 | Wat | Commando |
 |---|---|

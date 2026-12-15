@@ -1,0 +1,23 @@
+#!/bin/sh
+# Chooses which desktop the Pi starts after logging in automatically.
+#   sudo lycheeos-kies lycheeos    start in LycheeOS
+#   sudo lycheeos-kies pi          start in the normal Raspberry Pi desktop
+#   lycheeos-kies                  show the current choice
+# The choice takes effect at the next login or restart.
+set -e
+CONF=/etc/lightdm/lightdm.conf
+
+current() { sed -n 's/^autologin-session=//p' "$CONF"; }
+
+case "${1:-}" in
+  "")
+    echo "Nu gekozen: $(current)" ;;
+  lycheeos|pi)
+    [ "$(id -u)" = 0 ] || { echo "Gebruik: sudo $0 $1" >&2; exit 1; }
+    session=$([ "$1" = lycheeos ] && echo lycheeos || echo rpd-labwc)
+    [ -f /etc/lightdm/lightdm.conf.voor-lycheeos ] || cp "$CONF" /etc/lightdm/lightdm.conf.voor-lycheeos
+    sed -i "s/^autologin-session=.*/autologin-session=$session/; s/^user-session=.*/user-session=$session/" "$CONF"
+    echo "Gekozen: $session. Dit werkt vanaf de volgende keer inloggen of opnieuw opstarten." ;;
+  *)
+    echo "Gebruik: sudo $0 lycheeos|pi" >&2; exit 1 ;;
+esac

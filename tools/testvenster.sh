@@ -11,13 +11,13 @@ set -euo pipefail
 case "${1:-start}" in
   start)
     "$TOOLS_DIR/naar-pi.sh"
-    pi 'pkill -f "^labwc -C /.*/lycheeos/dev/labwc" || true; sleep 1
+    pi 'pkill -f "^labwc -C /.*/lycheeos/(dev|session)/labwc" || true; sleep 1
         export XDG_RUNTIME_DIR=/run/user/$(id -u) WAYLAND_DISPLAY=wayland-0
-        nohup dbus-run-session -- labwc -C "$HOME/lycheeos/dev/labwc" > "$HOME/lycheeos/labwc.log" 2>&1 < /dev/null &
+        nohup env LYCHEE_TEST=1 dbus-run-session -- labwc -C "$HOME/lycheeos/session/labwc" > "$HOME/lycheeos/labwc.log" 2>&1 < /dev/null &
         sleep 3; echo "Testvenster gestart op $(cat ~/lycheeos/.display 2>/dev/null)"'
     ;;
   stop)
-    pi 'pkill -f "^labwc -C /.*/lycheeos/dev/labwc" && echo "Testvenster gesloten." || echo "Er draaide geen testvenster."'
+    pi 'pkill -f "^labwc -C /.*/lycheeos/(dev|session)/labwc" && echo "Testvenster gesloten." || echo "Er draaide geen testvenster."'
     ;;
   log)
     pi 'tail -n 40 ~/lycheeos/shell.log'

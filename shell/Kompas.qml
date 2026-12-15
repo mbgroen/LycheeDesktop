@@ -111,6 +111,20 @@ PanelWindow {
             run: () => Quickshell.execDetached(["sh", "-c",
                 'sleep 0.4; d=$(xdg-user-dir PICTURES 2>/dev/null); [ -d "$d" ] || d="$HOME"; grim "$d/Schermfoto-$(date +%Y%m%d-%H%M%S).png"'])
         });
+        actions.push(
+            { name: "Afmelden", words: "afmelden uitloggen log out sessie stoppen",
+              desc: "Sluit LycheeOS af en ga terug naar het inlogscherm.", glyph: Icons.logout,
+              run: () => Quickshell.execDetached(["labwc", "--exit"]) },
+            { name: "Opnieuw opstarten", words: "opnieuw opstarten herstarten reboot restart",
+              desc: "Start de Raspberry Pi opnieuw op.", glyph: Icons.power,
+              run: () => Quickshell.execDetached(["systemctl", "reboot"]) },
+            { name: "Uitschakelen", words: "uitschakelen afsluiten uitzetten shutdown power off",
+              desc: "Zet de Raspberry Pi uit. Haal daarna pas de stroom eraf.", glyph: Icons.power,
+              run: () => Quickshell.execDetached(["systemctl", "poweroff"]) },
+            { name: "Terug naar het Raspberry Pi-bureaublad", words: "raspberry pi bureaublad desktop terug gewone sessie wisselen",
+              desc: "Kies weer het gewone Raspberry Pi-bureaublad bij het inloggen en meld af. Vraagt je wachtwoord.", glyph: Icons.logout,
+              run: () => Quickshell.execDetached(["sh", "-c", "pkexec /usr/local/bin/lycheeos-kies pi && labwc --exit"]) }
+        );
         if (!q) return [];
         return actions
             .map(a => ({ a: a, s: Math.max(score(q, a.name, 65), score(q, a.words, 55)) }))
