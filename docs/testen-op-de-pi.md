@@ -9,7 +9,7 @@ Tijdens fase 0a draait LycheeOS als **testvenster** binnen het gewone bureaublad
    ssh-copy-id -i ~/.ssh/rsa_michiel.pub michiel@pi5.lan
    ```
 2. Andere Pi, gebruiker of sleutel? Kopieer `tools/pi.env.example` naar `tools/pi.env` en pas het aan.
-3. Maak de Pi klaar (trixie-backports, Quickshell, grim, het lettertype Inter):
+3. Maak de Pi klaar (trixie-backports, Quickshell, grim, wtype, het lettertype Inter):
    ```bash
    tools/pi-voorbereiden.sh
    ```
@@ -26,6 +26,12 @@ Tijdens fase 0a draait LycheeOS als **testvenster** binnen het gewone bureaublad
 | Testvenster sluiten | `tools/testvenster.sh stop` |
 
 Je ziet het testvenster op het scherm van de Pi, of via VNC.
+
+## Kompas
+
+Kompas opent met een klik op het zoekveld in de plank of op het LycheeOS-logo, of met **Super+Spatie** of **Alt+Spatie**. Alleen de Super-toets indrukken en loslaten werkt ook, maar alleen als het gewone bureaublad die toets niet zelf gebruikt.
+
+Typ om te zoeken, kies met de pijltjes en open met Enter. Een som zoals `12*7` rekent Kompas uit; Enter kopieert de uitkomst.
 
 ## Wat staat waar op de Pi
 

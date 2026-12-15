@@ -24,13 +24,12 @@ PanelWindow {
         onTriggered: { tempFile.reload(); root.temperature = Math.round(parseInt(tempFile.text()) / 1000) || 0; }
     }
 
-    // Left: logo. For now a click cycles through the colour themes;
-    // later it opens Kompas (search and launch).
+    // Left: logo. A click opens Kompas (search and launch).
     Pill {
         anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
         padding: 12
         clickable: true
-        onClicked: Theme.next()
+        onClicked: ShellState.toggleKompas()
         Logo { size: 22 }
         Text {
             text: "LycheeOS"

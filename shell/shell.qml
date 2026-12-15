@@ -1,3 +1,5 @@
+//@ pragma IconTheme PiXtrix
+
 // Lychee Shell — the LycheeOS desktop, built on Quickshell.
 // Start with:  qs -p <this folder>
 // Quickshell reloads automatically when a file in this folder changes.
@@ -5,6 +7,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import Quickshell.Wayland
 
 ShellRoot {
     // Change the theme from a terminal:  qs -p <folder> ipc call theme set Kiwi
@@ -17,6 +20,23 @@ ShellRoot {
         }
         function get(): string { return Theme.name; }
     }
+
+    // Open or close Kompas from a key binding:  qs -p <folder> ipc call kompas toggle
+    IpcHandler {
+        target: "kompas"
+        function toggle(): void { ShellState.toggleKompas(); }
+        function open(): void { ShellState.kompasOpen = true; }
+        function close(): void { ShellState.kompasOpen = false; }
+        function isOpen(): bool { return ShellState.kompasOpen; }
+    }
+
+    // For testing: which windows are open, by app id
+    IpcHandler {
+        target: "vensters"
+        function list(): string { return ToplevelManager.toplevels.values.map(t => t.appId + " | " + t.title).join("\n"); }
+    }
+
+    Kompas { screen: Quickshell.screens[0] }
 
     Variants {
         model: Quickshell.screens
