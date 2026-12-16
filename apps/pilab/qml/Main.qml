@@ -27,8 +27,8 @@ Window {
 
     // ---- how a pin looks and is called -------------------------------------
     function fill(p) {
-        if (p.kind === "3v3") return "#E8A33D";
-        if (p.kind === "5v") return "#D9534F";
+        if (p.kind === "3v3") return "#F2B92E";
+        if (p.kind === "5v") return "#F07A22";
         if (p.kind === "gnd") return "#11131F";
         if (p.locked) return "#8A8FA3";
         if (p.mode === "alt") return violet;
@@ -151,13 +151,14 @@ Window {
                         { label: "Uitgang", fill: thema.accent, ring: thema.accent },
                         { label: "Ingang", fill: win.green, ring: win.green },
                         { label: "Andere functie", fill: win.violet, ring: win.violet },
-                        { label: "Niet gebruikt", fill: "transparent", ring: "#9DA2B6" }
+                        { label: "Niet gebruikt", fill: "transparent", ring: "#9DA2B6" },
+                        { label: "Voeding", fill: "#F07A22", ring: "#F07A22", square: true }
                     ]
                     delegate: Row {
                         required property var modelData
                         spacing: 5
                         Rectangle {
-                            width: 11; height: 11; radius: 5.5
+                            width: 11; height: 11; radius: modelData.square ? 3 : 5.5
                             anchors.verticalCenter: parent.verticalCenter
                             color: modelData.fill; border.color: modelData.ring; border.width: 2
                         }
@@ -197,7 +198,7 @@ Window {
                     height: 40
                     Rectangle {
                         id: bigDot
-                        width: 40; height: 40; radius: 20
+                        width: 40; height: 40; radius: detail.p.kind === "3v3" || detail.p.kind === "5v" ? 10 : 20
                         color: win.fill(detail.p) === "transparent" ? "white" : win.fill(detail.p)
                         border.color: win.ring(detail.p); border.width: 3
                         Text {
@@ -360,7 +361,7 @@ Window {
                     font.family: "Inter"; font.pixelSize: 13; color: win.muted
                     text: detail.p.kind === "gpio" && !detail.p.locked && detail.p.mode !== "alt"
                         ? "Kies Ingang of Uitgang, dan zie je hier een voorbeeld in Python dat je meteen in Thonny kunt openen.\n\nLet op: de pinnen werken op 3,3 volt. Sluit nooit 5 volt aan op een GPIO-pin, en zet altijd een weerstand voor een led."
-                        : "Klik op een pin om te zien wat hij doet. Met de groene en rode pinnen kun je zelf aan de slag."
+                        : "Klik op een pin om te zien wat hij doet. Met de GPIO-pinnen kun je zelf aan de slag."
                 }
 
                 Text {
@@ -451,7 +452,8 @@ Window {
         required property var p
         readonly property bool chosen: p.pin === win.selectedPin
         y: 1.5
-        width: 17; height: 17; radius: 8.5
+        readonly property bool power: p.kind === "3v3" || p.kind === "5v"
+        width: 17; height: 17; radius: power ? 4 : 8.5
         color: win.fill(p)
         border.color: win.ring(p)
         border.width: 2
@@ -460,7 +462,7 @@ Window {
         Rectangle {   // the ring around the chosen pin
             visible: parent.chosen
             anchors.centerIn: parent
-            width: 24; height: 24; radius: 12
+            width: 24; height: 24; radius: parent.power ? 7 : 12
             color: "transparent"
             border.color: "white"
             border.width: 2
