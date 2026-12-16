@@ -3,7 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 
-// All colours of LycheeOS live here. A theme is just a set of colours,
+// All colours of Lychee Desktop live here. A theme is just a set of colours,
 // so adding a new one (e.g. "Orange") means adding one entry below.
 Singleton {
     id: root

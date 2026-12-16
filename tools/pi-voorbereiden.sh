@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prepares a Raspberry Pi running Raspberry Pi OS (trixie) for LycheeOS testing:
+# Prepares a Raspberry Pi running Raspberry Pi OS (trixie) for Lychee Desktop testing:
 # adds trixie-backports and installs Quickshell, grim, wtype and notify-send (for tests)
 # and the Inter font.
 # Safe to run more than once. Nothing from backports is installed unless asked.

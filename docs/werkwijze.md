@@ -1,6 +1,6 @@
 # Werkwijze
 
-Hoe we LycheeOS stap voor stap bouwen, met kleine wijzigingen die je kunt bekijken, testen en terugdraaien.
+Hoe we Lychee Desktop stap voor stap bouwen, met kleine wijzigingen die je kunt bekijken, testen en terugdraaien.
 
 ## Wie doet wat
 

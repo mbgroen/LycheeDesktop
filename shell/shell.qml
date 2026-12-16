@@ -1,6 +1,6 @@
 //@ pragma IconTheme PiXtrix
 
-// Lychee Shell — the LycheeOS desktop, built on Quickshell.
+// Lychee Shell — the Lychee Desktop, built on Quickshell.
 // Start with:  qs -p <this folder>
 // Quickshell reloads automatically when a file in this folder changes.
 

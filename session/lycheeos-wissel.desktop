@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=Wissel naar LycheeOS
-Comment=Sluit alle apps en start LycheeOS
+Name=Wissel naar Lychee Desktop
+Comment=Sluit alle apps en start Lychee Desktop
 Exec=/usr/local/bin/lycheeos-wissel --vraag lycheeos
 Icon=lycheeos
 Terminal=false

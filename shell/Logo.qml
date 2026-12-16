@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Shapes
 
-// The LycheeOS mark: a lychee with a leaf and a peeled, pearly piece.
+// The Lychee Desktop mark: a lychee with a leaf and a peeled, pearly piece.
 // It stays lychee-red in every theme: it is the brand, not the accent.
 Item {
     id: root

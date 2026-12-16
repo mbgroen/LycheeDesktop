@@ -1,6 +1,6 @@
 #!/bin/sh
-# Starts the LycheeOS desktop: labwc with Lychee Shell.
-# The login screen runs this when you choose "LycheeOS".
+# Starts the Lychee Desktop: labwc with Lychee Shell.
+# The login screen runs this when you choose "Lychee Desktop".
 
 # Same basics as the Raspberry Pi desktop (menus, Qt theme, Desktop folder).
 [ -f /usr/bin/setup_env ] && . /usr/bin/setup_env
