@@ -362,8 +362,9 @@ class Look(QObject):
                 files = sorted(folder.iterdir(), key=lambda f: f.name.lower())
             except OSError:
                 continue
-            found += [str(f) for f in files if f.suffix.lower() in PICTURE_TYPES and f.is_file()]
-        return found[:60]
+            found += [str(f) for f in files if f.suffix.lower() in PICTURE_TYPES and f.is_file()
+                      and f.name != "raspberry-pi-logo.png"]   # only a logo, not a background
+        return found[:80]
 
     @Slot(str)
     def setWallpaper(self, path):
