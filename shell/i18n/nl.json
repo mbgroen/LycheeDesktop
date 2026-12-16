@@ -101,7 +101,6 @@
   "The Pi is %1 °C. Above 80 °C it starts working more slowly. A cooler or fan helps.": "De Pi is %1 °C. Boven 80 °C gaat hij langzamer werken. Een koeler of ventilator helpt.",
   "The power supply does not offer 5 A, so the USB ports give 0.6 A at most together. With the official 27 W Raspberry Pi power supply that is 1.6 A.": "De voeding geeft geen 5 A, dus de USB-poorten leveren samen maximaal 0,6 A. Met de officiële 27 W-voeding van Raspberry Pi is dat 1,6 A.",
   "The power supply is not giving enough power now, so the Pi may stall or damage files. Use the official Raspberry Pi power supply (27 W for the Pi 5, 15 W for the Pi 4) and a short cable.": "De voeding levert nu te weinig stroom, waardoor de Pi kan haperen of bestanden kan beschadigen. Gebruik de officiële voeding van Raspberry Pi (27 W voor de Pi 5, 15 W voor de Pi 4) en een korte kabel.",
-  "Theme": "Thema",
   "Theme %1": "Thema %1",
   "Time as %1": "Tijd als %1",
   "Time zone": "Tijdzone",

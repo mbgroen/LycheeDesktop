@@ -31,7 +31,7 @@
   "Temperature and humidity (SHT3x)": "Temperatuur en vocht (SHT3x)",
   "Temperature sensor (DS18B20)": "Temperatuursensor (DS18B20)",
   "That did not work: %s": "Lukte niet: %s",
-  "The same switches are in Pi Lab and in Settings.": "Dezelfde schakelaars staan in Pi Lab en in Instellingen.",
+  "The same settings as in raspi-config, under Interface Options.": "Dezelfde instellingen als in raspi-config, onder Interface Options.",
   "Unknown device": "Onbekend apparaat",
   "after restart": "na herstart",
   "no permission": "geen toestemming",

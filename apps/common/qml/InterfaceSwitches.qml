@@ -1,7 +1,7 @@
 import QtQuick
 
 // The switches for I²C, SPI, serial and 1-Wire, with a bar to restart the Pi
-// when a change needs it. Used by Pi Lab and Settings; needs `interfaces`
+// when a change needs it. Used by Pi Lab; needs `interfaces`
 // (interfaces.py) and `theme` in the QML context.
 Item {
     id: root
@@ -107,7 +107,7 @@ Item {
             color: interfaces.needsRestart ? "white" : root.muted
             text: interfaces.needsRestart
                 ? qsTr("Restart the Pi to make the change work.")
-                : qsTr("The same switches are in Pi Lab and in Settings.")
+                : qsTr("The same settings as in raspi-config, under Interface Options.")
         }
         Btn {
             id: restartBtn

@@ -2,8 +2,7 @@
 """Settings: the Control Centre of Lychee Desktop.
 
 The window is QML (qml/Main.qml). Settings that need root go through our
-helpers in /usr/libexec/lychee (lychee-system, lychee-access, lychee-time,
-lychee-interface), which use raspi-config, so Raspberry Pi OS stays in charge
+helpers in /usr/libexec/lychee (lychee-system, lychee-access, lychee-time), which use raspi-config, so Raspberry Pi OS stays in charge
 of how a setting is made. Screens are set with wlr-randr and kept with kanshi.
 """
 
@@ -21,7 +20,6 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))   # shared with Pi Lab
 
 from lychee_app import Theme, _, load_window, make_app, pi_model, run_helper   # noqa: E402
-from interfaces import Connections                                              # noqa: E402
 
 CONFIG = Path.home() / ".config" / "lychee"
 
@@ -386,11 +384,11 @@ class About(QObject):
 
 def main():
     app = make_app("Settings", "lychee-settings", HERE / "settings.svg")
-    pages = ("appearance", "screens", "system", "region", "access", "interfaces", "about")
+    pages = ("appearance", "screens", "system", "region", "access", "about")
     start = next((a[2:] for a in sys.argv if a[2:] in pages), "appearance")   # e.g. --screens
     engine = load_window(app, HERE / "qml" / "Main.qml", {
         "theme": Theme(), "look": Look(), "system": System(), "screens": Screens(),
-        "interfaces": Connections(), "about": About(), "startPage": start,
+        "about": About(), "startPage": start,
     })
     return app.exec() if engine else 1
 
