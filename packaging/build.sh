@@ -41,10 +41,10 @@ mkdir -p "$root/etc/sudoers.d"
 chmod 440 "$root/etc/sudoers.d/lychee-desktop"
 if [ "$(id -u)" = 0 ]; then visudo -c -q -f "$root/etc/sudoers.d/lychee-desktop"; else sudo -n visudo -c -q -f "$root/etc/sudoers.d/lychee-desktop"; fi
 
-# Login screen, menu, icons ("lycheeos" is the session's name for the login screen)
-install -D -m 644 "$src/session/lycheeos.desktop" "$root/usr/share/wayland-sessions/lycheeos.desktop"
+# Login screen, menu, icons
+install -D -m 644 "$src/session/lychee.desktop" "$root/usr/share/wayland-sessions/lychee.desktop"
 install -D -m 644 "$src/session/lychee-switch.desktop" "$root/usr/share/applications/lychee-switch.desktop"
-install -D -m 644 "$src/branding/lycheeos.svg" "$root/usr/share/icons/hicolor/scalable/apps/lycheeos.svg"
+install -D -m 644 "$src/branding/lychee.svg" "$root/usr/share/icons/hicolor/scalable/apps/lychee.svg"
 for app in "$src"/apps/*/lychee-*.desktop; do
     dir="/usr/share/lychee/apps/$(basename "$(dirname "$app")")"
     sed "s|@DIR@|$dir|g" "$app" > "$root/usr/share/applications/$(basename "$app")"

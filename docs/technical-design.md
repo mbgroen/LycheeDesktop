@@ -192,7 +192,7 @@ One package, `lychee-desktop` (architecture `all`), built by `packaging/build.sh
 | `/usr/bin` | `lychee-session` (started by the login screen) and `lychee-switch` |
 | `/usr/libexec/lychee` | Helpers that run as root: `lychee-login-choice`, `lychee-access`, `lychee-time`, `lychee-interface` |
 | `/etc/sudoers.d/lychee-desktop` | Lets the sudo group run exactly those helper commands without a password |
-| `/usr/share/wayland-sessions/lycheeos.desktop` | The session on the login screen |
+| `/usr/share/wayland-sessions/lychee.desktop` | The session `lychee` on the login screen |
 | `/etc/apt/sources.list.d/lychee.sources` and `/usr/share/keyrings/lychee-archive-keyring.asc` | Our package repository and its key, so updates keep coming |
 | `/etc/xdg/autostart/lychee-pi-theme.desktop` | Gives the Raspberry Pi desktop its own app theme back |
 
@@ -227,9 +227,25 @@ For that, these rules apply:
 - If someone removes the Raspberry Pi desktop, Lychee makes itself the default session, so the login screen does not point to a session that is gone.
 - Every way is tested on a fresh card before it goes into a release.
 
-### 5.4 Image (later)
+`install.sh` asks whether the Pi should start in Lychee Desktop from now on; `--default` or `--no-default` answers that beforehand, for example `curl -fsSL …/install.sh | sudo sh -s -- --default`.
 
-A ready-made image "Lychee Desktop for Raspberry Pi OS" made with **[rpi-image-gen](https://github.com/raspberrypi/rpi-image-gen)**, Raspberry Pi's own tool. The image has both desktops; on the first start the Welcome app asks which one you want, and whether the Raspberry Pi desktop may go entirely. Mind the name (see §8): the image must not be presented as Raspberry Pi OS itself.
+### 5.4 Image
+
+A ready-made image "Lychee Desktop for Raspberry Pi OS" made with **[rpi-image-gen](https://github.com/raspberrypi/rpi-image-gen)**, Raspberry Pi's own tool. The image has both desktops and starts in Lychee Desktop; on the first start the Welcome app asks which one you want, and whether the Raspberry Pi desktop may go entirely. Mind the name (see §8): the image must not be presented as Raspberry Pi OS itself.
+
+The image keeps the first-start setup of Raspberry Pi OS (cloud-init), so Raspberry Pi Imager can set the user, password, Wi-Fi, SSH, time zone and keyboard. A small list for Imager on our GitHub Pages lets Imager show "Lychee Desktop" as a choice with those settings.
+
+**Releases.** Making a tag and release on GitHub (for example `v0.2.0`) starts a build in GitHub Actions on an Arm runner: the package and the image are built and attached to the release as downloads, with checksums. A file may be 2 GB at most; a compressed image fits.
+
+**Before the first test image:**
+
+1. ✓ Session renamed to `lychee`, Lychee as the default desktop on request (0.1.2)
+2. Welcome app: on the first start, choose the desktop and a theme
+3. A login screen and lock screen of our own
+4. The Qt theme, so Qt apps match too
+5. More languages
+6. Image build with rpi-image-gen, the list for Raspberry Pi Imager, and the release workflow
+7. Tests on a Pi 4 (4 GB) and a Pi 5, from a fresh card, with settings from Raspberry Pi Imager
 
 ---
 
@@ -269,7 +285,7 @@ LycheeDesktop/
 | **4. Maker** | Pi features | Pi Lab, Settings with a Raspberry Pi page, boot and storage, Camera Studio | in progress: Pi Lab with pin map, PWM, interfaces and starter projects |
 | **5. Workshop** | Installing apps | Workshop, update notifications | |
 | **5b. Languages** | Lychee in every Raspberry Pi OS language | English source texts with translations for the shell and our own apps, following the system language | in progress: English and Dutch for the shell and Pi Lab; more languages welcome |
-| **6. Beta** | Testing with others | Image with a choice of desktop (§5.4), public beta, tests on Pi 4 and Pi 5, every way to install on a fresh card | |
+| **6. Beta** | Testing with others | Image with a choice of desktop and releases built by GitHub Actions (§5.4), public beta, tests on Pi 4 and Pi 5, every way to install on a fresh card | |
 
 ---
 
@@ -284,7 +300,7 @@ LycheeDesktop/
 | 5 | **Chromium theming** through GTK is limited | Accept it; maybe a Chromium theme of our own. |
 | 6 | **Trademark and name.** "Raspberry Pi" is a trademark. | Write "Lychee Desktop for Raspberry Pi OS", never as if it comes from Raspberry Pi itself. Do not call an image "Raspberry Pi OS". Still check the name Lychee Desktop officially (EUIPO/BOIP). |
 | 7 | **Licence** | Decided: code and images under **GPL-3.0-or-later** (`LICENSE`); a changed version is distributed under a name and logo of its own. |
-| 8 | **Session name `lycheeos`.** The login screen, automatic login and `~/.dmrc` remember the session by this name from the LycheeOS days, as do `XDG_CURRENT_DESKTOP=LycheeOS` and the `lycheeos` icon. | Rename to `lychee` before the first public version or the image, with the package converting the saved choice on update, so nobody ends up in the wrong desktop. |
+| 8 | **Session name.** Until 0.1.2 the session was called `lycheeos`, from the LycheeOS days. | Done: renamed to `lychee` (`XDG_CURRENT_DESKTOP=Lychee`). The package moves the saved choice in `lightdm.conf`, the login screen, `~/.dmrc` and AccountsService on upgrade, and `lychee-switch` still accepts `lycheeos`. |
 
 ### Decisions
 

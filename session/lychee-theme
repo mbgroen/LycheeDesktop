@@ -33,7 +33,7 @@ cp -R "$target/gtk-3.0" "$target/index.theme" "$target-b/" 2>/dev/null || cp -R 
 
 # Only inside Lychee Desktop: switch apps to the theme (open ones follow at once)
 case "${XDG_CURRENT_DESKTOP:-}" in
-  LycheeOS*) sh "$(dirname "$0")/lychee-gtk" lychee ;;
+  Lychee:*|LycheeOS*) sh "$(dirname "$0")/lychee-gtk" lychee ;;
 esac
 
 # labwc picks up the new window frames at once

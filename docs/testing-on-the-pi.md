@@ -23,7 +23,7 @@ The normal Raspberry Pi desktop always stays next to it.
 
 ```bash
 tools/login-session.sh install    # build and install the package, and copy the files you work on
-tools/login-session.sh lycheeos   # start in Lychee Desktop from now on
+tools/login-session.sh lychee     # start in Lychee Desktop from now on
 tools/login-session.sh pi         # start in the normal Raspberry Pi desktop again
 tools/login-session.sh status     # which desktop is chosen
 ```
@@ -34,7 +34,7 @@ On the Pi itself you switch with a button. All apps close, the login system rest
 
 - **In Lychee Desktop:** quick panel at the top right → **Pi desktop**. Or type "switch" in Compass.
 - **In the Raspberry Pi desktop:** menu → Preferences → **Switch to Lychee Desktop**.
-- **In a terminal:** `lychee-switch lycheeos` or `lychee-switch pi`.
+- **In a terminal:** `lychee-switch lychee` or `lychee-switch pi`.
 
 Why the login system restarts: the Raspberry Pi OS login screen (pi-greeter) always starts lightdm's default desktop (`user-session`) and ignores the choice per user, and lightdm only reads that setting when it starts. What the switch did is in `~/.cache/lychee/switch.log` on the Pi.
 

@@ -18,7 +18,7 @@ On a Raspberry Pi with Raspberry Pi OS trixie:
 curl -fsSL https://mbgroen.github.io/LycheeDesktop/install.sh | sudo sh
 ```
 
-Then choose Lychee Desktop on the login screen, or in the menu: *Preferences → Switch to Lychee Desktop*. Updates come with `sudo apt update && sudo apt upgrade`.
+It asks whether the Pi should start in Lychee Desktop from now on. You can always switch: in Lychee through the quick panel, in the Raspberry Pi desktop through the menu, *Preferences → Switch to Lychee Desktop*. Updates come with `sudo apt update && sudo apt upgrade`.
 
 ## Technology in short
 
