@@ -13,33 +13,21 @@ set -euo pipefail
 
 case "${1:-status}" in
   installeer)
+    # The package puts the session, commands, helpers and sudo rules in place;
+    # the copy in ~/lycheeos (naar-pi.sh) is used instead of it while developing.
+    "$TOOLS_DIR/pakket.sh" installeer
     "$TOOLS_DIR/naar-pi.sh"
-    pi 'sudo install -m 755 ~/lycheeos/session/lycheeos-session /usr/local/bin/lycheeos-session
-        sudo install -m 755 ~/lycheeos/session/lycheeos-wissel /usr/local/bin/lycheeos-wissel
-        sudo install -m 755 ~/lycheeos/session/lycheeos-inlogkeuze /usr/local/sbin/lycheeos-inlogkeuze
-        sudo install -m 440 ~/lycheeos/session/lycheeos-inlogkeuze.sudoers /etc/sudoers.d/lycheeos-inlogkeuze
-        sudo visudo -c -q -f /etc/sudoers.d/lycheeos-inlogkeuze || { sudo rm -f /etc/sudoers.d/lycheeos-inlogkeuze; echo "Fout in sudoers-bestand, niet geïnstalleerd." >&2; exit 1; }
-        sudo install -m 755 ~/lycheeos/session/lycheeos-toegang /usr/local/sbin/lycheeos-toegang
-        sudo install -m 440 ~/lycheeos/session/lycheeos-toegang.sudoers /etc/sudoers.d/lycheeos-toegang
-        sudo visudo -c -q -f /etc/sudoers.d/lycheeos-toegang || { sudo rm -f /etc/sudoers.d/lycheeos-toegang; echo "Fout in sudoers-bestand, niet geïnstalleerd." >&2; exit 1; }
-        sudo install -m 755 ~/lycheeos/session/lycheeos-tijd /usr/local/sbin/lycheeos-tijd
-        sudo install -m 440 ~/lycheeos/session/lycheeos-tijd.sudoers /etc/sudoers.d/lycheeos-tijd
-        sudo visudo -c -q -f /etc/sudoers.d/lycheeos-tijd || { sudo rm -f /etc/sudoers.d/lycheeos-tijd; echo "Fout in sudoers-bestand, niet geïnstalleerd." >&2; exit 1; }
-        sudo install -m 755 ~/lycheeos/session/lycheeos-aansluiting /usr/local/sbin/lycheeos-aansluiting
-        sudo install -m 440 ~/lycheeos/session/lycheeos-aansluiting.sudoers /etc/sudoers.d/lycheeos-aansluiting
-        sudo visudo -c -q -f /etc/sudoers.d/lycheeos-aansluiting || { sudo rm -f /etc/sudoers.d/lycheeos-aansluiting; echo "Fout in sudoers-bestand, niet geïnstalleerd." >&2; exit 1; }
-        sudo install -m 644 ~/lycheeos/session/lycheeos.desktop /usr/share/wayland-sessions/lycheeos.desktop
-        sudo install -m 644 ~/lycheeos/session/lycheeos-wissel.desktop /usr/share/applications/lycheeos-wissel.desktop
-        sudo install -D -m 644 ~/lycheeos/branding/lycheeos.svg /usr/share/icons/hicolor/scalable/apps/lycheeos.svg
-        sudo gtk-update-icon-cache -q /usr/share/icons/hicolor 2>/dev/null || true
-        sudo rm -f /usr/local/bin/lycheeos-kies   # replaced by lycheeos-wissel
+    # Left over from before the package
+    pi 'sudo -n rm -f /usr/local/bin/lycheeos-session /usr/local/bin/lycheeos-wissel /usr/local/bin/lycheeos-kies \
+          /usr/local/sbin/lycheeos-inlogkeuze /usr/local/sbin/lycheeos-toegang /usr/local/sbin/lycheeos-tijd /usr/local/sbin/lycheeos-aansluiting \
+          /etc/sudoers.d/lycheeos-inlogkeuze /etc/sudoers.d/lycheeos-toegang /etc/sudoers.d/lycheeos-tijd /etc/sudoers.d/lycheeos-aansluiting
         echo "Lychee Desktop staat nu tussen de bureaubladen om in te loggen."'
     ;;
   lycheeos|pi)
-    pi "/usr/local/bin/lycheeos-wissel --alleen-kiezen $1"
+    pi "lycheeos-wissel --alleen-kiezen $1"
     ;;
   status)
-    pi '/usr/local/bin/lycheeos-wissel 2>/dev/null || echo "Lychee Desktop is nog niet geïnstalleerd."'
+    pi 'lycheeos-wissel 2>/dev/null || echo "Lychee Desktop is nog niet geïnstalleerd."'
     ;;
   *)
     echo "Gebruik: $0 installeer|lycheeos|pi|status" >&2; exit 1 ;;

@@ -1,7 +1,7 @@
 import QtQuick
 
 // Page 3 of Pi Lab: small starter projects. Each one says what you need,
-// how to connect it, and has code you can open in Thonny.
+// how to connect it, and has code you can open in the code editor.
 // Texts use qsTr() so they can be translated later.
 Item {
     id: root
@@ -257,8 +257,8 @@ Item {
                     Btn {
                         primary: true
                         icon: root.codeIcon
-                        label: qsTr("Openen in Thonny")
-                        onClicked: gpio.openInThonny(root.p.file, root.p.code)
+                        label: qsTr("Openen in %1").arg(gpio.editorName)
+                        onClicked: gpio.openInEditor(root.p.file, root.p.code)
                     }
                 }
 

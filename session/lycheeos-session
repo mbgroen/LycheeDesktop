@@ -22,9 +22,11 @@ if command -v raspi-config >/dev/null && raspi-config nonint is_pi; then
     raspi-config nonint gpu_has_mmu || export WLR_RENDERER=pixman
 fi
 
-# During phase 0a the shell and settings live in ~/lycheeos (put there by
-# tools/naar-pi.sh). Later this becomes /usr/share/lycheeos.
-LYCHEE_DIR="${LYCHEE_DIR:-$HOME/lycheeos}"
+# Where the shell and settings are: the installed package in /usr/share/lychee,
+# or a copy in ~/lycheeos while developing (put there by tools/naar-pi.sh).
+if [ -z "${LYCHEE_DIR:-}" ]; then
+    if [ -d "$HOME/lycheeos/shell" ]; then LYCHEE_DIR="$HOME/lycheeos"; else LYCHEE_DIR=/usr/share/lychee; fi
+fi
 export LYCHEE_DIR
 
 /usr/bin/labwc -C "$LYCHEE_DIR/session/labwc" "$@"

@@ -9,6 +9,7 @@ and follows the colours of the Lychee theme.
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -275,13 +276,19 @@ class Pins(QObject):
     def copy(self, text):
         QGuiApplication.clipboard().setText(text)
 
+    # The code editor: Visual Studio Code when it is installed, otherwise Geany,
+    # which is lighter and comes with Raspberry Pi OS.
+    editorName = Property(str, lambda self: "VS Code" if shutil.which("code") else "Geany", constant=True)
+
     @Slot(str, str, result=bool)
-    def openInThonny(self, name, code):
+    def openInEditor(self, name, code):
         folder = Path.home() / "Pi Lab"
         folder.mkdir(exist_ok=True)
         path = folder / (name + ".py")
         path.write_text(code)
-        return QProcess.startDetached("thonny", [str(path)])[0]
+        if shutil.which("code"):
+            return QProcess.startDetached("code", [str(folder), str(path)])[0]
+        return QProcess.startDetached("geany", [str(path)])[0]
 
 
 # ---- interfaces -------------------------------------------------------------
@@ -497,7 +504,7 @@ class Connections(QObject):
             self.refresh()
 
         proc.finished.connect(done)
-        proc.start("sudo", ["-n", "/usr/local/sbin/lycheeos-aansluiting", key, "aan" if on else "uit"])
+        proc.start("sudo", ["-n", "/usr/libexec/lychee/lycheeos-aansluiting", key, "aan" if on else "uit"])
 
     @Slot()
     def restart(self):

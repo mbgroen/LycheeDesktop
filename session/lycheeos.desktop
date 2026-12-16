@@ -2,5 +2,5 @@
 Type=Application
 Name=Lychee Desktop
 Comment=Lychee Desktop voor Raspberry Pi OS (testversie)
-Exec=/usr/local/bin/lycheeos-session
+Exec=/usr/bin/lycheeos-session
 DesktopNames=LycheeOS;labwc;wlroots

@@ -33,7 +33,7 @@ Singleton {
     // The choice is remembered in ~/.config/lychee/thema (written by
     // lycheeos-thema). Window frames and apps follow via that same script.
     readonly property string home: Quickshell.env("HOME")
-    readonly property string lycheeDir: Quickshell.env("LYCHEE_DIR") || home + "/lycheeos"
+    readonly property string lycheeDir: Quickshell.env("LYCHEE_DIR") || "/usr/share/lychee"
     property bool loaded: false
     FileView {
         path: root.home + "/.config/lychee/thema"

@@ -55,7 +55,7 @@ Singleton {
     function run(args, onDone) {
         if (busy) return;
         busy = true;
-        const p = runner.createObject(root, { command: ["sudo", "-n", "/usr/local/sbin/lycheeos-tijd"].concat(args), done: onDone ?? null });
+        const p = runner.createObject(root, { command: ["sudo", "-n", "/usr/libexec/lychee/lycheeos-tijd"].concat(args), done: onDone ?? null });
         p.running = true;
     }
     function setAutomatic(on) { automatic = on; run(["automatisch", on ? "aan" : "uit"]); }

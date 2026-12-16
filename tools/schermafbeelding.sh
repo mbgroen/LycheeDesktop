@@ -7,7 +7,7 @@ set -euo pipefail
 
 mkdir -p "$REPO_DIR/shots"
 out="$REPO_DIR/shots/$(date +%Y%m%d-%H%M%S).png"
-if [ "${1:-}" = "heel" ]; then display='wayland-0'; else display='$(cat ~/lycheeos/.display)'; fi
+if [ "${1:-}" = "heel" ]; then display='wayland-0'; else display='$(cat ~/.cache/lychee/display)'; fi
 
 pi "XDG_RUNTIME_DIR=/run/user/\$(id -u) WAYLAND_DISPLAY=$display grim /tmp/lychee-shot.png"
 scp -q "${SSH_OPTS[@]}" "$PI:/tmp/lychee-shot.png" "$out"

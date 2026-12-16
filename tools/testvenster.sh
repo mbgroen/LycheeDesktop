@@ -13,14 +13,14 @@ case "${1:-start}" in
     "$TOOLS_DIR/naar-pi.sh"
     pi 'pkill -f "^labwc -C /.*/lycheeos/(dev|session)/labwc" || true; sleep 1
         export XDG_RUNTIME_DIR=/run/user/$(id -u) WAYLAND_DISPLAY=wayland-0
-        nohup env LYCHEE_TEST=1 dbus-run-session -- labwc -C "$HOME/lycheeos/session/labwc" > "$HOME/lycheeos/labwc.log" 2>&1 < /dev/null &
-        sleep 3; echo "Testvenster gestart op $(cat ~/lycheeos/.display 2>/dev/null)"'
+        nohup env LYCHEE_TEST=1 LYCHEE_DIR="$HOME/lycheeos" dbus-run-session -- labwc -C "$HOME/lycheeos/session/labwc" > "$HOME/lycheeos/labwc.log" 2>&1 < /dev/null &
+        sleep 3; echo "Testvenster gestart op $(cat ~/.cache/lychee/display 2>/dev/null)"'
     ;;
   stop)
     pi 'pkill -f "^labwc -C /.*/lycheeos/(dev|session)/labwc" && echo "Testvenster gesloten." || echo "Er draaide geen testvenster."'
     ;;
   log)
-    pi 'tail -n 40 ~/lycheeos/shell.log'
+    pi 'tail -n 40 ~/.cache/lychee/shell.log'
     ;;
   *)
     echo "Gebruik: $0 start|stop|log" >&2; exit 1 ;;
