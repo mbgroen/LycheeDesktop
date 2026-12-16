@@ -1,3 +1,0 @@
-# Lets users in the sudo group switch between Lychee Desktop and the Raspberry Pi
-# desktop without a password. Only these exact commands are allowed.
-%sudo ALL=(root) NOPASSWD: /usr/libexec/lychee/lychee-login-choice lychee, /usr/libexec/lychee/lychee-login-choice rpd-labwc, /usr/libexec/lychee/lychee-login-choice lychee --restart, /usr/libexec/lychee/lychee-login-choice rpd-labwc --restart

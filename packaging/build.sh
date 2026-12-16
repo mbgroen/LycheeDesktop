@@ -25,12 +25,11 @@ done
 find "$share" \( -name '__pycache__' -o -name '*.pyc' -o -name '.DS_Store' \) -prune -exec rm -rf {} +
 rm -f "$share"/session/*.sudoers
 
-# Commands for everyone
+# The session, started by the login screen
 install -D -m 755 "$src/session/lychee-session" "$root/usr/bin/lychee-session"
-install -D -m 755 "$src/session/lychee-switch" "$root/usr/bin/lychee-switch"
 
 # Helpers that run as root, only through the sudo rules below
-for helper in lychee-login-choice lychee-access lychee-time lychee-interface; do
+for helper in lychee-access lychee-time lychee-interface; do
     install -D -m 755 "$src/session/$helper" "$root/usr/libexec/lychee/$helper"
 done
 mkdir -p "$root/etc/sudoers.d"
@@ -43,8 +42,9 @@ if [ "$(id -u)" = 0 ]; then visudo -c -q -f "$root/etc/sudoers.d/lychee-desktop"
 
 # Login screen, menu, icons
 install -D -m 644 "$src/session/lychee.desktop" "$root/usr/share/wayland-sessions/lychee.desktop"
-install -D -m 644 "$src/session/lychee-switch.desktop" "$root/usr/share/applications/lychee-switch.desktop"
+install -D -m 644 "$src/session/lychee-greeter.desktop" "$root/usr/share/xgreeters/lychee-greeter.desktop"
 install -D -m 644 "$src/branding/lychee.svg" "$root/usr/share/icons/hicolor/scalable/apps/lychee.svg"
+mkdir -p "$root/usr/share/applications"
 for app in "$src"/apps/*/lychee-*.desktop; do
     dir="/usr/share/lychee/apps/$(basename "$(dirname "$app")")"
     sed "s|@DIR@|$dir|g" "$app" > "$root/usr/share/applications/$(basename "$app")"
@@ -54,8 +54,6 @@ done
 install -D -m 644 "$src/packaging/lychee.sources" "$root/etc/apt/sources.list.d/lychee.sources"
 install -D -m 644 "$src/packaging/lychee-archive-keyring.asc" "$root/usr/share/keyrings/lychee-archive-keyring.asc"
 
-# In the Raspberry Pi desktop: its own app theme back at login (safety net)
-install -D -m 644 "$src/session/lychee-pi-theme.desktop" "$root/etc/xdg/autostart/lychee-pi-theme.desktop"
 
 install -D -m 644 /dev/null "$root/usr/share/doc/lychee-desktop/copyright"
 cat > "$root/usr/share/doc/lychee-desktop/copyright" <<EOF

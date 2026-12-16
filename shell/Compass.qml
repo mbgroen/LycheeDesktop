@@ -50,7 +50,7 @@ PanelWindow {
     function appItems(q) {
         const out = [];
         for (const e of DesktopEntries.applications.values) {
-            if (e.noDisplay || e.id === "lychee-switch") continue;   // that one is for the Pi desktop
+            if (e.noDisplay) continue;
             const k = Apps.info(e.id);
             const name = k ? k.name : e.name;
             let s = 1;
@@ -120,10 +120,7 @@ PanelWindow {
               run: () => Quickshell.execDetached(["systemctl", "reboot"]) },
             { name: I18n.tr("Shut down"), words: Apps.words("shut down shutdown power off turn off"),
               desc: I18n.tr("Turns the Raspberry Pi off. Only unplug the power after that."), glyph: Icons.power,
-              run: () => Quickshell.execDetached(["systemctl", "poweroff"]) },
-            { name: I18n.tr("Switch to the Raspberry Pi desktop"), words: Apps.words("raspberry pi desktop back normal session switch"),
-              desc: I18n.tr("Closes all apps and starts the normal Raspberry Pi desktop."), glyph: Icons.swap,
-              run: () => Quickshell.execDetached(["lychee-switch", "pi"]) }
+              run: () => Quickshell.execDetached(["systemctl", "poweroff"]) }
         );
         if (!q) return [];
         return actions

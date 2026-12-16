@@ -4,4 +4,6 @@ QT_WAYLAND_DISABLE_WINDOWDECORATION=1
 XCURSOR_THEME=PiXtrix
 XCURSOR_SIZE=24
 # Apps get the Lychee look through the system setting for the GTK theme,
-# switched by lychee-gtk (and given back when you leave this desktop).
+# set by lychee-gtk.
+# A screen to show (and share over VNC) when the Pi has no monitor
+LABWC_FALLBACK_OUTPUT=NOOP-1
