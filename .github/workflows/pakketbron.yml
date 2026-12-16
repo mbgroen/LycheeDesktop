@@ -1,0 +1,65 @@
+# Builds the lychee-desktop package from main and publishes it in the
+# package source on GitHub Pages (branch gh-pages), signed with the
+# LYCHEE_APT_KEY secret. Pis with Lychee Desktop get it with apt upgrade.
+name: Pakketbron
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pakketbron
+  cancel-in-progress: false
+
+jobs:
+  publiceren:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Pakket bouwen
+        run: |
+          versie="$(cat packaging/VERSION)~$(date -u +%Y%m%d%H%M).$(git rev-parse --short HEAD)"
+          sh packaging/bouw.sh "$versie" build
+
+      - name: Huidige pakketbron ophalen
+        run: |
+          if git ls-remote --exit-code origin gh-pages >/dev/null; then
+            git fetch --depth 1 origin gh-pages
+            git worktree add site origin/gh-pages
+          else
+            git worktree add --detach site
+            git -C site checkout --orphan gh-pages
+            git -C site rm -rqf .
+          fi
+
+      - name: Pakket toevoegen (de laatste 5 blijven staan)
+        run: |
+          pool=site/apt/pool/main/l/lychee-desktop
+          mkdir -p "$pool"
+          cp build/*.deb "$pool/"
+          ls -1 "$pool"/*.deb | sort -V | head -n -5 | xargs -r rm -f
+
+      - name: Ondertekenen en pakketbron maken
+        env:
+          LYCHEE_APT_KEY: ${{ secrets.LYCHEE_APT_KEY }}
+        run: |
+          command -v apt-ftparchive >/dev/null || sudo apt-get install -y -qq apt-utils
+          export GNUPGHOME="$(mktemp -d)"
+          printf '%s\n' "$LYCHEE_APT_KEY" | gpg --batch --import
+          sh packaging/pakketbron.sh site
+          rm -rf "$GNUPGHOME"
+
+      - name: Publiceren
+        run: |
+          cd site
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Pakketbron: $(ls apt/pool/main/l/lychee-desktop | sort -V | tail -1)"
+          git push origin HEAD:gh-pages
