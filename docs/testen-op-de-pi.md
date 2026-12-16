@@ -1,6 +1,11 @@
 # Testen op de Pi
 
-Tijdens fase 0a draait LycheeOS als **testvenster** binnen het gewone bureaublad van Raspberry Pi OS: een tweede labwc met de Lychee Shell erin. Je gewone bureaublad blijft gewoon werken.
+LycheeOS kun je op twee manieren testen op een Pi met Raspberry Pi OS:
+
+- als **eigen bureaublad** op het hele scherm, gekozen bij het inloggen;
+- als **testvenster** binnen het gewone bureaublad: een tweede labwc met de Lychee Shell erin. Handig om snel iets te bekijken.
+
+Het gewone Raspberry Pi-bureaublad blijft er altijd naast staan.
 
 ## Eenmalig
 
@@ -14,7 +19,28 @@ Tijdens fase 0a draait LycheeOS als **testvenster** binnen het gewone bureaublad
    tools/pi-voorbereiden.sh
    ```
 
-## Elke keer
+## LycheeOS als eigen bureaublad
+
+```bash
+tools/inlogsessie.sh installeer   # LycheeOS toevoegen als bureaublad (eenmalig, en na wijzigingen in session/)
+tools/inlogsessie.sh lycheeos     # voortaan opstarten in LycheeOS
+tools/inlogsessie.sh pi           # voortaan weer in het gewone Raspberry Pi-bureaublad
+tools/inlogsessie.sh status       # welk bureaublad is gekozen
+```
+
+De keuze werkt vanaf de volgende keer opstarten, ook als de Pi automatisch inlogt.
+
+Op de Pi zelf wissel je met een knop. Alle apps gaan dicht, het inlogsysteem herstart en je komt meteen in het andere bureaublad (met automatisch inloggen zonder wachtwoord):
+
+- **In LycheeOS:** snelpaneel rechtsboven → **Pi-bureaublad**. Of typ "wissel" in Kompas.
+- **In het Raspberry Pi-bureaublad:** menu → Voorkeuren → **Wissel naar LycheeOS**.
+- **In een terminal:** `lycheeos-wissel lycheeos` of `lycheeos-wissel pi`.
+
+Waarom een herstart van het inlogsysteem: het inlogscherm van Raspberry Pi OS (pi-greeter) start altijd het standaardbureaublad van lightdm (`user-session`) en negeert de keuze per gebruiker. Lightdm leest die instelling alleen bij het starten. Wat de wisselknop deed, staat in `~/.cache/lycheeos-wissel.log` op de Pi.
+
+Wijzigingen aan de shell zet je met `tools/naar-pi.sh` op de Pi; LycheeOS herlaadt ze meteen, ook in de echte sessie.
+
+## Elke keer (testvenster)
 
 | Wat | Commando |
 |---|---|
@@ -29,7 +55,7 @@ Je ziet het testvenster op het scherm van de Pi, of via VNC.
 
 ## Kompas
 
-Kompas opent met een klik op het zoekveld in de plank of op het LycheeOS-logo, of met **Super+Spatie** of **Alt+Spatie**. Alleen de Super-toets indrukken en loslaten werkt ook, maar alleen als het gewone bureaublad die toets niet zelf gebruikt.
+Kompas opent met een klik op het zoekveld in de plank of op het LycheeOS-logo, of met **Super+Spatie** of **Alt+Spatie**. Alleen de Super-toets (Windows- of Command-toets) indrukken en loslaten werkt ook, maar in het testvenster alleen als het gewone bureaublad die toets niet zelf gebruikt. Via VNC vanaf een Mac hangt het van de VNC-app af of de Command-toets doorkomt.
 
 Typ om te zoeken, kies met de pijltjes en open met Enter. Een som zoals `12*7` rekent Kompas uit; Enter kopieert de uitkomst.
 

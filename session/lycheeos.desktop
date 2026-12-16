@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=LycheeOS
+Comment=Het LycheeOS-bureaublad (testversie)
+Exec=/usr/local/bin/lycheeos-session
+DesktopNames=LycheeOS;labwc;wlroots
