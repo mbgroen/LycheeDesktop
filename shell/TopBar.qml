@@ -31,9 +31,12 @@ PanelWindow {
         }
     }
 
-    // Middle: date and time.
+    // Middle: date and time. A click opens the calendar.
     Pill {
         anchors.centerIn: parent
+        clickable: true
+        color: ShellState.calendarOpen ? "white" : (hovered ? Qt.rgba(1, 1, 1, 0.95) : Theme.glass)
+        onClicked: ShellState.toggleCalendar()
         Text {
             text: Qt.locale("nl_NL").toString(clock.date, "ddd d MMM")
             font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }

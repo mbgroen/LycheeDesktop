@@ -21,6 +21,8 @@ Singleton {
     readonly property string calculator: "M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"
     readonly property string wifiOff: "M2 9a15 15 0 0 1 6-3.4M12 5a15 15 0 0 1 10 4M5 12.5a10 10 0 0 1 4-2.3M16.5 11a10 10 0 0 1 2.5 1.5M8.5 16a5 5 0 0 1 7 0M12 19h.01M3 3l18 18"
     readonly property string cable: "M7 3v5M17 3v5M5 8h14v4a7 7 0 0 1-14 0zM12 19v2"
+    readonly property string clock: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"
+    readonly property string calendar: "M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4 10h16M8 4v4M16 4v4"
     // Wi-Fi with 1, 2 or 3 arcs: how strong the signal is
     readonly property string wifi1: "M8.5 16a5 5 0 0 1 7 0M12 19h.01"
     readonly property string wifi2: "M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19h.01"

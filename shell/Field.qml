@@ -1,0 +1,30 @@
+import QtQuick
+
+// A rounded text field with a grey hint when it is empty.
+Rectangle {
+    id: root
+
+    property alias text: input.text
+    property string hint: ""
+    signal accepted()
+    function forceActiveFocus() { input.forceActiveFocus(); }
+
+    implicitHeight: 32
+    radius: 10
+    color: "#F3F4F8"
+    border.color: input.activeFocus ? Theme.accent : "transparent"
+    border.width: 1.5
+
+    TextInput {
+        id: input
+        anchors { fill: parent; leftMargin: 10; rightMargin: 10 }
+        verticalAlignment: TextInput.AlignVCenter
+        font { family: Theme.font; pixelSize: 13 }
+        color: Theme.ink
+        selectionColor: Theme.accent
+        clip: true
+        onAccepted: root.accepted()
+        Text { visible: input.text === "" && !input.activeFocus; text: root.hint; color: "#A0A3B1"; font: input.font; anchors.verticalCenter: parent.verticalCenter }
+    }
+    MouseArea { anchors.fill: parent; cursorShape: Qt.IBeamCursor; onPressed: mouse => { input.forceActiveFocus(); mouse.accepted = false; } }
+}

@@ -51,9 +51,16 @@ ShellRoot {
 
     Kompas { screen: Quickshell.screens[0] }
     QuickPanel { screen: Quickshell.screens[0] }
+    CalendarPanel { screen: Quickshell.screens[0] }
     Toasts { screen: Quickshell.screens[0] }
 
     // Open or close the quick panel:  qs -p <folder> ipc call snelpaneel toggle
+    IpcHandler {
+        target: "kalender"
+        function toggle(): void { ShellState.toggleCalendar(); }
+        function zones(): void { ShellState.calendarOpen = true; ShellState.calendarZonesOpen = true; }
+    }
+
     IpcHandler {
         target: "balk"
         // Show an icon's explanation as if the mouse rests on it: temp, wifi, geluid, meldingen; "" hides it
