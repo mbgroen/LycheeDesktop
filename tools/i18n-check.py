@@ -5,7 +5,8 @@ and which translations are no longer used.
     tools/i18n-check.py            all languages
     tools/i18n-check.py nl         only Dutch
 
-The code is English. Each part has its own i18n/<language>.json with
+The code is English. Each part has its own i18n/<language>.json (the apps
+also use the shared one in apps/common/i18n) with
 "English": "translation" (for a plural: "singular": ["singular", "plural"]).
 """
 import json
@@ -16,8 +17,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PARTS = {   # translation folder: the code that uses it
     "shell/i18n": ["shell/*.qml"],
+    "apps/common/i18n": ["apps/common/*.py", "apps/common/qml/*.qml"],
     "apps/pilab/i18n": ["apps/pilab/*.py", "apps/pilab/qml/*.qml"],
+    "apps/settings/i18n": ["apps/settings/*.py", "apps/settings/qml/*.qml"],
 }
+SHARED = "apps/common/i18n"   # the apps also use these translations
 STRING = r'"((?:[^"\\]|\\.)*)"'
 CALLS = [re.compile(r'\b(?:qsTr|I18n\.tr|_|words)\(\s*' + STRING),   # words(): search words in Apps.qml
          re.compile(r'\bI18n\.trn\(\s*' + STRING)]
@@ -50,7 +54,13 @@ def main():
             if only and lang not in only:
                 continue
             table = json.loads(file.read_text())
-            missing = [t for t in used if not table.get(t)]
+            shared = {}
+            if folder.startswith("apps/") and folder != SHARED:
+                try:
+                    shared = json.loads((ROOT / SHARED / file.name).read_text())
+                except OSError:
+                    pass
+            missing = [t for t in used if not table.get(t) and not shared.get(t)]
             unused = [t for t in table if t not in used]
             bad = [t for t, v in table.items() if isinstance(v, str) and t.count("%") != v.count("%")]
             print(f"{folder}/{lang}.json: {len(used)} texts, {len(missing)} missing, {len(unused)} unused")

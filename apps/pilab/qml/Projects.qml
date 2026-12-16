@@ -1,4 +1,5 @@
 import QtQuick
+import "../../common/qml"
 
 // Page 3 of Pi Lab: small starter projects. Each one says what you need,
 // how to connect it, and has code you can open in the code editor.

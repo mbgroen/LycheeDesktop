@@ -1,4 +1,5 @@
 import QtQuick
+import "../../common/qml"
 import QtQuick.Window
 
 // Pi Lab: the 40-pin header on the left, the chosen pin and example code on the right.

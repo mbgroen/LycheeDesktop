@@ -8,6 +8,7 @@ Installed-Size: @SIZE@
 Depends: quickshell (>= 0.3),
  labwc,
  kanshi,
+ wlr-randr,
  lxsession,
  rpd-common,
  pixtrix-theme,

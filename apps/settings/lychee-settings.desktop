@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+Name[nl]=Instellingen
+Comment=Theme, screens, login, language and the Pi's connections
+Comment[nl]=Thema, schermen, inloggen, taal en de aansluitingen van de Pi
+Exec=python3 @DIR@/settings.py
+Icon=@DIR@/settings.svg
+Categories=Settings;System;
+Keywords=settings;preferences;control centre;screen;resolution;theme;language;keyboard;hostname;login;ssh;vnc;i2c;spi;
+Keywords[nl]=instellingen;voorkeuren;configuratiescherm;scherm;resolutie;thema;taal;toetsenbord;naam;inloggen;ssh;vnc;i2c;spi;
+StartupWMClass=lychee-settings

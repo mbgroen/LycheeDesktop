@@ -37,7 +37,10 @@ Singleton {
     property bool loaded: false
     FileView {
         path: root.home + "/.config/lychee/theme"
-        onLoaded: { const n = text().trim(); if (root.themes[n]) root.name = n; root.loaded = true; Qt.callLater(root.apply); }
+        watchChanges: true                 // Settings writes the theme here too
+        onFileChanged: reload()
+        // The first time: apply the saved theme. After that a new name applies itself (onNameChanged).
+        onLoaded: { const first = !root.loaded; const n = text().trim(); if (root.themes[n]) root.name = n; root.loaded = true; if (first) Qt.callLater(root.apply); }
         onLoadFailed: { root.loaded = true; Qt.callLater(root.apply); }
     }
     onNameChanged: if (loaded) apply()
