@@ -1,5 +1,5 @@
 #!/bin/sh
-# Gives apps (Files, Text Editor, Chromium …) the Lychee GTK theme, and makes
+# Gives apps (Files, Text Editor, Chromium …) the Lychee GTK and icon theme, and makes
 # open apps follow a new theme at once.
 #
 #   lychee-gtk
@@ -11,3 +11,5 @@ schema=org.gnome.desktop.interface
 current=$(gsettings get "$schema" gtk-theme 2>/dev/null | tr -d "'")
 if [ "$current" = Lychee ]; then next=Lychee-b; else next=Lychee; fi
 gsettings set "$schema" gtk-theme "$next"
+# The icon theme (folders in the theme colour) has the same two names
+[ -d "${XDG_DATA_HOME:-$HOME/.local/share}/icons/$next" ] && gsettings set "$schema" icon-theme "$next"
