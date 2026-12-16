@@ -1,4 +1,5 @@
 import QtQuick
+import "../../common/qml"
 
 // Page 2 of Pi Lab: switch I²C, SPI, serial and 1-Wire on or off (left),
 // and see what is connected to the Pi (right).
@@ -13,7 +14,6 @@ Item {
     readonly property color muted: "#5B6072"
     readonly property color line: "#E4E6EC"
     readonly property string refreshIcon: "M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"
-    readonly property string powerIcon: "M12 3v8M7.5 6.5a7 7 0 1 0 9 0"
 
     function live(key) {
         const i = interfaces.items.find(x => x.key === key);
@@ -40,123 +40,13 @@ Item {
             onPicked: v => root.pagePicked(v)
         }
 
-        Column {
+        InterfaceSwitches {
             anchors.top: tabs.bottom
             anchors.topMargin: 14
             anchors.left: parent.left
             anchors.right: parent.right
-            anchors.leftMargin: 14
-            anchors.rightMargin: 14
-            spacing: 8
-
-            Repeater {
-                model: interfaces.items
-                delegate: Rectangle {
-                    id: item
-                    required property var modelData
-                    width: parent.width
-                    height: 74
-                    radius: 14
-                    color: modelData.on ? theme.soft : "#F6F7FA"
-                    Behavior on color { ColorAnimation { duration: 150 } }
-
-                    Column {
-                        anchors.left: parent.left
-                        anchors.right: toggle.left
-                        anchors.leftMargin: 14
-                        anchors.rightMargin: 12
-                        anchors.verticalCenter: parent.verticalCenter
-                        spacing: 3
-                        Row {
-                            spacing: 8
-                            Text {
-                                text: item.modelData.name
-                                font.family: "Inter"; font.pixelSize: 15; font.weight: Font.Bold
-                                color: item.modelData.on ? theme.dark : root.ink
-                            }
-                            Text {
-                                anchors.verticalCenter: parent.verticalCenter
-                                text: item.modelData.pins
-                                font.family: "Inter"; font.pixelSize: 11; color: root.muted
-                            }
-                            Rectangle {
-                                visible: item.modelData.restart
-                                anchors.verticalCenter: parent.verticalCenter
-                                width: badge.implicitWidth + 12
-                                height: 18
-                                radius: 9
-                                color: "white"
-                                border.color: theme.accent
-                                Text {
-                                    id: badge
-                                    anchors.centerIn: parent
-                                    text: qsTr("after restart")
-                                    font.family: "Inter"; font.pixelSize: 10; font.weight: Font.DemiBold
-                                    color: theme.accent
-                                }
-                            }
-                        }
-                        Text {
-                            width: parent.width
-                            wrapMode: Text.WordWrap
-                            text: item.modelData.about
-                            font.family: "Inter"; font.pixelSize: 12; color: root.muted
-                        }
-                    }
-
-                    Switch {
-                        id: toggle
-                        anchors.right: parent.right
-                        anchors.rightMargin: 14
-                        anchors.verticalCenter: parent.verticalCenter
-                        on: item.modelData.on
-                        opacity: interfaces.busy === item.modelData.key ? 0.5 : 1
-                        onClicked: interfaces.setOn(item.modelData.key, !item.modelData.on)
-                    }
-                }
-            }
-        }
-
-        // Restart, or where these settings also live
-        Rectangle {
-            anchors.left: parent.left
-            anchors.right: parent.right
             anchors.bottom: parent.bottom
             anchors.margins: 14
-            height: 54
-            radius: 14
-            color: interfaces.needsRestart ? root.ink : "transparent"
-
-            property bool sure: false
-            Timer { id: unsure; interval: 4000; onTriggered: parent.sure = false }
-
-            Text {
-                anchors.left: parent.left
-                anchors.right: restartBtn.visible ? restartBtn.left : parent.right
-                anchors.leftMargin: interfaces.needsRestart ? 16 : 4
-                anchors.rightMargin: 12
-                anchors.verticalCenter: parent.verticalCenter
-                wrapMode: Text.WordWrap
-                font.family: "Inter"; font.pixelSize: 12
-                color: interfaces.needsRestart ? "white" : root.muted
-                text: interfaces.needsRestart
-                    ? qsTr("Restart the Pi to make the change work.")
-                    : qsTr("These are the same settings as in the Raspberry Pi Control Centre.")
-            }
-            Btn {
-                id: restartBtn
-                visible: interfaces.needsRestart
-                anchors.right: parent.right
-                anchors.rightMargin: 10
-                anchors.verticalCenter: parent.verticalCenter
-                primary: true
-                icon: root.powerIcon
-                label: parent.sure ? qsTr("Click once more") : qsTr("Restart now")
-                onClicked: {
-                    if (parent.sure) interfaces.restart();
-                    else { parent.sure = true; unsure.restart(); }
-                }
-            }
         }
     }
 

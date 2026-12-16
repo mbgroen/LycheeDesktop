@@ -21,6 +21,7 @@ PanelWindow {
     property bool confirmWifiOff: false
 
     readonly property var powerActions: [
+        { key: "settings", icon: Icons.sliders, label: I18n.tr("Settings"), app: "lychee-settings" },   // opens at once
         { key: "logout", icon: Icons.logout, label: I18n.tr("Log out"),
           question: I18n.tr("Log out? Open apps will be closed."), yes: I18n.tr("Log out"),
           command: ["labwc", "--exit"] },
@@ -289,7 +290,7 @@ PanelWindow {
                     width: parent.width
                     spacing: 10
                     Tile {
-                        width: (parent.width - 10) / 2
+                        width: parent.width
                         icon: Icons.remote
                         title: I18n.tr("Remote")
                         subtitle: Remote.summary
@@ -297,13 +298,6 @@ PanelWindow {
                         expandable: true
                         expanded: ShellState.remoteOpen
                         onExpand: { ShellState.wifiListOpen = false; ShellState.remoteOpen = !ShellState.remoteOpen; }
-                    }
-                    Tile {
-                        width: (parent.width - 10) / 2
-                        icon: Icons.palette
-                        title: I18n.tr("Theme")
-                        subtitle: Theme.name
-                        onToggled: Theme.next()
                     }
                 }
 
@@ -619,7 +613,7 @@ PanelWindow {
                     }
                 }
 
-                // ---------- Switch desktop, log out, restart, turn off ----------
+                // ---------- Settings, log out, restart, turn off ----------
                 Rectangle {
                     width: parent.width
                     height: 76
@@ -659,7 +653,13 @@ PanelWindow {
                                     anchors.fill: parent
                                     hoverEnabled: true
                                     cursorShape: Qt.PointingHandCursor
-                                    onClicked: root.confirm = action.modelData
+                                    onClicked: {
+                                        if (action.modelData.app) {
+                                            const e = DesktopEntries.byId(action.modelData.app);
+                                            root.close();
+                                            if (e) e.execute();
+                                        } else root.confirm = action.modelData;
+                                    }
                                 }
                             }
                         }

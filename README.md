@@ -6,7 +6,7 @@ A cheerful, simple desktop for **Raspberry Pi OS Lite**, on the Raspberry Pi 4 a
 - **For makers and hobbyists:** Pi Lab makes GPIO pins, interfaces and sensors easy to understand, with starter projects.
 - **Fruity:** pick your colour theme, like Lychee, Blueberry or Kiwi.
 
-> **Status:** early development. Lychee Desktop runs as the desktop of Raspberry Pi OS Lite, with a top bar, shelf, Compass, quick panel, notifications and Pi Lab, and installs with `apt`. The interface follows the language of Raspberry Pi OS: English and Dutch so far, more languages are welcome (see [Languages](docs/technical-design.md#37-languages)).
+> **Status:** early development. Lychee Desktop runs as the desktop of Raspberry Pi OS Lite, with a top bar, shelf, Compass, quick panel, notifications, Pi Lab and Settings, and installs with `apt`. The interface follows the language of Raspberry Pi OS: English and Dutch so far, more languages are welcome (see [Languages](docs/technical-design.md#37-languages)).
 
 ![Lychee Desktop in the Lychee theme](docs/screenshots/session.png)
 
@@ -27,7 +27,7 @@ Restart the Pi and it starts in Lychee Desktop. Updates come with `sudo apt upda
 | Base | Raspberry Pi OS Lite (trixie, 64-bit) |
 | Compositor | labwc (Wayland), from Raspberry Pi OS |
 | Shell | Lychee Shell: our own QML design on [Quickshell](https://quickshell.org/about) |
-| Apps | Pi Lab now; Setup, Settings and Workshop later (QML + Python) |
+| Apps | Pi Lab and Settings now; Setup and Workshop later (QML + Python) |
 | Installing | Debian package `lychee-desktop` from our own package repository |
 
 More about this: [docs/technical-design.md](docs/technical-design.md).

@@ -1,0 +1,3 @@
+# Lets users in the sudo group change system settings from the Settings app
+# of Lychee Desktop without a password. The helper checks every value.
+%sudo ALL=(root) NOPASSWD: /usr/libexec/lychee/lychee-system hostname *, /usr/libexec/lychee/lychee-system login automatic, /usr/libexec/lychee/lychee-system login password, /usr/libexec/lychee/lychee-system start desktop, /usr/libexec/lychee/lychee-system start console, /usr/libexec/lychee/lychee-system splash on, /usr/libexec/lychee/lychee-system splash off, /usr/libexec/lychee/lychee-system language *, /usr/libexec/lychee/lychee-system keyboard *, /usr/libexec/lychee/lychee-system wifi-country *

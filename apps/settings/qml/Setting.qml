@@ -1,0 +1,43 @@
+import QtQuick
+
+// One setting: a title and a short explanation on the left, the control on the right.
+Item {
+    id: root
+
+    property string title: ""
+    property string hint: ""
+    default property alias control: slot.data
+
+    width: parent ? parent.width : 400
+    implicitHeight: Math.max(texts.implicitHeight, slot.childrenRect.height) + 26
+
+    Column {
+        id: texts
+        anchors.left: parent.left
+        anchors.right: slot.left
+        anchors.rightMargin: 20
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: 3
+        Text {
+            text: root.title
+            width: parent.width
+            wrapMode: Text.WordWrap
+            font.family: "Inter"; font.pixelSize: 14; font.weight: Font.DemiBold; color: "#1C2033"
+        }
+        Text {
+            visible: root.hint !== ""
+            text: root.hint
+            width: parent.width
+            wrapMode: Text.WordWrap
+            font.family: "Inter"; font.pixelSize: 12; color: "#5B6072"
+        }
+    }
+    Item {
+        id: slot
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+        width: childrenRect.width
+        height: childrenRect.height
+    }
+    Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: "#EEF0F4" }
+}

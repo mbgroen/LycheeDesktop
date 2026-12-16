@@ -1,0 +1,152 @@
+import QtQuick
+import QtQuick.Window
+import "../../common/qml"
+
+// Settings: the pages on the left, the chosen page on the right.
+// Texts use qsTr(); the translations are in ../i18n and ../../common/i18n.
+Window {
+    id: win
+
+    width: 980
+    height: 640
+    minimumWidth: 860
+    minimumHeight: 560
+    visible: true
+    title: qsTr("Settings")
+    color: "#F4F5F8"
+
+    readonly property color ink: "#1C2033"
+    readonly property color muted: "#5B6072"
+    readonly property color line: "#E4E6EC"
+
+    property string page: startPage
+
+    readonly property var pages: [
+        { key: "appearance", label: qsTr("Appearance"), icon: "M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.4-4-7.8-9-7.8zM7.5 12a1 1 0 1 0 0-.1M10 8a1 1 0 1 0 0-.1M14.5 8a1 1 0 1 0 0-.1" },
+        { key: "screens", label: qsTr("Screens"), icon: "M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9 21h6M12 17v4" },
+        { key: "system", label: qsTr("Login and start"), icon: "M12 3v8M7.5 6.5a7 7 0 1 0 9 0" },
+        { key: "region", label: qsTr("Language and region"), icon: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.5 9h17M3.5 15h17M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z" },
+        { key: "access", label: qsTr("Remote access"), icon: "M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01M2 9a15 15 0 0 1 20 0" },
+        { key: "about", label: qsTr("About this Pi"), icon: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8h.01" }
+    ]
+
+    // ---- messages at the bottom --------------------------------------------
+    function say(text, bad) { toast.text = text; toast.bad = bad; toast.opacity = 1; toastTimer.restart(); }
+    Connections { target: system; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
+    Connections { target: screens; function onFailed(t) { win.say(t, true) } }
+
+    // ---- the pages on the left ---------------------------------------------
+    Rectangle {
+        id: side
+        anchors.left: parent.left
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.margins: 18
+        width: 240
+        radius: 18
+        color: "white"
+        border.color: win.line
+
+        Text {
+            id: heading
+            x: 20; y: 18
+            text: qsTr("Settings")
+            font.family: "Inter"; font.pixelSize: 20; font.weight: Font.Bold; color: win.ink
+        }
+
+        Column {
+            anchors.top: heading.bottom
+            anchors.topMargin: 14
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.margins: 10
+            spacing: 2
+
+            Repeater {
+                model: win.pages
+                delegate: Rectangle {
+                    required property var modelData
+                    readonly property bool chosen: win.page === modelData.key
+                    width: parent.width
+                    height: 40
+                    radius: 11
+                    color: chosen ? theme.soft : (area.containsMouse ? "#F6F7FA" : "transparent")
+                    Behavior on color { ColorAnimation { duration: 120 } }
+                    Row {
+                        anchors.verticalCenter: parent.verticalCenter
+                        x: 12
+                        spacing: 11
+                        Icon { path: modelData.icon; size: 18; color: chosen ? theme.dark : win.muted; anchors.verticalCenter: parent.verticalCenter }
+                        Text {
+                            text: modelData.label
+                            anchors.verticalCenter: parent.verticalCenter
+                            font.family: "Inter"; font.pixelSize: 14
+                            font.weight: chosen ? Font.DemiBold : Font.Normal
+                            color: chosen ? theme.dark : win.ink
+                        }
+                    }
+                    MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: win.page = modelData.key }
+                }
+            }
+        }
+    }
+
+    // ---- the chosen page ----------------------------------------------------
+    Rectangle {
+        anchors.left: side.right
+        anchors.leftMargin: 14
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.margins: 18
+        radius: 18
+        color: "white"
+        border.color: win.line
+        clip: true
+
+        Text {
+            id: title
+            x: 26; y: 20
+            text: (win.pages.find(p => p.key === win.page) || win.pages[0]).label
+            font.family: "Inter"; font.pixelSize: 20; font.weight: Font.Bold; color: win.ink
+        }
+
+        Loader {
+            anchors.top: title.bottom
+            anchors.topMargin: 16
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            anchors.leftMargin: 26
+            anchors.rightMargin: 26
+            anchors.bottomMargin: 20
+            source: ({ appearance: "Appearance.qml", screens: "Screens.qml", system: "SystemPage.qml",
+                       region: "Region.qml", access: "Access.qml",
+                       about: "About.qml" })[win.page] || "Appearance.qml"
+        }
+    }
+
+    Rectangle {
+        id: toast
+        property alias text: toastText.text
+        property bool bad: false
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: 32
+        width: Math.min(toastText.implicitWidth + 36, parent.width - 80)
+        height: toastText.implicitHeight + 20
+        radius: 14
+        color: bad ? "#8E1F3B" : win.ink
+        opacity: 0
+        visible: opacity > 0
+        Behavior on opacity { NumberAnimation { duration: 200 } }
+        Text {
+            id: toastText
+            anchors.centerIn: parent
+            width: Math.min(implicitWidth, parent.parent.width - 116)
+            wrapMode: Text.WordWrap
+            font.family: "Inter"; font.pixelSize: 13; color: "white"
+        }
+        Timer { id: toastTimer; interval: 5000; onTriggered: toast.opacity = 0 }
+    }
+}

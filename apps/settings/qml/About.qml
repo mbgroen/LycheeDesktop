@@ -1,0 +1,17 @@
+import QtQuick
+
+// What this Pi is.
+SettingsPage {
+    Repeater {
+        model: about.rows
+        delegate: Setting {
+            required property var modelData
+            title: modelData.label
+            Text {
+                text: modelData.value
+                horizontalAlignment: Text.AlignRight
+                font.family: "Inter"; font.pixelSize: 13; color: "#5B6072"
+            }
+        }
+    }
+}

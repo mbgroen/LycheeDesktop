@@ -1,4 +1,5 @@
 import QtQuick
+import "../../common/qml"
 
 // The pages of Pi Lab. Shown in the top-left corner of each page.
 Seg {

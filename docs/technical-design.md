@@ -79,7 +79,7 @@ Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain
 | Top bar pills | Logo (opens Compass), date and time with a calendar, status (temperature, Wi-Fi, sound, notifications) | ✓ |
 | Shelf | Pinned apps, a dot for open apps, search field | ✓ |
 | Compass | Search and launch, sums, actions | ✓ |
-| Quick panel | Wi-Fi, Do not disturb, volume, Pi status, remote access, notifications, log out, power | ✓ |
+| Quick panel | Wi-Fi, Do not disturb, volume, Pi status, remote access, notifications, Settings, log out, power | ✓ |
 | Notifications | Pop-ups and a list (our own notification service) | ✓ |
 | Bluetooth, brightness, dark/light | In the quick panel | later |
 | Lock screen | In the same style, with `ext-session-lock` | phase 3 |
@@ -99,10 +99,11 @@ Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain
 
 | Setting | Helper | Shown in |
 |---|---|---|
-| I²C, SPI, serial, 1-Wire | `lychee-interface` | Pi Lab → Interfaces, and the same page in Settings |
+| I²C, SPI, serial, 1-Wire | `lychee-interface` | Pi Lab → Interfaces (together with what is connected) |
 | SSH, VNC, Raspberry Pi Connect | `lychee-access` | Quick panel → Remote access, and the same page in Settings |
 | Date, time, time zone | `lychee-time` | Calendar under the clock, and the same controls in Settings |
-| Theme | `lychee-theme` | Quick panel, Compass, Setup, Settings |
+| Theme | `lychee-theme` (the shell watches `~/.config/lychee/theme`) | Settings, Compass, Setup |
+| Name, login, start, splash, language, keyboard, Wi-Fi country | `lychee-system` | Settings, Setup |
 
 A page that exists already is reused (one QML component), not built a second time.
 
@@ -112,13 +113,17 @@ A page that exists already is reused (one QML component), not built a second tim
 |---|---|---|
 | System | Password, hostname, boot to desktop or console, automatic login, splash screen, default browser | rc-gui |
 | Screens | Arrangement, resolution, scale, rotation; resolution without a monitor (VNC); screen blanking | raindrop, rc-gui |
-| Interfaces and access | I²C, SPI, serial, 1-Wire; SSH, VNC, Raspberry Pi Connect | rc-gui (our existing pages) |
+| Remote access | SSH, VNC, Raspberry Pi Connect (I²C, SPI, serial and 1-Wire are in Pi Lab) | rc-gui (our existing pages) |
 | Performance | Fan, power LED, USB current limit, overlay file system | rc-gui |
 | Localisation | Language, time zone, keyboard, Wi-Fi country | rc-gui, rasputin |
 | Appearance | Theme, wallpaper, font size, mouse pointer size | pipanel (our own themes) |
 | Mouse and keyboard | Speed, double-click, left-handed, key repeat | rasputin |
 | Printers | Add and manage printers | rpinters (CUPS) |
 | Keyboard shortcuts | Our own shortcuts | pished |
+
+The first version (0.3.0) has Appearance, Screens (also the size of the desktop over VNC when no screen is connected; kept per set of screens in the kanshi settings), Login and start, Language and region, Remote access and About this Pi. The theme is chosen here (and in Compass); the quick panel has a button that opens Settings. Still to come: Performance, Mouse and keyboard, Printers, Keyboard shortcuts, the password and the wallpaper.
+
+Pi Lab and Settings share code in `apps/common`: the theme colours, languages and helpers (`lychee_app.py`) and the controls (`qml/`); the interfaces (`interfaces.py`, `InterfaceSwitches.qml`) are there too, for Setup later, with shared translations in `apps/common/i18n`.
 
 ### 3.4 Utilities for the Pi
 
@@ -179,7 +184,7 @@ The shell and all our own apps support the same languages as Raspberry Pi OS and
 | Part | Texts in the code | Translations |
 |---|---|---|
 | Shell | `I18n.tr("Do not disturb")`, `I18n.tr("%1 °C").arg(t)`, `I18n.trn("1 new notification", "%1 new notifications", n)` | `shell/i18n/<language>.json` |
-| Pi Lab (and later apps) | `qsTr("…")` in QML, `_("…")` in Python | `apps/pilab/i18n/<language>.json` |
+| Pi Lab, Settings (and later apps) | `qsTr("…")` in QML, `_("…")` in Python | `apps/<app>/i18n/<language>.json`, shared texts in `apps/common/i18n` |
 | Menu entries | `Name=` / `Comment=` | `Name[nl]=` / `Comment[nl]=` in the same `.desktop` file |
 | Session scripts | English | a few lines that follow `LANG` where needed |
 
@@ -215,7 +220,7 @@ One package, `lychee-desktop` (architecture `all`), built by `packaging/build.sh
 |---|---|
 | `/usr/share/lychee` | Shell, session settings, themes, branding and apps |
 | `/usr/bin` | `lychee-session` (started by the login system) |
-| `/usr/libexec/lychee` | Helpers that run as root: `lychee-access`, `lychee-time`, `lychee-interface` |
+| `/usr/libexec/lychee` | Helpers that run as root: `lychee-access`, `lychee-time`, `lychee-interface`, `lychee-system` |
 | `/etc/sudoers.d/lychee-desktop` | Lets the sudo group run exactly those helper commands without a password |
 | `/usr/share/wayland-sessions/lychee.desktop` | The session `lychee`, which the login system starts |
 | `/usr/share/xgreeters/lychee-greeter.desktop` | The login screen, in a labwc of its own |
@@ -255,7 +260,7 @@ The image keeps the first-start setup of Raspberry Pi OS (cloud-init), so Raspbe
 
 1. ✓ Session renamed to `lychee`, Lychee as the default desktop on request (0.1.2)
 2. ✓ Lychee on Raspberry Pi OS Lite only, without the Raspberry Pi desktop or a switch, tested on a fresh Lite card (0.2.0)
-3. Settings app: our own Control Centre (§3.3), reusing the existing pages for interfaces, access and time
+3. ◐ Settings app: our own Control Centre (§3.3). First version in 0.3.0; Performance, Mouse and keyboard, Printers and Keyboard shortcuts still to come
 4. Setup app for the first start, reusing pages from Settings
 5. A login screen and lock screen of our own
 6. Workshop for the optional apps, and `lychee-apps` with the basic apps
@@ -275,9 +280,10 @@ LycheeDesktop/
 ├── themes/                 GTK, Qt and labwc themes
 ├── branding/               logo, wallpapers
 ├── apps/
+│   ├── common/             shared by the apps: theme, languages, helpers, controls
 │   ├── pilab/              Pi Lab (QML + Python)
+│   ├── settings/           Settings (QML + Python)
 │   ├── setup/              Setup (later)
-│   ├── settings/           Settings (later)
 │   └── workshop/           Workshop (later)
 ├── packaging/              the package, the package repository and the installer
 ├── tools/                  helper scripts for the test Pi
