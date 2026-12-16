@@ -30,20 +30,20 @@ Singleton {
 
     property string name: "Lychee"
 
-    // The choice is remembered in ~/.config/lychee/thema (written by
-    // lycheeos-thema). Window frames and apps follow via that same script.
+    // The choice is remembered in ~/.config/lychee/theme (written by
+    // lychee-theme). Window frames and apps follow via that same script.
     readonly property string home: Quickshell.env("HOME")
     readonly property string lycheeDir: Quickshell.env("LYCHEE_DIR") || "/usr/share/lychee"
     property bool loaded: false
     FileView {
-        path: root.home + "/.config/lychee/thema"
+        path: root.home + "/.config/lychee/theme"
         onLoaded: { const n = text().trim(); if (root.themes[n]) root.name = n; root.loaded = true; Qt.callLater(root.apply); }
         onLoadFailed: { root.loaded = true; Qt.callLater(root.apply); }
     }
     onNameChanged: if (loaded) apply()
     function apply() {
         const t = themes[name] ?? themes["Lychee"];   // not `current`: that may not be updated yet
-        Quickshell.execDetached(["sh", lycheeDir + "/session/lycheeos-thema", name, t.accent, t.dark, t.soft]);
+        Quickshell.execDetached(["sh", lycheeDir + "/session/lychee-theme", name, t.accent, t.dark, t.soft]);
     }
     readonly property var current: themes[name] ?? themes["Lychee"]
 

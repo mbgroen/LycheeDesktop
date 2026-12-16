@@ -27,8 +27,8 @@ Window {
     // Pins shown for a project: { pin: what is connected there }, and its name
     property var highlight: ({})
     property string highlightTitle: ""
-    onPageChanged: aansluitingen.setWatching(page === "aansluitingen")
-    Component.onCompleted: aansluitingen.setWatching(page === "aansluitingen")
+    onPageChanged: interfaces.setWatching(page === "interfaces")
+    Component.onCompleted: interfaces.setWatching(page === "interfaces")
     readonly property var sel: gpio.pins.find(p => p.pin === selectedPin) ?? gpio.pins[0]
 
     // ---- how a pin looks and is called -------------------------------------
@@ -38,15 +38,15 @@ Window {
         if (p.kind === "gnd") return "#11131F";
         if (p.locked) return "#8A8FA3";
         if (p.mode === "alt") return violet;
-        if (p.mode === "out") return p.level ? thema.accent : "transparent";
+        if (p.mode === "out") return p.level ? theme.accent : "transparent";
         if (p.mode === "in") return p.level ? green : "transparent";
-        if (p.mode === "pwm") { const c = Qt.color(thema.accent); return Qt.rgba(c.r, c.g, c.b, 0.15 + 0.85 * p.duty / 100); }
+        if (p.mode === "pwm") { const c = Qt.color(theme.accent); return Qt.rgba(c.r, c.g, c.b, 0.15 + 0.85 * p.duty / 100); }
         return "transparent";
     }
     function ring(p) {
         if (p.kind === "gnd") return "#5B6072";
         if (p.kind !== "gpio" || p.locked || p.mode === "alt") return fill(p);
-        if (p.mode === "out" || p.mode === "pwm") return thema.accent;
+        if (p.mode === "out" || p.mode === "pwm") return theme.accent;
         if (p.mode === "in") return green;
         return "#9DA2B6";
     }
@@ -87,7 +87,7 @@ Window {
         // ---- the header with 40 pins ---------------------------------------
         Rectangle {
             id: board
-            visible: win.page === "pinnen"
+            visible: win.page === "pins"
             anchors.left: parent.left
             anchors.top: parent.top
             anchors.bottom: parent.bottom
@@ -162,7 +162,7 @@ Window {
                 width: projectRow.implicitWidth + 24
                 height: 32
                 radius: 16
-                color: thema.soft
+                color: theme.soft
                 Row {
                     id: projectRow
                     anchors.centerIn: parent
@@ -170,12 +170,12 @@ Window {
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
                         text: qsTr("Aansluiten voor: %1").arg(win.highlightTitle)
-                        font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold; color: thema.dark
+                        font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold; color: theme.dark
                     }
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
                         text: qsTr("Klaar")
-                        font.family: "Inter"; font.pixelSize: 12; font.weight: Font.Bold; color: thema.accent
+                        font.family: "Inter"; font.pixelSize: 12; font.weight: Font.Bold; color: theme.accent
                         MouseArea {
                             anchors.fill: parent
                             anchors.margins: -6
@@ -195,7 +195,7 @@ Window {
                 spacing: 14
                 Repeater {
                     model: [
-                        { label: "Uitgang", fill: thema.accent, ring: thema.accent },
+                        { label: "Uitgang", fill: theme.accent, ring: theme.accent },
                         { label: "Ingang", fill: win.green, ring: win.green },
                         { label: "Andere functie", fill: win.violet, ring: win.violet },
                         { label: "Niet gebruikt", fill: "transparent", ring: "#9DA2B6" },
@@ -218,7 +218,7 @@ Window {
         // ---- the chosen pin -------------------------------------------------
         Rectangle {
             id: detail
-            visible: win.page === "pinnen"
+            visible: win.page === "pins"
             anchors.top: parent.top
             anchors.bottom: parent.bottom
             anchors.left: board.right
@@ -300,7 +300,7 @@ Window {
                     width: parent.width
                     height: projectText.implicitHeight + 16
                     radius: 10
-                    color: thema.soft
+                    color: theme.soft
                     Text {
                         id: projectText
                         anchors.left: parent.left
@@ -310,7 +310,7 @@ Window {
                         anchors.rightMargin: 12
                         wrapMode: Text.WordWrap
                         text: win.highlightTitle + ": " + (win.highlight[detail.p.pin] ?? "")
-                        font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold; color: thema.dark
+                        font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold; color: theme.dark
                     }
                 }
 
@@ -349,14 +349,14 @@ Window {
                     width: parent.width
                     height: 56
                     radius: 14
-                    color: detail.p.level ? thema.soft : "#F6F7FA"
+                    color: detail.p.level ? theme.soft : "#F6F7FA"
                     Behavior on color { ColorAnimation { duration: 150 } }
                     Column {
                         anchors.left: parent.left
                         anchors.leftMargin: 16
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: 2
-                        Text { text: detail.p.level ? "Aan" : "Uit"; font.family: "Inter"; font.pixelSize: 15; font.weight: Font.Bold; color: detail.p.level ? thema.dark : win.ink }
+                        Text { text: detail.p.level ? "Aan" : "Uit"; font.family: "Inter"; font.pixelSize: 15; font.weight: Font.Bold; color: detail.p.level ? theme.dark : win.ink }
                         Text { text: detail.p.level ? "De pin geeft 3,3 volt" : "De pin geeft 0 volt"; font.family: "Inter"; font.pixelSize: 12; color: win.muted }
                     }
                     Switch {
@@ -375,7 +375,7 @@ Window {
                     width: parent.width
                     height: pwmBody.implicitHeight + 24
                     radius: 14
-                    color: thema.soft
+                    color: theme.soft
                     Column {
                         id: pwmBody
                         anchors.left: parent.left
@@ -388,11 +388,11 @@ Window {
                         Item {
                             width: parent.width
                             height: 20
-                            Text { text: qsTr("Aan-tijd"); font.family: "Inter"; font.pixelSize: 15; font.weight: Font.Bold; color: thema.dark }
+                            Text { text: qsTr("Aan-tijd"); font.family: "Inter"; font.pixelSize: 15; font.weight: Font.Bold; color: theme.dark }
                             Text {
                                 anchors.right: parent.right
                                 text: detail.p.duty + "%"
-                                font.family: "Inter"; font.pixelSize: 15; font.weight: Font.Bold; color: thema.dark
+                                font.family: "Inter"; font.pixelSize: 15; font.weight: Font.Bold; color: theme.dark
                             }
                         }
                         Slider {
@@ -412,7 +412,7 @@ Window {
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: qsTr("Frequentie")
-                                font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold; color: thema.dark
+                                font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold; color: theme.dark
                             }
                             Seg {
                                 anchors.right: parent.right
@@ -550,19 +550,19 @@ Window {
     }
 
     // ---- page 2: what is switched on and what is connected ----------------
-    Aansluitingen {
+    Interfaces {
         anchors.fill: parent
         anchors.margins: 18
-        visible: win.page === "aansluitingen"
+        visible: win.page === "interfaces"
         page: win.page
         onPagePicked: v => win.page = v
     }
 
     // ---- page 3: starter projects -------------------------------------------
-    Projecten {
+    Projects {
         anchors.fill: parent
         anchors.margins: 18
-        visible: win.page === "projecten"
+        visible: win.page === "projects"
         page: win.page
         onPagePicked: v => win.page = v
         onShowPins: (wiring, title) => {
@@ -571,7 +571,7 @@ Window {
             win.highlight = h;
             win.highlightTitle = title;
             win.selectedPin = wiring[0][0];
-            win.page = "pinnen";
+            win.page = "pins";
         }
     }
 
@@ -596,7 +596,7 @@ Window {
         function onFailed(text) { toast.show(text) }
     }
     Connections {
-        target: aansluitingen
+        target: interfaces
         function onFailed(text) { toast.show(text) }
     }
 
@@ -654,8 +654,8 @@ Window {
         height: 19
         radius: 6
         readonly property bool inProject: win.highlight[p.pin] !== undefined
-        color: chosen ? thema.soft : (area.containsMouse ? "#F4F5F8" : "transparent")
-        border.color: inProject ? thema.accent : "transparent"
+        color: chosen ? theme.soft : (area.containsMouse ? "#F4F5F8" : "transparent")
+        border.color: inProject ? theme.accent : "transparent"
         border.width: inProject ? 1.5 : 0
 
         Row {
@@ -671,7 +671,7 @@ Window {
                 text: win.name(lbl.p)
                 font.family: "Inter"; font.pixelSize: 12
                 font.weight: lbl.p.kind === "gpio" ? Font.DemiBold : Font.Normal
-                color: lbl.p.kind === "gpio" ? (lbl.chosen ? thema.dark : win.ink) : win.muted
+                color: lbl.p.kind === "gpio" ? (lbl.chosen ? theme.dark : win.ink) : win.muted
             }
             Text {
                 visible: text !== ""

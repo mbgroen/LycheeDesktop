@@ -1,51 +1,51 @@
 # Lychee Desktop
 
-Een vrolijk, eenvoudig bureaublad voor **Raspberry Pi OS**, op de Raspberry Pi 4 en nieuwer. Je installeert het naast het gewone Raspberry Pi-bureaublad en wisselt met één knop.
+A cheerful, simple desktop for **Raspberry Pi OS**, on the Raspberry Pi 4 and newer. You install it next to the normal Raspberry Pi desktop and switch with one button.
 
-- **Voor thuisgebruikers en beginners:** alles werkt zonder terminal, met een rustig en modern bureaublad.
-- **Voor makers en hobbyisten:** Pi Lab maakt GPIO-pinnen, sensoren en de camera begrijpelijk.
-- **Fruitig:** kies je kleurthema, zoals Lychee, Blueberry of Kiwi.
+- **For home users and beginners:** everything works without a terminal, on a calm and modern desktop.
+- **For makers and hobbyists:** Pi Lab makes GPIO pins, interfaces and sensors easy to understand, with starter projects.
+- **Fruity:** pick your colour theme, like Lychee, Blueberry or Kiwi.
 
-> **Status:** vroege ontwikkeling. Lychee Desktop draait als eigen bureaublad op Raspberry Pi OS, met bovenbalk, plank, Kompas, snelpaneel, meldingen en Pi Lab, en is te installeren met `apt`.
+> **Status:** early development. Lychee Desktop runs as a desktop of its own on Raspberry Pi OS, with a top bar, shelf, Compass, quick panel, notifications and Pi Lab, and installs with `apt`. The interface is in Dutch for now; English and the other Raspberry Pi OS languages are next.
 
-## Installeren
+![Lychee Desktop in the Lychee theme](docs/screenshots/session.png)
 
-Op een Raspberry Pi met Raspberry Pi OS trixie:
+## Installing
+
+On a Raspberry Pi with Raspberry Pi OS trixie:
 
 ```bash
-curl -fsSL https://mbgroen.github.io/LycheeDesktop/installeer.sh | sudo sh
+curl -fsSL https://mbgroen.github.io/LycheeDesktop/install.sh | sudo sh
 ```
 
-Daarna kies je Lychee Desktop op het inlogscherm, of in het menu: *Voorkeuren → Wissel naar Lychee Desktop*. Updates komen mee met `sudo apt update && sudo apt upgrade`.
+Then choose Lychee Desktop on the login screen, or in the menu: *Preferences → Switch to Lychee Desktop*. Updates come with `sudo apt update && sudo apt upgrade`.
 
-![Lychee Desktop in het thema Lychee](docs/screenshots/sessie.png)
+## Technology in short
 
-## Techniek in het kort
-
-| Laag | Keuze |
+| Layer | Choice |
 |---|---|
-| Basis | Raspberry Pi OS (trixie, 64-bit) |
-| Compositor | labwc (Wayland), uit Raspberry Pi OS |
-| Shell | Lychee Shell: eigen QML-ontwerp op [Quickshell](https://quickshell.org/about) |
-| Apps | Welkom, Instellingen, Pi Lab, Werkplaats (QML + Python) |
-| Installeren | Debian-pakket `lychee-desktop` uit een eigen pakketbron |
+| Base | Raspberry Pi OS (trixie, 64-bit) |
+| Compositor | labwc (Wayland), from Raspberry Pi OS |
+| Shell | Lychee Shell: our own QML design on [Quickshell](https://quickshell.org/about) |
+| Apps | Pi Lab now; Welcome, Settings and Workshop later (QML + Python) |
+| Installing | Debian package `lychee-desktop` from our own package repository |
 
-Meer hierover: [docs/technische-opzet.md](docs/technische-opzet.md).
-Zelf testen op een Pi: [docs/testen-op-de-pi.md](docs/testen-op-de-pi.md).
-Ontwerp en mock-ups: [concept en mock-ups](https://claude.ai/artifact/Sxy8yPUpuwjBitMoq8neu1).
+More about this: [docs/technical-design.md](docs/technical-design.md).
+Testing on a Pi yourself: [docs/testing-on-the-pi.md](docs/testing-on-the-pi.md).
+Design and mock-ups: [concept and mock-ups](https://claude.ai/artifact/Sxy8yPUpuwjBitMoq8neu1).
 
-## Hoe we werken
+## How we work
 
-Zie [docs/werkwijze.md](docs/werkwijze.md): branches, pull requests en hoe een wijziging op de test-Pi komt.
+See [docs/workflow.md](docs/workflow.md): branches, pull requests and how a change gets to the test Pi.
 
-## Ondersteunde hardware
+## Supported hardware
 
-Raspberry Pi 4, 400, 5, 500, CM4 en CM5. Aanbevolen: 4 GB werkgeheugen of meer.
+Raspberry Pi 4, 400, 5, 500, CM4 and CM5. Recommended: 4 GB of memory or more.
 
-## Licentie
+## Licence
 
-Lychee Desktop is vrije software: je mag het gebruiken, aanpassen en verder verspreiden onder de voorwaarden van de [GNU General Public License](LICENSE), versie 3 of (naar keuze) een latere versie. Dat geldt voor de code én voor de afbeeldingen, zoals achtergronden, logo en iconen.
+Lychee Desktop is free software: you may use, change and share it under the terms of the [GNU General Public License](LICENSE), version 3 or (at your option) any later version. That applies to the code and to the images, such as wallpapers, logo and icons.
 
-De naam **Lychee Desktop** en het logo horen bij dit project. Verspreid je een aangepaste versie, geef die dan een eigen naam en logo, zodat niemand denkt dat het dit project is.
+The name **Lychee Desktop** and the logo belong to this project. If you share a changed version, please give it a name and logo of its own, so nobody mistakes it for this project.
 
-*Lychee Desktop is een onafhankelijk project en niet verbonden aan Raspberry Pi Ltd. Raspberry Pi is een handelsmerk van Raspberry Pi Ltd.*
+*Lychee Desktop is an independent project and not affiliated with Raspberry Pi Ltd. Raspberry Pi is a trademark of Raspberry Pi Ltd.*

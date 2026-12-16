@@ -1,3 +1,0 @@
-# Lets users in the sudo group turn SSH and VNC on or off from Lychee Desktop
-# without a password. Only these exact commands are allowed.
-%sudo ALL=(root) NOPASSWD: /usr/libexec/lychee/lycheeos-toegang ssh aan, /usr/libexec/lychee/lycheeos-toegang ssh uit, /usr/libexec/lychee/lycheeos-toegang vnc aan, /usr/libexec/lychee/lycheeos-toegang vnc uit

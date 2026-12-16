@@ -1,0 +1,43 @@
+#!/bin/sh
+# Puts the Lychee window and app theme in ~/.local/share/themes/Lychee, in the
+# colours of the chosen theme, and tells labwc to load it again.
+# The shell calls this at start-up and whenever you pick another theme:
+#   lychee-theme <name> <accent> <dark> <soft>     e.g. Kiwi "#11806A" "#0B5E4E" "#DDEFEA"
+set -eu
+name="$1"; accent="$2"; dark="$3"; soft="$4"
+for colour in "$accent" "$dark" "$soft"; do
+    case "$colour" in \#[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]) ;; *) echo "Not a colour: $colour" >&2; exit 2 ;; esac
+done
+
+source="${LYCHEE_DIR:-/usr/share/lychee}/themes/lychee"
+target="${XDG_DATA_HOME:-$HOME/.local/share}/themes/Lychee"
+new="$target.new"
+
+rm -rf "$new"
+mkdir -p "$new"
+cp -R "$source/." "$new/"
+find "$new" -type f \( -name '*.svg' -o -name '*.css' -o -name 'themerc' \) -exec \
+    sed -i "s/@ACCENT@/$accent/g; s/@DARK@/$dark/g; s/@SOFT@/$soft/g" {} +
+rm -rf "$target"
+mv "$new" "$target"
+
+# Remember the choice for the next start
+mkdir -p "$HOME/.config/lychee"
+echo "$name" > "$HOME/.config/lychee/theme"
+rm -f "$HOME/.config/lychee/thema" "$HOME/.config/lychee/kleuren"   # older names
+
+# The same app theme under a second name, so open apps can be told to reload
+rm -rf "$target-b"
+mkdir -p "$target-b"
+cp -R "$target/gtk-3.0" "$target/index.theme" "$target-b/" 2>/dev/null || cp -R "$target/gtk-3.0" "$target-b/"
+
+# Only inside Lychee Desktop: switch apps to the theme (open ones follow at once)
+case "${XDG_CURRENT_DESKTOP:-}" in
+  LycheeOS*) sh "$(dirname "$0")/lychee-gtk" lychee ;;
+esac
+
+# labwc picks up the new window frames at once
+[ -n "${LABWC_PID:-}" ] && kill -HUP "$LABWC_PID" 2>/dev/null || true
+
+# Colours for our own apps (Pi Lab and later), which watch this file
+printf '{"name": "%s", "accent": "%s", "dark": "%s", "soft": "%s"}\n' "$name" "$accent" "$dark" "$soft" > "$HOME/.config/lychee/colors"

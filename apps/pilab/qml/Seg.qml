@@ -35,7 +35,7 @@ Rectangle {
                     font.family: "Inter"
                     font.pixelSize: 13
                     font.weight: chosen ? Font.DemiBold : Font.Normal
-                    color: chosen ? thema.dark : "#5B6072"
+                    color: chosen ? theme.dark : "#5B6072"
                 }
                 MouseArea {
                     id: area

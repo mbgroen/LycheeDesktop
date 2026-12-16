@@ -4,7 +4,7 @@ import QtQuick
 import Quickshell
 
 // How Lychee Desktop shows well-known apps: a Dutch name, our own icon and colour,
-// and extra search words. Used by the shelf and by Kompas.
+// and extra search words. Used by the shelf and by Compass.
 // Apps that are not listed here keep their own name and icon.
 Singleton {
     id: root

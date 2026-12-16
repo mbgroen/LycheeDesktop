@@ -32,7 +32,7 @@ PanelWindow {
     readonly property var calendarApp: DesktopEntries.applications.values.find(e => (e.categories ?? []).includes("Calendar")) ?? null
 
     onVisibleChanged: {
-        if (visible) { showToday(); Tijd.refresh(); }
+        if (visible) { showToday(); TimeSettings.refresh(); }
         else { ShellState.calendarZonesOpen = false; zoneSearch.text = ""; }
     }
 
@@ -98,7 +98,7 @@ PanelWindow {
                         Text {
                             id: weekLabel
                             anchors.centerIn: parent
-                            text: "Week " + Tijd.weekNumber(clock.date)
+                            text: "Week " + TimeSettings.weekNumber(clock.date)
                             color: Theme.accentDark
                             font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
                         }
@@ -191,7 +191,7 @@ PanelWindow {
 
                         // The weeks
                         Repeater {
-                            model: Tijd.monthGrid(root.viewYear, root.viewMonth)
+                            model: TimeSettings.monthGrid(root.viewYear, root.viewMonth)
                             Row {
                                 id: weekRow
                                 required property var modelData
@@ -258,24 +258,24 @@ PanelWindow {
                                     font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
                                 }
                                 Text {
-                                    text: !Tijd.automatic ? "Je stelt de tijd zelf in"
-                                        : Tijd.synced ? "Via internet · klopt" : "Via internet · nog niet gelijkgezet"
+                                    text: !TimeSettings.automatic ? "Je stelt de tijd zelf in"
+                                        : TimeSettings.synced ? "Via internet · klopt" : "Via internet · nog niet gelijkgezet"
                                     color: Theme.inkMuted
                                     font { family: Theme.font; pixelSize: 11 }
                                 }
                             }
                             Switch {
                                 anchors { right: parent.right; verticalCenter: parent.verticalCenter }
-                                on: Tijd.automatic
-                                busy: Tijd.busy
-                                onClicked: Tijd.setAutomatic(!Tijd.automatic)
+                                on: TimeSettings.automatic
+                                busy: TimeSettings.busy
+                                onClicked: TimeSettings.setAutomatic(!TimeSettings.automatic)
                             }
                         }
 
                         // Set by hand (only when not automatic)
                         Item {
                             id: manual
-                            visible: !Tijd.automatic
+                            visible: !TimeSettings.automatic
                             width: parent.width
                             height: visible ? 52 : 0
                             property string error: ""
@@ -291,7 +291,7 @@ PanelWindow {
                                 if (!t || +t[1] > 23 || +t[2] > 59) { error = "Tijd als uu:mm"; return; }
                                 const pad = n => String(n).padStart(2, "0");
                                 error = "";
-                                Tijd.setTime(d[3] + "-" + pad(d[2]) + "-" + pad(d[1]), pad(t[1]) + ":" + t[2]);
+                                TimeSettings.setTime(d[3] + "-" + pad(d[2]) + "-" + pad(d[1]), pad(t[1]) + ":" + t[2]);
                             }
                             Row {
                                 anchors.verticalCenter: parent.verticalCenter
@@ -330,7 +330,7 @@ PanelWindow {
                                     font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
                                 }
                                 Text {
-                                    text: Tijd.zone.replace(/_/g, " ") + (Tijd.offset ? " · " + Tijd.offset : "")
+                                    text: TimeSettings.zone.replace(/_/g, " ") + (TimeSettings.offset ? " · " + TimeSettings.offset : "")
                                     color: Theme.inkMuted
                                     font { family: Theme.font; pixelSize: 11 }
                                 }
@@ -345,7 +345,7 @@ PanelWindow {
                             MouseArea {
                                 anchors.fill: parent
                                 cursorShape: Qt.PointingHandCursor
-                                onClicked: { ShellState.calendarZonesOpen = !ShellState.calendarZonesOpen; if (ShellState.calendarZonesOpen) Tijd.loadZones(); }
+                                onClicked: { ShellState.calendarZonesOpen = !ShellState.calendarZonesOpen; if (ShellState.calendarZonesOpen) TimeSettings.loadZones(); }
                             }
                         }
 
@@ -355,7 +355,7 @@ PanelWindow {
                             width: parent.width
                             spacing: 6
                             bottomPadding: 6
-                            onVisibleChanged: if (visible) { Tijd.loadZones(); zoneSearch.forceActiveFocus(); }
+                            onVisibleChanged: if (visible) { TimeSettings.loadZones(); zoneSearch.forceActiveFocus(); }
                             Field { id: zoneSearch; width: parent.width; hint: "Zoek een stad of land…" }
                             ListView {
                                 id: zoneList
@@ -365,15 +365,15 @@ PanelWindow {
                                 boundsBehavior: Flickable.StopAtBounds
                                 model: {
                                     const q = zoneSearch.text.trim().toLowerCase().replace(/ /g, "_");
-                                    return q ? Tijd.zones.filter(z => z.toLowerCase().includes(q)) : Tijd.zones;
+                                    return q ? TimeSettings.zones.filter(z => z.toLowerCase().includes(q)) : TimeSettings.zones;
                                 }
                                 // start at the current time zone
-                                onCountChanged: if (zoneSearch.text === "") positionViewAtIndex(Math.max(0, Tijd.zones.indexOf(Tijd.zone)), ListView.Center)
-                                onVisibleChanged: if (visible && zoneSearch.text === "") positionViewAtIndex(Math.max(0, Tijd.zones.indexOf(Tijd.zone)), ListView.Center)
+                                onCountChanged: if (zoneSearch.text === "") positionViewAtIndex(Math.max(0, TimeSettings.zones.indexOf(TimeSettings.zone)), ListView.Center)
+                                onVisibleChanged: if (visible && zoneSearch.text === "") positionViewAtIndex(Math.max(0, TimeSettings.zones.indexOf(TimeSettings.zone)), ListView.Center)
                                 delegate: Rectangle {
                                     required property string modelData
                                     width: zoneList.width; height: 32; radius: 8
-                                    readonly property bool current: modelData === Tijd.zone
+                                    readonly property bool current: modelData === TimeSettings.zone
                                     color: current ? Theme.accentSoft : zoneMouse.containsMouse ? "#F3F4F8" : "transparent"
                                     Text {
                                         x: 10; anchors.verticalCenter: parent.verticalCenter
@@ -383,7 +383,7 @@ PanelWindow {
                                     }
                                     MouseArea {
                                         id: zoneMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-                                        onClicked: { Tijd.setZone(parent.modelData); ShellState.calendarZonesOpen = false; zoneSearch.text = ""; }
+                                        onClicked: { TimeSettings.setZone(parent.modelData); ShellState.calendarZonesOpen = false; zoneSearch.text = ""; }
                                     }
                                 }
                             }

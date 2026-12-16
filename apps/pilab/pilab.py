@@ -69,7 +69,7 @@ class Theme(QObject):
         self._colours = THEMES["Lychee"]
         self._watch = QFileSystemWatcher(self)
         self._dir.mkdir(parents=True, exist_ok=True)
-        self._file = self._dir / "kleuren"
+        self._file = self._dir / "colors"
         # Watch the folder (the file may not exist yet) and the file itself
         # (a change to it does not count as a change of the folder).
         self._watch.addPath(str(self._dir))
@@ -299,7 +299,7 @@ INTERFACES = [
      "Voor sensoren en schermpjes. Veel apparaten op dezelfde twee draden.", "i2c"),
     ("spi", "SPI", "pin 19, 21, 23, 24 en 26",
      "Snelle verbinding voor schermen, AD-omzetters en ledstrips.", "spi"),
-    ("serieel", "Serieel", "pin 8 en 10",
+    ("serial", "Serieel", "pin 8 en 10",
      "Seriële poort (UART) voor GPS, Arduino en andere borden.", "serial_hw"),
     ("1wire", "1-Wire", "pin 7",
      "Voor temperatuursensoren zoals de DS18B20.", "onewire"),
@@ -350,7 +350,7 @@ class Connections(QObject):
             return Path("/dev/i2c-1").exists()
         if key == "spi":
             return Path("/dev/spidev0.0").exists()
-        if key == "serieel":
+        if key == "serial":
             return Path("/dev/ttyAMA0").exists() if IS_PI5 else Path("/dev/serial0").exists()
         return any(Path("/sys/bus/w1/devices").glob("w1_bus_master*"))
 
@@ -504,7 +504,7 @@ class Connections(QObject):
             self.refresh()
 
         proc.finished.connect(done)
-        proc.start("sudo", ["-n", "/usr/libexec/lychee/lycheeos-aansluiting", key, "aan" if on else "uit"])
+        proc.start("sudo", ["-n", "/usr/libexec/lychee/lychee-interface", key, "on" if on else "off"])
 
     @Slot()
     def restart(self):
@@ -530,14 +530,14 @@ def main():
 
     engine = QQmlApplicationEngine()
     theme, pins, connections = Theme(), Pins(), Connections()
-    engine.rootContext().setContextProperty("thema", theme)
+    engine.rootContext().setContextProperty("theme", theme)
     engine.rootContext().setContextProperty("gpio", pins)
-    engine.rootContext().setContextProperty("aansluitingen", connections)
+    engine.rootContext().setContextProperty("interfaces", connections)
     # `pilab.py --pin 11` opens with that physical pin chosen
     start = sys.argv[sys.argv.index("--pin") + 1] if "--pin" in sys.argv[:-1] else "11"
     engine.rootContext().setContextProperty("startPin", int(start) if start.isdigit() and 1 <= int(start) <= 40 else 11)
-    # `pilab.py --aansluitingen` or `--projecten` opens on that page
-    page = next((a[2:] for a in sys.argv if a in ("--aansluitingen", "--projecten")), "pinnen")
+    # `pilab.py --interfaces` or `--projects` opens on that page
+    page = next((a[2:] for a in sys.argv if a in ("--interfaces", "--projects")), "pins")
     engine.rootContext().setContextProperty("startPage", page)
     engine.load(QUrl.fromLocalFile(str(HERE / "qml" / "Main.qml")))
     if not engine.rootObjects():

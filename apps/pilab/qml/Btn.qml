@@ -13,9 +13,9 @@ Rectangle {
     implicitWidth: content.implicitWidth + 28
     implicitHeight: 34
     radius: height / 2
-    color: primary ? (area.containsMouse ? thema.dark : thema.accent)
+    color: primary ? (area.containsMouse ? theme.dark : theme.accent)
          : dark ? (area.containsMouse ? "#3A3F5A" : "#2C3048")
-         : (area.containsMouse ? thema.soft : "#EEF0F4")
+         : (area.containsMouse ? theme.soft : "#EEF0F4")
     Behavior on color { ColorAnimation { duration: 120 } }
 
     Row {
@@ -35,7 +35,7 @@ Rectangle {
             font.family: "Inter"
             font.pixelSize: 13
             font.weight: Font.DemiBold
-            color: root.primary || root.dark ? "white" : thema.dark
+            color: root.primary || root.dark ? "white" : theme.dark
             anchors.verticalCenter: parent.verticalCenter
         }
     }

@@ -1,7 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Raspberry Pi-thema terugzetten
-Comment=Geeft het Raspberry Pi-bureaublad zijn eigen app-thema terug, mocht Lychee Desktop dat niet hebben gedaan
-Exec=sh /usr/share/lychee/session/lycheeos-gtk pi
-NotShowIn=LycheeOS;
-NoDisplay=true

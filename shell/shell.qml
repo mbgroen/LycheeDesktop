@@ -21,60 +21,61 @@ ShellRoot {
         function get(): string { return Theme.name; }
     }
 
-    // Open or close Kompas from a key binding:  qs -p <folder> ipc call kompas toggle
+    // Open or close Compass from a key binding:  qs -p <folder> ipc call compass toggle
     IpcHandler {
-        target: "kompas"
-        function toggle(): void { ShellState.toggleKompas(); }
-        function open(): void { ShellState.kompasOpen = true; }
-        function close(): void { ShellState.kompasOpen = false; }
-        function isOpen(): bool { return ShellState.kompasOpen; }
+        target: "compass"
+        function toggle(): void { ShellState.toggleCompass(); }
+        function open(): void { ShellState.compassOpen = true; }
+        function close(): void { ShellState.compassOpen = false; }
+        function isOpen(): bool { return ShellState.compassOpen; }
     }
 
     // For testing: which windows are open, by app id
     IpcHandler {
-        target: "vensters"
+        target: "windows"
         function list(): string { return ToplevelManager.toplevels.values.map(t => t.appId + " | " + t.title).join("\n"); }
     }
 
-    // Pi-gezondheid. For testing without a bad power supply:
-    //   qs -p <folder> ipc call gezondheid simuleer 0x50005    (0x1 = too little power now, 0x10000 = earlier, 0x4 = throttled)
-    //   qs -p <folder> ipc call gezondheid echt
+    // Pi health. For testing without a bad power supply:
+    //   qs -p <folder> ipc call health simulate 0x50005    (0x1 = too little power now, 0x10000 = earlier, 0x4 = throttled)
+    //   qs -p <folder> ipc call health real
     IpcHandler {
-        target: "gezondheid"
-        function simuleer(value: string): string { Health.simulated = value; return Health.summary; }
-        function echt(): string { Health.simulated = ""; Health.warned = {}; return Health.summary; }
+        target: "health"
+        function simulate(value: string): string { Health.simulated = value; return Health.summary; }
+        function real(): string { Health.simulated = ""; Health.warned = {}; return Health.summary; }
         function status(): string {
             return Health.summary + " | throttled=0x" + Health.throttled.toString(16) + " | " + Health.clockMHz + " MHz | fan " + Health.fanRpm
                 + " | " + Health.watts.toFixed(2) + " W | " + Health.supplyVolts.toFixed(2) + " V";
         }
     }
 
-    Kompas { screen: Quickshell.screens[0] }
+    Compass { screen: Quickshell.screens[0] }
     QuickPanel { screen: Quickshell.screens[0] }
     CalendarPanel { screen: Quickshell.screens[0] }
     Toasts { screen: Quickshell.screens[0] }
 
-    // Open or close the quick panel:  qs -p <folder> ipc call snelpaneel toggle
+    // Open or close the calendar:  qs -p <folder> ipc call calendar toggle
     IpcHandler {
-        target: "kalender"
+        target: "calendar"
         function toggle(): void { ShellState.toggleCalendar(); }
         function zones(): void { ShellState.calendarOpen = true; ShellState.calendarZonesOpen = true; }
     }
 
     IpcHandler {
-        target: "balk"
-        // Show an icon's explanation as if the mouse rests on it: temp, wifi, geluid, meldingen; "" hides it
-        function uitleg(naam: string): void { ShellState.barHint = naam; }
-        function volume(procent: int): void { Audio.setVolume(procent / 100); }
+        target: "bar"
+        // Show an icon's explanation as if the mouse rests on it: temp, wifi, sound, notifications; "" hides it
+        function hint(name: string): void { ShellState.barHint = name; }
+        function volume(percent: int): void { Audio.setVolume(percent / 100); }
     }
 
+    // Open or close the quick panel:  qs -p <folder> ipc call quickpanel toggle
     IpcHandler {
-        target: "snelpaneel"
+        target: "quickpanel"
         function toggle(): void { ShellState.toggleQuick(); }
-        function open(): void { ShellState.kompasOpen = false; ShellState.quickOpen = true; }
+        function open(): void { ShellState.compassOpen = false; ShellState.quickOpen = true; }
         function close(): void { ShellState.quickOpen = false; }
         function wifi(): void { ShellState.remoteOpen = false; ShellState.wifiListOpen = !ShellState.wifiListOpen; }
-        function afstand(): void { ShellState.wifiListOpen = false; ShellState.remoteOpen = !ShellState.remoteOpen; }
+        function remote(): void { ShellState.wifiListOpen = false; ShellState.remoteOpen = !ShellState.remoteOpen; }
     }
 
     Variants {

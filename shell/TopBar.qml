@@ -16,12 +16,12 @@ PanelWindow {
 
     SystemClock { id: clock; precision: SystemClock.Minutes }
 
-    // Left: logo. A click opens Kompas (search and launch).
+    // Left: logo. A click opens Compass (search and launch).
     Pill {
         anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
         padding: 12
         clickable: true
-        onClicked: ShellState.toggleKompas()
+        onClicked: ShellState.toggleCompass()
         Logo { size: 22 }
         Text {
             text: "Lychee"
@@ -130,7 +130,7 @@ PanelWindow {
         return p.x >= -5 && p.x <= item.width + 5;
     }
     readonly property string hoverHint: ShellState.quickOpen ? ""
-        : hintAt(temp) ? "temp" : hintAt(wifi) ? "wifi" : hintAt(speaker) ? "geluid" : hintAt(bell) ? "meldingen" : ""
+        : hintAt(temp) ? "temp" : hintAt(wifi) ? "wifi" : hintAt(speaker) ? "sound" : hintAt(bell) ? "notifications" : ""
     property string shownHint: ""
     onHoverHintChanged: {
         if (hoverHint === "") { hintDelay.stop(); shownHint = ""; }
@@ -153,12 +153,12 @@ PanelWindow {
             if (Wifi.current) return "Wi-Fi: " + Wifi.current.name + " · " + ["", "zwak", "redelijk", "sterk"][Wifi.bars(Wifi.current)] + " signaal";
             return Wifi.wiredConnected ? "Verbonden via de kabel" : "Wi-Fi: niet verbonden";
         }
-        if (key === "geluid") {
+        if (key === "sound") {
             if (!Audio.ready) return "Geen geluidsapparaat";
             if (Audio.muted) return "Geluid gedempt";
             return "Geluid " + Math.round(Audio.volume * 100) + "% · scroll om aan te passen";
         }
-        if (key === "meldingen") {
+        if (key === "notifications") {
             if (Notifs.doNotDisturb) return "Niet storen staat aan";
             return Notifs.unread === 0 ? "Geen nieuwe meldingen"
                 : Notifs.unread === 1 ? "1 nieuwe melding" : Notifs.unread + " nieuwe meldingen";

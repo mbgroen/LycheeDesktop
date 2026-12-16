@@ -1,0 +1,6 @@
+#!/bin/sh
+# Installed as preinst, postinst and postrm: dpkg-maintscript-helper needs to
+# run at each of these steps to clean up after older versions.
+set -e
+# Before 0.1.1 the safety net in the Raspberry Pi desktop had a Dutch name
+dpkg-maintscript-helper rm_conffile /etc/xdg/autostart/lychee-pi-thema.desktop 0.1.1~ lychee-desktop -- "$@"

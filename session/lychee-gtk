@@ -1,0 +1,31 @@
+#!/bin/sh
+# Which GTK theme apps use (Files, Text Editor, Chromium …). Raspberry Pi OS keeps
+# this in one system setting, shared by both desktops, so Lychee Desktop
+# remembers the Raspberry Pi theme and gives it back when you leave.
+#
+#   lychee-gtk lychee   use the Lychee theme; open apps follow at once
+#   lychee-gtk pi       give the Raspberry Pi desktop its own theme back
+#
+# Open apps only reload their theme when its name changes, so lychee-theme
+# writes the same theme under two names, Lychee and Lychee-b, and we switch
+# between them.
+schema=org.gnome.desktop.interface
+saved="$HOME/.config/lychee/gtk-theme-pi"
+[ -f "$HOME/.config/lychee/gtk-thema-pi" ] && mv "$HOME/.config/lychee/gtk-thema-pi" "$saved"   # older name
+current=$(gsettings get "$schema" gtk-theme 2>/dev/null | tr -d "'")
+
+case "${1:-}" in
+  lychee)
+    case "$current" in
+      Lychee|Lychee-b) ;;
+      "") ;;
+      *) mkdir -p "$(dirname "$saved")"; echo "$current" > "$saved" ;;
+    esac
+    if [ "$current" = Lychee ]; then next=Lychee-b; else next=Lychee; fi
+    gsettings set "$schema" gtk-theme "$next" ;;
+  pi)
+    case "$current" in
+      Lychee|Lychee-b) gsettings set "$schema" gtk-theme "$(cat "$saved" 2>/dev/null || echo PiXtrix)" ;;
+    esac ;;
+  *) echo "Usage: lychee-gtk lychee|pi" >&2; exit 2 ;;
+esac
