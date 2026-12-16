@@ -55,6 +55,13 @@ ShellRoot {
 
     // Open or close the quick panel:  qs -p <folder> ipc call snelpaneel toggle
     IpcHandler {
+        target: "balk"
+        // Show an icon's explanation as if the mouse rests on it: temp, wifi, geluid, meldingen; "" hides it
+        function uitleg(naam: string): void { ShellState.barHint = naam; }
+        function volume(procent: int): void { Audio.setVolume(procent / 100); }
+    }
+
+    IpcHandler {
         target: "snelpaneel"
         function toggle(): void { ShellState.toggleQuick(); }
         function open(): void { ShellState.kompasOpen = false; ShellState.quickOpen = true; }

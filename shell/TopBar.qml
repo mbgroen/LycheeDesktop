@@ -49,15 +49,22 @@ PanelWindow {
         }
     }
 
-    // Right: status. A click opens the quick panel.
+    // Right: status. The icons show the actual state; a click opens the
+    // quick panel. Hover an icon for a short explanation; scroll over the
+    // speaker to change the volume.
     Pill {
+        id: status
         anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
         padding: 12
         clickable: true
         color: ShellState.quickOpen ? "white" : (hovered ? Qt.rgba(1, 1, 1, 0.95) : Theme.glass)
-        onClicked: ShellState.toggleQuick()
+        onClicked: { ShellState.barHint = ""; root.shownHint = ""; ShellState.toggleQuick(); }
+        onWheeled: (steps, x, y) => {
+            if (root.hintAt(speaker) && Audio.ready) Audio.setVolume(Math.round((Audio.volume + steps * 0.05) * 20) / 20);
+        }
 
         Row {
+            id: temp
             spacing: 3
             anchors.verticalCenter: parent.verticalCenter
             readonly property color tint: Health.level === 2 ? "#C93C3C" : Health.level === 1 ? "#B7791F" : Theme.accentDark
@@ -69,13 +76,34 @@ PanelWindow {
                 anchors.verticalCenter: parent.verticalCenter
             }
         }
-        Icon {
-            path: !Wifi.enabled ? Icons.wifiOff : Wifi.current ? Icons.wifi : Wifi.wiredConnected ? Icons.cable : Icons.wifiOff
-            opacity: Wifi.enabled && !Wifi.current && !Wifi.wiredConnected ? 0.45 : 1
-            size: 17
+        Item {   // Wi-Fi: the arcs that are lit show the signal strength
+            id: wifi
+            width: 17; height: 17
+            anchors.verticalCenter: parent.verticalCenter
+            readonly property int bars: Wifi.current ? Wifi.bars(Wifi.current) : 0
+            Icon {   // the unlit arcs, faint
+                anchors.centerIn: parent
+                visible: wifi.bars > 0 && wifi.bars < 3
+                path: Icons.wifi; size: 17; opacity: 0.25
+            }
+            Icon {
+                anchors.centerIn: parent
+                size: 17
+                path: !Wifi.enabled ? Icons.wifiOff
+                    : wifi.bars === 3 ? Icons.wifi : wifi.bars === 2 ? Icons.wifi2 : wifi.bars === 1 ? Icons.wifi1
+                    : Wifi.wiredConnected ? Icons.cable : Icons.wifiOff
+                opacity: Wifi.enabled && !Wifi.current && !Wifi.wiredConnected ? 0.45 : 1
+            }
         }
-        Icon { path: Audio.muted || (Audio.ready && Audio.volume === 0) ? Icons.volumeOff : Icons.volume; size: 17 }
+        Icon {   // speaker: no, one or two waves for soft, medium, loud
+            id: speaker
+            size: 17
+            path: !Audio.ready || Audio.muted || Audio.volume < 0.005 ? Icons.volumeOff
+                : Audio.volume < 0.34 ? Icons.volumeLow
+                : Audio.volume < 0.67 ? Icons.volume : Icons.volumeHigh
+        }
         Item {
+            id: bell
             width: 17; height: 17
             anchors.verticalCenter: parent.verticalCenter
             Icon { anchors.centerIn: parent; path: Notifs.doNotDisturb ? Icons.moon : Icons.bell; size: 17 }
@@ -86,6 +114,75 @@ PanelWindow {
                 color: Theme.accent
                 border.color: "white"
                 Text { id: badge; anchors.centerIn: parent; text: Notifs.unread > 9 ? "9+" : Notifs.unread; color: "white"; font { family: Theme.font; pixelSize: 10; weight: Font.Bold } }
+            }
+        }
+    }
+
+    // ---- Explanation when you rest the mouse on an icon ----
+
+    // Is the mouse over this icon (with a little margin, the icons are small)?
+    function hintAt(item) {
+        if (!status.hovered) return false;
+        const p = item.mapFromItem(status, status.mouseX, status.mouseY);
+        return p.x >= -5 && p.x <= item.width + 5;
+    }
+    readonly property string hoverHint: ShellState.quickOpen ? ""
+        : hintAt(temp) ? "temp" : hintAt(wifi) ? "wifi" : hintAt(speaker) ? "geluid" : hintAt(bell) ? "meldingen" : ""
+    property string shownHint: ""
+    onHoverHintChanged: {
+        if (hoverHint === "") { hintDelay.stop(); shownHint = ""; }
+        else if (shownHint !== "") shownHint = hoverHint;   // already showing: follow at once
+        else hintDelay.restart();
+    }
+    Timer { id: hintDelay; interval: 500; onTriggered: root.shownHint = root.hoverHint }
+
+    readonly property string hintKey: ShellState.barHint || shownHint
+    readonly property var hintItem: ({ temp: temp, wifi: wifi, geluid: speaker, meldingen: bell })[hintKey] ?? null
+    // Show the window one moment later, once its text (and so its size) is known.
+    property bool hintVisible: false
+    onHintItemChanged: { if (!hintItem) hintVisible = false; else Qt.callLater(() => hintVisible = hintItem !== null); }
+
+    function hintText(key) {
+        if (key === "temp")
+            return "Temperatuur " + SystemInfo.temperature + " °C · " + Health.summary;
+        if (key === "wifi") {
+            if (!Wifi.enabled) return "Wi-Fi staat uit";
+            if (Wifi.current) return "Wi-Fi: " + Wifi.current.name + " · " + ["", "zwak", "redelijk", "sterk"][Wifi.bars(Wifi.current)] + " signaal";
+            return Wifi.wiredConnected ? "Verbonden via de kabel" : "Wi-Fi: niet verbonden";
+        }
+        if (key === "geluid") {
+            if (!Audio.ready) return "Geen geluidsapparaat";
+            if (Audio.muted) return "Geluid gedempt";
+            return "Geluid " + Math.round(Audio.volume * 100) + "% · scroll om aan te passen";
+        }
+        if (key === "meldingen") {
+            if (Notifs.doNotDisturb) return "Niet storen staat aan";
+            return Notifs.unread === 0 ? "Geen nieuwe meldingen"
+                : Notifs.unread === 1 ? "1 nieuwe melding" : Notifs.unread + " nieuwe meldingen";
+        }
+        return "";
+    }
+
+    PopupWindow {
+        visible: root.hintVisible
+        anchor.item: root.hintItem ?? status
+        anchor.rect.x: (root.hintItem ? root.hintItem.width : 0) / 2
+        anchor.rect.y: (root.hintItem ? root.hintItem.height : 0) + 14
+        anchor.gravity: Edges.Bottom
+        implicitWidth: hintLabel.implicitWidth + 20
+        implicitHeight: hintLabel.implicitHeight + 12
+        color: "transparent"
+
+        Rectangle {
+            anchors.fill: parent
+            radius: 8
+            color: Theme.ink
+            Text {
+                id: hintLabel
+                anchors.centerIn: parent
+                text: root.hintText(root.hintKey)
+                color: "white"
+                font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
             }
         }
     }
