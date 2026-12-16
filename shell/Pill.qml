@@ -7,6 +7,9 @@ Rectangle {
     default property alias content: row.data
     property int padding: 14
     signal clicked()
+    signal wheeled(real steps, real x, real y)   // mouse wheel; x/y in the pill
+    readonly property real mouseX: mouse.mouseX
+    readonly property real mouseY: mouse.mouseY
     property bool clickable: false
     readonly property bool hovered: mouse.containsMouse
 
@@ -32,5 +35,6 @@ Rectangle {
         enabled: root.clickable
         cursorShape: root.clickable ? Qt.PointingHandCursor : Qt.ArrowCursor
         onClicked: root.clicked()
+        onWheel: wheel => root.wheeled(wheel.angleDelta.y / 120, wheel.x, wheel.y)
     }
 }

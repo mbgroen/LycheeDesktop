@@ -21,6 +21,12 @@ Singleton {
     readonly property string calculator: "M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"
     readonly property string wifiOff: "M2 9a15 15 0 0 1 6-3.4M12 5a15 15 0 0 1 10 4M5 12.5a10 10 0 0 1 4-2.3M16.5 11a10 10 0 0 1 2.5 1.5M8.5 16a5 5 0 0 1 7 0M12 19h.01M3 3l18 18"
     readonly property string cable: "M7 3v5M17 3v5M5 8h14v4a7 7 0 0 1-14 0zM12 19v2"
+    // Wi-Fi with 1, 2 or 3 arcs: how strong the signal is
+    readonly property string wifi1: "M8.5 16a5 5 0 0 1 7 0M12 19h.01"
+    readonly property string wifi2: "M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19h.01"
+    // Speaker: no waves (soft), one (medium), two (loud)
+    readonly property string volumeLow: "M4 10v4h4l5 4V6L8 10z"
+    readonly property string volumeHigh: "M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"
     readonly property string volumeOff: "M4 10v4h4l5 4V6L8 10zM16 10l4 4M20 10l-4 4"
     readonly property string moon: "M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"
     readonly property string lock: "M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z"
