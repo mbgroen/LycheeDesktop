@@ -5,6 +5,12 @@
     <gap>8</gap>
   </core>
   <theme>
+    <!-- Lychee window frames, made by lycheeos-thema in ~/.local/share/themes/Lychee -->
+    <name>Lychee</name>
+    <titlebar>
+      <layout>icon:iconify,max,close</layout>
+    </titlebar>
+    <dropShadows>yes</dropShadows>
     <cornerRadius>12</cornerRadius>
     <font place="ActiveWindow" name="Inter" size="10" weight="bold"/>
     <font place="InactiveWindow" name="Inter" size="10" weight="bold"/>

@@ -1,0 +1,29 @@
+#!/bin/sh
+# Puts the Lychee window and app theme in ~/.local/share/themes/Lychee, in the
+# colours of the chosen theme, and tells labwc to load it again.
+# The shell calls this at start-up and whenever you pick another theme:
+#   lycheeos-thema <naam> <accent> <donker> <zacht>     e.g. Kiwi "#11806A" "#0B5E4E" "#DDEFEA"
+set -eu
+naam="$1"; accent="$2"; donker="$3"; zacht="$4"
+for kleur in "$accent" "$donker" "$zacht"; do
+    case "$kleur" in \#[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]) ;; *) echo "Geen kleur: $kleur" >&2; exit 2 ;; esac
+done
+
+bron="${LYCHEE_DIR:-$HOME/lycheeos}/themes/lychee"
+doel="${XDG_DATA_HOME:-$HOME/.local/share}/themes/Lychee"
+tijdelijk="$doel.nieuw"
+
+rm -rf "$tijdelijk"
+mkdir -p "$tijdelijk"
+cp -R "$bron/." "$tijdelijk/"
+find "$tijdelijk" -type f \( -name '*.svg' -o -name '*.css' -o -name 'themerc' \) -exec \
+    sed -i "s/@ACCENT@/$accent/g; s/@DARK@/$donker/g; s/@SOFT@/$zacht/g" {} +
+rm -rf "$doel"
+mv "$tijdelijk" "$doel"
+
+# Remember the choice for the next start
+mkdir -p "$HOME/.config/lychee"
+echo "$naam" > "$HOME/.config/lychee/thema"
+
+# labwc picks up the new window frames at once
+[ -n "${LABWC_PID:-}" ] && kill -HUP "$LABWC_PID" 2>/dev/null || true

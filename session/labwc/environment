@@ -3,3 +3,5 @@
 QT_WAYLAND_DISABLE_WINDOWDECORATION=1
 XCURSOR_THEME=PiXtrix
 XCURSOR_SIZE=24
+# Apps in the Lychee look (only in this session; made by lycheeos-thema)
+GTK_THEME=Lychee
