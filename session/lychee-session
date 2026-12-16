@@ -12,6 +12,16 @@ set -a
 [ -f "$HOME/.config/labwc/environment" ] && . "$HOME/.config/labwc/environment"
 set +a
 
+# Your language, as chosen on the login screen or in Settings (kept per person by
+# AccountsService). The login system sets the language of the whole Pi
+# afterwards, so it is put back here, if the Pi can use that language.
+lang="$(busctl get-property org.freedesktop.Accounts "/org/freedesktop/Accounts/User$(id -u)" \
+        org.freedesktop.Accounts.User Language 2>/dev/null | sed -n 's/^s "\(.*\)"$/\1/p')"
+if [ -n "$lang" ] && locale -a 2>/dev/null | grep -qix "$(echo "$lang" | sed 's/\.UTF-8$/.utf8/I')"; then
+    export LANG="$lang"
+    unset LANGUAGE LC_ALL
+fi
+
 export DESKTOP_SESSION=lychee
 export XDG_CURRENT_DESKTOP=Lychee:labwc:wlroots
 export XDG_SESSION_DESKTOP=lychee

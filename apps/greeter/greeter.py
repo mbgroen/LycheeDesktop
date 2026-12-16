@@ -83,6 +83,24 @@ def available_languages():
     return out
 
 
+def network_name():
+    """The name of the Pi on the network with its domain, like pi5.lan: from the
+    system, or else the search domain the router gave (resolv.conf)."""
+    import socket
+    name = socket.gethostname()
+    full = socket.getfqdn()
+    if "." in full and full.split(".")[0] == name:
+        return full
+    try:
+        for line in Path("/etc/resolv.conf").read_text().splitlines():
+            parts = line.split()
+            if len(parts) > 1 and parts[0] in ("search", "domain"):
+                return f"{name}.{parts[1]}"
+    except OSError:
+        pass
+    return name
+
+
 def use_language(code):
     """Switches the texts of the greeter to this language."""
     os.environ["LANGUAGE"] = code.split(".")[0]
@@ -209,7 +227,7 @@ class Greeter(QObject):
     languages = Property("QVariantList", lambda self: self._languages, constant=True)
     language = Property(str, lambda self: self._language, notify=changed)
     busy = Property(bool, lambda self: self._busy, notify=changed)
-    hostname = Property(str, lambda self: os.uname().nodename, constant=True)
+    hostname = Property(str, lambda self: network_name(), constant=True)
 
 
 def main():

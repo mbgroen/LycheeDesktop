@@ -223,10 +223,29 @@ Window {
             }
         }
     }
-    Text {
-        anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 34 }
-        text: greeter.hostname
-        font.family: "Inter"; font.pixelSize: 13; font.weight: Font.Medium; color: "white"; opacity: 0.85
+    Rectangle {   // the name of this Pi on the network
+        anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 24 }
+        height: 40; radius: 20
+        width: hostRow.implicitWidth + 32
+        color: Qt.rgba(1, 1, 1, 0.16)
+        border.color: Qt.rgba(1, 1, 1, 0.28)
+        Row {
+            id: hostRow
+            anchors.centerIn: parent
+            spacing: 9
+            Rectangle {   // a small Pi board
+                width: 22; height: 22; radius: 7
+                anchors.verticalCenter: parent.verticalCenter
+                color: Qt.rgba(1, 1, 1, 0.9)
+                Icon { anchors.centerIn: parent; size: 14; stroke: 2; color: colors.dark
+                       path: "M8 4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zM9 9h6v6H9z" }
+            }
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                text: greeter.hostname
+                font.family: "Inter"; font.pixelSize: 13; font.weight: Font.DemiBold; color: "white"
+            }
+        }
     }
     Row {
         anchors { right: parent.right; bottom: parent.bottom; margins: 24 }
