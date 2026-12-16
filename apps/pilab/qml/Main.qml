@@ -16,8 +16,8 @@ Window {
     readonly property color ink: "#1C2033"
     readonly property color muted: "#5B6072"
     readonly property color line: "#E4E6EC"
-    readonly property color inputColour: "#8A5CD6"   // in no theme, so never mixed up with an output
-    readonly property color busyColour: "#7D8399"
+    readonly property color green: "#2E9A63"
+    readonly property color violet: "#8A63D2"
     readonly property string copyIcon: "M9 9h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"
     readonly property string codeIcon: "M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"
     readonly property string undoIcon: "M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"
@@ -31,16 +31,16 @@ Window {
         if (p.kind === "5v") return "#1C8FC6";
         if (p.kind === "gnd") return "#11131F";
         if (p.locked) return "#8A8FA3";
-        if (p.mode === "alt") return busyColour;
+        if (p.mode === "alt") return violet;
         if (p.mode === "out") return p.level ? thema.accent : "transparent";
-        if (p.mode === "in") return p.level ? inputColour : "transparent";
+        if (p.mode === "in") return p.level ? green : "transparent";
         return "transparent";
     }
     function ring(p) {
         if (p.kind === "gnd") return "#5B6072";
         if (p.kind !== "gpio" || p.locked || p.mode === "alt") return fill(p);
         if (p.mode === "out") return thema.accent;
-        if (p.mode === "in") return inputColour;
+        if (p.mode === "in") return green;
         return "#9DA2B6";
     }
     function name(p) {
@@ -149,16 +149,16 @@ Window {
                 Repeater {
                     model: [
                         { label: "Uitgang", fill: thema.accent, ring: thema.accent },
-                        { label: "Ingang", fill: win.inputColour, ring: win.inputColour },
-                        { label: "Andere functie", fill: win.busyColour, ring: win.busyColour },
+                        { label: "Ingang", fill: win.green, ring: win.green },
+                        { label: "Andere functie", fill: win.violet, ring: win.violet },
                         { label: "Niet gebruikt", fill: "transparent", ring: "#9DA2B6" },
-                        { label: "Voeding", fill: "#1C8FC6", ring: "#1C8FC6", square: true }
+                        { label: "Voeding", fill: "#1C8FC6", ring: "#1C8FC6" }
                     ]
                     delegate: Row {
                         required property var modelData
                         spacing: 5
                         Rectangle {
-                            width: 11; height: 11; radius: modelData.square ? 3 : 5.5
+                            width: 11; height: 11; radius: 5.5
                             anchors.verticalCenter: parent.verticalCenter
                             color: modelData.fill; border.color: modelData.ring; border.width: 2
                         }
@@ -198,7 +198,7 @@ Window {
                     height: 40
                     Rectangle {
                         id: bigDot
-                        width: 40; height: 40; radius: detail.p.kind === "3v3" || detail.p.kind === "5v" ? 10 : 20
+                        width: 40; height: 40; radius: 20
                         color: win.fill(detail.p) === "transparent" ? "white" : win.fill(detail.p)
                         border.color: win.ring(detail.p); border.width: 3
                         Text {
@@ -226,7 +226,7 @@ Window {
                         width: reading.implicitWidth + 30
                         height: 28
                         radius: 14
-                        color: detail.p.level ? "#EDE5FB" : "#F1F2F6"
+                        color: detail.p.level ? "#DDF2E6" : "#F1F2F6"
                         Row {
                             id: reading
                             anchors.centerIn: parent
@@ -234,13 +234,13 @@ Window {
                             Rectangle {
                                 width: 10; height: 10; radius: 5
                                 anchors.verticalCenter: parent.verticalCenter
-                                color: detail.p.level ? win.inputColour : "white"
-                                border.color: win.inputColour; border.width: 2
+                                color: detail.p.level ? win.green : "white"
+                                border.color: win.green; border.width: 2
                             }
                             Text {
                                 text: detail.p.level ? "Hoog · 3,3 V" : "Laag · 0 V"
                                 font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold
-                                color: detail.p.level ? win.inputColour : win.muted
+                                color: detail.p.level ? win.green : win.muted
                             }
                         }
                     }
@@ -452,8 +452,7 @@ Window {
         required property var p
         readonly property bool chosen: p.pin === win.selectedPin
         y: 1.5
-        readonly property bool power: p.kind === "3v3" || p.kind === "5v"
-        width: 17; height: 17; radius: power ? 4 : 8.5
+        width: 17; height: 17; radius: 8.5
         color: win.fill(p)
         border.color: win.ring(p)
         border.width: 2
@@ -462,7 +461,7 @@ Window {
         Rectangle {   // the ring around the chosen pin
             visible: parent.chosen
             anchors.centerIn: parent
-            width: 24; height: 24; radius: parent.power ? 7 : 12
+            width: 24; height: 24; radius: 12
             color: "transparent"
             border.color: "white"
             border.width: 2
