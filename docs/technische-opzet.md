@@ -143,6 +143,12 @@ De GTK- en Qt-thema's gelden alleen in de Lychee-sessie, zodat het Raspberry Pi-
 
 **Uitbreiding (later):** 5 à 6 thema's, bijvoorbeeld een oranje variant. Een thema is daarom puur een set kleuren plus achtergrond.
 
+Eigen apps lezen de kleuren van het gekozen thema uit `~/.config/lychee/kleuren` (geschreven door `lycheeos-thema`) en wisselen direct mee.
+
+### 3.7 Talen
+
+Alle eigen apps en de shell ondersteunen dezelfde talen als Raspberry Pi OS en volgen de taalinstelling van het systeem. Nederlands is de brontaal. Nieuwe teksten schrijven we daarom vertaalbaar (`qsTr()` in QML); de vertalingen zelf (`.ts`/`.qm`) volgen in een eigen fase. Teksten die Raspberry Pi OS zelf levert, zoals in het Control Centre, zijn al vertaald.
+
 ---
 
 ## 4. Updates en onderhoud
@@ -239,8 +245,9 @@ LycheeDesktop/
 | **2. Pi-gezondheid en toegang** | Snel nuttig | Stroom- en temperatuurwaarschuwingen in het snelpaneel; SSH, VNC, Connect, IP met QR-code | ✓ klaar (delen via Samba nog niet) |
 | **2b. Shell afmaken** | Het bureaublad van de mock-ups | Bluetooth, helderheid, apps vastzetten, vensters in de plank | |
 | **3. Eerste indruk** | Prettige start | Welkom-app, vergrendelscherm, eventueel eigen inlogscherm | |
-| **4. Maker** | Pi-functies | Pi Lab, Instellingen met Raspberry Pi-pagina, opstarten en opslag, Camera Studio | |
+| **4. Maker** | Pi-functies | Pi Lab, Instellingen met Raspberry Pi-pagina, opstarten en opslag, Camera Studio | bezig: Pi Lab met pinnenkaart en aansluitingen |
 | **5. Werkplaats** | Apps installeren | Werkplaats, updatemeldingen | |
+| **5b. Talen** | Lychee in elke taal van Raspberry Pi OS | Vertalingen voor shell en eigen apps, wisselen met de systeemtaal | |
 | **6. Beta** | Testen met anderen | Image met keuze van bureaublad (§5.3), publieke beta, test op Pi 4 en Pi 5, elke installatievorm op een verse kaart | |
 
 ---
@@ -266,6 +273,7 @@ LycheeDesktop/
 - [x] **Repository en projectmap heten LycheeDesktop** — 16 december 2026
 - [x] **Installeren op elke Raspberry Pi OS (met of zonder bureaublad), Raspberry Pi-bureaublad optioneel en verwijderbaar; image met keuze als einddoel** — 16 december 2026
 - [x] **Thema's vóór pakketten** (zichtbaar resultaat eerst; de pakketten nemen de thema's dan meteen mee) — 16 december 2026
+- [x] **Eigen apps en shell in alle talen van Raspberry Pi OS, volgend op de systeemtaal** — 16 december 2026
 - [ ] Adres van de pakketbron (domeinnaam)
 - [ ] Thema's uitbreiden naar 5–6 (later)
 - [ ] Minimale eis: **2 GB** of **4 GB** werkgeheugen?
