@@ -19,6 +19,9 @@ case "${1:-status}" in
         sudo install -m 755 ~/lycheeos/session/lycheeos-inlogkeuze /usr/local/sbin/lycheeos-inlogkeuze
         sudo install -m 440 ~/lycheeos/session/lycheeos-inlogkeuze.sudoers /etc/sudoers.d/lycheeos-inlogkeuze
         sudo visudo -c -q -f /etc/sudoers.d/lycheeos-inlogkeuze || { sudo rm -f /etc/sudoers.d/lycheeos-inlogkeuze; echo "Fout in sudoers-bestand, niet geïnstalleerd." >&2; exit 1; }
+        sudo install -m 755 ~/lycheeos/session/lycheeos-toegang /usr/local/sbin/lycheeos-toegang
+        sudo install -m 440 ~/lycheeos/session/lycheeos-toegang.sudoers /etc/sudoers.d/lycheeos-toegang
+        sudo visudo -c -q -f /etc/sudoers.d/lycheeos-toegang || { sudo rm -f /etc/sudoers.d/lycheeos-toegang; echo "Fout in sudoers-bestand, niet geïnstalleerd." >&2; exit 1; }
         sudo install -m 644 ~/lycheeos/session/lycheeos.desktop /usr/share/wayland-sessions/lycheeos.desktop
         sudo install -m 644 ~/lycheeos/session/lycheeos-wissel.desktop /usr/share/applications/lycheeos-wissel.desktop
         sudo install -D -m 644 ~/lycheeos/branding/lycheeos.svg /usr/share/icons/hicolor/scalable/apps/lycheeos.svg

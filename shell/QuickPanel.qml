@@ -17,6 +17,7 @@ PanelWindow {
 
     property var askPassword: null     // the network we ask a password for
     property var confirm: null         // the power action waiting for "yes"
+    property string confirmRemote: ""  // "ssh" or "vnc" waiting for "yes, turn off"
 
     readonly property var powerActions: [
         { key: "wissel", icon: Icons.swap, label: "Pi-bureaublad",
@@ -39,7 +40,9 @@ PanelWindow {
             Notifs.popups = [];
         } else {
             ShellState.wifiListOpen = false;
+            ShellState.remoteOpen = false;
             askPassword = null;
+            confirmRemote = "";
             confirm = null;
         }
     }
@@ -216,6 +219,191 @@ PanelWindow {
                                         Text { anchors.centerIn: parent; text: "Verbind"; color: "white"; font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold } }
                                         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: connectBtn.go() }
                                     }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // ---------- More tiles ----------
+                Row {
+                    width: parent.width
+                    spacing: 10
+                    Tile {
+                        width: (parent.width - 10) / 2
+                        icon: Icons.remote
+                        title: "Op afstand"
+                        subtitle: Remote.summary
+                        on: Remote.anyOn
+                        expandable: true
+                        onToggled: ShellState.remoteOpen = !ShellState.remoteOpen
+                        onExpand: ShellState.remoteOpen = !ShellState.remoteOpen
+                    }
+                    Tile {
+                        width: (parent.width - 10) / 2
+                        icon: Icons.palette
+                        title: "Thema"
+                        subtitle: Theme.name
+                        onToggled: Theme.next()
+                    }
+                }
+
+                // ---------- Op afstand ----------
+                Rectangle {
+                    visible: ShellState.remoteOpen
+                    width: parent.width
+                    height: remoteCol.implicitHeight + 20
+                    radius: 16
+                    color: "white"
+                    border.color: "#ECEEF3"
+
+                    Column {
+                        id: remoteCol
+                        x: 14; y: 10
+                        width: parent.width - 28
+                        spacing: 2
+
+                        Repeater {
+                            model: [
+                                { key: "ssh", title: "SSH", text: "Inloggen via de terminal", on: Remote.ssh, show: true },
+                                { key: "vnc", title: "VNC", text: "Het bureaublad zien vanaf een andere computer", on: Remote.vnc, show: true },
+                                { key: "connect", title: "Raspberry Pi Connect",
+                                  text: !Remote.connect ? "Via internet, ook buiten je thuisnetwerk"
+                                        : Remote.connectSignedIn ? "Aan en aangemeld" : "Aan, maar nog niet aangemeld",
+                                  on: Remote.connect, show: Remote.connectInstalled }
+                            ]
+                            Column {
+                                id: service
+                                required property var modelData
+                                visible: modelData.show
+                                width: remoteCol.width
+
+                                Item {
+                                    width: parent.width
+                                    height: 48
+                                    Column {
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        width: parent.width - 56
+                                        Text {
+                                            text: service.modelData.title
+                                            color: Theme.ink
+                                            font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+                                        }
+                                        Text {
+                                            width: parent.width; elide: Text.ElideRight
+                                            text: service.modelData.text
+                                            color: Theme.inkMuted
+                                            font { family: Theme.font; pixelSize: 11 }
+                                        }
+                                    }
+                                    Switch {
+                                        anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                                        on: service.modelData.on
+                                        busy: !!Remote.busy[service.modelData.key]
+                                        onClicked: {
+                                            const k = service.modelData.key;
+                                            // Turning SSH or VNC off may cut off someone who uses it right now: ask first.
+                                            if (on && k !== "connect") root.confirmRemote = k;
+                                            else Remote.set(k, !on);
+                                        }
+                                    }
+                                }
+
+                                // "Are you sure?"
+                                Rectangle {
+                                    visible: root.confirmRemote === service.modelData.key
+                                    width: parent.width
+                                    height: 74
+                                    radius: 10
+                                    color: "#F3F4F8"
+                                    Text {
+                                        x: 10; y: 8
+                                        width: parent.width - 20
+                                        wrapMode: Text.WordWrap
+                                        text: service.modelData.title + " uitzetten? Wie nu via " + service.modelData.title + " verbonden is, wordt losgekoppeld."
+                                        color: Theme.ink
+                                        font { family: Theme.font; pixelSize: 12 }
+                                    }
+                                    Row {
+                                        anchors { right: parent.right; bottom: parent.bottom; margins: 8 }
+                                        spacing: 6
+                                        Rectangle {
+                                            width: 86; height: 26; radius: 8
+                                            color: "white"
+                                            Text { anchors.centerIn: parent; text: "Annuleren"; color: Theme.ink; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold } }
+                                            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.confirmRemote = "" }
+                                        }
+                                        Rectangle {
+                                            width: 86; height: 26; radius: 8
+                                            color: Theme.accent
+                                            Text { anchors.centerIn: parent; text: "Uitzetten"; color: "white"; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold } }
+                                            MouseArea {
+                                                anchors.fill: parent; cursorShape: Qt.PointingHandCursor
+                                                onClicked: { Remote.set(root.confirmRemote, false); root.confirmRemote = ""; }
+                                            }
+                                        }
+                                    }
+                                }
+
+                                // Connect is on but not signed in yet
+                                Text {
+                                    visible: service.modelData.key === "connect" && Remote.connect && !Remote.connectSignedIn
+                                    bottomPadding: 6
+                                    text: "Aanmelden in de browser…"
+                                    color: signMouse.containsMouse ? Theme.accentDark : Theme.accent
+                                    font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
+                                    MouseArea { id: signMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Remote.signIn() }
+                                }
+                            }
+                        }
+
+                        // Name and address, with a QR code for a phone or tablet
+                        Rectangle { width: parent.width; height: 1; color: "#ECEEF3" }
+                        Item {
+                            width: parent.width
+                            height: Math.max(addr.implicitHeight, qrBox.visible ? qrBox.height : 0) + 20
+                            Column {
+                                id: addr
+                                y: 10
+                                spacing: 6
+                                Repeater {
+                                    model: [
+                                        ["Naam", Remote.hostname ? Remote.hostname + ".local" : "–"],
+                                        ["IP-adres", Remote.ip || "geen netwerk"],
+                                        ["Gebruiker", Remote.user]
+                                    ]
+                                    Column {
+                                        required property var modelData
+                                        Text { text: modelData[0]; color: Theme.inkMuted; font { family: Theme.font; pixelSize: 11 } }
+                                        Text {
+                                            text: modelData[1]; color: Theme.ink
+                                            font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+                                            MouseArea {   // click to copy
+                                                anchors.fill: parent; cursorShape: Qt.PointingHandCursor
+                                                onClicked: Quickshell.clipboardText = parent.text
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            Column {
+                                id: qrBox
+                                visible: Remote.qrText !== "" && Remote.qrVersion > 0
+                                anchors.right: parent.right
+                                y: 10
+                                spacing: 4
+                                Image {
+                                    width: 104; height: 104
+                                    source: Remote.qrVersion > 0 ? "file://" + Remote.qrFile + "?v=" + Remote.qrVersion : ""
+                                    sourceSize: Qt.size(208, 208)
+                                    cache: false
+                                    smooth: false
+                                }
+                                Text {
+                                    anchors.horizontalCenter: parent.horizontalCenter
+                                    text: Remote.qrLabel
+                                    color: Theme.inkMuted
+                                    font { family: Theme.font; pixelSize: 11 }
                                 }
                             }
                         }

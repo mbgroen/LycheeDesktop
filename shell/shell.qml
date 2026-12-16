@@ -60,6 +60,7 @@ ShellRoot {
         function open(): void { ShellState.kompasOpen = false; ShellState.quickOpen = true; }
         function close(): void { ShellState.quickOpen = false; }
         function wifi(): void { ShellState.wifiListOpen = !ShellState.wifiListOpen; }
+        function afstand(): void { ShellState.remoteOpen = !ShellState.remoteOpen; }
     }
 
     Variants {
