@@ -12,6 +12,9 @@ rsync -az --delete -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/themes/" "$PI:lycheeos/the
 rsync -az --delete -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/apps/" "$PI:lycheeos/apps/"
 # Our own apps show up in the shelf and Kompas through their desktop file
 pi 'mkdir -p ~/.local/share/applications && for f in ~/lycheeos/apps/*/lychee-*.desktop; do
-      sed "s|@DIR@|$(dirname "$f")|g" "$f" > ~/.local/share/applications/$(basename "$f"); done'
+      sed "s|@DIR@|$(dirname "$f")|g" "$f" > ~/.local/share/applications/$(basename "$f"); done
+    # Safety net for the Raspberry Pi desktop: its own app theme back at login
+    mkdir -p ~/.config/autostart
+    sed "s|@DIR@|$HOME/lycheeos/session|g" ~/lycheeos/session/lychee-pi-thema.desktop > ~/.config/autostart/lychee-pi-thema.desktop'
 pi 'rm -rf ~/lycheeos/dev'   # old location, before the login session existed
 echo "Bijgewerkt op $PI_HOST."

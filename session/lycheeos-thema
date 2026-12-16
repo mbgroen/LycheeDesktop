@@ -25,6 +25,16 @@ mv "$tijdelijk" "$doel"
 mkdir -p "$HOME/.config/lychee"
 echo "$naam" > "$HOME/.config/lychee/thema"
 
+# The same app theme under a second name, so open apps can be told to reload
+rm -rf "$doel-b"
+mkdir -p "$doel-b"
+cp -R "$doel/gtk-3.0" "$doel/index.theme" "$doel-b/" 2>/dev/null || cp -R "$doel/gtk-3.0" "$doel-b/"
+
+# Only inside Lychee Desktop: switch apps to the theme (open ones follow at once)
+case "${XDG_CURRENT_DESKTOP:-}" in
+  LycheeOS*) sh "$(dirname "$0")/lycheeos-gtk" lychee ;;
+esac
+
 # labwc picks up the new window frames at once
 [ -n "${LABWC_PID:-}" ] && kill -HUP "$LABWC_PID" 2>/dev/null || true
 

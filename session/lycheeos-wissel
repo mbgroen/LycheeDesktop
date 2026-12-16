@@ -40,6 +40,11 @@ fi
 
 note "wissel naar $session (nu=$now)"
 
+# The Raspberry Pi desktop gets its own app theme back
+if [ "$session" = rpd-labwc ]; then
+  sh "${LYCHEE_DIR:-$HOME/lycheeos}/session/lycheeos-gtk" pi || true
+fi
+
 # Remember the choice for your account.
 busctl call org.freedesktop.Accounts "$user_path" org.freedesktop.Accounts.User SetXSession s "$session" || true
 busctl call org.freedesktop.Accounts "$user_path" org.freedesktop.Accounts.User SetSession s "$session" || true
