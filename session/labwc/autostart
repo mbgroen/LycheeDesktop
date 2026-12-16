@@ -22,4 +22,6 @@ fi
 [ -n "$LYCHEE_DIR" ] || { [ -d "$HOME/lychee/shell" ] && LYCHEE_DIR="$HOME/lychee" || LYCHEE_DIR=/usr/share/lychee; }
 export LYCHEE_DIR
 echo "$LYCHEE_DIR" > "$state/dir"
+# The shell watches these files, so they should be there (empty: the defaults)
+mkdir -p "$HOME/.config/lychee" && touch "$HOME/.config/lychee/wallpaper"
 qs -p "$LYCHEE_DIR/shell" > "$state/shell.log" 2>&1 &

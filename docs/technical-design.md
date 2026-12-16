@@ -121,7 +121,7 @@ A page that exists already is reused (one QML component), not built a second tim
 | Printers | Add and manage printers | rpinters (CUPS) |
 | Keyboard shortcuts | Our own shortcuts | pished |
 
-The first version (0.3.0) has Appearance, Screens (also the size of the desktop over VNC when no screen is connected; kept per set of screens in the kanshi settings), Login and start, Language and region, Remote access and About this Pi. The theme is chosen here (and in Compass); the quick panel has a button that opens Settings. Still to come: Performance, Mouse and keyboard, Printers, Keyboard shortcuts, the password and the wallpaper.
+The first version (0.3.0) has Appearance, Screens (also the size of the desktop over VNC when no screen is connected; kept per set of screens in the kanshi settings), Login and start, Language and region, Remote access and About this Pi. The theme is chosen here (and in Compass); the quick panel has a button that opens Settings. 0.4.0 adds Mouse and keyboard (pointer speed, double-click, natural scrolling, left-handed, tap to click, pointer size, key repeat), Performance (the USB current limit on a Pi 5, a GPIO case fan on a Pi 4), changing your password (through `passwd`, so it asks for the current one) and the background (the landscape of the theme, a Raspberry Pi wallpaper or a picture from Pictures). Mouse and keyboard choices are kept in `~/.config/lychee/input.json`; `session/lychee-labwc` puts them into a copy of our labwc settings in `~/.config/lychee/labwc`, which the session starts with, and labwc applies a change at once. Still to come: Printers (Lite has no CUPS), Keyboard shortcuts and the overlay file system (it needs extra packages).
 
 Pi Lab and Settings share code in `apps/common`: the theme colours, languages and helpers (`lychee_app.py`) and the controls (`qml/`); the interfaces (`interfaces.py`, `InterfaceSwitches.qml`) are there too, for Setup later, with shared translations in `apps/common/i18n`.
 
@@ -260,7 +260,7 @@ The image keeps the first-start setup of Raspberry Pi OS (cloud-init), so Raspbe
 
 1. ✓ Session renamed to `lychee`, Lychee as the default desktop on request (0.1.2)
 2. ✓ Lychee on Raspberry Pi OS Lite only, without the Raspberry Pi desktop or a switch, tested on a fresh Lite card (0.2.0)
-3. ◐ Settings app: our own Control Centre (§3.3). First version in 0.3.0; Performance, Mouse and keyboard, Printers and Keyboard shortcuts still to come
+3. ◐ Settings app: our own Control Centre (§3.3). First version in 0.3.0, more pages in 0.4.0; Printers and Keyboard shortcuts still to come
 4. Setup app for the first start, reusing pages from Settings
 5. A login screen and lock screen of our own
 6. Workshop for the optional apps, and `lychee-apps` with the basic apps

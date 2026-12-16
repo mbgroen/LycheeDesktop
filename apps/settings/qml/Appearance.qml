@@ -51,4 +51,50 @@ SettingsPage {
             }
         }
     }
+
+    Text {
+        topPadding: 28; bottomPadding: 4
+        text: qsTr("Background")
+        font.family: "Inter"; font.pixelSize: 16; font.weight: Font.Bold; color: "#1C2033"
+    }
+    Text {
+        width: parent.width
+        wrapMode: Text.WordWrap
+        bottomPadding: 14
+        text: qsTr("The landscape of the theme, or a picture. Put your own pictures in the Pictures folder.")
+        font.family: "Inter"; font.pixelSize: 13; color: "#5B6072"
+    }
+    Flow {
+        width: parent.width
+        spacing: 12
+        Repeater {
+            model: [""].concat(look.pictures())
+            delegate: Rectangle {
+                required property string modelData
+                readonly property bool chosen: look.wallpaper === modelData
+                width: 160; height: 100; radius: 12
+                color: theme.soft
+                border.width: chosen ? 3 : 1
+                border.color: chosen ? theme.accent : "#E4E6EC"
+                clip: true
+                Image {
+                    anchors.fill: parent; anchors.margins: 3
+                    visible: modelData !== ""
+                    source: modelData ? "file://" + modelData : ""
+                    sourceSize.width: 320
+                    fillMode: Image.PreserveAspectCrop
+                    asynchronous: true
+                }
+                Item {   // the landscape of the theme, small
+                    anchors.fill: parent; anchors.margins: 3
+                    visible: modelData === ""
+                    clip: true
+                    Rectangle { width: parent.width * 1.4; height: 50; radius: 25; x: -20; y: 50; color: theme.accent; opacity: 0.55 }
+                    Rectangle { width: parent.width * 1.2; height: 40; radius: 20; x: parent.width * 0.2; y: 64; color: theme.dark }
+                    Text { x: 10; y: 8; text: qsTr("Landscape"); font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold; color: theme.dark }
+                }
+                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: look.setWallpaper(modelData) }
+            }
+        }
+    }
 }

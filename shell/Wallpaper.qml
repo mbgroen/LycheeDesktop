@@ -2,8 +2,10 @@ import QtQuick
 import QtQuick.Shapes
 import Quickshell
 import Quickshell.Wayland
+import Quickshell.Io
 
-// The background: a sky and three soft hills in the colours of the theme.
+// The background: a sky and three soft hills in the colours of the theme,
+// or a picture chosen in Settings (~/.config/lychee/wallpaper).
 PanelWindow {
     id: root
 
@@ -58,5 +60,25 @@ PanelWindow {
                 PathSvg { path: "M0 760 C260 700 560 760 860 720 S1240 680 1440 720 V900 H0 Z" }
             }
         }
+    }
+
+    // A picture chosen in Settings covers the landscape
+    property string picture: ""
+    FileView {
+        id: choice
+        path: Quickshell.env("HOME") + "/.config/lychee/wallpaper"
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: { root.picture = text().trim(); retry.stop(); }
+        onLoadFailed: { root.picture = ""; retry.start(); }   // not there yet: look again soon
+    }
+    Timer { id: retry; interval: 2000; repeat: true; onTriggered: choice.reload() }
+    Image {
+        anchors.fill: parent
+        visible: root.picture !== "" && status === Image.Ready
+        source: root.picture !== "" ? "file://" + root.picture : ""
+        fillMode: Image.PreserveAspectCrop
+        asynchronous: true
+        sourceSize.width: root.width
     }
 }
