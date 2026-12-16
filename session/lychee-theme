@@ -73,6 +73,25 @@ EOT
 fi
 
 # Apps follow the theme (open ones at once)
+# Apps made with GTK 4 and libadwaita (Calendar …): the accent colour of the
+# theme. Their own setting only has a short list of colours, so the closest one
+# is set too (open apps follow it at once); gtk-4.0/gtk.css gives the exact
+# colour to apps that start after this. The session sets ADW_DISABLE_PORTAL, so
+# libadwaita reads these settings itself.
+case "$name" in
+    Blueberry) adw=blue ;; Kiwi) adw=green ;; *) adw=pink ;;
+esac
+gsettings set org.gnome.desktop.interface accent-color "$adw" 2>/dev/null || true
+gtk4="${XDG_CONFIG_HOME:-$HOME/.config}/gtk-4.0"
+mkdir -p "$gtk4"
+if [ ! -s "$gtk4/gtk.css" ] || head -1 "$gtk4/gtk.css" | grep -q "Lychee Desktop"; then
+    cat > "$gtk4/gtk.css" <<EOF
+/* Lychee Desktop: the accent colour of the theme ($name). Rewritten when the theme changes. */
+:root { --accent-bg-color: $accent; --accent-color: $dark; }
+@define-color accent_bg_color $accent;
+@define-color accent_color $dark;
+EOF
+fi
 sh "$(dirname "$0")/lychee-gtk"
 
 # labwc picks up the new window frames at once

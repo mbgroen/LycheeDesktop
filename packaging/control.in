@@ -35,6 +35,8 @@ Depends: quickshell (>= 0.3),
  rpd-wallpaper,
  rpd-wallpaper-trixie
 Recommends: rpi-connect,
+ geary,
+ gnome-calendar,
  rpicam-apps-core,
  pciutils,
  python3-smbus2,

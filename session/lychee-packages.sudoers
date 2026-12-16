@@ -1,0 +1,3 @@
+# Lets users in the sudo group install and remove software from the Market app
+# of Lychee Desktop without a password. The helper checks every package name.
+%sudo ALL=(root) NOPASSWD: /usr/libexec/lychee/lychee-packages refresh, /usr/libexec/lychee/lychee-packages install *, /usr/libexec/lychee/lychee-packages remove *, /usr/libexec/lychee/lychee-packages upgrade

@@ -121,9 +121,7 @@
   "Week %1": "Week %1",
   "Wi-Fi is off": "Wi-Fi staat uit",
   "Wi-Fi: not connected": "Wi-Fi: niet verbonden",
-  "Workshop": "Werkplaats",
   "You set the time yourself": "Je stelt de tijd zelf in",
-  "apps install software workshop store": "apps installeren software werkplaats winkel",
   "busy…": "bezig…",
   "connected": "verbonden",
   "dd-mm-yyyy": "dd-mm-jjjj",
@@ -150,5 +148,15 @@
   "weak signal": "zwak signaal",
   "web internet browser chromium": "web internet browser surfen",
   "wk": "wk",
-  "Open in Compass": "Openen in Kompas"
+  "Open in Compass": "Openen in Kompas",
+  "Market": "Markt",
+  "apps install software market store packages updates": "apps installeren software markt winkel pakketten updates bijwerken",
+  "Mail": "Mail",
+  "Calendar": "Agenda",
+  "mail email e-mail inbox geary icloud gmail outlook": "mail e-mail post inbox geary icloud gmail outlook",
+  "calendar agenda appointments events schedule": "kalender agenda afspraken planning",
+  "1 update ready · click to install": [
+    "1 update klaar · klik om te installeren",
+    "%1 updates klaar · klik om te installeren"
+  ]
 }

@@ -28,8 +28,23 @@ PanelWindow {
         viewYear = d.getFullYear(); viewMonth = d.getMonth();
     }
 
-    // A calendar app, if one is installed
-    readonly property var calendarApp: DesktopEntries.applications.values.find(e => (e.categories ?? []).includes("Calendar")) ?? null
+    // A calendar app, if one is installed: GNOME Calendar (it can open on a day), or another
+    readonly property var calendarApp: DesktopEntries.byId("org.gnome.Calendar")
+        ?? DesktopEntries.applications.values.find(e => (e.categories ?? []).includes("Calendar")) ?? null
+
+    // Open the calendar app on this day (only GNOME Calendar knows how; others just open)
+    function openDay(date) {
+        if (!calendarApp) return;
+        if (calendarApp.id === "org.gnome.Calendar") {
+            const pad = n => (n < 10 ? "0" : "") + n;
+            // It reads the date the way the language of the Pi writes it (strftime %x)
+            const iso = date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate());
+            Quickshell.execDetached(["sh", "-c", 'exec gnome-calendar --date "$(date -d "$0" +%x)"', iso]);
+        } else {
+            calendarApp.execute();
+        }
+        close();
+    }
 
     onVisibleChanged: {
         if (visible) { showToday(); TimeSettings.refresh(); }
@@ -225,7 +240,11 @@ PanelWindow {
                                             color: day.isToday ? "white" : day.index >= 5 ? Theme.accentDark : Theme.ink
                                             font { family: Theme.font; pixelSize: 13; weight: day.isToday ? Font.Bold : Font.Normal }
                                         }
-                                        MouseArea { id: dayMouse; anchors.fill: parent; hoverEnabled: true }
+                                        MouseArea {
+                                            id: dayMouse; anchors.fill: parent; hoverEnabled: true
+                                            cursorShape: root.calendarApp ? Qt.PointingHandCursor : Qt.ArrowCursor
+                                            onClicked: root.openDay(day.modelData)
+                                        }
                                     }
                                 }
                             }
@@ -409,7 +428,7 @@ PanelWindow {
                     }
                     MouseArea {
                         id: appMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-                        onClicked: { root.calendarApp.execute(); root.close(); }
+                        onClicked: root.openDay(clock.date)
                     }
                 }
             }

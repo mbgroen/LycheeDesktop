@@ -29,7 +29,7 @@ rm -f "$share"/session/*.sudoers
 install -D -m 755 "$src/session/lychee-session" "$root/usr/bin/lychee-session"
 
 # Helpers that run as root, only through the sudo rules below
-for helper in lychee-access lychee-time lychee-interface lychee-system; do
+for helper in lychee-access lychee-time lychee-interface lychee-system lychee-packages; do
     install -D -m 755 "$src/session/$helper" "$root/usr/libexec/lychee/$helper"
 done
 mkdir -p "$root/etc/sudoers.d"
@@ -53,6 +53,8 @@ done
 # Where updates come from, and the key they are signed with
 install -D -m 644 "$src/packaging/lychee.sources" "$root/etc/apt/sources.list.d/lychee.sources"
 install -D -m 644 "$src/packaging/lychee-archive-keyring.asc" "$root/usr/share/keyrings/lychee-archive-keyring.asc"
+# The icons of the software catalogue, for Market
+install -D -m 644 "$src/packaging/apt/60lychee-app-icons" "$root/etc/apt/apt.conf.d/60lychee-app-icons"
 
 
 install -D -m 644 /dev/null "$root/usr/share/doc/lychee-desktop/copyright"
