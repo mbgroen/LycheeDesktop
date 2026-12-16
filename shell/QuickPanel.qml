@@ -18,6 +18,7 @@ PanelWindow {
     property var askPassword: null     // the network we ask a password for
     property var confirm: null         // the power action waiting for "yes"
     property string confirmRemote: ""  // "ssh" or "vnc" waiting for "yes, turn off"
+    property bool confirmWifiOff: false
 
     readonly property var powerActions: [
         { key: "wissel", icon: Icons.swap, label: "Pi-bureaublad",
@@ -43,6 +44,7 @@ PanelWindow {
             ShellState.remoteOpen = false;
             askPassword = null;
             confirmRemote = "";
+            confirmWifiOff = false;
             confirm = null;
         }
     }
@@ -88,8 +90,8 @@ PanelWindow {
                         subtitle: Wifi.summary
                         on: Wifi.enabled
                         expandable: true
-                        onToggled: Wifi.setEnabled(!Wifi.enabled)
-                        onExpand: ShellState.wifiListOpen = !ShellState.wifiListOpen
+                        expanded: ShellState.wifiListOpen
+                        onExpand: { ShellState.remoteOpen = false; ShellState.wifiListOpen = !ShellState.wifiListOpen; }
                     }
                     Tile {
                         width: (parent.width - 10) / 2
@@ -108,19 +110,79 @@ PanelWindow {
                     height: wifiCol.implicitHeight + 16
                     radius: 16
                     color: "white"
-                    border.color: "#ECEEF3"
+                    border.color: Theme.accent
+                    border.width: 2
 
                     Column {
                         id: wifiCol
                         x: 8; y: 8
                         width: parent.width - 16
 
-                        Text {
-                            leftPadding: 8; topPadding: 4; bottomPadding: 6
-                            text: !Wifi.enabled ? "Wi-Fi staat uit." : Wifi.sorted.length === 0 ? "Netwerken zoeken…" : "Netwerken"
-                            color: Theme.inkMuted
-                            font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
+                        // Wi-Fi on or off
+                        Item {
+                            width: parent.width
+                            height: 44
+                            Column {
+                                x: 8; anchors.verticalCenter: parent.verticalCenter
+                                Text {
+                                    text: "Wi-Fi"
+                                    color: Theme.ink
+                                    font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+                                }
+                                Text {
+                                    text: !Wifi.enabled ? "Staat uit" : Wifi.sorted.length === 0 ? "Netwerken zoeken…" : "Kies een netwerk"
+                                    color: Theme.inkMuted
+                                    font { family: Theme.font; pixelSize: 11 }
+                                }
+                            }
+                            Switch {
+                                anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
+                                on: Wifi.enabled
+                                onClicked: {
+                                    if (on) root.confirmWifiOff = true;
+                                    else Wifi.setEnabled(true);
+                                }
+                            }
                         }
+
+                        // "Are you sure?" Turning Wi-Fi off cuts VNC and SSH over Wi-Fi.
+                        Rectangle {
+                            visible: root.confirmWifiOff
+                            x: 8
+                            width: parent.width - 16
+                            height: 74
+                            radius: 10
+                            color: "#F3F4F8"
+                            Text {
+                                x: 10; y: 8
+                                width: parent.width - 20
+                                wrapMode: Text.WordWrap
+                                text: "Wi-Fi uitzetten? Ben je via Wi-Fi verbonden, bijvoorbeeld met VNC, dan valt die verbinding weg."
+                                color: Theme.ink
+                                font { family: Theme.font; pixelSize: 12 }
+                            }
+                            Row {
+                                anchors { right: parent.right; bottom: parent.bottom; margins: 8 }
+                                spacing: 6
+                                Rectangle {
+                                    width: 86; height: 26; radius: 8
+                                    color: "white"
+                                    Text { anchors.centerIn: parent; text: "Annuleren"; color: Theme.ink; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold } }
+                                    MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.confirmWifiOff = false }
+                                }
+                                Rectangle {
+                                    width: 86; height: 26; radius: 8
+                                    color: Theme.accent
+                                    Text { anchors.centerIn: parent; text: "Uitzetten"; color: "white"; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold } }
+                                    MouseArea {
+                                        anchors.fill: parent; cursorShape: Qt.PointingHandCursor
+                                        onClicked: { root.confirmWifiOff = false; Wifi.setEnabled(false); }
+                                    }
+                                }
+                            }
+                        }
+
+                        Rectangle { visible: Wifi.enabled && Wifi.sorted.length > 0; x: 8; width: parent.width - 16; height: 1; color: "#ECEEF3" }
 
                         Repeater {
                             model: Wifi.enabled ? Wifi.sorted.slice(0, 8) : []
@@ -236,8 +298,8 @@ PanelWindow {
                         subtitle: Remote.summary
                         on: Remote.anyOn
                         expandable: true
-                        onToggled: ShellState.remoteOpen = !ShellState.remoteOpen
-                        onExpand: ShellState.remoteOpen = !ShellState.remoteOpen
+                        expanded: ShellState.remoteOpen
+                        onExpand: { ShellState.wifiListOpen = false; ShellState.remoteOpen = !ShellState.remoteOpen; }
                     }
                     Tile {
                         width: (parent.width - 10) / 2
@@ -255,7 +317,8 @@ PanelWindow {
                     height: remoteCol.implicitHeight + 20
                     radius: 16
                     color: "white"
-                    border.color: "#ECEEF3"
+                    border.color: Theme.accent
+                    border.width: 2
 
                     Column {
                         id: remoteCol

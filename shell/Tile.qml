@@ -1,6 +1,14 @@
 import QtQuick
 
-// A big switch in the quick panel: icon, title and a short status line.
+// A big button in the quick panel: icon, title and a short status line.
+//
+// - "on": the feature is on. Shown calmly: a soft tint and a coloured icon,
+//   so a whole panel of things that are on does not look like a warning.
+// - "expandable": a click opens more below the tile (a list with its own
+//   switches) instead of switching it directly. That way you cannot turn
+//   Wi-Fi off by accident while you are connected over it.
+// - "expanded": that list is open. The tile gets a coloured border and the
+//   arrow points down, so you can see which part you are working in.
 Rectangle {
     id: root
 
@@ -8,37 +16,52 @@ Rectangle {
     property string title
     property string subtitle
     property bool on: false
-    property bool expandable: false   // shows an arrow: clicking the arrow opens more
+    property bool expandable: false
+    property bool expanded: false
     signal toggled()
     signal expand()
 
     implicitHeight: 64
     radius: 16
-    color: on ? Theme.accent : (mouse.containsMouse ? "#ECEEF3" : "#F3F4F8")
+    color: mouse.containsMouse ? (on ? Qt.darker(Theme.accentSoft, 1.04) : "#ECEEF3")
+                               : (on ? Theme.accentSoft : "#F3F4F8")
+    border.width: expanded ? 2 : 0
+    border.color: Theme.accent
     Behavior on color { ColorAnimation { duration: 150 } }
 
     Rectangle {
         x: 12; anchors.verticalCenter: parent.verticalCenter
         width: 36; height: 36; radius: 18
-        color: root.on ? Qt.rgba(1, 1, 1, 0.2) : "white"
+        color: root.on ? Theme.accent : "white"
+        Behavior on color { ColorAnimation { duration: 150 } }
         Icon { anchors.centerIn: parent; path: root.icon; size: 18; color: root.on ? "white" : Theme.ink }
     }
 
     Column {
         x: 58; anchors.verticalCenter: parent.verticalCenter
-        width: parent.width - x - (root.expandable ? 36 : 12)
+        width: parent.width - x - (root.expandable ? 30 : 12)
         Text {
             width: parent.width; elide: Text.ElideRight
             text: root.title
-            color: root.on ? "white" : Theme.ink
+            color: Theme.ink
             font { family: Theme.font; pixelSize: 14; weight: Font.DemiBold }
         }
         Text {
             width: parent.width; elide: Text.ElideRight
             text: root.subtitle
-            color: root.on ? Qt.rgba(1, 1, 1, 0.85) : Theme.inkMuted
+            color: root.on ? Theme.accentDark : Theme.inkMuted
             font { family: Theme.font; pixelSize: 12 }
         }
+    }
+
+    // Arrow: points right when closed, down when open.
+    Icon {
+        visible: root.expandable
+        anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
+        path: Icons.chevron; size: 16
+        color: root.expanded ? Theme.accent : Theme.inkMuted
+        rotation: root.expanded ? 90 : 0
+        Behavior on rotation { NumberAnimation { duration: 150 } }
     }
 
     MouseArea {
@@ -46,22 +69,6 @@ Rectangle {
         anchors.fill: parent
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
-        onClicked: root.toggled()
-    }
-
-    // The arrow has its own click area on top.
-    Rectangle {
-        visible: root.expandable
-        anchors { right: parent.right; rightMargin: 6; verticalCenter: parent.verticalCenter }
-        width: 28; height: 40; radius: 10
-        color: arrow.containsMouse ? Qt.rgba(0, 0, 0, 0.08) : "transparent"
-        Icon { anchors.centerIn: parent; path: Icons.chevron; size: 16; color: root.on ? "white" : Theme.ink }
-        MouseArea {
-            id: arrow
-            anchors.fill: parent
-            hoverEnabled: true
-            cursorShape: Qt.PointingHandCursor
-            onClicked: root.expand()
-        }
+        onClicked: root.expandable ? root.expand() : root.toggled()
     }
 }

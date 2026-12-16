@@ -59,8 +59,8 @@ ShellRoot {
         function toggle(): void { ShellState.toggleQuick(); }
         function open(): void { ShellState.kompasOpen = false; ShellState.quickOpen = true; }
         function close(): void { ShellState.quickOpen = false; }
-        function wifi(): void { ShellState.wifiListOpen = !ShellState.wifiListOpen; }
-        function afstand(): void { ShellState.remoteOpen = !ShellState.remoteOpen; }
+        function wifi(): void { ShellState.remoteOpen = false; ShellState.wifiListOpen = !ShellState.wifiListOpen; }
+        function afstand(): void { ShellState.wifiListOpen = false; ShellState.remoteOpen = !ShellState.remoteOpen; }
     }
 
     Variants {
