@@ -86,3 +86,12 @@ qs -p ~/lycheeos/shell ipc call gezondheid simuleer 0x50005   # te weinig stroom
 qs -p ~/lycheeos/shell ipc call gezondheid simuleer 0x10000   # eerder even te weinig stroom
 qs -p ~/lycheeos/shell ipc call gezondheid echt               # terug naar de echte waarden
 ```
+
+## Op afstand
+
+In het snelpaneel opent de tegel **Op afstand** een lijstje met schakelaars voor SSH, VNC en Raspberry Pi Connect. Daaronder staan de naam van de Pi, het IP-adres en je gebruikersnaam (klik erop om te kopiëren), met een QR-code om vanaf je telefoon of tablet te verbinden.
+
+- SSH en VNC worden aan- en uitgezet met `raspi-config`, via het hulpscript `lycheeos-toegang` (sudo zonder wachtwoord, alleen voor deze vier keuzes). Installeren of bijwerken: `tools/inlogsessie.sh installeer`.
+- Bij uitzetten vraagt het paneel eerst of het zeker is: wie op dat moment via SSH of VNC verbonden is, wordt losgekoppeld. **Let op:** zet VNC niet uit als je via VNC test.
+- Raspberry Pi Connect wordt aangezet met `rpi-connect on`. Ben je nog niet aangemeld, dan opent "Aanmelden in de browser…" de aanmeldpagina.
+- De QR-code wordt gemaakt met `qrencode` (staat in `tools/pi-voorbereiden.sh`).

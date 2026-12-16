@@ -36,5 +36,6 @@ Singleton {
     readonly property string bolt: "M13 3L5 14h6l-1 7 8-11h-6z"
     readonly property string gauge: "M4 17a8 8 0 1 1 16 0M12 17l4-5"
     readonly property string check: "M5 12.5l4.5 4.5L19 7"
+    readonly property string remote: "M3 5h18v11H3zM8 20h8M12 16v4"
     readonly property string thermometer: "M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"
 }

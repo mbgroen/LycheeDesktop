@@ -18,5 +18,5 @@ EOF
 fi
 sudo apt-get update -qq
 sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq -t trixie-backports quickshell
-sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq grim wtype libnotify-bin fonts-inter rsync
+sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq grim wtype libnotify-bin fonts-inter rsync qrencode
 qs --version'
