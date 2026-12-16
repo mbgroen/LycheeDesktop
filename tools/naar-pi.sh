@@ -9,5 +9,9 @@ rsync -az --delete -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/shell/" "$PI:lycheeos/shel
 rsync -az --delete -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/session/" "$PI:lycheeos/session/"
 rsync -az --delete -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/branding/" "$PI:lycheeos/branding/"
 rsync -az --delete -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/themes/" "$PI:lycheeos/themes/"
+rsync -az --delete -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/apps/" "$PI:lycheeos/apps/"
+# Our own apps show up in the shelf and Kompas through their desktop file
+pi 'mkdir -p ~/.local/share/applications && for f in ~/lycheeos/apps/*/lychee-*.desktop; do
+      sed "s|@DIR@|$(dirname "$f")|g" "$f" > ~/.local/share/applications/$(basename "$f"); done'
 pi 'rm -rf ~/lycheeos/dev'   # old location, before the login session existed
 echo "Bijgewerkt op $PI_HOST."

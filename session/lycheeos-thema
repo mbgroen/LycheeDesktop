@@ -27,3 +27,6 @@ echo "$naam" > "$HOME/.config/lychee/thema"
 
 # labwc picks up the new window frames at once
 [ -n "${LABWC_PID:-}" ] && kill -HUP "$LABWC_PID" 2>/dev/null || true
+
+# Colours for our own apps (Pi Lab and later), which watch this file
+printf '{"naam": "%s", "accent": "%s", "dark": "%s", "soft": "%s"}\n' "$naam" "$accent" "$donker" "$zacht" > "$HOME/.config/lychee/kleuren"

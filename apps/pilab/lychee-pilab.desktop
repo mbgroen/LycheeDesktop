@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Pi Lab
+Comment=GPIO-pinnen bekijken en uitproberen, met voorbeeldcode
+Exec=python3 @DIR@/pilab.py
+Icon=@DIR@/pilab.svg
+Categories=Development;Electronics;Education;
+Keywords=gpio;pinnen;pins;elektronica;led;knop;sensor;gpiozero;
+StartupWMClass=lychee-pilab
