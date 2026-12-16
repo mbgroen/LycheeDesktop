@@ -253,6 +253,7 @@ def change_password(current, new):
         os.environ["LC_ALL"] = "C"          # English prompts, so we can recognise them
         os.execvp("passwd", ["passwd"])
     output = ""
+    fresh = ""            # what passwd said since our last answer
     asked_new = False
     gave_up = False
     deadline = time.monotonic() + 30
@@ -267,10 +268,14 @@ def change_password(current, new):
                 break
             if not chunk:
                 break
-            output += chunk.decode(errors="replace")
-            prompt = output.rstrip().splitlines()[-1].lower() if output.strip() else ""
+            text = chunk.decode(errors="replace")
+            output += text
+            fresh += text
+            # only a new question counts, not the line passwd prints after an answer
+            prompt = fresh.rstrip().splitlines()[-1].lower() if fresh.strip() else ""
             if not prompt.endswith(":"):
                 continue
+            fresh = ""
             if "current" in prompt:
                 answer = current
             elif "retype" in prompt:
@@ -282,7 +287,6 @@ def change_password(current, new):
                 break
             time.sleep(0.3)               # let passwd switch off echo first, or it drops what we type
             os.write(fd, answer.encode() + b"\n")
-            output += "\n"
     finally:
         if gave_up:
             try:
