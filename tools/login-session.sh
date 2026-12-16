@@ -1,13 +1,8 @@
 #!/usr/bin/env bash
-# Installs Lychee Desktop on the test Pi, and chooses which desktop the Pi
-# starts (also when logging in automatically).
+# Installs Lychee Desktop on the test Pi (Raspberry Pi OS Lite).
 #
 #   tools/login-session.sh install    build and install the package, copy the dev files
-#   tools/login-session.sh lychee     start in Lychee Desktop from the next login
-#   tools/login-session.sh pi         start in the normal Raspberry Pi desktop again
-#   tools/login-session.sh status     show which desktop is chosen
-#
-# On the Pi itself: the switch buttons, or  lychee-switch lychee|pi
+#   tools/login-session.sh status     show the installed version and the login session
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 
@@ -17,14 +12,12 @@ case "${1:-status}" in
     # the copy in ~/lychee (to-pi.sh) is used instead of it while developing.
     "$TOOLS_DIR/package.sh" install
     "$TOOLS_DIR/to-pi.sh"
-    echo "Lychee Desktop is one of the desktops on the login screen now."
-    ;;
-  lychee|pi)
-    pi "lychee-switch --choose-only $1"
+    echo "Lychee Desktop is installed; it starts at the next login."
     ;;
   status)
-    pi 'lychee-switch 2>/dev/null || echo "Lychee Desktop is not installed yet."'
+    pi 'dpkg-query -W -f "lychee-desktop \${Version}\n" lychee-desktop 2>/dev/null || echo "Lychee Desktop is not installed yet."
+        grep -h "^user-session\|^autologin" /etc/lightdm/lightdm.conf /etc/lightdm/lightdm.conf.d/*.conf 2>/dev/null || true'
     ;;
   *)
-    echo "Usage: $0 install|lychee|pi|status" >&2; exit 1 ;;
+    echo "Usage: $0 install|status" >&2; exit 1 ;;
 esac

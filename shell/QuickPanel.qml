@@ -21,9 +21,6 @@ PanelWindow {
     property bool confirmWifiOff: false
 
     readonly property var powerActions: [
-        { key: "switch", icon: Icons.swap, label: I18n.tr("Pi desktop"),
-          question: I18n.tr("Go to the Raspberry Pi desktop? Apps will be closed."), yes: I18n.tr("Switch"),
-          command: ["lychee-switch", "pi"] },
         { key: "logout", icon: Icons.logout, label: I18n.tr("Log out"),
           question: I18n.tr("Log out? Open apps will be closed."), yes: I18n.tr("Log out"),
           command: ["labwc", "--exit"] },
@@ -638,7 +635,7 @@ PanelWindow {
                             Item {
                                 id: action
                                 required property var modelData
-                                width: (panel.width - 28 - 16 - 18) / 4
+                                width: (panel.width - 40) / root.powerActions.length
                                 height: 60
                                 Rectangle {
                                     anchors.horizontalCenter: parent.horizontalCenter

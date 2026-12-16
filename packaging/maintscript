@@ -2,8 +2,10 @@
 # Installed as preinst, postinst and postrm: dpkg-maintscript-helper needs to
 # run at each of these steps to clean up after older versions.
 set -e
-# Before 0.1.1 the safety net in the Raspberry Pi desktop had a Dutch name
+# Safety nets for the Raspberry Pi desktop, which Lychee no longer sits next to
+# (before 0.1.1 with a Dutch name, until 0.2.0 with an English one)
 dpkg-maintscript-helper rm_conffile /etc/xdg/autostart/lychee-pi-thema.desktop 0.1.1~ lychee-desktop -- "$@"
+dpkg-maintscript-helper rm_conffile /etc/xdg/autostart/lychee-pi-theme.desktop 0.2.0~ lychee-desktop -- "$@"
 
 # Before 0.1.2 the session was called "lycheeos". The login system remembers
 # the session by name in several places; move them all to "lychee", so
@@ -16,4 +18,15 @@ if [ "$(basename "$0" .postinst)" != "$(basename "$0")" ] && [ "$1" = configure 
   migrate /var/lib/lightdm/.cache/pi-greeter/state 'last-session'
   for f in /var/cache/lightdm/dmrc/*.dmrc /home/*/.dmrc; do migrate "$f" 'Session'; done
   for f in /var/lib/AccountsService/users/*; do migrate "$f" 'XSession|Session'; done
+fi
+
+# Lychee is the desktop of this Pi: the login system starts it (also with
+# automatic login), with the Wayland login screen, and the Pi starts to the
+# desktop. On Raspberry Pi OS Lite lightdm.conf names sessions that are not there.
+if [ "$(basename "$0" .postinst)" != "$(basename "$0")" ] && [ "$1" = configure ]; then
+  conf=/etc/lightdm/lightdm.conf
+  if [ -f "$conf" ]; then
+    sed -i -E 's/^#?(user-session|autologin-session)=.*/\1=lychee/; s/^#?greeter-session=.*/greeter-session=lychee-greeter/' "$conf"
+  fi
+  systemctl set-default graphical.target >/dev/null 2>&1 || true
 fi

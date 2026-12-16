@@ -1,30 +1,30 @@
 # Lychee Desktop
 
-A cheerful, simple desktop for **Raspberry Pi OS**, on the Raspberry Pi 4 and newer. You install it next to the normal Raspberry Pi desktop and switch with one button.
+A cheerful, simple desktop for **Raspberry Pi OS Lite**, on the Raspberry Pi 4 and newer. It is the desktop of the Pi: it brings its own apps and settings, and does not sit next to the Raspberry Pi desktop.
 
 - **For home users and beginners:** everything works without a terminal, on a calm and modern desktop.
 - **For makers and hobbyists:** Pi Lab makes GPIO pins, interfaces and sensors easy to understand, with starter projects.
 - **Fruity:** pick your colour theme, like Lychee, Blueberry or Kiwi.
 
-> **Status:** early development. Lychee Desktop runs as a desktop of its own on Raspberry Pi OS, with a top bar, shelf, Compass, quick panel, notifications and Pi Lab, and installs with `apt`. The interface follows the language of Raspberry Pi OS: English and Dutch so far, more languages are welcome (see [Languages](docs/technical-design.md#37-languages)).
+> **Status:** early development. Lychee Desktop runs as the desktop of Raspberry Pi OS Lite, with a top bar, shelf, Compass, quick panel, notifications and Pi Lab, and installs with `apt`. The interface follows the language of Raspberry Pi OS: English and Dutch so far, more languages are welcome (see [Languages](docs/technical-design.md#37-languages)).
 
 ![Lychee Desktop in the Lychee theme](docs/screenshots/session.png)
 
 ## Installing
 
-On a Raspberry Pi with Raspberry Pi OS trixie:
+On a Raspberry Pi with a fresh Raspberry Pi OS Lite (trixie, 64-bit):
 
 ```bash
 curl -fsSL https://mbgroen.github.io/LycheeDesktop/install.sh | sudo sh
 ```
 
-It asks whether the Pi should start in Lychee Desktop from now on. You can always switch: in Lychee through the quick panel, in the Raspberry Pi desktop through the menu, *Preferences → Switch to Lychee Desktop*. Updates come with `sudo apt update && sudo apt upgrade`.
+Restart the Pi and it starts in Lychee Desktop. Updates come with `sudo apt update && sudo apt upgrade`. The installer refuses a Pi that already has the Raspberry Pi desktop; a ready-made image follows later.
 
 ## Technology in short
 
 | Layer | Choice |
 |---|---|
-| Base | Raspberry Pi OS (trixie, 64-bit) |
+| Base | Raspberry Pi OS Lite (trixie, 64-bit) |
 | Compositor | labwc (Wayland), from Raspberry Pi OS |
 | Shell | Lychee Shell: our own QML design on [Quickshell](https://quickshell.org/about) |
 | Apps | Pi Lab now; Setup, Settings and Workshop later (QML + Python) |

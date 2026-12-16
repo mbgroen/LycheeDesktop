@@ -1,11 +1,9 @@
 # Testing on the Pi
 
-You can test Lychee Desktop on a Pi with Raspberry Pi OS in two ways:
+Lychee Desktop is tested on a Pi with a **fresh Raspberry Pi OS Lite** (trixie, 64-bit), so nothing works by accident because it was already installed. You can look at it in two ways:
 
-- as a **desktop of its own** on the whole screen, chosen when you log in;
-- as a **test window** inside the normal desktop: a second labwc with Lychee Shell in it. Handy for a quick look.
-
-The normal Raspberry Pi desktop always stays next to it.
+- as **the desktop** of the Pi, on the whole screen (over VNC when the Pi has no monitor);
+- as a **test window** inside that desktop: a second labwc with Lychee Shell in it. Handy for a quick look.
 
 ## Once
 
@@ -19,24 +17,14 @@ The normal Raspberry Pi desktop always stays next to it.
    tools/prepare-pi.sh
    ```
 
-## Lychee Desktop as a desktop of its own
+## Lychee Desktop as the desktop
 
 ```bash
 tools/login-session.sh install    # build and install the package, and copy the files you work on
-tools/login-session.sh lychee     # start in Lychee Desktop from now on
-tools/login-session.sh pi         # start in the normal Raspberry Pi desktop again
-tools/login-session.sh status     # which desktop is chosen
+tools/login-session.sh status     # installed version and login settings
 ```
 
-The choice works from the next start, also when the Pi logs in automatically.
-
-On the Pi itself you switch with a button. All apps close, the login system restarts and you are straight in the other desktop (with automatic login, without a password):
-
-- **In Lychee Desktop:** quick panel at the top right → **Pi desktop**. Or type "switch" in Compass.
-- **In the Raspberry Pi desktop:** menu → Preferences → **Switch to Lychee Desktop**.
-- **In a terminal:** `lychee-switch lychee` or `lychee-switch pi`.
-
-Why the login system restarts: the Raspberry Pi OS login screen (pi-greeter) always starts lightdm's default desktop (`user-session`) and ignores the choice per user, and lightdm only reads that setting when it starts. What the switch did is in `~/.cache/lychee/switch.log` on the Pi.
+The package makes Lychee the session of the login system (also with automatic login) and lets the Pi start to the desktop; after the first install, restart the Pi or the login system (`sudo systemctl restart lightdm`). VNC is turned on in the quick panel → Remote access, or with `sudo raspi-config nonint do_vnc 0`.
 
 ### The package and the files you work on
 
@@ -92,7 +80,7 @@ Careful: turning Wi-Fi off or choosing another network in the test window really
 
 ## Another language
 
-Lychee follows the language of Raspberry Pi OS (Control Centre → Localisation, then log in again). To look at another language without changing the Pi, start Pi Lab with that language from a terminal on the Pi:
+Lychee follows the language of Raspberry Pi OS (`sudo raspi-config` → Localisation, later in Settings; then log in again). To look at another language without changing the Pi, start Pi Lab with that language from a terminal on the Pi:
 
 ```bash
 LANG=nl_NL.UTF-8 python3 ~/lychee/apps/pilab/pilab.py
@@ -104,10 +92,10 @@ LANG=nl_NL.UTF-8 python3 ~/lychee/apps/pilab/pilab.py
 
 | What | Where |
 |---|---|
-| The installed package | `/usr/share/lychee`, commands in `/usr/bin` (`lychee-session`, `lychee-switch`), root helpers in `/usr/libexec/lychee` |
+| The installed package | `/usr/share/lychee`, the session in `/usr/bin/lychee-session`, root helpers in `/usr/libexec/lychee` |
 | The files you work on | `~/lychee` (remove it to use the package again) |
-| Settings | `~/.config/lychee` (`theme`, `colors`, `gtk-theme-pi`) |
-| Session state and logs | `~/.cache/lychee` (`display`, `dbus`, `dir`, `shell.log`, `switch.log`) |
+| Settings | `~/.config/lychee` (`theme`, `colors`) |
+| Session state and logs | `~/.cache/lychee` (`display`, `dbus`, `dir`, `shell.log`) |
 
 ## Pi health
 

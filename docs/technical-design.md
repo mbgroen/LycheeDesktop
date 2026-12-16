@@ -1,8 +1,8 @@
 # Lychee Desktop — technical design
 
-*Version 0.5 · 16 December 2026 · status: desktop for Raspberry Pi OS, installable with apt, utilities in progress*
+*Version 0.6 · 16 December 2026 · status: the desktop of Raspberry Pi OS Lite, installable with apt, utilities in progress*
 
-Lychee Desktop is a **desktop for Raspberry Pi OS**, for the Raspberry Pi 4 and newer. You install it next to the normal Raspberry Pi desktop and choose which of the two you use. It is meant for home users and beginners (ease of use) and for makers and hobbyists (tools like Pi Lab). This document describes how we build it: the base, the parts, the structure of the code and the order of the work.
+Lychee Desktop is **the desktop for Raspberry Pi OS Lite**, for the Raspberry Pi 4 and newer. It is the only desktop on the Pi, with its own apps and its own settings; it does not sit next to the Raspberry Pi desktop. It is meant for home users and beginners (ease of use) and for makers and hobbyists (tools like Pi Lab). This document describes how we build it: the base, the parts, the structure of the code and the order of the work.
 
 Design and mock-ups: [concept and mock-ups](https://claude.ai/artifact/Sxy8yPUpuwjBitMoq8neu1) (made when the project was still called LycheeOS).
 
@@ -10,7 +10,7 @@ Design and mock-ups: [concept and mock-ups](https://claude.ai/artifact/Sxy8yPUpu
 
 The first plan was a distribution of its own, based on Debian. On 16 December 2026 we decided to take **Raspberry Pi OS itself as the base** and make a desktop for it. That is why the name became **Lychee Desktop**. As a result:
 
-- The kernel, firmware, `raspi-config`, the Control Centre, updates and Raspberry Pi Connect simply come from Raspberry Pi OS. We do not have to maintain them.
+- The kernel, firmware, `raspi-config`, updates and Raspberry Pi Connect simply come from Raspberry Pi OS. We do not have to maintain them.
 - What we deliver is a Debian package (`lychee-desktop`) from our own package repository. A ready-made image can still come later, but it is no longer the core.
 - Parts that needed a distribution of our own are dropped or moved to later: btrfs with restore points, our own `os-release`, our own boot screen.
 
@@ -19,8 +19,8 @@ The first plan was a distribution of its own, based on Debian. On 16 December 20
 ## 1. Principles
 
 1. **A desktop, not an operating system.** Raspberry Pi OS stays underneath and stays Raspberry Pi's. We only build the layer you see: shell, apps and themes.
-2. **Next to the normal desktop, not over it.** Lychee Desktop is a session of its own. The Raspberry Pi desktop keeps working and you switch with one button.
-3. **Break nothing in Raspberry Pi OS.** We do not change their files when we can avoid it. Where we cannot (like the desktop choice at login), we keep it as small as possible and make it reversible.
+2. **On Raspberry Pi OS Lite, as the only desktop.** Lychee Desktop is installed on Lite and asks for everything it needs as package dependencies, so we know it works on a clean system. There is no Raspberry Pi desktop next to it and no switching (decided 16 December 2026: two desktops made everything more complicated, like a shared app theme and two Control Centres).
+3. **Break nothing in Raspberry Pi OS.** We do not change their files when we can avoid it. Where we must (like the login settings in `lightdm.conf`), we keep it small.
 4. **Light enough for a Pi 4 with 4 GB.**
 5. **Everything in Debian packages.** Installing, updating and removing works with `apt`, like the rest of Raspberry Pi OS.
 
@@ -30,7 +30,7 @@ The first plan was a distribution of its own, based on Debian. On 16 December 20
 
 | Part | Choice | Notes |
 |---|---|---|
-| Operating system | **Raspberry Pi OS (trixie), 64-bit** | Debian 13 with Raspberry Pi's package repository. The Desktop version; maybe later also on top of Lite. |
+| Operating system | **Raspberry Pi OS Lite (trixie), 64-bit** | Debian 13 with Raspberry Pi's package repository. Lite only: no Raspberry Pi desktop underneath. |
 | Compositor | **labwc** (Wayland) | Already in Raspberry Pi OS and tested by the Raspberry Pi team on the Pi 4 and 5. We start it with our own settings. |
 | Shell toolkit | **[Quickshell](https://quickshell.org/about)** 0.3 | From Debian **trixie-backports** (official Debian), so we do not build it ourselves. |
 | Login | **lightdm** with the Raspberry Pi OS login screen | Works, with one quirk: the login screen ignores the desktop choice per user (see §8). |
@@ -60,13 +60,13 @@ The first plan was a distribution of its own, based on Debian. On 16 December 20
 │  Session "Lychee Desktop": labwc with our settings           │  ← our own
 ├──────────────────────────────────────────────────────────────┤
 │  Raspberry Pi OS: kernel, firmware, labwc, lightdm, PipeWire, │  ← Raspberry Pi
-│  NetworkManager, BlueZ, raspi-config, Control Centre, apt    │
+│  NetworkManager, BlueZ, raspi-config, wayvnc, apt            │
 └──────────────────────────────────────────────────────────────┘
 ```
 
 ### 3.1 Session
 
-A desktop session of its own (`session/`) that starts labwc with our settings and the shell. It takes over the basics of the Raspberry Pi desktop: keyboard layout, mouse pointer, graphics settings, screens (kanshi) and the usual helpers like the password prompt. With the **switch button** (`lychee-switch`) you go back and forth between Lychee Desktop and the Raspberry Pi desktop.
+A desktop session of its own (`session/`) that starts labwc with our settings and the shell. It does the basics a desktop needs: keyboard layout, mouse pointer, graphics settings, screens (kanshi), a screen for VNC when no monitor is connected, and the usual helpers like the password prompt. The login screen runs in a small labwc of its own (`session/greeter`); for now it shows the Raspberry Pi login screen, later our own.
 
 ### 3.2 Lychee Shell
 
@@ -79,7 +79,7 @@ Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain
 | Top bar pills | Logo (opens Compass), date and time with a calendar, status (temperature, Wi-Fi, sound, notifications) | ✓ |
 | Shelf | Pinned apps, a dot for open apps, search field | ✓ |
 | Compass | Search and launch, sums, actions | ✓ |
-| Quick panel | Wi-Fi, Do not disturb, volume, Pi status, remote access, notifications, switch, log out, power | ✓ |
+| Quick panel | Wi-Fi, Do not disturb, volume, Pi status, remote access, notifications, log out, power | ✓ |
 | Notifications | Pop-ups and a list (our own notification service) | ✓ |
 | Bluetooth, brightness, dark/light | In the quick panel | later |
 | Lock screen | In the same style, with `ext-session-lock` | phase 3 |
@@ -90,10 +90,10 @@ Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain
 
 | App | Purpose | Backend |
 |---|---|---|
-| **Setup** | The first start: language, desktop (also add the Raspberry Pi desktop or not), theme; user and Wi-Fi when Raspberry Pi Imager did not set them | Pages shared with Settings; `apt` for the Raspberry Pi desktop |
-| **Settings** | Our own version of Raspberry Pi's Control Centre: screen (resolution, scale, rotation), login (automatic login, which desktop starts), theme, language, and the Pi's interfaces and access | `wlr-randr`/kanshi, `raspi-config nonint`, NetworkManager, PipeWire, our helpers; a button to the Control Centre for what we do not rebuild |
+| **Setup** | The first start: language, theme; user and Wi-Fi when Raspberry Pi Imager did not set them | Pages shared with Settings |
+| **Settings** | Our own Control Centre, with everything Raspberry Pi's has (see below) | `wlr-randr`/kanshi, `raspi-config nonint`, NetworkManager, PipeWire, CUPS, our helpers |
 | **Pi Lab** | GPIO pins, interfaces, sensors, starter projects | `gpiozero` + `lgpio`, `smbus2` (I²C scan), `raspi-config nonint` |
-| **Workshop** | Installing apps from a small, checked selection | apt through PackageKit and Raspberry Pi's "Recommended Software" list; Flatpak optional |
+| **Workshop** | Installing the optional apps, like Raspberry Pi's "Recommended Software" | apt through PackageKit, with Raspberry Pi's list of recommended apps; Flatpak optional |
 
 **No double work.** Every setting lives in one place, with one helper behind it, and is shown wherever it is useful:
 
@@ -102,10 +102,23 @@ Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain
 | I²C, SPI, serial, 1-Wire | `lychee-interface` | Pi Lab → Interfaces, and the same page in Settings |
 | SSH, VNC, Raspberry Pi Connect | `lychee-access` | Quick panel → Remote access, and the same page in Settings |
 | Date, time, time zone | `lychee-time` | Calendar under the clock, and the same controls in Settings |
-| Desktop that starts | `lychee-login-choice` | Quick panel (switch), Setup, Settings |
 | Theme | `lychee-theme` | Quick panel, Compass, Setup, Settings |
 
 A page that exists already is reused (one QML component), not built a second time.
+
+**Settings has everything Raspberry Pi's Control Centre has**, which we leave out because it also sets themes and the panel of the Raspberry Pi desktop:
+
+| Page | What | Instead of |
+|---|---|---|
+| System | Password, hostname, boot to desktop or console, automatic login, splash screen, default browser | rc-gui |
+| Screens | Arrangement, resolution, scale, rotation; resolution without a monitor (VNC); screen blanking | raindrop, rc-gui |
+| Interfaces and access | I²C, SPI, serial, 1-Wire; SSH, VNC, Raspberry Pi Connect | rc-gui (our existing pages) |
+| Performance | Fan, power LED, USB current limit, overlay file system | rc-gui |
+| Localisation | Language, time zone, keyboard, Wi-Fi country | rc-gui, rasputin |
+| Appearance | Theme, wallpaper, font size, mouse pointer size | pipanel (our own themes) |
+| Mouse and keyboard | Speed, double-click, left-handed, key repeat | rasputin |
+| Printers | Add and manage printers | rpinters (CUPS) |
+| Keyboard shortcuts | Our own shortcuts | pished |
 
 ### 3.4 Utilities for the Pi
 
@@ -151,7 +164,7 @@ Each theme consists of a **QML theme** for the shell and our own apps (`shell/Th
 
 Goal: in the Lychee session everything is one whole. Window frames, title bars and the buttons to close, minimise and maximise (labwc theme), and the buttons, switches and menus in apps (GTK and Qt) have the same colours and shapes as the shell, and follow the chosen theme.
 
-The GTK and Qt themes only apply in the Lychee session, so the Raspberry Pi desktop keeps looking the same. The GTK theme is a single system setting for both desktops, so Lychee Desktop remembers the Raspberry Pi theme and puts it back when you log out or switch (`lychee-gtk`); an autostart entry in the Raspberry Pi desktop catches the case where that did not happen. When you switch themes, open apps get the new colours at once.
+Apps get the theme through the system setting for the GTK theme (`lychee-gtk`). When you switch themes, open apps get the new colours at once.
 
 **Later:** 5 or 6 themes, for example an orange one. That is why a theme is nothing more than a set of colours plus a wallpaper.
 
@@ -159,7 +172,7 @@ Our own apps read the colours of the chosen theme from `~/.config/lychee/colors`
 
 ### 3.7 Languages
 
-The shell and all our own apps support the same languages as Raspberry Pi OS and follow the system language. Texts that Raspberry Pi OS itself provides, like those in the Control Centre, are already translated.
+The shell and all our own apps support the same languages as Raspberry Pi OS and follow the system language. Texts that Raspberry Pi OS itself provides, like those of the login screen, are already translated.
 
 **English is the source language**: every text in the code is English, and each part has its own translations in an `i18n` folder, one file per language:
 
@@ -168,7 +181,7 @@ The shell and all our own apps support the same languages as Raspberry Pi OS and
 | Shell | `I18n.tr("Do not disturb")`, `I18n.tr("%1 °C").arg(t)`, `I18n.trn("1 new notification", "%1 new notifications", n)` | `shell/i18n/<language>.json` |
 | Pi Lab (and later apps) | `qsTr("…")` in QML, `_("…")` in Python | `apps/pilab/i18n/<language>.json` |
 | Menu entries | `Name=` / `Comment=` | `Name[nl]=` / `Comment[nl]=` in the same `.desktop` file |
-| Session scripts | English | a few lines that follow `LANG`, as in `lychee-switch` |
+| Session scripts | English | a few lines that follow `LANG` where needed |
 
 A translation file is a flat list of `"English": "translation"`; for a plural the value is `["singular", "plural"]`. The language comes from `LANGUAGE`, `LC_ALL`, `LC_MESSAGES` or `LANG`, as set in Raspberry Pi OS: for `nl_NL.UTF-8` Lychee tries `nl_NL.json`, then `nl.json`, and a text without a translation stays English. Dates, days, months and decimal commas follow the system language through Qt.
 
@@ -201,14 +214,14 @@ One package, `lychee-desktop` (architecture `all`), built by `packaging/build.sh
 | Where | What |
 |---|---|
 | `/usr/share/lychee` | Shell, session settings, themes, branding and apps |
-| `/usr/bin` | `lychee-session` (started by the login screen) and `lychee-switch` |
-| `/usr/libexec/lychee` | Helpers that run as root: `lychee-login-choice`, `lychee-access`, `lychee-time`, `lychee-interface` |
+| `/usr/bin` | `lychee-session` (started by the login system) |
+| `/usr/libexec/lychee` | Helpers that run as root: `lychee-access`, `lychee-time`, `lychee-interface` |
 | `/etc/sudoers.d/lychee-desktop` | Lets the sudo group run exactly those helper commands without a password |
-| `/usr/share/wayland-sessions/lychee.desktop` | The session `lychee` on the login screen |
+| `/usr/share/wayland-sessions/lychee.desktop` | The session `lychee`, which the login system starts |
+| `/usr/share/xgreeters/lychee-greeter.desktop` | The login screen, in a labwc of its own |
 | `/etc/apt/sources.list.d/lychee.sources` and `/usr/share/keyrings/lychee-archive-keyring.asc` | Our package repository and its key, so updates keep coming |
-| `/etc/xdg/autostart/lychee-pi-theme.desktop` | Gives the Raspberry Pi desktop its own app theme back |
 
-The package depends on Quickshell, labwc, PySide6, lgpio and the rest, and recommends Raspberry Pi Connect, the camera tools, Geany or VS Code. Splitting it into several packages (shell, session, themes, apps) can come later if it helps.
+The package depends on Quickshell, labwc, the login system, wayvnc, PySide6, lgpio and the rest, and recommends the basic apps (Chromium, Mousepad, VLC, Geany or VS Code), Raspberry Pi Connect and the camera tools. On install it makes Lychee the session in `lightdm.conf` (also for automatic login), sets its own login screen and lets the Pi start to the desktop. Splitting it into several packages (shell, session, themes, apps) can come later if it helps.
 
 ### 5.2 Installing
 
@@ -216,36 +229,23 @@ The package depends on Quickshell, labwc, PySide6, lgpio and the rest, and recom
 curl -fsSL https://mbgroen.github.io/LycheeDesktop/install.sh | sudo sh
 ```
 
-`install.sh` turns on Debian trixie-backports (for Quickshell; Debian only installs from it what you explicitly ask for) and our own package repository, then installs `lychee-desktop`. With a `.deb` file as its argument it installs that file instead.
+`install.sh` turns on Debian trixie-backports (for Quickshell; Debian only installs from it what you explicitly ask for) and our own package repository, then installs `lychee-desktop`. With a `.deb` file as its argument it installs that file instead. It refuses a Pi that has the Raspberry Pi desktop (`rpd-wayland-core` or `rpd-x-core`).
 
 The package repository lives on the `gh-pages` branch and is published with GitHub Pages. On every push to `main`, GitHub Actions (`.github/workflows/package-repository.yml`) builds the package, adds it to the repository (the last 5 versions stay), and signs it with the `LYCHEE_APT_KEY` secret (`packaging/repository.sh`). The public key is in `packaging/lychee-archive-keyring.asc`; the private key is kept outside the repository.
 
-### 5.3 Ways to install
+### 5.3 Only on Raspberry Pi OS Lite
 
-End goal: Lychee Desktop works on **any** Raspberry Pi OS installation, and keeps working whatever you choose.
+Lychee Desktop is installed on Raspberry Pi OS Lite, or comes as a complete image (§5.4). Lite has nothing of a desktop, so every part Lychee needs is a dependency of the package: the login system and login screen, labwc, sound, network, VNC, fonts. We test on a fresh Lite card, so nothing works by accident because it happened to be installed.
 
-| You have | You choose | Result |
-|---|---|---|
-| Raspberry Pi OS **with** desktop | Add Lychee | Both desktops, switch button in both |
-| Raspberry Pi OS **Lite** (no desktop) | Only Lychee | Only Lychee, with the basic apps it needs |
-| Raspberry Pi OS **Lite** | Lychee and the Raspberry Pi desktop | Like the first row |
-| Both desktops | Remove the Raspberry Pi desktop | Only Lychee; everything keeps working |
-
-For that, these rules apply:
-
-- `lychee-desktop` **never** depends on the Raspberry Pi desktop package itself (`rpd-…`). Everything Lychee needs, it asks for itself: labwc, the login screen, wayvnc, PipeWire, NetworkManager, a polkit agent, fonts.
-- Basic apps (browser, files, terminal, text editor) go into a metapackage of their own, `lychee-apps`. For now the apps Raspberry Pi OS uses too; our own apps replace them later.
-- The switch button and "Pi desktop" in the quick panel only show when that desktop is installed.
-- If someone removes the Raspberry Pi desktop, Lychee makes itself the default session, so the login screen does not point to a session that is gone.
-- Every way is tested on a fresh card before it goes into a release.
-
-`install.sh` asks whether the Pi should start in Lychee Desktop from now on; `--default` or `--no-default` answers that beforehand, for example `curl -fsSL …/install.sh | sudo sh -s -- --default`.
+- The basic apps of Raspberry Pi OS (browser, files, terminal, text editor, VLC, Geany) are recommended by the package; later they move to a metapackage of their own, `lychee-apps`. Thonny and OpenHantek are left out.
+- The optional apps (Raspberry Pi's "Recommended Software") come through the Workshop app.
+- Raspberry Pi's Control Centre, panel and appearance settings are not installed; Settings takes their place.
 
 ### 5.4 Image
 
-A ready-made image "Lychee Desktop for Raspberry Pi OS" made with **[rpi-image-gen](https://github.com/raspberrypi/rpi-image-gen)**, Raspberry Pi's own tool, **based on Raspberry Pi OS Lite**. Lychee Desktop is always on it and is the default desktop. On the first start the Setup app asks whether the normal Raspberry Pi desktop should be added (about 1 GB to download, so it needs internet); that can also be done or undone later in Settings. Raspberry Pi Imager cannot ask this itself: it only knows its fixed settings. Mind the name (see §8): the image must not be presented as Raspberry Pi OS itself.
+A ready-made image "Lychee Desktop for Raspberry Pi OS" made with **[rpi-image-gen](https://github.com/raspberrypi/rpi-image-gen)**, Raspberry Pi's own tool, **based on Raspberry Pi OS Lite**. Lychee Desktop is the only desktop on it. Mind the name (see §8): the image must not be presented as Raspberry Pi OS itself.
 
-Because Lite has no desktop, Lychee brings everything it needs itself (see §5.3): the login system and login screen, labwc, sound, network, VNC, fonts and, in `lychee-apps`, the basic apps.
+Because Lite has no desktop, Lychee brings everything it needs itself (see §5.3). Mind VNC: `raspi-config nonint do_vnc 0` only chooses wayvnc while labwc is running; before that it installs RealVNC for X11. So the image turns on `wayvnc.service` directly instead of through `raspi-config`.
 
 The image keeps the first-start setup of Raspberry Pi OS (cloud-init), so Raspberry Pi Imager can set the user, password, Wi-Fi, SSH, time zone and keyboard. A small list for Imager on our GitHub Pages lets Imager show "Lychee Desktop" as a choice with those settings.
 
@@ -254,14 +254,15 @@ The image keeps the first-start setup of Raspberry Pi OS (cloud-init), so Raspbe
 **Before the first test image:**
 
 1. ✓ Session renamed to `lychee`, Lychee as the default desktop on request (0.1.2)
-2. Lychee on Raspberry Pi OS Lite: everything it needs as dependencies, `lychee-apps` for the basic apps, tested on a fresh Lite card
-3. Settings app: screen, login, theme, language, and the existing pages for interfaces, access and time (without double work)
-4. Setup app for the first start, reusing pages from Settings; adding the Raspberry Pi desktop or not
+2. ✓ Lychee on Raspberry Pi OS Lite only, without the Raspberry Pi desktop or a switch, tested on a fresh Lite card (0.2.0)
+3. Settings app: our own Control Centre (§3.3), reusing the existing pages for interfaces, access and time
+4. Setup app for the first start, reusing pages from Settings
 5. A login screen and lock screen of our own
-6. The Qt theme, so Qt apps match too
-7. More languages
-8. Image build with rpi-image-gen on Lite, the list for Raspberry Pi Imager, and the release workflow
-9. Tests on a Pi 4 (4 GB) and a Pi 5, from a fresh card, with settings from Raspberry Pi Imager
+6. Workshop for the optional apps, and `lychee-apps` with the basic apps
+7. The Qt theme, so Qt apps match too
+8. More languages
+9. Image build with rpi-image-gen on Lite, the list for Raspberry Pi Imager, and the release workflow
+10. Tests on a Pi 4 (4 GB) and a Pi 5, from a fresh card, with settings from Raspberry Pi Imager
 
 ---
 
@@ -270,7 +271,7 @@ The image keeps the first-start setup of Raspberry Pi OS (cloud-init), so Raspbe
 ```
 LycheeDesktop/
 ├── shell/                  Lychee Shell (QML on Quickshell)
-├── session/                session, start script, labwc settings, switch, root helpers
+├── session/                session, start script, labwc and login-screen settings, root helpers
 ├── themes/                 GTK, Qt and labwc themes
 ├── branding/               logo, wallpapers
 ├── apps/
@@ -310,13 +311,13 @@ LycheeDesktop/
 | # | Point | Approach |
 |---|---|---|
 | 1 | **Depending on Raspberry Pi OS.** An update of their labwc, login screen or settings can affect us. | Change as few of their files as possible; test after every big Raspberry Pi OS update. |
-| 2 | **Desktop choice at login.** The Raspberry Pi OS login screen (`pi-greeter`) always starts lightdm's default desktop and ignores the choice per user. | The switch button sets that default (`user-session`) and restarts lightdm, through a small helper with a sudo rule for only these two choices. Maybe a login screen of our own later. |
+| 2 | **Desktop choice at login.** Until 0.2.0 Lychee sat next to the Raspberry Pi desktop, with a switch button. | Done: Lychee is the only desktop, on Lite; the switch is gone. |
 | 3 | **Keyring with automatic login.** Chromium asks to unlock the keyring. | To look into in phase 3; known behaviour in the Raspberry Pi desktop too. |
 | 4 | **Maintaining a shell of our own** | Keep it small: only what is in the mock-ups. No plugin system in version 1. |
 | 5 | **Chromium theming** through GTK is limited | Accept it; maybe a Chromium theme of our own. |
 | 6 | **Trademark and name.** "Raspberry Pi" is a trademark. | Write "Lychee Desktop for Raspberry Pi OS", never as if it comes from Raspberry Pi itself. Do not call an image "Raspberry Pi OS". Still check the name Lychee Desktop officially (EUIPO/BOIP). |
 | 7 | **Licence** | Decided: code and images under **GPL-3.0-or-later** (`LICENSE`); a changed version is distributed under a name and logo of its own. |
-| 8 | **Session name.** Until 0.1.2 the session was called `lycheeos`, from the LycheeOS days. | Done: renamed to `lychee` (`XDG_CURRENT_DESKTOP=Lychee`). The package moves the saved choice in `lightdm.conf`, the login screen, `~/.dmrc` and AccountsService on upgrade, and `lychee-switch` still accepts `lycheeos`. |
+| 8 | **Session name.** Until 0.1.2 the session was called `lycheeos`, from the LycheeOS days. | Done: renamed to `lychee` (`XDG_CURRENT_DESKTOP=Lychee`). The package moves the saved choice in `lightdm.conf`, the login screen, `~/.dmrc` and AccountsService on upgrade. |
 
 ### Decisions
 
@@ -325,7 +326,7 @@ LycheeDesktop/
 - [x] **Raspberry Pi OS as the base, a desktop instead of a distribution of our own** — 16 December 2026
 - [x] **Name: Lychee Desktop** — 16 December 2026
 - [x] **Repository and project folder are called LycheeDesktop** — 16 December 2026
-- [x] **Installs on any Raspberry Pi OS (with or without desktop), Raspberry Pi desktop optional and removable; an image with a choice as the end goal** — 16 December 2026
+- [x] ~~Installs on any Raspberry Pi OS (with or without desktop)~~ → **Only on Raspberry Pi OS Lite, as the only desktop; our own Control Centre; no Raspberry Pi desktop and no switch** — 16 December 2026
 - [x] **Themes before packages** (a visible result first; the packages then take the themes along at once) — 16 December 2026
 - [x] **Our own apps and shell in all Raspberry Pi OS languages, following the system language** — 16 December 2026
 - [x] **Package repository on GitHub Pages**, signed by GitHub Actions — 16 December 2026

@@ -1,0 +1,3 @@
+# The login screen, for now the Raspberry Pi one, in a small labwc of its own.
+/usr/sbin/pi-greeter &
+/usr/bin/kanshi &
