@@ -16,7 +16,8 @@ if [ -z "$LYCHEE_TEST" ]; then
     /usr/bin/lxsession-xdg-autostart &
 fi
 
-# LYCHEE_DIR comes from lycheeos-session; the test window has none
-[ -n "$LYCHEE_DIR" ] || { [ -d "$HOME/lycheeos/shell" ] && LYCHEE_DIR="$HOME/lycheeos" || LYCHEE_DIR=/usr/share/lychee; }
+# LYCHEE_DIR comes from lychee-session; the test window has none
+[ -n "$LYCHEE_DIR" ] || { [ -d "$HOME/lychee/shell" ] && LYCHEE_DIR="$HOME/lychee" || LYCHEE_DIR=/usr/share/lychee; }
 export LYCHEE_DIR
+echo "$LYCHEE_DIR" > "$state/dir"
 qs -p "$LYCHEE_DIR/shell" > "$state/shell.log" 2>&1 &

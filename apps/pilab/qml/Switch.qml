@@ -13,7 +13,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: height / 2
-        color: root.on ? thema.accent : "#D5D8E0"
+        color: root.on ? theme.accent : "#D5D8E0"
         Behavior on color { ColorAnimation { duration: 150 } }
 
         Rectangle {

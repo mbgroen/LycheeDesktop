@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Wissel naar Lychee Desktop
-Comment=Sluit alle apps en start Lychee Desktop
-Exec=lycheeos-wissel --vraag lycheeos
-Icon=lycheeos
-Terminal=false
-Categories=Settings;DesktopSettings;

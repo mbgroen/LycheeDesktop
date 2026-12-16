@@ -1,0 +1,51 @@
+# Workflow
+
+How we build Lychee Desktop step by step, with small changes you can review, test and undo.
+
+## Who does what
+
+- **Claude** writes the code, makes branches and pull requests, and puts changes on the test Pi.
+- **You** test on the Pi, look at the pull request and decide: merge, change or throw away.
+
+## Branches
+
+```
+main       ●───────────────●───────────────●      stable: always works, published as packages
+            \             /               /
+develop      ●───●───●───●───●───●───●───●        development: runs on the test Pi
+                  \     /       \     /
+feature/…          ●───●         ●───●            one topic per branch
+```
+
+| Branch | Purpose | Rules |
+|---|---|---|
+| `main` | The stable version. Everything in it works. Every push builds a package for the [package repository](technical-design.md#52-installing). | Only from `develop`, when a step is finished and tested. |
+| `develop` | Where the work comes together. This runs on the test Pi. | Only through pull requests from `feature/…` or `fix/…`. |
+| `feature/<topic>` | One new part, for example `feature/top-bar`. | Keep it small: three small ones rather than one big one. |
+| `fix/<topic>` | Fixing a bug, for example `fix/clock-time-zone`. | |
+
+## A change, from start to finish
+
+1. Claude makes a branch from `develop`, for example `feature/top-bar`.
+2. Claude writes the code, puts it on the test Pi and takes a screenshot.
+3. Claude opens a **pull request** to `develop` with an explanation and a screenshot.
+4. You look on the Pi and in the pull request.
+5. Good? Then it is **merged** (squash) and the branch is deleted. Not good? You say what should change.
+6. When a step is finished, `develop` goes to `main`, and GitHub Actions publishes a new package.
+
+## Language
+
+The repository is in English: code, comments, file names, commands, documentation, commit messages and pull requests. Lychee Desktop itself follows the language of Raspberry Pi OS (see [Languages](technical-design.md#37-languages)).
+
+## Commits
+
+Short, clear messages in English that start with what changed:
+
+```
+Top bar: add clock and date
+Themes: make the Kiwi colours lighter
+```
+
+## Versions
+
+`0.x` during development. The version in `packaging/VERSION`, plus the time and commit, is the package version, for example `0.1.1~202612161549.97aec3f`.

@@ -1,0 +1,81 @@
+#!/bin/sh
+# Switches between Lychee Desktop and the normal Raspberry Pi desktop.
+#
+#   lychee-switch lycheeos            switch to Lychee Desktop now
+#   lychee-switch pi                  switch to the Raspberry Pi desktop now
+#   lychee-switch --ask lycheeos      ask first (used by the menu item)
+#   lychee-switch --choose-only pi    only remember the choice
+#   lychee-switch                     show the current choice
+#
+# Switching closes all apps, restarts the login system and, with automatic
+# login, logs you straight back in to the chosen desktop.
+set -e
+
+ask=no
+now=yes
+case "$1" in
+  --ask) ask=yes; shift ;;
+  --choose-only) now=no; shift ;;
+esac
+
+# Where Lychee lives: the installed package, or a copy in ~/lychee while developing
+lychee_dir() {
+  if [ -n "${LYCHEE_DIR:-}" ]; then echo "$LYCHEE_DIR"
+  elif [ -d "$HOME/lychee/shell" ]; then echo "$HOME/lychee"
+  else echo /usr/share/lychee; fi
+}
+
+# The question on screen follows the system language (more languages later)
+case "${LANG:-}" in
+  nl*) t_title="Wisselen van bureaublad"; t_ok="Wisselen"; t_cancel="Annuleren"
+       t_lychee="Lychee Desktop"; t_pi="het Raspberry Pi-bureaublad"
+       t_text="Alle apps worden gesloten en daarna start %s.\n\nSla eerst je werk op." ;;
+  *)   t_title="Switch desktop"; t_ok="Switch"; t_cancel="Cancel"
+       t_lychee="Lychee Desktop"; t_pi="the Raspberry Pi desktop"
+       t_text="All apps will be closed, then %s starts.\n\nSave your work first." ;;
+esac
+
+user_path="/org/freedesktop/Accounts/User$(id -u)"
+log="$HOME/.cache/lychee/switch.log"
+mkdir -p "$(dirname "$log")"
+note() { echo "$(date '+%F %T') $*" >> "$log"; }
+
+case "${1:-}" in
+  "")
+    sed -n 's/^user-session=/Chosen desktop: /p' /etc/lightdm/lightdm.conf
+    exit 0 ;;
+  lycheeos) session=lycheeos; label="$t_lychee" ;;
+  pi)       session=rpd-labwc; label="$t_pi" ;;
+  *) echo "Usage: $0 [--ask|--choose-only] lycheeos|pi" >&2; exit 1 ;;
+esac
+
+if [ "$ask" = yes ]; then
+  # shellcheck disable=SC2059
+  zenity --question --title="$t_title" --width=360 \
+    --text="$(printf "$t_text" "$label")" \
+    --ok-label="$t_ok" --cancel-label="$t_cancel" || exit 0
+fi
+
+note "switch to $session (now=$now)"
+
+# The Raspberry Pi desktop gets its own app theme back
+if [ "$session" = rpd-labwc ]; then
+  sh "$(lychee_dir)/session/lychee-gtk" pi || true
+fi
+
+# Remember the choice for your account.
+busctl call org.freedesktop.Accounts "$user_path" org.freedesktop.Accounts.User SetXSession s "$session" || true
+busctl call org.freedesktop.Accounts "$user_path" org.freedesktop.Accounts.User SetSession s "$session" || true
+printf '[Desktop]\nSession=%s\n' "$session" > "$HOME/.dmrc"
+
+# Set it for the login screen; --restart also switches right away.
+if [ "$now" = yes ]; then
+  note "restarting the login system"
+  sudo -n /usr/libexec/lychee/lychee-login-choice "$session" --restart && exit 0
+else
+  sudo -n /usr/libexec/lychee/lychee-login-choice "$session" && { echo "Chosen: $label. This takes effect the next time the Pi starts."; exit 0; }
+fi
+
+note "failed: no permission to update the login screen"
+echo "Could not switch: no permission to update the login screen." >&2
+exit 1

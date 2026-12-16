@@ -1,0 +1,41 @@
+#!/bin/sh
+# Starts the Lychee Desktop: labwc with Lychee Shell.
+# The login screen runs this when you choose "Lychee Desktop".
+
+# Same basics as the Raspberry Pi desktop (menus, Qt theme, Desktop folder).
+[ -f /usr/bin/setup_env ] && . /usr/bin/setup_env
+
+# Keyboard layout, cursor and the like: first the system settings,
+# then your own (as set in the Raspberry Pi control centre).
+set -a
+[ -f /etc/xdg/labwc/environment ] && . /etc/xdg/labwc/environment
+[ -f "$HOME/.config/labwc/environment" ] && . "$HOME/.config/labwc/environment"
+set +a
+
+export DESKTOP_SESSION=lycheeos
+export XDG_CURRENT_DESKTOP=LycheeOS:labwc:wlroots
+export XDG_SESSION_DESKTOP=lycheeos
+
+# Graphics settings the Raspberry Pi desktop also uses.
+if command -v raspi-config >/dev/null && raspi-config nonint is_pi; then
+    export WLR_DRM_FORCE_LIBLIFTOFF=1
+    raspi-config nonint gpu_has_mmu || export WLR_RENDERER=pixman
+fi
+
+# Where the shell and settings are: the installed package in /usr/share/lychee,
+# or a copy in ~/lychee while developing (put there by tools/to-pi.sh).
+if [ -z "${LYCHEE_DIR:-}" ]; then
+    if [ -d "$HOME/lychee/shell" ]; then LYCHEE_DIR="$HOME/lychee"; else LYCHEE_DIR=/usr/share/lychee; fi
+fi
+export LYCHEE_DIR
+
+# Settings saved under older names
+config="$HOME/.config/lychee"
+[ -f "$config/thema" ] && [ ! -f "$config/theme" ] && mv "$config/thema" "$config/theme"
+
+/usr/bin/labwc -C "$LYCHEE_DIR/session/labwc" "$@"
+status=$?
+
+# Leaving Lychee Desktop: the Raspberry Pi desktop gets its own app theme back
+sh "$LYCHEE_DIR/session/lychee-gtk" pi
+exit $status

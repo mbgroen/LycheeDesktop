@@ -21,16 +21,16 @@ PanelWindow {
     property bool confirmWifiOff: false
 
     readonly property var powerActions: [
-        { key: "wissel", icon: Icons.swap, label: "Pi-bureaublad",
+        { key: "switch", icon: Icons.swap, label: "Pi-bureaublad",
           question: "Naar het Raspberry Pi-bureaublad? Apps worden gesloten.", yes: "Wisselen",
-          command: ["lycheeos-wissel", "pi"] },
-        { key: "afmelden", icon: Icons.logout, label: "Afmelden",
+          command: ["lychee-switch", "pi"] },
+        { key: "logout", icon: Icons.logout, label: "Afmelden",
           question: "Afmelden? Open apps worden gesloten.", yes: "Afmelden",
           command: ["labwc", "--exit"] },
-        { key: "herstarten", icon: Icons.restart, label: "Herstarten",
+        { key: "restart", icon: Icons.restart, label: "Herstarten",
           question: "De Raspberry Pi opnieuw opstarten?", yes: "Herstarten",
           command: ["systemctl", "reboot"] },
-        { key: "uit", icon: Icons.power, label: "Uitzetten",
+        { key: "poweroff", icon: Icons.power, label: "Uitzetten",
           question: "De Raspberry Pi uitzetten? Haal daarna pas de stroom eraf.", yes: "Uitzetten",
           command: ["systemctl", "poweroff"] }
     ]

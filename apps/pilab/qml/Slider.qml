@@ -20,7 +20,7 @@ Item {
             width: Math.max(height, track.width * Math.max(0, Math.min(1, root.value)))
             height: parent.height
             radius: 4
-            color: thema.accent
+            color: theme.accent
         }
     }
 

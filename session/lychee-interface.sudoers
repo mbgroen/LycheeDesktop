@@ -1,0 +1,3 @@
+# Lets users in the sudo group turn I²C, SPI, serial and 1-Wire on or off
+# from Pi Lab without a password. Only these exact commands are allowed.
+%sudo ALL=(root) NOPASSWD: /usr/libexec/lychee/lychee-interface i2c on, /usr/libexec/lychee/lychee-interface i2c off, /usr/libexec/lychee/lychee-interface spi on, /usr/libexec/lychee/lychee-interface spi off, /usr/libexec/lychee/lychee-interface serial on, /usr/libexec/lychee/lychee-interface serial off, /usr/libexec/lychee/lychee-interface 1wire on, /usr/libexec/lychee/lychee-interface 1wire off

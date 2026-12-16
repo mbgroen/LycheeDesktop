@@ -1,0 +1,30 @@
+#!/bin/sh
+# Date and time for the calendar under the clock in Lychee Desktop.
+# Runs as root via sudo; checks every choice itself (see the sudoers file).
+#
+#   lychee-time automatic on|off          time from the internet (NTP)
+#   lychee-time set 2026-12-16 14:30      set date and time by hand
+#   lychee-time zone Europe/Amsterdam     time zone
+#
+# Exit status 3 means: automatic time is still on.
+set -eu
+
+[ "$(id -u)" -eq 0 ] || { echo "Run this with sudo." >&2; exit 1; }
+
+case "${1:-}" in
+  automatic)
+    case "${2:-}" in on) timedatectl set-ntp true ;; off) timedatectl set-ntp false ;; *) echo "Choose on or off." >&2; exit 2 ;; esac ;;
+  set)
+    date="${2:-}"; time="${3:-}"
+    echo "$date" | grep -Eq '^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$' || { echo "Date as YYYY-MM-DD." >&2; exit 2; }
+    echo "$time" | grep -Eq '^([01][0-9]|2[0-3]):[0-5][0-9]$' || { echo "Time as HH:MM." >&2; exit 2; }
+    [ "$(timedatectl show -p NTP --value)" = "no" ] || { echo "Turn off automatic time first." >&2; exit 3; }
+    timedatectl set-time "$date $time:00" ;;
+  zone)
+    zone="${2:-}"
+    echo "$zone" | grep -Eq '^[A-Za-z0-9_+-]+(/[A-Za-z0-9_+-]+)*$' || { echo "Unknown time zone." >&2; exit 2; }
+    timedatectl list-timezones | grep -qx "$zone" || { echo "Unknown time zone." >&2; exit 2; }
+    timedatectl set-timezone "$zone" ;;
+  *)
+    echo "Usage: lychee-time automatic on|off | set YYYY-MM-DD HH:MM | zone Region/City" >&2; exit 2 ;;
+esac

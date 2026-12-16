@@ -31,7 +31,7 @@ PanelWindow {
             anchors.centerIn: parent
             spacing: 10
 
-            // Search field: opens Kompas
+            // Search field: opens Compass
             Rectangle {
                 width: 200; height: 50; radius: 15
                 border.color: searchMouse.containsMouse ? Theme.accent : "transparent"
@@ -41,7 +41,7 @@ PanelWindow {
                     anchors.fill: parent
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: ShellState.kompasOpen = true
+                    onClicked: ShellState.compassOpen = true
                 }
                 anchors.verticalCenter: parent.verticalCenter
                 color: Qt.rgba(1, 1, 1, 0.85)

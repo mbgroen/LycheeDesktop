@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Builds the lychee-desktop package on the test Pi and puts it in build/.
+#
+#   tools/package.sh            build
+#   tools/package.sh install    build and install it on the Pi
+#
+# The version is packaging/VERSION plus the time (UTC, like the package
+# repository) and the commit; ".modified" when there are uncommitted changes.
+set -euo pipefail
+. "$(dirname "$0")/lib.sh"
+
+base=$(cat "$REPO_DIR/packaging/VERSION")
+version="$base~$(date -u +%Y%m%d%H%M).$(git -C "$REPO_DIR" rev-parse --short HEAD)"
+[ -z "$(git -C "$REPO_DIR" status --porcelain -- shell session themes branding apps packaging)" ] || version="$version.modified"
+
+pi 'rm -rf ~/lychee-build && mkdir -p ~/lychee-build/src ~/lychee-build/out'
+rsync -az -e "ssh ${SSH_OPTS[*]}" --exclude __pycache__ \
+    "$REPO_DIR/shell" "$REPO_DIR/session" "$REPO_DIR/themes" "$REPO_DIR/branding" \
+    "$REPO_DIR/apps" "$REPO_DIR/packaging" "$PI:lychee-build/src/"
+deb=$(pi "sh ~/lychee-build/src/packaging/build.sh '$version' ~/lychee-build/out")
+mkdir -p "$REPO_DIR/build"
+scp -q "${SSH_OPTS[@]}" "$PI:$deb" "$REPO_DIR/build/"
+echo "$REPO_DIR/build/$(basename "$deb")"
+
+if [ "${1:-}" = install ]; then
+    pi "sudo -n sh ~/lychee-build/src/packaging/install.sh $deb"
+fi
