@@ -1,8 +1,8 @@
 import QtQuick
 
-// The two pages of Pi Lab. Shown in the top-left corner of each page.
+// The pages of Pi Lab. Shown in the top-left corner of each page.
 Seg {
-    width: 250
+    width: 330
     implicitHeight: 30
-    options: [{ value: "pinnen", label: "Pinnen" }, { value: "aansluitingen", label: "Aansluitingen" }]
+    options: [{ value: "pinnen", label: qsTr("Pinnen") }, { value: "aansluitingen", label: qsTr("Aansluitingen") }, { value: "projecten", label: qsTr("Projecten") }]
 }

@@ -24,6 +24,9 @@ Window {
 
     property int selectedPin: startPin
     property string page: startPage
+    // Pins shown for a project: { pin: what is connected there }, and its name
+    property var highlight: ({})
+    property string highlightTitle: ""
     onPageChanged: aansluitingen.setWatching(page === "aansluitingen")
     Component.onCompleted: aansluitingen.setWatching(page === "aansluitingen")
     readonly property var sel: gpio.pins.find(p => p.pin === selectedPin) ?? gpio.pins[0]
@@ -37,12 +40,13 @@ Window {
         if (p.mode === "alt") return violet;
         if (p.mode === "out") return p.level ? thema.accent : "transparent";
         if (p.mode === "in") return p.level ? green : "transparent";
+        if (p.mode === "pwm") { const c = Qt.color(thema.accent); return Qt.rgba(c.r, c.g, c.b, 0.15 + 0.85 * p.duty / 100); }
         return "transparent";
     }
     function ring(p) {
         if (p.kind === "gnd") return "#5B6072";
         if (p.kind !== "gpio" || p.locked || p.mode === "alt") return fill(p);
-        if (p.mode === "out") return thema.accent;
+        if (p.mode === "out" || p.mode === "pwm") return thema.accent;
         if (p.mode === "in") return green;
         return "#9DA2B6";
     }
@@ -58,6 +62,11 @@ Window {
                  + where + ", met een weerstand naar de led\n"
                  + "led = LED(" + p.gpio + ")\n\n"
                  + "while True:\n    led.on()\n    sleep(1)\n    led.off()\n    sleep(1)\n";
+        if (p.mode === "pwm")
+            return "from gpiozero import PWMOutputDevice\nfrom signal import pause\n\n"
+                 + where + "\n"
+                 + "pwm = PWMOutputDevice(" + p.gpio + ", frequency=" + p.freq + ")\n\n"
+                 + "pwm.value = " + (p.duty / 100).toFixed(2) + "    # aan-tijd van 0 tot 1\n\npause()\n";
         if (p.mode === "in") {
             const arg = p.pull === "pd" ? ", pull_up=False" : p.pull === "pn" ? ", pull_up=None, active_state=True" : "";
             const to = p.pull === "pd" ? ", knop naar 3,3 V" : p.pull === "pn" ? ", zonder interne weerstand" : ", knop naar GND";
@@ -103,7 +112,7 @@ Window {
                 height: 30
                 visible: gpio.changedPins > 0
                 icon: win.undoIcon
-                label: gpio.changedPins === 1 ? "Pin terugzetten" : "Alles terugzetten"
+                label: qsTr("Terug")   // puts back every pin Pi Lab changed
                 onClicked: gpio.restore()
             }
 
@@ -144,8 +153,42 @@ Window {
                 }
             }
 
+            // The project whose wiring is shown
+            Rectangle {
+                visible: win.highlightTitle !== ""
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.bottom: parent.bottom
+                anchors.bottomMargin: 10
+                width: projectRow.implicitWidth + 24
+                height: 32
+                radius: 16
+                color: thema.soft
+                Row {
+                    id: projectRow
+                    anchors.centerIn: parent
+                    spacing: 10
+                    Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: qsTr("Aansluiten voor: %1").arg(win.highlightTitle)
+                        font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold; color: thema.dark
+                    }
+                    Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: qsTr("Klaar")
+                        font.family: "Inter"; font.pixelSize: 12; font.weight: Font.Bold; color: thema.accent
+                        MouseArea {
+                            anchors.fill: parent
+                            anchors.margins: -6
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: { win.highlight = ({}); win.highlightTitle = ""; }
+                        }
+                    }
+                }
+            }
+
             // Legend (power and GND are named next to their pins)
             Row {
+                visible: win.highlightTitle === ""
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.bottom: parent.bottom
                 anchors.bottomMargin: 14
@@ -251,6 +294,26 @@ Window {
                     }
                 }
 
+                // What the shown project connects here
+                Rectangle {
+                    visible: win.highlight[detail.p.pin] !== undefined
+                    width: parent.width
+                    height: projectText.implicitHeight + 16
+                    radius: 10
+                    color: thema.soft
+                    Text {
+                        id: projectText
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        anchors.verticalCenter: parent.verticalCenter
+                        anchors.leftMargin: 12
+                        anchors.rightMargin: 12
+                        wrapMode: Text.WordWrap
+                        text: win.highlightTitle + ": " + (win.highlight[detail.p.pin] ?? "")
+                        font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold; color: thema.dark
+                    }
+                }
+
                 // What a power pin, an ID pin or a busy pin is
                 Text {
                     visible: !detail.free
@@ -275,7 +338,7 @@ Window {
                         width: parent.width
                         implicitHeight: 34
                         value: detail.p.mode
-                        options: [{ value: "off", label: "Niet gebruikt" }, { value: "in", label: "Ingang" }, { value: "out", label: "Uitgang" }]
+                        options: [{ value: "off", label: "Niet gebruikt" }, { value: "in", label: "Ingang" }, { value: "out", label: "Uitgang" }, { value: "pwm", label: "PWM" }]
                         onPicked: v => gpio.setMode(detail.p.gpio, v)
                     }
                 }
@@ -302,6 +365,70 @@ Window {
                         anchors.verticalCenter: parent.verticalCenter
                         on: detail.p.level
                         onClicked: gpio.setLevel(detail.p.gpio, !detail.p.level)
+                    }
+                }
+
+                // PWM: how much of the time the pin is on, and how often it switches.
+                // Kept generic: a led gets brighter, a motor or fan turns faster.
+                Rectangle {
+                    visible: detail.free && detail.p.mode === "pwm"
+                    width: parent.width
+                    height: pwmBody.implicitHeight + 24
+                    radius: 14
+                    color: thema.soft
+                    Column {
+                        id: pwmBody
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        anchors.top: parent.top
+                        anchors.margins: 12
+                        anchors.leftMargin: 16
+                        anchors.rightMargin: 16
+                        spacing: 6
+                        Item {
+                            width: parent.width
+                            height: 20
+                            Text { text: qsTr("Aan-tijd"); font.family: "Inter"; font.pixelSize: 15; font.weight: Font.Bold; color: thema.dark }
+                            Text {
+                                anchors.right: parent.right
+                                text: detail.p.duty + "%"
+                                font.family: "Inter"; font.pixelSize: 15; font.weight: Font.Bold; color: thema.dark
+                            }
+                        }
+                        Slider {
+                            width: parent.width
+                            value: detail.p.duty / 100
+                            onMoved: v => gpio.setPwm(detail.p.gpio, Math.round(v * 100))
+                        }
+                        Text {
+                            width: parent.width
+                            wrapMode: Text.WordWrap
+                            text: qsTr("Meer aan-tijd: een led brandt feller, een motor draait sneller.")
+                            font.family: "Inter"; font.pixelSize: 11; color: win.muted
+                        }
+                        Item {
+                            width: parent.width
+                            height: 30
+                            Text {
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: qsTr("Frequentie")
+                                font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold; color: thema.dark
+                            }
+                            Seg {
+                                anchors.right: parent.right
+                                width: 240
+                                implicitHeight: 30
+                                value: String(detail.p.freq)
+                                options: [{ value: "50", label: "50 Hz" }, { value: "200", label: "200 Hz" }, { value: "1000", label: "1000 Hz" }]
+                                onPicked: v => gpio.setFrequency(detail.p.gpio, Number(v))
+                            }
+                        }
+                        Text {
+                            width: parent.width
+                            wrapMode: Text.WordWrap
+                            text: qsTr("Servo 50 Hz · led 200 Hz · motor of ventilator 1000 Hz")
+                            font.family: "Inter"; font.pixelSize: 11; color: win.muted
+                        }
                     }
                 }
 
@@ -335,8 +462,7 @@ Window {
                     wrapMode: Text.WordWrap
                     lineHeight: 1.3
                     font.family: "Inter"; font.pixelSize: 13; color: win.ink
-                    text: "Deze pin doet nu niets. Kies Ingang om iets te meten, zoals een knop, of Uitgang om iets aan te sturen, zoals een led."
-                        + (detail.p.role === "PWM" ? " Deze pin kan ook PWM, bijvoorbeeld om een led te dimmen." : "")
+                    text: "Deze pin doet nu niets. Kies Ingang om iets te meten, zoals een knop, Uitgang om iets aan te sturen, zoals een led, of PWM om een led te dimmen."
                 }
             }
 
@@ -353,6 +479,7 @@ Window {
                 color: showCode ? "#1C2033" : "#F6F7FA"
 
                 readonly property bool showCode: detail.free && detail.p.mode !== "off"
+                clip: true
                 property bool copied: false
                 Timer { id: copiedTimer; interval: 1800; onTriggered: codeCard.copied = false }
 
@@ -413,7 +540,7 @@ Window {
                         icon: win.codeIcon
                         label: "Openen in Thonny"
                         onClicked: {
-                            const file = (detail.p.mode === "out" ? "led" : "knop") + "_gpio" + detail.p.gpio;
+                            const file = ({ out: "led", in: "knop", pwm: "pwm" })[detail.p.mode] + "_gpio" + detail.p.gpio;
                             if (!gpio.openInThonny(file, codeText.text)) toast.show("Thonny kon niet worden gestart.");
                         }
                     }
@@ -429,6 +556,23 @@ Window {
         visible: win.page === "aansluitingen"
         page: win.page
         onPagePicked: v => win.page = v
+    }
+
+    // ---- page 3: starter projects -------------------------------------------
+    Projecten {
+        anchors.fill: parent
+        anchors.margins: 18
+        visible: win.page === "projecten"
+        page: win.page
+        onPagePicked: v => win.page = v
+        onShowPins: (wiring, title) => {
+            const h = {};
+            for (const w of wiring) h[w[0]] = w[1];
+            win.highlight = h;
+            win.highlightTitle = title;
+            win.selectedPin = wiring[0][0];
+            win.page = "pinnen";
+        }
     }
 
     // ---- a message at the bottom when something did not work --------------
@@ -463,6 +607,7 @@ Window {
         if (p.mode === "alt") return p.alt;
         if (p.mode === "out") return p.level ? "aan" : "uit";
         if (p.mode === "in") return p.level ? "hoog" : "laag";
+        if (p.mode === "pwm") return p.duty + "%";
         return "";
     }
 
@@ -508,7 +653,10 @@ Window {
         width: 170
         height: 19
         radius: 6
+        readonly property bool inProject: win.highlight[p.pin] !== undefined
         color: chosen ? thema.soft : (area.containsMouse ? "#F4F5F8" : "transparent")
+        border.color: inProject ? thema.accent : "transparent"
+        border.width: inProject ? 1.5 : 0
 
         Row {
             anchors.verticalCenter: parent.verticalCenter
