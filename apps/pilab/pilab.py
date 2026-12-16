@@ -14,12 +14,63 @@ import subprocess
 import sys
 from pathlib import Path
 
-from PySide6.QtCore import (QFileSystemWatcher, QObject, QProcess, Property,
-                            QTimer, QUrl, Signal, Slot)
+from PySide6.QtCore import (QFileSystemWatcher, QLocale, QObject, QProcess, Property,
+                            QTimer, QTranslator, QUrl, Signal, Slot)
 from PySide6.QtGui import QGuiApplication, QIcon
 from PySide6.QtQml import QQmlApplicationEngine
 
 HERE = Path(__file__).resolve().parent
+
+
+# ---- languages ----------------------------------------------------------------
+# Texts in the code are English. i18n/<language>.json holds the translations,
+# as "English": "translation"; the language follows the system (LANGUAGE,
+# LC_ALL, LC_MESSAGES, LANG). qsTr() in QML and _() here use the same list.
+
+def system_languages():
+    raw = (os.environ.get("LANGUAGE") or os.environ.get("LC_ALL")
+           or os.environ.get("LC_MESSAGES") or os.environ.get("LANG") or "")
+    out = []
+    for part in raw.split(":"):
+        full = part.split(".")[0].split("@")[0]
+        if not full or full in ("C", "POSIX"):
+            continue
+        short = full.split("_")[0]
+        if short == "en":
+            break   # English chosen before any other language
+        for lang in (full, short):
+            if lang not in out:
+                out.append(lang)
+    return out
+
+
+def load_translations():
+    for lang in system_languages():
+        try:
+            return json.loads((HERE / "i18n" / (lang + ".json")).read_text())
+        except (OSError, ValueError):
+            continue
+    return {}
+
+
+TRANSLATIONS = load_translations()
+
+
+def _(text):
+    t = TRANSLATIONS.get(text)
+    return t if isinstance(t, str) and t else text
+
+
+class Translator(QTranslator):
+    """Lets qsTr() in QML use the same translations."""
+    def isEmpty(self):
+        return not TRANSLATIONS
+
+    def translate(self, context, source, disambiguation=None, n=-1):
+        t = TRANSLATIONS.get(source)
+        if isinstance(t, list) and len(t) >= 2:
+            return t[0] if n == 1 else t[1]
+        return t if isinstance(t, str) and t else None   # None: keep the English text
 
 # The 40-pin header, in physical order: (pin, GPIO number or power kind).
 HEADER = [
@@ -34,9 +85,9 @@ HEADER = [
 
 # What a pin is known for, shown as a small tag next to it.
 ROLES = {
-    2: "I²C SDA", 3: "I²C SCL", 4: "1-Wire", 14: "Serieel TX", 15: "Serieel RX",
+    2: "I²C SDA", 3: "I²C SCL", 4: "1-Wire", 14: _("Serial TX"), 15: _("Serial RX"),
     10: "SPI MOSI", 9: "SPI MISO", 11: "SPI SCLK", 8: "SPI CE0", 7: "SPI CE1",
-    0: "ID-chip", 1: "ID-chip", 12: "PWM", 13: "PWM", 18: "PWM", 19: "PWM",
+    0: _("ID chip"), 1: _("ID chip"), 12: "PWM", 13: "PWM", 18: "PWM", 19: "PWM",
 }
 
 # Software PWM: how often per second the pin goes on and off.
@@ -176,10 +227,10 @@ class Pins(QObject):
 
     def _may_change(self, gpio):
         if gpio in LOCKED or not 0 <= gpio <= 27:
-            self.failed.emit("Deze pin is van de ID-chip van een HAT en blijft zoals hij is.")
+            self.failed.emit(_("This pin belongs to the ID chip of a HAT and stays as it is."))
             return False
         if self._gpio.get(gpio, {}).get("mode") == "alt":
-            self.failed.emit("Deze pin is in gebruik door een andere functie.")
+            self.failed.emit(_("This pin is in use by another function."))
             return False
         if gpio not in self._original:
             s = self._gpio.get(gpio, {})
@@ -194,7 +245,7 @@ class Pins(QObject):
         self._stop_pwm(gpio)
         result = subprocess.run(["pinctrl", "set", str(gpio), *words], capture_output=True, text=True)
         if result.returncode != 0:
-            self.failed.emit("Kon de pin niet instellen: " + (result.stderr.strip() or "onbekende fout"))
+            self.failed.emit(_("Could not set the pin: %s") % (result.stderr.strip() or _("unknown error")))
         self.refresh()
         self.changed.emit()
 
@@ -233,7 +284,7 @@ class Pins(QObject):
             lgpio.tx_pwm(self._chip, gpio, freq, duty)
             self._pwm[gpio] = (duty, freq)
         except (ImportError, Exception) as e:   # lgpio raises its own error type
-            self.failed.emit("PWM lukte niet: " + str(e))
+            self.failed.emit(_("PWM did not work: %s") % e)
         self.refresh()
         self.changed.emit()
 
@@ -295,30 +346,30 @@ class Pins(QObject):
 
 INTERFACES = [
     # key, name, pins, what it is for, raspi-config name
-    ("i2c", "I²C", "pin 3 en 5",
-     "Voor sensoren en schermpjes. Veel apparaten op dezelfde twee draden.", "i2c"),
-    ("spi", "SPI", "pin 19, 21, 23, 24 en 26",
-     "Snelle verbinding voor schermen, AD-omzetters en ledstrips.", "spi"),
-    ("serial", "Serieel", "pin 8 en 10",
-     "Seriële poort (UART) voor GPS, Arduino en andere borden.", "serial_hw"),
-    ("1wire", "1-Wire", "pin 7",
-     "Voor temperatuursensoren zoals de DS18B20.", "onewire"),
+    ("i2c", "I²C", _("pins 3 and 5"),
+     _("For sensors and small screens. Many devices on the same two wires."), "i2c"),
+    ("spi", "SPI", _("pins 19, 21, 23, 24 and 26"),
+     _("Fast connection for screens, AD converters and LED strips."), "spi"),
+    ("serial", _("Serial"), _("pins 8 and 10"),
+     _("Serial port (UART) for GPS, Arduino and other boards."), "serial_hw"),
+    ("1wire", "1-Wire", _("pin 7"),
+     _("For temperature sensors like the DS18B20."), "onewire"),
 ]
 
 # Well-known I²C addresses and what usually sits there.
 I2C_KNOWN = {
-    0x1E: "Kompas (HMC5883L)", 0x20: "Uitbreiding voor pinnen (MCP23017)",
-    0x23: "Lichtsensor (BH1750)", 0x27: "LCD-scherm met I²C-module",
-    0x29: "Afstandssensor (VL53L0X) of lichtsensor", 0x38: "Temperatuur en vocht (AHT20)",
-    0x39: "Licht- of gebaarsensor (APDS9960, TSL2561)", 0x3C: "OLED-schermpje (SSD1306)",
-    0x3D: "OLED-schermpje (SSD1306)", 0x3F: "LCD-scherm met I²C-module",
-    0x40: "Stroommeter of servo-driver (INA219, PCA9685)", 0x44: "Temperatuur en vocht (SHT3x)",
-    0x48: "AD-omzetter of temperatuur (ADS1115, TMP102)", 0x49: "AD-omzetter (ADS1115)",
-    0x50: "Geheugenchip (EEPROM)", 0x53: "Bewegingssensor (ADXL345)",
-    0x57: "Hartslagsensor of EEPROM (MAX30102)", 0x5A: "Infrarood-thermometer (MLX90614)",
-    0x60: "DA-omzetter of UV-sensor (MCP4725, SI1145)", 0x68: "Klok of bewegingssensor (DS3231, MPU6050)",
-    0x69: "Bewegingssensor (MPU6050)", 0x70: "I²C-splitter (TCA9548A)",
-    0x76: "Temperatuur en luchtdruk (BME280, BMP280)", 0x77: "Temperatuur en luchtdruk (BME280, BMP180)",
+    0x1E: _("Compass (HMC5883L)"), 0x20: _("Pin expander (MCP23017)"),
+    0x23: _("Light sensor (BH1750)"), 0x27: _("LCD screen with I²C module"),
+    0x29: _("Distance sensor (VL53L0X) or light sensor"), 0x38: _("Temperature and humidity (AHT20)"),
+    0x39: _("Light or gesture sensor (APDS9960, TSL2561)"), 0x3C: _("Small OLED screen (SSD1306)"),
+    0x3D: _("Small OLED screen (SSD1306)"), 0x3F: _("LCD screen with I²C module"),
+    0x40: _("Current meter or servo driver (INA219, PCA9685)"), 0x44: _("Temperature and humidity (SHT3x)"),
+    0x48: _("AD converter or temperature (ADS1115, TMP102)"), 0x49: _("AD converter (ADS1115)"),
+    0x50: _("Memory chip (EEPROM)"), 0x53: _("Motion sensor (ADXL345)"),
+    0x57: _("Heart rate sensor or EEPROM (MAX30102)"), 0x5A: _("Infrared thermometer (MLX90614)"),
+    0x60: _("DA converter or UV sensor (MCP4725, SI1145)"), 0x68: _("Clock or motion sensor (DS3231, MPU6050)"),
+    0x69: _("Motion sensor (MPU6050)"), 0x70: _("I²C splitter (TCA9548A)"),
+    0x76: _("Temperature and air pressure (BME280, BMP280)"), 0x77: _("Temperature and air pressure (BME280, BMP180)"),
 }
 
 CAMERAS = {
@@ -385,7 +436,7 @@ class Connections(QObject):
                             bus.read_byte(addr)
                         else:
                             bus.write_quick(addr)
-                        found.append({"addr": "0x%02X" % addr, "what": I2C_KNOWN.get(addr, "Onbekend apparaat")})
+                        found.append({"addr": "0x%02X" % addr, "what": I2C_KNOWN.get(addr, _("Unknown device"))})
                     except OSError:
                         pass
         except OSError:
@@ -398,10 +449,10 @@ class Connections(QObject):
         for dev in sorted(Path("/sys/bus/w1/devices").glob("28-*")):
             try:
                 c = int((dev / "temperature").read_text().strip()) / 1000
-                value = ("%.1f °C" % c).replace(".", ",")
+                value = QLocale().toString(c, "f", 1) + " °C"
             except (OSError, ValueError):
-                value = "geen meting"
-            sensors.append({"id": dev.name, "what": "Temperatuursensor (DS18B20)", "value": value})
+                value = _("no reading")
+            sensors.append({"id": dev.name, "what": _("Temperature sensor (DS18B20)"), "value": value})
         return sensors
 
     @staticmethod
@@ -498,7 +549,7 @@ class Connections(QObject):
         def done(code, _status):
             if code != 0:
                 err = bytes(proc.readAllStandardError()).decode(errors="replace").strip()
-                self.failed.emit("Lukte niet: " + (err or "geen toestemming"))
+                self.failed.emit(_("That did not work: %s") % (err or _("no permission")))
             self._busy = ""
             proc.deleteLater()
             self.refresh()
@@ -528,6 +579,9 @@ def main():
     app.setDesktopFileName("lychee-pilab")
     app.setWindowIcon(QIcon(str(HERE / "pilab.svg")))
 
+    translator = Translator(app)
+    if TRANSLATIONS:
+        app.installTranslator(translator)
     engine = QQmlApplicationEngine()
     theme, pins, connections = Theme(), Pins(), Connections()
     engine.rootContext().setContextProperty("theme", theme)

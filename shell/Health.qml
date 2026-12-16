@@ -33,30 +33,30 @@ Singleton {
         const p = [];
         const t = SystemInfo.temperature;
         if (bit(0))
-            p.push({ group: "stroom", level: 2, title: "Te weinig stroom",
-                     advice: "De voeding levert nu te weinig stroom, waardoor de Pi kan haperen of bestanden kan beschadigen. Gebruik de officiële voeding van Raspberry Pi (27 W voor de Pi 5, 15 W voor de Pi 4) en een korte kabel." });
+            p.push({ group: "power", level: 2, title: I18n.tr("Too little power"),
+                     advice: I18n.tr("The power supply is not giving enough power now, so the Pi may stall or damage files. Use the official Raspberry Pi power supply (27 W for the Pi 5, 15 W for the Pi 4) and a short cable.") });
         else if (bit(16))
-            p.push({ group: "stroom", level: 1, title: "Even te weinig stroom gehad",
-                     advice: "Sinds het opstarten was de stroom een moment te laag. Gebeurt dat vaker, gebruik dan de officiële voeding van Raspberry Pi of koppel zware USB-apparaten los." });
+            p.push({ group: "power", level: 1, title: I18n.tr("Briefly too little power"),
+                     advice: I18n.tr("Since it started, the Pi had too little power for a moment. If that happens more often, use the official Raspberry Pi power supply or unplug heavy USB devices.") });
 
         if (t >= 80 || (bit(2) && !bit(0)))
-            p.push({ group: "warmte", level: 2, title: bit(2) ? "Te warm: de Pi remt af" : "Te warm",
-                     advice: "De Pi is " + t + " °C en werkt langzamer om af te koelen. Zorg dat er lucht bij kan, of gebruik een koeler of behuizing met ventilator." });
+            p.push({ group: "heat", level: 2, title: bit(2) ? I18n.tr("Too hot: the Pi slows down") : I18n.tr("Too hot"),
+                     advice: I18n.tr("The Pi is %1 °C and works more slowly to cool down. Give it some air, or use a cooler or a case with a fan.").arg(t) });
         else if (t >= 70 || bit(3))
-            p.push({ group: "warmte", level: 1, title: "Warm",
-                     advice: "De Pi is " + t + " °C. Boven 80 °C gaat hij langzamer werken. Een koeler of ventilator helpt." });
+            p.push({ group: "heat", level: 1, title: I18n.tr("Warm"),
+                     advice: I18n.tr("The Pi is %1 °C. Above 80 °C it starts working more slowly. A cooler or fan helps.").arg(t) });
         else if (bit(18) && !bit(16))
-            p.push({ group: "warmte", level: 1, title: "Eerder afgeremd door warmte",
-                     advice: "Sinds het opstarten was de Pi een tijdje te warm en werkte hij langzamer. Nu is het weer in orde." });
+            p.push({ group: "heat", level: 1, title: I18n.tr("Slowed down by heat earlier"),
+                     advice: I18n.tr("Since it started, the Pi was too hot for a while and worked more slowly. It is fine again now.") });
 
         if (usbLimited)
-            p.push({ group: "usb", level: 1, title: "USB-poorten krijgen minder stroom",
-                     advice: "De voeding geeft geen 5 A, dus de USB-poorten leveren samen maximaal 0,6 A. Met de officiële 27 W-voeding van Raspberry Pi is dat 1,6 A." });
+            p.push({ group: "usb", level: 1, title: I18n.tr("USB ports get less power"),
+                     advice: I18n.tr("The power supply does not offer 5 A, so the USB ports give 0.6 A at most together. With the official 27 W Raspberry Pi power supply that is 1.6 A.") });
 
         return p.sort((a, b) => b.level - a.level);
     }
     readonly property int level: problems.length ? problems[0].level : 0
-    readonly property string summary: level === 0 ? "Alles in orde" : problems[0].title
+    readonly property string summary: level === 0 ? I18n.tr("All good") : problems[0].title
 
     // ---------- Reading the values ----------
 
@@ -114,11 +114,11 @@ Singleton {
         for (const p of problems) {
             if ((w[p.group] ?? 0) >= p.level) continue;
             w[p.group] = p.level;
-            Quickshell.execDetached(["notify-send", "-a", "Pi-gezondheid", "-i", "dialog-warning",
+            Quickshell.execDetached(["notify-send", "-a", I18n.tr("Pi health"), "-i", "dialog-warning",
                                      "-u", p.level === 2 ? "critical" : "normal", p.title, p.advice]);
         }
         warned = w;
     }
 
-    function format(n, digits) { return n.toFixed(digits).replace(".", ","); }
+    function format(n, digits) { return n.toFixed(digits).replace(".", Qt.locale().decimalPoint); }
 }

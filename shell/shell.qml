@@ -14,9 +14,9 @@ ShellRoot {
     IpcHandler {
         target: "theme"
         function set(name: string): string {
-            if (!Theme.names.includes(name)) return "Onbekend thema. Kies uit: " + Theme.names.join(", ");
+            if (!Theme.names.includes(name)) return "Unknown theme. Choose from: " + Theme.names.join(", ");
             Theme.name = name;
-            return "Thema: " + name;
+            return "Theme: " + name;
         }
         function get(): string { return Theme.name; }
     }

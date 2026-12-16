@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Check the translations: which texts in the code have no translation yet,
+and which translations are no longer used.
+
+    tools/i18n-check.py            all languages
+    tools/i18n-check.py nl         only Dutch
+
+The code is English. Each part has its own i18n/<language>.json with
+"English": "translation" (for a plural: "singular": ["singular", "plural"]).
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PARTS = {   # translation folder: the code that uses it
+    "shell/i18n": ["shell/*.qml"],
+    "apps/pilab/i18n": ["apps/pilab/*.py", "apps/pilab/qml/*.qml"],
+}
+STRING = r'"((?:[^"\\]|\\.)*)"'
+CALLS = [re.compile(r'\b(?:qsTr|I18n\.tr|_|words)\(\s*' + STRING),   # words(): search words in Apps.qml
+         re.compile(r'\bI18n\.trn\(\s*' + STRING)]
+
+
+def unescape(s):
+    return s.encode().decode("unicode_escape").encode("latin-1").decode()
+
+
+def texts(patterns):
+    found = {}
+    for pattern in patterns:
+        for path in sorted(ROOT.glob(pattern)):
+            for n, line in enumerate(path.read_text().splitlines(), 1):
+                if line.lstrip().startswith(("//", "#")):
+                    continue
+                for call in CALLS:
+                    for m in call.finditer(line):
+                        found.setdefault(unescape(m.group(1)), f"{path.relative_to(ROOT)}:{n}")
+    return found
+
+
+def main():
+    only = sys.argv[1:]
+    problems = 0
+    for folder, patterns in PARTS.items():
+        used = texts(patterns)
+        for file in sorted((ROOT / folder).glob("*.json")):
+            lang = file.stem
+            if only and lang not in only:
+                continue
+            table = json.loads(file.read_text())
+            missing = [t for t in used if not table.get(t)]
+            unused = [t for t in table if t not in used]
+            bad = [t for t, v in table.items() if isinstance(v, str) and t.count("%") != v.count("%")]
+            print(f"{folder}/{lang}.json: {len(used)} texts, {len(missing)} missing, {len(unused)} unused")
+            for t in missing:
+                print(f"  missing  {used[t]}: {t}")
+            for t in unused:
+                print(f"  unused   {t}")
+            for t in bad:
+                print(f"  check %  {t}")
+            problems += len(missing) + len(unused) + len(bad)
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -48,8 +48,8 @@ Singleton {
     function timeAgo(date) {
         if (!date) return "";
         const s = Math.floor((root.now.getTime() - date.getTime()) / 1000);
-        if (s < 60) return "nu";
-        if (s < 3600) return Math.floor(s / 60) + " min";
+        if (s < 60) return I18n.tr("now");
+        if (s < 3600) return I18n.tr("%1 min").arg(Math.floor(s / 60));
         return Qt.formatTime(date, "HH:mm");
     }
 }

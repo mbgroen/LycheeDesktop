@@ -147,7 +147,22 @@ Our own apps read the colours of the chosen theme from `~/.config/lychee/colors`
 
 ### 3.7 Languages
 
-The shell and all our own apps support the same languages as Raspberry Pi OS and follow the system language. **English is the source language**: texts in the code are English, with translations next to them (`qsTr()` in QML with `.ts`/`.qm` files; for shell scripts and menu entries the usual `Name[nl]=` and the like). Dutch is the first translation. Texts that Raspberry Pi OS itself provides, like those in the Control Centre, are already translated.
+The shell and all our own apps support the same languages as Raspberry Pi OS and follow the system language. Texts that Raspberry Pi OS itself provides, like those in the Control Centre, are already translated.
+
+**English is the source language**: every text in the code is English, and each part has its own translations in an `i18n` folder, one file per language:
+
+| Part | Texts in the code | Translations |
+|---|---|---|
+| Shell | `I18n.tr("Do not disturb")`, `I18n.tr("%1 °C").arg(t)`, `I18n.trn("1 new notification", "%1 new notifications", n)` | `shell/i18n/<language>.json` |
+| Pi Lab (and later apps) | `qsTr("…")` in QML, `_("…")` in Python | `apps/pilab/i18n/<language>.json` |
+| Menu entries | `Name=` / `Comment=` | `Name[nl]=` / `Comment[nl]=` in the same `.desktop` file |
+| Session scripts | English | a few lines that follow `LANG`, as in `lychee-switch` |
+
+A translation file is a flat list of `"English": "translation"`; for a plural the value is `["singular", "plural"]`. The language comes from `LANGUAGE`, `LC_ALL`, `LC_MESSAGES` or `LANG`, as set in Raspberry Pi OS: for `nl_NL.UTF-8` Lychee tries `nl_NL.json`, then `nl.json`, and a text without a translation stays English. Dates, days, months and decimal commas follow the system language through Qt.
+
+Adding a language means copying `nl.json` to, say, `de.json` in both `i18n` folders and translating the values. `tools/i18n-check.py` shows what is still missing or no longer used.
+
+Dutch is the first translation.
 
 The repository itself is English: code, comments, file names, commands and documentation.
 
@@ -253,7 +268,7 @@ LycheeDesktop/
 | **3. First impression** | A pleasant start | Welcome app, lock screen, maybe a login screen of our own | |
 | **4. Maker** | Pi features | Pi Lab, Settings with a Raspberry Pi page, boot and storage, Camera Studio | in progress: Pi Lab with pin map, PWM, interfaces and starter projects |
 | **5. Workshop** | Installing apps | Workshop, update notifications | |
-| **5b. Languages** | Lychee in every Raspberry Pi OS language | English source texts with translations for the shell and our own apps, following the system language | next |
+| **5b. Languages** | Lychee in every Raspberry Pi OS language | English source texts with translations for the shell and our own apps, following the system language | in progress: English and Dutch for the shell and Pi Lab; more languages welcome |
 | **6. Beta** | Testing with others | Image with a choice of desktop (§5.4), public beta, tests on Pi 4 and Pi 5, every way to install on a fresh card | |
 
 ---
