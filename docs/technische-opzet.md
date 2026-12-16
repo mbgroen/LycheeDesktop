@@ -1,6 +1,6 @@
 # Lychee Desktop — technische opzet
 
-*Versie 0.3 · 16 december 2026 · status: bureaublad voor Raspberry Pi OS, fase 0a klaar, hulpprogramma's gepland*
+*Versie 0.4 · 16 december 2026 · status: bureaublad voor Raspberry Pi OS, fase 0a klaar, hulpprogramma's gepland*
 
 Lychee Desktop is een **bureaublad voor Raspberry Pi OS**, voor de Raspberry Pi 4 en nieuwer. Je installeert het naast het gewone Raspberry Pi-bureaublad en kiest welk van de twee je gebruikt. Het is bedoeld voor thuisgebruikers en beginners (gebruiksgemak) en voor makers en hobbyisten (tools zoals Pi Lab). Dit document beschrijft hoe we het bouwen: de basis, de onderdelen, de structuur van de code en de volgorde van het werk.
 
@@ -137,6 +137,8 @@ Drie kleurthema's, overal gelijk toegepast:
 
 Elk thema bestaat uit een **QML-thema** voor shell en eigen apps (`shell/Theme.qml`, ✓), een **GTK 3/4-thema** voor Chromium en andere GTK-apps, een **Qt Widgets-stijl**, een **labwc-thema** voor vensterranden, een **achtergrond** en **lettertypen** (Inter, Space Grotesk, JetBrains Mono).
 
+Doel: in de Lychee-sessie is alles één geheel. Vensterranden, titelbalken en de knoppen om te sluiten, te verkleinen en te maximaliseren (labwc-thema), en de knoppen, schakelaars en menu's in apps (GTK en Qt) hebben dezelfde kleuren en vormen als de shell, en wisselen mee met het gekozen thema.
+
 De GTK- en Qt-thema's gelden alleen in de Lychee-sessie, zodat het Raspberry Pi-bureaublad er hetzelfde uit blijft zien.
 
 **Uitbreiding (later):** 5 à 6 thema's, bijvoorbeeld een oranje variant. Een thema is daarom puur een set kleuren plus achtergrond.
@@ -176,9 +178,28 @@ sudo apt install lychee-desktop
 
 Quickshell komt uit Debian trixie-backports. Het installatiescript zet die bron aan; Debian installeert daar alleen uit wat je er expliciet om vraagt.
 
-### 5.2 Image (later, optioneel)
+### 5.2 Installatievormen
 
-Een image "Raspberry Pi OS met Lychee Desktop" kan later met **[rpi-image-gen](https://github.com/raspberrypi/rpi-image-gen)**, het gereedschap van Raspberry Pi zelf: hun Desktop-lagen plus één laag die onze pakketbron toevoegt en `lychee-desktop` installeert. Let op de naam (zie §8): het image mag niet als Raspberry Pi OS zelf gepresenteerd worden.
+Einddoel: Lychee Desktop werkt op **elke** Raspberry Pi OS-installatie, en blijft werken wat je ook kiest.
+
+| Je hebt | Je kiest | Resultaat |
+|---|---|---|
+| Raspberry Pi OS **met** bureaublad | Lychee erbij | Beide bureaubladen, wisselknop in beide |
+| Raspberry Pi OS **Lite** (zonder bureaublad) | Alleen Lychee | Alleen Lychee, met de basisapps die het nodig heeft |
+| Raspberry Pi OS **Lite** | Lychee én het Raspberry Pi-bureaublad | Als de eerste rij |
+| Beide bureaubladen | Raspberry Pi-bureaublad verwijderen | Alleen Lychee; alles blijft werken |
+
+Het installatiescript vraagt welke vorm je wilt. Daarvoor gelden deze regels:
+
+- `lychee-desktop` hangt **nooit** af van het pakket van het Raspberry Pi-bureaublad zelf (`rpd-…`). Alles wat Lychee nodig heeft, vraagt het zelf: labwc, inlogscherm, wayvnc, PipeWire, NetworkManager, polkit-agent, lettertypen.
+- Basisapps (browser, bestanden, terminal, teksteditor) komen in een eigen metapakket `lychee-apps`. Voorlopig de apps die Raspberry Pi OS ook gebruikt; eigen apps vervangen ze later.
+- De wisselknop en "Pi-bureaublad" in het snelpaneel verschijnen alleen als dat bureaublad geïnstalleerd is.
+- Verwijdert iemand het Raspberry Pi-bureaublad, dan zet Lychee zichzelf als standaardsessie, zodat het inlogscherm niet naar een verdwenen sessie wijst.
+- Elke vorm wordt getest op een verse kaart voordat hij in een release komt.
+
+### 5.3 Image (later)
+
+Een kant-en-klaar image "Lychee Desktop voor Raspberry Pi OS" met **[rpi-image-gen](https://github.com/raspberrypi/rpi-image-gen)**, het gereedschap van Raspberry Pi zelf. Op het image staan beide bureaubladen; bij de eerste start vraagt de Welkom-app welk je wilt gebruiken, en of het Raspberry Pi-bureaublad helemaal weg mag. Let op de naam (zie §8): het image mag niet als Raspberry Pi OS zelf gepresenteerd worden.
 
 ---
 
@@ -213,14 +234,14 @@ LycheeDesktop/
 | Fase | Doel | Resultaat | Stand |
 |---|---|---|---|
 | **0a. Werkplaats op de Pi** | Snel iets werkends in handen | Shell met bovenbalk, plank, Kompas, snelpaneel en meldingen; eigen sessie met wisselknop; hulpscripts voor de test-Pi | ✓ klaar |
-| **0b. Pakketten** | Installeren met `apt` | Debian-pakketten, eigen pakketbron, installatiescript; bestanden naar `/usr/share/lychee` in plaats van `~/lycheeos` | volgende |
-| **1. Thema's** | Overal de Lychee-look | GTK-, Qt- en labwc-thema's, achtergronden, lettertypen, thema kiezen en onthouden | |
-| **2. Pi-gezondheid en toegang** | Snel nuttig | Stroom- en temperatuurwaarschuwingen in het snelpaneel; SSH, VNC, Connect, IP met QR-code | |
+| **1. Thema's** | Overal de Lychee-look | Vensterranden en -knoppen (labwc), GTK- en Qt-thema's, achtergronden, lettertypen, thema kiezen en onthouden | volgende |
+| **0b. Pakketten** | Installeren met `apt` | Debian-pakketten, eigen pakketbron, installatiescript met de installatievormen van §5.2; bestanden naar `/usr/share/lychee` in plaats van `~/lycheeos` | |
+| **2. Pi-gezondheid en toegang** | Snel nuttig | Stroom- en temperatuurwaarschuwingen in het snelpaneel; SSH, VNC, Connect, IP met QR-code | ✓ klaar (delen via Samba nog niet) |
 | **2b. Shell afmaken** | Het bureaublad van de mock-ups | Bluetooth, helderheid, apps vastzetten, vensters in de plank | |
 | **3. Eerste indruk** | Prettige start | Welkom-app, vergrendelscherm, eventueel eigen inlogscherm | |
 | **4. Maker** | Pi-functies | Pi Lab, Instellingen met Raspberry Pi-pagina, opstarten en opslag, Camera Studio | |
 | **5. Werkplaats** | Apps installeren | Werkplaats, updatemeldingen | |
-| **6. Beta** | Testen met anderen | Publieke beta, test op Pi 4 en Pi 5 | |
+| **6. Beta** | Testen met anderen | Image met keuze van bureaublad (§5.3), publieke beta, test op Pi 4 en Pi 5, elke installatievorm op een verse kaart | |
 
 ---
 
@@ -243,6 +264,8 @@ LycheeDesktop/
 - [x] **Basis Raspberry Pi OS, bureaublad in plaats van eigen distributie** — 16 december 2026
 - [x] **Naam: Lychee Desktop** — 16 december 2026
 - [x] **Repository en projectmap heten LycheeDesktop** — 16 december 2026
+- [x] **Installeren op elke Raspberry Pi OS (met of zonder bureaublad), Raspberry Pi-bureaublad optioneel en verwijderbaar; image met keuze als einddoel** — 16 december 2026
+- [x] **Thema's vóór pakketten** (zichtbaar resultaat eerst; de pakketten nemen de thema's dan meteen mee) — 16 december 2026
 - [ ] Adres van de pakketbron (domeinnaam)
 - [ ] Thema's uitbreiden naar 5–6 (later)
 - [ ] Minimale eis: **2 GB** of **4 GB** werkgeheugen?
