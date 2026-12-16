@@ -1,19 +1,28 @@
-# LycheeOS — technische opzet
+# Lychee Desktop — technische opzet
 
-*Versie 0.2 · 15 december 2026 · status: route A gekozen*
+*Versie 0.3 · 16 december 2026 · status: bureaublad voor Raspberry Pi OS, fase 0a klaar*
 
-LycheeOS is een desktopdistributie voor de Raspberry Pi 4 en nieuwer, gebaseerd op Debian. Hij is bedoeld voor thuisgebruikers en beginners (gebruiksgemak) en voor makers en hobbyisten (tools zoals Pi Lab). Dit document beschrijft hoe we hem bouwen: de basis, de onderdelen, de structuur van de code en de volgorde van het werk.
+Lychee Desktop is een **bureaublad voor Raspberry Pi OS**, voor de Raspberry Pi 4 en nieuwer. Je installeert het naast het gewone Raspberry Pi-bureaublad en kiest welk van de twee je gebruikt. Het is bedoeld voor thuisgebruikers en beginners (gebruiksgemak) en voor makers en hobbyisten (tools zoals Pi Lab). Dit document beschrijft hoe we het bouwen: de basis, de onderdelen, de structuur van de code en de volgorde van het werk.
 
-Ontwerp en mock-ups: [LycheeOS — concept en mock-ups](https://claude.ai/artifact/Sxy8yPUpuwjBitMoq8neu1)
+Ontwerp en mock-ups: [concept en mock-ups](https://claude.ai/artifact/Sxy8yPUpuwjBitMoq8neu1) (gemaakt toen het project nog LycheeOS heette).
+
+### Wat er veranderde sinds versie 0.2
+
+Eerst was het plan een eigen distributie op basis van Debian. Op 16 december 2026 is besloten om **Raspberry Pi OS zelf als basis** te nemen en er een bureaublad voor te maken. De naam werd daarom **Lychee Desktop**. Gevolgen:
+
+- Kernel, firmware, `raspi-config`, het Control Centre, updates en Raspberry Pi Connect komen gewoon uit Raspberry Pi OS. Dat hoeven wij niet te onderhouden.
+- Wat wij leveren is een set Debian-pakketten (`lychee-desktop`) uit onze eigen pakketbron. Een kant-en-klaar image kan later nog, maar is niet meer de kern.
+- Onderdelen die een eigen distributie nodig hadden, vervallen of schuiven naar later: btrfs met herstelpunten, een eigen `os-release`, een eigen opstartscherm.
 
 ---
 
 ## 1. Uitgangspunten
 
-1. **Zo dicht mogelijk bij Raspberry Pi OS waar het om hardware gaat.** Dezelfde kernel, firmware, camerastack en compositor die het Raspberry Pi-team zelf test. Wij bouwen alleen de laag erboven: shell, apps, thema's.
-2. **Eigen gezicht, geen eigen loodgieterswerk.** Netwerk, geluid, Bluetooth en pakketbeheer gebruiken we zoals Debian ze levert. Ons werk zit in wat de gebruiker ziet en aanraakt.
-3. **Licht genoeg voor een Pi 4 met 4 GB.** Effecten (zoals vervaagd glas) schakelen zichzelf terug op zwakkere hardware.
-4. **Alles in eigen Debian-pakketten.** Elke aanpassing is een `.deb` uit onze eigen pakketbron. Een installatie is dan altijd bij te werken met gewone updates, en het image is niets meer dan "Debian + onze pakketten".
+1. **Een bureaublad, geen besturingssysteem.** Raspberry Pi OS blijft eronder en blijft van Raspberry Pi. Wij bouwen alleen de laag die je ziet: shell, apps en thema's.
+2. **Naast het gewone bureaublad, niet eroverheen.** Lychee Desktop is een eigen sessie. Het Raspberry Pi-bureaublad blijft werken en je wisselt met één knop.
+3. **Niets van Raspberry Pi OS stuk maken.** We passen hun bestanden niet aan als het anders kan. Waar het niet anders kan (zoals de bureaubladkeuze bij het inloggen), doen we het zo klein mogelijk en maken we het terug te draaien.
+4. **Licht genoeg voor een Pi 4 met 4 GB.**
+5. **Alles in Debian-pakketten.** Installeren, bijwerken en verwijderen gaat met `apt`, net als de rest van Raspberry Pi OS.
 
 ---
 
@@ -21,19 +30,18 @@ Ontwerp en mock-ups: [LycheeOS — concept en mock-ups](https://claude.ai/artifa
 
 | Onderdeel | Keuze | Toelichting |
 |---|---|---|
-| Distributie | **Debian 13 "trixie", arm64** | Huidige stabiele Debian; ook de basis van Raspberry Pi OS sinds oktober 2025. Alleen 64-bit. |
-| Hardware-pakketten | **Pakketbron van Raspberry Pi** (`archive.raspberrypi.com`) | Kernel (`linux-image-rpi-*`), firmware, `rpi-eeprom`, `libcamera`/`rpicam-apps`, `raspi-config` (zonder scherm te gebruiken als backend). |
-| Compositor | **labwc** (Wayland) | Standaard in Raspberry Pi OS sinds eind 2024, getest op de GPU van de Pi 4 en 5, en zo snel als X11 op oudere Pi's. |
-| Eigen pakketbron | **`apt.lycheeos.org`**, ondertekend | Gebouwd met `aptly` of `reprepro`. Bevat alle LycheeOS-pakketten. |
-| Ondersteunde hardware | Pi 4, Pi 400, Pi 5, Pi 500, CM4, CM5 | Minimaal 2 GB, **aanbevolen 4 GB of meer**. Opstarten van SD, USB-SSD of NVMe. |
+| Besturingssysteem | **Raspberry Pi OS (trixie), 64-bit** | Debian 13 met de pakketbron van Raspberry Pi. De Desktop-versie; later eventueel ook bovenop Lite. |
+| Compositor | **labwc** (Wayland) | Zit al in Raspberry Pi OS en wordt door het Raspberry Pi-team getest op de Pi 4 en 5. Wij starten het met onze eigen instellingen. |
+| Shell-bouwdoos | **[Quickshell](https://quickshell.org/about)** 0.3 | Uit Debian **trixie-backports** (officieel Debian), dus niet zelf bouwen. |
+| Inloggen | **lightdm** met het inlogscherm van Raspberry Pi OS | Werkt, met één eigenaardigheid: het inlogscherm negeert de bureaubladkeuze per gebruiker (zie §8). |
+| Eigen pakketbron | **ondertekende apt-bron** (adres nog te kiezen) | Gebouwd met `aptly` of `reprepro`. Bevat alle Lychee-pakketten. |
+| Ondersteunde hardware | Pi 4, Pi 400, Pi 5, Pi 500, CM4, CM5 | Wat Raspberry Pi OS ondersteunt. **Aanbevolen 4 GB of meer.** |
 
 ### Waarom niet KDE Plasma of GNOME?
 
-Eerder noemde ik Plasma als snelle route. Na nader onderzoek raad ik dat af als basis:
-
-- Er zijn actuele meldingen van **grafische fouten met Plasma 6 onder Wayland op de Pi 4 en 5** (zwart scherm bij het overzicht, OpenGL-fouten in KWin).
-- Plasma en GNOME zijn zwaar voor een Pi 4 en lastig ver genoeg aan te passen om op de mock-ups te lijken. Je vecht dan tegen hun eigen ontwerp.
-- labwc is klein en stabiel, en het Raspberry Pi-team onderhoudt het voor deze hardware. Wij zetten er onze eigen shell bovenop.
+- Er zijn actuele meldingen van **grafische fouten met Plasma 6 onder Wayland op de Pi 4 en 5**.
+- Plasma en GNOME zijn zwaar voor een Pi 4 en lastig ver genoeg aan te passen om op de mock-ups te lijken.
+- labwc zit al in Raspberry Pi OS en is klein en stabiel. Wij zetten er onze eigen shell bovenop.
 
 ---
 
@@ -41,62 +49,66 @@ Eerder noemde ik Plasma als snelle route. Na nader onderzoek raad ik dat af als 
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│  Apps:   Pi Lab · Welkom · Instellingen · Kompas · Werkplaats │  ← eigen (Qt 6 / QML)
-│          Bestanden · Browser · Terminal · Teksteditor …       │  ← bestaande apps, in ons thema
+│  Apps:   Pi Lab · Welkom · Instellingen · Werkplaats          │  ← eigen (Qt 6 / QML)
+│          Bestanden · Browser · Terminal · Teksteditor …       │  ← apps van Raspberry Pi OS, in ons thema
 ├──────────────────────────────────────────────────────────────┤
-│  Lychee Shell:  bovenbalk-pillen · plank (dock) · snelpaneel │  ← eigen (Qt 6 / QML + layer-shell)
-│                 meldingen · vergrendelscherm · inlogscherm   │
+│  Lychee Shell:  bovenbalk-pillen · plank · Kompas ·          │  ← eigen (QML op Quickshell)
+│                 snelpaneel · meldingen · vergrendelscherm     │
 ├──────────────────────────────────────────────────────────────┤
-│  Thema's: Lychee · Blueberry · Kiwi  (GTK, Qt, labwc, iconen)│  ← eigen
+│  Thema's: Lychee · Blueberry · Kiwi  (QML, GTK, Qt, labwc)   │  ← eigen
 ├──────────────────────────────────────────────────────────────┤
-│  labwc (Wayland) · PipeWire · NetworkManager · BlueZ ·       │  ← Debian / Raspberry Pi
-│  Flatpak · systemd · btrfs + snapper                         │
+│  Sessie "Lychee Desktop": labwc met onze instellingen        │  ← eigen
 ├──────────────────────────────────────────────────────────────┤
-│  Kernel · firmware · EEPROM  (Raspberry Pi-pakketbron)       │  ← Raspberry Pi
+│  Raspberry Pi OS: kernel, firmware, labwc, lightdm, PipeWire, │  ← Raspberry Pi
+│  NetworkManager, BlueZ, raspi-config, Control Centre, apt    │
 └──────────────────────────────────────────────────────────────┘
 ```
 
-### 3.1 Lychee Shell
+### 3.1 Sessie
 
-De vaste delen van het bureaublad, geschreven in **QML** bovenop **[Quickshell](https://quickshell.org/about)**: een opensource-bouwdoos (Qt 6) voor Wayland-shells. Quickshell regelt het loodgieterswerk (panelen via layer-shell, systeemvak, meldingen, vergrendelscherm, koppelingen met netwerk, geluid en Bluetooth); wij schrijven alleen het ontwerp. Shells op basis van Quickshell, zoals DankMaterialShell en Noctalia, draaien al op labwc.
+Een eigen bureaubladsessie (`session/`) die labwc start met onze instellingen en de shell. Hij neemt de basis van het Raspberry Pi-bureaublad over: toetsenbordindeling, muisaanwijzer, grafische instellingen, schermen (kanshi) en de gebruikelijke hulpprogramma's zoals de wachtwoordvraag. Met de **wisselknop** ga je heen en weer tussen Lychee Desktop en het Raspberry Pi-bureaublad.
 
-- Quickshell zit in Debian *testing* (0.3.0, ook voor arm64), nog niet in trixie. We bouwen het zelf voor trixie en zetten het in onze pakketbron.
-- Quickshell laadt QML-bestanden opnieuw zodra ze veranderen: aanpassingen zijn direct op het scherm te zien, zonder herstart. Ideaal om in kleine stapjes te werken.
-- Vervaagd glas (blur) vereist een protocol dat labwc nog niet ondersteunt. We gebruiken daarom een effen, halfdoorzichtige achtergrond; dat is ook beter voor de Pi 4.
+### 3.2 Lychee Shell
 
-| Onderdeel | Wat het doet | Gebruikt |
+De vaste delen van het bureaublad, in **QML** op **Quickshell**. Quickshell regelt het loodgieterswerk (panelen, systeemvak, meldingen, koppelingen met netwerk en geluid); wij schrijven het ontwerp. Quickshell laadt QML-bestanden opnieuw zodra ze veranderen, dus aanpassingen zijn meteen te zien.
+
+Vervaagd glas (blur) vereist een protocol dat labwc nog niet ondersteunt; we gebruiken een effen, halfdoorzichtige achtergrond. Dat is ook beter voor de Pi 4.
+
+| Onderdeel | Wat het doet | Stand |
 |---|---|---|
-| Bovenbalk-pillen | Logo (opent Kompas), datum en tijd, status (temperatuur, Wi-Fi, geluid, meldingen) | NetworkManager (D-Bus), PipeWire/WirePlumber, `vcgencmd`/sysfs voor temperatuur |
-| Plank (dock) | Vastgezette apps, open vensters, zoekveld | `wlr-foreign-toplevel` (labwc ondersteunt dit) |
-| Snelpaneel | Wi-Fi, Bluetooth, donker/licht, focus, volume, helderheid, Pi-status | NetworkManager, BlueZ, PipeWire, `ddcutil`/backlight |
-| Meldingen | Meldingen van apps | Eigen `org.freedesktop.Notifications`-dienst |
-| Vergrendel- en inlogscherm | In dezelfde stijl | `greetd` met eigen QML-inlogscherm; vergrendelen via `ext-session-lock` |
+| Bovenbalk-pillen | Logo (opent Kompas), datum en tijd, status (temperatuur, Wi-Fi, geluid, meldingen) | ✓ fase 0a |
+| Plank | Vastgezette apps, puntje bij open apps, zoekveld | ✓ fase 0a |
+| Kompas | Zoeken en starten, rekenen, acties | ✓ fase 0a |
+| Snelpaneel | Wi-Fi, Niet storen, volume, Pi-status, meldingen, wisselen, afmelden, aan/uit | ✓ fase 0a |
+| Meldingen | Pop-ups en lijst (eigen meldingsdienst) | ✓ fase 0a |
+| Bluetooth, helderheid, donker/licht | In het snelpaneel | later |
+| Vergrendelscherm | In dezelfde stijl, via `ext-session-lock` | fase 3 |
 
-Waarom Qt/QML: vloeiende animaties op de GPU van de Pi, volledige controle over het uiterlijk (de mock-ups zijn 1-op-1 na te bouwen), en dezelfde techniek voor shell en apps.
+### 3.3 Eigen apps
 
-### 3.2 Eigen apps
-
-Allemaal **QML voor de interface**. De logica schrijven we in **Python (PySide6)** waar dat makers helpt meebouwen (Pi Lab, Welkom), en in **C++** waar snelheid telt (Shell, Kompas).
+**QML voor de interface**; de logica in **Python (PySide6)** waar dat makers helpt meebouwen.
 
 | App | Doel | Backend |
 |---|---|---|
-| **Welkom** | Eerste start: taal, Wi-Fi, account, uiterlijk, privacy | Vervangt `piwiz`; maakt de gebruiker aan, stelt locale en tijdzone in |
-| **Kompas** | Zoeken en starten (Super-toets) | `.desktop`-bestanden, `plocate` of `localsearch` voor bestanden, instellingenpagina's, rekenmachine, eenheden |
-| **Instellingen** | Alle instellingen op één plek, met eigen Raspberry Pi-pagina | NetworkManager, BlueZ, PipeWire, `raspi-config nonint` (I²C, SPI, SSH, camera), `rpi-eeprom-update`, snapper |
+| **Welkom** | Eerste start van Lychee Desktop: uitleg, kleurthema kiezen | De eerste start van de Pi zelf (taal, Wi-Fi, account) blijft `piwiz` van Raspberry Pi OS |
+| **Instellingen** | Instellingen in onze stijl, met een Raspberry Pi-pagina | NetworkManager, PipeWire, `raspi-config nonint`; voor de rest een knop naar het Control Centre van Raspberry Pi |
 | **Pi Lab** | GPIO-pinnen, sensoren, camera, voorbeelden | `gpiozero` + `lgpio`, `smbus2` (I²C-scan), `picamera2` |
-| **Werkplaats** | Apps installeren uit een beperkte, gecontroleerde selectie | Flatpak (Flathub) + apt via PackageKit; eigen lijst met aanbevolen apps |
+| **Werkplaats** | Apps installeren uit een beperkte, gecontroleerde selectie | apt via PackageKit en de lijst van Raspberry Pi's "Recommended Software"; Flatpak optioneel |
 
-### 3.3 Bestaande apps (in ons thema)
+### 3.4 Bestaande apps
 
-| Taak | App | Opmerking |
-|---|---|---|
-| Bestanden | `pcmanfm-qt` (later eventueel eigen) | Licht, Qt, past bij ons thema |
-| Browser | Chromium (Raspberry Pi-build) | Met hardwareversnelde video; Firefox optioneel |
-| Terminal | `foot` of `qterminal` | Licht en Wayland-native |
-| Teksteditor | `featherpad` of eigen | |
-| Code | Thonny (beginners), VS Code via Werkplaats | |
+We gebruiken de apps van Raspberry Pi OS en geven ze in Lychee Desktop een Nederlandse naam en eigen icoon in de plank en Kompas:
 
-### 3.4 Thema's
+| Taak | App |
+|---|---|
+| Bestanden | PCManFM |
+| Browser | Chromium (Raspberry Pi-build, met hardwareversnelde video) |
+| Terminal | LXTerminal |
+| Teksteditor | Mousepad |
+| Code | Thonny |
+| Media | VLC |
+
+### 3.5 Thema's
 
 Drie kleurthema's, overal gelijk toegepast:
 
@@ -106,100 +118,91 @@ Drie kleurthema's, overal gelijk toegepast:
 | **Blueberry** | `#3559C7` | `#233C8C` | `#E1E8FA` |
 | **Kiwi** | `#11806A` | `#0B5E4E` | `#DDEFEA` |
 
-Elk thema bestaat uit:
-- **QML-thema** voor Shell en eigen apps (één `Theme.qml`, de kleuren van hierboven)
-- **GTK 3/4-thema** (CSS) zodat Chromium en andere GTK-apps meedoen
-- **Qt Widgets-stijl** (Kvantum) voor `pcmanfm-qt` en andere Qt-apps
-- **labwc-thema** voor vensterranden
-- **Achtergrond** in drie varianten, plus een **icoonthema** (eigen, ronde lijnstijl)
-- **Lettertypen**: Inter (interface), Space Grotesk (titels), JetBrains Mono (code)
+Elk thema bestaat uit een **QML-thema** voor shell en eigen apps (`shell/Theme.qml`, ✓), een **GTK 3/4-thema** voor Chromium en andere GTK-apps, een **Qt Widgets-stijl**, een **labwc-thema** voor vensterranden, een **achtergrond** en **lettertypen** (Inter, Space Grotesk, JetBrains Mono).
 
-Wisselen van thema schrijft één instelling; Shell en apps luisteren mee en schakelen direct om.
+De GTK- en Qt-thema's gelden alleen in de Lychee-sessie, zodat het Raspberry Pi-bureaublad er hetzelfde uit blijft zien.
 
-**Uitbreiding (later):** het doel is 5 à 6 thema's, bijvoorbeeld een oranje variant. Een thema is daarom puur een set kleuren plus achtergrond in één bestand, zodat er makkelijk nieuwe bij kunnen.
+**Uitbreiding (later):** 5 à 6 thema's, bijvoorbeeld een oranje variant. Een thema is daarom puur een set kleuren plus achtergrond.
 
 ---
 
-## 4. Systeem, updates en herstel
+## 4. Updates en onderhoud
 
 | Onderwerp | Aanpak |
 |---|---|
-| Bestandssysteem | Opstartpartitie FAT32 (eis van de Pi-firmware) + **btrfs** voor de rest, met subvolumes `@` en `@home` |
-| Herstelpunten | **snapper**: automatisch een snapshot vóór elke `apt`-update (apt-hook) en eens per dag |
-| Terugdraaien | Instellingen › Herstelpunten → kies een moment → standaard-subvolume omzetten → herstarten. *Nog te bewijzen in een proefopstelling (zie §8).* |
-| Updates | `unattended-upgrades` voor veiligheidsupdates ('s nachts); overige updates met één knop in Instellingen |
-| Firmware | `rpi-eeprom-update`, zichtbaar in Instellingen |
-| Prestatieprofielen | **Stil**: cpufreq `powersave`, ventilator later aan · **Gebalanceerd**: `ondemand` · **Snel**: `performance` + lichte overklok in `config.txt` (herstart nodig, waarschuwing bij slechte koeling) |
-| Identiteit | `/etc/os-release` met `ID=lycheeos`, `ID_LIKE=debian`, eigen versienaam per release |
+| Systeem-updates | Van Raspberry Pi OS: hun updater en `apt`. Wij tonen alleen een melding en een knop. |
+| Lychee-updates | Via onze pakketbron, gewoon mee met `apt upgrade` |
+| Firmware | `rpi-eeprom-update` van Raspberry Pi OS, zichtbaar in Instellingen |
+| Prestatieprofielen | Later, via `raspi-config nonint` waar dat kan |
+| Herstelpunten | Vervalt voorlopig: Raspberry Pi OS gebruikt ext4. Eventueel later met `timeshift` of in een eigen image. |
 
 ---
 
-## 5. Image bouwen
+## 5. Leveren
 
-**Tool: [rpi-image-gen](https://github.com/raspberrypi/rpi-image-gen)**, de opvolger van `pi-gen` van Raspberry Pi zelf (BSD-licentie). Je stelt een image samen uit **lagen** (YAML) en het bouwt met `mmdebstrap`. Dat past goed bij ons model "Debian + onze pakketten".
+### 5.1 Pakketten
 
-Lagen:
-
-| Laag | Inhoud |
+| Pakket | Inhoud |
 |---|---|
-| `lychee-base` | Debian trixie + Raspberry Pi-pakketbron + onze pakketbron + sleutels, btrfs-indeling, `os-release`, opstartscherm (Plymouth) |
-| `lychee-desktop` | labwc, Lychee Shell, greetd, PipeWire, NetworkManager, BlueZ, Flatpak, standaard-apps |
-| `lychee-theme` | De drie thema's, lettertypen, iconen, achtergronden |
-| `lychee-maker` | Pi Lab, Thonny, Python-bibliotheken (gpiozero, picamera2, smbus2) |
+| `lychee-shell` | De QML-bestanden van de shell, afhankelijk van `quickshell` |
+| `lychee-session` | Sessiebestand, startscript, labwc-instellingen, wisselknop |
+| `lychee-theme` | Kleurthema's, achtergronden, lettertypen, logo |
+| `lychee-pilab`, `lychee-welcome`, … | De eigen apps |
+| `lychee-desktop` | Metapakket: installeert alles hierboven |
 
-Varianten: **LycheeOS** (alles) en later eventueel **LycheeOS Lite** (zonder maker-laag).
+Installeren wordt dan:
 
-### Bouwomgeving
+```bash
+# pakketbron toevoegen (eenmalig), daarna:
+sudo apt install lychee-desktop
+```
 
-- rpi-image-gen bouwt op een **Debian- of Raspberry Pi OS-systeem op arm64**.
-- **Eenvoudigst**: een Raspberry Pi 5 (8 GB) met NVMe-SSD als bouwmachine.
-- **Op je Mac**: als die een Apple-chip heeft (M1 of nieuwer), draait een arm64-Linux-VM (bijvoorbeeld met UTM of OrbStack) zonder emulatie, dus snel genoeg.
-- **Automatisch**: GitHub Actions met arm64-runners bouwt bij elke wijziging een test-image.
+Quickshell komt uit Debian trixie-backports. Het installatiescript zet die bron aan; Debian installeert daar alleen uit wat je er expliciet om vraagt.
+
+### 5.2 Image (later, optioneel)
+
+Een image "Raspberry Pi OS met Lychee Desktop" kan later met **[rpi-image-gen](https://github.com/raspberrypi/rpi-image-gen)**, het gereedschap van Raspberry Pi zelf: hun Desktop-lagen plus één laag die onze pakketbron toevoegt en `lychee-desktop` installeert. Let op de naam (zie §8): het image mag niet als Raspberry Pi OS zelf gepresenteerd worden.
 
 ---
 
 ## 6. Structuur van de code
 
-Eén repository (`lycheeos/`), elk onderdeel met zijn eigen Debian-pakket:
-
 ```
-lycheeos/
-├── image/                  rpi-image-gen-configuratie en lagen
-│   ├── config/lycheeos.yaml
-│   └── layer/              lychee-base, lychee-desktop, lychee-theme, lychee-maker
-├── shell/                  Lychee Shell (C++/QML)          → lychee-shell
+LycheeDesktop/
+├── shell/                  Lychee Shell (QML op Quickshell)     → lychee-shell
+├── session/                sessie, startscript, labwc, wisselknop → lychee-session
+├── themes/                 GTK-, Qt- en labwc-thema's           → lychee-theme
+├── branding/               logo, achtergronden                  → lychee-theme
 ├── apps/
-│   ├── welcome/            Welkom (QML + Python)            → lychee-welcome
-│   ├── kompas/             Kompas (C++/QML)                 → lychee-kompas
-│   ├── settings/           Instellingen (QML + Python)      → lychee-settings
-│   ├── pilab/              Pi Lab (QML + Python)            → lychee-pilab
-│   └── werkplaats/         Werkplaats (QML + Python)        → lychee-werkplaats
-├── themes/                 Lychee, Blueberry, Kiwi          → lychee-theme-*
-├── branding/               logo, Plymouth, achtergronden    → lychee-branding
-├── meta/                   metapakketten                    → lycheeos-desktop, lycheeos-maker
-├── repo/                   scripts voor apt.lycheeos.org
+│   ├── welcome/            Welkom (QML + Python)                → lychee-welcome
+│   ├── settings/           Instellingen (QML + Python)          → lychee-settings
+│   ├── pilab/              Pi Lab (QML + Python)                → lychee-pilab
+│   └── werkplaats/         Werkplaats (QML + Python)            → lychee-werkplaats
+├── debian/                 pakketbeschrijvingen
+├── repo/                   scripts voor de pakketbron
+├── tools/                  hulpscripts voor de test-Pi
 ├── docs/                   dit document en verder
-└── .github/workflows/      pakketten en images bouwen
+└── .github/workflows/      pakketten bouwen
 ```
+
+`shell/`, `session/`, `branding/`, `tools/` en `docs/` bestaan al.
 
 ---
 
 ## 7. Stappenplan
 
-**Werkwijze:** de eigenaar programmeert niet zelf; Claude schrijft de code en de eigenaar test en beslist. Daarom eerst snel iets werkends op een echte Pi, en pas daarna een eigen image.
+**Werkwijze:** de eigenaar programmeert niet zelf; Claude schrijft de code en de eigenaar test en beslist. Kleine stappen, elk met een pull request en een test op de Pi.
 
-| Fase | Doel | Resultaat | Indicatie |
+| Fase | Doel | Resultaat | Stand |
 |---|---|---|---|
-| **0a. Werkplaats op de Pi** | Snel iets werkends in handen | Raspberry Pi OS (trixie, heeft al labwc) + Quickshell + de eerste Lychee Shell (bovenbalk en plank) via één installatiescript. Claude zet wijzigingen via SSH op de Pi en kan schermafbeeldingen terughalen. | 1–2 avonden |
-| **0b. Bouwstraat** | Een eigen, opstartbaar image | rpi-image-gen-lagen, eigen pakketbron, naam en opstartscherm | 2–3 weken |
-| **1. Thema's** | Overal de LycheeOS-look | Drie thema's voor GTK, Qt en labwc, iconen, achtergronden, lettertypen | 3–4 weken |
-| **2. Shell** | Het bureaublad van de mock-ups | Bovenbalk-pillen, plank, snelpaneel, meldingen | 6–8 weken |
-| **3. Eerste indruk** | Prettige start | Welkom-app, Kompas, inlog- en vergrendelscherm | 4–6 weken |
-| **4. Maker** | Pi-functies | Instellingen met Raspberry Pi-pagina, Pi Lab | 6–8 weken |
-| **5. Onderhoud** | Veilig bijwerken | Herstelpunten, automatische updates, Werkplaats | 4–6 weken |
-| **6. Beta** | Testen met anderen | Publieke beta op lycheeos.org, testmatrix voor alle Pi-modellen | – |
-
-Indicaties gaan uit van één ontwikkelaar met hulp van Claude, naast ander werk. Fase 1 kan deels gelijk met fase 2 lopen.
+| **0a. Werkplaats op de Pi** | Snel iets werkends in handen | Shell met bovenbalk, plank, Kompas, snelpaneel en meldingen; eigen sessie met wisselknop; hulpscripts voor de test-Pi | ✓ klaar |
+| **0b. Pakketten** | Installeren met `apt` | Debian-pakketten, eigen pakketbron, installatiescript; bestanden naar `/usr/share/lychee` in plaats van `~/lycheeos` | volgende |
+| **1. Thema's** | Overal de Lychee-look | GTK-, Qt- en labwc-thema's, achtergronden, lettertypen, thema kiezen en onthouden | |
+| **2. Shell afmaken** | Het bureaublad van de mock-ups | Bluetooth, helderheid, apps vastzetten, vensters in de plank | |
+| **3. Eerste indruk** | Prettige start | Welkom-app, vergrendelscherm, eventueel eigen inlogscherm | |
+| **4. Maker** | Pi-functies | Instellingen met Raspberry Pi-pagina, Pi Lab | |
+| **5. Werkplaats** | Apps installeren | Werkplaats, updatemeldingen | |
+| **6. Beta** | Testen met anderen | Publieke beta, test op Pi 4 en Pi 5 | |
 
 ---
 
@@ -207,30 +210,33 @@ Indicaties gaan uit van één ontwikkelaar met hulp van Claude, naast ander werk
 
 | # | Punt | Aanpak |
 |---|---|---|
-| 1 | **Terugdraaien met btrfs op de Pi.** De Pi heeft geen GRUB; terugdraaien moet via het standaard-subvolume of een A/B-opstelling met `tryboot`. | Proefopstelling in fase 0. Werkt het niet goed, dan A/B-partities met de `tryboot`-functie van de firmware. |
-| 2 | **Prestaties van vervaagd glas** (blur) op de Pi 4 | Meten in fase 2; op de Pi 4 standaard een effen, halfdoorzichtige variant. |
-| 3 | **Onderhoud van een eigen shell** | Klein houden: alleen wat in de mock-ups staat. Geen plugin-systeem in versie 1. |
-| 4 | **Chromium-theming** via GTK is beperkt | Accepteren; eventueel een eigen Chromium-thema-extensie. |
-| 5 | **Merk en naam** | lycheeos.org registreren; officiële check bij EUIPO/BOIP. In teksten "voor Raspberry Pi" schrijven, niet "Raspberry Pi OS". |
-| 6 | **Licentie** | Voorstel: eigen code onder **GPL-3.0** (past bij Qt en de rest van het systeem); logo en naam blijven merk. |
+| 1 | **Afhankelijk van Raspberry Pi OS.** Een update van hun labwc, inlogscherm of instellingen kan ons raken. | Zo min mogelijk van hun bestanden aanpassen; na elke grote Raspberry Pi OS-update testen. |
+| 2 | **Bureaubladkeuze bij het inloggen.** Het inlogscherm van Raspberry Pi OS (`pi-greeter`) start altijd het standaardbureaublad van lightdm en negeert de keuze per gebruiker. | De wisselknop zet die standaard (`user-session`) en herstart lightdm, via een klein hulpscript met sudo-regel voor alleen deze twee keuzes. Eventueel later een eigen inlogscherm. |
+| 3 | **Sleutelbos bij automatisch inloggen.** Chromium vraagt om de sleutelbos te ontgrendelen. | Uitzoeken in fase 3; ook in het Raspberry Pi-bureaublad bekend gedrag. |
+| 4 | **Onderhoud van een eigen shell** | Klein houden: alleen wat in de mock-ups staat. Geen plugin-systeem in versie 1. |
+| 5 | **Chromium-theming** via GTK is beperkt | Accepteren; eventueel een eigen Chromium-thema. |
+| 6 | **Merk en naam.** "Raspberry Pi" is een merk. | Schrijf "Lychee Desktop voor Raspberry Pi OS", nooit alsof het van Raspberry Pi zelf is. Een image niet "Raspberry Pi OS" noemen. Naam Lychee Desktop nog officieel checken (EUIPO/BOIP). |
+| 7 | **Licentie** | Voorstel: eigen code onder **GPL-3.0**; logo en naam blijven merk. |
 
-### Beslissingen die nog open staan
+### Beslissingen
 
-- [x] **labwc + eigen shell (route A)**, gebouwd op Quickshell — besloten 15 december 2026
-- [ ] Welke Pi wordt de testmachine, en is hij via SSH bereikbaar?
+- [x] **labwc + eigen shell op Quickshell (route A)** — 15 december 2026
+- [x] **Testmachine:** Raspberry Pi 5 (8 GB) met Raspberry Pi OS, via SSH — 15 december 2026
+- [x] **Basis Raspberry Pi OS, bureaublad in plaats van eigen distributie** — 16 december 2026
+- [x] **Naam: Lychee Desktop** — 16 december 2026
+- [x] **Repository en projectmap heten LycheeDesktop** — 16 december 2026
+- [ ] Adres van de pakketbron (domeinnaam)
 - [ ] Thema's uitbreiden naar 5–6 (later)
 - [ ] Minimale eis: **2 GB** of **4 GB** werkgeheugen?
-- [ ] Bouwmachine: **Pi 5**, **VM op de Mac** of **GitHub Actions**?
 - [ ] Licentie: **GPL-3.0**?
-- [ ] Versienamen: lycheerassen of fruit op alfabet?
 
 ---
 
 ## Bronnen
 
-- [rpi-image-gen (GitHub)](https://github.com/raspberrypi/rpi-image-gen) en [aankondiging door Raspberry Pi](https://www.raspberrypi.com/news/introducing-rpi-image-gen-build-highly-customised-raspberry-pi-software-images/)
 - [Trixie, de nieuwe versie van Raspberry Pi OS](https://www.raspberrypi.com/news/trixie-the-new-version-of-raspberry-pi-os/)
 - [Raspberry Pi OS stapt over op Wayland en labwc](https://www.tomshardware.com/raspberry-pi/latest-raspberry-pi-os-moves-the-desktop-over-to-wayland)
-- [Quickshell](https://quickshell.org/about) · [Debian-pakket](https://tracker.debian.org/pkg/quickshell) · [DankMaterialShell (ondersteunt labwc)](https://github.com/AvengeMedia/DankMaterialShell)
+- [Quickshell](https://quickshell.org/about) · [Debian-pakket](https://tracker.debian.org/pkg/quickshell)
+- [rpi-image-gen (GitHub)](https://github.com/raspberrypi/rpi-image-gen)
+- [pi-greeter (broncode van het inlogscherm)](https://github.com/raspberrypi-ui/pi-greeter)
 - [Debian-wiki: Plasma 6](https://wiki.debian.org/Plasma%206)
-- [KDE-forum: zwart scherm met Plasma Wayland op aarch64 (Pi 4/5)](https://discuss.kde.org/t/blackscreen-on-opening-overview-and-tiling-manager-with-a-wayland-session-on-aarch64/43446)

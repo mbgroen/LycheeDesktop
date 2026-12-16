@@ -3,7 +3,7 @@ import Quickshell
 import Quickshell.Wayland
 
 // Kompas: type to find and start apps, do a quick sum, or run an action.
-// Open it from the search field in the shelf, the LycheeOS logo, or Super.
+// Open it from the search field in the shelf, the Lychee Desktop logo, or Super.
 PanelWindow {
     id: root
 
@@ -102,7 +102,7 @@ PanelWindow {
     function actionItems(q) {
         const actions = Theme.names.map(n => ({
             name: "Thema " + n, words: "thema kleur kleuren uiterlijk " + n,
-            desc: "Kleuren van LycheeOS wijzigen naar " + n + ".", glyph: Icons.palette,
+            desc: "Kleuren van Lychee Desktop wijzigen naar " + n + ".", glyph: Icons.palette,
             run: () => { Theme.name = n; }
         }));
         actions.push({
@@ -113,7 +113,7 @@ PanelWindow {
         });
         actions.push(
             { name: "Afmelden", words: "afmelden uitloggen log out sessie stoppen",
-              desc: "Sluit LycheeOS af en ga terug naar het inlogscherm.", glyph: Icons.logout,
+              desc: "Sluit Lychee Desktop af en ga terug naar het inlogscherm.", glyph: Icons.logout,
               run: () => Quickshell.execDetached(["labwc", "--exit"]) },
             { name: "Opnieuw opstarten", words: "opnieuw opstarten herstarten reboot restart",
               desc: "Start de Raspberry Pi opnieuw op.", glyph: Icons.restart,

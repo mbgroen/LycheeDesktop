@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Takes a screenshot of the LycheeOS test window and saves it in shots/.
+# Takes a screenshot of the Lychee Desktop test window and saves it in shots/.
 #   tools/schermafbeelding.sh            the test window
 #   tools/schermafbeelding.sh heel       the whole Pi screen
 set -euo pipefail

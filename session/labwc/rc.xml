@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<!-- labwc settings for the LycheeOS test session -->
+<!-- labwc settings for the Lychee Desktop session -->
 <labwc_config>
   <core>
     <gap>8</gap>

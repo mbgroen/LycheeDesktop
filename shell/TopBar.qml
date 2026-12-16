@@ -4,7 +4,7 @@ import Quickshell.Io
 import Quickshell.Wayland
 
 // The top of the screen: three floating pills instead of a full menu bar.
-// Left: the LycheeOS button. Middle: date and time. Right: status.
+// Left: the Lychee Desktop button. Middle: date and time. Right: status.
 PanelWindow {
     id: root
 
@@ -24,7 +24,7 @@ PanelWindow {
         onClicked: ShellState.toggleKompas()
         Logo { size: 22 }
         Text {
-            text: "LycheeOS"
+            text: "Lychee"
             font { family: Theme.font; pixelSize: 14; weight: Font.DemiBold }
             color: Theme.ink
             anchors.verticalCenter: parent.verticalCenter

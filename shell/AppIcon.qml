@@ -2,7 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Widgets
 
-// The icon of an app: our own coloured tile for apps LycheeOS knows,
+// The icon of an app: our own coloured tile for apps Lychee Desktop knows,
 // otherwise the app's own icon, otherwise a tile with its first letter.
 Item {
     id: root

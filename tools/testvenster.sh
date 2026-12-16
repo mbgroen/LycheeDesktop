@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Starts or stops the LycheeOS test session on the Pi: a second labwc that
+# Starts or stops the Lychee Desktop test session on the Pi: a second labwc that
 # runs as a window inside the normal desktop, with Lychee Shell inside it.
 #
 #   tools/testvenster.sh start     copy the files and start the test window

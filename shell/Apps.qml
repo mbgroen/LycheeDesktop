@@ -3,7 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 
-// How LycheeOS shows well-known apps: a Dutch name, our own icon and colour,
+// How Lychee Desktop shows well-known apps: a Dutch name, our own icon and colour,
 // and extra search words. Used by the shelf and by Kompas.
 // Apps that are not listed here keep their own name and icon.
 Singleton {

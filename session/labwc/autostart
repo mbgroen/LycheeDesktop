@@ -1,4 +1,4 @@
-# Started by labwc when LycheeOS starts (the real session and the test window).
+# Started by labwc when Lychee Desktop starts (the real session and the test window).
 
 # Remember which Wayland display and D-Bus this session uses, for tools over SSH.
 echo "$WAYLAND_DISPLAY" > "$HOME/lycheeos/.display"

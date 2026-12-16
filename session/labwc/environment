@@ -1,4 +1,4 @@
-# Extra environment for the LycheeOS session. Keyboard layout and the like
+# Extra environment for the Lychee Desktop session. Keyboard layout and the like
 # come from the Raspberry Pi settings (see lycheeos-session).
 QT_WAYLAND_DISABLE_WINDOWDECORATION=1
 XCURSOR_THEME=PiXtrix
