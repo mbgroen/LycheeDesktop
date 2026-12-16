@@ -1,6 +1,6 @@
 # Lychee Desktop — technische opzet
 
-*Versie 0.3 · 16 december 2026 · status: bureaublad voor Raspberry Pi OS, fase 0a klaar*
+*Versie 0.3 · 16 december 2026 · status: bureaublad voor Raspberry Pi OS, fase 0a klaar, hulpprogramma's gepland*
 
 Lychee Desktop is een **bureaublad voor Raspberry Pi OS**, voor de Raspberry Pi 4 en nieuwer. Je installeert het naast het gewone Raspberry Pi-bureaublad en kiest welk van de twee je gebruikt. Het is bedoeld voor thuisgebruikers en beginners (gebruiksgemak) en voor makers en hobbyisten (tools zoals Pi Lab). Dit document beschrijft hoe we het bouwen: de basis, de onderdelen, de structuur van de code en de volgorde van het werk.
 
@@ -95,7 +95,24 @@ Vervaagd glas (blur) vereist een protocol dat labwc nog niet ondersteunt; we geb
 | **Pi Lab** | GPIO-pinnen, sensoren, camera, voorbeelden | `gpiozero` + `lgpio`, `smbus2` (I²C-scan), `picamera2` |
 | **Werkplaats** | Apps installeren uit een beperkte, gecontroleerde selectie | apt via PackageKit en de lijst van Raspberry Pi's "Recommended Software"; Flatpak optioneel |
 
-### 3.4 Bestaande apps
+### 3.4 Hulpprogramma's voor de Pi
+
+Hier maakt Lychee Desktop het verschil: grafische hulpprogramma's voor wat in Raspberry Pi OS nu via de terminal, `raspi-config` of tekstbestanden gaat. Wat het Control Centre van Raspberry Pi al goed doet, bouwen we niet na; daar linken we naar.
+
+In volgorde van bouwen:
+
+| # | Hulpprogramma | Wat het doet | Backend |
+|---|---|---|---|
+| 1 | **Pi-gezondheid** | Waarschuwt in het snelpaneel bij te weinig stroom, oververhitting of terugschakelen. Overzicht met temperatuur, kloksnelheid, ventilator en (Pi 5) stroomverbruik. | `vcgencmd get_throttled`, `measure_clock`, `pmic_read_adc`; sysfs |
+| 2 | **Toegang op afstand** | SSH, VNC en Raspberry Pi Connect met één schakelaar; IP-adres met QR-code; naam van de Pi; een map delen met Mac of pc. | `raspi-config nonint`, `rpi-connect`, NetworkManager, Samba |
+| 3 | **Pi Lab** | Pinnenkaart met live aan/uit, ingang/uitgang/PWM en gpiozero-code; I²C, SPI, serieel en 1-Wire aanzetten; I²C-scan met herkenning van bekende sensoren; HATs herkennen; voorbeelden openen in Thonny. | `gpiozero` + `lgpio`, `smbus2`, `raspi-config nonint`, `/proc/device-tree/hat` |
+| 4 | **Opstarten en opslag** | Opstartvolgorde (SD, USB, NVMe); SD-kaart overzetten naar SSD; firmware bijwerken; config.txt visueel: schermdraaiing, overklokprofielen met koelingswaarschuwing, overlays met uitleg. | `rpi-eeprom-config`, `rpi-eeprom-update`, `/boot/firmware/config.txt` |
+| 5 | **Camera Studio** | Live beeld, foto, video en timelapse. | `picamera2` |
+| 6 | **Kleinere dingen** | Back-up van je thuismap naar USB; één updateknop (apt, firmware, Lychee); startprojecten voor beginners. | `rsync`, PackageKit |
+
+Pi-gezondheid en Toegang zitten deels in het snelpaneel en deels in **Instellingen**; Pi Lab en Camera Studio zijn eigen apps.
+
+### 3.5 Bestaande apps
 
 We gebruiken de apps van Raspberry Pi OS en geven ze in Lychee Desktop een Nederlandse naam en eigen icoon in de plank en Kompas:
 
@@ -108,7 +125,7 @@ We gebruiken de apps van Raspberry Pi OS en geven ze in Lychee Desktop een Neder
 | Code | Thonny |
 | Media | VLC |
 
-### 3.5 Thema's
+### 3.6 Thema's
 
 Drie kleurthema's, overal gelijk toegepast:
 
@@ -198,9 +215,10 @@ LycheeDesktop/
 | **0a. Werkplaats op de Pi** | Snel iets werkends in handen | Shell met bovenbalk, plank, Kompas, snelpaneel en meldingen; eigen sessie met wisselknop; hulpscripts voor de test-Pi | ✓ klaar |
 | **0b. Pakketten** | Installeren met `apt` | Debian-pakketten, eigen pakketbron, installatiescript; bestanden naar `/usr/share/lychee` in plaats van `~/lycheeos` | volgende |
 | **1. Thema's** | Overal de Lychee-look | GTK-, Qt- en labwc-thema's, achtergronden, lettertypen, thema kiezen en onthouden | |
-| **2. Shell afmaken** | Het bureaublad van de mock-ups | Bluetooth, helderheid, apps vastzetten, vensters in de plank | |
+| **2. Pi-gezondheid en toegang** | Snel nuttig | Stroom- en temperatuurwaarschuwingen in het snelpaneel; SSH, VNC, Connect, IP met QR-code | |
+| **2b. Shell afmaken** | Het bureaublad van de mock-ups | Bluetooth, helderheid, apps vastzetten, vensters in de plank | |
 | **3. Eerste indruk** | Prettige start | Welkom-app, vergrendelscherm, eventueel eigen inlogscherm | |
-| **4. Maker** | Pi-functies | Instellingen met Raspberry Pi-pagina, Pi Lab | |
+| **4. Maker** | Pi-functies | Pi Lab, Instellingen met Raspberry Pi-pagina, opstarten en opslag, Camera Studio | |
 | **5. Werkplaats** | Apps installeren | Werkplaats, updatemeldingen | |
 | **6. Beta** | Testen met anderen | Publieke beta, test op Pi 4 en Pi 5 | |
 
