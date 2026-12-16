@@ -16,8 +16,8 @@ Window {
     readonly property color ink: "#1C2033"
     readonly property color muted: "#5B6072"
     readonly property color line: "#E4E6EC"
-    readonly property color green: "#2E9A63"
-    readonly property color violet: "#8A63D2"
+    readonly property color inputColour: "#8A5CD6"   // in no theme, so never mixed up with an output
+    readonly property color busyColour: "#7D8399"
     readonly property string copyIcon: "M9 9h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"
     readonly property string codeIcon: "M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"
     readonly property string undoIcon: "M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"
@@ -27,20 +27,20 @@ Window {
 
     // ---- how a pin looks and is called -------------------------------------
     function fill(p) {
-        if (p.kind === "3v3") return "#A7AEC6";
-        if (p.kind === "5v") return "#5E6684";
+        if (p.kind === "3v3") return "#7FCBEB";
+        if (p.kind === "5v") return "#1C8FC6";
         if (p.kind === "gnd") return "#11131F";
         if (p.locked) return "#8A8FA3";
-        if (p.mode === "alt") return violet;
+        if (p.mode === "alt") return busyColour;
         if (p.mode === "out") return p.level ? thema.accent : "transparent";
-        if (p.mode === "in") return p.level ? green : "transparent";
+        if (p.mode === "in") return p.level ? inputColour : "transparent";
         return "transparent";
     }
     function ring(p) {
         if (p.kind === "gnd") return "#5B6072";
         if (p.kind !== "gpio" || p.locked || p.mode === "alt") return fill(p);
         if (p.mode === "out") return thema.accent;
-        if (p.mode === "in") return green;
+        if (p.mode === "in") return inputColour;
         return "#9DA2B6";
     }
     function name(p) {
@@ -149,10 +149,10 @@ Window {
                 Repeater {
                     model: [
                         { label: "Uitgang", fill: thema.accent, ring: thema.accent },
-                        { label: "Ingang", fill: win.green, ring: win.green },
-                        { label: "Andere functie", fill: win.violet, ring: win.violet },
+                        { label: "Ingang", fill: win.inputColour, ring: win.inputColour },
+                        { label: "Andere functie", fill: win.busyColour, ring: win.busyColour },
                         { label: "Niet gebruikt", fill: "transparent", ring: "#9DA2B6" },
-                        { label: "Voeding", fill: "#5E6684", ring: "#5E6684", square: true }
+                        { label: "Voeding", fill: "#1C8FC6", ring: "#1C8FC6", square: true }
                     ]
                     delegate: Row {
                         required property var modelData
@@ -226,7 +226,7 @@ Window {
                         width: reading.implicitWidth + 30
                         height: 28
                         radius: 14
-                        color: detail.p.level ? "#DDF2E6" : "#F1F2F6"
+                        color: detail.p.level ? "#EDE5FB" : "#F1F2F6"
                         Row {
                             id: reading
                             anchors.centerIn: parent
@@ -234,13 +234,13 @@ Window {
                             Rectangle {
                                 width: 10; height: 10; radius: 5
                                 anchors.verticalCenter: parent.verticalCenter
-                                color: detail.p.level ? win.green : "white"
-                                border.color: win.green; border.width: 2
+                                color: detail.p.level ? win.inputColour : "white"
+                                border.color: win.inputColour; border.width: 2
                             }
                             Text {
                                 text: detail.p.level ? "Hoog · 3,3 V" : "Laag · 0 V"
                                 font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold
-                                color: detail.p.level ? win.green : win.muted
+                                color: detail.p.level ? win.inputColour : win.muted
                             }
                         }
                     }

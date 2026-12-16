@@ -63,13 +63,19 @@ class Theme(QObject):
         self._colours = THEMES["Lychee"]
         self._watch = QFileSystemWatcher(self)
         self._dir.mkdir(parents=True, exist_ok=True)
+        self._file = self._dir / "kleuren"
+        # Watch the folder (the file may not exist yet) and the file itself
+        # (a change to it does not count as a change of the folder).
         self._watch.addPath(str(self._dir))
         self._watch.directoryChanged.connect(self._load)
+        self._watch.fileChanged.connect(self._load)
         self._load()
 
     def _load(self):
+        if self._file.exists() and str(self._file) not in self._watch.files():
+            self._watch.addPath(str(self._file))
         try:
-            c = json.loads((self._dir / "kleuren").read_text())
+            c = json.loads(self._file.read_text())
             if all(re.fullmatch(r"#[0-9A-Fa-f]{6}", c.get(k, "")) for k in ("accent", "dark", "soft")):
                 if c != self._colours:
                     self._colours = c
