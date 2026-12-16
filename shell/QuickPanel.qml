@@ -23,7 +23,7 @@ PanelWindow {
     readonly property var powerActions: [
         { key: "wissel", icon: Icons.swap, label: "Pi-bureaublad",
           question: "Naar het Raspberry Pi-bureaublad? Apps worden gesloten.", yes: "Wisselen",
-          command: ["/usr/local/bin/lycheeos-wissel", "pi"] },
+          command: ["lycheeos-wissel", "pi"] },
         { key: "afmelden", icon: Icons.logout, label: "Afmelden",
           question: "Afmelden? Open apps worden gesloten.", yes: "Afmelden",
           command: ["labwc", "--exit"] },

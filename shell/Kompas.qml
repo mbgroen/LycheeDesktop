@@ -123,7 +123,7 @@ PanelWindow {
               run: () => Quickshell.execDetached(["systemctl", "poweroff"]) },
             { name: "Wissel naar Raspberry Pi-bureaublad", words: "raspberry pi bureaublad desktop terug gewone sessie wisselen",
               desc: "Sluit alle apps en start het gewone Raspberry Pi-bureaublad.", glyph: Icons.swap,
-              run: () => Quickshell.execDetached(["/usr/local/bin/lycheeos-wissel", "pi"]) }
+              run: () => Quickshell.execDetached(["lycheeos-wissel", "pi"]) }
         );
         if (!q) return [];
         return actions

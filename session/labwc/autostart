@@ -1,8 +1,10 @@
 # Started by labwc when Lychee Desktop starts (the real session and the test window).
 
 # Remember which Wayland display and D-Bus this session uses, for tools over SSH.
-echo "$WAYLAND_DISPLAY" > "$HOME/lycheeos/.display"
-echo "$DBUS_SESSION_BUS_ADDRESS" > "$HOME/lycheeos/.dbus"
+state="$HOME/.cache/lychee"
+mkdir -p "$state"
+echo "$WAYLAND_DISPLAY" > "$state/display"
+echo "$DBUS_SESSION_BUS_ADDRESS" > "$state/dbus"
 
 if [ -z "$LYCHEE_TEST" ]; then
     # Only in the real session: let services and apps started by D-Bus or
@@ -14,4 +16,7 @@ if [ -z "$LYCHEE_TEST" ]; then
     /usr/bin/lxsession-xdg-autostart &
 fi
 
-qs -p "$HOME/lycheeos/shell" > "$HOME/lycheeos/shell.log" 2>&1 &
+# LYCHEE_DIR comes from lycheeos-session; the test window has none
+[ -n "$LYCHEE_DIR" ] || { [ -d "$HOME/lycheeos/shell" ] && LYCHEE_DIR="$HOME/lycheeos" || LYCHEE_DIR=/usr/share/lychee; }
+export LYCHEE_DIR
+qs -p "$LYCHEE_DIR/shell" > "$state/shell.log" 2>&1 &

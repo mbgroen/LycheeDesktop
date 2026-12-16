@@ -105,7 +105,7 @@ In volgorde van bouwen:
 |---|---|---|---|
 | 1 | **Pi-gezondheid** | Waarschuwt in het snelpaneel bij te weinig stroom, oververhitting of terugschakelen. Overzicht met temperatuur, kloksnelheid, ventilator en (Pi 5) stroomverbruik. | `vcgencmd get_throttled`, `measure_clock`, `pmic_read_adc`; sysfs |
 | 2 | **Toegang op afstand** | SSH, VNC en Raspberry Pi Connect met één schakelaar; IP-adres met QR-code; naam van de Pi; een map delen met Mac of pc. | `raspi-config nonint`, `rpi-connect`, NetworkManager, Samba |
-| 3 | **Pi Lab** | Pinnenkaart met live aan/uit, ingang/uitgang/PWM en gpiozero-code; I²C, SPI, serieel en 1-Wire aanzetten; I²C-scan met herkenning van bekende sensoren; HATs herkennen; voorbeelden openen in Thonny. | `gpiozero` + `lgpio`, `smbus2`, `raspi-config nonint`, `/proc/device-tree/hat` |
+| 3 | **Pi Lab** | Pinnenkaart met live aan/uit, ingang/uitgang/PWM en gpiozero-code; I²C, SPI, serieel en 1-Wire aanzetten; I²C-scan met herkenning van bekende sensoren; HATs herkennen; voorbeelden openen in Geany of VS Code. | `gpiozero` + `lgpio`, `smbus2`, `raspi-config nonint`, `/proc/device-tree/hat` |
 | 4 | **Opstarten en opslag** | Opstartvolgorde (SD, USB, NVMe); SD-kaart overzetten naar SSD; firmware bijwerken; config.txt visueel: schermdraaiing, overklokprofielen met koelingswaarschuwing, overlays met uitleg. | `rpi-eeprom-config`, `rpi-eeprom-update`, `/boot/firmware/config.txt` |
 | 5 | **Camera Studio** | Live beeld, foto, video en timelapse. | `picamera2` |
 | 6 | **Kleinere dingen** | Back-up van je thuismap naar USB; één updateknop (apt, firmware, Lychee); startprojecten voor beginners. | `rsync`, PackageKit |
@@ -122,7 +122,7 @@ We gebruiken de apps van Raspberry Pi OS en geven ze in Lychee Desktop een Neder
 | Browser | Chromium (Raspberry Pi-build, met hardwareversnelde video) |
 | Terminal | LXTerminal |
 | Teksteditor | Mousepad |
-| Code | Thonny |
+| Code | Geany; Visual Studio Code als dat geïnstalleerd is |
 | Media | VLC |
 
 ### 3.6 Thema's
@@ -241,7 +241,7 @@ LycheeDesktop/
 |---|---|---|---|
 | **0a. Werkplaats op de Pi** | Snel iets werkends in handen | Shell met bovenbalk, plank, Kompas, snelpaneel en meldingen; eigen sessie met wisselknop; hulpscripts voor de test-Pi | ✓ klaar |
 | **1. Thema's** | Overal de Lychee-look | Vensterranden en -knoppen (labwc), GTK- en Qt-thema's, achtergronden, lettertypen, thema kiezen en onthouden | volgende |
-| **0b. Pakketten** | Installeren met `apt` | Debian-pakketten, eigen pakketbron, installatiescript met de installatievormen van §5.2; bestanden naar `/usr/share/lychee` in plaats van `~/lycheeos` | |
+| **0b. Pakketten** | Installeren met `apt` | Debian-pakketten, eigen pakketbron, installatiescript met de installatievormen van §5.2; bestanden naar `/usr/share/lychee` in plaats van `~/lycheeos` | bezig: pakket `lychee-desktop` werkt op een schone Raspberry Pi OS; eigen pakketbron nog niet |
 | **2. Pi-gezondheid en toegang** | Snel nuttig | Stroom- en temperatuurwaarschuwingen in het snelpaneel; SSH, VNC, Connect, IP met QR-code | ✓ klaar (delen via Samba nog niet) |
 | **2b. Shell afmaken** | Het bureaublad van de mock-ups | Bluetooth, helderheid, apps vastzetten, vensters in de plank | |
 | **3. Eerste indruk** | Prettige start | Welkom-app, vergrendelscherm, eventueel eigen inlogscherm | |

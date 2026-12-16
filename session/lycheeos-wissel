@@ -18,6 +18,13 @@ case "$1" in
   --alleen-kiezen) now=no; shift ;;
 esac
 
+# Where Lychee lives: the installed package, or a copy in ~/lycheeos while developing
+lychee_dir() {
+  if [ -n "${LYCHEE_DIR:-}" ]; then echo "$LYCHEE_DIR"
+  elif [ -d "$HOME/lycheeos/shell" ]; then echo "$HOME/lycheeos"
+  else echo /usr/share/lychee; fi
+}
+
 user_path="/org/freedesktop/Accounts/User$(id -u)"
 log="$HOME/.cache/lycheeos-wissel.log"
 mkdir -p "$(dirname "$log")"
@@ -42,7 +49,7 @@ note "wissel naar $session (nu=$now)"
 
 # The Raspberry Pi desktop gets its own app theme back
 if [ "$session" = rpd-labwc ]; then
-  sh "${LYCHEE_DIR:-$HOME/lycheeos}/session/lycheeos-gtk" pi || true
+  sh "$(lychee_dir)/session/lycheeos-gtk" pi || true
 fi
 
 # Remember the choice for your account.
@@ -53,9 +60,9 @@ printf '[Desktop]\nSession=%s\n' "$session" > "$HOME/.dmrc"
 # Set it for the login screen; --herstart also switches right away.
 if [ "$now" = yes ]; then
   note "inlogsysteem herstarten"
-  sudo -n /usr/local/sbin/lycheeos-inlogkeuze "$session" --herstart && exit 0
+  sudo -n /usr/libexec/lychee/lycheeos-inlogkeuze "$session" --herstart && exit 0
 else
-  sudo -n /usr/local/sbin/lycheeos-inlogkeuze "$session" && { echo "Gekozen: $label. Dit werkt vanaf de volgende keer opstarten."; exit 0; }
+  sudo -n /usr/libexec/lychee/lycheeos-inlogkeuze "$session" && { echo "Gekozen: $label. Dit werkt vanaf de volgende keer opstarten."; exit 0; }
 fi
 
 note "mislukt: geen rechten om het inlogscherm bij te werken"

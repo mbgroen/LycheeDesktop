@@ -94,7 +94,7 @@ Singleton {
         setBusy(service, true);
         let cmd;
         if (service === "connect") cmd = ["rpi-connect", on ? "on" : "off"];
-        else cmd = ["sudo", "-n", "/usr/local/sbin/lycheeos-toegang", service, on ? "aan" : "uit"];
+        else cmd = ["sudo", "-n", "/usr/libexec/lychee/lycheeos-toegang", service, on ? "aan" : "uit"];
         const p = switcher.createObject(root, { command: cmd, service: service });
         p.running = true;
     }

@@ -492,7 +492,7 @@ Window {
                     lineHeight: 1.3
                     font.family: "Inter"; font.pixelSize: 13; color: win.muted
                     text: detail.p.kind === "gpio" && !detail.p.locked && detail.p.mode !== "alt"
-                        ? "Kies Ingang of Uitgang, dan zie je hier een voorbeeld in Python dat je meteen in Thonny kunt openen.\n\nLet op: de pinnen werken op 3,3 volt. Sluit nooit 5 volt aan op een GPIO-pin, en zet altijd een weerstand voor een led."
+                        ? "Kies Ingang of Uitgang, dan zie je hier een voorbeeld in Python dat je meteen in " + gpio.editorName + " kunt openen.\n\nLet op: de pinnen werken op 3,3 volt. Sluit nooit 5 volt aan op een GPIO-pin, en zet altijd een weerstand voor een led."
                         : "Klik op een pin om te zien wat hij doet. Met de GPIO-pinnen kun je zelf aan de slag."
                 }
 
@@ -538,10 +538,10 @@ Window {
                         height: 30
                         primary: true
                         icon: win.codeIcon
-                        label: "Openen in Thonny"
+                        label: qsTr("Openen in %1").arg(gpio.editorName)
                         onClicked: {
                             const file = ({ out: "led", in: "knop", pwm: "pwm" })[detail.p.mode] + "_gpio" + detail.p.gpio;
-                            if (!gpio.openInThonny(file, codeText.text)) toast.show("Thonny kon niet worden gestart.");
+                            if (!gpio.openInEditor(file, codeText.text)) toast.show(qsTr("%1 kon niet worden gestart.").arg(gpio.editorName));
                         }
                     }
                 }

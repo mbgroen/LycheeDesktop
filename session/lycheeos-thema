@@ -9,7 +9,7 @@ for kleur in "$accent" "$donker" "$zacht"; do
     case "$kleur" in \#[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]) ;; *) echo "Geen kleur: $kleur" >&2; exit 2 ;; esac
 done
 
-bron="${LYCHEE_DIR:-$HOME/lycheeos}/themes/lychee"
+bron="${LYCHEE_DIR:-/usr/share/lychee}/themes/lychee"
 doel="${XDG_DATA_HOME:-$HOME/.local/share}/themes/Lychee"
 tijdelijk="$doel.nieuw"
 
