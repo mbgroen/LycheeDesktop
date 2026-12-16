@@ -22,11 +22,11 @@ Flickable {
         Btn { label: qsTr("Back"); icon: "M15 6l-6 6 6 6"; onClicked: win.open = "" }
 
         Row {
-            width: parent.width
+            width: parent.width - 4
             spacing: 20
             AppLogo { size: 84; source: page.app.icon || ""; name: page.app.name || "" }
             Column {
-                width: parent.width - 104 - actions.width
+                width: parent.width - 84 - 2 * parent.spacing - actions.width   // logo, two gaps, the buttons
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 6
                 Text {
