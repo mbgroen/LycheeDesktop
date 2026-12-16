@@ -29,4 +29,7 @@ if [ "$(basename "$0" .postinst)" != "$(basename "$0")" ] && [ "$1" = configure 
     sed -i -E 's/^#?(user-session|autologin-session)=.*/\1=lychee/; s/^#?greeter-session=.*/greeter-session=lychee-greeter/' "$conf"
   fi
   systemctl set-default graphical.target >/dev/null 2>&1 || true
+  # The login screen offers the languages of Lychee, and shows the last theme
+  /usr/libexec/lychee/lychee-system languages || true
+  [ -f /var/lib/lychee/greeter ] || /usr/libexec/lychee/lychee-system greeter-theme Lychee || true
 fi

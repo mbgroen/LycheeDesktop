@@ -78,5 +78,8 @@ sh "$(dirname "$0")/lychee-gtk"
 # labwc picks up the new window frames at once
 [ -n "${LABWC_PID:-}" ] && kill -HUP "$LABWC_PID" 2>/dev/null || true
 
+# The login screen shows the theme that was chosen last
+sudo -n /usr/libexec/lychee/lychee-system greeter-theme "$name" >/dev/null 2>&1 || true
+
 # Colours for our own apps (Pi Lab and later), which watch this file
 printf '{"name": "%s", "accent": "%s", "dark": "%s", "soft": "%s"}\n' "$name" "$accent" "$dark" "$soft" > "$HOME/.config/lychee/colors"

@@ -1,3 +1,4 @@
-# The login screen, for now the Raspberry Pi one, in a small labwc of its own.
-/usr/sbin/pi-greeter &
+# The login screen of Lychee, in a small labwc of its own. Should it not
+# start, the Raspberry Pi login screen takes over, so you can always log in.
+sh -c 'python3 /usr/share/lychee/apps/greeter/greeter.py || exec /usr/sbin/pi-greeter' &
 /usr/bin/kanshi &

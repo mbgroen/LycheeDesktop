@@ -33,7 +33,7 @@ The first plan was a distribution of its own, based on Debian. On 16 December 20
 | Operating system | **Raspberry Pi OS Lite (trixie), 64-bit** | Debian 13 with Raspberry Pi's package repository. Lite only: no Raspberry Pi desktop underneath. |
 | Compositor | **labwc** (Wayland) | Already in Raspberry Pi OS and tested by the Raspberry Pi team on the Pi 4 and 5. We start it with our own settings. |
 | Shell toolkit | **[Quickshell](https://quickshell.org/about)** 0.3 | From Debian **trixie-backports** (official Debian), so we do not build it ourselves. |
-| Login | **lightdm** with the Raspberry Pi OS login screen | Works, with one quirk: the login screen ignores the desktop choice per user (see §8). |
+| Login | **lightdm** with our own login screen (`apps/greeter`), the Raspberry Pi OS one as fallback | Works; LightDM stays, so raspi-config keeps handling automatic login. |
 | Package repository | **signed apt repository on GitHub Pages** | `https://mbgroen.github.io/LycheeDesktop/apt`, built and signed by GitHub Actions on every push to `main` (§5.2). |
 | Supported hardware | Pi 4, Pi 400, Pi 5, Pi 500, CM4, CM5 | What Raspberry Pi OS supports. **4 GB or more recommended.** |
 
@@ -82,6 +82,7 @@ Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain
 | Quick panel | Wi-Fi, Do not disturb, volume, Pi status, remote access, notifications, Settings, log out, power | ✓ |
 | Notifications | Pop-ups and a list (our own notification service) | ✓ |
 | Bluetooth, brightness, dark/light | In the quick panel | later |
+| Login screen | Our own LightDM greeter in QML (`apps/greeter`): the landscape of the last theme, the time, the people of the Pi, a choice of language, restart and turn off | ✓ |
 | Lock screen | In the same style, with `ext-session-lock` | phase 3 |
 
 ### 3.3 Our own apps
@@ -177,7 +178,7 @@ Our own apps read the colours of the chosen theme from `~/.config/lychee/colors`
 
 ### 3.7 Languages
 
-The shell and all our own apps support the same languages as Raspberry Pi OS and follow the system language. Texts that Raspberry Pi OS itself provides, like those of the login screen, are already translated.
+The shell and all our own apps support the same languages as Raspberry Pi OS and follow the system language. The login screen shows the language of the person logging in and lets you choose another one for that session (LightDM keeps it per person in AccountsService; Settings changes it together with the system language). Raspberry Pi OS makes only the chosen language usable, so `lychee-system languages` also makes the languages Lychee is translated into usable. Texts that Raspberry Pi OS itself provides, like those of the login screen, are already translated.
 
 **English is the source language**: every text in the code is English, and each part has its own translations in an `i18n` folder, one file per language:
 
@@ -223,7 +224,8 @@ One package, `lychee-desktop` (architecture `all`), built by `packaging/build.sh
 | `/usr/libexec/lychee` | Helpers that run as root: `lychee-access`, `lychee-time`, `lychee-interface`, `lychee-system` |
 | `/etc/sudoers.d/lychee-desktop` | Lets the sudo group run exactly those helper commands without a password |
 | `/usr/share/wayland-sessions/lychee.desktop` | The session `lychee`, which the login system starts |
-| `/usr/share/xgreeters/lychee-greeter.desktop` | The login screen, in a labwc of its own |
+| `/usr/share/xgreeters/lychee-greeter.desktop` | The login screen, in a labwc of its own. It runs `apps/greeter/greeter.py` as the user lightdm (through python3-gi and gir1.2-lightdm-1); if that does not start, pi-greeter takes over |
+| `/var/lib/lychee/greeter` | The theme the login screen shows: the last one chosen (written by `lychee-system greeter-theme`) |
 | `/etc/apt/sources.list.d/lychee.sources` and `/usr/share/keyrings/lychee-archive-keyring.asc` | Our package repository and its key, so updates keep coming |
 
 The package depends on Quickshell, labwc, the login system, wayvnc, PySide6, lgpio and the rest, and recommends the basic apps (Chromium, Mousepad, VLC, Geany or VS Code), Raspberry Pi Connect and the camera tools. On install it makes Lychee the session in `lightdm.conf` (also for automatic login), sets its own login screen and lets the Pi start to the desktop. Splitting it into several packages (shell, session, themes, apps) can come later if it helps.
@@ -262,7 +264,7 @@ The image keeps the first-start setup of Raspberry Pi OS (cloud-init), so Raspbe
 2. ✓ Lychee on Raspberry Pi OS Lite only, without the Raspberry Pi desktop or a switch, tested on a fresh Lite card (0.2.0)
 3. ◐ Settings app: our own Control Centre (§3.3). First version in 0.3.0, more pages in 0.4.0; Printers and Keyboard shortcuts still to come
 4. Setup app for the first start, reusing pages from Settings
-5. A login screen and lock screen of our own
+5. ◐ A login screen of our own (0.5.0): the last theme, the language of the person or a choice, restart and turn off. The lock screen still to come
 6. Workshop for the optional apps, and `lychee-apps` with the basic apps
 7. The Qt theme, so Qt apps match too
 8. More languages
