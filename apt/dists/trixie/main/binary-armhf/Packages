@@ -102,3 +102,55 @@ Description: Lychee Desktop, a playful desktop for Raspberry Pi OS
  with the "Wissel naar Lychee Desktop" menu item. The Raspberry Pi desktop
  stays as it is.
 
+Package: lychee-desktop
+Architecture: all
+Version: 0.1.1~202612161607.0b3632b
+Priority: optional
+Section: x11
+Maintainer: Lychee Desktop <46729648+mbgroen@users.noreply.github.com>
+Installed-Size: 680
+Depends: quickshell (>= 0.3),
+ labwc,
+ kanshi,
+ lxsession,
+ rpd-common,
+ lightdm,
+ sudo,
+ zenity,
+ libglib2.0-bin,
+ libnotify-bin,
+ network-manager,
+ wireplumber,
+ qrencode,
+ fonts-inter,
+ fonts-dejavu-core,
+ raspi-config-core,
+ raspi-utils-core,
+ python3,
+ python3-pyside6.qtquick,
+ python3-pyside6.qtqml,
+ python3-pyside6.qtgui,
+ python3-lgpio
+Recommends: rpi-connect,
+ rpicam-apps-core,
+ pciutils,
+ python3-smbus2,
+ python3-gpiozero,
+ geany | code
+Filename: pool/main/l/lychee-desktop/lychee-desktop_0.1.1~202612161607.0b3632b_all.deb
+Size: 55772
+MD5sum: 7f5ef9333c753fbe79776058857ef5f1
+SHA1: 9c8970e5d455a3b5959c15234e1259f8675a1f8e
+SHA256: e296c4ac3e36385844c3b9c263859192b9d43773139fb9933212b2dce1121186
+SHA512: 6b572cd5958a9404525aca0568379e527a24f4fa273ec8584fbca3ef5c5d282e3195e6733e5496119be535126fd9c9c18fff9623a7a91129540c881aecf5a40c
+Homepage: https://github.com/mbgroen/LycheeDesktop
+Description: Lychee Desktop, a playful desktop for Raspberry Pi OS
+ A desktop for the Raspberry Pi 4 and 5: the labwc window manager with
+ Lychee Shell (top bar, shelf, Kompas, quick panel and notifications),
+ three colour themes for the shell, window frames and apps, and Pi Lab
+ for the GPIO pins and interfaces.
+ .
+ After installing, choose "Lychee Desktop" on the login screen, or switch
+ with the "Wissel naar Lychee Desktop" menu item. The Raspberry Pi desktop
+ stays as it is.
+
