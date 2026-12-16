@@ -38,8 +38,10 @@ ROLES = {
     0: "ID-chip", 1: "ID-chip", 12: "PWM", 13: "PWM", 18: "PWM", 19: "PWM",
 }
 
-# Software PWM, fast enough that a led does not flicker.
-PWM_FREQUENCY = 200
+# Software PWM: how often per second the pin goes on and off.
+# 50 Hz suits a servo, 200 Hz a led, 1000 Hz a small motor or fan.
+PWM_FREQUENCIES = (50, 200, 1000)
+PWM_DEFAULT = 200
 
 # GPIO 0 and 1 belong to the ID chip of a HAT: never touch them.
 LOCKED = {0, 1}
@@ -100,7 +102,7 @@ class Pins(QObject):
         super().__init__()
         self._gpio = {}           # gpio -> dict(mode, level, pull, alt)
         self._original = {}       # gpio -> pinctrl words, before Pi Lab changed it
-        self._pwm = {}            # gpio -> duty cycle in %, while Pi Lab drives PWM
+        self._pwm = {}            # gpio -> (duty cycle in %, frequency), while Pi Lab drives PWM
         self._chip = None         # lgpio handle, opened when PWM is first used
         self._model = self._read_model()
         self._timer = QTimer(self, interval=300, timeout=self.refresh)
@@ -148,9 +150,9 @@ class Pins(QObject):
         if any(Path("/sys/bus/w1/devices").glob("w1_bus_master*")) and 4 in state and state[4]["mode"] in ("in", "out"):
             state[4].update(mode="alt", alt="1-Wire")
         # PWM that Pi Lab itself drives: the pin flips between high and low
-        for gpio, duty in self._pwm.items():
+        for gpio, (duty, freq) in self._pwm.items():
             if gpio in state:
-                state[gpio].update(mode="pwm", level=duty > 0, duty=duty)
+                state[gpio].update(mode="pwm", level=duty > 0, duty=duty, freq=freq)
         if state != self._gpio:
             self._gpio = state
             self.changed.emit()
@@ -159,12 +161,12 @@ class Pins(QObject):
         rows = []
         for pin, what in HEADER:
             if isinstance(what, int):
-                s = {"duty": 0, **self._gpio.get(what, {"mode": "off", "level": False, "pull": "pn", "alt": ""})}
+                s = {"duty": 0, "freq": PWM_DEFAULT, **self._gpio.get(what, {"mode": "off", "level": False, "pull": "pn", "alt": ""})}
                 rows.append({"pin": pin, "kind": "gpio", "gpio": what, "role": ROLES.get(what, ""),
                              "locked": what in LOCKED, **s})
             else:
                 rows.append({"pin": pin, "kind": what, "gpio": -1, "role": "", "locked": True,
-                             "mode": "power", "level": what != "gnd", "pull": "", "alt": "", "duty": 0})
+                             "mode": "power", "level": what != "gnd", "pull": "", "alt": "", "duty": 0, "freq": 0})
         return rows
 
     pins = Property("QVariantList", _pins, notify=changed)
@@ -208,7 +210,17 @@ class Pins(QObject):
 
     @Slot(int, int)
     def setPwm(self, gpio, duty):
-        gpio, duty = int(gpio), max(0, min(100, int(duty)))
+        gpio = int(gpio)
+        self.setPwmFull(gpio, duty, self._pwm.get(gpio, (0, PWM_DEFAULT))[1])
+
+    @Slot(int, int)
+    def setFrequency(self, gpio, freq):
+        gpio = int(gpio)
+        if gpio in self._pwm and freq in PWM_FREQUENCIES:
+            self.setPwmFull(gpio, self._pwm[gpio][0], freq)
+
+    def setPwmFull(self, gpio, duty, freq):
+        duty = max(0, min(100, int(duty)))
         if gpio not in self._pwm and not self._may_change(gpio):
             return
         try:
@@ -217,8 +229,8 @@ class Pins(QObject):
                 self._chip = lgpio.gpiochip_open(0)
             if gpio not in self._pwm:
                 lgpio.gpio_claim_output(self._chip, gpio, 0)
-            lgpio.tx_pwm(self._chip, gpio, PWM_FREQUENCY, duty)
-            self._pwm[gpio] = duty
+            lgpio.tx_pwm(self._chip, gpio, freq, duty)
+            self._pwm[gpio] = (duty, freq)
         except (ImportError, Exception) as e:   # lgpio raises its own error type
             self.failed.emit("PWM lukte niet: " + str(e))
         self.refresh()
@@ -523,12 +535,12 @@ def main():
     engine.load(QUrl.fromLocalFile(str(HERE / "qml" / "Main.qml")))
     if not engine.rootObjects():
         return 1
-    app.aboutToQuit.connect(pins.stopAllPwm)
+    app.aboutToQuit.connect(pins.stopAllPwm)   # a pin with PWM ends low, not half on
     # `pilab.py --pwm 18:40` starts PWM on a pin (handy for trying things out)
     if "--pwm" in sys.argv[:-1]:
         gpio, _, duty = sys.argv[sys.argv.index("--pwm") + 1].partition(":")
         if gpio.isdigit() and duty.isdigit():
-            pins.setPwm(int(gpio), int(duty))   # a pin with PWM ends low, not half on
+            pins.setPwm(int(gpio), int(duty))
     return app.exec()
 
 
