@@ -1,0 +1,28 @@
+Architectures: arm64 armhf
+Codename: trixie
+Components: main
+Date: Wed, 16 Dec 2026 15:39:46 +0000
+Description: Lychee Desktop voor Raspberry Pi OS
+Label: Lychee Desktop
+Origin: Lychee Desktop
+Suite: trixie
+MD5Sum:
+ 8cd6a9fc6838a3da459ff71c57199b68             1585 main/binary-arm64/Packages
+ 253b9722cf7f0cf4de55da86eb1a7a8c              930 main/binary-arm64/Packages.gz
+ 8cd6a9fc6838a3da459ff71c57199b68             1585 main/binary-armhf/Packages
+ 253b9722cf7f0cf4de55da86eb1a7a8c              930 main/binary-armhf/Packages.gz
+SHA1:
+ af296a9f1f9fa929536538fc2958256b6abd8f06             1585 main/binary-arm64/Packages
+ 81f1545207931084040f3671c74e6119daf46c64              930 main/binary-arm64/Packages.gz
+ af296a9f1f9fa929536538fc2958256b6abd8f06             1585 main/binary-armhf/Packages
+ 81f1545207931084040f3671c74e6119daf46c64              930 main/binary-armhf/Packages.gz
+SHA256:
+ 2a7c55d5ba4440d44cc24282d7b4c7226bbead530e681c4b95acf4bc7f306e2e             1585 main/binary-arm64/Packages
+ b6582d70b2693556a1445b299f040519d9ee962b3db28f49a783186150cb2adc              930 main/binary-arm64/Packages.gz
+ 2a7c55d5ba4440d44cc24282d7b4c7226bbead530e681c4b95acf4bc7f306e2e             1585 main/binary-armhf/Packages
+ b6582d70b2693556a1445b299f040519d9ee962b3db28f49a783186150cb2adc              930 main/binary-armhf/Packages.gz
+SHA512:
+ e9fb92ac0a4f5cdad4fce6544a5d0c9bbdb1c424c6dde45b6baaf233fbde00db90af96bf4d2b8bcfea89d8ceacc159b8e7cfca1e4e729eb815b8a1c4b1e83555             1585 main/binary-arm64/Packages
+ 206186d58ca38c439ae87f246a1468ae13c760bdc2ce0ee8e73cc1ae01d8608e3b20d2c74bd270d5541e5115fdb93872f2a8608568c3daa02bf12c3173307879              930 main/binary-arm64/Packages.gz
+ e9fb92ac0a4f5cdad4fce6544a5d0c9bbdb1c424c6dde45b6baaf233fbde00db90af96bf4d2b8bcfea89d8ceacc159b8e7cfca1e4e729eb815b8a1c4b1e83555             1585 main/binary-armhf/Packages
+ 206186d58ca38c439ae87f246a1468ae13c760bdc2ce0ee8e73cc1ae01d8608e3b20d2c74bd270d5541e5115fdb93872f2a8608568c3daa02bf12c3173307879              930 main/binary-armhf/Packages.gz
