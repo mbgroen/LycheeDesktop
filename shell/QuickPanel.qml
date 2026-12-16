@@ -263,37 +263,109 @@ PanelWindow {
                     }
                 }
 
-                // ---------- The Pi ----------
+                // ---------- The Pi: health and numbers ----------
                 Rectangle {
+                    id: piCard
                     width: parent.width
-                    height: 92
+                    height: piCol.implicitHeight + 24
                     radius: 16
                     color: "#F3F4F8"
 
-                    Row {
+                    readonly property color good: "#2F7D5B"
+                    function tint(level) { return level === 2 ? "#C93C3C" : "#B7791F"; }
+
+                    Column {
+                        id: piCol
                         x: 14; y: 12
-                        spacing: 8
-                        Icon { path: Icons.chip; size: 16; color: "#2F7D5B" }
-                        Text {
-                            text: SystemInfo.model
-                            color: Theme.ink
-                            font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+                        width: parent.width - 28
+                        spacing: 12
+
+                        // Model, and whether all is well
+                        Item {
+                            width: parent.width
+                            height: 20
+                            Row {
+                                spacing: 8
+                                anchors.verticalCenter: parent.verticalCenter
+                                Icon { path: Icons.chip; size: 16; color: piCard.good }
+                                Text {
+                                    text: SystemInfo.model
+                                    color: Theme.ink
+                                    font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+                                }
+                            }
+                            Row {
+                                visible: Health.level === 0
+                                anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                                spacing: 4
+                                Icon { path: Icons.check; size: 14; color: piCard.good }
+                                Text {
+                                    text: "Alles in orde"
+                                    color: piCard.good
+                                    font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
+                                }
+                            }
                         }
-                    }
-                    Row {
-                        x: 14; y: 42
-                        spacing: 0
+
+                        // What is wrong, with advice
                         Repeater {
-                            model: [
-                                [SystemInfo.cpu + "%", "Processor"],
-                                [SystemInfo.temperature + "°C", "Temperatuur"],
-                                [SystemInfo.memUsed.toFixed(1).replace(".", ",") + " GB", "van " + Math.round(SystemInfo.memTotal) + " GB geheugen"]
-                            ]
-                            Column {
+                            model: Health.problems
+                            Rectangle {
+                                id: problem
                                 required property var modelData
-                                width: (panel.width - 28 - 28) / 3
-                                Text { text: modelData[0]; color: Theme.ink; font { family: Theme.font; pixelSize: 18; weight: Font.Bold } }
-                                Text { text: modelData[1]; color: Theme.inkMuted; font { family: Theme.font; pixelSize: 11 } }
+                                width: piCol.width
+                                height: problemCol.implicitHeight + 20
+                                radius: 12
+                                color: modelData.level === 2 ? "#FBE3E3" : "#FBF0DA"
+                                Icon {
+                                    x: 10; y: 11
+                                    path: Icons.warning; size: 17
+                                    color: piCard.tint(problem.modelData.level)
+                                }
+                                Column {
+                                    id: problemCol
+                                    x: 36; y: 10
+                                    width: parent.width - 46
+                                    spacing: 3
+                                    Text {
+                                        width: parent.width
+                                        text: problem.modelData.title
+                                        color: piCard.tint(problem.modelData.level)
+                                        font { family: Theme.font; pixelSize: 13; weight: Font.Bold }
+                                    }
+                                    Text {
+                                        width: parent.width
+                                        wrapMode: Text.WordWrap
+                                        text: problem.modelData.advice
+                                        color: Theme.ink
+                                        lineHeight: 1.15
+                                        font { family: Theme.font; pixelSize: 12 }
+                                    }
+                                }
+                            }
+                        }
+
+                        // Numbers
+                        Grid {
+                            columns: 3
+                            rowSpacing: 10
+                            Repeater {
+                                model: [
+                                    [SystemInfo.cpu + "%", "Processor"],
+                                    [SystemInfo.temperature + "°C", "Temperatuur"],
+                                    [SystemInfo.memUsed.toFixed(1).replace(".", ",") + " GB", "van " + Math.round(SystemInfo.memTotal) + " GB geheugen"],
+                                    [Health.clockMHz >= 1000 ? Health.format(Health.clockMHz / 1000, 1) + " GHz" : Health.clockMHz + " MHz", "Kloksnelheid"],
+                                    [Health.fanRpm < 0 ? "–" : Health.fanRpm === 0 ? "Stil" : Health.fanRpm + " tpm", Health.fanRpm < 0 ? "Geen ventilator" : "Ventilator"],
+                                    Health.watts >= 0
+                                        ? ["≈ " + Health.format(Health.watts, 1) + " W", "Verbruik" + (Health.supplyVolts > 0 ? " · " + Health.format(Health.supplyVolts, 2) + " V" : "")]
+                                        : ["–", "Verbruik"]
+                                ]
+                                Column {
+                                    required property var modelData
+                                    width: piCol.width / 3
+                                    Text { text: modelData[0]; color: Theme.ink; font { family: Theme.font; pixelSize: 18; weight: Font.Bold } }
+                                    Text { width: parent.width - 4; elide: Text.ElideRight; text: modelData[1]; color: Theme.inkMuted; font { family: Theme.font; pixelSize: 11 } }
+                                }
                             }
                         }
                     }

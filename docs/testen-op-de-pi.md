@@ -74,3 +74,15 @@ Let op: Wi-Fi uitzetten of een ander netwerk kiezen in het testvenster verandert
 ## Wat staat waar op de Pi
 
 Alles van Lychee Desktop staat in `~/lycheeos` (interne namen zoals `lycheeos` veranderen mee bij de pakketten in fase 0b). Weghalen: `tools/testvenster.sh stop` en daarna `rm -rf ~/lycheeos` op de Pi.
+
+## Pi-gezondheid
+
+De bovenbalk en het snelpaneel laten zien of de Pi genoeg stroom krijgt en niet te warm wordt. Gaat er iets mis, dan verschijnt er een waarschuwingsdriehoek in de bovenbalk en een melding met advies. In het snelpaneel zie je ook de kloksnelheid, de ventilator en (op de Pi 5) het verbruik en de spanning van de voeding.
+
+Een probleem nadoen zonder slechte voeding:
+
+```bash
+qs -p ~/lycheeos/shell ipc call gezondheid simuleer 0x50005   # te weinig stroom, nu
+qs -p ~/lycheeos/shell ipc call gezondheid simuleer 0x10000   # eerder even te weinig stroom
+qs -p ~/lycheeos/shell ipc call gezondheid echt               # terug naar de echte waarden
+```

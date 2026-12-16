@@ -31,5 +31,10 @@ Singleton {
     readonly property string power: "M12 3v8M7.5 6.2a7 7 0 1 0 9 0"
     readonly property string restart: "M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"
     readonly property string swap: "M7 7h12l-3-3M17 17H5l3 3"
+    readonly property string warning: "M12 4L21.5 20H2.5zM12 10v4.5M12 17.2v.3"
+    readonly property string fan: "M12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4M12 10c-1-3 0-6 3-6s2.5 4-1 6.5M14 12c3-1 6 0 6 3s-4 2.5-6.5-1M12 14c1 3 0 6-3 6s-2.5-4 1-6.5M10 12c-3 1-6 0-6-3s4-2.5 6.5 1"
+    readonly property string bolt: "M13 3L5 14h6l-1 7 8-11h-6z"
+    readonly property string gauge: "M4 17a8 8 0 1 1 16 0M12 17l4-5"
+    readonly property string check: "M5 12.5l4.5 4.5L19 7"
     readonly property string thermometer: "M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"
 }
