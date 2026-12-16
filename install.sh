@@ -1,9 +1,11 @@
 #!/bin/sh
-# Installs Lychee Desktop on Raspberry Pi OS (trixie), next to the
-# Raspberry Pi desktop.
+# Installs Lychee Desktop on Raspberry Pi OS Lite (trixie).
 #
 #   curl -fsSL https://mbgroen.github.io/LycheeDesktop/install.sh | sudo sh
 #   sudo sh install.sh lychee-desktop_<version>_all.deb     (a package you have)
+#
+# Lychee Desktop is made for Raspberry Pi OS Lite: it brings everything it
+# needs itself and becomes the desktop of the Pi.
 #
 # Adds two package sources: Lychee's own, for updates through apt, and
 # Debian's trixie-backports, for Quickshell. Nothing else comes from backports.
@@ -19,6 +21,11 @@ fi
 
 . /etc/os-release
 [ "${VERSION_CODENAME:-}" = trixie ] || { echo "Lychee Desktop needs Raspberry Pi OS trixie; this is ${PRETTY_NAME:-unknown}." >&2; exit 1; }
+if dpkg-query -W -f '${Status}' rpd-wayland-core rpd-x-core 2>/dev/null | grep -q "ok installed"; then
+    echo "This Pi has the Raspberry Pi desktop. Lychee Desktop is made for" >&2
+    echo "Raspberry Pi OS Lite: start with a fresh Lite card, or use the Lychee image." >&2
+    exit 1
+fi
 
 if ! grep -rqs "trixie-backports" /etc/apt/sources.list /etc/apt/sources.list.d/; then
     echo "Adding Debian trixie-backports (for Quickshell)…"
@@ -46,7 +53,7 @@ fi
 
 apt-get update -qq
 DEBIAN_FRONTEND=noninteractive apt-get install -y "${deb:-lychee-desktop}"
+
 echo
-echo "Lychee Desktop is installed. Choose it on the login screen,"
-echo "or in the menu: Preferences → Switch to Lychee Desktop."
+echo "Lychee Desktop is installed. Restart the Pi to start it: sudo reboot"
 echo "Updates come with: sudo apt update && sudo apt upgrade"
