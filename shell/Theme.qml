@@ -2,6 +2,7 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
+import Quickshell.Io
 
 // All colours of Lychee Desktop live here. A theme is just a set of colours,
 // so adding a new one (e.g. "Orange") means adding one entry below.
@@ -28,6 +29,22 @@ Singleton {
     readonly property var names: Object.keys(themes)
 
     property string name: "Lychee"
+
+    // The choice is remembered in ~/.config/lychee/thema (written by
+    // lycheeos-thema). Window frames and apps follow via that same script.
+    readonly property string home: Quickshell.env("HOME")
+    readonly property string lycheeDir: Quickshell.env("LYCHEE_DIR") || home + "/lycheeos"
+    property bool loaded: false
+    FileView {
+        path: root.home + "/.config/lychee/thema"
+        onLoaded: { const n = text().trim(); if (root.themes[n]) root.name = n; root.loaded = true; Qt.callLater(root.apply); }
+        onLoadFailed: { root.loaded = true; Qt.callLater(root.apply); }
+    }
+    onNameChanged: if (loaded) apply()
+    function apply() {
+        const t = themes[name] ?? themes["Lychee"];   // not `current`: that may not be updated yet
+        Quickshell.execDetached(["sh", lycheeDir + "/session/lycheeos-thema", name, t.accent, t.dark, t.soft]);
+    }
     readonly property var current: themes[name] ?? themes["Lychee"]
 
     // Colours that change with the theme

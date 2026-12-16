@@ -1,0 +1,93 @@
+/* Lychee Desktop: GTK 3 apps (Files, Terminal, Text Editor, Chromium, …) in the
+   colours of the chosen theme. Built on the Raspberry Pi theme PiXtrix, so every
+   widget keeps working; on top of that our colours and softer shapes.
+   Filled in by lycheeos-thema (@ACCENT@, @DARK@, @SOFT@). Only used in the
+   Lychee session (GTK_THEME=Lychee), the Raspberry Pi desktop stays as it is. */
+
+@import url("file:///usr/share/themes/PiXtrix/gtk-3.0/gtk-contained.css");
+@import url("file:///usr/share/themes/PiXtrix/gtk-3.0/gtk-colours.css");
+
+/* ---- Colours ---- */
+@define-color accent @ACCENT@;
+@define-color accent_dark @DARK@;
+@define-color accent_soft @SOFT@;
+
+@define-color theme_fg_color #1C2033;
+@define-color theme_text_color #1C2033;
+@define-color theme_bg_color #F6F6F9;
+@define-color theme_base_color #FFFFFF;
+@define-color theme_selected_bg_color @ACCENT@;
+@define-color theme_selected_fg_color #FFFFFF;
+@define-color theme_unfocused_fg_color #8A8EA0;
+@define-color theme_unfocused_bg_color #F1F1F5;
+@define-color insensitive_fg_color #A0A3B1;
+@define-color borders #D9DAE2;
+@define-color menu_border_color #D9DAE2;
+@define-color separator_color #E4E5EB;
+@define-color scrollbar_active @ACCENT@;
+@define-color scrollbar_slider #B9BBC8;
+@define-color scrollbar_slider_hover #8A8EA0;
+@define-color switch_border_checked @ACCENT@;
+@define-color text_entry_border #D9DAE2;
+@define-color text_entry_shadow transparent;
+@define-color labwc_csd_border #D9DAE2;
+@define-color labwc_csd_client #FAFAFC;
+@define-color bar_bg_color #FAFAFC;
+@define-color bar_fg_color #1C2033;
+
+/* ---- Fonts and shapes ---- */
+* { font-family: "Inter", "Nunito Sans", sans-serif; }
+
+button { border-radius: 8px; }
+entry, spinbutton { border-radius: 8px; }
+entry:focus, spinbutton:focus { border-color: @accent; box-shadow: inset 0 0 0 1px @accent; }
+
+button.suggested-action, button.default:focus {
+    background-image: none;
+    background-color: @accent;
+    border-color: @accent_dark;
+    color: #FFFFFF;
+}
+button.suggested-action:hover { background-color: @accent_dark; }
+
+/* Switches and check boxes in the accent colour */
+switch { border-radius: 14px; }
+switch slider { border-radius: 50%; }
+switch:checked { background-image: none; background-color: @accent; border-color: @accent; }
+check:checked, radio:checked {
+    background-image: none;
+    background-color: @accent;
+    border-color: @accent;
+    color: #FFFFFF;
+    -gtk-icon-source: -gtk-icontheme("object-select-symbolic");
+}
+radio:checked { -gtk-icon-source: -gtk-icontheme("media-record-symbolic"); }
+
+/* Sliders and progress */
+scale highlight, progressbar progress, levelbar block.filled { background-image: none; background-color: @accent; border-color: @accent; }
+
+/* Lists, sidebars and selection */
+*:selected, *:selected:focus { background-color: @accent; color: #FFFFFF; }
+placessidebar row:selected, .sidebar row:selected { background-color: @accent_soft; color: @accent_dark; }
+placessidebar row:selected label, .sidebar row:selected label,
+placessidebar row:selected image, .sidebar row:selected image { color: @accent_dark; }
+
+/* Tabs: the open tab gets an accent line */
+notebook > header tab:checked { box-shadow: inset 0 -2px @accent; }
+
+/* Menus: rounded, hover in the soft accent */
+menu, .menu, .context-menu { border-radius: 8px; }
+menu menuitem:hover, .menu menuitem:hover { background-color: @accent_soft; color: @accent_dark; }
+menu menuitem:hover label, .menu menuitem:hover label { color: @accent_dark; }
+
+/* Links */
+*:link, button.link { color: @accent_dark; }
+
+/* Title bars that apps draw themselves (header bars, Chromium) */
+headerbar, .titlebar {
+    background-image: none;
+    background-color: #FAFAFC;
+    border-bottom: 1px solid #E4E5EB;
+    color: #1C2033;
+}
+headerbar:backdrop, .titlebar:backdrop { background-color: #F1F1F5; color: #8A8EA0; }
