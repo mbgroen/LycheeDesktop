@@ -10,6 +10,8 @@
 #   lychee-system language nl_NL.UTF-8        language and formats of the whole Pi
 #   lychee-system keyboard us                 keyboard layout
 #   lychee-system wifi-country NL             the country for Wi-Fi rules
+#   lychee-system languages                   make the languages of Lychee usable (login screen)
+#   lychee-system greeter-theme Kiwi          the theme of the login screen (the last one chosen)
 #   lychee-system usb-current limited|unlimited   Pi 5: more current for USB devices
 #   lychee-system fan off | fan GPIO TEMP     Pi 4: a case fan on GPIO pin 2-27, on at 60-120 °C
 set -eu
@@ -26,6 +28,20 @@ boot_option() {
         console0) echo B1 ;; console1) echo B2 ;; desktop0) echo B3 ;; desktop1) echo B4 ;;
     esac
 }
+# The languages Lychee is translated into, so the login screen can offer them.
+# raspi-config keeps only the chosen language; these are added next to it.
+LYCHEE_LOCALES="en_GB.UTF-8 nl_NL.UTF-8"
+ensure_languages() {
+    added=0
+    for loc in $LYCHEE_LOCALES; do
+        grep -q "^$loc " /etc/locale.gen 2>/dev/null && continue
+        line="$(grep -E "^$loc( |\$)" /usr/share/i18n/SUPPORTED)" || continue
+        echo "$line" >> /etc/locale.gen
+        added=1
+    done
+    [ "$added" = 0 ] || locale-gen >/dev/null
+}
+
 current_start() { [ "$(raspi-config nonint get_boot_cli)" = 1 ] && echo desktop || echo console; }
 current_login() { [ "$(raspi-config nonint get_autologin)" = 0 ] && echo 1 || echo 0; }
 
@@ -45,7 +61,19 @@ case "${1:-}" in
   language)
     echo "$value" | grep -Eq '^[a-z]{2,3}_[A-Z]{2}(@[a-z]+)?\.UTF-8$' || no "Unknown language."
     grep -q "^$value UTF-8\$" /usr/share/i18n/SUPPORTED || no "Unknown language."
-    raspi-config nonint do_change_locale "$value" ;;
+    raspi-config nonint do_change_locale "$value"
+    ensure_languages
+    # The login screen may have chosen a language for this person: follow the new one
+    uid="$(id -u "${SUDO_USER:-}" 2>/dev/null || true)"
+    [ -n "$uid" ] && [ "$uid" -ne 0 ] && busctl call org.freedesktop.Accounts "/org/freedesktop/Accounts/User$uid" \
+        org.freedesktop.Accounts.User SetLanguage s "$value" >/dev/null 2>&1 || true ;;
+  languages)
+    ensure_languages ;;
+  greeter-theme)
+    case "$value" in Lychee|Blueberry|Kiwi) ;; *) no "Unknown theme." ;; esac
+    mkdir -p /var/lib/lychee
+    echo "$value" > /var/lib/lychee/greeter
+    chmod 644 /var/lib/lychee/greeter ;;
   keyboard)
     echo "$value" | grep -Eq '^[a-z]{2,10}$' || no "Unknown keyboard layout."
     sed -n '/^! layout/,/^ *$/p' /usr/share/X11/xkb/rules/evdev.lst | grep -q "^  $value " || no "Unknown keyboard layout."
@@ -67,6 +95,7 @@ case "${1:-}" in
   *)
     echo "Usage: lychee-system hostname NAME | login automatic|password | start desktop|console" >&2
     echo "       | splash on|off | language xx_XX.UTF-8 | keyboard LAYOUT | wifi-country XX" >&2
+    echo "       | languages | greeter-theme NAME" >&2
     echo "       | usb-current limited|unlimited | fan off | fan GPIO TEMP" >&2
     exit 2 ;;
 esac

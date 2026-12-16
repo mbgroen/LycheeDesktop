@@ -83,12 +83,17 @@ class System(QObject):
                 keyboard[key.strip()] = value.strip().strip('"')
         except OSError:
             pass
-        lang = ""
-        try:
-            m = re.search(r'^LANG=(\S+)', Path("/etc/default/locale").read_text(), re.M)
-            lang = m.group(1).strip('"') if m else ""
-        except OSError:
-            pass
+        # Your language: chosen on the login screen (kept by AccountsService), or the Pi's
+        m = re.search(r'"(.*)"', run("busctl", "get-property", "org.freedesktop.Accounts",
+                                     f"/org/freedesktop/Accounts/User{os.getuid()}",
+                                     "org.freedesktop.Accounts.User", "Language"))
+        lang = m.group(1) if m else ""
+        if not lang:
+            try:
+                m = re.search(r'^LANG=(\S+)', Path("/etc/default/locale").read_text(), re.M)
+                lang = m.group(1).strip('"') if m else ""
+            except OSError:
+                pass
         self._state = {
             "hostname": socket.gethostname(),
             "autologin": raspi_get("autologin") == "0",
