@@ -245,7 +245,7 @@ Lychee Desktop is installed on Raspberry Pi OS Lite, or comes as a complete imag
 
 A ready-made image "Lychee Desktop for Raspberry Pi OS" made with **[rpi-image-gen](https://github.com/raspberrypi/rpi-image-gen)**, Raspberry Pi's own tool, **based on Raspberry Pi OS Lite**. Lychee Desktop is the only desktop on it. Mind the name (see §8): the image must not be presented as Raspberry Pi OS itself.
 
-Because Lite has no desktop, Lychee brings everything it needs itself (see §5.3).
+Because Lite has no desktop, Lychee brings everything it needs itself (see §5.3). Mind VNC: `raspi-config nonint do_vnc 0` only chooses wayvnc while labwc is running; before that it installs RealVNC for X11. So the image turns on `wayvnc.service` directly instead of through `raspi-config`.
 
 The image keeps the first-start setup of Raspberry Pi OS (cloud-init), so Raspberry Pi Imager can set the user, password, Wi-Fi, SSH, time zone and keyboard. A small list for Imager on our GitHub Pages lets Imager show "Lychee Desktop" as a choice with those settings.
 
