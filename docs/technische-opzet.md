@@ -241,7 +241,7 @@ LycheeDesktop/
 |---|---|---|---|
 | **0a. Werkplaats op de Pi** | Snel iets werkends in handen | Shell met bovenbalk, plank, Kompas, snelpaneel en meldingen; eigen sessie met wisselknop; hulpscripts voor de test-Pi | ✓ klaar |
 | **1. Thema's** | Overal de Lychee-look | Vensterranden en -knoppen (labwc), GTK- en Qt-thema's, achtergronden, lettertypen, thema kiezen en onthouden | volgende |
-| **0b. Pakketten** | Installeren met `apt` | Debian-pakketten, eigen pakketbron, installatiescript met de installatievormen van §5.2; bestanden naar `/usr/share/lychee` in plaats van `~/lycheeos` | bezig: pakket `lychee-desktop` werkt op een schone Raspberry Pi OS; eigen pakketbron nog niet |
+| **0b. Pakketten** | Installeren met `apt` | Debian-pakketten, eigen pakketbron, installatiescript met de installatievormen van §5.2; bestanden naar `/usr/share/lychee` in plaats van `~/lycheeos` | bezig: pakket `lychee-desktop` werkt op een schone Raspberry Pi OS; eigen pakketbron op GitHub Pages, gebouwd en ondertekend door GitHub Actions bij elke push naar `main` |
 | **2. Pi-gezondheid en toegang** | Snel nuttig | Stroom- en temperatuurwaarschuwingen in het snelpaneel; SSH, VNC, Connect, IP met QR-code | ✓ klaar (delen via Samba nog niet) |
 | **2b. Shell afmaken** | Het bureaublad van de mock-ups | Bluetooth, helderheid, apps vastzetten, vensters in de plank | |
 | **3. Eerste indruk** | Prettige start | Welkom-app, vergrendelscherm, eventueel eigen inlogscherm | |

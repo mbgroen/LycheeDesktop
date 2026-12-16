@@ -1,0 +1,6 @@
+# Lychee Desktop: updates for the desktop come from here.
+Types: deb
+URIs: https://mbgroen.github.io/LycheeDesktop/apt
+Suites: trixie
+Components: main
+Signed-By: /usr/share/keyrings/lychee-archive-keyring.asc

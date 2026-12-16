@@ -49,6 +49,10 @@ for app in "$bron"/apps/*/lychee-*.desktop; do
     sed "s|@DIR@|$map|g" "$app" > "$root/usr/share/applications/$(basename "$app")"
 done
 
+# Where updates come from, and the key they are signed with
+install -D -m 644 "$bron/packaging/lychee.sources" "$root/etc/apt/sources.list.d/lychee.sources"
+install -D -m 644 "$bron/packaging/lychee-archive-keyring.asc" "$root/usr/share/keyrings/lychee-archive-keyring.asc"
+
 # In the Raspberry Pi desktop: its own app theme back at login (safety net)
 install -D -m 644 "$bron/session/lychee-pi-thema.desktop" "$root/etc/xdg/autostart/lychee-pi-thema.desktop"
 
