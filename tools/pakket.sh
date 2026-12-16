@@ -9,7 +9,7 @@ set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 
 basis=$(cat "$REPO_DIR/packaging/VERSION")
-versie="$basis~$(date +%Y%m%d%H%M).$(git -C "$REPO_DIR" rev-parse --short HEAD)"
+versie="$basis~$(date -u +%Y%m%d%H%M).$(git -C "$REPO_DIR" rev-parse --short HEAD)"
 [ -z "$(git -C "$REPO_DIR" status --porcelain -- shell session themes branding apps packaging)" ] || versie="$versie.gewijzigd"
 
 pi 'rm -rf ~/lychee-bouw && mkdir -p ~/lychee-bouw/bron ~/lychee-bouw/uit'
