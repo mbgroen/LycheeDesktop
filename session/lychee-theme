@@ -45,8 +45,9 @@ mix() {   # mix <colour> <other colour> <percent of the other>
 icons="${XDG_DATA_HOME:-$HOME/.local/share}/icons"
 adwaita=/usr/share/icons/Adwaita/scalable/places
 if [ -d "$adwaita" ]; then
-    swap="s/#438de6/$(mix "$accent" "$dark" 40)/gI; s/#62a0ea/$accent/gI; s/#a4caee/$(mix "$accent" "#FFFFFF" 45)/gI"
-    swap="$swap; s/#afd4ff/$(mix "$accent" "#FFFFFF" 55)/gI; s/#c0d5ea/$(mix "$accent" "#FFFFFF" 60)/gI"
+    # Soft shades, so a window full of folders is not one block of colour
+    swap="s/#438de6/$(mix "$accent" "#FFFFFF" 25)/gI; s/#62a0ea/$(mix "$accent" "#FFFFFF" 50)/gI; s/#a4caee/$(mix "$accent" "#FFFFFF" 70)/gI"
+    swap="$swap; s/#afd4ff/$(mix "$accent" "#FFFFFF" 78)/gI; s/#c0d5ea/$(mix "$accent" "#FFFFFF" 82)/gI"
     for variant in Lychee Lychee-b; do   # two names, so open apps reload (see lychee-gtk)
         dir="$icons/$variant"
         rm -rf "$dir"
