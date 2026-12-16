@@ -1,9 +1,9 @@
 #!/bin/sh
 # Switches between Lychee Desktop and the normal Raspberry Pi desktop.
 #
-#   lychee-switch lycheeos            switch to Lychee Desktop now
+#   lychee-switch lychee              switch to Lychee Desktop now
 #   lychee-switch pi                  switch to the Raspberry Pi desktop now
-#   lychee-switch --ask lycheeos      ask first (used by the menu item)
+#   lychee-switch --ask lychee        ask first (used by the menu item)
 #   lychee-switch --choose-only pi    only remember the choice
 #   lychee-switch                     show the current choice
 #
@@ -44,9 +44,9 @@ case "${1:-}" in
   "")
     sed -n 's/^user-session=/Chosen desktop: /p' /etc/lightdm/lightdm.conf
     exit 0 ;;
-  lycheeos) session=lycheeos; label="$t_lychee" ;;
+  lychee|lycheeos) session=lychee; label="$t_lychee" ;;   # lycheeos: its name before 0.1.2
   pi)       session=rpd-labwc; label="$t_pi" ;;
-  *) echo "Usage: $0 [--ask|--choose-only] lycheeos|pi" >&2; exit 1 ;;
+  *) echo "Usage: $0 [--ask|--choose-only] lychee|pi" >&2; exit 1 ;;
 esac
 
 if [ "$ask" = yes ]; then

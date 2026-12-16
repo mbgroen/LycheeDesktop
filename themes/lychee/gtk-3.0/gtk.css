@@ -1,7 +1,7 @@
 /* Lychee Desktop: GTK 3 apps (Files, Terminal, Text Editor, Chromium, …) in the
    colours of the chosen theme. Built on the Raspberry Pi theme PiXtrix, so every
    widget keeps working; on top of that our colours and softer shapes.
-   Filled in by lycheeos-thema (@ACCENT@, @DARK@, @SOFT@). Only used in the
+   Filled in by lychee-theme (@ACCENT@, @DARK@, @SOFT@). Only used in the
    Lychee session (GTK_THEME=Lychee), the Raspberry Pi desktop stays as it is. */
 
 @import url("file:///usr/share/themes/PiXtrix/gtk-3.0/gtk-contained.css");

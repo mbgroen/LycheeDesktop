@@ -18,7 +18,7 @@ On a Raspberry Pi with Raspberry Pi OS trixie:
 curl -fsSL https://mbgroen.github.io/LycheeDesktop/install.sh | sudo sh
 ```
 
-Then choose Lychee Desktop on the login screen, or in the menu: *Preferences → Switch to Lychee Desktop*. Updates come with `sudo apt update && sudo apt upgrade`.
+It asks whether the Pi should start in Lychee Desktop from now on. You can always switch: in Lychee through the quick panel, in the Raspberry Pi desktop through the menu, *Preferences → Switch to Lychee Desktop*. Updates come with `sudo apt update && sudo apt upgrade`.
 
 ## Technology in short
 
@@ -27,7 +27,7 @@ Then choose Lychee Desktop on the login screen, or in the menu: *Preferences →
 | Base | Raspberry Pi OS (trixie, 64-bit) |
 | Compositor | labwc (Wayland), from Raspberry Pi OS |
 | Shell | Lychee Shell: our own QML design on [Quickshell](https://quickshell.org/about) |
-| Apps | Pi Lab now; Welcome, Settings and Workshop later (QML + Python) |
+| Apps | Pi Lab now; Setup, Settings and Workshop later (QML + Python) |
 | Installing | Debian package `lychee-desktop` from our own package repository |
 
 More about this: [docs/technical-design.md](docs/technical-design.md).

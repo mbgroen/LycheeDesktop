@@ -4,3 +4,16 @@
 set -e
 # Before 0.1.1 the safety net in the Raspberry Pi desktop had a Dutch name
 dpkg-maintscript-helper rm_conffile /etc/xdg/autostart/lychee-pi-thema.desktop 0.1.1~ lychee-desktop -- "$@"
+
+# Before 0.1.2 the session was called "lycheeos". The login system remembers
+# the session by name in several places; move them all to "lychee", so
+# nobody lands on a session that no longer exists.
+if [ "$(basename "$0" .postinst)" != "$(basename "$0")" ] && [ "$1" = configure ]; then
+  migrate() {   # file, pattern of the key
+    [ -f "$1" ] && sed -i -E "s/^($2)=lycheeos\$/\\1=lychee/" "$1" || true
+  }
+  migrate /etc/lightdm/lightdm.conf 'user-session|autologin-session'
+  migrate /var/lib/lightdm/.cache/pi-greeter/state 'last-session'
+  for f in /var/cache/lightdm/dmrc/*.dmrc /home/*/.dmrc; do migrate "$f" 'Session'; done
+  for f in /var/lib/AccountsService/users/*; do migrate "$f" 'XSession|Session'; done
+fi

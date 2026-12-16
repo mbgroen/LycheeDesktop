@@ -12,9 +12,9 @@ set -a
 [ -f "$HOME/.config/labwc/environment" ] && . "$HOME/.config/labwc/environment"
 set +a
 
-export DESKTOP_SESSION=lycheeos
-export XDG_CURRENT_DESKTOP=LycheeOS:labwc:wlroots
-export XDG_SESSION_DESKTOP=lycheeos
+export DESKTOP_SESSION=lychee
+export XDG_CURRENT_DESKTOP=Lychee:labwc:wlroots
+export XDG_SESSION_DESKTOP=lychee
 
 # Graphics settings the Raspberry Pi desktop also uses.
 if command -v raspi-config >/dev/null && raspi-config nonint is_pi; then
