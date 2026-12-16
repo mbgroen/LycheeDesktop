@@ -28,13 +28,15 @@ tools/inlogsessie.sh pi           # voortaan weer in het gewone Raspberry Pi-bur
 tools/inlogsessie.sh status       # welk bureaublad is gekozen
 ```
 
-De keuze werkt vanaf de volgende keer inloggen of opnieuw opstarten, ook als de Pi automatisch inlogt.
+De keuze werkt vanaf de volgende keer opstarten, ook als de Pi automatisch inlogt.
 
-Op de Pi zelf wissel je met een knop. Je wordt dan afgemeld en logt opnieuw in met je wachtwoord:
+Op de Pi zelf wissel je met een knop. Alle apps gaan dicht, het inlogsysteem herstart en je komt meteen in het andere bureaublad (met automatisch inloggen zonder wachtwoord):
 
 - **In LycheeOS:** snelpaneel rechtsboven → **Pi-bureaublad**. Of typ "wissel" in Kompas.
 - **In het Raspberry Pi-bureaublad:** menu → Voorkeuren → **Wissel naar LycheeOS**.
 - **In een terminal:** `lycheeos-wissel lycheeos` of `lycheeos-wissel pi`.
+
+Waarom een herstart van het inlogsysteem: het inlogscherm van Raspberry Pi OS (pi-greeter) start altijd het standaardbureaublad van lightdm (`user-session`) en negeert de keuze per gebruiker. Lightdm leest die instelling alleen bij het starten. Wat de wisselknop deed, staat in `~/.cache/lycheeos-wissel.log` op de Pi.
 
 Wijzigingen aan de shell zet je met `tools/naar-pi.sh` op de Pi; LycheeOS herlaadt ze meteen, ook in de echte sessie.
 
