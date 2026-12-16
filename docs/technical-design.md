@@ -169,7 +169,7 @@ Each theme consists of a **QML theme** for the shell and our own apps (`shell/Th
 
 Goal: in the Lychee session everything is one whole. Window frames, title bars and the buttons to close, minimise and maximise (labwc theme), and the buttons, switches and menus in apps (GTK and Qt) have the same colours and shapes as the shell, and follow the chosen theme.
 
-Apps get the theme through the system setting for the GTK theme (`lychee-gtk`). When you switch themes, open apps get the new colours at once.
+Apps get the theme through the system settings for the GTK and icon theme (`lychee-gtk`). The icon theme `Lychee` is Adwaita (which apps on Raspberry Pi OS Lite use) with its folders recoloured in soft shades of the accent colour by `lychee-theme`; window title bars keep the colourful Raspberry Pi app icons (PiXtrix). When you switch themes, open apps get the new colours at once.
 
 **Later:** 5 or 6 themes, for example an orange one. That is why a theme is nothing more than a set of colours plus a wallpaper.
 

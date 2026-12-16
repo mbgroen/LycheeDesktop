@@ -31,6 +31,47 @@ rm -rf "$target-b"
 mkdir -p "$target-b"
 cp -R "$target/gtk-3.0" "$target/index.theme" "$target-b/" 2>/dev/null || cp -R "$target/gtk-3.0" "$target-b/"
 
+# Folder icons in the theme colour: the folders of the Adwaita icon theme
+# (which apps use), with their blues swapped for shades of the accent colour.
+# The icon theme Lychee inherits everything else from Adwaita.
+mix() {   # mix <colour> <other colour> <percent of the other>
+    a=${1#\#}; b=${2#\#}; p=$3; out="#"
+    for i in 0 2 4; do
+        x=$(( 0x$(echo "$a" | cut -c$((i + 1))-$((i + 2))) )); y=$(( 0x$(echo "$b" | cut -c$((i + 1))-$((i + 2))) ))
+        out="$out$(printf '%02X' $(( (x * (100 - p) + y * p) / 100 )))"
+    done
+    echo "$out"
+}
+icons="${XDG_DATA_HOME:-$HOME/.local/share}/icons"
+adwaita=/usr/share/icons/Adwaita/scalable/places
+if [ -d "$adwaita" ]; then
+    # Soft shades, so a window full of folders is not one block of colour
+    swap="s/#438de6/$(mix "$accent" "#FFFFFF" 25)/gI; s/#62a0ea/$(mix "$accent" "#FFFFFF" 50)/gI; s/#a4caee/$(mix "$accent" "#FFFFFF" 70)/gI"
+    swap="$swap; s/#afd4ff/$(mix "$accent" "#FFFFFF" 78)/gI; s/#c0d5ea/$(mix "$accent" "#FFFFFF" 82)/gI"
+    for variant in Lychee Lychee-b; do   # two names, so open apps reload (see lychee-gtk)
+        dir="$icons/$variant"
+        rm -rf "$dir"
+        mkdir -p "$dir/scalable/places"
+        for svg in "$adwaita"/folder*.svg "$adwaita"/user-*.svg; do
+            sed "$swap" "$svg" > "$dir/scalable/places/$(basename "$svg")"
+        done
+        cat > "$dir/index.theme" <<EOT
+[Icon Theme]
+Name=$variant
+Comment=Adwaita with folders in the colour of the Lychee theme
+Inherits=Adwaita
+Directories=scalable/places
+
+[scalable/places]
+Context=Places
+Size=48
+MinSize=8
+MaxSize=512
+Type=Scalable
+EOT
+    done
+fi
+
 # Apps follow the theme (open ones at once)
 sh "$(dirname "$0")/lychee-gtk"
 
