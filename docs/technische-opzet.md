@@ -262,7 +262,7 @@ LycheeDesktop/
 | 4 | **Onderhoud van een eigen shell** | Klein houden: alleen wat in de mock-ups staat. Geen plugin-systeem in versie 1. |
 | 5 | **Chromium-theming** via GTK is beperkt | Accepteren; eventueel een eigen Chromium-thema. |
 | 6 | **Merk en naam.** "Raspberry Pi" is een merk. | Schrijf "Lychee Desktop voor Raspberry Pi OS", nooit alsof het van Raspberry Pi zelf is. Een image niet "Raspberry Pi OS" noemen. Naam Lychee Desktop nog officieel checken (EUIPO/BOIP). |
-| 7 | **Licentie** | Voorstel: eigen code onder **GPL-3.0**; logo en naam blijven merk. |
+| 7 | **Licentie** | Besloten: code en afbeeldingen onder **GPL-3.0-or-later** (`LICENSE`); een aangepaste versie verspreid je onder een eigen naam en logo. |
 
 ### Beslissingen
 
@@ -277,7 +277,7 @@ LycheeDesktop/
 - [ ] Adres van de pakketbron (domeinnaam)
 - [ ] Thema's uitbreiden naar 5–6 (later)
 - [ ] Minimale eis: **2 GB** of **4 GB** werkgeheugen?
-- [ ] Licentie: **GPL-3.0**?
+- [x] Licentie: **GPL-3.0-or-later**
 
 ---
 

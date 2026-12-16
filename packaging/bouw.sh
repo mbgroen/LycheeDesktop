@@ -58,8 +58,27 @@ install -D -m 644 "$bron/session/lychee-pi-thema.desktop" "$root/etc/xdg/autosta
 
 install -D -m 644 /dev/null "$root/usr/share/doc/lychee-desktop/copyright"
 cat > "$root/usr/share/doc/lychee-desktop/copyright" <<EOF
-Lychee Desktop
-https://github.com/mbgroen/LycheeDesktop
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Lychee Desktop
+Source: https://github.com/mbgroen/LycheeDesktop
+
+Files: *
+Copyright: $(date -u +%Y) Lychee Desktop contributors
+License: GPL-3+
+
+License: GPL-3+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ On Debian systems, the full text of the GNU General Public License
+ version 3 can be found in /usr/share/common-licenses/GPL-3.
 EOF
 
 # Nobody but root may change what is installed
