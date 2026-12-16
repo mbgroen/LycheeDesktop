@@ -243,14 +243,19 @@ class System(QObject):
 
 
 def change_password(current, new):
-    """Talks to passwd through a terminal, as a person would. Returns (worked, message)."""
+    """Talks to passwd through a terminal, as a person would. Returns (worked, message).
+
+    passwd asks for the current password, the new one and the new one again.
+    When it does not like the new password it says why and asks again; then
+    we stop and show the reason instead of waiting."""
     pid, fd = pty.fork()
     if pid == 0:
         os.environ["LC_ALL"] = "C"          # English prompts, so we can recognise them
         os.execvp("passwd", ["passwd"])
-    output = b""
-    answers = [current, new, new]
-    deadline = time.monotonic() + 20
+    output = ""
+    asked_new = False
+    gave_up = False
+    deadline = time.monotonic() + 30
     try:
         while time.monotonic() < deadline:
             ready, _w, _x = select.select([fd], [], [], 0.5)
@@ -262,21 +267,43 @@ def change_password(current, new):
                 break
             if not chunk:
                 break
-            output += chunk
-            if output.rstrip().endswith(b":") and answers:
-                os.write(fd, answers.pop(0).encode() + b"\n")
-                output += b"\n"
+            output += chunk.decode(errors="replace")
+            prompt = output.rstrip().splitlines()[-1].lower() if output.strip() else ""
+            if not prompt.endswith(":"):
+                continue
+            if "current" in prompt:
+                answer = current
+            elif "retype" in prompt:
+                answer = new
+            elif "new" in prompt and not asked_new:
+                answer, asked_new = new, True
+            else:                          # asked again: the new password was refused
+                gave_up = True
+                break
+            time.sleep(0.3)               # let passwd switch off echo first, or it drops what we type
+            os.write(fd, answer.encode() + b"\n")
+            output += "\n"
     finally:
+        if gave_up:
+            try:
+                os.kill(pid, 15)
+            except OSError:
+                pass
         os.close(fd)
         _pid, status = os.waitpid(pid, 0)
-    if os.waitstatus_to_exitcode(status) == 0:
+    if not gave_up and os.waitstatus_to_exitcode(status) == 0:
         return True, _("Your password is changed.")
-    text = output.decode(errors="replace").lower()
+    text = output.lower()
     if "authentication token manipulation" in text or "authentication failure" in text:
         return False, _("The current password is not right.")
-    for line in reversed(text.splitlines()):
-        if line.startswith("bad password") or "too" in line or "dictionary" in line or "palindrome" in line:
-            return False, _("This password is too easy to guess. Try a longer one.")
+    if "unchanged" in text or "must be different" in text:
+        return False, _("The new password is the same as the current one.")
+    if "too similar" in text or "case changes only" in text or "palindrome" in text or "rotated" in text:
+        return False, _("The new password looks too much like the current one.")
+    if "do not match" in text or "mismatch" in text:
+        return False, _("The two new passwords are not the same.")
+    if "short" in text or "simple" in text or "bad password" in text or "dictionary" in text:
+        return False, _("This password is too easy to guess. Try a longer one.")
     return False, _("The password was not changed.")
 
 
