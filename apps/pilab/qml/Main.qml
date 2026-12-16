@@ -27,8 +27,8 @@ Window {
 
     // ---- how a pin looks and is called -------------------------------------
     function fill(p) {
-        if (p.kind === "3v3") return "#F2B92E";
-        if (p.kind === "5v") return "#F07A22";
+        if (p.kind === "3v3") return "#A7AEC6";
+        if (p.kind === "5v") return "#5E6684";
         if (p.kind === "gnd") return "#11131F";
         if (p.locked) return "#8A8FA3";
         if (p.mode === "alt") return violet;
@@ -152,7 +152,7 @@ Window {
                         { label: "Ingang", fill: win.green, ring: win.green },
                         { label: "Andere functie", fill: win.violet, ring: win.violet },
                         { label: "Niet gebruikt", fill: "transparent", ring: "#9DA2B6" },
-                        { label: "Voeding", fill: "#F07A22", ring: "#F07A22", square: true }
+                        { label: "Voeding", fill: "#5E6684", ring: "#5E6684", square: true }
                     ]
                     delegate: Row {
                         required property var modelData
