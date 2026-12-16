@@ -27,4 +27,9 @@ fi
 LYCHEE_DIR="${LYCHEE_DIR:-$HOME/lycheeos}"
 export LYCHEE_DIR
 
-exec /usr/bin/labwc -C "$LYCHEE_DIR/session/labwc" "$@"
+/usr/bin/labwc -C "$LYCHEE_DIR/session/labwc" "$@"
+status=$?
+
+# Leaving Lychee Desktop: the Raspberry Pi desktop gets its own app theme back
+sh "$LYCHEE_DIR/session/lycheeos-gtk" pi
+exit $status

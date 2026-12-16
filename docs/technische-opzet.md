@@ -139,7 +139,7 @@ Elk thema bestaat uit een **QML-thema** voor shell en eigen apps (`shell/Theme.q
 
 Doel: in de Lychee-sessie is alles één geheel. Vensterranden, titelbalken en de knoppen om te sluiten, te verkleinen en te maximaliseren (labwc-thema), en de knoppen, schakelaars en menu's in apps (GTK en Qt) hebben dezelfde kleuren en vormen als de shell, en wisselen mee met het gekozen thema.
 
-De GTK- en Qt-thema's gelden alleen in de Lychee-sessie, zodat het Raspberry Pi-bureaublad er hetzelfde uit blijft zien.
+De GTK- en Qt-thema's gelden alleen in de Lychee-sessie, zodat het Raspberry Pi-bureaublad er hetzelfde uit blijft zien. Het GTK-thema is één systeeminstelling voor beide bureaubladen. Lychee Desktop onthoudt daarom het Raspberry Pi-thema en zet het terug bij uitloggen en wisselen (`lycheeos-gtk`); een autostart in het Raspberry Pi-bureaublad vangt het op als dat ooit niet gebeurde. Bij een themawissel krijgen ook open apps meteen de nieuwe kleuren.
 
 **Uitbreiding (later):** 5 à 6 thema's, bijvoorbeeld een oranje variant. Een thema is daarom puur een set kleuren plus achtergrond.
 

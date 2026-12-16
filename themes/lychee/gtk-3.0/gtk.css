@@ -11,9 +11,9 @@
 @define-color accent @ACCENT@;
 @define-color accent_dark @DARK@;
 @define-color accent_soft @SOFT@;
-/* Selected files, rows and text: a light tint of the accent with dark text,
-   so a selection stays calm and readable in every theme. */
-@define-color selection mix(@ACCENT@, #FFFFFF, 0.80);
+/* Selected files, rows and text: the same soft colour as the title bars,
+   with dark text, so a selection stays calm and readable in every theme. */
+@define-color selection @SOFT@;
 
 @define-color theme_fg_color #1C2033;
 @define-color theme_text_color #1C2033;
@@ -21,7 +21,7 @@
 @define-color theme_base_color #FFFFFF;
 @define-color theme_selected_bg_color @selection;
 @define-color theme_selected_fg_color @DARK@;
-@define-color theme_unfocused_selected_bg_color mix(@ACCENT@, #FFFFFF, 0.88);
+@define-color theme_unfocused_selected_bg_color mix(@SOFT@, #FFFFFF, 0.4);
 @define-color theme_unfocused_selected_fg_color @DARK@;
 @define-color theme_unfocused_fg_color #8A8EA0;
 @define-color theme_unfocused_bg_color #F1F1F5;
