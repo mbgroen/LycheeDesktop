@@ -2,16 +2,23 @@
 """Settings: the Control Centre of Lychee Desktop.
 
 The window is QML (qml/Main.qml). Settings that need root go through our
-helpers in /usr/libexec/lychee (lychee-system, lychee-access, lychee-time), which use raspi-config, so Raspberry Pi OS stays in charge
-of how a setting is made. Screens are set with wlr-randr and kept with kanshi.
+helpers in /usr/libexec/lychee (lychee-system, lychee-access, lychee-time), which
+use raspi-config, so Raspberry Pi OS stays in charge of how a setting is made.
+Screens are set with wlr-randr and kept with kanshi; mouse and keyboard go into
+the labwc settings through session/lychee-labwc.
 """
 
 import json
+import os
+import pty
 import re
+import select
 import shutil
 import socket
 import subprocess
 import sys
+import threading
+import time
 from pathlib import Path
 
 from PySide6.QtCore import QLocale, QObject, QProcess, Property, QTimer, Signal, Slot
@@ -19,7 +26,7 @@ from PySide6.QtCore import QLocale, QObject, QProcess, Property, QTimer, Signal,
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))   # shared with Pi Lab
 
-from lychee_app import Theme, _, load_window, make_app, pi_model, run_helper   # noqa: E402
+from lychee_app import IS_PI5, Theme, _, load_window, make_app, pi_model, run_helper   # noqa: E402
 
 CONFIG = Path.home() / ".config" / "lychee"
 
@@ -34,6 +41,10 @@ THEMES = [
 LANGUAGES = ["en_GB", "en_US", "nl_NL", "de_DE", "fr_FR", "es_ES", "it_IT", "pt_PT", "pt_BR",
              "pl_PL", "sv_SE", "da_DK", "nb_NO", "fi_FI", "cs_CZ", "hu_HU", "ru_RU", "uk_UA",
              "tr_TR", "el_GR", "ja_JP", "ko_KR", "zh_CN", "zh_TW"]
+
+# Pictures for the background: the Raspberry Pi ones and your own.
+WALLPAPER_DIRS = [Path("/usr/share/rpd-wallpaper"), Path.home() / "Pictures"]
+PICTURE_TYPES = (".png", ".jpg", ".jpeg", ".webp")
 
 # Resolutions to choose from when no screen is connected (for VNC).
 VIRTUAL_SIZES = ["1280x720", "1600x900", "1920x1080", "2560x1440"]
@@ -205,8 +216,99 @@ class System(QObject):
         if service in ("ssh", "vnc"):
             self._helper(service, ["lychee-access", service, "on" if on else "off"])
 
+    # -- your password ---------------------------------------------------------
+    passwordDone = Signal(bool, str)     # worked, message
+
+    @Slot(str, str)
+    def changePassword(self, current, new):
+        """Runs passwd as you, so it asks for the current password like it
+        always does. The passwords only go to passwd, never to a file."""
+        if self._busy:
+            return
+        if len(new) < 8:
+            self.passwordDone.emit(False, _("Use at least 8 characters."))
+            return
+        self._busy = "password"
+        self.changed.emit()
+
+        def work():
+            ok, message = change_password(current, new)
+            self._busy = ""
+            self.changed.emit()
+            self.passwordDone.emit(ok, message)
+        threading.Thread(target=work, daemon=True).start()
+
     state = Property("QVariantMap", lambda self: self._state, notify=changed)
     busy = Property(str, lambda self: self._busy, notify=changed)
+
+
+def change_password(current, new):
+    """Talks to passwd through a terminal, as a person would. Returns (worked, message).
+
+    passwd asks for the current password, the new one and the new one again.
+    When it does not like the new password it says why and asks again; then
+    we stop and show the reason instead of waiting."""
+    pid, fd = pty.fork()
+    if pid == 0:
+        os.environ["LC_ALL"] = "C"          # English prompts, so we can recognise them
+        os.execvp("passwd", ["passwd"])
+    output = ""
+    fresh = ""            # what passwd said since our last answer
+    asked_new = False
+    gave_up = False
+    deadline = time.monotonic() + 30
+    try:
+        while time.monotonic() < deadline:
+            ready, _w, _x = select.select([fd], [], [], 0.5)
+            if not ready:
+                continue
+            try:
+                chunk = os.read(fd, 1024)
+            except OSError:
+                break
+            if not chunk:
+                break
+            text = chunk.decode(errors="replace")
+            output += text
+            fresh += text
+            # only a new question counts, not the line passwd prints after an answer
+            prompt = fresh.rstrip().splitlines()[-1].lower() if fresh.strip() else ""
+            if not prompt.endswith(":"):
+                continue
+            fresh = ""
+            if "current" in prompt:
+                answer = current
+            elif "retype" in prompt:
+                answer = new
+            elif "new" in prompt and not asked_new:
+                answer, asked_new = new, True
+            else:                          # asked again: the new password was refused
+                gave_up = True
+                break
+            time.sleep(0.3)               # let passwd switch off echo first, or it drops what we type
+            os.write(fd, answer.encode() + b"\n")
+    finally:
+        if gave_up:
+            try:
+                os.kill(pid, 15)
+            except OSError:
+                pass
+        os.close(fd)
+        _pid, status = os.waitpid(pid, 0)
+    if not gave_up and os.waitstatus_to_exitcode(status) == 0:
+        return True, _("Your password is changed.")
+    text = output.lower()
+    if "authentication token manipulation" in text or "authentication failure" in text:
+        return False, _("The current password is not right.")
+    if "unchanged" in text or "must be different" in text:
+        return False, _("The new password is the same as the current one.")
+    if "too similar" in text or "case changes only" in text or "palindrome" in text or "rotated" in text:
+        return False, _("The new password looks too much like the current one.")
+    if "do not match" in text or "mismatch" in text:
+        return False, _("The two new passwords are not the same.")
+    if "short" in text or "simple" in text or "bad password" in text or "dictionary" in text:
+        return False, _("This password is too easy to guess. Try a longer one.")
+    return False, _("The password was not changed.")
 
 
 class Look(QObject):
@@ -219,6 +321,7 @@ class Look(QObject):
         self._file = CONFIG / "theme"
         self._timer = QTimer(self, interval=1500, timeout=self._read)
         self._name = ""
+        self._last_wallpaper = None
         self._read()
         self._timer.start()
 
@@ -227,8 +330,9 @@ class Look(QObject):
             name = self._file.read_text().strip()
         except OSError:
             name = "Lychee"
-        if name != self._name:
-            self._name = name
+        wallpaper = self._wallpaper()
+        if name != self._name or wallpaper != self._last_wallpaper:
+            self._name, self._last_wallpaper = name, wallpaper
             self.changed.emit()
 
     @Slot(str)
@@ -238,8 +342,36 @@ class Look(QObject):
             self._file.write_text(name + "\n")
             self._read()
 
+    # -- the background: the landscape of the theme, or a picture ---------------
+    def _wallpaper(self):
+        try:
+            return (CONFIG / "wallpaper").read_text().strip()
+        except OSError:
+            return ""
+
+    @Slot(result="QVariantList")
+    def pictures(self):
+        found = []
+        for folder in WALLPAPER_DIRS:
+            try:
+                files = sorted(folder.iterdir(), key=lambda f: f.name.lower())
+            except OSError:
+                continue
+            found += [str(f) for f in files if f.suffix.lower() in PICTURE_TYPES and f.is_file()]
+        return found[:60]
+
+    @Slot(str)
+    def setWallpaper(self, path):
+        """An empty path means the landscape of the theme. The shell watches this file."""
+        if path and not (Path(path).is_file() and Path(path).suffix.lower() in PICTURE_TYPES):
+            return
+        CONFIG.mkdir(parents=True, exist_ok=True)
+        (CONFIG / "wallpaper").write_text(path + "\n")
+        self.changed.emit()
+
     themes = Property("QVariantList", lambda self: THEMES, constant=True)
     name = Property(str, lambda self: self._name, notify=changed)
+    wallpaper = Property(str, _wallpaper, notify=changed)
 
 
 class Screens(QObject):
@@ -348,6 +480,95 @@ class Screens(QObject):
     outputs = Property("QVariantList", lambda self: self._outputs, notify=changed)
 
 
+class Input(QObject):
+    """Mouse, touchpad and keyboard. Kept in ~/.config/lychee/input.json;
+    lychee-labwc puts them in the labwc settings and labwc applies them at once."""
+    changed = Signal()
+
+    def __init__(self):
+        super().__init__()
+        self._file = CONFIG / "input.json"
+        try:
+            self._values = json.loads(self._file.read_text())
+        except (OSError, ValueError):
+            self._values = {}
+        self._timer = QTimer(self, singleShot=True, interval=300, timeout=self._write)
+
+    @Slot(str, "QVariant")
+    def set(self, key, value):
+        self._values[key] = value
+        self.changed.emit()
+        self._timer.start()      # a slider sends many values: write once it stops
+
+    def _write(self):
+        CONFIG.mkdir(parents=True, exist_ok=True)
+        self._file.write_text(json.dumps(self._values, indent=2))
+        helper = HERE.parent.parent / "session" / "lychee-labwc"
+        QProcess.startDetached("python3", [str(helper), "--apply"])
+
+    values = Property("QVariantMap", lambda self: self._values, notify=changed)
+
+
+class Performance(QObject):
+    """What raspi-config offers under Performance Options for this model:
+    the USB current limit on a Pi 5, a case fan on a GPIO pin on a Pi 4."""
+    changed = Signal()
+    failed = Signal(str)
+    done = Signal(str)
+
+    def __init__(self):
+        super().__init__()
+        self._busy = ""
+        self._state = {}
+        self.refresh()
+
+    @Slot()
+    def refresh(self):
+        self._state = {
+            "pi5": IS_PI5,
+            "usbUnlimited": raspi_get("usb_current") == "0",
+            "fan": raspi_get("fan") == "0",
+            "fanGpio": int(raspi_get("fan_gpio") or 14),
+            "fanTemp": int(raspi_get("fan_temp") or 80),
+            "temp": self._temp(),
+        }
+        self.changed.emit()
+
+    @staticmethod
+    def _temp():
+        try:
+            return round(int(Path("/sys/class/thermal/thermal_zone0/temp").read_text()) / 1000)
+        except (OSError, ValueError):
+            return 0
+
+    def _helper(self, key, args):
+        if self._busy:
+            return
+        self._busy = key
+        self.changed.emit()
+
+        def done(ok, err):
+            self._busy = ""
+            if ok:
+                self.done.emit(_("This works after a restart."))
+            else:
+                self.failed.emit(_("That did not work: %s") % err)
+            self.refresh()
+        run_helper(self, args, done)
+
+    @Slot(bool)
+    def setUsbUnlimited(self, on):
+        self._helper("usb", ["lychee-system", "usb-current", "unlimited" if on else "limited"])
+
+    @Slot(bool, int, int)
+    def setFan(self, on, gpio, temp):
+        self._helper("fan", ["lychee-system", "fan", "off"] if not on
+                     else ["lychee-system", "fan", str(gpio), str(temp)])
+
+    state = Property("QVariantMap", lambda self: self._state, notify=changed)
+    busy = Property(str, lambda self: self._busy, notify=changed)
+
+
 class About(QObject):
     """What this Pi is: model, memory, storage, versions, address."""
     def __init__(self):
@@ -384,11 +605,11 @@ class About(QObject):
 
 def main():
     app = make_app("Settings", "lychee-settings", HERE / "settings.svg")
-    pages = ("appearance", "screens", "system", "region", "access", "about")
+    pages = ("appearance", "screens", "input", "system", "region", "access", "performance", "about")
     start = next((a[2:] for a in sys.argv if a[2:] in pages), "appearance")   # e.g. --screens
     engine = load_window(app, HERE / "qml" / "Main.qml", {
         "theme": Theme(), "look": Look(), "system": System(), "screens": Screens(),
-        "about": About(), "startPage": start,
+        "input": Input(), "performance": Performance(), "about": About(), "startPage": start,
     })
     return app.exec() if engine else 1
 

@@ -33,4 +33,9 @@ export LYCHEE_DIR
 config="$HOME/.config/lychee"
 [ -f "$config/thema" ] && [ ! -f "$config/theme" ] && mv "$config/thema" "$config/theme"
 
-exec /usr/bin/labwc -C "$LYCHEE_DIR/session/labwc" "$@"
+# labwc settings with your own choices from Settings (mouse, keyboard) added;
+# if that does not work, the plain settings of the package.
+labwc_dir="$LYCHEE_DIR/session/labwc"
+python3 "$LYCHEE_DIR/session/lychee-labwc" && labwc_dir="$config/labwc"
+
+exec /usr/bin/labwc -C "$labwc_dir" "$@"

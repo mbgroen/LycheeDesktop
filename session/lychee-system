@@ -10,6 +10,8 @@
 #   lychee-system language nl_NL.UTF-8        language and formats of the whole Pi
 #   lychee-system keyboard us                 keyboard layout
 #   lychee-system wifi-country NL             the country for Wi-Fi rules
+#   lychee-system usb-current limited|unlimited   Pi 5: more current for USB devices
+#   lychee-system fan off | fan GPIO TEMP     Pi 4: a case fan on GPIO pin 2-27, on at 60-120 °C
 set -eu
 
 [ "$(id -u)" -eq 0 ] || { echo "Run this with sudo." >&2; exit 1; }
@@ -51,8 +53,20 @@ case "${1:-}" in
   wifi-country)
     echo "$value" | grep -Eq '^[A-Z]{2}$' || no "Unknown country."
     raspi-config nonint do_wifi_country "$value" ;;
+  usb-current)
+    raspi-config nonint is_pifive || no "Only a Raspberry Pi 5 has this setting."
+    case "$value" in unlimited) raspi-config nonint do_usb_current 0 ;; limited) raspi-config nonint do_usb_current 1 ;; *) no "Choose limited or unlimited." ;; esac ;;
+  fan)
+    # raspi-config offers this only for a Pi 4 and older; a Pi 5 has its own fan connector
+    raspi-config nonint is_pifive && no "A Raspberry Pi 5 controls its fan itself."
+    if [ "$value" = off ]; then raspi-config nonint do_fan 1; exit; fi
+    temp="${3:-}"
+    echo "$value" | grep -Eq '^[0-9]{1,2}$' && [ "$value" -ge 2 ] && [ "$value" -le 27 ] || no "The GPIO pin is a number from 2 to 27."
+    echo "$temp" | grep -Eq '^[0-9]{2,3}$' && [ "$temp" -ge 60 ] && [ "$temp" -le 120 ] || no "The temperature is a number from 60 to 120."
+    raspi-config nonint do_fan 0 "$value" "$temp" ;;
   *)
     echo "Usage: lychee-system hostname NAME | login automatic|password | start desktop|console" >&2
     echo "       | splash on|off | language xx_XX.UTF-8 | keyboard LAYOUT | wifi-country XX" >&2
+    echo "       | usb-current limited|unlimited | fan off | fan GPIO TEMP" >&2
     exit 2 ;;
 esac
