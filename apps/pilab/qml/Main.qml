@@ -23,6 +23,9 @@ Window {
     readonly property string undoIcon: "M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"
 
     property int selectedPin: startPin
+    property string page: startPage
+    onPageChanged: aansluitingen.setWatching(page === "aansluitingen")
+    Component.onCompleted: aansluitingen.setWatching(page === "aansluitingen")
     readonly property var sel: gpio.pins.find(p => p.pin === selectedPin) ?? gpio.pins[0]
 
     // ---- how a pin looks and is called -------------------------------------
@@ -75,6 +78,7 @@ Window {
         // ---- the header with 40 pins ---------------------------------------
         Rectangle {
             id: board
+            visible: win.page === "pinnen"
             anchors.left: parent.left
             anchors.top: parent.top
             anchors.bottom: parent.bottom
@@ -83,13 +87,13 @@ Window {
             color: "white"
             border.color: win.line
 
-            Text {
+            Tabs {
                 id: caption
                 anchors.left: parent.left
                 anchors.top: parent.top
-                anchors.margins: 18
-                text: gpio.model
-                font.family: "Inter"; font.pixelSize: 13; font.weight: Font.DemiBold; color: win.muted
+                anchors.margins: 10
+                value: win.page
+                onPicked: v => win.page = v
             }
 
             Btn {
@@ -171,6 +175,7 @@ Window {
         // ---- the chosen pin -------------------------------------------------
         Rectangle {
             id: detail
+            visible: win.page === "pinnen"
             anchors.top: parent.top
             anchors.bottom: parent.bottom
             anchors.left: board.right
@@ -257,7 +262,7 @@ Window {
                         : detail.p.kind === "5v" ? "Komt rechtstreeks van de voeding. Gebruik het voor bijvoorbeeld een ledstrip of motor via een driver, maar sluit het nooit aan op een GPIO-pin."
                         : detail.p.kind === "gnd" ? "Aarde, 0 volt. Elke schakeling heeft een verbinding met GND nodig. Alle GND-pinnen zijn met elkaar verbonden."
                         : detail.p.locked ? "Met deze pin maakt een HAT (een opsteekbord) zich bekend bij de Pi. Pi Lab laat hem daarom met rust."
-                        : "Deze pin wordt nu gebruikt als " + detail.p.alt + ". Zolang die functie aan staat, kun je hem hier niet als gewone pin gebruiken."
+                        : "Deze pin wordt nu gebruikt als " + detail.p.alt + ". Zet die functie uit bij Aansluitingen om hem als gewone pin te gebruiken."
                 }
 
                 // Use
@@ -417,6 +422,15 @@ Window {
         }
     }
 
+    // ---- page 2: what is switched on and what is connected ----------------
+    Aansluitingen {
+        anchors.fill: parent
+        anchors.margins: 18
+        visible: win.page === "aansluitingen"
+        page: win.page
+        onPagePicked: v => win.page = v
+    }
+
     // ---- a message at the bottom when something did not work --------------
     Rectangle {
         id: toast
@@ -435,6 +449,10 @@ Window {
     }
     Connections {
         target: gpio
+        function onFailed(text) { toast.show(text) }
+    }
+    Connections {
+        target: aansluitingen
         function onFailed(text) { toast.show(text) }
     }
 

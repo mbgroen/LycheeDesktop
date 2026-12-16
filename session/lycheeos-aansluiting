@@ -1,0 +1,38 @@
+#!/bin/sh
+# Turns the interfaces on the 40-pin header on or off, for Pi Lab.
+# Runs as root via sudo (see the sudoers file). The choice is stored by
+# raspi-config, just like in the Control Centre, and tried at once where
+# the Pi allows it; otherwise it works after a restart.
+#
+#   lycheeos-aansluiting i2c|spi|serieel|1wire aan|uit
+set -eu
+
+[ "$(id -u)" -eq 0 ] || { echo "Start dit met sudo." >&2; exit 1; }
+
+# Removes overlays that were loaded while the Pi was running, by name.
+verwijder() {
+  dtoverlay -l 2>/dev/null | sed -n "s/^\([0-9][0-9]*\):[[:space:]]*$1\$/\1/p" | sort -rn |
+    while read -r i; do dtoverlay -r "$i" 2>/dev/null || true; done
+}
+
+case "${2:-}" in aan) waarde=0 ;; uit) waarde=1 ;; *) echo "Kies aan of uit." >&2; exit 2 ;; esac
+
+case "${1:-}" in
+  i2c)     raspi-config nonint do_i2c "$waarde" ;;      # also switches it at once
+  spi)     raspi-config nonint do_spi "$waarde" ;;      # also switches it at once
+  serieel)
+    # Only the serial port on GPIO 14 and 15. The login console stays as it is.
+    raspi-config nonint do_serial_hw "$waarde"
+    if grep -q "Raspberry Pi 5" /proc/device-tree/model 2>/dev/null; then
+      if [ "$waarde" = 0 ]; then dtparam uart0=on 2>/dev/null || true
+      else verwijder 'dtparam[[:space:]]*uart0=on'; fi
+    fi ;;
+  1wire)
+    raspi-config nonint do_onewire "$waarde"
+    if [ "$waarde" = 0 ]; then
+      dtoverlay -l 2>/dev/null | grep -q w1-gpio || dtoverlay w1-gpio 2>/dev/null || true
+    else
+      verwijder 'w1-gpio.*'
+    fi ;;
+  *) echo "Gebruik: lycheeos-aansluiting i2c|spi|serieel|1wire aan|uit" >&2; exit 2 ;;
+esac

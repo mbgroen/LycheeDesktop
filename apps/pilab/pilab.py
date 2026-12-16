@@ -135,6 +135,13 @@ class Pins(QObject):
                 "mode": mode, "level": level == "hi", "pull": pull,
                 "alt": what.strip() if mode == "alt" else "",
             }
+        # Pins that a driver uses as a plain GPIO still belong to that driver
+        if Path("/dev/spidev0.0").exists():
+            for gpio in (7, 8):
+                if gpio in state and state[gpio]["mode"] in ("in", "out"):
+                    state[gpio].update(mode="alt", alt="SPI0_CE%d" % (8 - gpio))
+        if any(Path("/sys/bus/w1/devices").glob("w1_bus_master*")) and 4 in state and state[4]["mode"] in ("in", "out"):
+            state[4].update(mode="alt", alt="1-Wire")
         if state != self._gpio:
             self._gpio = state
             self.changed.emit()
@@ -213,6 +220,236 @@ class Pins(QObject):
         return QProcess.startDetached("thonny", [str(path)])[0]
 
 
+# ---- interfaces -------------------------------------------------------------
+
+INTERFACES = [
+    # key, name, pins, what it is for, raspi-config name
+    ("i2c", "I²C", "pin 3 en 5",
+     "Voor sensoren en schermpjes. Veel apparaten op dezelfde twee draden.", "i2c"),
+    ("spi", "SPI", "pin 19, 21, 23, 24 en 26",
+     "Snelle verbinding voor schermen, AD-omzetters en ledstrips.", "spi"),
+    ("serieel", "Serieel", "pin 8 en 10",
+     "Seriële poort (UART) voor GPS, Arduino en andere borden.", "serial_hw"),
+    ("1wire", "1-Wire", "pin 7",
+     "Voor temperatuursensoren zoals de DS18B20.", "onewire"),
+]
+
+# Well-known I²C addresses and what usually sits there.
+I2C_KNOWN = {
+    0x1E: "Kompas (HMC5883L)", 0x20: "Uitbreiding voor pinnen (MCP23017)",
+    0x23: "Lichtsensor (BH1750)", 0x27: "LCD-scherm met I²C-module",
+    0x29: "Afstandssensor (VL53L0X) of lichtsensor", 0x38: "Temperatuur en vocht (AHT20)",
+    0x39: "Licht- of gebaarsensor (APDS9960, TSL2561)", 0x3C: "OLED-schermpje (SSD1306)",
+    0x3D: "OLED-schermpje (SSD1306)", 0x3F: "LCD-scherm met I²C-module",
+    0x40: "Stroommeter of servo-driver (INA219, PCA9685)", 0x44: "Temperatuur en vocht (SHT3x)",
+    0x48: "AD-omzetter of temperatuur (ADS1115, TMP102)", 0x49: "AD-omzetter (ADS1115)",
+    0x50: "Geheugenchip (EEPROM)", 0x53: "Bewegingssensor (ADXL345)",
+    0x57: "Hartslagsensor of EEPROM (MAX30102)", 0x5A: "Infrarood-thermometer (MLX90614)",
+    0x60: "DA-omzetter of UV-sensor (MCP4725, SI1145)", 0x68: "Klok of bewegingssensor (DS3231, MPU6050)",
+    0x69: "Bewegingssensor (MPU6050)", 0x70: "I²C-splitter (TCA9548A)",
+    0x76: "Temperatuur en luchtdruk (BME280, BMP280)", 0x77: "Temperatuur en luchtdruk (BME280, BMP180)",
+}
+
+CAMERAS = {
+    "imx708": "Camera Module 3", "imx219": "Camera Module 2", "ov5647": "Camera Module 1",
+    "imx477": "HQ Camera", "imx296": "Global Shutter Camera", "imx500": "AI Camera",
+}
+
+IS_PI5 = "Raspberry Pi 5" in Pins._read_model()
+
+
+class Connections(QObject):
+    """What is switched on, and what is connected."""
+    changed = Signal()
+    failed = Signal(str)
+
+    def __init__(self):
+        super().__init__()
+        self._items, self._i2c, self._wire = [], [], []
+        self._camera, self._hat, self._pcie = "", "", []
+        self._busy = ""
+        self._cameraProc = None
+        self._timer = QTimer(self, interval=4000, timeout=self._tick)
+        self.refresh()
+
+    # -- state ---------------------------------------------------------------
+    @staticmethod
+    def _live(key):
+        if key == "i2c":
+            return Path("/dev/i2c-1").exists()
+        if key == "spi":
+            return Path("/dev/spidev0.0").exists()
+        if key == "serieel":
+            return Path("/dev/ttyAMA0").exists() if IS_PI5 else Path("/dev/serial0").exists()
+        return any(Path("/sys/bus/w1/devices").glob("w1_bus_master*"))
+
+    def _read_items(self):
+        items = []
+        for key, name, pins, about, rc in INTERFACES:
+            try:
+                out = subprocess.run(["raspi-config", "nonint", "get_" + rc],
+                                     capture_output=True, text=True, timeout=5).stdout.strip()
+                on = out == "0"
+            except (OSError, subprocess.SubprocessError):
+                on = False
+            live = self._live(key)
+            items.append({"key": key, "name": name, "pins": pins, "about": about,
+                          "on": on, "live": live, "restart": on != live})
+        return items
+
+    def _scan_i2c(self):
+        if not Path("/dev/i2c-1").exists():
+            return []
+        try:
+            from smbus2 import SMBus
+        except ImportError:
+            return []
+        found = []
+        try:
+            with SMBus(1) as bus:
+                for addr in range(0x03, 0x78):
+                    try:
+                        # Like i2cdetect: read where writing could do harm, else a quick write
+                        if 0x30 <= addr <= 0x37 or 0x50 <= addr <= 0x5F:
+                            bus.read_byte(addr)
+                        else:
+                            bus.write_quick(addr)
+                        found.append({"addr": "0x%02X" % addr, "what": I2C_KNOWN.get(addr, "Onbekend apparaat")})
+                    except OSError:
+                        pass
+        except OSError:
+            return []
+        return found
+
+    @staticmethod
+    def _read_wire():
+        sensors = []
+        for dev in sorted(Path("/sys/bus/w1/devices").glob("28-*")):
+            try:
+                c = int((dev / "temperature").read_text().strip()) / 1000
+                value = ("%.1f °C" % c).replace(".", ",")
+            except (OSError, ValueError):
+                value = "geen meting"
+            sensors.append({"id": dev.name, "what": "Temperatuursensor (DS18B20)", "value": value})
+        return sensors
+
+    @staticmethod
+    def _read_hat():
+        hat = Path("/proc/device-tree/hat")
+        try:
+            product = (hat / "product").read_text().strip("\0\n ")
+            vendor = (hat / "vendor").read_text().strip("\0\n ")
+            return product + (" · " + vendor if vendor else "")
+        except OSError:
+            return ""
+
+    @staticmethod
+    def _read_pcie():
+        if not IS_PI5:
+            return []
+        devices = []
+        for nvme in sorted(Path("/sys/class/nvme").glob("nvme*")):
+            try:
+                devices.append("SSD: " + (nvme / "model").read_text().strip())
+            except OSError:
+                pass
+        try:
+            out = subprocess.run(["lspci", "-mm"], capture_output=True, text=True, timeout=5).stdout
+        except (OSError, subprocess.SubprocessError):
+            return devices
+        for line in out.splitlines():
+            parts = re.findall(r'"([^"]*)"', line)
+            if len(parts) < 3:
+                continue
+            kind, vendor, name = parts[0], parts[1], parts[2]
+            if "BCM2712" in name or "RP1" in name or "Non-Volatile memory" in kind:
+                continue   # the Pi itself, or an SSD already listed by name
+            devices.append(name + " (" + vendor.replace(" Inc. and subsidiaries", "") + ")")
+        return devices
+
+    def _find_camera(self):
+        if self._cameraProc is not None:
+            return
+        proc = QProcess(self)
+        self._cameraProc = proc
+
+        def done(*_):
+            text = bytes(proc.readAllStandardOutput()).decode(errors="replace")
+            names = []
+            for m in re.finditer(r"^\s*\d+\s*:\s*(\w+)", text, re.M):
+                sensor = m.group(1).lower()
+                names.append(CAMERAS.get(sensor, sensor))
+            camera = ", ".join(names)
+            self._cameraProc = None
+            proc.deleteLater()
+            if camera != self._camera:
+                self._camera = camera
+                self.changed.emit()
+
+        proc.finished.connect(done)
+        proc.setProcessChannelMode(QProcess.MergedChannels)
+        proc.start("rpicam-hello", ["--list-cameras"])
+
+    @Slot()
+    def refresh(self):
+        self._items = self._read_items()
+        self._i2c = self._scan_i2c()
+        self._wire = self._read_wire()
+        self._hat = self._read_hat()
+        self._pcie = self._read_pcie()
+        self._find_camera()
+        self.changed.emit()
+
+    def _tick(self):
+        wire = self._read_wire()
+        if wire != self._wire:
+            self._wire = wire
+            self.changed.emit()
+
+    @Slot(bool)
+    def setWatching(self, on):
+        """Read 1-Wire sensors every few seconds while the page is shown."""
+        if on:
+            self.refresh()
+            self._timer.start()
+        else:
+            self._timer.stop()
+
+    # -- actions -------------------------------------------------------------
+    @Slot(str, bool)
+    def setOn(self, key, on):
+        if key not in {i[0] for i in INTERFACES} or self._busy:
+            return
+        self._busy = key
+        self.changed.emit()
+        proc = QProcess(self)
+
+        def done(code, _status):
+            if code != 0:
+                err = bytes(proc.readAllStandardError()).decode(errors="replace").strip()
+                self.failed.emit("Lukte niet: " + (err or "geen toestemming"))
+            self._busy = ""
+            proc.deleteLater()
+            self.refresh()
+
+        proc.finished.connect(done)
+        proc.start("sudo", ["-n", "/usr/local/sbin/lycheeos-aansluiting", key, "aan" if on else "uit"])
+
+    @Slot()
+    def restart(self):
+        QProcess.startDetached("systemctl", ["reboot"])
+
+    items = Property("QVariantList", lambda self: self._items, notify=changed)
+    i2c = Property("QVariantList", lambda self: self._i2c, notify=changed)
+    wire = Property("QVariantList", lambda self: self._wire, notify=changed)
+    camera = Property(str, lambda self: self._camera, notify=changed)
+    hat = Property(str, lambda self: self._hat, notify=changed)
+    pcie = Property("QVariantList", lambda self: self._pcie, notify=changed)
+    busy = Property(str, lambda self: self._busy, notify=changed)
+    isPi5 = Property(bool, lambda self: IS_PI5, constant=True)
+    needsRestart = Property(bool, lambda self: any(i["restart"] for i in self._items), notify=changed)
+
+
 def main():
     os.environ.setdefault("QT_QUICK_CONTROLS_STYLE", "Basic")
     app = QGuiApplication(sys.argv)
@@ -221,12 +458,15 @@ def main():
     app.setWindowIcon(QIcon(str(HERE / "pilab.svg")))
 
     engine = QQmlApplicationEngine()
-    theme, pins = Theme(), Pins()
+    theme, pins, connections = Theme(), Pins(), Connections()
     engine.rootContext().setContextProperty("thema", theme)
     engine.rootContext().setContextProperty("gpio", pins)
+    engine.rootContext().setContextProperty("aansluitingen", connections)
     # `pilab.py --pin 11` opens with that physical pin chosen
     start = sys.argv[sys.argv.index("--pin") + 1] if "--pin" in sys.argv[:-1] else "11"
     engine.rootContext().setContextProperty("startPin", int(start) if start.isdigit() and 1 <= int(start) <= 40 else 11)
+    # `pilab.py --aansluitingen` opens on the interfaces page
+    engine.rootContext().setContextProperty("startPage", "aansluitingen" if "--aansluitingen" in sys.argv else "pinnen")
     engine.load(QUrl.fromLocalFile(str(HERE / "qml" / "Main.qml")))
     if not engine.rootObjects():
         return 1

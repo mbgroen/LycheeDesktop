@@ -25,6 +25,9 @@ case "${1:-status}" in
         sudo install -m 755 ~/lycheeos/session/lycheeos-tijd /usr/local/sbin/lycheeos-tijd
         sudo install -m 440 ~/lycheeos/session/lycheeos-tijd.sudoers /etc/sudoers.d/lycheeos-tijd
         sudo visudo -c -q -f /etc/sudoers.d/lycheeos-tijd || { sudo rm -f /etc/sudoers.d/lycheeos-tijd; echo "Fout in sudoers-bestand, niet geïnstalleerd." >&2; exit 1; }
+        sudo install -m 755 ~/lycheeos/session/lycheeos-aansluiting /usr/local/sbin/lycheeos-aansluiting
+        sudo install -m 440 ~/lycheeos/session/lycheeos-aansluiting.sudoers /etc/sudoers.d/lycheeos-aansluiting
+        sudo visudo -c -q -f /etc/sudoers.d/lycheeos-aansluiting || { sudo rm -f /etc/sudoers.d/lycheeos-aansluiting; echo "Fout in sudoers-bestand, niet geïnstalleerd." >&2; exit 1; }
         sudo install -m 644 ~/lycheeos/session/lycheeos.desktop /usr/share/wayland-sessions/lycheeos.desktop
         sudo install -m 644 ~/lycheeos/session/lycheeos-wissel.desktop /usr/share/applications/lycheeos-wissel.desktop
         sudo install -D -m 644 ~/lycheeos/branding/lycheeos.svg /usr/share/icons/hicolor/scalable/apps/lycheeos.svg
