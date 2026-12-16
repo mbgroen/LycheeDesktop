@@ -60,11 +60,12 @@ PanelWindow {
         Row {
             spacing: 3
             anchors.verticalCenter: parent.verticalCenter
-            Icon { path: Icons.thermometer; color: SystemInfo.temperature >= 75 ? "#C93C3C" : Theme.accentDark; size: 16 }
+            readonly property color tint: Health.level === 2 ? "#C93C3C" : Health.level === 1 ? "#B7791F" : Theme.accentDark
+            Icon { path: Health.level > 0 ? Icons.warning : Icons.thermometer; color: parent.tint; size: 16 }
             Text {
                 text: SystemInfo.temperature + "°"
                 font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
-                color: SystemInfo.temperature >= 75 ? "#C93C3C" : Theme.accentDark
+                color: parent.tint
                 anchors.verticalCenter: parent.verticalCenter
             }
         }

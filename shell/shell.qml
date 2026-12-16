@@ -36,6 +36,19 @@ ShellRoot {
         function list(): string { return ToplevelManager.toplevels.values.map(t => t.appId + " | " + t.title).join("\n"); }
     }
 
+    // Pi-gezondheid. For testing without a bad power supply:
+    //   qs -p <folder> ipc call gezondheid simuleer 0x50005    (0x1 = too little power now, 0x10000 = earlier, 0x4 = throttled)
+    //   qs -p <folder> ipc call gezondheid echt
+    IpcHandler {
+        target: "gezondheid"
+        function simuleer(value: string): string { Health.simulated = value; return Health.summary; }
+        function echt(): string { Health.simulated = ""; Health.warned = {}; return Health.summary; }
+        function status(): string {
+            return Health.summary + " | throttled=0x" + Health.throttled.toString(16) + " | " + Health.clockMHz + " MHz | fan " + Health.fanRpm
+                + " | " + Health.watts.toFixed(2) + " W | " + Health.supplyVolts.toFixed(2) + " V";
+        }
+    }
+
     Kompas { screen: Quickshell.screens[0] }
     QuickPanel { screen: Quickshell.screens[0] }
     Toasts { screen: Quickshell.screens[0] }
