@@ -1,0 +1,107 @@
+#!/usr/bin/python3
+"""Installs and removes software for the Market app of Lychee Desktop.
+Runs as root via sudo (see lychee-packages.sudoers) and checks every value.
+
+    lychee-packages refresh              fetch the newest lists of software (apt-get update)
+    lychee-packages install NAME...      install packages
+    lychee-packages remove NAME...       remove packages (never Lychee Desktop itself)
+    lychee-packages upgrade              install all updates (never removes anything)
+
+While it works it prints lines like "progress 42 Installing vlc" on stdout;
+the last line is "done" or the error is on stderr with a non-zero exit code.
+"""
+
+import os
+import re
+import subprocess
+import sys
+
+NAME = re.compile(r"^[a-z0-9][a-z0-9+.-]{0,99}$")
+KEEP = {"lychee-desktop"}   # removing these would take the desktop away
+ENV = dict(os.environ, DEBIAN_FRONTEND="noninteractive", LC_ALL="C.UTF-8")
+APT = ["apt-get", "-y", "-q",
+       "-o", "DPkg::Lock::Timeout=120",
+       "-o", "Dpkg::Options::=--force-confdef", "-o", "Dpkg::Options::=--force-confold"]
+
+
+def fail(text, code=2):
+    print(text, file=sys.stderr)
+    sys.exit(code)
+
+
+def say(percent, text):
+    print(f"progress {int(percent)} {text}", flush=True)
+
+
+def run_apt(args, start, span):
+    """Runs apt-get and turns its status lines into progress from start to start+span."""
+    read_end, write_end = os.pipe()
+    proc = subprocess.Popen(APT + ["-o", f"APT::Status-Fd={write_end}"] + args, env=ENV,
+                            pass_fds=(write_end,), stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+                            text=True)
+    os.close(write_end)
+    with os.fdopen(read_end) as status:
+        for line in status:
+            parts = line.rstrip("\n").split(":", 3)
+            if len(parts) < 4:
+                continue
+            kind, _pkg, percent, text = parts
+            try:
+                p = float(percent)
+            except ValueError:
+                continue
+            if kind == "dlstatus":      # downloading: the first 40 % of the bar
+                say(start + span * 0.4 * p / 100, text)
+            elif kind == "pmstatus":    # unpacking and setting up: the rest
+                say(start + span * (0.4 + 0.6 * p / 100), text)
+    err = proc.stderr.read()
+    if proc.wait() != 0:
+        lines = [l[3:] if l.startswith("E: ") else l for l in err.splitlines() if l.startswith("E: ")]
+        fail("\n".join(lines) or err.strip() or "apt-get failed", 1)
+
+
+def would_remove(args):
+    """The packages apt-get would remove for these arguments (a dry run)."""
+    out = subprocess.run(["apt-get", "-s", "-q"] + args, env=ENV, capture_output=True, text=True)
+    if out.returncode != 0:
+        lines = [l[3:] for l in out.stderr.splitlines() if l.startswith("E: ")]
+        fail("\n".join(lines) or out.stderr.strip() or "apt-get failed", 1)
+    return {l.split()[1] for l in out.stdout.splitlines() if l.startswith("Remv ")}
+
+
+def main():
+    if os.geteuid() != 0:
+        fail("Run this with sudo.", 1)
+    if len(sys.argv) < 2:
+        fail(__doc__.strip())
+    command, names = sys.argv[1], sys.argv[2:]
+
+    if command == "refresh" and not names:
+        say(5, "Fetching the lists of software")
+        out = subprocess.run(["apt-get", "-q", "-o", "DPkg::Lock::Timeout=120", "update"],
+                             env=ENV, capture_output=True, text=True)
+        if out.returncode != 0:
+            fail(out.stderr.strip() or "apt-get update failed", 1)
+    elif command == "upgrade" and not names:
+        args = ["upgrade", "--with-new-pkgs"]
+        if would_remove(args):
+            fail("Some updates would remove software, so nothing was done.")
+        say(1, "Starting")
+        run_apt(args, 0, 100)
+    elif command in ("install", "remove") and names:
+        if len(names) > 20 or not all(NAME.match(n) for n in names):
+            fail("Not a package name.")
+        if command == "remove" and KEEP & set(names):
+            fail("Lychee Desktop itself cannot be removed here.")
+        gone = would_remove([command] + names)
+        if gone & KEEP:
+            fail("This would remove Lychee Desktop, so it was not done.")
+        say(1, "Starting")
+        run_apt([command] + names, 0, 100)
+    else:
+        fail(__doc__.strip())
+    print("done", flush=True)
+
+
+if __name__ == "__main__":
+    main()

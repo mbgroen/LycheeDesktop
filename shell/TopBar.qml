@@ -61,11 +61,28 @@ PanelWindow {
         padding: 12
         clickable: true
         color: ShellState.quickOpen ? "white" : (hovered ? Qt.rgba(1, 1, 1, 0.95) : Theme.glass)
-        onClicked: { ShellState.barHint = ""; root.shownHint = ""; ShellState.toggleQuick(); }
+        onClicked: {
+            ShellState.barHint = ""; root.shownHint = "";
+            if (updates.visible && root.hintAt(updates)) SoftwareUpdates.openMarket();   // the updates icon: Market
+            else ShellState.toggleQuick();
+        }
         onWheeled: (steps, x, y) => {
             if (root.hintAt(speaker) && Audio.ready) Audio.setVolume(Math.round((Audio.volume + steps * 0.05) * 20) / 20);
         }
 
+        Row {   // updates are waiting (only then): a click here opens Market
+            id: updates
+            visible: SoftwareUpdates.count > 0
+            spacing: 3
+            anchors.verticalCenter: parent.verticalCenter
+            Icon { path: Icons.download; color: Theme.accentDark; size: 16; stroke: 2 }
+            Text {
+                text: SoftwareUpdates.count
+                font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+                color: Theme.accentDark
+                anchors.verticalCenter: parent.verticalCenter
+            }
+        }
         Row {
             id: temp
             spacing: 3
@@ -130,7 +147,7 @@ PanelWindow {
         return p.x >= -5 && p.x <= item.width + 5;
     }
     readonly property string hoverHint: ShellState.quickOpen ? ""
-        : hintAt(temp) ? "temp" : hintAt(wifi) ? "wifi" : hintAt(speaker) ? "sound" : hintAt(bell) ? "notifications" : ""
+        : updates.visible && hintAt(updates) ? "updates" : hintAt(temp) ? "temp" : hintAt(wifi) ? "wifi" : hintAt(speaker) ? "sound" : hintAt(bell) ? "notifications" : ""
     property string shownHint: ""
     onHoverHintChanged: {
         if (hoverHint === "") { hintDelay.stop(); shownHint = ""; }
@@ -140,7 +157,7 @@ PanelWindow {
     Timer { id: hintDelay; interval: 500; onTriggered: root.shownHint = root.hoverHint }
 
     readonly property string hintKey: ShellState.barHint || shownHint
-    readonly property var hintItem: ({ temp: temp, wifi: wifi, geluid: speaker, meldingen: bell })[hintKey] ?? null
+    readonly property var hintItem: ({ temp: temp, wifi: wifi, sound: speaker, notifications: bell, updates: updates })[hintKey] ?? null
     // Show the window one moment later, once its text (and so its size) is known.
     property bool hintVisible: false
     onHintItemChanged: { if (!hintItem) hintVisible = false; else Qt.callLater(() => hintVisible = hintItem !== null); }
@@ -158,6 +175,8 @@ PanelWindow {
             if (Audio.muted) return I18n.tr("Sound muted");
             return I18n.tr("Sound %1% · scroll to change").arg(Math.round(Audio.volume * 100));
         }
+        if (key === "updates")
+            return I18n.trn("1 update ready · click to install", "%1 updates ready · click to install", SoftwareUpdates.count);
         if (key === "notifications") {
             if (Notifs.doNotDisturb) return I18n.tr("Do not disturb is on");
             return Notifs.unread === 0 ? I18n.tr("No new notifications")

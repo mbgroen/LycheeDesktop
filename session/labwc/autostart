@@ -10,7 +10,7 @@ if [ -z "$LYCHEE_TEST" ]; then
     # Only in the real session: let services and apps started by D-Bus or
     # systemd find this display, set up the screens, and start the usual
     # background helpers (password prompts, Raspberry Pi Connect and so on).
-    dbus-update-activation-environment --systemd LANG WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP DESKTOP_SESSION XCURSOR_THEME XCURSOR_SIZE &
+    dbus-update-activation-environment --systemd LANG ADW_DISABLE_PORTAL WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP DESKTOP_SESSION XCURSOR_THEME XCURSOR_SIZE &
     systemctl --user unset-environment GTK_THEME   # left over from older versions
     # kanshi stops at once without a settings file (Settings writes it later)
     mkdir -p "$HOME/.config/kanshi" && touch "$HOME/.config/kanshi/config"

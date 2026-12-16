@@ -1,0 +1,7 @@
+// Lychee Desktop: also fetch the icons of the apps in the software catalogue
+// (AppStream), so the Market app can show them.
+Acquire::IndexTargets::deb::DEP-11-icons::DefaultEnabled "true";
+
+// Fetch the lists of software once a day (apt-daily.timer), so Lychee Desktop
+// can tell when there are updates. Nothing is installed by itself.
+APT::Periodic::Update-Package-Lists "1";

@@ -14,6 +14,8 @@ Singleton {
     readonly property string bag: "M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"
     readonly property string expand: "M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"
     readonly property string compass: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M15.5 8.5l-2 5-5 2 2-5z"
+    readonly property string mail: "M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM3.5 7l8.5 6.5L20.5 7"
+    readonly property string download: "M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"
     readonly property string search: "M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M20 20l-3.5-3.5"
     readonly property string wifi: "M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0M12 19h.01"
     readonly property string volume: "M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6"

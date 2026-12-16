@@ -49,7 +49,7 @@ The first plan was a distribution of its own, based on Debian. On 16 December 20
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│  Apps:   Pi Lab · Setup · Settings · Workshop                 │  ← our own (Qt 6 / QML)
+│  Apps:   Pi Lab · Setup · Settings · Market                   │  ← our own (Qt 6 / QML)
 │          Files · Browser · Terminal · Text editor …           │  ← Raspberry Pi OS apps, in our theme
 ├──────────────────────────────────────────────────────────────┤
 │  Lychee Shell:  top bar pills · shelf · Compass ·            │  ← our own (QML on Quickshell)
@@ -76,7 +76,7 @@ Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain
 
 | Part | What it does | State |
 |---|---|---|
-| Top bar pills | Logo (opens Compass), date and time with a calendar, status (temperature, Wi-Fi, sound, notifications) | ✓ |
+| Top bar pills | Logo (opens Compass), date and time with a calendar (a click on a day opens Calendar on that day), status (updates when there are any, temperature, Wi-Fi, sound, notifications) | ✓ |
 | Shelf | Pinned apps, a dot for open apps, a search field: type and the best results appear above the shelf; the compass button, Tab or Enter on an empty field open Compass | ✓ |
 | Compass | Search and launch, sums, actions | ✓ |
 | Quick panel | Wi-Fi, Do not disturb, volume, Pi status, remote access, notifications, Settings, log out, power | ✓ |
@@ -94,7 +94,7 @@ Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain
 | **Setup** | The first start: language, theme; user and Wi-Fi when Raspberry Pi Imager did not set them | Pages shared with Settings |
 | **Settings** | Our own Control Centre, with everything Raspberry Pi's has (see below) | `wlr-randr`/kanshi, `raspi-config nonint`, NetworkManager, PipeWire, CUPS, our helpers |
 | **Pi Lab** | GPIO pins, interfaces, sensors, starter projects | `gpiozero` + `lgpio`, `smbus2` (I²C scan), `raspi-config nonint` |
-| **Workshop** | Installing the optional apps, like Raspberry Pi's "Recommended Software" | apt through PackageKit, with Raspberry Pi's list of recommended apps; Flatpak optional |
+| **Market** | Finding, installing, removing and updating software: the apps of the AppStream catalogue (Debian), our picks (Raspberry Pi's own apps and favourites, `apps/market/picks.json`), and under Advanced every package | apt through the root helper `lychee-packages`; the Pi fetches the lists of software daily (apt-daily) and the top bar shows when updates are waiting |
 
 **No double work.** Every setting lives in one place, with one helper behind it, and is shown wherever it is useful:
 
@@ -155,6 +155,8 @@ We use the apps of Raspberry Pi OS and give them a friendly name and our own ico
 | Text editor | Mousepad |
 | Code | Geany; Visual Studio Code when it is installed |
 | Media | VLC |
+| Mail | Geary |
+| Calendar | GNOME Calendar |
 
 ### 3.6 Themes
 
@@ -221,7 +223,8 @@ One package, `lychee-desktop` (architecture `all`), built by `packaging/build.sh
 |---|---|
 | `/usr/share/lychee` | Shell, session settings, themes, branding and apps |
 | `/usr/bin` | `lychee-session` (started by the login system) |
-| `/usr/libexec/lychee` | Helpers that run as root: `lychee-access`, `lychee-time`, `lychee-interface`, `lychee-system` |
+| `/usr/libexec/lychee` | Helpers that run as root: `lychee-access`, `lychee-time`, `lychee-interface`, `lychee-system`, `lychee-packages` (Market: install, remove, update; never removes Lychee Desktop) |
+| `/etc/apt/apt.conf.d/60lychee-app-icons` | Fetches the icons of the software catalogue, and the lists of software once a day |
 | `/etc/sudoers.d/lychee-desktop` | Lets the sudo group run exactly those helper commands without a password |
 | `/usr/share/wayland-sessions/lychee.desktop` | The session `lychee`, which the login system starts |
 | `/usr/share/xgreeters/lychee-greeter.desktop` | The login screen, in a labwc of its own. It runs `apps/greeter/greeter.py` as the user lightdm (through python3-gi and gir1.2-lightdm-1); if that does not start, pi-greeter takes over |
@@ -245,7 +248,7 @@ The package repository lives on the `gh-pages` branch and is published with GitH
 Lychee Desktop is installed on Raspberry Pi OS Lite, or comes as a complete image (§5.4). Lite has nothing of a desktop, so every part Lychee needs is a dependency of the package: the login system and login screen, labwc, sound, network, VNC, fonts. We test on a fresh Lite card, so nothing works by accident because it happened to be installed.
 
 - The basic apps of Raspberry Pi OS (browser, files, terminal, text editor, VLC, Geany) are recommended by the package; later they move to a metapackage of their own, `lychee-apps`. Thonny and OpenHantek are left out.
-- The optional apps (Raspberry Pi's "Recommended Software") come through the Workshop app.
+- The optional apps come through Market. Mail (Geary) and Calendar (GNOME Calendar) are recommended by the package and pinned in the shelf; GTK 4 apps get the accent colour of the theme (`~/.config/gtk-4.0/gtk.css` and the `accent-color` setting).
 - Raspberry Pi's Control Centre, panel and appearance settings are not installed; Settings takes their place.
 
 ### 5.4 Image
@@ -265,7 +268,7 @@ The image keeps the first-start setup of Raspberry Pi OS (cloud-init), so Raspbe
 3. ◐ Settings app: our own Control Centre (§3.3). First version in 0.3.0, more pages in 0.4.0; Printers and Keyboard shortcuts still to come
 4. Setup app for the first start, reusing pages from Settings
 5. ◐ A login screen of our own (0.5.0): the last theme, the language of the person or a choice, restart and turn off. The lock screen still to come
-6. Workshop for the optional apps, and `lychee-apps` with the basic apps
+6. ◐ Market for the optional apps and updates (0.6.0); `lychee-apps` with the basic apps still to come
 7. The Qt theme, so Qt apps match too
 8. More languages
 9. Image build with rpi-image-gen on Lite, the list for Raspberry Pi Imager, and the release workflow
@@ -286,7 +289,8 @@ LycheeDesktop/
 │   ├── pilab/              Pi Lab (QML + Python)
 │   ├── settings/           Settings (QML + Python)
 │   ├── setup/              Setup (later)
-│   └── workshop/           Workshop (later)
+│   ├── greeter/            the login screen
+│   └── market/             Market (QML + Python)
 ├── packaging/              the package, the package repository and the installer
 ├── tools/                  helper scripts for the test Pi
 ├── docs/                   this document and more
@@ -308,7 +312,7 @@ LycheeDesktop/
 | **2b. Finishing the shell** | The desktop of the mock-ups | Bluetooth, brightness, pinning apps, windows in the shelf | |
 | **3. First impression** | A pleasant start | Setup app for the first start, a login screen and lock screen of our own | next, before the first test image |
 | **4. Maker** | Pi features | Pi Lab, Settings (our own Control Centre), boot and storage, Camera Studio | in progress: Pi Lab with pin map, PWM, interfaces and starter projects |
-| **5. Workshop** | Installing apps | Workshop, update notifications | |
+| **5. Market** | Installing apps | Market, update notifications | ◐ |
 | **5b. Languages** | Lychee in every Raspberry Pi OS language | English source texts with translations for the shell and our own apps, following the system language | in progress: English and Dutch for the shell and Pi Lab; more languages welcome |
 | **6. Beta** | Testing with others | Image based on Raspberry Pi OS Lite and releases built by GitHub Actions (§5.4), public beta, tests on Pi 4 and Pi 5, every way to install on a fresh card | |
 

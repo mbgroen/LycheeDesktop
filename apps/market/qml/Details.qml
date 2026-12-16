@@ -1,0 +1,124 @@
+import QtQuick
+import "../../common/qml"
+
+// One app in full: what it is, a picture, and Install, Open or Remove.
+Flickable {
+    id: page
+
+    readonly property var app: { win.tick; return win.open ? market.details(win.open) : ({}) }
+    readonly property bool mine: market.busy === win.open && win.open !== ""
+    readonly property bool canOpen: { win.tick; return app.installed ? market.canOpen(win.open) : false }
+
+    contentHeight: body.implicitHeight + 20
+    clip: true
+    boundsBehavior: Flickable.StopAtBounds
+
+    Column {
+        id: body
+        x: 8
+        width: page.width - 16
+        spacing: 18
+
+        Btn { label: qsTr("Back"); icon: "M15 6l-6 6 6 6"; onClicked: win.open = "" }
+
+        Row {
+            width: parent.width
+            spacing: 20
+            AppLogo { size: 84; source: page.app.icon || ""; name: page.app.name || "" }
+            Column {
+                width: parent.width - 104 - actions.width
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: 6
+                Text {
+                    width: parent.width; wrapMode: Text.WordWrap
+                    text: page.app.name || ""
+                    font.family: "Inter"; font.pixelSize: 24; font.weight: Font.Bold; color: win.ink
+                }
+                Text {
+                    width: parent.width; wrapMode: Text.WordWrap
+                    text: page.app.summary || ""
+                    font.family: "Inter"; font.pixelSize: 14; color: win.muted
+                }
+                Row {
+                    spacing: 8
+                    Rectangle {
+                        visible: (page.app.source || "") !== ""
+                        height: 22; radius: 11; width: srcText.implicitWidth + 16; color: "#F1F2F6"
+                        Text { id: srcText; anchors.centerIn: parent; text: qsTr("From %1").arg(page.app.source || ""); font.family: "Inter"; font.pixelSize: 11; font.weight: Font.DemiBold; color: win.muted }
+                    }
+                    Rectangle {
+                        visible: !!page.app.installed
+                        height: 22; radius: 11; width: instText.implicitWidth + 16; color: theme.soft
+                        Text { id: instText; anchors.centerIn: parent; text: qsTr("Installed"); font.family: "Inter"; font.pixelSize: 11; font.weight: Font.DemiBold; color: theme.dark }
+                    }
+                }
+            }
+            Row {
+                id: actions
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: 8
+                Btn {
+                    visible: !page.app.installed && !page.mine
+                    primary: true
+                    label: qsTr("Install")
+                    onClicked: market.install(win.open)
+                }
+                Btn {
+                    visible: !!page.app.installed && page.canOpen && !page.mine
+                    primary: true
+                    label: qsTr("Open")
+                    onClicked: market.open(win.open)
+                }
+                Btn {
+                    visible: !!page.app.installed && !page.mine
+                    label: confirm ? qsTr("Really remove?") : qsTr("Remove")
+                    property bool confirm: false
+                    onClicked: { if (confirm) { confirm = false; market.remove(win.open) } else { confirm = true; forget.restart() } }
+                    Timer { id: forget; interval: 4000; onTriggered: parent.confirm = false }
+                }
+                Text {
+                    visible: page.mine
+                    text: market.progress + "%"
+                    font.family: "Inter"; font.pixelSize: 14; font.weight: Font.DemiBold; color: theme.dark
+                }
+            }
+        }
+
+        Image {
+            id: shot
+            visible: status === Image.Ready
+            width: Math.min(parent.width, 720)
+            height: visible ? Math.min(implicitHeight * width / Math.max(1, implicitWidth), 420) : 0
+            fillMode: Image.PreserveAspectFit
+            horizontalAlignment: Image.AlignLeft
+            asynchronous: true
+            source: page.app.screenshot || ""
+        }
+
+        Text {
+            width: parent.width
+            wrapMode: Text.WordWrap
+            visible: text !== ""
+            text: page.app.description || ""
+            lineHeight: 1.3
+            font.family: "Inter"; font.pixelSize: 14; color: win.ink
+        }
+
+        Column {
+            spacing: 4
+            Text {
+                visible: (page.app.homepage || "") !== ""
+                text: "<a href=\"" + page.app.homepage + "\">" + qsTr("Website") + "</a>"
+                textFormat: Text.StyledText
+                linkColor: theme.dark
+                onLinkActivated: link => Qt.openUrlExternally(link)
+                font.family: "Inter"; font.pixelSize: 13
+                MouseArea { anchors.fill: parent; acceptedButtons: Qt.NoButton; cursorShape: Qt.PointingHandCursor }
+            }
+            Text {
+                text: qsTr("Package: %1").arg(win.open)
+                font.family: "Inter"; font.pixelSize: 12; color: win.muted
+            }
+        }
+    }
+}

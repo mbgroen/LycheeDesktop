@@ -1,0 +1,50 @@
+pragma Singleton
+
+import QtQuick
+import Quickshell
+import Quickshell.Io
+
+// How many software updates are waiting. The Pi fetches the lists of software
+// once a day (apt-daily); this counts what is newer, every hour and whenever
+// Market has checked or installed something (it writes ~/.cache/lychee/updates).
+Singleton {
+    id: root
+
+    property int count: 0
+
+    function check() { if (!counter.running) counter.running = true; }
+
+    // Open Market on its Updates page
+    function openMarket() {
+        const app = DesktopEntries.byId("lychee-market");
+        if (app) Quickshell.execDetached(app.command.concat(["--updates"]));
+    }
+
+    Process {
+        id: counter
+        command: ["sh", "-c", "LC_ALL=C apt-get -s -q -o Debug::NoLocking=1 upgrade --with-new-pkgs 2>/dev/null | grep -c '^Inst '"]
+        stdout: StdioCollector { onStreamFinished: root.count = parseInt(text) || 0 }
+    }
+
+    Timer { interval: 3600 * 1000; running: true; repeat: true; triggeredOnStart: true; onTriggered: root.check() }
+
+    // The time of the newest list of software: a new one means new updates may be there
+    FileView {
+        path: Quickshell.env("HOME") + "/.cache/lychee/updates"
+        watchChanges: true
+        onFileChanged: { reload(); root.check(); }
+    }
+    Timer { interval: 600 * 1000; running: true; repeat: true; onTriggered: listsCheck.running = true }
+    Process {
+        id: listsCheck
+        property string last: ""
+        command: ["sh", "-c", "stat -c %Y /var/lib/apt/lists/*_Packages 2>/dev/null | sort -n | tail -1"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                if (listsCheck.last !== "" && text.trim() !== listsCheck.last) root.check();
+                listsCheck.last = text.trim();
+            }
+        }
+    }
+    Component.onCompleted: listsCheck.running = true
+}

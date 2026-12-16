@@ -22,6 +22,10 @@ if [ -n "$lang" ] && locale -a 2>/dev/null | grep -qix "$(echo "$lang" | sed 's/
     unset LANGUAGE LC_ALL
 fi
 
+# Apps made with libadwaita read the accent colour from GSettings themselves
+# (there is no GNOME portal here that would pass it on)
+export ADW_DISABLE_PORTAL=1
+
 export DESKTOP_SESSION=lychee
 export XDG_CURRENT_DESKTOP=Lychee:labwc:wlroots
 export XDG_SESSION_DESKTOP=lychee

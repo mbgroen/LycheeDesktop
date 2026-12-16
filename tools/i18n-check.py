@@ -20,6 +20,7 @@ PARTS = {   # translation folder: the code that uses it
     "apps/common/i18n": ["apps/common/*.py", "apps/common/qml/*.qml"],
     "apps/pilab/i18n": ["apps/pilab/*.py", "apps/pilab/qml/*.qml"],
     "apps/settings/i18n": ["apps/settings/*.py", "apps/settings/qml/*.qml"],
+    "apps/market/i18n": ["apps/market/*.py", "apps/market/qml/*.qml"],
     "apps/greeter/i18n": ["apps/greeter/*.py", "apps/greeter/qml/*.qml"],
 }
 SHARED = "apps/common/i18n"   # the apps also use these translations

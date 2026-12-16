@@ -27,7 +27,7 @@ Restart the Pi and it starts in Lychee Desktop. Updates come with `sudo apt upda
 | Base | Raspberry Pi OS Lite (trixie, 64-bit) |
 | Compositor | labwc (Wayland), from Raspberry Pi OS |
 | Shell | Lychee Shell: our own QML design on [Quickshell](https://quickshell.org/about) |
-| Apps | Pi Lab and Settings now; Setup and Workshop later (QML + Python) |
+| Apps | Pi Lab, Settings, Market and a login screen of our own; Setup later (QML + Python) |
 | Installing | Debian package `lychee-desktop` from our own package repository |
 
 More about this: [docs/technical-design.md](docs/technical-design.md).
