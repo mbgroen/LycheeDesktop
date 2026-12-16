@@ -16,11 +16,12 @@ Singleton {
         "lxterminal":        { name: "Terminal",    icon: Icons.terminal, tint: "#2B3050", words: "terminal console commando shell opdrachtregel" },
         "org.thonny.Thonny": { name: "Thonny",      icon: Icons.code,     tint: "#2F7D5B", words: "python programmeren code thonny" },
         "vlc":               { name: "Media",       icon: Icons.play,     tint: "#E0784F", words: "video muziek film media speler vlc" },
+        "lychee-pilab":      { name: "Pi Lab",      icon: Icons.chip,     tint: "#2F7D5B", words: "pi lab gpio pinnen elektronica led knop sensor maker" },
         "rp-prefapps":       { name: "Werkplaats",  icon: Icons.bag,      tint: "#6A6FD8", words: "apps installeren software werkplaats winkel" }
     })
 
     // The apps in the shelf, in this order.
-    readonly property var pinned: ["pcmanfm", "chromium", "org.xfce.mousepad", "lxterminal", "org.thonny.Thonny", "vlc", "rp-prefapps"]
+    readonly property var pinned: ["pcmanfm", "chromium", "org.xfce.mousepad", "lxterminal", "org.thonny.Thonny", "lychee-pilab", "vlc", "rp-prefapps"]
 
     function info(id) { return known[id] ?? null; }
 
