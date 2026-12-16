@@ -73,28 +73,16 @@ PanelWindow {
                     cursorShape: Qt.IBeamCursor
                     onClicked: input.forceActiveFocus()
                 }
-                // The magnifying glass opens Compass too
-                Rectangle {
+                // The magnifying glass only shows that this is a search field
+                Icon {
                     id: glass
-                    x: 7; anchors.verticalCenter: parent.verticalCenter
-                    width: 32; height: 32; radius: 10
-                    color: glassMouse.containsMouse ? Theme.accentSoft : "transparent"
-                    Icon {
-                        anchors.centerIn: parent
-                        path: Icons.search; size: 18
-                        color: glassMouse.containsMouse || input.activeFocus ? Theme.accent : Theme.inkMuted
-                    }
-                    MouseArea {
-                        id: glassMouse
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: root.toCompass()
-                    }
+                    x: 14; anchors.verticalCenter: parent.verticalCenter
+                    path: Icons.search; size: 18
+                    color: input.activeFocus ? Theme.accent : Theme.inkMuted
                 }
                 TextInput {
                     id: input
-                    anchors { left: glass.right; leftMargin: 4; right: toCompass.left; rightMargin: 6; verticalCenter: parent.verticalCenter }
+                    anchors { left: glass.right; leftMargin: 10; right: toCompass.left; rightMargin: 6; verticalCenter: parent.verticalCenter }
                     font { family: Theme.font; pixelSize: 14; weight: Font.Medium }
                     color: Theme.ink
                     selectionColor: Theme.accentSoft
