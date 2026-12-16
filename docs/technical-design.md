@@ -77,7 +77,7 @@ Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain
 | Part | What it does | State |
 |---|---|---|
 | Top bar pills | Logo (opens Compass), date and time with a calendar, status (temperature, Wi-Fi, sound, notifications) | ✓ |
-| Shelf | Pinned apps, a dot for open apps, search field | ✓ |
+| Shelf | Pinned apps, a dot for open apps, a search field: type and the best results appear above the shelf; the compass button, Tab or Enter on an empty field open Compass | ✓ |
 | Compass | Search and launch, sums, actions | ✓ |
 | Quick panel | Wi-Fi, Do not disturb, volume, Pi status, remote access, notifications, Settings, log out, power | ✓ |
 | Notifications | Pop-ups and a list (our own notification service) | ✓ |

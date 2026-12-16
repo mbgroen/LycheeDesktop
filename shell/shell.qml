@@ -21,6 +21,12 @@ ShellRoot {
         function get(): string { return Theme.name; }
     }
 
+    // For testing the search field of the shelf:  qs -p <folder> ipc call shelf type term
+    IpcHandler {
+        target: "shelf"
+        function type(text: string): void { ShellState.shelfType(text); }
+    }
+
     // Open or close Compass from a key binding:  qs -p <folder> ipc call compass toggle
     IpcHandler {
         target: "compass"
@@ -88,6 +94,7 @@ ShellRoot {
             Wallpaper { screen: perScreen.modelData }
             TopBar { screen: perScreen.modelData }
             Shelf { screen: perScreen.modelData }
+            ShelfResults { screen: perScreen.modelData }
         }
     }
 }

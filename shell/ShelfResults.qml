@@ -1,0 +1,143 @@
+import QtQuick
+import Quickshell
+import Quickshell.Wayland
+
+// What you type in the search field of the shelf: the best results, just above
+// the shelf. The last row opens Compass with the same text, for everything else.
+PanelWindow {
+    id: root
+
+    readonly property var shown: ShellState.shelfResults.slice(0, 6)
+    visible: ShellState.shelfQuery.trim() !== ""
+    WlrLayershell.layer: WlrLayer.Overlay
+    WlrLayershell.namespace: "lychee-shelf-results"
+    WlrLayershell.keyboardFocus: WlrKeyboardFocus.None   // the keyboard stays in the field
+    exclusionMode: ExclusionMode.Ignore
+    anchors.bottom: true
+    margins.bottom: 14 + ShellState.shelfHeight + 10
+    implicitWidth: Math.max(420, ShellState.shelfWidth * 0.6)
+    implicitHeight: card.height
+    color: "transparent"
+
+    function start(item) {
+        ShellState.shelfStop();
+        if (item) item.run();
+    }
+
+    Rectangle {
+        id: card
+        width: parent.width
+        height: list.implicitHeight + 16
+        radius: 20
+        color: Qt.rgba(250 / 255, 250 / 255, 252 / 255, 0.97)
+        border.color: Theme.glassBorder
+
+        Column {
+            id: list
+            x: 8; y: 8
+            width: parent.width - 16
+
+            Text {
+                visible: root.shown.length === 0
+                width: parent.width
+                height: 44
+                leftPadding: 12
+                verticalAlignment: Text.AlignVCenter
+                elide: Text.ElideRight
+                text: I18n.tr("Nothing found for “%1”.").arg(ShellState.shelfQuery.trim())
+                color: Theme.inkMuted
+                font { family: Theme.font; pixelSize: 14 }
+            }
+
+            Repeater {
+                model: root.shown
+                Rectangle {
+                    id: row
+                    required property var modelData
+                    required property int index
+                    readonly property bool isCurrent: index === ShellState.shelfCurrent
+                    width: list.width
+                    height: 48
+                    radius: 12
+                    color: isCurrent ? Theme.accentSoft : (hover.containsMouse ? "#F1F2F6" : "transparent")
+
+                    AppIcon {
+                        x: 10; anchors.verticalCenter: parent.verticalCenter
+                        size: 30
+                        desktopId: row.modelData.desktopId
+                        systemIcon: row.modelData.icon
+                        label: row.modelData.name
+                        glyph: row.modelData.glyph
+                    }
+                    Column {
+                        x: 52; anchors.verticalCenter: parent.verticalCenter
+                        width: parent.width - x - 90
+                        Text {
+                            width: parent.width; elide: Text.ElideRight
+                            text: row.modelData.name; color: Theme.ink
+                            font { family: Theme.font; pixelSize: 14; weight: Font.DemiBold }
+                        }
+                        Text {
+                            width: parent.width; elide: Text.ElideRight
+                            text: row.modelData.sub; color: Theme.inkMuted
+                            font { family: Theme.font; pixelSize: 12 }
+                        }
+                    }
+                    Text {
+                        visible: row.isCurrent
+                        anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
+                        text: "↵ " + (row.modelData.kind === "calc" ? I18n.tr("Copy") : row.modelData.kind === "action" ? I18n.tr("Run") : I18n.tr("Open"))
+                        color: Theme.accentDark
+                        font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
+                    }
+                    MouseArea {
+                        id: hover
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onEntered: ShellState.shelfCurrent = row.index
+                        onPressed: root.start(row.modelData)
+                    }
+                }
+            }
+
+            Rectangle { width: parent.width; height: 1; color: "#E6E8EE"; visible: true }
+
+            // Everything else: Compass, with the same text
+            Rectangle {
+                width: list.width
+                height: 40
+                radius: 12
+                color: more.containsMouse ? "#F1F2F6" : "transparent"
+                Row {
+                    x: 14; anchors.verticalCenter: parent.verticalCenter
+                    spacing: 10
+                    Icon { path: Icons.compass; size: 16; color: Theme.accentDark; anchors.verticalCenter: parent.verticalCenter }
+                    Text {
+                        text: I18n.tr("Open in Compass")
+                        color: Theme.accentDark
+                        font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+                        anchors.verticalCenter: parent.verticalCenter
+                    }
+                }
+                Text {
+                    anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
+                    text: "Tab"
+                    color: Theme.inkMuted
+                    font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
+                }
+                MouseArea {
+                    id: more
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onPressed: {
+                        const text = ShellState.shelfQuery;
+                        ShellState.shelfStop();
+                        ShellState.openCompassWith(text);
+                    }
+                }
+            }
+        }
+    }
+}
