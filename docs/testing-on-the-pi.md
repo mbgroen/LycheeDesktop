@@ -90,6 +90,16 @@ DBUS_SESSION_BUS_ADDRESS=$(cat ~/.cache/lychee/dbus) notify-send "Hello" "A test
 
 Careful: turning Wi-Fi off or choosing another network in the test window really changes the Pi's connection. If you work over SSH or VNC over Wi-Fi, you lose the connection.
 
+## Another language
+
+Lychee follows the language of Raspberry Pi OS (Control Centre → Localisation, then log in again). To look at another language without changing the Pi, start Pi Lab with that language from a terminal on the Pi:
+
+```bash
+LANG=nl_NL.UTF-8 python3 ~/lychee/apps/pilab/pilab.py
+```
+
+`tools/i18n-check.py` (on the Mac) lists texts without a translation.
+
 ## What is where on the Pi
 
 | What | Where |

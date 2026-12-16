@@ -4,5 +4,5 @@ import QtQuick
 Seg {
     width: 330
     implicitHeight: 30
-    options: [{ value: "pins", label: qsTr("Pinnen") }, { value: "interfaces", label: qsTr("Aansluitingen") }, { value: "projects", label: qsTr("Projecten") }]
+    options: [{ value: "pins", label: qsTr("Pins") }, { value: "interfaces", label: qsTr("Interfaces") }, { value: "projects", label: qsTr("Projects") }]
 }

@@ -71,8 +71,8 @@ Singleton {
             onExited: (code) => {
                 root.busy = false;
                 if (code !== 0)
-                    Quickshell.execDetached(["notify-send", "-a", "Datum en tijd", "-i", "dialog-warning",
-                        "Dat lukte niet", (err.text || "Het instellen van de tijd is mislukt.").trim()]);
+                    Quickshell.execDetached(["notify-send", "-a", I18n.tr("Date and time"), "-i", "dialog-warning",
+                        I18n.tr("That did not work"), (err.text || I18n.tr("Setting the time failed.")).trim()]);
                 root.refresh();
                 if (done) done(code === 0);
                 destroy();

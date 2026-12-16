@@ -9,7 +9,7 @@ PanelWindow {
 
     visible: ShellState.quickOpen
     WlrLayershell.layer: WlrLayer.Overlay
-    WlrLayershell.namespace: "lychee-snelpaneel"
+    WlrLayershell.namespace: "lychee-quickpanel"
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
     exclusionMode: ExclusionMode.Ignore
     anchors { top: true; bottom: true; left: true; right: true }
@@ -21,17 +21,17 @@ PanelWindow {
     property bool confirmWifiOff: false
 
     readonly property var powerActions: [
-        { key: "switch", icon: Icons.swap, label: "Pi-bureaublad",
-          question: "Naar het Raspberry Pi-bureaublad? Apps worden gesloten.", yes: "Wisselen",
+        { key: "switch", icon: Icons.swap, label: I18n.tr("Pi desktop"),
+          question: I18n.tr("Go to the Raspberry Pi desktop? Apps will be closed."), yes: I18n.tr("Switch"),
           command: ["lychee-switch", "pi"] },
-        { key: "logout", icon: Icons.logout, label: "Afmelden",
-          question: "Afmelden? Open apps worden gesloten.", yes: "Afmelden",
+        { key: "logout", icon: Icons.logout, label: I18n.tr("Log out"),
+          question: I18n.tr("Log out? Open apps will be closed."), yes: I18n.tr("Log out"),
           command: ["labwc", "--exit"] },
-        { key: "restart", icon: Icons.restart, label: "Herstarten",
-          question: "De Raspberry Pi opnieuw opstarten?", yes: "Herstarten",
+        { key: "restart", icon: Icons.restart, label: I18n.tr("Restart"),
+          question: I18n.tr("Restart the Raspberry Pi?"), yes: I18n.tr("Restart"),
           command: ["systemctl", "reboot"] },
-        { key: "poweroff", icon: Icons.power, label: "Uitzetten",
-          question: "De Raspberry Pi uitzetten? Haal daarna pas de stroom eraf.", yes: "Uitzetten",
+        { key: "poweroff", icon: Icons.power, label: I18n.tr("Turn off"),
+          question: I18n.tr("Turn the Raspberry Pi off? Only unplug the power after that."), yes: I18n.tr("Turn off"),
           command: ["systemctl", "poweroff"] }
     ]
 
@@ -96,8 +96,8 @@ PanelWindow {
                     Tile {
                         width: (parent.width - 10) / 2
                         icon: Icons.moon
-                        title: "Niet storen"
-                        subtitle: Notifs.doNotDisturb ? "Aan" : "Uit"
+                        title: I18n.tr("Do not disturb")
+                        subtitle: Notifs.doNotDisturb ? I18n.tr("On") : I18n.tr("Off")
                         on: Notifs.doNotDisturb
                         onToggled: Notifs.doNotDisturb = !Notifs.doNotDisturb
                     }
@@ -130,7 +130,7 @@ PanelWindow {
                                     font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
                                 }
                                 Text {
-                                    text: !Wifi.enabled ? "Staat uit" : Wifi.sorted.length === 0 ? "Netwerken zoeken…" : "Kies een netwerk"
+                                    text: !Wifi.enabled ? I18n.tr("Is off") : Wifi.sorted.length === 0 ? I18n.tr("Looking for networks…") : I18n.tr("Choose a network")
                                     color: Theme.inkMuted
                                     font { family: Theme.font; pixelSize: 11 }
                                 }
@@ -157,7 +157,7 @@ PanelWindow {
                                 x: 10; y: 8
                                 width: parent.width - 20
                                 wrapMode: Text.WordWrap
-                                text: "Wi-Fi uitzetten? Ben je via Wi-Fi verbonden, bijvoorbeeld met VNC, dan valt die verbinding weg."
+                                text: I18n.tr("Turn Wi-Fi off? If you are connected over Wi-Fi, for example with VNC, that connection is lost.")
                                 color: Theme.ink
                                 font { family: Theme.font; pixelSize: 12 }
                             }
@@ -167,13 +167,13 @@ PanelWindow {
                                 Rectangle {
                                     width: 86; height: 26; radius: 8
                                     color: "white"
-                                    Text { anchors.centerIn: parent; text: "Annuleren"; color: Theme.ink; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold } }
+                                    Text { anchors.centerIn: parent; text: I18n.tr("Cancel"); color: Theme.ink; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold } }
                                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.confirmWifiOff = false }
                                 }
                                 Rectangle {
                                     width: 86; height: 26; radius: 8
                                     color: Theme.accent
-                                    Text { anchors.centerIn: parent; text: "Uitzetten"; color: "white"; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold } }
+                                    Text { anchors.centerIn: parent; text: I18n.tr("Turn off"); color: "white"; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold } }
                                     MouseArea {
                                         anchors.fill: parent; cursorShape: Qt.PointingHandCursor
                                         onClicked: { root.confirmWifiOff = false; Wifi.setEnabled(false); }
@@ -224,7 +224,7 @@ PanelWindow {
                                         anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
                                         spacing: 6
                                         Text {
-                                            text: net.modelData.stateChanging ? "bezig…" : net.modelData.connected ? "verbonden" : ""
+                                            text: net.modelData.stateChanging ? I18n.tr("busy…") : net.modelData.connected ? I18n.tr("connected") : ""
                                             color: Theme.accentDark
                                             font { family: Theme.font; pixelSize: 11; weight: Font.DemiBold }
                                             anchors.verticalCenter: parent.verticalCenter
@@ -265,7 +265,7 @@ PanelWindow {
                                             clip: true
                                             onVisibleChanged: if (visible) { text = ""; forceActiveFocus(); }
                                             onAccepted: connectBtn.go()
-                                            Text { visible: pw.text === ""; text: "Wachtwoord"; color: Theme.inkMuted; font: pw.font; anchors.verticalCenter: parent.verticalCenter }
+                                            Text { visible: pw.text === ""; text: I18n.tr("Password"); color: Theme.inkMuted; font: pw.font; anchors.verticalCenter: parent.verticalCenter }
                                         }
                                     }
                                     Rectangle {
@@ -278,7 +278,7 @@ PanelWindow {
                                             pw.text = "";
                                             root.askPassword = null;
                                         }
-                                        Text { anchors.centerIn: parent; text: "Verbind"; color: "white"; font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold } }
+                                        Text { anchors.centerIn: parent; text: I18n.tr("Connect"); color: "white"; font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold } }
                                         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: connectBtn.go() }
                                     }
                                 }
@@ -294,7 +294,7 @@ PanelWindow {
                     Tile {
                         width: (parent.width - 10) / 2
                         icon: Icons.remote
-                        title: "Op afstand"
+                        title: I18n.tr("Remote")
                         subtitle: Remote.summary
                         on: Remote.anyOn
                         expandable: true
@@ -304,7 +304,7 @@ PanelWindow {
                     Tile {
                         width: (parent.width - 10) / 2
                         icon: Icons.palette
-                        title: "Thema"
+                        title: I18n.tr("Theme")
                         subtitle: Theme.name
                         onToggled: Theme.next()
                     }
@@ -328,11 +328,11 @@ PanelWindow {
 
                         Repeater {
                             model: [
-                                { key: "ssh", title: "SSH", text: "Inloggen via de terminal", on: Remote.ssh, show: true },
-                                { key: "vnc", title: "VNC", text: "Het bureaublad zien vanaf een andere computer", on: Remote.vnc, show: true },
+                                { key: "ssh", title: "SSH", text: I18n.tr("Log in from a terminal"), on: Remote.ssh, show: true },
+                                { key: "vnc", title: "VNC", text: I18n.tr("See the desktop from another computer"), on: Remote.vnc, show: true },
                                 { key: "connect", title: "Raspberry Pi Connect",
-                                  text: !Remote.connect ? "Via internet, ook buiten je thuisnetwerk"
-                                        : Remote.connectSignedIn ? "Aan en aangemeld" : "Aan, maar nog niet aangemeld",
+                                  text: !Remote.connect ? I18n.tr("Over the internet, also outside your home network")
+                                        : Remote.connectSignedIn ? I18n.tr("On and signed in") : I18n.tr("On, but not signed in yet"),
                                   on: Remote.connect, show: Remote.connectInstalled }
                             ]
                             Column {
@@ -383,7 +383,7 @@ PanelWindow {
                                         x: 10; y: 8
                                         width: parent.width - 20
                                         wrapMode: Text.WordWrap
-                                        text: service.modelData.title + " uitzetten? Wie nu via " + service.modelData.title + " verbonden is, wordt losgekoppeld."
+                                        text: I18n.tr("Turn %1 off? Whoever is connected over %1 now is disconnected.").arg(service.modelData.title)
                                         color: Theme.ink
                                         font { family: Theme.font; pixelSize: 12 }
                                     }
@@ -393,13 +393,13 @@ PanelWindow {
                                         Rectangle {
                                             width: 86; height: 26; radius: 8
                                             color: "white"
-                                            Text { anchors.centerIn: parent; text: "Annuleren"; color: Theme.ink; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold } }
+                                            Text { anchors.centerIn: parent; text: I18n.tr("Cancel"); color: Theme.ink; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold } }
                                             MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.confirmRemote = "" }
                                         }
                                         Rectangle {
                                             width: 86; height: 26; radius: 8
                                             color: Theme.accent
-                                            Text { anchors.centerIn: parent; text: "Uitzetten"; color: "white"; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold } }
+                                            Text { anchors.centerIn: parent; text: I18n.tr("Turn off"); color: "white"; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold } }
                                             MouseArea {
                                                 anchors.fill: parent; cursorShape: Qt.PointingHandCursor
                                                 onClicked: { Remote.set(root.confirmRemote, false); root.confirmRemote = ""; }
@@ -412,7 +412,7 @@ PanelWindow {
                                 Text {
                                     visible: service.modelData.key === "connect" && Remote.connect && !Remote.connectSignedIn
                                     bottomPadding: 6
-                                    text: "Aanmelden in de browser…"
+                                    text: I18n.tr("Sign in in the browser…")
                                     color: signMouse.containsMouse ? Theme.accentDark : Theme.accent
                                     font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
                                     MouseArea { id: signMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Remote.signIn() }
@@ -431,9 +431,9 @@ PanelWindow {
                                 spacing: 6
                                 Repeater {
                                     model: [
-                                        ["Naam", Remote.hostname ? Remote.hostname + ".local" : "–"],
-                                        ["IP-adres", Remote.ip || "geen netwerk"],
-                                        ["Gebruiker", Remote.user]
+                                        [I18n.tr("Name"), Remote.hostname ? Remote.hostname + ".local" : "–"],
+                                        [I18n.tr("IP address"), Remote.ip || I18n.tr("no network")],
+                                        [I18n.tr("User"), Remote.user]
                                     ]
                                     Column {
                                         required property var modelData
@@ -483,7 +483,7 @@ PanelWindow {
                     Text {
                         x: 14; y: 10
                         width: parent.width - 28; elide: Text.ElideRight
-                        text: "Geluid  ·  " + Audio.deviceName
+                        text: I18n.tr("Sound") + "  ·  " + Audio.deviceName
                         color: Theme.inkMuted
                         font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
                     }
@@ -507,7 +507,7 @@ PanelWindow {
                             width: 44
                             horizontalAlignment: Text.AlignRight
                             anchors.verticalCenter: parent.verticalCenter
-                            text: Audio.muted ? "uit" : Math.round(Audio.volume * 100) + "%"
+                            text: Audio.muted ? I18n.tr("off") : Math.round(Audio.volume * 100) + "%"
                             color: Theme.ink
                             font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
                         }
@@ -551,7 +551,7 @@ PanelWindow {
                                 spacing: 4
                                 Icon { path: Icons.check; size: 14; color: piCard.good }
                                 Text {
-                                    text: "Alles in orde"
+                                    text: I18n.tr("All good")
                                     color: piCard.good
                                     font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
                                 }
@@ -602,14 +602,14 @@ PanelWindow {
                             rowSpacing: 10
                             Repeater {
                                 model: [
-                                    [SystemInfo.cpu + "%", "Processor"],
-                                    [SystemInfo.temperature + "°C", "Temperatuur"],
-                                    [SystemInfo.memUsed.toFixed(1).replace(".", ",") + " GB", "van " + Math.round(SystemInfo.memTotal) + " GB geheugen"],
-                                    [Health.clockMHz >= 1000 ? Health.format(Health.clockMHz / 1000, 1) + " GHz" : Health.clockMHz + " MHz", "Kloksnelheid"],
-                                    [Health.fanRpm < 0 ? "–" : Health.fanRpm === 0 ? "Stil" : Health.fanRpm + " tpm", Health.fanRpm < 0 ? "Geen ventilator" : "Ventilator"],
+                                    [SystemInfo.cpu + "%", I18n.tr("Processor")],
+                                    [SystemInfo.temperature + "°C", I18n.tr("Temperature")],
+                                    [Health.format(SystemInfo.memUsed, 1) + " GB", I18n.tr("of %1 GB memory").arg(Math.round(SystemInfo.memTotal))],
+                                    [Health.clockMHz >= 1000 ? Health.format(Health.clockMHz / 1000, 1) + " GHz" : Health.clockMHz + " MHz", I18n.tr("Clock speed")],
+                                    [Health.fanRpm < 0 ? "–" : Health.fanRpm === 0 ? I18n.tr("Quiet") : I18n.tr("%1 rpm").arg(Health.fanRpm), Health.fanRpm < 0 ? I18n.tr("No fan") : I18n.tr("Fan")],
                                     Health.watts >= 0
-                                        ? ["≈ " + Health.format(Health.watts, 1) + " W", "Verbruik" + (Health.supplyVolts > 0 ? " · " + Health.format(Health.supplyVolts, 2) + " V" : "")]
-                                        : ["–", "Verbruik"]
+                                        ? ["≈ " + Health.format(Health.watts, 1) + " W", I18n.tr("Power use") + (Health.supplyVolts > 0 ? " · " + Health.format(Health.supplyVolts, 2) + " V" : "")]
+                                        : ["–", I18n.tr("Power use")]
                                 ]
                                 Column {
                                     required property var modelData
@@ -685,7 +685,7 @@ PanelWindow {
                             Rectangle {
                                 width: 100; height: 30; radius: 10
                                 color: noMouse.containsMouse ? "#E6E8EE" : "white"
-                                Text { anchors.centerIn: parent; text: "Annuleren"; color: Theme.ink; font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold } }
+                                Text { anchors.centerIn: parent; text: I18n.tr("Cancel"); color: Theme.ink; font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold } }
                                 MouseArea { id: noMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.confirm = null }
                             }
                             Rectangle {
@@ -715,14 +715,14 @@ PanelWindow {
                     height: 24
                     Text {
                         anchors { left: parent.left; leftMargin: 4; verticalCenter: parent.verticalCenter }
-                        text: "Meldingen"
+                        text: I18n.tr("Notifications")
                         color: Theme.ink
                         font { family: Theme.font; pixelSize: 14; weight: Font.Bold }
                     }
                     Text {
                         visible: Notifs.list.length > 0
                         anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
-                        text: "Wis alles"
+                        text: I18n.tr("Clear all")
                         color: clearMouse.containsMouse ? Theme.accentDark : Theme.accent
                         font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
                         MouseArea { id: clearMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Notifs.clearAll() }
@@ -734,7 +734,7 @@ PanelWindow {
                     width: parent.width
                     horizontalAlignment: Text.AlignHCenter
                     topPadding: 6; bottomPadding: 10
-                    text: "Geen meldingen"
+                    text: I18n.tr("No notifications")
                     color: Theme.inkMuted
                     font { family: Theme.font; pixelSize: 13 }
                 }

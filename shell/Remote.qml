@@ -26,13 +26,13 @@ Singleton {
         if (ssh) on.push("SSH");
         if (vnc) on.push("VNC");
         if (connect) on.push("Connect");
-        return on.length ? on.join(" · ") : "Uit";
+        return on.length ? on.join(" · ") : I18n.tr("Off");
     }
 
     // What the QR code holds: the easiest way in from a phone or tablet.
     readonly property string qrText: !ip ? "" : vnc ? "vnc://" + ip : ssh ? "ssh://" + user + "@" + ip : ""
-    readonly property string qrLabel: vnc ? "Scan voor VNC" : ssh ? "Scan voor SSH" : ""
-    readonly property string qrFile: Quickshell.env("HOME") + "/.cache/lychee-toegang-qr.svg"
+    readonly property string qrLabel: vnc ? I18n.tr("Scan for VNC") : ssh ? I18n.tr("Scan for SSH") : ""
+    readonly property string qrFile: Quickshell.env("HOME") + "/.cache/lychee/remote-qr.svg"
     property int qrVersion: 0
 
     // Read how things are now
@@ -107,8 +107,8 @@ Singleton {
             onExited: (code) => {
                 root.setBusy(service, false);
                 if (code !== 0)
-                    Quickshell.execDetached(["notify-send", "-a", "Op afstand", "-i", "dialog-warning",
-                        "Dat lukte niet", (err.text || "Het aan- of uitzetten is mislukt.").trim()]);
+                    Quickshell.execDetached(["notify-send", "-a", I18n.tr("Remote access"), "-i", "dialog-warning",
+                        I18n.tr("That did not work"), (err.text || I18n.tr("Turning it on or off failed.")).trim()]);
                 root.refresh();
                 destroy();
             }

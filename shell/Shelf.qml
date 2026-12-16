@@ -50,7 +50,7 @@ PanelWindow {
                     spacing: 10
                     Icon { path: Icons.search; color: Theme.inkMuted; size: 18 }
                     Text {
-                        text: "Zoek of start…"
+                        text: I18n.tr("Search or start…")
                         color: Theme.inkMuted
                         font { family: Theme.font; pixelSize: 14; weight: Font.Medium }
                         anchors.verticalCenter: parent.verticalCenter

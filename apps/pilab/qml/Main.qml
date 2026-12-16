@@ -51,30 +51,30 @@ Window {
         return "#9DA2B6";
     }
     function name(p) {
-        return p.kind === "3v3" ? "3,3 V" : p.kind === "5v" ? "5 V" : p.kind === "gnd" ? "GND" : "GPIO " + p.gpio;
+        return p.kind === "3v3" ? qsTr("3.3 V") : p.kind === "5v" ? "5 V" : p.kind === "gnd" ? "GND" : "GPIO " + p.gpio;
     }
 
     // ---- example code -------------------------------------------------------
     function example(p) {
-        const where = "# GPIO " + p.gpio + " (pin " + p.pin + ")";
+        const where = "# " + qsTr("GPIO %1 (pin %2)").arg(p.gpio).arg(p.pin);
         if (p.mode === "out")
             return "from gpiozero import LED\nfrom time import sleep\n\n"
-                 + where + ", met een weerstand naar de led\n"
+                 + where + ", " + qsTr("with a resistor to the LED") + "\n"
                  + "led = LED(" + p.gpio + ")\n\n"
                  + "while True:\n    led.on()\n    sleep(1)\n    led.off()\n    sleep(1)\n";
         if (p.mode === "pwm")
             return "from gpiozero import PWMOutputDevice\nfrom signal import pause\n\n"
                  + where + "\n"
                  + "pwm = PWMOutputDevice(" + p.gpio + ", frequency=" + p.freq + ")\n\n"
-                 + "pwm.value = " + (p.duty / 100).toFixed(2) + "    # aan-tijd van 0 tot 1\n\npause()\n";
+                 + "pwm.value = " + (p.duty / 100).toFixed(2) + "    # " + qsTr("on time from 0 to 1") + "\n\npause()\n";
         if (p.mode === "in") {
             const arg = p.pull === "pd" ? ", pull_up=False" : p.pull === "pn" ? ", pull_up=None, active_state=True" : "";
-            const to = p.pull === "pd" ? ", knop naar 3,3 V" : p.pull === "pn" ? ", zonder interne weerstand" : ", knop naar GND";
+            const to = ", " + (p.pull === "pd" ? qsTr("button to 3.3 V") : p.pull === "pn" ? qsTr("without internal resistor") : qsTr("button to GND"));
             return "from gpiozero import Button\nfrom signal import pause\n\n"
                  + where + to + "\n"
-                 + "knop = Button(" + p.gpio + arg + ")\n\n"
-                 + "knop.when_pressed = lambda: print(\"Ingedrukt\")\n"
-                 + "knop.when_released = lambda: print(\"Losgelaten\")\n\npause()\n";
+                 + "button = Button(" + p.gpio + arg + ")\n\n"
+                 + "button.when_pressed = lambda: print(\"" + qsTr("Pressed") + "\")\n"
+                 + "button.when_released = lambda: print(\"" + qsTr("Released") + "\")\n\npause()\n";
         }
         return "";
     }
@@ -112,7 +112,7 @@ Window {
                 height: 30
                 visible: gpio.changedPins > 0
                 icon: win.undoIcon
-                label: qsTr("Terug")   // puts back every pin Pi Lab changed
+                label: qsTr("Undo")   // puts back every pin Pi Lab changed
                 onClicked: gpio.restore()
             }
 
@@ -169,12 +169,12 @@ Window {
                     spacing: 10
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
-                        text: qsTr("Aansluiten voor: %1").arg(win.highlightTitle)
+                        text: qsTr("Connect for: %1").arg(win.highlightTitle)
                         font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold; color: theme.dark
                     }
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
-                        text: qsTr("Klaar")
+                        text: qsTr("Done")
                         font.family: "Inter"; font.pixelSize: 12; font.weight: Font.Bold; color: theme.accent
                         MouseArea {
                             anchors.fill: parent
@@ -195,11 +195,11 @@ Window {
                 spacing: 14
                 Repeater {
                     model: [
-                        { label: "Uitgang", fill: theme.accent, ring: theme.accent },
-                        { label: "Ingang", fill: win.green, ring: win.green },
-                        { label: "Andere functie", fill: win.violet, ring: win.violet },
-                        { label: "Niet gebruikt", fill: "transparent", ring: "#9DA2B6" },
-                        { label: "Voeding", fill: "#1C8FC6", ring: "#1C8FC6" }
+                        { label: qsTr("Output"), fill: theme.accent, ring: theme.accent },
+                        { label: qsTr("Input"), fill: win.green, ring: win.green },
+                        { label: qsTr("Other function"), fill: win.violet, ring: win.violet },
+                        { label: qsTr("Not used"), fill: "transparent", ring: "#9DA2B6" },
+                        { label: qsTr("Power"), fill: "#1C8FC6", ring: "#1C8FC6" }
                     ]
                     delegate: Row {
                         required property var modelData
@@ -263,7 +263,7 @@ Window {
                         spacing: 1
                         Text { text: win.name(detail.p); font.family: "Inter"; font.pixelSize: 19; font.weight: Font.Bold; color: win.ink }
                         Text {
-                            text: "Pin " + detail.p.pin + (detail.p.role ? " · " + detail.p.role : "")
+                            text: qsTr("Pin %1").arg(detail.p.pin) + (detail.p.role ? " · " + detail.p.role : "")
                             font.family: "Inter"; font.pixelSize: 12; color: win.muted
                         }
                     }
@@ -286,7 +286,7 @@ Window {
                                 border.color: win.green; border.width: 2
                             }
                             Text {
-                                text: detail.p.level ? "Hoog · 3,3 V" : "Laag · 0 V"
+                                text: detail.p.level ? qsTr("High · 3.3 V") : qsTr("Low · 0 V")
                                 font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold
                                 color: detail.p.level ? win.green : win.muted
                             }
@@ -321,11 +321,11 @@ Window {
                     wrapMode: Text.WordWrap
                     lineHeight: 1.3
                     font.family: "Inter"; font.pixelSize: 13; color: win.ink
-                    text: detail.p.kind === "3v3" ? "Levert 3,3 volt. Hier sluit je sensoren, knoppen en kleine schakelingen op aan."
-                        : detail.p.kind === "5v" ? "Komt rechtstreeks van de voeding. Gebruik het voor bijvoorbeeld een ledstrip of motor via een driver, maar sluit het nooit aan op een GPIO-pin."
-                        : detail.p.kind === "gnd" ? "Aarde, 0 volt. Elke schakeling heeft een verbinding met GND nodig. Alle GND-pinnen zijn met elkaar verbonden."
-                        : detail.p.locked ? "Met deze pin maakt een HAT (een opsteekbord) zich bekend bij de Pi. Pi Lab laat hem daarom met rust."
-                        : "Deze pin wordt nu gebruikt als " + detail.p.alt + ". Zet die functie uit bij Aansluitingen om hem als gewone pin te gebruiken."
+                    text: detail.p.kind === "3v3" ? qsTr("Gives 3.3 volts. This is where you connect sensors, buttons and small circuits.")
+                        : detail.p.kind === "5v" ? qsTr("Comes straight from the power supply. Use it for an LED strip or a motor through a driver, for example, but never connect it to a GPIO pin.")
+                        : detail.p.kind === "gnd" ? qsTr("Ground, 0 volts. Every circuit needs a connection to GND. All GND pins are connected to each other.")
+                        : detail.p.locked ? qsTr("With this pin a HAT (an add-on board) makes itself known to the Pi. That is why Pi Lab leaves it alone.")
+                        : qsTr("This pin is now used as %1. Turn that function off under Interfaces to use it as a normal pin.").arg(detail.p.alt)
                 }
 
                 // Use
@@ -333,12 +333,12 @@ Window {
                     visible: detail.free
                     width: parent.width
                     spacing: 6
-                    Text { text: "Gebruik"; font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold; color: win.muted }
+                    Text { text: qsTr("Use"); font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold; color: win.muted }
                     Seg {
                         width: parent.width
                         implicitHeight: 34
                         value: detail.p.mode
-                        options: [{ value: "off", label: "Niet gebruikt" }, { value: "in", label: "Ingang" }, { value: "out", label: "Uitgang" }, { value: "pwm", label: "PWM" }]
+                        options: [{ value: "off", label: qsTr("Not used") }, { value: "in", label: qsTr("Input") }, { value: "out", label: qsTr("Output") }, { value: "pwm", label: "PWM" }]
                         onPicked: v => gpio.setMode(detail.p.gpio, v)
                     }
                 }
@@ -356,8 +356,8 @@ Window {
                         anchors.leftMargin: 16
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: 2
-                        Text { text: detail.p.level ? "Aan" : "Uit"; font.family: "Inter"; font.pixelSize: 15; font.weight: Font.Bold; color: detail.p.level ? theme.dark : win.ink }
-                        Text { text: detail.p.level ? "De pin geeft 3,3 volt" : "De pin geeft 0 volt"; font.family: "Inter"; font.pixelSize: 12; color: win.muted }
+                        Text { text: detail.p.level ? qsTr("On") : qsTr("Off"); font.family: "Inter"; font.pixelSize: 15; font.weight: Font.Bold; color: detail.p.level ? theme.dark : win.ink }
+                        Text { text: detail.p.level ? qsTr("The pin gives 3.3 volts") : qsTr("The pin gives 0 volts"); font.family: "Inter"; font.pixelSize: 12; color: win.muted }
                     }
                     Switch {
                         anchors.right: parent.right
@@ -388,7 +388,7 @@ Window {
                         Item {
                             width: parent.width
                             height: 20
-                            Text { text: qsTr("Aan-tijd"); font.family: "Inter"; font.pixelSize: 15; font.weight: Font.Bold; color: theme.dark }
+                            Text { text: qsTr("On time"); font.family: "Inter"; font.pixelSize: 15; font.weight: Font.Bold; color: theme.dark }
                             Text {
                                 anchors.right: parent.right
                                 text: detail.p.duty + "%"
@@ -403,7 +403,7 @@ Window {
                         Text {
                             width: parent.width
                             wrapMode: Text.WordWrap
-                            text: qsTr("Meer aan-tijd: een led brandt feller, een motor draait sneller.")
+                            text: qsTr("More on time: an LED shines brighter, a motor turns faster.")
                             font.family: "Inter"; font.pixelSize: 11; color: win.muted
                         }
                         Item {
@@ -411,7 +411,7 @@ Window {
                             height: 30
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
-                                text: qsTr("Frequentie")
+                                text: qsTr("Frequency")
                                 font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold; color: theme.dark
                             }
                             Seg {
@@ -426,7 +426,7 @@ Window {
                         Text {
                             width: parent.width
                             wrapMode: Text.WordWrap
-                            text: qsTr("Servo 50 Hz · led 200 Hz · motor of ventilator 1000 Hz")
+                            text: qsTr("Servo 50 Hz · LED 200 Hz · motor or fan 1000 Hz")
                             font.family: "Inter"; font.pixelSize: 11; color: win.muted
                         }
                     }
@@ -437,21 +437,21 @@ Window {
                     visible: detail.free && detail.p.mode === "in"
                     width: parent.width
                     spacing: 6
-                    Text { text: "Interne weerstand"; font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold; color: win.muted }
+                    Text { text: qsTr("Internal resistor"); font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold; color: win.muted }
                     Seg {
                         width: parent.width
                         implicitHeight: 34
                         value: detail.p.pull
-                        options: [{ value: "pu", label: "Omhoog" }, { value: "pd", label: "Omlaag" }, { value: "pn", label: "Geen" }]
+                        options: [{ value: "pu", label: qsTr("Up") }, { value: "pd", label: qsTr("Down") }, { value: "pn", label: qsTr("None") }]
                         onPicked: v => gpio.setPull(detail.p.gpio, v)
                     }
                     Text {
                         width: parent.width
                         wrapMode: Text.WordWrap
                         font.family: "Inter"; font.pixelSize: 12; color: win.muted
-                        text: detail.p.pull === "pu" ? "Met niets aangesloten meet de pin hoog. Sluit een knop aan tussen de pin en GND."
-                            : detail.p.pull === "pd" ? "Met niets aangesloten meet de pin laag. Sluit een knop aan tussen de pin en 3,3 V."
-                            : "De pin zweeft: met niets aangesloten springt hij willekeurig tussen hoog en laag."
+                        text: detail.p.pull === "pu" ? qsTr("With nothing connected the pin reads high. Connect a button between the pin and GND.")
+                            : detail.p.pull === "pd" ? qsTr("With nothing connected the pin reads low. Connect a button between the pin and 3.3 V.")
+                            : qsTr("The pin floats: with nothing connected it jumps randomly between high and low.")
                     }
                 }
 
@@ -462,7 +462,7 @@ Window {
                     wrapMode: Text.WordWrap
                     lineHeight: 1.3
                     font.family: "Inter"; font.pixelSize: 13; color: win.ink
-                    text: "Deze pin doet nu niets. Kies Ingang om iets te meten, zoals een knop, Uitgang om iets aan te sturen, zoals een led, of PWM om een led te dimmen."
+                    text: qsTr("This pin does nothing now. Choose Input to measure something, like a button, Output to control something, like an LED, or PWM to dim an LED.")
                 }
             }
 
@@ -492,8 +492,8 @@ Window {
                     lineHeight: 1.3
                     font.family: "Inter"; font.pixelSize: 13; color: win.muted
                     text: detail.p.kind === "gpio" && !detail.p.locked && detail.p.mode !== "alt"
-                        ? "Kies Ingang of Uitgang, dan zie je hier een voorbeeld in Python dat je meteen in " + gpio.editorName + " kunt openen.\n\nLet op: de pinnen werken op 3,3 volt. Sluit nooit 5 volt aan op een GPIO-pin, en zet altijd een weerstand voor een led."
-                        : "Klik op een pin om te zien wat hij doet. Met de GPIO-pinnen kun je zelf aan de slag."
+                        ? qsTr("Choose Input or Output and you see an example in Python here, which you can open in %1 straight away.").arg(gpio.editorName) + "\n\n" + qsTr("Careful: the pins work at 3.3 volts. Never connect 5 volts to a GPIO pin, and always put a resistor in front of an LED.")
+                        : qsTr("Click a pin to see what it does. With the GPIO pins you can build things yourself.")
                 }
 
                 Text {
@@ -502,7 +502,7 @@ Window {
                     anchors.top: parent.top
                     anchors.margins: 14
                     anchors.topMargin: 17
-                    text: "Voorbeeld"
+                    text: qsTr("Example")
                     font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold
                     color: "#9DA2B6"
                 }
@@ -531,17 +531,17 @@ Window {
                         height: 30
                         dark: true
                         icon: win.copyIcon
-                        label: codeCard.copied ? "Gekopieerd" : "Kopiëren"
+                        label: codeCard.copied ? qsTr("Copied") : qsTr("Copy")
                         onClicked: { gpio.copy(codeText.text); codeCard.copied = true; copiedTimer.restart(); }
                     }
                     Btn {
                         height: 30
                         primary: true
                         icon: win.codeIcon
-                        label: qsTr("Openen in %1").arg(gpio.editorName)
+                        label: qsTr("Open in %1").arg(gpio.editorName)
                         onClicked: {
-                            const file = ({ out: "led", in: "knop", pwm: "pwm" })[detail.p.mode] + "_gpio" + detail.p.gpio;
-                            if (!gpio.openInEditor(file, codeText.text)) toast.show(qsTr("%1 kon niet worden gestart.").arg(gpio.editorName));
+                            const file = ({ out: "led", in: "button", pwm: "pwm" })[detail.p.mode] + "_gpio" + detail.p.gpio;
+                            if (!gpio.openInEditor(file, codeText.text)) toast.show(qsTr("%1 could not be started.").arg(gpio.editorName));
                         }
                     }
                 }
@@ -603,10 +603,10 @@ Window {
     // ---- pieces of the pin map ---------------------------------------------
     function state(p) {
         if (p.kind !== "gpio") return "";
-        if (p.locked) return "ID-chip";
+        if (p.locked) return qsTr("ID chip");
         if (p.mode === "alt") return p.alt;
-        if (p.mode === "out") return p.level ? "aan" : "uit";
-        if (p.mode === "in") return p.level ? "hoog" : "laag";
+        if (p.mode === "out") return p.level ? qsTr("on") : qsTr("off");
+        if (p.mode === "in") return p.level ? qsTr("high") : qsTr("low");
         if (p.mode === "pwm") return p.duty + "%";
         return "";
     }

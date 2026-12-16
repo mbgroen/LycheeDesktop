@@ -65,9 +65,9 @@ PanelWindow {
                 if (s === 0) continue;
             }
             out.push({
-                kind: "app", section: "Apps", score: s,
+                kind: "app", section: I18n.tr("Apps"), score: s,
                 name: name,
-                sub: k && k.name !== e.name ? e.name : (e.genericName || "App"),
+                sub: k && k.name !== e.name ? e.name : (e.genericName || I18n.tr("App")),
                 desc: e.comment || e.genericName || "",
                 command: e.execString,
                 desktopId: e.id, icon: e.icon, glyph: "",
@@ -89,11 +89,11 @@ PanelWindow {
             return [];
         }
         if (typeof value !== "number" || !isFinite(value)) return [];
-        const text = String(Math.round(value * 1e10) / 1e10).replace(".", ",");
+        const text = String(Math.round(value * 1e10) / 1e10).replace(".", Qt.locale().decimalPoint);
         return [{
-            kind: "calc", section: "Rekenen", score: 1000,
+            kind: "calc", section: I18n.tr("Calculate"), score: 1000,
             name: "= " + text, sub: q.trim(),
-            desc: "Druk op Enter om de uitkomst te kopiëren.",
+            desc: I18n.tr("Press Enter to copy the result."),
             command: "", desktopId: "", icon: "", glyph: Icons.calculator,
             run: () => { Quickshell.clipboardText = text; }
         }];
@@ -101,28 +101,28 @@ PanelWindow {
 
     function actionItems(q) {
         const actions = Theme.names.map(n => ({
-            name: "Thema " + n, words: "thema kleur kleuren uiterlijk " + n,
-            desc: "Kleuren van Lychee Desktop wijzigen naar " + n + ".", glyph: Icons.palette,
+            name: I18n.tr("Theme %1").arg(n), words: Apps.words("theme colour color colours look") + " " + n,
+            desc: I18n.tr("Change the colours of Lychee Desktop to %1.").arg(n), glyph: Icons.palette,
             run: () => { Theme.name = n; }
         }));
         actions.push({
-            name: "Schermfoto maken", words: "schermfoto screenshot afdrukken print",
-            desc: "Bewaart een schermfoto in je map met afbeeldingen.", glyph: Icons.camera,
+            name: I18n.tr("Take a screenshot"), words: Apps.words("screenshot screen capture print"),
+            desc: I18n.tr("Saves a screenshot in your pictures folder."), glyph: Icons.camera,
             run: () => Quickshell.execDetached(["sh", "-c",
-                'sleep 0.4; d=$(xdg-user-dir PICTURES 2>/dev/null); [ -d "$d" ] || d="$HOME"; grim "$d/Schermfoto-$(date +%Y%m%d-%H%M%S).png"'])
+                'sleep 0.4; d=$(xdg-user-dir PICTURES 2>/dev/null); [ -d "$d" ] || d="$HOME"; grim "$d/$0-$(date +%Y%m%d-%H%M%S).png"', I18n.tr("Screenshot")])
         });
         actions.push(
-            { name: "Afmelden", words: "afmelden uitloggen log out sessie stoppen",
-              desc: "Sluit Lychee Desktop af en ga terug naar het inlogscherm.", glyph: Icons.logout,
+            { name: I18n.tr("Log out"), words: Apps.words("log out sign out logout session end"),
+              desc: I18n.tr("Closes Lychee Desktop and goes back to the login screen."), glyph: Icons.logout,
               run: () => Quickshell.execDetached(["labwc", "--exit"]) },
-            { name: "Opnieuw opstarten", words: "opnieuw opstarten herstarten reboot restart",
-              desc: "Start de Raspberry Pi opnieuw op.", glyph: Icons.restart,
+            { name: I18n.tr("Restart"), words: Apps.words("restart reboot"),
+              desc: I18n.tr("Restarts the Raspberry Pi."), glyph: Icons.restart,
               run: () => Quickshell.execDetached(["systemctl", "reboot"]) },
-            { name: "Uitschakelen", words: "uitschakelen afsluiten uitzetten shutdown power off",
-              desc: "Zet de Raspberry Pi uit. Haal daarna pas de stroom eraf.", glyph: Icons.power,
+            { name: I18n.tr("Shut down"), words: Apps.words("shut down shutdown power off turn off"),
+              desc: I18n.tr("Turns the Raspberry Pi off. Only unplug the power after that."), glyph: Icons.power,
               run: () => Quickshell.execDetached(["systemctl", "poweroff"]) },
-            { name: "Wissel naar Raspberry Pi-bureaublad", words: "raspberry pi bureaublad desktop terug gewone sessie wisselen",
-              desc: "Sluit alle apps en start het gewone Raspberry Pi-bureaublad.", glyph: Icons.swap,
+            { name: I18n.tr("Switch to the Raspberry Pi desktop"), words: Apps.words("raspberry pi desktop back normal session switch"),
+              desc: I18n.tr("Closes all apps and starts the normal Raspberry Pi desktop."), glyph: Icons.swap,
               run: () => Quickshell.execDetached(["lychee-switch", "pi"]) }
         );
         if (!q) return [];
@@ -130,8 +130,8 @@ PanelWindow {
             .map(a => ({ a: a, s: Math.max(score(q, a.name, 65), score(q, a.words, 55)) }))
             .filter(x => x.s > 0)
             .map(x => ({
-                kind: "action", section: "Acties", score: x.s,
-                name: x.a.name, sub: "Actie", desc: x.a.desc,
+                kind: "action", section: I18n.tr("Actions"), score: x.s,
+                name: x.a.name, sub: I18n.tr("Action"), desc: x.a.desc,
                 command: "", desktopId: "", icon: "", glyph: x.a.glyph, run: x.a.run
             }));
     }
@@ -141,14 +141,14 @@ PanelWindow {
         const calc = calcItems(text);
         const apps = appItems(q);
         const actions = actionItems(q);
-        if (!q) return apps.map(a => Object.assign({}, a, { section: "Alle apps" }));
+        if (!q) return apps.map(a => Object.assign({}, a, { section: I18n.tr("All apps") }));
 
         // The best match gets its own section at the top.
         const all = calc.concat(apps, actions).sort((a, b) => b.score - a.score);
         if (all.length === 0) return [];
-        const best = Object.assign({}, all[0], { section: "Beste match" });
+        const best = Object.assign({}, all[0], { section: I18n.tr("Best match") });
         const rest = all.slice(1);
-        const order = ["Rekenen", "Apps", "Acties"];
+        const order = [I18n.tr("Calculate"), I18n.tr("Apps"), I18n.tr("Actions")];
         rest.sort((a, b) => order.indexOf(a.section) - order.indexOf(b.section) || b.score - a.score);
         return [best].concat(rest);
     }
@@ -193,7 +193,7 @@ PanelWindow {
 
                 Text {
                     visible: input.text === ""
-                    text: "Zoek een app, reken iets uit of kies een actie…"
+                    text: I18n.tr("Search for an app, work out a sum or choose an action…")
                     color: Theme.inkMuted
                     font: input.font
                 }
@@ -277,7 +277,7 @@ PanelWindow {
                 Text {
                     visible: row.isCurrent
                     anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
-                    text: row.modelData.kind === "calc" ? "↵ Kopiëren" : (row.modelData.kind === "action" ? "↵ Uitvoeren" : "↵ Openen")
+                    text: "↵ " + (row.modelData.kind === "calc" ? I18n.tr("Copy") : row.modelData.kind === "action" ? I18n.tr("Run") : I18n.tr("Open"))
                     color: Theme.accentDark
                     font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
                 }
@@ -297,7 +297,7 @@ PanelWindow {
                 width: parent.width - 40
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WordWrap
-                text: "Niets gevonden voor “" + root.query.trim() + "”."
+                text: I18n.tr("Nothing found for “%1”.").arg(root.query.trim())
                 color: Theme.inkMuted
                 font { family: Theme.font; pixelSize: 14 }
             }
@@ -366,7 +366,7 @@ PanelWindow {
                     Text {
                         id: openText
                         anchors.centerIn: parent
-                        text: !root.selected ? "" : root.selected.kind === "calc" ? "Kopiëren" : root.selected.kind === "action" ? "Uitvoeren" : "Openen"
+                        text: !root.selected ? "" : root.selected.kind === "calc" ? I18n.tr("Copy") : root.selected.kind === "action" ? I18n.tr("Run") : I18n.tr("Open")
                         color: "white"
                         font { family: Theme.font; pixelSize: 14; weight: Font.DemiBold }
                     }
@@ -393,7 +393,7 @@ PanelWindow {
                 anchors { left: parent.left; leftMargin: 22; verticalCenter: parent.verticalCenter }
                 spacing: 18
                 Repeater {
-                    model: [["↑↓", "Kiezen"], ["↵", "Openen"], ["Esc", "Sluiten"]]
+                    model: [["↑↓", I18n.tr("Choose")], ["↵", I18n.tr("Open")], ["Esc", I18n.tr("Close")]]
                     Row {
                         required property var modelData
                         spacing: 6
@@ -404,7 +404,7 @@ PanelWindow {
             }
             Text {
                 anchors { right: parent.right; rightMargin: 22; verticalCenter: parent.verticalCenter }
-                text: "Ook: rekenen (12*7) en acties (thema, schermfoto)"
+                text: I18n.tr("Also: sums (12*7) and actions (theme, screenshot)")
                 color: Theme.inkMuted
                 font { family: Theme.font; pixelSize: 12 }
             }

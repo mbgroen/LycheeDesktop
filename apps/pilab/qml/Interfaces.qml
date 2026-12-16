@@ -2,7 +2,7 @@ import QtQuick
 
 // Page 2 of Pi Lab: switch I²C, SPI, serial and 1-Wire on or off (left),
 // and see what is connected to the Pi (right).
-// Texts use qsTr() so they can be translated later.
+// Texts use qsTr(); the translations are in ../i18n.
 Item {
     id: root
 
@@ -90,7 +90,7 @@ Item {
                                 Text {
                                     id: badge
                                     anchors.centerIn: parent
-                                    text: qsTr("na herstart")
+                                    text: qsTr("after restart")
                                     font.family: "Inter"; font.pixelSize: 10; font.weight: Font.DemiBold
                                     color: theme.accent
                                 }
@@ -140,8 +140,8 @@ Item {
                 font.family: "Inter"; font.pixelSize: 12
                 color: interfaces.needsRestart ? "white" : root.muted
                 text: interfaces.needsRestart
-                    ? qsTr("Herstart de Pi om de wijziging te laten werken.")
-                    : qsTr("Dit zijn dezelfde instellingen als in het Control Centre van Raspberry Pi.")
+                    ? qsTr("Restart the Pi to make the change work.")
+                    : qsTr("These are the same settings as in the Raspberry Pi Control Centre.")
             }
             Btn {
                 id: restartBtn
@@ -151,7 +151,7 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 primary: true
                 icon: root.powerIcon
-                label: parent.sure ? qsTr("Klik nog een keer") : qsTr("Nu herstarten")
+                label: parent.sure ? qsTr("Click once more") : qsTr("Restart now")
                 onClicked: {
                     if (parent.sure) interfaces.restart();
                     else { parent.sure = true; unsure.restart(); }
@@ -177,7 +177,7 @@ Item {
             anchors.top: parent.top
             anchors.leftMargin: 18
             anchors.topMargin: 16
-            text: qsTr("Aangesloten")
+            text: qsTr("Connected")
             font.family: "Inter"; font.pixelSize: 17; font.weight: Font.Bold; color: root.ink
         }
         Btn {
@@ -186,7 +186,7 @@ Item {
             anchors.margins: 10
             height: 30
             icon: root.refreshIcon
-            label: qsTr("Opnieuw zoeken")
+            label: qsTr("Search again")
             onClicked: interfaces.refresh()
         }
 
@@ -209,35 +209,35 @@ Item {
                 spacing: 14
 
                 Section {
-                    title: qsTr("I²C-apparaten")
-                    hint: !root.live("i2c") ? qsTr("Zet I²C aan om te zoeken.")
-                        : interfaces.i2c.length === 0 ? qsTr("Niets gevonden op pin 3 en 5.") : ""
+                    title: qsTr("I²C devices")
+                    hint: !root.live("i2c") ? qsTr("Turn I²C on to search.")
+                        : interfaces.i2c.length === 0 ? qsTr("Nothing found on pins 3 and 5.") : ""
                     rows: interfaces.i2c.map(d => ({ main: d.what, side: d.addr }))
                 }
                 Section {
-                    title: qsTr("1-Wire-sensoren")
-                    hint: !root.live("1wire") ? qsTr("Zet 1-Wire aan om sensoren te zien.")
-                        : interfaces.wire.length === 0 ? qsTr("Geen sensoren gevonden op pin 7.") : ""
+                    title: qsTr("1-Wire sensors")
+                    hint: !root.live("1wire") ? qsTr("Turn 1-Wire on to see sensors.")
+                        : interfaces.wire.length === 0 ? qsTr("No sensors found on pin 7.") : ""
                     rows: interfaces.wire.map(d => ({ main: d.what, side: d.value }))
                 }
                 Section {
                     title: qsTr("Camera")
-                    hint: interfaces.camera === "" ? qsTr("Geen camera gevonden.") : ""
+                    hint: interfaces.camera === "" ? qsTr("No camera found.") : ""
                     rows: interfaces.camera === "" ? [] : [{ main: interfaces.camera, side: "" }]
                 }
                 Section {
-                    title: qsTr("HAT (opsteekbord)")
-                    hint: interfaces.hat === "" ? qsTr("Geen HAT gevonden.") : ""
+                    title: qsTr("HAT (add-on board)")
+                    hint: interfaces.hat === "" ? qsTr("No HAT found.") : ""
                     rows: interfaces.hat === "" ? [] : [{ main: interfaces.hat, side: "" }]
                 }
                 Section {
                     visible: interfaces.isPi5
                     title: qsTr("PCIe")
-                    hint: interfaces.pcie.length === 0 ? qsTr("Niets aangesloten.") : ""
+                    hint: interfaces.pcie.length === 0 ? qsTr("Nothing connected.") : ""
                     rows: interfaces.pcie.map(d => ({ main: d, side: "" }))
                 }
                 Section {
-                    title: qsTr("Deze Pi")
+                    title: qsTr("This Pi")
                     rows: [{ main: gpio.model, side: "" }]
                 }
             }

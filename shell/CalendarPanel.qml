@@ -9,14 +9,14 @@ PanelWindow {
 
     visible: ShellState.calendarOpen
     WlrLayershell.layer: WlrLayer.Overlay
-    WlrLayershell.namespace: "lychee-kalender"
+    WlrLayershell.namespace: "lychee-calendar"
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
     exclusionMode: ExclusionMode.Ignore
     anchors { top: true; bottom: true; left: true; right: true }
     color: "transparent"
 
     SystemClock { id: clock; precision: SystemClock.Seconds }
-    readonly property var nl: Qt.locale("nl_NL")
+    readonly property var locale: Qt.locale()
 
     // The month on screen
     property int viewYear: clock.date.getFullYear()
@@ -86,7 +86,7 @@ PanelWindow {
                             }
                         }
                         Text {
-                            text: root.nl.toString(clock.date, "dddd d MMMM yyyy")
+                            text: root.locale.toString(clock.date, "dddd d MMMM yyyy")
                             color: Theme.inkMuted
                             font { family: Theme.font; pixelSize: 13 }
                         }
@@ -98,7 +98,7 @@ PanelWindow {
                         Text {
                             id: weekLabel
                             anchors.centerIn: parent
-                            text: "Week " + TimeSettings.weekNumber(clock.date)
+                            text: I18n.tr("Week %1").arg(TimeSettings.weekNumber(clock.date))
                             color: Theme.accentDark
                             font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
                         }
@@ -126,7 +126,7 @@ PanelWindow {
                             Text {
                                 x: 4
                                 anchors.verticalCenter: parent.verticalCenter
-                                text: root.nl.standaloneMonthName(root.viewMonth, Locale.LongFormat) + " " + root.viewYear
+                                text: root.locale.standaloneMonthName(root.viewMonth, Locale.LongFormat) + " " + root.viewYear
                                 color: Theme.ink
                                 font { family: Theme.font; pixelSize: 15; weight: Font.DemiBold }
                             }
@@ -141,7 +141,7 @@ PanelWindow {
                                     Text {
                                         id: todayLabel
                                         anchors.centerIn: parent
-                                        text: "Vandaag"
+                                        text: I18n.tr("Today")
                                         color: todayMouse.containsMouse ? "white" : Theme.accentDark
                                         font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
                                     }
@@ -170,13 +170,13 @@ PanelWindow {
                             readonly property real cell: (parent.width - 28) / 7
                             Text {
                                 width: 28
-                                text: "wk"
+                                text: I18n.tr("wk")
                                 horizontalAlignment: Text.AlignHCenter
                                 color: "#A0A3B1"
                                 font { family: Theme.font; pixelSize: 11; weight: Font.DemiBold }
                             }
                             Repeater {
-                                model: ["ma", "di", "wo", "do", "vr", "za", "zo"]
+                                model: [1, 2, 3, 4, 5, 6, 0].map(d => root.locale.dayName(d, Locale.ShortFormat))
                                 Text {
                                     required property string modelData
                                     required property int index
@@ -253,13 +253,13 @@ PanelWindow {
                             Column {
                                 anchors { left: clockIcon.right; leftMargin: 10; verticalCenter: parent.verticalCenter }
                                 Text {
-                                    text: "Tijd automatisch instellen"
+                                    text: I18n.tr("Set the time automatically")
                                     color: Theme.ink
                                     font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
                                 }
                                 Text {
-                                    text: !TimeSettings.automatic ? "Je stelt de tijd zelf in"
-                                        : TimeSettings.synced ? "Via internet · klopt" : "Via internet · nog niet gelijkgezet"
+                                    text: !TimeSettings.automatic ? I18n.tr("You set the time yourself")
+                                        : TimeSettings.synced ? I18n.tr("From the internet · correct") : I18n.tr("From the internet · not synchronised yet")
                                     color: Theme.inkMuted
                                     font { family: Theme.font; pixelSize: 11 }
                                 }
@@ -287,8 +287,8 @@ PanelWindow {
                             function apply() {
                                 const d = dateField.text.trim().match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/);
                                 const t = timeField.text.trim().match(/^(\d{1,2})[:.](\d{2})$/);
-                                if (!d) { error = "Datum als dd-mm-jjjj"; return; }
-                                if (!t || +t[1] > 23 || +t[2] > 59) { error = "Tijd als uu:mm"; return; }
+                                if (!d) { error = I18n.tr("Date as %1").arg(I18n.tr("dd-mm-yyyy")); return; }
+                                if (!t || +t[1] > 23 || +t[2] > 59) { error = I18n.tr("Time as %1").arg(I18n.tr("hh:mm")); return; }
                                 const pad = n => String(n).padStart(2, "0");
                                 error = "";
                                 TimeSettings.setTime(d[3] + "-" + pad(d[2]) + "-" + pad(d[1]), pad(t[1]) + ":" + t[2]);
@@ -297,12 +297,12 @@ PanelWindow {
                                 anchors.verticalCenter: parent.verticalCenter
                                 x: 28
                                 spacing: 8
-                                Field { id: dateField; width: 112; hint: "dd-mm-jjjj"; onAccepted: manual.apply() }
-                                Field { id: timeField; width: 66; hint: "uu:mm"; onAccepted: manual.apply() }
+                                Field { id: dateField; width: 112; hint: I18n.tr("dd-mm-yyyy"); onAccepted: manual.apply() }
+                                Field { id: timeField; width: 66; hint: I18n.tr("hh:mm"); onAccepted: manual.apply() }
                                 Rectangle {
                                     width: setLabel.implicitWidth + 24; height: 32; radius: 16
                                     color: setMouse.containsMouse ? Theme.accentDark : Theme.accent
-                                    Text { id: setLabel; anchors.centerIn: parent; text: "Instellen"; color: "white"; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold } }
+                                    Text { id: setLabel; anchors.centerIn: parent; text: I18n.tr("Set"); color: "white"; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold } }
                                     MouseArea { id: setMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: manual.apply() }
                                 }
                             }
@@ -325,7 +325,7 @@ PanelWindow {
                             Column {
                                 anchors { left: globeIcon.right; leftMargin: 10; verticalCenter: parent.verticalCenter }
                                 Text {
-                                    text: "Tijdzone"
+                                    text: I18n.tr("Time zone")
                                     color: Theme.ink
                                     font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
                                 }
@@ -356,7 +356,7 @@ PanelWindow {
                             spacing: 6
                             bottomPadding: 6
                             onVisibleChanged: if (visible) { TimeSettings.loadZones(); zoneSearch.forceActiveFocus(); }
-                            Field { id: zoneSearch; width: parent.width; hint: "Zoek een stad of land…" }
+                            Field { id: zoneSearch; width: parent.width; hint: I18n.tr("Search for a city or country…") }
                             ListView {
                                 id: zoneList
                                 width: parent.width
@@ -401,7 +401,7 @@ PanelWindow {
                         spacing: 8
                         Icon { path: Icons.calendar; size: 16; color: appMouse.containsMouse ? "white" : Theme.accentDark }
                         Text {
-                            text: "Agenda openen"
+                            text: I18n.tr("Open calendar")
                             color: appMouse.containsMouse ? "white" : Theme.accentDark
                             font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
                             anchors.verticalCenter: parent.verticalCenter

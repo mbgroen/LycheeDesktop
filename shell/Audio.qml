@@ -12,7 +12,7 @@ Singleton {
     readonly property bool ready: sink !== null && sink.audio !== null
     readonly property real volume: ready ? sink.audio.volume : 0
     readonly property bool muted: ready ? sink.audio.muted : false
-    readonly property string deviceName: sink ? (sink.description || sink.nickname || sink.name) : "Geen geluidsapparaat"
+    readonly property string deviceName: sink ? (sink.description || sink.nickname || sink.name) : I18n.tr("No sound device")
 
     // Pipewire only fills in volume and mute for objects that are tracked.
     PwObjectTracker { objects: [root.sink] }

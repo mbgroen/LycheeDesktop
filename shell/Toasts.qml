@@ -8,7 +8,7 @@ PanelWindow {
 
     visible: Notifs.popups.length > 0
     WlrLayershell.layer: WlrLayer.Overlay
-    WlrLayershell.namespace: "lychee-meldingen"
+    WlrLayershell.namespace: "lychee-notifications"
     exclusionMode: ExclusionMode.Ignore
     anchors { top: true; right: true }
     margins { top: 52; right: 12 }

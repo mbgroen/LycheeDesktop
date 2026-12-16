@@ -6,7 +6,7 @@ A cheerful, simple desktop for **Raspberry Pi OS**, on the Raspberry Pi 4 and ne
 - **For makers and hobbyists:** Pi Lab makes GPIO pins, interfaces and sensors easy to understand, with starter projects.
 - **Fruity:** pick your colour theme, like Lychee, Blueberry or Kiwi.
 
-> **Status:** early development. Lychee Desktop runs as a desktop of its own on Raspberry Pi OS, with a top bar, shelf, Compass, quick panel, notifications and Pi Lab, and installs with `apt`. The interface is in Dutch for now; English and the other Raspberry Pi OS languages are next.
+> **Status:** early development. Lychee Desktop runs as a desktop of its own on Raspberry Pi OS, with a top bar, shelf, Compass, quick panel, notifications and Pi Lab, and installs with `apt`. The interface follows the language of Raspberry Pi OS: English and Dutch so far, more languages are welcome (see [Languages](docs/technical-design.md#37-languages)).
 
 ![Lychee Desktop in the Lychee theme](docs/screenshots/session.png)
 

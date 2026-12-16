@@ -2,7 +2,7 @@ import QtQuick
 
 // Page 3 of Pi Lab: small starter projects. Each one says what you need,
 // how to connect it, and has code you can open in the code editor.
-// Texts use qsTr() so they can be translated later.
+// Texts use qsTr(); the translations are in ../i18n.
 Item {
     id: root
 
@@ -23,67 +23,67 @@ Item {
     // wiring: [pin, what is connected there]
     readonly property var projects: [
         {
-            file: "knipperlicht", title: qsTr("Knipperende led"),
-            short: qsTr("Je eerste project: een led aan en uit"),
-            about: qsTr("Een led die elke seconde aan en uit gaat. Zo zie je hoe een uitgang werkt."),
-            parts: [qsTr("1 led"), qsTr("1 weerstand van 330 Ω"), qsTr("2 verbindingsdraadjes")],
-            wiring: [[11, qsTr("lange poot van de led, via de weerstand")], [9, qsTr("korte poot van de led")]],
+            file: "blink", title: qsTr("Blinking LED"),
+            short: qsTr("Your first project: an LED on and off"),
+            about: qsTr("An LED that goes on and off every second. This shows you how an output works."),
+            parts: [qsTr("1 LED"), qsTr("1 resistor of 330 Ω"), qsTr("2 jumper wires")],
+            wiring: [[11, qsTr("long leg of the LED, through the resistor")], [9, qsTr("short leg of the LED")]],
             code: "from gpiozero import LED\nfrom time import sleep\n\nled = LED(17)    # pin 11\n\nwhile True:\n    led.on()\n    sleep(1)\n    led.off()\n    sleep(1)\n"
         },
         {
-            file: "knop_en_led", title: qsTr("Knop en led"),
-            short: qsTr("Zolang je drukt, brandt de led"),
-            about: qsTr("Een drukknop als ingang en een led als uitgang. De interne weerstand van de Pi houdt de knop netjes hoog tot je drukt."),
-            parts: [qsTr("1 drukknop"), qsTr("1 led"), qsTr("1 weerstand van 330 Ω"), qsTr("4 verbindingsdraadjes")],
-            wiring: [[13, qsTr("één kant van de knop")], [14, qsTr("andere kant van de knop")], [11, qsTr("lange poot van de led, via de weerstand")], [9, qsTr("korte poot van de led")]],
-            code: "from gpiozero import LED, Button\nfrom signal import pause\n\nled = LED(17)       # pin 11\nknop = Button(27)   # pin 13\n\nknop.when_pressed = led.on\nknop.when_released = led.off\n\npause()\n"
+            file: "button_and_led", title: qsTr("Button and LED"),
+            short: qsTr("The LED shines as long as you press"),
+            about: qsTr("A push button as input and an LED as output. The Pi's internal resistor keeps the button neatly high until you press."),
+            parts: [qsTr("1 push button"), qsTr("1 LED"), qsTr("1 resistor of 330 Ω"), qsTr("4 jumper wires")],
+            wiring: [[13, qsTr("one side of the button")], [14, qsTr("other side of the button")], [11, qsTr("long leg of the LED, through the resistor")], [9, qsTr("short leg of the LED")]],
+            code: "from gpiozero import LED, Button\nfrom signal import pause\n\nled = LED(17)         # pin 11\nbutton = Button(27)   # pin 13\n\nbutton.when_pressed = led.on\nbutton.when_released = led.off\n\npause()\n"
         },
         {
-            file: "ademende_led", title: qsTr("Ademende led"),
-            short: qsTr("Een led die langzaam feller en zachter wordt"),
-            about: qsTr("Met PWM gaat de pin heel snel aan en uit. Hoe langer aan, hoe feller de led. Zo kun je dimmen."),
-            parts: [qsTr("1 led"), qsTr("1 weerstand van 330 Ω"), qsTr("2 verbindingsdraadjes")],
-            wiring: [[12, qsTr("lange poot van de led, via de weerstand")], [14, qsTr("korte poot van de led")]],
-            code: "from gpiozero import PWMLED\nfrom signal import pause\n\nled = PWMLED(18)    # pin 12\n\nled.pulse()         # feller en zachter\npause()\n"
+            file: "breathing_led", title: qsTr("Breathing LED"),
+            short: qsTr("An LED that slowly gets brighter and dimmer"),
+            about: qsTr("With PWM the pin goes on and off very fast. The longer it is on, the brighter the LED. That is how you dim."),
+            parts: [qsTr("1 LED"), qsTr("1 resistor of 330 Ω"), qsTr("2 jumper wires")],
+            wiring: [[12, qsTr("long leg of the LED, through the resistor")], [14, qsTr("short leg of the LED")]],
+            code: "from gpiozero import PWMLED\nfrom signal import pause\n\nled = PWMLED(18)    # pin 12\n\nled.pulse()         # " + qsTr("brighter and dimmer") + "\npause()\n"
         },
         {
-            file: "verkeerslicht", title: qsTr("Verkeerslicht"),
-            short: qsTr("Rood, oranje en groen om de beurt"),
-            about: qsTr("Drie leds die samen een verkeerslicht vormen. gpiozero heeft daar een kant-en-klaar onderdeel voor."),
-            parts: [qsTr("3 leds: rood, oranje en groen"), qsTr("3 weerstanden van 330 Ω"), qsTr("4 verbindingsdraadjes")],
-            wiring: [[15, qsTr("rode led, via een weerstand")], [13, qsTr("oranje led, via een weerstand")], [11, qsTr("groene led, via een weerstand")], [9, qsTr("korte pootjes van alle drie de leds")]],
-            code: "from gpiozero import TrafficLights\nfrom time import sleep\n\n# rood op pin 15, oranje op pin 13, groen op pin 11\nlicht = TrafficLights(red=22, amber=27, green=17)\n\nwhile True:\n    licht.green.on();  sleep(5); licht.green.off()\n    licht.amber.on();  sleep(2); licht.amber.off()\n    licht.red.on();    sleep(5); licht.red.off()\n"
+            file: "traffic_light", title: qsTr("Traffic light"),
+            short: qsTr("Red, amber and green in turn"),
+            about: qsTr("Three LEDs that together make a traffic light. gpiozero has a ready-made part for that."),
+            parts: [qsTr("3 LEDs: red, amber and green"), qsTr("3 resistors of 330 Ω"), qsTr("4 jumper wires")],
+            wiring: [[15, qsTr("red LED, through a resistor")], [13, qsTr("amber LED, through a resistor")], [11, qsTr("green LED, through a resistor")], [9, qsTr("short legs of all three LEDs")]],
+            code: "from gpiozero import TrafficLights\nfrom time import sleep\n\n# " + qsTr("red on pin 15, amber on pin 13, green on pin 11") + "\nlights = TrafficLights(red=22, amber=27, green=17)\n\nwhile True:\n    lights.green.on();  sleep(5); lights.green.off()\n    lights.amber.on();  sleep(2); lights.amber.off()\n    lights.red.on();    sleep(5); lights.red.off()\n"
         },
         {
-            file: "zoemer", title: qsTr("Zoemer"),
-            short: qsTr("Piepjes maken met een actieve zoemer"),
-            about: qsTr("Een actieve zoemer piept zodra er spanning op staat. Let op de plus: die staat meestal op de zoemer gedrukt."),
-            parts: [qsTr("1 actieve zoemer"), qsTr("2 verbindingsdraadjes")],
-            wiring: [[18, qsTr("plus van de zoemer")], [20, qsTr("min van de zoemer")]],
-            code: "from gpiozero import Buzzer\nfrom signal import pause\n\nzoemer = Buzzer(24)    # pin 18\n\nzoemer.beep(on_time=0.2, off_time=0.8)\npause()\n"
+            file: "buzzer", title: qsTr("Buzzer"),
+            short: qsTr("Making beeps with an active buzzer"),
+            about: qsTr("An active buzzer beeps as soon as it gets power. Mind the plus: it is usually printed on the buzzer."),
+            parts: [qsTr("1 active buzzer"), qsTr("2 jumper wires")],
+            wiring: [[18, qsTr("plus of the buzzer")], [20, qsTr("minus of the buzzer")]],
+            code: "from gpiozero import Buzzer\nfrom signal import pause\n\nbuzzer = Buzzer(24)    # pin 18\n\nbuzzer.beep(on_time=0.2, off_time=0.8)\npause()\n"
         },
         {
-            file: "bewegingsmelder", title: qsTr("Bewegingsmelder"),
-            short: qsTr("Zien wanneer er iemand langsloopt"),
-            about: qsTr("Een PIR-sensor merkt beweging op. Hij krijgt 5 volt, maar geeft zelf 3,3 volt terug, dus hij mag rechtstreeks op een GPIO-pin."),
-            parts: [qsTr("1 PIR-bewegingssensor (HC-SR501)"), qsTr("3 verbindingsdraadjes")],
-            wiring: [[2, qsTr("VCC van de sensor")], [16, qsTr("OUT van de sensor")], [6, qsTr("GND van de sensor")]],
-            code: "from gpiozero import MotionSensor\nfrom signal import pause\n\npir = MotionSensor(23)    # pin 16\n\npir.when_motion = lambda: print(\"Beweging!\")\npir.when_no_motion = lambda: print(\"Weer rustig\")\npause()\n"
+            file: "motion_detector", title: qsTr("Motion detector"),
+            short: qsTr("See when someone walks past"),
+            about: qsTr("A PIR sensor notices movement. It gets 5 volts, but gives back 3.3 volts itself, so it may go straight onto a GPIO pin."),
+            parts: [qsTr("1 PIR motion sensor (HC-SR501)"), qsTr("3 jumper wires")],
+            wiring: [[2, qsTr("VCC of the sensor")], [16, qsTr("OUT of the sensor")], [6, qsTr("GND of the sensor")]],
+            code: "from gpiozero import MotionSensor\nfrom signal import pause\n\npir = MotionSensor(23)    # pin 16\n\npir.when_motion = lambda: print(\"" + qsTr("Movement!") + "\")\npir.when_no_motion = lambda: print(\"" + qsTr("Quiet again") + "\")\npause()\n"
         },
         {
-            file: "temperatuur", title: qsTr("Temperatuur meten"),
-            short: qsTr("Met een DS18B20 en 1-Wire"),
-            about: qsTr("De DS18B20 meet de temperatuur en praat via 1-Wire. Zet eerst 1-Wire aan bij Aansluitingen. Tussen DATA en 3,3 V hoort een weerstand van 4,7 kΩ."),
-            parts: [qsTr("1 temperatuursensor DS18B20"), qsTr("1 weerstand van 4,7 kΩ"), qsTr("3 verbindingsdraadjes")],
-            wiring: [[1, qsTr("VDD van de sensor, en de weerstand")], [7, qsTr("DATA van de sensor, en de andere kant van de weerstand")], [9, qsTr("GND van de sensor")]],
-            code: "from pathlib import Path\nfrom time import sleep\n\n# Zet eerst 1-Wire aan bij Aansluitingen\nbus = Path(\"/sys/bus/w1/devices\")\nsensor = next(bus.glob(\"28-*\"))\n\nwhile True:\n    tekst = (sensor / \"temperature\").read_text()\n    graden = int(tekst) / 1000\n    print(f\"{graden:.1f} °C\")\n    sleep(2)\n"
+            file: "temperature", title: qsTr("Measuring temperature"),
+            short: qsTr("With a DS18B20 and 1-Wire"),
+            about: qsTr("The DS18B20 measures the temperature and talks over 1-Wire. Turn 1-Wire on under Interfaces first. A 4.7 kΩ resistor goes between DATA and 3.3 V."),
+            parts: [qsTr("1 DS18B20 temperature sensor"), qsTr("1 resistor of 4.7 kΩ"), qsTr("3 jumper wires")],
+            wiring: [[1, qsTr("VDD of the sensor, and the resistor")], [7, qsTr("DATA of the sensor, and the other side of the resistor")], [9, qsTr("GND of the sensor")]],
+            code: "from pathlib import Path\nfrom time import sleep\n\n# " + qsTr("Turn 1-Wire on under Interfaces first") + "\nbus = Path(\"/sys/bus/w1/devices\")\nsensor = next(bus.glob(\"28-*\"))\n\nwhile True:\n    text = (sensor / \"temperature\").read_text()\n    degrees = int(text) / 1000\n    print(f\"{degrees:.1f} °C\")\n    sleep(2)\n"
         }
     ]
 
     function pinName(n) {
         const p = gpio.pins.find(x => x.pin === n);
         if (!p) return "";
-        return p.kind === "3v3" ? "3,3 V" : p.kind === "5v" ? "5 V" : p.kind === "gnd" ? "GND" : "GPIO " + p.gpio;
+        return p.kind === "3v3" ? qsTr("3.3 V") : p.kind === "5v" ? "5 V" : p.kind === "gnd" ? "GND" : "GPIO " + p.gpio;
     }
 
     // ---- left: the list ------------------------------------------------------
@@ -206,7 +206,7 @@ Item {
                     font.family: "Inter"; font.pixelSize: 13; color: root.ink
                 }
 
-                Text { text: qsTr("Wat heb je nodig"); font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold; color: root.muted }
+                Text { text: qsTr("What you need"); font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold; color: root.muted }
                 Flow {
                     width: parent.width
                     spacing: 6
@@ -223,7 +223,7 @@ Item {
                     }
                 }
 
-                Text { text: qsTr("Zo sluit je het aan"); font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold; color: root.muted }
+                Text { text: qsTr("How to connect it"); font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold; color: root.muted }
                 Column {
                     width: parent.width
                     spacing: 6
@@ -251,13 +251,13 @@ Item {
                     spacing: 8
                     Btn {
                         icon: root.mapIcon
-                        label: qsTr("Toon op de pinnenkaart")
+                        label: qsTr("Show on the pin map")
                         onClicked: root.showPins(root.p.wiring, root.p.title)
                     }
                     Btn {
                         primary: true
                         icon: root.codeIcon
-                        label: qsTr("Openen in %1").arg(gpio.editorName)
+                        label: qsTr("Open in %1").arg(gpio.editorName)
                         onClicked: gpio.openInEditor(root.p.file, root.p.code)
                     }
                 }
@@ -287,7 +287,7 @@ Item {
                         height: 28
                         dark: true
                         icon: root.copyIcon
-                        label: copied ? qsTr("Gekopieerd") : qsTr("Kopiëren")
+                        label: copied ? qsTr("Copied") : qsTr("Copy")
                         onClicked: { gpio.copy(root.p.code); copied = true; copiedTimer.restart(); }
                         Timer { id: copiedTimer; interval: 1800; onTriggered: copyBtn.copied = false }
                     }
@@ -297,7 +297,7 @@ Item {
                     width: parent.width
                     wrapMode: Text.WordWrap
                     font.family: "Inter"; font.pixelSize: 12; color: root.muted
-                    text: qsTr("Tip: sluit alles aan voordat je de code start, en zet altijd een weerstand voor een led.")
+                    text: qsTr("Tip: connect everything before you start the code, and always put a resistor in front of an LED.")
                 }
             }
         }

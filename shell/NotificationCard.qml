@@ -52,7 +52,7 @@ Rectangle {
             spacing: 2
             Text {
                 width: parent.width; elide: Text.ElideRight
-                text: root.notification ? (root.notification.appName || "Melding") + "  ·  " + Notifs.timeAgo(Notifs.times[root.notification.id]) : ""
+                text: root.notification ? (root.notification.appName || I18n.tr("Notification")) + "  ·  " + Notifs.timeAgo(Notifs.times[root.notification.id]) : ""
                 color: Theme.inkMuted
                 font { family: Theme.font; pixelSize: 11; weight: Font.Medium }
             }

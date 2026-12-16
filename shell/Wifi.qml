@@ -34,8 +34,8 @@ Singleton {
     // 0 to 3 bars
     function bars(n) { return !n ? 0 : n.signalStrength > 0.66 ? 3 : n.signalStrength > 0.33 ? 2 : 1; }
 
-    readonly property string summary: !enabled ? "Uit"
+    readonly property string summary: !enabled ? I18n.tr("Off")
         : current ? current.name
-        : wiredConnected ? "Kabel"
-        : "Niet verbonden"
+        : wiredConnected ? I18n.tr("Cable")
+        : I18n.tr("Not connected")
 }

@@ -38,7 +38,7 @@ PanelWindow {
         color: ShellState.calendarOpen ? "white" : (hovered ? Qt.rgba(1, 1, 1, 0.95) : Theme.glass)
         onClicked: ShellState.toggleCalendar()
         Text {
-            text: Qt.locale("nl_NL").toString(clock.date, "ddd d MMM")
+            text: Qt.locale().toString(clock.date, "ddd d MMM")
             font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
             color: Theme.ink
             anchors.verticalCenter: parent.verticalCenter
@@ -147,21 +147,21 @@ PanelWindow {
 
     function hintText(key) {
         if (key === "temp")
-            return "Temperatuur " + SystemInfo.temperature + " °C · " + Health.summary;
+            return I18n.tr("Temperature %1 °C").arg(SystemInfo.temperature) + " · " + Health.summary;
         if (key === "wifi") {
-            if (!Wifi.enabled) return "Wi-Fi staat uit";
-            if (Wifi.current) return "Wi-Fi: " + Wifi.current.name + " · " + ["", "zwak", "redelijk", "sterk"][Wifi.bars(Wifi.current)] + " signaal";
-            return Wifi.wiredConnected ? "Verbonden via de kabel" : "Wi-Fi: niet verbonden";
+            if (!Wifi.enabled) return I18n.tr("Wi-Fi is off");
+            if (Wifi.current) return "Wi-Fi: " + Wifi.current.name + " · " + ["", I18n.tr("weak signal"), I18n.tr("fair signal"), I18n.tr("strong signal")][Wifi.bars(Wifi.current)];
+            return Wifi.wiredConnected ? I18n.tr("Connected by cable") : I18n.tr("Wi-Fi: not connected");
         }
         if (key === "sound") {
-            if (!Audio.ready) return "Geen geluidsapparaat";
-            if (Audio.muted) return "Geluid gedempt";
-            return "Geluid " + Math.round(Audio.volume * 100) + "% · scroll om aan te passen";
+            if (!Audio.ready) return I18n.tr("No sound device");
+            if (Audio.muted) return I18n.tr("Sound muted");
+            return I18n.tr("Sound %1% · scroll to change").arg(Math.round(Audio.volume * 100));
         }
         if (key === "notifications") {
-            if (Notifs.doNotDisturb) return "Niet storen staat aan";
-            return Notifs.unread === 0 ? "Geen nieuwe meldingen"
-                : Notifs.unread === 1 ? "1 nieuwe melding" : Notifs.unread + " nieuwe meldingen";
+            if (Notifs.doNotDisturb) return I18n.tr("Do not disturb is on");
+            return Notifs.unread === 0 ? I18n.tr("No new notifications")
+                : I18n.trn("1 new notification", "%1 new notifications", Notifs.unread);
         }
         return "";
     }
