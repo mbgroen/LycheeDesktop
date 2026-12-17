@@ -39,7 +39,8 @@ SettingsPage {
     }
     Setting {
         title: qsTr("Try first")
-        hint: (fw.pendingList && fw.pendingList.length
+        hint: boot.busy === "order" ? qsTr("Writing the new order to the bootloader… This takes a few seconds.")
+              : (fw.pendingList && fw.pendingList.length
                ? qsTr("From the next restart: %1.").arg(fw.pendingList.join(" → ")) + " " : "")
               + qsTr("Works from the next restart. When the first one has no system on it, the Pi starts from the next one, so the other drive stays a fallback.")
         Seg {
@@ -57,13 +58,15 @@ SettingsPage {
     Setting {
         title: qsTr("Bootloader (EEPROM)")
         hint: fw.loading ? qsTr("Checking for updates…")
+            : fw.written ? qsTr("A change is written to the bootloader and works when the Pi starts again.")
             : fw.pending ? qsTr("A change to the bootloader is installed when the Pi starts again. Do not switch it off while it starts.")
             : fw.available ? qsTr("A newer version is ready: %1.").arg(fw.latest)
             : qsTr("This is the newest version.")
         Value { text: fw.current || "—" }
     }
     Setting {
-        visible: !fw.loading && (fw.pending || fw.available)
+        // a Pi 5 writes the bootloader at once: then there is nothing left to cancel
+        visible: !fw.loading && ((fw.pending && !fw.written) || (fw.available && !fw.pending))
         title: fw.pending ? qsTr("Waiting for the next restart") : qsTr("Update the bootloader")
         hint: fw.pending ? qsTr("Cancel also cancels a new boot order that is waiting.")
                          : qsTr("Your settings, like the boot order, are kept.")

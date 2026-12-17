@@ -24,6 +24,7 @@ from lychee_app import HELPERS, IS_PI5, _
 
 CONFIG = Path.home() / ".config" / "lychee"
 PENDING_FLAG = Path("/run/rpi-eeprom-update-pending")
+WRITTEN_ORDER = Path("/run/lychee-boot-order")   # see session/lychee-boot
 
 # The digits of BOOT_ORDER, read from right to left.
 BOOT_MODES = {"1": "sd", "2": "network", "4": "usb", "5": "usb", "6": "nvme", "7": "network"}
@@ -126,8 +127,23 @@ class Boot(QObject):
         info["available"] = "BOOTLOADER: update available" in status
         bootfs = (run("rpi-eeprom-update", "-b").strip() or "/boot/firmware")
         image = Path(bootfs) / "pieeprom.upd"
-        info["pending"] = PENDING_FLAG.exists() and image.is_file()
-        info["pendingOrder"] = boot_order_of(run("rpi-eeprom-config", str(image))) if info["pending"] else ""
+        try:
+            flag = PENDING_FLAG.read_text()
+        except OSError:
+            flag = ""
+        # A Pi 5 writes the bootloader at once ("immediate"); others leave
+        # pieeprom.upd to be installed at the next restart.
+        waiting = bool(flag) and image.is_file()
+        written = flag.startswith("immediate") and not waiting
+        info["pending"] = waiting or written
+        info["written"] = written
+        if waiting:
+            info["pendingOrder"] = boot_order_of(run("rpi-eeprom-config", str(image)))
+        else:
+            try:
+                info["pendingOrder"] = WRITTEN_ORDER.read_text().strip().lower() if written else ""
+            except OSError:
+                info["pendingOrder"] = ""
         self._loaded.emit(info)
 
     def _got_firmware(self, info):
@@ -139,6 +155,7 @@ class Boot(QObject):
             "orderList": [kind_name(k) for k in parse_order(order)],
             "choice": self._choice(order),
             "pending": info.get("pending", False),
+            "written": info.get("written", False),
             "pendingOrder": pending if pending != order else "",
             "pendingList": [kind_name(k) for k in parse_order(pending)] if pending != order else [],
             "pendingChoice": self._choice(pending) if pending and pending != order else "",
