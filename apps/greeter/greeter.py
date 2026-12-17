@@ -112,12 +112,21 @@ def use_language(code):
 class Greeter(QObject):
     """Logging in through LightDM: one user at a time, a password, the session."""
     changed = Signal()
+    hostnameChanged = Signal()
     failed = Signal(str)
 
     def __init__(self, engine_ref):
         super().__init__()
         self._engine = engine_ref
         self._busy = False
+        # The login screen often starts before Wi-Fi is up, when the Pi does not know
+        # its domain yet: look again every few seconds until the name has one.
+        self._hostname = network_name()
+        self._hostname_timer = QTimer(self)
+        self._hostname_timer.setInterval(3000)
+        self._hostname_timer.timeout.connect(self._check_hostname)
+        if "." not in self._hostname:
+            self._hostname_timer.start()
         self._users = []
         self._user = ""
         self._language = ""
@@ -211,6 +220,14 @@ class Greeter(QObject):
         self._busy = False
         self.changed.emit()
 
+    def _check_hostname(self):
+        name = network_name()
+        if name != self._hostname:
+            self._hostname = name
+            self.hostnameChanged.emit()
+        if "." in name:
+            self._hostname_timer.stop()
+
     # -- the power buttons ------------------------------------------------------
     @Slot(str)
     def power(self, what):
@@ -227,7 +244,7 @@ class Greeter(QObject):
     languages = Property("QVariantList", lambda self: self._languages, constant=True)
     language = Property(str, lambda self: self._language, notify=changed)
     busy = Property(bool, lambda self: self._busy, notify=changed)
-    hostname = Property(str, lambda self: network_name(), constant=True)
+    hostname = Property(str, lambda self: self._hostname, notify=hostnameChanged)
 
 
 def main():
