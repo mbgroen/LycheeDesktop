@@ -2,7 +2,7 @@
 
 **A cheerful, simple desktop for Raspberry Pi OS Lite**, on the Raspberry Pi 4 and newer.
 
-Lychee Desktop turns a Raspberry Pi into a calm, modern computer: a clean top bar, a shelf with your apps, search that also does sums, and apps of its own for the things a Pi is good at. It is the only desktop on the Pi, with its own apps and settings; it does not sit next to the Raspberry Pi desktop.
+Lychee Desktop turns a Raspberry Pi into a calm, modern computer: a clean top bar, a Dock with your apps, search that also does sums, and apps of its own for the things a Pi is good at. It is the only desktop on the Pi, with its own apps and settings; it does not sit next to the Raspberry Pi desktop.
 
 ![Lychee Desktop in the Lychee theme](docs/screenshots/desktop.png)
 
@@ -14,13 +14,13 @@ Lychee Desktop turns a Raspberry Pi into a calm, modern computer: a clean top ba
 
 ## A quick tour
 
-### Compass and the shelf
+### Compass and the Dock
 
-The shelf holds your favourite apps. Type in its search field and the best results appear right above it; **Compass** opens with the compass button, the Lychee logo or **Super+Space**. Compass finds apps, works out sums like `12*7` and runs actions such as changing the theme or taking a screenshot.
+The Dock holds your favourite apps and the apps that are open. Right-click an app to keep it in the Dock or take it out, and drag apps to change their order; Settings → Appearance puts back the standard apps. Type in the Dock's search field and the best results appear right above it; **Compass** opens with the compass button, the Lychee logo or **Super+Space**. Compass finds apps, works out sums like `12*7` and runs actions such as changing the theme or taking a screenshot.
 
-| Compass | Searching from the shelf |
+| Compass | Searching from the Dock |
 |---|---|
-| ![Compass](docs/screenshots/compass.png) | ![Search results above the shelf](docs/screenshots/shelf-search.png) |
+| ![Compass](docs/screenshots/compass.png) | ![Search results above the Dock](docs/screenshots/shelf-search.png) |
 
 ### Calendar and the quick panel
 
@@ -52,7 +52,7 @@ Lychee's own Control Centre: appearance and backgrounds (including the Raspberry
 
 ### Login screen and themes
 
-A login screen of its own, in the colours of the last theme, with a choice of language. Choose a theme in Settings or Compass and the top bar, shelf, window frames, apps and wallpaper follow at once.
+A login screen of its own, in the colours of the last theme, with a choice of language. Choose a theme in Settings or Compass and the top bar, Dock, window frames, apps and wallpaper follow at once.
 
 ![The login screen](docs/screenshots/login.png)
 

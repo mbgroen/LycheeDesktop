@@ -383,6 +383,13 @@ class Look(QObject):
             (CONFIG / "text-size").write_text(value + "\n")
             self.changed.emit()
 
+    # -- the Dock: the shell keeps its apps in ~/.config/lychee/dock ------------------
+    @Slot()
+    def resetDock(self):
+        """Back to the standard apps; the shell watches the file."""
+        CONFIG.mkdir(parents=True, exist_ok=True)
+        (CONFIG / "dock").write_text("default\n")
+
     @Slot(str)
     def choose(self, name):
         if any(t["name"] == name for t in THEMES):
@@ -564,7 +571,7 @@ class Screens(QObject):
 
     @Slot(str)
     def setMain(self, name):
-        """The shell watches this file and moves the top bar, the shelf and the panels."""
+        """The shell watches this file and moves the top bar, the Dock and the panels."""
         if any(o["name"] == name for o in self._outputs):
             CONFIG.mkdir(parents=True, exist_ok=True)
             (CONFIG / "main-screen").write_text(name + "\n")

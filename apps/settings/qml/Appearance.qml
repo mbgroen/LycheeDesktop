@@ -7,7 +7,7 @@ SettingsPage {
         width: parent.width
         wrapMode: Text.WordWrap
         bottomPadding: 16
-        text: qsTr("The theme colours the top bar, the shelf, window frames and apps, and picks a matching wallpaper.")
+        text: qsTr("The theme colours the top bar, the Dock, window frames and apps, and picks a matching wallpaper.")
         font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.muted
     }
     Flow {
@@ -141,5 +141,22 @@ SettingsPage {
                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: look.setWallpaper(modelData) }
             }
         }
+    }
+
+    Text {
+        topPadding: 28; bottomPadding: 4
+        text: qsTr("Dock")
+        font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+    }
+    Text {
+        width: parent.width
+        wrapMode: Text.WordWrap
+        bottomPadding: 12
+        text: qsTr("Right-click an app in the Dock to keep it there or to take it out, and drag an app to give it another place. In Compass you can also put an app in the Dock.")
+        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.muted
+    }
+    Btn {
+        label: qsTr("Put back the standard apps")
+        onClicked: look.resetDock()
     }
 }

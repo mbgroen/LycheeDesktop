@@ -199,5 +199,9 @@
   "That is not the right password. Try again.": "Dat is niet het goede wachtwoord. Probeer het nog eens.",
   "The password could not be checked.": "Het wachtwoord kon niet worden gecontroleerd.",
   "One moment…": "Een ogenblik…",
-  "Locked": "Vergrendeld"
+  "Locked": "Vergrendeld",
+  "Remove from the Dock": "Uit het Dock halen",
+  "Keep in the Dock": "In het Dock houden",
+  "New window": "Nieuw venster",
+  "Close all windows": "Alle vensters sluiten"
 }
