@@ -8,7 +8,7 @@
 	ATTR uri printer-uri $uri
 	ATTR keyword which-jobs not-completed
 	ATTR boolean my-jobs false
-	ATTR keyword requested-attributes job-id,job-printer-uri,job-originating-user-name,job-k-octets,time-at-creation,job-state
+	ATTR keyword requested-attributes job-id,job-printer-uri,job-originating-user-name,job-k-octets,time-at-creation,job-state,job-media-sheets-completed,job-impressions,job-impressions-completed
 	STATUS successful-ok
 	DISPLAY job-id
 	DISPLAY job-printer-uri
@@ -16,4 +16,7 @@
 	DISPLAY job-k-octets
 	DISPLAY time-at-creation
 	DISPLAY job-state
+	DISPLAY job-media-sheets-completed
+	DISPLAY job-impressions
+	DISPLAY job-impressions-completed
 }

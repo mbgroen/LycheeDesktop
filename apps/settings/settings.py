@@ -867,6 +867,52 @@ class Printers(QObject):
                 ("input-tray-missing", _("A paper tray is missing")), ("offline", _("Cannot reach the printer")),
                 ("connecting-to-device", _("Looking for the printer")), ("paused", _("Paused"))]
 
+    COLOURS = {"#000000": "black", "#00FFFF": "cyan", "#FF00FF": "magenta", "#FFFF00": "yellow"}
+
+    @staticmethod
+    def _supply_words():
+        """Names for the usual supplies, by kind and colour (marker-types, marker-colors)."""
+        return {("toner", "black"): _("Black toner"), ("toner", "cyan"): _("Cyan toner"),
+                ("toner", "magenta"): _("Magenta toner"), ("toner", "yellow"): _("Yellow toner"),
+                ("ink", "black"): _("Black ink"), ("ink", "cyan"): _("Cyan ink"),
+                ("ink", "magenta"): _("Magenta ink"), ("ink", "yellow"): _("Yellow ink"),
+                ("ink", "colour"): _("Colour ink"), ("waste-toner", ""): _("Waste toner"),
+                ("waste-ink", ""): _("Waste ink"), ("opc", ""): _("Drum"), ("fuser", ""): _("Fuser"),
+                ("transfer-unit", ""): _("Transfer belt")}
+
+    def _supplies(self, r):
+        """The ink, toner and other supplies a printer reports (IPP marker-*
+        attributes, the same for every printer that has them), with their level
+        in percent: -1 when the printer does not know it."""
+        def values(key):
+            v = r.get(key, "")
+            return v.split(",") if v else []
+        levels, lows = values("marker-levels"), values("marker-low-levels")
+        names, colours, kinds = values("marker-names"), values("marker-colors"), values("marker-types")
+        words = self._supply_words()
+        out = []
+        for i, level in enumerate(levels):
+            try:
+                level = int(level)
+            except ValueError:
+                continue
+            colour = colours[i].upper() if i < len(colours) else ""
+            kind = kinds[i] if i < len(kinds) else ""
+            kind = "ink" if kind.startswith("ink") else kind
+            hues = re.findall(r"#[0-9A-F]{6}", colour)
+            hue = "colour" if len(hues) > 1 else self.COLOURS.get(colour, "")
+            # a name the printer gives counts only when the lists line up (a name may hold a comma)
+            own = names[i] if len(names) == len(levels) else ""
+            label = words.get((kind, hue)) or words.get((kind, "")) or own or kind.replace("-", " ").capitalize()
+            try:
+                low = 0 <= level <= int(lows[i]) if i < len(lows) else 0 <= level <= 10
+            except ValueError:
+                low = 0 <= level <= 10
+            out.append({"label": label, "level": level if 0 <= level <= 100 else -1, "low": low,
+                        "colours": hues or ["#8A8FA3"],
+                        "text": f"{level}%" if 0 <= level <= 100 else _("Some left") if level == -3 else "?"})
+        return out
+
     def _ipp(self, test, done):
         """Asks cupsd with ipptool, without waiting: done(list of rows as dicts).
         One request takes milliseconds, where lpstat and lpoptions first look for
@@ -924,6 +970,7 @@ class Printers(QObject):
                 "default": default,
                 "status": status,
                 "problem": problem,
+                "supplies": self._supplies(r),
                 "jobs": self._jobs(name, status == "printing", jobs),
             })
         printers.sort(key=lambda p: (not p["default"], p["label"].lower()))
@@ -945,8 +992,23 @@ class Printers(QObject):
                 size = int(r.get("job-k-octets") or 0) * 1024
             except ValueError:
                 when, size = QDateTime(), 0
+            state = r.get("job-state", "pending")
+            active = state == "processing" or (printing and not jobs and state == "pending")
+
+            def number(key):
+                try:
+                    return int(r.get(key) or 0)
+                except ValueError:
+                    return 0
+            done, total = number("job-impressions-completed") or number("job-media-sheets-completed"), number("job-impressions")
+            # the page on its way: one more than the pages done, at most the last one
+            progress = (_("Page %(page)s of %(total)s") % {"page": min(done + 1, total), "total": total} if active and total
+                        else _("%s pages done") % done if active and done else "")
+            words = {"pending-held": _("On hold"), "processing-stopped": _("Stopped")}
             jobs.append({"id": r.get("job-id", ""), "owner": r.get("job-originating-user-name", ""),
-                         "active": printing and not jobs,
+                         "active": active,
+                         "state": _("Printing") if active else words.get(state, _("Waiting")),
+                         "progress": progress,
                          "time": QLocale().toString(when.time(), QLocale.ShortFormat) if when.isValid() else "",
                          "size": QLocale().formattedDataSize(size, 0, QLocale.DataSizeTraditionalFormat)})
         return jobs
