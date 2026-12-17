@@ -54,7 +54,7 @@ Window {
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         anchors.margins: 18
-        width: 240
+        width: Math.round(240 * Math.max(1, theme.textScale))
         radius: 18
         color: theme.card
         border.color: win.line
@@ -63,15 +63,22 @@ Window {
             id: heading
             x: 20; y: 18
             text: qsTr("Settings")
-            font.family: "Inter"; font.pixelSize: 20; font.weight: Font.Bold; color: win.ink
+            font.family: "Inter"; font.pixelSize: Math.round(20 * theme.textScale); font.weight: Font.Bold; color: win.ink
         }
 
-        Column {
+        Flickable {   // scrolls when the window is low or the text large
             anchors.top: heading.bottom
             anchors.topMargin: 14
             anchors.left: parent.left
             anchors.right: parent.right
+            anchors.bottom: parent.bottom
             anchors.margins: 10
+            contentHeight: list.height
+            clip: true
+            boundsBehavior: Flickable.StopAtBounds
+        Column {
+            id: list
+            width: parent.width
             spacing: 2
 
             Repeater {
@@ -80,7 +87,7 @@ Window {
                     required property var modelData
                     readonly property bool chosen: win.page === modelData.key
                     width: parent.width
-                    height: 40
+                    height: Math.round(40 * Math.max(1, theme.textScale))
                     radius: 11
                     color: chosen ? theme.soft : (area.containsMouse ? theme.subtle : "transparent")
                     Behavior on color { ColorAnimation { duration: 120 } }
@@ -92,7 +99,7 @@ Window {
                         Text {
                             text: modelData.label
                             anchors.verticalCenter: parent.verticalCenter
-                            font.family: "Inter"; font.pixelSize: 14
+                            font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale)
                             font.weight: chosen ? Font.DemiBold : Font.Normal
                             color: chosen ? theme.dark : win.ink
                         }
@@ -100,6 +107,7 @@ Window {
                     MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: win.page = modelData.key }
                 }
             }
+        }
         }
     }
 
@@ -120,7 +128,7 @@ Window {
             id: title
             x: 26; y: 20
             text: (win.pages.find(p => p.key === win.page) || win.pages[0]).label
-            font.family: "Inter"; font.pixelSize: 20; font.weight: Font.Bold; color: win.ink
+            font.family: "Inter"; font.pixelSize: Math.round(20 * theme.textScale); font.weight: Font.Bold; color: win.ink
         }
 
         Loader {
@@ -157,7 +165,7 @@ Window {
             anchors.centerIn: parent
             width: Math.min(implicitWidth, parent.parent.width - 116)
             wrapMode: Text.WordWrap
-            font.family: "Inter"; font.pixelSize: 13; color: "white"
+            font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: "white"
         }
         Timer { id: toastTimer; interval: 5000; onTriggered: toast.opacity = 0 }
     }

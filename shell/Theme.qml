@@ -71,6 +71,17 @@ Singleton {
         onLoaded: { const first = !root.modeLoaded; const m = text().trim(); root.mode = root.modes.includes(m) ? m : "light"; root.modeLoaded = true; if (first) root.firstApply(); }
         onLoadFailed: { root.mode = "light"; root.modeLoaded = true; root.firstApply(); }
     }
+    // Text size (Settings → Appearance): every font size of the shell is multiplied
+    // by it; lychee-theme passes it on to GTK and Qt apps and the window titles.
+    property real textScale: 1.0
+    FileView {
+        path: root.home + "/.config/lychee/text-size"
+        watchChanges: true                 // Settings writes the text size here
+        onFileChanged: reload()
+        onLoaded: { const v = parseFloat(text()); root.textScale = (v >= 0.8 && v <= 1.6) ? v : 1.0; }
+        onLoadFailed: root.textScale = 1.0
+    }
+    onTextScaleChanged: if (loaded && modeLoaded) applyTimer.restart()
     function firstApply() { if (loaded && modeLoaded) applyTimer.restart(); }
     onNameChanged: if (loaded && modeLoaded) applyTimer.restart()
     onIsDarkChanged: if (loaded && modeLoaded) applyTimer.restart()

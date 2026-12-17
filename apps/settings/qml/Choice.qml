@@ -33,7 +33,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             text: root.label
             elide: Text.ElideRight
-            font.family: "Inter"; font.pixelSize: 13; color: theme.dark
+            font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.dark
         }
         Text {
             id: arrow
@@ -41,7 +41,7 @@ Item {
             anchors.rightMargin: 14
             anchors.verticalCenter: parent.verticalCenter
             text: "⌄"
-            font.pixelSize: 16; color: theme.dark
+            font.pixelSize: Math.round(16 * theme.textScale); color: theme.dark
         }
         MouseArea {
             id: area
@@ -66,7 +66,7 @@ Item {
             width: parent.width
             height: visible ? 34 : 0
             placeholderText: qsTr("Search")
-            font.family: "Inter"; font.pixelSize: 13
+            font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale)
             background: Rectangle { radius: 9; color: theme.subtle }
         }
         ListView {
@@ -94,7 +94,7 @@ Item {
                     width: parent.width - 20
                     elide: Text.ElideRight
                     text: modelData.label
-                    font.family: "Inter"; font.pixelSize: 13
+                    font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale)
                     color: modelData.value === root.value ? theme.dark : theme.ink
                 }
                 MouseArea {

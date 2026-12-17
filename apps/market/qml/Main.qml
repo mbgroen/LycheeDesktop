@@ -58,7 +58,7 @@ Window {
     Rectangle {
         id: side
         anchors { left: parent.left; top: parent.top; bottom: parent.bottom; margins: 18 }
-        width: 240
+        width: Math.round(240 * Math.max(1, theme.textScale))
         radius: 18
         color: theme.card
         border.color: win.line
@@ -67,7 +67,7 @@ Window {
             id: heading
             x: 20; y: 18
             text: qsTr("Market")
-            font.family: "Inter"; font.pixelSize: 20; font.weight: Font.Bold; color: win.ink
+            font.family: "Inter"; font.pixelSize: Math.round(20 * theme.textScale); font.weight: Font.Bold; color: win.ink
         }
 
         Column {
@@ -92,7 +92,7 @@ Window {
                         Text {
                             text: modelData.label
                             anchors.verticalCenter: parent.verticalCenter
-                            font.family: "Inter"; font.pixelSize: 14
+                            font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale)
                             font.weight: chosen ? Font.DemiBold : Font.Normal
                             color: chosen ? theme.dark : win.ink
                         }
@@ -102,7 +102,7 @@ Window {
                         anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
                         width: Math.max(22, countText.implicitWidth + 12); height: 20; radius: 10
                         color: theme.accent
-                        Text { id: countText; anchors.centerIn: parent; text: market.updates.length; color: "white"; font.family: "Inter"; font.pixelSize: 11; font.weight: Font.Bold }
+                        Text { id: countText; anchors.centerIn: parent; text: market.updates.length; color: "white"; font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); font.weight: Font.Bold }
                     }
                     MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: win.choose(modelData.key) }
                 }
@@ -117,8 +117,8 @@ Window {
             color: theme.subtle
             Column {
                 anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
-                Text { text: qsTr("Advanced"); font.family: "Inter"; font.pixelSize: 13; font.weight: Font.DemiBold; color: win.ink }
-                Text { text: qsTr("Show all packages"); font.family: "Inter"; font.pixelSize: 11; color: win.muted }
+                Text { text: qsTr("Advanced"); font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); font.weight: Font.DemiBold; color: win.ink }
+                Text { text: qsTr("Show all packages"); font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: win.muted }
             }
             Switch {
                 anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
@@ -141,13 +141,13 @@ Window {
             id: title
             x: 26; y: 20
             text: win.query.trim() !== "" && win.page !== "packages" && win.page !== "updates" ? qsTr("Search") : win.current.label
-            font.family: "Inter"; font.pixelSize: 20; font.weight: Font.Bold; color: win.ink
+            font.family: "Inter"; font.pixelSize: Math.round(20 * theme.textScale); font.weight: Font.Bold; color: win.ink
         }
         Text {
             anchors { left: title.right; leftMargin: 12; baseline: title.baseline }
             visible: market.refreshing
             text: qsTr("Getting the newest list of software…")
-            font.family: "Inter"; font.pixelSize: 12; color: win.muted
+            font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: win.muted
         }
 
         // Search field
@@ -163,7 +163,7 @@ Window {
             TextInput {
                 id: field
                 anchors { left: parent.left; leftMargin: 36; right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
-                font.family: "Inter"; font.pixelSize: 14; color: win.ink
+                font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); color: win.ink
                 selectionColor: theme.soft; selectedTextColor: win.ink
                 clip: true
                 focus: true
@@ -203,7 +203,7 @@ Window {
                 text: (market.action === "upgrade" ? qsTr("Installing updates")
                        : (market.action === "install" ? qsTr("Installing %1") : qsTr("Removing %1")).arg(market.busy ? market.details(market.busy).name : ""))
                       + (market.step ? " · " + market.step : "")
-                font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold; color: win.ink
+                font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.DemiBold; color: win.ink
             }
             Rectangle {
                 anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 16; bottomMargin: 12 }
@@ -234,7 +234,7 @@ Window {
             anchors.centerIn: parent
             width: Math.min(implicitWidth, parent.parent.width - 116)
             wrapMode: Text.WordWrap
-            font.family: "Inter"; font.pixelSize: 13; color: "white"
+            font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: "white"
         }
         Timer { id: toastTimer; interval: 6000; onTriggered: toast.opacity = 0 }
     }

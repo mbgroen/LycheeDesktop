@@ -43,7 +43,7 @@ GridView {
                         width: Math.min(implicitWidth, parent.width - (tick.visible ? tick.width + 6 : 0))
                         elide: Text.ElideRight
                         text: cell.modelData.name
-                        font.family: "Inter"; font.pixelSize: 14; font.weight: Font.DemiBold; color: win.ink
+                        font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold; color: win.ink
                     }
                     Rectangle {
                         id: tick
@@ -59,7 +59,7 @@ GridView {
                     wrapMode: Text.WordWrap
                     elide: Text.ElideRight
                     text: cell.modelData.summary
-                    font.family: "Inter"; font.pixelSize: 12; color: win.muted
+                    font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: win.muted
                     lineHeight: 1.1
                 }
             }
@@ -76,6 +76,6 @@ GridView {
         text: !market.ready ? qsTr("Reading the list of software…")
             : win.query.trim() !== "" ? qsTr("No apps found for “%1”. Turn on Advanced to search all packages.").arg(win.query.trim())
             : win.page === "installed" ? qsTr("No apps installed from Market yet.") : qsTr("Nothing here yet.")
-        font.family: "Inter"; font.pixelSize: 14; color: win.muted
+        font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); color: win.muted
     }
 }

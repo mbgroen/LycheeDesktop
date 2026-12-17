@@ -261,5 +261,10 @@
   "%s pages done": "%s pagina's klaar",
   "On hold": "Vastgehouden",
   "Writing the new order to the bootloader… This takes a few seconds.": "De nieuwe volgorde wordt in de bootloader geschreven… Dit duurt een paar seconden.",
-  "A change is written to the bootloader and works when the Pi starts again.": "Er is een wijziging in de bootloader geschreven; die werkt zodra de Pi opnieuw start."
+  "A change is written to the bootloader and works when the Pi starts again.": "Er is een wijziging in de bootloader geschreven; die werkt zodra de Pi opnieuw start.",
+  "Text size": "Tekstgrootte",
+  "For the desktop, window titles and apps. To make everything larger, buttons too, change the size in Screens.": "Voor het bureaublad, venstertitels en apps. Wil je alles groter, ook knoppen, verander dan de grootte bij Schermen.",
+  "Small": "Klein",
+  "Extra large": "Extra groot",
+  "This is how text looks.": "Zo ziet tekst eruit."
 }

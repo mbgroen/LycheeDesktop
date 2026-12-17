@@ -15,6 +15,7 @@ Pi's own userconf), and then logs in to Lychee Desktop through LightDM.
     setup.py --demo --step 2    start at a step (0-4), for screenshots
 """
 
+import json
 import os
 import re
 import subprocess
@@ -113,6 +114,7 @@ class Palette(QObject):
     card, subtle, field, line = _get("card"), _get("subtle"), _get("field"), _get("line")
     track, toast = _get("track"), _get("toast")
     isDark = Property(bool, lambda self: False, constant=True)
+    textScale = Property(float, lambda self: 1.0, constant=True)   # Setup uses the normal text size
     sky1, sky2, sky3, sun = _get("sky1"), _get("sky2"), _get("sky3"), _get("sun")
     hill1, hill2, hill3 = _get("hill1"), _get("hill2"), _get("hill3")
 
@@ -150,6 +152,8 @@ class Setup(QObject):
         self._user = ""
         self._procs = set()
         self._scan_timer = QTimer(self, interval=15000, timeout=self.scanWifi)
+        self._virtual = self._virtual_screens()      # no monitor: the screen you see over VNC
+        self._screen = self._screen_now()
         self._ld = None
         if not DEMO:
             import gi
@@ -185,6 +189,39 @@ class Setup(QObject):
         if stdin is not None:
             proc.write(stdin.encode())
         proc.closeWriteChannel()
+
+    # -- the screen of a Pi without a monitor ------------------------------------------
+    SCREEN_SIZES = ("1280x720", "1600x900", "1920x1080", "2560x1440")
+
+    @staticmethod
+    def _virtual_screens():
+        """The names of the screens when there is no monitor (only virtual ones), else []."""
+        try:
+            outs = [o for o in json.loads(subprocess.run(["wlr-randr", "--json"], capture_output=True,
+                                                         text=True, timeout=5).stdout or "[]")
+                    if o.get("enabled", True)]
+        except (OSError, ValueError, subprocess.SubprocessError):
+            return []
+        names = [o["name"] for o in outs]
+        return names if names and all(n.startswith(("NOOP", "HEADLESS")) for n in names) else []
+
+    def _screen_now(self):
+        size = read("/etc/lychee/screen-size").strip()
+        return size if size in self.SCREEN_SIZES else "1600x900"
+
+    @Slot(str)
+    def setScreenSize(self, size):
+        """At once (you see it change in the VNC window) and for every later start."""
+        if size not in self.SCREEN_SIZES or not self._virtual:
+            return
+        for name in self._virtual:
+            QProcess.startDetached("wlr-randr", ["--output", name, "--custom-mode", size])
+        self._screen = size
+        self.changed.emit()
+        self._helper(["screen-size", size], lambda ok, _out, err: None if ok else self.failed.emit(err))
+
+    virtualScreen = Property(bool, lambda self: bool(self._virtual), constant=True)
+    screenSize = Property(str, lambda self: self._screen, notify=changed)
 
     # -- language, keyboard, time zone ----------------------------------------------
     @Slot(str, result="QVariantList")

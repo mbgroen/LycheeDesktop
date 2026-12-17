@@ -36,7 +36,7 @@ SettingsPage {
         topPadding: 4; bottomPadding: 14
         wrapMode: Text.WordWrap
         text: qsTr("No printers yet. Add one: printers on your network and on USB are found by themselves.")
-        font.family: "Inter"; font.pixelSize: 13; color: theme.muted
+        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.muted
     }
 
     Column {
@@ -90,7 +90,7 @@ SettingsPage {
                                     spacing: 8
                                     Text {
                                         text: card.p.label
-                                        font.family: "Inter"; font.pixelSize: 14; font.weight: Font.DemiBold; color: theme.ink
+                                        font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold; color: theme.ink
                                     }
                                     Rectangle {
                                         visible: card.p.default
@@ -101,7 +101,7 @@ SettingsPage {
                                             id: defText
                                             anchors.centerIn: parent
                                             text: qsTr("Default")
-                                            font.family: "Inter"; font.pixelSize: 11; font.weight: Font.DemiBold; color: theme.dark
+                                            font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); font.weight: Font.DemiBold; color: theme.dark
                                         }
                                     }
                                 }
@@ -110,7 +110,7 @@ SettingsPage {
                                     elide: Text.ElideRight
                                     // what the printer reports (a paper jam, no paper) comes first
                                     text: (card.p.problem || page.statusText(card.p.status)) + (card.p.model ? " · " + card.p.model : "")
-                                    font.family: "Inter"; font.pixelSize: 12
+                                    font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale)
                                     color: card.p.problem || card.p.status === "stopped" || card.p.status === "offline" ? (theme.isDark ? "#F08A9C" : "#8E1F3B") : theme.muted
                                 }
                             }
@@ -164,12 +164,12 @@ SettingsPage {
                                         width: parent.width - pct.implicitWidth
                                         elide: Text.ElideRight
                                         text: modelData.label
-                                        font.family: "Inter"; font.pixelSize: 11; color: theme.muted
+                                        font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: theme.muted
                                     }
                                     Text {
                                         id: pct
                                         text: modelData.text
-                                        font.family: "Inter"; font.pixelSize: 11; font.weight: Font.DemiBold
+                                        font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); font.weight: Font.DemiBold
                                         color: modelData.low ? (theme.isDark ? "#F08A9C" : "#8E1F3B") : theme.ink
                                     }
                                 }
@@ -219,7 +219,7 @@ SettingsPage {
                                 elide: Text.ElideRight
                                 text: [qsTr("Job %1").arg(modelData.id), modelData.state, modelData.progress,
                                        modelData.owner, modelData.size, modelData.time].filter(x => x).join(" · ")
-                                font.family: "Inter"; font.pixelSize: 12; color: theme.ink
+                                font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.ink
                             }
                             Btn {
                                 id: cancelBtn
@@ -256,7 +256,7 @@ SettingsPage {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: qsTr("Add a printer")
-                font.family: "Inter"; font.pixelSize: 16; font.weight: Font.Bold; color: theme.ink
+                font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
             }
             Row {
                 anchors.right: parent.right
@@ -270,7 +270,7 @@ SettingsPage {
             visible: printers.searching
             topPadding: 8; bottomPadding: 8
             text: qsTr("Looking for printers…")
-            font.family: "Inter"; font.pixelSize: 13; color: theme.muted
+            font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.muted
         }
         Repeater {
             model: printers.found
@@ -295,7 +295,7 @@ SettingsPage {
                         visible: modelData.added
                         anchors.verticalCenter: parent.verticalCenter
                         text: qsTr("Added")
-                        font.family: "Inter"; font.pixelSize: 13; font.weight: Font.DemiBold; color: theme.muted
+                        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); font.weight: Font.DemiBold; color: theme.muted
                     }
                 }
             }
@@ -308,7 +308,7 @@ SettingsPage {
             text: printers.found.length === 0
                   ? qsTr("No printers found. Check that the printer is on, and connected with USB or to the same network as this Pi.")
                   : qsTr("Not in the list? Check that the printer is on, and connected with USB or to the same network as this Pi.")
-            font.family: "Inter"; font.pixelSize: 12; color: theme.muted
+            font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
         }
     }
 }

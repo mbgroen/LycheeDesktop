@@ -19,7 +19,7 @@ Rectangle {
         id: input
         anchors { fill: parent; leftMargin: 10; rightMargin: 10 }
         verticalAlignment: TextInput.AlignVCenter
-        font { family: Theme.font; pixelSize: 13 }
+        font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale) }
         color: Theme.ink
         selectionColor: Theme.accent
         clip: true

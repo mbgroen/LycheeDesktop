@@ -54,13 +54,13 @@ Rectangle {
                 width: parent.width; elide: Text.ElideRight
                 text: root.notification ? (root.notification.appName || I18n.tr("Notification")) + "  ·  " + Notifs.timeAgo(Notifs.times[root.notification.id]) : ""
                 color: Theme.inkMuted
-                font { family: Theme.font; pixelSize: 11; weight: Font.Medium }
+                font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale); weight: Font.Medium }
             }
             Text {
                 width: parent.width; wrapMode: Text.WordWrap; maximumLineCount: 2; elide: Text.ElideRight
                 text: root.notification ? root.notification.summary : ""
                 color: Theme.ink
-                font { family: Theme.font; pixelSize: 14; weight: Font.DemiBold }
+                font { family: Theme.font; pixelSize: Math.round(14 * Theme.textScale); weight: Font.DemiBold }
             }
             Text {
                 width: parent.width; wrapMode: Text.WordWrap; maximumLineCount: 4; elide: Text.ElideRight
@@ -68,7 +68,7 @@ Rectangle {
                 text: root.notification ? root.notification.body : ""
                 textFormat: Text.StyledText
                 color: Theme.ink
-                font { family: Theme.font; pixelSize: 13 }
+                font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale) }
             }
             Flow {
                 width: parent.width
@@ -82,7 +82,7 @@ Rectangle {
                         required property var modelData
                         width: label.implicitWidth + 20; height: 28; radius: 9
                         color: btn.containsMouse ? Theme.accentSoft : Theme.subtle
-                        Text { id: label; anchors.centerIn: parent; text: modelData.text; color: Theme.accentDark; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold } }
+                        Text { id: label; anchors.centerIn: parent; text: modelData.text; color: Theme.accentDark; font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold } }
                         MouseArea { id: btn; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: modelData.invoke() }
                     }
                 }

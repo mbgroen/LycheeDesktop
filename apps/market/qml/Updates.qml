@@ -14,7 +14,7 @@ Item {
             text: market.checking ? qsTr("Looking for updates…")
                 : market.updates.length === 0 ? qsTr("Everything is up to date.")
                 : qsTr("%n update(s) ready to install.", "", market.updates.length)
-            font.family: "Inter"; font.pixelSize: 14; color: win.ink
+            font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); color: win.ink
         }
         Btn { id: check; label: qsTr("Check again"); onClicked: market.refresh(); anchors.verticalCenter: parent.verticalCenter }
         Btn {
@@ -47,7 +47,7 @@ Item {
                 anchors { left: logo.right; leftMargin: 12; right: version.left; rightMargin: 12; verticalCenter: parent.verticalCenter }
                 elide: Text.ElideRight
                 text: row.modelData.name
-                font.family: "Inter"; font.pixelSize: 14; font.weight: Font.DemiBold; color: win.ink
+                font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold; color: win.ink
             }
             Text {
                 id: version
@@ -56,7 +56,7 @@ Item {
                                              || row.modelData.fromShort === row.modelData.toShort
                 text: full ? (row.modelData.from ? row.modelData.from + "  →  " : "") + row.modelData.to
                            : (row.modelData.fromShort ? row.modelData.fromShort + "  →  " : "") + row.modelData.toShort
-                font.family: "Inter"; font.pixelSize: 12; color: win.muted
+                font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: win.muted
             }
         }
     }

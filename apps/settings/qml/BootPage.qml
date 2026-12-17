@@ -15,12 +15,12 @@ SettingsPage {
     component Heading: Text {
         topPadding: 18
         bottomPadding: 2
-        font.family: "Inter"; font.pixelSize: 12; font.weight: Font.Bold
+        font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.Bold
         font.capitalization: Font.AllUppercase; font.letterSpacing: 0.6
         color: theme.muted
     }
     component Value: Text {
-        font.family: "Inter"; font.pixelSize: 14; font.weight: Font.DemiBold; color: theme.ink
+        font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold; color: theme.ink
         horizontalAlignment: Text.AlignRight
     }
     component Bar: Rectangle {
@@ -93,13 +93,13 @@ SettingsPage {
                 spacing: 8
                 Row {
                     spacing: 8
-                    Text { text: modelData.title; font.family: "Inter"; font.pixelSize: 14; font.weight: Font.DemiBold; color: theme.ink }
-                    Text { text: modelData.size; font.family: "Inter"; font.pixelSize: 13; color: theme.muted }
+                    Text { text: modelData.title; font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold; color: theme.ink }
+                    Text { text: modelData.size; font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.muted }
                     Rectangle {
                         visible: modelData.system
                         width: sysText.implicitWidth + 14; height: 20; radius: 10; color: theme.soft
                         anchors.verticalCenter: parent.verticalCenter
-                        Text { id: sysText; anchors.centerIn: parent; text: qsTr("System"); font.family: "Inter"; font.pixelSize: 11; font.weight: Font.DemiBold; color: theme.dark }
+                        Text { id: sysText; anchors.centerIn: parent; text: qsTr("System"); font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); font.weight: Font.DemiBold; color: theme.dark }
                     }
                 }
                 Repeater {
@@ -113,7 +113,7 @@ SettingsPage {
                             width: 200
                             elide: Text.ElideRight
                             text: modelData.name + (modelData.fstype ? "  ·  " + modelData.fstype : "")
-                            font.family: "Inter"; font.pixelSize: 13; color: theme.ink
+                            font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.ink
                         }
                         Text {
                             anchors.top: partName.bottom
@@ -121,7 +121,7 @@ SettingsPage {
                             width: 200
                             elide: Text.ElideRight
                             text: modelData.mount || qsTr("not in use")
-                            font.family: "Inter"; font.pixelSize: 11; color: theme.muted
+                            font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: theme.muted
                         }
                         Bar {
                             visible: modelData.fraction >= 0
@@ -139,7 +139,7 @@ SettingsPage {
                             anchors.right: parent.right
                             anchors.verticalCenter: parent.verticalCenter
                             text: modelData.usage || modelData.size
-                            font.family: "Inter"; font.pixelSize: 12; color: theme.muted
+                            font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
                         }
                     }
                 }
@@ -152,7 +152,7 @@ SettingsPage {
         topPadding: 10
         wrapMode: Text.WordWrap
         text: qsTr("Copying this SD card to an SSD is not in Lychee yet. Raspberry Pi's SD Card Copier or rpi-clone can do it.")
-        font.family: "Inter"; font.pixelSize: 12; color: theme.muted
+        font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
     }
 
     // ---- backup ----------------------------------------------------------------

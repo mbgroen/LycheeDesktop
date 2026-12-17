@@ -14,7 +14,7 @@ SettingsPage {
                 width: 200
                 height: 36
                 text: system.state.hostname
-                font.family: "Inter"; font.pixelSize: 13
+                font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale)
                 validator: RegularExpressionValidator { regularExpression: /[A-Za-z0-9-]{1,63}/ }
                 background: Rectangle { radius: 11; color: theme.field; border.color: nameField.activeFocus ? theme.accent : "transparent" }
                 onAccepted: system.setHostname(text)
@@ -99,7 +99,7 @@ SettingsPage {
     component PasswordField: TextField {
         width: 240; height: 36
         echoMode: TextInput.Password
-        font.family: "Inter"; font.pixelSize: 13
+        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale)
         background: Rectangle { radius: 11; color: theme.field; border.color: parent.activeFocus ? theme.accent : "transparent" }
     }
 }

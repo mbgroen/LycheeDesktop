@@ -336,6 +336,21 @@ Window {
                         }
                     }
                 }
+                // No monitor: you see this over VNC, in a window of your own size
+                Item { width: 1; height: 6; visible: setup.virtualScreen }
+                Title { visible: setup.virtualScreen; text: qsTr("How big is the window you use?") }
+                Hint {
+                    visible: setup.virtualScreen
+                    text: qsTr("No monitor is connected, so you see Lychee over VNC. Choose a size that fits your VNC window; it changes at once. You can change it later in Settings → Screens.")
+                }
+                Seg {
+                    visible: setup.virtualScreen
+                    width: Math.min(pages.width, 560)
+                    options: [{ value: "1280x720", label: "1280 × 720" }, { value: "1600x900", label: "1600 × 900" },
+                              { value: "1920x1080", label: "1920 × 1080" }, { value: "2560x1440", label: "2560 × 1440" }]
+                    value: setup.screenSize
+                    onPicked: (value) => setup.setScreenSize(value)
+                }
             }
 
             // 5. You
@@ -346,7 +361,7 @@ Window {
                 spacing: 6
                 property bool nameEdited: false
                 Title { text: qsTr("About you") }
-                Hint { text: qsTr("You log in to your Pi with this name and password.") ; bottomPadding: 6 }
+                Hint { text: qsTr("You log in to your Pi with this name and password. Over VNC the connection closes once when you start: connect again and log in with this name and password.") ; bottomPadding: 6 }
                 FieldLabel { text: qsTr("Your name") }
                 Field { id: fullName; placeholderText: qsTr("For example Anna de Vries")
                         onTextChanged: if (!you.nameEdited) userName.text = setup.suggestUserName(text)

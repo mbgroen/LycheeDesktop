@@ -25,7 +25,7 @@ PanelWindow {
         Logo { size: 22 }
         Text {
             text: "Lychee"
-            font { family: Theme.font; pixelSize: 14; weight: Font.DemiBold }
+            font { family: Theme.font; pixelSize: Math.round(14 * Theme.textScale); weight: Font.DemiBold }
             color: Theme.ink
             anchors.verticalCenter: parent.verticalCenter
         }
@@ -39,14 +39,14 @@ PanelWindow {
         onClicked: ShellState.toggleCalendar()
         Text {
             text: Qt.locale().toString(clock.date, "ddd d MMM")
-            font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+            font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold }
             color: Theme.ink
             anchors.verticalCenter: parent.verticalCenter
         }
         Rectangle { width: 4; height: 4; radius: 2; color: Theme.inkMuted; anchors.verticalCenter: parent.verticalCenter }
         Text {
             text: Qt.formatTime(clock.date, "HH:mm")
-            font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+            font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold }
             color: Theme.ink
             anchors.verticalCenter: parent.verticalCenter
         }
@@ -78,7 +78,7 @@ PanelWindow {
             Icon { path: Icons.download; color: Theme.accentDark; size: 16; stroke: 2 }
             Text {
                 text: SoftwareUpdates.count
-                font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+                font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold }
                 color: Theme.accentDark
                 anchors.verticalCenter: parent.verticalCenter
             }
@@ -91,7 +91,7 @@ PanelWindow {
             Icon { path: Health.level > 0 ? Icons.warning : Icons.thermometer; color: parent.tint; size: 16 }
             Text {
                 text: SystemInfo.temperature + "°"
-                font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+                font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold }
                 color: parent.tint
                 anchors.verticalCenter: parent.verticalCenter
             }
@@ -138,7 +138,7 @@ PanelWindow {
                 width: Math.max(16, badge.implicitWidth + 8); height: 16; radius: 8
                 color: Theme.accent
                 border.color: Theme.card
-                Text { id: badge; anchors.centerIn: parent; text: Notifs.unread > 9 ? "9+" : Notifs.unread; color: "white"; font { family: Theme.font; pixelSize: 10; weight: Font.Bold } }
+                Text { id: badge; anchors.centerIn: parent; text: Notifs.unread > 9 ? "9+" : Notifs.unread; color: "white"; font { family: Theme.font; pixelSize: Math.round(10 * Theme.textScale); weight: Font.Bold } }
             }
         }
     }
@@ -211,7 +211,7 @@ PanelWindow {
                 anchors.centerIn: parent
                 text: root.hintText(root.hintKey)
                 color: Theme.onInk
-                font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+                font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.Medium }
             }
         }
     }

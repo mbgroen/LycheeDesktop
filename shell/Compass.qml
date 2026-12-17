@@ -69,7 +69,7 @@ PanelWindow {
             TextInput {
                 id: input
                 anchors { left: parent.left; leftMargin: 48; right: esc.left; rightMargin: 12; verticalCenter: parent.verticalCenter }
-                font { family: Theme.font; pixelSize: 18; weight: Font.Medium }
+                font { family: Theme.font; pixelSize: Math.round(18 * Theme.textScale); weight: Font.Medium }
                 color: Theme.ink
                 selectionColor: Theme.accentSoft
                 selectedTextColor: Theme.ink
@@ -97,7 +97,7 @@ PanelWindow {
                 anchors { right: parent.right; rightMargin: 14; verticalCenter: parent.verticalCenter }
                 width: 38; height: 24; radius: 7
                 color: Theme.subtle
-                Text { anchors.centerIn: parent; text: "Esc"; color: Theme.inkMuted; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold } }
+                Text { anchors.centerIn: parent; text: "Esc"; color: Theme.inkMuted; font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold } }
             }
         }
 
@@ -123,7 +123,7 @@ PanelWindow {
                 leftPadding: 12
                 text: section.toUpperCase()
                 color: Theme.inkMuted
-                font { family: Theme.font; pixelSize: 11; weight: Font.DemiBold; letterSpacing: 0.8 }
+                font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale); weight: Font.DemiBold; letterSpacing: 0.8 }
             }
 
             delegate: Rectangle {
@@ -151,12 +151,12 @@ PanelWindow {
                     Text {
                         width: parent.width; elide: Text.ElideRight
                         text: row.modelData.name; color: Theme.ink
-                        font { family: Theme.font; pixelSize: 14; weight: Font.DemiBold }
+                        font { family: Theme.font; pixelSize: Math.round(14 * Theme.textScale); weight: Font.DemiBold }
                     }
                     Text {
                         width: parent.width; elide: Text.ElideRight
                         text: row.modelData.sub; color: Theme.inkMuted
-                        font { family: Theme.font; pixelSize: 12 }
+                        font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale) }
                     }
                 }
                 Text {
@@ -164,7 +164,7 @@ PanelWindow {
                     anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
                     text: "↵ " + (row.modelData.kind === "calc" ? I18n.tr("Copy") : row.modelData.kind === "action" ? I18n.tr("Run") : I18n.tr("Open"))
                     color: Theme.accentDark
-                    font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
+                    font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold }
                 }
                 MouseArea {
                     id: hover
@@ -184,7 +184,7 @@ PanelWindow {
                 wrapMode: Text.WordWrap
                 text: I18n.tr("Nothing found for “%1”.").arg(root.query.trim())
                 color: Theme.inkMuted
-                font { family: Theme.font; pixelSize: 14 }
+                font { family: Theme.font; pixelSize: Math.round(14 * Theme.textScale) }
             }
         }
 
@@ -223,7 +223,7 @@ PanelWindow {
                     text: root.selected ? root.selected.desc : ""
                     color: Theme.inkMuted
                     lineHeight: 1.25
-                    font { family: Theme.font; pixelSize: 14 }
+                    font { family: Theme.font; pixelSize: Math.round(14 * Theme.textScale) }
                 }
 
                 // For makers: the command behind the app
@@ -239,7 +239,7 @@ PanelWindow {
                         elide: Text.ElideRight
                         text: root.selected ? "$ " + root.selected.command.replace(/\s*%[fFuUick]/g, "") : ""
                         color: Theme.ink
-                        font { family: "JetBrains Mono, DejaVu Sans Mono, monospace"; pixelSize: 12 }
+                        font { family: "JetBrains Mono, DejaVu Sans Mono, monospace"; pixelSize: Math.round(12 * Theme.textScale) }
                     }
                 }
 
@@ -253,7 +253,7 @@ PanelWindow {
                         anchors.centerIn: parent
                         text: !root.selected ? "" : root.selected.kind === "calc" ? I18n.tr("Copy") : root.selected.kind === "action" ? I18n.tr("Run") : I18n.tr("Open")
                         color: "white"
-                        font { family: Theme.font; pixelSize: 14; weight: Font.DemiBold }
+                        font { family: Theme.font; pixelSize: Math.round(14 * Theme.textScale); weight: Font.DemiBold }
                     }
                     MouseArea {
                         id: openMouse
@@ -282,8 +282,8 @@ PanelWindow {
                     Row {
                         required property var modelData
                         spacing: 6
-                        Text { text: modelData[0]; color: Theme.ink; font { family: Theme.font; pixelSize: 12; weight: Font.Bold } }
-                        Text { text: modelData[1]; color: Theme.inkMuted; font { family: Theme.font; pixelSize: 12 } }
+                        Text { text: modelData[0]; color: Theme.ink; font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.Bold } }
+                        Text { text: modelData[1]; color: Theme.inkMuted; font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale) } }
                     }
                 }
             }
@@ -291,7 +291,7 @@ PanelWindow {
                 anchors { right: parent.right; rightMargin: 22; verticalCenter: parent.verticalCenter }
                 text: I18n.tr("Also: sums (12*7) and actions (theme, screenshot)")
                 color: Theme.inkMuted
-                font { family: Theme.font; pixelSize: 12 }
+                font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale) }
             }
         }
     }

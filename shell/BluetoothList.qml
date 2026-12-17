@@ -48,14 +48,14 @@ Rectangle {
                 Text {
                     text: "Bluetooth"
                     color: Theme.ink
-                    font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+                    font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold }
                 }
                 Text {
                     text: !Bluetooth.enabled ? I18n.tr("Is off")
                         : Bluetooth.adapter.discovering ? I18n.tr("Looking for devices…")
                         : I18n.tr("Choose a device")
                     color: Theme.inkMuted
-                    font { family: Theme.font; pixelSize: 11 }
+                    font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale) }
                 }
             }
             Switch {
@@ -88,7 +88,7 @@ Rectangle {
                     width: parent.width
                     wrapMode: Text.WordWrap
                     color: Theme.ink
-                    font { family: Theme.font; pixelSize: 12 }
+                    font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale) }
                     text: {
                         const r = ask.req;
                         if (!r) return "";
@@ -116,7 +116,7 @@ Rectangle {
                         id: code
                         anchors { fill: parent; leftMargin: 10; rightMargin: 10 }
                         verticalAlignment: TextInput.AlignVCenter
-                        font { family: Theme.font; pixelSize: 13 }
+                        font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale) }
                         color: Theme.ink
                         clip: true
                         maximumLength: 16
@@ -135,7 +135,7 @@ Rectangle {
                         Text {
                             anchors.centerIn: parent
                             text: ask.req && ask.req.type === "display" ? I18n.tr("Stop") : I18n.tr("No")
-                            color: Theme.ink; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
+                            color: Theme.ink; font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold }
                         }
                         MouseArea {
                             anchors.fill: parent; cursorShape: Qt.PointingHandCursor
@@ -155,7 +155,7 @@ Rectangle {
                         Text {
                             anchors.centerIn: parent
                             text: ask.req && ask.req.type === "authorize" ? I18n.tr("Allow") : ask.needsInput ? I18n.tr("Pair") : I18n.tr("Yes")
-                            color: "white"; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
+                            color: "white"; font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold }
                         }
                         MouseArea {
                             anchors.fill: parent; cursorShape: Qt.PointingHandCursor
@@ -175,7 +175,7 @@ Rectangle {
             x: 8; topPadding: 6; bottomPadding: 2
             text: I18n.tr("My devices")
             color: Theme.inkMuted
-            font { family: Theme.font; pixelSize: 11; weight: Font.DemiBold }
+            font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale); weight: Font.DemiBold }
         }
         Repeater {
             model: Bluetooth.enabled ? Bluetooth.paired : []
@@ -196,7 +196,7 @@ Rectangle {
                             width: col.width - 150; elide: Text.ElideRight
                             text: dev.modelData.name
                             color: Theme.ink
-                            font { family: Theme.font; pixelSize: 13; weight: dev.modelData.connected ? Font.Bold : Font.Medium }
+                            font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: dev.modelData.connected ? Font.Bold : Font.Medium }
                             anchors.verticalCenter: parent.verticalCenter
                         }
                     }
@@ -204,7 +204,7 @@ Rectangle {
                         anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
                         text: root.status(dev.modelData)
                         color: Bluetooth.failed === dev.modelData.address ? "#C93C3C" : Theme.accentDark
-                        font { family: Theme.font; pixelSize: 11; weight: Font.DemiBold }
+                        font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale); weight: Font.DemiBold }
                     }
                     MouseArea {
                         id: devMouse
@@ -227,7 +227,7 @@ Rectangle {
                         Text {
                             anchors.centerIn: parent
                             text: dev.modelData.connected ? I18n.tr("Disconnect") : I18n.tr("Connect")
-                            color: "white"; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
+                            color: "white"; font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold }
                         }
                         MouseArea {
                             anchors.fill: parent; cursorShape: Qt.PointingHandCursor
@@ -241,7 +241,7 @@ Rectangle {
                     Rectangle {
                         width: 90; height: 28; radius: 8
                         color: Theme.subtle
-                        Text { anchors.centerIn: parent; text: I18n.tr("Forget"); color: Theme.ink; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold } }
+                        Text { anchors.centerIn: parent; text: I18n.tr("Forget"); color: Theme.ink; font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold } }
                         MouseArea {
                             anchors.fill: parent; cursorShape: Qt.PointingHandCursor
                             onClicked: { root.openDevice = ""; dev.modelData.forget(); }
@@ -259,7 +259,7 @@ Rectangle {
             width: col.width - 16
             wrapMode: Text.WordWrap
             color: Theme.inkMuted
-            font { family: Theme.font; pixelSize: 11; weight: Bluetooth.nearby.length > 0 ? Font.DemiBold : Font.Normal }
+            font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale); weight: Bluetooth.nearby.length > 0 ? Font.DemiBold : Font.Normal }
         }
         Repeater {
             model: Bluetooth.enabled ? Bluetooth.nearby.slice(0, 8) : []
@@ -276,7 +276,7 @@ Rectangle {
                         width: col.width - 150; elide: Text.ElideRight
                         text: near.modelData.name
                         color: Theme.ink
-                        font { family: Theme.font; pixelSize: 13; weight: Font.Medium }
+                        font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.Medium }
                         anchors.verticalCenter: parent.verticalCenter
                     }
                 }
@@ -284,7 +284,7 @@ Rectangle {
                     anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
                     text: root.status(near.modelData) || (nearMouse.containsMouse ? I18n.tr("pair") : "")
                     color: Bluetooth.failed === near.modelData.address ? "#C93C3C" : Theme.accentDark
-                    font { family: Theme.font; pixelSize: 11; weight: Font.DemiBold }
+                    font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale); weight: Font.DemiBold }
                 }
                 MouseArea {
                     id: nearMouse

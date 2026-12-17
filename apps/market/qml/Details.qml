@@ -37,14 +37,14 @@ Flickable {
                 Text {
                     width: parent.width; wrapMode: Text.WordWrap
                     text: page.app.summary || ""
-                    font.family: "Inter"; font.pixelSize: 14; color: win.muted
+                    font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); color: win.muted
                 }
                 Row {
                     spacing: 8
                     Rectangle {
                         visible: (page.app.source || "") !== ""
                         height: 22; radius: 11; width: srcText.implicitWidth + 16; color: theme.subtle
-                        Text { id: srcText; anchors.centerIn: parent; text: qsTr("From %1").arg(page.app.source || ""); font.family: "Inter"; font.pixelSize: 11; font.weight: Font.DemiBold; color: win.muted }
+                        Text { id: srcText; anchors.centerIn: parent; text: qsTr("From %1").arg(page.app.source || ""); font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); font.weight: Font.DemiBold; color: win.muted }
                     }
                     Rectangle {
                         visible: !!page.app.installed
@@ -52,13 +52,13 @@ Flickable {
                         Text {
                             id: instText; anchors.centerIn: parent
                             text: page.app.versionShort ? qsTr("Installed · %1").arg(page.app.versionShort) : qsTr("Installed")
-                            font.family: "Inter"; font.pixelSize: 11; font.weight: Font.DemiBold; color: theme.dark
+                            font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); font.weight: Font.DemiBold; color: theme.dark
                         }
                     }
                     Rectangle {
                         visible: !page.app.installed && !!page.app.candidate
                         height: 22; radius: 11; width: verText.implicitWidth + 16; color: theme.subtle
-                        Text { id: verText; anchors.centerIn: parent; text: qsTr("Version %1").arg(page.app.candidateShort || ""); font.family: "Inter"; font.pixelSize: 11; font.weight: Font.DemiBold; color: win.muted }
+                        Text { id: verText; anchors.centerIn: parent; text: qsTr("Version %1").arg(page.app.candidateShort || ""); font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); font.weight: Font.DemiBold; color: win.muted }
                     }
                 }
             }
@@ -88,7 +88,7 @@ Flickable {
                 Text {
                     visible: page.mine
                     text: market.progress + "%"
-                    font.family: "Inter"; font.pixelSize: 14; font.weight: Font.DemiBold; color: theme.dark
+                    font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold; color: theme.dark
                 }
             }
         }
@@ -110,7 +110,7 @@ Flickable {
             visible: text !== ""
             text: page.app.description || ""
             lineHeight: 1.3
-            font.family: "Inter"; font.pixelSize: 14; color: win.ink
+            font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); color: win.ink
         }
 
         Column {
@@ -121,19 +121,19 @@ Flickable {
                 textFormat: Text.StyledText
                 linkColor: theme.dark
                 onLinkActivated: link => Qt.openUrlExternally(link)
-                font.family: "Inter"; font.pixelSize: 13
+                font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale)
                 MouseArea { anchors.fill: parent; acceptedButtons: Qt.NoButton; cursorShape: Qt.PointingHandCursor }
             }
             Text {
                 text: qsTr("Package: %1").arg(win.open)
-                font.family: "Inter"; font.pixelSize: 12; color: win.muted
+                font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: win.muted
             }
             Text {   // the full version numbers, for whoever wants them
                 visible: !!(page.app.version || page.app.candidate)
                 text: page.app.version && page.app.candidate && page.app.version !== page.app.candidate
                       ? qsTr("Version: %1 (available: %2)").arg(page.app.version).arg(page.app.candidate)
                       : qsTr("Version: %1").arg(page.app.version || page.app.candidate || "")
-                font.family: "Inter"; font.pixelSize: 12; color: win.muted
+                font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: win.muted
             }
         }
     }

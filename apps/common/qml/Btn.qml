@@ -33,7 +33,7 @@ Rectangle {
             id: label
             text: root.label
             font.family: "Inter"
-            font.pixelSize: 13
+            font.pixelSize: Math.round(13 * theme.textScale)
             font.weight: Font.DemiBold
             color: root.primary || root.dark ? "white" : theme.dark
             anchors.verticalCenter: parent.verticalCenter

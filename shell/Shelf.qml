@@ -83,7 +83,7 @@ PanelWindow {
                 TextInput {
                     id: input
                     anchors { left: glass.right; leftMargin: 10; right: toCompass.left; rightMargin: 6; verticalCenter: parent.verticalCenter }
-                    font { family: Theme.font; pixelSize: 14; weight: Font.Medium }
+                    font { family: Theme.font; pixelSize: Math.round(14 * Theme.textScale); weight: Font.Medium }
                     color: Theme.ink
                     selectionColor: Theme.accentSoft
                     selectedTextColor: Theme.ink

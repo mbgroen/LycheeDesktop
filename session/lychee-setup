@@ -16,6 +16,9 @@
 #                                        the image's placeholder user gets this name, a login shell
 #                                        and the password on stdin; then the theme
 #
+#   lychee-setup screen-size 1600x900    the size of the virtual screen of a Pi without a monitor
+#                                        (for VNC; see lychee-screen-size)
+#
 #   lychee-setup --dry-run …             only print what would be done (also when Setup is not needed)
 set -eu
 
@@ -122,8 +125,15 @@ case "$cmd" in
         echo "$theme" > "$home/.config/lychee/theme"
         chown "$name:$(id -gn "$name")" "$home/.config/lychee/theme"
     fi ;;
+  screen-size)
+    case "${1:-}" in 1280x720|1600x900|1920x1080|2560x1440) ;; *) no "Unknown screen size." ;; esac
+    if [ "$dry" = 1 ]; then
+        echo "would write $1 to /etc/lychee/screen-size"
+    else
+        mkdir -p /etc/lychee && echo "$1" > /etc/lychee/screen-size
+    fi ;;
   *)
     echo "Usage: lychee-setup [--dry-run] needed | language CODE | keyboard LAYOUT | timezone ZONE" >&2
-    echo "       | wifi-country XX | wifi-list | wifi-connect SSID | user NAME FULLNAME THEME" >&2
+    echo "       | wifi-country XX | wifi-list | wifi-connect SSID | user NAME FULLNAME THEME | screen-size WxH" >&2
     exit 2 ;;
 esac

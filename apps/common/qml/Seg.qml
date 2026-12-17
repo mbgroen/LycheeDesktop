@@ -33,7 +33,7 @@ Rectangle {
                     anchors.centerIn: parent
                     text: modelData.label
                     font.family: "Inter"
-                    font.pixelSize: 13
+                    font.pixelSize: Math.round(13 * theme.textScale)
                     font.weight: chosen ? Font.DemiBold : Font.Normal
                     color: chosen ? theme.dark : theme.muted
                 }

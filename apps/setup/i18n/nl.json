@@ -26,7 +26,6 @@
   "Choose a theme": "Kies een thema",
   "The theme colours the desktop, window frames and apps, with a landscape to match.": "Het thema kleurt het bureaublad, de vensterranden en de apps, met een landschap dat erbij past.",
   "About you": "Over jou",
-  "You log in to your Pi with this name and password.": "Met deze naam en dit wachtwoord log je in op je Pi.",
   "Your name": "Je naam",
   "For example Anna de Vries": "Bijvoorbeeld Anna de Vries",
   "User name": "Gebruikersnaam",
@@ -55,5 +54,8 @@
   "Making your account…": "Je account maken…",
   "Starting Lychee Desktop…": "Lychee Desktop starten…",
   "The desktop did not start: %s": "Het bureaublad startte niet: %s",
-  "Your account is ready, but logging in did not work. Restart the Pi and log in.": "Je account is klaar, maar inloggen lukte niet. Herstart de Pi en log in."
+  "Your account is ready, but logging in did not work. Restart the Pi and log in.": "Je account is klaar, maar inloggen lukte niet. Herstart de Pi en log in.",
+  "How big is the window you use?": "Hoe groot is het venster dat je gebruikt?",
+  "No monitor is connected, so you see Lychee over VNC. Choose a size that fits your VNC window; it changes at once. You can change it later in Settings → Screens.": "Er is geen monitor aangesloten, dus je ziet Lychee via VNC. Kies een grootte die in je VNC-venster past; die verandert meteen. Later kun je hem aanpassen in Instellingen → Schermen.",
+  "You log in to your Pi with this name and password. Over VNC the connection closes once when you start: connect again and log in with this name and password.": "Met deze naam en dit wachtwoord log je in op je Pi. Via VNC wordt de verbinding één keer verbroken als je begint: maak opnieuw verbinding en log in met deze naam en dit wachtwoord."
 }

@@ -1,0 +1,56 @@
+#!/usr/bin/python3
+"""Gives a Pi without a monitor a screen of a sensible size.
+
+With no monitor, labwc makes one virtual screen (NOOP-1, or HEADLESS-…) that
+you see over VNC. Its own size, 1920 × 1080, looks small in a VNC window. This
+sets the size chosen in Setup (/etc/lychee/screen-size), or else 1600 × 900,
+unless you chose a size in Settings → Screens yourself (kanshi keeps that).
+
+Run from the autostart of the session and of Setup, after kanshi.
+"""
+
+import json
+import re
+import subprocess
+import time
+from pathlib import Path
+
+SIZES = ("1280x720", "1600x900", "1920x1080", "2560x1440")
+DEFAULT = "1600x900"
+CHOICE = Path("/etc/lychee/screen-size")
+KANSHI = Path.home() / ".config" / "kanshi" / "config"
+
+
+def outputs():
+    for _ in range(10):        # labwc may still be starting
+        try:
+            r = subprocess.run(["wlr-randr", "--json"], capture_output=True, text=True, timeout=5)
+            if r.returncode == 0:
+                return [o for o in json.loads(r.stdout or "[]") if o.get("enabled", True)]
+        except (OSError, ValueError, subprocess.SubprocessError):
+            pass
+        time.sleep(0.5)
+    return []
+
+
+def main():
+    outs = outputs()
+    if not outs or not all(o["name"].startswith(("NOOP", "HEADLESS")) for o in outs):
+        return              # a real monitor: it has its own best size
+    try:
+        own = KANSHI.read_text()
+    except OSError:
+        own = ""
+    if any(re.search(r'output\s+"?' + re.escape(o["name"]), own) for o in outs):
+        return              # chosen in Settings → Screens
+    try:
+        size = CHOICE.read_text().strip()
+    except OSError:
+        size = ""
+    size = size if size in SIZES else DEFAULT
+    for o in outs:
+        subprocess.run(["wlr-randr", "--output", o["name"], "--custom-mode", size], capture_output=True)
+
+
+if __name__ == "__main__":
+    main()
