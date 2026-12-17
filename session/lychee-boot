@@ -182,6 +182,27 @@ def copy_options(fstype):
 # each one keeps what the other one is waiting with.
 
 PENDING_FLAG = "/run/rpi-eeprom-update-pending"
+# On a Pi 5 (and with RPI_EEPROM_USE_FLASHROM) the bootloader is written at once
+# ("immediate" in the flag) instead of waiting as pieeprom.upd, and the running
+# bootloader keeps telling the old settings until the next restart. So the boot
+# order we wrote is noted here (in /run, so a restart forgets it) for Settings.
+WRITTEN_ORDER = "/run/lychee-boot-order"
+
+
+def written_at_once():
+    try:
+        with open(PENDING_FLAG) as f:
+            return f.read().startswith("immediate")
+    except OSError:
+        return False
+
+
+def written_order():
+    try:
+        with open(WRITTEN_ORDER) as f:
+            return f.read().strip() if written_at_once() else ""
+    except OSError:
+        return ""
 
 
 def pending_image():
@@ -224,6 +245,9 @@ def set_order(value, steps):
     if not image:      # nothing waiting: the way raspi-config does it
         option = "B1" if value in ("0xf461", "0xf41") else "B2"
         do(["raspi-config", "nonint", "do_boot_order", option], steps)
+        if steps is None and not pending_image() and written_at_once():
+            with open(WRITTEN_ORDER, "w") as f:
+                f.write(value + "\n")
         return
     config = run(["rpi-eeprom-config", image]).stdout
     if boot_order_of(config) == value:
@@ -262,10 +286,12 @@ def main():
         set_order(order_value(value), steps)
     elif command == "firmware":
         if value == "cancel":
+            if written_at_once() and not pending_image():
+                fail("The bootloader is already written; there is nothing to cancel.")
             do(["rpi-eeprom-update", "-r"], steps)
         elif value == "update":
             image = pending_image()
-            waiting = boot_order_of(run(["rpi-eeprom-config", image]).stdout) if image else ""
+            waiting = boot_order_of(run(["rpi-eeprom-config", image]).stdout) if image else written_order()
             do(["rpi-eeprom-update", "-a"], steps)
             if waiting and steps is None:     # keep a boot order that was waiting
                 set_order(waiting, steps)

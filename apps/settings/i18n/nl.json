@@ -259,5 +259,7 @@
   "Some left": "Nog wat",
   "Page %(page)s of %(total)s": "Pagina %(page)s van %(total)s",
   "%s pages done": "%s pagina's klaar",
-  "On hold": "Vastgehouden"
+  "On hold": "Vastgehouden",
+  "Writing the new order to the bootloader… This takes a few seconds.": "De nieuwe volgorde wordt in de bootloader geschreven… Dit duurt een paar seconden.",
+  "A change is written to the bootloader and works when the Pi starts again.": "Er is een wijziging in de bootloader geschreven; die werkt zodra de Pi opnieuw start."
 }
