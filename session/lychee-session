@@ -37,7 +37,13 @@ export XDG_SESSION_DESKTOP=lychee
 # Graphics settings the Raspberry Pi desktop also uses.
 if command -v raspi-config >/dev/null && raspi-config nonint is_pi; then
     export WLR_DRM_FORCE_LIBLIFTOFF=1
-    raspi-config nonint gpu_has_mmu || export WLR_RENDERER=pixman
+    if raspi-config nonint gpu_has_mmu; then
+        # The Pi's GPU offers OpenGL 3.1; apps that ask for 3.3 (Stellarium) work
+        # on it when it says 3.3, as on the Raspberry Pi desktop
+        export MESA_GL_VERSION_OVERRIDE=3.3
+    else
+        export WLR_RENDERER=pixman
+    fi
 fi
 
 # Where the shell and settings are: the installed package in /usr/share/lychee,

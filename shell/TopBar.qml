@@ -179,6 +179,7 @@ PanelWindow {
             return "Bluetooth: " + Bluetooth.connected.map(d => d.name).join(", ");
         if (key === "sound") {
             if (!Audio.ready) return I18n.tr("No sound device");
+            if (Audio.none) return I18n.tr("No speakers: connect them over USB, Bluetooth or a monitor's HDMI");
             if (Audio.muted) return I18n.tr("Sound muted");
             return I18n.tr("Sound %1% · scroll to change").arg(Math.round(Audio.volume * 100));
         }

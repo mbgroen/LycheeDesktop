@@ -25,6 +25,20 @@ Singleton {
         "lychee-settings":   { name: I18n.tr("Settings"),    icon: Icons.sliders,  tint: "#5B6072", words: words("settings preferences control centre screen resolution theme language keyboard name login") }
     })
 
+    // Tools that come with Raspberry Pi OS but that Lychee Desktop does itself,
+    // or that would undo its look: not shown in Compass and the search of the Dock.
+    // - Qt5/Qt6 settings, Openbox settings, LXSession default apps, screen settings
+    //   (lxrandr), the shutdown dialog: Settings and the top bar do this, and
+    //   lychee-theme writes the Qt, GTK and window settings again at every login
+    //   and theme change
+    // - Zutty (a terminal that needs a screen with OpenGL), Run (gui-runcmd: Compass
+    //   runs commands), the settings of Mousepad (they are in its own menu),
+    //   ImageMagick's viewer (opens with a file, not on its own)
+    readonly property var hidden: ["qt5ct", "qt6ct", "obconf", "lxsession-default-apps", "lxsession-edit",
+        "lxrandr", "pishutdown", "zutty", "gui-runcmd", "org.xfce.mousepad-settings",
+        "display-im7.q16", "display-im6.q16", "lxappearance", "lxinput"]
+    function isHidden(id) { return hidden.includes(id); }
+
     // The standard apps in the Dock, in this order.
     // For code: Visual Studio Code when it is installed, otherwise Geany (lighter, always there).
     readonly property string codeEditor: DesktopEntries.byId("code") ? "code" : "geany"

@@ -22,6 +22,7 @@ Singleton {
         const out = [];
         for (const e of DesktopEntries.applications.values) {
             if (e.noDisplay) continue;
+            if (Apps.isHidden(e.id)) continue;
             const k = Apps.info(e.id);
             const name = k ? k.name : e.name;
             let s = 1;
