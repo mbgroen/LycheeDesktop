@@ -59,6 +59,7 @@ ShellRoot {
     QuickPanel { screen: Quickshell.screens[0] }
     CalendarPanel { screen: Quickshell.screens[0] }
     Toasts { screen: Quickshell.screens[0] }
+    LockScreen {}
 
     // Open or close the calendar:  qs -p <folder> ipc call calendar toggle
     IpcHandler {

@@ -21,6 +21,7 @@ Singleton {
     property real shelfHeight: 0        // show an icon's explanation without the mouse (for tests)
 
     signal shelfStop()
+    signal lockRequested()             // lock the screen (LockScreen.qml)
     signal shelfType(string text)      // for tests: put text in the search field                 // empty the search field of the shelf
     function openCompassWith(text) { compassQuery = text; quickOpen = false; calendarOpen = false; compassOpen = true; }
     function toggleCompass() { quickOpen = false; calendarOpen = false; compassOpen = !compassOpen; }
