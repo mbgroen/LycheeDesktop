@@ -55,7 +55,7 @@ The first plan was a distribution of its own, based on Debian. On 16 December 20
 │  Lychee Shell:  top bar pills · shelf · Compass ·            │  ← our own (QML on Quickshell)
 │                 quick panel · notifications · lock screen     │
 ├──────────────────────────────────────────────────────────────┤
-│  Themes: Lychee · Blueberry · Kiwi  (QML, GTK, Qt, labwc)    │  ← our own
+│  Themes: Lychee · Blueberry · Kiwi · Orange · Plum           │  ← our own
 ├──────────────────────────────────────────────────────────────┤
 │  Session "Lychee Desktop": labwc with our settings           │  ← our own
 ├──────────────────────────────────────────────────────────────┤
@@ -175,13 +175,15 @@ We use the apps of Raspberry Pi OS and give them a friendly name and our own ico
 
 ### 3.6 Themes
 
-Three colour themes, applied the same way everywhere:
+Five colour themes, applied the same way everywhere:
 
 | Theme | Accent | Dark accent | Soft |
 |---|---|---|---|
 | **Lychee** (default) | `#B8304F` | `#8E1F3B` | `#FBE4EA` |
 | **Blueberry** | `#3559C7` | `#233C8C` | `#E1E8FA` |
 | **Kiwi** | `#11806A` | `#0B5E4E` | `#DDEFEA` |
+| **Orange** | `#C95A14` | `#9A3F0A` | `#FCE8D8` |
+| **Plum** | `#7B3FA0` | `#582A75` | `#EEE3F5` |
 
 Each theme consists of a **QML theme** for the shell and our own apps (`shell/Theme.qml`), a **GTK 3/4 theme** for Chromium and other GTK apps, a **Qt Widgets style**, a **labwc theme** for window frames, a **wallpaper** and **fonts** (Inter, Space Grotesk, JetBrains Mono).
 

@@ -40,6 +40,8 @@ THEMES = [
     {"name": "Lychee", "accent": "#B8304F", "soft": "#FBE4EA", "hill": "#7E2E4A"},
     {"name": "Blueberry", "accent": "#3559C7", "soft": "#E1E8FA", "hill": "#33406E"},
     {"name": "Kiwi", "accent": "#11806A", "soft": "#DDEFEA", "hill": "#2C5D4A"},
+    {"name": "Orange", "accent": "#C95A14", "soft": "#FCE8D8", "hill": "#97401A"},
+    {"name": "Plum", "accent": "#7B3FA0", "soft": "#EEE3F5", "hill": "#4E2A68"},
 ]
 
 # Languages offered first: those Raspberry Pi OS itself is translated into.

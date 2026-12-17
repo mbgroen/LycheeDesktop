@@ -133,7 +133,7 @@ fi
 # colour to apps that start after this. The session sets ADW_DISABLE_PORTAL, so
 # libadwaita reads these settings itself, light or dark too.
 case "$name" in
-    Blueberry) adw=blue ;; Kiwi) adw=green ;; *) adw=pink ;;
+    Blueberry) adw=blue ;; Kiwi) adw=green ;; Orange) adw=orange ;; Plum) adw=purple ;; *) adw=pink ;;
 esac
 gsettings set org.gnome.desktop.interface accent-color "$adw" 2>/dev/null || true
 if [ "$mode" = dark ]; then scheme=prefer-dark; else scheme=default; fi
