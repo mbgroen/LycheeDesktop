@@ -51,14 +51,14 @@ Flickable {
                         height: 22; radius: 11; width: instText.implicitWidth + 16; color: theme.soft
                         Text {
                             id: instText; anchors.centerIn: parent
-                            text: page.app.version ? qsTr("Installed · %1").arg(page.app.version) : qsTr("Installed")
+                            text: page.app.versionShort ? qsTr("Installed · %1").arg(page.app.versionShort) : qsTr("Installed")
                             font.family: "Inter"; font.pixelSize: 11; font.weight: Font.DemiBold; color: theme.dark
                         }
                     }
                     Rectangle {
                         visible: !page.app.installed && !!page.app.candidate
                         height: 22; radius: 11; width: verText.implicitWidth + 16; color: "#F1F2F6"
-                        Text { id: verText; anchors.centerIn: parent; text: qsTr("Version %1").arg(page.app.candidate || ""); font.family: "Inter"; font.pixelSize: 11; font.weight: Font.DemiBold; color: win.muted }
+                        Text { id: verText; anchors.centerIn: parent; text: qsTr("Version %1").arg(page.app.candidateShort || ""); font.family: "Inter"; font.pixelSize: 11; font.weight: Font.DemiBold; color: win.muted }
                     }
                 }
             }
@@ -126,6 +126,13 @@ Flickable {
             }
             Text {
                 text: qsTr("Package: %1").arg(win.open)
+                font.family: "Inter"; font.pixelSize: 12; color: win.muted
+            }
+            Text {   // the full version numbers, for whoever wants them
+                visible: !!(page.app.version || page.app.candidate)
+                text: page.app.version && page.app.candidate && page.app.version !== page.app.candidate
+                      ? qsTr("Version: %1 (available: %2)").arg(page.app.version).arg(page.app.candidate)
+                      : qsTr("Version: %1").arg(page.app.version || page.app.candidate || "")
                 font.family: "Inter"; font.pixelSize: 12; color: win.muted
             }
         }

@@ -31,7 +31,8 @@ ListView {
                 Text {
                     anchors.baseline: parent.children[0].baseline
                     visible: !!row.modelData.version
-                    text: row.modelData.version || ""
+                    // the short version; the full one while the pointer is on the row
+                    text: (hover.containsMouse ? row.modelData.version : row.modelData.versionShort) || ""
                     font.family: "Inter"; font.pixelSize: 12; color: win.muted
                 }
             }

@@ -39,7 +39,9 @@ Item {
             width: ListView.view.width
             height: 48
             radius: 12
-            color: "transparent"
+            color: hover.containsMouse ? "#F6F7FA" : "transparent"
+            // Short versions; the full ones while the pointer is on the row.
+            MouseArea { id: hover; anchors.fill: parent; hoverEnabled: true }
             AppLogo { id: logo; x: 10; anchors.verticalCenter: parent.verticalCenter; size: 30; source: row.modelData.icon; name: row.modelData.name }
             Text {
                 anchors { left: logo.right; leftMargin: 12; right: version.left; rightMargin: 12; verticalCenter: parent.verticalCenter }
@@ -50,7 +52,10 @@ Item {
             Text {
                 id: version
                 anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
-                text: (row.modelData.from ? row.modelData.from + "  →  " : "") + row.modelData.to
+                readonly property bool full: hover.containsMouse
+                                             || row.modelData.fromShort === row.modelData.toShort
+                text: full ? (row.modelData.from ? row.modelData.from + "  →  " : "") + row.modelData.to
+                           : (row.modelData.fromShort ? row.modelData.fromShort + "  →  " : "") + row.modelData.toShort
                 font.family: "Inter"; font.pixelSize: 12; color: win.muted
             }
         }
