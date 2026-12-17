@@ -83,7 +83,7 @@ Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain
 | Notifications | Pop-ups and a list (our own notification service) | ✓ |
 | Bluetooth, brightness, dark/light | In the quick panel | later |
 | Login screen | Our own LightDM greeter in QML (`apps/greeter`): the landscape of the last theme, the time, the people of the Pi, a choice of language, the Pi's name on the network, restart and turn off | ✓ |
-| Lock screen | In the same style, with `ext-session-lock` | phase 3 |
+| Lock screen | In the style of the login screen (landscape, time, date, who is logged in, password), with `ext-session-lock`; the password is checked with PAM (`/etc/pam.d/lychee-lock`, which includes `login`). Locks from Compass ("Lock"), the quick panel, Super+L, before the Pi sleeps and on `loginctl lock-session`. Idle: `swayidle` turns the screens off with `wlopm` and locks, as chosen in Settings → Screens (default: off after 10 minutes, locked when the screen turns off); Settings → Login and start can also lock right after an automatic login. The choices are in `~/.config/lychee/lock.json`; the shell (`LockScreen.qml`) applies a change at once. The lock screen itself (`shell/lock.qml`) is a small Quickshell program of its own, drawn in software: labwc on the Pi shows lock surfaces drawn by the graphics chip garbled. If it ever stops without the password, the screens stay locked (black) and the shell starts it again; a reload of the shell never unlocks. raspi-config's "Screen blanking" writes to `~/.config/labwc/autostart`, which the Lychee session does not run, so the two never fight: in Lychee, Settings decides | ✓ |
 
 ### 3.3 Our own apps
 

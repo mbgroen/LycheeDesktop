@@ -22,6 +22,7 @@ PanelWindow {
 
     readonly property var powerActions: [
         { key: "settings", icon: Icons.sliders, label: I18n.tr("Settings"), app: "lychee-settings" },   // opens at once
+        { key: "lock", icon: Icons.lock, label: I18n.tr("Lock"), lock: true },   // locks at once
         { key: "logout", icon: Icons.logout, label: I18n.tr("Log out"),
           question: I18n.tr("Log out? Open apps will be closed."), yes: I18n.tr("Log out"),
           command: ["labwc", "--exit"] },
@@ -658,6 +659,9 @@ PanelWindow {
                                             const e = DesktopEntries.byId(action.modelData.app);
                                             root.close();
                                             if (e) e.execute();
+                                        } else if (action.modelData.lock) {
+                                            root.close();
+                                            ShellState.lockRequested();
                                         } else root.confirm = action.modelData;
                                     }
                                 }

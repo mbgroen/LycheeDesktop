@@ -23,7 +23,7 @@ for dir in shell session themes branding apps; do
     cp -R "$src/$dir" "$share/$dir"
 done
 find "$share" \( -name '__pycache__' -o -name '*.pyc' -o -name '.DS_Store' \) -prune -exec rm -rf {} +
-rm -f "$share"/session/*.sudoers
+rm -f "$share"/session/*.sudoers "$share"/session/*.pam
 
 # The session, started by the login screen
 install -D -m 755 "$src/session/lychee-session" "$root/usr/bin/lychee-session"
@@ -43,6 +43,8 @@ if [ "$(id -u)" = 0 ]; then visudo -c -q -f "$root/etc/sudoers.d/lychee-desktop"
 # Login screen, menu, icons
 install -D -m 644 "$src/session/lychee.desktop" "$root/usr/share/wayland-sessions/lychee.desktop"
 install -D -m 644 "$src/session/lychee-greeter.desktop" "$root/usr/share/xgreeters/lychee-greeter.desktop"
+# How the lock screen checks your password
+install -D -m 644 "$src/session/lychee-lock.pam" "$root/etc/pam.d/lychee-lock"
 install -D -m 644 "$src/branding/lychee.svg" "$root/usr/share/icons/hicolor/scalable/apps/lychee.svg"
 mkdir -p "$root/usr/share/applications"
 for app in "$src"/apps/*/lychee-*.desktop; do

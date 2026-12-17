@@ -103,5 +103,19 @@
   "Your password": "Je wachtwoord",
   "Your password is changed.": "Je wachtwoord is gewijzigd.",
   "development version": "ontwikkelversie",
-  "unknown error": "onbekende fout"
+  "unknown error": "onbekende fout",
+  "Turning off and locking": "Uitzetten en vergrendelen",
+  "Turn the screen off after": "Scherm uitzetten na",
+  "When you have not used the mouse or keyboard for this long.": "Als je de muis en het toetsenbord zo lang niet hebt gebruikt.",
+  "Never": "Nooit",
+  "%1 minutes": "%1 minuten",
+  "1 hour": "1 uur",
+  "Lock": "Vergrendelen",
+  "The screen never turns off, so it does not lock by itself either.": "Het scherm gaat nooit uit, dus het vergrendelt ook niet vanzelf.",
+  "After that, your password unlocks the screen. Lock at once with Super+L.": "Daarna ontgrendel je het scherm met je wachtwoord. Meteen vergrendelen kan met Super+L.",
+  "When the screen turns off": "Als het scherm uitgaat",
+  "After %1 minutes": "Na %1 minuten",
+  "After 1 hour": "Na 1 uur",
+  "Ask for the password anyway": "Toch om het wachtwoord vragen",
+  "Starts with the lock screen, so the Pi starts by itself but nobody else can use it.": "Begint met het vergrendelscherm: de Pi start vanzelf, maar een ander kan er niet bij."
 }
