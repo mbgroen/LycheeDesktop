@@ -8,6 +8,7 @@ Installed-Size: @SIZE@
 Depends: quickshell (>= 0.3),
  labwc,
  xwayland,
+ x11-xserver-utils,
  kanshi,
  wlr-randr,
  swayidle,
