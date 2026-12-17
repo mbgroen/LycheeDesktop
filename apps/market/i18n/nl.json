@@ -53,5 +53,7 @@
   "You are not allowed to install software. Ask the owner of this Pi.": "Je mag geen software installeren. Vraag het de eigenaar van deze Pi.",
   "Installed · %1": "Geïnstalleerd · %1",
   "Version %1": "Versie %1",
-  "Required": "Vereist"
+  "Required": "Vereist",
+  "Version: %1": "Versie: %1",
+  "Version: %1 (available: %2)": "Versie: %1 (beschikbaar: %2)"
 }

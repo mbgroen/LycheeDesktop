@@ -84,6 +84,15 @@ def installed_packages():
     return found
 
 
+def short_version(version):
+    """The part of a version a person cares about: 1:7.4.2-1+deb13u1 gives 7.4.2, and
+    0.6.2~202612171201.9f404da (a Lychee build) gives 0.6.2."""
+    v = version.split(":", 1)[-1]                       # the epoch
+    v = re.sub(r"~\d{12}\.[0-9a-f]+(\.modified)?$", "", v)   # our build stamp
+    v = re.split(r"[-+]", v, maxsplit=1)[0]             # Debian's revision and extras
+    return v or version
+
+
 def candidate_version(package):
     """The version apt would install, or ""."""
     out = subprocess.run(["apt-cache", "policy", "--", package], capture_output=True, text=True,
@@ -292,6 +301,8 @@ class Market(QObject):
         package = d["package"]
         d["version"] = self._installed.get(package, "")
         d["candidate"] = candidate_version(package)
+        d["versionShort"] = short_version(d["version"])
+        d["candidateShort"] = short_version(d["candidate"])
         d["keep"] = package in KEEP
         return d
 
@@ -311,7 +322,9 @@ class Market(QObject):
                 rows.append((0 if name.startswith(q.lower()) else 1, name, summary))
             rows.sort()
             self.packagesFound.emit([{"package": n, "summary": s, "installed": n in self._installed,
-                                      "version": self._installed.get(n, ""), "keep": n in KEEP}
+                                      "version": self._installed.get(n, ""),
+                                      "versionShort": short_version(self._installed.get(n, "")),
+                                      "keep": n in KEEP}
                                      for _r, n, s in rows[:200]])
         threading.Thread(target=work, daemon=True).start()
 
@@ -325,7 +338,9 @@ class Market(QObject):
         self.updatesChanged.emit()
 
         def work():
-            self._checked.emit([{"package": p, "from": a, "to": b} for p, a, b in pending_updates()])
+            self._checked.emit([{"package": p, "from": a, "to": b,
+                                "fromShort": short_version(a), "toShort": short_version(b)}
+                               for p, a, b in pending_updates()])
         threading.Thread(target=work, daemon=True).start()
 
     def _take_updates(self, rows):
