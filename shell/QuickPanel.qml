@@ -104,14 +104,6 @@ PanelWindow {
                         onToggled: Notifs.doNotDisturb = !Notifs.doNotDisturb
                     }
                 }
-                Tile {   // light or dark; "automatic" (by the time of day) is chosen in Settings
-                    width: (parent.width - 10) / 2
-                    icon: Icons.contrast
-                    title: I18n.tr("Dark mode")
-                    subtitle: Theme.mode === "auto" ? I18n.tr("Automatic") : Theme.isDark ? I18n.tr("On") : I18n.tr("Off")
-                    on: Theme.isDark
-                    onToggled: Theme.setMode(Theme.isDark ? "light" : "dark")
-                }
 
                 // ---------- Wi-Fi networks ----------
                 Rectangle {
@@ -297,7 +289,7 @@ PanelWindow {
                     }
                 }
 
-                // ---------- More tiles ----------
+                // ---------- Bluetooth and dark mode ----------
                 Row {
                     width: parent.width
                     spacing: 10
@@ -312,15 +304,13 @@ PanelWindow {
                         expanded: ShellState.bluetoothOpen
                         onExpand: { ShellState.wifiListOpen = false; ShellState.remoteOpen = false; ShellState.bluetoothOpen = !ShellState.bluetoothOpen; }
                     }
-                    Tile {
+                    Tile {   // light or dark; "automatic" (by the time of day) is chosen in Settings
                         width: Bluetooth.available ? (parent.width - 10) / 2 : parent.width
-                        icon: Icons.remote
-                        title: I18n.tr("Remote")
-                        subtitle: Remote.summary
-                        on: Remote.anyOn
-                        expandable: true
-                        expanded: ShellState.remoteOpen
-                        onExpand: { ShellState.wifiListOpen = false; ShellState.bluetoothOpen = false; ShellState.remoteOpen = !ShellState.remoteOpen; }
+                        icon: Icons.contrast
+                        title: I18n.tr("Dark mode")
+                        subtitle: Theme.mode === "auto" ? I18n.tr("Automatic") : Theme.isDark ? I18n.tr("On") : I18n.tr("Off")
+                        on: Theme.isDark
+                        onToggled: Theme.setMode(Theme.isDark ? "light" : "dark")
                     }
                 }
 
@@ -330,7 +320,18 @@ PanelWindow {
                     width: parent.width
                 }
 
-                // ---------- Op afstand ----------
+                Tile {
+                    width: parent.width
+                    icon: Icons.remote
+                    title: I18n.tr("Remote")
+                    subtitle: Remote.summary
+                    on: Remote.anyOn
+                    expandable: true
+                    expanded: ShellState.remoteOpen
+                    onExpand: { ShellState.wifiListOpen = false; ShellState.bluetoothOpen = false; ShellState.remoteOpen = !ShellState.remoteOpen; }
+                }
+
+                // ---------- Remote access ----------
                 Rectangle {
                     visible: ShellState.remoteOpen
                     width: parent.width
