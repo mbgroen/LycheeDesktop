@@ -463,13 +463,23 @@ class Screens(QObject):
                 current_value = (f"{current['width']}x{current['height']}@{current['refresh']:.3f}"
                                  if current else "")
             name = " ".join(x for x in (o.get("make"), o.get("model")) if x and x != "Unknown")
+            # The size on the desktop: the resolution, turned and divided by the scale
+            w, h = (current["width"], current["height"]) if current else (1920, 1080)
+            if o.get("transform", "normal") in ("90", "270", "flipped-90", "flipped-270"):
+                w, h = h, w
+            scale = o.get("scale", 1.0) or 1.0
             outputs.append({
+                "width": round(w / scale), "height": round(h / scale), "label": name or o["name"],
                 "name": o["name"], "virtual": virtual,
                 "title": _("No screen connected") if virtual else (name or o["name"]),
                 "mode": current_value, "modes": modes,
                 "scale": round(o.get("scale", 1.0), 2), "transform": o.get("transform", "normal"),
                 "x": o.get("position", {}).get("x", 0), "y": o.get("position", {}).get("y", 0),
             })
+        virtual = [o for o in outputs if o["virtual"]]
+        if len(virtual) > 1:      # only in tests: several screens without a monitor
+            for i, o in enumerate(virtual, 1):
+                o["title"] = o["label"] = _("Virtual screen %s") % i
         self._outputs = outputs
         self.changed.emit()
 
@@ -501,6 +511,63 @@ class Screens(QObject):
         if transform in ("normal", "90", "180", "270"):
             self._apply(name, "--transform", transform)
 
+    # -- several screens: where they are, mirroring, and the main screen ------------
+    @Slot("QVariantList")
+    def setPositions(self, places):
+        """places: [{name, x, y}] in desktop pixels; all at once, so they never overlap halfway."""
+        names = {o["name"] for o in self._outputs}
+        args = []
+        for p in places:
+            if p.get("name") in names:
+                args += ["--output", p["name"], "--pos", "%d,%d" % (int(p["x"]), int(p["y"]))]
+        if not args:
+            return
+        wanted = {p["name"]: (int(p["x"]), int(p["y"])) for p in places if p.get("name") in names}
+        for _try in range(2):      # once more when labwc moved a screen while the others still moved
+            result = subprocess.run(["wlr-randr", *args], capture_output=True, text=True)
+            self.refresh()
+            if result.returncode != 0 or all(wanted[o["name"]] == (o["x"], o["y"]) for o in self._outputs
+                                             if o["name"] in wanted):
+                break
+        if result.returncode != 0:
+            self.failed.emit(_("That did not work: %s") % (result.stderr.strip() or _("unknown error")))
+        self._keep()
+
+    @Slot(bool)
+    def setMirror(self, on):
+        """Mirrored: every screen shows the same place. Not mirrored: side by side, left to right."""
+        if on:
+            self.setPositions([{"name": o["name"], "x": 0, "y": 0} for o in self._outputs])
+            return
+        x, places = 0, []
+        for o in sorted(self._outputs, key=lambda o: (o["name"] != self._main_name(), o["x"], o["name"])):
+            places.append({"name": o["name"], "x": x, "y": 0})
+            x += o["width"]
+        self.setPositions(places)
+
+    def _mirrored(self):
+        return len(self._outputs) > 1 and len({(o["x"], o["y"]) for o in self._outputs}) == 1
+
+    def _main_name(self):
+        try:
+            name = (CONFIG / "main-screen").read_text().strip()
+        except OSError:
+            name = ""
+        names = [o["name"] for o in self._outputs]
+        if name in names:
+            return name
+        # none chosen: the screen at the top left, as the shell does
+        first = min(self._outputs, key=lambda o: (o["x"], o["y"]), default=None)
+        return first["name"] if first else ""
+
+    @Slot(str)
+    def setMain(self, name):
+        """The shell watches this file and moves the top bar, the shelf and the panels."""
+        if any(o["name"] == name for o in self._outputs):
+            CONFIG.mkdir(parents=True, exist_ok=True)
+            (CONFIG / "main-screen").write_text(name + "\n")
+            self.changed.emit()
+
     def _keep(self):
         """Writes the kanshi settings: every set of screens we have seen, as it was last set."""
         try:
@@ -527,6 +594,8 @@ class Screens(QObject):
         QProcess.startDetached("sh", ["-c", "pkill -HUP -x kanshi || exec kanshi >/dev/null 2>&1"])
 
     outputs = Property("QVariantList", lambda self: self._outputs, notify=changed)
+    mirrored = Property(bool, _mirrored, notify=changed)
+    main = Property(str, _main_name, notify=changed)
 
 
 class Input(QObject):

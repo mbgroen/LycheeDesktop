@@ -2,6 +2,7 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
+import Quickshell.Io
 
 // State that several parts of the shell share.
 Singleton {
@@ -19,6 +20,24 @@ Singleton {
     readonly property var shelfResults: shelfQuery.trim() === "" ? [] : Search.search(shelfQuery)
     property real shelfWidth: 0
     property real shelfHeight: 0        // show an icon's explanation without the mouse (for tests)
+
+    // The main screen (Settings → Screens): the top bar, the shelf and the panels go
+    // there, and to screens that show the same place (mirrored). The screen at the top
+    // left when none is chosen or the chosen one is not connected.
+    property string mainName: ""
+    FileView {
+        path: Quickshell.env("HOME") + "/.config/lychee/main-screen"
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: mainName = text().trim()
+        onLoadFailed: mainName = ""
+    }
+    readonly property var mainScreen: Quickshell.screens.find(s => s.name === mainName)
+        ?? Quickshell.screens.slice().sort((a, b) => a.x - b.x || a.y - b.y)[0]
+    function showsBars(screen) {
+        const m = mainScreen;
+        return !m || screen === m || (screen.x === m.x && screen.y === m.y);
+    }
 
     signal shelfStop()
     signal lockRequested()             // lock the screen (LockScreen.qml)

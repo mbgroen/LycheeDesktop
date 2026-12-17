@@ -266,5 +266,13 @@
   "For the desktop, window titles and apps. To make everything larger, buttons too, change the size in Screens.": "Voor het bureaublad, venstertitels en apps. Wil je alles groter, ook knoppen, verander dan de grootte bij Schermen.",
   "Small": "Klein",
   "Extra large": "Extra groot",
-  "This is how text looks.": "Zo ziet tekst eruit."
+  "This is how text looks.": "Zo ziet tekst eruit.",
+  "Arrange": "Schikken",
+  "The screens show the same thing.": "De schermen laten hetzelfde zien.",
+  "Drag the screens to where they stand on your desk. The mouse moves from one to the other where they touch.": "Sleep de schermen naar waar ze op je bureau staan. De muis gaat van het ene naar het andere scherm waar ze elkaar raken.",
+  "Main screen": "Hoofdscherm",
+  "The top bar, the shelf and new panels go here.": "De bovenbalk, de plank en panelen komen hier.",
+  "Mirror the screens": "Schermen spiegelen",
+  "Every screen shows the same thing, for a projector or a second monitor that faces others.": "Elk scherm laat hetzelfde zien, voor een beamer of een tweede monitor die naar anderen gericht is.",
+  "Virtual screen %s": "Virtueel scherm %s"
 }
