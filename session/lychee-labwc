@@ -3,24 +3,33 @@
 
 Our own rc.xml and environment (in $LYCHEE_DIR/session/labwc) stay as they
 are; this copies them with your choices from the Settings app added
-(~/.config/lychee/input.json: mouse, touchpad, keyboard repeat, cursor size)
-and links the autostart. A running labwc reads the new rc.xml at once.
+(~/.config/lychee/input.json: mouse, touchpad, keyboard repeat, cursor size;
+~/.config/lychee/shortcuts.json: keyboard shortcuts, see shortcuts.json next
+to rc.xml) and links the autostart. A running labwc reads the new rc.xml at once.
 
 Run by lychee-session at every login, and by Settings after a change.
 """
 
 import json
 import os
+import re
+import shlex
 import signal
 import subprocess
 import sys
 from pathlib import Path
+from xml.sax.saxutils import quoteattr
 
 HOME = Path.home()
 SOURCE = Path(os.environ.get("LYCHEE_DIR") or
               (HOME / "lychee" if (HOME / "lychee" / "shell").is_dir() else "/usr/share/lychee")) / "session" / "labwc"
 TARGET = HOME / ".config" / "lychee" / "labwc"
 CHOICES = HOME / ".config" / "lychee" / "input.json"
+SHORTCUTS = HOME / ".config" / "lychee" / "shortcuts.json"
+# A labwc key: modifiers (W Super, C Ctrl, A Alt, S Shift) and a key name
+KEY = re.compile(r"^(?:[WCAS]-)*[A-Za-z0-9_]+$")
+APP_DIRS = [HOME / ".local" / "share" / "applications", Path("/usr/local/share/applications"),
+            Path("/usr/share/applications"), Path("/var/lib/flatpak/exports/share/applications")]
 
 # The choices and the values labwc understands, with the default first.
 DEFAULTS = {
@@ -56,6 +65,69 @@ def choices():
     return out
 
 
+def app_command(app_id):
+    """The command of an app's .desktop file, without the %f-like placeholders."""
+    if not re.fullmatch(r"[A-Za-z0-9_.+-]+\.desktop", app_id or ""):
+        return ""
+    for folder in APP_DIRS:
+        try:
+            text = (folder / app_id).read_text()
+        except OSError:
+            continue
+        entry = text.split("[Desktop Entry]", 1)[-1].split("\n[", 1)[0]
+        m = re.search(r"^Exec\s*=\s*(.+)$", entry, re.M)
+        if m:
+            try:
+                words = [w for w in shlex.split(m.group(1)) if not re.fullmatch(r"%[a-zA-Z]", w)]
+            except ValueError:
+                return ""
+            return shlex.join(words)
+    return ""
+
+
+def action_xml(action):
+    attrs = "".join(f" {k}={quoteattr(str(v))}" for k, v in action.items()
+                    if k != "name" and re.fullmatch(r"[a-zA-Z]+", k))
+    return f"<action name={quoteattr(str(action.get('name', 'None')))}{attrs}/>"
+
+
+def keybinds():
+    """The keyboard shortcuts of shortcuts.json, with your changes and the
+    shortcuts you added for apps, as labwc keybinds. A default key you moved
+    elsewhere is switched off, so it no longer does the old thing."""
+    try:
+        known = json.loads((SOURCE / "shortcuts.json").read_text())
+    except (OSError, ValueError):
+        known = []
+    try:
+        saved = json.loads(SHORTCUTS.read_text())
+    except (OSError, ValueError):
+        saved = {}
+    changed = saved.get("keys") if isinstance(saved.get("keys"), dict) else {}
+    binds, dropped = [], []
+    for s in known:
+        if s.get("fixed") or not s.get("actions"):
+            continue          # these stay as they are in rc.xml
+        keys = s.get("keys", [])
+        choice = changed.get(s.get("id"))
+        if isinstance(choice, str) and (choice == "" or KEY.match(choice)):
+            dropped += [k for k in keys if k != choice]
+            keys = [choice] if choice else []
+        actions = "".join(action_xml(a) for a in s["actions"] if isinstance(a, dict))
+        binds += [(k, actions) for k in keys]
+    for a in saved.get("apps", []) if isinstance(saved.get("apps"), list) else []:
+        if not isinstance(a, dict) or not KEY.match(str(a.get("key", ""))):
+            continue
+        command = app_command(a.get("app"))
+        if command:
+            binds.append((a["key"], action_xml({"name": "Execute", "command": command})))
+    bound = {k.lower() for k, _a in binds}
+    lines = [f"    <keybind key={quoteattr(k)}><action name=\"None\"/></keybind>"
+             for k in dict.fromkeys(dropped) if k.lower() not in bound]
+    lines += [f"    <keybind key={quoteattr(k)}>{a}</keybind>" for k, a in binds]
+    return "\n".join(lines)
+
+
 def yes(on):
     return "yes" if on else "no"
 
@@ -67,6 +139,11 @@ def main():
                     "<keyboard>\n    <default/>\n"
                     f"    <repeatRate>{c['repeatRate']}</repeatRate>\n"
                     f"    <repeatDelay>{c['repeatDelay']}</repeatDelay>", 1)
+    shortcuts = keybinds()
+    if shortcuts:   # the last keybind for a key wins, so these come after ours in rc.xml
+        rc = rc.replace("  </keyboard>",
+                        "    <!-- Your choices in Settings → Keyboard shortcuts -->\n"
+                        + shortcuts + "\n  </keyboard>", 1)
     rc = rc.replace("<mouse>\n    <default/>",
                     "<mouse>\n    <default/>\n"
                     f"    <doubleClickTime>{c['doubleClickTime']}</doubleClickTime>", 1)

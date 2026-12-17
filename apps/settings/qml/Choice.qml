@@ -7,6 +7,7 @@ Item {
 
     property var options: []        // [{ value, label }]
     property string value: ""
+    property string placeholder: ""   // shown while nothing is chosen
     property bool busy: false
     signal picked(string value)
 
@@ -16,7 +17,7 @@ Item {
 
     readonly property string label: {
         const o = options.find(x => x.value === value);
-        return o ? o.label : value;
+        return o ? o.label : (value || placeholder);
     }
 
     Rectangle {
