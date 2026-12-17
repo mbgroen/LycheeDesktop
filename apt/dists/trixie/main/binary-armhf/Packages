@@ -1,65 +1,5 @@
 Package: lychee-desktop
 Architecture: all
-Version: 0.5.0~202612161959.4f2f4d0
-Priority: optional
-Section: x11
-Maintainer: Lychee Desktop <46729648+mbgroen@users.noreply.github.com>
-Installed-Size: 940
-Depends: quickshell (>= 0.3),
- labwc,
- kanshi,
- wlr-randr,
- lxsession,
- rpd-common,
- pixtrix-theme,
- pixtrix-icons,
- wayvnc,
- lightdm,
- sudo,
- libglib2.0-bin,
- libnotify-bin,
- network-manager,
- wireplumber,
- qrencode,
- fonts-inter,
- fonts-dejavu-core,
- raspi-config-core,
- raspi-utils-core,
- python3,
- python3-pyside6.qtquick,
- python3-pyside6.qtqml,
- python3-pyside6.qtgui,
- python3-lgpio,
- python3-gi,
- gir1.2-lightdm-1
-Recommends: rpi-connect,
- rpicam-apps-core,
- pciutils,
- python3-smbus2,
- python3-gpiozero,
- geany | code,
- chromium,
- rpi-chromium-mods,
- mousepad,
- vlc
-Filename: pool/main/l/lychee-desktop/lychee-desktop_0.5.0~202612161959.4f2f4d0_all.deb
-Size: 83768
-MD5sum: 0da475bf21e5c3d8e1a8d6f721848cd4
-SHA1: a96fa5139bdb675efed684e02cd25e20c7a5827e
-SHA256: 75db8ba2a7e85b37e663da6423a75098b7c413db903a8eaad68ece39518601ee
-SHA512: 83f2651af8485a3da3f09794df7f5f2ff27b1449764fa2dc79bf5b8df112d951c2bd9d95e543572a6a6be9c4e6d0628f55636dd9350a90b5a85c55677b7887ff
-Homepage: https://github.com/mbgroen/LycheeDesktop
-Description: Lychee Desktop, a playful desktop for Raspberry Pi OS Lite
- A desktop for the Raspberry Pi 4 and 5: the labwc window manager with
- Lychee Shell (top bar, shelf, Kompas, quick panel and notifications),
- three colour themes for the shell, window frames and apps, and Pi Lab
- for the GPIO pins and interfaces.
- .
- Made for Raspberry Pi OS Lite: it brings what it needs, becomes the
- desktop of the Pi and starts after the next restart.
-
-Package: lychee-desktop
-Architecture: all
 Version: 0.6.0~202612162059.211015a
 Priority: optional
 Section: x11
@@ -304,6 +244,83 @@ MD5sum: 5c84a870381616bbc3fc2c2161479b04
 SHA1: e361689686a03fc576d1eb218b15ba6984e55d9f
 SHA256: 10f7bd14d0a3fc7b6372d7571600aae8659e756029a8975b5c4da0a440456498
 SHA512: 460318ff99d5a704a695ae5095876847e4179e52ae8fade56249466d174504bf51736add2430e50067c49db37f43375bb746e80e60afbf043a5582c7cd258951
+Homepage: https://github.com/mbgroen/LycheeDesktop
+Description: Lychee Desktop, a playful desktop for Raspberry Pi OS Lite
+ A desktop for the Raspberry Pi 4 and 5: the labwc window manager with
+ Lychee Shell (top bar, shelf, Kompas, quick panel and notifications),
+ three colour themes for the shell, window frames and apps, and Pi Lab
+ for the GPIO pins and interfaces.
+ .
+ Made for Raspberry Pi OS Lite: it brings what it needs, becomes the
+ desktop of the Pi and starts after the next restart.
+
+Package: lychee-desktop
+Architecture: all
+Version: 0.7.0~202612171431.df82945
+Priority: optional
+Section: x11
+Maintainer: Lychee Desktop <46729648+mbgroen@users.noreply.github.com>
+Installed-Size: 1280
+Depends: quickshell (>= 0.3),
+ labwc,
+ kanshi,
+ wlr-randr,
+ swayidle,
+ wlopm,
+ lxsession,
+ rpd-common,
+ pixtrix-theme,
+ pixtrix-icons,
+ qt5ct,
+ qt6ct,
+ wayvnc,
+ lightdm,
+ sudo,
+ rsync,
+ libglib2.0-bin,
+ libnotify-bin,
+ network-manager,
+ bluez,
+ bluez-firmware,
+ brightness-udev,
+ wireplumber,
+ qrencode,
+ fonts-inter,
+ fonts-dejavu-core,
+ raspi-config-core,
+ raspi-utils-core,
+ python3,
+ python3-pyside6.qtquick,
+ python3-pyside6.qtqml,
+ python3-pyside6.qtgui,
+ python3-lgpio,
+ python3-gi,
+ gir1.2-lightdm-1,
+ rpd-wallpaper,
+ rpd-wallpaper-trixie
+Recommends: rpi-connect,
+ cups,
+ cups-client,
+ avahi-daemon,
+ ipp-usb,
+ pi-bluetooth,
+ geary,
+ gnome-calendar,
+ rpicam-apps-core,
+ pciutils,
+ python3-smbus2,
+ python3-gpiozero,
+ geany | code,
+ chromium,
+ rpi-chromium-mods,
+ mousepad,
+ vlc
+Filename: pool/main/l/lychee-desktop/lychee-desktop_0.7.0~202612171431.df82945_all.deb
+Size: 131112
+MD5sum: 21041137e53288145a27216d79e2db01
+SHA1: 565abcd785156528eab369b24c79bd89845fa64e
+SHA256: 6f0091d9fd7b1d36ce861175f2565f7beceedda67a023dea9700120140cf55f1
+SHA512: 2a6a2d7c2afac1e33490b79b6da138f13fbed4553e70f1f9fe6cdfaf23babf67fd676e5ef06e20d5064ceaa53057615649ce2dff44dc87c39922e3c0b44bd4bd
 Homepage: https://github.com/mbgroen/LycheeDesktop
 Description: Lychee Desktop, a playful desktop for Raspberry Pi OS Lite
  A desktop for the Raspberry Pi 4 and 5: the labwc window manager with
