@@ -1,0 +1,59 @@
+# Builds the Lychee Desktop image (tools/build-image.sh) on a GitHub Arm
+# runner. Publishing a release on GitHub (for example v0.8.0) attaches the
+# image and its checksum to that release. Started by hand (Actions → Image →
+# Run workflow), it keeps the image as a download of the run for a week.
+name: Image
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: image-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  image:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq parted zstd xz-utils e2fsprogs fdisk dpkg-dev
+          df -h "$RUNNER_TEMP"
+
+      - name: Build the package
+        run: |
+          version="$(cat packaging/VERSION)~$(date -u +%Y%m%d%H%M).$(git rev-parse --short HEAD)"
+          sh packaging/build.sh "$version" build
+
+      - name: Build the image
+        run: |
+          sudo sh tools/build-image.sh build/lychee-desktop_*_all.deb "$RUNNER_TEMP/image"
+          sudo rm -rf "$RUNNER_TEMP/image/work"
+          ls -l "$RUNNER_TEMP/image"
+
+      - name: Attach to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" "$RUNNER_TEMP"/image/*.img.* --clobber
+
+      - name: Keep as a download of this run
+        if: github.event_name != 'release'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lychee-desktop-image
+          path: ${{ runner.temp }}/image/*.img.*
+          compression-level: 0
+          retention-days: 7

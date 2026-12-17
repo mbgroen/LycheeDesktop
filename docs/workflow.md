@@ -19,7 +19,7 @@ feature/…          ●───●         ●───●            one topi
 
 | Branch | Purpose | Rules |
 |---|---|---|
-| `main` | The stable version. Everything in it works. Every push builds a package for the [package repository](technical-design.md#52-installing). | Only from `develop`, when a step is finished and tested. |
+| `main` | The stable version. Everything in it works. Every push builds a package for the [package repository](technical-design.md#52-installing); a release on GitHub also builds an image. | Only from `develop`, when a step is finished and tested. |
 | `develop` | Where the work comes together. This runs on the test Pi. | Only through pull requests from `feature/…` or `fix/…`. |
 | `feature/<topic>` | One new part, for example `feature/top-bar`. | Keep it small: three small ones rather than one big one. |
 | `fix/<topic>` | Fixing a bug, for example `fix/clock-time-zone`. | |
@@ -51,3 +51,13 @@ Themes: make the Kiwi colours lighter
 `0.x` during development. The version in `packaging/VERSION`, plus the time and commit, is the package version, for example `0.6.3~202612171207.cf7435d`: version 0.6.3, built on 17 December 2026 at 12:07 from commit `cf7435d`. A package built from local changes ends in `.modified`. Market shows only `0.6.3` and the full version on hover.
 
 Every change that reaches `main` raises the version in `packaging/VERSION`, so the Pis that run Lychee Desktop see it as an update.
+
+## Releases and the image
+
+A release is a version worth handing to others as an image. When `main` has the version you want:
+
+1. Claude makes the release on GitHub, with a tag after the version: `gh release create v0.8.0 --target main --title "Lychee Desktop 0.8.0" --notes "…"` (with `--prerelease` while it is a beta).
+2. GitHub Actions (workflow **Image**) builds the package and the image on an Arm machine of GitHub, in about half an hour.
+3. The image (`lychee-desktop-<version>-<date>-arm64.img.zst`) and its checksum (`.sha256`) appear under the release as downloads. Raspberry Pi Imager writes it with "Use custom".
+
+A test image without a release: Actions → Image → Run workflow. It is then a download of that run for a week.
