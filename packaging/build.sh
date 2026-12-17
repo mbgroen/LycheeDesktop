@@ -29,7 +29,7 @@ rm -f "$share"/session/*.sudoers "$share"/session/*.pam
 install -D -m 755 "$src/session/lychee-session" "$root/usr/bin/lychee-session"
 
 # Helpers that run as root, only through the sudo rules below
-for helper in lychee-access lychee-time lychee-interface lychee-system lychee-packages lychee-boot; do
+for helper in lychee-access lychee-time lychee-interface lychee-system lychee-packages lychee-printers lychee-boot; do
     install -D -m 755 "$src/session/$helper" "$root/usr/libexec/lychee/$helper"
 done
 mkdir -p "$root/etc/sudoers.d"
