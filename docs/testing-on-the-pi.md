@@ -145,10 +145,22 @@ The top bar shows the updates icon when `apt` has updates; Market's **Check agai
 ```bash
 tools/package.sh                  # on the Mac: build the package on the Pi, into build/
 # then on the Pi, with the package and this repository there:
-sudo tools/build-image.sh lychee-desktop_<version>_all.deb ~/images
+sudo tools/build-image.sh lychee-desktop_<version>_all.deb ~/images        # .img.zst
+sudo tools/build-image.sh --xz lychee-desktop_<version>_all.deb ~/images   # .img.xz, smaller but much slower
 ```
 
-Writing it to the SD card with Raspberry Pi Imager ("Use custom") works, but Imager then offers no settings for a user or Wi-Fi (see [Image](technical-design.md#54-image)). Until the image has a first start of its own, it needs a user, a login shell, SSH and Wi-Fi set on the card by hand. Then use `tools/boot.sh sd` and `tools/boot.sh ssd` to switch between the card and the SSD.
+Write it to the SD card with Raspberry Pi Imager ("Use custom"). Imager then offers no settings for a user or Wi-Fi (see [Image](technical-design.md#54-image)), so the Pi starts **Setup**: language, keyboard and time zone, Wi-Fi, theme, and your name and password; then it logs you in. Use `tools/boot.sh sd` and `tools/boot.sh ssd` to switch between the card and the SSD.
+
+### Setup without writing a card
+
+Setup can be tried in a window, without changing anything: the root helper only says what it would do (`--dry-run`), and the Wi-Fi list shows made-up networks.
+
+```bash
+python3 ~/lychee/apps/setup/setup.py --demo             # from the first step
+python3 ~/lychee/apps/setup/setup.py --demo --step 2    # from the Wi-Fi step (0-4)
+```
+
+The helper on its own: `lychee-setup needed` says whether a Pi still needs Setup (exit code 0); `lychee-setup --dry-run user anna "Anna" Kiwi` shows what it would do. It refuses everything else on a Pi where someone can log in.
 
 ## Screenshots for the documentation
 

@@ -1,0 +1,4 @@
+# Setup, for the first start of a Lychee Desktop image (see lychee-greeter-start).
+# Should it not start, the login screen takes over, so there is always a way out.
+sh -c 'python3 "${LYCHEE_DIR:-/usr/share/lychee}/apps/setup/setup.py" || exec python3 "${LYCHEE_DIR:-/usr/share/lychee}/apps/greeter/greeter.py"' &
+/usr/bin/kanshi &

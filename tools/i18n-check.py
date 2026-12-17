@@ -23,6 +23,8 @@ PARTS = {   # translation folder: the code that uses it
                            "session/labwc/shortcuts.json"],
     "apps/market/i18n": ["apps/market/*.py", "apps/market/qml/*.qml"],
     "apps/greeter/i18n": ["apps/greeter/*.py", "apps/greeter/qml/*.qml"],
+    # Setup also shows the drop-down list of Settings
+    "apps/setup/i18n": ["apps/setup/*.py", "apps/setup/qml/*.qml", "apps/settings/qml/Choice.qml"],
 }
 SHARED = "apps/common/i18n"   # the apps also use these translations
 STRING = r'"((?:[^"\\]|\\.)*)"'

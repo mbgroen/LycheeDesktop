@@ -29,7 +29,7 @@ rm -f "$share"/session/*.sudoers "$share"/session/*.pam
 install -D -m 755 "$src/session/lychee-session" "$root/usr/bin/lychee-session"
 
 # Helpers that run as root, only through the sudo rules below
-for helper in lychee-access lychee-time lychee-interface lychee-system lychee-packages lychee-printers lychee-boot; do
+for helper in lychee-access lychee-time lychee-interface lychee-system lychee-packages lychee-printers lychee-boot lychee-setup; do
     install -D -m 755 "$src/session/$helper" "$root/usr/libexec/lychee/$helper"
 done
 mkdir -p "$root/etc/sudoers.d"
@@ -40,7 +40,7 @@ mkdir -p "$root/etc/sudoers.d"
 chmod 440 "$root/etc/sudoers.d/lychee-desktop"
 if [ "$(id -u)" = 0 ]; then visudo -c -q -f "$root/etc/sudoers.d/lychee-desktop"; else sudo -n visudo -c -q -f "$root/etc/sudoers.d/lychee-desktop"; fi
 
-# Login screen, menu, icons
+# Login screen (or Setup on the first start of an image), menu, icons
 install -D -m 644 "$src/session/lychee.desktop" "$root/usr/share/wayland-sessions/lychee.desktop"
 install -D -m 644 "$src/session/lychee-greeter.desktop" "$root/usr/share/xgreeters/lychee-greeter.desktop"
 # How the lock screen checks your password
