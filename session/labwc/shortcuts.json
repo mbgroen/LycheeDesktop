@@ -6,6 +6,8 @@
    "actions": [{"name": "ToggleShowDesktop"}]},
   {"id": "terminal", "group": "desktop", "label": "Open the terminal", "keys": ["W-Return"],
    "actions": [{"name": "Execute", "command": "lab-sensible-terminal"}]},
+  {"id": "lock", "group": "desktop", "label": "Lock the screen", "keys": ["W-l"],
+   "actions": [{"name": "Execute", "command": "sh -c 'qs -p \"$LYCHEE_DIR/shell\" ipc call lock lock'"}]},
 
   {"id": "next-window", "group": "windows", "label": "Switch to the next window", "keys": ["A-Tab"],
    "actions": [{"name": "NextWindow"}]},
