@@ -61,10 +61,10 @@ ShellRoot {
         }
     }
 
-    Compass { screen: Quickshell.screens[0] }
-    QuickPanel { screen: Quickshell.screens[0] }
-    CalendarPanel { screen: Quickshell.screens[0] }
-    Toasts { screen: Quickshell.screens[0] }
+    Compass { screen: ShellState.mainScreen }
+    QuickPanel { screen: ShellState.mainScreen }
+    CalendarPanel { screen: ShellState.mainScreen }
+    Toasts { screen: ShellState.mainScreen }
     LockScreen {}
 
     // Open or close the calendar:  qs -p <folder> ipc call calendar toggle
@@ -110,9 +110,11 @@ ShellRoot {
             required property var modelData
 
             Wallpaper { screen: perScreen.modelData }
-            TopBar { screen: perScreen.modelData }
-            Shelf { screen: perScreen.modelData }
-            ShelfResults { screen: perScreen.modelData }
+            // The top bar and the shelf only on the main screen (and its mirrors)
+            readonly property bool bars: ShellState.showsBars(modelData)
+            TopBar { screen: perScreen.modelData; visible: perScreen.bars }
+            Shelf { screen: perScreen.modelData; visible: perScreen.bars }
+            ShelfResults { screen: perScreen.modelData; visible: perScreen.bars && ShellState.shelfQuery.trim() !== "" }
         }
     }
 }
