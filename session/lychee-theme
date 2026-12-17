@@ -141,7 +141,7 @@ gsettings set org.gnome.desktop.interface color-scheme "$scheme" 2>/dev/null || 
 # Text size (Settings → Appearance), 1 = normal: GTK apps through the
 # text-scaling-factor, Qt apps through the font size below, window titles
 # through lychee-labwc.
-text="$(cat "$HOME/.config/lychee/text-size" 2>/dev/null)"
+text="$(cat "$HOME/.config/lychee/text-size" 2>/dev/null || true)"   # none: the normal size
 case "$text" in 0.[89]*|1|1.*) ;; *) text=1 ;; esac
 gsettings set org.gnome.desktop.interface text-scaling-factor "$text" 2>/dev/null || true
 qtsize="$(awk -v t="$text" 'BEGIN { printf "%d", 11 * t + 0.5 }')"
