@@ -146,6 +146,62 @@ SettingsPage {
                         }
                     }
 
+                    // ink, toner and the rest: one bar each, in its own colour
+                    Flow {
+                        visible: card.p.supplies.length > 0
+                        x: 52
+                        width: cardColumn.width - 52
+                        spacing: 16
+                        Repeater {
+                            model: card.p.supplies
+                            delegate: Column {
+                                required property var modelData
+                                width: Math.max(96, Math.min(140, (parent.width - 48) / 4))   // four in a row when they fit
+                                spacing: 4
+                                Row {
+                                    width: parent.width
+                                    Text {
+                                        width: parent.width - pct.implicitWidth
+                                        elide: Text.ElideRight
+                                        text: modelData.label
+                                        font.family: "Inter"; font.pixelSize: 11; color: theme.muted
+                                    }
+                                    Text {
+                                        id: pct
+                                        text: modelData.text
+                                        font.family: "Inter"; font.pixelSize: 11; font.weight: Font.DemiBold
+                                        color: modelData.low ? (theme.isDark ? "#F08A9C" : "#8E1F3B") : theme.ink
+                                    }
+                                }
+                                Rectangle {
+                                    width: parent.width; height: 6; radius: 3
+                                    color: theme.track
+                                    Rectangle {   // a colour cartridge shows its colours side by side
+                                        width: parent.width * Math.max(0, modelData.level) / 100
+                                        height: parent.height; radius: 3
+                                        clip: true
+                                        color: modelData.colours[0]
+                                        border.width: modelData.colours[0] === "#000000" && theme.isDark ? 1 : 0
+                                        border.color: theme.faint
+                                        Row {
+                                            visible: modelData.colours.length > 1
+                                            anchors.fill: parent
+                                            Repeater {
+                                                id: hues
+                                                model: modelData.colours
+                                                Rectangle {
+                                                    required property string modelData
+                                                    width: parent.width / hues.count; height: parent.height
+                                                    color: modelData
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
                     // the queue: what is waiting to be printed
                     Repeater {
                         model: card.p.jobs
@@ -161,7 +217,7 @@ SettingsPage {
                                 anchors.rightMargin: 10
                                 anchors.verticalCenter: parent.verticalCenter
                                 elide: Text.ElideRight
-                                text: [qsTr("Job %1").arg(modelData.id), modelData.active ? qsTr("Printing") : qsTr("Waiting"),
+                                text: [qsTr("Job %1").arg(modelData.id), modelData.state, modelData.progress,
                                        modelData.owner, modelData.size, modelData.time].filter(x => x).join(" · ")
                                 font.family: "Inter"; font.pixelSize: 12; color: theme.ink
                             }
