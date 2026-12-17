@@ -62,7 +62,7 @@ You see the test window on the Pi's screen, or over VNC.
 
 ## Compass
 
-Compass opens with a click on the search field in the shelf or on the Lychee logo, or with **Super+Space** or **Alt+Space**. Pressing and releasing only the Super key (Windows or Command key) also works, but in the test window only if the normal desktop does not use that key itself. Over VNC from a Mac it depends on the VNC app whether the Command key gets through.
+Typing in the search field of the shelf shows the best results right above the shelf; the compass button in that field, Tab, or Enter on an empty field open Compass. Compass also opens with a click on the Lychee logo, or with **Super+Space** or **Alt+Space**. Pressing and releasing only the Super key (Windows or Command key) also works, but in the test window only if the normal desktop does not use that key itself. Over VNC from a Mac it depends on the VNC app whether the Command key gets through.
 
 Type to search, choose with the arrow keys and open with Enter. Compass works out a sum like `12*7`; Enter copies the result.
 
@@ -117,3 +117,39 @@ In the quick panel, the **Remote access** tile opens a short list of switches fo
 - Turning one off asks first: whoever is connected over SSH or VNC at that moment is disconnected. **Careful:** do not turn VNC off while you test over VNC.
 - Raspberry Pi Connect is turned on with `rpi-connect on`. If you are not signed in yet, "Sign in in the browser…" opens the sign-in page.
 - The QR code is made with `qrencode`.
+
+## Market
+
+Market installs and removes software through the root helper `lychee-packages` (sudo without a password, only for its own commands). It never removes `lychee-desktop`. Try what a removal would do without doing it:
+
+```bash
+apt-get -s remove <package>       # a dry run: shows what would be removed
+```
+
+The top bar shows the updates icon when `apt` has updates; Market's **Check again** fetches the lists of software at once.
+
+## An image for an SD card
+
+`tools/build-image.sh` builds an image with Raspberry Pi OS Lite and Lychee Desktop. It runs on a 64-bit Pi, as root, with a built package:
+
+```bash
+tools/package.sh                  # on the Mac: build the package on the Pi, into build/
+# then on the Pi, with the package and this repository there:
+sudo tools/build-image.sh lychee-desktop_<version>_all.deb ~/images
+```
+
+Writing it to the SD card with Raspberry Pi Imager ("Use custom") works, but Imager then offers no settings for a user or Wi-Fi (see [Image](technical-design.md#54-image)). Until the image has a first start of its own, it needs a user, a login shell, SSH and Wi-Fi set on the card by hand. Then use `tools/boot.sh sd` and `tools/boot.sh ssd` to switch between the card and the SSD.
+
+## Screenshots for the documentation
+
+The screenshots in `docs/screenshots` are taken on the Pi with `grim` (`tools/screenshot.sh full`), with the shell's IPC opening each part:
+
+```bash
+qs -p "$(cat ~/.cache/lychee/dir)/shell" ipc call compass open
+qs -p "$(cat ~/.cache/lychee/dir)/shell" ipc call shelf type "term"
+qs -p "$(cat ~/.cache/lychee/dir)/shell" ipc call calendar toggle
+qs -p "$(cat ~/.cache/lychee/dir)/shell" ipc call quickpanel open
+qs -p "$(cat ~/.cache/lychee/dir)/shell" ipc call theme set Kiwi
+```
+
+Before a screenshot goes into the repository, check it for anything private: the name of your Wi-Fi network, IP addresses, the Pi's name on your network and your user name. The login screen can be shown in demo mode (`apps/greeter/greeter.py --demo`, with `USER=pi`).
