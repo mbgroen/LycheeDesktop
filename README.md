@@ -1,46 +1,100 @@
 # Lychee Desktop
 
-A cheerful, simple desktop for **Raspberry Pi OS Lite**, on the Raspberry Pi 4 and newer. It is the desktop of the Pi: it brings its own apps and settings, and does not sit next to the Raspberry Pi desktop.
+**A cheerful, simple desktop for Raspberry Pi OS Lite**, on the Raspberry Pi 4 and newer.
 
-- **For home users and beginners:** everything works without a terminal, on a calm and modern desktop.
-- **For makers and hobbyists:** Pi Lab makes GPIO pins, interfaces and sensors easy to understand, with starter projects.
-- **Fruity:** pick your colour theme, like Lychee, Blueberry or Kiwi.
+Lychee Desktop turns a Raspberry Pi into a calm, modern computer: a clean top bar, a shelf with your apps, search that also does sums, and apps of its own for the things a Pi is good at. It is the only desktop on the Pi, with its own apps and settings; it does not sit next to the Raspberry Pi desktop.
 
-> **Status:** early development. Lychee Desktop runs as the desktop of Raspberry Pi OS Lite, with a top bar, shelf, Compass, quick panel, notifications, Pi Lab and Settings, and installs with `apt`. The interface follows the language of Raspberry Pi OS: English and Dutch so far, more languages are welcome (see [Languages](docs/technical-design.md#37-languages)).
+![Lychee Desktop in the Lychee theme](docs/screenshots/desktop.png)
 
-![Lychee Desktop in the Lychee theme](docs/screenshots/session.png)
+- **For home users and beginners:** everything works without a terminal. Find and install apps in Market, change settings in Settings, and keep the Pi up to date with one button.
+- **For makers and hobbyists:** Pi Lab shows the GPIO pins, turns interfaces like I²C and SPI on, and has starter projects with working Python code.
+- **Fruity:** choose a colour theme (Lychee, Blueberry or Kiwi) and the whole desktop follows, apps included.
+
+> **Status: early development (0.6).** Lychee Desktop runs every day as the desktop of a Raspberry Pi 5 and installs with `apt`. It speaks English and Dutch so far; it follows the language of Raspberry Pi OS, and more languages are welcome.
+
+## A quick tour
+
+### Compass and the shelf
+
+The shelf holds your favourite apps. Type in its search field and the best results appear right above it; **Compass** opens with the compass button, the Lychee logo or **Super+Space**. Compass finds apps, works out sums like `12*7` and runs actions such as changing the theme or taking a screenshot.
+
+| Compass | Searching from the shelf |
+|---|---|
+| ![Compass](docs/screenshots/compass.png) | ![Search results above the shelf](docs/screenshots/shelf-search.png) |
+
+### Calendar and the quick panel
+
+Click the clock for a calendar with week numbers and the time settings; a click on a day opens Calendar on that day. The pill at the top right opens the **quick panel**: Wi-Fi, Do not disturb, sound, remote access (SSH, VNC, Raspberry Pi Connect), how the Pi is doing, and your notifications. When updates are waiting, an icon appears in that pill.
+
+| Calendar | Quick panel |
+|---|---|
+| ![Calendar under the clock](docs/screenshots/calendar.png) | ![Quick panel](docs/screenshots/quick-panel.png) |
+
+### Pi Lab
+
+A pin map of the GPIO header that shows what each pin does and lets you use it as input, output or PWM, with the matching `gpiozero` code. It turns I²C, SPI, serial and 1-Wire on, scans for sensors, and has starter projects from a blinking LED to a temperature sensor, ready to open in Geany or Visual Studio Code.
+
+| Pins | Starter projects |
+|---|---|
+| ![Pi Lab: pin map](docs/screenshots/pi-lab.png) | ![Pi Lab: starter projects](docs/screenshots/pi-lab-projects.png) |
+
+### Market
+
+Find, install and remove software: the apps from Debian's catalogue, Raspberry Pi's own apps and a list of recommended ones. Updates for everything on the Pi are one button away, and **Advanced** shows every package for those who want it.
+
+![Market](docs/screenshots/market.png)
+
+### Settings
+
+Lychee's own Control Centre: appearance and backgrounds (including the Raspberry Pi wallpapers), screens, mouse and keyboard, login and start, language and region, remote access, performance and information about the Pi.
+
+![Settings](docs/screenshots/settings.png)
+
+### Login screen and themes
+
+A login screen of its own, in the colours of the last theme, with a choice of language. Choose a theme in Settings or Compass and the top bar, shelf, window frames, apps and wallpaper follow at once.
+
+![The login screen](docs/screenshots/login.png)
+
+![The Lychee, Blueberry and Kiwi themes](docs/screenshots/themes.png)
 
 ## Installing
 
-On a Raspberry Pi with a fresh Raspberry Pi OS Lite (trixie, 64-bit):
+You need a Raspberry Pi 4, 400, 5, 500, CM4 or CM5 with a fresh **Raspberry Pi OS Lite** (trixie, 64-bit). 4 GB of memory or more is recommended.
 
-```bash
-curl -fsSL https://mbgroen.github.io/LycheeDesktop/install.sh | sudo sh
-```
+1. Write Raspberry Pi OS Lite (64-bit) to an SD card or SSD with [Raspberry Pi Imager](https://www.raspberrypi.com/software/), and set a user, password and Wi-Fi in its settings.
+2. Start the Pi, log in (or connect over SSH) and run:
 
-Restart the Pi and it starts in Lychee Desktop. Updates come with `sudo apt update && sudo apt upgrade`. The installer refuses a Pi that already has the Raspberry Pi desktop; a ready-made image follows later.
+   ```bash
+   curl -fsSL https://mbgroen.github.io/LycheeDesktop/install.sh | sudo sh
+   ```
 
-## Technology in short
+3. Restart the Pi. It starts in Lychee Desktop.
+
+The installer adds Lychee's signed package repository, so updates arrive like every other update: in Market, or with `sudo apt update && sudo apt full-upgrade`. It refuses a Pi that already has the Raspberry Pi desktop.
+
+A ready-made image with Lychee Desktop installed is being tested and comes later.
+
+## How it is built
 
 | Layer | Choice |
 |---|---|
 | Base | Raspberry Pi OS Lite (trixie, 64-bit) |
 | Compositor | labwc (Wayland), from Raspberry Pi OS |
 | Shell | Lychee Shell: our own QML design on [Quickshell](https://quickshell.org/about) |
-| Apps | Pi Lab, Settings, Market and a login screen of our own; Setup later (QML + Python) |
-| Installing | Debian package `lychee-desktop` from our own package repository |
+| Apps | Pi Lab, Settings, Market and a login screen of our own (QML and Python with PySide6) |
+| Delivery | The Debian package `lychee-desktop` from our own signed package repository |
 
-More about this: [docs/technical-design.md](docs/technical-design.md).
-Testing on a Pi yourself: [docs/testing-on-the-pi.md](docs/testing-on-the-pi.md).
-Design and mock-ups: [concept and mock-ups](https://claude.ai/artifact/Sxy8yPUpuwjBitMoq8neu1).
+## Documentation
 
-## How we work
+- [Technical design](docs/technical-design.md): the parts, how they fit together, and the roadmap.
+- [Testing on the Pi](docs/testing-on-the-pi.md): trying changes on a Raspberry Pi.
+- [Workflow](docs/workflow.md): branches, pull requests and versions.
+- [Concept and mock-ups](https://claude.ai/artifact/Sxy8yPUpuwjBitMoq8neu1): the design Lychee Desktop grew from.
 
-See [docs/workflow.md](docs/workflow.md): branches, pull requests and how a change gets to the test Pi.
+## Helping
 
-## Supported hardware
-
-Raspberry Pi 4, 400, 5, 500, CM4 and CM5. Recommended: 4 GB of memory or more.
+Lychee Desktop follows the language of Raspberry Pi OS. A new language is one file per part: copy `nl.json` in each `i18n` folder to your language and translate it ([how](docs/technical-design.md#37-languages)). Bug reports and ideas are welcome in the [issues](https://github.com/mbgroen/LycheeDesktop/issues).
 
 ## Licence
 
