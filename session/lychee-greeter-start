@@ -1,0 +1,21 @@
+#!/bin/sh
+# LightDM starts this as the user lightdm, for the login screen. On the first
+# start of a Lychee Desktop image, when nobody can log in yet (Raspberry Pi
+# Imager set no user), it starts Setup instead, in a labwc of its own.
+# When Imager did set a user (through cloud-init), the login screen starts.
+dir="${LYCHEE_DIR:-/usr/share/lychee}"
+export LYCHEE_DIR="$dir"
+
+if [ -x /usr/libexec/lychee/lychee-setup ] && /usr/libexec/lychee/lychee-setup needed; then
+    # A copy of the settings that Setup may change: the keyboard layout
+    # (labwc reads its environment file again when told to reconfigure)
+    conf="${XDG_RUNTIME_DIR:-/tmp}/lychee-setup"
+    rm -rf "$conf"
+    mkdir -p "$conf"
+    cp "$dir/session/setup/"* "$conf/"
+    [ -f /etc/default/keyboard ] && . /etc/default/keyboard
+    echo "XKB_DEFAULT_LAYOUT=${XKBLAYOUT:-gb}" >> "$conf/environment"
+    export LYCHEE_SETUP_CONFIG="$conf"
+    exec /usr/bin/labwc -C "$conf"
+fi
+exec /usr/bin/labwc -C "$dir/session/greeter"
