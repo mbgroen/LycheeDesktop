@@ -29,6 +29,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))   # shared with Pi Lab
 
 from lychee_app import HELPERS, IS_PI5, Theme, _, load_window, make_app, pi_model, run_helper   # noqa: E402
+from boot import Boot   # noqa: E402
 
 CONFIG = Path.home() / ".config" / "lychee"
 
@@ -712,6 +713,38 @@ class Shortcuts(QObject):
     appShortcuts = Property("QVariantList", _app_shortcuts, notify=changed)
 
 
+class Lock(QObject):
+    """Turning the screen off and locking when idle, and locking after an
+    automatic login. Kept in ~/.config/lychee/lock.json; the shell
+    (shell/LockScreen.qml) watches that file and applies a change at once."""
+    changed = Signal()
+    DEFAULTS = {"blank": 10,          # minutes without use before the screen turns off; 0 = never
+                "lock": 0,            # minutes before locking; 0 = when the screen turns off, -1 = never
+                "lockAtStart": False}  # lock right after an automatic login
+
+    def __init__(self):
+        super().__init__()
+        self._file = CONFIG / "lock.json"
+        try:
+            saved = json.loads(self._file.read_text())
+        except (OSError, ValueError):
+            saved = {}
+        self._values = dict(self.DEFAULTS)
+        self._values.update({k: v for k, v in saved.items()
+                             if k in self.DEFAULTS and type(v) is type(self.DEFAULTS[k])})
+
+    @Slot(str, "QVariant")
+    def set(self, key, value):
+        if key not in self.DEFAULTS:
+            return
+        self._values[key] = type(self.DEFAULTS[key])(value)
+        self.changed.emit()
+        CONFIG.mkdir(parents=True, exist_ok=True)
+        self._file.write_text(json.dumps(self._values, indent=2))
+
+    values = Property("QVariantMap", lambda self: self._values, notify=changed)
+
+
 class Performance(QObject):
     """What raspi-config offers under Performance Options for this model:
     the USB current limit on a Pi 5, a case fan on a GPIO pin on a Pi 4."""
@@ -1001,11 +1034,12 @@ class About(QObject):
 def main():
     app = make_app("Settings", "lychee-settings", HERE / "settings.svg")
     pages = ("appearance", "screens", "input", "shortcuts", "printers", "system", "region", "access",
-             "performance", "about")
+             "performance", "boot", "about")
     start = next((a[2:] for a in sys.argv if a[2:] in pages), "appearance")   # e.g. --screens
     engine = load_window(app, HERE / "qml" / "Main.qml", {
         "theme": Theme(), "look": Look(), "system": System(), "screens": Screens(),
-        "input": Input(), "shortcuts": Shortcuts(), "printers": Printers(), "performance": Performance(), "about": About(), "startPage": start,
+        "input": Input(), "shortcuts": Shortcuts(), "printers": Printers(), "lock": Lock(),
+        "performance": Performance(), "boot": Boot(), "about": About(), "startPage": start,
     })
     return app.exec() if engine else 1
 
