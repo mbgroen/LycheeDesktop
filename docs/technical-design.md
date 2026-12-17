@@ -160,6 +160,8 @@ Pi health and remote access live partly in the quick panel and partly in **Setti
 
 ### 3.5 Existing apps
 
+Raspberry Pi OS ships menu entries for its whole menu in `/usr/share/raspi-ui-overrides`, also for apps that are not installed (with `TryExec`); Quickshell does not look at `TryExec`, so `session/lychee-missing-apps` lists the apps whose program is missing and Compass and the Dock leave them out.
+
 We use the apps of Raspberry Pi OS and give them a friendly name and our own icon in the Dock and Compass:
 
 | Task | App |
