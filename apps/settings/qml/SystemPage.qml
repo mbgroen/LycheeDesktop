@@ -69,6 +69,15 @@ SettingsPage {
         }
     }
     Setting {
+        visible: system.state.autologin
+        title: qsTr("Ask for the password anyway")
+        hint: qsTr("Starts with the lock screen, so the Pi starts by itself but nobody else can use it.")
+        Switch {
+            on: lock.values.lockAtStart
+            onClicked: lock.set("lockAtStart", !lock.values.lockAtStart)
+        }
+    }
+    Setting {
         title: qsTr("Start to the desktop")
         hint: qsTr("Off: the Pi starts to a text console, for example to use it as a server.")
         Switch {

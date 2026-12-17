@@ -192,5 +192,12 @@
   "Light mode": "Lichte modus",
   "dark light mode night day theme colours look": "donker licht modus nacht dag thema kleuren uiterlijk",
   "Light colours for the desktop and apps.": "Lichte kleuren voor het bureaublad en de apps.",
-  "Dark colours for the desktop and apps.": "Donkere kleuren voor het bureaublad en de apps."
+  "Dark colours for the desktop and apps.": "Donkere kleuren voor het bureaublad en de apps.",
+  "Lock": "Vergrendelen",
+  "lock screen away password": "vergrendelen scherm slot weg wachtwoord",
+  "Locks the screen. Your password unlocks it.": "Vergrendelt het scherm. Met je wachtwoord ontgrendel je het.",
+  "That is not the right password. Try again.": "Dat is niet het goede wachtwoord. Probeer het nog eens.",
+  "The password could not be checked.": "Het wachtwoord kon niet worden gecontroleerd.",
+  "One moment…": "Een ogenblik…",
+  "Locked": "Vergrendeld"
 }

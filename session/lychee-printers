@@ -1,0 +1,173 @@
+#!/usr/bin/python3
+"""Printers for the Settings app of Lychee Desktop, through CUPS.
+Runs as root via sudo (see lychee-printers.sudoers) and checks every value,
+so you can manage printers without the CUPS web page or the lpadmin group.
+
+    lychee-printers discover               the printers CUPS can find, as JSON on stdout
+    lychee-printers add NAME URI MODEL [DESCRIPTION...]
+                                           add a printer (MODEL: everywhere, or a driver of lpinfo -m)
+    lychee-printers remove NAME            remove a printer
+    lychee-printers default NAME           make a printer the default
+    lychee-printers resume NAME            start a stopped printer again
+    lychee-printers cancel JOB             cancel a print job (its number)
+
+Listing printers and jobs and printing a test page need no root; Settings does
+that itself with lpstat and lp.
+"""
+
+import json
+import os
+import re
+import subprocess
+import sys
+
+NAME = re.compile(r"^[A-Za-z0-9_-]{1,127}$")
+URI = re.compile(r"^[a-z][a-z0-9+.-]*:[\x21-\x7e]{1,1000}$")     # no spaces or control characters
+SCHEMES = ("ipp", "ipps", "http", "https", "dnssd", "usb", "lpd", "socket", "cups-pdf", "hp", "hpfax")
+ENV = dict(os.environ, LC_ALL="C.UTF-8")
+
+
+def fail(text, code=2):
+    print(text, file=sys.stderr)
+    sys.exit(code)
+
+
+def run(*args, timeout=30):
+    try:
+        r = subprocess.run(args, capture_output=True, text=True, timeout=timeout, env=ENV)
+    except FileNotFoundError:
+        fail("Printing is not installed (CUPS).", 4)
+    except subprocess.TimeoutExpired:
+        fail("CUPS did not answer in time.", 5)
+    if r.returncode != 0:
+        fail(r.stderr.strip() or r.stdout.strip() or "CUPS refused this.", 1)
+    return r.stdout
+
+
+def printers():
+    out = subprocess.run(["lpstat", "-p"], capture_output=True, text=True, env=ENV).stdout
+    return {m.group(1) for m in re.finditer(r"^printer (\S+)", out, re.M)}
+
+
+def existing(name):
+    if not NAME.match(name) or name not in printers():
+        fail("There is no printer with that name.")
+    return name
+
+
+def drivers():
+    return {line.split(" ", 1)[0] for line in run("lpinfo", "-m", timeout=60).splitlines() if line}
+
+
+def best_driver(device):
+    """The driver CUPS suggests for a printer that cannot print driverless."""
+    for args in (["--device-id", device.get("device-id", "")],
+                 ["--make-and-model", device.get("make-and-model", "")]):
+        if not args[1] or args[1] == "Unknown":
+            continue
+        r = subprocess.run(["lpinfo", *args, "-m"], capture_output=True, text=True, env=ENV, timeout=60)
+        for line in r.stdout.splitlines():
+            model, _sep, label = line.partition(" ")
+            if model and model != "everywhere" and "pwgrast" not in model:
+                return model, label.strip()
+    return "", ""
+
+
+def rank(uri):
+    """Which way to reach a printer is best: driverless IPP first."""
+    if uri.startswith("dnssd://") and ("._ipp" in uri):
+        return 0
+    if uri.startswith(("ipp://", "ipps://")):
+        return 1
+    if uri.startswith("usb://"):
+        return 2
+    if uri.startswith("cups-pdf:"):
+        return 3
+    return 4
+
+
+def discover():
+    out = run("lpinfo", "--timeout", "6", "-l", "-v", timeout=60)
+    devices, current = [], None
+    for line in out.splitlines():
+        if line.startswith("Device: uri = "):
+            current = {"uri": line.split(" = ", 1)[1].strip()}
+            devices.append(current)
+        elif current is not None and " = " in line:
+            key, _sep, value = line.strip().partition(" = ")
+            current[key] = value.strip()
+    groups = {}
+    for d in devices:
+        uri = d["uri"]
+        if ":" not in uri or uri.startswith(("beh", "cups-brf:")):
+            continue        # a kind of connection without a printer behind it
+        name = d.get("make-and-model", "")
+        if not name or name == "Unknown":
+            name = re.sub(r"\s*\(driverless\)$", "", d.get("info", "")) or uri
+        groups.setdefault(name.lower(), []).append(dict(d, name=name))
+    found = []
+    for group in groups.values():
+        group.sort(key=lambda d: rank(d["uri"]))
+        best = group[0]
+        if rank(best["uri"]) <= 1:        # IPP Everywhere: the printer says itself what it can
+            model, driver = "everywhere", "driverless"
+        else:
+            model, driver = best_driver(best)
+        found.append({
+            "name": best["name"],
+            "uri": best["uri"],
+            "uris": [d["uri"] for d in group],
+            "kind": best.get("class", ""),
+            "model": model,
+            "driver": driver,
+        })
+    found.sort(key=lambda d: (rank(d["uri"]), d["name"].lower()))
+    print(json.dumps(found))
+
+
+def main():
+    if os.geteuid() != 0:
+        fail("Run this with sudo.", 1)
+    args = sys.argv[1:]
+    command = args[0] if args else ""
+    if command == "discover" and len(args) == 1:
+        discover()
+    elif command == "add" and len(args) >= 4:
+        name, uri, model = args[1:4]
+        description = " ".join(args[4:])[:127]
+        if not NAME.match(name):
+            fail("Use only letters, digits, - and _ in the name.")
+        if not URI.match(uri) or uri.split(":", 1)[0] not in SCHEMES:
+            fail("That is not a printer address CUPS knows.")
+        if model != "everywhere" and model not in drivers():
+            fail("CUPS has no such driver.")
+        if any(ord(c) < 32 for c in description):
+            fail("The description has characters that cannot be used.")
+        had_default = "default destination:" in subprocess.run(["lpstat", "-d"], capture_output=True,
+                                                        text=True, env=ENV).stdout
+        cmd = ["lpadmin", "-p", name, "-E", "-v", uri, "-m", model, "-o", "printer-is-shared=false"]
+        if description:
+            cmd += ["-D", description]
+        run(*cmd, timeout=90)        # driverless asks the printer what it can: that takes a moment
+        run("cupsenable", name)
+        run("cupsaccept", name)
+        if not had_default:
+            run("lpadmin", "-d", name)
+    elif command == "remove" and len(args) == 2:
+        run("lpadmin", "-x", existing(args[1]))
+    elif command == "default" and len(args) == 2:
+        run("lpadmin", "-d", existing(args[1]))
+    elif command == "resume" and len(args) == 2:
+        name = existing(args[1])
+        run("cupsenable", name)
+        run("cupsaccept", name)
+    elif command == "cancel" and len(args) == 2:
+        if not re.fullmatch(r"\d{1,9}", args[1]):
+            fail("A job is a number.")
+        run("cancel", args[1])
+    else:
+        fail(__doc__.strip())
+
+
+if __name__ == "__main__":
+    main()

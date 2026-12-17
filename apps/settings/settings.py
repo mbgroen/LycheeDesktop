@@ -4,8 +4,9 @@
 The window is QML (qml/Main.qml). Settings that need root go through our
 helpers in /usr/libexec/lychee (lychee-system, lychee-access, lychee-time), which
 use raspi-config, so Raspberry Pi OS stays in charge of how a setting is made.
-Screens are set with wlr-randr and kept with kanshi; mouse and keyboard go into
-the labwc settings through session/lychee-labwc.
+Screens are set with wlr-randr and kept with kanshi; mouse, keyboard and
+keyboard shortcuts go into the labwc settings through session/lychee-labwc;
+printers are CUPS, managed through the helper lychee-printers.
 """
 
 import json
@@ -13,6 +14,7 @@ import os
 import pty
 import re
 import select
+import shlex
 import shutil
 import socket
 import subprocess
@@ -21,12 +23,12 @@ import threading
 import time
 from pathlib import Path
 
-from PySide6.QtCore import QLocale, QObject, QProcess, Property, QTimer, Signal, Slot
+from PySide6.QtCore import QDateTime, QLocale, QObject, QProcess, Property, Qt, QTimer, Signal, Slot
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))   # shared with Pi Lab
 
-from lychee_app import IS_PI5, Theme, _, load_window, make_app, pi_model, run_helper   # noqa: E402
+from lychee_app import HELPERS, IS_PI5, Theme, _, load_window, make_app, pi_model, run_helper   # noqa: E402
 from boot import Boot   # noqa: E402
 
 CONFIG = Path.home() / ".config" / "lychee"
@@ -535,6 +537,233 @@ class Input(QObject):
     values = Property("QVariantMap", lambda self: self._values, notify=changed)
 
 
+class Shortcuts(QObject):
+    """Keyboard shortcuts. Lychee's own are listed in session/labwc/shortcuts.json;
+    your changes and the shortcuts you add for apps are kept in
+    ~/.config/lychee/shortcuts.json, and lychee-labwc puts them in the labwc
+    settings, which labwc applies at once."""
+    changed = Signal()
+
+    KEY = re.compile(r"^(?:[WCAS]-)*[A-Za-z0-9_]+$")
+    MODS = [("W", "Super"), ("C", "Ctrl"), ("A", "Alt"), ("S", "Shift")]
+    NAMES = {   # labwc (xkb) key names for Qt keys that are not a letter or digit
+        "Space": "space", "Return": "Return", "Enter": "Return", "Tab": "Tab", "Backtab": "Tab",
+        "Escape": "Escape", "Backspace": "BackSpace", "Insert": "Insert", "Delete": "Delete",
+        "Home": "Home", "End": "End", "Left": "Left", "Up": "Up", "Right": "Right", "Down": "Down",
+        "PageUp": "Prior", "PageDown": "Next", "Print": "Print", "Comma": "comma", "Period": "period",
+        "Minus": "minus", "Equal": "equal", "Slash": "slash", "Backslash": "backslash",
+        "Semicolon": "semicolon", "Apostrophe": "apostrophe", "BracketLeft": "bracketleft",
+        "BracketRight": "bracketright", "QuoteLeft": "grave",
+    }
+    APP_DIRS = [Path.home() / ".local" / "share" / "applications", Path("/usr/local/share/applications"),
+                Path("/usr/share/applications"), Path("/var/lib/flatpak/exports/share/applications")]
+
+    def __init__(self):
+        super().__init__()
+        self._file = CONFIG / "shortcuts.json"
+        try:
+            self._known = json.loads((HERE.parent.parent / "session" / "labwc" / "shortcuts.json").read_text())
+        except (OSError, ValueError):
+            self._known = []
+        try:
+            saved = json.loads(self._file.read_text())
+        except (OSError, ValueError):
+            saved = {}
+        self._keys = saved.get("keys") if isinstance(saved.get("keys"), dict) else {}
+        self._apps = [a for a in saved.get("apps", []) if isinstance(a, dict)] \
+            if isinstance(saved.get("apps"), list) else []
+        self._app_list = None
+
+    # -- showing keys ------------------------------------------------------------
+    def label(self, key):
+        """W-space → Super + Space"""
+        if not key:
+            return _("Off")
+        *mods, name = key.split("-")
+        words = [dict(self.MODS).get(m, m) for m in mods]
+        pretty = {"space": _("Space"), "Return": "Enter", "Left": "←", "Right": "→", "Up": "↑", "Down": "↓",
+                  "Prior": "Page Up", "Next": "Page Down", "BackSpace": "Backspace", "Super_L": "Super",
+                  "comma": ",", "period": ".", "minus": "-", "equal": "=", "slash": "/", "backslash": "\\",
+                  "semicolon": ";", "apostrophe": "'", "bracketleft": "[", "bracketright": "]", "grave": "`"}
+        words.append(pretty.get(name, name.upper() if len(name) == 1 else name))
+        return " + ".join(words)
+
+    def _current(self, s):
+        choice = self._keys.get(s["id"])
+        if isinstance(choice, str) and not s.get("fixed"):
+            return [choice] if choice else []
+        return s.get("keys", [])
+
+    def _list(self):
+        out = []
+        for s in self._known:
+            keys = self._current(s)
+            out.append({"id": s["id"], "group": s.get("group", "desktop"), "label": _(s.get("label", s["id"])),
+                        "keys": " · ".join(self.label(k) for k in keys) if keys else _("Off"),
+                        "fixed": bool(s.get("fixed")), "changed": s["id"] in self._keys and not s.get("fixed")})
+        return out
+
+    def _app_shortcuts(self):
+        names = {a["value"]: a["label"] for a in self.apps()}
+        return [{"index": i, "app": a.get("app", ""), "name": names.get(a.get("app"), a.get("app", "")),
+                 "keys": self.label(a.get("key", ""))} for i, a in enumerate(self._apps)]
+
+    @Slot(result="QVariantList")
+    def apps(self):
+        """The apps you can start with a shortcut: those in Compass."""
+        if self._app_list is None:
+            lang = QLocale().name()
+            found = {}
+            for folder in self.APP_DIRS:
+                try:
+                    files = sorted(folder.glob("*.desktop"))
+                except OSError:
+                    continue
+                for f in files:
+                    if f.name in found:
+                        continue
+                    try:
+                        entry = f.read_text(errors="replace").split("[Desktop Entry]", 1)[-1].split("\n[", 1)[0]
+                    except OSError:
+                        continue
+                    fields = dict(l.split("=", 1) for l in entry.splitlines() if "=" in l and not l.startswith("#"))
+                    fields = {k.strip(): v.strip() for k, v in fields.items()}
+                    if (fields.get("Type") != "Application" or fields.get("NoDisplay") == "true"
+                            or fields.get("Hidden") == "true" or fields.get("Terminal") == "true"
+                            or "Exec" not in fields):
+                        continue
+                    name = (fields.get(f"Name[{lang}]") or fields.get(f"Name[{lang.split('_')[0]}]")
+                            or fields.get("Name", f.stem))
+                    found[f.name] = name
+            self._app_list = sorted(({"value": k, "label": v} for k, v in found.items()),
+                                    key=lambda a: a["label"].lower())
+        return self._app_list
+
+    # -- recording a key -----------------------------------------------------------
+    @Slot(int, int, result=str)
+    def fromQt(self, key, modifiers):
+        """The labwc name for a key pressed in the window: "" while only
+        modifier keys are down, "?" for a key that needs Super, Ctrl or Alt."""
+        name = None
+        try:
+            qt = Qt.Key(key).name.removeprefix("Key_")
+        except ValueError:
+            return ""
+        if len(qt) == 1 and qt.isalnum():
+            name = qt.lower()
+        elif re.fullmatch(r"F([1-9]|1[0-9]|2[0-4])", qt):
+            name = qt
+        else:
+            name = self.NAMES.get(qt)
+        if not name:
+            return ""
+        mods = Qt.KeyboardModifier(modifiers)
+        prefix = "".join(m + "-" for m, flag in (("W", Qt.MetaModifier), ("C", Qt.ControlModifier),
+                                                  ("A", Qt.AltModifier), ("S", Qt.ShiftModifier))
+                         if mods & flag)
+        if not set(prefix) & set("WCA") and not (name.startswith("F") and len(name) > 1 or name == "Print"):
+            return "?"
+        return prefix + name
+
+    def _taken(self, key, skip_id="", skip_app=-1):
+        """The name of the shortcut that already uses this key, or ""."""
+        for s in self._known:
+            if s["id"] != skip_id and key.lower() in (k.lower() for k in self._current(s)):
+                return _(s.get("label", s["id"]))
+        for i, a in enumerate(self._apps):
+            if i != skip_app and a.get("key", "").lower() == key.lower():
+                return next((x["name"] for x in self._app_shortcuts() if x["index"] == i), "")
+        return ""
+
+    @Slot(str, str, result=str)
+    def set(self, sid, key):
+        """Gives a shortcut a new key. Returns why not, or "" when it worked."""
+        s = next((s for s in self._known if s["id"] == sid and not s.get("fixed")), None)
+        if s is None or not self.KEY.match(key):
+            return _("This key cannot be used.")
+        taken = self._taken(key, skip_id=sid)
+        if taken:
+            return _("%s already uses this key.") % taken
+        if [key] == s.get("keys", [])[:1] and len(s.get("keys", [])) == 1:
+            self._keys.pop(sid, None)
+        else:
+            self._keys[sid] = key
+        self._save()
+        return ""
+
+    @Slot(str)
+    def reset(self, sid):
+        self._keys.pop(sid, None)
+        self._save()
+
+    @Slot(str)
+    def turnOff(self, sid):
+        if any(s["id"] == sid and not s.get("fixed") for s in self._known):
+            self._keys[sid] = ""
+            self._save()
+
+    @Slot(str, str, result=str)
+    def addApp(self, app, key):
+        if not any(a["value"] == app for a in self.apps()):
+            return _("Choose an app first.")
+        if not self.KEY.match(key):
+            return _("This key cannot be used.")
+        taken = self._taken(key)
+        if taken:
+            return _("%s already uses this key.") % taken
+        self._apps.append({"key": key, "app": app})
+        self._save()
+        return ""
+
+    @Slot(int)
+    def removeApp(self, index):
+        if 0 <= index < len(self._apps):
+            del self._apps[index]
+            self._save()
+
+    def _save(self):
+        CONFIG.mkdir(parents=True, exist_ok=True)
+        self._file.write_text(json.dumps({"keys": self._keys, "apps": self._apps}, indent=2))
+        self.changed.emit()
+        helper = HERE.parent.parent / "session" / "lychee-labwc"
+        QProcess.startDetached("python3", [str(helper), "--apply"])
+
+    shortcuts = Property("QVariantList", _list, notify=changed)
+    appShortcuts = Property("QVariantList", _app_shortcuts, notify=changed)
+
+
+class Lock(QObject):
+    """Turning the screen off and locking when idle, and locking after an
+    automatic login. Kept in ~/.config/lychee/lock.json; the shell
+    (shell/LockScreen.qml) watches that file and applies a change at once."""
+    changed = Signal()
+    DEFAULTS = {"blank": 10,          # minutes without use before the screen turns off; 0 = never
+                "lock": 0,            # minutes before locking; 0 = when the screen turns off, -1 = never
+                "lockAtStart": False}  # lock right after an automatic login
+
+    def __init__(self):
+        super().__init__()
+        self._file = CONFIG / "lock.json"
+        try:
+            saved = json.loads(self._file.read_text())
+        except (OSError, ValueError):
+            saved = {}
+        self._values = dict(self.DEFAULTS)
+        self._values.update({k: v for k, v in saved.items()
+                             if k in self.DEFAULTS and type(v) is type(self.DEFAULTS[k])})
+
+    @Slot(str, "QVariant")
+    def set(self, key, value):
+        if key not in self.DEFAULTS:
+            return
+        self._values[key] = type(self.DEFAULTS[key])(value)
+        self.changed.emit()
+        CONFIG.mkdir(parents=True, exist_ok=True)
+        self._file.write_text(json.dumps(self._values, indent=2))
+
+    values = Property("QVariantMap", lambda self: self._values, notify=changed)
+
+
 class Performance(QObject):
     """What raspi-config offers under Performance Options for this model:
     the USB current limit on a Pi 5, a case fan on a GPIO pin on a Pi 4."""
@@ -595,6 +824,198 @@ class Performance(QObject):
     busy = Property(str, lambda self: self._busy, notify=changed)
 
 
+class Printers(QObject):
+    """Printers through CUPS. Reading the printers and jobs and printing a test
+    page work as you; adding, removing and the rest go through the root helper
+    lychee-printers, so nobody needs the CUPS web page or the lpadmin group."""
+    changed = Signal()
+    failed = Signal(str)
+    done = Signal(str)
+
+    TEST_PAGE = "/usr/share/cups/data/testprint"
+    ENV = dict(os.environ, LC_ALL="C.UTF-8")
+
+    def __init__(self):
+        super().__init__()
+        self._printers = []
+        self._found = []
+        self._busy = ""
+        self._searching = False
+        self._installed = False
+        self._timer = QTimer(self, interval=3000, timeout=self.refresh)
+
+    @Slot(bool)
+    def watch(self, on):
+        """The page is open: keep the list and the queue up to date."""
+        if on:
+            self.refresh()
+            self._timer.start()
+        else:
+            self._timer.stop()
+
+    def _lp(self, *args):
+        try:
+            return subprocess.run(args, capture_output=True, text=True, timeout=5, env=self.ENV).stdout
+        except (OSError, subprocess.SubprocessError):
+            return ""
+
+    @Slot()
+    def refresh(self):
+        installed = bool(shutil.which("lpstat")) and Path("/usr/sbin/cupsd").exists()
+        printers = []
+        if installed:
+            names = re.findall(r"^printer (\S+)", self._lp("lpstat", "-p"), re.M)
+            m = re.search(r"destination: (\S+)", self._lp("lpstat", "-d"))
+            default = m.group(1) if m else ""
+            for name in names:
+                try:
+                    opts = dict(o.partition("=")[::2] for o in shlex.split(self._lp("lpoptions", "-p", name)))
+                except ValueError:
+                    opts = {}
+                if opts.get("printer-is-temporary") == "true":
+                    continue      # found on the network but not added
+                reasons = [r for r in opts.get("printer-state-reasons", "none").split(",") if r != "none"]
+                state = opts.get("printer-state", "3")
+                status = ("stopped" if state == "5" else "printing" if state == "4"
+                          else "offline" if any(r.startswith("offline") for r in reasons) else "ready")
+                printers.append({
+                    "name": name,
+                    "label": opts.get("printer-info") or name.replace("_", " "),
+                    "model": opts.get("printer-make-and-model", ""),
+                    "uri": opts.get("device-uri", ""),
+                    "default": name == default,
+                    "status": status,
+                    "jobs": self._jobs(name, status == "printing"),
+                })
+        printers.sort(key=lambda p: (not p["default"], p["label"].lower()))
+        if (installed, printers) != (self._installed, self._printers):
+            self._installed, self._printers = installed, printers
+            self.changed.emit()
+
+    def _jobs(self, name, printing):
+        """What is waiting to be printed (lpstat has no document names; the first one prints)."""
+        jobs = []
+        for line in self._lp("lpstat", "-W", "not-completed", "-o", name).splitlines():
+            m = re.match(r"^(\S+)-(\d+)\s+(\S+)\s+(\d+)\s+(.+)$", line)
+            if not m or m.group(1) != name:
+                continue
+            when = QDateTime.fromString(" ".join(m.group(5).split()), "ddd MMM d HH:mm:ss yyyy")
+            jobs.append({"id": m.group(2), "owner": m.group(3), "active": printing and not jobs,
+                         "time": QLocale().toString(when.time(), QLocale.ShortFormat) if when.isValid() else "",
+                         "size": QLocale().formattedDataSize(int(m.group(4)), 0,
+                                                            QLocale.DataSizeTraditionalFormat)})
+        return jobs
+
+    def _helper(self, key, args, message="", after=None):
+        if self._busy:
+            return
+        self._busy = key
+        self.changed.emit()
+
+        def done(ok, err):
+            self._busy = ""
+            if ok:
+                if message:
+                    self.done.emit(message)
+                if after:
+                    after()
+            else:
+                self.failed.emit(_("That did not work: %s") % err)
+            self.changed.emit()
+            self.refresh()
+        run_helper(self, args, done)
+
+    # -- finding and adding -----------------------------------------------------
+    @Slot()
+    def search(self):
+        """Asks CUPS which printers it can find (network and USB); takes a few seconds."""
+        if self._searching:
+            return
+        self._searching = True
+        self._found = []
+        self.changed.emit()
+        proc = QProcess(self)
+
+        def finished(code, _status):
+            out = bytes(proc.readAllStandardOutput()).decode(errors="replace")
+            err = bytes(proc.readAllStandardError()).decode(errors="replace").strip()
+            proc.deleteLater()
+            self._searching = False
+            try:
+                found = json.loads(out) if code == 0 else []
+            except ValueError:
+                found = []
+            if code != 0:
+                self.failed.emit(_("That did not work: %s") % (err or _("no permission")))
+            known = {p["uri"] for p in self._printers}
+            for f in found:
+                f["added"] = any(u in known for u in f.get("uris", [f["uri"]]))
+                f["kind"] = {"network": _("Network"), "direct": "USB", "file": _("On this Pi")}.get(f["kind"], "")
+            self._found = found
+            self.changed.emit()
+        proc.finished.connect(finished)
+        proc.start("sudo", ["-n", str(HELPERS / "lychee-printers"), "discover"])
+
+    @Slot(str)
+    def add(self, uri):
+        f = next((f for f in self._found if f["uri"] == uri), None)
+        if f is None or not f["model"]:
+            return
+        base = re.sub(r"[^A-Za-z0-9_-]+", "_", f["name"]).strip("_")[:60] or "Printer"
+        taken = {p["name"].lower() for p in self._printers}
+        name, n = base, 2
+        while name.lower() in taken:
+            name, n = f"{base}_{n}", n + 1
+
+        def added():
+            f["added"] = True
+        self._helper("add", ["lychee-printers", "add", name, f["uri"], f["model"], f["name"]],
+                     _("%s is added.") % f["name"], added)
+
+    # -- one printer -------------------------------------------------------------
+    @Slot(str)
+    def remove(self, name):
+        self._helper("remove:" + name, ["lychee-printers", "remove", name])
+
+    @Slot(str)
+    def makeDefault(self, name):
+        self._helper("default:" + name, ["lychee-printers", "default", name])
+
+    @Slot(str)
+    def resume(self, name):
+        self._helper("resume:" + name, ["lychee-printers", "resume", name])
+
+    @Slot(str)
+    def cancel(self, job):
+        self._helper("cancel:" + job, ["lychee-printers", "cancel", job])
+
+    @Slot(str)
+    def testPage(self, name):
+        page = self.TEST_PAGE if Path(self.TEST_PAGE).exists() else ""
+        if not page:
+            self.failed.emit(_("CUPS has no test page."))
+            return
+        r = subprocess.run(["lp", "-d", name, "-t", _("Test page"), page],
+                           capture_output=True, text=True, env=self.ENV)
+        if r.returncode == 0:
+            self.done.emit(_("The test page is on its way."))
+        else:
+            self.failed.emit(_("That did not work: %s") % (r.stderr.strip() or _("unknown error")))
+        self.refresh()
+
+    @Slot()
+    def install(self):
+        """Raspberry Pi OS Lite has no CUPS: install it (Lychee recommends it)."""
+        self._helper("install", ["lychee-packages", "install", "cups", "cups-client"],
+                     _("Printing is installed."))
+
+    printers = Property("QVariantList", lambda self: self._printers, notify=changed)
+    found = Property("QVariantList", lambda self: self._found, notify=changed)
+    busy = Property(str, lambda self: self._busy, notify=changed)
+    searching = Property(bool, lambda self: self._searching, notify=changed)
+    installed = Property(bool, lambda self: self._installed, notify=changed)
+
+
 class About(QObject):
     """What this Pi is: model, memory, storage, versions, address."""
     def __init__(self):
@@ -631,11 +1052,13 @@ class About(QObject):
 
 def main():
     app = make_app("Settings", "lychee-settings", HERE / "settings.svg")
-    pages = ("appearance", "screens", "input", "system", "region", "access", "performance", "boot", "about")
+    pages = ("appearance", "screens", "input", "shortcuts", "printers", "system", "region", "access",
+             "performance", "boot", "about")
     start = next((a[2:] for a in sys.argv if a[2:] in pages), "appearance")   # e.g. --screens
     engine = load_window(app, HERE / "qml" / "Main.qml", {
         "theme": Theme(), "look": Look(), "system": System(), "screens": Screens(),
-        "input": Input(), "performance": Performance(), "boot": Boot(), "about": About(), "startPage": start,
+        "input": Input(), "shortcuts": Shortcuts(), "printers": Printers(), "lock": Lock(),
+        "performance": Performance(), "boot": Boot(), "about": About(), "startPage": start,
     })
     return app.exec() if engine else 1
 
