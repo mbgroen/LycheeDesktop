@@ -9,12 +9,13 @@ keyboard shortcuts go into the labwc settings through session/lychee-labwc;
 printers are CUPS, managed through the helper lychee-printers.
 """
 
+import csv
+import io
 import json
 import os
 import pty
 import re
 import select
-import shlex
 import shutil
 import socket
 import subprocess
@@ -23,7 +24,8 @@ import threading
 import time
 from pathlib import Path
 
-from PySide6.QtCore import QDateTime, QLocale, QObject, QProcess, Property, Qt, QTimer, Signal, Slot
+from PySide6.QtCore import (QDateTime, QLocale, QObject, QProcess, QProcessEnvironment, Property, Qt, QTimer,
+                            Signal, Slot)
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))   # shared with Pi Lab
@@ -833,7 +835,6 @@ class Printers(QObject):
     done = Signal(str)
 
     TEST_PAGE = "/usr/share/cups/data/testprint"
-    ENV = dict(os.environ, LC_ALL="C.UTF-8")
 
     def __init__(self):
         super().__init__()
@@ -842,6 +843,7 @@ class Printers(QObject):
         self._busy = ""
         self._searching = False
         self._installed = False
+        self._refreshing = False
         self._timer = QTimer(self, interval=3000, timeout=self.refresh)
 
     @Slot(bool)
@@ -853,57 +855,100 @@ class Printers(QObject):
         else:
             self._timer.stop()
 
-    def _lp(self, *args):
-        try:
-            return subprocess.run(args, capture_output=True, text=True, timeout=5, env=self.ENV).stdout
-        except (OSError, subprocess.SubprocessError):
-            return ""
+    IPP = HERE / "ipp"
+    DEFAULT = 0x20000          # printer-type bit: the default printer
+    @staticmethod
+    def _problems():
+        """What the printer itself reports (printer-state-reasons), in words; the
+        first one that applies is shown. Warnings like low toner are left out."""
+        return [("media-jam", _("Paper jam")), ("media-empty", _("Out of paper")), ("media-needed", _("Out of paper")),
+                ("toner-empty", _("Out of toner")), ("marker-supply-empty", _("Out of ink or toner")),
+                ("door-open", _("A cover is open")), ("cover-open", _("A cover is open")),
+                ("input-tray-missing", _("A paper tray is missing")), ("offline", _("Cannot reach the printer")),
+                ("connecting-to-device", _("Looking for the printer")), ("paused", _("Paused"))]
+
+    def _ipp(self, test, done):
+        """Asks cupsd with ipptool, without waiting: done(list of rows as dicts).
+        One request takes milliseconds, where lpstat and lpoptions first look for
+        printers on the network and take a second each."""
+        proc = QProcess(self)
+
+        def finished(code, _status):
+            out = bytes(proc.readAllStandardOutput()).decode(errors="replace")
+            proc.deleteLater()
+            done(list(csv.DictReader(io.StringIO(out))) if code == 0 else [])
+        proc.finished.connect(finished)
+        proc.setProcessEnvironment(self._env())
+        proc.start("ipptool", ["-c", "-T", "5", "ipp://localhost/", str(self.IPP / test)])
+
+    def _env(self):
+        env = QProcessEnvironment.systemEnvironment()
+        env.insert("LC_ALL", "C.UTF-8")
+        return env
 
     @Slot()
     def refresh(self):
-        installed = bool(shutil.which("lpstat")) and Path("/usr/sbin/cupsd").exists()
+        """Reads the printers and their jobs in the background, so the window never waits for CUPS."""
+        if self._refreshing:
+            return
+        if not (shutil.which("ipptool") and Path("/usr/sbin/cupsd").exists()):
+            self._apply(False, [])
+            return
+        self._refreshing = True
+        self._ipp("printers.test", lambda rows: self._ipp("jobs.test", lambda jobs: self._read(rows, jobs)))
+
+    def _read(self, rows, jobs):
+        self._refreshing = False
         printers = []
-        if installed:
-            names = re.findall(r"^printer (\S+)", self._lp("lpstat", "-p"), re.M)
-            m = re.search(r"destination: (\S+)", self._lp("lpstat", "-d"))
-            default = m.group(1) if m else ""
-            for name in names:
-                try:
-                    opts = dict(o.partition("=")[::2] for o in shlex.split(self._lp("lpoptions", "-p", name)))
-                except ValueError:
-                    opts = {}
-                if opts.get("printer-is-temporary") == "true":
-                    continue      # found on the network but not added
-                reasons = [r for r in opts.get("printer-state-reasons", "none").split(",") if r != "none"]
-                state = opts.get("printer-state", "3")
-                status = ("stopped" if state == "5" else "printing" if state == "4"
-                          else "offline" if any(r.startswith("offline") for r in reasons) else "ready")
-                printers.append({
-                    "name": name,
-                    "label": opts.get("printer-info") or name.replace("_", " "),
-                    "model": opts.get("printer-make-and-model", ""),
-                    "uri": opts.get("device-uri", ""),
-                    "default": name == default,
-                    "status": status,
-                    "jobs": self._jobs(name, status == "printing"),
-                })
+        for r in rows:
+            name = r.get("printer-name", "")
+            if not name or r.get("printer-is-temporary") == "true":
+                continue      # found on the network but not added
+            reasons = [x for x in r.get("printer-state-reasons", "none").split(",") if x and x != "none"]
+            state = r.get("printer-state", "idle")
+            problem = next((text for key, text in self._problems()
+                            if any(x.startswith(key) and not x.endswith(("-report", "-warning")) for x in reasons)), "")
+            status = ("stopped" if state == "stopped" else "printing" if state == "processing"
+                      else "offline" if any(x.startswith("offline") for x in reasons) else "ready")
+            try:
+                default = bool(int(r.get("printer-type") or 0) & self.DEFAULT)
+            except ValueError:
+                default = False
+            printers.append({
+                "name": name,
+                "label": r.get("printer-info") or name.replace("_", " "),
+                # CUPS calls a driverless queue "<make> - IPP Everywhere", often with no make
+                "model": (_("Prints without a driver") if "IPP Everywhere" in r.get("printer-make-and-model", "")
+                          else r.get("printer-make-and-model", "")),
+                "uri": r.get("device-uri", ""),
+                "default": default,
+                "status": status,
+                "problem": problem,
+                "jobs": self._jobs(name, status == "printing", jobs),
+            })
         printers.sort(key=lambda p: (not p["default"], p["label"].lower()))
+        self._apply(True, printers)
+
+    def _apply(self, installed, printers):
         if (installed, printers) != (self._installed, self._printers):
             self._installed, self._printers = installed, printers
             self.changed.emit()
 
-    def _jobs(self, name, printing):
-        """What is waiting to be printed (lpstat has no document names; the first one prints)."""
+    def _jobs(self, name, printing, rows):
+        """What is waiting to be printed for one printer, oldest first; the first one prints."""
         jobs = []
-        for line in self._lp("lpstat", "-W", "not-completed", "-o", name).splitlines():
-            m = re.match(r"^(\S+)-(\d+)\s+(\S+)\s+(\d+)\s+(.+)$", line)
-            if not m or m.group(1) != name:
+        for r in sorted(rows, key=lambda r: int(r.get("job-id") or 0)):
+            if r.get("job-printer-uri", "").rsplit("/", 1)[-1] != name:
                 continue
-            when = QDateTime.fromString(" ".join(m.group(5).split()), "ddd MMM d HH:mm:ss yyyy")
-            jobs.append({"id": m.group(2), "owner": m.group(3), "active": printing and not jobs,
+            try:
+                when = QDateTime.fromSecsSinceEpoch(int(r.get("time-at-creation") or 0))
+                size = int(r.get("job-k-octets") or 0) * 1024
+            except ValueError:
+                when, size = QDateTime(), 0
+            jobs.append({"id": r.get("job-id", ""), "owner": r.get("job-originating-user-name", ""),
+                         "active": printing and not jobs,
                          "time": QLocale().toString(when.time(), QLocale.ShortFormat) if when.isValid() else "",
-                         "size": QLocale().formattedDataSize(int(m.group(4)), 0,
-                                                            QLocale.DataSizeTraditionalFormat)})
+                         "size": QLocale().formattedDataSize(size, 0, QLocale.DataSizeTraditionalFormat)})
         return jobs
 
     def _helper(self, key, args, message="", after=None):
@@ -995,18 +1040,24 @@ class Printers(QObject):
         if not page:
             self.failed.emit(_("CUPS has no test page."))
             return
-        r = subprocess.run(["lp", "-d", name, "-t", _("Test page"), page],
-                           capture_output=True, text=True, env=self.ENV)
-        if r.returncode == 0:
-            self.done.emit(_("The test page is on its way."))
-        else:
-            self.failed.emit(_("That did not work: %s") % (r.stderr.strip() or _("unknown error")))
-        self.refresh()
+        proc = QProcess(self)
+
+        def finished(code, _status):
+            err = bytes(proc.readAllStandardError()).decode(errors="replace").strip()
+            proc.deleteLater()
+            if code == 0:
+                self.done.emit(_("The test page is on its way."))
+            else:
+                self.failed.emit(_("That did not work: %s") % (err or _("unknown error")))
+            self.refresh()
+        proc.finished.connect(finished)
+        proc.setProcessEnvironment(self._env())
+        proc.start("lp", ["-d", name, "-t", _("Test page"), page])
 
     @Slot()
     def install(self):
         """Raspberry Pi OS Lite has no CUPS: install it (Lychee recommends it)."""
-        self._helper("install", ["lychee-packages", "install", "cups", "cups-client"],
+        self._helper("install", ["lychee-packages", "install", "cups", "cups-client", "cups-ipp-utils"],
                      _("Printing is installed."))
 
     printers = Property("QVariantList", lambda self: self._printers, notify=changed)

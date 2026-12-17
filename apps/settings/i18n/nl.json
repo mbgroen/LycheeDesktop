@@ -231,5 +231,15 @@
   "After 1 hour": "Na 1 uur",
   "Ask for the password anyway": "Toch om het wachtwoord vragen",
   "Starts with the lock screen, so the Pi starts by itself but nobody else can use it.": "Begint met het vergrendelscherm: de Pi start vanzelf, maar een ander kan er niet bij.",
-  "Lock the screen": "Scherm vergrendelen"
+  "Lock the screen": "Scherm vergrendelen",
+  "Paper jam": "Papierstoring",
+  "Out of paper": "Papier op",
+  "Out of toner": "Toner op",
+  "Out of ink or toner": "Inkt of toner op",
+  "A cover is open": "Er staat een klep open",
+  "A paper tray is missing": "Er ontbreekt een papierlade",
+  "Cannot reach the printer": "Printer niet bereikbaar",
+  "Looking for the printer": "Printer zoeken",
+  "Paused": "Gepauzeerd",
+  "Prints without a driver": "Print zonder driver"
 }
