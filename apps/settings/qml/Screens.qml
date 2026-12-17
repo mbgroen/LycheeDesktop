@@ -130,7 +130,7 @@ SettingsPage {
         }
         Setting {
             title: qsTr("Main screen")
-            hint: qsTr("The top bar, the shelf and new panels go here.")
+            hint: qsTr("The top bar, the Dock and new panels go here.")
             Choice {
                 width: 240
                 options: screens.outputs.map(o => ({ value: o.name, label: o.label }))

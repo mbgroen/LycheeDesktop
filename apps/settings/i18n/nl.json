@@ -126,7 +126,7 @@
   "The order it tries: %1.": "De volgorde die hij probeert: %1.",
   "The page moves the way your fingers move, like on a phone.": "De pagina beweegt mee met je vingers, zoals op een telefoon.",
   "The password was not changed.": "Het wachtwoord is niet gewijzigd.",
-  "The theme colours the top bar, the shelf, window frames and apps, and picks a matching wallpaper.": "Het thema kleurt de bovenbalk, de plank, vensterranden en apps, en kiest een bijpassende achtergrond.",
+  "The theme colours the top bar, the Dock, window frames and apps, and picks a matching wallpaper.": "Het thema kleurt de bovenbalk, het Dock, vensterranden en apps, en kiest een bijpassende achtergrond.",
   "The two new passwords are not the same.": "De twee nieuwe wachtwoorden zijn niet hetzelfde.",
   "This is the newest version.": "Dit is de nieuwste versie.",
   "This password is too easy to guess. Try a longer one.": "Dit wachtwoord is te makkelijk te raden. Probeer een langer wachtwoord.",
@@ -271,8 +271,11 @@
   "The screens show the same thing.": "De schermen laten hetzelfde zien.",
   "Drag the screens to where they stand on your desk. The mouse moves from one to the other where they touch.": "Sleep de schermen naar waar ze op je bureau staan. De muis gaat van het ene naar het andere scherm waar ze elkaar raken.",
   "Main screen": "Hoofdscherm",
-  "The top bar, the shelf and new panels go here.": "De bovenbalk, de plank en panelen komen hier.",
+  "The top bar, the Dock and new panels go here.": "De bovenbalk, het Dock en panelen komen hier.",
   "Mirror the screens": "Schermen spiegelen",
   "Every screen shows the same thing, for a projector or a second monitor that faces others.": "Elk scherm laat hetzelfde zien, voor een beamer of een tweede monitor die naar anderen gericht is.",
-  "Virtual screen %s": "Virtueel scherm %s"
+  "Virtual screen %s": "Virtueel scherm %s",
+  "Dock": "Dock",
+  "Right-click an app in the Dock to keep it there or to take it out, and drag an app to give it another place. In Compass you can also put an app in the Dock.": "Klik met de rechtermuisknop op een app in het Dock om hem daar te houden of eruit te halen, en sleep een app om hem een andere plek te geven. Ook in Compass kun je een app in het Dock zetten.",
+  "Put back the standard apps": "Standaardapps terugzetten"
 }

@@ -243,24 +243,52 @@ PanelWindow {
                     }
                 }
 
-                Rectangle {
-                    width: openText.implicitWidth + 36
-                    height: 38
-                    radius: 12
-                    color: openMouse.containsMouse ? Theme.accentDeep : Theme.accent
-                    Text {
-                        id: openText
-                        anchors.centerIn: parent
-                        text: !root.selected ? "" : root.selected.kind === "calc" ? I18n.tr("Copy") : root.selected.kind === "action" ? I18n.tr("Run") : I18n.tr("Open")
-                        color: "white"
-                        font { family: Theme.font; pixelSize: Math.round(14 * Theme.textScale); weight: Font.DemiBold }
+                Row {
+                    spacing: 10
+                    Rectangle {
+                        width: openText.implicitWidth + 36
+                        height: 38
+                        radius: 12
+                        color: openMouse.containsMouse ? Theme.accentDeep : Theme.accent
+                        Text {
+                            id: openText
+                            anchors.centerIn: parent
+                            text: !root.selected ? "" : root.selected.kind === "calc" ? I18n.tr("Copy") : root.selected.kind === "action" ? I18n.tr("Run") : I18n.tr("Open")
+                            color: "white"
+                            font { family: Theme.font; pixelSize: Math.round(14 * Theme.textScale); weight: Font.DemiBold }
+                        }
+                        MouseArea {
+                            id: openMouse
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: root.run(root.selected)
+                        }
                     }
-                    MouseArea {
-                        id: openMouse
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: root.run(root.selected)
+                    // Apps: keep it in the Dock, or take it out
+                    Rectangle {
+                        readonly property bool isApp: root.selected !== null && root.selected.kind === "app"
+                        readonly property bool docked: isApp && Apps.isDocked(root.selected.desktopId)
+                        visible: isApp
+                        width: dockText.implicitWidth + 32
+                        height: 38
+                        radius: 12
+                        color: dockMouse.containsMouse ? Theme.accentSoft : "transparent"
+                        border.color: Theme.line
+                        Text {
+                            id: dockText
+                            anchors.centerIn: parent
+                            text: parent.docked ? I18n.tr("Remove from the Dock") : I18n.tr("Keep in the Dock")
+                            color: Theme.accentDark
+                            font { family: Theme.font; pixelSize: Math.round(14 * Theme.textScale); weight: Font.DemiBold }
+                        }
+                        MouseArea {
+                            id: dockMouse
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: parent.docked ? Apps.undock(root.selected.desktopId) : Apps.dock(root.selected.desktopId)
+                        }
                     }
                 }
             }

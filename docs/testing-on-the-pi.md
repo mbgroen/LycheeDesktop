@@ -62,7 +62,7 @@ You see the test window on the Pi's screen, or over VNC.
 
 ## Compass
 
-Typing in the search field of the shelf shows the best results right above the shelf; the compass button in that field, Tab, or Enter on an empty field open Compass. Compass also opens with a click on the Lychee logo, or with **Super+Space** or **Alt+Space**. Pressing and releasing only the Super key (Windows or Command key) also works, but in the test window only if the normal desktop does not use that key itself. Over VNC from a Mac it depends on the VNC app whether the Command key gets through.
+Typing in the search field of the Dock shows the best results right above the Dock; the compass button in that field, Tab, or Enter on an empty field open Compass. Compass also opens with a click on the Lychee logo, or with **Super+Space** or **Alt+Space**. Pressing and releasing only the Super key (Windows or Command key) also works, but in the test window only if the normal desktop does not use that key itself. Over VNC from a Mac it depends on the VNC app whether the Command key gets through.
 
 Type to search, choose with the arrow keys and open with Enter. Compass works out a sum like `12*7`; Enter copies the result.
 

@@ -2,6 +2,7 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
+import Quickshell.Io
 
 // How Lychee Desktop shows well-known apps: a friendly name, our own icon and colour,
 // and extra search words. Used by the shelf and by Compass.
@@ -24,10 +25,46 @@ Singleton {
         "lychee-settings":   { name: I18n.tr("Settings"),    icon: Icons.sliders,  tint: "#5B6072", words: words("settings preferences control centre screen resolution theme language keyboard name login") }
     })
 
-    // The apps in the shelf, in this order.
+    // The standard apps in the Dock, in this order.
     // For code: Visual Studio Code when it is installed, otherwise Geany (lighter, always there).
     readonly property string codeEditor: DesktopEntries.byId("code") ? "code" : "geany"
-    readonly property var pinned: ["pcmanfm", "chromium", "org.xfce.mousepad", "lxterminal", codeEditor, "lychee-pilab", "vlc", "org.gnome.Geary", "org.gnome.Calendar", "lychee-market"]
+    readonly property var standard: ["pcmanfm", "chromium", "org.xfce.mousepad", "lxterminal", codeEditor, "lychee-pilab", "vlc", "org.gnome.Geary", "org.gnome.Calendar", "lychee-market"]
+
+    // The Dock of this user: ~/.config/lychee/dock, one app (desktop id) per line.
+    // No file, or "default" in it (Settings > Appearance > Reset the Dock): the standard apps.
+    property var saved: null
+    readonly property var pinned: saved ?? standard
+    // What the Dock shows: the pinned apps that are installed
+    readonly property var docked: {
+        DesktopEntries.applications.values;    // look again when apps are installed or removed
+        return pinned.filter(id => DesktopEntries.byId(id) !== null);
+    }
+    FileView {
+        id: dockFile
+        path: Theme.home + "/.config/lychee/dock"
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: {
+            const t = text().trim();
+            root.saved = t === "default" ? null : t.split("\n").map(l => l.trim()).filter(l => l !== "");
+        }
+        onLoadFailed: root.saved = null
+    }
+    function save(list) {
+        saved = list;
+        dockFile.setText(list.join("\n") + "\n");
+    }
+    function isDocked(id) { return pinned.includes(id); }
+    function dock(id) { if (id && !isDocked(id)) save(pinned.concat([id])); }
+    function undock(id) { save(pinned.filter(x => x !== id)); }
+    // Put an app at place `to` of the Dock as you see it (apps that are not
+    // installed keep their place at the end, for when they come back)
+    function moveTo(id, to) {
+        const shown = docked.filter(x => x !== id);
+        shown.splice(Math.max(0, Math.min(to, shown.length)), 0, id);
+        save(shown.concat(pinned.filter(x => !shown.includes(x))));
+    }
+    function reset() { saved = null; dockFile.setText("default\n"); }
 
     // Search words in English and in the system language, so both work
     function words(english) { const t = I18n.tr(english); return t === english ? english : english + " " + t; }

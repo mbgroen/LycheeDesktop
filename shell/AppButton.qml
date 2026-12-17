@@ -5,7 +5,8 @@ import Quickshell.Wayland
 // One app in the shelf: its icon, a dot when it is open (a faint one when all its
 // windows are minimised), and a label when you hover over it.
 // Click: start the app, or bring its window back; click the window that is in
-// front to minimise it. Middle click: always a new window.
+// front to minimise it. Middle click: always a new window. Right click: a menu
+// (the Shelf shows it). Drag: change the order of the Dock (the Shelf moves it).
 Item {
     id: root
 
@@ -22,11 +23,22 @@ Item {
     implicitWidth: 50
     implicitHeight: 64
 
+    property bool draggable: false
+    property real shift: 0                 // moved sideways while you drag (this one or another)
+    property bool dragging: false
+    property bool menuOpen: false
+    signal menuRequested()
+    signal dragMoved(real dx)
+    signal dropped()
+    transform: Translate { x: root.shift }
+    Behavior on shift { enabled: !root.dragging; NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
+    z: dragging ? 10 : 0
+
     Item {
         id: tile
         width: 50; height: 50
         anchors.horizontalCenter: parent.horizontalCenter
-        y: mouse.containsMouse ? 2 : 6
+        y: mouse.containsMouse || root.dragging ? 2 : 6
         Behavior on y { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
 
         AppIcon {
@@ -55,7 +67,7 @@ Item {
 
     // Label above the tile on hover
     Rectangle {
-        visible: mouse.containsMouse
+        visible: mouse.containsMouse && !root.dragging && !root.menuOpen
         anchors { horizontalCenter: tile.horizontalCenter; bottom: tile.top; bottomMargin: 8 }
         width: label.implicitWidth + 16; height: 24; radius: 8
         color: Theme.glassHover              // glass, like the top bar (see Theme.labelInk)
@@ -73,15 +85,33 @@ Item {
         const entry = DesktopEntries.byId(root.desktopId) ?? DesktopEntries.heuristicLookup(root.desktopId);
         if (entry) entry.execute();
     }
+    function closeAll() { for (const t of root.windows) t.close(); }
 
     MouseArea {
         id: mouse
         anchors.fill: tile
         hoverEnabled: true
-        acceptedButtons: Qt.LeftButton | Qt.MiddleButton
-        cursorShape: Qt.PointingHandCursor
-        onClicked: event => {
-            if (event.button === Qt.MiddleButton || !root.running) { root.launch(); return; }
+        acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
+        cursorShape: root.dragging ? Qt.ClosedHandCursor : Qt.PointingHandCursor
+        property real pressX: 0
+        property bool moved: false
+        function sceneX(m) { return mapToItem(null, m.x, m.y).x; }
+        onPressed: m => { pressX = sceneX(m); moved = false; }
+        onPositionChanged: m => {
+            if (!root.draggable || !(m.buttons & Qt.LeftButton)) return;
+            const dx = sceneX(m) - pressX;
+            if (!root.dragging && Math.abs(dx) < 8) return;
+            moved = true;
+            root.dragging = true;
+            root.dragMoved(dx);
+        }
+        onReleased: m => {
+            if (root.dragging) { root.dragging = false; root.dropped(); }
+        }
+        onClicked: m => {
+            if (moved) return;                       // that was a drag
+            if (m.button === Qt.RightButton) { root.menuRequested(); return; }
+            if (m.button === Qt.MiddleButton || !root.running) { root.launch(); return; }
             const front = root.windows.find(t => t.activated && !t.minimized);
             if (front) { front.minimized = true; return; }
             // Bring the windows back, the first one in front

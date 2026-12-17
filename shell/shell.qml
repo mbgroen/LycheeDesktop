@@ -32,6 +32,14 @@ ShellRoot {
         target: "shelf"
         function type(text: string): void { ShellState.shelfType(text); }
     }
+    IpcHandler {
+        target: "dock"
+        function list(): string { return Apps.docked.join(" "); }
+        function add(id: string): string { Apps.dock(id); return Apps.docked.join(" "); }
+        function remove(id: string): string { Apps.undock(id); return Apps.docked.join(" "); }
+        function move(id: string, to: int): string { Apps.moveTo(id, to); return Apps.docked.join(" "); }
+        function reset(): string { Apps.reset(); return Apps.docked.join(" "); }
+    }
 
     // Open or close Compass from a key binding:  qs -p <folder> ipc call compass toggle
     IpcHandler {

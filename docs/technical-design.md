@@ -52,7 +52,7 @@ The first plan was a distribution of its own, based on Debian. On 16 December 20
 │  Apps:   Pi Lab · Setup · Settings · Market                   │  ← our own (Qt 6 / QML)
 │          Files · Browser · Terminal · Text editor …           │  ← Raspberry Pi OS apps, in our theme
 ├──────────────────────────────────────────────────────────────┤
-│  Lychee Shell:  top bar pills · shelf · Compass ·            │  ← our own (QML on Quickshell)
+│  Lychee Shell:  top bar pills · Dock · Compass ·             │  ← our own (QML on Quickshell)
 │                 quick panel · notifications · lock screen     │
 ├──────────────────────────────────────────────────────────────┤
 │  Themes: Lychee · Blueberry · Kiwi · Orange · Plum           │  ← our own
@@ -77,7 +77,7 @@ Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain
 | Part | What it does | State |
 |---|---|---|
 | Top bar pills | Logo (opens Compass), date and time with a calendar (a click on a day opens Calendar on that day), status (updates when there are any, temperature, Wi-Fi, sound, notifications) | ✓ |
-| Shelf | Pinned apps, a dot for open apps, a search field: type and the best results appear above the shelf; the compass button, Tab or Enter on an empty field open Compass | ✓ |
+| Dock | Your apps (`~/.config/lychee/dock`, one app per line; `default` or no file: the standard apps), then the other open apps after a line; a dot for open apps, faint when minimised; click brings a window back or minimises it, middle click opens a new one; right click: keep in the Dock or take out, new window, close; drag to reorder; Compass can add an app too, and Settings → Appearance resets it. A search field: type and the best results appear above the Dock; the compass button, Tab or Enter on an empty field open Compass | ✓ |
 | Compass | Search and launch, sums, actions | ✓ |
 | Quick panel | Wi-Fi, Do not disturb, volume, Pi status, remote access, notifications, Settings, log out, power | ✓ |
 | Notifications | Pop-ups and a list (our own notification service) | ✓ |
@@ -160,7 +160,7 @@ Pi health and remote access live partly in the quick panel and partly in **Setti
 
 ### 3.5 Existing apps
 
-We use the apps of Raspberry Pi OS and give them a friendly name and our own icon in the shelf and Compass:
+We use the apps of Raspberry Pi OS and give them a friendly name and our own icon in the Dock and Compass:
 
 | Task | App |
 |---|---|
@@ -201,7 +201,7 @@ Our own apps read the colours of the chosen theme from `~/.config/lychee/colors`
 
 **A Pi without a monitor.** labwc then makes one virtual screen, which you see over VNC. `session/lychee-screen-size` gives it 1600 × 900 at the start of the session and of Setup (labwc's own 1920 × 1080 looks small in a VNC window), unless a size was chosen in Settings → Screens. Setup asks "How big is the window you use?" on the theme step, changes the size at once and keeps it in `/etc/lychee/screen-size` (through `lychee-setup screen-size`).
 
-**Several screens.** With two or more screens, Settings → Screens shows them as boxes to drag to where they stand on the desk; a box let go snaps against the nearest side of another (lining up edges or middles when close), and all positions are set in one `wlr-randr` call and kept in the kanshi profile. *Mirror the screens* puts every screen at 0,0, so they show the same place. The *main screen* (`~/.config/lychee/main-screen`, the top-left screen when none is chosen) gets the top bar, the shelf and the panels; other screens get only the background, except screens that mirror it.
+**Several screens.** With two or more screens, Settings → Screens shows them as boxes to drag to where they stand on the desk; a box let go snaps against the nearest side of another (lining up edges or middles when close), and all positions are set in one `wlr-randr` call and kept in the kanshi profile. *Mirror the screens* puts every screen at 0,0, so they show the same place. The *main screen* (`~/.config/lychee/main-screen`, the top-left screen when none is chosen) gets the top bar, the Dock and the panels; other screens get only the background, except screens that mirror it.
 
 **Light and dark.** Every theme has a light and a dark mode: *Light*, *Dark* or *Automatic* (dark from 20:00 to 7:00), chosen in Settings → Appearance, with the quick panel tile or in Compass, and kept in `~/.config/lychee/mode`. The shell decides which one applies now and passes it to `lychee-theme`. In dark mode:
 
@@ -281,7 +281,7 @@ The package repository lives on the `gh-pages` branch and is published with GitH
 Lychee Desktop is installed on Raspberry Pi OS Lite, or comes as a complete image (§5.4). Lite has nothing of a desktop, so every part Lychee needs is a dependency of the package: the login system and login screen, labwc, sound, network, VNC, fonts. We test on a fresh Lite card, so nothing works by accident because it happened to be installed.
 
 - The basic apps of Raspberry Pi OS (browser, files, terminal, text editor, VLC, Geany) are recommended by the package; later they move to a metapackage of their own, `lychee-apps`. Thonny and OpenHantek are left out.
-- The optional apps come through Market. Mail (Geary) and Calendar (GNOME Calendar) are recommended by the package and pinned in the shelf; GTK 4 apps get the accent colour of the theme (`~/.config/gtk-4.0/gtk.css` and the `accent-color` setting).
+- The optional apps come through Market. Mail (Geary) and Calendar (GNOME Calendar) are recommended by the package and in the Dock; GTK 4 apps get the accent colour of the theme (`~/.config/gtk-4.0/gtk.css` and the `accent-color` setting).
 - Raspberry Pi's Control Centre, panel and appearance settings are not installed; Settings takes their place.
 
 ### 5.4 Image
@@ -344,11 +344,11 @@ LycheeDesktop/
 
 | Phase | Goal | Result | State |
 |---|---|---|---|
-| **0a. Workshop on the Pi** | Something working, quickly | Shell with top bar, shelf, Compass, quick panel and notifications; a session of its own with a switch button; helper scripts for the test Pi | ✓ done |
+| **0a. Workshop on the Pi** | Something working, quickly | Shell with top bar, Dock (then called the shelf), Compass, quick panel and notifications; a session of its own with a switch button; helper scripts for the test Pi | ✓ done |
 | **1. Themes** | The Lychee look everywhere | Window frames and buttons (labwc), GTK and Qt themes, wallpapers, fonts, choosing and remembering a theme | ✓ done: labwc, GTK 3/4 and Qt, light and dark mode |
 | **0b. Packages** | Installing with `apt` | Debian package, our own package repository, installer with the ways to install of §5.3 | in progress: `lychee-desktop` works on a clean Raspberry Pi OS and updates through our repository; ways to install still to do |
 | **2. Pi health and access** | Useful quickly | Power and temperature warnings in the quick panel; SSH, VNC, Connect, IP with a QR code | ✓ done (sharing through Samba not yet) |
-| **2b. Finishing the shell** | The desktop of the mock-ups | Bluetooth, brightness, pinning apps, windows in the shelf | |
+| **2b. Finishing the shell** | The desktop of the mock-ups | Bluetooth, brightness, pinning apps, windows in the Dock | pinning apps and windows in the Dock done |
 | **3. First impression** | A pleasant start | Setup app for the first start, a login screen and lock screen of our own | in progress: login screen done; Setup built (still to test on a fresh card) |
 | **4. Maker** | Pi features | Pi Lab, Settings (our own Control Centre), boot and storage, Camera Studio | in progress: Pi Lab with pin map, PWM, interfaces and starter projects |
 | **5. Market** | Installing apps | Market, update notifications | ✓ done (the `lychee-apps` metapackage still to come) |
@@ -357,7 +357,7 @@ LycheeDesktop/
 | **6. Beta** | Testing with others | Image based on Raspberry Pi OS Lite and releases built by GitHub Actions (§5.4), Setup over Wi-Fi without a cable (a Wi-Fi file or the Pi's own hotspot, §5.4), later a captive portal that shows Setup in the browser, public beta, tests on Pi 4 and Pi 5, every way to install on a fresh card | in progress: a first test image started on a Pi 5; the image is built by GitHub for every release; Wi-Fi without a cable |
 | **7. x86-64** | Lychee on laptops and PCs | Lychee Desktop on Debian 13 (trixie) for amd64: the Pi parts (Pi Lab, Pi health, boot order and bootloader, Performance, `raspi-config`, Raspberry Pi Connect) hidden when the machine is not a Pi, and the Pi packages optional; new for laptops: battery, suspend when the lid closes, touchpad gestures, brightness keys, several screens; installing first as a package on a bare Debian, later from an installer on a USB stick | planned, after the Pi version is hardened |
 
-**Still to decide.** The labels above the shelf icons and under the top bar icons are glass with dark text (like the top bar pills) for now. The other candidate is the theme colour (`accentDeep`) with white text, which stands out more; the choice is in `Theme.labelInk` and the label backgrounds in `AppButton.qml` and `TopBar.qml`.
+**Still to decide.** The labels above the Dock icons and under the top bar icons are glass with dark text (like the top bar pills) for now. The other candidate is the theme colour (`accentDeep`) with white text, which stands out more; the choice is in `Theme.labelInk` and the label backgrounds in `AppButton.qml` and `TopBar.qml`.
 
 ---
 
