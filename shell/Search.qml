@@ -77,12 +77,22 @@ Singleton {
             run: () => { Theme.name = n; }
         }));
         actions.push({
+            name: Theme.isDark ? I18n.tr("Light mode") : I18n.tr("Dark mode"),
+            words: Apps.words("dark light mode night day theme colours look"),
+            desc: Theme.isDark ? I18n.tr("Light colours for the desktop and apps.") : I18n.tr("Dark colours for the desktop and apps."),
+            glyph: Icons.contrast,
+            run: () => Theme.setMode(Theme.isDark ? "light" : "dark")
+        });
+        actions.push({
             name: I18n.tr("Take a screenshot"), words: Apps.words("screenshot screen capture print"),
             desc: I18n.tr("Saves a screenshot in your pictures folder."), glyph: Icons.camera,
             run: () => Quickshell.execDetached(["sh", "-c",
                 'sleep 0.4; d=$(xdg-user-dir PICTURES 2>/dev/null); [ -d "$d" ] || d="$HOME"; grim "$d/$0-$(date +%Y%m%d-%H%M%S).png"', I18n.tr("Screenshot")])
         });
         actions.push(
+            { name: I18n.tr("Lock"), words: Apps.words("lock screen away password"),
+              desc: I18n.tr("Locks the screen. Your password unlocks it."), glyph: Icons.lock,
+              run: () => ShellState.lockRequested() },
             { name: I18n.tr("Log out"), words: Apps.words("log out sign out logout session end"),
               desc: I18n.tr("Closes Lychee Desktop and goes back to the login screen."), glyph: Icons.logout,
               run: () => Quickshell.execDetached(["labwc", "--exit"]) },

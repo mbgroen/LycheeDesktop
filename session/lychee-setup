@@ -105,6 +105,12 @@ case "$cmd" in
         printf '%s:%s\n' "$name" "$password" | chpasswd
     fi
     [ -z "$full" ] || run chfn -f "$full" "$name"
+    # VNC: the image lets you reach Setup without a password (there is nobody to
+    # log in as yet); from now on it asks for a user and password again (PAM)
+    if [ -f /etc/wayvnc/config ] && grep -q '^enable_auth=false' /etc/wayvnc/config; then
+        run sed -i 's/^enable_auth=false/enable_auth=true/' /etc/wayvnc/config
+        run systemctl try-restart --no-block wayvnc.service || true
+    fi
     # The theme: for the login screen and for this person's desktop
     helper lychee-system greeter-theme "$theme"
     home="$(getent passwd "$name" | cut -d: -f6)"

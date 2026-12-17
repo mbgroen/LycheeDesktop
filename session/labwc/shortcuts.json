@@ -1,0 +1,28 @@
+[
+  {"id": "compass-tap", "group": "desktop", "label": "Open Compass (tap the key on its own)", "keys": ["Super_L"], "fixed": true},
+  {"id": "compass", "group": "desktop", "label": "Open Compass", "keys": ["W-space", "A-space"],
+   "actions": [{"name": "Execute", "command": "sh -c 'qs -p \"$LYCHEE_DIR/shell\" ipc call compass toggle'"}]},
+  {"id": "show-desktop", "group": "desktop", "label": "Show the desktop", "keys": ["W-d"],
+   "actions": [{"name": "ToggleShowDesktop"}]},
+  {"id": "terminal", "group": "desktop", "label": "Open the terminal", "keys": ["W-Return"],
+   "actions": [{"name": "Execute", "command": "lab-sensible-terminal"}]},
+  {"id": "lock", "group": "desktop", "label": "Lock the screen", "keys": ["W-l"],
+   "actions": [{"name": "Execute", "command": "sh -c 'qs -p \"$LYCHEE_DIR/shell\" ipc call lock lock'"}]},
+
+  {"id": "next-window", "group": "windows", "label": "Switch to the next window", "keys": ["A-Tab"],
+   "actions": [{"name": "NextWindow"}]},
+  {"id": "previous-window", "group": "windows", "label": "Switch to the previous window", "keys": ["A-S-Tab"],
+   "actions": [{"name": "PreviousWindow"}]},
+  {"id": "close", "group": "windows", "label": "Close the window", "keys": ["A-F4"],
+   "actions": [{"name": "Close"}]},
+  {"id": "maximize", "group": "windows", "label": "Maximize or restore the window", "keys": ["W-a"],
+   "actions": [{"name": "ToggleMaximize"}]},
+  {"id": "snap-left", "group": "windows", "label": "Window to the left half", "keys": ["W-Left"],
+   "actions": [{"name": "SnapToEdge", "direction": "left", "combine": "yes"}]},
+  {"id": "snap-right", "group": "windows", "label": "Window to the right half", "keys": ["W-Right"],
+   "actions": [{"name": "SnapToEdge", "direction": "right", "combine": "yes"}]},
+  {"id": "snap-up", "group": "windows", "label": "Window to the top half", "keys": ["W-Up"],
+   "actions": [{"name": "SnapToEdge", "direction": "up", "combine": "yes"}]},
+  {"id": "snap-down", "group": "windows", "label": "Window to the bottom half", "keys": ["W-Down"],
+   "actions": [{"name": "SnapToEdge", "direction": "down", "combine": "yes"}]}
+]

@@ -1,13 +1,48 @@
 #!/bin/sh
 # Puts the Lychee window and app theme in ~/.local/share/themes/Lychee, in the
-# colours of the chosen theme, and tells labwc to load it again.
-# The shell calls this at start-up and whenever you pick another theme:
-#   lychee-theme <name> <accent> <dark> <soft>     e.g. Kiwi "#11806A" "#0B5E4E" "#DDEFEA"
+# colours of the chosen theme, light or dark, and tells labwc, GTK and Qt apps
+# to load it again.
+# The shell calls this at start-up and whenever you pick another theme or mode:
+#   lychee-theme <name> <accent> <dark> <soft> [light|dark]
+#   e.g. lychee-theme Kiwi "#11806A" "#0B5E4E" "#DDEFEA" dark
+# The colours are always the day colours of the theme; for dark mode the soft
+# and dark accent are worked out here (as in shell/Theme.qml).
 set -eu
-name="$1"; accent="$2"; dark="$3"; soft="$4"
+name="$1"; accent="$2"; dark="$3"; soft="$4"; mode="${5:-light}"
 for colour in "$accent" "$dark" "$soft"; do
     case "$colour" in \#[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]) ;; *) echo "Not a colour: $colour" >&2; exit 2 ;; esac
 done
+case "$mode" in light|dark) ;; *) echo "Not a mode: $mode (light or dark)" >&2; exit 2 ;; esac
+
+# One at a time: a second run waits until the first has finished
+mkdir -p "$HOME/.cache/lychee"
+exec 9> "$HOME/.cache/lychee/theme.lock"
+flock 9 2>/dev/null || true
+
+mix() {   # mix <colour> <other colour> <percent of the other>
+    a=${1#\#}; b=${2#\#}; p=$3; out="#"
+    for i in 0 2 4; do
+        x=$(( 0x$(echo "$a" | cut -c$((i + 1))-$((i + 2))) )); y=$(( 0x$(echo "$b" | cut -c$((i + 1))-$((i + 2))) ))
+        out="$out$(printf '%02X' $(( (x * (100 - p) + y * p) / 100 )))"
+    done
+    echo "$out"
+}
+
+# The colours that change with light or dark. In dark mode the soft accent
+# becomes a deep tint (backgrounds) and the dark accent a light tint (text on
+# it), so everything that puts "dark on soft" reads well in both.
+deep="$dark"   # the dark accent of the day: under white text, and window buttons
+btnbg="#FFFFFF"
+if [ "$mode" = dark ]; then
+    soft="$(mix "$accent" "#1E2033" 70)"; dark="$(mix "$accent" "#FFFFFF" 55)"; btnbg="#E8E9F0"
+    ink="#E8E9F0"; muted="#A6AABB"; faint="#8A8FA5"; insens="#6E7389"
+    bg="#23263A"; base="#2A2D44"; bar="#262940"; unfocus="#1F2134"
+    line="#34374F"; border="#41455F"; slider="#5A5E78"; basetheme=PiXonyx
+else
+    ink="#1C2033"; muted="#5B6072"; faint="#8A8EA0"; insens="#A0A3B1"
+    bg="#F6F6F9"; base="#FFFFFF"; bar="#FAFAFC"; unfocus="#F1F1F5"
+    line="#E4E5EB"; border="#D9DAE2"; slider="#B9BBC8"; basetheme=PiXtrix
+fi
 
 source="${LYCHEE_DIR:-/usr/share/lychee}/themes/lychee"
 target="${XDG_DATA_HOME:-$HOME/.local/share}/themes/Lychee"
@@ -17,7 +52,34 @@ rm -rf "$new"
 mkdir -p "$new"
 cp -R "$source/." "$new/"
 find "$new" -type f \( -name '*.svg' -o -name '*.css' -o -name 'themerc' \) -exec \
-    sed -i "s/@ACCENT@/$accent/g; s/@DARK@/$dark/g; s/@SOFT@/$soft/g" {} +
+    sed -i "s/@ACCENT@/$accent/g; s/@DARK@/$dark/g; s/@SOFT@/$soft/g; s/@DEEP@/$deep/g; s/@BTNBG@/$btnbg/g; s/@INK@/$ink/g; s/@FAINT@/$faint/g
+            s/@INSENS@/$insens/g; s/@BG@/$bg/g; s/@BASE@/$base/g; s/@BAR@/$bar/g; s/@UNFOCUS@/$unfocus/g
+            s/@LINE@/$line/g; s/@BORDER@/$border/g; s/@SLIDER@/$slider/g; s/@BASETHEME@/$basetheme/g" {} +
+
+# Qt apps (VLC, qt5ct …): the Fusion style with the colours of the theme,
+# through qt5ct and qt6ct (the session sets QT_QPA_PLATFORMTHEME=qt5ct, which
+# Raspberry Pi OS's qt6ct answers to as well). Roles in the order of QPalette:
+# WindowText Button Light Midlight Dark Mid Text BrightText ButtonText Base
+# Window Shadow Highlight HighlightedText Link LinkVisited AlternateBase NoRole
+# ToolTipBase ToolTipText PlaceholderText Accent.
+argb() { echo "#ff${1#\#}"; }
+if [ "$mode" = dark ]; then
+    button="#30334B"; light="#3E4260"; midlight="#363A54"; darkc="#16182A"; mid="#2A2D44"; shadow="#0E0F1A"
+else
+    button="#FFFFFF"; light="#FFFFFF"; midlight="#F3F4F8"; darkc="#B9BBC8"; mid="#D9DAE2"; shadow="#8A8EA0"
+fi
+palette() {   # palette <text colour>
+    t=$1
+    echo "$(argb "$t"), $(argb $button), $(argb $light), $(argb $midlight), $(argb $darkc), $(argb $mid), $(argb "$t"), #ffffffff, $(argb "$t"), $(argb $base), $(argb $bg), $(argb $shadow), $(argb "$accent"), #ffffffff, $(argb "$dark"), $(argb "$deep"), $(argb $unfocus), #ff000000, $(argb $base), $(argb $ink), $(argb $faint), $(argb "$accent")"
+}
+mkdir -p "$new/qt"
+{
+    echo "[ColorScheme]"
+    echo "active_colors=$(palette $ink)"
+    echo "disabled_colors=$(palette $insens)"
+    echo "inactive_colors=$(palette $ink)"
+} > "$new/qt/Lychee.conf"
+
 rm -rf "$target"
 mv "$new" "$target"
 
@@ -34,14 +96,6 @@ cp -R "$target/gtk-3.0" "$target/index.theme" "$target-b/" 2>/dev/null || cp -R 
 # Folder icons in the theme colour: the folders of the Adwaita icon theme
 # (which apps use), with their blues swapped for shades of the accent colour.
 # The icon theme Lychee inherits everything else from Adwaita.
-mix() {   # mix <colour> <other colour> <percent of the other>
-    a=${1#\#}; b=${2#\#}; p=$3; out="#"
-    for i in 0 2 4; do
-        x=$(( 0x$(echo "$a" | cut -c$((i + 1))-$((i + 2))) )); y=$(( 0x$(echo "$b" | cut -c$((i + 1))-$((i + 2))) ))
-        out="$out$(printf '%02X' $(( (x * (100 - p) + y * p) / 100 )))"
-    done
-    echo "$out"
-}
 icons="${XDG_DATA_HOME:-$HOME/.local/share}/icons"
 adwaita=/usr/share/icons/Adwaita/scalable/places
 if [ -d "$adwaita" ]; then
@@ -77,16 +131,18 @@ fi
 # theme. Their own setting only has a short list of colours, so the closest one
 # is set too (open apps follow it at once); gtk-4.0/gtk.css gives the exact
 # colour to apps that start after this. The session sets ADW_DISABLE_PORTAL, so
-# libadwaita reads these settings itself.
+# libadwaita reads these settings itself, light or dark too.
 case "$name" in
     Blueberry) adw=blue ;; Kiwi) adw=green ;; *) adw=pink ;;
 esac
 gsettings set org.gnome.desktop.interface accent-color "$adw" 2>/dev/null || true
+if [ "$mode" = dark ]; then scheme=prefer-dark; else scheme=default; fi
+gsettings set org.gnome.desktop.interface color-scheme "$scheme" 2>/dev/null || true
 gtk4="${XDG_CONFIG_HOME:-$HOME/.config}/gtk-4.0"
 mkdir -p "$gtk4"
 if [ ! -s "$gtk4/gtk.css" ] || head -1 "$gtk4/gtk.css" | grep -q "Lychee Desktop"; then
     cat > "$gtk4/gtk.css" <<EOF
-/* Lychee Desktop: the accent colour of the theme ($name). Rewritten when the theme changes. */
+/* Lychee Desktop: the accent colour of the theme ($name, $mode). Rewritten when the theme changes. */
 :root { --accent-bg-color: $accent; --accent-color: $dark; }
 @define-color accent_bg_color $accent;
 @define-color accent_color $dark;
@@ -94,11 +150,52 @@ EOF
 fi
 sh "$(dirname "$0")/lychee-gtk"
 
+# Qt apps: qt5ct and qt6ct get our colours, style and font, unless you chose a
+# colour scheme of your own in them. Open apps reload when the file changes.
+config="${XDG_CONFIG_HOME:-$HOME/.config}"
+for ct in qt5ct qt6ct; do
+    file="$config/$ct/$ct.conf"
+    scheme_now="$(sed -n 's/^color_scheme_path=//p' "$file" 2>/dev/null | head -1)"
+    case "$scheme_now" in ""|/etc/xdg/qt*|*/themes/Lychee/qt/*) ;; *) continue ;; esac
+    if [ "$ct" = qt5ct ]; then
+        font='"Inter,11,-1,5,50,0,0,0,0,0"'; fixed='"DejaVu Sans Mono,11,-1,5,50,0,0,0,0,0"'
+    else
+        font='"Inter,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"'; fixed='"DejaVu Sans Mono,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"'
+    fi
+    mkdir -p "$config/$ct"
+    cat > "$file.new" <<EOF
+[Appearance]
+color_scheme_path=$target/qt/Lychee.conf
+custom_palette=true
+icon_theme=Lychee
+standard_dialogs=default
+style=Fusion
+
+[Fonts]
+fixed=$fixed
+general=$font
+
+[Interface]
+activate_item_on_single_click=0
+buttonbox_layout=0
+cursor_flash_time=1000
+dialog_buttons_have_icons=0
+double_click_interval=400
+menus_have_icons=true
+toolbutton_style=4
+underline_shortcut=1
+wheel_scroll_lines=3
+EOF
+    mv "$file.new" "$file"
+done
+
 # labwc picks up the new window frames at once
 [ -n "${LABWC_PID:-}" ] && kill -HUP "$LABWC_PID" 2>/dev/null || true
 
-# The login screen shows the theme that was chosen last
-sudo -n /usr/libexec/lychee/lychee-system greeter-theme "$name" >/dev/null 2>&1 || true
+# The login screen shows the theme that was chosen last, light or dark
+sudo -n /usr/libexec/lychee/lychee-system greeter-theme "$name" "$mode" >/dev/null 2>&1 || true
 
-# Colours for our own apps (Pi Lab and later), which watch this file
-printf '{"name": "%s", "accent": "%s", "dark": "%s", "soft": "%s"}\n' "$name" "$accent" "$dark" "$soft" > "$HOME/.config/lychee/colors"
+# Colours for our own apps (Pi Lab, Settings, Market), which watch this file.
+# "deep" is the dark accent of the day, for buttons with white text.
+printf '{"name": "%s", "mode": "%s", "accent": "%s", "dark": "%s", "soft": "%s", "deep": "%s"}\n' \
+    "$name" "$mode" "$accent" "$dark" "$soft" "$deep" > "$HOME/.config/lychee/colors"

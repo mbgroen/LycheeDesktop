@@ -10,9 +10,9 @@ Item {
     property string page: "interfaces"
     signal pagePicked(string value)
 
-    readonly property color ink: "#1C2033"
-    readonly property color muted: "#5B6072"
-    readonly property color line: "#E4E6EC"
+    readonly property color ink: theme.ink
+    readonly property color muted: theme.muted
+    readonly property color line: theme.line
     readonly property string refreshIcon: "M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"
 
     function live(key) {
@@ -28,7 +28,7 @@ Item {
         anchors.bottom: parent.bottom
         width: 470
         radius: 18
-        color: "white"
+        color: theme.card
         border.color: root.line
 
         Tabs {
@@ -58,7 +58,7 @@ Item {
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         radius: 18
-        color: "white"
+        color: theme.card
         border.color: root.line
 
         Text {
@@ -146,7 +146,7 @@ Item {
         Text {
             visible: parent.hint !== ""
             text: parent.hint
-            font.family: "Inter"; font.pixelSize: 13; color: "#8A8FA3"
+            font.family: "Inter"; font.pixelSize: 13; color: theme.faint
         }
         Repeater {
             model: parent.hint === "" ? parent.rows : []
@@ -155,7 +155,7 @@ Item {
                 width: parent.width
                 height: 34
                 radius: 10
-                color: "#F6F7FA"
+                color: theme.subtle
                 Text {
                     anchors.left: parent.left
                     anchors.right: side.left

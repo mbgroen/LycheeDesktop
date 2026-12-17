@@ -19,7 +19,8 @@ PARTS = {   # translation folder: the code that uses it
     "shell/i18n": ["shell/*.qml"],
     "apps/common/i18n": ["apps/common/*.py", "apps/common/qml/*.qml"],
     "apps/pilab/i18n": ["apps/pilab/*.py", "apps/pilab/qml/*.qml"],
-    "apps/settings/i18n": ["apps/settings/*.py", "apps/settings/qml/*.qml"],
+    "apps/settings/i18n": ["apps/settings/*.py", "apps/settings/qml/*.qml",
+                           "session/labwc/shortcuts.json"],
     "apps/market/i18n": ["apps/market/*.py", "apps/market/qml/*.qml"],
     "apps/greeter/i18n": ["apps/greeter/*.py", "apps/greeter/qml/*.qml"],
     # Setup also shows the drop-down list of Settings
@@ -29,6 +30,7 @@ SHARED = "apps/common/i18n"   # the apps also use these translations
 STRING = r'"((?:[^"\\]|\\.)*)"'
 CALLS = [re.compile(r'\b(?:qsTr|I18n\.tr|_|words)\(\s*' + STRING),   # words(): search words in Apps.qml
          re.compile(r'\bI18n\.trn\(\s*' + STRING)]
+LABEL = re.compile(r'"label"\s*:\s*' + STRING)   # data files: the labels Settings translates
 
 
 def unescape(s):
@@ -42,7 +44,7 @@ def texts(patterns):
             for n, line in enumerate(path.read_text().splitlines(), 1):
                 if line.lstrip().startswith(("//", "#")):
                     continue
-                for call in CALLS:
+                for call in (CALLS if path.suffix != ".json" else [LABEL]):
                     for m in call.finditer(line):
                         found.setdefault(unescape(m.group(1)), f"{path.relative_to(ROOT)}:{n}")
     return found

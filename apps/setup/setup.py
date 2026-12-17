@@ -29,6 +29,7 @@ sys.path.insert(0, str(HERE.parent / "common"))
 sys.path.insert(0, str(HERE.parent / "greeter"))
 sys.path.insert(0, str(HERE.parent / "settings"))
 
+import lychee_app                                       # noqa: E402
 from lychee_app import _, load_window, make_app      # noqa: E402
 import greeter                                          # noqa: E402  the landscape and languages
 import settings                                         # noqa: E402  the lists of languages, keyboards…
@@ -97,13 +98,21 @@ class Palette(QObject):
         self.use(name)
 
     def use(self, name):
-        self._c = greeter.THEMES.get(name, greeter.THEMES["Lychee"])
+        c = dict(greeter.THEMES.get(name, greeter.THEMES["Lychee"]))
+        c.pop("night", None)
+        c["deep"] = c["dark"]                       # under white text
+        c.update(lychee_app.NEUTRALS["light"])      # ink, field, card, line… (Setup is light)
+        self._c = c
         self.changed.emit()
 
     def _get(key, notify=changed):
         return Property(str, lambda self: self._c[key], notify=notify)
 
-    accent, dark, soft = _get("accent"), _get("dark"), _get("soft")
+    accent, dark, soft, deep = _get("accent"), _get("dark"), _get("soft"), _get("deep")
+    ink, muted, faint, window = _get("ink"), _get("muted"), _get("faint"), _get("window")
+    card, subtle, field, line = _get("card"), _get("subtle"), _get("field"), _get("line")
+    track, toast = _get("track"), _get("toast")
+    isDark = Property(bool, lambda self: False, constant=True)
     sky1, sky2, sky3, sun = _get("sky1"), _get("sky2"), _get("sky3"), _get("sun")
     hill1, hill2, hill3 = _get("hill1"), _get("hill2"), _get("hill3")
 

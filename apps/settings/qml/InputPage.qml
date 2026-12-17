@@ -9,19 +9,19 @@ SettingsPage {
     Text {
         topPadding: 6; bottomPadding: 2
         text: qsTr("Mouse and touchpad")
-        font.family: "Inter"; font.pixelSize: 16; font.weight: Font.Bold; color: "#1C2033"
+        font.family: "Inter"; font.pixelSize: 16; font.weight: Font.Bold; color: theme.ink
     }
     Setting {
         title: qsTr("Pointer speed")
         Row {
             spacing: 10
-            Text { text: qsTr("Slow"); font.family: "Inter"; font.pixelSize: 12; color: "#5B6072"; anchors.verticalCenter: parent.verticalCenter }
+            Text { text: qsTr("Slow"); font.family: "Inter"; font.pixelSize: 12; color: theme.muted; anchors.verticalCenter: parent.verticalCenter }
             Slider {
                 width: 200
                 value: (val("pointerSpeed", 0) + 1) / 2
                 onMoved: x => input.set("pointerSpeed", Math.round((x * 2 - 1) * 20) / 20)
             }
-            Text { text: qsTr("Fast"); font.family: "Inter"; font.pixelSize: 12; color: "#5B6072"; anchors.verticalCenter: parent.verticalCenter }
+            Text { text: qsTr("Fast"); font.family: "Inter"; font.pixelSize: 12; color: theme.muted; anchors.verticalCenter: parent.verticalCenter }
         }
     }
     Setting {
@@ -64,7 +64,7 @@ SettingsPage {
     Text {
         topPadding: 6; bottomPadding: 2
         text: qsTr("Keyboard")
-        font.family: "Inter"; font.pixelSize: 16; font.weight: Font.Bold; color: "#1C2033"
+        font.family: "Inter"; font.pixelSize: 16; font.weight: Font.Bold; color: theme.ink
     }
     Setting {
         title: qsTr("Repeat delay")

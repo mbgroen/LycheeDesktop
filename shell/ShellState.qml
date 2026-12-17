@@ -11,6 +11,7 @@ Singleton {
     property bool calendarZonesOpen: false  // the list of time zones in it
     property bool wifiListOpen: false  // the list of Wi-Fi networks in the quick panel
     property bool remoteOpen: false    // "Remote access" in the quick panel
+    property bool bluetoothOpen: false // the list of Bluetooth devices in the quick panel
     property string barHint: ""
     property string compassQuery: ""   // text Compass starts with (from the shelf)
     property string shelfQuery: ""     // what is typed in the search field of the shelf
@@ -20,6 +21,7 @@ Singleton {
     property real shelfHeight: 0        // show an icon's explanation without the mouse (for tests)
 
     signal shelfStop()
+    signal lockRequested()             // lock the screen (LockScreen.qml)
     signal shelfType(string text)      // for tests: put text in the search field                 // empty the search field of the shelf
     function openCompassWith(text) { compassQuery = text; quickOpen = false; calendarOpen = false; compassOpen = true; }
     function toggleCompass() { quickOpen = false; calendarOpen = false; compassOpen = !compassOpen; }

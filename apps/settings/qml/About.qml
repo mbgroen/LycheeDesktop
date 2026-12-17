@@ -10,7 +10,7 @@ SettingsPage {
             Text {
                 text: modelData.value
                 horizontalAlignment: Text.AlignRight
-                font.family: "Inter"; font.pixelSize: 13; color: "#5B6072"
+                font.family: "Inter"; font.pixelSize: 13; color: theme.muted
             }
         }
     }

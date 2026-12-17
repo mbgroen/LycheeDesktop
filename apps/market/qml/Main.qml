@@ -13,11 +13,14 @@ Window {
     minimumHeight: 580
     visible: true
     title: qsTr("Market")
-    color: "#F4F5F8"
+    color: theme.window
+    // Colours for the standard controls (text fields, spin boxes, scroll bars), light or dark
+    palette { window: theme.window; windowText: theme.ink; base: theme.card; text: theme.ink; button: theme.field
+              buttonText: theme.ink; highlight: theme.accent; highlightedText: "white"; placeholderText: theme.faint; mid: theme.track }
 
-    readonly property color ink: "#1C2033"
-    readonly property color muted: "#5B6072"
-    readonly property color line: "#E4E6EC"
+    readonly property color ink: theme.ink
+    readonly property color muted: theme.muted
+    readonly property color line: theme.line
 
     property bool advanced: startPage === "packages"
     property string page: startPage || "picks"
@@ -57,7 +60,7 @@ Window {
         anchors { left: parent.left; top: parent.top; bottom: parent.bottom; margins: 18 }
         width: 240
         radius: 18
-        color: "white"
+        color: theme.card
         border.color: win.line
 
         Text {
@@ -79,7 +82,7 @@ Window {
                     width: parent.width
                     height: 36
                     radius: 11
-                    color: chosen ? theme.soft : (area.containsMouse ? "#F6F7FA" : "transparent")
+                    color: chosen ? theme.soft : (area.containsMouse ? theme.subtle : "transparent")
                     Behavior on color { ColorAnimation { duration: 120 } }
                     Row {
                         anchors.verticalCenter: parent.verticalCenter
@@ -111,7 +114,7 @@ Window {
             anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 10 }
             height: 52
             radius: 12
-            color: "#F6F7FA"
+            color: theme.subtle
             Column {
                 anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
                 Text { text: qsTr("Advanced"); font.family: "Inter"; font.pixelSize: 13; font.weight: Font.DemiBold; color: win.ink }
@@ -130,7 +133,7 @@ Window {
         id: main
         anchors { left: side.right; leftMargin: 14; right: parent.right; top: parent.top; bottom: parent.bottom; margins: 18 }
         radius: 18
-        color: "white"
+        color: theme.card
         border.color: win.line
         clip: true
 
@@ -153,7 +156,7 @@ Window {
             visible: win.page !== "updates"
             anchors { right: parent.right; rightMargin: 22; verticalCenter: title.verticalCenter }
             width: 300; height: 38; radius: 12
-            color: "#F4F5F8"
+            color: theme.field
             border.color: field.activeFocus ? theme.accent : "transparent"
             border.width: 1.5
             Icon { x: 12; anchors.verticalCenter: parent.verticalCenter; size: 16; color: win.muted; path: "M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M20 20l-3.5-3.5" }
@@ -191,7 +194,7 @@ Window {
             visible: market.busy !== ""
             anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 14 }
             height: 50; radius: 14
-            color: "#F4F5F8"
+            color: theme.field
             Text {
                 id: busyText
                 anchors { left: parent.left; leftMargin: 16; top: parent.top; topMargin: 8 }
@@ -204,7 +207,7 @@ Window {
             }
             Rectangle {
                 anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 16; bottomMargin: 12 }
-                height: 6; radius: 3; color: "#E4E6EC"
+                height: 6; radius: 3; color: theme.line
                 Rectangle {
                     width: parent.width * Math.max(0.03, market.progress / 100)
                     height: parent.height; radius: 3; color: theme.accent
@@ -222,7 +225,7 @@ Window {
         width: Math.min(toastText.implicitWidth + 36, parent.width - 80)
         height: toastText.implicitHeight + 20
         radius: 14
-        color: bad ? "#8E1F3B" : win.ink
+        color: bad ? "#8E1F3B" : theme.toast
         opacity: 0
         visible: opacity > 0
         Behavior on opacity { NumberAnimation { duration: 200 } }

@@ -3,7 +3,7 @@ import Quickshell
 import Quickshell.Wayland
 
 // The quick panel: opens from the status pill at the top right.
-// Wi-Fi, Do not disturb, volume, how the Pi is doing, and notifications.
+// Wi-Fi, Do not disturb, Bluetooth, volume, brightness, how the Pi is doing, and notifications.
 PanelWindow {
     id: root
 
@@ -22,6 +22,7 @@ PanelWindow {
 
     readonly property var powerActions: [
         { key: "settings", icon: Icons.sliders, label: I18n.tr("Settings"), app: "lychee-settings" },   // opens at once
+        { key: "lock", icon: Icons.lock, label: I18n.tr("Lock"), lock: true },   // locks at once
         { key: "logout", icon: Icons.logout, label: I18n.tr("Log out"),
           question: I18n.tr("Log out? Open apps will be closed."), yes: I18n.tr("Log out"),
           command: ["labwc", "--exit"] },
@@ -40,6 +41,7 @@ PanelWindow {
         } else {
             ShellState.wifiListOpen = false;
             ShellState.remoteOpen = false;
+            ShellState.bluetoothOpen = false;
             askPassword = null;
             confirmRemote = "";
             confirmWifiOff = false;
@@ -48,6 +50,8 @@ PanelWindow {
     }
     readonly property bool scanning: ShellState.wifiListOpen && visible
     onScanningChanged: Wifi.scanning = scanning
+    readonly property bool btScanning: ShellState.bluetoothOpen && visible
+    onBtScanningChanged: Bluetooth.scanning = btScanning
 
     function close() { ShellState.quickOpen = false; }
 
@@ -59,7 +63,7 @@ PanelWindow {
         width: 380
         height: Math.min(col.implicitHeight + 28, root.height - 52 - 12)
         radius: 22
-        color: Qt.rgba(250 / 255, 250 / 255, 252 / 255, 0.97)
+        color: Theme.panel
         border.color: Theme.glassBorder
         clip: true
 
@@ -89,7 +93,7 @@ PanelWindow {
                         on: Wifi.enabled
                         expandable: true
                         expanded: ShellState.wifiListOpen
-                        onExpand: { ShellState.remoteOpen = false; ShellState.wifiListOpen = !ShellState.wifiListOpen; }
+                        onExpand: { ShellState.remoteOpen = false; ShellState.bluetoothOpen = false; ShellState.wifiListOpen = !ShellState.wifiListOpen; }
                     }
                     Tile {
                         width: (parent.width - 10) / 2
@@ -107,7 +111,7 @@ PanelWindow {
                     width: parent.width
                     height: wifiCol.implicitHeight + 16
                     radius: 16
-                    color: "white"
+                    color: Theme.card
                     border.color: Theme.accent
                     border.width: 2
 
@@ -150,7 +154,7 @@ PanelWindow {
                             width: parent.width - 16
                             height: 74
                             radius: 10
-                            color: "#F3F4F8"
+                            color: Theme.subtle
                             Text {
                                 x: 10; y: 8
                                 width: parent.width - 20
@@ -164,7 +168,7 @@ PanelWindow {
                                 spacing: 6
                                 Rectangle {
                                     width: 86; height: 26; radius: 8
-                                    color: "white"
+                                    color: Theme.card
                                     Text { anchors.centerIn: parent; text: I18n.tr("Cancel"); color: Theme.ink; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold } }
                                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.confirmWifiOff = false }
                                 }
@@ -180,7 +184,7 @@ PanelWindow {
                             }
                         }
 
-                        Rectangle { visible: Wifi.enabled && Wifi.sorted.length > 0; x: 8; width: parent.width - 16; height: 1; color: "#ECEEF3" }
+                        Rectangle { visible: Wifi.enabled && Wifi.sorted.length > 0; x: 8; width: parent.width - 16; height: 1; color: Theme.line }
 
                         Repeater {
                             model: Wifi.enabled ? Wifi.sorted.slice(0, 8) : []
@@ -191,7 +195,7 @@ PanelWindow {
 
                                 Rectangle {
                                     width: parent.width; height: 40; radius: 10
-                                    color: netMouse.containsMouse ? "#F3F4F8" : "transparent"
+                                    color: netMouse.containsMouse ? Theme.subtle : "transparent"
 
                                     Row {
                                         x: 8; anchors.verticalCenter: parent.verticalCenter
@@ -206,7 +210,7 @@ PanelWindow {
                                                     required property int index
                                                     width: 4; height: 6 + index * 4; radius: 1.5
                                                     anchors.bottom: parent.bottom
-                                                    color: index < Wifi.bars(net.modelData) ? Theme.ink : "#D5D8E0"
+                                                    color: index < Wifi.bars(net.modelData) ? Theme.ink : Theme.track
                                                 }
                                             }
                                         }
@@ -251,7 +255,7 @@ PanelWindow {
                                     topPadding: 2; bottomPadding: 8
                                     Rectangle {
                                         width: wifiCol.width - 16 - 90 - 8; height: 34; radius: 10
-                                        color: "#F3F4F8"
+                                        color: Theme.subtle
                                         border.color: pw.activeFocus ? Theme.accent : "transparent"
                                         TextInput {
                                             id: pw
@@ -285,29 +289,55 @@ PanelWindow {
                     }
                 }
 
-                // ---------- More tiles ----------
+                // ---------- Bluetooth and dark mode ----------
                 Row {
                     width: parent.width
                     spacing: 10
                     Tile {
-                        width: parent.width
-                        icon: Icons.remote
-                        title: I18n.tr("Remote")
-                        subtitle: Remote.summary
-                        on: Remote.anyOn
+                        visible: Bluetooth.available
+                        width: (parent.width - 10) / 2
+                        icon: Icons.bluetooth
+                        title: "Bluetooth"
+                        subtitle: Bluetooth.summary
+                        on: Bluetooth.enabled
                         expandable: true
-                        expanded: ShellState.remoteOpen
-                        onExpand: { ShellState.wifiListOpen = false; ShellState.remoteOpen = !ShellState.remoteOpen; }
+                        expanded: ShellState.bluetoothOpen
+                        onExpand: { ShellState.wifiListOpen = false; ShellState.remoteOpen = false; ShellState.bluetoothOpen = !ShellState.bluetoothOpen; }
+                    }
+                    Tile {   // light or dark; "automatic" (by the time of day) is chosen in Settings
+                        width: Bluetooth.available ? (parent.width - 10) / 2 : parent.width
+                        icon: Icons.contrast
+                        title: I18n.tr("Dark mode")
+                        subtitle: Theme.mode === "auto" ? I18n.tr("Automatic") : Theme.isDark ? I18n.tr("On") : I18n.tr("Off")
+                        on: Theme.isDark
+                        onToggled: Theme.setMode(Theme.isDark ? "light" : "dark")
                     }
                 }
 
-                // ---------- Op afstand ----------
+                // ---------- Bluetooth devices ----------
+                BluetoothList {
+                    visible: ShellState.bluetoothOpen && Bluetooth.available
+                    width: parent.width
+                }
+
+                Tile {
+                    width: parent.width
+                    icon: Icons.remote
+                    title: I18n.tr("Remote")
+                    subtitle: Remote.summary
+                    on: Remote.anyOn
+                    expandable: true
+                    expanded: ShellState.remoteOpen
+                    onExpand: { ShellState.wifiListOpen = false; ShellState.bluetoothOpen = false; ShellState.remoteOpen = !ShellState.remoteOpen; }
+                }
+
+                // ---------- Remote access ----------
                 Rectangle {
                     visible: ShellState.remoteOpen
                     width: parent.width
                     height: remoteCol.implicitHeight + 20
                     radius: 16
-                    color: "white"
+                    color: Theme.card
                     border.color: Theme.accent
                     border.width: 2
 
@@ -369,7 +399,7 @@ PanelWindow {
                                     width: parent.width
                                     height: 74
                                     radius: 10
-                                    color: "#F3F4F8"
+                                    color: Theme.subtle
                                     Text {
                                         x: 10; y: 8
                                         width: parent.width - 20
@@ -383,7 +413,7 @@ PanelWindow {
                                         spacing: 6
                                         Rectangle {
                                             width: 86; height: 26; radius: 8
-                                            color: "white"
+                                            color: Theme.card
                                             Text { anchors.centerIn: parent; text: I18n.tr("Cancel"); color: Theme.ink; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold } }
                                             MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.confirmRemote = "" }
                                         }
@@ -412,7 +442,7 @@ PanelWindow {
                         }
 
                         // Name and address, with a QR code for a phone or tablet
-                        Rectangle { width: parent.width; height: 1; color: "#ECEEF3" }
+                        Rectangle { width: parent.width; height: 1; color: Theme.line }
                         Item {
                             width: parent.width
                             height: Math.max(addr.implicitHeight, qrBox.visible ? qrBox.height : 0) + 20
@@ -469,7 +499,7 @@ PanelWindow {
                     width: parent.width
                     height: 74
                     radius: 16
-                    color: "#F3F4F8"
+                    color: Theme.subtle
 
                     Text {
                         x: 14; y: 10
@@ -483,7 +513,7 @@ PanelWindow {
                         spacing: 8
                         Rectangle {
                             width: 32; height: 32; radius: 16
-                            color: muteMouse.containsMouse ? "white" : "transparent"
+                            color: muteMouse.containsMouse ? Theme.card : "transparent"
                             Icon { anchors.centerIn: parent; path: Audio.muted ? Icons.volumeOff : Icons.volume; size: 18 }
                             MouseArea { id: muteMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Audio.toggleMute() }
                         }
@@ -505,13 +535,44 @@ PanelWindow {
                     }
                 }
 
+                // ---------- Brightness (only for a screen with a backlight) ----------
+                Rectangle {
+                    visible: Brightness.available
+                    width: parent.width
+                    height: 52
+                    radius: 16
+                    color: Theme.subtle
+
+                    Row {
+                        x: 14
+                        anchors.verticalCenter: parent.verticalCenter
+                        spacing: 8
+                        Icon { path: Icons.sunDim; size: 18 }
+                        Slider {
+                            width: panel.width - 28 - 28 - 18 - 18 - 8 * 3 - 44
+                            anchors.verticalCenter: parent.verticalCenter
+                            value: Brightness.value
+                            onMoved: v => Brightness.set(v)
+                        }
+                        Icon { path: Icons.sun; size: 18 }
+                        Text {
+                            width: 44
+                            horizontalAlignment: Text.AlignRight
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: Math.round(Brightness.value * 100) + "%"
+                            color: Theme.ink
+                            font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+                        }
+                    }
+                }
+
                 // ---------- The Pi: health and numbers ----------
                 Rectangle {
                     id: piCard
                     width: parent.width
                     height: piCol.implicitHeight + 24
                     radius: 16
-                    color: "#F3F4F8"
+                    color: Theme.subtle
 
                     readonly property color good: "#2F7D5B"
                     function tint(level) { return level === 2 ? "#C93C3C" : "#B7791F"; }
@@ -558,7 +619,7 @@ PanelWindow {
                                 width: piCol.width
                                 height: problemCol.implicitHeight + 20
                                 radius: 12
-                                color: modelData.level === 2 ? "#FBE3E3" : "#FBF0DA"
+                                color: modelData.level === 2 ? Theme.dangerSoft : Theme.warnSoft
                                 Icon {
                                     x: 10; y: 11
                                     path: Icons.warning; size: 17
@@ -618,7 +679,7 @@ PanelWindow {
                     width: parent.width
                     height: 76
                     radius: 16
-                    color: "#F3F4F8"
+                    color: Theme.subtle
 
                     Row {
                         visible: root.confirm === null
@@ -634,7 +695,7 @@ PanelWindow {
                                 Rectangle {
                                     anchors.horizontalCenter: parent.horizontalCenter
                                     width: 36; height: 36; radius: 18
-                                    color: actMouse.containsMouse ? Theme.accentSoft : "white"
+                                    color: actMouse.containsMouse ? Theme.accentSoft : Theme.card
                                     Icon {
                                         anchors.centerIn: parent
                                         path: action.modelData.icon
@@ -658,6 +719,9 @@ PanelWindow {
                                             const e = DesktopEntries.byId(action.modelData.app);
                                             root.close();
                                             if (e) e.execute();
+                                        } else if (action.modelData.lock) {
+                                            root.close();
+                                            ShellState.lockRequested();
                                         } else root.confirm = action.modelData;
                                     }
                                 }
@@ -681,13 +745,13 @@ PanelWindow {
                             spacing: 8
                             Rectangle {
                                 width: 100; height: 30; radius: 10
-                                color: noMouse.containsMouse ? "#E6E8EE" : "white"
+                                color: noMouse.containsMouse ? Theme.hover : Theme.card
                                 Text { anchors.centerIn: parent; text: I18n.tr("Cancel"); color: Theme.ink; font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold } }
                                 MouseArea { id: noMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.confirm = null }
                             }
                             Rectangle {
                                 width: 110; height: 30; radius: 10
-                                color: yesMouse.containsMouse ? Theme.accentDark : Theme.accent
+                                color: yesMouse.containsMouse ? Theme.accentDeep : Theme.accent
                                 Text { anchors.centerIn: parent; text: root.confirm ? root.confirm.yes : ""; color: "white"; font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold } }
                                 MouseArea {
                                     id: yesMouse

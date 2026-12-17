@@ -23,7 +23,7 @@ Item {
         anchors.fill: parent
         visible: root.known !== null || root.glyph !== "" || root.systemPath === ""
         radius: root.size * 0.3
-        color: root.known ? Apps.tintFor(root.desktopId) : (root.glyph ? Theme.accentSoft : "#8A90A2")
+        color: root.known ? Apps.tintFor(root.desktopId) : (root.glyph ? Theme.accentSoft : Theme.faint)
 
         Icon {
             anchors.centerIn: parent

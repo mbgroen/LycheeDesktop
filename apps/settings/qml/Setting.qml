@@ -22,14 +22,14 @@ Item {
             text: root.title
             width: parent.width
             wrapMode: Text.WordWrap
-            font.family: "Inter"; font.pixelSize: 14; font.weight: Font.DemiBold; color: "#1C2033"
+            font.family: "Inter"; font.pixelSize: 14; font.weight: Font.DemiBold; color: theme.ink
         }
         Text {
             visible: root.hint !== ""
             text: root.hint
             width: parent.width
             wrapMode: Text.WordWrap
-            font.family: "Inter"; font.pixelSize: 12; color: "#5B6072"
+            font.family: "Inter"; font.pixelSize: 12; color: theme.muted
         }
     }
     Item {
@@ -39,5 +39,5 @@ Item {
         width: childrenRect.width
         height: childrenRect.height
     }
-    Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: "#EEF0F4" }
+    Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: theme.line }
 }

@@ -27,26 +27,51 @@ DEMO = "--demo" in sys.argv
 STATE = Path("/var/lib/lychee/greeter")       # the last theme, from lychee-system
 SESSION = "lychee"
 
-# The themes: the colours of the landscape (as in shell/Theme.qml).
+# The themes: the colours of the landscape (as in shell/Theme.qml), by day and
+# by night (dark mode: a dark sky with stars and a moon).
 THEMES = {
     "Lychee": {"accent": "#B8304F", "dark": "#8E1F3B", "soft": "#FBE4EA",
                "sky1": "#FBEDE8", "sky2": "#F2D4DA", "sky3": "#DCC6D8", "sun": "#FFF6F2",
-               "hill1": "#E7A9B8", "hill2": "#C86A85", "hill3": "#7E2E4A"},
+               "hill1": "#E7A9B8", "hill2": "#C86A85", "hill3": "#7E2E4A",
+               "night": {"sky1": "#171329", "sky2": "#2E1C3A", "sky3": "#55294A", "sun": "#F7E9EC",
+                         "hill1": "#6E2F4B", "hill2": "#4C1D35", "hill3": "#2A0F20"}},
     "Blueberry": {"accent": "#3559C7", "dark": "#233C8C", "soft": "#E1E8FA",
                   "sky1": "#F6D9C4", "sky2": "#E9C6C9", "sky3": "#B9B7D6", "sun": "#FBEBDC",
-                  "hill1": "#8F9CC4", "hill2": "#5E6FA3", "hill3": "#33406E"},
+                  "hill1": "#8F9CC4", "hill2": "#5E6FA3", "hill3": "#33406E",
+                  "night": {"sky1": "#0D1229", "sky2": "#1B2348", "sky3": "#383A6B", "sun": "#EEF0FF",
+                            "hill1": "#3C4A80", "hill2": "#28335F", "hill3": "#151B3A"}},
     "Kiwi": {"accent": "#11806A", "dark": "#0B5E4E", "soft": "#DDEFEA",
              "sky1": "#F3F1DC", "sky2": "#DDEBD2", "sky3": "#BBD8C6", "sun": "#FBFAE8",
-             "hill1": "#9DC8A5", "hill2": "#5E9C7A", "hill3": "#2C5D4A"},
+             "hill1": "#9DC8A5", "hill2": "#5E9C7A", "hill3": "#2C5D4A",
+             "night": {"sky1": "#0B181E", "sky2": "#132E35", "sky3": "#22504D", "sun": "#F3F6E6",
+                       "hill1": "#2D6656", "hill2": "#1C483C", "hill3": "#0E2822"}},
 }
 
 
+def mix(a, b, p):
+    """Colour a with p (0…1) of colour b, as in shell/Theme.qml."""
+    x, y = (int(a[i:i + 2], 16) for i in (1, 3, 5)), (int(b[i:i + 2], 16) for i in (1, 3, 5))
+    return "#" + "".join("%02X" % int(c * (1 - p) + d * p) for c, d in zip(x, y))
+
+
 def last_theme():
+    """The theme chosen last, as "Kiwi" or "Kiwi dark", with the colours to use."""
     try:
-        name = STATE.read_text().strip()
+        words = STATE.read_text().split()
     except OSError:
-        name = ""
-    return THEMES.get(name, THEMES["Lychee"])
+        words = []
+    name = words[0] if words and words[0] in THEMES else "Lychee"
+    night = len(words) > 1 and words[1] == "dark"
+    t = dict(THEMES[name])
+    t["deep"] = t["dark"]      # under white text
+    t["night"] = night
+    if night:
+        t.update(THEMES[name]["night"])
+        t.update(soft=mix(t["accent"], "#1E2033", 0.70), dark=mix(t["accent"], "#FFFFFF", 0.55),
+                 ink="#E8E9F0", muted="#A6AABB", card="#2A2D44", field="#363A54")
+    else:
+        t.update(ink="#1C2033", muted="#5B6072", card="#FFFFFF", field="#EEF0F4")
+    return t
 
 
 def system_language():

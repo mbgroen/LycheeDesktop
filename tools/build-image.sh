@@ -90,6 +90,20 @@ step "Preparing the first start"
 sed -i -E 's/^autologin-user=.*/#autologin-user=/' "$mnt/etc/lightdm/lightdm.conf"
 rm -f "$mnt/etc/systemd/system/getty@tty1.service.d/autologin.conf"
 rmdir "$mnt/etc/systemd/system/getty@tty1.service.d" 2>/dev/null || true
+# VNC and SSH are on, so a Pi without a screen can be set up from another
+# computer. VNC needs no password until Setup has made the first person (there
+# is nobody to log in as before that); lychee-setup then turns it back on.
+mkdir -p "$mnt/etc/wayvnc"
+cat > "$mnt/etc/wayvnc/config" <<'VNC'
+use_relative_paths=true
+address=::
+enable_auth=false
+enable_pam=true
+private_key_file=tls_key.pem
+certificate_file=tls_cert.pem
+rsa_private_key_file=rsa_key.pem
+VNC
+in_image 'systemctl enable wayvnc.service ssh.service'
 if in_image '/usr/libexec/lychee/lychee-setup needed'; then
     echo "Setup starts on the first start, unless Raspberry Pi Imager sets a user."
 else

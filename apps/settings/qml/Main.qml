@@ -13,11 +13,14 @@ Window {
     minimumHeight: 560
     visible: true
     title: qsTr("Settings")
-    color: "#F4F5F8"
+    color: theme.window
+    // Colours for the standard controls (text fields, spin boxes, scroll bars), light or dark
+    palette { window: theme.window; windowText: theme.ink; base: theme.card; text: theme.ink; button: theme.field
+              buttonText: theme.ink; highlight: theme.accent; highlightedText: "white"; placeholderText: theme.faint; mid: theme.track }
 
-    readonly property color ink: "#1C2033"
-    readonly property color muted: "#5B6072"
-    readonly property color line: "#E4E6EC"
+    readonly property color ink: theme.ink
+    readonly property color muted: theme.muted
+    readonly property color line: theme.line
 
     property string page: startPage
 
@@ -25,10 +28,13 @@ Window {
         { key: "appearance", label: qsTr("Appearance"), icon: "M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.4-4-7.8-9-7.8zM7.5 12a1 1 0 1 0 0-.1M10 8a1 1 0 1 0 0-.1M14.5 8a1 1 0 1 0 0-.1" },
         { key: "screens", label: qsTr("Screens"), icon: "M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9 21h6M12 17v4" },
         { key: "input", label: qsTr("Mouse and keyboard"), icon: "M12 3a5 5 0 0 0-5 5v8a5 5 0 0 0 10 0V8a5 5 0 0 0-5-5zM12 7v3" },
+        { key: "shortcuts", label: qsTr("Keyboard shortcuts"), icon: "M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM7 10h.01M11 10h.01M15 10h.01M8 14h8" },
+        { key: "printers", label: qsTr("Printers"), icon: "M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2M7 14h10v6H7z" },
         { key: "system", label: qsTr("Login and start"), icon: "M12 3v8M7.5 6.5a7 7 0 1 0 9 0" },
         { key: "region", label: qsTr("Language and region"), icon: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.5 9h17M3.5 15h17M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z" },
         { key: "access", label: qsTr("Remote access"), icon: "M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01M2 9a15 15 0 0 1 20 0" },
         { key: "performance", label: qsTr("Performance"), icon: "M4 15a8 8 0 1 1 16 0M12 15l4-5M3 19h18" },
+        { key: "boot", label: qsTr("Boot and storage"), icon: "M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" },
         { key: "about", label: qsTr("About this Pi"), icon: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8h.01" }
     ]
 
@@ -37,6 +43,8 @@ Window {
     Connections { target: system; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: screens; function onFailed(t) { win.say(t, true) } }
     Connections { target: performance; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
+    Connections { target: printers; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
+    Connections { target: boot; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: system; function onPasswordDone(ok, t) { win.say(t, !ok) } }
 
     // ---- the pages on the left ---------------------------------------------
@@ -48,7 +56,7 @@ Window {
         anchors.margins: 18
         width: 240
         radius: 18
-        color: "white"
+        color: theme.card
         border.color: win.line
 
         Text {
@@ -74,7 +82,7 @@ Window {
                     width: parent.width
                     height: 40
                     radius: 11
-                    color: chosen ? theme.soft : (area.containsMouse ? "#F6F7FA" : "transparent")
+                    color: chosen ? theme.soft : (area.containsMouse ? theme.subtle : "transparent")
                     Behavior on color { ColorAnimation { duration: 120 } }
                     Row {
                         anchors.verticalCenter: parent.verticalCenter
@@ -104,7 +112,7 @@ Window {
         anchors.bottom: parent.bottom
         anchors.margins: 18
         radius: 18
-        color: "white"
+        color: theme.card
         border.color: win.line
         clip: true
 
@@ -124,8 +132,8 @@ Window {
             anchors.leftMargin: 26
             anchors.rightMargin: 26
             anchors.bottomMargin: 20
-            source: ({ appearance: "Appearance.qml", screens: "Screens.qml", input: "InputPage.qml", performance: "PerformancePage.qml", system: "SystemPage.qml",
-                       region: "Region.qml", access: "Access.qml",
+            source: ({ appearance: "Appearance.qml", screens: "Screens.qml", input: "InputPage.qml", shortcuts: "ShortcutsPage.qml", printers: "PrintersPage.qml", performance: "PerformancePage.qml", system: "SystemPage.qml",
+                       region: "Region.qml", access: "Access.qml", boot: "BootPage.qml",
                        about: "About.qml" })[win.page] || "Appearance.qml"
         }
     }
@@ -140,7 +148,7 @@ Window {
         width: Math.min(toastText.implicitWidth + 36, parent.width - 80)
         height: toastText.implicitHeight + 20
         radius: 14
-        color: bad ? "#8E1F3B" : win.ink
+        color: bad ? "#8E1F3B" : theme.toast
         opacity: 0
         visible: opacity > 0
         Behavior on opacity { NumberAnimation { duration: 200 } }

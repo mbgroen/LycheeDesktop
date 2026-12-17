@@ -16,7 +16,7 @@ Rectangle {
     implicitHeight: 34
     implicitWidth: row.implicitWidth + padding * 2
     radius: height / 2
-    color: mouse.containsMouse && clickable ? Qt.rgba(1, 1, 1, 0.95) : Theme.glass
+    color: mouse.containsMouse && clickable ? Theme.glassHover : Theme.glass
     border.color: Theme.glassBorder
     border.width: 1
 

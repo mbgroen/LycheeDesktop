@@ -11,7 +11,7 @@ Rectangle {
 
     implicitHeight: 32
     radius: 10
-    color: "#F3F4F8"
+    color: Theme.subtle
     border.color: input.activeFocus ? Theme.accent : "transparent"
     border.width: 1.5
 
@@ -24,7 +24,7 @@ Rectangle {
         selectionColor: Theme.accent
         clip: true
         onAccepted: root.accepted()
-        Text { visible: input.text === "" && !input.activeFocus; text: root.hint; color: "#A0A3B1"; font: input.font; anchors.verticalCenter: parent.verticalCenter }
+        Text { visible: input.text === "" && !input.activeFocus; text: root.hint; color: Theme.faint; font: input.font; anchors.verticalCenter: parent.verticalCenter }
     }
     MouseArea { anchors.fill: parent; cursorShape: Qt.IBeamCursor; onPressed: mouse => { input.forceActiveFocus(); mouse.accepted = false; } }
 }

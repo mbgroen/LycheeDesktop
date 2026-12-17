@@ -81,9 +81,11 @@ Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain
 | Compass | Search and launch, sums, actions | ✓ |
 | Quick panel | Wi-Fi, Do not disturb, volume, Pi status, remote access, notifications, Settings, log out, power | ✓ |
 | Notifications | Pop-ups and a list (our own notification service) | ✓ |
-| Bluetooth, brightness, dark/light | In the quick panel | later |
+| Bluetooth | In the quick panel: on/off, the connected device, and behind the arrow the paired and nearby devices (pair, connect, disconnect, forget). Quickshell talks to BlueZ; a small agent (`session/lychee-bluetooth-agent`) asks for a PIN, a code or a "yes" when a device needs one. A Bluetooth icon in the top bar while a device is connected | ✓ |
+| Brightness | A slider in the quick panel, only for a screen with a backlight the Pi controls (the Raspberry Pi touch displays, `/sys/class/backlight`). The udev rule of `brightness-udev` lets the video group write it, so no root is needed. Not for HDMI screens (DDC/CI) | ✓ |
+| Dark mode | A tile in the quick panel switches between light and dark; Settings → Appearance also has Automatic (dark from 20:00 to 7:00). Also an action in Compass | ✓ |
 | Login screen | Our own LightDM greeter in QML (`apps/greeter`): the landscape of the last theme, the time, the people of the Pi, a choice of language, the Pi's name on the network, restart and turn off | ✓ |
-| Lock screen | In the same style, with `ext-session-lock` | phase 3 |
+| Lock screen | In the style of the login screen (landscape, time, date, who is logged in, password), with `ext-session-lock`; the password is checked with PAM (`/etc/pam.d/lychee-lock`, which includes `login`). Locks from Compass ("Lock"), the quick panel, Super+L, before the Pi sleeps and on `loginctl lock-session`. Idle: `swayidle` turns the screens off with `wlopm` and locks, as chosen in Settings → Screens (default: off after 10 minutes, locked when the screen turns off); Settings → Login and start can also lock right after an automatic login. The choices are in `~/.config/lychee/lock.json`; the shell (`LockScreen.qml`) applies a change at once. The lock screen itself (`shell/lock.qml`) is a small Quickshell program of its own, drawn in software: labwc on the Pi shows lock surfaces drawn by the graphics chip garbled. If it ever stops without the password, the screens stay locked (black) and the shell starts it again; a reload of the shell never unlocks. raspi-config's "Screen blanking" writes to `~/.config/labwc/autostart`, which the Lychee session does not run, so the two never fight: in Lychee, Settings decides | ✓ |
 
 ### 3.3 Our own apps
 
@@ -105,6 +107,7 @@ Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain
 | Date, time, time zone | `lychee-time` | Calendar under the clock, and the same controls in Settings |
 | Theme | `lychee-theme` (the shell watches `~/.config/lychee/theme`) | Settings, Compass, Setup |
 | Name, login, start, splash, language, keyboard, Wi-Fi country | `lychee-system` | Settings, Setup (through `lychee-setup`) |
+| Boot order, bootloader updates, backup of the home folder | `lychee-boot` | Settings → Boot and storage |
 
 A page that exists already is reused (one QML component), not built a second time.
 
@@ -116,17 +119,18 @@ A page that exists already is reused (one QML component), not built a second tim
 | Screens | Arrangement, resolution, scale, rotation; resolution without a monitor (VNC); screen blanking | raindrop, rc-gui |
 | Remote access | SSH, VNC, Raspberry Pi Connect (I²C, SPI, serial and 1-Wire are in Pi Lab) | rc-gui (our existing pages) |
 | Performance | Fan, power LED, USB current limit, overlay file system | rc-gui |
+| Boot and storage | What the Pi starts from and the boot order; the bootloader version and its updates; the disks with their free space; a backup of the home folder to a USB drive | raspi-config (Boot Order, Bootloader Version), `rpi-eeprom-update` |
 | Localisation | Language, time zone, keyboard, Wi-Fi country | rc-gui, rasputin |
 | Appearance | Theme, wallpaper, font size, mouse pointer size | pipanel (our own themes) |
 | Mouse and keyboard | Speed, double-click, left-handed, key repeat | rasputin |
-| Printers | Add and manage printers | rpinters (CUPS) |
-| Keyboard shortcuts | Our own shortcuts | pished |
+| Printers | Your printers with their queue; adding one that is found on the network (driverless, IPP Everywhere) or on USB, the default printer, a test page, removing | rpinters (CUPS) |
+| Keyboard shortcuts | Lychee's shortcuts (Compass, switching and placing windows) to change or turn off, and shortcuts that start an app | pished |
 
-The first version (0.3.0) has Appearance, Screens (also the size of the desktop over VNC when no screen is connected; kept per set of screens in the kanshi settings), Login and start, Language and region, Remote access and About this Pi. The theme is chosen here (and in Compass); the quick panel has a button that opens Settings. 0.4.0 adds Mouse and keyboard (pointer speed, double-click, natural scrolling, left-handed, tap to click, pointer size, key repeat), Performance (the USB current limit on a Pi 5, a GPIO case fan on a Pi 4), changing your password (through `passwd`, so it asks for the current one) and the background (the landscape of the theme, a picture from Pictures, or one of the Raspberry Pi wallpapers: the package depends on `rpd-wallpaper` and `rpd-wallpaper-trixie`, which hold only the pictures). Mouse and keyboard choices are kept in `~/.config/lychee/input.json`; `session/lychee-labwc` puts them into a copy of our labwc settings in `~/.config/lychee/labwc`, which the session starts with, and labwc applies a change at once. Still to come: Printers (Lite has no CUPS), Keyboard shortcuts and the overlay file system (it needs extra packages).
+The first version (0.3.0) has Appearance, Screens (also the size of the desktop over VNC when no screen is connected; kept per set of screens in the kanshi settings), Login and start, Language and region, Remote access and About this Pi. The theme is chosen here (and in Compass); the quick panel has a button that opens Settings. 0.4.0 adds Mouse and keyboard (pointer speed, double-click, natural scrolling, left-handed, tap to click, pointer size, key repeat), Performance (the USB current limit on a Pi 5, a GPIO case fan on a Pi 4), changing your password (through `passwd`, so it asks for the current one) and the background (the landscape of the theme, a picture from Pictures, or one of the Raspberry Pi wallpapers: the package depends on `rpd-wallpaper` and `rpd-wallpaper-trixie`, which hold only the pictures). Mouse and keyboard choices are kept in `~/.config/lychee/input.json`; `session/lychee-labwc` puts them into a copy of our labwc settings in `~/.config/lychee/labwc`, which the session starts with, and labwc applies a change at once. Printers uses CUPS, which the package recommends (with `avahi-daemon` to find network printers and `ipp-usb` for USB printers that print driverless); without it the page offers to install it. Listing printers and jobs and printing a test page work as you; adding, removing, the default printer, resuming and cancelling go through the root helper `lychee-printers`, so nobody needs the CUPS web page or the `lpadmin` group. A printer that cannot print driverless gets the driver CUPS suggests for it. Keyboard shortcuts lists Lychee's shortcuts from `session/labwc/shortcuts.json` (a new shortcut is one entry there, with its labwc actions); your changes and the shortcuts that start an app are kept in `~/.config/lychee/shortcuts.json`, and `lychee-labwc` writes them into the same copy of the labwc settings, with a default key you moved elsewhere switched off. Still to come: the overlay file system (it needs extra packages).
 
 **Help in every app.** Each app of our own gets a help of its own, with screenshots, that also works offline. The help is one Markdown file per language next to the app (`apps/<app>/help/en.md`, `nl.md`, with its pictures in `apps/<app>/help/images`). The app shows it behind a Help button, with Qt's own Markdown support, in the language of the system; on GitHub the same file is readable as it is, and the README links to it. So the help is written once and stays with the app it belongs to. Translations work as for the texts: a missing language falls back to English.
 
-**How Setup runs.** LightDM starts `session/lychee-greeter-start` for the login screen. When nobody can log in yet (every user from uid 1000 up has `nologin`, as the placeholder user of Raspberry Pi OS Lite has until Imager or `userconf` sets one up), it starts Setup instead, in a labwc of its own (`session/setup`), as the user lightdm. When Imager did set a user (cloud-init), the login screen starts as always. Setup may run `lychee-setup` through sudo (`lychee-setup.sudoers`), and that helper refuses everything once someone can log in. It makes the first person the way Raspberry Pi OS does: `userconf` renames the placeholder user and gives it a login shell, and `cancel-rename` removes the SSH notice, turns `userconfig.service` off and lets the Pi start to the desktop with a password. Setup applies the keyboard layout at once (labwc reads its environment again), turns Wi-Fi on once the Wi-Fi country is set, keeps the network as a system connection, and then logs you in through LightDM with the new password. Passwords go to the helper on stdin, never on a command line. `setup.py --demo` shows it in a window and runs the helper with `--dry-run`, so nothing changes.
+**How Setup runs.** LightDM starts `session/lychee-greeter-start` for the login screen. When nobody can log in yet (every user from uid 1000 up has `nologin`, as the placeholder user of Raspberry Pi OS Lite has until Imager or `userconf` sets one up), it starts Setup instead, in a labwc of its own (`session/setup`), as the user lightdm. When Imager did set a user (cloud-init), the login screen starts as always. Setup may run `lychee-setup` through sudo (`lychee-setup.sudoers`), and that helper refuses everything once someone can log in. It makes the first person the way Raspberry Pi OS does: `userconf` renames the placeholder user and gives it a login shell, and `cancel-rename` removes the SSH notice, turns `userconfig.service` off and lets the Pi start to the desktop with a password. Setup applies the keyboard layout at once (labwc reads its environment again), turns Wi-Fi on once the Wi-Fi country is set, keeps the network as a system connection, and then logs you in through LightDM with the new password. Passwords go to the helper on stdin, never on a command line. VNC needs no password during Setup (there is nobody to log in as yet); once the first person exists, the helper turns its password check (PAM) back on. `setup.py --demo` shows it in a window and runs the helper with `--dry-run`, so nothing changes.
 
 Pi Lab and Settings share code in `apps/common`: the theme colours, languages and helpers (`lychee_app.py`) and the controls (`qml/`); the interfaces (`interfaces.py`, `InterfaceSwitches.qml`) are there too, for Setup later, with shared translations in `apps/common/i18n`.
 
@@ -141,11 +145,18 @@ In the order we build them:
 | 1 | **Pi health** | Warns in the quick panel about too little power, overheating or throttling. Overview with temperature, clock speed, fan and (Pi 5) power use. | `vcgencmd get_throttled`, `measure_clock`, `pmic_read_adc`; sysfs |
 | 2 | **Remote access** | SSH, VNC and Raspberry Pi Connect with one switch each; IP address with a QR code; the Pi's name; sharing a folder with a Mac or PC. | `raspi-config nonint`, `rpi-connect`, NetworkManager, Samba |
 | 3 | **Pi Lab** | Pin map with live on/off, input/output/PWM and gpiozero code; turning I²C, SPI, serial and 1-Wire on; I²C scan that recognises known sensors; HAT detection; starter projects; examples open in Geany or VS Code. | `gpiozero` + `lgpio`, `smbus2`, `raspi-config nonint`, `/proc/device-tree/hat` |
-| 4 | **Boot and storage** | Boot order (SD, USB, NVMe); copying an SD card to an SSD; updating firmware; config.txt made visual: screen rotation, overclock profiles with a cooling warning, overlays with explanations. | `rpi-eeprom-config`, `rpi-eeprom-update`, `/boot/firmware/config.txt` |
+| 4 | **Boot and storage** | Boot order (SD, USB, NVMe); copying an SD card to an SSD; updating firmware; config.txt made visual: screen rotation, overclock profiles with a cooling warning, overlays with explanations. **Done** (Settings → Boot and storage): the boot order, the bootloader and its updates, the disks. **Still to come:** copying an SD card to an SSD, and config.txt. | `rpi-eeprom-config`, `rpi-eeprom-update`, `/boot/firmware/config.txt` |
 | 5 | **Camera Studio** | Live view, photo, video and timelapse. | `picamera2` |
-| 6 | **Smaller things** | Backing up your home folder to USB; one update button (apt, firmware, Lychee). | `rsync`, PackageKit |
+| 6 | **Smaller things** | Backing up your home folder to USB (**done**, Settings → Boot and storage); one update button (apt, firmware, Lychee). | `rsync`, PackageKit |
 
 Pi health and remote access live partly in the quick panel and partly in **Settings**; Pi Lab and Camera Studio are apps of their own.
+
+**Boot and storage** (a page in Settings). Reading needs no root: `rpi-eeprom-config` and `rpi-eeprom-update` (the user is in the `video` group), `lsblk`, and what the Pi started from (`/proc/device-tree/chosen/bootloader/boot-mode`). Changes go through the root helper `lychee-boot`:
+
+- *Boot order*: two choices, as in raspi-config — SD card first (`0xf461`, or `0xf41` without NVMe) or SSD/USB first (`0xf146`, `0xf14`), through `raspi-config nonint do_boot_order B1|B2`. The other drives stay a fallback; it works from the next restart. A change to the bootloader waits in the boot partition (`pieeprom.upd`) until then; a new boot order and a bootloader update each keep what the other one is waiting with.
+- *Bootloader*: the version and whether a newer one is ready (`rpi-eeprom-update`); *Install at next restart* runs `rpi-eeprom-update -a`, *Cancel* `-r`. The settings in the EEPROM are kept.
+- *Backup*: `rsync` copies the home folder (without `.cache` and the Trash) to the folder `Lychee backup/<user>` on a USB drive, and `Lychee backup/<user>.json` notes when. Only to a USB drive that the system does not run from; the helper mounts it for a moment when it is not mounted. On ext4 and other Linux file systems it keeps owners and links; on FAT, exFAT and NTFS only files and times. *Restore* copies back without removing anything and keeps files that are newer on the Pi. The chosen drive (by its UUID) is kept in `~/.config/lychee/backup.json`.
+- *Copying an SD card to an SSD* (like SD Card Copier or `rpi-clone`) is not in it yet: it writes a whole disk, so it needs more care than a first version can give.
 
 ### 3.5 Existing apps
 
@@ -181,6 +192,16 @@ Apps get the theme through the system settings for the GTK and icon theme (`lych
 **Later:** 5 or 6 themes, for example an orange one. That is why a theme is nothing more than a set of colours plus a wallpaper.
 
 Our own apps read the colours of the chosen theme from `~/.config/lychee/colors` (written by `lychee-theme`) and follow it at once.
+
+**Qt apps** (VLC, qt5ct …) use the **Fusion** style with a colour scheme in the theme's colours, through **qt5ct and qt6ct**. Raspberry Pi OS already has both (`rpd-common` needs them), and its qt6ct also answers to `QT_QPA_PLATFORMTHEME=qt5ct`, which the session sets; so Qt 5 and Qt 6 apps are covered without Kvantum or a theme engine. `lychee-theme` writes the colour scheme (`~/.local/share/themes/Lychee/qt/Lychee.conf`) and `~/.config/qt5ct/qt5ct.conf` and `qt6ct/qt6ct.conf` (style, Inter font, icon theme), unless you picked a colour scheme of your own there. Open Qt apps pick up the change.
+
+**Light and dark.** Every theme has a light and a dark mode: *Light*, *Dark* or *Automatic* (dark from 20:00 to 7:00), chosen in Settings → Appearance, with the quick panel tile or in Compass, and kept in `~/.config/lychee/mode`. The shell decides which one applies now and passes it to `lychee-theme`. In dark mode:
+
+- the neutral colours (text, panels, cards, lines) turn dark, the same in every theme; the soft accent becomes a deep tint of the accent and the dark accent a light tint, so "dark accent on soft accent" reads well in both modes (`shell/Theme.qml`, `apps/common/lychee_app.py` and `lychee-theme` work these tints out the same way: soft = accent with 70 % of `#1E2033`, dark = accent with 55 % white);
+- the landscape becomes a night: a dark sky in the theme's colours with stars and a smaller moon, the same hills in darker shades;
+- GTK 3 apps get the dark version of our GTK theme (built on PiXonyx, the dark sister of PiXtrix), GTK 4 and libadwaita apps get `color-scheme` `prefer-dark`, Qt apps a dark colour scheme, and labwc dark window frames;
+- the login screen shows the night landscape and a dark card (`lychee-system greeter-theme <theme> dark`).
+
 
 ### 3.7 Languages
 
@@ -227,7 +248,7 @@ One package, `lychee-desktop` (architecture `all`), built by `packaging/build.sh
 |---|---|
 | `/usr/share/lychee` | Shell, session settings, themes, branding and apps |
 | `/usr/bin` | `lychee-session` (started by the login system) |
-| `/usr/libexec/lychee` | Helpers that run as root: `lychee-access`, `lychee-time`, `lychee-interface`, `lychee-system`, `lychee-packages` (Market: install, remove, update; never removes Lychee Desktop, which Market marks as *Required*), `lychee-setup` (only on the first start, for Setup) |
+| `/usr/libexec/lychee` | Helpers that run as root: `lychee-access`, `lychee-time`, `lychee-interface`, `lychee-system`, `lychee-packages` (Market: install, remove, update; never removes Lychee Desktop, which Market marks as *Required*), `lychee-boot` (boot order, bootloader updates, backups to USB), `lychee-setup` (only on the first start, for Setup) |
 | `/etc/apt/apt.conf.d/60lychee-app-icons` | Fetches the icons of the software catalogue, and the lists of software once a day |
 | `/etc/sudoers.d/lychee-desktop` | Lets the sudo group run exactly those helper commands without a password |
 | `/usr/share/wayland-sessions/lychee.desktop` | The session `lychee`, which the login system starts |
@@ -259,7 +280,7 @@ Lychee Desktop is installed on Raspberry Pi OS Lite, or comes as a complete imag
 
 A ready-made image "Lychee Desktop for Raspberry Pi OS", **based on Raspberry Pi OS Lite**, with Lychee Desktop as the only desktop. Mind the name (see §8): the image must not be presented as Raspberry Pi OS itself.
 
-**Now:** `tools/build-image.sh` builds a test image on a Pi. It downloads the newest Lite image, makes it 5 GB larger, installs `lychee-desktop` (with what it recommends, like Mail and Calendar) in it with chroot, shrinks it again to what it holds plus 256 MB (the Pi grows it to the whole card on its first start, as Raspberry Pi OS always does), gives the free space back as zeros, and packs it as `.img.zst` (zstd level 9; `--xz` makes a smaller `.img.xz`). On a Pi 5 zstd packs a gigabyte in about 25 seconds where `xz -6` takes about 160, for an image about 15% larger. Raspberry Pi Imager writes `.zst` images (since version 1.7). The first image (0.6.0, 17 December 2026) starts into Lychee Desktop, and Market updated it to the next version.
+**Now:** `tools/build-image.sh` builds a test image on a Pi. It downloads the newest Lite image, makes it 5 GB larger, installs `lychee-desktop` (with what it recommends, like Mail and Calendar) in it with chroot, shrinks it again to what it holds plus 256 MB (the Pi grows it to the whole card on its first start, as Raspberry Pi OS always does), gives the free space back as zeros, turns on SSH and VNC (wayvnc) so a Pi without a screen can be set up from another computer, and packs it as `.img.zst` (zstd level 9; `--xz` makes a smaller `.img.xz`). On a Pi 5 zstd packs a gigabyte in about 25 seconds where `xz -6` takes about 160, for an image about 15% larger. Raspberry Pi Imager writes `.zst` images (since version 1.7). The first image (0.6.0, 17 December 2026) starts into Lychee Desktop, and Market updated it to the next version.
 
 **What the first test taught us.** Raspberry Pi Imager offers its settings (user, password, Wi-Fi, SSH) only for the images it lists itself, not for "Use custom". Without them the image has a placeholder user with no login shell, Wi-Fi switched off (`WirelessEnabled=false` in NetworkManager, the Wi-Fi radio blocked), and an SSH notice that no user is set up yet. So the image has a first start of its own: **Setup** (§3.3) asks for the language, keyboard, time zone, Wi-Fi, theme and the first person on the screen, and then logs in. With Imager's settings (once the image is listed for Imager, below) Setup does not start. The first build also showed that 3 GB more room was too little (the build ran out of space), and that the package `rpd-common` turned on automatic login for the person who ran the build; the image now runs its commands with a clean environment and turns automatic login off. Later the image may move to **[rpi-image-gen](https://github.com/raspberrypi/rpi-image-gen)**, Raspberry Pi's own tool.
 
@@ -277,7 +298,7 @@ The image keeps the first-start setup of Raspberry Pi OS (cloud-init), so Raspbe
 4. ◐ Setup app for the first start, reusing the lists and controls of Settings: language, keyboard, time zone, Wi-Fi, theme and the first person, then it logs in; still to test on a freshly written card
 5. ◐ A login screen of our own (0.5.0): the last theme, the language of the person or a choice, the Pi's name, restart and turn off. The lock screen still to come
 6. ◐ Market for the optional apps and updates (0.6.0), with readable versions (0.6.3); `lychee-apps` with the basic apps still to come
-7. The Qt theme, so Qt apps match too
+7. ✓ The Qt theme, so Qt apps match too, and a dark mode for every theme
 8. More languages
 9. ◐ Image build: a first test image with `tools/build-image.sh` (0.6.0) starts and updates; a first start of its own (Setup) and faster packing (zstd, a shrunk image) done; the list for Raspberry Pi Imager and the release workflow still to come
 10. Tests on a Pi 4 (4 GB) and a Pi 5, from a fresh card, with settings from Raspberry Pi Imager
@@ -314,7 +335,7 @@ LycheeDesktop/
 | Phase | Goal | Result | State |
 |---|---|---|---|
 | **0a. Workshop on the Pi** | Something working, quickly | Shell with top bar, shelf, Compass, quick panel and notifications; a session of its own with a switch button; helper scripts for the test Pi | ✓ done |
-| **1. Themes** | The Lychee look everywhere | Window frames and buttons (labwc), GTK and Qt themes, wallpapers, fonts, choosing and remembering a theme | in progress: labwc and GTK done, Qt still to do |
+| **1. Themes** | The Lychee look everywhere | Window frames and buttons (labwc), GTK and Qt themes, wallpapers, fonts, choosing and remembering a theme | ✓ done: labwc, GTK 3/4 and Qt, light and dark mode |
 | **0b. Packages** | Installing with `apt` | Debian package, our own package repository, installer with the ways to install of §5.3 | in progress: `lychee-desktop` works on a clean Raspberry Pi OS and updates through our repository; ways to install still to do |
 | **2. Pi health and access** | Useful quickly | Power and temperature warnings in the quick panel; SSH, VNC, Connect, IP with a QR code | ✓ done (sharing through Samba not yet) |
 | **2b. Finishing the shell** | The desktop of the mock-ups | Bluetooth, brightness, pinning apps, windows in the shelf | |

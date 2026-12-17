@@ -22,6 +22,10 @@ if [ -n "$lang" ] && locale -a 2>/dev/null | grep -qix "$(echo "$lang" | sed 's/
     unset LANGUAGE LC_ALL
 fi
 
+# Qt apps (VLC …) get the Lychee colours and the Fusion style through qt5ct;
+# Raspberry Pi OS's qt6ct answers to this name too (see lychee-theme).
+export QT_QPA_PLATFORMTHEME=qt5ct
+
 # Apps made with libadwaita read the accent colour from GSettings themselves
 # (there is no GNOME portal here that would pass it on)
 export ADW_DISABLE_PORTAL=1

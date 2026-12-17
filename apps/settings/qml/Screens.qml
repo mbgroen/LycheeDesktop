@@ -1,7 +1,8 @@
 import QtQuick
 import "../../common/qml"
 
-// Resolution, scale and rotation of each screen.
+// Resolution, scale and rotation of each screen, and when the screen
+// turns off and locks.
 SettingsPage {
     Component.onCompleted: screens.refresh()
 
@@ -17,14 +18,14 @@ SettingsPage {
                 topPadding: 6
                 bottomPadding: 2
                 text: out.modelData.title
-                font.family: "Inter"; font.pixelSize: 16; font.weight: Font.Bold; color: "#1C2033"
+                font.family: "Inter"; font.pixelSize: 16; font.weight: Font.Bold; color: theme.ink
             }
             Text {
                 visible: out.modelData.virtual
                 width: parent.width
                 wrapMode: Text.WordWrap
                 text: qsTr("The Pi has no screen right now. This is the size of the desktop you see over VNC.")
-                font.family: "Inter"; font.pixelSize: 12; color: "#5B6072"
+                font.family: "Inter"; font.pixelSize: 12; color: theme.muted
             }
             Setting {
                 title: qsTr("Resolution")
@@ -58,6 +59,42 @@ SettingsPage {
                 }
             }
             Item { width: 1; height: 18 }
+        }
+    }
+
+    // ---- turning off and locking (the shell applies it: shell/LockScreen.qml) ----
+    Text {
+        topPadding: 6
+        bottomPadding: 2
+        text: qsTr("Turning off and locking")
+        font.family: "Inter"; font.pixelSize: 16; font.weight: Font.Bold; color: "#1C2033"
+    }
+    Setting {
+        title: qsTr("Turn the screen off after")
+        hint: qsTr("When you have not used the mouse or keyboard for this long.")
+        Choice {
+            width: 240
+            value: String(lock.values.blank)
+            options: [{ value: "0", label: qsTr("Never") },
+                      { value: "5", label: qsTr("%1 minutes").arg(5) }, { value: "10", label: qsTr("%1 minutes").arg(10) },
+                      { value: "15", label: qsTr("%1 minutes").arg(15) }, { value: "30", label: qsTr("%1 minutes").arg(30) },
+                      { value: "60", label: qsTr("1 hour") }]
+            onPicked: v => lock.set("blank", parseInt(v))
+        }
+    }
+    Setting {
+        title: qsTr("Lock")
+        hint: lock.values.lock === 0 && lock.values.blank === 0
+              ? qsTr("The screen never turns off, so it does not lock by itself either.")
+              : qsTr("After that, your password unlocks the screen. Lock at once with Super+L.")
+        Choice {
+            width: 240
+            value: String(lock.values.lock)
+            options: [{ value: "-1", label: qsTr("Never") },
+                      { value: "0", label: qsTr("When the screen turns off") },
+                      { value: "5", label: qsTr("After %1 minutes").arg(5) }, { value: "15", label: qsTr("After %1 minutes").arg(15) },
+                      { value: "30", label: qsTr("After %1 minutes").arg(30) }, { value: "60", label: qsTr("After 1 hour") }]
+            onPicked: v => lock.set("lock", parseInt(v))
         }
     }
 }

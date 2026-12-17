@@ -13,9 +13,9 @@ Rectangle {
     implicitWidth: content.implicitWidth + 28
     implicitHeight: 34
     radius: height / 2
-    color: primary ? (area.containsMouse ? theme.dark : theme.accent)
+    color: primary ? (area.containsMouse ? theme.deep : theme.accent)
          : dark ? (area.containsMouse ? "#3A3F5A" : "#2C3048")
-         : (area.containsMouse ? theme.soft : "#EEF0F4")
+         : (area.containsMouse ? theme.soft : theme.field)
     Behavior on color { ColorAnimation { duration: 120 } }
 
     Row {

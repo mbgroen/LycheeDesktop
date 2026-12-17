@@ -10,7 +10,7 @@ SettingsPage {
     Setting {
         title: qsTr("Temperature")
         hint: qsTr("Pi Lab shows more: speed, fan, power and warnings.")
-        Text { text: s.temp + " °C"; font.family: "Inter"; font.pixelSize: 16; font.weight: Font.DemiBold; color: "#1C2033" }
+        Text { text: s.temp + " °C"; font.family: "Inter"; font.pixelSize: 16; font.weight: Font.DemiBold; color: theme.ink }
     }
     Setting {
         visible: s.pi5 === true

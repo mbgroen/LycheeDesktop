@@ -35,7 +35,7 @@ PanelWindow {
     Pill {
         anchors.centerIn: parent
         clickable: true
-        color: ShellState.calendarOpen ? "white" : (hovered ? Qt.rgba(1, 1, 1, 0.95) : Theme.glass)
+        color: ShellState.calendarOpen ? Theme.card : (hovered ? Theme.glassHover : Theme.glass)
         onClicked: ShellState.toggleCalendar()
         Text {
             text: Qt.locale().toString(clock.date, "ddd d MMM")
@@ -60,7 +60,7 @@ PanelWindow {
         anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
         padding: 12
         clickable: true
-        color: ShellState.quickOpen ? "white" : (hovered ? Qt.rgba(1, 1, 1, 0.95) : Theme.glass)
+        color: ShellState.quickOpen ? Theme.card : (hovered ? Theme.glassHover : Theme.glass)
         onClicked: {
             ShellState.barHint = ""; root.shownHint = "";
             if (updates.visible && root.hintAt(updates)) SoftwareUpdates.openMarket();   // the updates icon: Market
@@ -115,6 +115,11 @@ PanelWindow {
                 opacity: Wifi.enabled && !Wifi.current && !Wifi.wiredConnected ? 0.45 : 1
             }
         }
+        Icon {   // Bluetooth: only while a device is connected
+            id: bluetooth
+            visible: Bluetooth.connected.length > 0
+            path: Icons.bluetooth; size: 17
+        }
         Icon {   // speaker: no, one or two waves for soft, medium, loud
             id: speaker
             size: 17
@@ -132,7 +137,7 @@ PanelWindow {
                 x: 9; y: -5
                 width: Math.max(16, badge.implicitWidth + 8); height: 16; radius: 8
                 color: Theme.accent
-                border.color: "white"
+                border.color: Theme.card
                 Text { id: badge; anchors.centerIn: parent; text: Notifs.unread > 9 ? "9+" : Notifs.unread; color: "white"; font { family: Theme.font; pixelSize: 10; weight: Font.Bold } }
             }
         }
@@ -147,7 +152,7 @@ PanelWindow {
         return p.x >= -5 && p.x <= item.width + 5;
     }
     readonly property string hoverHint: ShellState.quickOpen ? ""
-        : updates.visible && hintAt(updates) ? "updates" : hintAt(temp) ? "temp" : hintAt(wifi) ? "wifi" : hintAt(speaker) ? "sound" : hintAt(bell) ? "notifications" : ""
+        : updates.visible && hintAt(updates) ? "updates" : hintAt(temp) ? "temp" : hintAt(wifi) ? "wifi" : bluetooth.visible && hintAt(bluetooth) ? "bluetooth" : hintAt(speaker) ? "sound" : hintAt(bell) ? "notifications" : ""
     property string shownHint: ""
     onHoverHintChanged: {
         if (hoverHint === "") { hintDelay.stop(); shownHint = ""; }
@@ -157,7 +162,7 @@ PanelWindow {
     Timer { id: hintDelay; interval: 500; onTriggered: root.shownHint = root.hoverHint }
 
     readonly property string hintKey: ShellState.barHint || shownHint
-    readonly property var hintItem: ({ temp: temp, wifi: wifi, sound: speaker, notifications: bell, updates: updates })[hintKey] ?? null
+    readonly property var hintItem: ({ temp: temp, wifi: wifi, bluetooth: bluetooth, sound: speaker, notifications: bell, updates: updates })[hintKey] ?? null
     // Show the window one moment later, once its text (and so its size) is known.
     property bool hintVisible: false
     onHintItemChanged: { if (!hintItem) hintVisible = false; else Qt.callLater(() => hintVisible = hintItem !== null); }
@@ -170,6 +175,8 @@ PanelWindow {
             if (Wifi.current) return "Wi-Fi: " + Wifi.current.name + " · " + ["", I18n.tr("weak signal"), I18n.tr("fair signal"), I18n.tr("strong signal")][Wifi.bars(Wifi.current)];
             return Wifi.wiredConnected ? I18n.tr("Connected by cable") : I18n.tr("Wi-Fi: not connected");
         }
+        if (key === "bluetooth")
+            return "Bluetooth: " + Bluetooth.connected.map(d => d.name).join(", ");
         if (key === "sound") {
             if (!Audio.ready) return I18n.tr("No sound device");
             if (Audio.muted) return I18n.tr("Sound muted");
@@ -203,7 +210,7 @@ PanelWindow {
                 id: hintLabel
                 anchors.centerIn: parent
                 text: root.hintText(root.hintKey)
-                color: "white"
+                color: Theme.onInk
                 font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
             }
         }
