@@ -18,6 +18,7 @@ Pi's own userconf), and then logs in to Lychee Desktop through LightDM.
 import json
 import os
 import re
+import socket
 import subprocess
 import sys
 import unicodedata
@@ -146,6 +147,7 @@ class Setup(QObject):
         self._joined = ""
         self._wifi_error = ""
         self._cable = False
+        self._hotspot = ""
         self._busy = False
         self._progress = ""
         self._password = ""
@@ -220,6 +222,8 @@ class Setup(QObject):
         self.changed.emit()
         self._helper(["screen-size", size], lambda ok, _out, err: None if ok else self.failed.emit(err))
 
+    hotspot = Property(str, lambda self: self._hotspot, notify=wifiChanged)
+    hostName = Property(str, lambda self: socket.gethostname(), constant=True)
     virtualScreen = Property(bool, lambda self: bool(self._virtual), constant=True)
     screenSize = Property(str, lambda self: self._screen, notify=changed)
 
@@ -288,6 +292,7 @@ class Setup(QObject):
     def startWifi(self):
         """On the Wi-Fi page: set the country (Wi-Fi stays off without it), then look."""
         self._cable = self._has_cable()
+        self._hotspot = self._own_network()
         if DEMO or self._country_done == self._c["country"] or not self._c["country"]:
             self.scanWifi()
         else:
@@ -342,6 +347,13 @@ class Setup(QObject):
                 self._joined = active
         self._networks = nets[:30]
         self.wifiChanged.emit()
+
+    @staticmethod
+    def _own_network():
+        """The name of the Pi's own Wi-Fi network while it is open (lychee-firstnet), else ""."""
+        if DEMO:
+            return os.environ.get("LYCHEE_DEMO_HOTSPOT", "")
+        return read("/run/lychee-hotspot").split(" ")[0].strip()
 
     @staticmethod
     def _has_cable():

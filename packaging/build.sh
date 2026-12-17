@@ -29,7 +29,7 @@ rm -f "$share"/session/*.sudoers "$share"/session/*.pam
 install -D -m 755 "$src/session/lychee-session" "$root/usr/bin/lychee-session"
 
 # Helpers that run as root, only through the sudo rules below
-for helper in lychee-access lychee-time lychee-interface lychee-system lychee-packages lychee-printers lychee-boot lychee-setup; do
+for helper in lychee-access lychee-time lychee-interface lychee-system lychee-packages lychee-printers lychee-boot lychee-setup lychee-firstnet; do
     install -D -m 755 "$src/session/$helper" "$root/usr/libexec/lychee/$helper"
 done
 mkdir -p "$root/etc/sudoers.d"
@@ -39,6 +39,10 @@ mkdir -p "$root/etc/sudoers.d"
 } > "$root/etc/sudoers.d/lychee-desktop"
 chmod 440 "$root/etc/sudoers.d/lychee-desktop"
 if [ "$(id -u)" = 0 ]; then visudo -c -q -f "$root/etc/sudoers.d/lychee-desktop"; else sudo -n visudo -c -q -f "$root/etc/sudoers.d/lychee-desktop"; fi
+
+# A network for Setup on a Pi without a cable (turned on in the Lychee image only)
+install -D -m 644 "$src/session/lychee-firstnet.service" "$root/usr/lib/systemd/system/lychee-firstnet.service"
+rm -f "$share/session/lychee-firstnet.service"
 
 # Login screen (or Setup on the first start of an image), menu, icons
 install -D -m 644 "$src/session/lychee.desktop" "$root/usr/share/wayland-sessions/lychee.desktop"

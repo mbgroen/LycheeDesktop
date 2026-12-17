@@ -1,0 +1,12 @@
+[Unit]
+Description=Lychee Desktop: a network for Setup on a Pi without a cable
+Documentation=https://github.com/mbgroen/LycheeDesktop
+Wants=NetworkManager.service
+After=NetworkManager.service local-fs.target
+
+[Service]
+Type=simple
+ExecStart=/usr/libexec/lychee/lychee-firstnet
+
+[Install]
+WantedBy=multi-user.target

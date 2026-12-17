@@ -73,7 +73,14 @@ You need a Raspberry Pi 4, 400, 5, 500, CM4 or CM5 with a fresh **Raspberry Pi O
 
 The installer adds Lychee's signed package repository, so updates arrive like every other update: in Market, or with `sudo apt update && sudo apt full-upgrade`. It refuses a Pi that already has the Raspberry Pi desktop.
 
-A ready-made image with Lychee Desktop installed is being tested and comes later.
+### The ready-made image (beta)
+
+Each [release](https://github.com/mbgroen/LycheeDesktop/releases) has an image with Lychee Desktop installed. Write it with Raspberry Pi Imager (*Use custom*) and start the Pi: **Setup** asks for your language, keyboard, Wi-Fi, theme and account. With a screen, you do that on the Pi itself; without one, over VNC (the address is `raspberrypi.local`).
+
+A Pi without a screen and without a network cable can still get on Wi-Fi:
+
+- **A Wi-Fi file:** after writing, open the card's boot partition on your computer, copy `lychee-wifi-example.txt` to `lychee-wifi.txt` and fill in your country, network name and password. The Pi joins that network when it starts and then removes the file.
+- **The Pi's own network:** without that file, the Pi opens a Wi-Fi network of its own a minute after it starts, `Lychee-Setup-` and four characters, password `lychee-setup`. Join it with a laptop, tablet or phone and connect VNC to `10.42.0.1`. In Setup's Wi-Fi step, choose your own network: the Pi's network then closes, and you connect again over your own network. The Pi's network is only there until Setup is done.
 
 ## How it is built
 

@@ -104,7 +104,27 @@ private_key_file=tls_key.pem
 certificate_file=tls_cert.pem
 rsa_private_key_file=rsa_key.pem
 VNC
-in_image 'systemctl enable wayvnc.service ssh.service'
+in_image 'systemctl enable wayvnc.service ssh.service lychee-firstnet.service'
+# Without a cable: a Wi-Fi file on the boot partition, or else the Pi's own
+# Wi-Fi network for Setup (session/lychee-firstnet). An example to copy:
+cat > "$mnt/boot/firmware/lychee-wifi-example.txt" <<'WIFI'
+Lychee Desktop: Wi-Fi for the first start
+
+To let a new Pi join your Wi-Fi by itself, copy this file to
+lychee-wifi.txt (in this same place) and fill in your network:
+
+country = GB
+name = My network
+password = my password
+
+country is the two letters of your country (NL, DE, US ...).
+The Pi removes lychee-wifi.txt once it has read it.
+
+Without this file, and without a network cable, the Pi opens a Wi-Fi
+network of its own a minute after it starts: "Lychee-Setup-" and four
+characters, password lychee-setup. Join it and open VNC at 10.42.0.1
+to set up the Pi.
+WIFI
 if in_image '/usr/libexec/lychee/lychee-setup needed'; then
     echo "Setup starts on the first start, unless Raspberry Pi Imager sets a user."
 else

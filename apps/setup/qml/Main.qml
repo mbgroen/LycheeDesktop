@@ -178,6 +178,21 @@ Window {
                     text: setup.cable ? qsTr("Your Pi is connected by cable. You can also choose a Wi-Fi network, or skip this.")
                                       : qsTr("Choose your network to get updates and apps. You can also skip this.")
                 }
+                Rectangle {   // reached through the Pi's own Wi-Fi network (lychee-firstnet)
+                    visible: setup.hotspot !== ""
+                    width: parent.width
+                    height: ownNet.implicitHeight + 24
+                    radius: 12
+                    color: theme.soft
+                    Hint {
+                        id: ownNet
+                        x: 14; y: 12
+                        width: parent.width - 28
+                        color: theme.ink
+                        text: qsTr("You are connected through the Pi's own network, %1. Once the Pi joins your network, that one closes and VNC disconnects: put your computer back on your own network and connect VNC to %2.local.")
+                              .arg(setup.hotspot).arg(setup.hostName)
+                    }
+                }
                 Setting {
                     title: qsTr("Country")
                     hint: qsTr("Wi-Fi follows the rules of this country.")

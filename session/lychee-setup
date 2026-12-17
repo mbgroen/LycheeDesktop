@@ -65,6 +65,9 @@ case "$cmd" in
   wifi-list)
     wifi_on
     if [ "$dry" = 1 ]; then exit 0; fi
+    # The Pi is a Wi-Fi network itself (lychee-firstnet): it cannot look for
+    # others, so the list from just before it opened
+    if [ -f /run/lychee-hotspot ]; then cat /run/lychee-wifi-scan 2>/dev/null; exit 0; fi
     nmcli device wifi rescan >/dev/null 2>&1 || true
     sleep 2
     # SSID last: it may hold a colon (nmcli escapes it as \:)
@@ -75,6 +78,13 @@ case "$cmd" in
     IFS= read -r password || true
     wifi_on
     if [ "$dry" = 1 ]; then echo "would join the network \"$ssid\""; exit 0; fi
+    # The Pi's own network closes first: the Wi-Fi chip does one thing at a time
+    # (lychee-firstnet opens it again when joining fails)
+    if [ -f /run/lychee-hotspot ]; then
+        nmcli connection delete lychee-setup-hotspot >/dev/null 2>&1 || true
+        rm -f /run/lychee-hotspot
+        sleep 2
+    fi
     # A connection of the system (made by root), so the new person has it too
     if [ -n "$password" ]; then
         nmcli --wait 45 device wifi connect "$ssid" password "$password" >/dev/null
