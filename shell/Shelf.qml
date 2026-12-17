@@ -220,15 +220,26 @@ PanelWindow {
                     onMenuRequested: root.openMenu(openButton)
                 }
             }
+
+            // The Wastebasket, when Settings puts it in the Dock
+            Rectangle {
+                visible: Apps.dockTrash
+                width: 1; height: 40; color: Qt.rgba(Theme.ink.r, Theme.ink.g, Theme.ink.b, 0.15); anchors.verticalCenter: parent.verticalCenter
+            }
+            TrashButton {
+                id: trashButton
+                visible: Apps.dockTrash
+                onMenuRequested: root.openMenu(trashButton)
+            }
         }
     }
 
-    // The menu above an app: keep it in the Dock or take it out, a new window, close
+    // The menu above an app (keep it in the Dock or take it out, a new window,
+    // close) or above the Wastebasket: the button gives its menuItems
     Rectangle {
         id: menu
         visible: root.menuButton !== null
         readonly property var b: root.menuButton
-        readonly property bool docked: b !== null && Apps.isDocked(b.desktopId)
         x: !b ? 0 : Math.max(0, Math.min(root.width - width, b.mapToItem(root.contentItem, b.width / 2, 0).x - width / 2))
         anchors { bottom: shelf.top; bottomMargin: 8 }
         width: Math.max(180, items.implicitWidth + 12)
@@ -244,12 +255,7 @@ PanelWindow {
             x: 6; y: 6
             width: parent.width - 12
             Repeater {
-                model: !menu.b ? [] : [
-                    { text: menu.docked ? I18n.tr("Remove from the Dock") : I18n.tr("Keep in the Dock"),
-                      run: b => { if (Apps.isDocked(b.desktopId)) Apps.undock(b.desktopId); else Apps.dock(b.desktopId); } },
-                    { text: I18n.tr("New window"), run: b => b.launch(), show: menu.b.running },
-                    { text: menu.b.windows.length > 1 ? I18n.tr("Close all windows") : I18n.tr("Close"), run: b => b.closeAll(), show: menu.b.running }
-                ].filter(x => x.show !== false)
+                model: menu.b ? menu.b.menuItems : []
                 Rectangle {
                     required property var modelData
                     width: items.width
@@ -269,7 +275,7 @@ PanelWindow {
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: { const b = menu.b, f = parent.modelData.run; root.closeMenu(); f(b); }
+                        onClicked: { const f = parent.modelData.run; root.closeMenu(); f(); }
                     }
                 }
             }

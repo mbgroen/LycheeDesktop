@@ -87,6 +87,15 @@ Item {
     }
     function closeAll() { for (const t of root.windows) t.close(); }
 
+    // The menu the Dock shows for this app (right click)
+    readonly property bool docked: Apps.isDocked(desktopId)
+    readonly property var menuItems: [
+        { text: docked ? I18n.tr("Remove from the Dock") : I18n.tr("Keep in the Dock"),
+          run: () => { if (Apps.isDocked(root.desktopId)) Apps.undock(root.desktopId); else Apps.dock(root.desktopId); } },
+        { text: I18n.tr("New window"), run: () => root.launch(), show: running },
+        { text: windows.length > 1 ? I18n.tr("Close all windows") : I18n.tr("Close"), run: () => root.closeAll(), show: running }
+    ].filter(x => x.show !== false)
+
     MouseArea {
         id: mouse
         anchors.fill: tile

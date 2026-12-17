@@ -159,4 +159,26 @@ SettingsPage {
         label: qsTr("Put back the standard apps")
         onClicked: look.resetDock()
     }
+
+    Text {
+        topPadding: 28; bottomPadding: 4
+        text: qsTr("Wastebasket")
+        font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+    }
+    Setting {
+        title: qsTr("In Files")
+        hint: qsTr("In the list on the left of Files. Files that are open show it the next time you open them.")
+        Switch {
+            on: look.trashInFiles
+            onClicked: look.setTrashInFiles(!look.trashInFiles)
+        }
+    }
+    Setting {
+        title: qsTr("In the Dock")
+        hint: qsTr("At the end of the Dock: click to open it, right-click to empty it, or drop files on it.")
+        Switch {
+            on: look.trashInDock
+            onClicked: look.setTrashInDock(!look.trashInDock)
+        }
+    }
 }
