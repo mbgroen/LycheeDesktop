@@ -18,6 +18,10 @@ if [ -z "$LYCHEE_TEST" ]; then
     # No monitor (only a virtual screen for VNC): a size that suits a VNC window
     python3 "${LYCHEE_DIR:-/usr/share/lychee}/session/lychee-screen-size" &
     /usr/bin/lxsession-xdg-autostart &
+    # Apps that run as root through pkexec (GParted, Raspberry Pi Imager) open their
+    # window on Xwayland; Debian's GParted does not ask for that itself, and the
+    # window never came after the password
+    command -v xhost >/dev/null && xhost +SI:localuser:root >/dev/null 2>&1 &
     # The Wastebasket in Files, once per user (Settings > Appearance can turn it off)
     python3 "${LYCHEE_DIR:-/usr/share/lychee}/session/lychee-files-trash" first &
 fi
