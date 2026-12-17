@@ -347,6 +347,7 @@ LycheeDesktop/
 | **5b. Languages** | Lychee in every Raspberry Pi OS language | English source texts with translations for the shell and our own apps, following the system language | in progress: English and Dutch for the shell and all our apps; more languages welcome |
 | **5c. Help** | Help for every app of our own | A Help button in each app that shows its help offline, in the system language, from the same Markdown files that are readable on GitHub (§3.3) | planned |
 | **6. Beta** | Testing with others | Image based on Raspberry Pi OS Lite and releases built by GitHub Actions (§5.4), Setup over Wi-Fi without a cable (the Pi's own hotspot, §5.4), public beta, tests on Pi 4 and Pi 5, every way to install on a fresh card | in progress: a first test image started on a Pi 5; the image is built by GitHub for every release; Wi-Fi without a cable planned |
+| **7. x86-64** | Lychee on laptops and PCs | Lychee Desktop on Debian 13 (trixie) for amd64: the Pi parts (Pi Lab, Pi health, boot order and bootloader, Performance, `raspi-config`, Raspberry Pi Connect) hidden when the machine is not a Pi, and the Pi packages optional; new for laptops: battery, suspend when the lid closes, touchpad gestures, brightness keys, several screens; installing first as a package on a bare Debian, later from an installer on a USB stick | planned, after the Pi version is hardened |
 
 ---
 
