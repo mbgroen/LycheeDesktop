@@ -84,7 +84,9 @@ open_hotspot() {
     fi
     say "opening the Wi-Fi network $ssid"
     run nmcli connection delete "$HOTSPOT" >/dev/null 2>&1
-    run nmcli device wifi hotspot ifname wlan0 con-name "$HOTSPOT" ssid "$ssid" band bg password "$PASSWORD" >/dev/null || return 1
+    # Channel 6: without a Wi-Fi country (a new card) the chip would pick channel
+    # 13, which many phones and laptops (iPhones, Macs) do not show
+    run nmcli device wifi hotspot ifname wlan0 con-name "$HOTSPOT" ssid "$ssid" band bg channel 6 password "$PASSWORD" >/dev/null || return 1
     run nmcli connection modify "$HOTSPOT" connection.autoconnect no
     [ "$dry" = 1 ] || echo "$ssid $PASSWORD" > "$STATE"
 }
