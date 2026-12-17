@@ -51,7 +51,8 @@ Item {
         visible: mouse.containsMouse
         anchors { horizontalCenter: tile.horizontalCenter; bottom: tile.top; bottomMargin: 8 }
         width: label.implicitWidth + 16; height: 24; radius: 8
-        color: Theme.ink
+        color: Theme.glassHover              // glass, like the top bar (see Theme.labelInk)
+        border.color: Theme.glassBorder
         Text {
             id: label
             anchors.centerIn: parent
