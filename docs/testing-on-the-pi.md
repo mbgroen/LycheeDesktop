@@ -78,6 +78,16 @@ DBUS_SESSION_BUS_ADDRESS=$(cat ~/.cache/lychee/dbus) notify-send "Hello" "A test
 
 Careful: turning Wi-Fi off or choosing another network in the test window really changes the Pi's connection. If you work over SSH or VNC over Wi-Fi, you lose the connection.
 
+## Bluetooth and brightness
+
+The **Bluetooth** tile opens the paired devices and the devices nearby. Put a keyboard, mouse or headphones in pairing mode and click it in the list; when the device needs a code or a "yes", the question appears in the quick panel. Paired devices are trusted, so they come back by themselves after a restart. Trying the questions without a device:
+
+```bash
+qs -p "$(cat ~/.cache/lychee/dir)/shell" ipc call bluetooth simulate confirm   # or display, pin, passkey, authorize; "" hides it
+```
+
+The **brightness** slider only shows with a screen whose backlight the Pi controls, such as the Raspberry Pi touch displays. Without one, point the shell at a fake backlight: a folder with `<name>/max_brightness` and `<name>/brightness` in `LYCHEE_BACKLIGHT_DIR`.
+
 ## Another language
 
 Lychee follows the language of Raspberry Pi OS (`sudo raspi-config` → Localisation, later in Settings; then log in again). To look at another language without changing the Pi, start Pi Lab with that language from a terminal on the Pi:

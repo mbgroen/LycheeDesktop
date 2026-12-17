@@ -81,7 +81,8 @@ Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain
 | Compass | Search and launch, sums, actions | ✓ |
 | Quick panel | Wi-Fi, Do not disturb, volume, Pi status, remote access, notifications, Settings, log out, power | ✓ |
 | Notifications | Pop-ups and a list (our own notification service) | ✓ |
-| Bluetooth, brightness | In the quick panel | later |
+| Bluetooth | In the quick panel: on/off, the connected device, and behind the arrow the paired and nearby devices (pair, connect, disconnect, forget). Quickshell talks to BlueZ; a small agent (`session/lychee-bluetooth-agent`) asks for a PIN, a code or a "yes" when a device needs one. A Bluetooth icon in the top bar while a device is connected | ✓ |
+| Brightness | A slider in the quick panel, only for a screen with a backlight the Pi controls (the Raspberry Pi touch displays, `/sys/class/backlight`). The udev rule of `brightness-udev` lets the video group write it, so no root is needed. Not for HDMI screens (DDC/CI) | ✓ |
 | Dark mode | A tile in the quick panel switches between light and dark; Settings → Appearance also has Automatic (dark from 20:00 to 7:00). Also an action in Compass | ✓ |
 | Login screen | Our own LightDM greeter in QML (`apps/greeter`): the landscape of the last theme, the time, the people of the Pi, a choice of language, the Pi's name on the network, restart and turn off | ✓ |
 | Lock screen | In the same style, with `ext-session-lock` | phase 3 |
@@ -106,6 +107,7 @@ Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain
 | Date, time, time zone | `lychee-time` | Calendar under the clock, and the same controls in Settings |
 | Theme | `lychee-theme` (the shell watches `~/.config/lychee/theme`) | Settings, Compass, Setup |
 | Name, login, start, splash, language, keyboard, Wi-Fi country | `lychee-system` | Settings, Setup |
+| Boot order, bootloader updates, backup of the home folder | `lychee-boot` | Settings → Boot and storage |
 
 A page that exists already is reused (one QML component), not built a second time.
 
@@ -117,6 +119,7 @@ A page that exists already is reused (one QML component), not built a second tim
 | Screens | Arrangement, resolution, scale, rotation; resolution without a monitor (VNC); screen blanking | raindrop, rc-gui |
 | Remote access | SSH, VNC, Raspberry Pi Connect (I²C, SPI, serial and 1-Wire are in Pi Lab) | rc-gui (our existing pages) |
 | Performance | Fan, power LED, USB current limit, overlay file system | rc-gui |
+| Boot and storage | What the Pi starts from and the boot order; the bootloader version and its updates; the disks with their free space; a backup of the home folder to a USB drive | raspi-config (Boot Order, Bootloader Version), `rpi-eeprom-update` |
 | Localisation | Language, time zone, keyboard, Wi-Fi country | rc-gui, rasputin |
 | Appearance | Theme, wallpaper, font size, mouse pointer size | pipanel (our own themes) |
 | Mouse and keyboard | Speed, double-click, left-handed, key repeat | rasputin |
@@ -140,11 +143,18 @@ In the order we build them:
 | 1 | **Pi health** | Warns in the quick panel about too little power, overheating or throttling. Overview with temperature, clock speed, fan and (Pi 5) power use. | `vcgencmd get_throttled`, `measure_clock`, `pmic_read_adc`; sysfs |
 | 2 | **Remote access** | SSH, VNC and Raspberry Pi Connect with one switch each; IP address with a QR code; the Pi's name; sharing a folder with a Mac or PC. | `raspi-config nonint`, `rpi-connect`, NetworkManager, Samba |
 | 3 | **Pi Lab** | Pin map with live on/off, input/output/PWM and gpiozero code; turning I²C, SPI, serial and 1-Wire on; I²C scan that recognises known sensors; HAT detection; starter projects; examples open in Geany or VS Code. | `gpiozero` + `lgpio`, `smbus2`, `raspi-config nonint`, `/proc/device-tree/hat` |
-| 4 | **Boot and storage** | Boot order (SD, USB, NVMe); copying an SD card to an SSD; updating firmware; config.txt made visual: screen rotation, overclock profiles with a cooling warning, overlays with explanations. | `rpi-eeprom-config`, `rpi-eeprom-update`, `/boot/firmware/config.txt` |
+| 4 | **Boot and storage** | Boot order (SD, USB, NVMe); copying an SD card to an SSD; updating firmware; config.txt made visual: screen rotation, overclock profiles with a cooling warning, overlays with explanations. **Done** (Settings → Boot and storage): the boot order, the bootloader and its updates, the disks. **Still to come:** copying an SD card to an SSD, and config.txt. | `rpi-eeprom-config`, `rpi-eeprom-update`, `/boot/firmware/config.txt` |
 | 5 | **Camera Studio** | Live view, photo, video and timelapse. | `picamera2` |
-| 6 | **Smaller things** | Backing up your home folder to USB; one update button (apt, firmware, Lychee). | `rsync`, PackageKit |
+| 6 | **Smaller things** | Backing up your home folder to USB (**done**, Settings → Boot and storage); one update button (apt, firmware, Lychee). | `rsync`, PackageKit |
 
 Pi health and remote access live partly in the quick panel and partly in **Settings**; Pi Lab and Camera Studio are apps of their own.
+
+**Boot and storage** (a page in Settings). Reading needs no root: `rpi-eeprom-config` and `rpi-eeprom-update` (the user is in the `video` group), `lsblk`, and what the Pi started from (`/proc/device-tree/chosen/bootloader/boot-mode`). Changes go through the root helper `lychee-boot`:
+
+- *Boot order*: two choices, as in raspi-config — SD card first (`0xf461`, or `0xf41` without NVMe) or SSD/USB first (`0xf146`, `0xf14`), through `raspi-config nonint do_boot_order B1|B2`. The other drives stay a fallback; it works from the next restart. A change to the bootloader waits in the boot partition (`pieeprom.upd`) until then; a new boot order and a bootloader update each keep what the other one is waiting with.
+- *Bootloader*: the version and whether a newer one is ready (`rpi-eeprom-update`); *Install at next restart* runs `rpi-eeprom-update -a`, *Cancel* `-r`. The settings in the EEPROM are kept.
+- *Backup*: `rsync` copies the home folder (without `.cache` and the Trash) to the folder `Lychee backup/<user>` on a USB drive, and `Lychee backup/<user>.json` notes when. Only to a USB drive that the system does not run from; the helper mounts it for a moment when it is not mounted. On ext4 and other Linux file systems it keeps owners and links; on FAT, exFAT and NTFS only files and times. *Restore* copies back without removing anything and keeps files that are newer on the Pi. The chosen drive (by its UUID) is kept in `~/.config/lychee/backup.json`.
+- *Copying an SD card to an SSD* (like SD Card Copier or `rpi-clone`) is not in it yet: it writes a whole disk, so it needs more care than a first version can give.
 
 ### 3.5 Existing apps
 
@@ -236,7 +246,7 @@ One package, `lychee-desktop` (architecture `all`), built by `packaging/build.sh
 |---|---|
 | `/usr/share/lychee` | Shell, session settings, themes, branding and apps |
 | `/usr/bin` | `lychee-session` (started by the login system) |
-| `/usr/libexec/lychee` | Helpers that run as root: `lychee-access`, `lychee-time`, `lychee-interface`, `lychee-system`, `lychee-packages` (Market: install, remove, update; never removes Lychee Desktop, which Market marks as *Required*) |
+| `/usr/libexec/lychee` | Helpers that run as root: `lychee-access`, `lychee-time`, `lychee-interface`, `lychee-system`, `lychee-packages` (Market: install, remove, update; never removes Lychee Desktop, which Market marks as *Required*), `lychee-boot` (boot order, bootloader updates, backups to USB) |
 | `/etc/apt/apt.conf.d/60lychee-app-icons` | Fetches the icons of the software catalogue, and the lists of software once a day |
 | `/etc/sudoers.d/lychee-desktop` | Lets the sudo group run exactly those helper commands without a password |
 | `/usr/share/wayland-sessions/lychee.desktop` | The session `lychee`, which the login system starts |

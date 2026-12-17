@@ -51,5 +51,13 @@ Singleton {
     readonly property string check: "M5 12.5l4.5 4.5L19 7"
     readonly property string remote: "M3 5h18v11H3zM8 20h8M12 16v4"
     readonly property string sliders: "M4 7h16M4 12h16M4 17h16M9 5v4M15 10v4M8 15v4"
+    readonly property string bluetooth: "M7 7l10 10-5 4V3l5 4L7 17"
+    readonly property string keyboard: "M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM7 10h.01M10 10h.01M13 10h.01M16 10h.01M8 14h8"
+    readonly property string mouse: "M12 3a6 6 0 0 1 6 6v6a6 6 0 0 1-12 0V9a6 6 0 0 1 6-6zM12 7v3"
+    readonly property string headphones: "M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H5a1 1 0 0 1-1-1zM20 15h-3v5h2a1 1 0 0 0 1-1z"
+    readonly property string gamepad: "M7 8h10a4 4 0 0 1 4 4v1a3 3 0 0 1-5.2 2H8.2A3 3 0 0 1 3 13v-1a4 4 0 0 1 4-4zM7 11v3M5.5 12.5h3M15 11.5h.01M17 13.5h.01"
+    // Sun: bright and dim, for the brightness of the screen
+    readonly property string sun: "M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+    readonly property string sunDim: "M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6M12 4.5v.01M12 19.5v.01M4.5 12h.01M19.5 12h.01M6.7 6.7h.01M17.3 17.3h.01M6.7 17.3h.01M17.3 6.7h.01"
     readonly property string thermometer: "M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"
 }

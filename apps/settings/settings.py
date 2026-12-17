@@ -27,6 +27,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))   # shared with Pi Lab
 
 from lychee_app import IS_PI5, Theme, _, load_window, make_app, pi_model, run_helper   # noqa: E402
+from boot import Boot   # noqa: E402
 
 CONFIG = Path.home() / ".config" / "lychee"
 
@@ -630,11 +631,11 @@ class About(QObject):
 
 def main():
     app = make_app("Settings", "lychee-settings", HERE / "settings.svg")
-    pages = ("appearance", "screens", "input", "system", "region", "access", "performance", "about")
+    pages = ("appearance", "screens", "input", "system", "region", "access", "performance", "boot", "about")
     start = next((a[2:] for a in sys.argv if a[2:] in pages), "appearance")   # e.g. --screens
     engine = load_window(app, HERE / "qml" / "Main.qml", {
         "theme": Theme(), "look": Look(), "system": System(), "screens": Screens(),
-        "input": Input(), "performance": Performance(), "about": About(), "startPage": start,
+        "input": Input(), "performance": Performance(), "boot": Boot(), "about": About(), "startPage": start,
     })
     return app.exec() if engine else 1
 
