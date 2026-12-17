@@ -108,9 +108,10 @@ SettingsPage {
                                 Text {
                                     width: parent.width
                                     elide: Text.ElideRight
-                                    text: page.statusText(card.p.status) + (card.p.model ? " · " + card.p.model : "")
+                                    // what the printer reports (a paper jam, no paper) comes first
+                                    text: (card.p.problem || page.statusText(card.p.status)) + (card.p.model ? " · " + card.p.model : "")
                                     font.family: "Inter"; font.pixelSize: 12
-                                    color: card.p.status === "stopped" || card.p.status === "offline" ? (theme.isDark ? "#F08A9C" : "#8E1F3B") : theme.muted
+                                    color: card.p.problem || card.p.status === "stopped" || card.p.status === "offline" ? (theme.isDark ? "#F08A9C" : "#8E1F3B") : theme.muted
                                 }
                             }
                         }
