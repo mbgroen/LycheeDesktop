@@ -237,13 +237,14 @@ Description: Lychee Desktop, a playful desktop for Raspberry Pi OS Lite
 
 Package: lychee-desktop
 Architecture: all
-Version: 0.8.8~202612171641.5678cea
+Version: 0.8.13~202612172058.24cf2a0
 Priority: optional
 Section: x11
 Maintainer: Lychee Desktop <46729648+mbgroen@users.noreply.github.com>
-Installed-Size: 1492
+Installed-Size: 1516
 Depends: quickshell (>= 0.3),
  labwc,
+ xwayland,
  kanshi,
  wlr-randr,
  swayidle,
@@ -297,12 +298,12 @@ Recommends: rpi-connect,
  rpi-chromium-mods,
  mousepad,
  vlc
-Filename: pool/main/l/lychee-desktop/lychee-desktop_0.8.8~202612171641.5678cea_all.deb
-Size: 151084
-MD5sum: de4410a06177d4ff2233aa142c2e9e07
-SHA1: 3c3e6789ef619538c899a0d53bada611630d986e
-SHA256: 9f7bdf67e20f0e52cf74f885b9eb8c23b9848a726838def8dbb0f2b0b3d16c7b
-SHA512: 5b051f9bd7a4a5133ae349b5f4be779fc4c6bdc625f0e513eb9bd48efe9c6338aea8b4c7e53a09fccff8e47ecf3de6522010b5a1d4a906ef9299488862832423
+Filename: pool/main/l/lychee-desktop/lychee-desktop_0.8.13~202612172058.24cf2a0_all.deb
+Size: 156492
+MD5sum: aa3649564c4f1cf7ac89b093e73ee172
+SHA1: c8d2c5c9fe6f1a5f75acb1e0a30ddc22e7de67da
+SHA256: 1411f5d7b248697b6c9d6b33963d2d785675d2e2a69440946bcde2aa21139211
+SHA512: 60faec9f051ae00cfa56bbcb342ebec183e54b46965374f417b32de071601ec8b188d4f75e803e28d09dbef336bf9ace816ae1e5f725aebc7c660928db5a2d0f
 Homepage: https://github.com/mbgroen/LycheeDesktop
 Description: Lychee Desktop, a playful desktop for Raspberry Pi OS Lite
  A desktop for the Raspberry Pi 4 and 5: the labwc window manager with
