@@ -29,6 +29,7 @@ Window {
         { key: "region", label: qsTr("Language and region"), icon: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.5 9h17M3.5 15h17M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z" },
         { key: "access", label: qsTr("Remote access"), icon: "M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01M2 9a15 15 0 0 1 20 0" },
         { key: "performance", label: qsTr("Performance"), icon: "M4 15a8 8 0 1 1 16 0M12 15l4-5M3 19h18" },
+        { key: "boot", label: qsTr("Boot and storage"), icon: "M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" },
         { key: "about", label: qsTr("About this Pi"), icon: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8h.01" }
     ]
 
@@ -37,6 +38,7 @@ Window {
     Connections { target: system; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: screens; function onFailed(t) { win.say(t, true) } }
     Connections { target: performance; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
+    Connections { target: boot; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: system; function onPasswordDone(ok, t) { win.say(t, !ok) } }
 
     // ---- the pages on the left ---------------------------------------------
@@ -125,7 +127,7 @@ Window {
             anchors.rightMargin: 26
             anchors.bottomMargin: 20
             source: ({ appearance: "Appearance.qml", screens: "Screens.qml", input: "InputPage.qml", performance: "PerformancePage.qml", system: "SystemPage.qml",
-                       region: "Region.qml", access: "Access.qml",
+                       region: "Region.qml", access: "Access.qml", boot: "BootPage.qml",
                        about: "About.qml" })[win.page] || "Appearance.qml"
         }
     }

@@ -3,7 +3,7 @@ import Quickshell
 import Quickshell.Wayland
 
 // The quick panel: opens from the status pill at the top right.
-// Wi-Fi, Do not disturb, volume, how the Pi is doing, and notifications.
+// Wi-Fi, Do not disturb, Bluetooth, volume, brightness, how the Pi is doing, and notifications.
 PanelWindow {
     id: root
 
@@ -41,6 +41,7 @@ PanelWindow {
         } else {
             ShellState.wifiListOpen = false;
             ShellState.remoteOpen = false;
+            ShellState.bluetoothOpen = false;
             askPassword = null;
             confirmRemote = "";
             confirmWifiOff = false;
@@ -49,6 +50,8 @@ PanelWindow {
     }
     readonly property bool scanning: ShellState.wifiListOpen && visible
     onScanningChanged: Wifi.scanning = scanning
+    readonly property bool btScanning: ShellState.bluetoothOpen && visible
+    onBtScanningChanged: Bluetooth.scanning = btScanning
 
     function close() { ShellState.quickOpen = false; }
 
@@ -90,7 +93,7 @@ PanelWindow {
                         on: Wifi.enabled
                         expandable: true
                         expanded: ShellState.wifiListOpen
-                        onExpand: { ShellState.remoteOpen = false; ShellState.wifiListOpen = !ShellState.wifiListOpen; }
+                        onExpand: { ShellState.remoteOpen = false; ShellState.bluetoothOpen = false; ShellState.wifiListOpen = !ShellState.wifiListOpen; }
                     }
                     Tile {
                         width: (parent.width - 10) / 2
@@ -291,15 +294,32 @@ PanelWindow {
                     width: parent.width
                     spacing: 10
                     Tile {
-                        width: parent.width
+                        visible: Bluetooth.available
+                        width: (parent.width - 10) / 2
+                        icon: Icons.bluetooth
+                        title: "Bluetooth"
+                        subtitle: Bluetooth.summary
+                        on: Bluetooth.enabled
+                        expandable: true
+                        expanded: ShellState.bluetoothOpen
+                        onExpand: { ShellState.wifiListOpen = false; ShellState.remoteOpen = false; ShellState.bluetoothOpen = !ShellState.bluetoothOpen; }
+                    }
+                    Tile {
+                        width: Bluetooth.available ? (parent.width - 10) / 2 : parent.width
                         icon: Icons.remote
                         title: I18n.tr("Remote")
                         subtitle: Remote.summary
                         on: Remote.anyOn
                         expandable: true
                         expanded: ShellState.remoteOpen
-                        onExpand: { ShellState.wifiListOpen = false; ShellState.remoteOpen = !ShellState.remoteOpen; }
+                        onExpand: { ShellState.wifiListOpen = false; ShellState.bluetoothOpen = false; ShellState.remoteOpen = !ShellState.remoteOpen; }
                     }
+                }
+
+                // ---------- Bluetooth devices ----------
+                BluetoothList {
+                    visible: ShellState.bluetoothOpen && Bluetooth.available
+                    width: parent.width
                 }
 
                 // ---------- Op afstand ----------
@@ -500,6 +520,37 @@ PanelWindow {
                             horizontalAlignment: Text.AlignRight
                             anchors.verticalCenter: parent.verticalCenter
                             text: Audio.muted ? I18n.tr("off") : Math.round(Audio.volume * 100) + "%"
+                            color: Theme.ink
+                            font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+                        }
+                    }
+                }
+
+                // ---------- Brightness (only for a screen with a backlight) ----------
+                Rectangle {
+                    visible: Brightness.available
+                    width: parent.width
+                    height: 52
+                    radius: 16
+                    color: "#F3F4F8"
+
+                    Row {
+                        x: 14
+                        anchors.verticalCenter: parent.verticalCenter
+                        spacing: 8
+                        Icon { path: Icons.sunDim; size: 18 }
+                        Slider {
+                            width: panel.width - 28 - 28 - 18 - 18 - 8 * 3 - 44
+                            anchors.verticalCenter: parent.verticalCenter
+                            value: Brightness.value
+                            onMoved: v => Brightness.set(v)
+                        }
+                        Icon { path: Icons.sun; size: 18 }
+                        Text {
+                            width: 44
+                            horizontalAlignment: Text.AlignRight
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: Math.round(Brightness.value * 100) + "%"
                             color: Theme.ink
                             font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
                         }

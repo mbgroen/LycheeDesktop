@@ -11,6 +11,7 @@ Singleton {
     property bool calendarZonesOpen: false  // the list of time zones in it
     property bool wifiListOpen: false  // the list of Wi-Fi networks in the quick panel
     property bool remoteOpen: false    // "Remote access" in the quick panel
+    property bool bluetoothOpen: false // the list of Bluetooth devices in the quick panel
     property string barHint: ""
     property string compassQuery: ""   // text Compass starts with (from the shelf)
     property string shelfQuery: ""     // what is typed in the search field of the shelf
