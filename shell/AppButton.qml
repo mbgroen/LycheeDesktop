@@ -2,47 +2,54 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 
-// One app in the shelf: a coloured tile with an icon, a dot when it is open,
-// and a label when you hover over it.
+// One app in the shelf: its icon, a dot when it is open (a faint one when all its
+// windows are minimised), and a label when you hover over it.
+// Click: start the app, or bring its window back; click the window that is in
+// front to minimise it. Middle click: always a new window.
 Item {
     id: root
 
     property string name
     property string desktopId      // e.g. "chromium" for chromium.desktop
-    property string appId: ""         // the window's app id, if it differs from the names below
-    property string iconPath
-    property color tint
+    property string appId: ""      // the window's app id, if it differs from the names below
+    property string systemIcon: "" // the app's own icon, for apps Lychee Desktop does not know
 
-    // An app counts as open when a window's app id matches its id, e.g.
-    // "org.xfce.mousepad" matches a window of "mousepad".
-    readonly property var ids: [appId, desktopId, desktopId.split(".").pop()].filter(x => x).map(x => x.toLowerCase())
-    readonly property bool running: ToplevelManager.toplevels.values.some(t => ids.includes(t.appId.toLowerCase()))
+    readonly property var ids: Apps.idsFor(desktopId, appId)
+    readonly property var windows: ToplevelManager.toplevels.values.filter(t => ids.includes((t.appId || "").toLowerCase()))
+    readonly property bool running: windows.length > 0
+    readonly property bool allMinimised: running && windows.every(t => t.minimized)
 
     implicitWidth: 50
     implicitHeight: 64
 
-    Rectangle {
+    Item {
         id: tile
-        width: 50; height: 50; radius: 15
+        width: 50; height: 50
         anchors.horizontalCenter: parent.horizontalCenter
         y: mouse.containsMouse ? 2 : 6
-        color: root.tint
         Behavior on y { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
-        Behavior on color { ColorAnimation { duration: 400 } }
 
-        Rectangle {   // soft highlight at the top edge
+        AppIcon {
+            id: icon
+            anchors.fill: parent
+            size: 50
+            desktopId: root.desktopId
+            systemIcon: root.systemIcon
+            label: root.name
+        }
+        Rectangle {   // soft highlight at the top edge of our own tiles
+            visible: icon.known !== null
             anchors { left: parent.left; right: parent.right; top: parent.top; margins: 1 }
-            height: parent.height / 2; radius: parent.radius
+            height: parent.height / 2; radius: 15
             color: Qt.rgba(1, 1, 1, 0.12)
         }
-
-        Icon { anchors.centerIn: parent; path: root.iconPath; color: "white"; size: 24; stroke: 1.9 }
     }
 
     Rectangle {
         width: 5; height: 5; radius: 2.5
         anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 2 }
         color: Theme.ink
+        opacity: root.allMinimised ? 0.35 : 1
         visible: root.running
     }
 
@@ -62,14 +69,24 @@ Item {
         }
     }
 
+    function launch() {
+        const entry = DesktopEntries.byId(root.desktopId) ?? DesktopEntries.heuristicLookup(root.desktopId);
+        if (entry) entry.execute();
+    }
+
     MouseArea {
         id: mouse
         anchors.fill: tile
         hoverEnabled: true
+        acceptedButtons: Qt.LeftButton | Qt.MiddleButton
         cursorShape: Qt.PointingHandCursor
-        onClicked: {
-            const entry = DesktopEntries.byId(root.desktopId);
-            if (entry) entry.execute();
+        onClicked: event => {
+            if (event.button === Qt.MiddleButton || !root.running) { root.launch(); return; }
+            const front = root.windows.find(t => t.activated && !t.minimized);
+            if (front) { front.minimized = true; return; }
+            // Bring the windows back, the first one in front
+            for (const t of root.windows) if (t.minimized) t.minimized = false;
+            root.windows[0].activate();
         }
     }
 }

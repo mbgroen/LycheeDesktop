@@ -34,6 +34,12 @@ Singleton {
 
     function info(id) { return known[id] ?? null; }
 
+    // The window app ids that count as this app: "org.xfce.mousepad" also
+    // matches a window of "mousepad"; appId is the window's own id, if known.
+    function idsFor(desktopId, appId) {
+        return [appId, desktopId, desktopId.split(".").pop()].filter(x => x).map(x => x.toLowerCase());
+    }
+
     function tintFor(id) {
         const k = known[id];
         if (!k) return Theme.accent;

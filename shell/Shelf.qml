@@ -2,7 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 
-// The shelf at the bottom: a search field and the pinned apps.
+// The shelf at the bottom: a search field, the pinned apps and the other open apps.
 PanelWindow {
     id: root
 
@@ -20,6 +20,22 @@ PanelWindow {
     WlrLayershell.keyboardFocus: letGo ? WlrKeyboardFocus.None : WlrKeyboardFocus.OnDemand
     property bool letGo: false
     Timer { id: regain; interval: 150; onTriggered: root.letGo = false }
+
+    // The app ids of open windows that no pinned app matches, one per app
+    readonly property var pinnedIds: {
+        let out = [];
+        for (const id of Apps.pinned) out = out.concat(Apps.idsFor(id, ""));
+        return out;
+    }
+    readonly property var others: {
+        const out = [], seen = [];
+        for (const t of ToplevelManager.toplevels.values) {
+            const key = (t.appId || "").toLowerCase();
+            if (!key || pinnedIds.includes(key) || seen.includes(key)) continue;
+            seen.push(key); out.push(t.appId);
+        }
+        return out;
+    }
 
     Component.onCompleted: { ShellState.shelfWidth = Qt.binding(() => shelf.width); ShellState.shelfHeight = Qt.binding(() => shelf.height); }
 
@@ -141,8 +157,24 @@ PanelWindow {
                     required property string modelData
                     desktopId: modelData
                     name: Apps.info(modelData).name
-                    iconPath: Apps.info(modelData).icon
-                    tint: Apps.tintFor(modelData)
+                }
+            }
+
+            // Apps that are open but not pinned, after a line
+            Rectangle {
+                visible: root.others.length > 0
+                width: 1; height: 40; color: Qt.rgba(Theme.ink.r, Theme.ink.g, Theme.ink.b, 0.15); anchors.verticalCenter: parent.verticalCenter
+            }
+            Repeater {
+                model: root.others
+                AppButton {
+                    required property string modelData
+                    readonly property var entry: DesktopEntries.heuristicLookup(modelData)
+                    readonly property var window: ToplevelManager.toplevels.values.find(t => t.appId === modelData)
+                    appId: modelData
+                    desktopId: entry ? entry.id : modelData
+                    name: Apps.info(desktopId)?.name ?? (entry ? entry.name : (window ? window.title : modelData))
+                    systemIcon: entry ? entry.icon : ""
                 }
             }
         }

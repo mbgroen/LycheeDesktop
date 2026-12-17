@@ -7,6 +7,7 @@ Priority: optional
 Installed-Size: @SIZE@
 Depends: quickshell (>= 0.3),
  labwc,
+ xwayland,
  kanshi,
  wlr-randr,
  swayidle,
