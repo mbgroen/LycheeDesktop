@@ -64,6 +64,17 @@ Singleton {
         shown.splice(Math.max(0, Math.min(to, shown.length)), 0, id);
         save(shown.concat(pinned.filter(x => !shown.includes(x))));
     }
+    // The Wastebasket at the end of the Dock: ~/.config/lychee/dock-trash says "on"
+    // (Settings > Appearance)
+    property bool dockTrash: false
+    FileView {
+        path: Theme.home + "/.config/lychee/dock-trash"
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: root.dockTrash = text().trim() === "on"
+        onLoadFailed: root.dockTrash = false
+    }
+
     function reset() { saved = null; dockFile.setText("default\n"); }
 
     // Search words in English and in the system language, so both work

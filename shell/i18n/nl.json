@@ -203,5 +203,8 @@
   "Remove from the Dock": "Uit het Dock halen",
   "Keep in the Dock": "In het Dock houden",
   "New window": "Nieuw venster",
-  "Close all windows": "Alle vensters sluiten"
+  "Close all windows": "Alle vensters sluiten",
+  "Open the Wastebasket": "Prullenmand openen",
+  "Empty the Wastebasket": "Prullenmand legen",
+  "Wastebasket": "Prullenmand"
 }

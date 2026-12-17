@@ -18,6 +18,8 @@ if [ -z "$LYCHEE_TEST" ]; then
     # No monitor (only a virtual screen for VNC): a size that suits a VNC window
     python3 "${LYCHEE_DIR:-/usr/share/lychee}/session/lychee-screen-size" &
     /usr/bin/lxsession-xdg-autostart &
+    # The Wastebasket in Files, once per user (Settings > Appearance can turn it off)
+    python3 "${LYCHEE_DIR:-/usr/share/lychee}/session/lychee-files-trash" first &
 fi
 
 # LYCHEE_DIR comes from lychee-session; the test window has none
