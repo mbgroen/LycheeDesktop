@@ -23,8 +23,8 @@ Rectangle {
 
     implicitHeight: 64
     radius: 16
-    color: mouse.containsMouse ? (on ? Qt.darker(Theme.accentSoft, 1.04) : "#ECEEF3")
-                               : (on ? Theme.accentSoft : "#F3F4F8")
+    color: mouse.containsMouse ? (on ? Qt.darker(Theme.accentSoft, 1.04) : Theme.hover)
+                               : (on ? Theme.accentSoft : Theme.subtle)
     border.width: expanded ? 2 : 0
     border.color: Theme.accent
     Behavior on color { ColorAnimation { duration: 150 } }
@@ -32,7 +32,7 @@ Rectangle {
     Rectangle {
         x: 12; anchors.verticalCenter: parent.verticalCenter
         width: 36; height: 36; radius: 18
-        color: root.on ? Theme.accent : "white"
+        color: root.on ? Theme.accent : Theme.card
         Behavior on color { ColorAnimation { duration: 150 } }
         Icon { anchors.centerIn: parent; path: root.icon; size: 18; color: root.on ? "white" : Theme.ink }
     }

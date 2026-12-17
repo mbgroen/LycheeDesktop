@@ -13,11 +13,14 @@ Window {
     minimumHeight: 560
     visible: true
     title: qsTr("Settings")
-    color: "#F4F5F8"
+    color: theme.window
+    // Colours for the standard controls (text fields, spin boxes, scroll bars), light or dark
+    palette { window: theme.window; windowText: theme.ink; base: theme.card; text: theme.ink; button: theme.field
+              buttonText: theme.ink; highlight: theme.accent; highlightedText: "white"; placeholderText: theme.faint; mid: theme.track }
 
-    readonly property color ink: "#1C2033"
-    readonly property color muted: "#5B6072"
-    readonly property color line: "#E4E6EC"
+    readonly property color ink: theme.ink
+    readonly property color muted: theme.muted
+    readonly property color line: theme.line
 
     property string page: startPage
 
@@ -53,7 +56,7 @@ Window {
         anchors.margins: 18
         width: 240
         radius: 18
-        color: "white"
+        color: theme.card
         border.color: win.line
 
         Text {
@@ -79,7 +82,7 @@ Window {
                     width: parent.width
                     height: 40
                     radius: 11
-                    color: chosen ? theme.soft : (area.containsMouse ? "#F6F7FA" : "transparent")
+                    color: chosen ? theme.soft : (area.containsMouse ? theme.subtle : "transparent")
                     Behavior on color { ColorAnimation { duration: 120 } }
                     Row {
                         anchors.verticalCenter: parent.verticalCenter
@@ -109,7 +112,7 @@ Window {
         anchors.bottom: parent.bottom
         anchors.margins: 18
         radius: 18
-        color: "white"
+        color: theme.card
         border.color: win.line
         clip: true
 
@@ -145,7 +148,7 @@ Window {
         width: Math.min(toastText.implicitWidth + 36, parent.width - 80)
         height: toastText.implicitHeight + 20
         radius: 14
-        color: bad ? "#8E1F3B" : win.ink
+        color: bad ? "#8E1F3B" : theme.toast
         opacity: 0
         visible: opacity > 0
         Behavior on opacity { NumberAnimation { duration: 200 } }

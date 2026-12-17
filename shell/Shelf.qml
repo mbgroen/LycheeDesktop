@@ -62,7 +62,7 @@ PanelWindow {
                 id: field
                 width: 220; height: 50; radius: 15
                 anchors.verticalCenter: parent.verticalCenter
-                color: Qt.rgba(1, 1, 1, input.activeFocus ? 1 : 0.85)
+                color: Qt.rgba(Theme.card.r, Theme.card.g, Theme.card.b, input.activeFocus ? 1 : 0.85)
                 border.color: input.activeFocus ? Theme.accent : (fieldMouse.containsMouse ? Theme.accent : "transparent")
                 border.width: input.activeFocus ? 2 : 1.5
 
@@ -133,7 +133,7 @@ PanelWindow {
                 Timer { id: forget; interval: 250; onTriggered: if (!input.activeFocus) root.stop() }
             }
 
-            Rectangle { width: 1; height: 40; color: Qt.rgba(28 / 255, 32 / 255, 51 / 255, 0.15); anchors.verticalCenter: parent.verticalCenter }
+            Rectangle { width: 1; height: 40; color: Qt.rgba(Theme.ink.r, Theme.ink.g, Theme.ink.b, 0.15); anchors.verticalCenter: parent.verticalCenter }
 
             Repeater {
                 model: Apps.pinned

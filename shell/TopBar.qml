@@ -35,7 +35,7 @@ PanelWindow {
     Pill {
         anchors.centerIn: parent
         clickable: true
-        color: ShellState.calendarOpen ? "white" : (hovered ? Qt.rgba(1, 1, 1, 0.95) : Theme.glass)
+        color: ShellState.calendarOpen ? Theme.card : (hovered ? Theme.glassHover : Theme.glass)
         onClicked: ShellState.toggleCalendar()
         Text {
             text: Qt.locale().toString(clock.date, "ddd d MMM")
@@ -60,7 +60,7 @@ PanelWindow {
         anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
         padding: 12
         clickable: true
-        color: ShellState.quickOpen ? "white" : (hovered ? Qt.rgba(1, 1, 1, 0.95) : Theme.glass)
+        color: ShellState.quickOpen ? Theme.card : (hovered ? Theme.glassHover : Theme.glass)
         onClicked: {
             ShellState.barHint = ""; root.shownHint = "";
             if (updates.visible && root.hintAt(updates)) SoftwareUpdates.openMarket();   // the updates icon: Market
@@ -137,7 +137,7 @@ PanelWindow {
                 x: 9; y: -5
                 width: Math.max(16, badge.implicitWidth + 8); height: 16; radius: 8
                 color: Theme.accent
-                border.color: "white"
+                border.color: Theme.card
                 Text { id: badge; anchors.centerIn: parent; text: Notifs.unread > 9 ? "9+" : Notifs.unread; color: "white"; font { family: Theme.font; pixelSize: 10; weight: Font.Bold } }
             }
         }
@@ -210,7 +210,7 @@ PanelWindow {
                 id: hintLabel
                 anchors.centerIn: parent
                 text: root.hintText(root.hintKey)
-                color: "white"
+                color: Theme.onInk
                 font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
             }
         }

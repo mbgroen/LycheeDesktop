@@ -14,7 +14,7 @@ Item {
         anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter }
         height: 8
         radius: 4
-        color: "#E3E5EC"
+        color: Theme.track
 
         Rectangle {
             width: Math.max(height, track.width * Math.max(0, Math.min(1, root.value)))
@@ -29,7 +29,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         width: 20; height: 20; radius: 10
         color: "white"
-        border.color: "#D5D8E0"
+        border.color: Theme.track
     }
 
     MouseArea {

@@ -6,8 +6,8 @@ import QtQuick
 Item {
     id: root
 
-    readonly property color ink: "#1C2033"
-    readonly property color muted: "#5B6072"
+    readonly property color ink: theme.ink
+    readonly property color muted: theme.muted
     readonly property string powerIcon: "M12 3v8M7.5 6.5a7 7 0 1 0 9 0"
 
     Column {
@@ -24,7 +24,7 @@ Item {
                 width: parent.width
                 height: 74
                 radius: 14
-                color: modelData.on ? theme.soft : "#F6F7FA"
+                color: modelData.on ? theme.soft : theme.subtle
                 Behavior on color { ColorAnimation { duration: 150 } }
 
                 Column {

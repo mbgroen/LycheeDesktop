@@ -77,6 +77,13 @@ Singleton {
             run: () => { Theme.name = n; }
         }));
         actions.push({
+            name: Theme.isDark ? I18n.tr("Light mode") : I18n.tr("Dark mode"),
+            words: Apps.words("dark light mode night day theme colours look"),
+            desc: Theme.isDark ? I18n.tr("Light colours for the desktop and apps.") : I18n.tr("Dark colours for the desktop and apps."),
+            glyph: Icons.contrast,
+            run: () => Theme.setMode(Theme.isDark ? "light" : "dark")
+        });
+        actions.push({
             name: I18n.tr("Take a screenshot"), words: Apps.words("screenshot screen capture print"),
             desc: I18n.tr("Saves a screenshot in your pictures folder."), glyph: Icons.camera,
             run: () => Quickshell.execDetached(["sh", "-c",

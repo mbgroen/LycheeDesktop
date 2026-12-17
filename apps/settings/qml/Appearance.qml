@@ -1,4 +1,5 @@
 import QtQuick
+import "../../common/qml"
 
 // The theme of the whole desktop: shell, window frames and apps.
 SettingsPage {
@@ -7,7 +8,7 @@ SettingsPage {
         wrapMode: Text.WordWrap
         bottomPadding: 16
         text: qsTr("The theme colours the top bar, the shelf, window frames and apps, and picks a matching wallpaper.")
-        font.family: "Inter"; font.pixelSize: 13; color: "#5B6072"
+        font.family: "Inter"; font.pixelSize: 13; color: theme.muted
     }
     Flow {
         width: parent.width
@@ -20,9 +21,9 @@ SettingsPage {
                 width: 190
                 height: 150
                 radius: 16
-                color: "white"
+                color: theme.card
                 border.width: chosen ? 2 : 1
-                border.color: chosen ? modelData.accent : "#E4E6EC"
+                border.color: chosen ? modelData.accent : theme.line
 
                 Rectangle {   // a small picture of the theme
                     x: 10; y: 10
@@ -44,7 +45,7 @@ SettingsPage {
                     Text {
                         text: modelData.name
                         font.family: "Inter"; font.pixelSize: 14; font.weight: Font.DemiBold
-                        color: chosen ? modelData.accent : "#1C2033"
+                        color: chosen ? modelData.accent : theme.ink
                     }
                 }
                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: look.choose(modelData.name) }
@@ -54,15 +55,34 @@ SettingsPage {
 
     Text {
         topPadding: 28; bottomPadding: 4
+        text: qsTr("Light or dark")
+        font.family: "Inter"; font.pixelSize: 16; font.weight: Font.Bold; color: theme.ink
+    }
+    Text {
+        width: parent.width
+        wrapMode: Text.WordWrap
+        bottomPadding: 14
+        text: qsTr("Dark mode gives the desktop, window frames and apps dark colours, and the landscape a night sky. Automatic is dark from 20:00 to 7:00.")
+        font.family: "Inter"; font.pixelSize: 13; color: theme.muted
+    }
+    Seg {
+        width: Math.min(parent.width, 420)
+        options: [{ value: "light", label: qsTr("Light") }, { value: "dark", label: qsTr("Dark") }, { value: "auto", label: qsTr("Automatic") }]
+        value: look.mode
+        onPicked: (value) => look.setMode(value)
+    }
+
+    Text {
+        topPadding: 28; bottomPadding: 4
         text: qsTr("Background")
-        font.family: "Inter"; font.pixelSize: 16; font.weight: Font.Bold; color: "#1C2033"
+        font.family: "Inter"; font.pixelSize: 16; font.weight: Font.Bold; color: theme.ink
     }
     Text {
         width: parent.width
         wrapMode: Text.WordWrap
         bottomPadding: 14
         text: qsTr("The landscape of the theme, or a picture. Put your own pictures in the Pictures folder.")
-        font.family: "Inter"; font.pixelSize: 13; color: "#5B6072"
+        font.family: "Inter"; font.pixelSize: 13; color: theme.muted
     }
     Flow {
         width: parent.width
@@ -75,7 +95,7 @@ SettingsPage {
                 width: 160; height: 100; radius: 12
                 color: theme.soft
                 border.width: chosen ? 3 : 1
-                border.color: chosen ? theme.accent : "#E4E6EC"
+                border.color: chosen ? theme.accent : theme.line
                 clip: true
                 Image {
                     anchors.fill: parent; anchors.margins: 3
@@ -90,7 +110,7 @@ SettingsPage {
                     visible: modelData === ""
                     clip: true
                     Rectangle { width: parent.width * 1.4; height: 50; radius: 25; x: -20; y: 50; color: theme.accent; opacity: 0.55 }
-                    Rectangle { width: parent.width * 1.2; height: 40; radius: 20; x: parent.width * 0.2; y: 64; color: theme.dark }
+                    Rectangle { width: parent.width * 1.2; height: 40; radius: 20; x: parent.width * 0.2; y: 64; color: theme.deep }
                     Text { x: 10; y: 8; text: qsTr("Landscape"); font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold; color: theme.dark }
                 }
                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: look.setWallpaper(modelData) }

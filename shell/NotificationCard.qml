@@ -11,8 +11,8 @@ Rectangle {
 
     implicitHeight: content.implicitHeight + 24
     radius: 16
-    color: popup ? Qt.rgba(250 / 255, 250 / 255, 252 / 255, 0.97) : "white"
-    border.color: popup ? Theme.glassBorder : "#ECEEF3"
+    color: popup ? Theme.panel : Theme.card
+    border.color: popup ? Theme.glassBorder : Theme.line
 
     readonly property string iconSource: {
         const n = notification;
@@ -81,7 +81,7 @@ Rectangle {
                     Rectangle {
                         required property var modelData
                         width: label.implicitWidth + 20; height: 28; radius: 9
-                        color: btn.containsMouse ? Theme.accentSoft : "#F1F2F6"
+                        color: btn.containsMouse ? Theme.accentSoft : Theme.subtle
                         Text { id: label; anchors.centerIn: parent; text: modelData.text; color: Theme.accentDark; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold } }
                         MouseArea { id: btn; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: modelData.invoke() }
                     }
@@ -91,7 +91,7 @@ Rectangle {
 
         Rectangle {
             width: 24; height: 24; radius: 12
-            color: closeMouse.containsMouse ? "#ECEEF3" : "transparent"
+            color: closeMouse.containsMouse ? Theme.hover : "transparent"
             Icon { anchors.centerIn: parent; path: Icons.close; size: 14; color: Theme.inkMuted }
             MouseArea {
                 id: closeMouse

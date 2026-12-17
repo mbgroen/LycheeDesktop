@@ -17,15 +17,15 @@ SettingsPage {
         bottomPadding: 2
         font.family: "Inter"; font.pixelSize: 12; font.weight: Font.Bold
         font.capitalization: Font.AllUppercase; font.letterSpacing: 0.6
-        color: "#5B6072"
+        color: theme.muted
     }
     component Value: Text {
-        font.family: "Inter"; font.pixelSize: 14; font.weight: Font.DemiBold; color: "#1C2033"
+        font.family: "Inter"; font.pixelSize: 14; font.weight: Font.DemiBold; color: theme.ink
         horizontalAlignment: Text.AlignRight
     }
     component Bar: Rectangle {
         property real value: 0
-        height: 6; radius: 3; color: "#EEF0F4"
+        height: 6; radius: 3; color: theme.field
         Rectangle { width: parent.width * Math.max(0, Math.min(1, parent.value)); height: parent.height; radius: 3; color: theme.accent }
     }
 
@@ -90,8 +90,8 @@ SettingsPage {
                 spacing: 8
                 Row {
                     spacing: 8
-                    Text { text: modelData.title; font.family: "Inter"; font.pixelSize: 14; font.weight: Font.DemiBold; color: "#1C2033" }
-                    Text { text: modelData.size; font.family: "Inter"; font.pixelSize: 13; color: "#5B6072" }
+                    Text { text: modelData.title; font.family: "Inter"; font.pixelSize: 14; font.weight: Font.DemiBold; color: theme.ink }
+                    Text { text: modelData.size; font.family: "Inter"; font.pixelSize: 13; color: theme.muted }
                     Rectangle {
                         visible: modelData.system
                         width: sysText.implicitWidth + 14; height: 20; radius: 10; color: theme.soft
@@ -110,7 +110,7 @@ SettingsPage {
                             width: 200
                             elide: Text.ElideRight
                             text: modelData.name + (modelData.fstype ? "  ·  " + modelData.fstype : "")
-                            font.family: "Inter"; font.pixelSize: 13; color: "#1C2033"
+                            font.family: "Inter"; font.pixelSize: 13; color: theme.ink
                         }
                         Text {
                             anchors.top: partName.bottom
@@ -118,7 +118,7 @@ SettingsPage {
                             width: 200
                             elide: Text.ElideRight
                             text: modelData.mount || qsTr("not in use")
-                            font.family: "Inter"; font.pixelSize: 11; color: "#5B6072"
+                            font.family: "Inter"; font.pixelSize: 11; color: theme.muted
                         }
                         Bar {
                             visible: modelData.fraction >= 0
@@ -136,12 +136,12 @@ SettingsPage {
                             anchors.right: parent.right
                             anchors.verticalCenter: parent.verticalCenter
                             text: modelData.usage || modelData.size
-                            font.family: "Inter"; font.pixelSize: 12; color: "#5B6072"
+                            font.family: "Inter"; font.pixelSize: 12; color: theme.muted
                         }
                     }
                 }
             }
-            Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: "#EEF0F4" }
+            Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: theme.line }
         }
     }
     Text {
@@ -149,7 +149,7 @@ SettingsPage {
         topPadding: 10
         wrapMode: Text.WordWrap
         text: qsTr("Copying this SD card to an SSD is not in Lychee yet. Raspberry Pi's SD Card Copier or rpi-clone can do it.")
-        font.family: "Inter"; font.pixelSize: 12; color: "#5B6072"
+        font.family: "Inter"; font.pixelSize: 12; color: theme.muted
     }
 
     // ---- backup ----------------------------------------------------------------

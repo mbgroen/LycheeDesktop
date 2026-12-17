@@ -12,7 +12,7 @@ Rectangle {
 
     height: col.implicitHeight + 16
     radius: 16
-    color: "white"
+    color: Theme.card
     border.color: Theme.accent
     border.width: 2
 
@@ -110,7 +110,7 @@ Rectangle {
                 Rectangle {
                     visible: ask.needsInput
                     width: parent.width; height: 34; radius: 10
-                    color: "white"
+                    color: Theme.card
                     border.color: code.activeFocus ? Theme.accent : "transparent"
                     TextInput {
                         id: code
@@ -131,7 +131,7 @@ Rectangle {
                     spacing: 6
                     Rectangle {
                         width: 86; height: 26; radius: 8
-                        color: "white"
+                        color: Theme.card
                         Text {
                             anchors.centerIn: parent
                             text: ask.req && ask.req.type === "display" ? I18n.tr("Stop") : I18n.tr("No")
@@ -187,7 +187,7 @@ Rectangle {
 
                 Rectangle {
                     width: parent.width; height: 40; radius: 10
-                    color: devMouse.containsMouse || dev.open ? "#F3F4F8" : "transparent"
+                    color: devMouse.containsMouse || dev.open ? Theme.subtle : "transparent"
                     Row {
                         x: 8; anchors.verticalCenter: parent.verticalCenter
                         spacing: 10
@@ -240,7 +240,7 @@ Rectangle {
                     }
                     Rectangle {
                         width: 90; height: 28; radius: 8
-                        color: "#F3F4F8"
+                        color: Theme.subtle
                         Text { anchors.centerIn: parent; text: I18n.tr("Forget"); color: Theme.ink; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold } }
                         MouseArea {
                             anchors.fill: parent; cursorShape: Qt.PointingHandCursor
@@ -267,7 +267,7 @@ Rectangle {
                 id: near
                 required property var modelData
                 width: col.width; height: 40; radius: 10
-                color: nearMouse.containsMouse ? "#F3F4F8" : "transparent"
+                color: nearMouse.containsMouse ? Theme.subtle : "transparent"
                 Row {
                     x: 8; anchors.verticalCenter: parent.verticalCenter
                     spacing: 10

@@ -11,9 +11,9 @@ Item {
     signal pagePicked(string value)
     signal showPins(var wiring, string title)   // show the wiring on the pin map
 
-    readonly property color ink: "#1C2033"
-    readonly property color muted: "#5B6072"
-    readonly property color line: "#E4E6EC"
+    readonly property color ink: theme.ink
+    readonly property color muted: theme.muted
+    readonly property color line: theme.line
     readonly property string mapIcon: "M8 4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zM9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"
     readonly property string codeIcon: "M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"
     readonly property string copyIcon: "M9 9h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"
@@ -95,7 +95,7 @@ Item {
         anchors.bottom: parent.bottom
         width: 470
         radius: 18
-        color: "white"
+        color: theme.card
         border.color: root.line
 
         Tabs {
@@ -126,7 +126,7 @@ Item {
                     width: parent.width
                     height: 54
                     radius: 12
-                    color: active ? theme.soft : (area.containsMouse ? "#F4F5F8" : "transparent")
+                    color: active ? theme.soft : (area.containsMouse ? theme.subtle : "transparent")
 
                     Rectangle {
                         id: number
@@ -134,7 +134,7 @@ Item {
                         anchors.leftMargin: 10
                         anchors.verticalCenter: parent.verticalCenter
                         width: 30; height: 30; radius: 15
-                        color: row.active ? theme.accent : "#EEF0F4"
+                        color: row.active ? theme.accent : theme.field
                         Text {
                             anchors.centerIn: parent
                             text: row.index + 1
@@ -181,7 +181,7 @@ Item {
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         radius: 18
-        color: "white"
+        color: theme.card
         border.color: root.line
 
         Flickable {
@@ -218,7 +218,7 @@ Item {
                             width: partText.implicitWidth + 18
                             height: 26
                             radius: 13
-                            color: "#F1F2F6"
+                            color: theme.subtle
                             Text { id: partText; anchors.centerIn: parent; text: modelData; font.family: "Inter"; font.pixelSize: 12; color: root.ink }
                         }
                     }

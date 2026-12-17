@@ -39,7 +39,7 @@ Item {
             width: ListView.view.width
             height: 48
             radius: 12
-            color: hover.containsMouse ? "#F6F7FA" : "transparent"
+            color: hover.containsMouse ? theme.subtle : "transparent"
             // Short versions; the full ones while the pointer is on the row.
             MouseArea { id: hover; anchors.fill: parent; hoverEnabled: true }
             AppLogo { id: logo; x: 10; anchors.verticalCenter: parent.verticalCenter; size: 30; source: row.modelData.icon; name: row.modelData.name }

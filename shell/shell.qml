@@ -18,7 +18,13 @@ ShellRoot {
             Theme.name = name;
             return "Theme: " + name;
         }
-        function get(): string { return Theme.name; }
+        function get(): string { return Theme.name + (Theme.isDark ? " (dark)" : " (light)"); }
+        // light, dark or auto (dark from 20:00 to 7:00):  ... ipc call theme mode dark
+        function mode(value: string): string {
+            if (!Theme.modes.includes(value)) return "Choose from: " + Theme.modes.join(", ");
+            Theme.setMode(value);
+            return "Mode: " + value;
+        }
     }
 
     // For testing the search field of the shelf:  qs -p <folder> ipc call shelf type term

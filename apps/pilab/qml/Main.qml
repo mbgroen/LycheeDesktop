@@ -12,11 +12,14 @@ Window {
     minimumHeight: 540
     visible: true
     title: "Pi Lab"
-    color: "#F4F5F8"
+    color: theme.window
+    // Colours for the standard controls (text fields, spin boxes, scroll bars), light or dark
+    palette { window: theme.window; windowText: theme.ink; base: theme.card; text: theme.ink; button: theme.field
+              buttonText: theme.ink; highlight: theme.accent; highlightedText: "white"; placeholderText: theme.faint; mid: theme.track }
 
-    readonly property color ink: "#1C2033"
-    readonly property color muted: "#5B6072"
-    readonly property color line: "#E4E6EC"
+    readonly property color ink: theme.ink
+    readonly property color muted: theme.muted
+    readonly property color line: theme.line
     readonly property color green: "#2E9A63"
     readonly property color violet: "#8A63D2"
     readonly property string copyIcon: "M9 9h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"
@@ -94,7 +97,7 @@ Window {
             anchors.bottom: parent.bottom
             width: 470
             radius: 18
-            color: "white"
+            color: theme.card
             border.color: win.line
 
             Tabs {
@@ -226,7 +229,7 @@ Window {
             anchors.leftMargin: 14
             anchors.right: parent.right
             radius: 18
-            color: "white"
+            color: theme.card
             border.color: win.line
 
             readonly property var p: win.sel
@@ -248,7 +251,7 @@ Window {
                     Rectangle {
                         id: bigDot
                         width: 40; height: 40; radius: 20
-                        color: win.fill(detail.p) === "transparent" ? "white" : win.fill(detail.p)
+                        color: win.fill(detail.p) === "transparent" ? theme.card : win.fill(detail.p)
                         border.color: win.ring(detail.p); border.width: 3
                         Text {
                             anchors.centerIn: parent
@@ -275,7 +278,7 @@ Window {
                         width: reading.implicitWidth + 30
                         height: 28
                         radius: 14
-                        color: detail.p.level ? "#DDF2E6" : "#F1F2F6"
+                        color: detail.p.level ? (theme.isDark ? "#1F4434" : "#DDF2E6") : theme.subtle
                         Row {
                             id: reading
                             anchors.centerIn: parent
@@ -283,7 +286,7 @@ Window {
                             Rectangle {
                                 width: 10; height: 10; radius: 5
                                 anchors.verticalCenter: parent.verticalCenter
-                                color: detail.p.level ? win.green : "white"
+                                color: detail.p.level ? win.green : theme.card
                                 border.color: win.green; border.width: 2
                             }
                             Text {
@@ -350,7 +353,7 @@ Window {
                     width: parent.width
                     height: 56
                     radius: 14
-                    color: detail.p.level ? theme.soft : "#F6F7FA"
+                    color: detail.p.level ? theme.soft : theme.subtle
                     Behavior on color { ColorAnimation { duration: 150 } }
                     Column {
                         anchors.left: parent.left
@@ -477,7 +480,7 @@ Window {
                 anchors.margins: 12
                 anchors.topMargin: 16
                 radius: 14
-                color: showCode ? "#1C2033" : "#F6F7FA"
+                color: showCode ? "#1C2033" : theme.subtle
 
                 readonly property bool showCode: detail.free && detail.p.mode !== "off"
                 clip: true
@@ -505,7 +508,7 @@ Window {
                     anchors.topMargin: 17
                     text: qsTr("Example")
                     font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold
-                    color: "#9DA2B6"
+                    color: theme.faint
                 }
                 Text {
                     id: codeText
@@ -586,7 +589,7 @@ Window {
         width: msg.implicitWidth + 36
         height: 40
         radius: 20
-        color: win.ink
+        color: theme.toast
         opacity: 0
         Behavior on opacity { NumberAnimation { duration: 200 } }
         Text { id: msg; anchors.centerIn: parent; color: "white"; font.family: "Inter"; font.pixelSize: 13 }
@@ -655,7 +658,7 @@ Window {
         height: 19
         radius: 6
         readonly property bool inProject: win.highlight[p.pin] !== undefined
-        color: chosen ? theme.soft : (area.containsMouse ? "#F4F5F8" : "transparent")
+        color: chosen ? theme.soft : (area.containsMouse ? theme.subtle : "transparent")
         border.color: inProject ? theme.accent : "transparent"
         border.width: inProject ? 1.5 : 0
 
@@ -685,7 +688,7 @@ Window {
                 width: tag.implicitWidth + 10
                 height: 15
                 radius: 5
-                color: "#EEF0F4"
+                color: theme.field
                 anchors.verticalCenter: parent.verticalCenter
                 Text { id: tag; anchors.centerIn: parent; text: lbl.p.role; font.family: "Inter"; font.pixelSize: 9; color: win.muted }
             }

@@ -6,7 +6,7 @@ Item {
     id: root
 
     property string path: ""
-    property color color: "#1C2033"
+    property color color: typeof theme !== "undefined" ? theme.ink : theme.ink
     property real size: 18
     property real stroke: 1.8
 

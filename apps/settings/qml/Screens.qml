@@ -18,14 +18,14 @@ SettingsPage {
                 topPadding: 6
                 bottomPadding: 2
                 text: out.modelData.title
-                font.family: "Inter"; font.pixelSize: 16; font.weight: Font.Bold; color: "#1C2033"
+                font.family: "Inter"; font.pixelSize: 16; font.weight: Font.Bold; color: theme.ink
             }
             Text {
                 visible: out.modelData.virtual
                 width: parent.width
                 wrapMode: Text.WordWrap
                 text: qsTr("The Pi has no screen right now. This is the size of the desktop you see over VNC.")
-                font.family: "Inter"; font.pixelSize: 12; color: "#5B6072"
+                font.family: "Inter"; font.pixelSize: 12; color: theme.muted
             }
             Setting {
                 title: qsTr("Resolution")

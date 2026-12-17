@@ -49,7 +49,7 @@ PanelWindow {
         anchors.horizontalCenter: parent.horizontalCenter
         y: Math.max(60, (parent.height - height) / 2 - 40)
         radius: 22
-        color: Qt.rgba(250 / 255, 250 / 255, 252 / 255, 0.97)
+        color: Theme.panel
         border.color: Theme.glassBorder
 
         MouseArea { anchors.fill: parent }   // clicks inside do not close Compass
@@ -60,7 +60,7 @@ PanelWindow {
             anchors { left: parent.left; right: parent.right; top: parent.top; margins: 14 }
             height: 52
             radius: 14
-            color: "white"
+            color: Theme.card
             border.color: Theme.accent
             border.width: 2
 
@@ -96,7 +96,7 @@ PanelWindow {
                 id: esc
                 anchors { right: parent.right; rightMargin: 14; verticalCenter: parent.verticalCenter }
                 width: 38; height: 24; radius: 7
-                color: "#EEF0F4"
+                color: Theme.subtle
                 Text { anchors.centerIn: parent; text: "Esc"; color: Theme.inkMuted; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold } }
             }
         }
@@ -135,7 +135,7 @@ PanelWindow {
                 width: ListView.view.width
                 height: 50
                 radius: 12
-                color: isCurrent ? Theme.accentSoft : (hover.containsMouse ? "#F1F2F6" : "transparent")
+                color: isCurrent ? Theme.accentSoft : (hover.containsMouse ? Theme.subtle : "transparent")
 
                 AppIcon {
                     x: 10; anchors.verticalCenter: parent.verticalCenter
@@ -191,7 +191,7 @@ PanelWindow {
         Rectangle {   // divider
             anchors { left: list.right; leftMargin: 8; top: field.bottom; topMargin: 14; bottom: footer.top; bottomMargin: 14 }
             width: 1
-            color: "#E6E8EE"
+            color: Theme.line
         }
 
         // Details of the selected item
@@ -232,7 +232,7 @@ PanelWindow {
                     width: parent.width
                     height: cmd.implicitHeight + 16
                     radius: 10
-                    color: "#F1F2F6"
+                    color: Theme.subtle
                     Text {
                         id: cmd
                         anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; margins: 10 }
@@ -247,7 +247,7 @@ PanelWindow {
                     width: openText.implicitWidth + 36
                     height: 38
                     radius: 12
-                    color: openMouse.containsMouse ? Theme.accentDark : Theme.accent
+                    color: openMouse.containsMouse ? Theme.accentDeep : Theme.accent
                     Text {
                         id: openText
                         anchors.centerIn: parent
@@ -273,7 +273,7 @@ PanelWindow {
             height: 40
             radius: 22
             color: "transparent"
-            Rectangle { anchors { left: parent.left; right: parent.right; top: parent.top } height: 1; color: "#E6E8EE" }
+            Rectangle { anchors { left: parent.left; right: parent.right; top: parent.top } height: 1; color: Theme.line }
             Row {
                 anchors { left: parent.left; leftMargin: 22; verticalCenter: parent.verticalCenter }
                 spacing: 18

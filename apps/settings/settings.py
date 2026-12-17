@@ -320,8 +320,9 @@ def change_password(current, new):
 
 
 class Look(QObject):
-    """The theme of the whole desktop. The shell watches ~/.config/lychee/theme
-    and applies a new theme everywhere (shell, windows, apps)."""
+    """The theme of the whole desktop, light or dark. The shell watches
+    ~/.config/lychee/theme and .../mode and applies them everywhere (shell,
+    windows, apps)."""
     changed = Signal()
 
     def __init__(self):
@@ -329,6 +330,7 @@ class Look(QObject):
         self._file = CONFIG / "theme"
         self._timer = QTimer(self, interval=1500, timeout=self._read)
         self._name = ""
+        self._mode = ""
         self._last_wallpaper = None
         self._read()
         self._timer.start()
@@ -339,9 +341,25 @@ class Look(QObject):
         except OSError:
             name = "Lychee"
         wallpaper = self._wallpaper()
-        if name != self._name or wallpaper != self._last_wallpaper:
-            self._name, self._last_wallpaper = name, wallpaper
+        mode = self._mode_now()
+        if name != self._name or wallpaper != self._last_wallpaper or mode != self._mode:
+            self._name, self._last_wallpaper, self._mode = name, wallpaper, mode
             self.changed.emit()
+
+    # -- light, dark or automatic (dark from 20:00 to 7:00); the shell applies it --
+    def _mode_now(self):
+        try:
+            mode = (CONFIG / "mode").read_text().strip()
+        except OSError:
+            mode = ""
+        return mode if mode in ("light", "dark", "auto") else "light"
+
+    @Slot(str)
+    def setMode(self, mode):
+        if mode in ("light", "dark", "auto"):
+            CONFIG.mkdir(parents=True, exist_ok=True)
+            (CONFIG / "mode").write_text(mode + "\n")
+            self._read()
 
     @Slot(str)
     def choose(self, name):
@@ -380,6 +398,7 @@ class Look(QObject):
 
     themes = Property("QVariantList", lambda self: THEMES, constant=True)
     name = Property(str, lambda self: self._name, notify=changed)
+    mode = Property(str, lambda self: self._mode, notify=changed)
     wallpaper = Property(str, _wallpaper, notify=changed)
 
 

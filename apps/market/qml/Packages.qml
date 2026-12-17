@@ -20,7 +20,7 @@ ListView {
         width: list.width
         height: 54
         radius: 12
-        color: hover.containsMouse ? "#F6F7FA" : "transparent"
+        color: hover.containsMouse ? theme.subtle : "transparent"
         MouseArea { id: hover; anchors.fill: parent; hoverEnabled: true }
         Column {
             anchors { left: parent.left; leftMargin: 14; right: button.left; rightMargin: 12; verticalCenter: parent.verticalCenter }
