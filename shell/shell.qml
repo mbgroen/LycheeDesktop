@@ -72,6 +72,16 @@ ShellRoot {
         // Show an icon's explanation as if the mouse rests on it: temp, wifi, sound, notifications; "" hides it
         function hint(name: string): void { ShellState.barHint = name; }
         function volume(percent: int): void { Audio.setVolume(percent / 100); }
+        function brightness(percent: int): void { Brightness.set(percent / 100); }
+    }
+
+    // Bluetooth pairing questions, for testing without a device:
+    //   qs -p <folder> ipc call bluetooth simulate confirm    (or display, pin, passkey, authorize; "" hides it)
+    IpcHandler {
+        target: "bluetooth"
+        function simulate(type: string): void {
+            Bluetooth.request = type ? { type: type, id: -1, device: "", name: "Test keyboard", passkey: "123456" } : null;
+        }
     }
 
     // Open or close the quick panel:  qs -p <folder> ipc call quickpanel toggle
@@ -82,6 +92,7 @@ ShellRoot {
         function close(): void { ShellState.quickOpen = false; }
         function wifi(): void { ShellState.remoteOpen = false; ShellState.wifiListOpen = !ShellState.wifiListOpen; }
         function remote(): void { ShellState.wifiListOpen = false; ShellState.remoteOpen = !ShellState.remoteOpen; }
+        function bluetooth(): void { ShellState.wifiListOpen = false; ShellState.remoteOpen = false; ShellState.bluetoothOpen = !ShellState.bluetoothOpen; }
     }
 
     Variants {
