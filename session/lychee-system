@@ -70,7 +70,7 @@ case "${1:-}" in
   languages)
     ensure_languages ;;
   greeter-theme)
-    case "$value" in Lychee|Blueberry|Kiwi) ;; *) no "Unknown theme." ;; esac
+    case "$value" in Lychee|Blueberry|Kiwi|Orange|Plum) ;; *) no "Unknown theme." ;; esac
     case "${3:-light}" in light|dark) ;; *) no "Choose light or dark." ;; esac
     mkdir -p /var/lib/lychee
     echo "$value ${3:-light}" > /var/lib/lychee/greeter

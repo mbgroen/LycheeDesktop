@@ -88,7 +88,7 @@ case "$cmd" in
         || no "Use lower-case letters, digits and hyphens, starting with a letter, at most 32."
     case "$name" in root|lightdm|nobody) no "Choose another user name." ;; esac
     printf '%s' "$full" | grep -q '[:,=]' && no "The name cannot hold : , or =."
-    case "$theme" in Lychee|Blueberry|Kiwi) ;; *) no "Unknown theme." ;; esac
+    case "$theme" in Lychee|Blueberry|Kiwi|Orange|Plum) ;; *) no "Unknown theme." ;; esac
     IFS= read -r password || true
     [ -n "$password" ] || no "The password cannot be empty."
 

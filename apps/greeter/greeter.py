@@ -45,6 +45,16 @@ THEMES = {
              "hill1": "#9DC8A5", "hill2": "#5E9C7A", "hill3": "#2C5D4A",
              "night": {"sky1": "#0B181E", "sky2": "#132E35", "sky3": "#22504D", "sun": "#F3F6E6",
                        "hill1": "#2D6656", "hill2": "#1C483C", "hill3": "#0E2822"}},
+    "Orange": {"accent": "#C95A14", "dark": "#9A3F0A", "soft": "#FCE8D8",
+           "sky1": "#FDF1E2", "sky2": "#FADCC2", "sky3": "#F0C2A8", "sun": "#FFF8EC",
+           "hill1": "#F4B27C", "hill2": "#DE7A3E", "hill3": "#97401A",
+           "night": {"sky1": "#1A1210", "sky2": "#33201A", "sky3": "#5A3424", "sun": "#FBEFE3",
+                     "hill1": "#7A3E1E", "hill2": "#552812", "hill3": "#2E1509"}},
+    "Plum": {"accent": "#7B3FA0", "dark": "#582A75", "soft": "#EEE3F5",
+         "sky1": "#F6E9F0", "sky2": "#E6D3EA", "sky3": "#C9BCE0", "sun": "#FDF4F8",
+         "hill1": "#C6A3D6", "hill2": "#9466B2", "hill3": "#4E2A68",
+         "night": {"sky1": "#150F24", "sky2": "#261A3E", "sky3": "#45295E", "sun": "#F3ECFA",
+                   "hill1": "#553478", "hill2": "#3A2255", "hill3": "#1F1131"}},
 }
 
 

@@ -304,32 +304,32 @@ Window {
                 Title { text: qsTr("Choose a theme") }
                 Hint { text: qsTr("The theme colours the desktop, window frames and apps, with a landscape to match.") }
                 Row {
-                    spacing: 14
+                    spacing: 10
                     Repeater {
                         model: setup.themes
                         delegate: Rectangle {
                             required property var modelData
                             readonly property bool chosen: setup.themeName === modelData.name
-                            width: (pages.width - 28) / 3
-                            height: 150
+                            width: (pages.width - 40) / 5
+                            height: 118
                             radius: 16
                             color: "white"
                             border.width: chosen ? 3 : 1
                             border.color: chosen ? modelData.accent : "#E4E6EC"
                             Rectangle {
-                                x: 10; y: 10
-                                width: parent.width - 20; height: 92; radius: 10
+                                x: 8; y: 8
+                                width: parent.width - 16; height: 66; radius: 9
                                 clip: true
                                 color: modelData.soft
-                                Rectangle { width: parent.width * 1.4; height: 60; radius: 30; x: -20; y: 52; color: modelData.accent; opacity: 0.55 }
-                                Rectangle { width: parent.width * 1.2; height: 50; radius: 25; x: parent.width * 0.2; y: 66; color: modelData.hill }
+                                Rectangle { width: parent.width * 1.4; height: 60; radius: 30; x: -20; y: 36; color: modelData.accent; opacity: 0.55 }
+                                Rectangle { width: parent.width * 1.2; height: 50; radius: 25; x: parent.width * 0.2; y: 46; color: modelData.hill }
                             }
                             Row {
-                                x: 14
-                                anchors.bottom: parent.bottom; anchors.bottomMargin: 14
-                                spacing: 8
-                                Rectangle { width: 16; height: 16; radius: 8; color: modelData.accent; anchors.verticalCenter: parent.verticalCenter }
-                                Text { text: modelData.name; font.family: "Inter"; font.pixelSize: 14; font.weight: Font.DemiBold
+                                x: 10
+                                anchors.bottom: parent.bottom; anchors.bottomMargin: 12
+                                spacing: 6
+                                Rectangle { width: 12; height: 12; radius: 6; color: modelData.accent; anchors.verticalCenter: parent.verticalCenter }
+                                Text { text: modelData.name; font.family: "Inter"; font.pixelSize: 13; font.weight: Font.DemiBold
                                        color: chosen ? modelData.accent : win.ink }
                             }
                             MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: setup.choose("theme", modelData.name) }
