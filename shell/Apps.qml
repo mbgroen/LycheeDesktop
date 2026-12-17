@@ -37,7 +37,23 @@ Singleton {
     readonly property var hidden: ["qt5ct", "qt6ct", "obconf", "lxsession-default-apps", "lxsession-edit",
         "lxrandr", "pishutdown", "zutty", "gui-runcmd", "org.xfce.mousepad-settings",
         "display-im7.q16", "display-im6.q16", "lxappearance", "lxinput"]
-    function isHidden(id) { return hidden.includes(id); }
+    function isHidden(id) { return hidden.includes(id) || missing.includes(id); }
+
+    // Menu entries of apps that are not installed (Raspberry Pi OS ships entries for
+    // its whole menu): session/lychee-missing-apps lists them, again when apps are
+    // installed or removed
+    property var missing: []
+    Process {
+        id: missingCheck
+        command: ["python3", Theme.lycheeDir + "/session/lychee-missing-apps"]
+        stdout: StdioCollector { onStreamFinished: root.missing = text.split("\n").filter(l => l !== "") }
+    }
+    Connections {
+        target: DesktopEntries.applications
+        function onValuesChanged() { missingSoon.restart(); }
+    }
+    Timer { id: missingSoon; interval: 500; onTriggered: missingCheck.running = true }
+    Component.onCompleted: missingCheck.running = true
 
     // The standard apps in the Dock, in this order.
     // For code: Visual Studio Code when it is installed, otherwise Geany (lighter, always there).
@@ -51,7 +67,7 @@ Singleton {
     // What the Dock shows: the pinned apps that are installed
     readonly property var docked: {
         DesktopEntries.applications.values;    // look again when apps are installed or removed
-        return pinned.filter(id => DesktopEntries.byId(id) !== null);
+        return pinned.filter(id => DesktopEntries.byId(id) !== null && !missing.includes(id));
     }
     FileView {
         id: dockFile
