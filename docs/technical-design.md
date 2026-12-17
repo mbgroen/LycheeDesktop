@@ -81,7 +81,9 @@ Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain
 | Compass | Search and launch, sums, actions | ✓ |
 | Quick panel | Wi-Fi, Do not disturb, volume, Pi status, remote access, notifications, Settings, log out, power | ✓ |
 | Notifications | Pop-ups and a list (our own notification service) | ✓ |
-| Bluetooth, brightness, dark/light | In the quick panel | later |
+| Bluetooth | In the quick panel: on/off, the connected device, and behind the arrow the paired and nearby devices (pair, connect, disconnect, forget). Quickshell talks to BlueZ; a small agent (`session/lychee-bluetooth-agent`) asks for a PIN, a code or a "yes" when a device needs one. A Bluetooth icon in the top bar while a device is connected | ✓ |
+| Brightness | A slider in the quick panel, only for a screen with a backlight the Pi controls (the Raspberry Pi touch displays, `/sys/class/backlight`). The udev rule of `brightness-udev` lets the video group write it, so no root is needed. Not for HDMI screens (DDC/CI) | ✓ |
+| Dark/light | In the quick panel | later |
 | Login screen | Our own LightDM greeter in QML (`apps/greeter`): the landscape of the last theme, the time, the people of the Pi, a choice of language, the Pi's name on the network, restart and turn off | ✓ |
 | Lock screen | In the same style, with `ext-session-lock` | phase 3 |
 
