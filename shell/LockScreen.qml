@@ -46,12 +46,17 @@ Scope {
     }
 
     // ---- the lock screen --------------------------------------------------------
+    // The colours of the theme, light or dark (at night the landscape of the night)
+    readonly property var lockColors: Object.assign({}, Theme.current, Theme.isDark ? Theme.current.night : {}, {
+        night: Theme.isDark, dark: "" + Theme.accentDark, soft: "" + Theme.accentSoft, deep: Theme.current.dark,
+        ink: "" + Theme.ink, muted: "" + Theme.inkMuted, faint: "" + Theme.faint, card: "" + Theme.card, field: "" + Theme.hover
+    })
     property bool unlocked: false   // the lock screen said the password was right
     Process {
         id: locker
         running: keep.locked
         // Drawn in software, in the colours of the theme
-        command: ["env", "QT_QUICK_BACKEND=software", "LYCHEE_LOCK_COLORS=" + JSON.stringify(Theme.current),
+        command: ["env", "QT_QUICK_BACKEND=software", "LYCHEE_LOCK_COLORS=" + JSON.stringify(root.lockColors),
                   "qs", "-p", Quickshell.shellDir + "/lock.qml"]
         onStarted: root.unlocked = false
         stdout: SplitParser { onRead: line => { if (line.includes("lychee-lock: unlocked")) root.unlocked = true; } }

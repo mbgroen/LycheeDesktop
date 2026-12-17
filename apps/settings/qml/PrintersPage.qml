@@ -36,7 +36,7 @@ SettingsPage {
         topPadding: 4; bottomPadding: 14
         wrapMode: Text.WordWrap
         text: qsTr("No printers yet. Add one: printers on your network and on USB are found by themselves.")
-        font.family: "Inter"; font.pixelSize: 13; color: "#5B6072"
+        font.family: "Inter"; font.pixelSize: 13; color: theme.muted
     }
 
     Column {
@@ -53,8 +53,8 @@ SettingsPage {
                 width: parent.width
                 height: cardColumn.implicitHeight + 28
                 radius: 14
-                color: "#F8F9FB"
-                border.color: p.default ? theme.accent : "#E4E6EC"
+                color: theme.subtle
+                border.color: p.default ? theme.accent : theme.line
 
                 Column {
                     id: cardColumn
@@ -90,7 +90,7 @@ SettingsPage {
                                     spacing: 8
                                     Text {
                                         text: card.p.label
-                                        font.family: "Inter"; font.pixelSize: 14; font.weight: Font.DemiBold; color: "#1C2033"
+                                        font.family: "Inter"; font.pixelSize: 14; font.weight: Font.DemiBold; color: theme.ink
                                     }
                                     Rectangle {
                                         visible: card.p.default
@@ -110,7 +110,7 @@ SettingsPage {
                                     elide: Text.ElideRight
                                     text: page.statusText(card.p.status) + (card.p.model ? " · " + card.p.model : "")
                                     font.family: "Inter"; font.pixelSize: 12
-                                    color: card.p.status === "stopped" || card.p.status === "offline" ? "#8E1F3B" : "#5B6072"
+                                    color: card.p.status === "stopped" || card.p.status === "offline" ? (theme.isDark ? "#F08A9C" : "#8E1F3B") : theme.muted
                                 }
                             }
                         }
@@ -152,7 +152,7 @@ SettingsPage {
                             required property var modelData
                             width: cardColumn.width
                             height: 34
-                            Rectangle { width: parent.width; height: 1; color: "#E4E6EC" }
+                            Rectangle { width: parent.width; height: 1; color: theme.line }
                             Text {
                                 anchors.left: parent.left
                                 anchors.leftMargin: 52
@@ -162,7 +162,7 @@ SettingsPage {
                                 elide: Text.ElideRight
                                 text: [qsTr("Job %1").arg(modelData.id), modelData.active ? qsTr("Printing") : qsTr("Waiting"),
                                        modelData.owner, modelData.size, modelData.time].filter(x => x).join(" · ")
-                                font.family: "Inter"; font.pixelSize: 12; color: "#1C2033"
+                                font.family: "Inter"; font.pixelSize: 12; color: theme.ink
                             }
                             Btn {
                                 id: cancelBtn
@@ -199,7 +199,7 @@ SettingsPage {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: qsTr("Add a printer")
-                font.family: "Inter"; font.pixelSize: 16; font.weight: Font.Bold; color: "#1C2033"
+                font.family: "Inter"; font.pixelSize: 16; font.weight: Font.Bold; color: theme.ink
             }
             Row {
                 anchors.right: parent.right
@@ -213,7 +213,7 @@ SettingsPage {
             visible: printers.searching
             topPadding: 8; bottomPadding: 8
             text: qsTr("Looking for printers…")
-            font.family: "Inter"; font.pixelSize: 13; color: "#5B6072"
+            font.family: "Inter"; font.pixelSize: 13; color: theme.muted
         }
         Repeater {
             model: printers.found
@@ -238,7 +238,7 @@ SettingsPage {
                         visible: modelData.added
                         anchors.verticalCenter: parent.verticalCenter
                         text: qsTr("Added")
-                        font.family: "Inter"; font.pixelSize: 13; font.weight: Font.DemiBold; color: "#5B6072"
+                        font.family: "Inter"; font.pixelSize: 13; font.weight: Font.DemiBold; color: theme.muted
                     }
                 }
             }
@@ -251,7 +251,7 @@ SettingsPage {
             text: printers.found.length === 0
                   ? qsTr("No printers found. Check that the printer is on, and connected with USB or to the same network as this Pi.")
                   : qsTr("Not in the list? Check that the printer is on, and connected with USB or to the same network as this Pi.")
-            font.family: "Inter"; font.pixelSize: 12; color: "#5B6072"
+            font.family: "Inter"; font.pixelSize: 12; color: theme.muted
         }
     }
 }
