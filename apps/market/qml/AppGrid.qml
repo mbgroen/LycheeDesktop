@@ -23,7 +23,7 @@ GridView {
         Rectangle {
             anchors { fill: parent; margins: 5 }
             radius: 14
-            color: area.containsMouse ? "#F6F7FA" : "white"
+            color: area.containsMouse ? theme.subtle : theme.card
             border.color: win.line
 
             AppLogo {

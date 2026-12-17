@@ -81,7 +81,8 @@ Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain
 | Compass | Search and launch, sums, actions | ✓ |
 | Quick panel | Wi-Fi, Do not disturb, volume, Pi status, remote access, notifications, Settings, log out, power | ✓ |
 | Notifications | Pop-ups and a list (our own notification service) | ✓ |
-| Bluetooth, brightness, dark/light | In the quick panel | later |
+| Bluetooth, brightness | In the quick panel | later |
+| Dark mode | A tile in the quick panel switches between light and dark; Settings → Appearance also has Automatic (dark from 20:00 to 7:00). Also an action in Compass | ✓ |
 | Login screen | Our own LightDM greeter in QML (`apps/greeter`): the landscape of the last theme, the time, the people of the Pi, a choice of language, the Pi's name on the network, restart and turn off | ✓ |
 | Lock screen | In the same style, with `ext-session-lock` | phase 3 |
 
@@ -180,6 +181,16 @@ Apps get the theme through the system settings for the GTK and icon theme (`lych
 
 Our own apps read the colours of the chosen theme from `~/.config/lychee/colors` (written by `lychee-theme`) and follow it at once.
 
+**Qt apps** (VLC, qt5ct …) use the **Fusion** style with a colour scheme in the theme's colours, through **qt5ct and qt6ct**. Raspberry Pi OS already has both (`rpd-common` needs them), and its qt6ct also answers to `QT_QPA_PLATFORMTHEME=qt5ct`, which the session sets; so Qt 5 and Qt 6 apps are covered without Kvantum or a theme engine. `lychee-theme` writes the colour scheme (`~/.local/share/themes/Lychee/qt/Lychee.conf`) and `~/.config/qt5ct/qt5ct.conf` and `qt6ct/qt6ct.conf` (style, Inter font, icon theme), unless you picked a colour scheme of your own there. Open Qt apps pick up the change.
+
+**Light and dark.** Every theme has a light and a dark mode: *Light*, *Dark* or *Automatic* (dark from 20:00 to 7:00), chosen in Settings → Appearance, with the quick panel tile or in Compass, and kept in `~/.config/lychee/mode`. The shell decides which one applies now and passes it to `lychee-theme`. In dark mode:
+
+- the neutral colours (text, panels, cards, lines) turn dark, the same in every theme; the soft accent becomes a deep tint of the accent and the dark accent a light tint, so "dark accent on soft accent" reads well in both modes (`shell/Theme.qml`, `apps/common/lychee_app.py` and `lychee-theme` work these tints out the same way: soft = accent with 70 % of `#1E2033`, dark = accent with 55 % white);
+- the landscape becomes a night: a dark sky in the theme's colours with stars and a smaller moon, the same hills in darker shades;
+- GTK 3 apps get the dark version of our GTK theme (built on PiXonyx, the dark sister of PiXtrix), GTK 4 and libadwaita apps get `color-scheme` `prefer-dark`, Qt apps a dark colour scheme, and labwc dark window frames;
+- the login screen shows the night landscape and a dark card (`lychee-system greeter-theme <theme> dark`).
+
+
 ### 3.7 Languages
 
 The shell and all our own apps support the same languages as Raspberry Pi OS and follow the system language. The login screen shows the language of the person logging in and lets you choose another one for that session (LightDM keeps it per person in AccountsService; Settings changes it together with the system language). Raspberry Pi OS makes only the chosen language usable, so `lychee-system languages` also makes the languages Lychee is translated into usable. Texts that Raspberry Pi OS itself provides, like those of the login screen, are already translated.
@@ -275,7 +286,7 @@ The image keeps the first-start setup of Raspberry Pi OS (cloud-init), so Raspbe
 4. Setup app for the first start, reusing pages from Settings
 5. ◐ A login screen of our own (0.5.0): the last theme, the language of the person or a choice, the Pi's name, restart and turn off. The lock screen still to come
 6. ◐ Market for the optional apps and updates (0.6.0), with readable versions (0.6.3); `lychee-apps` with the basic apps still to come
-7. The Qt theme, so Qt apps match too
+7. ✓ The Qt theme, so Qt apps match too, and a dark mode for every theme
 8. More languages
 9. ◐ Image build: a first test image with `tools/build-image.sh` (0.6.0) starts and updates; a first start of its own (user, Wi-Fi), faster packing, the list for Raspberry Pi Imager and the release workflow still to come
 10. Tests on a Pi 4 (4 GB) and a Pi 5, from a fresh card, with settings from Raspberry Pi Imager
@@ -312,7 +323,7 @@ LycheeDesktop/
 | Phase | Goal | Result | State |
 |---|---|---|---|
 | **0a. Workshop on the Pi** | Something working, quickly | Shell with top bar, shelf, Compass, quick panel and notifications; a session of its own with a switch button; helper scripts for the test Pi | ✓ done |
-| **1. Themes** | The Lychee look everywhere | Window frames and buttons (labwc), GTK and Qt themes, wallpapers, fonts, choosing and remembering a theme | in progress: labwc and GTK done, Qt still to do |
+| **1. Themes** | The Lychee look everywhere | Window frames and buttons (labwc), GTK and Qt themes, wallpapers, fonts, choosing and remembering a theme | ✓ done: labwc, GTK 3/4 and Qt, light and dark mode |
 | **0b. Packages** | Installing with `apt` | Debian package, our own package repository, installer with the ways to install of §5.3 | in progress: `lychee-desktop` works on a clean Raspberry Pi OS and updates through our repository; ways to install still to do |
 | **2. Pi health and access** | Useful quickly | Power and temperature warnings in the quick panel; SSH, VNC, Connect, IP with a QR code | ✓ done (sharing through Samba not yet) |
 | **2b. Finishing the shell** | The desktop of the mock-ups | Bluetooth, brightness, pinning apps, windows in the shelf | |

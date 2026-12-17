@@ -61,7 +61,7 @@ PanelWindow {
         width: 344
         height: Math.min(col.implicitHeight + 32, root.height - 52 - 12)
         radius: 22
-        color: Qt.rgba(250 / 255, 250 / 255, 252 / 255, 0.97)
+        color: Theme.panel
         border.color: Theme.glassBorder
         clip: true
 
@@ -126,7 +126,7 @@ PanelWindow {
                     width: parent.width
                     height: monthCol.implicitHeight + 24
                     radius: 16
-                    color: "white"
+                    color: Theme.card
 
                     Column {
                         id: monthCol
@@ -187,7 +187,7 @@ PanelWindow {
                                 width: 28
                                 text: I18n.tr("wk")
                                 horizontalAlignment: Text.AlignHCenter
-                                color: "#A0A3B1"
+                                color: Theme.faint
                                 font { family: Theme.font; pixelSize: 11; weight: Font.DemiBold }
                             }
                             Repeater {
@@ -216,7 +216,7 @@ PanelWindow {
                                     text: weekRow.modelData.week
                                     horizontalAlignment: Text.AlignHCenter
                                     verticalAlignment: Text.AlignVCenter
-                                    color: "#A0A3B1"
+                                    color: Theme.faint
                                     font { family: Theme.font; pixelSize: 10; weight: Font.Medium }
                                 }
                                 Repeater {
@@ -257,7 +257,7 @@ PanelWindow {
                     width: parent.width
                     height: setCol.implicitHeight + 16
                     radius: 16
-                    color: "white"
+                    color: Theme.card
 
                     Column {
                         id: setCol
@@ -320,7 +320,7 @@ PanelWindow {
                                 Field { id: timeField; width: 66; hint: I18n.tr("hh:mm"); onAccepted: manual.apply() }
                                 Rectangle {
                                     width: setLabel.implicitWidth + 24; height: 32; radius: 16
-                                    color: setMouse.containsMouse ? Theme.accentDark : Theme.accent
+                                    color: setMouse.containsMouse ? Theme.accentDeep : Theme.accent
                                     Text { id: setLabel; anchors.centerIn: parent; text: I18n.tr("Set"); color: "white"; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold } }
                                     MouseArea { id: setMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: manual.apply() }
                                 }
@@ -334,7 +334,7 @@ PanelWindow {
                             font { family: Theme.font; pixelSize: 11 }
                         }
 
-                        Rectangle { width: parent.width; height: 1; color: "#ECEEF3" }
+                        Rectangle { width: parent.width; height: 1; color: Theme.line }
 
                         // Time zone
                         Item {
@@ -393,7 +393,7 @@ PanelWindow {
                                     required property string modelData
                                     width: zoneList.width; height: 32; radius: 8
                                     readonly property bool current: modelData === TimeSettings.zone
-                                    color: current ? Theme.accentSoft : zoneMouse.containsMouse ? "#F3F4F8" : "transparent"
+                                    color: current ? Theme.accentSoft : zoneMouse.containsMouse ? Theme.subtle : "transparent"
                                     Text {
                                         x: 10; anchors.verticalCenter: parent.verticalCenter
                                         text: parent.modelData.replace(/_/g, " ")

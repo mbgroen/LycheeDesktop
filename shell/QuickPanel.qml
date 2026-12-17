@@ -59,7 +59,7 @@ PanelWindow {
         width: 380
         height: Math.min(col.implicitHeight + 28, root.height - 52 - 12)
         radius: 22
-        color: Qt.rgba(250 / 255, 250 / 255, 252 / 255, 0.97)
+        color: Theme.panel
         border.color: Theme.glassBorder
         clip: true
 
@@ -100,6 +100,14 @@ PanelWindow {
                         onToggled: Notifs.doNotDisturb = !Notifs.doNotDisturb
                     }
                 }
+                Tile {   // light or dark; "automatic" (by the time of day) is chosen in Settings
+                    width: (parent.width - 10) / 2
+                    icon: Icons.contrast
+                    title: I18n.tr("Dark mode")
+                    subtitle: Theme.mode === "auto" ? I18n.tr("Automatic") : Theme.isDark ? I18n.tr("On") : I18n.tr("Off")
+                    on: Theme.isDark
+                    onToggled: Theme.setMode(Theme.isDark ? "light" : "dark")
+                }
 
                 // ---------- Wi-Fi networks ----------
                 Rectangle {
@@ -107,7 +115,7 @@ PanelWindow {
                     width: parent.width
                     height: wifiCol.implicitHeight + 16
                     radius: 16
-                    color: "white"
+                    color: Theme.card
                     border.color: Theme.accent
                     border.width: 2
 
@@ -150,7 +158,7 @@ PanelWindow {
                             width: parent.width - 16
                             height: 74
                             radius: 10
-                            color: "#F3F4F8"
+                            color: Theme.subtle
                             Text {
                                 x: 10; y: 8
                                 width: parent.width - 20
@@ -164,7 +172,7 @@ PanelWindow {
                                 spacing: 6
                                 Rectangle {
                                     width: 86; height: 26; radius: 8
-                                    color: "white"
+                                    color: Theme.card
                                     Text { anchors.centerIn: parent; text: I18n.tr("Cancel"); color: Theme.ink; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold } }
                                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.confirmWifiOff = false }
                                 }
@@ -180,7 +188,7 @@ PanelWindow {
                             }
                         }
 
-                        Rectangle { visible: Wifi.enabled && Wifi.sorted.length > 0; x: 8; width: parent.width - 16; height: 1; color: "#ECEEF3" }
+                        Rectangle { visible: Wifi.enabled && Wifi.sorted.length > 0; x: 8; width: parent.width - 16; height: 1; color: Theme.line }
 
                         Repeater {
                             model: Wifi.enabled ? Wifi.sorted.slice(0, 8) : []
@@ -191,7 +199,7 @@ PanelWindow {
 
                                 Rectangle {
                                     width: parent.width; height: 40; radius: 10
-                                    color: netMouse.containsMouse ? "#F3F4F8" : "transparent"
+                                    color: netMouse.containsMouse ? Theme.subtle : "transparent"
 
                                     Row {
                                         x: 8; anchors.verticalCenter: parent.verticalCenter
@@ -206,7 +214,7 @@ PanelWindow {
                                                     required property int index
                                                     width: 4; height: 6 + index * 4; radius: 1.5
                                                     anchors.bottom: parent.bottom
-                                                    color: index < Wifi.bars(net.modelData) ? Theme.ink : "#D5D8E0"
+                                                    color: index < Wifi.bars(net.modelData) ? Theme.ink : Theme.track
                                                 }
                                             }
                                         }
@@ -251,7 +259,7 @@ PanelWindow {
                                     topPadding: 2; bottomPadding: 8
                                     Rectangle {
                                         width: wifiCol.width - 16 - 90 - 8; height: 34; radius: 10
-                                        color: "#F3F4F8"
+                                        color: Theme.subtle
                                         border.color: pw.activeFocus ? Theme.accent : "transparent"
                                         TextInput {
                                             id: pw
@@ -307,7 +315,7 @@ PanelWindow {
                     width: parent.width
                     height: remoteCol.implicitHeight + 20
                     radius: 16
-                    color: "white"
+                    color: Theme.card
                     border.color: Theme.accent
                     border.width: 2
 
@@ -369,7 +377,7 @@ PanelWindow {
                                     width: parent.width
                                     height: 74
                                     radius: 10
-                                    color: "#F3F4F8"
+                                    color: Theme.subtle
                                     Text {
                                         x: 10; y: 8
                                         width: parent.width - 20
@@ -383,7 +391,7 @@ PanelWindow {
                                         spacing: 6
                                         Rectangle {
                                             width: 86; height: 26; radius: 8
-                                            color: "white"
+                                            color: Theme.card
                                             Text { anchors.centerIn: parent; text: I18n.tr("Cancel"); color: Theme.ink; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold } }
                                             MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.confirmRemote = "" }
                                         }
@@ -412,7 +420,7 @@ PanelWindow {
                         }
 
                         // Name and address, with a QR code for a phone or tablet
-                        Rectangle { width: parent.width; height: 1; color: "#ECEEF3" }
+                        Rectangle { width: parent.width; height: 1; color: Theme.line }
                         Item {
                             width: parent.width
                             height: Math.max(addr.implicitHeight, qrBox.visible ? qrBox.height : 0) + 20
@@ -469,7 +477,7 @@ PanelWindow {
                     width: parent.width
                     height: 74
                     radius: 16
-                    color: "#F3F4F8"
+                    color: Theme.subtle
 
                     Text {
                         x: 14; y: 10
@@ -483,7 +491,7 @@ PanelWindow {
                         spacing: 8
                         Rectangle {
                             width: 32; height: 32; radius: 16
-                            color: muteMouse.containsMouse ? "white" : "transparent"
+                            color: muteMouse.containsMouse ? Theme.card : "transparent"
                             Icon { anchors.centerIn: parent; path: Audio.muted ? Icons.volumeOff : Icons.volume; size: 18 }
                             MouseArea { id: muteMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Audio.toggleMute() }
                         }
@@ -511,7 +519,7 @@ PanelWindow {
                     width: parent.width
                     height: piCol.implicitHeight + 24
                     radius: 16
-                    color: "#F3F4F8"
+                    color: Theme.subtle
 
                     readonly property color good: "#2F7D5B"
                     function tint(level) { return level === 2 ? "#C93C3C" : "#B7791F"; }
@@ -558,7 +566,7 @@ PanelWindow {
                                 width: piCol.width
                                 height: problemCol.implicitHeight + 20
                                 radius: 12
-                                color: modelData.level === 2 ? "#FBE3E3" : "#FBF0DA"
+                                color: modelData.level === 2 ? Theme.dangerSoft : Theme.warnSoft
                                 Icon {
                                     x: 10; y: 11
                                     path: Icons.warning; size: 17
@@ -618,7 +626,7 @@ PanelWindow {
                     width: parent.width
                     height: 76
                     radius: 16
-                    color: "#F3F4F8"
+                    color: Theme.subtle
 
                     Row {
                         visible: root.confirm === null
@@ -634,7 +642,7 @@ PanelWindow {
                                 Rectangle {
                                     anchors.horizontalCenter: parent.horizontalCenter
                                     width: 36; height: 36; radius: 18
-                                    color: actMouse.containsMouse ? Theme.accentSoft : "white"
+                                    color: actMouse.containsMouse ? Theme.accentSoft : Theme.card
                                     Icon {
                                         anchors.centerIn: parent
                                         path: action.modelData.icon
@@ -681,13 +689,13 @@ PanelWindow {
                             spacing: 8
                             Rectangle {
                                 width: 100; height: 30; radius: 10
-                                color: noMouse.containsMouse ? "#E6E8EE" : "white"
+                                color: noMouse.containsMouse ? Theme.hover : Theme.card
                                 Text { anchors.centerIn: parent; text: I18n.tr("Cancel"); color: Theme.ink; font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold } }
                                 MouseArea { id: noMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.confirm = null }
                             }
                             Rectangle {
                                 width: 110; height: 30; radius: 10
-                                color: yesMouse.containsMouse ? Theme.accentDark : Theme.accent
+                                color: yesMouse.containsMouse ? Theme.accentDeep : Theme.accent
                                 Text { anchors.centerIn: parent; text: root.confirm ? root.confirm.yes : ""; color: "white"; font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold } }
                                 MouseArea {
                                     id: yesMouse

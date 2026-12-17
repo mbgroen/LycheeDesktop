@@ -43,7 +43,7 @@ Flickable {
                     spacing: 8
                     Rectangle {
                         visible: (page.app.source || "") !== ""
-                        height: 22; radius: 11; width: srcText.implicitWidth + 16; color: "#F1F2F6"
+                        height: 22; radius: 11; width: srcText.implicitWidth + 16; color: theme.subtle
                         Text { id: srcText; anchors.centerIn: parent; text: qsTr("From %1").arg(page.app.source || ""); font.family: "Inter"; font.pixelSize: 11; font.weight: Font.DemiBold; color: win.muted }
                     }
                     Rectangle {
@@ -57,7 +57,7 @@ Flickable {
                     }
                     Rectangle {
                         visible: !page.app.installed && !!page.app.candidate
-                        height: 22; radius: 11; width: verText.implicitWidth + 16; color: "#F1F2F6"
+                        height: 22; radius: 11; width: verText.implicitWidth + 16; color: theme.subtle
                         Text { id: verText; anchors.centerIn: parent; text: qsTr("Version %1").arg(page.app.candidateShort || ""); font.family: "Inter"; font.pixelSize: 11; font.weight: Font.DemiBold; color: win.muted }
                     }
                 }

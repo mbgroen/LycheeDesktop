@@ -22,7 +22,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: 11
-        color: area.containsMouse ? theme.soft : "#EEF0F4"
+        color: area.containsMouse ? theme.soft : theme.field
         Behavior on color { ColorAnimation { duration: 120 } }
         Text {
             anchors.left: parent.left
@@ -57,7 +57,7 @@ Item {
         width: Math.max(root.width, 300)
         height: 320
         padding: 8
-        background: Rectangle { radius: 14; color: "white"; border.color: "#E4E6EC" }
+        background: Rectangle { radius: 14; color: theme.card; border.color: theme.line }
 
         TextField {
             id: search
@@ -66,7 +66,7 @@ Item {
             height: visible ? 34 : 0
             placeholderText: qsTr("Search")
             font.family: "Inter"; font.pixelSize: 13
-            background: Rectangle { radius: 9; color: "#F4F5F8" }
+            background: Rectangle { radius: 9; color: theme.subtle }
         }
         ListView {
             id: list
@@ -86,7 +86,7 @@ Item {
                 width: list.width
                 height: 32
                 radius: 8
-                color: modelData.value === root.value ? theme.soft : (rowArea.containsMouse ? "#F6F7FA" : "transparent")
+                color: modelData.value === root.value ? theme.soft : (rowArea.containsMouse ? theme.subtle : "transparent")
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
                     x: 10
@@ -94,7 +94,7 @@ Item {
                     elide: Text.ElideRight
                     text: modelData.label
                     font.family: "Inter"; font.pixelSize: 13
-                    color: modelData.value === root.value ? theme.dark : "#1C2033"
+                    color: modelData.value === root.value ? theme.dark : theme.ink
                 }
                 MouseArea {
                     id: rowArea

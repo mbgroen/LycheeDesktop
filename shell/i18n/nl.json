@@ -158,5 +158,11 @@
   "1 update ready · click to install": [
     "1 update klaar · klik om te installeren",
     "%1 updates klaar · klik om te installeren"
-  ]
+  ],
+  "Dark mode": "Donkere modus",
+  "Automatic": "Automatisch",
+  "Light mode": "Lichte modus",
+  "dark light mode night day theme colours look": "donker licht modus nacht dag thema kleuren uiterlijk",
+  "Light colours for the desktop and apps.": "Lichte kleuren voor het bureaublad en de apps.",
+  "Dark colours for the desktop and apps.": "Donkere kleuren voor het bureaublad en de apps."
 }

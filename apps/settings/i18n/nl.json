@@ -103,5 +103,10 @@
   "Your password": "Je wachtwoord",
   "Your password is changed.": "Je wachtwoord is gewijzigd.",
   "development version": "ontwikkelversie",
-  "unknown error": "onbekende fout"
+  "unknown error": "onbekende fout",
+  "Light or dark": "Licht of donker",
+  "Dark mode gives the desktop, window frames and apps dark colours, and the landscape a night sky. Automatic is dark from 20:00 to 7:00.": "Donkere modus geeft het bureaublad, de vensterranden en de apps donkere kleuren, en het landschap een nachtelijke hemel. Automatisch is donker van 20:00 tot 7:00.",
+  "Light": "Licht",
+  "Dark": "Donker",
+  "Automatic": "Automatisch"
 }

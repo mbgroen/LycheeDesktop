@@ -16,7 +16,7 @@ SettingsPage {
                 text: system.state.hostname
                 font.family: "Inter"; font.pixelSize: 13
                 validator: RegularExpressionValidator { regularExpression: /[A-Za-z0-9-]{1,63}/ }
-                background: Rectangle { radius: 11; color: "#EEF0F4"; border.color: nameField.activeFocus ? theme.accent : "transparent" }
+                background: Rectangle { radius: 11; color: theme.field; border.color: nameField.activeFocus ? theme.accent : "transparent" }
                 onAccepted: system.setHostname(text)
             }
             Btn {
@@ -91,6 +91,6 @@ SettingsPage {
         width: 240; height: 36
         echoMode: TextInput.Password
         font.family: "Inter"; font.pixelSize: 13
-        background: Rectangle { radius: 11; color: "#EEF0F4"; border.color: parent.activeFocus ? theme.accent : "transparent" }
+        background: Rectangle { radius: 11; color: theme.field; border.color: parent.activeFocus ? theme.accent : "transparent" }
     }
 }

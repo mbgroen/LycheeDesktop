@@ -10,7 +10,7 @@ Rectangle {
 
     implicitHeight: 38
     radius: 12
-    color: "#EEF0F4"
+    color: theme.field
 
     Row {
         id: row
@@ -25,8 +25,8 @@ Rectangle {
                 width: row.width / root.options.length
                 height: row.height
                 radius: 9
-                color: chosen ? "white" : (area.containsMouse ? "#F6F7FA" : "transparent")
-                border.color: chosen ? "#E2E4EB" : "transparent"
+                color: chosen ? theme.card : (area.containsMouse ? theme.subtle : "transparent")
+                border.color: chosen ? theme.line : "transparent"
                 Behavior on color { ColorAnimation { duration: 120 } }
 
                 Text {
@@ -35,7 +35,7 @@ Rectangle {
                     font.family: "Inter"
                     font.pixelSize: 13
                     font.weight: chosen ? Font.DemiBold : Font.Normal
-                    color: chosen ? theme.dark : "#5B6072"
+                    color: chosen ? theme.dark : theme.muted
                 }
                 MouseArea {
                     id: area

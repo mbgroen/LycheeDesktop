@@ -1,11 +1,11 @@
 # Lychee Desktop: window frames. Filled in by lychee-theme with the colours
-# of the chosen theme (@ACCENT@, @DARK@, @SOFT@).
+# of the chosen theme (@ACCENT@, @DARK@, @SOFT@ …), light or dark.
 
 # Title bar: the soft theme colour when active, quiet grey when not
 window.active.title.bg.color: @SOFT@
-window.inactive.title.bg.color: #F1F1F5
+window.inactive.title.bg.color: @UNFOCUS@
 window.active.label.text.color: @DARK@
-window.inactive.label.text.color: #8A8EA0
+window.inactive.label.text.color: @FAINT@
 window.label.text.justify: center
 window.titlebar.padding.height: 4
 window.titlebar.padding.width: 6
@@ -13,7 +13,7 @@ window.titlebar.padding.width: 6
 # Thin border with a soft shadow
 border.width: 1
 window.active.border.color: @SOFT@
-window.inactive.border.color: #E4E5EB
+window.inactive.border.color: @LINE@
 window.active.shadow.size: 28
 window.inactive.shadow.size: 14
 window.active.shadow.color: #1C203338
@@ -24,25 +24,25 @@ window.button.width: 28
 window.button.height: 28
 window.button.spacing: 4
 window.button.hover.bg.corner-radius: 14
-window.active.button.unpressed.image.color: #1C2033
-window.inactive.button.unpressed.image.color: #A0A3B1
+window.active.button.unpressed.image.color: @INK@
+window.inactive.button.unpressed.image.color: @INSENS@
 
 # Menus (right-click on a title bar)
 menu.border.width: 1
-menu.border.color: #D9DAE2
-menu.items.bg.color: #FFFFFF
-menu.items.text.color: #1C2033
+menu.border.color: @BORDER@
+menu.items.bg.color: @BASE@
+menu.items.text.color: @INK@
 menu.items.active.bg.color: @SOFT@
 menu.items.active.text.color: @DARK@
-menu.separator.color: #E4E5EB
-menu.title.bg.color: #F1F1F5
-menu.title.text.color: #1C2033
+menu.separator.color: @LINE@
+menu.title.bg.color: @UNFOCUS@
+menu.title.text.color: @INK@
 menu.overlap.x: 0
 
 # Window switcher (Alt+Tab) and messages
-osd.bg.color: #FAFAFC
-osd.border.color: #D9DAE2
+osd.bg.color: @BAR@
+osd.border.color: @BORDER@
 osd.border.width: 1
-osd.label.text.color: #1C2033
+osd.label.text.color: @INK@
 osd.window-switcher.style-classic.item.active.border.color: @ACCENT@
 osd.window-switcher.style-classic.item.active.bg.color: @SOFT@

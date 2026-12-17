@@ -11,7 +11,7 @@
 #   lychee-system keyboard us                 keyboard layout
 #   lychee-system wifi-country NL             the country for Wi-Fi rules
 #   lychee-system languages                   make the languages of Lychee usable (login screen)
-#   lychee-system greeter-theme Kiwi          the theme of the login screen (the last one chosen)
+#   lychee-system greeter-theme Kiwi [dark]   the theme of the login screen (the last one chosen), light or dark
 #   lychee-system usb-current limited|unlimited   Pi 5: more current for USB devices
 #   lychee-system fan off | fan GPIO TEMP     Pi 4: a case fan on GPIO pin 2-27, on at 60-120 °C
 set -eu
@@ -71,8 +71,9 @@ case "${1:-}" in
     ensure_languages ;;
   greeter-theme)
     case "$value" in Lychee|Blueberry|Kiwi) ;; *) no "Unknown theme." ;; esac
+    case "${3:-light}" in light|dark) ;; *) no "Choose light or dark." ;; esac
     mkdir -p /var/lib/lychee
-    echo "$value" > /var/lib/lychee/greeter
+    echo "$value ${3:-light}" > /var/lib/lychee/greeter
     chmod 644 /var/lib/lychee/greeter ;;
   keyboard)
     echo "$value" | grep -Eq '^[a-z]{2,10}$' || no "Unknown keyboard layout."

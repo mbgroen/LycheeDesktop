@@ -1,10 +1,10 @@
 /* Lychee Desktop: GTK 3 apps (Files, Terminal, Text Editor, Chromium, …) in the
-   colours of the chosen theme. Built on the Raspberry Pi theme PiXtrix, so every
-   widget keeps working; on top of that our colours and softer shapes.
-   Filled in by lychee-theme (@ACCENT@, @DARK@, @SOFT@); chosen by lychee-gtk. */
+   colours of the chosen theme. Built on the Raspberry Pi theme PiXtrix (its dark
+   colours PiXonyx in dark mode), so every widget keeps working; on top of that our colours and softer shapes.
+   Filled in by lychee-theme (@ACCENT@, @DARK@, @SOFT@, and @INK@ … for light or dark); chosen by lychee-gtk. */
 
 @import url("file:///usr/share/themes/PiXtrix/gtk-3.0/gtk-contained.css");
-@import url("file:///usr/share/themes/PiXtrix/gtk-3.0/gtk-colours.css");
+@import url("file:///usr/share/themes/@BASETHEME@/gtk-3.0/gtk-colours.css");
 
 /* ---- Colours ---- */
 @define-color accent @ACCENT@;
@@ -14,30 +14,30 @@
    with dark text, so a selection stays calm and readable in every theme. */
 @define-color selection @SOFT@;
 
-@define-color theme_fg_color #1C2033;
-@define-color theme_text_color #1C2033;
-@define-color theme_bg_color #F6F6F9;
-@define-color theme_base_color #FFFFFF;
+@define-color theme_fg_color @INK@;
+@define-color theme_text_color @INK@;
+@define-color theme_bg_color @BG@;
+@define-color theme_base_color @BASE@;
 @define-color theme_selected_bg_color @selection;
 @define-color theme_selected_fg_color @DARK@;
-@define-color theme_unfocused_selected_bg_color mix(@SOFT@, #FFFFFF, 0.4);
+@define-color theme_unfocused_selected_bg_color mix(@SOFT@, @BASE@, 0.4);
 @define-color theme_unfocused_selected_fg_color @DARK@;
-@define-color theme_unfocused_fg_color #8A8EA0;
-@define-color theme_unfocused_bg_color #F1F1F5;
-@define-color insensitive_fg_color #A0A3B1;
-@define-color borders #D9DAE2;
-@define-color menu_border_color #D9DAE2;
-@define-color separator_color #E4E5EB;
+@define-color theme_unfocused_fg_color @FAINT@;
+@define-color theme_unfocused_bg_color @UNFOCUS@;
+@define-color insensitive_fg_color @INSENS@;
+@define-color borders @BORDER@;
+@define-color menu_border_color @BORDER@;
+@define-color separator_color @LINE@;
 @define-color scrollbar_active @ACCENT@;
-@define-color scrollbar_slider #B9BBC8;
-@define-color scrollbar_slider_hover #8A8EA0;
+@define-color scrollbar_slider @SLIDER@;
+@define-color scrollbar_slider_hover @FAINT@;
 @define-color switch_border_checked @ACCENT@;
-@define-color text_entry_border #D9DAE2;
+@define-color text_entry_border @BORDER@;
 @define-color text_entry_shadow transparent;
-@define-color labwc_csd_border #D9DAE2;
-@define-color labwc_csd_client #FAFAFC;
-@define-color bar_bg_color #FAFAFC;
-@define-color bar_fg_color #1C2033;
+@define-color labwc_csd_border @BORDER@;
+@define-color labwc_csd_client @BAR@;
+@define-color bar_bg_color @BAR@;
+@define-color bar_fg_color @INK@;
 
 /* ---- Fonts and shapes ---- */
 * { font-family: "Inter", "Nunito Sans", sans-serif; }
@@ -97,8 +97,8 @@ menu menuitem:hover label, .menu menuitem:hover label { color: @accent_dark; }
 /* Title bars that apps draw themselves (header bars, Chromium) */
 headerbar, .titlebar {
     background-image: none;
-    background-color: #FAFAFC;
-    border-bottom: 1px solid #E4E5EB;
-    color: #1C2033;
+    background-color: @BAR@;
+    border-bottom: 1px solid @LINE@;
+    color: @INK@;
 }
-headerbar:backdrop, .titlebar:backdrop { background-color: #F1F1F5; color: #8A8EA0; }
+headerbar:backdrop, .titlebar:backdrop { background-color: @UNFOCUS@; color: @FAINT@; }

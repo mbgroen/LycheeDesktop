@@ -28,6 +28,6 @@ SettingsPage {
         width: parent.width
         wrapMode: Text.WordWrap
         text: qsTr("Raspberry Pi Connect and the Pi's address with a QR code are in the quick panel, under Remote access.")
-        font.family: "Inter"; font.pixelSize: 12; color: "#5B6072"
+        font.family: "Inter"; font.pixelSize: 12; color: theme.muted
     }
 }

@@ -14,8 +14,9 @@ Window {
     title: qsTr("Log in")
     color: colors.sky3
 
-    readonly property color ink: "#1C2033"
-    readonly property color muted: "#5B6072"
+    readonly property color ink: colors.ink
+    readonly property color muted: colors.muted
+    readonly property color card: colors.card
     readonly property var loc: Qt.locale(greeter.language.split(".")[0])
     property date now: new Date()
     Timer { interval: 1000; running: true; repeat: true; onTriggered: win.now = new Date() }
@@ -36,7 +37,37 @@ Window {
         x: (win.width - 1440 * fill) / 2
         y: win.height - 900 * fill
         transform: Scale { xScale: scene.fill; yScale: scene.fill }
-        Rectangle { x: 920; y: 210; width: 240; height: 240; radius: 120; color: colors.sun }
+        Repeater {   // at night: stars (the same sky as the desktop)
+            model: {
+                if (!colors.night) return [];
+                let seed = 7, out = [];
+                const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+                while (out.length < 90) {
+                    const x = rnd() * 1440, y = rnd() * 520, s = rnd();
+                    if (Math.hypot(x - 1040, y - 330) < 170) continue;
+                    out.push({ x: x, y: y, size: s < 0.85 ? 2 : 3, glow: 0.35 + rnd() * 0.65 });
+                }
+                return out;
+            }
+            Rectangle {
+                required property var modelData
+                x: modelData.x; y: modelData.y
+                width: modelData.size; height: modelData.size; radius: modelData.size / 2
+                color: "#FFFFFF"; opacity: modelData.glow
+            }
+        }
+        Repeater {   // a soft glow around the moon
+            model: colors.night ? [150, 128, 108, 94] : []
+            Rectangle {
+                required property int modelData
+                x: 1040 - modelData; y: 330 - modelData; width: 2 * modelData; height: 2 * modelData; radius: modelData
+                color: colors.sun; opacity: 0.035
+            }
+        }
+        Rectangle {   // the sun, or a smaller moon at night
+            readonly property real r: colors.night ? 80 : 120
+            x: 1040 - r; y: 330 - r; width: 2 * r; height: 2 * r; radius: r; color: colors.sun
+        }
         Shape {
             anchors.fill: parent
             preferredRendererType: Shape.CurveRenderer
@@ -71,7 +102,7 @@ Window {
         width: 380
         height: cardCol.implicitHeight + 56
         radius: 26
-        color: Qt.rgba(1, 1, 1, 0.92)
+        color: Qt.rgba(win.card.r, win.card.g, win.card.b, 0.92)
 
         Column {
             id: cardCol
@@ -124,9 +155,11 @@ Window {
                     echoMode: TextInput.Password
                     enabled: !greeter.busy
                     placeholderText: qsTr("Password")
+                    color: win.ink
+                    placeholderTextColor: win.muted
                     font.family: "Inter"; font.pixelSize: 15
                     leftPadding: 16
-                    background: Rectangle { radius: 14; color: "#EEF0F4"; border.width: 2; border.color: password.activeFocus ? colors.accent : "transparent" }
+                    background: Rectangle { radius: 14; color: colors.field; border.width: 2; border.color: password.activeFocus ? colors.accent : "transparent" }
                     onAccepted: go()
                     onTextChanged: problem.text = ""
                     function go() { if (text !== "") greeter.logIn(text); }
@@ -134,7 +167,7 @@ Window {
                 }
                 Rectangle {
                     width: 44; height: 44; radius: 22
-                    color: goArea.containsMouse ? colors.dark : colors.accent
+                    color: goArea.containsMouse ? colors.deep : colors.accent
                     opacity: greeter.busy ? 0.6 : 1
                     Icon { anchors.centerIn: parent; path: "M5 12h14M13 6l6 6-6 6"; color: "white"; size: 20; stroke: 2.2 }
                     MouseArea { id: goArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: password.go() }
@@ -177,7 +210,7 @@ Window {
         signal clicked()
         height: 40; radius: 20
         width: pillRow.implicitWidth + 28
-        color: warn ? colors.accent : (pillArea.containsMouse ? "white" : Qt.rgba(1, 1, 1, 0.8))
+        color: warn ? colors.accent : (pillArea.containsMouse ? win.card : Qt.rgba(win.card.r, win.card.g, win.card.b, 0.8))
         Row {
             id: pillRow
             anchors.centerIn: parent
@@ -204,7 +237,7 @@ Window {
         width: 260
         height: langCol.implicitHeight + 12
         radius: 16
-        color: "white"
+        color: win.card
         Column {
             id: langCol
             anchors.centerIn: parent
@@ -214,7 +247,7 @@ Window {
                 delegate: Rectangle {
                     required property var modelData
                     width: langCol.width; height: 36; radius: 10
-                    color: modelData.value === greeter.language ? colors.soft : (la.containsMouse ? "#F4F5F8" : "transparent")
+                    color: modelData.value === greeter.language ? colors.soft : (la.containsMouse ? colors.field : "transparent")
                     Text { x: 12; anchors.verticalCenter: parent.verticalCenter; text: modelData.label
                            font.family: "Inter"; font.pixelSize: 13; color: win.ink }
                     MouseArea { id: la; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -237,7 +270,7 @@ Window {
                 width: 22; height: 22; radius: 7
                 anchors.verticalCenter: parent.verticalCenter
                 color: Qt.rgba(1, 1, 1, 0.9)
-                Icon { anchors.centerIn: parent; size: 14; stroke: 2; color: colors.dark
+                Icon { anchors.centerIn: parent; size: 14; stroke: 2; color: colors.deep
                        path: "M8 4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zM9 9h6v6H9z" }
             }
             Text {

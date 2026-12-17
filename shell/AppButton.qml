@@ -56,7 +56,7 @@ Item {
             id: label
             anchors.centerIn: parent
             text: root.name
-            color: "white"
+            color: Theme.onInk
             font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
         }
     }

@@ -29,7 +29,7 @@ PanelWindow {
         width: parent.width
         height: list.implicitHeight + 16
         radius: 20
-        color: Qt.rgba(250 / 255, 250 / 255, 252 / 255, 0.97)
+        color: Theme.panel
         border.color: Theme.glassBorder
 
         Column {
@@ -59,7 +59,7 @@ PanelWindow {
                     width: list.width
                     height: 48
                     radius: 12
-                    color: isCurrent ? Theme.accentSoft : (hover.containsMouse ? "#F1F2F6" : "transparent")
+                    color: isCurrent ? Theme.accentSoft : (hover.containsMouse ? Theme.subtle : "transparent")
 
                     AppIcon {
                         x: 10; anchors.verticalCenter: parent.verticalCenter
@@ -101,14 +101,14 @@ PanelWindow {
                 }
             }
 
-            Rectangle { width: parent.width; height: 1; color: "#E6E8EE"; visible: true }
+            Rectangle { width: parent.width; height: 1; color: Theme.line; visible: true }
 
             // Everything else: Compass, with the same text
             Rectangle {
                 width: list.width
                 height: 40
                 radius: 12
-                color: more.containsMouse ? "#F1F2F6" : "transparent"
+                color: more.containsMouse ? Theme.subtle : "transparent"
                 Row {
                     x: 14; anchors.verticalCenter: parent.verticalCenter
                     spacing: 10

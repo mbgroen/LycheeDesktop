@@ -109,12 +109,22 @@ def run_helper(parent, args, done):
 # ---- the theme ----------------------------------------------------------------
 
 THEMES = {   # fallback when the shell has not written the colours yet
-    "Lychee": {"accent": "#B8304F", "dark": "#8E1F3B", "soft": "#FBE4EA"},
+    "Lychee": {"mode": "light", "accent": "#B8304F", "dark": "#8E1F3B", "soft": "#FBE4EA", "deep": "#8E1F3B"},
+}
+
+# The colours that change with light or dark, the same in every theme (as in
+# shell/Theme.qml). The accent colours come from the colours file: in dark mode
+# "soft" is a deep tint and "dark" a light tint, so dark on soft reads well in both.
+NEUTRALS = {
+    "light": {"ink": "#1C2033", "muted": "#5B6072", "faint": "#8A8FA3", "window": "#F4F5F8", "card": "#FFFFFF",
+              "subtle": "#F6F7FA", "field": "#EEF0F4", "line": "#E4E6EC", "track": "#D5D8E0", "toast": "#1C2033"},
+    "dark": {"ink": "#E8E9F0", "muted": "#A6AABB", "faint": "#7C8196", "window": "#1B1D2E", "card": "#262940",
+             "subtle": "#2E3149", "field": "#30334B", "line": "#383B53", "track": "#4A4E68", "toast": "#454A6A"},
 }
 
 
 class Theme(QObject):
-    """The colours of the chosen Lychee theme, kept up to date."""
+    """The colours of the chosen Lychee theme, light or dark, kept up to date."""
     changed = Signal()
 
     def __init__(self):
@@ -137,15 +147,33 @@ class Theme(QObject):
         try:
             c = json.loads(self._file.read_text())
             if all(re.fullmatch(r"#[0-9A-Fa-f]{6}", c.get(k, "")) for k in ("accent", "dark", "soft")):
+                c.setdefault("deep", c["dark"])          # older colours files
+                if c.get("mode") not in NEUTRALS:
+                    c["mode"] = "light"
                 if c != self._colours:
                     self._colours = c
                     self.changed.emit()
         except (OSError, ValueError):
             pass
 
+    def _n(self, key):
+        return NEUTRALS[self._colours.get("mode", "light")][key]
+
     accent = Property(str, lambda self: self._colours["accent"], notify=changed)
-    dark = Property(str, lambda self: self._colours["dark"], notify=changed)
+    dark = Property(str, lambda self: self._colours["dark"], notify=changed)      # accent text on soft
     soft = Property(str, lambda self: self._colours["soft"], notify=changed)
+    deep = Property(str, lambda self: self._colours.get("deep", self._colours["dark"]), notify=changed)  # under white text
+    isDark = Property(bool, lambda self: self._colours.get("mode") == "dark", notify=changed)
+    ink = Property(str, lambda self: self._n("ink"), notify=changed)          # text
+    muted = Property(str, lambda self: self._n("muted"), notify=changed)      # quieter text
+    faint = Property(str, lambda self: self._n("faint"), notify=changed)      # hints
+    window = Property(str, lambda self: self._n("window"), notify=changed)    # window background
+    card = Property(str, lambda self: self._n("card"), notify=changed)        # cards and side bars
+    subtle = Property(str, lambda self: self._n("subtle"), notify=changed)    # under the mouse, quiet blocks
+    field = Property(str, lambda self: self._n("field"), notify=changed)      # text fields, buttons
+    line = Property(str, lambda self: self._n("line"), notify=changed)        # borders and separators
+    track = Property(str, lambda self: self._n("track"), notify=changed)      # switches and sliders that are off
+    toast = Property(str, lambda self: self._n("toast"), notify=changed)      # messages with white text
 
 
 # ---- starting an app ----------------------------------------------------------

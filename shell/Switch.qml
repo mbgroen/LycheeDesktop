@@ -15,7 +15,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: height / 2
-        color: root.on ? Theme.accent : "#D5D8E0"
+        color: root.on ? Theme.accent : Theme.track
         Behavior on color { ColorAnimation { duration: 150 } }
 
         Rectangle {
