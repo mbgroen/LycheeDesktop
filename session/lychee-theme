@@ -17,7 +17,7 @@ case "$mode" in light|dark) ;; *) echo "Not a mode: $mode (light or dark)" >&2; 
 # One at a time: a second run waits until the first has finished
 mkdir -p "$HOME/.cache/lychee"
 exec 9> "$HOME/.cache/lychee/theme.lock"
-flock 9 2>/dev/null || true
+flock -w 20 9 2>/dev/null || true   # not forever, should a run hang
 
 mix() {   # mix <colour> <other colour> <percent of the other>
     a=${1#\#}; b=${2#\#}; p=$3; out="#"

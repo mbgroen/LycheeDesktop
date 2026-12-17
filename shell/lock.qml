@@ -24,16 +24,18 @@ import Quickshell.Services.Pam
 ShellRoot {
     id: root
 
-    // The colours of the theme, passed on by the shell (Theme.current)
+    // The colours of the theme, light or dark, passed on by the shell (LockScreen.qml)
     readonly property var colors: {
         const fallback = { accent: "#B8304F", dark: "#8E1F3B", soft: "#FBE4EA",
                            sky1: "#FBEDE8", sky2: "#F2D4DA", sky3: "#DCC6D8", sun: "#FFF6F2",
-                           hill1: "#E7A9B8", hill2: "#C86A85", hill3: "#7E2E4A" };
+                           hill1: "#E7A9B8", hill2: "#C86A85", hill3: "#7E2E4A", night: false, deep: "#8E1F3B",
+                           ink: "#1C2033", muted: "#5B6072", faint: "#A0A3B1", card: "#FFFFFF", field: "#EEF0F4" };
         try { return Object.assign(fallback, JSON.parse(Quickshell.env("LYCHEE_LOCK_COLORS") || "{}")); }
         catch (e) { return fallback; }
     }
-    readonly property color ink: "#1C2033"
-    readonly property color muted: "#5B6072"
+    readonly property color ink: colors.ink
+    readonly property color muted: colors.muted
+    readonly property color card: colors.card
     readonly property string font: "Inter"
 
     // ---- who is logged in ----------------------------------------------------
@@ -134,7 +136,37 @@ ShellRoot {
                     x: (screen.width - 1440 * fill) / 2
                     y: screen.height - 900 * fill
                     transform: Scale { xScale: scene.fill; yScale: scene.fill }
-                    Rectangle { x: 920; y: 210; width: 240; height: 240; radius: 120; color: root.colors.sun }
+                    Repeater {   // at night: stars (the same sky as the desktop)
+                        model: {
+                            if (!root.colors.night) return [];
+                            let seed = 7, out = [];
+                            const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+                            while (out.length < 90) {
+                                const x = rnd() * 1440, y = rnd() * 520, s = rnd();
+                                if (Math.hypot(x - 1040, y - 330) < 170) continue;
+                                out.push({ x: x, y: y, size: s < 0.85 ? 2 : 3, glow: 0.35 + rnd() * 0.65 });
+                            }
+                            return out;
+                        }
+                        Rectangle {
+                            required property var modelData
+                            x: modelData.x; y: modelData.y
+                            width: modelData.size; height: modelData.size; radius: modelData.size / 2
+                            color: "#FFFFFF"; opacity: modelData.glow
+                        }
+                    }
+                    Repeater {   // a soft glow around the moon
+                        model: root.colors.night ? [150, 128, 108, 94] : []
+                        Rectangle {
+                            required property int modelData
+                            x: 1040 - modelData; y: 330 - modelData; width: 2 * modelData; height: 2 * modelData; radius: modelData
+                            color: root.colors.sun; opacity: 0.035
+                        }
+                    }
+                    Rectangle {   // the sun, or a smaller moon at night
+                        readonly property real r: root.colors.night ? 80 : 120
+                        x: 1040 - r; y: 330 - r; width: 2 * r; height: 2 * r; radius: r; color: root.colors.sun
+                    }
                     Shape {
                         anchors.fill: parent
                         preferredRendererType: Shape.CurveRenderer
@@ -171,7 +203,7 @@ ShellRoot {
                     width: 380
                     height: cardCol.implicitHeight + 56
                     radius: 26
-                    color: Qt.rgba(1, 1, 1, 0.92)
+                    color: Qt.rgba(root.card.r, root.card.g, root.card.b, 0.92)
 
                     Column {
                         id: cardCol
@@ -203,7 +235,7 @@ ShellRoot {
                                 width: parent.width - 52
                                 height: 44
                                 radius: 14
-                                color: "#EEF0F4"
+                                color: root.colors.field
                                 border.width: 2
                                 border.color: input.activeFocus ? root.colors.accent : "transparent"
                                 opacity: root.checking ? 0.6 : 1
@@ -228,7 +260,7 @@ ShellRoot {
                                         visible: input.text === ""
                                         anchors.verticalCenter: parent.verticalCenter
                                         text: I18n.tr("Password")
-                                        color: "#A0A3B1"
+                                        color: root.colors.faint
                                         font: input.font
                                     }
                                 }
@@ -236,7 +268,7 @@ ShellRoot {
                             }
                             Rectangle {
                                 width: 44; height: 44; radius: 22
-                                color: goArea.containsMouse ? root.colors.dark : root.colors.accent
+                                color: goArea.containsMouse ? root.colors.deep : root.colors.accent
                                 opacity: root.checking ? 0.6 : 1
                                 LineIcon { anchors.centerIn: parent; path: "M5 12h14M13 6l6 6-6 6"; color: "white"; size: 20; stroke: 2.2 }
                                 MouseArea { id: goArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.tryUnlock() }

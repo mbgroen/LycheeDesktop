@@ -67,7 +67,7 @@ SettingsPage {
         topPadding: 6
         bottomPadding: 2
         text: qsTr("Turning off and locking")
-        font.family: "Inter"; font.pixelSize: 16; font.weight: Font.Bold; color: "#1C2033"
+        font.family: "Inter"; font.pixelSize: 16; font.weight: Font.Bold; color: theme.ink
     }
     Setting {
         title: qsTr("Turn the screen off after")

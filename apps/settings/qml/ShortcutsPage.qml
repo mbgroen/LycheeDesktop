@@ -11,7 +11,7 @@ SettingsPage {
         bottomPadding: 6
         wrapMode: Text.WordWrap
         text: qsTr("Click a shortcut and press the new keys. Esc cancels, Backspace turns the shortcut off.")
-        font.family: "Inter"; font.pixelSize: 13; color: "#5B6072"
+        font.family: "Inter"; font.pixelSize: 13; color: theme.muted
     }
 
     Heading { text: qsTr("Desktop") }
@@ -67,7 +67,7 @@ SettingsPage {
 
     component Heading: Text {
         topPadding: 6; bottomPadding: 2
-        font.family: "Inter"; font.pixelSize: 16; font.weight: Font.Bold; color: "#1C2033"
+        font.family: "Inter"; font.pixelSize: 16; font.weight: Font.Bold; color: theme.ink
     }
 
     component ShortcutRow: Setting {
@@ -104,7 +104,7 @@ SettingsPage {
         implicitWidth: Math.max(150, label.implicitWidth + 26)
         implicitHeight: 34
         radius: 10
-        color: recording ? theme.soft : fixed ? "#F4F5F8" : (area.containsMouse ? theme.soft : "#EEF0F4")
+        color: recording ? theme.soft : fixed ? theme.subtle : (area.containsMouse ? theme.soft : theme.field)
         border.color: recording ? theme.accent : "transparent"
         border.width: 1.5
         Behavior on color { ColorAnimation { duration: 120 } }
@@ -114,7 +114,7 @@ SettingsPage {
             anchors.centerIn: parent
             text: chip.recording ? qsTr("Press the keys…") : chip.keys
             font.family: "Inter"; font.pixelSize: 13; font.weight: Font.DemiBold
-            color: chip.fixed ? "#5B6072" : theme.dark
+            color: chip.fixed ? theme.muted : theme.dark
         }
         MouseArea {
             id: area
