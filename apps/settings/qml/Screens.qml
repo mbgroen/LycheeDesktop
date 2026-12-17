@@ -18,14 +18,14 @@ SettingsPage {
                 topPadding: 6
                 bottomPadding: 2
                 text: out.modelData.title
-                font.family: "Inter"; font.pixelSize: 16; font.weight: Font.Bold; color: theme.ink
+                font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
             }
             Text {
                 visible: out.modelData.virtual
                 width: parent.width
                 wrapMode: Text.WordWrap
                 text: qsTr("The Pi has no screen right now. This is the size of the desktop you see over VNC.")
-                font.family: "Inter"; font.pixelSize: 12; color: theme.muted
+                font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
             }
             Setting {
                 title: qsTr("Resolution")
@@ -67,7 +67,7 @@ SettingsPage {
         topPadding: 6
         bottomPadding: 2
         text: qsTr("Turning off and locking")
-        font.family: "Inter"; font.pixelSize: 16; font.weight: Font.Bold; color: theme.ink
+        font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
     }
     Setting {
         title: qsTr("Turn the screen off after")

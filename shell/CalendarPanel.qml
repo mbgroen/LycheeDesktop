@@ -58,7 +58,7 @@ PanelWindow {
     Rectangle {
         id: panel
         anchors { top: parent.top; horizontalCenter: parent.horizontalCenter; topMargin: 52 }
-        width: 344
+        width: Math.round(344 * Math.max(1, Theme.textScale))
         height: Math.min(col.implicitHeight + 32, root.height - 52 - 12)
         radius: 22
         color: Theme.panel
@@ -96,14 +96,14 @@ PanelWindow {
                             Text {
                                 text: Qt.formatTime(clock.date, ":ss")
                                 color: Theme.accent
-                                font { family: Theme.font; pixelSize: 16; weight: Font.DemiBold }
+                                font { family: Theme.font; pixelSize: Math.round(16 * Theme.textScale); weight: Font.DemiBold }
                                 anchors.baseline: parent.children[0].baseline
                             }
                         }
                         Text {
                             text: root.locale.toString(clock.date, "dddd d MMMM yyyy")
                             color: Theme.inkMuted
-                            font { family: Theme.font; pixelSize: 13 }
+                            font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale) }
                         }
                     }
                     Rectangle {   // week number, as a little badge
@@ -115,7 +115,7 @@ PanelWindow {
                             anchors.centerIn: parent
                             text: I18n.tr("Week %1").arg(TimeSettings.weekNumber(clock.date))
                             color: Theme.accentDark
-                            font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
+                            font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold }
                         }
                     }
                 }
@@ -143,7 +143,7 @@ PanelWindow {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: root.locale.standaloneMonthName(root.viewMonth, Locale.LongFormat) + " " + root.viewYear
                                 color: Theme.ink
-                                font { family: Theme.font; pixelSize: 15; weight: Font.DemiBold }
+                                font { family: Theme.font; pixelSize: Math.round(15 * Theme.textScale); weight: Font.DemiBold }
                             }
                             Row {
                                 anchors { right: parent.right; verticalCenter: parent.verticalCenter }
@@ -158,7 +158,7 @@ PanelWindow {
                                         anchors.centerIn: parent
                                         text: I18n.tr("Today")
                                         color: todayMouse.containsMouse ? "white" : Theme.accentDark
-                                        font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
+                                        font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold }
                                     }
                                     MouseArea { id: todayMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.showToday() }
                                 }
@@ -188,7 +188,7 @@ PanelWindow {
                                 text: I18n.tr("wk")
                                 horizontalAlignment: Text.AlignHCenter
                                 color: Theme.faint
-                                font { family: Theme.font; pixelSize: 11; weight: Font.DemiBold }
+                                font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale); weight: Font.DemiBold }
                             }
                             Repeater {
                                 model: [1, 2, 3, 4, 5, 6, 0].map(d => root.locale.dayName(d, Locale.ShortFormat))
@@ -199,7 +199,7 @@ PanelWindow {
                                     text: modelData
                                     horizontalAlignment: Text.AlignHCenter
                                     color: index >= 5 ? Theme.accentDark : Theme.inkMuted
-                                    font { family: Theme.font; pixelSize: 11; weight: Font.DemiBold }
+                                    font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale); weight: Font.DemiBold }
                                 }
                             }
                         }
@@ -217,7 +217,7 @@ PanelWindow {
                                     horizontalAlignment: Text.AlignHCenter
                                     verticalAlignment: Text.AlignVCenter
                                     color: Theme.faint
-                                    font { family: Theme.font; pixelSize: 10; weight: Font.Medium }
+                                    font { family: Theme.font; pixelSize: Math.round(10 * Theme.textScale); weight: Font.Medium }
                                 }
                                 Repeater {
                                     model: weekRow.modelData.days
@@ -238,7 +238,7 @@ PanelWindow {
                                             text: day.modelData.getDate()
                                             opacity: day.inMonth ? 1 : 0.3
                                             color: day.isToday ? "white" : day.index >= 5 ? Theme.accentDark : Theme.ink
-                                            font { family: Theme.font; pixelSize: 13; weight: day.isToday ? Font.Bold : Font.Normal }
+                                            font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: day.isToday ? Font.Bold : Font.Normal }
                                         }
                                         MouseArea {
                                             id: dayMouse; anchors.fill: parent; hoverEnabled: true
@@ -274,13 +274,13 @@ PanelWindow {
                                 Text {
                                     text: I18n.tr("Set the time automatically")
                                     color: Theme.ink
-                                    font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+                                    font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold }
                                 }
                                 Text {
                                     text: !TimeSettings.automatic ? I18n.tr("You set the time yourself")
                                         : TimeSettings.synced ? I18n.tr("From the internet · correct") : I18n.tr("From the internet · not synchronised yet")
                                     color: Theme.inkMuted
-                                    font { family: Theme.font; pixelSize: 11 }
+                                    font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale) }
                                 }
                             }
                             Switch {
@@ -321,7 +321,7 @@ PanelWindow {
                                 Rectangle {
                                     width: setLabel.implicitWidth + 24; height: 32; radius: 16
                                     color: setMouse.containsMouse ? Theme.accentDeep : Theme.accent
-                                    Text { id: setLabel; anchors.centerIn: parent; text: I18n.tr("Set"); color: "white"; font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold } }
+                                    Text { id: setLabel; anchors.centerIn: parent; text: I18n.tr("Set"); color: "white"; font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold } }
                                     MouseArea { id: setMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: manual.apply() }
                                 }
                             }
@@ -331,7 +331,7 @@ PanelWindow {
                             x: 28
                             text: manual.error
                             color: "#C93C3C"
-                            font { family: Theme.font; pixelSize: 11 }
+                            font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale) }
                         }
 
                         Rectangle { width: parent.width; height: 1; color: Theme.line }
@@ -346,12 +346,12 @@ PanelWindow {
                                 Text {
                                     text: I18n.tr("Time zone")
                                     color: Theme.ink
-                                    font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+                                    font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold }
                                 }
                                 Text {
                                     text: TimeSettings.zone.replace(/_/g, " ") + (TimeSettings.offset ? " · " + TimeSettings.offset : "")
                                     color: Theme.inkMuted
-                                    font { family: Theme.font; pixelSize: 11 }
+                                    font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale) }
                                 }
                             }
                             Icon {
@@ -398,7 +398,7 @@ PanelWindow {
                                         x: 10; anchors.verticalCenter: parent.verticalCenter
                                         text: parent.modelData.replace(/_/g, " ")
                                         color: parent.current ? Theme.accentDark : Theme.ink
-                                        font { family: Theme.font; pixelSize: 12; weight: parent.current ? Font.DemiBold : Font.Normal }
+                                        font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: parent.current ? Font.DemiBold : Font.Normal }
                                     }
                                     MouseArea {
                                         id: zoneMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -422,7 +422,7 @@ PanelWindow {
                         Text {
                             text: I18n.tr("Open calendar")
                             color: appMouse.containsMouse ? "white" : Theme.accentDark
-                            font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+                            font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold }
                             anchors.verticalCenter: parent.verticalCenter
                         }
                     }

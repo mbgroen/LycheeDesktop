@@ -46,7 +46,7 @@ PanelWindow {
                 elide: Text.ElideRight
                 text: I18n.tr("Nothing found for “%1”.").arg(ShellState.shelfQuery.trim())
                 color: Theme.inkMuted
-                font { family: Theme.font; pixelSize: 14 }
+                font { family: Theme.font; pixelSize: Math.round(14 * Theme.textScale) }
             }
 
             Repeater {
@@ -75,12 +75,12 @@ PanelWindow {
                         Text {
                             width: parent.width; elide: Text.ElideRight
                             text: row.modelData.name; color: Theme.ink
-                            font { family: Theme.font; pixelSize: 14; weight: Font.DemiBold }
+                            font { family: Theme.font; pixelSize: Math.round(14 * Theme.textScale); weight: Font.DemiBold }
                         }
                         Text {
                             width: parent.width; elide: Text.ElideRight
                             text: row.modelData.sub; color: Theme.inkMuted
-                            font { family: Theme.font; pixelSize: 12 }
+                            font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale) }
                         }
                     }
                     Text {
@@ -88,7 +88,7 @@ PanelWindow {
                         anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
                         text: "↵ " + (row.modelData.kind === "calc" ? I18n.tr("Copy") : row.modelData.kind === "action" ? I18n.tr("Run") : I18n.tr("Open"))
                         color: Theme.accentDark
-                        font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
+                        font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold }
                     }
                     MouseArea {
                         id: hover
@@ -116,7 +116,7 @@ PanelWindow {
                     Text {
                         text: I18n.tr("Open in Compass")
                         color: Theme.accentDark
-                        font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+                        font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold }
                         anchors.verticalCenter: parent.verticalCenter
                     }
                 }
@@ -124,7 +124,7 @@ PanelWindow {
                     anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
                     text: "Tab"
                     color: Theme.inkMuted
-                    font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
+                    font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold }
                 }
                 MouseArea {
                     id: more

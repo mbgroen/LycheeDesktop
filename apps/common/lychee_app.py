@@ -134,6 +134,8 @@ class Theme(QObject):
         self._watch = QFileSystemWatcher(self)
         self._dir.mkdir(parents=True, exist_ok=True)
         self._file = self._dir / "colors"
+        self._text_file = self._dir / "text-size"     # Settings → Appearance → Text size
+        self._text = 1.0
         # Watch the folder (the file may not exist yet) and the file itself
         # (a change to it does not count as a change of the folder).
         self._watch.addPath(str(self._dir))
@@ -142,8 +144,17 @@ class Theme(QObject):
         self._load()
 
     def _load(self):
-        if self._file.exists() and str(self._file) not in self._watch.files():
-            self._watch.addPath(str(self._file))
+        for f in (self._file, self._text_file):
+            if f.exists() and str(f) not in self._watch.files():
+                self._watch.addPath(str(f))
+        try:
+            text = float(self._text_file.read_text().strip())
+            text = text if 0.8 <= text <= 1.6 else 1.0
+        except (OSError, ValueError):
+            text = 1.0
+        if text != self._text:
+            self._text = text
+            self.changed.emit()
         try:
             c = json.loads(self._file.read_text())
             if all(re.fullmatch(r"#[0-9A-Fa-f]{6}", c.get(k, "")) for k in ("accent", "dark", "soft")):
@@ -164,6 +175,7 @@ class Theme(QObject):
     soft = Property(str, lambda self: self._colours["soft"], notify=changed)
     deep = Property(str, lambda self: self._colours.get("deep", self._colours["dark"]), notify=changed)  # under white text
     isDark = Property(bool, lambda self: self._colours.get("mode") == "dark", notify=changed)
+    textScale = Property(float, lambda self: self._text, notify=changed)   # every font size is multiplied by it
     ink = Property(str, lambda self: self._n("ink"), notify=changed)          # text
     muted = Property(str, lambda self: self._n("muted"), notify=changed)      # quieter text
     faint = Property(str, lambda self: self._n("faint"), notify=changed)      # hints

@@ -8,7 +8,7 @@ SettingsPage {
         wrapMode: Text.WordWrap
         bottomPadding: 16
         text: qsTr("The theme colours the top bar, the shelf, window frames and apps, and picks a matching wallpaper.")
-        font.family: "Inter"; font.pixelSize: 13; color: theme.muted
+        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.muted
     }
     Flow {
         width: parent.width
@@ -44,7 +44,7 @@ SettingsPage {
                     Rectangle { width: 16; height: 16; radius: 8; color: modelData.accent; anchors.verticalCenter: parent.verticalCenter }
                     Text {
                         text: modelData.name
-                        font.family: "Inter"; font.pixelSize: 14; font.weight: Font.DemiBold
+                        font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold
                         color: chosen ? modelData.accent : theme.ink
                     }
                 }
@@ -56,14 +56,14 @@ SettingsPage {
     Text {
         topPadding: 28; bottomPadding: 4
         text: qsTr("Light or dark")
-        font.family: "Inter"; font.pixelSize: 16; font.weight: Font.Bold; color: theme.ink
+        font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
     }
     Text {
         width: parent.width
         wrapMode: Text.WordWrap
         bottomPadding: 14
         text: qsTr("Dark mode gives the desktop, window frames and apps dark colours, and the landscape a night sky. Automatic is dark from 20:00 to 7:00.")
-        font.family: "Inter"; font.pixelSize: 13; color: theme.muted
+        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.muted
     }
     Seg {
         width: Math.min(parent.width, 420)
@@ -74,15 +74,40 @@ SettingsPage {
 
     Text {
         topPadding: 28; bottomPadding: 4
+        text: qsTr("Text size")
+        font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+    }
+    Text {
+        width: parent.width
+        wrapMode: Text.WordWrap
+        bottomPadding: 14
+        text: qsTr("For the desktop, window titles and apps. To make everything larger, buttons too, change the size in Screens.")
+        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.muted
+    }
+    Seg {
+        width: Math.min(parent.width, 520)
+        options: [{ value: "0.9", label: qsTr("Small") }, { value: "1", label: qsTr("Normal") },
+                  { value: "1.15", label: qsTr("Large") }, { value: "1.3", label: qsTr("Extra large") }]
+        value: look.textSize
+        onPicked: (value) => look.setTextSize(value)
+    }
+    Text {   // a line to see the size at once
+        topPadding: 12
+        text: qsTr("This is how text looks.")
+        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.ink
+    }
+
+    Text {
+        topPadding: 28; bottomPadding: 4
         text: qsTr("Background")
-        font.family: "Inter"; font.pixelSize: 16; font.weight: Font.Bold; color: theme.ink
+        font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
     }
     Text {
         width: parent.width
         wrapMode: Text.WordWrap
         bottomPadding: 14
         text: qsTr("The landscape of the theme, or a picture. Put your own pictures in the Pictures folder.")
-        font.family: "Inter"; font.pixelSize: 13; color: theme.muted
+        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.muted
     }
     Flow {
         width: parent.width
@@ -111,7 +136,7 @@ SettingsPage {
                     clip: true
                     Rectangle { width: parent.width * 1.4; height: 50; radius: 25; x: -20; y: 50; color: theme.accent; opacity: 0.55 }
                     Rectangle { width: parent.width * 1.2; height: 40; radius: 20; x: parent.width * 0.2; y: 64; color: theme.deep }
-                    Text { x: 10; y: 8; text: qsTr("Landscape"); font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold; color: theme.dark }
+                    Text { x: 10; y: 8; text: qsTr("Landscape"); font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.DemiBold; color: theme.dark }
                 }
                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: look.setWallpaper(modelData) }
             }

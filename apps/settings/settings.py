@@ -363,6 +363,24 @@ class Look(QObject):
             (CONFIG / "mode").write_text(mode + "\n")
             self._read()
 
+    # -- text size: one number every font size is multiplied by. The shell, our
+    # apps and lychee-theme (GTK, Qt, window titles) watch this file --
+    TEXT_SIZES = ("0.9", "1", "1.15", "1.3")
+
+    def _text_size(self):
+        try:
+            v = float((CONFIG / "text-size").read_text().strip())
+        except (OSError, ValueError):
+            return "1"
+        return "%g" % v if 0.8 <= v <= 1.6 else "1"
+
+    @Slot(str)
+    def setTextSize(self, value):
+        if value in self.TEXT_SIZES:
+            CONFIG.mkdir(parents=True, exist_ok=True)
+            (CONFIG / "text-size").write_text(value + "\n")
+            self.changed.emit()
+
     @Slot(str)
     def choose(self, name):
         if any(t["name"] == name for t in THEMES):
@@ -401,6 +419,7 @@ class Look(QObject):
     themes = Property("QVariantList", lambda self: THEMES, constant=True)
     name = Property(str, lambda self: self._name, notify=changed)
     mode = Property(str, lambda self: self._mode, notify=changed)
+    textSize = Property(str, _text_size, notify=changed)
     wallpaper = Property(str, _wallpaper, notify=changed)
 
 

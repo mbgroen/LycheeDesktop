@@ -15,6 +15,8 @@ if [ -z "$LYCHEE_TEST" ]; then
     # kanshi stops at once without a settings file (Settings writes it later)
     mkdir -p "$HOME/.config/kanshi" && touch "$HOME/.config/kanshi/config"
     /usr/bin/kanshi &
+    # No monitor (only a virtual screen for VNC): a size that suits a VNC window
+    python3 "${LYCHEE_DIR:-/usr/share/lychee}/session/lychee-screen-size" &
     /usr/bin/lxsession-xdg-autostart &
 fi
 

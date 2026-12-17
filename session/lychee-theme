@@ -138,6 +138,13 @@ esac
 gsettings set org.gnome.desktop.interface accent-color "$adw" 2>/dev/null || true
 if [ "$mode" = dark ]; then scheme=prefer-dark; else scheme=default; fi
 gsettings set org.gnome.desktop.interface color-scheme "$scheme" 2>/dev/null || true
+# Text size (Settings → Appearance), 1 = normal: GTK apps through the
+# text-scaling-factor, Qt apps through the font size below, window titles
+# through lychee-labwc.
+text="$(cat "$HOME/.config/lychee/text-size" 2>/dev/null)"
+case "$text" in 0.[89]*|1|1.*) ;; *) text=1 ;; esac
+gsettings set org.gnome.desktop.interface text-scaling-factor "$text" 2>/dev/null || true
+qtsize="$(awk -v t="$text" 'BEGIN { printf "%d", 11 * t + 0.5 }')"
 gtk4="${XDG_CONFIG_HOME:-$HOME/.config}/gtk-4.0"
 mkdir -p "$gtk4"
 if [ ! -s "$gtk4/gtk.css" ] || head -1 "$gtk4/gtk.css" | grep -q "Lychee Desktop"; then
@@ -158,9 +165,9 @@ for ct in qt5ct qt6ct; do
     scheme_now="$(sed -n 's/^color_scheme_path=//p' "$file" 2>/dev/null | head -1)"
     case "$scheme_now" in ""|/etc/xdg/qt*|*/themes/Lychee/qt/*) ;; *) continue ;; esac
     if [ "$ct" = qt5ct ]; then
-        font='"Inter,11,-1,5,50,0,0,0,0,0"'; fixed='"DejaVu Sans Mono,11,-1,5,50,0,0,0,0,0"'
+        font="\"Inter,$qtsize,-1,5,50,0,0,0,0,0\""; fixed="\"DejaVu Sans Mono,$qtsize,-1,5,50,0,0,0,0,0\""
     else
-        font='"Inter,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"'; fixed='"DejaVu Sans Mono,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"'
+        font="\"Inter,$qtsize,-1,5,400,0,0,0,0,0,0,0,0,0,0,1\""; fixed="\"DejaVu Sans Mono,$qtsize,-1,5,400,0,0,0,0,0,0,0,0,0,0,1\""
     fi
     mkdir -p "$config/$ct"
     cat > "$file.new" <<EOF
@@ -188,6 +195,9 @@ wheel_scroll_lines=3
 EOF
     mv "$file.new" "$file"
 done
+
+# Window titles in the text size: lychee-labwc writes labwc's settings again
+python3 "$(dirname "$0")/lychee-labwc" 2>/dev/null || true
 
 # labwc picks up the new window frames at once
 [ -n "${LABWC_PID:-}" ] && kill -HUP "$LABWC_PID" 2>/dev/null || true

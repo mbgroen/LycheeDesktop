@@ -27,16 +27,16 @@ ListView {
             spacing: 2
             Row {
                 spacing: 8
-                Text { text: row.modelData.package; font.family: "Inter"; font.pixelSize: 14; font.weight: Font.DemiBold; color: win.ink }
+                Text { text: row.modelData.package; font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold; color: win.ink }
                 Text {
                     anchors.baseline: parent.children[0].baseline
                     visible: !!row.modelData.version
                     // the short version; the full one while the pointer is on the row
                     text: (hover.containsMouse ? row.modelData.version : row.modelData.versionShort) || ""
-                    font.family: "Inter"; font.pixelSize: 12; color: win.muted
+                    font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: win.muted
                 }
             }
-            Text { width: parent.width; elide: Text.ElideRight; text: row.modelData.summary; font.family: "Inter"; font.pixelSize: 12; color: win.muted }
+            Text { width: parent.width; elide: Text.ElideRight; text: row.modelData.summary; font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: win.muted }
         }
         Btn {
             id: button
@@ -51,7 +51,7 @@ ListView {
             anchors { right: parent.right; rightMargin: 18; verticalCenter: parent.verticalCenter }
             visible: !!row.modelData.installed && !!row.modelData.keep
             text: qsTr("Required")
-            font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold; color: win.muted
+            font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.DemiBold; color: win.muted
         }
     }
 
@@ -63,6 +63,6 @@ ListView {
         wrapMode: Text.WordWrap
         text: win.query.trim().length < 2 ? qsTr("Search for any package by its name or what it does. Packages without an app, like libraries and tools for the terminal, are here too.")
                                           : qsTr("No packages found for “%1”.").arg(win.query.trim())
-        font.family: "Inter"; font.pixelSize: 14; color: win.muted
+        font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); color: win.muted
     }
 }

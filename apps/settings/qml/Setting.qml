@@ -22,14 +22,14 @@ Item {
             text: root.title
             width: parent.width
             wrapMode: Text.WordWrap
-            font.family: "Inter"; font.pixelSize: 14; font.weight: Font.DemiBold; color: theme.ink
+            font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold; color: theme.ink
         }
         Text {
             visible: root.hint !== ""
             text: root.hint
             width: parent.width
             wrapMode: Text.WordWrap
-            font.family: "Inter"; font.pixelSize: 12; color: theme.muted
+            font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
         }
     }
     Item {

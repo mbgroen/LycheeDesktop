@@ -138,7 +138,7 @@ Item {
                         Text {
                             anchors.centerIn: parent
                             text: row.index + 1
-                            font.family: "Inter"; font.pixelSize: 13; font.weight: Font.Bold
+                            font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); font.weight: Font.Bold
                             color: row.active ? "white" : root.muted
                         }
                     }
@@ -151,14 +151,14 @@ Item {
                         spacing: 1
                         Text {
                             text: row.modelData.title
-                            font.family: "Inter"; font.pixelSize: 14; font.weight: Font.DemiBold
+                            font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold
                             color: row.active ? theme.dark : root.ink
                         }
                         Text {
                             width: parent.width
                             elide: Text.ElideRight
                             text: row.modelData.short
-                            font.family: "Inter"; font.pixelSize: 12; color: root.muted
+                            font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: root.muted
                         }
                     }
                     MouseArea {
@@ -198,16 +198,16 @@ Item {
                 width: flick.width
                 spacing: 12
 
-                Text { text: root.p.title; font.family: "Inter"; font.pixelSize: 19; font.weight: Font.Bold; color: root.ink }
+                Text { text: root.p.title; font.family: "Inter"; font.pixelSize: Math.round(19 * theme.textScale); font.weight: Font.Bold; color: root.ink }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
                     lineHeight: 1.25
                     text: root.p.about
-                    font.family: "Inter"; font.pixelSize: 13; color: root.ink
+                    font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: root.ink
                 }
 
-                Text { text: qsTr("What you need"); font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold; color: root.muted }
+                Text { text: qsTr("What you need"); font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.DemiBold; color: root.muted }
                 Flow {
                     width: parent.width
                     spacing: 6
@@ -219,12 +219,12 @@ Item {
                             height: 26
                             radius: 13
                             color: theme.subtle
-                            Text { id: partText; anchors.centerIn: parent; text: modelData; font.family: "Inter"; font.pixelSize: 12; color: root.ink }
+                            Text { id: partText; anchors.centerIn: parent; text: modelData; font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: root.ink }
                         }
                     }
                 }
 
-                Text { text: qsTr("How to connect it"); font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold; color: root.muted }
+                Text { text: qsTr("How to connect it"); font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.DemiBold; color: root.muted }
                 Column {
                     width: parent.width
                     spacing: 6
@@ -236,13 +236,13 @@ Item {
                             Rectangle {
                                 width: 26; height: 26; radius: 13
                                 color: "#232740"
-                                Text { anchors.centerIn: parent; text: modelData[0]; font.family: "Inter"; font.pixelSize: 11; font.weight: Font.Bold; color: "white" }
+                                Text { anchors.centerIn: parent; text: modelData[0]; font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); font.weight: Font.Bold; color: "white" }
                             }
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: "<b>" + root.pinName(modelData[0]) + "</b>  ·  " + modelData[1]
                                 textFormat: Text.StyledText
-                                font.family: "Inter"; font.pixelSize: 13; color: root.ink
+                                font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: root.ink
                             }
                         }
                     }
@@ -275,7 +275,7 @@ Item {
                         anchors.top: parent.top
                         anchors.margins: 14
                         text: root.p.code
-                        font.family: "DejaVu Sans Mono"; font.pixelSize: 12
+                        font.family: "DejaVu Sans Mono"; font.pixelSize: Math.round(12 * theme.textScale)
                         color: "#E8EAF2"
                         wrapMode: Text.WrapAnywhere
                     }
@@ -297,7 +297,7 @@ Item {
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
-                    font.family: "Inter"; font.pixelSize: 12; color: root.muted
+                    font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: root.muted
                     text: qsTr("Tip: connect everything before you start the code, and always put a resistor in front of an LED.")
                 }
             }

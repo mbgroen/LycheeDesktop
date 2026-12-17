@@ -38,13 +38,13 @@ Item {
                         spacing: 8
                         Text {
                             text: item.modelData.name
-                            font.family: "Inter"; font.pixelSize: 15; font.weight: Font.Bold
+                            font.family: "Inter"; font.pixelSize: Math.round(15 * theme.textScale); font.weight: Font.Bold
                             color: item.modelData.on ? theme.dark : root.ink
                         }
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             text: item.modelData.pins
-                            font.family: "Inter"; font.pixelSize: 11; color: root.muted
+                            font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: root.muted
                         }
                         Rectangle {
                             visible: item.modelData.restart
@@ -58,7 +58,7 @@ Item {
                                 id: badge
                                 anchors.centerIn: parent
                                 text: qsTr("after restart")
-                                font.family: "Inter"; font.pixelSize: 10; font.weight: Font.DemiBold
+                                font.family: "Inter"; font.pixelSize: Math.round(10 * theme.textScale); font.weight: Font.DemiBold
                                 color: theme.accent
                             }
                         }
@@ -67,7 +67,7 @@ Item {
                         width: parent.width
                         wrapMode: Text.WordWrap
                         text: item.modelData.about
-                        font.family: "Inter"; font.pixelSize: 12; color: root.muted
+                        font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: root.muted
                     }
                 }
 
@@ -103,7 +103,7 @@ Item {
             anchors.rightMargin: 12
             anchors.verticalCenter: parent.verticalCenter
             wrapMode: Text.WordWrap
-            font.family: "Inter"; font.pixelSize: 12
+            font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale)
             color: interfaces.needsRestart ? "white" : root.muted
             text: interfaces.needsRestart
                 ? qsTr("Restart the Pi to make the change work.")

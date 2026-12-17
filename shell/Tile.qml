@@ -44,13 +44,13 @@ Rectangle {
             width: parent.width; elide: Text.ElideRight
             text: root.title
             color: Theme.ink
-            font { family: Theme.font; pixelSize: 14; weight: Font.DemiBold }
+            font { family: Theme.font; pixelSize: Math.round(14 * Theme.textScale); weight: Font.DemiBold }
         }
         Text {
             width: parent.width; elide: Text.ElideRight
             text: root.subtitle
             color: root.on ? Theme.accentDark : Theme.inkMuted
-            font { family: Theme.font; pixelSize: 12 }
+            font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale) }
         }
     }
 

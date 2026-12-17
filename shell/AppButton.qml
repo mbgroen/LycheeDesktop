@@ -57,7 +57,7 @@ Item {
             anchors.centerIn: parent
             text: root.name
             color: Theme.onInk
-            font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+            font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.Medium }
         }
     }
 
