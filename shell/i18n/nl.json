@@ -206,5 +206,7 @@
   "Close all windows": "Alle vensters sluiten",
   "Open the Wastebasket": "Prullenmand openen",
   "Empty the Wastebasket": "Prullenmand legen",
-  "Wastebasket": "Prullenmand"
+  "Wastebasket": "Prullenmand",
+  "No speakers": "Geen luidsprekers",
+  "No speakers: connect them over USB, Bluetooth or a monitor's HDMI": "Geen luidsprekers: sluit ze aan via USB, Bluetooth of de HDMI van een monitor"
 }
