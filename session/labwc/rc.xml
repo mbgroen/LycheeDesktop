@@ -3,6 +3,9 @@
 <labwc_config>
   <core>
     <gap>8</gap>
+    <!-- Keep Xwayland once it runs: apps as root (GParted) are let in when the
+         session starts (labwc/autostart), and a new Xwayland would forget that -->
+    <xwaylandPersistence>yes</xwaylandPersistence>
   </core>
   <theme>
     <!-- Lychee window frames, made by lychee-theme in ~/.local/share/themes/Lychee -->
