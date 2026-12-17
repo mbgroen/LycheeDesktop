@@ -7,7 +7,8 @@
 # without them ("Use custom" offers none), it starts Setup on the screen
 # (apps/setup), which asks for the language, Wi-Fi and the first person.
 #
-# Runs on a Raspberry Pi with Raspberry Pi OS (arm64), as root:
+# Runs as root on a 64-bit Arm machine: a Raspberry Pi with Raspberry Pi OS,
+# or the GitHub Arm runner of .github/workflows/image.yml (for every release):
 #
 #   sudo tools/build-image.sh <lychee-desktop.deb> <output folder>        → .img.zst
 #   sudo tools/build-image.sh --xz <lychee-desktop.deb> <output folder>   → .img.xz (smaller, ~6× slower)
@@ -22,7 +23,7 @@ if [ "${1:-}" = --xz ]; then pack=xz; shift; fi
 deb="$(readlink -f "${1:?Usage: $0 [--xz] <lychee-desktop.deb> <output folder>}")"
 out="$(readlink -f "${2:?Usage: $0 [--xz] <lychee-desktop.deb> <output folder>}")"
 [ "$(id -u)" = 0 ] || { echo "Run this with sudo." >&2; exit 1; }
-[ "$(uname -m)" = aarch64 ] || { echo "Run this on a 64-bit Raspberry Pi." >&2; exit 1; }
+[ "$(uname -m)" = aarch64 ] || { echo "Run this on a 64-bit Arm machine, like a Raspberry Pi." >&2; exit 1; }
 [ -f "$deb" ] || { echo "Package not found: $deb" >&2; exit 1; }
 packer=zstd; [ "$pack" = xz ] && packer=xz
 for tool in parted sfdisk resize2fs dumpe2fs e2fsck losetup fstrim "$packer"; do

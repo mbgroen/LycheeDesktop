@@ -288,7 +288,9 @@ Because Lite has no desktop, Lychee brings everything it needs itself (see §5.3
 
 The image keeps the first-start setup of Raspberry Pi OS (cloud-init), so Raspberry Pi Imager can set the user, password, Wi-Fi, SSH, time zone and keyboard when it offers its settings. A small list for Imager on our GitHub Pages lets Imager show "Lychee Desktop" as a choice with those settings.
 
-**Releases.** Making a tag and release on GitHub (for example `v0.2.0`) starts a build in GitHub Actions on an Arm runner: the package and the image are built and attached to the release as downloads, with checksums. A file may be 2 GB at most; a compressed image fits.
+**Releases.** Publishing a release on GitHub (for example `v0.8.0`) starts `.github/workflows/image.yml` on a GitHub Arm runner (`ubuntu-24.04-arm`, free for public projects): it builds the package and runs `tools/build-image.sh`, and attaches the `.img.zst` and its `.sha256` to the release as downloads. A file may be 2 GB at most; the packed image is about 1.5 GB. Started by hand (Actions → Image → Run workflow), it keeps the image as a download of the run for a week, for a test image without a release. Building on the test Pi still works for trying a change quickly.
+
+**Wi-Fi without a cable (planned).** Setup is reachable over VNC, but only once the Pi is on the network, and a freshly written card knows no Wi-Fi: without a network cable or a screen nobody can reach Setup. The plan: when the Pi starts Setup and has no network after about a minute, it opens a Wi-Fi network of its own (NetworkManager's hotspot, "Lychee-Setup-" with the last characters of its serial number, a password printed in the documentation and on the Setup screen). You connect a laptop, tablet or phone to it and open VNC at the Pi's address in that network; Setup's Wi-Fi step then joins your own network and the hotspot goes away. A second way, for those who write the card on a computer: a small file on the card's boot partition (`lychee-wifi.txt`, or cloud-init's `network-config`, which the image already reads) with the network name and password, picked up at the first start. Until then, the owner's test cards get the Wi-Fi settings copied from the test Pi after writing.
 
 **Before the first test image:**
 
@@ -344,7 +346,7 @@ LycheeDesktop/
 | **5. Market** | Installing apps | Market, update notifications | ✓ done (the `lychee-apps` metapackage still to come) |
 | **5b. Languages** | Lychee in every Raspberry Pi OS language | English source texts with translations for the shell and our own apps, following the system language | in progress: English and Dutch for the shell and all our apps; more languages welcome |
 | **5c. Help** | Help for every app of our own | A Help button in each app that shows its help offline, in the system language, from the same Markdown files that are readable on GitHub (§3.3) | planned |
-| **6. Beta** | Testing with others | Image based on Raspberry Pi OS Lite and releases built by GitHub Actions (§5.4), public beta, tests on Pi 4 and Pi 5, every way to install on a fresh card | in progress: a first test image started on a Pi 5 |
+| **6. Beta** | Testing with others | Image based on Raspberry Pi OS Lite and releases built by GitHub Actions (§5.4), Setup over Wi-Fi without a cable (the Pi's own hotspot, §5.4), public beta, tests on Pi 4 and Pi 5, every way to install on a fresh card | in progress: a first test image started on a Pi 5; the image is built by GitHub for every release; Wi-Fi without a cable planned |
 
 ---
 
