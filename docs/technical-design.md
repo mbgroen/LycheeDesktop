@@ -124,6 +124,8 @@ A page that exists already is reused (one QML component), not built a second tim
 
 The first version (0.3.0) has Appearance, Screens (also the size of the desktop over VNC when no screen is connected; kept per set of screens in the kanshi settings), Login and start, Language and region, Remote access and About this Pi. The theme is chosen here (and in Compass); the quick panel has a button that opens Settings. 0.4.0 adds Mouse and keyboard (pointer speed, double-click, natural scrolling, left-handed, tap to click, pointer size, key repeat), Performance (the USB current limit on a Pi 5, a GPIO case fan on a Pi 4), changing your password (through `passwd`, so it asks for the current one) and the background (the landscape of the theme, a picture from Pictures, or one of the Raspberry Pi wallpapers: the package depends on `rpd-wallpaper` and `rpd-wallpaper-trixie`, which hold only the pictures). Mouse and keyboard choices are kept in `~/.config/lychee/input.json`; `session/lychee-labwc` puts them into a copy of our labwc settings in `~/.config/lychee/labwc`, which the session starts with, and labwc applies a change at once. Still to come: Printers (Lite has no CUPS), Keyboard shortcuts and the overlay file system (it needs extra packages).
 
+**Help in every app.** Each app of our own gets a help of its own, with screenshots, that also works offline. The help is one Markdown file per language next to the app (`apps/<app>/help/en.md`, `nl.md`, with its pictures in `apps/<app>/help/images`). The app shows it behind a Help button, with Qt's own Markdown support, in the language of the system; on GitHub the same file is readable as it is, and the README links to it. So the help is written once and stays with the app it belongs to. Translations work as for the texts: a missing language falls back to English.
+
 Pi Lab and Settings share code in `apps/common`: the theme colours, languages and helpers (`lychee_app.py`) and the controls (`qml/`); the interfaces (`interfaces.py`, `InterfaceSwitches.qml`) are there too, for Setup later, with shared translations in `apps/common/i18n`.
 
 ### 3.4 Utilities for the Pi
@@ -318,6 +320,7 @@ LycheeDesktop/
 | **4. Maker** | Pi features | Pi Lab, Settings (our own Control Centre), boot and storage, Camera Studio | in progress: Pi Lab with pin map, PWM, interfaces and starter projects |
 | **5. Market** | Installing apps | Market, update notifications | ✓ done (the `lychee-apps` metapackage still to come) |
 | **5b. Languages** | Lychee in every Raspberry Pi OS language | English source texts with translations for the shell and our own apps, following the system language | in progress: English and Dutch for the shell and all our apps; more languages welcome |
+| **5c. Help** | Help for every app of our own | A Help button in each app that shows its help offline, in the system language, from the same Markdown files that are readable on GitHub (§3.3) | planned |
 | **6. Beta** | Testing with others | Image based on Raspberry Pi OS Lite and releases built by GitHub Actions (§5.4), public beta, tests on Pi 4 and Pi 5, every way to install on a fresh card | in progress: a first test image started on a Pi 5 |
 
 ---
@@ -349,6 +352,7 @@ LycheeDesktop/
 - [x] **Licence: GPL-3.0-or-later** — 16 December 2026
 - [x] **The repository is English; English is the source language of the interface** — 16 December 2026
 - [x] **Code editor: Geany, or VS Code when it is installed** (instead of Thonny) — 16 December 2026
+- [x] **Every app of our own gets a help with screenshots, built into the app so it works offline, from Markdown files that are also readable on GitHub** — 17 December 2026
 - [ ] A domain name for the package repository (optional)
 - [ ] Extend the themes to 5–6 (later)
 - [ ] Minimum: **2 GB** or **4 GB** of memory?
