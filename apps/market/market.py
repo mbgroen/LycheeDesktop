@@ -68,10 +68,28 @@ def apt_names():
     return set(out.stdout.split())
 
 
+# Packages Market never offers to remove: the desktop itself.
+KEEP = {"lychee-desktop"}
+
+
 def installed_packages():
-    out = subprocess.run(["dpkg-query", "-W", "-f", "${Package} ${db:Status-Status}\n"],
+    """The installed packages, with their versions: {package: version}."""
+    out = subprocess.run(["dpkg-query", "-W", "-f", "${Package} ${Version} ${db:Status-Status}\n"],
                          capture_output=True, text=True)
-    return {l.split()[0] for l in out.stdout.splitlines() if l.endswith(" installed")}
+    found = {}
+    for line in out.stdout.splitlines():
+        parts = line.split()
+        if len(parts) == 3 and parts[2] == "installed":
+            found[parts[0]] = parts[1]
+    return found
+
+
+def candidate_version(package):
+    """The version apt would install, or ""."""
+    out = subprocess.run(["apt-cache", "policy", "--", package], capture_output=True, text=True,
+                         env={**os.environ, "LC_ALL": "C"})
+    m = re.search(r"^\s*Candidate:\s*(\S+)", out.stdout, re.M)
+    return m.group(1) if m and m.group(1) != "(none)" else ""
 
 
 def pending_updates():
@@ -162,7 +180,7 @@ class Market(QObject):
         self._langs = [l.replace("-", "_") for l in system_languages()]
         self._apps = []
         self._by_pkg = {}
-        self._installed = set()
+        self._installed = {}
         self._ready = False
         self._busy = ""         # the package being installed or removed ("" = none)
         self._action = ""
@@ -262,11 +280,19 @@ class Market(QObject):
     def details(self, package):
         a = self._by_pkg.get(package)
         if not a:
-            return {"package": package, "name": package, "summary": "", "description": "", "icon": "",
-                    "homepage": "", "screenshot": "", "installed": package in self._installed, "source": ""}
+            return self._versions({"package": package, "name": package, "summary": "", "description": "", "icon": "",
+                                   "homepage": "", "screenshot": "", "installed": package in self._installed, "source": ""})
         d = dict(a)
         d["installed"] = package in self._installed
         d["source"] = a.get("source") or "Debian"
+        return self._versions(d)
+
+    def _versions(self, d):
+        """Add the installed version, the version apt offers, and whether it may be removed."""
+        package = d["package"]
+        d["version"] = self._installed.get(package, "")
+        d["candidate"] = candidate_version(package)
+        d["keep"] = package in KEEP
         return d
 
     @Slot(str)
@@ -284,7 +310,8 @@ class Market(QObject):
                 name, _sep, summary = line.partition(" - ")
                 rows.append((0 if name.startswith(q.lower()) else 1, name, summary))
             rows.sort()
-            self.packagesFound.emit([{"package": n, "summary": s, "installed": n in self._installed}
+            self.packagesFound.emit([{"package": n, "summary": s, "installed": n in self._installed,
+                                      "version": self._installed.get(n, ""), "keep": n in KEEP}
                                      for _r, n, s in rows[:200]])
         threading.Thread(target=work, daemon=True).start()
 

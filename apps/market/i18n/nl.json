@@ -50,5 +50,8 @@
   "Updating did not work: %1": "Bijwerken lukte niet: %1",
   "Wait until the other change is finished.": "Wacht tot de andere wijziging klaar is.",
   "Website": "Website",
-  "You are not allowed to install software. Ask the owner of this Pi.": "Je mag geen software installeren. Vraag het de eigenaar van deze Pi."
+  "You are not allowed to install software. Ask the owner of this Pi.": "Je mag geen software installeren. Vraag het de eigenaar van deze Pi.",
+  "Installed · %1": "Geïnstalleerd · %1",
+  "Version %1": "Versie %1",
+  "Required": "Vereist"
 }

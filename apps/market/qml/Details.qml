@@ -49,7 +49,16 @@ Flickable {
                     Rectangle {
                         visible: !!page.app.installed
                         height: 22; radius: 11; width: instText.implicitWidth + 16; color: theme.soft
-                        Text { id: instText; anchors.centerIn: parent; text: qsTr("Installed"); font.family: "Inter"; font.pixelSize: 11; font.weight: Font.DemiBold; color: theme.dark }
+                        Text {
+                            id: instText; anchors.centerIn: parent
+                            text: page.app.version ? qsTr("Installed · %1").arg(page.app.version) : qsTr("Installed")
+                            font.family: "Inter"; font.pixelSize: 11; font.weight: Font.DemiBold; color: theme.dark
+                        }
+                    }
+                    Rectangle {
+                        visible: !page.app.installed && !!page.app.candidate
+                        height: 22; radius: 11; width: verText.implicitWidth + 16; color: "#F1F2F6"
+                        Text { id: verText; anchors.centerIn: parent; text: qsTr("Version %1").arg(page.app.candidate || ""); font.family: "Inter"; font.pixelSize: 11; font.weight: Font.DemiBold; color: win.muted }
                     }
                 }
             }
@@ -70,7 +79,7 @@ Flickable {
                     onClicked: market.open(win.open)
                 }
                 Btn {
-                    visible: !!page.app.installed && !page.mine
+                    visible: !!page.app.installed && !page.mine && !page.app.keep
                     label: confirm ? qsTr("Really remove?") : qsTr("Remove")
                     property bool confirm: false
                     onClicked: { if (confirm) { confirm = false; market.remove(win.open) } else { confirm = true; forget.restart() } }

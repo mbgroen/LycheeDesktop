@@ -25,16 +25,32 @@ ListView {
         Column {
             anchors { left: parent.left; leftMargin: 14; right: button.left; rightMargin: 12; verticalCenter: parent.verticalCenter }
             spacing: 2
-            Text { text: row.modelData.package; font.family: "Inter"; font.pixelSize: 14; font.weight: Font.DemiBold; color: win.ink }
+            Row {
+                spacing: 8
+                Text { text: row.modelData.package; font.family: "Inter"; font.pixelSize: 14; font.weight: Font.DemiBold; color: win.ink }
+                Text {
+                    anchors.baseline: parent.children[0].baseline
+                    visible: !!row.modelData.version
+                    text: row.modelData.version || ""
+                    font.family: "Inter"; font.pixelSize: 12; color: win.muted
+                }
+            }
             Text { width: parent.width; elide: Text.ElideRight; text: row.modelData.summary; font.family: "Inter"; font.pixelSize: 12; color: win.muted }
         }
         Btn {
             id: button
             anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
-            visible: market.busy !== row.modelData.package
+            visible: market.busy !== row.modelData.package && !(row.modelData.installed && row.modelData.keep)
             primary: !row.modelData.installed
             label: row.modelData.installed ? qsTr("Remove") : qsTr("Install")
             onClicked: row.modelData.installed ? market.remove(row.modelData.package) : market.install(row.modelData.package)
+        }
+        // The desktop itself cannot be removed here: say so instead of a button.
+        Text {
+            anchors { right: parent.right; rightMargin: 18; verticalCenter: parent.verticalCenter }
+            visible: !!row.modelData.installed && !!row.modelData.keep
+            text: qsTr("Required")
+            font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold; color: win.muted
         }
     }
 
