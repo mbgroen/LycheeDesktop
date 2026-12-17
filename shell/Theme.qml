@@ -131,7 +131,9 @@ Singleton {
     // Colours that change with light or dark (the same in every theme)
     readonly property color ink: isDark ? "#E8E9F0" : "#1C2033"            // text
     readonly property color inkMuted: isDark ? "#A6AABB" : "#5B6072"       // quieter text
-    readonly property color labelInk: isDark ? "#1C2033" : "#FFFFFF"          // text on an ink background (labels)
+    // Labels (the shelf, the top bar) are glass with ink text for now; still to
+    // decide: glass, or the theme colour with white text (docs/technical-design.md).
+    readonly property color labelInk: ink
     readonly property color faint: isDark ? "#767B90" : "#A0A3B1"          // hints, disabled
     readonly property color card: isDark ? "#2A2D44" : "#FFFFFF"           // a card on a panel
     readonly property color subtle: isDark ? "#30334B" : "#F3F4F8"         // fields, quiet blocks

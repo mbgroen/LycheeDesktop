@@ -205,7 +205,8 @@ PanelWindow {
         Rectangle {
             anchors.fill: parent
             radius: 8
-            color: Theme.ink
+            color: Theme.glassHover          // glass, like the pills of the top bar
+            border.color: Theme.glassBorder
             Text {
                 id: hintLabel
                 anchors.centerIn: parent
