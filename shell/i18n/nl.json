@@ -208,5 +208,10 @@
   "Empty the Wastebasket": "Prullenmand legen",
   "Wastebasket": "Prullenmand",
   "No speakers": "Geen luidsprekers",
-  "No speakers: connect them over USB, Bluetooth or a monitor's HDMI": "Geen luidsprekers: sluit ze aan via USB, Bluetooth of de HDMI van een monitor"
+  "No speakers: connect them over USB, Bluetooth or a monitor's HDMI": "Geen luidsprekers: sluit ze aan via USB, Bluetooth of de HDMI van een monitor",
+  "Rename": "Naam wijzigen",
+  "Move to the Wastebasket": "Naar de prullenmand",
+  "New folder": "Nieuwe map",
+  "New text file": "Nieuw tekstbestand",
+  "Open the desktop folder": "Bureaubladmap openen"
 }

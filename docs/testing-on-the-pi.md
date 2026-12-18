@@ -66,6 +66,15 @@ Typing in the search field of the Dock shows the best results right above the Do
 
 Type to search, choose with the arrow keys and open with Enter. Compass works out a sum like `12*7`; Enter copies the result.
 
+## Desktop icons
+
+What is in your desktop folder shows on the background: `~/Desktop`, or the name in your language (`xdg-user-dir DESKTOP` tells which). One click selects, a double click or Enter opens, Escape or a click on the empty desktop deselects; F2 renames and Delete moves to the Wastebasket. Right click on the desktop for a new folder or text file, on an icon to open, rename or throw it away. Select several with Ctrl+click, Shift+click or a box drawn on the empty desktop, and drag them together. Drag files from Files onto the desktop or onto a folder on it, or icons to Files or the Wastebasket. Settings → Appearance → Wastebasket → On the desktop puts the Wastebasket on the desktop. A new or removed file shows within a few seconds. Putting a few things there to try it:
+
+```bash
+d=$(xdg-user-dir DESKTOP); mkdir -p "$d/A folder"; echo hello > "$d/A note.txt"
+cp /usr/share/applications/chromium.desktop "$d/"     # an app launcher: shows the app's icon and starts it
+```
+
 ## Quick panel and notifications
 
 Click the pill at the top right with temperature, Wi-Fi, sound and the bell. There you find Wi-Fi (with the list of networks behind the arrow), Do not disturb, the volume, how the Pi is doing and your notifications.

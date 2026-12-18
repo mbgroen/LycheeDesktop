@@ -118,8 +118,9 @@ ShellRoot {
             required property var modelData
 
             Wallpaper { screen: perScreen.modelData }
-            // The top bar and the shelf only on the main screen (and its mirrors)
+            // The top bar, the shelf and the desktop icons only on the main screen (and its mirrors)
             readonly property bool bars: ShellState.showsBars(modelData)
+            Desktop { screen: perScreen.modelData; visible: perScreen.bars }
             TopBar { screen: perScreen.modelData; visible: perScreen.bars }
             Shelf { screen: perScreen.modelData; visible: perScreen.bars }
             ShelfResults { screen: perScreen.modelData; visible: perScreen.bars && ShellState.shelfQuery.trim() !== "" }

@@ -181,4 +181,12 @@ SettingsPage {
             onClicked: look.setTrashInDock(!look.trashInDock)
         }
     }
+    Setting {
+        title: qsTr("On the desktop")
+        hint: qsTr("As an icon on the desktop: double-click to open it, right-click to empty it, or drop files on it.")
+        Switch {
+            on: look.trashOnDesktop
+            onClicked: look.setTrashOnDesktop(!look.trashOnDesktop)
+        }
+    }
 }
