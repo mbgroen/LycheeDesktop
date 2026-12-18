@@ -319,7 +319,12 @@ PanelWindow {
             visible: root.menuOpen
             x: Math.max(8, Math.min(desk.width - width - 8, root.menuAt.x))
             y: Math.max(8, Math.min(desk.height - height - 8, root.menuAt.y))
-            width: Math.max(180, menuColumn.implicitWidth + 12)
+            // As wide as the longest line (measured, since the rows take their width from the menu)
+            width: Math.max(180, root.menuItems.reduce((w, it) => Math.max(w, menuFont.advanceWidth(it.text)), 0) + 36)
+            FontMetrics {
+                id: menuFont
+                font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.Medium }
+            }
             height: menuColumn.implicitHeight + 12
             radius: 14
             color: Theme.glassHover

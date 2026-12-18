@@ -242,7 +242,12 @@ PanelWindow {
         readonly property var b: root.menuButton
         x: !b ? 0 : Math.max(0, Math.min(root.width - width, b.mapToItem(root.contentItem, b.width / 2, 0).x - width / 2))
         anchors { bottom: shelf.top; bottomMargin: 8 }
-        width: Math.max(180, items.implicitWidth + 12)
+        // As wide as the longest line (measured, since the rows take their width from the menu)
+        width: Math.max(180, (b ? b.menuItems : []).reduce((w, it) => Math.max(w, menuFont.advanceWidth(it.text)), 0) + 36)
+        FontMetrics {
+            id: menuFont
+            font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.Medium }
+        }
         height: items.implicitHeight + 12
         radius: 14
         color: Theme.glassHover
