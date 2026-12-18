@@ -2,7 +2,8 @@
 """Show the Wastebasket in Files (PCManFM), or not.
 
 Raspberry Pi OS turns it off in Files because its own desktop shows the
-Wastebasket as an icon on the desktop; Lychee Desktop has no desktop icons.
+Wastebasket as an icon on the desktop; in Lychee Desktop that icon is a choice
+of its own (Settings > Appearance), so Files shows it by default.
 
   lychee-files-trash on | off   show it, or not
   lychee-files-trash status     prints on or off

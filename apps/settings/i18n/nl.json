@@ -282,5 +282,7 @@
   "In Files": "In Bestanden",
   "In the list on the left of Files. Files that are open show it the next time you open them.": "In de lijst links in Bestanden. Een venster van Bestanden dat al open is, toont hem de volgende keer.",
   "In the Dock": "In het Dock",
-  "At the end of the Dock: click to open it, right-click to empty it, or drop files on it.": "Aan het eind van het Dock: klik om hem te openen, rechtsklik om hem te legen, of sleep er bestanden op."
+  "At the end of the Dock: click to open it, right-click to empty it, or drop files on it.": "Aan het eind van het Dock: klik om hem te openen, rechtsklik om hem te legen, of sleep er bestanden op.",
+  "On the desktop": "Op het bureaublad",
+  "As an icon on the desktop: double-click to open it, right-click to empty it, or drop files on it.": "Als pictogram op het bureaublad: dubbelklik om hem te openen, rechtsklik om hem te legen, of sleep er bestanden op."
 }

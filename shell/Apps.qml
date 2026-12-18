@@ -104,6 +104,16 @@ Singleton {
         onLoaded: root.dockTrash = text().trim() === "on"
         onLoadFailed: root.dockTrash = false
     }
+    // The Wastebasket as an icon on the desktop: ~/.config/lychee/desktop-trash says "on"
+    // (Settings > Appearance)
+    property bool desktopTrash: false
+    FileView {
+        path: Theme.home + "/.config/lychee/desktop-trash"
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: root.desktopTrash = text().trim() === "on"
+        onLoadFailed: root.desktopTrash = false
+    }
 
     function reset() { saved = null; dockFile.setText("default\n"); }
 
