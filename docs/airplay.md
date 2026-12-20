@@ -1,0 +1,28 @@
+# AirPlay speakers
+
+Lychee Desktop can play its sound on AirPlay speakers in your network: AV receivers and speakers with AirPlay (Yamaha, Denon, Marantz, Pioneer, Onkyo and more) and an AirPort Express. Everything the Pi plays can go there, from Music, the web browser (Apple Music, Spotify) or any other app.
+
+**Not yet: Macs, Apple TVs and HomePods.** These only accept AirPlay 2, with a one-time pairing that the Pi's AirPlay part (PipeWire) cannot do. They refuse the Pi whatever their settings say, also with "Everyone" allowed. Music leaves them out of its list. AirPlay 2 is on the [roadmap](technical-design.md#7-roadmap).
+
+## Turning it on
+
+1. Click the speaker button in Music's player bar, or open the quick panel (the icons at the top right) and click **Sound · …**.
+2. Turn on **AirPlay speakers**. After a few seconds the AirPlay speakers in your network appear in the list.
+3. Click the speaker you want. The sound goes there about 2 seconds later; AirPlay always waits a little before it plays. A receiver may switch itself on and change to its AirPlay input.
+
+Music and the quick panel use the same setting, so both show the same speaker. The volume slider in either place sets the **speaker's own volume**: the receiver turns its own volume up or down. There is one volume, not one on the Pi and another on the speaker.
+
+## A password
+
+Some speakers can be set to ask for an AirPlay password. The first time you choose such a speaker in Music, it asks for the password. Music checks it with the speaker, and the Pi keeps it in `~/.config/lychee/airplay-passwords`, a file only you can read. You only type it once; after that it just plays. When you change the password on the speaker, Music asks for the new one.
+
+## The music never jumps to another speaker
+
+When the speaker Music plays on goes away (switched off, out of range, AirPlay turned off) or refuses the Pi, Music stops. It never moves the music on its own to another speaker, which might be in a room where someone sleeps. To play elsewhere, choose that speaker yourself. Music only contacts the speaker you choose; the others hear nothing from the Pi.
+
+## When you hear nothing
+
+- **The speaker is not in Music's list:** check that AirPlay speakers is on, and that the Pi and the speaker are in the same network. Avahi (`avahi-daemon`) must be running on the Pi; it comes with Lychee Desktop. A Mac, Apple TV or HomePod is left out on purpose (see above).
+- **Music says the speaker does not allow this Pi:** the speaker only lets in certain devices. Look in its settings (or its app) for who may use AirPlay, and allow everyone in the network.
+- **Very quiet:** turn the volume up in Music or the quick panel; that is the speaker's own volume.
+- **The receiver plays something else:** switch it to its AirPlay or network input.

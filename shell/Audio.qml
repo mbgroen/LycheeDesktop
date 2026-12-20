@@ -37,7 +37,8 @@ Singleton {
     function choose(n) { Pipewire.preferredDefaultAudioSink = n; }
 
     // AirPlay speakers: ~/.config/lychee/airplay says "on". Then a second, small
-    // PipeWire runs session/pipewire-airplay.conf, which finds AirPlay speakers on
+    // PipeWire runs session/pipewire-airplay.conf (through session/lychee-airplay),
+    // which finds AirPlay speakers on
     // the network and adds them as outputs; it stops with the switch or the session.
     property bool airplay: false
     FileView {
@@ -54,6 +55,8 @@ Singleton {
     }
     Process {
         running: root.airplay
-        command: ["pipewire", "-c", Theme.lycheeDir + "/session/pipewire-airplay.conf"]
+        // session/lychee-airplay runs PipeWire with pipewire-airplay.conf, plus the
+        // passwords some speakers ask for (Music keeps those)
+        command: ["python3", Theme.lycheeDir + "/session/lychee-airplay"]
     }
 }
