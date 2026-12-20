@@ -46,7 +46,7 @@ Find, install and remove software: the apps from Debian's catalogue, Raspberry P
 
 ### Music
 
-Internet radio, the music in your Music folder and the music on media servers in your network, in the colours of your theme. Radio comes from [radio-browser.info](https://www.radio-browser.info), a free list of some 50,000 stations: the popular stations of your country, a search of all of them, and your favourites. **My music** shows your albums with their covers. Media servers (DLNA/UPnP: a NAS, Plex, Jellyfin) appear on their own in the side bar. The sound plays on the speaker chosen in the quick panel, so also on AirPlay speakers. Apple Music and Spotify play in the web browser, to the same speakers.
+Internet radio, the music in your Music folder and the music on media servers in your network, in the colours of your theme. Radio comes from [radio-browser.info](https://www.radio-browser.info), a free list of some 50,000 stations: the popular stations of your country, a search of all of them, and your favourites. **My music** shows your albums with their covers. Media servers (DLNA/UPnP: a NAS, Plex, Jellyfin) appear on their own in the side bar. Choose the speaker in the player bar or in the quick panel (they are the same setting), AirPlay speakers included; the volume slider sets the speaker's own volume. Apple Music and Spotify play in the web browser, to the same speakers.
 
 ### Settings
 

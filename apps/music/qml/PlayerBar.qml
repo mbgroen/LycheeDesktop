@@ -137,7 +137,7 @@ Rectangle {
             width: Math.min(outRow.implicitWidth + 24, 170)
             height: 36
             radius: 18
-            color: outArea.containsMouse ? theme.soft : theme.field
+            color: outArea.containsMouse || speakerMenu.open ? theme.soft : theme.field
             Row {
                 id: outRow
                 anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
@@ -147,18 +147,24 @@ Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
                     width: Math.min(implicitWidth, 120)
                     elide: Text.ElideRight
-                    text: output.name || qsTr("Choose a speaker")
+                    text: speakers.name || qsTr("Choose a speaker")
                     font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.Medium; color: win.ink
                 }
             }
-            MouseArea { id: outArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: output.choose() }
+            MouseArea { id: outArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: speakerMenu.open = !speakerMenu.open }
         }
-        Icon { path: win.icons.speaker; size: 16; color: win.muted; anchors.verticalCenter: parent.verticalCenter }
+        // The volume of the speaker itself (an AirPlay speaker's own volume moves along)
+        Icon {
+            path: speakers.muted || speakers.volume === 0 ? "M5 9h3l5-4v14l-5-4H5zM17 9l5 6M22 9l-5 6" : win.icons.speaker
+            size: 16; color: win.muted; anchors.verticalCenter: parent.verticalCenter
+        }
         Slider {
             width: 96
             anchors.verticalCenter: parent.verticalCenter
-            value: player.volume
-            onMoved: v => player.setVolume(v)
+            enabled: speakers.current >= 0
+            opacity: enabled ? 1 : 0.4
+            value: speakers.muted ? 0 : speakers.volume
+            onMoved: v => speakers.setVolume(v)
         }
     }
 }
