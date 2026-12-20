@@ -4,35 +4,35 @@ Hash: SHA512
 Architectures: arm64 armhf
 Codename: trixie
 Components: main
-Date: Fri, 18 Dec 2026 09:36:02 +0000
+Date: Sun, 20 Dec 2026 13:34:07 +0000
 Description: Lychee Desktop for Raspberry Pi OS
 Label: Lychee Desktop
 Origin: Lychee Desktop
 Suite: trixie
 MD5Sum:
- 00cff7f2cd436159b039bd46a4aeed75             9662 main/binary-arm64/Packages
- 6b6f49cc22dd7b177173b2188832984b             1997 main/binary-arm64/Packages.gz
- 00cff7f2cd436159b039bd46a4aeed75             9662 main/binary-armhf/Packages
- 6b6f49cc22dd7b177173b2188832984b             1997 main/binary-armhf/Packages.gz
+ 47b39bfd81db82e7cd47f43b69efe560             9705 main/binary-arm64/Packages
+ 9586ff1a2dd2a17c48bd7861bab79da0             2011 main/binary-arm64/Packages.gz
+ 47b39bfd81db82e7cd47f43b69efe560             9705 main/binary-armhf/Packages
+ 9586ff1a2dd2a17c48bd7861bab79da0             2011 main/binary-armhf/Packages.gz
 SHA1:
- 0e18585c389b96479895c2edead61f5ebd70efdb             9662 main/binary-arm64/Packages
- 125100d6124ff07467a71fecdd5aa5ae6446b47e             1997 main/binary-arm64/Packages.gz
- 0e18585c389b96479895c2edead61f5ebd70efdb             9662 main/binary-armhf/Packages
- 125100d6124ff07467a71fecdd5aa5ae6446b47e             1997 main/binary-armhf/Packages.gz
+ e25ef1a12b990827480280cba29485734be38068             9705 main/binary-arm64/Packages
+ 5f8f5b4723d820583a3fbce4a06323e6a7c4730e             2011 main/binary-arm64/Packages.gz
+ e25ef1a12b990827480280cba29485734be38068             9705 main/binary-armhf/Packages
+ 5f8f5b4723d820583a3fbce4a06323e6a7c4730e             2011 main/binary-armhf/Packages.gz
 SHA256:
- 8c3e3d89ba42d1568c701369f8d0ac81304d383438f887f4b2a68fa2b37be473             9662 main/binary-arm64/Packages
- b92f160e411b56e6e4644670640d4cc16d0aba3c2d57ee53036c2811d4c9a340             1997 main/binary-arm64/Packages.gz
- 8c3e3d89ba42d1568c701369f8d0ac81304d383438f887f4b2a68fa2b37be473             9662 main/binary-armhf/Packages
- b92f160e411b56e6e4644670640d4cc16d0aba3c2d57ee53036c2811d4c9a340             1997 main/binary-armhf/Packages.gz
+ 5910f765182b0eb26e51fa8e8a0270f3cb2294363bc81edb2ef949a74f5d02bd             9705 main/binary-arm64/Packages
+ f1463a6963010097a54bb46a6236e74c2facc4457eda70fd7d663590a78b96f4             2011 main/binary-arm64/Packages.gz
+ 5910f765182b0eb26e51fa8e8a0270f3cb2294363bc81edb2ef949a74f5d02bd             9705 main/binary-armhf/Packages
+ f1463a6963010097a54bb46a6236e74c2facc4457eda70fd7d663590a78b96f4             2011 main/binary-armhf/Packages.gz
 SHA512:
- 113ca0fda20a1e72cb38576bf40ce432ad04093f68d22a410bc5b80e50371e6b4a08a10d67a9022a0349379da2f6eb55790691bbfb8c1d624446e0dbe62ac1a4             9662 main/binary-arm64/Packages
- 1d3b1d588cc1b4c9d3168d37eca0a56403b6a2926e8d54356c370ca86fd60d8a7ec4669bf40af44f2aa48b427f53cba9e0a7417be1bf34c082f86653bdee8ecc             1997 main/binary-arm64/Packages.gz
- 113ca0fda20a1e72cb38576bf40ce432ad04093f68d22a410bc5b80e50371e6b4a08a10d67a9022a0349379da2f6eb55790691bbfb8c1d624446e0dbe62ac1a4             9662 main/binary-armhf/Packages
- 1d3b1d588cc1b4c9d3168d37eca0a56403b6a2926e8d54356c370ca86fd60d8a7ec4669bf40af44f2aa48b427f53cba9e0a7417be1bf34c082f86653bdee8ecc             1997 main/binary-armhf/Packages.gz
+ 6bf3a244ca829e74a3e9fa362a93d8a32c0af3f9cb8ccf93c0023a1663bada07ff24172f625118d69c5db27ebbd26c4eb34d975a056c8528fe1883409affce48             9705 main/binary-arm64/Packages
+ 28478a7cb4c5d61e2bb59dc6e33497aaff4e9f75d2a0208720bdf67a28a5632f8bc6ee655754a78eb2e0f5374064f4b0256fab1583fe79881d6dbaf626b7e69b             2011 main/binary-arm64/Packages.gz
+ 6bf3a244ca829e74a3e9fa362a93d8a32c0af3f9cb8ccf93c0023a1663bada07ff24172f625118d69c5db27ebbd26c4eb34d975a056c8528fe1883409affce48             9705 main/binary-armhf/Packages
+ 28478a7cb4c5d61e2bb59dc6e33497aaff4e9f75d2a0208720bdf67a28a5632f8bc6ee655754a78eb2e0f5374064f4b0256fab1583fe79881d6dbaf626b7e69b             2011 main/binary-armhf/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQT5620i/c1PbGcs6GN6zuSrwYCZfQUCayT+ggAKCRB6zuSrwYCZ
-fdmtAQCsxu+EjOhl4jNLRUms/gxa0RM+m7X2fIyghQs6edjwkAD/c3sI1V/yIdGZ
-esQ/dkO+e/0BUEQT7T3qQB10ZUGdogU=
-=jB6y
+iHUEARYKAB0WIQT5620i/c1PbGcs6GN6zuSrwYCZfQUCayfZTwAKCRB6zuSrwYCZ
+fd70AQC5On0E5vctcLwRaLzrC3br64qVQrvvu+aDkLMLLiF3eQD+PErO7eFH29ll
+lCPOaQYvcGKWY+jgw7EdjzhYnwkl9wg=
+=WRTV
 -----END PGP SIGNATURE-----
