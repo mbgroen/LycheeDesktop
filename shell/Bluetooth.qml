@@ -141,6 +141,7 @@ Singleton {
                     if (!ShellState.quickOpen || !ShellState.bluetoothOpen) {
                         ShellState.wifiListOpen = false;
                         ShellState.remoteOpen = false;
+                        ShellState.soundOpen = false;
                         ShellState.bluetoothOpen = true;
                         ShellState.compassOpen = false;
                         ShellState.calendarOpen = false;

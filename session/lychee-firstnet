@@ -12,9 +12,8 @@
 #    The Pi joins that network, and the file is removed (it holds a password).
 #
 # 2. The Pi's own Wi-Fi network: with no network after a minute, the Pi opens
-#    "Lychee-Setup-xxxx" (the last characters of its serial number) with the
-#    password "lychee-setup". Join it with a laptop, tablet or phone and open
-#    VNC at 10.42.0.1. Setup's Wi-Fi step then joins your own network, which
+#    "Lychee-Setup" with the password "lychee-setup". Join it with a laptop,
+#    tablet or phone and open VNC at 10.42.0.1. Setup's Wi-Fi step then joins your own network, which
 #    closes this one (one Wi-Fi chip does one thing at a time); should that
 #    fail, the Pi's own network comes back.
 #
@@ -74,8 +73,7 @@ wifi_file() {
 
 open_hotspot() {
     nmcli -t -f TYPE device 2>/dev/null | grep -qx wifi || { say "no Wi-Fi"; return 1; }
-    serial="$(tr -d '\0' < /proc/device-tree/serial-number 2>/dev/null | tail -c 4)"
-    ssid="Lychee-Setup-${serial:-Pi}"
+    ssid="Lychee-Setup"
     run rfkill unblock wifi; run nmcli radio wifi on
     # Setup lists the networks nearby; once the chip is a network itself it sees no others
     if [ "$dry" = 0 ]; then

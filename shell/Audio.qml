@@ -2,6 +2,7 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import Quickshell.Services.Pipewire
 
 // The speaker or headphones that sound goes to, and its volume.
@@ -26,4 +27,33 @@ Singleton {
         if (sink.audio.muted && v > 0) sink.audio.muted = false;
     }
     function toggleMute() { if (ready) sink.audio.muted = !sink.audio.muted; }
+
+    // Everything sound can go to (speakers, HDMI, headphones, Bluetooth, AirPlay),
+    // by name. Choosing one makes it the default; WirePlumber remembers it.
+    readonly property var outputs: Pipewire.nodes.values
+        .filter(n => n.isSink && !n.isStream && n.audio && n.name !== "auto_null")
+        .sort((a, b) => nameOf(a).localeCompare(nameOf(b)))
+    function nameOf(n) { return n.description || n.nickname || n.name; }
+    function choose(n) { Pipewire.preferredDefaultAudioSink = n; }
+
+    // AirPlay speakers: ~/.config/lychee/airplay says "on". Then a second, small
+    // PipeWire runs session/pipewire-airplay.conf, which finds AirPlay speakers on
+    // the network and adds them as outputs; it stops with the switch or the session.
+    property bool airplay: false
+    FileView {
+        id: airplayFile
+        path: Quickshell.env("HOME") + "/.config/lychee/airplay"
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: root.airplay = text().trim() === "on"
+        onLoadFailed: root.airplay = false
+    }
+    function setAirplay(on) {
+        airplay = on;
+        airplayFile.setText((on ? "on" : "off") + "\n");
+    }
+    Process {
+        running: root.airplay
+        command: ["pipewire", "-c", Theme.lycheeDir + "/session/pipewire-airplay.conf"]
+    }
 }

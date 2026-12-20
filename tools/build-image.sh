@@ -121,9 +121,10 @@ country is the two letters of your country (NL, DE, US ...).
 The Pi removes lychee-wifi.txt once it has read it.
 
 Without this file, and without a network cable, the Pi opens a Wi-Fi
-network of its own a minute after it starts: "Lychee-Setup-" and four
-characters, password lychee-setup. Join it and open VNC at 10.42.0.1
-to set up the Pi.
+network of its own a minute after it starts: "Lychee-Setup", password
+lychee-setup. Join it and open VNC at 10.42.0.1 to set up the Pi.
+
+Step by step: https://github.com/mbgroen/LycheeDesktop/blob/HEAD/docs/getting-started.md
 WIFI
 if in_image '/usr/libexec/lychee/lychee-setup needed'; then
     echo "Setup starts on the first start, unless Raspberry Pi Imager sets a user."

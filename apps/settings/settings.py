@@ -409,9 +409,9 @@ class Look(QObject):
 
     def _trash_on_desktop(self):
         try:
-            return (CONFIG / "desktop-trash").read_text().strip() == "on"
+            return (CONFIG / "desktop-trash").read_text().strip() != "off"
         except OSError:
-            return False
+            return True     # on, until you turn it off
 
     @Slot(bool)
     def setTrashOnDesktop(self, on):
@@ -1264,6 +1264,215 @@ class Printers(QObject):
     installed = Property(bool, lambda self: self._installed, notify=changed)
 
 
+def nm_fields(line):
+    """Splits a line of `nmcli -t -e yes`: fields by ':', with '\\:' and '\\\\' escaped."""
+    out, cur, esc = [], "", False
+    for ch in line:
+        if esc:
+            cur += ch
+            esc = False
+        elif ch == "\\":
+            esc = True
+        elif ch == ":":
+            out.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    out.append(cur)
+    return out
+
+
+class Network(QObject):
+    """This Pi on the network: its addresses, the Wi-Fi networks it knows
+    (order, forget, hidden networks) and a fixed address per connection.
+
+    Everything goes through NetworkManager's nmcli as you: a person logged in
+    at the Pi may change the network (polkit), as the quick panel does too.
+    The name of the Pi and the Wi-Fi country are in System."""
+    changed = Signal()
+    failed = Signal(str)
+    done = Signal(str)
+
+    HOTSPOT = "lychee-setup-hotspot"     # the Pi's own network for Setup
+    QR_FILE = Path.home() / ".cache" / "lychee" / "network-qr.svg"
+
+    def __init__(self):
+        super().__init__()
+        self._devices = []
+        self._wifi = []
+        self._wired = []
+        self._busy = ""
+        self._qr = 0
+        self.refresh()
+
+    @Slot()
+    def refresh(self):
+        devices = []
+        for line in run("nmcli", "-t", "-e", "yes", "-f", "DEVICE,TYPE,STATE,CONNECTION", "device").splitlines():
+            dev, kind, state, conn = (nm_fields(line) + ["", "", "", ""])[:4]
+            if kind not in ("wifi", "ethernet") or not state.startswith("connected") or conn == self.HOTSPOT:
+                continue
+            info = {}
+            for row in run("nmcli", "-t", "-f", "IP4.ADDRESS,IP4.GATEWAY,IP4.DNS,GENERAL.HWADDR",
+                           "device", "show", dev).splitlines():
+                key, _sep, value = row.partition(":")
+                key = key.split("[")[0]
+                if value:
+                    info.setdefault(key, []).append(value.replace("\\:", ":"))
+            address = (info.get("IP4.ADDRESS") or [""])[0]
+            devices.append({
+                "device": dev, "wifi": kind == "wifi", "connection": conn,
+                "address": address.split("/")[0], "prefix": address.partition("/")[2],
+                "gateway": (info.get("IP4.GATEWAY") or [""])[0],
+                "dns": ", ".join(info.get("IP4.DNS") or []),
+                "mac": (info.get("GENERAL.HWADDR") or [""])[0],
+            })
+        devices.sort(key=lambda d: d["wifi"])     # a cable first: it is the one in use
+        wifi, wired = [], []
+        active = {d["connection"] for d in devices}
+        for line in run("nmcli", "-t", "-e", "yes", "-f", "NAME,UUID,TYPE,AUTOCONNECT-PRIORITY",
+                        "connection", "show").splitlines():
+            name, uuid, kind, prio = (nm_fields(line) + ["", "", "", "0"])[:4]
+            if name == self.HOTSPOT:
+                continue
+            entry = {"name": name, "uuid": uuid, "priority": int(prio or 0) if prio.lstrip("-").isdigit() else 0,
+                     "connected": name in active}
+            if kind == "802-11-wireless":
+                wifi.append(entry)
+            elif kind == "802-3-ethernet":
+                wired.append(entry)
+        wifi.sort(key=lambda w: (-w["priority"], w["name"].lower()))
+        self._devices, self._wifi, self._wired = devices, wifi, wired
+        self._make_qr()
+        self.changed.emit()
+
+    def _make_qr(self):
+        address = next((d["address"] for d in self._devices if d["address"]), "")
+        if not address or not shutil.which("qrencode"):
+            self._qr = 0
+            return
+        vnc = run("systemctl", "is-active", "wayvnc") == "active"
+        text = f"vnc://{address}" if vnc else f"ssh://{os.environ.get('USER', '')}@{address}"
+        self.QR_FILE.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["qrencode", "-t", "SVG", "-m", "1", "-o", str(self.QR_FILE), text], check=False)
+        self._qr += 1
+
+    # -- changing: nmcli commands one after the other ----------------------------
+    def _nm(self, key, commands, message="", stdin=None):
+        """Runs nmcli commands in turn; stops at the first one that fails."""
+        if self._busy:
+            return
+        self._busy = key
+        self.changed.emit()
+        todo = list(commands)
+
+        def finish(ok, err=""):
+            self._busy = ""
+            if ok and message:
+                self.done.emit(message)
+            elif not ok:
+                self.failed.emit(_("That did not work: %s") % (err or _("no permission")))
+            self.refresh()
+
+        def next_one():
+            if not todo:
+                finish(True)
+                return
+            proc = QProcess(self)
+
+            def finished(code, _status):
+                err = bytes(proc.readAllStandardError()).decode(errors="replace").strip()
+                proc.deleteLater()
+                if code != 0:
+                    finish(False, err.replace("Error: ", ""))
+                else:
+                    next_one()
+            proc.finished.connect(finished)
+            args = todo.pop(0)
+            proc.start(args[0], args[1:])
+            if stdin is not None:
+                proc.write(stdin.encode())
+                proc.closeWriteChannel()
+        next_one()
+
+    @Slot(str)
+    def forget(self, uuid):
+        self._nm("forget:" + uuid, [["nmcli", "connection", "delete", uuid]])
+
+    @Slot(str, int)
+    def move(self, uuid, step):
+        """Up (-1) or down (+1) in the order the Pi tries known Wi-Fi networks."""
+        order = [w["uuid"] for w in self._wifi]
+        if uuid not in order:
+            return
+        i = order.index(uuid)
+        j = max(0, min(len(order) - 1, i + step))
+        order.insert(j, order.pop(i))
+        # The first gets the highest priority; NetworkManager tries that one first
+        self._nm("order", [["nmcli", "connection", "modify", u, "connection.autoconnect-priority",
+                            str(len(order) - n)] for n, u in enumerate(order)])
+
+    @Slot(str, str)
+    def joinHidden(self, ssid, password):
+        ssid = ssid.strip()
+        if not ssid or len(ssid.encode()) > 32:
+            self.failed.emit(_("Type the name of the network (at most 32 characters)."))
+            return
+        if password and not 8 <= len(password) <= 63:
+            self.failed.emit(_("A Wi-Fi password has 8 to 63 characters."))
+            return
+        # The password goes through stdin, so it is not on a command line for long
+        script = 'IFS= read -r p; if [ -n "$p" ]; then exec nmcli --wait 45 device wifi connect "$0" password "$p" hidden yes; else exec nmcli --wait 45 device wifi connect "$0" hidden yes; fi'
+        self._nm("hidden", [["sh", "-c", script, ssid]], _("Connected to %s.") % ssid, stdin=password + "\n")
+
+    @Slot(str, result="QVariantMap")
+    def ipv4(self, uuid):
+        """How a connection gets its address: auto, or manual with address, router and DNS."""
+        values = {}
+        for row in run("nmcli", "-t", "-f", "ipv4.method,ipv4.addresses,ipv4.gateway,ipv4.dns",
+                       "connection", "show", uuid).splitlines():
+            key, _sep, value = row.partition(":")
+            values[key] = value.replace("\\:", ":").strip()
+        manual = values.get("ipv4.method") == "manual"
+        return {"manual": manual, "address": values.get("ipv4.addresses", "").split(",")[0].strip(),
+                "gateway": values.get("ipv4.gateway", ""), "dns": values.get("ipv4.dns", "").replace(",", ", ")}
+
+    @Slot(str, bool, str, str, str)
+    def setIpv4(self, uuid, manual, address, gateway, dns):
+        import ipaddress
+        if not manual:
+            settings = ["ipv4.method", "auto", "ipv4.addresses", "", "ipv4.gateway", "", "ipv4.dns", ""]
+        else:
+            try:
+                iface = ipaddress.IPv4Interface(address.strip() if "/" in address else address.strip() + "/24")
+                gw = ipaddress.IPv4Address(gateway.strip()) if gateway.strip() else None
+                servers = [str(ipaddress.IPv4Address(d)) for d in re.split(r"[,\s]+", dns.strip()) if d]
+            except ValueError:
+                self.failed.emit(_("Check the addresses: four numbers with dots, like 192.168.1.50."))
+                return
+            if gw is not None and gw not in iface.network:
+                self.failed.emit(_("The router has to be in the same network as the address."))
+                return
+            settings = ["ipv4.method", "manual", "ipv4.addresses", str(iface),
+                        "ipv4.gateway", str(gw or ""), "ipv4.dns", " ".join(servers)]
+        self._nm("ipv4", [["nmcli", "connection", "modify", uuid, *settings],
+                          ["nmcli", "--wait", "30", "connection", "up", uuid]],
+                 _("The new address is in use."))
+
+    @Slot(str)
+    def copy(self, text):
+        from PySide6.QtGui import QGuiApplication
+        QGuiApplication.clipboard().setText(text)
+        self.done.emit(_("Copied."))
+
+    devices = Property("QVariantList", lambda self: self._devices, notify=changed)
+    wifi = Property("QVariantList", lambda self: self._wifi, notify=changed)
+    connections = Property("QVariantList", lambda self: self._wifi + self._wired, notify=changed)
+    busy = Property(str, lambda self: self._busy, notify=changed)
+    qrFile = Property(str, lambda self: str(self.QR_FILE) if self._qr else "", notify=changed)
+    qrVersion = Property(int, lambda self: self._qr, notify=changed)
+
+
 class About(QObject):
     """What this Pi is: model, memory, storage, versions, address."""
     def __init__(self):
@@ -1300,13 +1509,14 @@ class About(QObject):
 
 def main():
     app = make_app("Settings", "lychee-settings", HERE / "settings.svg")
-    pages = ("appearance", "screens", "input", "shortcuts", "printers", "system", "region", "access",
+    pages = ("appearance", "screens", "input", "shortcuts", "printers", "network", "system", "region", "access",
              "performance", "boot", "about")
     start = next((a[2:] for a in sys.argv if a[2:] in pages), "appearance")   # e.g. --screens
     engine = load_window(app, HERE / "qml" / "Main.qml", {
         "theme": Theme(), "look": Look(), "system": System(), "screens": Screens(),
         "input": Input(), "shortcuts": Shortcuts(), "printers": Printers(), "lock": Lock(),
-        "performance": Performance(), "boot": Boot(), "about": About(), "startPage": start,
+        "performance": Performance(), "boot": Boot(), "about": About(), "network": Network(),
+        "startPage": start,
     })
     return app.exec() if engine else 1
 

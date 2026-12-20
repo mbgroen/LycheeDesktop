@@ -16,7 +16,7 @@ Lychee Desktop turns a Raspberry Pi into a calm, modern computer: a clean top ba
 
 ### Compass and the Dock
 
-The Dock holds your favourite apps and the apps that are open. Right-click an app to keep it in the Dock or take it out, and drag apps to change their order; Settings → Appearance puts back the standard apps. Type in the Dock's search field and the best results appear right above it; **Compass** opens with the compass button, the Lychee logo or **Super+Space**. Compass finds apps, works out sums like `12*7` and runs actions such as changing the theme or taking a screenshot.
+The Dock holds your favourite apps and the apps that are open. Right-click an app to keep it in the Dock or take it out, and drag apps to change their order; Settings → Appearance puts back the standard apps. Type in the Dock's search field and the best results appear right above it; **Compass** opens with the coloured compass button in that field, the Lychee logo or **Super+Space**. Compass shows all apps, with chips to show one category (Internet, Office, Games…); it finds apps, works out sums like `12*7` and runs actions such as changing the theme or taking a screenshot.
 
 | Compass | Searching from the Dock |
 |---|---|
@@ -24,7 +24,7 @@ The Dock holds your favourite apps and the apps that are open. Right-click an ap
 
 ### Calendar and the quick panel
 
-Click the clock for a calendar with week numbers and the time settings; a click on a day opens Calendar on that day. The pill at the top right opens the **quick panel**: Wi-Fi, Do not disturb, sound, remote access (SSH, VNC, Raspberry Pi Connect), how the Pi is doing, and your notifications. When updates are waiting, an icon appears in that pill.
+Click the clock for a calendar with week numbers and the time settings; a click on a day opens Calendar on that day. The pill at the top right opens the **quick panel**: Wi-Fi, Do not disturb, sound (choose the speakers, AirPlay speakers too), remote access (SSH, VNC, Raspberry Pi Connect), how the Pi is doing, and your notifications. When updates are waiting, an icon appears in that pill.
 
 | Calendar | Quick panel |
 |---|---|
@@ -46,7 +46,7 @@ Find, install and remove software: the apps from Debian's catalogue, Raspberry P
 
 ### Settings
 
-Lychee's own Control Centre: appearance and backgrounds (including the Raspberry Pi wallpapers), screens, mouse and keyboard, login and start, language and region, remote access, performance and information about the Pi.
+Lychee's own Control Centre: appearance and backgrounds (including the Raspberry Pi wallpapers), screens, mouse and keyboard, network (the Pi's name, its address, known Wi-Fi networks, hidden networks, the Wi-Fi country and a fixed address), login and start, language and region, remote access, performance and information about the Pi.
 
 ![Settings](docs/screenshots/settings.png)
 
@@ -79,8 +79,8 @@ Each [release](https://github.com/mbgroen/LycheeDesktop/releases) has an image w
 
 A Pi without a screen and without a network cable can still get on Wi-Fi:
 
-- **A Wi-Fi file:** after writing, open the card's boot partition on your computer, copy `lychee-wifi-example.txt` to `lychee-wifi.txt` and fill in your country, network name and password. The Pi joins that network when it starts and then removes the file.
-- **The Pi's own network:** without that file, the Pi opens a Wi-Fi network of its own a minute after it starts, `Lychee-Setup-` and four characters, password `lychee-setup`. Join it with a laptop, tablet or phone and connect VNC to `10.42.0.1`. In Setup's Wi-Fi step, choose your own network: the Pi's network then closes, and you connect again over your own network. The Pi's network is only there until Setup is done.
+- **A Wi-Fi file:** after writing, open the card's boot partition (the drive **bootfs**) on your computer, copy the example `lychee-wifi-example.txt` that is already there to `lychee-wifi.txt` and fill in your country, network name and password. The Pi joins that network when it starts and then removes the file.
+- **The Pi's own network:** without that file, the Pi opens a Wi-Fi network of its own a minute after it starts, `Lychee-Setup`, password `lychee-setup`. Join it with a laptop, tablet or phone and connect VNC to `10.42.0.1`. In Setup's Wi-Fi step, choose your own network: the Pi's network then closes, and you connect again over your own network. The Pi's network is only there until Setup is done.
 
 Step by step, with what to do when something doesn't work: [Getting started with the image](docs/getting-started.md).
 

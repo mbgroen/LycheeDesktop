@@ -1,15 +1,18 @@
 # Getting started with the Lychee Desktop image
 
-This guide takes you from a new SD card or SSD to the Lychee desktop. There are three ways to reach Setup:
+This guide takes you from a new SD card or SSD to the Lychee desktop. On the first start, the Pi shows **Setup**: a few questions about your language, keyboard, Wi-Fi, theme and account. There are three ways to reach Setup:
 
-- **With a screen and keyboard:** start the Pi and follow Setup on the screen.
-- **Without a screen, with a cable or a Wi-Fi file:** use VNC over your own network.
-- **Without a screen or cable:** use the Pi's own Wi-Fi network.
+| You have… | How you reach Setup | Read |
+|---|---|---|
+| a screen and a keyboard on the Pi | on the screen | steps 1, 3, 5 |
+| no screen, but a network cable or the Wi-Fi file | VNC over your own network | steps 1, 2, 3, 4A, 5 |
+| no screen and no cable | VNC over the Pi's own Wi-Fi network, `Lychee-Setup` | steps 1, 3, 4B, 5 |
 
 You need:
 
 - a Raspberry Pi 4, 400, 5, 500, CM4 or CM5;
-- an SD card or SSD of 16 GB or more.
+- an SD card or SSD of 16 GB or more;
+- without a screen: a computer, tablet or phone with a VNC app (step 4).
 
 ## 1. Write the image
 
@@ -19,15 +22,39 @@ You need:
    - **Operating system:** scroll down and choose **Use custom**, then pick the file you downloaded.
    - **Storage:** choose your card.
 3. When Imager offers to apply OS customisation settings, choose **No**. Setup asks for all of that on the first start. If you do set a user there, Setup is skipped and the Pi starts at the login screen.
-4. Write the card.
+4. Write the card. Don't put it in the Pi yet if you want to use the Wi-Fi file (step 2).
 
-## 2. Wi-Fi, if the Pi has no screen and no cable (optional)
+## 2. The Wi-Fi file (optional)
 
-The easiest way: give the Pi your Wi-Fi details on the card itself.
+A new card knows no Wi-Fi network. When the Pi has no screen and no cable, the easiest way in is to put your Wi-Fi details on the card itself, in a small text file called `lychee-wifi.txt`. The Pi reads it on its first start and joins your network. You then reach Setup over your own network (step 4A).
 
-1. Take the card out and put it back in. Your computer shows a drive called **bootfs**.
-2. On that drive, copy `lychee-wifi-example.txt` and name the copy `lychee-wifi.txt`.
-3. Open `lychee-wifi.txt` in a text editor and fill in three lines:
+Without this file, the Pi opens a Wi-Fi network of its own instead (step 4B). Both work; the file just saves you switching networks halfway.
+
+### Where the file goes
+
+The card has two parts. Your computer can only open the small one, called **bootfs**. That is where the file goes, right at the top, not in a folder. Lychee already put an example there for you: **`lychee-wifi-example.txt`**. It looks like this:
+
+```text
+Lychee Desktop: Wi-Fi for the first start
+
+To let a new Pi join your Wi-Fi by itself, copy this file to
+lychee-wifi.txt (in this same place) and fill in your network:
+
+country = GB
+name = My network
+password = my password
+...
+```
+
+### Step by step
+
+1. After Imager has written the card, take it out and put it back in your computer. A drive called **bootfs** appears (in Finder on a Mac, in File Explorer on Windows). If your computer offers to *format* a drive, say **no**: that is the other part of the card, which only the Pi can read.
+2. Open **bootfs** and find `lychee-wifi-example.txt`.
+3. Make a copy of it in the same place and name the copy **`lychee-wifi.txt`**.
+   - **Windows:** right-click the file → Copy, right-click empty space → Paste, then right-click the copy → Rename. Windows often hides `.txt`; if it does, type only `lychee-wifi`, or you end up with `lychee-wifi.txt.txt`. To be sure, turn on View → Show → File name extensions.
+   - **Mac:** select the file and choose File → Duplicate, then click the name of the copy to rename it.
+4. Open `lychee-wifi.txt` in a plain text editor: **Notepad** on Windows, **TextEdit** on a Mac. Not Word or Pages.
+5. Change the three lines with your own details:
 
    ```text
    country = NL
@@ -35,58 +62,101 @@ The easiest way: give the Pi your Wi-Fi details on the card itself.
    password = my password
    ```
 
-   `country` is the two letters of your country, for example GB, NL, DE or US.
-4. Save the file, eject the card and put it in the Pi.
+   Change the example lines themselves: don't add your lines below them. The Pi uses the first `country`, `name` and `password` line it finds. The other text in the file may stay; the Pi ignores it.
+6. Save the file (TextEdit: if it asks, keep it as plain text, `.txt`).
+7. Eject the card properly (Mac: the eject button next to bootfs; Windows: *Safely remove*), put it in the Pi and go on with step 3.
 
-The Pi joins your network when it starts. It then removes the file, because the file holds your password.
+### The three lines
+
+| Line | What to fill in |
+|---|---|
+| `country` | The two letters of the country the Pi is in, for example `NL`, `BE`, `DE`, `GB`, `US`. The Wi-Fi chip may only use the channels that are allowed there. Without it, the Pi may not see your network. |
+| `name` | The name of your Wi-Fi network, exactly as your phone shows it, with the same capitals and spaces. At most 32 characters. |
+| `password` | The Wi-Fi password, with the same capitals. Leave it empty (`password =`) for a network without a password. |
+
+Good to know:
+
+- Spaces around `=` don't matter, and a colon works too (`name: My network`). Quotes around a value are allowed and left out (`name = "My network"`).
+- `ssid` works as another word for `name`.
+- The Pi joins networks with a normal home password (WPA2 or WPA3 Personal). Networks where you log in with a user name as well (at work or school, eduroam) and hidden networks are not supported by the file: use a cable or the Pi's own network instead.
+- Once the Pi has read the file, it **removes it**, also when joining did not work, because it holds your password. The network stays saved on the Pi.
+- The file is only read on a Pi that still needs Setup. After Setup, change Wi-Fi in the quick panel at the top right.
+- Did joining not work (a typo, the network out of reach)? Then the Pi opens its own network after a minute (step 4B), and you choose your network in Setup.
 
 ## 3. Start the Pi
 
-Put the card in the Pi and plug it in. The first start takes a minute or two longer than usual, because the Pi makes the card as big as it is.
+Put the card in the Pi and plug it in. The first start takes a minute or two longer than usual: the Pi makes the card as big as it is, and may restart once by itself.
 
-### With a screen
+- **With a screen:** Setup appears on the screen. Go on with step 5.
+- **Without a screen:** wait about two minutes, then go on with step 4.
 
-Setup appears on the screen. Go on with step 4.
+## 4. Reach Setup over VNC
 
-### Without a screen, on your own network
+VNC shows the Pi's screen in a window on another device, and lets you use it with your own mouse and keyboard.
 
-This works when the Pi has a cable or the Wi-Fi file from step 2.
+**Install a VNC app first**, while you still have internet:
 
-1. Install a VNC app on your computer, tablet or phone, for example [RealVNC Viewer](https://www.realvnc.com/en/connect/download/viewer/) or TigerVNC.
-2. Connect it to **`raspberrypi.local`**. If your network doesn't know that name, look up the Pi's address in your router.
-3. VNC asks for no password yet, because nobody has an account on the Pi yet.
+- **Computer (Windows, Mac, Linux):** [RealVNC Viewer](https://www.realvnc.com/en/connect/download/viewer/) (free, no account needed) or TigerVNC.
+- **Tablet or phone:** RealVNC Viewer from the App Store or Google Play.
 
-### Without a screen and without a network
+Until Setup is done, VNC on the Pi has **no password**: there is nobody to log in as yet. Your VNC app may warn that the connection is not encrypted. That is expected during Setup: choose **Continue**.
 
-1. Wait about a minute after the Pi starts. It then opens a Wi-Fi network of its own, called **Lychee-Setup-** followed by four letters or digits.
-2. Join that network with your laptop, tablet or phone. The password is **`lychee-setup`**.
-   Your device may say that this network has no internet. That is right: stay connected anyway.
-3. Open your VNC app and connect to **`10.42.0.1`**.
+### 4A. Over your own network (cable or Wi-Fi file)
 
-## 4. Setup
+1. Make sure your computer, tablet or phone is on the same network as the Pi (your home Wi-Fi).
+2. Open the VNC app and type **`raspberrypi.local`** in the address bar at the top, then press Enter.
+3. Accept the warning about encryption (see above). Setup appears in the window.
+
+If the VNC app can't find `raspberrypi.local`: some networks and older Windows versions don't know such names. Open your router's web page, look for a device called *raspberrypi* in the list of connected devices and use its address instead, for example `192.168.1.23`.
+
+### 4B. Over the Pi's own network, `Lychee-Setup`
+
+When the Pi has no network a minute after it starts, it opens a Wi-Fi network of its own.
+
+1. On your computer, tablet or phone, open the list of Wi-Fi networks. Wait until **`Lychee-Setup`** appears (about a minute after the Pi has started; refresh the list if needed).
+2. Join it. The password is **`lychee-setup`** (all small letters, with a hyphen).
+3. Your device may say that this network has **no internet**. That is right: the network only leads to the Pi.
+   - **Android** may ask whether to stay connected: choose **Yes** / *Keep Wi-Fi connection*.
+   - **Mac, Windows, iPhone** may switch back to your own network by themselves. If the connection keeps dropping, turn off *Auto-join* / *Connect automatically* for your own network for a few minutes.
+4. Open the VNC app and connect to **`10.42.0.1`**. Accept the warning about encryption. Setup appears in the window.
+5. In Setup, you choose your own Wi-Fi network in step 3 of Setup. **Read the next part first**, because the connection drops at that moment.
+
+**What happens when you choose your network in Setup:** the Pi's Wi-Fi chip can do one thing at a time, so it closes `Lychee-Setup` to join your network. Your VNC window loses the connection. That is expected:
+
+1. Wait a few seconds.
+2. Put your computer, tablet or phone back on **your own Wi-Fi network** (turn *Auto-join* back on if you turned it off).
+3. In the VNC app, connect to **`raspberrypi.local`** (see 4A). Setup is still where you left it.
+
+If the Pi could not join your network (a wrong password, for example), `Lychee-Setup` comes back after a minute: join it again, connect to `10.42.0.1` and choose your network once more.
+
+`Lychee-Setup` is only there until Setup is done. Its password is the same on every Pi, so finish Setup soon after you start: until then, anyone nearby could join it too.
+
+## 5. Setup
 
 Setup has five steps:
 
 1. **Language:** the language of the whole Pi.
 2. **Keyboard and time zone.**
-3. **Wi-Fi:** your country and your network.
-   If you came in through the Pi's own network, a pink note says so. When you choose your own network here, the Pi's network closes and VNC loses the connection. Put your computer back on your own network and connect VNC to `raspberrypi.local` again. Setup is still where you left it.
+3. **Wi-Fi:** your country and your network. If you came in through `Lychee-Setup`, a pink note says so: see 4B for what happens next. With a cable, you can skip this step.
 4. **Theme:** Lychee, Blueberry, Kiwi, Orange or Plum.
    Without a screen, Setup also asks how big your VNC window is. Choose the size that fits; it changes at once.
-5. **You:** your name, user name and password.
+5. **You:** your name, user name and password. Remember the password: you need it to log in, over VNC too.
 
-When you click **Start**, the Pi makes your account and logs you in. Over VNC, the connection closes once at this point. Connect again: VNC now asks for the user name and password you just chose.
+When you click **Start**, the Pi makes your account and logs you in.
 
-## 5. After Setup
+**Over VNC, the connection closes once at this point.** Connect again to `raspberrypi.local`. VNC now asks for a user name and password: use the **user name and password you just chose** in Setup. From now on, VNC always asks for them.
 
-- **Updates:** Updates come through Market. You can also run `sudo apt update && sudo apt full-upgrade`.
-- **Text and screen size:** change them in Settings → Appearance and Settings → Screens.
+## 6. After Setup
+
+- **Updates:** Updates come through Market. You can also run `sudo apt update && sudo apt full-upgrade` in the Terminal.
+- **Text and screen size:** change them in Settings → Appearance and Settings → Screens (over VNC, Screens also sets the size of the VNC window).
+- **Wi-Fi:** in the quick panel, the pill at the top right.
 - **Remote access:** VNC and SSH stay on. You can turn them off in Settings → Remote access.
-- **The Pi's own network:** this network was only there for Setup. It does not come back.
+- **The Pi's own network:** `Lychee-Setup` was only there for Setup. It does not come back.
 
 ## If something doesn't work
 
-- **No `Lychee-Setup-…` network after two minutes:** the Pi may have found a network by itself, through a cable or the Wi-Fi file. Try `raspberrypi.local` on your own network.
-- **The Wi-Fi file didn't work:** check the network name and password, including capitals. The Pi then opens its own network after a minute, so you can still choose your network in Setup.
+- **No `Lychee-Setup` network after two minutes:** the Pi may have found a network by itself, through a cable or the Wi-Fi file. Try `raspberrypi.local` on your own network. Also check that your device can see 2.4 GHz networks: `Lychee-Setup` uses channel 6.
+- **The Wi-Fi file didn't work:** check the file name (`lychee-wifi.txt`, not `lychee-wifi.txt.txt`), that it is at the top of bootfs, and the network name and password, including capitals. The file is gone after the first start, so make it again if you write the card again. Meanwhile the Pi opens `Lychee-Setup` after a minute, so you can still choose your network in Setup.
 - **VNC can't find `raspberrypi.local`:** use the Pi's address from your router instead.
 - **Anything else:** please [open an issue](https://github.com/mbgroen/LycheeDesktop/issues) and describe what you saw.

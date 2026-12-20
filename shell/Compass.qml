@@ -18,7 +18,12 @@ PanelWindow {
 
     property string query: ""
     property int current: 0
-    readonly property var results: Search.search(query)
+    property string group: ""        // the chosen category chip ("" = all apps)
+    readonly property bool browsing: query.trim() === ""
+    readonly property var allResults: Search.search(query)
+    // The groups that have apps, for the chips
+    readonly property var groupsShown: Search.groups.filter(g => allResults.some(r => Search.inGroup(r, g.key)))
+    readonly property var results: browsing && group !== "" ? allResults.filter(r => Search.inGroup(r, group)) : allResults
     readonly property var selected: results.length > 0 ? results[Math.min(current, results.length - 1)] : null
 
     onVisibleChanged: {
@@ -26,6 +31,7 @@ PanelWindow {
             input.text = ShellState.compassQuery;   // what was typed in the shelf, if anything
             ShellState.compassQuery = "";
             current = 0;
+            group = "";
             input.forceActiveFocus();
         }
     }
@@ -101,10 +107,45 @@ PanelWindow {
             }
         }
 
+        // Category chips: shown while nothing is typed; typing searches all apps again
+        Flow {
+            id: chips
+            visible: root.browsing && root.groupsShown.length > 1
+            anchors { left: parent.left; right: parent.right; top: field.bottom; leftMargin: 14; rightMargin: 14; topMargin: 10 }
+            height: visible ? implicitHeight : 0
+            spacing: 6
+            Repeater {
+                model: [{ key: "", label: I18n.tr("All") }].concat(root.groupsShown)
+                Rectangle {
+                    id: chip
+                    required property var modelData
+                    readonly property bool chosen: root.group === modelData.key
+                    width: chipText.implicitWidth + 24
+                    height: 28
+                    radius: 14
+                    color: chosen ? Theme.accent : (chipMouse.containsMouse ? Theme.hover : Theme.subtle)
+                    Text {
+                        id: chipText
+                        anchors.centerIn: parent
+                        text: chip.modelData.label
+                        color: chip.chosen ? "white" : Theme.inkMuted
+                        font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold }
+                    }
+                    MouseArea {
+                        id: chipMouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: { root.group = chip.modelData.key; root.current = 0; input.forceActiveFocus(); }
+                    }
+                }
+            }
+        }
+
         // Results
         ListView {
             id: list
-            anchors { left: parent.left; top: field.bottom; bottom: footer.top; margins: 14; topMargin: 6 }
+            anchors { left: parent.left; top: chips.visible ? chips.bottom : field.bottom; bottom: footer.top; margins: 14; topMargin: 6 }
             width: 420
             clip: true
             model: root.results
@@ -189,7 +230,7 @@ PanelWindow {
         }
 
         Rectangle {   // divider
-            anchors { left: list.right; leftMargin: 8; top: field.bottom; topMargin: 14; bottom: footer.top; bottomMargin: 14 }
+            anchors { left: list.right; leftMargin: 8; top: chips.visible ? chips.bottom : field.bottom; topMargin: 14; bottom: footer.top; bottomMargin: 14 }
             width: 1
             color: Theme.line
         }
@@ -197,7 +238,7 @@ PanelWindow {
         // Details of the selected item
         Item {
             id: details
-            anchors { left: list.right; leftMargin: 24; right: parent.right; rightMargin: 22; top: field.bottom; topMargin: 26; bottom: footer.top }
+            anchors { left: list.right; leftMargin: 24; right: parent.right; rightMargin: 22; top: chips.visible ? chips.bottom : field.bottom; topMargin: 26; bottom: footer.top }
             visible: root.selected !== null
 
             Column {

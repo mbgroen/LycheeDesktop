@@ -2,32 +2,8 @@ import QtQuick
 import QtQuick.Controls.Basic
 import "../../common/qml"
 
-// The Pi's name, how you log in and what it starts to.
+// How you log in and what the Pi starts to. (The Pi's name is on the Network page.)
 SettingsPage {
-    Setting {
-        title: qsTr("Name of this Pi")
-        hint: qsTr("How the Pi is called on the network, for example %1.local.").arg(system.state.hostname)
-        Row {
-            spacing: 8
-            TextField {
-                id: nameField
-                width: 200
-                height: 36
-                text: system.state.hostname
-                font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale)
-                validator: RegularExpressionValidator { regularExpression: /[A-Za-z0-9-]{1,63}/ }
-                background: Rectangle { radius: 11; color: theme.field; border.color: nameField.activeFocus ? theme.accent : "transparent" }
-                onAccepted: system.setHostname(text)
-            }
-            Btn {
-                height: 36
-                visible: nameField.text !== system.state.hostname && nameField.text !== ""
-                primary: true
-                label: qsTr("Save")
-                onClicked: system.setHostname(nameField.text)
-            }
-        }
-    }
     Setting {
         id: pw
         property bool open: false

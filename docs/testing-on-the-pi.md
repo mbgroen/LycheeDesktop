@@ -64,11 +64,11 @@ You see the test window on the Pi's screen, or over VNC.
 
 Typing in the search field of the Dock shows the best results right above the Dock; the compass button in that field, Tab, or Enter on an empty field open Compass. Compass also opens with a click on the Lychee logo, or with **Super+Space** or **Alt+Space**. Pressing and releasing only the Super key (Windows or Command key) also works, but in the test window only if the normal desktop does not use that key itself. Over VNC from a Mac it depends on the VNC app whether the Command key gets through.
 
-Type to search, choose with the arrow keys and open with Enter. Compass works out a sum like `12*7`; Enter copies the result.
+With nothing typed, Compass lists all apps, with category chips under the search field (only the categories that have apps); a chip shows only that category, and typing searches all apps again. Type to search, choose with the arrow keys and open with Enter. Compass works out a sum like `12*7`; Enter copies the result.
 
 ## Desktop icons
 
-What is in your desktop folder shows on the background: `~/Desktop`, or the name in your language (`xdg-user-dir DESKTOP` tells which). One click selects, a double click or Enter opens, Escape or a click on the empty desktop deselects; F2 renames and Delete moves to the Wastebasket. Right click on the desktop for a new folder or text file, on an icon to open, rename or throw it away. Select several with Ctrl+click, Shift+click or a box drawn on the empty desktop, and drag them together. Drag files from Files onto the desktop or onto a folder on it, or icons to Files or the Wastebasket. Settings → Appearance → Wastebasket → On the desktop puts the Wastebasket on the desktop. A new or removed file shows within a few seconds. Putting a few things there to try it:
+What is in your desktop folder shows on the background: `~/Desktop`, or the name in your language (`xdg-user-dir DESKTOP` tells which). One click selects, a double click or Enter opens, Escape or a click on the empty desktop deselects; F2 renames and Delete moves to the Wastebasket. Right click on the desktop for a new folder or text file, on an icon to open, rename or throw it away. Select several with Ctrl+click, Shift+click or a box drawn on the empty desktop, and drag them together. Drag files from Files onto the desktop or onto a folder on it, or icons to Files or the Wastebasket. The Wastebasket is the first icon on the desktop; Settings → Appearance → Wastebasket → On the desktop takes it away. A new or removed file shows within a few seconds. Putting a few things there to try it:
 
 ```bash
 d=$(xdg-user-dir DESKTOP); mkdir -p "$d/A folder"; echo hello > "$d/A note.txt"
@@ -78,6 +78,8 @@ cp /usr/share/applications/chromium.desktop "$d/"     # an app launcher: shows t
 ## Quick panel and notifications
 
 Click the pill at the top right with temperature, Wi-Fi, sound and the bell. There you find Wi-Fi (with the list of networks behind the arrow), Do not disturb, the volume, how the Pi is doing and your notifications.
+
+**Sound:** click *Sound · (speaker) ›* above the volume slider for the list of outputs (HDMI, headphones, Bluetooth). The checked one plays; click another to switch. At the bottom, **AirPlay speakers** adds AirPlay speakers on your network (HomePod, AirPort Express, an Apple TV, many hi-fi receivers) to that list. To test: turn it on, wait a few seconds, open the list again and choose the AirPlay speaker, then play something in VLC or Chromium. Check also that `pgrep -a pipewire` shows a second `pipewire -c …/pipewire-airplay.conf` while the switch is on and not after it is off. It needs `avahi-daemon` running (`systemctl status avahi-daemon`). `qs -p "$(cat ~/.cache/lychee/dir)/shell" ipc call quickpanel sound` opens the list (after `ipc call quickpanel open`). When the Pi has no other speakers (no monitor, only VNC), PipeWire makes the first AirPlay speaker it finds the output; tested on a Pi 5 with an Apple TV, two Yamaha receivers and two Macs.
 
 The test window has a D-Bus of its own, so notifications from apps in the test window reach Lychee Shell and not the normal desktop. Sending a test notification on the Pi:
 

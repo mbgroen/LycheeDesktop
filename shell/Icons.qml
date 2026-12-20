@@ -13,6 +13,8 @@ Singleton {
     readonly property string code: "M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"
     readonly property string play: "M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM10 9v6l5-3z"
     readonly property string bag: "M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"
+    // A shop front with a scalloped awning and a door (Market)
+    readonly property string store: "M3 9l1.5-5h15L21 9a3 3 0 0 1-6 0a3 3 0 0 1-6 0a3 3 0 0 1-6 0zM5 12v8h14v-8M10 20v-5h4v5"
     readonly property string expand: "M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"
     readonly property string compass: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M15.5 8.5l-2 5-5 2 2-5z"
     readonly property string mail: "M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM3.5 7l8.5 6.5L20.5 7"

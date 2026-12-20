@@ -83,7 +83,7 @@ Item {
 
     function launch() {
         const entry = DesktopEntries.byId(root.desktopId) ?? DesktopEntries.heuristicLookup(root.desktopId);
-        if (entry) entry.execute();
+        Apps.launch(entry);
     }
     function closeAll() { for (const t of root.windows) t.close(); }
 
