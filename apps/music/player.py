@@ -35,7 +35,6 @@ class Player(QObject):
         self._live = {}             # what a radio station says is playing now
         self._pos = 0.0
         self._dur = 0.0
-        self._volume = 1.0
         self._repeat = False
         self._timer = QTimer(self)
         self._timer.setInterval(250)
@@ -64,7 +63,8 @@ class Player(QObject):
         self._pos = self._dur = 0.0
         self._bin.set_state(Gst.State.NULL)
         self._bin.set_property("uri", self._queue[index]["uri"])
-        self._bin.set_property("volume", self._volume ** 3)
+        # Always full: the volume is that of the speaker (see speakers.py)
+        self._bin.set_property("volume", 1.0)
         self._state = "loading"
         self._bin.set_state(Gst.State.PLAYING)
         self.changed.emit()
@@ -120,13 +120,6 @@ class Player(QObject):
                                   int(max(0, seconds) * Gst.SECOND))
             self._pos = max(0, seconds)
             self.position.emit()
-
-    @Slot(float)
-    def setVolume(self, v):
-        self._volume = max(0.0, min(1.0, v))
-        # Cubic, as ears hear it: the middle of the slider sounds like half
-        self._bin.set_property("volume", self._volume ** 3)
-        self.changed.emit()
 
     @Slot()
     def toggleRepeat(self):
@@ -217,5 +210,4 @@ class Player(QObject):
     seekable = Property(bool, lambda self: self.canSeek, notify=changed)
     duration = Property(float, lambda self: self._dur, notify=changed)
     elapsed = Property(float, lambda self: self._pos, notify=position)
-    volume = Property(float, lambda self: self._volume, notify=changed)
     repeat = Property(bool, lambda self: self._repeat, notify=changed)

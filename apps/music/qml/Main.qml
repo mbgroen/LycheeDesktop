@@ -62,6 +62,7 @@ Window {
     // Space plays and pauses, unless you are typing in the search field
     Shortcut { sequence: "Space"; enabled: !field.activeFocus; onActivated: player.toggle() }
     Shortcut { sequence: "Ctrl+F"; onActivated: field.forceActiveFocus() }
+    Shortcut { sequence: "Escape"; enabled: speakerMenu.open; onActivated: speakerMenu.open = false }
 
     // ---- the list on the left -------------------------------------------------------
     Rectangle {
@@ -226,6 +227,8 @@ Window {
 
     // ---- what plays -------------------------------------------------------------------
     PlayerBar { id: bar; anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 18; topMargin: 0 } }
+
+    SpeakerMenu { id: speakerMenu; anchors.fill: parent }
 
     Rectangle {
         id: toast
