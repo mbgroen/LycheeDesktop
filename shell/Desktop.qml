@@ -482,11 +482,13 @@ PanelWindow {
                             }
                         }
 
-                        // The name sits on a small glass label, so it stays readable on any wallpaper
+                        // The name sits on a small glass label, so it stays readable on any wallpaper.
+                        // It may reach a little into the space between the icons, so a word
+                        // like "Wastebasket" fits whole.
                         Rectangle {
                             anchors.horizontalCenter: parent.horizontalCenter
                             y: 64
-                            width: item.isRenaming ? parent.width : Math.min(parent.width, label.implicitWidth + 12)
+                            width: item.isRenaming ? parent.width : Math.min(parent.width + 14, label.implicitWidth + 12)
                             height: label.implicitHeight + 4
                             radius: 6
                             color: item.isRenaming ? Theme.card : (item.isSelected ? Theme.accentSoft : Theme.glass)
@@ -525,7 +527,7 @@ PanelWindow {
                                 id: label
                                 visible: !item.isRenaming
                                 anchors.centerIn: parent
-                                width: Math.min(implicitWidth, item.width - 12)
+                                width: Math.min(implicitWidth, item.width + 2)
                                 horizontalAlignment: Text.AlignHCenter
                                 elide: Text.ElideRight
                                 text: item.modelData.label

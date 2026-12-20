@@ -108,6 +108,7 @@ ShellRoot {
         function wifi(): void { ShellState.remoteOpen = false; ShellState.wifiListOpen = !ShellState.wifiListOpen; }
         function remote(): void { ShellState.wifiListOpen = false; ShellState.remoteOpen = !ShellState.remoteOpen; }
         function bluetooth(): void { ShellState.wifiListOpen = false; ShellState.remoteOpen = false; ShellState.bluetoothOpen = !ShellState.bluetoothOpen; }
+        function sound(): void { ShellState.wifiListOpen = false; ShellState.remoteOpen = false; ShellState.bluetoothOpen = false; ShellState.soundOpen = !ShellState.soundOpen; }
     }
 
     Variants {
