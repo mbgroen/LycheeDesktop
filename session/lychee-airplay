@@ -4,6 +4,9 @@ AirPlay speakers on the network and adds them as outputs (see
 pipewire-airplay.conf). shell/Audio.qml starts this while the AirPlay switch is
 on, and stops it with the switch or the session.
 
+Macs, Apple TVs and HomePods only take AirPlay 2, which PipeWire cannot do:
+they are marked (lychee.airplay = "2") and Music leaves them out.
+
 Some speakers ask for a password (a Mac or Apple TV set to "Everyone on the same
 network" with "Require password"). Music keeps those in
 ~/.config/lychee/airplay-passwords, as {"Host-Name.local": "password"}, readable
@@ -28,6 +31,10 @@ PASSWORDS = Path.home() / ".config" / "lychee" / "airplay-passwords"
 RUNTIME = Path(os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}")
 CONF = RUNTIME / "lychee-airplay.conf"
 HOST = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.-]*$")    # a speaker's .local name
+# Macs, Apple TVs and HomePods (the model they announce, "am="): they only let in
+# AirPlay 2 with a pairing PipeWire cannot do, and answer 403. Other AirPlay
+# speakers (receivers, AirPort Express, speakers of other makes) take AirPlay 1.
+APPLE = "~^(Mac|iMac|AppleTV|AudioAccessory)"
 
 
 def passwords():
@@ -40,16 +47,25 @@ def passwords():
 
 def write_conf(known):
     text = BASE.read_text()
+    # Every speaker matches exactly one rule (two would add it twice):
+    # - Apple devices get a mark, lychee.airplay = "2": Music leaves them out
+    # - each speaker with a password gets it
+    # - all other speakers: as they are
+    rules = ['{ matches = [ { device.model = "%s" } ] actions = { create-stream = '
+             '{ stream.props = { lychee.airplay = "2" } } } }' % APPLE]
+    not_apple = 'device.model = "!%s"' % APPLE
+    for host, pw in sorted(known.items()):
+        # json.dumps gives a quoted string PipeWire's config reads the same way
+        rules.append('{ matches = [ { raop.hostname = %s %s } ] actions = { create-stream = { raop.password = %s } } }'
+                     % (json.dumps(host), not_apple, json.dumps(pw)))
     if known:
-        rules = []
-        for host, pw in sorted(known.items()):
-            # json.dumps gives a quoted string PipeWire's config reads the same way
-            rules.append('{ matches = [ { raop.hostname = %s } ] actions = { create-stream = { raop.password = %s } } }'
-                         % (json.dumps(host), json.dumps(pw)))
-        others = "|".join(re.escape(h).replace("\\.", "[.]").replace("\\-", "-") for h in sorted(known))
-        rules.append('{ matches = [ { raop.hostname = "!~^(%s)$" } ] actions = { create-stream = { } } }' % others)
-        module = "{ name = libpipewire-module-raop-discover args = { stream.rules = [ %s ] } }" % " ".join(rules)
-        text = text.replace("{ name = libpipewire-module-raop-discover }", module)
+        hosts = "|".join(h.replace(".", "[.]") for h in sorted(known))
+        rules.append('{ matches = [ { raop.hostname = "!~^(%s)$" %s } ] actions = { create-stream = { } } }'
+                     % (hosts, not_apple))
+    else:
+        rules.append('{ matches = [ { %s } ] actions = { create-stream = { } } }' % not_apple)
+    module = "{ name = libpipewire-module-raop-discover args = { stream.rules = [ %s ] } }" % " ".join(rules)
+    text = text.replace("{ name = libpipewire-module-raop-discover }", module)
     # Only the user may read it: it can hold passwords
     fd = os.open(CONF, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     with os.fdopen(fd, "w") as f:

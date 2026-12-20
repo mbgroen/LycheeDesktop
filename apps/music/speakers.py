@@ -31,6 +31,10 @@ from PySide6.QtCore import QObject, QProcess, QTimer, Property, Signal, Slot
 from lychee_app import _
 
 AIRPLAY = Path.home() / ".config" / "lychee" / "airplay"
+# Macs, Apple TVs and HomePods only accept AirPlay 2, with a pairing PipeWire
+# cannot do (they answer 403). session/lychee-airplay marks them with
+# lychee.airplay = "2", and Music leaves them out. AirPlay 1 speakers (receivers,
+# AirPort Express, speakers of other makes) show and play.
 # Passwords of speakers that ask for one, {"Host-Name.local": "password"}; only
 # the user can read it. session/lychee-airplay hands them to PipeWire.
 PASSWORDS = Path.home() / ".config" / "lychee" / "airplay-passwords"
@@ -166,7 +170,8 @@ class Speakers(QObject):
                         chosen = v
                     elif m.get("key") == "default.audio.sink":
                         fallback = v
-            elif props.get("media.class") == "Audio/Sink" and props.get("node.name") != "auto_null":
+            elif (props.get("media.class") == "Audio/Sink" and props.get("node.name") != "auto_null"
+                  and str(props.get("lychee.airplay", "")) != "2"):   # PipeWire may give it as a number
                 params = (o.get("info") or {}).get("params") or {}
                 vol = next((p for p in params.get("Props", []) if "channelVolumes" in p), {})
                 sinks.append({"id": o["id"], "node": props.get("node.name", ""),
@@ -174,6 +179,7 @@ class Speakers(QObject):
                               "airplay": props.get("node.name", "").startswith("raop_sink."),
                               "volumes": vol.get("channelVolumes") or [], "mute": bool(vol.get("mute"))})
         sinks.sort(key=lambda s: s["name"].lower())
+        # A hidden (AirPlay 2) speaker that is chosen counts as none: Music then plays nowhere
         cur = next((s for s in sinks if s["node"] == (chosen or fallback)), None)
         self._nodes = {s["id"]: s["node"] for s in sinks}
         # Only the chosen speaker is asked: the others hear nothing from this Pi
@@ -230,7 +236,7 @@ class Speakers(QObject):
     def _tell(self, node, result):
         name = next((s["name"] for s in self._list if self._nodes.get(s["id"]) == node), "")
         if result == "refused":
-            self.warn.emit(_("%1 does not let this Pi play. On a Mac: System Settings › General › AirDrop & Handoff › AirPlay Receiver, allow AirPlay for anyone on the same network. On an Apple TV: Settings › AirPlay and HomeKit › Allow Access, anyone on the same network.").replace("%1", name))
+            self.warn.emit(_("%1 does not let this Pi play. Look in its settings, or its app, for who may use AirPlay, and allow everyone in the network.").replace("%1", name))
         elif result in ("password", "wrong"):
             self.needsPassword.emit(name, node, result == "wrong")
 
@@ -323,3 +329,4 @@ class Speakers(QObject):
     volume = Property(float, lambda self: self._volume, notify=changed)
     muted = Property(bool, lambda self: self._muted, notify=changed)
     airplay = Property(bool, lambda self: self._airplay, notify=changed)
+    showAirplay = Property(bool, lambda self: True, constant=True)

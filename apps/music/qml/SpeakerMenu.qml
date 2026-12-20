@@ -96,13 +96,15 @@ Item {
                 width: col.width
                 leftPadding: 10; rightPadding: 10; bottomPadding: 4
                 wrapMode: Text.WordWrap
-                text: qsTr("No speakers. Connect a screen with speakers, headphones or a Bluetooth speaker, or turn on AirPlay speakers.")
+                text: speakers.showAirplay ? qsTr("No speakers. Connect a screen with speakers, headphones or a Bluetooth speaker, or turn on AirPlay speakers.")
+                                           : qsTr("No speakers. Connect a screen with speakers, headphones or a Bluetooth speaker.")
                 font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: win.muted
             }
 
-            Rectangle { width: col.width; height: 1; color: win.line }
+            Rectangle { visible: speakers.showAirplay; width: col.width; height: 1; color: win.line }
 
-            Item {
+            Item {   // AirPlay speakers are left out of Music for now (see speakers.py)
+                visible: speakers.showAirplay
                 width: col.width
                 height: 52
                 Column {
@@ -116,7 +118,7 @@ Item {
                         width: parent.width
                         elide: Text.ElideRight
                         text: speakers.airplay && !speakers.speakers.some(s => s.airplay)
-                              ? qsTr("Looking for AirPlay speakers…") : qsTr("Apple TV, HomePod, AirPlay receivers")
+                              ? qsTr("Looking for AirPlay speakers…") : qsTr("Receivers and speakers")
                         font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: win.muted
                     }
                 }

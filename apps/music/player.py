@@ -68,6 +68,14 @@ class Player(QObject):
 
     def _start(self, index):
         self._index = index
+        if self._sink is not None and not self._target:
+            # No speaker chosen (or only a hidden AirPlay one): play nowhere, rather
+            # than let PipeWire pick a speaker itself
+            self._bin.set_state(Gst.State.NULL)
+            self._state = "stopped"
+            self.changed.emit()
+            self.failed.emit(_("Choose a speaker first: click the speaker button at the bottom right."))
+            return
         self._live = {}
         self._pos = self._dur = 0.0
         self._bin.set_state(Gst.State.NULL)

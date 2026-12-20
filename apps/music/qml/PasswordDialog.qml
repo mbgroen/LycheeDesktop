@@ -79,7 +79,7 @@ Item {
             Text {
                 width: parent.width
                 wrapMode: Text.WordWrap
-                text: qsTr("On a Mac it is under System Settings › General › AirDrop & Handoff › AirPlay Receiver.")
+                text: qsTr("It is set in the speaker's own settings or app.")
                 font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: win.muted
             }
             Row {
