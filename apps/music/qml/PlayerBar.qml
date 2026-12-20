@@ -1,0 +1,164 @@
+import QtQuick
+import "../../common/qml"
+
+// What plays: cover and title on the left, the buttons and the time in the
+// middle, the speaker and the volume on the right.
+Rectangle {
+    id: bar
+
+    readonly property var now: player.now
+    readonly property bool idle: player.index < 0
+    readonly property bool isRadio: now.kind === "radio"
+
+    height: 88
+    radius: 18
+    color: theme.card
+    border.color: win.line
+
+    component Round: Rectangle {
+        id: btn
+        property string icon
+        property bool big: false
+        property bool lit: false
+        property bool enabledHere: true
+        signal clicked()
+        width: big ? 46 : 36
+        height: width
+        radius: width / 2
+        opacity: enabledHere ? 1 : 0.35
+        color: big ? (btnArea.containsMouse ? theme.deep : theme.accent)
+                   : (btnArea.containsMouse && enabledHere ? theme.subtle : "transparent")
+        Icon {
+            anchors.centerIn: parent
+            anchors.horizontalCenterOffset: btn.icon === win.icons.play ? 1.5 : 0
+            path: btn.icon
+            size: btn.big ? 20 : 18
+            color: btn.big ? "white" : (btn.lit ? theme.accent : win.ink)
+        }
+        MouseArea { id: btnArea; anchors.fill: parent; hoverEnabled: true; enabled: btn.enabledHere; cursorShape: Qt.PointingHandCursor; onClicked: btn.clicked() }
+    }
+
+    // ---- what plays ----------------------------------------------------------------------
+    Cover {
+        id: art
+        x: 16; anchors.verticalCenter: parent.verticalCenter
+        size: 56
+        source: bar.now.art || ""
+        icon: bar.isRadio ? win.icons.radio : win.icons.library
+        color: bar.isRadio ? theme.field : theme.soft
+    }
+    Column {
+        anchors { left: art.right; leftMargin: 14; right: controls.left; rightMargin: 20; verticalCenter: parent.verticalCenter }
+        spacing: 3
+        Text {
+            width: parent.width; elide: Text.ElideRight
+            text: bar.idle ? qsTr("Nothing is playing") : bar.now.title
+            font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold
+            color: bar.idle ? win.muted : win.ink
+        }
+        Text {
+            width: parent.width; elide: Text.ElideRight
+            visible: text !== ""
+            text: bar.idle ? "" : (player.state === "loading" ? qsTr("Connecting…") : (bar.now.artist || ""))
+            font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: win.muted
+        }
+    }
+
+    // ---- buttons and time --------------------------------------------------------------------
+    Column {
+        id: controls
+        anchors.centerIn: parent
+        // As wide as fits between the title and the speaker on the right
+        width: Math.max(220, Math.min(440, bar.width - 2 * right.width - 60))
+        spacing: 6
+
+        Row {
+            anchors.horizontalCenter: parent.horizontalCenter
+            spacing: 10
+            Round { icon: win.icons.repeat; lit: player.repeat; visible: !bar.isRadio; enabledHere: !bar.idle; onClicked: player.toggleRepeat(); anchors.verticalCenter: parent.verticalCenter }
+            Round { icon: win.icons.prev; visible: !bar.isRadio; enabledHere: !bar.idle; onClicked: player.previous(); anchors.verticalCenter: parent.verticalCenter }
+            Round {
+                big: true
+                enabledHere: !bar.idle
+                icon: player.state === "playing" || player.state === "loading"
+                      ? (bar.isRadio ? win.icons.stop : win.icons.pause) : win.icons.play
+                onClicked: player.toggle()
+            }
+            Round { icon: win.icons.next; visible: !bar.isRadio; enabledHere: player.hasNext; onClicked: player.next(); anchors.verticalCenter: parent.verticalCenter }
+            Item { visible: !bar.isRadio; width: 36; height: 36 }   // keeps the play button in the middle
+        }
+        Item {
+            width: parent.width
+            height: 16
+            visible: !bar.idle
+            Text {
+                id: from
+                anchors { left: parent.left; verticalCenter: parent.verticalCenter }
+                width: 44
+                text: bar.isRadio ? "" : win.time(player.elapsed)
+                font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: win.muted
+            }
+            Slider {
+                id: progress
+                visible: !bar.isRadio
+                anchors { left: from.right; right: to.left; verticalCenter: parent.verticalCenter }
+                height: 16
+                value: player.duration > 0 ? player.elapsed / player.duration : 0
+                onMoved: v => player.seek(v * player.duration)
+                enabled: player.seekable
+            }
+            Rectangle {   // radio: no time, but "Live"
+                visible: bar.isRadio && player.state === "playing"
+                anchors.centerIn: parent
+                width: liveText.implicitWidth + 16; height: 18; radius: 9
+                color: theme.soft
+                Text { id: liveText; anchors.centerIn: parent; text: qsTr("Live"); font.family: "Inter"; font.pixelSize: Math.round(10 * theme.textScale); font.weight: Font.Bold; font.letterSpacing: 0.5; color: theme.dark }
+            }
+            Text {
+                id: to
+                anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                width: 44
+                horizontalAlignment: Text.AlignRight
+                text: bar.isRadio || player.duration <= 0 ? "" : win.time(player.duration)
+                font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: win.muted
+            }
+        }
+    }
+
+    // ---- where it plays, and how loud -------------------------------------------------------
+    Row {
+        id: right
+        anchors { right: parent.right; rightMargin: 18; verticalCenter: parent.verticalCenter }
+        spacing: 14
+
+        Rectangle {
+            id: outputBtn
+            anchors.verticalCenter: parent.verticalCenter
+            width: Math.min(outRow.implicitWidth + 24, 170)
+            height: 36
+            radius: 18
+            color: outArea.containsMouse ? theme.soft : theme.field
+            Row {
+                id: outRow
+                anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
+                spacing: 8
+                Icon { path: win.icons.speaker; size: 16; color: theme.dark; anchors.verticalCenter: parent.verticalCenter }
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: Math.min(implicitWidth, 120)
+                    elide: Text.ElideRight
+                    text: output.name || qsTr("Choose a speaker")
+                    font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.Medium; color: win.ink
+                }
+            }
+            MouseArea { id: outArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: output.choose() }
+        }
+        Icon { path: win.icons.speaker; size: 16; color: win.muted; anchors.verticalCenter: parent.verticalCenter }
+        Slider {
+            width: 96
+            anchors.verticalCenter: parent.verticalCenter
+            value: player.volume
+            onMoved: v => player.setVolume(v)
+        }
+    }
+}

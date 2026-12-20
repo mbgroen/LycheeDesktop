@@ -18,6 +18,7 @@ Singleton {
         "code":              { name: "VS Code",                icon: Icons.code,     tint: "#2F7D5B", words: words("python programming code editor vscode visual studio") },
         "geany":             { name: I18n.tr("Code"),        icon: Icons.code,     tint: "#2F7D5B", words: words("python programming code editor geany") },
         "vlc":               { name: I18n.tr("Media"),       icon: Icons.play,     tint: "#E0784F", words: words("video music film movie media player vlc") },
+        "lychee-music":      { name: I18n.tr("Music"),       icon: Icons.music,    tint: "#D9506A", words: words("music radio stations songs albums player dlna upnp nas airplay") },
         "lychee-pilab":      { name: "Pi Lab",                 icon: Icons.chip,     tint: "#2F7D5B", words: words("pi lab gpio pins electronics led button sensor maker") },
         "org.gnome.Geary":   { name: I18n.tr("Mail"),        icon: Icons.mail,     tint: "#2F8FB8", words: words("mail email e-mail inbox geary icloud gmail outlook") },
         "org.gnome.Calendar": { name: I18n.tr("Calendar"),   icon: Icons.calendar, tint: "#C9506E", words: words("calendar agenda appointments events schedule") },
@@ -58,7 +59,7 @@ Singleton {
     // The standard apps in the Dock, in this order.
     // For code: Visual Studio Code when it is installed, otherwise Geany (lighter, always there).
     readonly property string codeEditor: DesktopEntries.byId("code") ? "code" : "geany"
-    readonly property var standard: ["pcmanfm", "chromium", "org.xfce.mousepad", "lxterminal", codeEditor, "lychee-pilab", "vlc", "org.gnome.Geary", "org.gnome.Calendar", "lychee-market"]
+    readonly property var standard: ["pcmanfm", "chromium", "org.xfce.mousepad", "lxterminal", codeEditor, "lychee-pilab", "lychee-music", "vlc", "org.gnome.Geary", "org.gnome.Calendar", "lychee-market"]
 
     // The Dock of this user: ~/.config/lychee/dock, one app (desktop id) per line.
     // No file, or "default" in it (Settings > Appearance > Reset the Dock): the standard apps.

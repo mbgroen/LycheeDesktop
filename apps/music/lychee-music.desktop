@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Music
+Name[nl]=Muziek
+Comment=Internet radio, your own music and music on your network
+Comment[nl]=Internetradio, je eigen muziek en muziek in je netwerk
+Exec=python3 @DIR@/music.py
+Icon=@DIR@/music.svg
+Categories=AudioVideo;Audio;Player;
+Keywords=music;radio;stations;songs;albums;player;dlna;upnp;nas;
+Keywords[nl]=muziek;radio;zenders;liedjes;albums;speler;dlna;upnp;nas;
+StartupWMClass=lychee-music

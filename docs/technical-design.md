@@ -98,6 +98,7 @@ Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain
 | **Settings** | Our own Control Centre, with everything Raspberry Pi's has (see below) | `wlr-randr`/kanshi, `raspi-config nonint`, NetworkManager, PipeWire, CUPS, our helpers |
 | **Pi Lab** | GPIO pins, interfaces, sensors, starter projects | `gpiozero` + `lgpio`, `smbus2` (I²C scan), `raspi-config nonint` |
 | **Market** | Finding, installing, removing and updating software: the apps of the AppStream catalogue (Debian), our picks (Raspberry Pi's own apps and favourites, `apps/market/picks.json`), and under Advanced every package | apt through the root helper `lychee-packages`; the Pi fetches the lists of software daily (apt-daily) and the top bar shows when updates are waiting. Versions are shown short (`0.6.3`, `3.0.4`); the full version shows on hover and in an app's details |
+| **Music** | Internet radio (popular stations of your country, search, favourites), the music in your Music folder by album, and media servers on the network (DLNA). Apple Music and Spotify are left to the web browser | GStreamer (`playbin`, through PyGObject) to PipeWire's default output, which the quick panel chooses, AirPlay speakers included; [radio-browser.info](https://api.radio-browser.info) for stations (a click is counted when a station plays, as the service asks); mutagen for song tags and covers, kept in `~/.cache/lychee/music-library.json`; SSDP and the ContentDirectory `Browse` action for media servers, with Python's own library. Favourites in `~/.config/lychee/music.json` |
 
 **No double work.** Every setting lives in one place, with one helper behind it, and is shown wherever it is useful:
 
@@ -332,7 +333,8 @@ LycheeDesktop/
 │   ├── settings/           Settings (QML + Python)
 │   ├── setup/              Setup, the first start of the image
 │   ├── greeter/            the login screen
-│   └── market/             Market (QML + Python)
+│   ├── market/             Market (QML + Python)
+│   └── music/              Music: radio, your own music, media servers
 ├── packaging/              the package, the package repository and the installer
 ├── tools/                  helper scripts for the test Pi
 ├── docs/                   this document and more
