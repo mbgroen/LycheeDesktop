@@ -44,6 +44,10 @@ Find, install and remove software: the apps from Debian's catalogue, Raspberry P
 
 ![Market](docs/screenshots/market.png)
 
+### Music
+
+Internet radio, the music in your Music folder and the music on media servers in your network, in the colours of your theme. Radio comes from [radio-browser.info](https://www.radio-browser.info), a free list of some 50,000 stations: the popular stations of your country, a search of all of them, and your favourites. **My music** shows your albums with their covers. Media servers (DLNA/UPnP: a NAS, Plex, Jellyfin) appear on their own in the side bar. The sound plays on the speaker chosen in the quick panel, so also on AirPlay speakers. Apple Music and Spotify play in the web browser, to the same speakers.
+
 ### Settings
 
 Lychee's own Control Centre: appearance and backgrounds (including the Raspberry Pi wallpapers), screens, mouse and keyboard, network (the Pi's name, its address, known Wi-Fi networks, hidden networks, the Wi-Fi country and a fixed address), login and start, language and region, remote access, performance and information about the Pi.
@@ -91,7 +95,7 @@ Step by step, with what to do when something doesn't work: [Getting started with
 | Base | Raspberry Pi OS Lite (trixie, 64-bit) |
 | Compositor | labwc (Wayland), from Raspberry Pi OS |
 | Shell | Lychee Shell: our own QML design on [Quickshell](https://quickshell.org/about) |
-| Apps | Pi Lab, Settings, Market and a login screen of our own (QML and Python with PySide6) |
+| Apps | Pi Lab, Settings, Market, Music and a login screen of our own (QML and Python with PySide6) |
 | Delivery | The Debian package `lychee-desktop` from our own signed package repository |
 
 ## Documentation
