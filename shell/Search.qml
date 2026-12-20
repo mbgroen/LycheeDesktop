@@ -8,6 +8,21 @@ import Quickshell
 Singleton {
     id: root
 
+    // The groups Compass can show, the same as Market's (freedesktop.org main categories)
+    readonly property var groups: [
+        { key: "internet",    label: I18n.tr("Internet"),             cats: ["Network"] },
+        { key: "office",      label: I18n.tr("Office"),               cats: ["Office"] },
+        { key: "graphics",    label: I18n.tr("Graphics"),             cats: ["Graphics"] },
+        { key: "media",       label: I18n.tr("Sound and video"),      cats: ["AudioVideo", "Audio", "Video"] },
+        { key: "education",   label: I18n.tr("Learning and science"), cats: ["Education", "Science"] },
+        { key: "programming", label: I18n.tr("Programming"),          cats: ["Development"] },
+        { key: "games",       label: I18n.tr("Games"),                cats: ["Game"] },
+        { key: "tools",       label: I18n.tr("Tools"),                cats: ["Utility", "System", "Settings"] }
+    ]
+    function inGroup(item, key) {
+        const g = groups.find(x => x.key === key);
+        return !g || (item.categories || []).some(c => g.cats.includes(c));
+    }
 
     function score(q, text, base) {
         if (!text) return 0;
@@ -42,7 +57,7 @@ Singleton {
                 sub: k && k.name !== e.name ? e.name : (e.genericName || I18n.tr("App")),
                 desc: e.comment || e.genericName || "",
                 command: e.execString,
-                desktopId: e.id, icon: e.icon, glyph: "",
+                desktopId: e.id, icon: e.icon, glyph: "", categories: e.categories || [],
                 run: () => Apps.launch(e)
             });
         }

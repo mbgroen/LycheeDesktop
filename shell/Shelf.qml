@@ -109,7 +109,7 @@ PanelWindow {
             // the shelf), or open Compass with the button on the right.
             Rectangle {
                 id: field
-                width: 220; height: 50; radius: 15
+                width: 270; height: 50; radius: 15
                 anchors.verticalCenter: parent.verticalCenter
                 color: Qt.rgba(Theme.card.r, Theme.card.g, Theme.card.b, input.activeFocus ? 1 : 0.85)
                 border.color: input.activeFocus ? Theme.accent : (fieldMouse.containsMouse ? Theme.accent : "transparent")
@@ -146,7 +146,7 @@ PanelWindow {
                     }
                     Text {
                         visible: input.text === ""
-                        text: I18n.tr("Search or start…")
+                        text: I18n.tr("Search or browse apps")
                         color: Theme.inkMuted
                         font: input.font
                         anchors.verticalCenter: parent.verticalCenter
@@ -164,13 +164,14 @@ PanelWindow {
                         }
                     }
                 }
-                // Opens Compass, with what you typed
+                // Opens Compass, with what you typed: a coloured button like the
+                // app icons, so it is easy to see where all the apps are
                 Rectangle {
                     id: toCompass
-                    anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
-                    width: 32; height: 32; radius: 10
-                    color: compassMouse.containsMouse ? Theme.accentSoft : "transparent"
-                    Icon { anchors.centerIn: parent; path: Icons.compass; size: 18; color: compassMouse.containsMouse ? Theme.accentDark : Theme.inkMuted }
+                    anchors { right: parent.right; rightMargin: 7; verticalCenter: parent.verticalCenter }
+                    width: 36; height: 36; radius: 11
+                    color: compassMouse.containsMouse ? Theme.accentDeep : Theme.accent
+                    Icon { anchors.centerIn: parent; path: Icons.compass; size: 20; color: "white" }
                     MouseArea {
                         id: compassMouse
                         anchors.fill: parent

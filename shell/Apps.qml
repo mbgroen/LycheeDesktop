@@ -21,7 +21,7 @@ Singleton {
         "lychee-pilab":      { name: "Pi Lab",                 icon: Icons.chip,     tint: "#2F7D5B", words: words("pi lab gpio pins electronics led button sensor maker") },
         "org.gnome.Geary":   { name: I18n.tr("Mail"),        icon: Icons.mail,     tint: "#2F8FB8", words: words("mail email e-mail inbox geary icloud gmail outlook") },
         "org.gnome.Calendar": { name: I18n.tr("Calendar"),   icon: Icons.calendar, tint: "#C9506E", words: words("calendar agenda appointments events schedule") },
-        "lychee-market":     { name: I18n.tr("Market"),      icon: Icons.bag,      tint: "#6A6FD8", words: words("apps install software market store packages updates") },
+        "lychee-market":     { name: I18n.tr("Market"),      icon: Icons.store,    tint: "#6A6FD8", words: words("apps install software market store packages updates") },
         "lychee-settings":   { name: I18n.tr("Settings"),    icon: Icons.sliders,  tint: "#5B6072", words: words("settings preferences control centre screen resolution theme language keyboard name login") }
     })
 

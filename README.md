@@ -16,7 +16,7 @@ Lychee Desktop turns a Raspberry Pi into a calm, modern computer: a clean top ba
 
 ### Compass and the Dock
 
-The Dock holds your favourite apps and the apps that are open. Right-click an app to keep it in the Dock or take it out, and drag apps to change their order; Settings → Appearance puts back the standard apps. Type in the Dock's search field and the best results appear right above it; **Compass** opens with the compass button, the Lychee logo or **Super+Space**. Compass finds apps, works out sums like `12*7` and runs actions such as changing the theme or taking a screenshot.
+The Dock holds your favourite apps and the apps that are open. Right-click an app to keep it in the Dock or take it out, and drag apps to change their order; Settings → Appearance puts back the standard apps. Type in the Dock's search field and the best results appear right above it; **Compass** opens with the coloured compass button in that field, the Lychee logo or **Super+Space**. Compass shows all apps, with chips to show one category (Internet, Office, Games…); it finds apps, works out sums like `12*7` and runs actions such as changing the theme or taking a screenshot.
 
 | Compass | Searching from the Dock |
 |---|---|
@@ -46,7 +46,7 @@ Find, install and remove software: the apps from Debian's catalogue, Raspberry P
 
 ### Settings
 
-Lychee's own Control Centre: appearance and backgrounds (including the Raspberry Pi wallpapers), screens, mouse and keyboard, login and start, language and region, remote access, performance and information about the Pi.
+Lychee's own Control Centre: appearance and backgrounds (including the Raspberry Pi wallpapers), screens, mouse and keyboard, network (the Pi's name, its address, known Wi-Fi networks, hidden networks, the Wi-Fi country and a fixed address), login and start, language and region, remote access, performance and information about the Pi.
 
 ![Settings](docs/screenshots/settings.png)
 

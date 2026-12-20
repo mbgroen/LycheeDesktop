@@ -1,6 +1,6 @@
 import QtQuick
 
-// Language, keyboard, time zone and the country for Wi-Fi.
+// Language, keyboard and time zone. (The Wi-Fi country is on the Network page.)
 SettingsPage {
     Setting {
         title: qsTr("Language")
@@ -29,16 +29,6 @@ SettingsPage {
             value: system.state.timezone
             busy: system.busy === "timezone"
             onPicked: v => system.setTimezone(v)
-        }
-    }
-    Setting {
-        title: qsTr("Wi-Fi country")
-        hint: qsTr("Wi-Fi follows the rules of this country.")
-        Choice {
-            options: system.choices("countries")
-            value: system.state.country
-            busy: system.busy === "country"
-            onPicked: v => system.setCountry(v)
         }
     }
 }

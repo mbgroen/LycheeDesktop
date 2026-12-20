@@ -64,7 +64,7 @@ You see the test window on the Pi's screen, or over VNC.
 
 Typing in the search field of the Dock shows the best results right above the Dock; the compass button in that field, Tab, or Enter on an empty field open Compass. Compass also opens with a click on the Lychee logo, or with **Super+Space** or **Alt+Space**. Pressing and releasing only the Super key (Windows or Command key) also works, but in the test window only if the normal desktop does not use that key itself. Over VNC from a Mac it depends on the VNC app whether the Command key gets through.
 
-Type to search, choose with the arrow keys and open with Enter. Compass works out a sum like `12*7`; Enter copies the result.
+With nothing typed, Compass lists all apps, with category chips under the search field (only the categories that have apps); a chip shows only that category, and typing searches all apps again. Type to search, choose with the arrow keys and open with Enter. Compass works out a sum like `12*7`; Enter copies the result.
 
 ## Desktop icons
 

@@ -21,7 +21,6 @@ PanelWindow {
     property bool confirmWifiOff: false
 
     readonly property var powerActions: [
-        { key: "settings", icon: Icons.sliders, label: I18n.tr("Settings"), app: "lychee-settings" },   // opens at once
         { key: "lock", icon: Icons.lock, label: I18n.tr("Lock"), lock: true },   // locks at once
         { key: "logout", icon: Icons.logout, label: I18n.tr("Log out"),
           question: I18n.tr("Log out? Open apps will be closed."), yes: I18n.tr("Log out"),
@@ -777,7 +776,38 @@ PanelWindow {
                     }
                 }
 
-                // ---------- Settings, log out, restart, turn off ----------
+                // ---------- All settings: a whole row, so it is easy to find ----------
+                Rectangle {
+                    width: parent.width
+                    height: 46
+                    radius: 16
+                    color: allSettingsMouse.containsMouse ? Theme.hover : Theme.subtle
+                    Rectangle {
+                        x: 10; anchors.verticalCenter: parent.verticalCenter
+                        width: 28; height: 28; radius: 9
+                        color: Theme.accentSoft
+                        Icon { anchors.centerIn: parent; path: Icons.sliders; size: 16; color: Theme.accentDark }
+                    }
+                    Text {
+                        x: 48; anchors.verticalCenter: parent.verticalCenter
+                        text: I18n.tr("All settings")
+                        color: Theme.ink
+                        font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold }
+                    }
+                    Icon {
+                        anchors { right: parent.right; rightMargin: 14; verticalCenter: parent.verticalCenter }
+                        path: Icons.chevron; size: 16; color: Theme.inkMuted
+                    }
+                    MouseArea {
+                        id: allSettingsMouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: { root.close(); Apps.launch(DesktopEntries.byId("lychee-settings")); }
+                    }
+                }
+
+                // ---------- Lock, log out, restart, turn off ----------
                 Rectangle {
                     width: parent.width
                     height: 76
