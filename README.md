@@ -24,7 +24,7 @@ The Dock holds your favourite apps and the apps that are open. Right-click an ap
 
 ### Calendar and the quick panel
 
-Click the clock for a calendar with week numbers and the time settings; a click on a day opens Calendar on that day. The pill at the top right opens the **quick panel**: Wi-Fi, Do not disturb, sound, remote access (SSH, VNC, Raspberry Pi Connect), how the Pi is doing, and your notifications. When updates are waiting, an icon appears in that pill.
+Click the clock for a calendar with week numbers and the time settings; a click on a day opens Calendar on that day. The pill at the top right opens the **quick panel**: Wi-Fi, Do not disturb, sound (choose the speakers, AirPlay speakers too), remote access (SSH, VNC, Raspberry Pi Connect), how the Pi is doing, and your notifications. When updates are waiting, an icon appears in that pill.
 
 | Calendar | Quick panel |
 |---|---|

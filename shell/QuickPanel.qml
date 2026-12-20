@@ -42,6 +42,7 @@ PanelWindow {
             ShellState.wifiListOpen = false;
             ShellState.remoteOpen = false;
             ShellState.bluetoothOpen = false;
+            ShellState.soundOpen = false;
             askPassword = null;
             confirmRemote = "";
             confirmWifiOff = false;
@@ -93,7 +94,7 @@ PanelWindow {
                         on: Wifi.enabled
                         expandable: true
                         expanded: ShellState.wifiListOpen
-                        onExpand: { ShellState.remoteOpen = false; ShellState.bluetoothOpen = false; ShellState.wifiListOpen = !ShellState.wifiListOpen; }
+                        onExpand: { ShellState.soundOpen = false; ShellState.remoteOpen = false; ShellState.bluetoothOpen = false; ShellState.wifiListOpen = !ShellState.wifiListOpen; }
                     }
                     Tile {
                         width: (parent.width - 10) / 2
@@ -302,7 +303,7 @@ PanelWindow {
                         on: Bluetooth.enabled
                         expandable: true
                         expanded: ShellState.bluetoothOpen
-                        onExpand: { ShellState.wifiListOpen = false; ShellState.remoteOpen = false; ShellState.bluetoothOpen = !ShellState.bluetoothOpen; }
+                        onExpand: { ShellState.soundOpen = false; ShellState.wifiListOpen = false; ShellState.remoteOpen = false; ShellState.bluetoothOpen = !ShellState.bluetoothOpen; }
                     }
                     Tile {   // light or dark; "automatic" (by the time of day) is chosen in Settings
                         width: Bluetooth.available ? (parent.width - 10) / 2 : parent.width
@@ -328,7 +329,7 @@ PanelWindow {
                     on: Remote.anyOn
                     expandable: true
                     expanded: ShellState.remoteOpen
-                    onExpand: { ShellState.wifiListOpen = false; ShellState.bluetoothOpen = false; ShellState.remoteOpen = !ShellState.remoteOpen; }
+                    onExpand: { ShellState.soundOpen = false; ShellState.wifiListOpen = false; ShellState.bluetoothOpen = false; ShellState.remoteOpen = !ShellState.remoteOpen; }
                 }
 
                 // ---------- Remote access ----------
@@ -501,12 +502,33 @@ PanelWindow {
                     radius: 16
                     color: Theme.subtle
 
-                    Text {
+                    // "Sound · speaker ›": a click shows where sound can go
+                    Row {
+                        id: soundHead
                         x: 14; y: 10
-                        width: parent.width - 28; elide: Text.ElideRight
-                        text: I18n.tr("Sound") + "  ·  " + Audio.deviceName
-                        color: Theme.inkMuted
-                        font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold }
+                        spacing: 4
+                        Text {
+                            width: Math.min(implicitWidth, panel.width - 28 - 40); elide: Text.ElideRight
+                            text: I18n.tr("Sound") + "  ·  " + Audio.deviceName
+                            color: soundHeadMouse.containsMouse ? Theme.accentDark : Theme.inkMuted
+                            font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold }
+                        }
+                        Icon {
+                            anchors.verticalCenter: parent.verticalCenter
+                            path: Icons.chevron; size: 14
+                            color: soundHeadMouse.containsMouse ? Theme.accentDark : Theme.inkMuted
+                            rotation: ShellState.soundOpen ? 90 : 0
+                        }
+                    }
+                    MouseArea {
+                        id: soundHeadMouse
+                        x: soundHead.x - 4; y: soundHead.y - 4
+                        width: soundHead.width + 8; height: soundHead.height + 8
+                        hoverEnabled: true; cursorShape: Qt.PointingHandCursor
+                        onClicked: {
+                            ShellState.wifiListOpen = false; ShellState.bluetoothOpen = false; ShellState.remoteOpen = false;
+                            ShellState.soundOpen = !ShellState.soundOpen;
+                        }
                     }
                     Row {
                         x: 8; y: 32
@@ -531,6 +553,87 @@ PanelWindow {
                             text: Audio.muted ? I18n.tr("off") : Math.round(Audio.volume * 100) + "%"
                             color: Theme.ink
                             font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold }
+                        }
+                    }
+                }
+
+                // ---------- Where sound goes, and AirPlay speakers ----------
+                Rectangle {
+                    visible: ShellState.soundOpen
+                    width: parent.width
+                    height: soundCol.implicitHeight + 16
+                    radius: 16
+                    color: Theme.card
+                    border.color: Theme.accent
+                    border.width: 2
+
+                    Column {
+                        id: soundCol
+                        x: 8; y: 8
+                        width: parent.width - 16
+
+                        Repeater {
+                            model: Audio.outputs
+                            delegate: Rectangle {
+                                id: outRow
+                                required property var modelData
+                                readonly property bool current: Audio.sink === modelData
+                                width: soundCol.width
+                                height: 36
+                                radius: 10
+                                color: outMouse.containsMouse ? Theme.hover : "transparent"
+                                Icon {
+                                    x: 8; anchors.verticalCenter: parent.verticalCenter
+                                    path: Icons.check; size: 16
+                                    color: Theme.accent
+                                    visible: outRow.current
+                                }
+                                Text {
+                                    x: 32; width: parent.width - 40
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    elide: Text.ElideRight
+                                    text: Audio.nameOf(outRow.modelData)
+                                    color: outRow.current ? Theme.accentDark : Theme.ink
+                                    font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: outRow.current ? Font.DemiBold : Font.Normal }
+                                }
+                                MouseArea { id: outMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Audio.choose(outRow.modelData) }
+                            }
+                        }
+                        Text {
+                            visible: Audio.outputs.length === 0
+                            x: 8; height: 36
+                            verticalAlignment: Text.AlignVCenter
+                            text: I18n.tr("No speakers")
+                            color: Theme.inkMuted
+                            font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale) }
+                        }
+
+                        Rectangle { x: 8; width: parent.width - 16; height: 1; color: Theme.line }
+
+                        // AirPlay speakers on the network as outputs
+                        Item {
+                            width: parent.width
+                            height: 52
+                            Column {
+                                x: 8; width: parent.width - 16 - 48
+                                anchors.verticalCenter: parent.verticalCenter
+                                Text {
+                                    text: I18n.tr("AirPlay speakers")
+                                    color: Theme.ink
+                                    font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold }
+                                }
+                                Text {
+                                    width: parent.width; wrapMode: Text.WordWrap
+                                    text: Audio.airplay ? I18n.tr("AirPlay speakers on your network show up in this list.") : I18n.tr("Play on speakers such as HomePod or AirPort Express.")
+                                    color: Theme.inkMuted
+                                    font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale) }
+                                }
+                            }
+                            Switch {
+                                anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
+                                on: Audio.airplay
+                                onClicked: Audio.setAirplay(!Audio.airplay)
+                            }
                         }
                     }
                 }
