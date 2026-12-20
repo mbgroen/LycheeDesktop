@@ -79,8 +79,8 @@ Each [release](https://github.com/mbgroen/LycheeDesktop/releases) has an image w
 
 A Pi without a screen and without a network cable can still get on Wi-Fi:
 
-- **A Wi-Fi file:** after writing, open the card's boot partition on your computer, copy `lychee-wifi-example.txt` to `lychee-wifi.txt` and fill in your country, network name and password. The Pi joins that network when it starts and then removes the file.
-- **The Pi's own network:** without that file, the Pi opens a Wi-Fi network of its own a minute after it starts, `Lychee-Setup-` and four characters, password `lychee-setup`. Join it with a laptop, tablet or phone and connect VNC to `10.42.0.1`. In Setup's Wi-Fi step, choose your own network: the Pi's network then closes, and you connect again over your own network. The Pi's network is only there until Setup is done.
+- **A Wi-Fi file:** after writing, open the card's boot partition (the drive **bootfs**) on your computer, copy the example `lychee-wifi-example.txt` that is already there to `lychee-wifi.txt` and fill in your country, network name and password. The Pi joins that network when it starts and then removes the file.
+- **The Pi's own network:** without that file, the Pi opens a Wi-Fi network of its own a minute after it starts, `Lychee-Setup`, password `lychee-setup`. Join it with a laptop, tablet or phone and connect VNC to `10.42.0.1`. In Setup's Wi-Fi step, choose your own network: the Pi's network then closes, and you connect again over your own network. The Pi's network is only there until Setup is done.
 
 Step by step, with what to do when something doesn't work: [Getting started with the image](docs/getting-started.md).
 

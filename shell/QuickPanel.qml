@@ -718,7 +718,7 @@ PanelWindow {
                                         if (action.modelData.app) {
                                             const e = DesktopEntries.byId(action.modelData.app);
                                             root.close();
-                                            if (e) e.execute();
+                                            Apps.launch(e);
                                         } else if (action.modelData.lock) {
                                             root.close();
                                             ShellState.lockRequested();

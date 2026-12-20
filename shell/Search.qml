@@ -43,7 +43,7 @@ Singleton {
                 desc: e.comment || e.genericName || "",
                 command: e.execString,
                 desktopId: e.id, icon: e.icon, glyph: "",
-                run: () => e.execute()
+                run: () => Apps.launch(e)
             });
         }
         out.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));

@@ -104,15 +104,15 @@ Singleton {
         onLoaded: root.dockTrash = text().trim() === "on"
         onLoadFailed: root.dockTrash = false
     }
-    // The Wastebasket as an icon on the desktop: ~/.config/lychee/desktop-trash says "on"
-    // (Settings > Appearance)
-    property bool desktopTrash: false
+    // The Wastebasket as an icon on the desktop: on, unless ~/.config/lychee/desktop-trash
+    // says "off" (Settings > Appearance)
+    property bool desktopTrash: true
     FileView {
         path: Theme.home + "/.config/lychee/desktop-trash"
         watchChanges: true
         onFileChanged: reload()
-        onLoaded: root.desktopTrash = text().trim() === "on"
-        onLoadFailed: root.desktopTrash = false
+        onLoaded: root.desktopTrash = text().trim() !== "off"
+        onLoadFailed: root.desktopTrash = true
     }
 
     function reset() { saved = null; dockFile.setText("default\n"); }
@@ -121,6 +121,19 @@ Singleton {
     function words(english) { const t = I18n.tr(english); return t === english ? english : english + " " + t; }
 
     function info(id) { return known[id] ?? null; }
+
+    // Start an app. Quickshell's execute() ignores Terminal=true, so apps that
+    // live in a terminal (htop, alsamixer, mc...) would
+    // not open: those start in LXTerminal (or the system's terminal), with the
+    // field codes (%f, %U ...) left out, as nothing is opened with them.
+    function launch(entry) {
+        if (!entry) return;
+        if (!entry.runInTerminal) { entry.execute(); return; }
+        const cmd = entry.execString.replace(/\s+%[a-zA-Z]/g, "").replace(/%%/g, "%").trim();
+        Quickshell.execDetached(["sh", "-c",
+            'if command -v lxterminal >/dev/null; then exec lxterminal --command="$0"; else exec x-terminal-emulator -e sh -c "$0"; fi',
+            cmd]);
+    }
 
     // The window app ids that count as this app: "org.xfce.mousepad" also
     // matches a window of "mousepad"; appId is the window's own id, if known.

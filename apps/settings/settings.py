@@ -409,9 +409,9 @@ class Look(QObject):
 
     def _trash_on_desktop(self):
         try:
-            return (CONFIG / "desktop-trash").read_text().strip() == "on"
+            return (CONFIG / "desktop-trash").read_text().strip() != "off"
         except OSError:
-            return False
+            return True     # on, until you turn it off
 
     @Slot(bool)
     def setTrashOnDesktop(self, on):
