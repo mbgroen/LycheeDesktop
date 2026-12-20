@@ -25,8 +25,33 @@ SETTINGS = Path.home() / ".config" / "lychee" / "music.json"
 KEEP = ("uuid", "name", "url", "favicon", "country", "countrycode", "tags", "codec", "bitrate", "homepage")
 
 
+def zone_country():
+    """The country of the time zone (Europe/Amsterdam → NL), or ""."""
+    # /etc/localtime is what the system uses; /etc/timezone can be an old leftover
+    try:
+        zone = os.path.realpath("/etc/localtime").split("zoneinfo/", 1)[1]
+    except IndexError:
+        try:
+            zone = Path("/etc/timezone").read_text().strip()
+        except OSError:
+            return ""
+    for table in ("/usr/share/zoneinfo/zone1970.tab", "/usr/share/zoneinfo/zone.tab"):
+        try:
+            for line in Path(table).read_text().splitlines():
+                cols = line.split("\t")
+                if len(cols) > 2 and cols[2] == zone and not line.startswith("#"):
+                    return cols[0].split(",")[0].upper()
+        except OSError:
+            continue
+    return ""
+
+
 def my_country():
-    """The country of the system language (nl_NL → NL), for the popular stations."""
+    """The country for the popular stations: the time zone tells it best (English
+    is often chosen in countries where it is not spoken); else the language (nl_NL → NL)."""
+    zone = zone_country()
+    if zone:
+        return zone
     for var in ("LC_ALL", "LC_MESSAGES", "LANG"):
         v = os.environ.get(var, "")
         if "_" in v:

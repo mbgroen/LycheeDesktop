@@ -208,7 +208,7 @@ Window {
         }
 
         Item {
-            anchors { top: title.bottom; topMargin: 16; left: parent.left; right: parent.right; bottom: parent.bottom; margins: 18; topMargin: 16 }
+            anchors { top: title.bottom; topMargin: 16; left: parent.left; right: parent.right; bottom: parent.bottom; margins: 18 }
             Stations {
                 anchors.fill: parent
                 visible: win.page === "radio" || win.page === "favourites"

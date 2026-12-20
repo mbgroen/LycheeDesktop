@@ -48,7 +48,7 @@ Item {
                 }
                 Text {
                     width: parent.width; elide: Text.ElideRight
-                    text: [row.modelData.country, row.modelData.tags,
+                    text: [row.modelData.countrycode === radio.country ? "" : row.modelData.country, row.modelData.tags,
                            row.modelData.bitrate > 0 ? row.modelData.bitrate + " kbit/s" : ""].filter(t => t).join(" · ")
                     font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: win.muted
                 }
