@@ -28,6 +28,15 @@ class Player(QObject):
         # Only sound: no video window for a stream that also has pictures
         flags = self._bin.get_property("flags")
         self._bin.set_property("flags", flags & ~(1 << 0) & ~(1 << 2))   # no video, no subtitles
+        # Straight to PipeWire, tied to the speaker that was chosen: when that one
+        # goes away or refuses, the sound must not move to another speaker on its
+        # own (maybe in a room where someone sleeps); it stays silent instead
+        self._target = ""
+        self._sink = Gst.ElementFactory.make("pipewiresink", "out")
+        if self._sink is not None:
+            self._sink.set_property("stream-properties", Gst.Structure.new_from_string(
+                "props,node.dont-reconnect=true,node.dont-fallback=true,media.role=Music"))
+            self._bin.set_property("audio-sink", self._sink)
         self._bus = self._bin.get_bus()
         self._queue = []        # [{title, artist, album, art, uri, kind}]
         self._index = -1
@@ -63,12 +72,34 @@ class Player(QObject):
         self._pos = self._dur = 0.0
         self._bin.set_state(Gst.State.NULL)
         self._bin.set_property("uri", self._queue[index]["uri"])
+        if self._sink is not None:
+            self._sink.set_property("target-object", self._target)
         # Always full: the volume is that of the speaker (see speakers.py)
         self._bin.set_property("volume", 1.0)
         self._state = "loading"
         self._bin.set_state(Gst.State.PLAYING)
         self.changed.emit()
         self.position.emit()
+
+    @Slot(str)
+    def setTarget(self, node):
+        """The speaker to play on (its PipeWire node name), chosen here or in the
+        quick panel. What plays moves along, from where it was."""
+        if node == self._target:
+            return
+        self._target = node
+        if self._state not in ("playing", "loading", "paused") or self._sink is None:
+            return
+        if not node:
+            self.stop()       # no speaker chosen any more: silence, never another one
+            return
+        was, pos = self._state, self._pos
+        self._start(self._index)
+        if self.current.get("kind") != "radio" and pos > 1:
+            # Back to the same spot once the new stream can seek
+            QTimer.singleShot(700, lambda: self.seek(pos))
+        if was == "paused":
+            QTimer.singleShot(800, self.toggle)
 
     @Slot()
     def toggle(self):
@@ -211,3 +242,4 @@ class Player(QObject):
     duration = Property(float, lambda self: self._dur, notify=changed)
     elapsed = Property(float, lambda self: self._pos, notify=position)
     repeat = Property(bool, lambda self: self._repeat, notify=changed)
+    target = Property(str, lambda self: self._target, setTarget, notify=changed)

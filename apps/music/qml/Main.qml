@@ -58,6 +58,14 @@ Window {
     Connections { target: player; function onFailed(t) { win.say(t, true) } }
     Connections { target: radio; function onFailed(t) { win.say(t, true) } }
     Connections { target: network; function onFailed(t) { win.say(t, true) } }
+    Connections {
+        target: speakers
+        function onWarn(t) { win.say(t, true) }
+        // Never let the music move to another speaker on its own
+        function onLost() { if (player.state !== "stopped") { player.stop(); win.say(qsTr("The speaker went away, so the music stopped."), true); } }
+    }
+    // The player plays on the chosen speaker, and moves along when you choose another
+    Binding { target: player; property: "target"; value: speakers.node }
 
     // Space plays and pauses, unless you are typing in the search field
     Shortcut { sequence: "Space"; enabled: !field.activeFocus; onActivated: player.toggle() }
@@ -229,6 +237,7 @@ Window {
     PlayerBar { id: bar; anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 18; topMargin: 0 } }
 
     SpeakerMenu { id: speakerMenu; anchors.fill: parent }
+    PasswordDialog { anchors.fill: parent }
 
     Rectangle {
         id: toast
@@ -249,6 +258,8 @@ Window {
             wrapMode: Text.WordWrap
             font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: "white"
         }
-        Timer { id: toastTimer; interval: 6000; onTriggered: toast.opacity = 0 }
+        // Long messages (how to allow AirPlay) stay longer; a click closes it
+        Timer { id: toastTimer; interval: Math.max(6000, toast.text.length * 70); onTriggered: toast.opacity = 0 }
+        MouseArea { anchors.fill: parent; onClicked: toast.opacity = 0 }
     }
 }

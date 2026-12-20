@@ -42,5 +42,17 @@
   "No speakers. Connect a screen with speakers, headphones or a Bluetooth speaker, or turn on AirPlay speakers.": "Geen speakers. Sluit een scherm met speakers, een koptelefoon of een Bluetooth-speaker aan, of zet AirPlay-speakers aan.",
   "AirPlay speakers": "AirPlay-speakers",
   "Looking for AirPlay speakers…": "AirPlay-speakers zoeken…",
-  "Apple TV, HomePod, AirPlay receivers": "Apple TV, HomePod, AirPlay-ontvangers"
+  "Apple TV, HomePod, AirPlay receivers": "Apple TV, HomePod, AirPlay-ontvangers",
+  "%1 does not let this Pi play. On a Mac: System Settings › General › AirDrop & Handoff › AirPlay Receiver, allow AirPlay for anyone on the same network. On an Apple TV: Settings › AirPlay and HomeKit › Allow Access, anyone on the same network.": "%1 laat deze Pi niet afspelen. Op een Mac: Systeeminstellingen › Algemeen › AirDrop en Handoff › AirPlay-ontvanger, sta AirPlay toe voor iedereen in hetzelfde netwerk. Op een Apple TV: Instellingen › AirPlay en HomeKit › Sta toegang toe, iedereen in hetzelfde netwerk.",
+  "The speaker went away, so the music stopped.": "De speaker is weg, dus de muziek is gestopt.",
+  "Does not allow this Pi · click for help": "Staat deze Pi niet toe · klik voor hulp",
+  "The password of %1 is saved. It plays there in a few seconds.": "Het wachtwoord van %1 is bewaard. Over een paar seconden speelt het daar.",
+  "Password for %1": "Wachtwoord voor %1",
+  "That password is not right. Try again.": "Dat wachtwoord klopt niet. Probeer het opnieuw.",
+  "This speaker asks for its AirPlay password. You only type it once: this Pi keeps it.": "Deze speaker vraagt om zijn AirPlay-wachtwoord. Je typt het maar één keer: deze Pi onthoudt het.",
+  "On a Mac it is under System Settings › General › AirDrop & Handoff › AirPlay Receiver.": "Op een Mac staat het bij Systeeminstellingen › Algemeen › AirDrop en Handoff › AirPlay-ontvanger.",
+  "Cancel": "Annuleren",
+  "Checking…": "Controleren…",
+  "Save": "Bewaren",
+  "Asks for a password · click to type it": "Vraagt om een wachtwoord · klik om het te typen"
 }
