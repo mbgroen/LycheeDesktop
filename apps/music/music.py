@@ -17,7 +17,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))
 
-from lychee_app import Theme, load_window, make_app   # noqa: E402
+from lychee_app import Theme, load_window, make_app, run_app   # noqa: E402
 from dlna import Network   # noqa: E402
 from library import Library   # noqa: E402
 from player import Player   # noqa: E402
@@ -31,7 +31,7 @@ def main():
         "theme": Theme(), "player": Player(), "radio": Radio(), "library": Library(),
         "network": Network(), "speakers": Speakers(),
     })
-    return app.exec() if engine else 1
+    return run_app(app, engine)
 
 
 if __name__ == "__main__":

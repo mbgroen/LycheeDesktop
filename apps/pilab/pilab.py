@@ -17,7 +17,7 @@ from PySide6.QtCore import QObject, QProcess, Property, QTimer, Signal, Slot
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))   # shared with Settings
 
-from lychee_app import Theme, _, load_window, make_app, pi_model   # noqa: E402
+from lychee_app import Theme, _, load_window, make_app, pi_model, run_app   # noqa: E402
 from interfaces import Connections                                   # noqa: E402
 
 
@@ -264,7 +264,7 @@ def main():
         gpio, _sep, duty = sys.argv[sys.argv.index("--pwm") + 1].partition(":")
         if gpio.isdigit() and duty.isdigit():
             pins.setPwm(int(gpio), int(duty))
-    return app.exec()
+    return run_app(app, engine)
 
 
 if __name__ == "__main__":

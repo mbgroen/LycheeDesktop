@@ -49,6 +49,8 @@ A feature is not finished until its documentation is, in the same pull request:
   (asks for the sudo password: run it in a Terminal tab).
 - `tools/accessibility-test.sh [part…]` tests Accessibility off-screen; `… slow` tests slow keys
   (asks for the sudo password: run it in a Terminal tab).
+- `tools/close-test.sh` checks that every app really ends when its window closes;
+  `… load` measures how busy Music is. New apps end with `run_app` (`lychee_app.py`).
 - `tools/docs-shots.sh` retakes every picture of the documentation, off-screen
   with pretend data (see Documentation above).
 - `tools/power-test.sh` checks notifications, lock, idle and the power button

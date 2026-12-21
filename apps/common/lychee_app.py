@@ -18,6 +18,7 @@ from PySide6.QtCore import (QFileSystemWatcher, QObject, QProcess, Property, QTr
 from PySide6.QtGui import QAccessible, QAccessibleEvent, QGuiApplication, QIcon
 from PySide6.QtQml import QQmlApplicationEngine
 from PySide6.QtQuick import QQuickWindow   # noqa: F401  (so the windows of the engine are QQuickWindows here)
+from shiboken6 import delete
 
 COMMON = Path(__file__).resolve().parent
 APP_DIR = Path(sys.argv[0]).resolve().parent
@@ -235,3 +236,14 @@ def tell_focus(window):
 
     window.activeFocusItemChanged.connect(moved)
     window.activeChanged.connect(moved)      # also when you come back to the window
+
+
+def run_app(app, engine):
+    """Runs the app until its window is closed. Returns the exit code."""
+    if not engine:
+        return 1
+    code = app.exec()
+    # The window goes before the application. The other way round, Qt waits forever for its
+    # thread that loads pictures, and a closed app stays behind, sometimes using a whole core.
+    delete(engine)
+    return code
