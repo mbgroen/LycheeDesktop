@@ -5,7 +5,7 @@ Our own rc.xml and environment (in $LYCHEE_DIR/session/labwc) stay as they
 are; this copies them with your choices from the Settings app added
 (~/.config/lychee/input.json: mouse, touchpad, keyboard repeat, cursor size;
 ~/.config/lychee/shortcuts.json: keyboard shortcuts, see shortcuts.json next
-to rc.xml) and links the autostart. A running labwc reads the new rc.xml at once.
+to rc.xml; ~/.config/lychee/accessibility.json: the magnifier and sticky keys) and links the autostart. A running labwc reads the new rc.xml at once.
 
 Run by lychee-session at every login, and by Settings after a change.
 """
@@ -25,6 +25,7 @@ SOURCE = Path(os.environ.get("LYCHEE_DIR") or
               (HOME / "lychee" if (HOME / "lychee" / "shell").is_dir() else "/usr/share/lychee")) / "session" / "labwc"
 TARGET = HOME / ".config" / "lychee" / "labwc"
 CHOICES = HOME / ".config" / "lychee" / "input.json"
+ACCESSIBILITY = HOME / ".config" / "lychee" / "accessibility.json"
 SHORTCUTS = HOME / ".config" / "lychee" / "shortcuts.json"
 # A labwc key: modifiers (W Super, C Ctrl, A Alt, S Shift) and a key name
 KEY = re.compile(r"^(?:[WCAS]-)*[A-Za-z0-9_]+$")
@@ -63,6 +64,44 @@ def choices():
     out["repeatRate"] = max(5, min(60, out["repeatRate"]))
     out["cursorSize"] = out["cursorSize"] if out["cursorSize"] in (24, 32, 48) else 24
     return out
+
+
+def accessibility():
+    try:
+        saved = json.loads(ACCESSIBILITY.read_text())
+    except (OSError, ValueError):
+        return {}
+    return saved if isinstance(saved, dict) else {}
+
+
+# Sticky keys: Shift, Ctrl and Alt pressed on their own hold for the next key;
+# pressed twice they stay until the third time. Super is left out: a tap on it
+# opens Compass. This is a keyboard option (xkb) of our own, in a folder only labwc is
+# pointed to; everything else still comes from the system.
+STICKY_RULES = """! option = symbols
+  lychee:sticky = +lychee(sticky)
+
+! include %S/evdev
+"""
+STICKY_KEYS = [("LFSH", "Shift_L", "Shift"), ("RTSH", "Shift_R", "Shift"), ("LCTL", "Control_L", "Control"),
+               ("RCTL", "Control_R", "Control"), ("LALT", "Alt_L", "Mod1")]
+
+
+def sticky_environment(on):
+    """The lines for labwc's environment file, also when it is off: a running
+    labwc keeps a variable until it gets another value."""
+    options = [o for o in os.environ.get("XKB_DEFAULT_OPTIONS", "").split(",") if o and not o.startswith("lychee:")]
+    folder = TARGET.parent / "xkb"
+    if not on:
+        return f"XKB_DEFAULT_OPTIONS={','.join(options)}\n"
+    (folder / "rules").mkdir(parents=True, exist_ok=True)
+    (folder / "symbols").mkdir(exist_ok=True)
+    (folder / "rules" / "evdev").write_text(STICKY_RULES)
+    keys = "".join(f"    replace key <{key}> {{ type[Group1] = \"ONE_LEVEL\", symbols[Group1] = [ {sym} ],"
+                   f" actions[Group1] = [ LatchMods(modifiers={mod},clearLocks,latchToLock) ] }};\n"
+                   for key, sym, mod in STICKY_KEYS)
+    (folder / "symbols" / "lychee").write_text('partial modifier_keys\nxkb_symbols "sticky" {\n' + keys + "};\n")
+    return f"XKB_CONFIG_EXTRA_PATH={folder}\nXKB_DEFAULT_OPTIONS={','.join([*options, 'lychee:sticky'])}\n"
 
 
 def app_command(app_id):
@@ -158,6 +197,14 @@ def main():
                     "    </device>\n"
                     "  </libinput>\n"
                     "</labwc_config>", 1)
+    # The magnifier: a lens around the pointer, or the whole screen
+    extra = accessibility()
+    width, height = (-1, -1) if extra.get("magnifier") == "screen" else (640, 400)
+    rc = rc.replace("</labwc_config>",
+                    "  <magnifier>\n"
+                    f"    <width>{width}</width>\n    <height>{height}</height>\n"
+                    "    <initScale>2.0</initScale>\n    <increment>0.25</increment>\n"
+                    "  </magnifier>\n</labwc_config>", 1)
     # Window titles follow the text size (Settings → Appearance)
     try:
         text = float((HOME / ".config" / "lychee" / "text-size").read_text().strip())
@@ -169,6 +216,7 @@ def main():
     env = (SOURCE / "environment").read_text()
     env = "\n".join(l for l in env.splitlines() if not l.startswith("XCURSOR_SIZE="))
     env += f"\nXCURSOR_SIZE={c['cursorSize']}\n"
+    env += sticky_environment(extra.get("stickyKeys") is True)
 
     TARGET.mkdir(parents=True, exist_ok=True)
     header = "<!-- Written by lychee-labwc at login and by Settings; changes here are overwritten. -->\n"

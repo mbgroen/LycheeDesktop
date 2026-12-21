@@ -9,9 +9,9 @@
 #   tools/docs-shots.sh desktop settings-users only these
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
-ALL="desktop compass shelf-search calendar quick-panel themes dark lock-screen login setup
+ALL="desktop compass shelf-search calendar quick-panel themes dark high-contrast lock-screen login setup
      market pi-lab pi-lab-projects music
-     settings settings-power settings-notifications settings-sound settings-bluetooth
+     settings settings-power settings-notifications settings-sound settings-bluetooth settings-accessibility
      settings-drives settings-backup settings-network settings-printers settings-users"
 [ $# -gt 0 ] || set -- $ALL
 shots="$*"
@@ -57,7 +57,7 @@ desk=$HOME/Desktop; mkdir -p "$desk/Holiday photos"; echo "Buy milk" > "$desk/Sh
 # The autostart of the Lychee session starts the shell
 headless $code/session/labwc
 sleep 8
-for page in appearance power notifications sound bluetooth drives backup network printers users; do
+for page in appearance power notifications sound bluetooth accessibility drives backup network printers users; do
     name=settings-$page; [ $page = appearance ] && name=settings
     app $name 6 python3 -B $there/docs-settings.py $code $page
 done
@@ -92,6 +92,11 @@ PY
     rm -f $out/theme-*.png
 fi
 if wanted dark; then ipc theme mode dark; sleep 5; grab dark; ipc theme mode light; sleep 3; fi
+if wanted high-contrast; then
+    choices=$HOME/.config/lychee/accessibility.json; mkdir -p "${choices%/*}"
+    echo '{"highContrast": true}' > $choices; ipc quickpanel open; sleep 5; grab high-contrast; ipc quickpanel close
+    echo '{"highContrast": false}' > $choices; sleep 3
+fi
 if wanted lock-screen; then ipc lock lock; sleep 5; grab lock-screen; fi
 pkill_test() {
     for p in $(pgrep -f "$1"); do

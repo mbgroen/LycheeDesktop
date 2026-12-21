@@ -32,6 +32,7 @@ Window {
         { key: "sound", label: qsTr("Sound"), icon: "M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" },
         { key: "bluetooth", label: "Bluetooth", icon: "M7 7l10 10-5 4V3l5 4L7 17" },
         { key: "input", label: qsTr("Mouse and keyboard"), icon: "M12 3a5 5 0 0 0-5 5v8a5 5 0 0 0 10 0V8a5 5 0 0 0-5-5zM12 7v3" },
+        { key: "accessibility", label: qsTr("Accessibility"), icon: "M12 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM4 8.5l8 1.5 8-1.5M12 10v5M12 14l-3.5 7M12 14l3.5 7" },
         { key: "shortcuts", label: qsTr("Keyboard shortcuts"), icon: "M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM7 10h.01M11 10h.01M15 10h.01M8 14h8" },
         { key: "printers", label: qsTr("Printers"), icon: "M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2M7 14h10v6H7z" },
         { key: "drives", label: qsTr("Drives"), icon: "M8 10V4h8v6M6 10h12v8a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3zM10.5 7h.01M13.5 7h.01" },
@@ -48,7 +49,7 @@ Window {
     ]
 
     // ---- messages at the bottom --------------------------------------------
-    function say(text, bad) { toast.text = text; toast.bad = bad; toast.opacity = 1; toastTimer.restart(); }
+    function say(text, bad) { toast.text = text; toast.bad = bad; toast.opacity = 1; toastTimer.restart(); toast.Accessible.announce(text); }
     Connections { target: system; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: screens; function onFailed(t) { win.say(t, true) } }
     Connections { target: bluetooth; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
@@ -56,6 +57,7 @@ Window {
     Connections { target: printers; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: network; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: drives; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
+    Connections { target: accessibility; function onFailed(t) { win.say(t, true) } }
     Connections { target: defaults; function onFailed(t) { win.say(t, true) } }
     Connections { target: boot; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: users; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
@@ -87,6 +89,7 @@ Window {
             anchors.right: parent.right
             anchors.bottom: parent.bottom
             anchors.margins: 10
+            id: sideScroll
             contentHeight: list.height
             clip: true
             boundsBehavior: Flickable.StopAtBounds
@@ -95,13 +98,33 @@ Window {
             width: parent.width
             spacing: 2
 
+            // One stop for the Tab key: the chosen page. The arrow keys choose another.
+            function go(index) {
+                const item = entries.itemAt(index);
+                if (!item) return;
+                item.forceActiveFocus();   // first: Qt keeps the old entry a Tab stop while it has the focus
+                win.page = win.pages[index].key;
+                sideScroll.contentY = Math.max(0, Math.min(Math.max(sideScroll.contentY, item.y + item.height - sideScroll.height), item.y));
+            }
             Repeater {
+                id: entries
                 model: win.pages
                 delegate: Rectangle {
                     required property var modelData
                     readonly property bool chosen: win.page === modelData.key
                     width: parent.width
                     height: Math.round(40 * Math.max(1, theme.textScale))
+                    required property int index
+                    activeFocusOnTab: chosen
+                    Keys.onDownPressed: list.go(index + 1)
+                    Keys.onUpPressed: list.go(index - 1)
+                    Accessible.role: Accessible.PageTab
+                    Accessible.name: modelData.label
+                    Accessible.selected: chosen
+                    Accessible.onPressAction: win.page = modelData.key
+                    Keys.onSpacePressed: win.page = modelData.key
+                    Keys.onReturnPressed: win.page = modelData.key
+                    FocusRing { anchors.margins: 0 }
                     radius: 11
                     color: chosen ? theme.soft : (area.containsMouse ? theme.subtle : "transparent")
                     Behavior on color { ColorAnimation { duration: 120 } }
@@ -154,7 +177,7 @@ Window {
             anchors.leftMargin: 26
             anchors.rightMargin: 26
             anchors.bottomMargin: 20
-            source: ({ appearance: "Appearance.qml", screens: "Screens.qml", power: "PowerPage.qml", notifications: "NotificationsPage.qml", sound: "SoundPage.qml", bluetooth: "BluetoothPage.qml", input: "InputPage.qml", shortcuts: "ShortcutsPage.qml", printers: "PrintersPage.qml", network: "NetworkPage.qml", performance: "PerformancePage.qml", system: "SystemPage.qml",
+            source: ({ appearance: "Appearance.qml", screens: "Screens.qml", power: "PowerPage.qml", notifications: "NotificationsPage.qml", sound: "SoundPage.qml", bluetooth: "BluetoothPage.qml", input: "InputPage.qml", accessibility: "AccessibilityPage.qml", shortcuts: "ShortcutsPage.qml", printers: "PrintersPage.qml", network: "NetworkPage.qml", performance: "PerformancePage.qml", system: "SystemPage.qml",
                        users: "UsersPage.qml", region: "Region.qml", access: "Access.qml", boot: "BootPage.qml", backup: "BackupPage.qml",
                        defaults: "DefaultsPage.qml", drives: "DrivesPage.qml", about: "About.qml" })[win.page] || "Appearance.qml"
         }
@@ -171,6 +194,8 @@ Window {
         height: toastText.implicitHeight + 20
         radius: 14
         color: bad ? "#8E1F3B" : theme.toast
+        Accessible.role: Accessible.AlertMessage
+        Accessible.name: toastText.text
         opacity: 0
         visible: opacity > 0
         Behavior on opacity { NumberAnimation { duration: 200 } }

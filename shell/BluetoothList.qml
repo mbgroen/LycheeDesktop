@@ -60,6 +60,7 @@ Rectangle {
             }
             Switch {
                 anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
+                name: "Bluetooth"
                 on: Bluetooth.enabled
                 busy: Bluetooth.busy
                 onClicked: Bluetooth.setEnabled(!on)

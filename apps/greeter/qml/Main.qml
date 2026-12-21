@@ -3,6 +3,7 @@ import QtQuick.Shapes
 import QtQuick.Window
 import QtQuick.Controls.Basic
 import "../../common/qml"
+import "../../../shell" as Shell
 
 // The login screen: the landscape of the last theme, the time, and a card to
 // log in. Bottom left the language, bottom right restart and turn off.
@@ -79,6 +80,7 @@ Window {
 
     // ---- the time -----------------------------------------------------------
     Column {
+        visible: !keys.visible || y + height < card.y    // no room on a low screen
         anchors.horizontalCenter: parent.horizontalCenter
         y: win.height * 0.1
         spacing: 2
@@ -98,7 +100,7 @@ Window {
     Rectangle {
         id: card
         anchors.centerIn: parent
-        anchors.verticalCenterOffset: 40
+        anchors.verticalCenterOffset: keys.visible ? Math.min(40, win.height / 2 - 80 - keys.height - 20 - height / 2) : 40   // above the keys
         width: 380
         height: cardCol.implicitHeight + 56
         radius: 26
@@ -155,6 +157,7 @@ Window {
                     echoMode: TextInput.Password
                     enabled: !greeter.busy
                     placeholderText: qsTr("Password")
+                    Accessible.name: placeholderText
                     color: win.ink
                     placeholderTextColor: win.muted
                     font.family: "Inter"; font.pixelSize: 15
@@ -207,6 +210,10 @@ Window {
         property string label: ""
         property string icon: ""
         property bool warn: false
+        property string name: label
+        Accessible.role: Accessible.Button
+        Accessible.name: name
+        Accessible.onPressAction: clicked()
         signal clicked()
         height: 40; radius: 20
         width: pillRow.implicitWidth + 28
@@ -229,6 +236,27 @@ Window {
         label: (greeter.languages.find(l => l.value === greeter.language) || { label: greeter.language }).label
         visible: greeter.languages.length > 0
         onClicked: langMenu.visible = !langMenu.visible
+    }
+    // Keys on the screen, for who has no keyboard at hand
+    Pill {
+        anchors { left: langPill.visible ? langPill.right : parent.left; bottom: parent.bottom; bottomMargin: 24; leftMargin: langPill.visible ? 10 : 24 }
+        icon: "M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM7 10h.01M11 10h.01M15 10h.01M8 14h8"
+        name: qsTr("On-screen keyboard")
+        warn: keys.visible
+        onClicked: { keys.visible = !keys.visible; password.forceActiveFocus(); }
+    }
+    Shell.ScreenKeys {
+        id: keys
+        visible: Qt.application.arguments.includes("--keys")   // for the test pictures
+        anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 80 }
+        color: colors.field
+        ink: win.ink
+        keyColor: win.card
+        accent: colors.accent
+        names: ({ shift: qsTr("Shift"), back: qsTr("Erase"), space: qsTr("Space"), enter: qsTr("Log in") })
+        onTyped: t => { if (!greeter.busy) password.insert(password.cursorPosition, t); }
+        onErased: if (!greeter.busy) password.remove(password.cursorPosition - 1, password.cursorPosition)
+        onEntered: password.go()
     }
     Rectangle {
         id: langMenu
@@ -288,12 +316,14 @@ Window {
         Timer { id: forget; interval: 4000; onTriggered: power.asking = "" }
         Pill {
             icon: "M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"
+            name: label || qsTr("Restart")
             label: power.asking === "restart" ? qsTr("Restart?") : ""
             warn: power.asking === "restart"
             onClicked: { if (power.asking === "restart") greeter.power("restart"); else { power.asking = "restart"; forget.restart(); } }
         }
         Pill {
             icon: "M12 3v8M7.5 6.5a7 7 0 1 0 9 0"
+            name: label || qsTr("Turn off")
             label: power.asking === "shutdown" ? qsTr("Turn off?") : ""
             warn: power.asking === "shutdown"
             onClicked: { if (power.asking === "shutdown") greeter.power("shutdown"); else { power.asking = "shutdown"; forget.restart(); } }

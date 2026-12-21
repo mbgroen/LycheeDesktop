@@ -8,6 +8,19 @@ Item {
     property bool busy: false     // dimmed while something is being switched
     signal clicked()
 
+    property string name: ""      // for the screen reader
+
+    activeFocusOnTab: true
+    Accessible.role: Accessible.CheckBox
+    Accessible.name: root.name
+    Accessible.onToggleAction: if (!root.busy) root.clicked()
+    Accessible.checkable: true
+    Accessible.checked: root.on
+    Accessible.onPressAction: if (!root.busy) root.clicked()
+    Keys.onSpacePressed: if (!root.busy) root.clicked()
+    Keys.onReturnPressed: if (!root.busy) root.clicked()
+    FocusRing {}
+
     implicitWidth: 40
     implicitHeight: 24
     opacity: busy ? 0.5 : 1

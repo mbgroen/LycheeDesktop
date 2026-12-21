@@ -285,6 +285,7 @@ PanelWindow {
                             }
                             Switch {
                                 anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                                name: I18n.tr("Set the time automatically")
                                 on: TimeSettings.automatic
                                 busy: TimeSettings.busy
                                 onClicked: TimeSettings.setAutomatic(!TimeSettings.automatic)

@@ -112,6 +112,7 @@ Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain
 | Boot order, bootloader updates, backup of the home folder | `lychee-boot` | Settings → Startup and Backup |
 | Printers: adding, removing, default | `lychee-printers` | Settings → Printers |
 | People and groups | `lychee-users` | Settings → Users and groups |
+| Slow keys | `lychee-keys` | Settings → Accessibility |
 
 A page that exists already is reused (one QML component), not built a second time.
 
@@ -137,6 +138,7 @@ A page that exists already is reused (one QML component), not built a second tim
 | Language and region | Language, time zone, keyboard, Wi-Fi country | rc-gui, rasputin |
 | Appearance | Theme, light or dark, text size, background, the Dock, the Wastebasket | pipanel (our own themes) |
 | Mouse and keyboard | Speed, double-click, natural scrolling, left-handed, tap to click, pointer size, key repeat | rasputin |
+| Accessibility | High contrast, text and pointer size, magnifier, screen reader, on-screen keyboard, sticky and slow keys | — |
 | Printers | Your printers with their queue; adding one that is found on the network (driverless, IPP Everywhere) or on USB, the default printer, a test page, removing | rpinters (CUPS) |
 | Keyboard shortcuts | Lychee's shortcuts (Compass, switching and placing windows) to change or turn off, and shortcuts that start an app | pished |
 
@@ -215,11 +217,20 @@ Our own apps read the colours of the chosen theme from `~/.config/lychee/colors`
 
 **Qt apps** (VLC, qt5ct …) use the **Fusion** style with a colour scheme in the theme's colours, through **qt5ct and qt6ct**. Raspberry Pi OS already has both (`rpd-common` needs them), and its qt6ct also answers to `QT_QPA_PLATFORMTHEME=qt5ct`, which the session sets; so Qt 5 and Qt 6 apps are covered without Kvantum or a theme engine. `lychee-theme` writes the colour scheme (`~/.local/share/themes/Lychee/qt/Lychee.conf`) and `~/.config/qt5ct/qt5ct.conf` and `qt6ct/qt6ct.conf` (style, Inter font, icon theme), unless you picked a colour scheme of your own there. Open Qt apps pick up the change.
 
-**Text size.** Settings → Appearance offers Small, Normal, Large and Extra large (0.9, 1, 1.15 and 1.3), kept in `~/.config/lychee/text-size`. The shell and our apps multiply every font size by it and change at once; the quick panel, the calendar and the sidebars of Settings and Market grow with it. `lychee-theme` passes it on: GTK apps through the `text-scaling-factor`, Qt apps through the font size in qt5ct and qt6ct, and window titles through `lychee-labwc`. Setup always uses the normal size. To make everything larger, buttons too, Screens has the size per screen.
+**Text size.** Settings → Appearance offers Small, Normal, Large, Extra large and Largest (0.9, 1, 1.15, 1.3 and 1.5; also in Settings → Accessibility), kept in `~/.config/lychee/text-size`. The shell and our apps multiply every font size by it and change at once; the quick panel, the calendar and the sidebars of Settings and Market grow with it. `lychee-theme` passes it on: GTK apps through the `text-scaling-factor`, Qt apps through the font size in qt5ct and qt6ct, and window titles through `lychee-labwc`. Setup always uses the normal size. To make everything larger, buttons too, Screens has the size per screen.
 
 **A Pi without a monitor.** labwc then makes one virtual screen, which you see over VNC. `session/lychee-screen-size` gives it 1600 × 900 at the start of the session and of Setup (labwc's own 1920 × 1080 looks small in a VNC window), unless a size was chosen in Settings → Screens. Setup asks "How big is the window you use?" on the theme step, changes the size at once and keeps it in `/etc/lychee/screen-size` (through `lychee-setup screen-size`).
 
 **Several screens.** With two or more screens, Settings → Screens shows them as boxes to drag to where they stand on the desk; a box let go snaps against the nearest side of another (lining up edges or middles when close), and all positions are set in one `wlr-randr` call and kept in the kanshi profile. *Mirror the screens* puts every screen at 0,0, so they show the same place. The *main screen* (`~/.config/lychee/main-screen`, the top-left screen when none is chosen) gets the top bar, the Dock and the panels; other screens get only the background, except screens that mirror it.
+
+**Accessibility** (a page in Settings). The choices are in `~/.config/lychee/accessibility.json`; `shell/Accessibility.qml` watches that file and runs what is on, so Settings, the shortcuts and the buttons on the lock and login screens all change the same thing.
+
+- *High contrast*: black on white, or white on black in dark mode, with a line around everything. It replaces the neutral colours of the theme in the shell, our apps, GTK, Qt and the window titles (`lychee-theme`), and tells other apps through GNOME's `high-contrast` setting.
+- *Magnifier*: labwc's own, as a lens at the pointer or for the whole screen. labwc only switches it from a key or the scroll wheel, so there is no on/off switch: Super + scroll, Super + = and Super + -, and Super + 0.
+- *Screen reader*: Orca, installed through `lychee-packages` when it is first turned on. Our apps give every control a name and a role, can be used with Tab, Space and the arrow keys, and `tell_focus` in `lychee_app.py` reports the focus (Qt Quick does not do that for controls we made ourselves). Quickshell shows none of its windows to screen readers, so the shell speaks for itself with `spd-say` (`shell/Speech.qml`): the choice in Compass, the control that has the focus, notifications and the lock screen. The login screen does not speak yet.
+- *On-screen keyboard*: `wvkbd`, opened from the shortcut or the page. The lock and login screens cannot show another program, so they have a keyboard of their own (`shell/ScreenKeys.qml`).
+- *Sticky keys*: an xkb option of our own, `lychee:sticky`, which `lychee-labwc` writes and labwc finds through `XKB_CONFIG_EXTRA_PATH`. Super is left out, because tapping it opens Compass.
+- *Slow keys*: nothing in Wayland offers this, so `lychee-keys` reads the keyboards and passes a key on only when it was held long enough. It is a service for the whole Pi (`/etc/lychee/slow-keys` holds the time) with access to input devices only, no network and no home folders.
 
 **Light and dark.** Every theme has a light and a dark mode: *Light*, *Dark* or *Automatic* (dark from 20:00 to 7:00), chosen in Settings → Appearance, with the quick panel tile or in Compass, and kept in `~/.config/lychee/mode`. The shell decides which one applies now and passes it to `lychee-theme`. In dark mode:
 
@@ -274,7 +285,7 @@ One package, `lychee-desktop` (architecture `all`), built by `packaging/build.sh
 |---|---|
 | `/usr/share/lychee` | Shell, session settings, themes, branding and apps |
 | `/usr/bin` | `lychee-session` (started by the login system) |
-| `/usr/libexec/lychee` | Helpers that run as root: `lychee-access`, `lychee-time`, `lychee-interface`, `lychee-system`, `lychee-packages` (Market: install, remove, update; never removes Lychee Desktop, which Market marks as *Required*), `lychee-boot` (boot order, bootloader updates, backups to USB), `lychee-printers`, `lychee-users`, `lychee-firstnet` (the network for Setup, run by its service), `lychee-setup` (only on the first start, for Setup) |
+| `/usr/libexec/lychee` | Helpers that run as root: `lychee-access`, `lychee-time`, `lychee-interface`, `lychee-system`, `lychee-packages` (Market: install, remove, update; never removes Lychee Desktop, which Market marks as *Required*), `lychee-boot` (boot order, bootloader updates, backups to USB), `lychee-printers`, `lychee-users`, `lychee-keys` (slow keys, run by `lychee-slowkeys.service`), `lychee-firstnet` (the network for Setup, run by its service), `lychee-setup` (only on the first start, for Setup) |
 | `/etc/apt/apt.conf.d/60lychee-app-icons` | Fetches the icons of the software catalogue, and the lists of software once a day |
 | `/etc/sudoers.d/lychee-desktop` | Lets the sudo group run exactly those helper commands without a password |
 | `/usr/share/wayland-sessions/lychee.desktop` | The session `lychee`, which the login system starts |
@@ -386,7 +397,7 @@ What Lychee Desktop still lacks to serve as an everyday computer, mostly in Sett
 | 1 | **Sound and Bluetooth** | *Sound*: output and input device, input level, balance, volume per app, alert sounds. *Bluetooth*: paired devices with forget, rename, trust and battery level; pairing a new one. Reuse what the quick panel does | `shell/Audio.qml`, `shell/Bluetooth.qml`, `session/lychee-bluetooth-agent`; new Settings pages (PipeWire `wpctl`/`pw-dump`, BlueZ) | Sonnet | **done** (0.8.27) |
 | 2 | **Power, screen lock and notifications** | When the screen blanks and locks, a password after blanking, suspend, what the power button does. Notifications: off per app, do not disturb, on the lock screen or not | `shell/LockScreen.qml`, `shell/Notifs.qml`, `session/labwc`; Settings → Power and lock, Notifications (no suspend: the Pi cannot) | Sonnet | **done** (0.8.28) |
 | 3 | **Default apps and drives** | Default app for mail, music, video, pictures, PDF and text, and per file type (`xdg-mime`, `mimeapps.list`; the default browser in System moves here). USB drives and sticks: mount, eject, format, what happens when one is plugged in (udisks2) | Settings; the disks of the Pi are listed there too | Sonnet; Opus for formatting | **done** (0.8.29) |
-| 4 | **Accessibility** | Screen reader (Orca, needs AT-SPI in the shell and our apps), magnifier, high contrast, larger text system-wide, sticky and slow keys, on-screen keyboard (for example `wvkbd`) | New Settings page; shell, themes (§3.6), labwc | Opus (research first) | planned |
+| 4 | **Accessibility** | Screen reader (Orca, needs AT-SPI in the shell and our apps), magnifier, high contrast, larger text system-wide, sticky and slow keys, on-screen keyboard (for example `wvkbd`) | Settings → Accessibility; shell, themes (§3.6 "Accessibility"), labwc | Opus (research first) | **done** (0.8.31) |
 | 5 | **Sharing a folder** | Share a folder with a Mac or PC (Samba, with Avahi so it shows in Finder), with its own password | Remote access (§3.3, `lychee-access`), a new root helper | Opus | planned |
 | 6 | **One update button** | apt, firmware and Lychee in one place, and installing updates automatically if you want | Market, `shell/SoftwareUpdates.qml`, `lychee-packages` | Sonnet | planned |
 | 7 | **SD card to SSD, config.txt** | Copy the running SD card to an SSD or USB drive (like `rpi-clone`); `config.txt` made visual: rotation, overclock profiles with a cooling warning, overlays with explanations | Backup (the copy) and Startup (`config.txt`) (§3.4), `lychee-boot` | Opus (writes whole disks) | planned |

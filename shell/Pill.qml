@@ -11,6 +11,10 @@ Rectangle {
     readonly property real mouseX: mouse.mouseX
     readonly property real mouseY: mouse.mouseY
     property bool clickable: false
+    property string name: ""                     // for the screen reader
+    Accessible.role: clickable ? Accessible.Button : Accessible.Grouping
+    Accessible.name: name
+    Accessible.onPressAction: if (clickable) root.clicked()
     readonly property bool hovered: mouse.containsMouse
 
     implicitHeight: 34

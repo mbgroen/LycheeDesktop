@@ -44,6 +44,26 @@ else
     line="#E4E5EB"; border="#D9DAE2"; slider="#B9BBC8"; basetheme=PiXtrix
 fi
 
+# High contrast (Settings → Accessibility): black or white text, clear lines and
+# borders, and an accent dark or light enough to read (as in shell/Theme.qml).
+contrast=normal
+if grep -qs '"highContrast": *true' "$HOME/.config/lychee/accessibility.json"; then
+    contrast=high
+    if [ "$mode" = dark ]; then
+        dark="$(mix "$accent" "#FFFFFF" 75)"; soft="$(mix "$accent" "#000000" 65)"
+        ink="#FFFFFF"; muted="#E3E5EE"; faint="#C9CCDA"; insens="#9DA1B4"
+        bg="#0B0C14"; base="#000000"; bar="#000000"; unfocus="#14151F"
+        line="#8F94AC"; border="#C9CCDA"; slider="#C9CCDA"; btnbg="#FFFFFF"
+    else
+        dark="$(mix "$dark" "#000000" 35)"
+        ink="#000000"; muted="#2B2E3B"; faint="#454959"; insens="#696D7E"
+        bg="#FFFFFF"; base="#FFFFFF"; bar="#FFFFFF"; unfocus="#F1F1F5"
+        line="#6A6E80"; border="#3A3D4B"; slider="#454959"
+    fi
+fi
+[ "$contrast" = high ] && on=true || on=false
+gsettings set org.gnome.desktop.a11y.interface high-contrast "$on" 2>/dev/null || true
+
 source="${LYCHEE_DIR:-/usr/share/lychee}/themes/lychee"
 target="${XDG_DATA_HOME:-$HOME/.local/share}/themes/Lychee"
 new="$target.new"
@@ -207,5 +227,5 @@ sudo -n /usr/libexec/lychee/lychee-system greeter-theme "$name" "$mode" >/dev/nu
 
 # Colours for our own apps (Pi Lab, Settings, Market), which watch this file.
 # "deep" is the dark accent of the day, for buttons with white text.
-printf '{"name": "%s", "mode": "%s", "accent": "%s", "dark": "%s", "soft": "%s", "deep": "%s"}\n' \
-    "$name" "$mode" "$accent" "$dark" "$soft" "$deep" > "$HOME/.config/lychee/colors"
+printf '{"name": "%s", "mode": "%s", "accent": "%s", "dark": "%s", "soft": "%s", "deep": "%s", "contrast": "%s"}\n' \
+    "$name" "$mode" "$accent" "$dark" "$soft" "$deep" "$contrast" > "$HOME/.config/lychee/colors"

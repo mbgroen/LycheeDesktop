@@ -85,6 +85,17 @@ Item {
         const entry = DesktopEntries.byId(root.desktopId) ?? DesktopEntries.heuristicLookup(root.desktopId);
         Apps.launch(entry);
     }
+    // Start the app, or bring its windows back; minimise the one that is in front
+    function press() {
+        if (!running) { launch(); return; }
+        const front = windows.find(t => t.activated && !t.minimized);
+        if (front) { front.minimized = true; return; }
+        for (const t of windows) if (t.minimized) t.minimized = false;
+        windows[0].activate();
+    }
+    Accessible.role: Accessible.Button
+    Accessible.name: name
+    Accessible.onPressAction: press()
     function closeAll() { for (const t of root.windows) t.close(); }
 
     // The menu the Dock shows for this app (right click)
@@ -120,12 +131,7 @@ Item {
         onClicked: m => {
             if (moved) return;                       // that was a drag
             if (m.button === Qt.RightButton) { root.menuRequested(); return; }
-            if (m.button === Qt.MiddleButton || !root.running) { root.launch(); return; }
-            const front = root.windows.find(t => t.activated && !t.minimized);
-            if (front) { front.minimized = true; return; }
-            // Bring the windows back, the first one in front
-            for (const t of root.windows) if (t.minimized) t.minimized = false;
-            root.windows[0].activate();
+            if (m.button === Qt.MiddleButton) root.launch(); else root.press();
         }
     }
 }

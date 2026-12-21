@@ -82,6 +82,14 @@ Window {
                     width: parent.width
                     height: 36
                     radius: 11
+                    activeFocusOnTab: true
+                    Accessible.role: Accessible.PageTab
+                    Accessible.name: modelData.label
+                    Accessible.selected: chosen
+                    Accessible.onPressAction: win.choose(modelData.key)
+                    Keys.onSpacePressed: win.choose(modelData.key)
+                    Keys.onReturnPressed: win.choose(modelData.key)
+                    FocusRing { anchors.margins: 0 }
                     color: chosen ? theme.soft : (area.containsMouse ? theme.subtle : "transparent")
                     Behavior on color { ColorAnimation { duration: 120 } }
                     Row {

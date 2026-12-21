@@ -109,6 +109,14 @@ Window {
                     width: sideCol.width
                     height: 36
                     radius: 11
+                    activeFocusOnTab: true
+                    Accessible.role: Accessible.PageTab
+                    Accessible.name: entry.label
+                    Accessible.selected: chosen
+                    Accessible.onPressAction: win.choose(entry.key)
+                    Keys.onSpacePressed: win.choose(entry.key)
+                    Keys.onReturnPressed: win.choose(entry.key)
+                    FocusRing { anchors.margins: 0 }
                     color: chosen ? theme.soft : (area.containsMouse ? theme.subtle : "transparent")
                     Row {
                         anchors.verticalCenter: parent.verticalCenter

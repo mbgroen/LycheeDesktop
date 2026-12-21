@@ -18,10 +18,18 @@ Rectangle {
     component Round: Rectangle {
         id: btn
         property string icon
+        property string name
         property bool big: false
         property bool lit: false
         property bool enabledHere: true
         signal clicked()
+        activeFocusOnTab: enabledHere
+        Accessible.role: Accessible.Button
+        Accessible.name: name
+        Accessible.onPressAction: if (enabledHere) clicked()
+        Keys.onSpacePressed: if (enabledHere) clicked()
+        Keys.onReturnPressed: if (enabledHere) clicked()
+        FocusRing {}
         width: big ? 46 : 36
         height: width
         radius: width / 2
@@ -75,16 +83,17 @@ Rectangle {
         Row {
             anchors.horizontalCenter: parent.horizontalCenter
             spacing: 10
-            Round { icon: win.icons.repeat; lit: player.repeat; visible: !bar.isRadio; enabledHere: !bar.idle; onClicked: player.toggleRepeat(); anchors.verticalCenter: parent.verticalCenter }
-            Round { icon: win.icons.prev; visible: !bar.isRadio; enabledHere: !bar.idle; onClicked: player.previous(); anchors.verticalCenter: parent.verticalCenter }
+            Round { icon: win.icons.repeat; name: qsTr("Repeat"); lit: player.repeat; visible: !bar.isRadio; enabledHere: !bar.idle; onClicked: player.toggleRepeat(); anchors.verticalCenter: parent.verticalCenter }
+            Round { icon: win.icons.prev; name: qsTr("Previous"); visible: !bar.isRadio; enabledHere: !bar.idle; onClicked: player.previous(); anchors.verticalCenter: parent.verticalCenter }
             Round {
                 big: true
+                name: player.state === "playing" || player.state === "loading" ? qsTr("Pause") : qsTr("Play")
                 enabledHere: !bar.idle
                 icon: player.state === "playing" || player.state === "loading"
                       ? (bar.isRadio ? win.icons.stop : win.icons.pause) : win.icons.play
                 onClicked: player.toggle()
             }
-            Round { icon: win.icons.next; visible: !bar.isRadio; enabledHere: player.hasNext; onClicked: player.next(); anchors.verticalCenter: parent.verticalCenter }
+            Round { icon: win.icons.next; name: qsTr("Next"); visible: !bar.isRadio; enabledHere: player.hasNext; onClicked: player.next(); anchors.verticalCenter: parent.verticalCenter }
             Item { visible: !bar.isRadio; width: 36; height: 36 }   // keeps the play button in the middle
         }
         Item {

@@ -20,6 +20,15 @@ Rectangle {
     property bool expanded: false
     signal toggled()
     signal expand()
+    function press() { if (expandable) expand(); else toggled(); }
+
+    activeFocusOnTab: true
+    Accessible.role: Accessible.Button
+    Accessible.name: root.title + (root.subtitle ? ", " + root.subtitle : "")
+    Accessible.onPressAction: root.press()
+    Keys.onSpacePressed: root.press()
+    Keys.onReturnPressed: root.press()
+    FocusRing {}
 
     implicitHeight: 64
     radius: 16
@@ -69,6 +78,6 @@ Rectangle {
         anchors.fill: parent
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
-        onClicked: root.expandable ? root.expand() : root.toggled()
+        onClicked: root.press()
     }
 }

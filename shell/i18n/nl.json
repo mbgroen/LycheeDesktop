@@ -236,5 +236,16 @@
   "Eject": "Uitwerpen",
   "You can take %1 out": "Je kunt %1 eruit halen",
   "%1 cannot be ejected yet": "%1 kan nog niet worden uitgeworpen",
-  "A file or folder on it is still open.": "Er is nog een bestand of map van open."
+  "A file or folder on it is still open.": "Er is nog een bestand of map van open.",
+  "Volume": "Volume",
+  "Brightness": "Helderheid",
+  "On-screen keyboard": "Schermtoetsenbord",
+  "Unlock": "Ontgrendelen",
+  "Shift": "Shift",
+  "Erase": "Wissen",
+  "Space": "Spatie",
+  "on": "aan",
+  "Accessibility": "Toegankelijkheid",
+  "Not installed yet": "Nog niet geïnstalleerd",
+  "Turn it on once in Settings → Accessibility, which installs it.": "Zet het één keer aan in Instellingen → Toegankelijkheid; dan wordt het geïnstalleerd."
 }

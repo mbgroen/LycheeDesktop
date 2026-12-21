@@ -10,6 +10,14 @@ Rectangle {
     property bool dark: false          // for use on a dark background
     signal clicked()
 
+    activeFocusOnTab: true
+    Accessible.role: Accessible.Button
+    Accessible.name: root.label
+    Accessible.onPressAction: root.clicked()
+    Keys.onSpacePressed: root.clicked()
+    Keys.onReturnPressed: root.clicked()
+    FocusRing {}
+
     implicitWidth: content.implicitWidth + 28
     implicitHeight: 34
     radius: height / 2

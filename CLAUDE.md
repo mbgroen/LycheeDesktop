@@ -47,6 +47,8 @@ A feature is not finished until its documentation is, in the same pull request:
   prints only errors and the picture's path (in `shots/`, not committed).
 - `tools/drives-test.sh` tests ejecting and formatting on a file that acts as a drive
   (asks for the sudo password: run it in a Terminal tab).
+- `tools/accessibility-test.sh [part…]` tests Accessibility off-screen; `… slow` tests slow keys
+  (asks for the sudo password: run it in a Terminal tab).
 - `tools/docs-shots.sh` retakes every picture of the documentation, off-screen
   with pretend data (see Documentation above).
 - `tools/power-test.sh` checks notifications, lock, idle and the power button

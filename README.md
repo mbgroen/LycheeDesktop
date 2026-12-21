@@ -56,7 +56,7 @@ Internet radio, the music in your Music folder and the music on media servers in
 
 ### Settings
 
-Lychee's own Control Centre: appearance (theme, light or dark, text size, background, Dock and Wastebasket), screens, power and lock, notifications, sound, Bluetooth, mouse and keyboard, keyboard shortcuts, printers, drives, backup, network (the Pi's name, its address, known and hidden Wi-Fi networks, the Wi-Fi country and a fixed address), default apps, login, startup, users and groups, language and region, remote access, performance and information about the Pi.
+Lychee's own Control Centre: appearance (theme, light or dark, text size, background, Dock and Wastebasket), screens, power and lock, notifications, sound, Bluetooth, mouse and keyboard, accessibility, keyboard shortcuts, printers, drives, backup, network (the Pi's name, its address, known and hidden Wi-Fi networks, the Wi-Fi country and a fixed address), default apps, login, startup, users and groups, language and region, remote access, performance and information about the Pi.
 
 ![Settings](docs/screenshots/settings.png)
 
@@ -71,6 +71,12 @@ Lychee's own Control Centre: appearance (theme, light or dark, text size, backgr
 | Sound | Bluetooth |
 |---|---|
 | ![Settings: Sound](docs/screenshots/settings-sound.png) | ![Settings: Bluetooth](docs/screenshots/settings-bluetooth.png) |
+
+**Accessibility** makes the Pi easier to see, hear and type on: high contrast, larger text, a magnifier (hold Super and scroll), a screen reader (Orca, installed when you turn it on), an on-screen keyboard that is also on the lock and login screens, and sticky and slow keys.
+
+| Accessibility | High contrast |
+|---|---|
+| ![Settings: Accessibility](docs/screenshots/settings-accessibility.png) | ![The desktop in high contrast](docs/screenshots/high-contrast.png) |
 
 **Drives** shows your USB drives, sticks and memory cards: open, eject or format them, and choose what happens when you plug one in. The drives the Pi itself uses are only shown there, never formatted. **Backup** copies your home folder to a USB drive, and brings files back from it.
 

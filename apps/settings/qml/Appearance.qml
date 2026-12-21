@@ -85,9 +85,9 @@ SettingsPage {
         font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.muted
     }
     Seg {
-        width: Math.min(parent.width, 520)
+        width: Math.min(parent.width, 600)
         options: [{ value: "0.9", label: qsTr("Small") }, { value: "1", label: qsTr("Normal") },
-                  { value: "1.15", label: qsTr("Large") }, { value: "1.3", label: qsTr("Extra large") }]
+                  { value: "1.15", label: qsTr("Large") }, { value: "1.3", label: qsTr("Extra large") }, { value: "1.5", label: qsTr("Largest") }]
         value: look.textSize
         onPicked: (value) => look.setTextSize(value)
     }

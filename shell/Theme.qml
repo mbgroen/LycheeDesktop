@@ -98,6 +98,9 @@ Singleton {
     onTextScaleChanged: if (loaded && modeLoaded) applyTimer.restart()
     function firstApply() { if (loaded && modeLoaded) applyTimer.restart(); }
     onNameChanged: if (loaded && modeLoaded) applyTimer.restart()
+    // High contrast (Settings → Accessibility)
+    readonly property bool contrast: Accessibility.highContrast
+    onContrastChanged: if (loaded && modeLoaded) applyTimer.restart()
     onIsDarkChanged: if (loaded && modeLoaded) applyTimer.restart()
     // A theme and a mode chosen together give one run of lychee-theme, with both
     Timer { id: applyTimer; interval: 150; onTriggered: root.apply() }
@@ -124,26 +127,26 @@ Singleton {
 
     // Colours that change with the theme
     readonly property color accent: current.accent
-    readonly property color accentDark: isDark ? mix(current.accent, "#FFFFFF", 0.55) : current.dark
-    readonly property color accentSoft: isDark ? mix(current.accent, "#1E2033", 0.70) : current.soft
+    readonly property color accentDark: isDark ? mix(current.accent, "#FFFFFF", contrast ? 0.75 : 0.55) : contrast ? mix(current.dark, "#000000", 0.35) : current.dark
+    readonly property color accentSoft: isDark ? (contrast ? mix(current.accent, "#000000", 0.65) : mix(current.accent, "#1E2033", 0.70)) : current.soft
     readonly property color accentDeep: current.dark      // under white text (a button under the mouse), in both modes
 
     // Colours that change with light or dark (the same in every theme)
-    readonly property color ink: isDark ? "#E8E9F0" : "#1C2033"            // text
-    readonly property color inkMuted: isDark ? "#A6AABB" : "#5B6072"       // quieter text
+    readonly property color ink: contrast ? (isDark ? "#FFFFFF" : "#000000") : isDark ? "#E8E9F0" : "#1C2033"            // text
+    readonly property color inkMuted: contrast ? (isDark ? "#E3E5EE" : "#2B2E3B") : isDark ? "#A6AABB" : "#5B6072"       // quieter text
     // Labels (the shelf, the top bar) are glass with ink text for now; still to
     // decide: glass, or the theme colour with white text (docs/technical-design.md).
     readonly property color labelInk: ink
-    readonly property color faint: isDark ? "#767B90" : "#A0A3B1"          // hints, disabled
-    readonly property color card: isDark ? "#2A2D44" : "#FFFFFF"           // a card on a panel
-    readonly property color subtle: isDark ? "#30334B" : "#F3F4F8"         // fields, quiet blocks
-    readonly property color hover: isDark ? "#393C56" : "#ECEEF3"          // under the mouse
-    readonly property color line: isDark ? "#393C55" : "#E6E8EE"           // separators
-    readonly property color track: isDark ? "#4A4E68" : "#D5D8E0"          // switches and sliders that are off
-    readonly property color panel: isDark ? Qt.rgba(32 / 255, 34 / 255, 51 / 255, 0.97) : Qt.rgba(250 / 255, 250 / 255, 252 / 255, 0.97)
-    readonly property color glass: isDark ? Qt.rgba(30 / 255, 32 / 255, 48 / 255, 0.84) : Qt.rgba(250 / 255, 250 / 255, 252 / 255, 0.86)
-    readonly property color glassHover: isDark ? Qt.rgba(44 / 255, 47 / 255, 68 / 255, 0.95) : Qt.rgba(1, 1, 1, 0.95)
-    readonly property color glassBorder: isDark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(1, 1, 1, 0.7)
+    readonly property color faint: contrast ? (isDark ? "#C9CCDA" : "#454959") : isDark ? "#767B90" : "#A0A3B1"          // hints, disabled
+    readonly property color card: contrast ? (isDark ? "#000000" : "#FFFFFF") : isDark ? "#2A2D44" : "#FFFFFF"           // a card on a panel
+    readonly property color subtle: contrast ? (isDark ? "#14151F" : "#F1F1F5") : isDark ? "#30334B" : "#F3F4F8"         // fields, quiet blocks
+    readonly property color hover: contrast ? (isDark ? "#2A2C3C" : "#DFE1E8") : isDark ? "#393C56" : "#ECEEF3"          // under the mouse
+    readonly property color line: contrast ? (isDark ? "#8F94AC" : "#6A6E80") : isDark ? "#393C55" : "#E6E8EE"           // separators
+    readonly property color track: contrast ? (isDark ? "#7C8196" : "#6A6E80") : isDark ? "#4A4E68" : "#D5D8E0"          // switches and sliders that are off
+    readonly property color panel: contrast ? (isDark ? "#0B0C14" : "#FFFFFF") : isDark ? Qt.rgba(32 / 255, 34 / 255, 51 / 255, 0.97) : Qt.rgba(250 / 255, 250 / 255, 252 / 255, 0.97)
+    readonly property color glass: contrast ? (isDark ? "#0B0C14" : "#FFFFFF") : isDark ? Qt.rgba(30 / 255, 32 / 255, 48 / 255, 0.84) : Qt.rgba(250 / 255, 250 / 255, 252 / 255, 0.86)
+    readonly property color glassHover: contrast ? (isDark ? "#2A2C3C" : "#EDEEF3") : isDark ? Qt.rgba(44 / 255, 47 / 255, 68 / 255, 0.95) : Qt.rgba(1, 1, 1, 0.95)
+    readonly property color glassBorder: contrast ? (isDark ? "#C9CCDA" : "#3A3D4B") : isDark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(1, 1, 1, 0.7)
     readonly property color warnSoft: isDark ? "#4A3A1E" : "#FBF0DA"
     readonly property color dangerSoft: isDark ? "#4D2428" : "#FBE3E3"
     readonly property color leaf: "#4C8A5B"

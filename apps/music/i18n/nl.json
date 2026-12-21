@@ -56,5 +56,9 @@
   "No speakers. Connect a screen with speakers, headphones or a Bluetooth speaker.": "Geen speakers. Sluit een scherm met speakers, een koptelefoon of een Bluetooth-speaker aan.",
   "Receivers and speakers": "Receivers en speakers",
   "%1 does not let this Pi play. Look in its settings, or its app, for who may use AirPlay, and allow everyone in the network.": "%1 laat deze Pi niet afspelen. Kijk in de instellingen of de app van de speaker wie AirPlay mag gebruiken, en sta iedereen in het netwerk toe.",
-  "It is set in the speaker's own settings or app.": "Je stelt het in bij de instellingen of de app van de speaker zelf."
+  "It is set in the speaker's own settings or app.": "Je stelt het in bij de instellingen of de app van de speaker zelf.",
+  "Repeat": "Herhalen",
+  "Previous": "Vorige",
+  "Pause": "Pauze",
+  "Next": "Volgende"
 }
