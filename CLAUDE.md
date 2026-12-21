@@ -31,6 +31,8 @@ The design is in `docs/technical-design.md`; read only the section you need.
   exists the Pi runs it instead of the installed package.
 - `tools/settings-shot.sh <page>` screenshots a Settings page off-screen and
   prints only errors and the picture's path (in `shots/`, not committed).
+- `tools/drives-test.sh` tests ejecting and formatting on a file that acts as a drive
+  (asks for the sudo password: run it in a Terminal tab).
 - `tools/power-test.sh` checks notifications, lock, idle and the power button
   off-screen.
 - Headless tests run in their own `dbus-run-session`, HOME and runtime folder,

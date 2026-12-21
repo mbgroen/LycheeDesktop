@@ -33,6 +33,7 @@ sys.path.insert(0, str(HERE.parent / "common"))   # shared with Pi Lab
 from lychee_app import HELPERS, IS_PI5, Theme, _, load_window, make_app, pi_model, run_helper   # noqa: E402
 from boot import Boot   # noqa: E402
 from devices import BluetoothDevices, Sound   # noqa: E402
+from drives import DefaultApps, Drives   # noqa: E402
 
 CONFIG = Path.home() / ".config" / "lychee"
 
@@ -1826,7 +1827,7 @@ class About(QObject):
 
 def main():
     app = make_app("Settings", "lychee-settings", HERE / "settings.svg")
-    pages = ("appearance", "screens", "power", "notifications", "sound", "bluetooth", "input", "shortcuts", "printers", "network", "system", "users", "region",
+    pages = ("appearance", "screens", "power", "notifications", "sound", "bluetooth", "input", "shortcuts", "printers", "drives", "network", "defaults", "system", "users", "region",
              "access", "performance", "boot", "about")
     start = next((a[2:] for a in sys.argv if a[2:] in pages), "appearance")   # e.g. --screens
     engine = load_window(app, HERE / "qml" / "Main.qml", {
@@ -1834,6 +1835,7 @@ def main():
         "input": Input(), "shortcuts": Shortcuts(), "printers": Printers(), "lock": Lock(), "notifications": Notifications(),
         "performance": Performance(), "boot": Boot(), "about": About(), "network": Network(), "users": Users(),
         "sound": Sound(), "bluetooth": BluetoothDevices(),
+        "defaults": DefaultApps(), "drives": Drives(),
         "startPage": start,
     })
     return app.exec() if engine else 1

@@ -74,6 +74,7 @@ ShellRoot {
     CalendarPanel { screen: ShellState.mainScreen }
     Toasts { screen: ShellState.mainScreen }
     LockScreen {}
+    Drives {}
     PowerDialog { screen: ShellState.mainScreen }
 
     // Open or close the calendar:  qs -p <folder> ipc call calendar toggle
