@@ -30,6 +30,7 @@ from PySide6.QtCore import (QDateTime, QFileSystemWatcher, QLocale, QObject, QPr
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))   # shared with Pi Lab
 
+from accessibility import Accessibility   # noqa: E402
 from lychee_app import HELPERS, IS_PI5, Theme, _, load_window, make_app, pi_model, run_helper, run_app   # noqa: E402
 from boot import Boot   # noqa: E402
 from devices import BluetoothDevices, Sound   # noqa: E402
@@ -369,7 +370,7 @@ class Look(QObject):
 
     # -- text size: one number every font size is multiplied by. The shell, our
     # apps and lychee-theme (GTK, Qt, window titles) watch this file --
-    TEXT_SIZES = ("0.9", "1", "1.15", "1.3")
+    TEXT_SIZES = ("0.9", "1", "1.15", "1.3", "1.5")
 
     def _text_size(self):
         try:
@@ -723,7 +724,8 @@ class Shortcuts(QObject):
         pretty = {"space": _("Space"), "Return": "Enter", "Left": "←", "Right": "→", "Up": "↑", "Down": "↓",
                   "Prior": "Page Up", "Next": "Page Down", "BackSpace": "Backspace", "Super_L": "Super",
                   "comma": ",", "period": ".", "minus": "-", "equal": "=", "slash": "/", "backslash": "\\",
-                  "semicolon": ";", "apostrophe": "'", "bracketleft": "[", "bracketright": "]", "grave": "`"}
+                  "semicolon": ";", "apostrophe": "'", "bracketleft": "[", "bracketright": "]", "grave": "`",
+                  "plus": "+", "KP_Add": _("Num") + " +", "KP_Subtract": _("Num") + " -"}
         words.append(pretty.get(name, name.upper() if len(name) == 1 else name))
         return " + ".join(words)
 
@@ -1827,12 +1829,12 @@ class About(QObject):
 
 def main():
     app = make_app("Settings", "lychee-settings", HERE / "settings.svg")
-    pages = ("appearance", "screens", "power", "notifications", "sound", "bluetooth", "input", "shortcuts", "printers", "drives", "backup", "network", "defaults", "system", "boot", "users", "region",
+    pages = ("appearance", "screens", "power", "notifications", "sound", "bluetooth", "input", "accessibility", "shortcuts", "printers", "drives", "backup", "network", "defaults", "system", "boot", "users", "region",
              "access", "performance", "about")
     start = next((a[2:] for a in sys.argv if a[2:] in pages), "appearance")   # e.g. --screens
     engine = load_window(app, HERE / "qml" / "Main.qml", {
         "theme": Theme(), "look": Look(), "system": System(), "screens": Screens(),
-        "input": Input(), "shortcuts": Shortcuts(), "printers": Printers(), "lock": Lock(), "notifications": Notifications(),
+        "accessibility": Accessibility(), "input": Input(), "shortcuts": Shortcuts(), "printers": Printers(), "lock": Lock(), "notifications": Notifications(),
         "performance": Performance(), "boot": Boot(), "about": About(), "network": Network(), "users": Users(),
         "sound": Sound(), "bluetooth": BluetoothDevices(),
         "defaults": DefaultApps(), "drives": Drives(),

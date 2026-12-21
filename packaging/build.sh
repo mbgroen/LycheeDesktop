@@ -29,7 +29,7 @@ rm -f "$share"/session/*.sudoers "$share"/session/*.pam
 install -D -m 755 "$src/session/lychee-session" "$root/usr/bin/lychee-session"
 
 # Helpers that run as root, only through the sudo rules below
-for helper in lychee-access lychee-time lychee-interface lychee-system lychee-packages lychee-printers lychee-users lychee-boot lychee-setup lychee-firstnet; do
+for helper in lychee-access lychee-time lychee-interface lychee-system lychee-packages lychee-printers lychee-users lychee-boot lychee-setup lychee-firstnet lychee-keys; do
     install -D -m 755 "$src/session/$helper" "$root/usr/libexec/lychee/$helper"
 done
 mkdir -p "$root/etc/sudoers.d"
@@ -38,11 +38,15 @@ mkdir -p "$root/etc/sudoers.d"
     for rules in "$src"/session/*.sudoers; do grep -v '^#' "$rules"; done
 } > "$root/etc/sudoers.d/lychee-desktop"
 chmod 440 "$root/etc/sudoers.d/lychee-desktop"
-if [ "$(id -u)" = 0 ]; then visudo -c -q -f "$root/etc/sudoers.d/lychee-desktop"; else sudo -n visudo -c -q -f "$root/etc/sudoers.d/lychee-desktop"; fi
+PATH="$PATH:/usr/sbin" visudo -c -q -f "$root/etc/sudoers.d/lychee-desktop"   # checking a file needs no root
 
 # A network for Setup on a Pi without a cable (turned on in the Lychee image only)
 install -D -m 644 "$src/session/lychee-firstnet.service" "$root/usr/lib/systemd/system/lychee-firstnet.service"
 rm -f "$share/session/lychee-firstnet.service"
+
+# Slow keys (Settings → Accessibility turns it on)
+install -D -m 644 "$src/session/lychee-slowkeys.service" "$root/usr/lib/systemd/system/lychee-slowkeys.service"
+rm -f "$share/session/lychee-slowkeys.service"
 
 # Login screen (or Setup on the first start of an image), menu, icons
 install -D -m 644 "$src/session/lychee.desktop" "$root/usr/share/wayland-sessions/lychee.desktop"

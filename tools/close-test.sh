@@ -10,7 +10,7 @@ set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 there="$(pi 'mktemp -d /tmp/lychee-close.XXXXXX')"
 trap 'pi "rm -rf $there"' EXIT
-rsync -az -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/apps" "$REPO_DIR/themes" "$REPO_DIR/branding" "$TOOLS_DIR"/close/*.py "$PI:$there/"
+rsync -az -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/apps" "$REPO_DIR/shell" "$REPO_DIR/themes" "$REPO_DIR/branding" "$TOOLS_DIR"/close/*.py "$PI:$there/"
 pi "bash -s" "$there" "$@" <<'REMOTE'
 there=$1; shift
 one() (          # one <app> <seconds>: a HOME and a D-Bus of its own

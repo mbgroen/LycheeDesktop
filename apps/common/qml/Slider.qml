@@ -1,4 +1,5 @@
 import QtQuick
+import "A11y.js" as A11y
 
 // A simple rounded slider from 0 to 1.
 Item {
@@ -6,6 +7,20 @@ Item {
 
     property real value: 0
     signal moved(real value)
+
+    property string name: ""     // for the screen reader; else the title of the setting
+    function step(by) { moved(Math.max(0, Math.min(1, value + by))); Accessible.announce(Math.round(value * 100) + "%"); }
+    activeFocusOnTab: true
+    Accessible.role: Accessible.Slider
+    Accessible.name: A11y.nameFor(root, root.name)
+    Accessible.description: Math.round(value * 100) + "%"
+    Accessible.onIncreaseAction: step(0.05)
+    Accessible.onDecreaseAction: step(-0.05)
+    Keys.onRightPressed: step(0.05)
+    Keys.onUpPressed: step(0.05)
+    Keys.onLeftPressed: step(-0.05)
+    Keys.onDownPressed: step(-0.05)
+    FocusRing { radius: 10 }
 
     implicitHeight: 28
 

@@ -33,8 +33,13 @@ PanelWindow {
             current = 0;
             group = "";
             input.forceActiveFocus();
+            if (Accessibility.screenReader) sayLater.restart();
         }
     }
+
+    // The search field keeps the keyboard, so the screen reader is told what is chosen
+    onSelectedChanged: if (visible && Accessibility.screenReader && selected) sayLater.restart()
+    Timer { id: sayLater; interval: 300; onTriggered: if (root.visible && root.selected) Speech.say(root.selected.name + ", " + root.selected.sub) }
 
     function close() { ShellState.compassOpen = false; }
 
@@ -80,6 +85,8 @@ PanelWindow {
                 selectionColor: Theme.accentSoft
                 selectedTextColor: Theme.ink
                 clip: true
+                Accessible.role: Accessible.EditableText
+                Accessible.name: "Compass"
                 onTextChanged: { root.query = text; root.current = 0; }
 
                 Text {
@@ -172,6 +179,10 @@ PanelWindow {
                 required property var modelData
                 required property int index
                 readonly property bool isCurrent: index === list.currentIndex
+                Accessible.role: Accessible.ListItem
+                Accessible.name: modelData.name + ", " + modelData.sub
+                Accessible.selected: isCurrent
+                Accessible.onPressAction: root.run(modelData)
 
                 width: ListView.view.width
                 height: 50

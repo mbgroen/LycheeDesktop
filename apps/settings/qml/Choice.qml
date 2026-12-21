@@ -1,5 +1,7 @@
 import QtQuick
 import QtQuick.Controls.Basic
+import "../../common/qml"
+import "../../common/qml/A11y.js" as A11y
 
 // A drop-down list with a search field, for long lists like time zones.
 Item {
@@ -19,6 +21,24 @@ Item {
         const o = options.find(x => x.value === value);
         return o ? o.label : (value || placeholder);
     }
+
+    property string name: ""     // for the screen reader; else the title of the setting
+    readonly property real radius: 11
+    function open() {
+        if (busy) return;
+        search.text = "";
+        popup.open();
+        list.currentIndex = Math.max(0, options.findIndex(o => o.value === value));
+        if (search.visible) search.forceActiveFocus(); else list.forceActiveFocus();
+    }
+    activeFocusOnTab: true
+    Accessible.role: Accessible.ComboBox
+    Accessible.name: A11y.nameFor(root, root.name) + ": " + label
+    Accessible.onPressAction: open()
+    Keys.onSpacePressed: open()
+    Keys.onReturnPressed: open()
+    Keys.onDownPressed: open()
+    FocusRing {}
 
     Rectangle {
         anchors.fill: parent
@@ -48,7 +68,7 @@ Item {
             anchors.fill: parent
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
-            onClicked: if (!root.busy) { search.text = ""; popup.open(); search.forceActiveFocus(); }
+            onClicked: root.open()
         }
     }
 
@@ -58,6 +78,8 @@ Item {
         width: Math.max(root.width, 300)
         height: 320
         padding: 8
+        focus: true
+        onClosed: root.forceActiveFocus()
         background: Rectangle { radius: 14; color: theme.card; border.color: theme.line }
 
         TextField {
@@ -68,6 +90,9 @@ Item {
             placeholderText: qsTr("Search")
             font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale)
             background: Rectangle { radius: 9; color: theme.subtle }
+            Accessible.name: placeholderText
+            Keys.onDownPressed: list.forceActiveFocus()
+            onAccepted: list.pick()
         }
         ListView {
             id: list
@@ -82,8 +107,23 @@ Item {
                     : root.options.filter(o => o.label.toLowerCase().includes(q) || o.value.toLowerCase().includes(q));
             }
             ScrollBar.vertical: ScrollBar {}
+            function pick() {
+                const o = model[currentIndex];
+                popup.close();
+                if (o && o.value !== root.value) root.picked(o.value);
+            }
+            Keys.onReturnPressed: pick()
+            Keys.onSpacePressed: pick()
             delegate: Rectangle {
                 required property var modelData
+                readonly property bool reached: list.activeFocus && ListView.isCurrentItem
+                Accessible.role: Accessible.ListItem
+                Accessible.name: modelData.label
+                Accessible.focusable: true
+                Accessible.focused: reached
+                Accessible.selected: modelData.value === root.value
+                border.width: reached ? 2 : 0
+                border.color: theme.dark
                 width: list.width
                 height: 32
                 radius: 8

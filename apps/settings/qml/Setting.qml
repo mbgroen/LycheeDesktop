@@ -6,6 +6,7 @@ Item {
 
     property string title: ""
     property string hint: ""
+    readonly property string settingTitle: title   // the name of the control for the screen reader (A11y.js)
     default property alias control: slot.data
 
     width: parent ? parent.width : 400
@@ -18,6 +19,8 @@ Item {
         anchors.rightMargin: 20
         anchors.verticalCenter: parent.verticalCenter
         spacing: 3
+        Accessible.role: Accessible.StaticText
+        Accessible.name: root.title + (root.hint ? ". " + root.hint : "")
         Text {
             text: root.title
             width: parent.width

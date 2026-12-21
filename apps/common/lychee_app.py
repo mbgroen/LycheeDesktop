@@ -15,8 +15,9 @@ from pathlib import Path
 
 from PySide6.QtCore import (QFileSystemWatcher, QObject, QProcess, Property, QTranslator,
                             QUrl, Signal)
-from PySide6.QtGui import QGuiApplication, QIcon
+from PySide6.QtGui import QAccessible, QAccessibleEvent, QGuiApplication, QIcon
 from PySide6.QtQml import QQmlApplicationEngine
+from PySide6.QtQuick import QQuickWindow   # noqa: F401  (so the windows of the engine are QQuickWindows here)
 from shiboken6 import delete
 
 COMMON = Path(__file__).resolve().parent
@@ -122,6 +123,13 @@ NEUTRALS = {
     "dark": {"ink": "#E8E9F0", "muted": "#A6AABB", "faint": "#7C8196", "window": "#1B1D2E", "card": "#262940",
              "subtle": "#2E3149", "field": "#30334B", "line": "#383B53", "track": "#4A4E68", "toast": "#454A6A"},
 }
+# With high contrast (Settings → Accessibility)
+HIGH_CONTRAST = {
+    "light": {"ink": "#000000", "muted": "#2B2E3B", "faint": "#454959", "window": "#FFFFFF", "card": "#FFFFFF",
+              "subtle": "#F1F1F5", "field": "#E6E8EE", "line": "#6A6E80", "track": "#6A6E80", "toast": "#000000"},
+    "dark": {"ink": "#FFFFFF", "muted": "#E3E5EE", "faint": "#C9CCDA", "window": "#000000", "card": "#0B0C14",
+             "subtle": "#1D1F2B", "field": "#2A2C3C", "line": "#8F94AC", "track": "#7C8196", "toast": "#2A2C3C"},
+}
 
 
 class Theme(QObject):
@@ -169,7 +177,8 @@ class Theme(QObject):
             pass
 
     def _n(self, key):
-        return NEUTRALS[self._colours.get("mode", "light")][key]
+        table = HIGH_CONTRAST if self._colours.get("contrast") == "high" else NEUTRALS
+        return table[self._colours.get("mode", "light")][key]
 
     accent = Property(str, lambda self: self._colours["accent"], notify=changed)
     dark = Property(str, lambda self: self._colours["dark"], notify=changed)      # accent text on soft
@@ -212,7 +221,21 @@ def load_window(app, qml, context):
     for key, value in context.items():
         engine.rootContext().setContextProperty(key, value)
     engine.load(QUrl.fromLocalFile(str(qml)))
+    for window in engine.rootObjects():
+        tell_focus(window)
     return engine if engine.rootObjects() else None
+
+
+def tell_focus(window):
+    """Tells a screen reader which control has the keyboard. Qt Quick does that
+    only for its own controls, not for the ones we draw ourselves."""
+    def moved():
+        item = window.activeFocusItem()
+        if item is not None and QAccessible.isActive():
+            QAccessible.updateAccessibility(QAccessibleEvent(item, QAccessible.Event.Focus))
+
+    window.activeFocusItemChanged.connect(moved)
+    window.activeChanged.connect(moved)      # also when you come back to the window
 
 
 def run_app(app, engine):

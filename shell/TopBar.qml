@@ -21,6 +21,7 @@ PanelWindow {
         anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
         padding: 12
         clickable: true
+        name: "Compass"
         onClicked: ShellState.toggleCompass()
         Logo { size: 22 }
         Text {
@@ -36,6 +37,7 @@ PanelWindow {
         anchors.centerIn: parent
         clickable: true
         color: ShellState.calendarOpen ? Theme.card : (hovered ? Theme.glassHover : Theme.glass)
+        name: Qt.locale().toString(clock.date, "dddd d MMMM") + ", " + Qt.formatTime(clock.date, "HH:mm")
         onClicked: ShellState.toggleCalendar()
         Text {
             text: Qt.locale().toString(clock.date, "ddd d MMM")
@@ -55,8 +57,18 @@ PanelWindow {
     // Right: status. The icons show the actual state; a click opens the
     // quick panel. Hover an icon for a short explanation; scroll over the
     // speaker to change the volume.
+    Pill {   // shows or hides the on-screen keyboard, while that is on (Settings → Accessibility)
+        visible: Accessibility.keyboard
+        anchors { right: status.left; rightMargin: 8; verticalCenter: parent.verticalCenter }
+        padding: 12
+        clickable: true
+        name: I18n.tr("On-screen keyboard")
+        onClicked: Accessibility.toggleKeyboard()
+        Icon { path: Icons.keyboard; size: 18; color: Accessibility.keyboardShown ? Theme.accentDark : Theme.ink }
+    }
     Pill {
         id: status
+        name: ["temp", "wifi", "sound", "notifications"].map(k => root.hintText(k)).join(", ")
         anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
         padding: 12
         clickable: true

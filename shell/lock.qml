@@ -29,13 +29,14 @@ ShellRoot {
         const fallback = { accent: "#B8304F", dark: "#8E1F3B", soft: "#FBE4EA",
                            sky1: "#FBEDE8", sky2: "#F2D4DA", sky3: "#DCC6D8", sun: "#FFF6F2",
                            hill1: "#E7A9B8", hill2: "#C86A85", hill3: "#7E2E4A", night: false, deep: "#8E1F3B",
-                           ink: "#1C2033", muted: "#5B6072", faint: "#A0A3B1", card: "#FFFFFF", field: "#EEF0F4" };
+                           ink: "#1C2033", muted: "#5B6072", faint: "#A0A3B1", card: "#FFFFFF", field: "#EEF0F4", subtle: "#F3F4F8" };
         try { return Object.assign(fallback, JSON.parse(Quickshell.env("LYCHEE_LOCK_COLORS") || "{}")); }
         catch (e) { return fallback; }
     }
     readonly property color ink: colors.ink
     readonly property color muted: colors.muted
     readonly property color card: colors.card
+    readonly property color subtle: colors.subtle
     readonly property string font: "Inter"
 
     // ---- who is logged in ----------------------------------------------------
@@ -53,6 +54,10 @@ ShellRoot {
     property string problem: ""
     readonly property bool checking: pam.active
     signal failed()
+    readonly property bool reader: Quickshell.env("LYCHEE_LOCK_READER") === "1"
+    onProblemChanged: if (reader && problem !== "") Speech.say(problem)
+    Component.onCompleted: if (reader) Speech.say(I18n.tr("Locked") + ". " + I18n.tr("Password"))
+    property bool keysShown: Quickshell.env("LYCHEE_LOCK_KEYS") === "1"    // keys on the screen
 
     // The PAM service of the package (/etc/pam.d/lychee-lock), or "login" when
     // that is not installed (while developing). For tests in the test window
@@ -190,6 +195,7 @@ ShellRoot {
 
                 // The time and the date
                 Column {
+                    visible: !root.keysShown || y + height < card.y    // no room on a low screen
                     anchors.horizontalCenter: parent.horizontalCenter
                     y: screen.height * 0.1
                     spacing: 2
@@ -211,7 +217,7 @@ ShellRoot {
                 Rectangle {
                     id: card
                     anchors.centerIn: parent
-                    anchors.verticalCenterOffset: 40
+                    anchors.verticalCenterOffset: root.keysShown ? Math.min(40, screen.height / 2 - 80 - keys.height - 20 - height / 2) : 40   // above the keys
                     width: 380
                     height: cardCol.implicitHeight + 56
                     radius: 26
@@ -267,6 +273,9 @@ ShellRoot {
                                     text: root.password
                                     onTextChanged: { if (text !== root.password) { root.password = text; root.problem = ""; } }
                                     onAccepted: root.tryUnlock()
+                                    Accessible.role: Accessible.EditableText
+                                    Accessible.passwordEdit: true
+                                    Accessible.name: I18n.tr("Password")
                                     Keys.onEscapePressed: root.password = ""
                                     Text {
                                         visible: input.text === ""
@@ -282,6 +291,9 @@ ShellRoot {
                                 width: 44; height: 44; radius: 22
                                 color: goArea.containsMouse ? root.colors.deep : root.colors.accent
                                 opacity: root.checking ? 0.6 : 1
+                                Accessible.role: Accessible.Button
+                                Accessible.name: I18n.tr("Unlock")
+                                Accessible.onPressAction: root.tryUnlock()
                                 LineIcon { anchors.centerIn: parent; path: "M5 12h14M13 6l6 6-6 6"; color: "white"; size: 20; stroke: 2.2 }
                                 MouseArea { id: goArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.tryUnlock() }
                             }
@@ -338,6 +350,31 @@ ShellRoot {
                             }
                         }
                     }
+                }
+
+                // Keys on the screen, for who has no keyboard at hand
+                ScreenKeys {
+                    id: keys
+                    visible: root.keysShown
+                    anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 80 }
+                    color: Qt.rgba(root.subtle.r, root.subtle.g, root.subtle.b, 0.94)
+                    ink: root.ink
+                    keyColor: root.card
+                    accent: root.colors.accent
+                    names: ({ shift: I18n.tr("Shift"), back: I18n.tr("Erase"), space: I18n.tr("Space"), enter: I18n.tr("Unlock") })
+                    onTyped: t => { if (!root.checking) { root.password += t; root.problem = ""; } }
+                    onErased: if (!root.checking) root.password = root.password.slice(0, -1)
+                    onEntered: root.tryUnlock()
+                }
+                Rectangle {
+                    anchors { left: parent.left; bottom: parent.bottom; margins: 24 }
+                    width: 48; height: 40; radius: 20
+                    color: root.keysShown ? root.colors.accent : Qt.rgba(root.card.r, root.card.g, root.card.b, 0.8)
+                    Accessible.role: Accessible.Button
+                    Accessible.name: I18n.tr("On-screen keyboard")
+                    Accessible.onPressAction: root.keysShown = !root.keysShown
+                    LineIcon { anchors.centerIn: parent; path: "M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM7 10h.01M11 10h.01M15 10h.01M8 14h8"; color: root.keysShown ? "white" : root.ink }
+                    MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.keysShown = !root.keysShown }
                 }
 
                 // A small lock at the bottom, so it is clear what this screen is

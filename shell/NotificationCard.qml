@@ -22,6 +22,10 @@ Rectangle {
         return "";
     }
 
+    Accessible.role: Accessible.Notification
+    Accessible.name: notification ? [notification.appName, notification.summary, notification.body.replace(/<[^>]*>/g, "")].filter(t => t).join(", ") : ""
+    Component.onCompleted: if (popup && Accessibility.screenReader) Speech.say(Accessible.name)
+
     MouseArea {   // clicking the card runs its default action, if it has one
         anchors.fill: parent
         cursorShape: root.notification && root.notification.actions.some(a => a.identifier === "default") ? Qt.PointingHandCursor : Qt.ArrowCursor
@@ -91,6 +95,9 @@ Rectangle {
 
         Rectangle {
             width: 24; height: 24; radius: 12
+            Accessible.role: Accessible.Button
+            Accessible.name: I18n.tr("Close")
+            Accessible.onPressAction: closeMouse.clicked(null)
             color: closeMouse.containsMouse ? Theme.hover : "transparent"
             Icon { anchors.centerIn: parent; path: Icons.close; size: 14; color: Theme.inkMuted }
             MouseArea {

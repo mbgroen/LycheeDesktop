@@ -1,11 +1,24 @@
 import QtQuick
+import "A11y.js" as A11y
 
 // A small on/off switch, like the one in the Lychee shell.
 Item {
     id: root
 
     property bool on: false
+    property string name: ""     // for the screen reader; else the title of the setting
     signal clicked()
+
+    activeFocusOnTab: true
+    Accessible.role: Accessible.CheckBox
+    Accessible.name: A11y.nameFor(root, root.name)
+    Accessible.onToggleAction: root.clicked()
+    Accessible.checkable: true
+    Accessible.checked: root.on
+    Accessible.onPressAction: root.clicked()
+    Keys.onSpacePressed: root.clicked()
+    Keys.onReturnPressed: root.clicked()
+    FocusRing {}
 
     implicitWidth: 44
     implicitHeight: 26

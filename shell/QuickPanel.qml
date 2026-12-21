@@ -139,6 +139,7 @@ PanelWindow {
                             }
                             Switch {
                                 anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
+                                name: "Wi-Fi"
                                 on: Wifi.enabled
                                 onClicked: {
                                     if (on) root.confirmWifiOff = true;
@@ -382,6 +383,7 @@ PanelWindow {
                                     }
                                     Switch {
                                         anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                                        name: service.modelData.title
                                         on: service.modelData.on
                                         busy: !!Remote.busy[service.modelData.key]
                                         onClicked: {
@@ -541,6 +543,7 @@ PanelWindow {
                         Slider {
                             width: panel.width - 28 - 16 - 32 - 8 - 44 - 8
                             anchors.verticalCenter: parent.verticalCenter
+                            name: I18n.tr("Volume")
                             value: Audio.muted ? 0 : Audio.volume
                             opacity: Audio.ready ? 1 : 0.4
                             onMoved: v => Audio.setVolume(v)
@@ -630,6 +633,7 @@ PanelWindow {
                             }
                             Switch {
                                 anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
+                                name: I18n.tr("AirPlay speakers")
                                 on: Audio.airplay
                                 onClicked: Audio.setAirplay(!Audio.airplay)
                             }
@@ -653,6 +657,7 @@ PanelWindow {
                         Slider {
                             width: panel.width - 28 - 28 - 18 - 18 - 8 * 3 - 44
                             anchors.verticalCenter: parent.verticalCenter
+                            name: I18n.tr("Brightness")
                             value: Brightness.value
                             onMoved: v => Brightness.set(v)
                         }
@@ -823,6 +828,23 @@ PanelWindow {
                             Item {
                                 id: action
                                 required property var modelData
+                                function press() {
+                                    if (action.modelData.app) {
+                                        const e = DesktopEntries.byId(action.modelData.app);
+                                        root.close();
+                                        Apps.launch(e);
+                                    } else if (action.modelData.lock) {
+                                        root.close();
+                                        ShellState.lockRequested();
+                                    } else root.confirm = action.modelData;
+                                }
+                                activeFocusOnTab: true
+                                Accessible.role: Accessible.Button
+                                Accessible.name: modelData.label
+                                Accessible.onPressAction: press()
+                                Keys.onSpacePressed: press()
+                                Keys.onReturnPressed: press()
+                                FocusRing { radius: 12 }
                                 width: (panel.width - 40) / root.powerActions.length
                                 height: 60
                                 Rectangle {
@@ -847,16 +869,7 @@ PanelWindow {
                                     anchors.fill: parent
                                     hoverEnabled: true
                                     cursorShape: Qt.PointingHandCursor
-                                    onClicked: {
-                                        if (action.modelData.app) {
-                                            const e = DesktopEntries.byId(action.modelData.app);
-                                            root.close();
-                                            Apps.launch(e);
-                                        } else if (action.modelData.lock) {
-                                            root.close();
-                                            ShellState.lockRequested();
-                                        } else root.confirm = action.modelData;
-                                    }
+                                    onClicked: action.press()
                                 }
                             }
                         }
@@ -917,7 +930,7 @@ PanelWindow {
                         visible: Notifs.list.length > 0
                         anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
                         text: I18n.tr("Clear all")
-                        color: clearMouse.containsMouse ? Theme.accentDark : Theme.accent
+                        color: clearMouse.containsMouse || Theme.contrast ? Theme.accentDark : Theme.accent
                         font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold }
                         MouseArea { id: clearMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Notifs.clearAll() }
                     }

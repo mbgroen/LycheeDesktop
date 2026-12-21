@@ -17,6 +17,9 @@ Rectangle {
 
     TextInput {
         id: input
+        activeFocusOnTab: true
+        Accessible.role: Accessible.EditableText
+        Accessible.name: root.hint
         anchors { fill: parent; leftMargin: 10; rightMargin: 10 }
         verticalAlignment: TextInput.AlignVCenter
         font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale) }

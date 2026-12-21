@@ -49,6 +49,14 @@ PanelWindow {
                     width: Math.round(112 * Theme.textScale)
                     height: Math.round(96 * Theme.textScale)
                     radius: 16
+                    function press() { root.close(); modelData.run(); }
+                    activeFocusOnTab: true
+                    Accessible.role: Accessible.Button
+                    Accessible.name: modelData.label
+                    Accessible.onPressAction: press()
+                    Keys.onSpacePressed: press()
+                    Keys.onReturnPressed: press()
+                    FocusRing {}
                     color: area.containsMouse ? Theme.accentSoft : Theme.subtle
                     Column {
                         anchors.centerIn: parent
@@ -67,7 +75,7 @@ PanelWindow {
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: { root.close(); modelData.run(); }
+                        onClicked: parent.press()
                     }
                 }
             }

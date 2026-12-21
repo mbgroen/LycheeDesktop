@@ -9,6 +9,17 @@
   {"id": "lock", "group": "desktop", "label": "Lock the screen", "keys": ["W-l"],
    "actions": [{"name": "Execute", "command": "sh -c 'qs -p \"$LYCHEE_DIR/shell\" ipc call lock lock'"}]},
 
+  {"id": "zoom-in", "group": "accessibility", "label": "Magnifier: on, or larger", "keys": ["W-equal", "W-plus", "W-KP_Add"],
+   "actions": [{"name": "ZoomIn"}]},
+  {"id": "zoom-out", "group": "accessibility", "label": "Magnifier: smaller, or off", "keys": ["W-minus", "W-KP_Subtract"],
+   "actions": [{"name": "ZoomOut"}]},
+  {"id": "magnifier", "group": "accessibility", "label": "Magnifier on or off", "keys": ["W-0"],
+   "actions": [{"name": "ToggleMagnify"}]},
+  {"id": "screen-reader", "group": "accessibility", "label": "Screen reader on or off", "keys": ["W-A-s"],
+   "actions": [{"name": "Execute", "command": "sh -c 'qs -p \"$LYCHEE_DIR/shell\" ipc call accessibility toggle screenReader'"}]},
+  {"id": "screen-keyboard", "group": "accessibility", "label": "On-screen keyboard on or off", "keys": ["W-A-k"],
+   "actions": [{"name": "Execute", "command": "sh -c 'qs -p \"$LYCHEE_DIR/shell\" ipc call accessibility toggle keyboard'"}]},
+
   {"id": "next-window", "group": "windows", "label": "Switch to the next window", "keys": ["A-Tab"],
    "actions": [{"name": "NextWindow"}]},
   {"id": "previous-window", "group": "windows", "label": "Switch to the previous window", "keys": ["A-S-Tab"],

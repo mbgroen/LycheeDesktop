@@ -66,6 +66,8 @@ You see the test window on the Pi's screen, or over VNC.
 |---|---|
 | One Settings page as a picture, off-screen, with the errors it gives | `tools/settings-shot.sh <page>` |
 | Notifications, lock screen, idle and power button, off-screen | `tools/power-test.sh` |
+| Accessibility: contrast, on-screen keyboard, sticky keys, lock and login, what a screen reader gets (or only the parts you name) | `tools/accessibility-test.sh` |
+| Slow keys, on a pretend keyboard (asks for the sudo password) | `tools/accessibility-test.sh slow` |
 | Every app really ends when its window is closed; how busy Music is | `tools/close-test.sh`, `tools/close-test.sh load` |
 | Ejecting and formatting, on a file that acts as a drive (asks for the sudo password) | `tools/drives-test.sh` |
 | Texts without a translation (on the Mac) | `tools/i18n-check.py nl` |

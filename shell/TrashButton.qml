@@ -30,6 +30,9 @@ Item {
     Timer { id: lookSoon; interval: 600; onTriggered: if (!counter.running) counter.running = true }
 
     function open() { Quickshell.execDetached(["pcmanfm", "trash:///"]); }
+    Accessible.role: Accessible.Button
+    Accessible.name: I18n.tr("Wastebasket")
+    Accessible.onPressAction: open()
     function empty() { Quickshell.execDetached(["gio", "trash", "--empty"]); look(); }
 
     readonly property var menuItems: [

@@ -25,6 +25,13 @@ GridView {
             radius: 14
             color: area.containsMouse ? theme.subtle : theme.card
             border.color: win.line
+            activeFocusOnTab: true
+            Accessible.role: Accessible.Button
+            Accessible.name: cell.modelData.name
+            Accessible.onPressAction: win.open = cell.modelData.package
+            Keys.onSpacePressed: win.open = cell.modelData.package
+            Keys.onReturnPressed: win.open = cell.modelData.package
+            FocusRing { anchors.margins: 0 }
 
             AppLogo {
                 id: logo

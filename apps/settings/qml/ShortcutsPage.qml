@@ -28,6 +28,13 @@ SettingsPage {
     }
 
     Item { width: 1; height: 18 }
+    Heading { text: qsTr("Accessibility") }
+    Repeater {
+        model: shortcuts.shortcuts.filter(s => s.group === "accessibility")
+        delegate: ShortcutRow {}
+    }
+
+    Item { width: 1; height: 18 }
     Heading { text: qsTr("Apps") }
     Repeater {
         model: shortcuts.appShortcuts

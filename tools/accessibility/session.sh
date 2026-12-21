@@ -1,0 +1,47 @@
+# One part of tools/accessibility-test.sh, in an off-screen session of its own
+part=$1; cd /tmp/lychee-a11y; code=$PWD/code; out=$PWD/out
+export PATH=$PATH:$PWD/root/usr/bin LYCHEE_DIR=$code LYCHEE_TEST=1 USER=pi LANG=en_GB.UTF-8 LANGUAGE=en
+export GI_TYPELIB_PATH=$(echo $PWD/root/usr/lib/*/girepository-1.0)
+c=$HOME/.config/lychee; mkdir -p $c
+choose() { echo "$1" > $c/accessibility.json; }
+ipc() { timeout 5 qs -p $code/shell ipc call "$@"; }
+settings() { python3 -B $code/apps/settings/settings.py --accessibility > $out/settings-$part.log 2>&1 & app=$!; sleep 6; }
+
+mkdir $HOME/bin; printf '#!/bin/sh\necho "$@" >> $HOME/spoken\n' > $HOME/bin/spd-say; printf '#!/bin/sh\nexec sleep 60\n' > $HOME/bin/orca; chmod +x $HOME/bin/*; PATH=$HOME/bin:$PATH
+case $part in      # the choices the shell starts with
+    contrast) choose '{"highContrast": true, "keyboard": true}' ;;
+    dark) choose '{"highContrast": true}'; echo dark > $c/mode ;;
+    largest) echo 1.5 > $c/text-size ;;
+    lock) choose '{"keyboard": true}' ;;
+esac
+python3 -B $code/session/lychee-labwc
+WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER=pixman labwc -C $c/labwc >/dev/null 2>&1 &
+labwc=$!
+for i in $(seq 30); do d=$(ls $XDG_RUNTIME_DIR | grep -m1 "^wayland-[0-9]*$"); [ -n "$d" ] && break; sleep 0.2; done
+export WAYLAND_DISPLAY=$d QT_QPA_PLATFORM=wayland
+wlr-randr --output HEADLESS-1 --custom-mode 1600x900
+sleep 8                                             # labwc's autostart starts the shell
+
+case $part in
+    page) settings; grim $out/a11y-page.png ;;
+    contrast)
+        settings; echo "contrast: $(ipc accessibility status)"; grim $out/a11y-contrast.png
+        choose '{}'; sleep 3; echo "switched off: $(ipc accessibility status)"
+        ipc accessibility toggle keyboard; sleep 3; echo "by shortcut: $(ipc accessibility status) $(tr -d ' \n' < $c/accessibility.json)" ;;
+    dark) settings; ipc quickpanel open; sleep 3; grim $out/a11y-dark.png ;;
+    largest) settings; ipc quickpanel open; sleep 3; grim $out/a11y-largest.png ;;
+    reader)     # what a screen reader gets
+        busctl --user set-property org.a11y.Bus /org/a11y/bus org.a11y.Status IsEnabled b true
+        settings; ipc quickpanel open; sleep 2; timeout 20 python3 -B test/tree.py ;;
+    speech)     # what the shell says itself, written down by a pretend spd-say
+        ipc accessibility toggle screenReader; sleep 1
+        ipc compass open; sleep 2; notify-send -a Mail "New message" "From Anna"; sleep 1; ipc compass close
+        echo "with orca: $(ipc accessibility status)"
+        ipc lock lock; sleep 5; echo "spoken:"; sed 's/^/    /' $HOME/spoken
+        ipc accessibility toggle screenReader; rm $HOME/bin/orca
+        ipc accessibility toggle screenReader; sleep 6; echo "without orca: $(ipc accessibility status)" ;;
+    lock) ipc lock lock; sleep 6; grim $out/a11y-lock.png ;;
+    login) python3 -B $code/apps/greeter/greeter.py --demo --keys > $out/login.log 2>&1 & sleep 6; grim $out/a11y-login.png ;;
+esac
+cp $HOME/.cache/lychee/shell.log $out/shell-$part.log
+kill $labwc; sleep 1
