@@ -1,0 +1,44 @@
+# Lychee Desktop: notes for Claude
+
+A desktop for Raspberry Pi OS Lite: a Quickshell shell (`shell/`, QML), labwc
+session files and root helpers (`session/`), and PySide6 + QML apps (`apps/`:
+settings, music, market, pilab, setup, greeter; shared parts in `apps/common`).
+The design is in `docs/technical-design.md`; read only the section you need.
+
+## Working
+- Follow `docs/workflow.md`: a `feature/…` or `fix/…` branch from `develop`,
+  a pull request to `develop` (squash). `main` builds the package on push.
+- Everything in the repository is in English (code, docs, commits). Chat with
+  the user in their language.
+- Each finished change bumps `packaging/VERSION` (0.8.x) and names it in the
+  commit title, e.g. "Music: … (0.8.22)".
+
+## Where things are
+- Root helpers: `session/lychee-*` (Python or sh), installed to
+  `/usr/libexec/lychee`; a new helper goes in the list in `packaging/build.sh`.
+  Their sudo rules are `session/<helper>.sudoers` (all joined into one file).
+  A helper checks every value itself. Never add a password-free sudo rule
+  that lets someone become root or an administrator (see `lychee-users`).
+- Apps run a helper through `run_helper` in `apps/common/lychee_app.py`.
+- Settings: one class per page in `apps/settings/settings.py`, registered in
+  `main()`; the page is `apps/settings/qml/<Page>.qml`, listed in `qml/Main.qml`.
+- Translations: `<part>/i18n/nl.json`. Add new texts at the end, keep the order.
+  Check with `python3 tools/i18n-check.py nl` (must say 0 missing).
+
+## Testing on the Pi (pi5.lan, user michiel, key ~/.ssh/rsa_michiel)
+- `tools/to-pi.sh` copies the repo to `~/lychee` on the Pi; while that folder
+  exists the Pi runs it instead of the installed package.
+- `tools/settings-shot.sh <page>` screenshots a Settings page off-screen and
+  prints only errors and the picture's path (in `shots/`, not committed).
+- Headless tests run in their own `dbus-run-session`, HOME and runtime folder,
+  never on the user's real session bus (a test once emptied the real Wastebasket).
+- `sudo` on the Pi asks for a password. Claude never types it: run a script in
+  a Terminal tab with `run_in_terminal` and let the user type it there.
+- A new SSH host key usually means a fresh install; ask before accepting it.
+- Check QML with `qmllint <file>` (exit 0) and Python with `python3 -m py_compile`.
+
+## Saving tokens
+- Send command output through `tail`, `grep` or `head`; send noisy logs
+  (dbus, portals, labwc) to /dev/null. Read files in parts, not whole.
+- `.claude/worktrees` holds copies of the repo: leave it out of searches.
+- Repeated test steps become a script in `tools/`, not a one-off.
