@@ -10,9 +10,13 @@ Lychee Desktop turns a Raspberry Pi into a calm, modern computer: a clean top ba
 - **For makers and hobbyists:** Pi Lab shows the GPIO pins, turns interfaces like I²C and SPI on, and has starter projects with working Python code.
 - **Fruity:** choose a colour theme (Lychee, Blueberry, Kiwi, Orange or Plum) and the whole desktop follows, apps included.
 
-> **Status: early development (0.6).** Lychee Desktop runs every day as the desktop of a Raspberry Pi 5 and installs with `apt`. It speaks English and Dutch so far; it follows the language of Raspberry Pi OS, and more languages are welcome.
+> **Status: early development (0.8).** Lychee Desktop runs every day as the desktop of a Raspberry Pi 5 and installs with `apt`. It speaks English and Dutch so far; it follows the language of Raspberry Pi OS, and more languages are welcome.
 
 ## A quick tour
+
+### The desktop
+
+A top bar with the date and the state of the Pi, and the Dock at the bottom. The files, folders and app launchers in your desktop folder show on the background, with the Wastebasket first: open, rename, drag and drop them as you are used to.
 
 ### Compass and the Dock
 
@@ -24,7 +28,7 @@ The Dock holds your favourite apps and the apps that are open. Right-click an ap
 
 ### Calendar and the quick panel
 
-Click the clock for a calendar with week numbers and the time settings; a click on a day opens Calendar on that day. The pill at the top right opens the **quick panel**: Wi-Fi, Do not disturb, sound (choose the speakers, AirPlay speakers too), remote access (SSH, VNC, Raspberry Pi Connect), how the Pi is doing, and your notifications. When updates are waiting, an icon appears in that pill.
+Click the clock for a calendar with week numbers and the time settings; a click on a day opens Calendar on that day. The pill at the top right opens the **quick panel**: Wi-Fi, Do not disturb, Bluetooth, dark mode, sound (choose the speakers, AirPlay speakers too), brightness on a touch display, remote access (SSH, VNC, Raspberry Pi Connect), how the Pi is doing, lock, log out, restart and turn off, and your notifications. When updates are waiting, an icon appears in that pill.
 
 | Calendar | Quick panel |
 |---|---|
@@ -48,9 +52,11 @@ Find, install and remove software: the apps from Debian's catalogue, Raspberry P
 
 Internet radio, the music in your Music folder and the music on media servers in your network, in the colours of your theme. Radio comes from [radio-browser.info](https://www.radio-browser.info), a free list of some 50,000 stations: the popular stations of your country, a search of all of them, and your favourites. **My music** shows your albums with their covers. Media servers (DLNA/UPnP: a NAS, Plex, Jellyfin) appear on their own in the side bar. Choose the speaker in the player bar or in the quick panel (they are the same setting), AirPlay speakers included; the volume slider sets the speaker's own volume, and the music never jumps to another speaker on its own. AirPlay receivers and speakers work (Yamaha, Denon, AirPort Express and many more); Macs, Apple TVs and HomePods need AirPlay 2, which is planned: see [AirPlay speakers](docs/airplay.md). Apple Music and Spotify play in the web browser, to the same speakers.
 
+![Music](docs/screenshots/music.png)
+
 ### Settings
 
-Lychee's own Control Centre: appearance and backgrounds (including the Raspberry Pi wallpapers), screens, power and lock, notifications, sound, Bluetooth, mouse and keyboard, drives (open, eject, format), backup, default apps, network (the Pi's name, its address, known Wi-Fi networks, hidden networks, the Wi-Fi country and a fixed address), login, startup, language and region, remote access, performance and information about the Pi.
+Lychee's own Control Centre: appearance (theme, light or dark, text size, background, Dock and Wastebasket), screens, power and lock, notifications, sound, Bluetooth, mouse and keyboard, keyboard shortcuts, printers, drives, backup, network (the Pi's name, its address, known and hidden Wi-Fi networks, the Wi-Fi country and a fixed address), default apps, login, startup, users and groups, language and region, remote access, performance and information about the Pi.
 
 ![Settings](docs/screenshots/settings.png)
 
@@ -72,11 +78,23 @@ Lychee's own Control Centre: appearance and backgrounds (including the Raspberry
 |---|---|
 | ![Settings: Drives](docs/screenshots/settings-drives.png) | ![Settings: Backup](docs/screenshots/settings-backup.png) |
 
-### Login screen and themes
+**Network** shows the Pi's address with a QR code and the Wi-Fi networks it knows. **Printers** adds a printer it finds on the network or on USB, and shows its ink. **Users and groups** adds and removes people; an administrator unlocks it with their own password.
 
-A login screen of its own, in the colours of the last theme, with a choice of language. Choose a theme in Settings or Compass and the top bar, Dock, window frames, apps and wallpaper follow at once.
+| Network | Printers |
+|---|---|
+| ![Settings: Network](docs/screenshots/settings-network.png) | ![Settings: Printers](docs/screenshots/settings-printers.png) |
 
-![The login screen](docs/screenshots/login.png)
+![Settings: Users and groups](docs/screenshots/settings-users.png)
+
+### Login, lock screen and themes
+
+A login screen of its own, in the colours of the last theme, with a choice of language, and a lock screen in the same style (**Super+L**). Choose a theme in Settings or Compass and the top bar, Dock, window frames, apps and wallpaper follow at once. Every theme also has a dark mode, with the landscape at night.
+
+| Login screen | Lock screen |
+|---|---|
+| ![The login screen](docs/screenshots/login.png) | ![The lock screen](docs/screenshots/lock-screen.png) |
+
+![Dark mode](docs/screenshots/dark.png)
 
 ![The Lychee, Blueberry and Kiwi themes](docs/screenshots/themes.png)
 
@@ -99,6 +117,8 @@ The installer adds Lychee's signed package repository, so updates arrive like ev
 
 Each [release](https://github.com/mbgroen/LycheeDesktop/releases) has an image with Lychee Desktop installed. Write it with Raspberry Pi Imager (*Use custom*) and start the Pi: **Setup** asks for your language, keyboard, Wi-Fi, theme and account. With a screen, you do that on the Pi itself; without one, over VNC (the address is `raspberrypi.local`).
 
+![Setup: choosing a theme](docs/screenshots/setup.png)
+
 A Pi without a screen and without a network cable can still get on Wi-Fi:
 
 - **A Wi-Fi file:** after writing, open the card's boot partition (the drive **bootfs**) on your computer, copy the example `lychee-wifi-example.txt` that is already there to `lychee-wifi.txt` and fill in your country, network name and password. The Pi joins that network when it starts and then removes the file.
@@ -113,7 +133,7 @@ Step by step, with what to do when something doesn't work: [Getting started with
 | Base | Raspberry Pi OS Lite (trixie, 64-bit) |
 | Compositor | labwc (Wayland), from Raspberry Pi OS |
 | Shell | Lychee Shell: our own QML design on [Quickshell](https://quickshell.org/about) |
-| Apps | Pi Lab, Settings, Market, Music and a login screen of our own (QML and Python with PySide6) |
+| Apps | Pi Lab, Settings, Market, Music, Setup and a login screen of our own (QML and Python with PySide6) |
 | Delivery | The Debian package `lychee-desktop` from our own signed package repository |
 
 ## Documentation
@@ -126,7 +146,7 @@ Step by step, with what to do when something doesn't work: [Getting started with
 
 ## Helping
 
-Lychee Desktop follows the language of Raspberry Pi OS. A new language is one file per part: copy `nl.json` in each `i18n` folder to your language and translate it ([how](docs/technical-design.md#37-languages)). Bug reports and ideas are welcome in the [issues](https://github.com/mbgroen/LycheeDesktop/issues).
+Lychee Desktop follows the language of Raspberry Pi OS. A new language is one file per part: copy the `nl.json` in every `i18n` folder to your language and translate it ([how](docs/technical-design.md#37-languages)). Bug reports and ideas are welcome in the [issues](https://github.com/mbgroen/LycheeDesktop/issues).
 
 ## Licence
 

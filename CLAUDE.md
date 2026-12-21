@@ -14,6 +14,20 @@ The design is in `docs/technical-design.md`; read only the section you need.
 - Each finished change bumps `packaging/VERSION` (0.8.x) and names it in the
   commit title, e.g. "Music: … (0.8.22)".
 
+## Documentation (part of every new or changed feature)
+A feature is not finished until its documentation is, in the same pull request:
+- `README.md` (what users see), `docs/technical-design.md` (how it works, the
+  Settings table and helper list, the backlog state) and, when it applies,
+  `docs/getting-started.md`, `docs/airplay.md`, `docs/testing-on-the-pi.md`
+  (new test scripts).
+- Pictures: run `tools/docs-shots.sh` (all of them, or the names that changed).
+  Changes to the top bar, Dock or themes change almost every picture: retake all.
+  A new page or screen gets its own picture: add its name to `ALL` in the script,
+  pretend data to `tools/docs-settings.py`, and the picture to the README.
+- Look at every new picture before committing: no real Wi-Fi, server or device
+  names, addresses or user name. Run it only with a clean working folder, since
+  it copies the code that is there.
+
 ## Where things are
 - Root helpers: `session/lychee-*` (Python or sh), installed to
   `/usr/libexec/lychee`; a new helper goes in the list in `packaging/build.sh`.
@@ -33,8 +47,8 @@ The design is in `docs/technical-design.md`; read only the section you need.
   prints only errors and the picture's path (in `shots/`, not committed).
 - `tools/drives-test.sh` tests ejecting and formatting on a file that acts as a drive
   (asks for the sudo password: run it in a Terminal tab).
-- `tools/docs-shots.sh` retakes the Settings pictures of the README, with pretend
-  devices; run it when the list of pages or one of those pages changes.
+- `tools/docs-shots.sh` retakes every picture of the documentation, off-screen
+  with pretend data (see Documentation above).
 - `tools/power-test.sh` checks notifications, lock, idle and the power button
   off-screen.
 - Headless tests run in their own `dbus-run-session`, HOME and runtime folder,

@@ -1,4 +1,4 @@
-"""Starts Settings with pretend drives, speakers, Bluetooth devices and apps, for the
+"""Starts Settings with pretend drives, speakers, Bluetooth devices, networks, printers, people and apps, for the
 pictures in the documentation, so nobody's own things are in them. Used on the Pi by tools/docs-shots.sh:
 
     python3 docs-settings.py <lychee folder> <page>
@@ -107,4 +107,48 @@ class PretendBluetooth(devices.BluetoothDevices):
 
 devices.Sound, devices.BluetoothDevices = PretendSound, PretendBluetooth
 import settings  # noqa: E402
+
+
+class PretendNetwork(settings.Network):
+    def refresh(self):
+        self._devices = [{"device": "wlan0", "wifi": True, "connection": "Home", "address": "192.168.1.20",
+                          "prefix": "24", "gateway": "192.168.1.1", "dns": "192.168.1.1", "mac": "2C:CF:67:00:00:01"}]
+        self._wifi = [{"name": "Home", "uuid": "1", "priority": 2, "connected": True},
+                      {"name": "Library", "uuid": "2", "priority": 1, "connected": False}]
+        self._wired = []
+        self._make_qr()
+        self.changed.emit()
+
+
+def ink(label, level, colour):
+    return {"label": label, "level": level, "low": level <= 10, "colours": [colour], "text": "%d%%" % level}
+
+
+class PretendPrinters(settings.Printers):
+    def refresh(self):
+        self._apply(True, [{"name": "Office", "label": "Office printer", "model": "Prints without a driver",
+                            "uri": "ipp://printer.local/ipp/print", "default": True, "status": "ready",
+                            "problem": "", "jobs": [],
+                            "supplies": [ink("Black ink", 70, "#000000"), ink("Cyan ink", 45, "#00FFFF"),
+                                         ink("Magenta ink", 8, "#FF00FF"), ink("Yellow ink", 60, "#FFFF00")]}])
+
+
+class PretendUsers(settings.Users):
+    def refresh(self):
+        def person(name, label, admin, me, groups):
+            return {"name": name, "label": label, "admin": admin, "me": me, "groups": groups}
+        about = self._about()
+        self._people = [person("anna", "Anna", True, True, ["audio", "gpio", "sudo", "video"]),
+                        person("sam", "Sam", False, False, ["audio", "video"])]
+        self._groups = [{"name": n, "about": about.get(n, ""), "own": False,
+                         "members": [p["name"] for p in self._people if n in p["groups"]]}
+                        for n in ("sudo", "audio", "video", "gpio")]
+        self._secret = ""
+        self.changed.emit()
+
+    def tryOpen(self):
+        pass
+
+
+settings.Network, settings.Printers, settings.Users = PretendNetwork, PretendPrinters, PretendUsers
 sys.exit(settings.main())
