@@ -2,6 +2,7 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import Quickshell.Services.Notifications
 
 // Receives notifications from apps (the standard desktop notification service).
@@ -20,6 +21,22 @@ Singleton {
 
     readonly property var list: server.trackedNotifications.values.slice().reverse()
 
+    // The alert sound of Settings → Sound: ~/.config/lychee/alert-sound names a
+    // sound of the freedesktop theme, or "off" (also when there is no file)
+    property string alertSound: "off"
+    FileView {
+        id: alertFile
+        path: Quickshell.env("HOME") + "/.config/lychee/alert-sound"
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: root.alertSound = text().trim()
+        onLoadFailed: root.alertSound = "off"
+    }
+    function playAlert(n) {
+        if (doNotDisturb || !/^[a-z-]+$/.test(alertSound) || alertSound === "off" || n.hints["suppress-sound"]) return;
+        Quickshell.execDetached(["pw-play", "/usr/share/sounds/freedesktop/stereo/" + alertSound + ".oga"]);
+    }
+
     NotificationServer {
         id: server
         keepOnReload: true
@@ -33,6 +50,7 @@ Singleton {
             root.times[n.id] = new Date();
             if (!n.transient) root.unread += 1;
             if (!root.doNotDisturb && !ShellState.quickOpen) root.popups = root.popups.concat([n]);
+            root.playAlert(n);
             n.closed.connect(() => root.hidePopup(n));
         }
     }
