@@ -4,6 +4,7 @@ A desktop for Raspberry Pi OS Lite: a Quickshell shell (`shell/`, QML), labwc
 session files and root helpers (`session/`), and PySide6 + QML apps (`apps/`:
 settings, music, market, pilab, setup, greeter; shared parts in `apps/common`).
 The design is in `docs/technical-design.md`; read only the section you need.
+"Backlog item N" means the table in its §7.1; mark the item done there when merged.
 
 ## Working
 - Follow `docs/workflow.md`: a `feature/…` or `fix/…` branch from `develop`,
