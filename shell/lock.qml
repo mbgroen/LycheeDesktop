@@ -106,6 +106,18 @@ ShellRoot {
         onTriggered: { console.info("lychee-lock: unlocked"); Qt.quit(); }
     }
 
+    // ---- new notifications, if Settings → Notifications allows it --------------
+    property var notes: []
+    FileView {
+        path: Quickshell.env("LYCHEE_LOCK_NOTES") || ""
+        printErrors: false
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: {
+            try { root.notes = JSON.parse(text()); } catch (e) { root.notes = []; }
+        }
+    }
+
     // ---- the lock itself -------------------------------------------------------
     WlSessionLock {
         id: sessionLock
@@ -294,6 +306,37 @@ ShellRoot {
                         NumberAnimation { target: card; property: "anchors.horizontalCenterOffset"; to: -10; duration: 50 }
                         NumberAnimation { target: card; property: "anchors.horizontalCenterOffset"; to: 10; duration: 80 }
                         NumberAnimation { target: card; property: "anchors.horizontalCenterOffset"; to: 0; duration: 50 }
+                    }
+                }
+
+                // New notifications, under the password
+                Column {
+                    anchors { horizontalCenter: parent.horizontalCenter; top: card.bottom; topMargin: 14 }
+                    width: card.width
+                    spacing: 8
+                    Repeater {
+                        model: root.notes
+                        Rectangle {
+                            required property var modelData
+                            width: parent.width; height: 52; radius: 16
+                            color: Qt.rgba(root.card.r, root.card.g, root.card.b, 0.85)
+                            Column {
+                                anchors { left: parent.left; right: parent.right; margins: 16; verticalCenter: parent.verticalCenter }
+                                spacing: 1
+                                Text {
+                                    width: parent.width; elide: Text.ElideRight; textFormat: Text.PlainText
+                                    text: modelData.app || I18n.tr("Notification")
+                                    font { family: root.font; pixelSize: 11 }
+                                    color: root.muted
+                                }
+                                Text {
+                                    width: parent.width; elide: Text.ElideRight; maximumLineCount: 1; textFormat: Text.PlainText
+                                    text: modelData.title
+                                    font { family: root.font; pixelSize: 13; weight: Font.DemiBold }
+                                    color: root.ink
+                                }
+                            }
+                        }
                     }
                 }
 

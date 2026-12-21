@@ -27,6 +27,8 @@ Window {
     readonly property var pages: [
         { key: "appearance", label: qsTr("Appearance"), icon: "M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.4-4-7.8-9-7.8zM7.5 12a1 1 0 1 0 0-.1M10 8a1 1 0 1 0 0-.1M14.5 8a1 1 0 1 0 0-.1" },
         { key: "screens", label: qsTr("Screens"), icon: "M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9 21h6M12 17v4" },
+        { key: "power", label: qsTr("Power and lock"), icon: "M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z" },
+        { key: "notifications", label: qsTr("Notifications"), icon: "M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0" },
         { key: "sound", label: qsTr("Sound"), icon: "M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" },
         { key: "bluetooth", label: "Bluetooth", icon: "M7 7l10 10-5 4V3l5 4L7 17" },
         { key: "input", label: qsTr("Mouse and keyboard"), icon: "M12 3a5 5 0 0 0-5 5v8a5 5 0 0 0 10 0V8a5 5 0 0 0-5-5zM12 7v3" },
@@ -147,7 +149,7 @@ Window {
             anchors.leftMargin: 26
             anchors.rightMargin: 26
             anchors.bottomMargin: 20
-            source: ({ appearance: "Appearance.qml", screens: "Screens.qml", sound: "SoundPage.qml", bluetooth: "BluetoothPage.qml", input: "InputPage.qml", shortcuts: "ShortcutsPage.qml", printers: "PrintersPage.qml", network: "NetworkPage.qml", performance: "PerformancePage.qml", system: "SystemPage.qml",
+            source: ({ appearance: "Appearance.qml", screens: "Screens.qml", power: "PowerPage.qml", notifications: "NotificationsPage.qml", sound: "SoundPage.qml", bluetooth: "BluetoothPage.qml", input: "InputPage.qml", shortcuts: "ShortcutsPage.qml", printers: "PrintersPage.qml", network: "NetworkPage.qml", performance: "PerformancePage.qml", system: "SystemPage.qml",
                        users: "UsersPage.qml", region: "Region.qml", access: "Access.qml", boot: "BootPage.qml",
                        about: "About.qml" })[win.page] || "Appearance.qml"
         }

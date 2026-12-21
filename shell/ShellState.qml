@@ -9,6 +9,7 @@ Singleton {
     property bool compassOpen: false
     property bool quickOpen: false     // the quick panel at the top right
     property bool calendarOpen: false  // the calendar under the clock
+    property bool powerOpen: false     // the window of the power button
     property bool calendarZonesOpen: false  // the list of time zones in it
     property bool wifiListOpen: false  // the list of Wi-Fi networks in the quick panel
     property bool remoteOpen: false    // "Remote access" in the quick panel
@@ -43,6 +44,7 @@ Singleton {
     signal shelfStop()
     signal lockRequested()             // lock the screen (LockScreen.qml)
     signal shelfType(string text)      // for tests: put text in the search field                 // empty the search field of the shelf
+    function openPower() { compassOpen = false; quickOpen = false; calendarOpen = false; powerOpen = true; }
     function openCompassWith(text) { compassQuery = text; quickOpen = false; calendarOpen = false; compassOpen = true; }
     function toggleCompass() { quickOpen = false; calendarOpen = false; compassOpen = !compassOpen; }
     function toggleQuick() { compassOpen = false; calendarOpen = false; quickOpen = !quickOpen; }

@@ -101,7 +101,7 @@ PanelWindow {
                         title: I18n.tr("Do not disturb")
                         subtitle: Notifs.doNotDisturb ? I18n.tr("On") : I18n.tr("Off")
                         on: Notifs.doNotDisturb
-                        onToggled: Notifs.doNotDisturb = !Notifs.doNotDisturb
+                        onToggled: Notifs.setDoNotDisturb(!Notifs.doNotDisturb)
                     }
                 }
 
