@@ -623,7 +623,7 @@ PanelWindow {
                                 }
                                 Text {
                                     width: parent.width; wrapMode: Text.WordWrap
-                                    text: Audio.airplay ? I18n.tr("AirPlay speakers on your network show up in this list.") : I18n.tr("Play on speakers such as HomePod or AirPort Express.")
+                                    text: Audio.airplay ? I18n.tr("AirPlay speakers on your network show up in this list.") : I18n.tr("Play on speakers such as a receiver or AirPort Express.")
                                     color: Theme.inkMuted
                                     font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale) }
                                 }

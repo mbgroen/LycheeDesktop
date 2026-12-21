@@ -2,7 +2,7 @@
 
 Lychee Desktop can play its sound on AirPlay speakers in your network: AV receivers and speakers with AirPlay (Yamaha, Denon, Marantz, Pioneer, Onkyo and more) and an AirPort Express. Everything the Pi plays can go there, from Music, the web browser (Apple Music, Spotify) or any other app.
 
-**Not yet: Macs, Apple TVs and HomePods.** These only accept AirPlay 2, with a one-time pairing that the Pi's AirPlay part (PipeWire) cannot do. They refuse the Pi whatever their settings say, also with "Everyone" allowed. Music leaves them out of its list. AirPlay 2 is on the [roadmap](technical-design.md#7-roadmap).
+**Not yet: Macs, Apple TVs and HomePods.** These only accept AirPlay 2, with a one-time pairing that the Pi's AirPlay part (PipeWire) cannot do. They refuse the Pi whatever their settings say, also with "Everyone" allowed. Music and the quick panel leave them out of their lists: the speaker list only shows the AirPlay 1 speakers that can play. Was such a speaker chosen before? Then the sound goes back to a speaker that can play. AirPlay 2 is on the [roadmap](technical-design.md#7-roadmap).
 
 ## Turning it on
 
@@ -22,7 +22,7 @@ When the speaker Music plays on goes away (switched off, out of range, AirPlay t
 
 ## When you hear nothing
 
-- **The speaker is not in Music's list:** check that AirPlay speakers is on, and that the Pi and the speaker are in the same network. Avahi (`avahi-daemon`) must be running on the Pi; it comes with Lychee Desktop. A Mac, Apple TV or HomePod is left out on purpose (see above).
+- **The speaker is not in the list:** check that AirPlay speakers is on, and that the Pi and the speaker are in the same network. Avahi (`avahi-daemon`) must be running on the Pi; it comes with Lychee Desktop. A Mac, Apple TV or HomePod is left out on purpose (see above).
 - **Music says the speaker does not allow this Pi:** the speaker only lets in certain devices. Look in its settings (or its app) for who may use AirPlay, and allow everyone in the network.
 - **Very quiet:** turn the volume up in Music or the quick panel; that is the speaker's own volume.
 - **The receiver plays something else:** switch it to its AirPlay or network input.
