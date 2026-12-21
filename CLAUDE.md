@@ -36,13 +36,16 @@ A feature is not finished until its documentation is, in the same pull request:
   that lets someone become root or an administrator (see `lychee-users`).
 - Apps run a helper through `run_helper` in `apps/common/lychee_app.py`.
 - Settings: one class per page in `apps/settings/settings.py`, registered in
-  `main()`; the page is `apps/settings/qml/<Page>.qml`, listed in `qml/Main.qml`.
+  `main()`; the page is `apps/settings/qml/<Page>.qml`, listed with its category and search words in
+  `categories` in `qml/Main.qml`, and by name in `PAGES` in `settings.py`.
 - Translations: `<part>/i18n/nl.json`. Add new texts at the end, keep the order.
   Check with `python3 tools/i18n-check.py nl` (must say 0 missing).
 
 ## Testing on the Pi (pi5.lan, user michiel, key ~/.ssh/rsa_michiel)
 - `tools/to-pi.sh` copies the repo to `~/lychee` on the Pi; while that folder
   exists the Pi runs it instead of the installed package.
+- `tools/settings-nav-test.sh` checks that every Settings page can be reached by mouse,
+  keyboard, name and search (15 seconds).
 - `tools/settings-shot.sh <page>` screenshots a Settings page off-screen and
   prints only errors and the picture's path (in `shots/`, not committed).
 - `tools/drives-test.sh` tests ejecting and formatting on a file that acts as a drive

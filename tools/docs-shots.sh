@@ -6,12 +6,12 @@
 # screen is "pi". Look at every new picture for private things before you commit it.
 #
 #   tools/docs-shots.sh                        all of them
-#   tools/docs-shots.sh desktop settings-users only these
+#   tools/docs-shots.sh desktop settings-users only these (two or three runs with different names can go at the same time)
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 ALL="desktop compass shelf-search calendar quick-panel themes dark high-contrast lock-screen login setup
      market pi-lab pi-lab-projects music
-     settings settings-power settings-notifications settings-sound settings-bluetooth settings-accessibility
+     settings settings-appearance settings-power settings-notifications settings-sound settings-bluetooth settings-accessibility
      settings-drives settings-backup settings-network settings-printers settings-users"
 [ $# -gt 0 ] || set -- $ALL
 shots="$*"
@@ -57,8 +57,8 @@ desk=$HOME/Desktop; mkdir -p "$desk/Holiday photos"; echo "Buy milk" > "$desk/Sh
 # The autostart of the Lychee session starts the shell
 headless $code/session/labwc
 sleep 8
-for page in appearance power notifications sound bluetooth accessibility drives backup network printers users; do
-    name=settings-$page; [ $page = appearance ] && name=settings
+for page in overview appearance power notifications sound bluetooth accessibility drives backup network printers users; do
+    name=settings-$page; [ $page = overview ] && name=settings
     app $name 6 python3 -B $there/docs-settings.py $code $page
 done
 app market 14 python3 -B $code/apps/market/market.py

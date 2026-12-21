@@ -56,9 +56,24 @@ Internet radio, the music in your Music folder and the music on media servers in
 
 ### Settings
 
-Lychee's own Control Centre: appearance (theme, light or dark, text size, background, Dock and Wastebasket), screens, power and lock, notifications, sound, Bluetooth, mouse and keyboard, accessibility, keyboard shortcuts, printers, drives, backup, network (the Pi's name, its address, known and hidden Wi-Fi networks, the Wi-Fi country and a fixed address), default apps, login, startup, users and groups, language and region, remote access, performance and information about the Pi.
+Lychee's own Control Centre. It starts with an overview of every page, in six categories, and a search field that also knows other words: "password" finds Login, "wifi" finds Network. An open page has the other pages of its category next to it, and **All settings** goes back.
 
 ![Settings](docs/screenshots/settings.png)
+
+| Category | Pages |
+|---|---|
+| Appearance and screen | Appearance, Screens, Notifications, Accessibility |
+| Devices | Sound, Bluetooth, Mouse and keyboard, Keyboard shortcuts, Printers |
+| Network | Network, Remote access |
+| Apps and storage | Default apps, Drives, Backup |
+| People and security | Users and groups, Login, Power and lock |
+| System | Language and region, Startup, Performance, About this Pi |
+
+With the keyboard: type to search, the arrow keys choose a page, Enter opens it, **Alt+Left** goes back and **Ctrl+F** searches again.
+
+**Appearance** sets the theme, light or dark, the text size, the background, the Dock and the Wastebasket.
+
+![Settings: Appearance](docs/screenshots/settings-appearance.png)
 
 **Power and lock** sets when the screen turns off and locks, and what the power button does. **Notifications** has do not disturb, a switch per app and whether they show on the lock screen.
 

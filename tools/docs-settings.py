@@ -1,7 +1,7 @@
 """Starts Settings with pretend drives, speakers, Bluetooth devices, networks, printers, people and apps, for the
 pictures in the documentation, so nobody's own things are in them. Used on the Pi by tools/docs-shots.sh:
 
-    python3 docs-settings.py <lychee folder> <page>
+    python3 docs-settings.py <lychee folder> <page>      page "overview": the overview Settings starts with
 """
 import json
 import os
