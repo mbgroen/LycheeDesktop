@@ -404,6 +404,7 @@ What Lychee Desktop still lacks to serve as an everyday computer, mostly in Sett
 | 8 | **Overlay file system** | A read-only system that forgets changes at restart (`raspi-config nonint do_overlayfs`, needs extra packages) | Performance, `lychee-system` | Opus | planned |
 | 9 | **Help in every app** | Phase 5c: a Help button and `apps/<app>/help/<lang>.md` per app | §3.3 "Help in every app" | Sonnet | planned |
 | 10 | **Later** | VPN (WireGuard, OpenVPN) on the Network page; a firewall switch; date and time formats (24-hour clock, first day of the week) in Language and region; online accounts for mail and calendar; family controls | per item | per item | later |
+| 11 | **Settings in categories** | The list on the left has become too long (20 pages, it scrolls in the default window). Group the pages in categories and look at another way to navigate, for example an overview of categories with icons and a search field, instead of one long list. First show a few mock-ups and let the owner choose, then build | `apps/settings/qml/Main.qml` (the `pages` list), `settings.py`, `tools/docs-shots.sh` (every Settings picture changes) | Sonnet; Opus for the mock-ups | planned |
 
 **Later.** Placing icons where you like instead of in columns.
 
