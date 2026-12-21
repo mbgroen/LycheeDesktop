@@ -24,7 +24,7 @@ import threading
 import time
 from pathlib import Path
 
-from PySide6.QtCore import (QDateTime, QLocale, QObject, QProcess, QProcessEnvironment, Property, Qt, QTimer,
+from PySide6.QtCore import (QDateTime, QFileSystemWatcher, QLocale, QObject, QProcess, QProcessEnvironment, Property, Qt, QTimer,
                             Signal, Slot)
 
 HERE = Path(__file__).resolve().parent
@@ -871,13 +871,15 @@ class Shortcuts(QObject):
 
 
 class Lock(QObject):
-    """Turning the screen off and locking when idle, and locking after an
-    automatic login. Kept in ~/.config/lychee/lock.json; the shell
+    """Turning the screen off and locking when idle, locking after an
+    automatic login, and the power button. Kept in ~/.config/lychee/lock.json; the shell
     (shell/LockScreen.qml) watches that file and applies a change at once."""
     changed = Signal()
     DEFAULTS = {"blank": 10,          # minutes without use before the screen turns off; 0 = never
                 "lock": 0,            # minutes before locking; 0 = when the screen turns off, -1 = never
-                "lockAtStart": False}  # lock right after an automatic login
+                "lockAtStart": False,  # lock right after an automatic login
+                "grace": 0,           # seconds from screen off to locking, when "lock" is 0
+                "powerButton": "ask"}  # ask, shutdown, lock, off (the screen) or nothing
 
     def __init__(self):
         super().__init__()
@@ -900,6 +902,63 @@ class Lock(QObject):
         self._file.write_text(json.dumps(self._values, indent=2))
 
     values = Property("QVariantMap", lambda self: self._values, notify=changed)
+
+
+class Notifications(QObject):
+    """Do not disturb, which apps may notify and the lock screen, kept in
+    ~/.config/lychee/notifications.json. The shell (shell/Notifs.qml) applies
+    a change at once, and lists the apps that have sent something in
+    notification-apps.json."""
+    changed = Signal()
+
+    def __init__(self):
+        super().__init__()
+        CONFIG.mkdir(parents=True, exist_ok=True)
+        self._file = CONFIG / "notifications.json"
+        self._apps_file = CONFIG / "notification-apps.json"
+        # the folder: the shell replaces the files (quick panel, a new app)
+        self._watch = QFileSystemWatcher([str(CONFIG)], self)
+        self._watch.directoryChanged.connect(self.changed)
+
+    @staticmethod
+    def _read(path, kind):
+        try:
+            value = json.loads(path.read_text())
+        except (OSError, ValueError):
+            return kind()
+        return value if isinstance(value, kind) else kind()
+
+    def _off(self):
+        off = self._read(self._file, dict).get("off")
+        return [a for a in off if isinstance(a, str)] if isinstance(off, list) else []
+
+    def _write(self, key, value):
+        saved = self._read(self._file, dict)
+        saved[key] = value
+        self._file.write_text(json.dumps(saved, indent=2))
+        self.changed.emit()
+
+    @Slot(bool)
+    def setDoNotDisturb(self, on):
+        self._write("dnd", on)
+
+    @Slot(bool)
+    def setOnLockScreen(self, on):
+        self._write("lockScreen", on)
+
+    @Slot(str, bool)
+    def setAllowed(self, app, on):
+        off = [a for a in self._off() if a != app]
+        self._write("off", off if on else off + [app])
+
+    def _apps(self):
+        off = self._off()
+        names = {a for a in self._read(self._apps_file, list) if isinstance(a, str)} | set(off)
+        return [{"name": a, "allowed": a not in off} for a in sorted(names, key=str.lower)]
+
+    doNotDisturb = Property(bool, lambda self: self._read(self._file, dict).get("dnd") is True, notify=changed)
+    onLockScreen = Property(bool, lambda self: self._read(self._file, dict).get("lockScreen") is True, notify=changed)
+    apps = Property("QVariantList", _apps, notify=changed)
 
 
 class Performance(QObject):
@@ -1767,12 +1826,12 @@ class About(QObject):
 
 def main():
     app = make_app("Settings", "lychee-settings", HERE / "settings.svg")
-    pages = ("appearance", "screens", "sound", "bluetooth", "input", "shortcuts", "printers", "network", "system", "users", "region",
+    pages = ("appearance", "screens", "power", "notifications", "sound", "bluetooth", "input", "shortcuts", "printers", "network", "system", "users", "region",
              "access", "performance", "boot", "about")
     start = next((a[2:] for a in sys.argv if a[2:] in pages), "appearance")   # e.g. --screens
     engine = load_window(app, HERE / "qml" / "Main.qml", {
         "theme": Theme(), "look": Look(), "system": System(), "screens": Screens(),
-        "input": Input(), "shortcuts": Shortcuts(), "printers": Printers(), "lock": Lock(),
+        "input": Input(), "shortcuts": Shortcuts(), "printers": Printers(), "lock": Lock(), "notifications": Notifications(),
         "performance": Performance(), "boot": Boot(), "about": About(), "network": Network(), "users": Users(),
         "sound": Sound(), "bluetooth": BluetoothDevices(),
         "startPage": start,

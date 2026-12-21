@@ -31,6 +31,8 @@ The design is in `docs/technical-design.md`; read only the section you need.
   exists the Pi runs it instead of the installed package.
 - `tools/settings-shot.sh <page>` screenshots a Settings page off-screen and
   prints only errors and the picture's path (in `shots/`, not committed).
+- `tools/power-test.sh` checks notifications, lock, idle and the power button
+  off-screen.
 - Headless tests run in their own `dbus-run-session`, HOME and runtime folder,
   never on the user's real session bus (a test once emptied the real Wastebasket).
 - `sudo` on the Pi asks for a password. Claude never types it: run a script in

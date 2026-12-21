@@ -36,6 +36,10 @@
     <keybind key="Meta_R" onRelease="yes">
       <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call compass toggle'"/>
     </keybind>
+    <!-- The power button: what Settings → Power and lock says (LockScreen.qml) -->
+    <keybind key="XF86PowerOff" onRelease="yes" allowWhenLocked="yes">
+      <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call power button'"/>
+    </keybind>
     <keybind key="W-space">
       <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call compass toggle'"/>
     </keybind>

@@ -2,7 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// Locking the screen, and turning it off and locking when idle.
+// Locking the screen, turning it off and locking when idle, and the power button.
 //
 // The lock screen itself is lock.qml, a small program of its own (see there
 // why). This starts it, starts it again if it ever stops without the right
@@ -14,6 +14,9 @@ import Quickshell.Io
 //
 // Turning the screen off and locking when idle is done by swayidle, started
 // here with the choices from Settings (~/.config/lychee/lock.json).
+//
+// The power button: labwc sends it here (qs ... ipc call power button); the
+// shell keeps logind from switching the Pi off by itself.
 Scope {
     id: root
 
@@ -31,6 +34,7 @@ Scope {
         ShellState.compassOpen = false;
         ShellState.quickOpen = false;
         ShellState.calendarOpen = false;
+        ShellState.powerOpen = false;
         keep.locked = true;
     }
 
@@ -45,6 +49,35 @@ Scope {
         function isLocked(): bool { return keep.locked; }
     }
 
+    // ---- the power button ----------------------------------------------------
+    // Settings → Power and lock: "ask", "shutdown", "lock", "off" (the screen) or "nothing"
+    property string powerButton: "ask"
+    IpcHandler {
+        target: "power"
+        function button(): void { root.pressed(); }
+        function choice(): string { return root.powerButton; }
+    }
+    function pressed() {
+        if (powerButton === "nothing") return;
+        if (powerButton === "shutdown") Quickshell.execDetached(["systemctl", "poweroff"]);
+        else if (keep.locked) screenOff.running = true;   // nothing can be asked on a locked screen
+        else if (powerButton === "lock") lock();
+        else if (powerButton === "off") screenOff.running = true;
+        else if (ShellState.powerOpen) Quickshell.execDetached(["systemctl", "poweroff"]);   // pressed twice
+        else ShellState.openPower();
+    }
+    // Screen off until the mouse or a key is used; not when this press woke it
+    Process {
+        id: screenOff
+        command: ["sh", "-c", '[ -e "$XDG_RUNTIME_DIR/lychee-blank" ] || exec swayidle -w timeout 1 "wlopm --off \'*\'" resume "wlopm --on \'*\'; kill \\$PPID"']
+    }
+    // Without this logind switches the Pi off at once when the button is pressed
+    Process {
+        command: ["systemd-inhibit", "--what=handle-power-key", "--who=Lychee Desktop",
+                  "--why=The power button does what Settings says", "sleep", "infinity"]
+        running: !Quickshell.env("LYCHEE_TEST")
+    }
+
     // ---- the lock screen --------------------------------------------------------
     // The colours of the theme, light or dark (at night the landscape of the night)
     readonly property var lockColors: Object.assign({}, Theme.current, Theme.isDark ? Theme.current.night : {}, {
@@ -52,11 +85,13 @@ Scope {
         ink: "" + Theme.ink, muted: "" + Theme.inkMuted, faint: "" + Theme.faint, card: "" + Theme.card, field: "" + Theme.hover
     })
     property bool unlocked: false   // the lock screen said the password was right
+    Binding { target: Notifs; property: "locked"; value: keep.locked }
     Process {
         id: locker
         running: keep.locked
         // Drawn in software, in the colours of the theme
         command: ["env", "QT_QUICK_BACKEND=software", "LYCHEE_LOCK_COLORS=" + JSON.stringify(root.lockColors),
+                  "LYCHEE_LOCK_NOTES=" + Notifs.lockNotesPath,
                   "qs", "-p", Quickshell.shellDir + "/lock.qml"]
         onStarted: root.unlocked = false
         stdout: SplitParser { onRead: line => { if (line.includes("lychee-lock: unlocked")) root.unlocked = true; } }
@@ -76,12 +111,15 @@ Scope {
     }
 
     // ---- turning the screen off and locking when idle -------------------------
-    // Choices from Settings → Screens: { "blank": minutes (0 = never),
+    // Choices from Settings → Power and lock: { "blank": minutes (0 = never),
     // "lock": minutes (0 = when the screen turns off, -1 = never),
-    // "lockAtStart": ask for the password after logging in automatically }
+    // "lockAtStart": ask for the password after logging in automatically,
+    // "grace": seconds between the screen turning off and locking (with "lock": 0),
+    // "powerButton": see above }
     property int blankMinutes: 10
     property int lockMinutes: 0
     property bool lockAtStart: false
+    property int graceSeconds: 0
     property bool choicesRead: false
     FileView {
         path: Quickshell.env("HOME") + "/.config/lychee/lock.json"
@@ -93,12 +131,16 @@ Scope {
             root.blankMinutes = typeof c.blank === "number" && c.blank >= 0 ? c.blank : 10;
             root.lockMinutes = typeof c.lock === "number" && c.lock >= -1 ? c.lock : 0;
             root.lockAtStart = c.lockAtStart === true;
+            root.graceSeconds = typeof c.grace === "number" && c.grace >= 0 ? c.grace : 0;
+            root.powerButton = ["ask", "shutdown", "lock", "off", "nothing"].includes(c.powerButton) ? c.powerButton : "ask";
             root.choicesRead = true;
         }
         onLoadFailed: {   // not there: the defaults
             root.blankMinutes = 10;
             root.lockMinutes = 0;
             root.lockAtStart = false;
+            root.graceSeconds = 0;
+            root.powerButton = "ask";
             root.choicesRead = true;
         }
     }
@@ -106,13 +148,18 @@ Scope {
     // The idle times in seconds; in the test window LYCHEE_LOCK_SECONDS=1 makes
     // them seconds instead of minutes, for testing.
     readonly property int unit: Quickshell.env("LYCHEE_TEST") && Quickshell.env("LYCHEE_LOCK_SECONDS") ? 1 : 60
-    readonly property int lockAfter: lockMinutes === -1 ? 0 : lockMinutes === 0 ? blankMinutes : lockMinutes
+    // In seconds (in a test the minutes become seconds, the grace stays)
+    readonly property int lockAfter: lockMinutes === -1 ? 0
+        : lockMinutes > 0 ? lockMinutes * unit
+        : blankMinutes > 0 ? blankMinutes * unit + graceSeconds : 0
     readonly property string lockCommand: "qs -p '" + Quickshell.shellDir + "' ipc call lock lock"
     readonly property var idleCommand: {
         const c = ["swayidle", "-w"];
         // Locking comes first, so the screen is locked before it turns off
-        if (lockAfter > 0) c.push("timeout", String(lockAfter * unit), lockCommand);
-        if (blankMinutes > 0) c.push("timeout", String(blankMinutes * unit), "wlopm --off '*'", "resume", "wlopm --on '*'");
+        if (lockAfter > 0) c.push("timeout", String(lockAfter), lockCommand);
+        if (blankMinutes > 0) c.push("timeout", String(blankMinutes * unit),
+            "wlopm --off '*'; touch \"$XDG_RUNTIME_DIR/lychee-blank\"",
+            "resume", "wlopm --on '*'; sleep 1; rm -f \"$XDG_RUNTIME_DIR/lychee-blank\"");
         // Before the Pi goes to sleep, and when the system asks (loginctl lock-session)
         c.push("before-sleep", lockCommand + "; sleep 1", "lock", lockCommand);
         return c;
