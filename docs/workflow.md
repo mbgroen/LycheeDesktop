@@ -48,7 +48,15 @@ Themes: make the Kiwi colours lighter
 
 ## Versions
 
-`0.x` during development. The version in `packaging/VERSION`, plus the time and commit, is the package version, for example `0.6.3~202612171207.cf7435d`: version 0.6.3, built on 17 December 2026 at 12:07 from commit `cf7435d`. A package built from local changes ends in `.modified`. Market shows only `0.6.3` and the full version on hover.
+The numbers are MAJOR.MINOR.PATCH:
+
+- **MAJOR** stays 0 during development. 1.0.0 is the first full release.
+- **MINOR** goes up with every new feature, and PATCH goes back to 0: 0.9.2 → 0.10.0 (after 9 comes 10).
+- **PATCH** goes up when there are only fixes or documentation: 0.9.0 → 0.9.1.
+
+Until 0.8.34 every change, new features too, raised only the last number. 0.9.0 is the start of this numbering.
+
+The version in `packaging/VERSION`, plus the time and commit, is the package version, for example `0.6.3~202612171207.cf7435d`: version 0.6.3, built on 17 December 2026 at 12:07 from commit `cf7435d`. A package built from local changes ends in `.modified`. Market shows only `0.6.3` and the full version on hover.
 
 Every change that reaches `main` raises the version in `packaging/VERSION`, so the Pis that run Lychee Desktop see it as an update.
 

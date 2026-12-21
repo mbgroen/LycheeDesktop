@@ -11,8 +11,10 @@ The design is in `docs/technical-design.md`; read only the section you need.
   a pull request to `develop` (squash). `main` builds the package on push.
 - Everything in the repository is in English (code, docs, commits). Chat with
   the user in their language.
-- Each finished change bumps `packaging/VERSION` (0.8.x) and names it in the
-  commit title, e.g. "Music: … (0.8.22)".
+- Each finished change raises `packaging/VERSION` and names it in the commit title,
+  e.g. "Music: … (0.10.0)". A new feature raises the second number and sets the
+  third to 0 (0.9.2 → 0.10.0); only fixes or documentation raise the third
+  (0.9.0 → 0.9.1). 1.0.0 is the first full release: only when the user says so.
 
 ## Documentation (part of every new or changed feature)
 A feature is not finished until its documentation is, in the same pull request:
