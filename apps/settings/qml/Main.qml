@@ -34,7 +34,9 @@ Window {
         { key: "input", label: qsTr("Mouse and keyboard"), icon: "M12 3a5 5 0 0 0-5 5v8a5 5 0 0 0 10 0V8a5 5 0 0 0-5-5zM12 7v3" },
         { key: "shortcuts", label: qsTr("Keyboard shortcuts"), icon: "M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM7 10h.01M11 10h.01M15 10h.01M8 14h8" },
         { key: "printers", label: qsTr("Printers"), icon: "M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2M7 14h10v6H7z" },
+        { key: "drives", label: qsTr("Drives"), icon: "M8 10V4h8v6M6 10h12v8a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3zM10.5 7h.01M13.5 7h.01" },
         { key: "network", label: qsTr("Network"), icon: "M10 3h4v4h-4zM4 17h4v4H4zM16 17h4v4h-4zM12 7v5M6 17v-5h12v5" },
+        { key: "defaults", label: qsTr("Default apps"), icon: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 17l2 2 4-4" },
         { key: "system", label: qsTr("Login and start"), icon: "M12 3v8M7.5 6.5a7 7 0 1 0 9 0" },
         { key: "users", label: qsTr("Users and groups"), icon: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 3.1a4 4 0 0 1 0 7.8M22 21v-1a6 6 0 0 0-4-5.6" },
         { key: "region", label: qsTr("Language and region"), icon: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.5 9h17M3.5 15h17M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z" },
@@ -52,6 +54,8 @@ Window {
     Connections { target: performance; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: printers; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: network; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
+    Connections { target: drives; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
+    Connections { target: defaults; function onFailed(t) { win.say(t, true) } }
     Connections { target: boot; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: users; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: system; function onPasswordDone(ok, t) { win.say(t, !ok) } }
@@ -151,7 +155,7 @@ Window {
             anchors.bottomMargin: 20
             source: ({ appearance: "Appearance.qml", screens: "Screens.qml", power: "PowerPage.qml", notifications: "NotificationsPage.qml", sound: "SoundPage.qml", bluetooth: "BluetoothPage.qml", input: "InputPage.qml", shortcuts: "ShortcutsPage.qml", printers: "PrintersPage.qml", network: "NetworkPage.qml", performance: "PerformancePage.qml", system: "SystemPage.qml",
                        users: "UsersPage.qml", region: "Region.qml", access: "Access.qml", boot: "BootPage.qml",
-                       about: "About.qml" })[win.page] || "Appearance.qml"
+                       defaults: "DefaultsPage.qml", drives: "DrivesPage.qml", about: "About.qml" })[win.page] || "Appearance.qml"
         }
     }
 

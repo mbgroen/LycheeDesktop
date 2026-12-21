@@ -228,5 +228,13 @@
   "Games": "Spellen",
   "Tools": "Hulpmiddelen",
   "Music": "Muziek",
-  "music radio stations songs albums player dlna upnp nas airplay": "muziek radio zenders nummers liedjes albums speler dlna upnp nas airplay"
+  "music radio stations songs albums player dlna upnp nas airplay": "muziek radio zenders nummers liedjes albums speler dlna upnp nas airplay",
+  "Drives": "Schijven",
+  "Drive": "Schijf",
+  "%1 is ready to use": "%1 is klaar voor gebruik",
+  "%1 could not be opened": "%1 kan niet worden geopend",
+  "Eject": "Uitwerpen",
+  "You can take %1 out": "Je kunt %1 eruit halen",
+  "%1 cannot be ejected yet": "%1 kan nog niet worden uitgeworpen",
+  "A file or folder on it is still open.": "Er is nog een bestand of map van open."
 }
