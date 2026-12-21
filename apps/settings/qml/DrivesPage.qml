@@ -3,7 +3,7 @@ import QtQuick.Controls.Basic
 import "../../common/qml"
 
 // USB drives, sticks and memory cards: open, eject and format them, and what
-// happens when one is plugged in. The drives of the system itself are not here.
+// happens when one is plugged in. Below them the drives the Pi itself uses, only to look at.
 SettingsPage {
     id: page
 
@@ -12,9 +12,14 @@ SettingsPage {
     property string newName: ""
     readonly property bool working: drives.busy.id !== undefined
 
-    Component.onCompleted: drives.open()
+    // the drives above are not shown twice; during a backup its drive is in neither list
+    readonly property var fixed: boot.disks.filter(d => d.system
+        || (boot.busy === "" && !drives.drives.some(o => o.device === d.device)))
+
+    Component.onCompleted: { boot.refreshDrives(); drives.open(); }
     Connections {
         target: drives
+        function onRead() { boot.refreshDrives() }
         function onDone(t) { page.formatting = "" }
     }
 
@@ -40,7 +45,7 @@ SettingsPage {
     }
     Small {
         text: drives.drives.length === 0
-            ? qsTr("No USB drive, stick or memory card is connected. The drives of the system are under Boot and storage.")
+            ? qsTr("No USB drive, stick or memory card is connected.")
             : qsTr("Eject a drive before you take it out, so everything is written to it.")
     }
 
@@ -205,6 +210,85 @@ SettingsPage {
         }
     }
 
+    // ---- the drives of the Pi itself --------------------------------------------
+    Text {
+        topPadding: 22; bottomPadding: 4
+        text: qsTr("In use by the Pi")
+        font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+    }
+    Repeater {
+        model: page.fixed
+        delegate: Item {
+            required property var modelData
+            width: parent.width
+            implicitHeight: diskColumn.implicitHeight + 24
+            Column {
+                id: diskColumn
+                y: 12
+                width: parent.width
+                spacing: 8
+                Row {
+                    spacing: 8
+                    Text { text: modelData.title; font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold; color: theme.ink }
+                    Text { text: modelData.size; font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.muted }
+                    Rectangle {
+                        visible: modelData.system
+                        width: sysText.implicitWidth + 14; height: 20; radius: 10; color: theme.soft
+                        anchors.verticalCenter: parent.verticalCenter
+                        Text { id: sysText; anchors.centerIn: parent; text: qsTr("System"); font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); font.weight: Font.DemiBold; color: theme.dark }
+                    }
+                }
+                Repeater {
+                    model: modelData.parts
+                    delegate: Item {
+                        required property var modelData
+                        width: diskColumn.width
+                        height: 34
+                        Text {
+                            id: partName
+                            width: 200
+                            elide: Text.ElideRight
+                            text: modelData.name + (modelData.fstype ? "  ·  " + modelData.fstype : "")
+                            font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.ink
+                        }
+                        Text {
+                            anchors.top: partName.bottom
+                            anchors.topMargin: 1
+                            width: 200
+                            elide: Text.ElideRight
+                            text: modelData.mount || qsTr("not in use")
+                            font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: theme.muted
+                        }
+                        Bar {
+                            visible: modelData.fraction >= 0
+                            anchors.left: partName.right
+                            anchors.leftMargin: 16
+                            anchors.right: usage.left
+                            anchors.rightMargin: 16
+                            anchors.verticalCenter: parent.verticalCenter
+                            value: modelData.fraction
+                        }
+                        Text {
+                            id: usage
+                            width: 170
+                            horizontalAlignment: Text.AlignRight
+                            anchors.right: parent.right
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: modelData.usage || modelData.size
+                            font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
+                        }
+                    }
+                }
+            }
+            Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: theme.line }
+        }
+    }
+
+    component Bar: Rectangle {
+        property real value: 0
+        height: 6; radius: 3; color: theme.field
+        Rectangle { width: parent.width * Math.max(0, Math.min(1, parent.value)); height: parent.height; radius: 3; color: theme.accent }
+    }
     component Small: Text {
         width: parent ? parent.width : implicitWidth
         wrapMode: Text.WordWrap

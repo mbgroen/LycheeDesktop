@@ -1,7 +1,8 @@
-"""Boot and storage for Settings: what the Pi starts from, the bootloader
-(EEPROM) and its updates, the disks, and a backup of your home folder to a
-USB drive. Reading needs no root; changes go through the root helper
-lychee-boot (session/lychee-boot), which checks every value.
+"""The pages Startup and Backup of Settings, and the Pi's own drives on the page
+Drives: what the Pi starts from, the bootloader (EEPROM) and its updates, the
+disks, and a backup of your home folder to a USB drive. Reading needs no root;
+changes go through the root helper lychee-boot (session/lychee-boot), which
+checks every value.
 
 For a test without installing, LYCHEE_BOOT_HELPER can hold the command to
 run the helper with, for example
@@ -97,6 +98,7 @@ class Boot(QObject):
         self._progress = 0
         self._backup = self._read_backup()
         self._drive_info = {}
+        self._asked = ""                 # the backup drive the helper was asked about
         self._loaded.connect(self._got_firmware)
         self.refresh()
 
@@ -107,6 +109,18 @@ class Boot(QObject):
         self.changed.emit()
         threading.Thread(target=self._read_firmware, daemon=True).start()
         self.checkDrive()
+
+    @Slot()
+    def refreshDrives(self):
+        """Only the drives: quick, for when one is plugged in or taken out. The helper
+        is asked about the backup drive once: asking opens the drive for a moment,
+        which counts as a change too, so asking each time would never stop."""
+        self._read_disks()
+        if not self._chosen():
+            self._drive_info, self._asked = {}, ""
+        self.changed.emit()
+        if self._chosen() and self._asked != self._chosen()["value"]:
+            self.checkDrive()
 
     def _read_firmware(self):
         """Slow (a second or two), so in a thread."""
@@ -212,6 +226,7 @@ class Boot(QObject):
             if kind != "loop":
                 disks.append({
                     "kind": kind,
+                    "device": dev.get("path"),
                     "title": kind_name(kind) + (" · " + dev["model"].strip() if dev.get("model") else ""),
                     "size": size_text(dev.get("size")),
                     "system": system,
@@ -222,7 +237,7 @@ class Boot(QObject):
                     if p.get("fstype") in ("ext4", "ext3", "ext2", "btrfs", "xfs", "f2fs",
                                            "vfat", "exfat", "ntfs", "ntfs3"):
                         label = p.get("label") or (dev.get("model") or "").strip() or p.get("name")
-                        drives.append({"value": p.get("uuid") or p.get("path"), "path": p["path"],
+                        drives.append({"value": p.get("uuid") or p.get("path"), "path": p["path"], "disk": dev.get("path"),
                                        "label": f"{label} ({size_text(p.get('size'))})"})
         order = {"sd": 0, "nvme": 1, "usb": 2}
         disks.sort(key=lambda d: (not d["system"], order.get(d["kind"], 3)))
@@ -327,6 +342,7 @@ class Boot(QObject):
         drive = self._chosen()
         if not drive or self._busy:
             return
+        self._asked = drive["value"]
 
         def finished(ok, out, _err):
             try:
@@ -349,7 +365,7 @@ class Boot(QObject):
             if ok:
                 self._backup["last"] = datetime.now().astimezone().isoformat(timespec="seconds")
                 self._write_backup()
-                self.done.emit(_("Your home folder is backed up. You can take the drive out."))
+                self.done.emit(_("Your home folder is backed up. Eject the drive before you take it out."))
             else:
                 self.failed.emit(_("The backup did not work: %s") % err)
             self.refresh()
@@ -363,7 +379,7 @@ class Boot(QObject):
 
         def finished(ok, _out, err):
             if ok:
-                self.done.emit(_("Your files are back. You can take the drive out."))
+                self.done.emit(_("Your files are back. Eject the drive before you take it out."))
             else:
                 self.failed.emit(_("Restoring did not work: %s") % err)
             self.refresh()
@@ -386,6 +402,7 @@ class Boot(QObject):
             "drive": self._backup.get("drive", ""),
             "label": self._backup.get("label", ""),
             "connected": drive is not None,
+            "disk": drive["disk"] if drive else "",
             "last": when,
             "free": (_("%s free of %s") % (size_text(info["free"]), size_text(info["size"]))) if "free" in info else "",
             "hasBackup": bool(info.get("last")),

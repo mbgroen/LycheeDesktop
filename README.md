@@ -50,7 +50,7 @@ Internet radio, the music in your Music folder and the music on media servers in
 
 ### Settings
 
-Lychee's own Control Centre: appearance and backgrounds (including the Raspberry Pi wallpapers), screens, mouse and keyboard, USB drives (open, eject, format), default apps, network (the Pi's name, its address, known Wi-Fi networks, hidden networks, the Wi-Fi country and a fixed address), login and start, language and region, remote access, performance and information about the Pi.
+Lychee's own Control Centre: appearance and backgrounds (including the Raspberry Pi wallpapers), screens, mouse and keyboard, drives (open, eject, format), backup, default apps, network (the Pi's name, its address, known Wi-Fi networks, hidden networks, the Wi-Fi country and a fixed address), login, startup, language and region, remote access, performance and information about the Pi.
 
 ![Settings](docs/screenshots/settings.png)
 

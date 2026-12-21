@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls.Basic
 import "../../common/qml"
 
-// How you log in and what the Pi starts to. (The Pi's name is on the Network page.)
+// How you log in. (What the Pi starts to is on the Startup page, its name on the Network page.)
 SettingsPage {
     Setting {
         id: pw
@@ -51,24 +51,6 @@ SettingsPage {
         Switch {
             on: lock.values.lockAtStart
             onClicked: lock.set("lockAtStart", !lock.values.lockAtStart)
-        }
-    }
-    Setting {
-        title: qsTr("Start to the desktop")
-        hint: qsTr("Off: the Pi starts to a text console, for example to use it as a server.")
-        Switch {
-            on: system.state.desktop
-            opacity: system.busy === "desktop" ? 0.5 : 1
-            onClicked: system.setDesktop(!system.state.desktop)
-        }
-    }
-    Setting {
-        title: qsTr("Picture while starting")
-        hint: qsTr("Shows a picture instead of text while the Pi starts.")
-        Switch {
-            on: system.state.splash
-            opacity: system.busy === "splash" ? 0.5 : 1
-            onClicked: system.setSplash(!system.state.splash)
         }
     }
 

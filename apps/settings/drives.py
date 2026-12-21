@@ -146,6 +146,7 @@ class Drives(QObject):
     changed = Signal()
     failed = Signal(str)
     done = Signal(str)
+    read = Signal()                          # the drives were read again
     _signal = Signal()                       # UDisks said something
     _read = Signal("QVariantList", "QVariantList")
     _finished = Signal(str, str, str)        # what, error code ("" when it worked), text
@@ -197,6 +198,7 @@ class Drives(QObject):
         self._formats = formats
         self._drives = [self._shown(d) for d in drives]
         self.changed.emit()
+        self.read.emit()
         if self._again:
             self._again = False
             self.refresh()
