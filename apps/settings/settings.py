@@ -980,6 +980,7 @@ class Printers(QObject):
         self._installed = False
         self._refreshing = False
         self._timer = QTimer(self, interval=3000, timeout=self.refresh)
+        self._direct = {}          # device URI: (when asked, the levels the printer gave)
 
     @Slot(bool)
     def watch(self, on):
@@ -991,6 +992,9 @@ class Printers(QObject):
             self._timer.stop()
 
     IPP = HERE / "ipp"
+    # cupsd through its socket, not localhost:631: on Raspberry Pi OS it stops
+    # when idle (IdleExitTimeout) and only the socket starts it again
+    CUPS = "ipp://%2Frun%2Fcups%2Fcups.sock/"
     DEFAULT = 0x20000          # printer-type bit: the default printer
     @staticmethod
     def _problems():
@@ -1060,7 +1064,7 @@ class Printers(QObject):
             done(list(csv.DictReader(io.StringIO(out))) if code == 0 else [])
         proc.finished.connect(finished)
         proc.setProcessEnvironment(self._env())
-        proc.start("ipptool", ["-c", "-T", "5", "ipp://localhost/", str(self.IPP / test)])
+        proc.start("ipptool", ["-c", "-T", "5", self.CUPS, str(self.IPP / test)])
 
     def _env(self):
         env = QProcessEnvironment.systemEnvironment()
@@ -1108,8 +1112,37 @@ class Printers(QObject):
                 "supplies": self._supplies(r),
                 "jobs": self._jobs(name, status == "printing", jobs),
             })
+        for p in printers:
+            if not p["supplies"]:
+                self._ask_printer(p["uri"])
+                p["supplies"] = self._supplies(self._direct.get(p["uri"], (0, {}))[1])
         printers.sort(key=lambda p: (not p["default"], p["label"].lower()))
         self._apply(True, printers)
+
+    ASK_AGAIN = 60             # seconds: how often a printer itself is asked for its levels
+
+    def _ask_printer(self, uri):
+        """CUPS only learns the ink and toner levels while it prints, so a printer
+        that has not printed yet has none there: then the printer itself is asked
+        (IPP, as CUPS does), at most once a minute, without waiting."""
+        if not uri.startswith(("ipp://", "ipps://")):
+            return
+        when, _row = self._direct.get(uri, (0, {}))
+        if time.monotonic() - when < self.ASK_AGAIN and when:
+            return
+        self._direct[uri] = (time.monotonic(), _row)
+        proc = QProcess(self)
+
+        def finished(code, _status):
+            out = bytes(proc.readAllStandardOutput()).decode(errors="replace")
+            proc.deleteLater()
+            rows = list(csv.DictReader(io.StringIO(out))) if code == 0 else []
+            if rows and rows[0].get("marker-levels"):
+                self._direct[uri] = (time.monotonic(), rows[0])
+                self.refresh()
+        proc.finished.connect(finished)
+        proc.setProcessEnvironment(self._env())
+        proc.start("ipptool", ["-c", "-T", "5", uri, str(self.IPP / "supplies.test")])
 
     def _apply(self, installed, printers):
         if (installed, printers) != (self._installed, self._printers):
@@ -1473,6 +1506,230 @@ class Network(QObject):
     qrVersion = Property(int, lambda self: self._qr, notify=changed)
 
 
+class Users(QObject):
+    """The people on the Pi and their groups. Reading them works as you (from
+    /etc/passwd and /etc/group); changes go through the root helper lychee-users.
+    That one has no sudo rule without a password: the page is unlocked with your
+    own password, as sudo asks for it, which stays in memory only while the page
+    is open and unlocked. Where sudo asks for no password (a sudo rule of the
+    image), the page is open at once."""
+    changed = Signal()
+    failed = Signal(str)
+    done = Signal(str)
+    unlockDone = Signal(bool)
+
+    HELPER = HELPERS / "lychee-users"
+    ADMIN = "sudo"
+    # The system groups someone can be put in (as in session/lychee-users), with
+    # what each one lets you do. Others, made here, are listed after them.
+    GROUPS = ["sudo", "adm", "lpadmin", "audio", "video", "render", "input", "plugdev", "netdev", "bluetooth",
+              "gpio", "i2c", "spi", "dialout", "cdrom", "games", "users", "docker"]
+    NO_LOGIN = ("/usr/sbin/nologin", "/sbin/nologin", "/bin/false", "/usr/bin/false", "")
+    IDLE = 5 * 60 * 1000       # locks again after five minutes without a change
+
+    def __init__(self):
+        super().__init__()
+        self._people = []
+        self._groups = []
+        self._busy = ""
+        self._secret = None      # your password, while unlocked; "" when sudo asks for none
+        self._me = os.environ.get("USER") or ""
+        self._lock_timer = QTimer(self, singleShot=True, interval=self.IDLE, timeout=self.lock)
+        self.refresh()
+
+    @staticmethod
+    def _about():
+        return {"sudo": _("Administrator: can change the whole Pi"), "adm": _("Read the system logs"),
+                "lpadmin": _("Manage printers"), "audio": _("Sound"), "video": _("Screen and camera"),
+                "render": _("Graphics acceleration"), "input": _("Mouse, keyboard and game controllers"),
+                "plugdev": _("USB sticks and devices"), "netdev": _("Network settings"),
+                "bluetooth": _("Bluetooth"), "gpio": _("GPIO pins"), "i2c": _("I²C devices"),
+                "spi": _("SPI devices"), "dialout": _("Serial ports"), "cdrom": _("CD and DVD drives"),
+                "games": _("Games"), "users": _("All users"), "docker": _("Docker containers")}
+
+    # -- reading ------------------------------------------------------------------
+    @Slot()
+    def refresh(self):
+        import grp
+        import pwd
+        people = [p for p in pwd.getpwall() if 1000 <= p.pw_uid < 60000 and p.pw_shell not in self.NO_LOGIN]
+        own_gids = {p.pw_gid for p in pwd.getpwall()}
+        groups = {g.gr_name: g for g in grp.getgrall()}
+        member = {}
+        for g in groups.values():
+            for m in g.gr_mem:
+                member.setdefault(m, set()).add(g.gr_name)
+        about = self._about()
+        shown = [n for n in self.GROUPS if n in groups]
+        made_here = sorted(n for n, g in groups.items() if 1000 <= g.gr_gid < 60000 and g.gr_gid not in own_gids)
+        names = {p.pw_name: (p.pw_gecos.split(",")[0] or p.pw_name) for p in people}
+        self._groups = [{"name": n, "about": about.get(n, ""), "own": n in made_here,
+                         "members": sorted(m for m in groups[n].gr_mem if m in names)}
+                        for n in shown + made_here]
+        self._people = sorted(({"name": p.pw_name, "label": names[p.pw_name],
+                                "admin": self.ADMIN in member.get(p.pw_name, set()),
+                                "me": p.pw_name == self._me,
+                                "groups": sorted(g for g in member.get(p.pw_name, set())
+                                                 if g in shown or g in made_here)}
+                               for p in people), key=lambda u: (not u["me"], u["label"].lower()))
+        self.changed.emit()
+
+    def _amAdmin(self):
+        return any(u["me"] and u["admin"] for u in self._people)
+
+    # -- unlocking ----------------------------------------------------------------
+    @Slot()
+    def tryOpen(self):
+        """When sudo asks for no password, the page is open at once."""
+        if self._secret is not None or not self._amAdmin():
+            return
+        r = subprocess.run(["sudo", "-n", "-k", "true"], capture_output=True)
+        if r.returncode == 0:
+            self._secret = ""
+            self._lock_timer.start()
+            self.changed.emit()
+
+    @Slot(str)
+    def unlock(self, secret):
+        """Checks your password with sudo itself (sudo -v), without waiting."""
+        if self._busy or not secret:
+            return
+        self._busy = "unlock"
+        self.changed.emit()
+        proc = QProcess(self)
+
+        def finished(code, _status):
+            proc.deleteLater()
+            self._busy = ""
+            ok = code == 0
+            if ok:
+                self._secret = secret
+                self._lock_timer.start()
+            self.changed.emit()
+            self.unlockDone.emit(ok)
+            if not ok:
+                self.failed.emit(_("The password is not right."))
+        proc.finished.connect(finished)
+        proc.started.connect(lambda: (proc.write((secret + "\n").encode()), proc.closeWriteChannel()))
+        # -k: never a remembered sudo; -S: the password from stdin, -p "": no prompt
+        proc.start("sudo", ["-k", "-S", "-p", "", "-v"])
+
+    @Slot()
+    def lock(self):
+        self._secret = None
+        self._lock_timer.stop()
+        self.changed.emit()
+
+    # -- changing -----------------------------------------------------------------
+    def _helper(self, key, args, message, stdin=""):
+        if self._busy or self._secret is None:
+            return
+        self._busy = key
+        self._lock_timer.start()
+        self.changed.emit()
+        proc = QProcess(self)
+
+        def finished(code, _status):
+            err = bytes(proc.readAllStandardError()).decode(errors="replace").strip()
+            proc.deleteLater()
+            self._busy = ""
+            if code == 0:
+                self.done.emit(message)
+            else:
+                if "try again" in err or "incorrect password" in err:
+                    self._secret = None      # your password was changed somewhere else
+                    err = _("The password is not right.")
+                self.failed.emit(_("That did not work: %s") % (err or _("no permission")))
+            self.refresh()
+        proc.finished.connect(finished)
+        # Your password first (sudo reads that one line), then what the helper reads
+        data = (self._secret + "\n" if self._secret else "") + stdin
+        proc.started.connect(lambda: (proc.write(data.encode()), proc.closeWriteChannel()))
+        proc.start("sudo", ["-k", "-S", "-p", "", "--", str(self.HELPER), *args] if self._secret
+                   else ["-n", "--", str(self.HELPER), *args])
+
+    @staticmethod
+    def suggestName(full):
+        """A user name from a full name: "Anna de Vries" gives "anna"."""
+        import unicodedata
+        first = (full.strip().split() or [""])[0]
+        plain = unicodedata.normalize("NFKD", first).encode("ascii", "ignore").decode().lower()
+        plain = re.sub(r"[^a-z0-9-]", "", plain).lstrip("0123456789-")
+        return plain[:32]
+
+    @Slot(str, result=str)
+    def nameFor(self, full):
+        return self.suggestName(full)
+
+    def _check_password(self, secret, again):
+        if len(secret) < 8:
+            self.failed.emit(_("Use at least 8 characters."))
+            return False
+        if secret != again:
+            self.failed.emit(_("The two passwords are not the same."))
+            return False
+        return True
+
+    @Slot(str, str, bool, str, str)
+    def add(self, full, name, admin, secret, again):
+        full, name = full.strip(), name.strip()
+        if not re.match(r"^[a-z][a-z0-9-]{0,31}$", name):
+            self.failed.emit(_("A user name has lower-case letters, digits and hyphens, and starts with a letter."))
+            return
+        if any(u["name"] == name for u in self._people) or name in ("root", "admin"):
+            self.failed.emit(_("This user name is taken."))
+            return
+        if re.search(r"[:,=]", full):
+            self.failed.emit(_("The name cannot hold : , or =."))
+            return
+        if not self._check_password(secret, again):
+            return
+        self._helper("add", ["add", name, full, "admin" if admin else "standard"],
+                     _("%s can log in now.") % (full or name), stdin=secret + "\n")
+
+    @Slot(str, str, str)
+    def setPassword(self, name, secret, again):
+        if self._check_password(secret, again):
+            self._helper("password", ["password", name], _("The password is changed."), stdin=secret + "\n")
+
+    @Slot(str, str)
+    def setFullName(self, name, full):
+        full = full.strip()
+        if re.search(r"[:,=]", full):
+            self.failed.emit(_("The name cannot hold : , or =."))
+            return
+        self._helper("fullname", ["fullname", name, full], _("The name is changed."))
+
+    @Slot(str, bool)
+    def remove(self, name, delete_files):
+        self._helper("remove", ["remove", name, "delete" if delete_files else "keep"],
+                     _("%s is removed.") % name)
+
+    @Slot(str, str, bool)
+    def setMember(self, name, group, on):
+        self._helper("member", ["join" if on else "leave", name, group],
+                     (_("%(name)s is in %(group)s now.") if on else _("%(name)s is no longer in %(group)s."))
+                     % {"name": name, "group": group})
+
+    @Slot(str)
+    def addGroup(self, group):
+        group = group.strip().lower()
+        if not re.match(r"^[a-z][a-z0-9_-]{0,31}$", group):
+            self.failed.emit(_("A group name has lower-case letters, digits, - and _, and starts with a letter."))
+            return
+        self._helper("group", ["group-add", group], _("The group %s is made.") % group)
+
+    @Slot(str)
+    def removeGroup(self, group):
+        self._helper("group", ["group-remove", group], _("The group %s is removed.") % group)
+
+    people = Property("QVariantList", lambda self: self._people, notify=changed)
+    groups = Property("QVariantList", lambda self: self._groups, notify=changed)
+    busy = Property(str, lambda self: self._busy, notify=changed)
+    admin = Property(bool, lambda self: self._amAdmin(), notify=changed)
+    unlocked = Property(bool, lambda self: self._secret is not None, notify=changed)
+
+
 class About(QObject):
     """What this Pi is: model, memory, storage, versions, address."""
     def __init__(self):
@@ -1509,13 +1766,13 @@ class About(QObject):
 
 def main():
     app = make_app("Settings", "lychee-settings", HERE / "settings.svg")
-    pages = ("appearance", "screens", "input", "shortcuts", "printers", "network", "system", "region", "access",
-             "performance", "boot", "about")
+    pages = ("appearance", "screens", "input", "shortcuts", "printers", "network", "system", "users", "region",
+             "access", "performance", "boot", "about")
     start = next((a[2:] for a in sys.argv if a[2:] in pages), "appearance")   # e.g. --screens
     engine = load_window(app, HERE / "qml" / "Main.qml", {
         "theme": Theme(), "look": Look(), "system": System(), "screens": Screens(),
         "input": Input(), "shortcuts": Shortcuts(), "printers": Printers(), "lock": Lock(),
-        "performance": Performance(), "boot": Boot(), "about": About(), "network": Network(),
+        "performance": Performance(), "boot": Boot(), "about": About(), "network": Network(), "users": Users(),
         "startPage": start,
     })
     return app.exec() if engine else 1

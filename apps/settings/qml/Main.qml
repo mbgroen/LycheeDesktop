@@ -32,6 +32,7 @@ Window {
         { key: "printers", label: qsTr("Printers"), icon: "M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2M7 14h10v6H7z" },
         { key: "network", label: qsTr("Network"), icon: "M10 3h4v4h-4zM4 17h4v4H4zM16 17h4v4h-4zM12 7v5M6 17v-5h12v5" },
         { key: "system", label: qsTr("Login and start"), icon: "M12 3v8M7.5 6.5a7 7 0 1 0 9 0" },
+        { key: "users", label: qsTr("Users and groups"), icon: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 3.1a4 4 0 0 1 0 7.8M22 21v-1a6 6 0 0 0-4-5.6" },
         { key: "region", label: qsTr("Language and region"), icon: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.5 9h17M3.5 15h17M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z" },
         { key: "access", label: qsTr("Remote access"), icon: "M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01M2 9a15 15 0 0 1 20 0" },
         { key: "performance", label: qsTr("Performance"), icon: "M4 15a8 8 0 1 1 16 0M12 15l4-5M3 19h18" },
@@ -47,6 +48,7 @@ Window {
     Connections { target: printers; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: network; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: boot; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
+    Connections { target: users; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: system; function onPasswordDone(ok, t) { win.say(t, !ok) } }
 
     // ---- the pages on the left ---------------------------------------------
@@ -143,7 +145,7 @@ Window {
             anchors.rightMargin: 26
             anchors.bottomMargin: 20
             source: ({ appearance: "Appearance.qml", screens: "Screens.qml", input: "InputPage.qml", shortcuts: "ShortcutsPage.qml", printers: "PrintersPage.qml", network: "NetworkPage.qml", performance: "PerformancePage.qml", system: "SystemPage.qml",
-                       region: "Region.qml", access: "Access.qml", boot: "BootPage.qml",
+                       users: "UsersPage.qml", region: "Region.qml", access: "Access.qml", boot: "BootPage.qml",
                        about: "About.qml" })[win.page] || "Appearance.qml"
         }
     }

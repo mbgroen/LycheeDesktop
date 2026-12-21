@@ -1,0 +1,235 @@
+#!/usr/bin/python3
+"""Users and groups for the Settings app of Lychee Desktop.
+Runs as root via sudo and checks every value, so an administrator (the sudo
+group) can manage the people on the Pi without a terminal. There is no sudo
+rule without a password for it: Settings asks for your own password, as sudo
+does, so nobody at an unlocked desktop can make themselves an administrator.
+
+    lychee-users add NAME FULLNAME admin|standard   a new person; the password on stdin
+    lychee-users password NAME                      a new password for someone; on stdin
+    lychee-users fullname NAME FULLNAME             the name shown at login
+    lychee-users remove NAME keep|delete            remove someone, keeping or deleting their files
+    lychee-users join NAME GROUP                    put someone in a group
+    lychee-users leave NAME GROUP                   take someone out of a group
+    lychee-users group-add GROUP                    a new group
+    lychee-users group-remove GROUP                 remove a group made here (gid 1000 and up)
+
+Reading the people and groups needs no root; Settings reads /etc/passwd and
+/etc/group itself. Passwords only go through stdin, never on a command line.
+
+Only people can be changed: uid 1000 to 59999 with a login shell, never root or
+a system user. Someone can only join the groups in GROUPS and the groups made
+here. The Pi always keeps an administrator, and nobody removes themselves.
+"""
+
+import grp
+import os
+import pwd
+import re
+import subprocess
+import sys
+
+NAME = re.compile(r"^[a-z][a-z0-9-]{0,31}$")          # as Raspberry Pi's userconf
+GROUP = re.compile(r"^[a-z][a-z0-9_-]{0,31}$")
+RESERVED = {"root", "lightdm", "nobody", "admin", "daemon", "pi-reserved"}
+NO_LOGIN = ("/usr/sbin/nologin", "/sbin/nologin", "/bin/false", "/usr/bin/false", "")
+ADMIN = "sudo"
+# The system groups someone can be put in, each for one thing the Pi can do.
+# The first person on Raspberry Pi OS is in all of them.
+GROUPS = ("sudo", "adm", "lpadmin", "audio", "video", "render", "input", "plugdev", "netdev", "bluetooth",
+          "gpio", "i2c", "spi", "dialout", "cdrom", "games", "users", "docker")
+# What a new person gets: everything an ordinary user of the desktop needs;
+# an administrator gets ADMIN_GROUPS too.
+STANDARD_GROUPS = ("audio", "video", "render", "input", "plugdev", "netdev", "bluetooth", "gpio", "i2c", "spi",
+                   "dialout", "cdrom", "games", "users")
+ADMIN_GROUPS = ("sudo", "adm", "lpadmin")
+ENV = dict(os.environ, LC_ALL="C.UTF-8")
+DRY = os.environ.get("LYCHEE_DRY_RUN") == "1"
+
+
+def fail(text, code=2):
+    print(text, file=sys.stderr)
+    sys.exit(code)
+
+
+def run(*args, stdin=None):
+    if DRY:
+        print("would run: " + " ".join(args))
+        return
+    r = subprocess.run(args, input=stdin, capture_output=True, text=True, env=ENV, timeout=60)
+    if r.returncode != 0:
+        fail(r.stderr.strip() or r.stdout.strip() or "That was refused.", 1)
+
+
+def is_person(p):
+    return 1000 <= p.pw_uid < 60000 and p.pw_shell not in NO_LOGIN
+
+
+def person(name):
+    """An existing person (not root or a system user)."""
+    if not NAME.match(name or ""):
+        fail("There is nobody with that name.")
+    try:
+        p = pwd.getpwnam(name)
+    except KeyError:
+        fail("There is nobody with that name.")
+    if not is_person(p):
+        fail("This is a system user; it cannot be changed here.")
+    return p
+
+
+def caller():
+    return os.environ.get("SUDO_USER", "")
+
+
+def admins():
+    """The people who are administrators."""
+    try:
+        members = set(grp.getgrnam(ADMIN).gr_mem)
+    except KeyError:
+        return set()
+    return {p.pw_name for p in pwd.getpwall() if is_person(p) and p.pw_name in members}
+
+
+def own_groups():
+    """Groups made here: gid 1000 and up, and not someone's personal group."""
+    people = {p.pw_gid for p in pwd.getpwall()}
+    return {g.gr_name for g in grp.getgrall() if 1000 <= g.gr_gid < 60000 and g.gr_gid not in people}
+
+
+def joinable(group):
+    if not GROUP.match(group or ""):
+        fail("There is no group with that name.")
+    try:
+        grp.getgrnam(group)
+    except KeyError:
+        fail("There is no group with that name.")
+    if group not in GROUPS and group not in own_groups():
+        fail("Nobody can be put in this group here.")
+    return group
+
+
+def full_name(text):
+    text = (text or "").strip()
+    if len(text) > 100 or re.search(r"[:,=\x00-\x1f\x7f]", text):
+        fail("The name cannot hold : , or =.")
+    return text
+
+
+def password():
+    """The password from stdin: one line, not empty."""
+    line = sys.stdin.readline().rstrip("\n")
+    if not line:
+        fail("The password cannot be empty.")
+    if len(line) > 512:
+        fail("The password is too long.")
+    return line
+
+
+def logged_in(name):
+    r = subprocess.run(["pgrep", "-u", name], capture_output=True, env=ENV)
+    return r.returncode == 0
+
+
+def main():
+    args = sys.argv[1:]
+    cmd = args[0] if args else ""
+
+    if cmd == "add" and len(args) == 4:
+        name, full, kind = args[1], full_name(args[2]), args[3]
+        if not NAME.match(name):
+            fail("Use lower-case letters, digits and hyphens, starting with a letter, at most 32.")
+        if name in RESERVED:
+            fail("Choose another user name.")
+        if kind not in ("admin", "standard"):
+            fail("Choose administrator or standard.")
+        exists = True
+        try:
+            pwd.getpwnam(name)
+        except KeyError:
+            exists = False
+        try:
+            grp.getgrnam(name)
+            exists = True
+        except KeyError:
+            pass
+        if exists:
+            fail("This user name is taken.")
+        secret = password()
+        groups = STANDARD_GROUPS + (ADMIN_GROUPS if kind == "admin" else ())
+        have = {g.gr_name for g in grp.getgrall()}
+        groups = [g for g in groups if g in have]
+        # useradd works the same on every Debian; -U gives the person a group of their own
+        run("useradd", "--create-home", "--shell", "/bin/bash", "--user-group",
+            "--comment", full, *(["--groups", ",".join(groups)] if groups else []), name)
+        run("chpasswd", stdin="%s:%s\n" % (name, secret))
+        print("added " + name)
+
+    elif cmd == "password" and len(args) == 2:
+        p = person(args[1])
+        secret = password()
+        run("chpasswd", stdin="%s:%s\n" % (p.pw_name, secret))
+
+    elif cmd == "fullname" and len(args) == 3:
+        p = person(args[1])
+        run("chfn", "-f", full_name(args[2]), p.pw_name)
+
+    elif cmd == "remove" and len(args) == 3:
+        p = person(args[1])
+        if args[2] not in ("keep", "delete"):
+            fail("Say keep or delete.")
+        if p.pw_name == caller():
+            fail("You cannot remove yourself.")
+        if admins() == {p.pw_name}:
+            fail("The Pi needs at least one administrator.")
+        if logged_in(p.pw_name):
+            fail("This person is logged in. They have to log out first.")
+        # deluser also removes their personal group when nobody else is in it
+        run("deluser", *(["--remove-home"] if args[2] == "delete" else []), p.pw_name)
+
+    elif cmd in ("join", "leave") and len(args) == 3:
+        p, group = person(args[1]), joinable(args[2])
+        members = grp.getgrnam(group).gr_mem
+        if cmd == "join":
+            if p.pw_name not in members:
+                run("gpasswd", "-a", p.pw_name, group)
+        else:
+            if group == ADMIN and p.pw_name == caller():
+                fail("You cannot take away your own administrator rights.")
+            if group == ADMIN and admins() == {p.pw_name}:
+                fail("The Pi needs at least one administrator.")
+            if p.pw_name in members:
+                run("gpasswd", "-d", p.pw_name, group)
+
+    elif cmd == "group-add" and len(args) == 2:
+        group = args[1]
+        if not GROUP.match(group):
+            fail("Use lower-case letters, digits, - and _, starting with a letter, at most 32.")
+        if group in RESERVED:
+            fail("Choose another group name.")
+        try:
+            grp.getgrnam(group)
+            fail("This group already exists.")
+        except KeyError:
+            pass
+        try:
+            pwd.getpwnam(group)
+            fail("This name is taken by a user.")
+        except KeyError:
+            pass
+        run("groupadd", group)
+
+    elif cmd == "group-remove" and len(args) == 2:
+        group = args[1]
+        if not GROUP.match(group) or group not in own_groups():
+            fail("Only groups made here can be removed.")
+        run("groupdel", group)
+
+    else:
+        fail("usage: lychee-users add NAME FULLNAME admin|standard | password NAME | fullname NAME FULLNAME"
+             " | remove NAME keep|delete | join NAME GROUP | leave NAME GROUP | group-add GROUP"
+             " | group-remove GROUP")
+
+
+if __name__ == "__main__":
+    main()
