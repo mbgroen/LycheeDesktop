@@ -1827,8 +1827,8 @@ class About(QObject):
 
 def main():
     app = make_app("Settings", "lychee-settings", HERE / "settings.svg")
-    pages = ("appearance", "screens", "power", "notifications", "sound", "bluetooth", "input", "shortcuts", "printers", "drives", "network", "defaults", "system", "users", "region",
-             "access", "performance", "boot", "about")
+    pages = ("appearance", "screens", "power", "notifications", "sound", "bluetooth", "input", "shortcuts", "printers", "drives", "backup", "network", "defaults", "system", "boot", "users", "region",
+             "access", "performance", "about")
     start = next((a[2:] for a in sys.argv if a[2:] in pages), "appearance")   # e.g. --screens
     engine = load_window(app, HERE / "qml" / "Main.qml", {
         "theme": Theme(), "look": Look(), "system": System(), "screens": Screens(),

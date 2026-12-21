@@ -33,6 +33,8 @@ The design is in `docs/technical-design.md`; read only the section you need.
   prints only errors and the picture's path (in `shots/`, not committed).
 - `tools/drives-test.sh` tests ejecting and formatting on a file that acts as a drive
   (asks for the sudo password: run it in a Terminal tab).
+- `tools/docs-shots.sh` retakes the Settings pictures of the README, with pretend
+  devices; run it when the list of pages or one of those pages changes.
 - `tools/power-test.sh` checks notifications, lock, idle and the power button
   off-screen.
 - Headless tests run in their own `dbus-run-session`, HOME and runtime folder,

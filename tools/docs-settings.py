@@ -1,0 +1,110 @@
+"""Starts Settings with pretend drives, speakers, Bluetooth devices and apps, for the
+pictures in the documentation, so nobody's own things are in them. Used on the Pi by tools/docs-shots.sh:
+
+    python3 docs-settings.py <lychee folder> <page>
+"""
+import json
+import os
+import sys
+
+code, page = sys.argv[1:3]
+sys.path[:0] = [code + "/apps/settings", code + "/apps/common"]
+sys.argv = [code + "/apps/settings/settings.py", "--" + page]
+GB = 1024 ** 3
+
+
+def volume(label, fstype, size, free, mount):
+    return {"path": "/" + label, "label": label, "fstype": fstype, "size": size, "free": free,
+            "mount": mount, "mounts": 1, "locked": False}
+
+
+def drive(device, model, size, volumes):
+    return {"id": device, "device": device, "model": model, "card": False, "size": size,
+            "readOnly": False, "volumes": volumes}
+
+
+class PretendUDisks:
+    def watch(self, changed):
+        pass
+
+    def can_format(self):
+        return ["exfat", "vfat", "ext4"]
+
+    def drives(self):
+        return [drive("/dev/sda", "USB stick", 32 * GB, [volume("HOLIDAY", "exfat", 32 * GB, 19 * GB, "/media/pi/HOLIDAY")]),
+                drive("/dev/sdb", "Portable SSD", 500 * GB, [volume("Backup", "ext4", 500 * GB, 364 * GB, "/media/pi/Backup")])]
+
+
+def disk(name, tran, model, parts):
+    return {"name": name, "path": "/dev/" + name, "type": "disk", "tran": tran, "model": model,
+            "size": sum(p["size"] for p in parts), "children": parts}
+
+
+def part(name, label, fstype, size, used, mount):
+    return {"name": name, "path": "/dev/" + name, "label": label, "fstype": fstype, "size": size, "uuid": name,
+            "fsused": used, "fsavail": size - used, "mountpoint": mount}
+
+
+LSBLK = {"blockdevices": [
+    disk("mmcblk0", "mmc", None, [part("mmcblk0p1", "bootfs", "vfat", GB // 2, GB // 12, "/boot/firmware"),
+                                  part("mmcblk0p2", "rootfs", "ext4", 63 * GB, 14 * GB, "/")]),
+    disk("sda", "usb", "USB stick", [part("sda1", "HOLIDAY", "exfat", 32 * GB, 13 * GB, "/media/pi/HOLIDAY")]),
+    disk("sdb", "usb", "Portable SSD", [part("sdb1", "Backup", "ext4", 500 * GB, 136 * GB, "/media/pi/Backup")])]}
+
+helper = os.environ["HOME"] + "/pretend-boot-helper"      # instead of the real root helper
+with open(helper, "w") as f:
+    f.write("#!/bin/sh\necho '%s'\n" % json.dumps({"free": 364 * GB, "size": 500 * GB, "last": "2026-12-20T20:00:00+01:00"}))
+os.chmod(helper, 0o755)
+os.environ["LYCHEE_BOOT_HELPER"] = helper
+settings_dir = os.environ["HOME"] + "/.config/lychee"
+os.makedirs(settings_dir, exist_ok=True)
+with open(settings_dir + "/backup.json", "w") as f:
+    json.dump({"drive": "sdb1", "label": "Backup"}, f)
+with open(settings_dir + "/notification-apps.json", "w") as f:
+    json.dump(["Calendar", "Drives", "Geary", "Market"], f)
+with open(settings_dir + "/notifications.json", "w") as f:
+    json.dump({"lockScreen": True, "off": ["Market"]}, f)
+
+import boot      # noqa: E402
+import devices   # noqa: E402
+import drives    # noqa: E402
+real_run = boot.run
+boot.run = lambda *args, **more: (json.dumps(LSBLK) if args[0] == "lsblk" else "/dev/mmcblk0p2" if args[0] == "findmnt"
+                                  else real_run(*args, **more))
+drives.UDisks = PretendUDisks
+
+
+def speaker(name, volume):
+    return {"name": name, "label": name, "index": 1, "volume": volume, "muted": False, "balance": 0, "stereo": True}
+
+
+class PretendSound(devices.Sound):
+    def refresh(self):
+        out, mic = speaker("Living room speaker", 0.55), speaker("USB microphone", 0.7)
+        self._state = {"outputs": [out, speaker("HDMI", 0.8)], "inputs": [mic], "output": out, "input": mic,
+                       "apps": [{"index": 1, "label": "Chromium", "detail": "", "volume": 0.8, "muted": False},
+                                {"index": 2, "label": "Music", "detail": "", "volume": 0.6, "muted": False}],
+                       "alert": "message", "airplay": False}
+        self._level = 0.2
+        self.changed.emit()
+        self.levelChanged.emit()
+
+
+def gadget(name, icon, connected, battery):
+    return {"path": "/" + name, "name": name, "icon": icon, "connected": connected, "trusted": True,
+            "battery": battery, "busy": ""}
+
+
+class PretendBluetooth(devices.BluetoothDevices):
+    def refresh(self):
+        self._state = {"available": True, "on": True, "name": "raspberrypi",
+                       "paired": [gadget("Headphones", "audio-headphones", True, 80),
+                                  gadget("Keyboard", "input-keyboard", True, 65),
+                                  gadget("Mouse", "input-mouse", False, -1)],
+                       "nearby": [gadget("Game controller", "input-gaming", False, -1)]}
+        self.changed.emit()
+
+
+devices.Sound, devices.BluetoothDevices = PretendSound, PretendBluetooth
+import settings  # noqa: E402
+sys.exit(settings.main())

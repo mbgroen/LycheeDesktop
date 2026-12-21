@@ -27,12 +27,12 @@ dbus-run-session -- bash -c '
   for i in \$(seq 30); do d=\$(ls \$XDG_RUNTIME_DIR | grep -m1 "^wayland-[0-9]*\$"); [ -n "\$d" ] && break; sleep 0.2; done
   export WAYLAND_DISPLAY=\$d QT_QPA_PLATFORM=wayland
   wlr-randr --output HEADLESS-1 --custom-mode 1100x760 >/dev/null 2>&1
-  python3 /home/$PI_USER/lychee/apps/settings/settings.py --$page >/tmp/lychee-settings-shot.log 2>&1 &
+  python3 /home/$PI_USER/lychee/apps/settings/settings.py --$page >/tmp/lychee-settings-shot-$page.log 2>&1 &
   sleep $wait
-  grim /tmp/lychee-settings-shot.png
+  grim /tmp/lychee-settings-shot-$page.png
   kill %2 %1 2>/dev/null; wait 2>/dev/null' >/dev/null 2>&1
 rm -rf "\$HOME" "\$XDG_RUNTIME_DIR" 2>/dev/null || true
-grep -iE "error|traceback|exception|\.qml:[0-9]+" /tmp/lychee-settings-shot.log | grep -v "xdg-desktop-portal" | head -20 || true
+grep -iE "error|traceback|exception|\.qml:[0-9]+" /tmp/lychee-settings-shot-$page.log | grep -v "xdg-desktop-portal" | head -20 || true
 EOF
-scp -q "${SSH_OPTS[@]}" "$PI:/tmp/lychee-settings-shot.png" "$out"
+scp -q "${SSH_OPTS[@]}" "$PI:/tmp/lychee-settings-shot-$page.png" "$out"
 echo "$out"

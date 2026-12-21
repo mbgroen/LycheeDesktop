@@ -109,7 +109,7 @@ Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain
 | Date, time, time zone | `lychee-time` | Calendar under the clock, and the same controls in Settings |
 | Theme | `lychee-theme` (the shell watches `~/.config/lychee/theme`) | Settings, Compass, Setup |
 | Name, login, start, splash, language, keyboard, Wi-Fi country | `lychee-system` | Settings, Setup (through `lychee-setup`) |
-| Boot order, bootloader updates, backup of the home folder | `lychee-boot` | Settings → Boot and storage |
+| Boot order, bootloader updates, backup of the home folder | `lychee-boot` | Settings → Startup and Backup |
 
 A page that exists already is reused (one QML component), not built a second time.
 
@@ -117,13 +117,14 @@ A page that exists already is reused (one QML component), not built a second tim
 
 | Page | What | Instead of |
 |---|---|---|
-| System | Password, hostname, boot to desktop or console, automatic login, splash screen | rc-gui |
+| Login | Password, automatic login | rc-gui |
 | Default apps | The app for web, mail, music, video, pictures, PDF and text, and for any single file type (`Gio.AppInfo`, kept in `~/.config/mimeapps.list`) | rc-gui (default browser) |
-| Drives | USB drives, sticks and memory cards: open, eject, format; what happens when one is plugged in | — |
+| Drives | USB drives, sticks and memory cards: open, eject, format; what happens when one is plugged in; the drives the Pi itself uses, with their free space | — |
 | Screens | Arrangement, resolution, scale, rotation; resolution without a monitor (VNC); screen blanking | raindrop, rc-gui |
 | Remote access | SSH, VNC, Raspberry Pi Connect (I²C, SPI, serial and 1-Wire are in Pi Lab) | rc-gui (our existing pages) |
 | Performance | Fan, power LED, USB current limit, overlay file system | rc-gui |
-| Boot and storage | What the Pi starts from and the boot order; the bootloader version and its updates; the disks with their free space; a backup of the home folder to a USB drive | raspi-config (Boot Order, Bootloader Version), `rpi-eeprom-update` |
+| Startup | Desktop or console, splash screen; what the Pi starts from and the boot order; the bootloader version and its updates | rc-gui, raspi-config (Boot Order, Bootloader Version), `rpi-eeprom-update` |
+| Backup | The home folder to a USB drive, and back | — |
 | Localisation | Language, time zone, keyboard, Wi-Fi country | rc-gui, rasputin |
 | Appearance | Theme, wallpaper, font size, mouse pointer size | pipanel (our own themes) |
 | Mouse and keyboard | Speed, double-click, left-handed, key repeat | rasputin |
@@ -151,13 +152,13 @@ In the order we build them:
 | 3 | **Pi Lab** | Pin map with live on/off, input/output/PWM and gpiozero code; turning I²C, SPI, serial and 1-Wire on; I²C scan that recognises known sensors; HAT detection; starter projects; examples open in Geany or VS Code. | `gpiozero` + `lgpio`, `smbus2`, `raspi-config nonint`, `/proc/device-tree/hat` |
 | 4 | **Boot and storage** | Boot order (SD, USB, NVMe); copying an SD card to an SSD; updating firmware; config.txt made visual: screen rotation, overclock profiles with a cooling warning, overlays with explanations. **Done** (Settings → Boot and storage): the boot order, the bootloader and its updates, the disks. **Still to come:** copying an SD card to an SSD, and config.txt. | `rpi-eeprom-config`, `rpi-eeprom-update`, `/boot/firmware/config.txt` |
 | 5 | **Camera Studio** | Live view, photo, video and timelapse. | `picamera2` |
-| 6 | **Smaller things** | Backing up your home folder to USB (**done**, Settings → Boot and storage); one update button (apt, firmware, Lychee). | `rsync`, PackageKit |
+| 6 | **Smaller things** | Backing up your home folder to USB (**done**, Settings → Backup); one update button (apt, firmware, Lychee). | `rsync`, PackageKit |
 
 Pi health and remote access live partly in the quick panel and partly in **Settings**; Pi Lab and Camera Studio are apps of their own.
 
 **Drives** (a page in Settings). `apps/common/udisks.py` asks UDisks2 over D-Bus as the logged-in user, so there is no root helper and no sudo rule; polkit allows it for the person at the desktop. A drive that is mounted outside `/media`, holds swap, is in `fstab`, is part of RAID or LVM or is marked as a system drive is never listed, and formatting looks the drive up again (the same one, still plugged in since) right before it erases it; when `lsblk` cannot tell, nothing is listed. Formatting makes one partition (MBR, or GPT above 2 TB) with exFAT, FAT32 or ext4. When a drive is plugged in, `session/lychee-drives` (started by `shell/Drives.qml`) does what `~/.config/lychee/drives.json` says: mount and notify with Open and Eject (the default), open it in Files, or nothing. `tools/drives-test.sh` tests the formatting on a file that acts as a drive.
 
-**Boot and storage** (a page in Settings). Reading needs no root: `rpi-eeprom-config` and `rpi-eeprom-update` (the user is in the `video` group), `lsblk`, and what the Pi started from (`/proc/device-tree/chosen/bootloader/boot-mode`). Changes go through the root helper `lychee-boot`:
+**Startup and Backup** (pages in Settings; one page, Boot and storage, until 0.8.30). Reading needs no root: `rpi-eeprom-config` and `rpi-eeprom-update` (the user is in the `video` group), `lsblk`, and what the Pi started from (`/proc/device-tree/chosen/bootloader/boot-mode`). Changes go through the root helper `lychee-boot`:
 
 - *Boot order*: two choices, as in raspi-config — SD card first (`0xf461`, or `0xf41` without NVMe) or SSD/USB first (`0xf146`, `0xf14`), through `raspi-config nonint do_boot_order B1|B2`. The other drives stay a fallback; it works from the next restart. A change to the bootloader waits in the boot partition (`pieeprom.upd`) until then; a new boot order and a bootloader update each keep what the other one is waiting with.
 - *Bootloader*: the version and whether a newer one is ready (`rpi-eeprom-update`); *Install at next restart* runs `rpi-eeprom-update -a`, *Cancel* `-r`. The settings in the EEPROM are kept.
@@ -375,11 +376,11 @@ What Lychee Desktop still lacks to serve as an everyday computer, mostly in Sett
 |---|---|---|---|---|---|
 | 1 | **Sound and Bluetooth** | *Sound*: output and input device, input level, balance, volume per app, alert sounds. *Bluetooth*: paired devices with forget, rename, trust and battery level; pairing a new one. Reuse what the quick panel does | `shell/Audio.qml`, `shell/Bluetooth.qml`, `session/lychee-bluetooth-agent`; new Settings pages (PipeWire `wpctl`/`pw-dump`, BlueZ) | Sonnet | **done** (0.8.27) |
 | 2 | **Power, screen lock and notifications** | When the screen blanks and locks, a password after blanking, suspend, what the power button does. Notifications: off per app, do not disturb, on the lock screen or not | `shell/LockScreen.qml`, `shell/Notifs.qml`, `session/labwc`; Settings → Power and lock, Notifications (no suspend: the Pi cannot) | Sonnet | **done** (0.8.28) |
-| 3 | **Default apps and drives** | Default app for mail, music, video, pictures, PDF and text, and per file type (`xdg-mime`, `mimeapps.list`; the default browser in System moves here). USB drives and sticks: mount, eject, format, what happens when one is plugged in (udisks2) | Settings; Boot and storage lists the disks now | Sonnet; Opus for formatting | **done** (0.8.29) |
+| 3 | **Default apps and drives** | Default app for mail, music, video, pictures, PDF and text, and per file type (`xdg-mime`, `mimeapps.list`; the default browser in System moves here). USB drives and sticks: mount, eject, format, what happens when one is plugged in (udisks2) | Settings; the disks of the Pi are listed there too | Sonnet; Opus for formatting | **done** (0.8.29) |
 | 4 | **Accessibility** | Screen reader (Orca, needs AT-SPI in the shell and our apps), magnifier, high contrast, larger text system-wide, sticky and slow keys, on-screen keyboard (for example `wvkbd`) | New Settings page; shell, themes (§3.6), labwc | Opus (research first) | planned |
 | 5 | **Sharing a folder** | Share a folder with a Mac or PC (Samba, with Avahi so it shows in Finder), with its own password | Remote access (§3.3, `lychee-access`), a new root helper | Opus | planned |
 | 6 | **One update button** | apt, firmware and Lychee in one place, and installing updates automatically if you want | Market, `shell/SoftwareUpdates.qml`, `lychee-packages` | Sonnet | planned |
-| 7 | **SD card to SSD, config.txt** | Copy the running SD card to an SSD or USB drive (like `rpi-clone`); `config.txt` made visual: rotation, overclock profiles with a cooling warning, overlays with explanations | Boot and storage (§3.4), `lychee-boot` | Opus (writes whole disks) | planned |
+| 7 | **SD card to SSD, config.txt** | Copy the running SD card to an SSD or USB drive (like `rpi-clone`); `config.txt` made visual: rotation, overclock profiles with a cooling warning, overlays with explanations | Backup (the copy) and Startup (`config.txt`) (§3.4), `lychee-boot` | Opus (writes whole disks) | planned |
 | 8 | **Overlay file system** | A read-only system that forgets changes at restart (`raspi-config nonint do_overlayfs`, needs extra packages) | Performance, `lychee-system` | Opus | planned |
 | 9 | **Help in every app** | Phase 5c: a Help button and `apps/<app>/help/<lang>.md` per app | §3.3 "Help in every app" | Sonnet | planned |
 | 10 | **Later** | VPN (WireGuard, OpenVPN) on the Network page; a firewall switch; date and time formats (24-hour clock, first day of the week) in Language and region; online accounts for mail and calendar; family controls | per item | per item | later |
