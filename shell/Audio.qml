@@ -10,7 +10,9 @@ Singleton {
     id: root
 
     readonly property var sink: Pipewire.defaultAudioSink
-    readonly property bool ready: sink !== null && sink.audio !== null
+    // A left-out AirPlay 2 speaker (see hidden below) is not ready either: the
+    // volume and mute controls leave it alone, as it never plays
+    readonly property bool ready: sink !== null && sink.audio !== null && !hidden
     readonly property real volume: ready ? sink.audio.volume : 0
     readonly property bool muted: ready ? sink.audio.muted : false
     // PipeWire's stand-in when there is nothing to play on: a Pi 5 only has

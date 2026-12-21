@@ -49,7 +49,8 @@ def passwords():
 def write_conf(known):
     text = BASE.read_text()
     # Every speaker matches exactly one rule (two would add it twice):
-    # - Apple devices get a mark, lychee.airplay = "2": Music leaves them out
+    # - Apple devices get a mark, lychee.airplay = "2": Music and the quick panel
+    #   leave them out
     # - each speaker with a password gets it
     # - all other speakers: as they are
     rules = ['{ matches = [ { device.model = "%s" } ] actions = { create-stream = '
