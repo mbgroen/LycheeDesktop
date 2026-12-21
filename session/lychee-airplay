@@ -5,7 +5,8 @@ pipewire-airplay.conf). shell/Audio.qml starts this while the AirPlay switch is
 on, and stops it with the switch or the session.
 
 Macs, Apple TVs and HomePods only take AirPlay 2, which PipeWire cannot do:
-they are marked (lychee.airplay = "2") and Music leaves them out.
+they are marked (lychee.airplay = "2") and Music and the quick panel leave them
+out.
 
 Some speakers ask for a password (a Mac or Apple TV set to "Everyone on the same
 network" with "Require password"). Music keeps those in

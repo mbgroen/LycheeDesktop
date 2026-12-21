@@ -15,11 +15,13 @@ Singleton {
     readonly property bool muted: ready ? sink.audio.muted : false
     // PipeWire's stand-in when there is nothing to play on: a Pi 5 only has
     // sound over HDMI, so without a monitor (only VNC) there is no speaker
-    readonly property bool none: !sink || sink.name === "auto_null"
+    readonly property bool none: !sink || sink.name === "auto_null" || hidden
     readonly property string deviceName: none ? I18n.tr("No speakers") : (sink.description || sink.nickname || sink.name)
 
-    // Pipewire only fills in volume and mute for objects that are tracked.
-    PwObjectTracker { objects: [root.sink] }
+    // Every speaker is tracked: Pipewire only fills in volume and mute for tracked
+    // objects, and a node's properties (where the AirPlay mark below lives) only
+    // too. A node in both lists is fine; a tracker counts the objects it binds.
+    PwObjectTracker { objects: [root.sink].concat(root.sinks) }
 
     function setVolume(v) {
         if (!ready) return;
@@ -28,13 +30,29 @@ Singleton {
     }
     function toggleMute() { if (ready) sink.audio.muted = !sink.audio.muted; }
 
-    // Everything sound can go to (speakers, HDMI, headphones, Bluetooth, AirPlay),
-    // by name. Choosing one makes it the default; WirePlumber remembers it.
-    readonly property var outputs: Pipewire.nodes.values
+    // Everything sound can go to (speakers, HDMI, headphones, Bluetooth, AirPlay)
+    readonly property var sinks: Pipewire.nodes.values
         .filter(n => n.isSink && !n.isStream && n.audio && n.name !== "auto_null")
+
+    // Macs, Apple TVs and HomePods only take AirPlay 2, with a pairing PipeWire
+    // cannot do: session/lychee-airplay marks them lychee.airplay = "2", and they
+    // are left out of the list, as in Music (docs/airplay.md). PipeWire may give
+    // the mark as a number rather than a string.
+    function airplay2(n) { return !!n && String((n.properties || {})["lychee.airplay"] || "") === "2"; }
+
+    // The speakers that can play, by name. Choosing one makes it the default;
+    // WirePlumber remembers it.
+    readonly property var outputs: sinks
+        .filter(n => !airplay2(n))
         .sort((a, b) => nameOf(a).localeCompare(nameOf(b)))
     function nameOf(n) { return n.description || n.nickname || n.name; }
     function choose(n) { Pipewire.preferredDefaultAudioSink = n; }
+
+    // One of the left-out speakers is the one that plays: chosen before this list
+    // hid them, or remembered by WirePlumber. It never plays, so it counts as no
+    // speaker, and the choice goes back to PipeWire, which picks one that can play.
+    readonly property bool hidden: airplay2(sink)
+    onHiddenChanged: if (hidden) Pipewire.preferredDefaultAudioSink = null
 
     // AirPlay speakers: ~/.config/lychee/airplay says "on". Then a second, small
     // PipeWire runs session/pipewire-airplay.conf (through session/lychee-airplay),

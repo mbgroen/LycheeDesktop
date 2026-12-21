@@ -33,8 +33,8 @@ from lychee_app import _
 AIRPLAY = Path.home() / ".config" / "lychee" / "airplay"
 # Macs, Apple TVs and HomePods only accept AirPlay 2, with a pairing PipeWire
 # cannot do (they answer 403). session/lychee-airplay marks them with
-# lychee.airplay = "2", and Music leaves them out. AirPlay 1 speakers (receivers,
-# AirPort Express, speakers of other makes) show and play.
+# lychee.airplay = "2", and Music and the quick panel leave them out. AirPlay 1
+# speakers (receivers, AirPort Express, speakers of other makes) show and play.
 # Passwords of speakers that ask for one, {"Host-Name.local": "password"}; only
 # the user can read it. session/lychee-airplay hands them to PipeWire.
 PASSWORDS = Path.home() / ".config" / "lychee" / "airplay-passwords"
