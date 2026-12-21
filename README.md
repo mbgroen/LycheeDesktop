@@ -54,6 +54,12 @@ Lychee's own Control Centre: appearance and backgrounds (including the Raspberry
 
 ![Settings](docs/screenshots/settings.png)
 
+**Drives** shows your USB drives, sticks and memory cards: open, eject or format them, and choose what happens when you plug one in. The drives the Pi itself uses are only shown there, never formatted. **Backup** copies your home folder to a USB drive, and brings files back from it.
+
+| Drives | Backup |
+|---|---|
+| ![Settings: Drives](docs/screenshots/settings-drives.png) | ![Settings: Backup](docs/screenshots/settings-backup.png) |
+
 ### Login screen and themes
 
 A login screen of its own, in the colours of the last theme, with a choice of language. Choose a theme in Settings or Compass and the top bar, Dock, window frames, apps and wallpaper follow at once.

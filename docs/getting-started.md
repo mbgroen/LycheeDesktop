@@ -151,6 +151,7 @@ When you click **Start**, the Pi makes your account and logs you in.
 - **Updates:** Updates come through Market. You can also run `sudo apt update && sudo apt full-upgrade` in the Terminal.
 - **Text and screen size:** change them in Settings → Appearance and Settings → Screens (over VNC, Screens also sets the size of the VNC window).
 - **Wi-Fi:** in the quick panel, the pill at the top right.
+- **Backup:** plug in a USB drive and choose it in Settings → Backup to copy your home folder to it. Eject the drive before you take it out.
 - **Remote access:** VNC and SSH stay on. You can turn them off in Settings → Remote access.
 - **The Pi's own network:** `Lychee-Setup` was only there for Setup. It does not come back.
 
