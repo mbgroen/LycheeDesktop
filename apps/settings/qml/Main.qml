@@ -27,6 +27,8 @@ Window {
     readonly property var pages: [
         { key: "appearance", label: qsTr("Appearance"), icon: "M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.4-4-7.8-9-7.8zM7.5 12a1 1 0 1 0 0-.1M10 8a1 1 0 1 0 0-.1M14.5 8a1 1 0 1 0 0-.1" },
         { key: "screens", label: qsTr("Screens"), icon: "M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9 21h6M12 17v4" },
+        { key: "sound", label: qsTr("Sound"), icon: "M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" },
+        { key: "bluetooth", label: "Bluetooth", icon: "M7 7l10 10-5 4V3l5 4L7 17" },
         { key: "input", label: qsTr("Mouse and keyboard"), icon: "M12 3a5 5 0 0 0-5 5v8a5 5 0 0 0 10 0V8a5 5 0 0 0-5-5zM12 7v3" },
         { key: "shortcuts", label: qsTr("Keyboard shortcuts"), icon: "M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM7 10h.01M11 10h.01M15 10h.01M8 14h8" },
         { key: "printers", label: qsTr("Printers"), icon: "M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2M7 14h10v6H7z" },
@@ -44,6 +46,7 @@ Window {
     function say(text, bad) { toast.text = text; toast.bad = bad; toast.opacity = 1; toastTimer.restart(); }
     Connections { target: system; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: screens; function onFailed(t) { win.say(t, true) } }
+    Connections { target: bluetooth; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: performance; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: printers; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: network; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
@@ -144,7 +147,7 @@ Window {
             anchors.leftMargin: 26
             anchors.rightMargin: 26
             anchors.bottomMargin: 20
-            source: ({ appearance: "Appearance.qml", screens: "Screens.qml", input: "InputPage.qml", shortcuts: "ShortcutsPage.qml", printers: "PrintersPage.qml", network: "NetworkPage.qml", performance: "PerformancePage.qml", system: "SystemPage.qml",
+            source: ({ appearance: "Appearance.qml", screens: "Screens.qml", sound: "SoundPage.qml", bluetooth: "BluetoothPage.qml", input: "InputPage.qml", shortcuts: "ShortcutsPage.qml", printers: "PrintersPage.qml", network: "NetworkPage.qml", performance: "PerformancePage.qml", system: "SystemPage.qml",
                        users: "UsersPage.qml", region: "Region.qml", access: "Access.qml", boot: "BootPage.qml",
                        about: "About.qml" })[win.page] || "Appearance.qml"
         }

@@ -20,6 +20,8 @@ pi "bash -s" <<EOF
 export HOME=\$(mktemp -d) XDG_RUNTIME_DIR=\$(mktemp -d)
 unset DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY DISPLAY
 chmod 700 "\$XDG_RUNTIME_DIR"
+# The Sound page shows the real speakers: it only reads them
+[ "$page" = sound ] && export PULSE_SERVER=unix:/run/user/\$(id -u)/pulse/native
 dbus-run-session -- bash -c '
   WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER=pixman labwc >/dev/null 2>&1 &
   for i in \$(seq 30); do d=\$(ls \$XDG_RUNTIME_DIR | grep -m1 "^wayland-[0-9]*\$"); [ -n "\$d" ] && break; sleep 0.2; done
