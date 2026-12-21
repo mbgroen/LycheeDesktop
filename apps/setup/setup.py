@@ -32,7 +32,7 @@ sys.path.insert(0, str(HERE.parent / "greeter"))
 sys.path.insert(0, str(HERE.parent / "settings"))
 
 import lychee_app                                       # noqa: E402
-from lychee_app import _, load_window, make_app      # noqa: E402
+from lychee_app import _, load_window, make_app, run_app      # noqa: E402
 import greeter                                          # noqa: E402  the landscape and languages
 import settings                                         # noqa: E402  the lists of languages, keyboards…
 
@@ -527,7 +527,7 @@ def main():
     if engine is None:
         return 1
     holder["engine"] = engine
-    return app.exec()
+    return run_app(app, engine)
 
 
 if __name__ == "__main__":

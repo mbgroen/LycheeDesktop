@@ -21,7 +21,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))
 
 import lychee_app                                                   # noqa: E402
-from lychee_app import _, load_window, make_app                     # noqa: E402
+from lychee_app import _, load_window, make_app, run_app                     # noqa: E402
 
 DEMO = "--demo" in sys.argv
 STATE = Path("/var/lib/lychee/greeter")       # the last theme, from lychee-system
@@ -296,7 +296,7 @@ def main():
         return 1
     holder["engine"] = engine
     greeter.chooseUser(greeter.user)     # now the window exists: translate it
-    return app.exec()
+    return run_app(app, engine)
 
 
 if __name__ == "__main__":
