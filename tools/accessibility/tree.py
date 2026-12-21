@@ -19,7 +19,8 @@ Atspi.init()
 desktop = Atspi.get_desktop(0)
 for i in range(desktop.get_child_count()):
     app = desktop.get_child_at_index(i)
-    found = [(n.get_role_name(), n.get_name()) for n in walk(app) if n.get_role_name() in ROLES]
+    found = [(n.get_role_name(), n.get_name()) for n in walk(app)
+             if n.get_role_name() in ROLES and n.get_state_set().contains(Atspi.StateType.VISIBLE)]
     print(f"{app.get_name()}: {len(found)} controls, {sum(1 for _r, n in found if not n)} without a name")
     for role, name in found[-14:]:
         print("   ", role, "|", name[:90])

@@ -1827,11 +1827,23 @@ class About(QObject):
     rows = Property("QVariantList", lambda self: self._rows, constant=True)
 
 
+# The pages, by the names in qml/Main.qml (tools/settings-nav-test.sh compares the two)
+PAGES = ("appearance", "screens", "notifications", "accessibility",
+         "sound", "bluetooth", "input", "shortcuts", "printers",
+         "network", "access",
+         "defaults", "drives", "backup",
+         "users", "system", "power",
+         "region", "boot", "performance", "about")
+
+
+def start_page(argv):
+    """The page to open, asked for by its name, e.g. --screens. Without one: "", the overview."""
+    return next((a[2:] for a in argv if a.startswith("--") and a[2:] in PAGES), "")
+
+
 def main():
     app = make_app("Settings", "lychee-settings", HERE / "settings.svg")
-    pages = ("appearance", "screens", "power", "notifications", "sound", "bluetooth", "input", "accessibility", "shortcuts", "printers", "drives", "backup", "network", "defaults", "system", "boot", "users", "region",
-             "access", "performance", "about")
-    start = next((a[2:] for a in sys.argv if a[2:] in pages), "appearance")   # e.g. --screens
+    start = start_page(sys.argv)
     engine = load_window(app, HERE / "qml" / "Main.qml", {
         "theme": Theme(), "look": Look(), "system": System(), "screens": Screens(),
         "accessibility": Accessibility(), "input": Input(), "shortcuts": Shortcuts(), "printers": Printers(), "lock": Lock(), "notifications": Notifications(),
