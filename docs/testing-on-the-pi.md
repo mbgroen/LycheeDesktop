@@ -60,6 +60,17 @@ tools/boot.sh                     # what the Pi runs from now
 
 You see the test window on the Pi's screen, or over VNC.
 
+## Test scripts
+
+| What | Command |
+|---|---|
+| One Settings page as a picture, off-screen, with the errors it gives | `tools/settings-shot.sh <page>` |
+| Notifications, lock screen, idle and power button, off-screen | `tools/power-test.sh` |
+| Ejecting and formatting, on a file that acts as a drive (asks for the sudo password) | `tools/drives-test.sh` |
+| Texts without a translation (on the Mac) | `tools/i18n-check.py nl` |
+
+A Pi you can no longer reach because Wi-Fi is off: put its SD card in the Mac and run `tools/sd-wifi.sh`.
+
 ## Compass
 
 Typing in the search field of the Dock shows the best results right above the Dock; the compass button in that field, Tab, or Enter on an empty field open Compass. Compass also opens with a click on the Lychee logo, or with **Super+Space** or **Alt+Space**. Pressing and releasing only the Super key (Windows or Command key) also works, but in the test window only if the normal desktop does not use that key itself. Over VNC from a Mac it depends on the VNC app whether the Command key gets through.
@@ -175,7 +186,16 @@ The helper on its own: `lychee-setup needed` says whether a Pi still needs Setup
 
 ## Screenshots for the documentation
 
-The screenshots in `docs/screenshots` are taken on the Pi with `grim` (`tools/screenshot.sh full`), with the shell's IPC opening each part:
+The pictures in `docs/screenshots` are taken by one script, off-screen, with its own copy of the code, HOME and D-Bus session, so your desktop on the Pi is not touched. It uses pretend devices, networks, printers and people, and shows the user "pi".
+
+```bash
+tools/docs-shots.sh                          # all pictures
+tools/docs-shots.sh desktop settings-users   # only these
+```
+
+A new picture is a new name in the script. Before a picture goes into the repository, look at it for anything private: names of Wi-Fi networks or servers in your network, IP addresses and your user name. The script already replaces the Wi-Fi name in the quick panel and hides media servers in Music.
+
+To open a part of the shell by hand, use its IPC:
 
 ```bash
 qs -p "$(cat ~/.cache/lychee/dir)/shell" ipc call compass open
@@ -185,4 +205,4 @@ qs -p "$(cat ~/.cache/lychee/dir)/shell" ipc call quickpanel open
 qs -p "$(cat ~/.cache/lychee/dir)/shell" ipc call theme set Kiwi
 ```
 
-Before a screenshot goes into the repository, check it for anything private: the name of your Wi-Fi network, IP addresses, the Pi's name on your network and your user name. The login screen can be shown in demo mode (`apps/greeter/greeter.py --demo`, with `USER=pi`).
+The login screen can be tried in a window (`apps/greeter/greeter.py --demo`, the password is `demo`).

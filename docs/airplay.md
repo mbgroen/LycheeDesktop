@@ -10,7 +10,7 @@ Lychee Desktop can play its sound on AirPlay speakers in your network: AV receiv
 2. Turn on **AirPlay speakers**. After a few seconds the AirPlay speakers in your network appear in the list.
 3. Click the speaker you want. The sound goes there about 2 seconds later; AirPlay always waits a little before it plays. A receiver may switch itself on and change to its AirPlay input.
 
-Music and the quick panel use the same setting, so both show the same speaker. The volume slider in either place sets the **speaker's own volume**: the receiver turns its own volume up or down. There is one volume, not one on the Pi and another on the speaker.
+Settings → Sound has the same switch and list. Music, the quick panel and Settings use the same setting, so they show the same speaker. The volume slider in any of them sets the **speaker's own volume**: the receiver turns its own volume up or down. There is one volume, not one on the Pi and another on the speaker.
 
 ## A password
 

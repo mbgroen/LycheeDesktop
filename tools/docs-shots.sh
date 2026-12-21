@@ -1,42 +1,135 @@
 #!/usr/bin/env bash
-# Takes the pictures of Settings for the documentation (docs/screenshots) on the
-# test Pi, off-screen, in English, in the full Lychee look and with pretend
-# devices (tools/docs-settings.py). Uses ~/lychee on the Pi, so run tools/to-pi.sh first.
+# Takes the pictures of the documentation (docs/screenshots) on the test Pi:
+# off-screen, in English, with its own copy of the code, D-Bus session, HOME and
+# runtime folder, so the desktop you are using is not touched. Settings shows
+# pretend devices (tools/docs-settings.py); the person on the login and lock
+# screen is "pi". Look at every new picture for private things before you commit it.
 #
-#   tools/docs-shots.sh                    all of them (settings.png, settings-drives.png, …)
-#   tools/docs-shots.sh drives             only the page Drives
+#   tools/docs-shots.sh                        all of them
+#   tools/docs-shots.sh desktop settings-users only these
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
-[ $# -gt 0 ] || set -- appearance power notifications sound bluetooth drives backup
+ALL="desktop compass shelf-search calendar quick-panel themes dark lock-screen login setup
+     market pi-lab pi-lab-projects music
+     settings settings-power settings-notifications settings-sound settings-bluetooth
+     settings-drives settings-backup settings-network settings-printers settings-users"
+[ $# -gt 0 ] || set -- $ALL
+shots="$*"
 
 there="$(pi 'mktemp -d /tmp/lychee-docs.XXXXXX')"
+pi "mkdir -p $there/code $there/out"
+for dir in shell session branding themes apps; do
+    rsync -az -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/$dir/" "$PI:$there/code/$dir/"
+done
 scp -q "${SSH_OPTS[@]}" "$TOOLS_DIR/docs-settings.py" "$PI:$there/"
-pi "bash -s" <<OUTER
-export there=$there pages="$*" LYCHEE_DIR=/home/$PI_USER/lychee LYCHEE_TEST=1
+# Names from your own network never go in a picture: in this copy the quick panel
+# shows a made-up Wi-Fi network, and Music finds no media servers. Both stop the
+# script when the code they change has moved.
+pi "grep -q 'subtitle: Wifi.summary' $there/code/shell/QuickPanel.qml &&
+    sed -i 's/subtitle: Wifi.summary/subtitle: \"Home\"/' $there/code/shell/QuickPanel.qml &&
+    grep -q '^def discover(wait=3.0):' $there/code/apps/music/dlna.py &&
+    sed -i '/^def discover(wait=3.0):/a\    return []' $there/code/apps/music/dlna.py"
+
+pi "cat > $there/inner.sh" <<'INNER'
+code=$there/code; out=$there/out
+export LYCHEE_DIR=$code LYCHEE_TEST=1 USER=pi
+headless() {     # headless <labwc settings>: a screen of its own of 1600 x 900
+    rm -f $XDG_RUNTIME_DIR/wayland-*
+    WAYLAND_DISPLAY= WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER=pixman labwc -C "$1" >/dev/null 2>&1 &
+    labwc=$!
+    for i in $(seq 30); do d=$(ls $XDG_RUNTIME_DIR | grep -m1 "^wayland-[0-9]*$"); [ -n "$d" ] && break; sleep 0.2; done
+    export WAYLAND_DISPLAY=$d QT_QPA_PLATFORM=wayland
+    wlr-randr --output HEADLESS-1 --custom-mode 1600x900
+}
+ipc() { timeout 5 qs -p $code/shell ipc call "$@" >/dev/null; }
+wanted() { case " $shots " in *" $1 "*) return 0 ;; *) return 1 ;; esac; }
+grab() { grim "$out/$1.png"; }
+app() {          # app <picture> <seconds> <command…>
+    name=$1; wait=$2; shift 2
+    wanted $name || return 0
+    "$@" > $out/$name.log 2>&1 &
+    pid=$!; sleep $wait; grab $name; kill $pid; wait $pid 2>/dev/null
+}
+
+# A few things on the desktop, to show that icons work
+desk=$HOME/Desktop; mkdir -p "$desk/Holiday photos"; echo "Buy milk" > "$desk/Shopping list.txt"
+
+# The autostart of the Lychee session starts the shell
+headless $code/session/labwc
+sleep 8
+for page in appearance power notifications sound bluetooth drives backup network printers users; do
+    name=settings-$page; [ $page = appearance ] && name=settings
+    app $name 6 python3 -B $there/docs-settings.py $code $page
+done
+app market 14 python3 -B $code/apps/market/market.py
+app pi-lab 6 python3 -B $code/apps/pilab/pilab.py
+app pi-lab-projects 6 python3 -B $code/apps/pilab/pilab.py --projects
+app music 14 python3 -B $code/apps/music/music.py
+
+wanted desktop && grab desktop
+if wanted compass; then ipc compass open; sleep 2; grab compass; ipc compass close; sleep 1; fi
+if wanted shelf-search; then ipc shelf type term; sleep 2; grab shelf-search; ipc shelf type ""; ipc compass close; sleep 1; fi
+if wanted calendar; then ipc calendar toggle; sleep 2; grab calendar; ipc calendar toggle; sleep 1; fi
+if wanted quick-panel; then ipc quickpanel open; sleep 3; grab quick-panel; ipc quickpanel close; sleep 1; fi
+if wanted themes; then
+    for theme in Lychee Blueberry Kiwi; do ipc theme set $theme; sleep 4; grab theme-$theme; done
+    ipc theme set Lychee; sleep 3
+    QT_QPA_PLATFORM=offscreen python3 - $out <<'PY'
+import sys
+from PySide6.QtGui import QImage, QPainter, QColor
+from PySide6.QtCore import Qt
+out = sys.argv[1]
+w, h, gap = 640, 360, 16
+whole = QImage(3 * w + 2 * gap, h, QImage.Format_ARGB32)
+whole.fill(QColor(0, 0, 0, 0))
+painter = QPainter(whole)
+for i, theme in enumerate(("Lychee", "Blueberry", "Kiwi")):
+    picture = QImage(f"{out}/theme-{theme}.png").scaled(w, h, Qt.IgnoreAspectRatio, Qt.SmoothTransformation)
+    painter.drawImage(i * (w + gap), 0, picture)
+painter.end()
+whole.save(f"{out}/themes.png")
+PY
+    rm -f $out/theme-*.png
+fi
+if wanted dark; then ipc theme mode dark; sleep 5; grab dark; ipc theme mode light; sleep 3; fi
+if wanted lock-screen; then ipc lock lock; sleep 5; grab lock-screen; fi
+pkill_test() {
+    for p in $(pgrep -f "$1"); do
+        grep -qz "^XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR$" /proc/$p/environ 2>/dev/null && kill $p
+    done
+}
+pkill_test "qs -p $code/shell"; pkill_test swayidle
+kill $labwc; wait $labwc 2>/dev/null
+
+# The login screen and Setup: each in its own labwc, as on a real Pi
+for part in login setup; do
+    wanted $part || continue
+    settings=$code/session/$([ $part = login ] && echo greeter || echo setup)
+    mkdir -p $there/$part; cp $settings/* $there/$part/; rm -f $there/$part/autostart
+    # --demo gives a window: show it on the whole screen, as the real one is
+    sed -i 's|</openbox_config>|<windowRules><windowRule identifier="*" serverDecoration="no"><action name="ToggleFullscreen"/></windowRule></windowRules></openbox_config>|' $there/$part/rc.xml
+    headless $there/$part
+    if [ $part = login ]; then
+        python3 -B $code/apps/greeter/greeter.py --demo > $out/$part.log 2>&1 &
+    else
+        python3 -B $code/apps/setup/setup.py --demo --step 3 > $out/$part.log 2>&1 &
+    fi
+    pid=$!; sleep 8; grab $part; kill $pid; wait $pid 2>/dev/null
+    kill $labwc; wait $labwc 2>/dev/null
+done
+INNER
+
+pi "bash -s" <<REMOTE
+export there=$there shots="$shots"
 export HOME=\$(mktemp -d) XDG_RUNTIME_DIR=\$(mktemp -d) LANG=en_GB.UTF-8 LANGUAGE=en
 unset DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY DISPLAY
 chmod 700 "\$XDG_RUNTIME_DIR"
-cat > \$there/inner.sh <<'INNER'
-# The autostart of the Lychee session starts the shell, as in the test window
-WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER=pixman labwc -C "\$LYCHEE_DIR/session/labwc" &
-labwc=\$!
-for i in \$(seq 30); do d=\$(ls \$XDG_RUNTIME_DIR | grep -m1 "^wayland-[0-9]*\$"); [ -n "\$d" ] && break; sleep 0.2; done
-export WAYLAND_DISPLAY=\$d QT_QPA_PLATFORM=wayland
-wlr-randr --output HEADLESS-1 --custom-mode 1600x900
-sleep 7
-for page in \$pages; do
-    python3 -B \$there/docs-settings.py "\$LYCHEE_DIR" \$page > \$there/\$page.log 2>&1 &
-    app=\$!; sleep 6; grim \$there/\$page.png; kill \$app; wait \$app
-done
-kill \$labwc
-INNER
-timeout 100 dbus-run-session -- bash \$there/inner.sh >/dev/null 2>&1
-grep -hiE "traceback|error|\.qml:[0-9]+" \$there/*.log | grep -v xdg-desktop-portal | head
+timeout 400 dbus-run-session -- bash $there/inner.sh < /dev/null > $there/run.log 2>/dev/null
+grep -hiE "traceback|^\w*error|\.qml:[0-9]+" $there/out/*.log 2>/dev/null | grep -v xdg-desktop-portal | sort | uniq -c | head
 rm -rf "\$HOME" "\$XDG_RUNTIME_DIR" 2>/dev/null || true
-OUTER
-for page in "$@"; do
-    name="settings-$page.png"; [ "$page" = appearance ] && name=settings.png
-    scp -q "${SSH_OPTS[@]}" "$PI:$there/$page.png" "$REPO_DIR/docs/screenshots/$name"
-    echo "docs/screenshots/$name"
+REMOTE
+
+for name in $shots; do
+    scp -q "${SSH_OPTS[@]}" "$PI:$there/out/$name.png" "$REPO_DIR/docs/screenshots/" && echo "docs/screenshots/$name.png"
 done
 pi "rm -rf $there"
