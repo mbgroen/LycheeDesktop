@@ -50,9 +50,21 @@ Internet radio, the music in your Music folder and the music on media servers in
 
 ### Settings
 
-Lychee's own Control Centre: appearance and backgrounds (including the Raspberry Pi wallpapers), screens, mouse and keyboard, drives (open, eject, format), backup, default apps, network (the Pi's name, its address, known Wi-Fi networks, hidden networks, the Wi-Fi country and a fixed address), login, startup, language and region, remote access, performance and information about the Pi.
+Lychee's own Control Centre: appearance and backgrounds (including the Raspberry Pi wallpapers), screens, power and lock, notifications, sound, Bluetooth, mouse and keyboard, drives (open, eject, format), backup, default apps, network (the Pi's name, its address, known Wi-Fi networks, hidden networks, the Wi-Fi country and a fixed address), login, startup, language and region, remote access, performance and information about the Pi.
 
 ![Settings](docs/screenshots/settings.png)
+
+**Power and lock** sets when the screen turns off and locks, and what the power button does. **Notifications** has do not disturb, a switch per app and whether they show on the lock screen.
+
+| Power and lock | Notifications |
+|---|---|
+| ![Settings: Power and lock](docs/screenshots/settings-power.png) | ![Settings: Notifications](docs/screenshots/settings-notifications.png) |
+
+**Sound** chooses the speaker and the microphone, with the volume per app, the balance and an alert sound. **Bluetooth** pairs new devices and shows the battery of those you have; you can rename or forget them.
+
+| Sound | Bluetooth |
+|---|---|
+| ![Settings: Sound](docs/screenshots/settings-sound.png) | ![Settings: Bluetooth](docs/screenshots/settings-bluetooth.png) |
 
 **Drives** shows your USB drives, sticks and memory cards: open, eject or format them, and choose what happens when you plug one in. The drives the Pi itself uses are only shown there, never formatted. **Backup** copies your home folder to a USB drive, and brings files back from it.
 

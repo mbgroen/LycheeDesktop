@@ -1,5 +1,5 @@
-"""Starts Settings with pretend drives, for the pictures in the documentation, so
-nobody's own drives are in them. Used on the Pi by tools/docs-shots.sh:
+"""Starts Settings with pretend drives, speakers, Bluetooth devices and apps, for the
+pictures in the documentation, so nobody's own things are in them. Used on the Pi by tools/docs-shots.sh:
 
     python3 docs-settings.py <lychee folder> <page>
 """
@@ -60,12 +60,51 @@ settings_dir = os.environ["HOME"] + "/.config/lychee"
 os.makedirs(settings_dir, exist_ok=True)
 with open(settings_dir + "/backup.json", "w") as f:
     json.dump({"drive": "sdb1", "label": "Backup"}, f)
+with open(settings_dir + "/notification-apps.json", "w") as f:
+    json.dump(["Calendar", "Drives", "Geary", "Market"], f)
+with open(settings_dir + "/notifications.json", "w") as f:
+    json.dump({"lockScreen": True, "off": ["Market"]}, f)
 
 import boot      # noqa: E402
+import devices   # noqa: E402
 import drives    # noqa: E402
 real_run = boot.run
 boot.run = lambda *args, **more: (json.dumps(LSBLK) if args[0] == "lsblk" else "/dev/mmcblk0p2" if args[0] == "findmnt"
                                   else real_run(*args, **more))
 drives.UDisks = PretendUDisks
+
+
+def speaker(name, volume):
+    return {"name": name, "label": name, "index": 1, "volume": volume, "muted": False, "balance": 0, "stereo": True}
+
+
+class PretendSound(devices.Sound):
+    def refresh(self):
+        out, mic = speaker("Living room speaker", 0.55), speaker("USB microphone", 0.7)
+        self._state = {"outputs": [out, speaker("HDMI", 0.8)], "inputs": [mic], "output": out, "input": mic,
+                       "apps": [{"index": 1, "label": "Chromium", "detail": "", "volume": 0.8, "muted": False},
+                                {"index": 2, "label": "Music", "detail": "", "volume": 0.6, "muted": False}],
+                       "alert": "message", "airplay": False}
+        self._level = 0.2
+        self.changed.emit()
+        self.levelChanged.emit()
+
+
+def gadget(name, icon, connected, battery):
+    return {"path": "/" + name, "name": name, "icon": icon, "connected": connected, "trusted": True,
+            "battery": battery, "busy": ""}
+
+
+class PretendBluetooth(devices.BluetoothDevices):
+    def refresh(self):
+        self._state = {"available": True, "on": True, "name": "raspberrypi",
+                       "paired": [gadget("Headphones", "audio-headphones", True, 80),
+                                  gadget("Keyboard", "input-keyboard", True, 65),
+                                  gadget("Mouse", "input-mouse", False, -1)],
+                       "nearby": [gadget("Game controller", "input-gaming", False, -1)]}
+        self.changed.emit()
+
+
+devices.Sound, devices.BluetoothDevices = PretendSound, PretendBluetooth
 import settings  # noqa: E402
 sys.exit(settings.main())

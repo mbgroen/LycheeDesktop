@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Takes the pictures of Settings for the documentation (docs/screenshots) on the
-# test Pi, off-screen, in English, in the full Lychee look and with pretend drives
-# (tools/docs-settings.py). Uses ~/lychee on the Pi, so run tools/to-pi.sh first.
+# test Pi, off-screen, in English, in the full Lychee look and with pretend
+# devices (tools/docs-settings.py). Uses ~/lychee on the Pi, so run tools/to-pi.sh first.
 #
-#   tools/docs-shots.sh                    settings.png, settings-drives.png and settings-backup.png
+#   tools/docs-shots.sh                    all of them (settings.png, settings-drives.png, …)
 #   tools/docs-shots.sh drives             only the page Drives
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
-[ $# -gt 0 ] || set -- appearance drives backup
+[ $# -gt 0 ] || set -- appearance power notifications sound bluetooth drives backup
 
 there="$(pi 'mktemp -d /tmp/lychee-docs.XXXXXX')"
 scp -q "${SSH_OPTS[@]}" "$TOOLS_DIR/docs-settings.py" "$PI:$there/"
@@ -30,7 +30,7 @@ for page in \$pages; do
 done
 kill \$labwc
 INNER
-timeout 55 dbus-run-session -- bash \$there/inner.sh >/dev/null 2>&1
+timeout 100 dbus-run-session -- bash \$there/inner.sh >/dev/null 2>&1
 grep -hiE "traceback|error|\.qml:[0-9]+" \$there/*.log | grep -v xdg-desktop-portal | head
 rm -rf "\$HOME" "\$XDG_RUNTIME_DIR" 2>/dev/null || true
 OUTER
