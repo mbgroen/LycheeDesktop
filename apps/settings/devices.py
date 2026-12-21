@@ -22,6 +22,8 @@ from lychee_app import _
 CONFIG = Path.home() / ".config" / "lychee"
 SOUNDS = Path("/usr/share/sounds/freedesktop/stereo")
 METER = "lychee-level-meter"
+# Not apps: our level meter, and pw-play, which plays the alert sound
+HIDDEN = {METER, "pw-play"}
 
 
 def pactl(*args):
@@ -96,7 +98,7 @@ class Sound(QObject):
         for s in pactl_list("sink-inputs"):
             props = s.get("properties") or {}
             name = props.get("application.name") or props.get("node.name") or props.get("media.name")
-            if name and name != METER:
+            if name and name not in HIDDEN:
                 level = max((percent(c) for c in (s.get("volume") or {}).values()), default=0)
                 apps.append({"index": s["index"], "label": name, "detail": props.get("media.name", ""),
                              "volume": min(level, 100) / 100, "muted": bool(s.get("mute"))})
