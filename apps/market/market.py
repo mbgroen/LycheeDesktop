@@ -22,7 +22,7 @@ sys.path.insert(0, str(HERE.parent / "common"))
 
 from PySide6.QtCore import QObject, QProcess, Property, Signal, Slot  # noqa: E402
 
-from lychee_app import HELPERS, Theme, _, load_window, make_app, system_languages  # noqa: E402
+from lychee_app import HELPERS, Theme, _, load_window, make_app, system_languages, run_app  # noqa: E402
 
 CATALOGUE = Path("/var/lib/swcatalog/yaml")
 ICONS = Path("/var/lib/swcatalog/icons")
@@ -492,7 +492,7 @@ def main():
     engine = load_window(app, HERE / "qml" / "Main.qml", {
         "theme": Theme(), "market": Market(), "startPage": start,
     })
-    return app.exec() if engine else 1
+    return run_app(app, engine)
 
 
 if __name__ == "__main__":

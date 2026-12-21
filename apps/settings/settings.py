@@ -30,7 +30,7 @@ from PySide6.QtCore import (QDateTime, QFileSystemWatcher, QLocale, QObject, QPr
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))   # shared with Pi Lab
 
-from lychee_app import HELPERS, IS_PI5, Theme, _, load_window, make_app, pi_model, run_helper   # noqa: E402
+from lychee_app import HELPERS, IS_PI5, Theme, _, load_window, make_app, pi_model, run_helper, run_app   # noqa: E402
 from boot import Boot   # noqa: E402
 from devices import BluetoothDevices, Sound   # noqa: E402
 from drives import DefaultApps, Drives   # noqa: E402
@@ -1838,7 +1838,7 @@ def main():
         "defaults": DefaultApps(), "drives": Drives(),
         "startPage": start,
     })
-    return app.exec() if engine else 1
+    return run_app(app, engine)
 
 
 if __name__ == "__main__":

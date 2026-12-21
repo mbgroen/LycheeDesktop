@@ -17,6 +17,7 @@ from PySide6.QtCore import (QFileSystemWatcher, QObject, QProcess, Property, QTr
                             QUrl, Signal)
 from PySide6.QtGui import QGuiApplication, QIcon
 from PySide6.QtQml import QQmlApplicationEngine
+from shiboken6 import delete
 
 COMMON = Path(__file__).resolve().parent
 APP_DIR = Path(sys.argv[0]).resolve().parent
@@ -212,3 +213,14 @@ def load_window(app, qml, context):
         engine.rootContext().setContextProperty(key, value)
     engine.load(QUrl.fromLocalFile(str(qml)))
     return engine if engine.rootObjects() else None
+
+
+def run_app(app, engine):
+    """Runs the app until its window is closed. Returns the exit code."""
+    if not engine:
+        return 1
+    code = app.exec()
+    # The window goes before the application. The other way round, Qt waits forever for its
+    # thread that loads pictures, and a closed app stays behind, sometimes using a whole core.
+    delete(engine)
+    return code
