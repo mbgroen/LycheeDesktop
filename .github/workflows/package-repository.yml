@@ -39,12 +39,14 @@ jobs:
             git -C site rm -rqf .
           fi
 
-      - name: Add the package (the last 5 versions stay)
+      - name: Add the packages (the last 5 versions of each stay)
         run: |
           pool=site/apt/pool/main/l/lychee-desktop
           mkdir -p "$pool"
           cp build/*.deb "$pool/"
-          ls -1 "$pool"/*.deb | sort -V | head -n -5 | xargs -r rm -f
+          for name in lychee-desktop lychee-apps; do
+              ls -1 "$pool/$name"_*.deb | sort -V | head -n -5 | xargs -r rm -f
+          done
 
       - name: Sign and build the package repository
         env:

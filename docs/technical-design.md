@@ -325,7 +325,7 @@ The repository itself is English: code, comments, file names, commands and docum
 
 ### 5.1 The package
 
-One package, `lychee-desktop` (architecture `all`), built by `packaging/build.sh`:
+Two packages (architecture `all`), both built by `packaging/build.sh` with the same version: `lychee-desktop`, the desktop, and `lychee-apps`, the basic apps (below). `lychee-desktop` holds:
 
 | Where | What |
 |---|---|
@@ -339,7 +339,11 @@ One package, `lychee-desktop` (architecture `all`), built by `packaging/build.sh
 | `/var/lib/lychee/greeter` | The theme the login screen shows: the last one chosen, by name, or with all its colours when it is one of your own (written by `lychee-system greeter-theme`) |
 | `/etc/apt/sources.list.d/lychee.sources` and `/usr/share/keyrings/lychee-archive-keyring.asc` | Our package repository and its key, so updates keep coming |
 
-The package depends on Quickshell, labwc, the login system, wayvnc, PySide6, lgpio and the rest, and recommends the basic apps (Chromium, Mousepad, VLC, Geany or VS Code), Raspberry Pi Connect and the camera tools. On install it makes Lychee the session in `lightdm.conf` (also for automatic login), sets its own login screen and lets the Pi start to the desktop. Splitting it into several packages (shell, session, themes, apps) can come later if it helps.
+The package depends on Quickshell, labwc, the login system, wayvnc, PySide6, lgpio and the rest, and recommends `lychee-apps`, Raspberry Pi Connect and the camera tools. On install it makes Lychee the session in `lightdm.conf` (also for automatic login), sets its own login screen and lets the Pi start to the desktop. Splitting it into several packages (shell, session, themes, our own apps) can come later if it helps.
+
+**`lychee-apps`** is a metapackage: it holds no files of its own and only *recommends* Chromium (with `rpi-chromium-mods`), Mousepad, VLC and Geany or VS Code. Recommends rather than depends, so removing one app does not remove `lychee-apps` and leave the others to `apt autoremove`. Files (PCManFM) and the terminal (LXTerminal) come with `rpd-common`, which the desktop depends on. Who does not want the apps installs `lychee-desktop` with `--no-install-recommends` (which leaves out the other recommendations too) or removes `lychee-apps`.
+
+**Upgrading** from a version that recommended the apps itself: `apt upgrade`, `apt full-upgrade` and Market install the new recommendation `lychee-apps`, which then holds the apps. The old `apt-get upgrade` and `dpkg -i` do not install it, so `lychee-desktop` also *suggests* the apps: `apt autoremove` keeps what is suggested, and no app disappears.
 
 ### 5.2 Installing
 
@@ -347,15 +351,15 @@ The package depends on Quickshell, labwc, the login system, wayvnc, PySide6, lgp
 curl -fsSL https://mbgroen.github.io/LycheeDesktop/install.sh | sudo sh
 ```
 
-`install.sh` turns on Debian trixie-backports (for Quickshell; Debian only installs from it what you explicitly ask for) and our own package repository, then installs `lychee-desktop`. With a `.deb` file as its argument it installs that file instead. It refuses a Pi that has the Raspberry Pi desktop (`rpd-wayland-core` or `rpd-x-core`).
+`install.sh` turns on Debian trixie-backports (for Quickshell; Debian only installs from it what you explicitly ask for) and our own package repository, then installs `lychee-desktop`, which brings `lychee-apps`. With a `.deb` file as its argument it installs that file instead, together with the `lychee-apps` of the same version when it lies next to it. It refuses a Pi that has the Raspberry Pi desktop (`rpd-wayland-core` or `rpd-x-core`).
 
-The package repository lives on the `gh-pages` branch and is published with GitHub Pages. On every push to `main`, GitHub Actions (`.github/workflows/package-repository.yml`) builds the package, adds it to the repository (the last 5 versions stay), and signs it with the `LYCHEE_APT_KEY` secret (`packaging/repository.sh`). The public key is in `packaging/lychee-archive-keyring.asc`; the private key is kept outside the repository.
+The package repository lives on the `gh-pages` branch and is published with GitHub Pages. On every push to `main`, GitHub Actions (`.github/workflows/package-repository.yml`) builds the packages, adds them to the repository (the last 5 versions of each stay), and signs it with the `LYCHEE_APT_KEY` secret (`packaging/repository.sh`). The public key is in `packaging/lychee-archive-keyring.asc`; the private key is kept outside the repository.
 
 ### 5.3 Only on Raspberry Pi OS Lite
 
 Lychee Desktop is installed on Raspberry Pi OS Lite, or comes as a complete image (§5.4). Lite has nothing of a desktop, so every part Lychee needs is a dependency of the package: the login system and login screen, labwc, sound, network, VNC, fonts. We test on a fresh Lite card, so nothing works by accident because it happened to be installed.
 
-- The basic apps of Raspberry Pi OS (browser, files, terminal, text editor, VLC, Geany) are recommended by the package; later they move to a metapackage of their own, `lychee-apps`. Thonny and OpenHantek are left out.
+- The basic apps of Raspberry Pi OS (browser, files, terminal, text editor, VLC, Geany) come with the metapackage `lychee-apps` (§5.1), except files and terminal, which the desktop itself needs. Thonny and OpenHantek are left out.
 - The optional apps come through Market. Mail (Geary) and Calendar (GNOME Calendar) are recommended by the package and in the Dock; GTK 4 apps get the accent colour of the theme (`~/.config/gtk-4.0/gtk.css` and the `accent-color` setting).
 - Raspberry Pi's Control Centre, panel and appearance settings are not installed; Settings takes their place.
 
@@ -363,7 +367,7 @@ Lychee Desktop is installed on Raspberry Pi OS Lite, or comes as a complete imag
 
 A ready-made image "Lychee Desktop for Raspberry Pi OS", **based on Raspberry Pi OS Lite**, with Lychee Desktop as the only desktop. Mind the name (see §8): the image must not be presented as Raspberry Pi OS itself.
 
-**Now:** `tools/build-image.sh` builds a test image on a Pi. It downloads the newest Lite image, makes it 5 GB larger, installs `lychee-desktop` (with what it recommends, like Mail and Calendar) in it with chroot, shrinks it again to what it holds plus 256 MB (the Pi grows it to the whole card on its first start, as Raspberry Pi OS always does), gives the free space back as zeros, turns on SSH and VNC (wayvnc) so a Pi without a screen can be set up from another computer, and packs it as `.img.zst` (zstd level 9; `--xz` makes a smaller `.img.xz`). On a Pi 5 zstd packs a gigabyte in about 25 seconds where `xz -6` takes about 160, for an image about 15% larger. Raspberry Pi Imager writes `.zst` images (since version 1.7). The first image (0.6.0, 17 December 2026) starts into Lychee Desktop, and Market updated it to the next version.
+**Now:** `tools/build-image.sh` builds a test image on a Pi. It downloads the newest Lite image, makes it 5 GB larger, installs `lychee-desktop` and `lychee-apps` (with what they recommend, like Mail and Calendar) in it with chroot, shrinks it again to what it holds plus 256 MB (the Pi grows it to the whole card on its first start, as Raspberry Pi OS always does), gives the free space back as zeros, turns on SSH and VNC (wayvnc) so a Pi without a screen can be set up from another computer, and packs it as `.img.zst` (zstd level 9; `--xz` makes a smaller `.img.xz`). On a Pi 5 zstd packs a gigabyte in about 25 seconds where `xz -6` takes about 160, for an image about 15% larger. Raspberry Pi Imager writes `.zst` images (since version 1.7). The first image (0.6.0, 17 December 2026) starts into Lychee Desktop, and Market updated it to the next version.
 
 **What the first test taught us.** Raspberry Pi Imager offers its settings (user, password, Wi-Fi, SSH) only for the images it lists itself, not for "Use custom". Without them the image has a placeholder user with no login shell, Wi-Fi switched off (`WirelessEnabled=false` in NetworkManager, the Wi-Fi radio blocked), and an SSH notice that no user is set up yet. So the image has a first start of its own: **Setup** (§3.3) asks for the language, keyboard, time zone, Wi-Fi, theme and the first person on the screen, and then logs in. With Imager's settings (once the image is listed for Imager, below) Setup does not start. The first build also showed that 3 GB more room was too little (the build ran out of space), and that the package `rpd-common` turned on automatic login for the person who ran the build; the image now runs its commands with a clean environment and turns automatic login off. Later the image may move to **[rpi-image-gen](https://github.com/raspberrypi/rpi-image-gen)**, Raspberry Pi's own tool.
 
@@ -382,7 +386,7 @@ The image keeps the first-start setup of Raspberry Pi OS (cloud-init), so Raspbe
 3. ✓ Settings app: our own Control Centre (§3.3). What is still missing is in the list of things to do (§7.1)
 4. ✓ Setup app for the first start, reusing the lists and controls of Settings: language, keyboard, time zone, Wi-Fi, theme and the first person, then it logs in; tested from start to finish on a freshly written card, with the Wi-Fi file (1.0.0-rc.1)
 5. ✓ A login screen of our own (0.5.0): the last theme, the language of the person or a choice, the Pi's name, restart and turn off. A lock screen of our own (§3.2)
-6. ◐ Market for the optional apps and updates (0.6.0), with readable versions (0.6.3); `lychee-apps` with the basic apps still to come
+6. ◐ Market for the optional apps and updates (0.6.0), with readable versions (0.6.3); `lychee-apps` with the basic apps (1.3.0)
 7. ✓ The Qt theme, so Qt apps match too, and a dark mode for every theme
 8. More languages
 9. ◐ Image build: a first test image with `tools/build-image.sh` (0.6.0) starts and updates; a first start of its own (Setup) and faster packing (zstd, a shrunk image) done, and GitHub builds the image for every release; the list for Raspberry Pi Imager still to come
@@ -432,7 +436,6 @@ Everything still to do is in one list (§7.1); what is finished is in §7.2.
 | 17 | **Family controls** | Limits for a child's account (research first) | Settings → Users and groups | Opus (security) | planned |
 | 20 | **AI assistant** | An AI harness (an assistant that can also carry out tasks: read and change files, run commands, use tools) as an app, with a window and a command in the terminal. Proposal: [goose](https://github.com/aaif-goose/goose) (Apache-2.0, Linux Foundation's Agentic AI Foundation), which has an app and a CLI for any model provider, as `.deb` for arm64 and amd64 (about 125 MB; the CLI is a separate download). Alternative: [OpenCode](https://github.com/anomalyco/opencode) (MIT), more aimed at programming. First research and test on the Pi 5: whether it starts with the Pi's 16 KB memory pages, memory use, and how to install and update it (it is not in Debian's apt). Optional, installed through Market, never a dependency. The user chooses the model: an online service with their own key, or Ollama on a stronger computer in the network (models on the Pi itself are slow). It asks before it changes or runs something, and never gets password-free root. Also for x86-64 (item 29) | Market; a Dock and Compass entry; `apps/` only if it needs a setup page | Opus (research first; it runs commands and holds keys) | planned |
 | 22 | **Camera Studio** | An app for the Pi camera: live view, photo, video and timelapse | `apps/`, `picamera2` (§3.4) | Opus | planned |
-| 23 | **The `lychee-apps` metapackage** | The basic apps in a package of their own, instead of recommended by `lychee-desktop` | `packaging/` (§5.3) | Sonnet | planned |
 | 24 | **More languages** | Lychee in every Raspberry Pi OS language, following the system language. English and Dutch are done for the shell and all our apps | the `i18n` folders (§3.7) | Sonnet | in progress |
 | 25 | **Setup in the browser** | A captive portal: a phone or laptop that joins the Pi's own hotspot opens Setup in the browser by itself | `session/lychee-firstnet` (§5.4) | Opus | planned |
 | 26 | **Lychee in Raspberry Pi Imager** | A small list on our GitHub Pages, so Imager shows Lychee Desktop as a choice and offers its settings | §5.4 | Sonnet | planned |
@@ -477,6 +480,7 @@ The numbered items (10 was split into 13 to 17):
 | 21 | **Setup on a fresh card** | The release candidate on a freshly written card: Wi-Fi from the file on the boot partition, then Setup from start to finish (language, time zone, the first person) | 1.0.0-rc.1 |
 | 31 | **A Wastebasket that shows when it is full** | On the desktop and in the Dock the picture changes when something is in the Wastebasket, also when Files fills or empties it; one count for both (`Trash.qml`) | 1.1.0 |
 | 15 | **Date and time formats** | A 24 or 12-hour clock and the first day of the week (Settings → Language and region), for the top bar, calendar, lock and login screen and GTK apps; automatic follows the language | 1.2.0 |
+| 23 | **The `lychee-apps` metapackage** | The basic apps in a package of their own, which `lychee-desktop` recommends; on upgrade no app disappears (§5.1) | 1.3.0 |
 
 ---
 

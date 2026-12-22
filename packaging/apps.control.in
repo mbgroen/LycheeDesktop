@@ -1,0 +1,20 @@
+Package: lychee-apps
+Version: @VERSION@
+Architecture: all
+Maintainer: Lychee Desktop <46729648+mbgroen@users.noreply.github.com>
+Section: metapackages
+Priority: optional
+Installed-Size: @SIZE@
+Recommends: chromium,
+ rpi-chromium-mods,
+ mousepad,
+ vlc,
+ geany | code
+Homepage: https://github.com/mbgroen/LycheeDesktop
+Description: basic apps for Lychee Desktop
+ The web browser (Chromium), text editor (Mousepad), media player (VLC) and
+ code editor (Geany, or Visual Studio Code) that Lychee Desktop comes with.
+ Files and the terminal come with the desktop itself.
+ .
+ This package holds nothing itself. The apps are recommendations, so each one
+ can be removed without taking the others away.

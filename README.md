@@ -171,6 +171,8 @@ You need a Raspberry Pi 4, 400, 5, 500, CM4 or CM5 with a fresh **Raspberry Pi O
 
 3. Restart the Pi. It starts in Lychee Desktop.
 
+The web browser (Chromium), text editor (Mousepad), media player (VLC) and code editor (Geany) come in a package of their own, `lychee-apps`, which the desktop brings along. You can remove any of them in Market without losing the others.
+
 The installer adds Lychee's signed package repository, so updates arrive like every other update: in Market, or with `sudo apt update && sudo apt full-upgrade`. It refuses a Pi that already has the Raspberry Pi desktop.
 
 ### The ready-made image (beta)
@@ -194,7 +196,7 @@ Step by step, with what to do when something doesn't work: [Getting started with
 | Compositor | labwc (Wayland), from Raspberry Pi OS |
 | Shell | Lychee Shell: our own QML design on [Quickshell](https://quickshell.org/about) |
 | Apps | Pi Lab, Settings, Market, Music, Setup and a login screen of our own (QML and Python with PySide6) |
-| Delivery | The Debian package `lychee-desktop` from our own signed package repository |
+| Delivery | The Debian packages `lychee-desktop` and `lychee-apps` (the basic apps) from our own signed package repository |
 
 ## Documentation
 

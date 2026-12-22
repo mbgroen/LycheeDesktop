@@ -1,8 +1,11 @@
 #!/bin/sh
-# Builds the lychee-desktop Debian package from this repository.
+# Builds the lychee-desktop and lychee-apps Debian packages from this repository.
 # Runs on Debian or Raspberry Pi OS (it needs dpkg-deb and visudo):
 #
 #   packaging/build.sh <version> [output folder]
+#
+# It prints the path of lychee-desktop; lychee-apps, the basic apps, is put next
+# to it with the same version.
 #
 # tools/package.sh runs this on the test Pi and fetches the result;
 # GitHub Actions runs it for the package repository.
@@ -118,4 +121,13 @@ done
 
 mkdir -p "$out"
 dpkg-deb --root-owner-group -Zxz --build "$root" "$out/lychee-desktop_${version}_all.deb" >/dev/null
+
+# The metapackage of the basic apps: only its control file and the copyright
+apps="$work/apps"
+install -D -m 644 "$root/usr/share/doc/lychee-desktop/copyright" "$apps/usr/share/doc/lychee-apps/copyright"
+find "$apps" -type d -exec chmod 755 {} +
+mkdir -m 755 "$apps/DEBIAN"
+size=$(du -sk --exclude=DEBIAN "$apps" | cut -f1)
+sed "s/@VERSION@/$version/; s/@SIZE@/$size/" "$src/packaging/apps.control.in" > "$apps/DEBIAN/control"
+dpkg-deb --root-owner-group -Zxz --build "$apps" "$out/lychee-apps_${version}_all.deb" >/dev/null
 echo "$out/lychee-desktop_${version}_all.deb"

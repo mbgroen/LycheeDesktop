@@ -181,8 +181,8 @@ The top bar shows the updates icon when `apt` has updates; Market's **Check agai
 `tools/build-image.sh` builds an image with Raspberry Pi OS Lite and Lychee Desktop. It runs on a 64-bit Pi, as root, with a built package:
 
 ```bash
-tools/package.sh                  # on the Mac: build the package on the Pi, into build/
-# then on the Pi, with the package and this repository there:
+tools/package.sh                  # on the Mac: build the packages on the Pi, into build/
+# then on the Pi, with both packages (side by side) and this repository there:
 sudo tools/build-image.sh lychee-desktop_<version>_all.deb ~/images        # .img.zst
 sudo tools/build-image.sh --xz lychee-desktop_<version>_all.deb ~/images   # .img.xz, smaller but much slower
 ```
