@@ -18,7 +18,7 @@ What is still to do and what is done, for the Raspberry Pi and for PCs (AMD64). 
 - **The model column is a hint:** Sonnet for ordinary pages, Opus for root helpers, security and anything that writes to disks.
 - **An item keeps its number.** A new Shared or Raspberry Pi item gets the next free number (they share one series), a new PC item the next PC number. When it is merged, move it to [Done](#done) with its version.
 
-**Order:** PC2 is next, then PC3 (PC1 is done: Lychee starts on Debian). Shared, Raspberry Pi and PC items can take turns.
+**Order:** PC3 is next (PC1 and PC2 are done: Lychee installs and starts on Debian). Shared, Raspberry Pi and PC items can take turns.
 
 ## To do
 
@@ -49,8 +49,7 @@ Debian 13 (trixie) for amd64, on PCs and laptops (§2.1). This list replaces ite
 
 | # | Item | What | Where | Model | Step | State |
 |---|---|---|---|---|---|---|
-| PC2 | **The `lychee-pc` package and the installer** | What only a PC needs, in a package of its own; `install.sh` recognises Debian on a PC and refuses one with another desktop; `amd64` in our package repository. From PC1: the dependencies of `tools/pc-trial/replacements`; the packages of Raspberry Pi OS move from `lychee-desktop` to `lychee-pi`; Wi-Fi from `/etc/network/interfaces` to NetworkManager; our login screen, and what replaces `pi-greeter` when it does not start | `packaging/`, §5.1, §5.2 | Opus | 1 | planned |
-| PC3 | **Settings without `raspi-config`** | All of it is needed (PC1): Settings shows these wrong and the switches do nothing. Name, language, keyboard, Wi-Fi country, automatic login, start to desktop or console, startup picture, SSH and VNC, the Debian way; for VNC also the service, keys and password check that Raspberry Pi adds to `wayvnc` (a first version: `tools/pc-trial/wayvnc.service`). On a Pi, `raspi-config` stays | `session/lychee-system`, `lychee-access`, `lychee-setup`, `settings.py` | Opus (root helpers) | 1 | planned |
+| PC3 | **Settings without `raspi-config`** | All of it is needed (PC1): Settings shows these wrong and the switches do nothing. Name, language, keyboard, Wi-Fi country, automatic login, start to desktop or console, startup picture, SSH and VNC, the Debian way; for VNC also the service, keys and password check that Raspberry Pi adds to `wayvnc` (a first version: `tools/pc-vnc/wayvnc.service`). On a Pi, `raspi-config` stays | `session/lychee-system`, `lychee-access`, `lychee-setup`, `settings.py` | Opus (root helpers) | 1 | planned |
 | PC4 | **Common PC hardware** | On real computers: graphics of Intel (one old laptop works, PC1) and AMD, Wi-Fi and Bluetooth firmware, sound; what to do with NVIDIA (research first) | `lychee-pc`, `session/lychee-session` | Opus | 1 | planned |
 | PC5 | **Battery** | Charge and time left in the top bar and quick panel, warnings when it is low, power profiles (UPower, power-profiles-daemon). Shown wherever there is a battery | `shell/`, Settings → Power and lock | Sonnet | 2 | planned |
 | PC6 | **Sleep and the lid** | Sleep by the menu, the idle time and the power button; what closing the lid does, also with an external screen; locked before it sleeps | `shell/LockScreen.qml`, Settings → Power and lock | Opus | 2 | planned |
@@ -105,3 +104,4 @@ The numbered items (10 was split into 13 to 17):
 | 33 | **The `lychee-pi` package** | What only a Pi needs in a package of its own: Pi Lab, Pi health, the boot, `config.txt` and interface helpers with their sudo rules, copying the whole system, and the Raspberry Pi packages. A Pi that updates gets it by itself; plain `apt-get upgrade` waits and loses nothing (§5.1). The home folder backup became a helper of its own, `lychee-backup` | 1.6.0 |
 | 34 | **Neutral wording** | Interface text, translations and help say “computer” instead of “Pi”, so they are right on every computer; names of Raspberry Pi products and models stay, and Pi Lab too (§2.1) | 1.7.0 |
 | PC1 | **A trial on a bare Debian** | Lychee starts on Debian 13 with packages from Debian only, on a real laptop: the replacements, what labwc 0.8.3 lacks, and moving Wi-Fi to NetworkManager (§2.1). `ON=pc` lets the tools reach a PC | 1.8.0 |
+| PC2 | **The `lychee-pc` package and the installer** | What a PC needs in a package of its own, with Debian's packages in place of those of Raspberry Pi OS (now in `lychee-pi`); `install.sh` recognises Debian on a PC and refuses one with another desktop; the network of Debian's installer goes to NetworkManager; `amd64` in the package repository; LightDM's login screen when ours does not start (§2.1, §5.1, §5.2) | 1.9.0 |

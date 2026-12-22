@@ -1,6 +1,6 @@
 # Lychee Desktop
 
-**A cheerful, simple desktop for Raspberry Pi OS Lite**, on the Raspberry Pi 4 and newer.
+**A cheerful, simple desktop for Raspberry Pi OS Lite**, on the Raspberry Pi 4 and newer. There is a beta for [PCs with Debian](#on-a-pc-with-debian-beta).
 
 Lychee Desktop turns a Raspberry Pi into a calm, modern computer: a clean top bar, a Dock with your apps, search that also does sums, and apps of its own for the things a Pi is good at. It is the only desktop on the Pi, with its own apps and settings; it does not sit next to the Raspberry Pi desktop.
 
@@ -177,6 +177,21 @@ The web browser (Chromium), text editor (Mousepad), media player (VLC) and code 
 
 The installer adds Lychee's signed package repository, so updates arrive like every other update: in Market, or with `sudo apt update && sudo apt full-upgrade`. It refuses a Pi that already has the Raspberry Pi desktop.
 
+### On a PC with Debian (beta)
+
+Lychee Desktop also runs on a 64-bit PC or laptop (AMD64) with **Debian 13** (trixie) without a desktop. This is a beta: it was tried on one laptop with Intel graphics, and in Settings the name, language, keyboard, automatic login, SSH and VNC do not work on a PC yet.
+
+1. Install [Debian 13](https://www.debian.org/distrib/), and under *Software selection* choose no desktop environment (only *standard system utilities*). Leave the root password empty, so that you may use `sudo`.
+2. Log in and run (a bare Debian has no `curl`):
+
+   ```bash
+   wget -qO- https://mbgroen.github.io/LycheeDesktop/install.sh | sudo sh
+   ```
+
+3. Restart the computer. It starts in Lychee Desktop, and Wi-Fi is then in the quick panel.
+
+The installer refuses a Debian that already has a desktop, such as GNOME or KDE. It moves the network connection of Debian's installer to NetworkManager, which Lychee uses; a connection with settings of its own, such as a fixed address, stays as it is. The old settings are kept in `/etc/network/interfaces.before-lychee`.
+
 ### The ready-made image (beta)
 
 Each [release](https://github.com/mbgroen/LycheeDesktop/releases) has an image with Lychee Desktop installed. Write it with Raspberry Pi Imager (*Use custom*) and start the Pi: **Setup** asks for your language, keyboard, Wi-Fi, theme and account. With a screen, you do that on the Pi itself; without one, over VNC (the address is `raspberrypi.local`).
@@ -194,11 +209,11 @@ Step by step, with what to do when something doesn't work: [Getting started with
 
 | Layer | Choice |
 |---|---|
-| Base | Raspberry Pi OS Lite (trixie, 64-bit) |
+| Base | Raspberry Pi OS Lite (trixie, 64-bit); on a PC, Debian 13 (beta) |
 | Compositor | labwc (Wayland), from Raspberry Pi OS |
 | Shell | Lychee Shell: our own QML design on [Quickshell](https://quickshell.org/about) |
 | Apps | Pi Lab, Settings, Market, Music, Setup and a login screen of our own (QML and Python with PySide6) |
-| Delivery | The Debian packages `lychee-desktop`, `lychee-pi` (what only a Raspberry Pi needs) and `lychee-apps` (the basic apps) from our own signed package repository |
+| Delivery | The Debian packages `lychee-desktop`, `lychee-pi` (what only a Raspberry Pi needs), `lychee-pc` (what only a PC needs) and `lychee-apps` (the basic apps) from our own signed package repository |
 
 ## Documentation
 

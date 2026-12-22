@@ -6,6 +6,9 @@
 dir="${LYCHEE_DIR:-/usr/share/lychee}"
 export LYCHEE_DIR="$dir"
 
+# The pointer of Raspberry Pi OS (PiXtrix) is not in Debian; Adwaita takes its place
+pointer() { [ -d /usr/share/icons/PiXtrix ] || sed -i 's/^XCURSOR_THEME=PiXtrix$/XCURSOR_THEME=Adwaita/' "$1/environment"; }
+
 if [ -x /usr/libexec/lychee/lychee-setup ] && /usr/libexec/lychee/lychee-setup needed; then
     # A copy of the settings that Setup may change: the keyboard layout
     # (labwc reads its environment file again when told to reconfigure)
@@ -13,9 +16,14 @@ if [ -x /usr/libexec/lychee/lychee-setup ] && /usr/libexec/lychee/lychee-setup n
     rm -rf "$conf"
     mkdir -p "$conf"
     cp "$dir/session/setup/"* "$conf/"
+    pointer "$conf"
     [ -f /etc/default/keyboard ] && . /etc/default/keyboard
     echo "XKB_DEFAULT_LAYOUT=${XKBLAYOUT:-gb}" >> "$conf/environment"
     export LYCHEE_SETUP_CONFIG="$conf"
     exec /usr/bin/labwc -C "$conf"
 fi
-exec /usr/bin/labwc -C "$dir/session/greeter"
+conf="$dir/session/greeter"
+if [ ! -d /usr/share/icons/PiXtrix ] && own="$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/lychee-greeter.XXXXXX")"; then
+    cp "$conf/"* "$own/" && pointer "$own" && conf="$own"
+fi
+exec /usr/bin/labwc -C "$conf"

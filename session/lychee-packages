@@ -27,7 +27,7 @@ from datetime import datetime, timezone
 
 NAME = re.compile(r"^[a-z0-9][a-z0-9+.-]{0,99}$")
 INSTALLED_NAME = re.compile(r"^[a-z0-9][a-z0-9+.-]{0,99}(:[a-z0-9]{1,20})?$")
-KEEP = {"lychee-desktop", "lychee-pi"}   # removing these would take the desktop away
+KEEP = {"lychee-desktop", "lychee-pi", "lychee-pc"}   # removing these would take the desktop away
 ENV = dict(os.environ, DEBIAN_FRONTEND="noninteractive", LC_ALL="C.UTF-8")
 APT = ["apt-get", "-y", "-q",
        "-o", "DPkg::Lock::Timeout=120",

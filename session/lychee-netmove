@@ -1,0 +1,214 @@
+#!/usr/bin/python3 -IB
+"""Moves the network of the Debian installer to NetworkManager (package lychee-pc).
+
+Debian's installer without a desktop writes the network in /etc/network/interfaces.
+NetworkManager leaves such a card alone, so Lychee would show no Wi-Fi. install.sh runs
+this once, as root. Nothing changes until the next restart, so a connection over SSH
+stays; the old file is kept as /etc/network/interfaces.before-lychee.
+
+Only what is certain to work the same is moved: a card that gets its address by itself
+(DHCP), and Wi-Fi with a WPA password or without one. Anything else stays as it is.
+
+  lychee-netmove        move what can be moved
+"""
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(os.environ.get("LYCHEE_ROOT", "/"))          # only for tests: nmcli is then not asked
+INTERFACES = ROOT / "etc/network/interfaces"
+BACKUP = ROOT / "etc/network/interfaces.before-lychee"
+CONNECTIONS = ROOT / "etc/NetworkManager/system-connections"
+# The words that begin a new part of the file (interfaces(5))
+START = re.compile(r"^(iface|template|mapping|auto|allow-\S+|no-auto-down|no-scripts|rename|source|source-directory)$")
+CARD = re.compile(r"^[A-Za-z0-9_.-]{1,15}$")
+AUTOMATIC = {("inet", "dhcp"), ("inet6", "auto"), ("inet6", "dhcp")}
+WIFI_OPTIONS = {"wpa-ssid", "wpa-psk", "wpa-scan-ssid", "wireless-essid", "wireless-mode"}
+
+
+def parts(text):
+    """The file in parts: [first words, lines]. Comments and empty lines are parts of their
+    own, so they stay."""
+    found = []
+    for line in text.splitlines(keepends=True):
+        words = line.split()
+        if not words or words[0].startswith("#"):
+            found.append([[], [line]])
+        elif START.match(words[0]):
+            found.append([words, [line]])
+        else:       # an option: of the last real part
+            for part in reversed(found):
+                if part[0]:
+                    part[1].append(line)
+                    break
+            else:
+                raise ValueError("an option before the first card")
+    return found
+
+
+def options(lines):
+    out = {}
+    for line in lines[1:]:
+        name, _, value = line.strip().partition(" ")
+        value = value.strip()
+        if len(value) > 1 and value[0] == value[-1] == '"':
+            value = value[1:-1]
+        if name in out:
+            raise ValueError(f"{name} is there twice")
+        out[name] = value
+    return out
+
+
+def wifi(opts):
+    """(name, password or None, hidden) of a Wi-Fi card, or None when it is not certain."""
+    if set(opts) - WIFI_OPTIONS or opts.get("wireless-mode", "managed").lower() != "managed":
+        return None
+    hidden = opts.get("wpa-scan-ssid") == "1"
+    if "wpa-ssid" in opts:
+        password = opts.get("wpa-psk", "")
+        fits = 8 <= len(password.encode()) <= 63 or re.fullmatch(r"[0-9A-Fa-f]{64}", password)
+        return (opts["wpa-ssid"], password, hidden) if opts["wpa-ssid"] and fits else None
+    if opts.get("wireless-essid") and "wpa-psk" not in opts:
+        return opts["wireless-essid"], None, hidden
+    return None
+
+
+def escaped(value):
+    """A text in a settings file of NetworkManager (a GLib key file)."""
+    value = value.replace("\\", "\\\\")
+    return "\\s" + value[1:] if value.startswith(" ") else value
+
+
+def connection(name, password, hidden):
+    lines = ["[connection]", f"id={escaped(name)}", "type=wifi", "", "[wifi]", "mode=infrastructure",
+             # as bytes, since ; and \ have a meaning there
+             "ssid=" + "".join(f"{b};" for b in name.encode())]
+    if hidden:
+        lines.append("hidden=true")
+    if password is not None:
+        lines += ["", "[wifi-security]", "key-mgmt=wpa-psk", f"psk={escaped(password)}"]
+    return "\n".join(lines + ["", "[ipv4]", "method=auto", "", "[ipv6]", "method=auto", ""])
+
+
+def nmcli(*args):
+    return subprocess.run(["nmcli", *args], capture_output=True, text=True, env=dict(os.environ, LC_ALL="C.UTF-8"))
+
+
+def write(path, text, mode):
+    """The whole file or nothing, also when the power fails."""
+    handle, temporary = tempfile.mkstemp(dir=path.parent, prefix=".lychee-")
+    try:
+        with os.fdopen(handle, "w") as f:
+            os.fchmod(f.fileno(), mode)
+            f.write(text)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(temporary, path)
+    except BaseException:
+        Path(temporary).unlink(missing_ok=True)
+        raise
+
+
+def add(card, name, password, hidden):
+    """Gives NetworkManager the Wi-Fi network, and checks that it reads it the same way."""
+    CONNECTIONS.mkdir(mode=0o700, parents=True, exist_ok=True)
+    path = CONNECTIONS / f"lychee-{card}.nmconnection"
+    if path.exists():
+        return False
+    write(path, connection(name, password, hidden), 0o600)
+    if ROOT != Path("/"):
+        return True
+    nmcli("connection", "load", str(path))
+    # By file, since another connection can have the same name
+    uuid = ""
+    for line in nmcli("-e", "no", "-g", "UUID,FILENAME", "connection", "show").stdout.splitlines():
+        if line.partition(":")[2] == str(path):
+            uuid = line.partition(":")[0]
+    get = ("-s", "-e", "no", "-g")
+    same = bool(uuid) and nmcli(*get, "802-11-wireless.ssid", "connection", "show", uuid).stdout.rstrip("\n") == name \
+        and nmcli(*get, "802-11-wireless-security.psk", "connection", "show", uuid).stdout.rstrip("\n") == (password or "")
+    if not same:
+        path.unlink()
+        nmcli("connection", "reload")
+    return same
+
+
+def main():
+    if len(sys.argv) > 1:
+        print("usage: lychee-netmove", file=sys.stderr)
+        return 2
+    if os.geteuid() != 0 and ROOT == Path("/"):
+        print("Run this with sudo.", file=sys.stderr)
+        return 1
+    if ROOT == Path("/") and not shutil.which("nmcli"):
+        print("NetworkManager is not installed.", file=sys.stderr)
+        return 1
+    try:
+        text = INTERFACES.read_text()
+    except FileNotFoundError:
+        return 0
+    if re.search(r"\\\s*$", text, re.M):
+        print("The network stays in /etc/network/interfaces: it has lines that go on after a \\.")
+        return 0
+    try:
+        found = parts(text)
+    except ValueError as why:
+        print(f"The network stays in /etc/network/interfaces: {why}.")
+        return 0
+
+    cards = []
+    for words, _ in found:
+        if words[:1] == ["iface"] and len(words) > 1 and words[1] != "lo" and words[1] not in cards:
+            cards.append(words[1])
+    moved = []
+    for card in cards:
+        mine = [(w, lines) for w, lines in found if w[:2] == ["iface", card]]
+        try:
+            opts = {}
+            for _, lines in mine:
+                opts.update(options(lines))
+        except ValueError:
+            opts = {"unclear": ""}
+        # Another part may name it too: mapping, a bridge or a VLAN on top of it
+        used = any(w and w[0] not in ("iface", "auto", "allow-hotplug") and w[0] not in ("source", "source-directory")
+                   and card in w[1:] for w, _ in found) or \
+            any(w[:1] == ["iface"] and w[1:2] != [card] and re.search(rf"(?<!\S){re.escape(card)}(?![\w-])", "".join(lines))
+                for w, lines in found)
+        plain = CARD.match(card) and "." not in card and not used and \
+            all(len(w) == 4 and (w[2], w[3]) in AUTOMATIC for w, _ in mine) and \
+            any(w[2] == "inet" for w, _ in mine)
+        wireless = card.startswith("wl") or any(o.startswith(("wpa-", "wireless-")) for o in opts)
+        network = wifi(opts) if wireless and plain else None
+        if not plain or (wireless and network is None) or (not wireless and opts):
+            print(f"{card} stays in /etc/network/interfaces: it has settings of its own. Lychee does not show it.")
+        elif wireless and not add(card, *network):
+            print(f"{card} stays in /etc/network/interfaces: NetworkManager reads its settings differently.")
+        else:
+            moved.append(card)
+            print(f"{card} goes to NetworkManager at the next restart" + (f": {network[0]}" if network else "") + ".")
+    if not moved:
+        return 0
+
+    new = []
+    for words, lines in found:
+        if words[:1] == ["iface"] and words[1] in moved:
+            continue
+        if words and words[0] in ("auto", "allow-hotplug"):
+            rest = [w for w in words[1:] if w not in moved]
+            if len(rest) < len(words) - 1:
+                lines = [" ".join([words[0], *rest]) + "\n"] if rest else []
+        new += lines
+    mode = INTERFACES.stat().st_mode & 0o777
+    if not BACKUP.exists():
+        write(BACKUP, text, mode)
+    write(INTERFACES, "".join(new), mode)
+    print("The old settings are in /etc/network/interfaces.before-lychee.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -37,9 +37,9 @@ The first plan was a distribution of its own, based on Debian. On 16 December 20
 | Package repository | **signed apt repository on GitHub Pages** | `https://mbgroen.github.io/LycheeDesktop/apt`, built and signed by GitHub Actions on every push to `main` (§5.2). |
 | Supported hardware | Pi 4, Pi 400, Pi 5, Pi 500, CM4, CM5 | What Raspberry Pi OS supports. **4 GB or more recommended.** |
 
-### 2.1 PCs and laptops (planned)
+### 2.1 PCs and laptops (beta)
 
-Lychee Desktop will also run on PCs and laptops with an AMD64 (x86-64) processor. The first preparation is built (*Ask what the computer has*, below) and it has been tried on a laptop (*Lychee starts on Debian only*); the steps are in the [backlog](backlog.md#pc). Only 64-bit: Debian 13 has no installer for 32-bit PCs any more. The PC version belongs to **Lychee Desktop 2**.
+Lychee Desktop will also run on PCs and laptops with an AMD64 (x86-64) processor. The first preparation is built (*Ask what the computer has*, below) and it has been tried on a laptop (*Lychee starts on Debian only*), and it installs with `install.sh` and the package `lychee-pc` (1.9.0, §5.1 and §5.2); the steps are in the [backlog](backlog.md#pc). Only 64-bit: Debian 13 has no installer for 32-bit PCs any more. The PC version belongs to **Lychee Desktop 2**.
 
 **The base is a plain Debian 13 (trixie) without a desktop, with packages from Debian only** (decided on 22 December 2026). Raspberry Pi also publishes packages for PCs, and adding that source was the other choice (route A, to be tried first until then). It is not used:
 
@@ -56,7 +56,7 @@ On a Raspberry Pi nothing changes: there the base stays Raspberry Pi OS Lite.
 |---|---|---|
 | `lychee-desktop` | both | The shell, themes, session and shared apps and helpers |
 | `lychee-pi` (1.6.0, §5.1) | Raspberry Pi | Pi Lab, Pi health, boot order and bootloader, `config.txt`, the interfaces, copying the whole system, and the packages of Raspberry Pi OS |
-| `lychee-pc` (item PC2) | PC | The packages a PC needs, sleep and hibernation, firmware updates |
+| `lychee-pc` (1.9.0, §5.1) | PC | The packages of Debian in place of those of Raspberry Pi OS, and moving the network to NetworkManager. Later sleep, hibernation and firmware updates |
 | `lychee-apps` | both | The basic apps, as now |
 
 **Ask what the computer has, not which processor it has** (1.5.0). `apps/common/hardware.py` is the only place that finds this out, from `/proc/device-tree`, `/sys` and the BIOS; pages, tiles and helpers never look at the model or architecture themselves (`tools/hardware-test.py` checks that).
@@ -80,7 +80,7 @@ What that hides now: without GPIO pins Pi Lab (Dock and Compass) and the case fa
 
 ![Lychee Desktop on a laptop with Debian](screenshots/pc-desktop.png)
 
-What takes the place of the packages Debian does not have (`tools/pc-trial/replacements`, the start of `lychee-pc`):
+What takes the place of the packages Debian does not have (the dependencies of `lychee-pc`, `packaging/pc.control.in`):
 
 | Raspberry Pi OS | On Debian |
 |---|---|
@@ -90,7 +90,9 @@ What takes the place of the packages Debian does not have (`tools/pc-trial/repla
 | `rpd-wallpaper`, `rpd-wallpaper-trixie` | Nothing: the landscape of the theme. Settings then offers no photos of its own, only those in Pictures |
 | `raspi-config-core` | Nothing yet: the settings of PC3 do nothing |
 | `raspi-utils-core`, `python3-lgpio` | Nothing: only for a Pi |
-| not named by us, but always there on a Pi | `appstream` (without it, and an `apt update` after it, Market has no apps), `python3-yaml` (Market), `qt6-image-formats-plugins` (WebP pictures in Music) |
+| `pi-greeter` | `lightdm-gtk-greeter`, when our own login screen does not start |
+| not named by us, but always there on a Pi | `appstream` (without it, and an `apt update` after it, Market has no apps) and `python3-yaml` (Market), now named by `lychee-desktop`; `accountsservice` (the language of each person) |
+| not on a Pi either | `qt6-image-formats-plugins` (WebP pictures in Music) |
 
 The scripts choose by looking whether PiXtrix is there, so on a Pi nothing changes.
 
@@ -101,11 +103,13 @@ The scripts choose by looking whether PiXtrix is there, so on a Pi nothing chang
 - Title bars have one soft colour instead of a gradient, and the list of Alt+Tab is not in our style (other names in `themerc`).
 - It does not start where it cannot make a socket for Xwayland; only a test needed that.
 
-**NetworkManager and Wi-Fi.** Installing `network-manager` does not touch a connection in `/etc/network/interfaces`: NetworkManager leaves such a card alone (*unmanaged*), so Wi-Fi goes on working but Lychee shows none. It has to be moved. `tools/pc-trial/net-switch` does that with a way back (see [Testing on a PC](testing-on-the-pc.md#lychee-on-the-test-pc)).
+**NetworkManager and Wi-Fi.** Installing `network-manager` does not touch a connection in `/etc/network/interfaces`, where Debian's installer puts it: NetworkManager leaves such a card alone (*unmanaged*), so Wi-Fi goes on working but Lychee shows none. `install.sh` therefore runs `lychee-netmove` (package `lychee-pc`). It moves only what is certain to work the same: a cable or Wi-Fi card that gets its address by itself, Wi-Fi with a WPA password or without one. Anything else (a fixed address, a bridge, WEP, commands of its own) stays, and it says so. It checks that NetworkManager reads the name and password the same way before it changes the file, and keeps the old one as `interfaces.before-lychee`. The move happens at the next restart, so an SSH connection does not break off during the install. `tools/netmove-test.py` tests it.
 
 **Remote access.** Debian's `wayvnc` is only the program. The service, the keys and the password check are Raspberry Pi's, so the VNC switch does nothing on Debian (PC3). The trial has a small service of its own.
 
-**Not tried yet:** our login screen (the trial logs in by itself; the fallback `pi-greeter` does not exist on Debian), sleep, and Bluetooth devices.
+**The login screen.** Ours is used on a PC too. When it does not start, `session/greeter/autostart` starts `pi-greeter` or, where that is not there, `lightdm-gtk-greeter`: an X11 program, so through Xwayland, without a title bar (`rc.xml`), since closing it would leave an empty screen. This was tried off-screen on the laptop with a login screen that fails and a pretend LightDM.
+
+**Not tried yet:** our login screen on a real PC (the test laptop logs in by itself), sleep, and Bluetooth devices.
 
 **Known differences** (package lists of 22 December 2026):
 
@@ -404,7 +408,7 @@ The repository itself is English: code, comments, file names, commands and docum
 
 ### 5.1 The package
 
-Three packages (architecture `all`), all built by `packaging/build.sh` with the same version: `lychee-desktop`, the desktop, `lychee-pi`, what only a Raspberry Pi needs, and `lychee-apps`, the basic apps (both below). `lychee-desktop` holds:
+Four packages (architecture `all`), all built by `packaging/build.sh` with the same version: `lychee-desktop`, the desktop, `lychee-pi`, what only a Raspberry Pi needs, `lychee-pc`, what only a PC needs, and `lychee-apps`, the basic apps (all below). `lychee-desktop` holds:
 
 | Where | What |
 |---|---|
@@ -414,11 +418,11 @@ Three packages (architecture `all`), all built by `packaging/build.sh` with the 
 | `/etc/apt/apt.conf.d/60lychee-app-icons` | Fetches the icons of the software catalogue, and the lists of software once a day |
 | `/etc/sudoers.d/lychee-desktop` | Lets the sudo group run exactly those helper commands without a password |
 | `/usr/share/wayland-sessions/lychee.desktop` | The session `lychee`, which the login system starts |
-| `/usr/share/xgreeters/lychee-greeter.desktop` | The login screen, in a labwc of its own. It runs `apps/greeter/greeter.py` as the user lightdm (through python3-gi and gir1.2-lightdm-1); if that does not start, pi-greeter takes over. On the first start of an image it runs Setup instead (§3.3) |
+| `/usr/share/xgreeters/lychee-greeter.desktop` | The login screen, in a labwc of its own. It runs `apps/greeter/greeter.py` as the user lightdm (through python3-gi and gir1.2-lightdm-1); if that does not start, pi-greeter takes over, or lightdm-gtk-greeter on a PC (§2.1). On the first start of an image it runs Setup instead (§3.3) |
 | `/var/lib/lychee/greeter` | The theme the login screen shows: the last one chosen, by name, or with all its colours when it is one of your own (written by `lychee-system greeter-theme`) |
 | `/etc/apt/sources.list.d/lychee.sources` and `/usr/share/keyrings/lychee-archive-keyring.asc` | Our package repository and its key, so updates keep coming |
 
-The package depends on Quickshell, labwc, the login system, wayvnc, PySide6 and the rest, and on `lychee-pi`; it recommends `lychee-apps`. On install it makes Lychee the session in `lightdm.conf` (also for automatic login), sets its own login screen and lets the Pi start to the desktop. Splitting it into several packages (shell, session, themes, our own apps) can come later if it helps.
+The package depends on Quickshell, labwc, the login system, wayvnc, PySide6 and the rest, and on `lychee-pi` or `lychee-pc`; it recommends `lychee-apps`. On install it makes Lychee the session in `lightdm.conf` (also for automatic login), sets its own login screen and lets the computer start to the desktop. Splitting it into several packages (shell, session, themes, our own apps) can come later if it helps.
 
 **`lychee-pi`** (1.6.0) holds what only a Raspberry Pi needs. The list is `packaging/pi.files`; `build.sh` puts those files in this package instead of in `lychee-desktop`, in the same places:
 
@@ -429,9 +433,11 @@ The package depends on Quickshell, labwc, the login system, wayvnc, PySide6 and 
 | `lychee-boot` (boot order, bootloader updates), `lychee-bootconfig` (`config.txt`, rotation at startup), `lychee-interface` (I²C, SPI, serial, 1-Wire), `lychee-copy` (the system to another disk) | `/usr/libexec/lychee` |
 | The sudo rules of those helpers | `/etc/sudoers.d/lychee-pi` |
 
-It depends on `raspi-config-core`, `raspi-utils-core`, `bluez-firmware` and `python3-lgpio`, and recommends Raspberry Pi Connect, `pi-bluetooth`, the camera tools and what Pi Lab's examples use. Three things of `lychee-system` that only a Pi has (the case fan, the current for USB, the overlay file system) are still in `lychee-desktop`; that helper refuses them elsewhere.
+It depends on `raspi-config-core`, `raspi-utils-core`, `bluez-firmware` and `python3-lgpio`, and since 1.9.0 on the packages of Raspberry Pi OS that the desktop uses (`rpd-common`, the PiXtrix theme and icons, the wallpapers), and recommends Raspberry Pi Connect, `pi-bluetooth`, the camera tools and what Pi Lab's examples use. Three things of `lychee-system` that only a Pi has (the case fan, the current for USB, the overlay file system) are still in `lychee-desktop`; that helper refuses them elsewhere.
 
-`lychee-desktop` *depends* on `lychee-pi | lychee-pc` of exactly its own version (`lychee-pc` comes with item PC2), and `lychee-pi` on `lychee-desktop` of that version, so the two never get out of step. Depends and not Recommends, because `apt-get upgrade` never installs a new package: with a recommendation it would take Pi Lab and the helpers away. Market never removes `lychee-pi`.
+`lychee-desktop` *depends* on `lychee-pi | lychee-pc` of exactly its own version and those two on `lychee-desktop` of that version, so the two never get out of step. Depends and not Recommends, because `apt-get upgrade` never installs a new package: with a recommendation it would take Pi Lab and the helpers away. Market never removes `lychee-pi` or `lychee-pc`.
+
+**`lychee-pc`** (1.9.0) holds what only a PC needs: the list `packaging/pc.files`, now only `lychee-netmove` (§2.1), and as dependencies the packages of Debian that take the place of those of Raspberry Pi OS (table in §2.1). It cannot be installed next to `lychee-pi`. It has no sudo rules yet.
 
 **`lychee-apps`** is a metapackage: it holds no files of its own and only *recommends* Chromium (with `rpi-chromium-mods`), Mousepad, VLC and Geany or VS Code. Recommends rather than depends, so removing one app does not remove `lychee-apps` and leave the others to `apt autoremove`. Files (PCManFM) and the terminal (LXTerminal) come with `rpd-common`, which the desktop depends on. Who does not want the apps installs `lychee-desktop` with `--no-install-recommends` (which leaves out the other recommendations too) or removes `lychee-apps`.
 
@@ -452,9 +458,19 @@ Because `lychee-pi` is new to such a Pi, its recommendations are installed too: 
 curl -fsSL https://mbgroen.github.io/LycheeDesktop/install.sh | sudo sh
 ```
 
-`install.sh` turns on Debian trixie-backports (for Quickshell; Debian only installs from it what you explicitly ask for) and our own package repository, then installs `lychee-desktop` and `lychee-pi`, which bring `lychee-apps`. With a `.deb` file as its argument it installs that file instead, together with the `lychee-pi` of the same version, which must lie next to it, and `lychee-apps` when it is there. It refuses a Pi that has the Raspberry Pi desktop (`rpd-wayland-core` or `rpd-x-core`).
+`install.sh` turns on Debian trixie-backports (for Quickshell; Debian only installs from it what you explicitly ask for) and our own package repository, then installs `lychee-desktop` with `lychee-pi` or `lychee-pc`, which bring `lychee-apps`. With a `.deb` file as its argument it installs that file instead, together with the `lychee-pi` or `lychee-pc` of the same version, which must lie next to it, and `lychee-apps` when it is there.
 
-The package repository lives on the `gh-pages` branch and is published with GitHub Pages. On every push to `main`, GitHub Actions (`.github/workflows/package-repository.yml`) builds the packages, adds them to the repository (the last 5 versions of each stay), and signs it with the `LYCHEE_APT_KEY` secret (`packaging/repository.sh`). The public key is in `packaging/lychee-archive-keyring.asc`; the private key is kept outside the repository.
+It looks at the system, not the model, since the image is made on a computer that is no Pi:
+
+| System | Package | Refused when |
+|---|---|---|
+| Raspberry Pi OS (`/etc/rpi-issue`), arm64 or armhf | `lychee-pi` | It has the Raspberry Pi desktop (`rpd-wayland-core` or `rpd-x-core`) |
+| Debian 13, amd64 | `lychee-pc` | It has a desktop: a session in `/usr/share/xsessions` or `wayland-sessions` other than those Lychee's own packages bring |
+| Anything else | | Always |
+
+It refuses before it changes anything. On a PC it works with `wget` when there is no `curl`, runs `lychee-netmove`, fetches the package lists once more (for Market), and says how to become an administrator when nobody is in the group `sudo`, as happens when a root password was set in Debian's installer. `tools/pc-package-test.sh` tests this on a bare Debian in Docker.
+
+The package repository lives on the `gh-pages` branch and is published with GitHub Pages. On every push to `main`, GitHub Actions (`.github/workflows/package-repository.yml`) builds the packages, adds them to the repository (the last 5 versions of each stay, for arm64, armhf and amd64; a PC does not see `lychee-pi` there, nor a Pi `lychee-pc`, so apt cannot choose the wrong one), and signs it with the `LYCHEE_APT_KEY` secret (`packaging/repository.sh`). The public key is in `packaging/lychee-archive-keyring.asc`; the private key is kept outside the repository.
 
 ### 5.3 Only on Raspberry Pi OS Lite
 
@@ -511,7 +527,7 @@ LycheeDesktop/
 │   ├── greeter/            the login screen
 │   ├── market/             Market (QML + Python)
 │   └── music/              Music: radio, your own music, media servers
-├── packaging/              the packages (pi.files: what goes in lychee-pi), the package repository and the installer
+├── packaging/              the packages (pi.files and pc.files: what goes in lychee-pi and lychee-pc), the package repository and the installer
 ├── tools/                  helper scripts for the test Pi
 ├── docs/                   this document and more
 └── .github/workflows/      building and publishing the package

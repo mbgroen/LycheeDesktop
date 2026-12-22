@@ -1,4 +1,4 @@
-# VNC for the trial. Debian's wayvnc is only the program; on a Pi, Raspberry Pi OS brings the
+# VNC for the test PC. Debian's wayvnc is only the program; on a Pi, Raspberry Pi OS brings the
 # service, keys and password check. The name is the same, so the shell sees that it is on.
 # It runs as the user whose screen it shows, and only that user's password is accepted.
 [Unit]

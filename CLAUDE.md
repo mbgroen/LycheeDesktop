@@ -56,7 +56,7 @@ A feature is not finished until its documentation is, in the same pull request:
 - Root helpers: `session/lychee-*` (Python or sh), installed to
   `/usr/libexec/lychee`; a new helper goes in the list in `packaging/build.sh`.
   Their sudo rules are `session/<helper>.sudoers` (all joined into one file).
-  What only a Pi needs is listed in `packaging/pi.files` and goes in the package `lychee-pi`.
+  What only a Pi needs is listed in `packaging/pi.files` and goes in the package `lychee-pi`; for a PC `pc.files` and `lychee-pc`.
   A helper checks every value itself. Never add a password-free sudo rule
   that lets someone become root or an administrator (see `lychee-users`).
 - Apps run a helper through `run_helper` in `apps/common/lychee_app.py`.
@@ -117,7 +117,9 @@ A feature is not finished until its documentation is, in the same pull request:
 
 ## Testing on a PC (`docs/testing-on-the-pc.md`)
 - `ON=pc tools/<script>` runs a tool on the test PC of `tools/pc.env` (not committed; copy it into a new worktree).
-- `tools/pc-trial.sh` puts Lychee on a bare Debian 13; what needs sudo it shows, for a Terminal tab.
+- `ON=pc tools/package.sh && ON=pc tools/install-test.sh` builds and installs the packages there (sudo: Terminal tab).
+- `tools/pc-package-test.sh` tests the installer and `lychee-pc` on a bare Debian in Docker (a minute; `real` installs everything, long);
+  `tools/netmove-test.py` tests moving the network to NetworkManager, on this Mac.
 
 ## Saving tokens
 - Send command output through `tail`, `grep` or `head`; send noisy logs
