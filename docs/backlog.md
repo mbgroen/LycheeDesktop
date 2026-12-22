@@ -18,7 +18,7 @@ What is still to do and what is done, for the Raspberry Pi and for PCs (AMD64). 
 - **The model column is a hint:** Sonnet for ordinary pages, Opus for root helpers, security and anything that writes to disks.
 - **An item keeps its number.** A new Shared or Raspberry Pi item gets the next free number (they share one series), a new PC item the next PC number. When it is merged, move it to [Done](#done) with its version.
 
-**Order:** PC1 is next (33 and 34, which made room for the PC, are done). What PC1 finds may change the rest of the PC list. After that, Shared, Raspberry Pi and PC items can take turns.
+**Order:** PC2 is next, then PC3 (PC1 is done: Lychee starts on Debian). Shared, Raspberry Pi and PC items can take turns.
 
 ## To do
 
@@ -45,14 +45,13 @@ What is still to do and what is done, for the Raspberry Pi and for PCs (AMD64). 
 
 ### PC
 
-Debian 13 (trixie) for amd64, on PCs and laptops (§2.1). This list replaces item 29 (x86-64). The steps: **1** it starts and works, **2** it is good on a laptop, **3** it is ready for others. PC1 is tried on a real laptop, installed from a distance ([Testing on a PC](testing-on-the-pc.md)); step 2 needs that laptop too.
+Debian 13 (trixie) for amd64, on PCs and laptops (§2.1). This list replaces item 29 (x86-64). The steps: **1** it starts and works, **2** it is good on a laptop, **3** it is ready for others. It is tried on a real laptop, installed from a distance ([Testing on a PC](testing-on-the-pc.md)); what works there now is in §2.1.
 
 | # | Item | What | Where | Model | Step | State |
 |---|---|---|---|---|---|---|
-| PC1 | **A trial on a bare Debian** | Does Lychee start on Debian 13 (trixie) without a desktop, on a real laptop, with packages from Debian only (decided, §2.1)? Find out whether labwc 0.8.3 is new enough, and find a replacement for each package that only Raspberry Pi has. The result is that list and `docs/testing-on-the-pc.md`; the tools in `tools/` learn to reach a PC | `packaging/control.in`, `session/lychee-session`, `tools/lib.sh` | Opus (research first) | 1 | started: Debian 13 is on the laptop, installed from a distance (`tools/pc-install/`); Lychee is not tried on it yet |
-| PC2 | **The `lychee-pc` package and the installer** | What only a PC needs, in a package of its own; `install.sh` recognises Debian on a PC and refuses one with another desktop; `amd64` in our package repository | `packaging/`, §5.1, §5.2 | Opus | 1 | planned |
-| PC3 | **Settings without `raspi-config`** | How much of this is needed follows from PC1. Name, language, keyboard, Wi-Fi country, automatic login, start to desktop or console, startup picture, SSH and VNC, the Debian way. On a Pi, `raspi-config` stays | `session/lychee-system`, `lychee-access`, `lychee-setup`, `settings.py` | Opus (root helpers) | 1 | planned |
-| PC4 | **Common PC hardware** | On real computers: graphics of Intel and AMD, Wi-Fi and Bluetooth firmware, sound; what to do with NVIDIA (research first) | `lychee-pc`, `session/lychee-session` | Opus | 1 | planned |
+| PC2 | **The `lychee-pc` package and the installer** | What only a PC needs, in a package of its own; `install.sh` recognises Debian on a PC and refuses one with another desktop; `amd64` in our package repository. From PC1: the dependencies of `tools/pc-trial/replacements`; the packages of Raspberry Pi OS move from `lychee-desktop` to `lychee-pi`; Wi-Fi from `/etc/network/interfaces` to NetworkManager; our login screen, and what replaces `pi-greeter` when it does not start | `packaging/`, §5.1, §5.2 | Opus | 1 | planned |
+| PC3 | **Settings without `raspi-config`** | All of it is needed (PC1): Settings shows these wrong and the switches do nothing. Name, language, keyboard, Wi-Fi country, automatic login, start to desktop or console, startup picture, SSH and VNC, the Debian way; for VNC also the service, keys and password check that Raspberry Pi adds to `wayvnc` (a first version: `tools/pc-trial/wayvnc.service`). On a Pi, `raspi-config` stays | `session/lychee-system`, `lychee-access`, `lychee-setup`, `settings.py` | Opus (root helpers) | 1 | planned |
+| PC4 | **Common PC hardware** | On real computers: graphics of Intel (one old laptop works, PC1) and AMD, Wi-Fi and Bluetooth firmware, sound; what to do with NVIDIA (research first) | `lychee-pc`, `session/lychee-session` | Opus | 1 | planned |
 | PC5 | **Battery** | Charge and time left in the top bar and quick panel, warnings when it is low, power profiles (UPower, power-profiles-daemon). Shown wherever there is a battery | `shell/`, Settings → Power and lock | Sonnet | 2 | planned |
 | PC6 | **Sleep and the lid** | Sleep by the menu, the idle time and the power button; what closing the lid does, also with an external screen; locked before it sleeps | `shell/LockScreen.qml`, Settings → Power and lock | Opus | 2 | planned |
 | PC7 | **Laptop keys and touchpad** | Keys for brightness, sound, media and flight mode, with a picture on the screen; tapping, scrolling and gestures of the touchpad | `session/labwc`, `shell/`, Settings → Mouse and keyboard | Sonnet | 2 | planned |
@@ -62,6 +61,7 @@ Debian 13 (trixie) for amd64, on PCs and laptops (§2.1). This list replaces ite
 | PC11 | **Copying the whole system** | Backup → Whole system for a PC: UEFI, GRUB, and disks above 2 TB | `session/lychee-copy` | Opus (erases disks) | 3 | planned |
 | PC12 | **Installer on a USB stick** | An image that starts from USB, installs Debian with Lychee, and continues in Setup. Look into `live-build` with Calamares, and Debian's own installer; built by GitHub for every release | `tools/`, `.github/workflows/`, §5.4 | Opus (research first; erases disks) | 3 | planned |
 | PC13 | **Public beta on PCs** | Testing with others on several laptops and PCs; a list of what works. After this the PC version is no longer called beta | `docs/` | Sonnet | 3 | planned |
+| PC14 | **labwc 0.8.3** | What the older labwc of Debian does not know (§2.1): *Show desktop* (perhaps by the shell), snapping to a quarter, the look of the Alt+Tab list and the title bars. Or hide the shortcuts it cannot do | `session/labwc`, `session/lychee-labwc`, `themes/lychee/labwc` | Sonnet | 1 | planned |
 
 ## Done
 
@@ -104,3 +104,4 @@ The numbered items (10 was split into 13 to 17):
 | 32 | **Know the hardware** | One shared piece of code says what this computer has (which Pi, GPIO pins, battery, lid, backlight, touchpad, fan); the shell, the apps and the root helpers ask it, and hide or refuse what does not apply. A pretend computer can be chosen for tests (§2.1) | 1.5.0 |
 | 33 | **The `lychee-pi` package** | What only a Pi needs in a package of its own: Pi Lab, Pi health, the boot, `config.txt` and interface helpers with their sudo rules, copying the whole system, and the Raspberry Pi packages. A Pi that updates gets it by itself; plain `apt-get upgrade` waits and loses nothing (§5.1). The home folder backup became a helper of its own, `lychee-backup` | 1.6.0 |
 | 34 | **Neutral wording** | Interface text, translations and help say “computer” instead of “Pi”, so they are right on every computer; names of Raspberry Pi products and models stay, and Pi Lab too (§2.1) | 1.7.0 |
+| PC1 | **A trial on a bare Debian** | Lychee starts on Debian 13 with packages from Debian only, on a real laptop: the replacements, what labwc 0.8.3 lacks, and moving Wi-Fi to NetworkManager (§2.1). `ON=pc` lets the tools reach a PC | 1.8.0 |

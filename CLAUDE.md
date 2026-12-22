@@ -115,6 +115,10 @@ A feature is not finished until its documentation is, in the same pull request:
 - A new SSH host key usually means a fresh install; ask before accepting it.
 - Check QML with `qmllint <file>` (exit 0) and Python with `python3 -m py_compile`.
 
+## Testing on a PC (`docs/testing-on-the-pc.md`)
+- `ON=pc tools/<script>` runs a tool on the test PC of `tools/pc.env` (not committed; copy it into a new worktree).
+- `tools/pc-trial.sh` puts Lychee on a bare Debian 13; what needs sudo it shows, for a Terminal tab.
+
 ## Saving tokens
 - Send command output through `tail`, `grep` or `head`; send noisy logs
   (dbus, portals, labwc) to /dev/null. Read files in parts, not whole.

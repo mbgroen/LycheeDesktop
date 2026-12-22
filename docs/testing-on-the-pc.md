@@ -70,6 +70,42 @@ The disc must stay in the drive: the installer reads parts of itself from it. No
 
 Dell Latitude E6420 (Intel i5-2520M, Intel graphics, Wi-Fi Intel 6205, 16 GB, 250 GB SSD, UEFI). Debian 13.8 was put on it this way on 22 December 2026, over Wi-Fi, in eight minutes, and it came back by itself after two restarts. The emergency installer has been taken off it.
 
+It now runs Lychee (below), with Wi-Fi in NetworkManager.
+
 ### Trying it without a laptop
 
 `tools/pc-install/qemu-test.sh disc.iso EFI` does all of this on a pretend computer in QEMU, with a cable instead of Wi-Fi: going back to the old system, a hanging installer, a power cut halfway, the finished Debian, and a Debian without a network. `EFI` is a copy of `/boot/efi/EFI` of an Ubuntu computer.
+
+## Lychee on the test PC
+
+`tools/pc-trial.sh` puts Lychee on a PC with a bare Debian 13, with packages from Debian only, until item PC2 makes a real package. It is for a test computer: it **logs in by itself**, without a password.
+
+1. Copy `tools/pc.env.example` to `tools/pc.env` and fill in the PC. That file is not committed.
+2. Build the trial package on the PC:
+
+   ```bash
+   tools/pc-trial.sh
+   ```
+
+3. It shows the commands to run on the PC, with `sudo`:
+
+   | Command | What it does |
+   |---|---|
+   | `on-pc.sh install …` | Adds trixie-backports, installs Lychee and what it needs, and starts it on the screen |
+   | `on-pc.sh vnc …` | VNC to that screen, with the name and password of the user |
+   | `on-pc.sh network` | Moves Wi-Fi from `/etc/network/interfaces` to NetworkManager |
+
+4. Start `tools/pc-trial.sh reached` on your own computer at the same time as `on-pc.sh network`. It logs in over the new connection and says that it works.
+
+The way back of the network step: when nobody says within 10 minutes that the PC can be reached, it puts the old settings back and restarts. After the first yes it restarts and asks once more. A power cut in between also leads back. On the test laptop both checks were passed at once; the way back was tested with pretend commands only.
+
+### The tools on a PC
+
+With `ON=pc` the tools for the test Pi work on the PC of `tools/pc.env`:
+
+```bash
+ON=pc tools/to-pi.sh
+ON=pc tools/settings-nav-test.sh
+```
+
+Not for a PC: `boot.sh`, `prepare-pi.sh`, `package.sh install`, `login-session.sh install`, `overlay-test.sh`, `overlay-restart-test.sh`, `copy-test.sh` and `apps-test.sh`.

@@ -39,7 +39,8 @@ check("an application", group("vlc"), "apps")
 check("part of an application", group("vlc-plugin-base"), "apps")
 check("the system", group("libc6"), "system")
 
-# ---- the bootloader ----
+# ---- the bootloader (also tested on a PC, which has none) ----
+real_computer, market.computer = market.computer, lambda: {**real_computer(), "bootloader": True}
 tmp = Path(tempfile.mkdtemp())
 market.BOOTLOADER_WAITS = tmp / "waits"
 answer = ["BOOTLOADER: update available\n CURRENT: x (1793836800)\n  LATEST: y (1796169600)\n", 1]
@@ -51,6 +52,7 @@ check("bootloader up to date", market.bootloader(), {})
 market.BOOTLOADER_WAITS.touch()
 check("bootloader waits for a restart", market.bootloader()["waiting"], True)
 market.subprocess.run = real_run
+market.computer = real_computer
 
 # ---- updating only some packages ----
 helper = load_helper()

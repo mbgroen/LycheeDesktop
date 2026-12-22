@@ -206,7 +206,7 @@ Step by step, with what to do when something doesn't work: [Getting started with
 - [Technical design](docs/technical-design.md): the parts, how they fit together, and the decisions.
 - [Backlog](docs/backlog.md): what is still to do and what is done, for the Raspberry Pi and for PCs.
 - [Testing on the Pi](docs/testing-on-the-pi.md): trying changes on a Raspberry Pi.
-- [Testing on a PC](docs/testing-on-the-pc.md): the test laptop, and installing Debian on it from a distance.
+- [Testing on a PC](docs/testing-on-the-pc.md): the test laptop, installing Debian on it from a distance, and trying Lychee on it.
 - [Workflow](docs/workflow.md): branches, pull requests and versions.
 - [Concept and mock-ups](https://claude.ai/artifact/Sxy8yPUpuwjBitMoq8neu1): the design Lychee Desktop grew from.
 

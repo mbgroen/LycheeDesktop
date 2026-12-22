@@ -18,14 +18,15 @@ export there=$1; shift
 export apps="$*" LANG=en_GB.UTF-8 HOME=$there/home XDG_RUNTIME_DIR=$there/run
 unset DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY DISPLAY
 mkdir -p $there/out $HOME; mkdir -m 700 $XDG_RUNTIME_DIR
-# unshare: no network at all, the help has to work without it
-unshare --map-current-user --net timeout -k 5 200 dbus-run-session -- bash -c '
+# unshare: no network at all, the help has to work without it (only for the app: labwc 0.8.3
+# of Debian does not start in it)
+timeout -k 5 200 dbus-run-session -- bash -c '
   WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER=pixman labwc >/dev/null 2>&1 & labwc=$!
   for i in $(seq 30); do d=$(ls $XDG_RUNTIME_DIR | grep -m1 "^wayland-[0-9]*$"); [ -n "$d" ] && break; sleep 0.2; done
   export WAYLAND_DISPLAY=$d QT_QPA_PLATFORM=wayland
   wlr-randr --output HEADLESS-1 --custom-mode 1200x800 >/dev/null 2>&1
   for app in $apps; do for lang in en nl de; do
-      LANGUAGE=$lang timeout 40 python3 -B $there/check.py $there $app $there/out 2>>$there/errors.log || echo "FAIL $app $lang: did not finish"
+      LANGUAGE=$lang timeout 40 unshare --map-current-user --net python3 -B $there/check.py $there $app $there/out 2>>$there/errors.log || echo "FAIL $app $lang: did not finish"
   done; done
   kill $labwc' < /dev/null 2>/dev/null
 grep -E "Traceback|Error|\.qml:[0-9]+" $there/errors.log 2>/dev/null | grep -v portal | sort | uniq -c | head -15 || true

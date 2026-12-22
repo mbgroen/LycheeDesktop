@@ -32,6 +32,9 @@ KEY = re.compile(r"^(?:[WCAS]-)*[A-Za-z0-9_]+$")
 APP_DIRS = [HOME / ".local" / "share" / "applications", Path("/usr/local/share/applications"),
             Path("/usr/share/applications"), Path("/var/lib/flatpak/exports/share/applications")]
 
+# The icons and pointer of Raspberry Pi OS; Debian does not have them
+PIXTRIX = Path("/usr/share/icons/PiXtrix")
+
 # The choices and the values labwc understands, with the default first.
 DEFAULTS = {
     "pointerSpeed": 0.0,        # -1 (slow) … 1 (fast)
@@ -214,6 +217,9 @@ def main():
     rc = re.sub(r'(<font place="[^"]*" name="[^"]*" size=")(\d+)(")',
                 lambda m: f"{m.group(1)}{round(int(m.group(2)) * text)}{m.group(3)}", rc)
     env = (SOURCE / "environment").read_text()
+    if not PIXTRIX.is_dir():
+        rc = rc.replace("<icon>PiXtrix</icon>", "<icon>Papirus</icon>")
+        env = env.replace("XCURSOR_THEME=PiXtrix", "XCURSOR_THEME=Adwaita")
     env = "\n".join(l for l in env.splitlines() if not l.startswith("XCURSOR_SIZE="))
     env += f"\nXCURSOR_SIZE={c['cursorSize']}\n"
     env += sticky_environment(extra.get("stickyKeys") is True)
