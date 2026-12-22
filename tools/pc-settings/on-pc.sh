@@ -4,6 +4,7 @@ set -u
 [ "$(id -u)" = 0 ] || { echo "Run this with sudo." >&2; exit 1; }
 here="$(cd "$(dirname "$0")" && pwd)"
 H=/usr/libexec/lychee
+export PYTHONDONTWRITEBYTECODE=1    # or the folder of this test cannot be removed afterwards
 failed=0
 ok() { echo "ok    $*"; }
 no() { echo "FAIL  $*"; failed=1; : > "$here/failed"; }     # the file: also from a part that runs beside the others
@@ -85,7 +86,8 @@ viewer() { python3 "$here/viewer.py" "$1" "$person"; }
 since="$(date '+%Y-%m-%d %H:%M:%S')"
 shows() {   # waits until the service says that it shows this
     for _ in $(seq 40); do
-        journalctl -q -u lychee-vnc --since "$since" -o cat | grep Shows | tail -n 1 | grep -q "$1" && return 0
+        # (only of the service as it runs now: after a restart the old one said the same a moment ago)
+        journalctl -q "_SYSTEMD_INVOCATION_ID=$(systemctl show -p InvocationID --value lychee-vnc)" -o cat | grep Shows | tail -n 1 | grep -q "$1" && return 0
         sleep 1
     done
     return 1
@@ -101,6 +103,12 @@ is "after logging out: the login screen" shows "login screen"
 sleep 5
 is "with a password: a picture of the login screen" viewer picture
 is "not with a wrong password" env VNC_PASSWORD=wrong python3 "$here/viewer.py" refused "$person"
+# From one login screen to the next, next to an app that looks around and hangs up: who may see both stays
+python3 "$here/viewer.py" through "$person" 25 > "$here/through" 2>&1 & through=$!
+sleep 3
+for _ in 1 2 3; do python3 -c 'import socket; s = socket.create_connection(("127.0.0.1", 5900)); s.recv(12)'; done
+systemctl restart lightdm
+wait "$through"; is "who may see the next screen stays connected" grep -q stayed "$here/through"
 viewer stay > "$here/stay" 2>&1 & viewer=$!
 sleep 3
 is "a second viewer next to it" viewer picture

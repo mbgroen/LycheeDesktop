@@ -3,12 +3,16 @@ VNC_PASSWORD, and as VNC apps do has a second connection that is still
 logging in at the same time.
    viewer.py picture NAME    exit 0 when it gets a picture with something on it
    viewer.py stay NAME       stays until it is sent away
+   viewer.py through NAME S  exit 0 when it still gets pictures after S seconds, whatever changes
    viewer.py refused NAME    exit 0 when it may not come in"""
 import os
 import socket
-import ssl
 import struct
 import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from rsa_aes import Encrypted                       # noqa: E402
 
 what, name = sys.argv[1], sys.argv[2].encode()
 password = os.environ["VNC_PASSWORD"].encode()
@@ -32,19 +36,14 @@ try:
     s = socket.create_connection(address, 10)
     get(12)
     s.sendall(b"RFB 003.008\n")
-    if 19 not in get(get(1)[0]):
+    offered = get(get(1)[0])
+    if 19 in offered:                               # see settings() in session/lychee-vnc
+        sys.exit("offers the login with a certificate, on which Debian's wayvnc crashes later")
+    if 129 not in offered:
         sys.exit("no encrypted login with a name")
-    s.sendall(b"\x13")                              # VeNCrypt 0.2, with a certificate and a name
-    get(2)
-    s.sendall(b"\0\2")
-    get(1)
-    get(4 * get(1)[0])
-    s.sendall(struct.pack(">I", 262))
-    get(1)
-    tls = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
-    tls.check_hostname, tls.verify_mode = False, ssl.CERT_NONE
-    s = tls.wrap_socket(s)
-    s.sendall(struct.pack(">II", len(name), len(password)) + name + password)
+    s.sendall(bytes([129]))
+    s = Encrypted(s)
+    s.login(name, password)
     refused = struct.unpack(">I", get(4))[0] != 0
     if refused or what == "refused":
         print("refused" if refused else "came in")
@@ -59,6 +58,31 @@ try:
         s.settimeout(60)
         while True:
             get(1)
+    if what == "through":
+        # As an app does: one whole picture, then only what changed. (Debian's wayvnc also crashes when it
+        # is busy with a picture at the very moment the screen goes away; asking all the time makes it so)
+        s.sendall(struct.pack(">BxHii", 2, 2, 0, -223) + struct.pack(">BBHHHH", 3, 0, 0, 0, width, height))
+        end = time.monotonic() + float(sys.argv[3])
+        s.settimeout(0.5)
+
+        def anything():
+            try:
+                if not s.recv(1 << 20):
+                    sys.exit("sent away")
+                return True
+            except TimeoutError:
+                return False
+        while time.monotonic() < end:
+            if not anything():                              # quiet: what there was has come
+                s.sendall(struct.pack(">BBHHHH", 3, 1, 0, 0, width, height))
+        while anything():
+            pass
+        s.sendall(struct.pack(">BBHHHH", 3, 0, 0, 0, 64, 64))
+        for _ in range(10):
+            if anything():
+                print("stayed")
+                sys.exit(0)
+        sys.exit("no picture any more")
     s.sendall(struct.pack(">BxxxBBBBHHHBBBxxx", 0, 32, 24, 0, 1, 255, 255, 255, 16, 8, 0))   # plain colours
     s.sendall(struct.pack(">BxHii", 2, 2, 0, -223))        # not packed, and tell when the size changes
     # The first picture can be an empty one of another size: a VNC app then asks for the next

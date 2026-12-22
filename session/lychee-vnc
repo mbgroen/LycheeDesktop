@@ -105,6 +105,29 @@ def hand_over(path, uid, group):
         os.close(fd)
 
 
+def settings(folder=Path("/etc/wayvnc")):
+    """The settings of /etc/wayvnc/config, without the login with a certificate (VeNCrypt).
+
+    A VNC app that does not trust our own certificate hangs up in the middle of that login.
+    Debian's wayvnc keeps such a viewer for ever, and crashes on it when the screen changes:
+    everybody was cut off at every login and logout. The other login (RSA-AES) is encrypted
+    too, and does not have this. Without a key for that one the settings stay as they are."""
+    lines = (folder / "config").read_text().splitlines()
+    values = dict(l.split("=", 1) for l in lines if "=" in l and not l.lstrip().startswith("#"))
+    if not values.get("rsa_private_key_file"):
+        return folder / "config"
+    relative = values.get("use_relative_paths") == "true"
+    new = []
+    for line in lines:
+        key, _, value = line.partition("=")
+        if key in ("private_key_file", "certificate_file", "use_relative_paths"):
+            continue
+        if key == "rsa_private_key_file" and relative:
+            line = f"{key}={folder / value}"        # this copy is in another folder
+        new.append(line)
+    return "\n".join(new) + "\n"
+
+
 class Wayvnc:
     """The running wayvnc and its control socket (JSON messages, wayvncctl(1))."""
 
@@ -121,8 +144,18 @@ class Wayvnc:
                 env["XKB_DEFAULT_" + key] = value
         except OSError:
             pass
+        config = settings()
+        if isinstance(config, str):
+            own = RUN / "config"
+            own.unlink(missing_ok=True)
+            fd = os.open(own, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            os.fchown(fd, 0, vnc.pw_gid)
+            os.fchmod(fd, 0o640)            # there can be a password in it
+            with os.fdopen(fd, "w") as out:
+                out.write(config)
+            config = own
         self.process = subprocess.Popen(
-            ["wayvnc", "--detached", "--config", "/etc/wayvnc/config", "--socket", str(CONTROL)],
+            ["wayvnc", "--detached", "--config", str(config), "--socket", str(CONTROL)],
             env=env, user=vnc.pw_uid, group=vnc.pw_gid, extra_groups=["shadow"], cwd="/")
         self.socket = socket.socket(socket.AF_UNIX)
         for _ in range(100):
