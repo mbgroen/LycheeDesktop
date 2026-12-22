@@ -109,7 +109,9 @@ The scripts choose by looking whether PiXtrix is there, so on a Pi nothing chang
 
 **The login screen.** Ours is used on a PC too. When it does not start, `session/greeter/autostart` starts `pi-greeter` or, where that is not there, `lightdm-gtk-greeter`: an X11 program, so through Xwayland, without a title bar (`rc.xml`), since closing it would leave an empty screen. This was tried off-screen on the laptop with a login screen that fails and a pretend LightDM.
 
-**Not tried yet:** our login screen on a real PC (the test laptop logs in by itself), sleep, and Bluetooth devices.
+Ours starts on the test laptop after logging out.
+
+**Not tried yet:** sleep, and Bluetooth devices.
 
 **Known differences** (package lists of 22 December 2026):
 

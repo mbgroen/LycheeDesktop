@@ -86,7 +86,7 @@ ON=pc tools/package.sh && ON=pc tools/install-test.sh
 
 The second one asks for the sudo password, so run it in a Terminal tab. On a PC that has no Lychee yet, use the installer with the packages that were built: `sudo sh ~/lychee-build/src/packaging/install.sh ~/lychee-build/out/lychee-desktop_….deb`. It moves Wi-Fi to NetworkManager at the next restart, without a way back when you can only reach the PC over that Wi-Fi: be near it.
 
-`tools/pc-vnc.sh` turns on VNC with the name and password of the user, until the switch in Settings works on a PC (PC3).
+`tools/pc-vnc.sh` turns on VNC with the name and password of the user, until the switch in Settings works on a PC (PC3). It does not show the login screen: after logging out, VNC comes back only when you log in on the PC itself or restart it.
 
 ### Without a PC
 
