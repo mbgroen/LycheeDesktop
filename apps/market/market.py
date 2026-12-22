@@ -25,6 +25,7 @@ sys.path.insert(0, str(HERE.parent / "common"))
 
 from PySide6.QtCore import QObject, QProcess, Property, Signal, Slot  # noqa: E402
 
+from hardware import computer   # noqa: E402
 from lychee_app import (HELPERS, Theme, _, forgets_changes, helper_problem, load_window, make_app, system_languages,   # noqa: E402
                         run_app, run_helper, time_format)
 
@@ -142,11 +143,13 @@ def pending_updates():
 def bootloader():
     """The Pi's bootloader: {} when there is nothing to do, else {"from", "to", "waiting"}.
     "waiting" means it is installed and works from the next restart. No root needed."""
+    if not computer()["bootloader"]:
+        return {}
     try:
         out = subprocess.run(["rpi-eeprom-update"], capture_output=True, text=True,
                              env=dict(os.environ, LC_ALL="C"))
     except OSError:
-        return {}       # no Pi
+        return {}
     waiting = BOOTLOADER_WAITS.exists()
     if out.returncode != 1 and not waiting:     # 1: a newer one is ready
         return {}

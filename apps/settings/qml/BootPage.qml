@@ -77,11 +77,12 @@ SettingsPage {
     // ---- what it starts from --------------------------------------------------
     Setting {
         title: qsTr("Starts from")
-        hint: fw.loading ? qsTr("Checking…")
+        hint: !computer.has.bootloader ? "" : fw.loading ? qsTr("Checking…")
             : fw.orderList && fw.orderList.length ? qsTr("The order it tries: %1.").arg(fw.orderList.join(" → ")) : ""
         Value { text: s.runsFrom || s.startedFrom || "—" }
     }
     Setting {
+        visible: computer.has.bootloader
         title: qsTr("Try first")
         hint: boot.busy === "order" ? qsTr("Writing the new order to the bootloader… This takes a few seconds.")
               : (fw.pendingList && fw.pendingList.length
@@ -91,15 +92,16 @@ SettingsPage {
             width: 300
             opacity: boot.busy === "order" || fw.loading ? 0.5 : 1
             options: [{ value: "sd", label: qsTr("SD card") },
-                      { value: "usb", label: s.pi5 ? qsTr("SSD or USB drive") : qsTr("USB drive") }]
+                      { value: "usb", label: computer.has.nvmeBoot ? qsTr("SSD or USB drive") : qsTr("USB drive") }]
             value: fw.pendingChoice || fw.choice || ""
             onPicked: (v) => { if (boot.busy === "" && !fw.loading) boot.setOrder(v) }
         }
     }
 
     // ---- the bootloader -------------------------------------------------------
-    Heading { text: qsTr("Bootloader") }
+    Heading { visible: computer.has.bootloader; text: qsTr("Bootloader") }
     Setting {
+        visible: computer.has.bootloader
         title: qsTr("Bootloader (EEPROM)")
         hint: fw.loading ? qsTr("Checking for updates…")
             : fw.written ? qsTr("A change is written to the bootloader and works when the Pi starts again.")
@@ -110,7 +112,7 @@ SettingsPage {
     }
     Setting {
         // a Pi 5 writes the bootloader at once: then there is nothing left to cancel
-        visible: !fw.loading && ((fw.pending && !fw.written) || (fw.available && !fw.pending))
+        visible: computer.has.bootloader && !fw.loading && ((fw.pending && !fw.written) || (fw.available && !fw.pending))
         title: fw.pending ? qsTr("Waiting for the next restart") : qsTr("Update the bootloader")
         hint: fw.pending ? qsTr("Cancel also cancels a new boot order that is waiting.")
                          : qsTr("Your settings, like the boot order, are kept.")
@@ -147,7 +149,7 @@ SettingsPage {
     Setting {
         visible: page.wanted !== ""
         title: qsTr("Does this Pi have good cooling?")
-        hint: (s.pi5 && !cfg.fan ? qsTr("No fan was found on this Pi.") + " " : "")
+        hint: (computer.has.pi5 && !cfg.fan ? qsTr("No fan was found on this Pi.") + " " : "")
               + qsTr("Use this only with a fan or a large cooler and a good power supply. If the Pi crashes, choose Normal again. If it no longer starts: put its SD card or SSD in another computer, open config.txt and remove the lines between the two Lychee Desktop marks.")
         Row {
             spacing: 8

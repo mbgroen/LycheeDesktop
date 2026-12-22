@@ -18,7 +18,7 @@ SettingsPage {
         Text { text: s.temp + " °C"; font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.DemiBold; color: theme.ink }
     }
     Setting {
-        visible: s.pi5 === true
+        visible: computer.has.pi5
         title: qsTr("More current for USB devices")
         hint: qsTr("Only with the official 27 W power supply, or one that gives 5 A. Then USB drives and other devices may use up to 1.6 A together.")
         Switch {
@@ -28,7 +28,7 @@ SettingsPage {
         }
     }
     Setting {
-        visible: s.pi5 === false
+        visible: computer.has.gpio && !computer.has.pi5
         title: qsTr("Case fan on a GPIO pin")
         hint: qsTr("For a simple fan that is switched by one GPIO pin. The fan of a Pi 5 needs no setting.")
         Switch {
@@ -38,7 +38,7 @@ SettingsPage {
         }
     }
     Setting {
-        visible: s.pi5 === false && s.fan === true
+        visible: computer.has.gpio && !computer.has.pi5 && s.fan === true
         title: qsTr("Fan pin and temperature")
         hint: qsTr("The GPIO pin of the fan, and from how warm it turns on.")
         Row {

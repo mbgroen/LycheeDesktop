@@ -23,7 +23,8 @@ from pathlib import Path
 
 from PySide6.QtCore import QDate, QLocale, QObject, QTime, QProcess, Property, Signal, Slot
 
-from lychee_app import HELPERS, IS_PI5, _, forgets_changes, helper_problem, run_helper
+from hardware import computer
+from lychee_app import HELPERS, _, forgets_changes, helper_problem, run_helper
 from udisks import belongs_to_system, formatting_flag
 
 CONFIG = Path.home() / ".config" / "lychee"
@@ -134,6 +135,9 @@ class Boot(QObject):
 
     def _read_firmware(self):
         """Slow (a second or two), so in a thread."""
+        if not computer()["bootloader"]:
+            self._loaded.emit({})
+            return
         fake = os.environ.get("LYCHEE_BOOT_FAKE")
         if fake:
             try:
@@ -260,7 +264,7 @@ class Boot(QObject):
         order = {"sd": 0, "nvme": 1, "usb": 2}
         disks.sort(key=lambda d: (not d["system"], order.get(d["kind"], 3)))
         self._disks, self._drives, self._targets = disks, drives, targets
-        self._state = {"pi5": IS_PI5, "startedFrom": kind_name(self._started_from()),
+        self._state = {"startedFrom": kind_name(self._started_from()),
                        "runsFrom": next((d["title"] for d in disks if d["system"]), "")}
 
     # -- the helper --------------------------------------------------------------
@@ -515,7 +519,7 @@ class Boot(QObject):
     def readConfig(self):
         """What the helper finds in config.txt and cmdline.txt; reading needs no root."""
         try:
-            state = json.loads(run(sys.executable, "-B", str(BOOTCONFIG), "show"))
+            state = json.loads(run(sys.executable, "-B", str(BOOTCONFIG), "show")) if computer()["pi"] else {}
         except ValueError:
             state = {}
         if state:

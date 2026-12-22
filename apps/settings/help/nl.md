@@ -72,7 +72,7 @@ Een apparaat dat je al hebt, kun je verbinden of verbreken, een andere naam geve
 
 ## Muis en toetsenbord
 <!-- pages: input -->
-Stel in hoe snel de aanwijzer beweegt en hoe snel je moet dubbelklikken, kies natuurlijk scrollen (zoals op een telefoon), wissel de knoppen voor linkshandig gebruik of zet tikken om te klikken aan op een touchpad. Voor het toetsenbord: hoe snel een ingedrukte toets gaat herhalen. De toetsenbord**indeling** vind je bij *Taal en regio*.
+Stel in hoe snel de aanwijzer beweegt en hoe snel je moet dubbelklikken, kies natuurlijk scrollen (zoals op een telefoon), wissel de knoppen voor linkshandig gebruik of zet, als er een touchpad is, tikken om te klikken aan. Voor het toetsenbord: hoe snel een ingedrukte toets gaat herhalen. De toetsenbord**indeling** vind je bij *Taal en regio*.
 
 ## Sneltoetsen
 <!-- pages: shortcuts -->

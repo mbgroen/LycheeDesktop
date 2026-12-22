@@ -14,7 +14,7 @@ from pathlib import Path
 HELPER = Path(__file__).resolve().parent.parent / "session" / "lychee-bootconfig"
 CONFIG = "# my file \xe9\ndtparam=audio=on\n[cm4]\notg_mode=1\n[pi5]\ndtoverlay=nospi10\n\n[all]\n".encode("latin-1")
 CMDLINE = "console=tty1 root=PARTUUID=1234-02 rootfstype=ext4 rootwait quiet splash\n"
-PI5, PI4, PI3 = "Raspberry Pi 5 Model B Rev 1.0", "Raspberry Pi 4 Model B Rev 1.4", "Raspberry Pi 3 Model B Rev 1.2"
+PI5, PI4, PI3 = "pi5", "pi4", "pi3"       # the pretend computers of apps/common/hardware.py
 bad = 0
 
 
@@ -32,7 +32,7 @@ class Pi:
 
     def run(self, *args):
         return subprocess.run([sys.executable, "-B", HELPER, *args], capture_output=True, text=True,
-                              env=dict(os.environ, LYCHEE_BOOTCONFIG_DIR=str(self.dir), LYCHEE_BOOTCONFIG_MODEL=self.model))
+                              env=dict(os.environ, LYCHEE_BOOTCONFIG_DIR=str(self.dir), LYCHEE_COMPUTER=self.model))
 
     def ok(self, *args):
         return self.run(*args).returncode == 0

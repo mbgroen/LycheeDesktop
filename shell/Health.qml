@@ -8,7 +8,8 @@ import Quickshell.Io
 // The firmware keeps track of this (vcgencmd get_throttled), but Raspberry Pi OS
 // hardly shows it. A weak power supply is the most common cause of vague problems.
 //
-// Also: clock speed, fan speed and (Pi 5) power use and supply voltage.
+// Also: clock speed, fan speed and (Pi 5) power use and supply voltage. Another computer
+// has only the clock and the fan: the warnings are about a Raspberry Pi.
 Singleton {
     id: root
 
@@ -24,13 +25,13 @@ Singleton {
     property real supplyVolts: -1    // -1 = unknown
     property bool usbLimited: false  // Pi 5: the power supply did not offer 5 A
 
-    readonly property bool isPi5: SystemInfo.model.indexOf("Pi 5") >= 0 || SystemInfo.model.indexOf("Pi 500") >= 0
 
     function bit(n) { return (flags >> n) & 1; }
 
     // Everything that is not right, worst first. level 2 = problem now, 1 = pay attention.
     readonly property var problems: {
         const p = [];
+        if (!Computer.isPi) return p;
         const t = SystemInfo.temperature;
         if (bit(0))
             p.push({ group: "power", level: 2, title: I18n.tr("Too little power"),
@@ -65,7 +66,7 @@ Singleton {
         command: ["sh", "-c",
             "echo T=$(vcgencmd get_throttled 2>/dev/null | cut -d= -f2);" +
             "echo C=$(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq 2>/dev/null);" +
-            "for h in /sys/class/hwmon/hwmon*; do [ \"$(cat $h/name)\" = pwmfan ] && echo F=$(cat $h/fan1_input); done;" +
+            "for f in /sys/class/hwmon/hwmon*/fan1_input; do [ -r \"$f\" ] && echo F=$(cat \"$f\") && break; done;" +
             "vcgencmd pmic_read_adc 2>/dev/null"]
         stdout: StdioCollector {
             onStreamFinished: root.parse(text)
@@ -76,7 +77,7 @@ Singleton {
         id: usbCheck
         command: ["vcgencmd", "get_config", "usb_max_current_enable"]
         stdout: StdioCollector {
-            onStreamFinished: root.usbLimited = root.isPi5 && text.trim() === "usb_max_current_enable=0"
+            onStreamFinished: root.usbLimited = Computer.pi5 && text.trim() === "usb_max_current_enable=0"
         }
     }
 
@@ -91,11 +92,11 @@ Singleton {
             else if ((m = line.match(/^\s*(\S+)_A current\(\d+\)=([\d.]+)A/))) amps[m[1]] = parseFloat(m[2]);
             else if ((m = line.match(/^\s*(\S+)_V volt\(\d+\)=([\d.]+)V/))) volts[m[1]] = parseFloat(m[2]);
         }
-        root.fanRpm = fan;
+        root.fanRpm = Computer.fan ? fan : -1;
         // Power of the Pi itself (without USB devices): current × voltage of each rail.
         let w = 0, any = false;
         for (const k in amps) if (volts[k] !== undefined) { w += amps[k] * volts[k]; any = true; }
-        root.watts = any ? w : -1;
+        root.watts = any && Computer.isPi ? w : -1;
         root.supplyVolts = volts["EXT5V"] ?? -1;
     }
 
@@ -103,7 +104,8 @@ Singleton {
         interval: 5000; running: true; repeat: true; triggeredOnStart: true
         onTriggered: reader.running = true
     }
-    Component.onCompleted: usbCheck.running = true
+    readonly property bool pi5: Computer.pi5      // known a moment after the start
+    onPi5Changed: if (pi5) usbCheck.running = true
 
     // ---------- Notifications ----------
 

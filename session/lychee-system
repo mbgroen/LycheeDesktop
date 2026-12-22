@@ -27,6 +27,8 @@ no() { echo "$1" >&2; exit 2; }
 here="$(dirname "$(readlink -f "$0")")"
 themes="$here/../../share/lychee/apps/common/themes.py"
 [ -f "$themes" ] || themes="$here/../apps/common/themes.py"
+# What this computer has, from the same folder: has pi5
+has() { python3 -I -B "$(dirname "$themes")/hardware.py" has "$1"; }
 
 # While the overlay file system is on, / is an overlay in memory: a change is
 # gone at the restart that most of these settings wait for, and the boot
@@ -123,7 +125,7 @@ case "${1:-}" in
     echo "$value" | grep -Eq '^[A-Z]{2}$' || no "Unknown country."
     raspi-config nonint do_wifi_country "$value" ;;
   usb-current)
-    raspi-config nonint is_pifive || no "Only a Raspberry Pi 5 has this setting."
+    has pi5 || no "Only a Raspberry Pi 5 has this setting."
     case "$value" in unlimited) raspi-config nonint do_usb_current 0 ;; limited) raspi-config nonint do_usb_current 1 ;; *) no "Choose limited or unlimited." ;; esac ;;
   overlay)
     case "$value" in on) wanted=0 ;; off) wanted=1 ;; *) no "Choose on or off." ;; esac
@@ -142,7 +144,8 @@ case "${1:-}" in
     fi ;;
   fan)
     # raspi-config offers this only for a Pi 4 and older; a Pi 5 has its own fan connector
-    raspi-config nonint is_pifive && no "A Raspberry Pi 5 controls its fan itself."
+    has gpio || no "This computer has no GPIO pins."
+    ! has pi5 || no "A Raspberry Pi 5 controls its fan itself."
     if [ "$value" = off ]; then raspi-config nonint do_fan 1; exit; fi
     temp="${3:-}"
     echo "$value" | grep -Eq '^[0-9]{1,2}$' && [ "$value" -ge 2 ] && [ "$value" -le 27 ] || no "The GPIO pin is a number from 2 to 27."

@@ -11,7 +11,8 @@ The design is in `docs/technical-design.md`; read only the section you need.
   a pull request to `develop` (squash). `main` builds the package on push.
 - Pi and PC are one project: no separate branch, one version number. Test a change on the computers of
   its list (`docs/workflow.md`, Raspberry Pi and PC). New code asks what the computer has (battery,
-  GPIO pins), never which model or processor, once item 32 is there. Design: `docs/technical-design.md` §2.1.
+  GPIO pins), never which model or processor: `apps/common/hardware.py` (`computer()` in Python, `Computer` in the
+  shell, `computer.has` in Settings, `needs` for a page). Design: `docs/technical-design.md` §2.1.
 - Everything in the repository is in English (code, docs, commits). Chat with
   the user in their language.
 - Each finished change raises `packaging/VERSION` and names it in the commit title,
@@ -70,6 +71,8 @@ A feature is not finished until its documentation is, in the same pull request:
   exists the Pi runs it instead of the installed package.
 - `tools/settings-nav-test.sh` checks that every Settings page can be reached by mouse,
   keyboard, name and search (15 seconds).
+- `tools/hardware-test.py` tests what is found out about the computer (on this Mac); `tools/hardware-shell-test.sh`
+  the Dock and quick panel on pretend computers. `LYCHEE_COMPUTER=laptop` (pi5, pi4, pi3, pc) pretends, in the shell and apps.
 - `tools/settings-shot.sh <page>` screenshots a Settings page off-screen and
   prints only errors and the picture's path (in `shots/`, not committed).
 - `tools/drives-test.sh` tests ejecting and formatting on a file that acts as a drive

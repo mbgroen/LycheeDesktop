@@ -20,6 +20,8 @@ from PySide6.QtQml import QQmlApplicationEngine
 from PySide6.QtQuick import QQuickWindow   # noqa: F401  (so the windows of the engine are QQuickWindows here)
 from shiboken6 import delete
 
+from hardware import computer
+
 COMMON = Path(__file__).resolve().parent
 APP_DIR = Path(sys.argv[0]).resolve().parent
 HELPERS = Path("/usr/libexec/lychee")
@@ -175,16 +177,25 @@ class Help(QObject):
         tell_focus(window)
 
 
-# ---- the Pi -------------------------------------------------------------------
+# ---- the computer -------------------------------------------------------------
 
-def pi_model():
-    try:
-        return Path("/proc/device-tree/model").read_text().strip("\0\n ")
-    except OSError:
-        return "Raspberry Pi"
+class Computer(QObject):
+    """What this computer has (hardware.py), for QML: computer.has.gpio"""
+    changed = Signal()
 
+    def __init__(self):
+        super().__init__()
+        self._has = computer()
 
-IS_PI5 = "Raspberry Pi 5" in pi_model()
+    @Slot()
+    def refresh(self):
+        """Look again: a touchpad may have been plugged in."""
+        now = computer()
+        if now != self._has:
+            self._has = now
+            self.changed.emit()
+
+    has = Property("QVariantMap", lambda self: self._has, notify=changed)
 
 
 def forgets_changes():

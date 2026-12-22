@@ -39,7 +39,7 @@ The first plan was a distribution of its own, based on Debian. On 16 December 20
 
 ### 2.1 PCs and laptops (planned)
 
-Lychee Desktop will also run on PCs and laptops with an AMD64 (x86-64) processor. **Nothing of this is built yet**; the steps are in the [backlog](backlog.md#pc). The base there is a plain **Debian 13 (trixie) without a desktop**. Where the desktop packages underneath Lychee come from is still open, and is decided with a trial of both (PC1):
+Lychee Desktop will also run on PCs and laptops with an AMD64 (x86-64) processor. Only the first preparation is built (*Ask what the computer has*, below); the steps are in the [backlog](backlog.md#pc). The base there is a plain **Debian 13 (trixie) without a desktop**. Where the desktop packages underneath Lychee come from is still open, and is decided with a trial of both (PC1):
 
 | | A. Debian with Raspberry Pi's package source added (tried first) | B. Debian only |
 |---|---|---|
@@ -57,7 +57,20 @@ Raspberry Pi's source is no complete system for a PC: the kernel, graphics drive
 | `lychee-pc` (item PC2) | PC | The packages a PC needs, sleep and hibernation, firmware updates |
 | `lychee-apps` | both | The basic apps, as now |
 
-**Ask what the computer has, not which processor it has** (item 32). A battery shows the battery, GPIO pins show Pi Lab, a lid shows the choice for closing it. One shared piece of code finds this out; pages and helpers do not look at the model or architecture themselves. A root helper still checks for itself that what it is asked to do can be done here.
+**Ask what the computer has, not which processor it has** (1.5.0). `apps/common/hardware.py` is the only place that finds this out, from `/proc/device-tree`, `/sys` and the BIOS; pages, tiles and helpers never look at the model or architecture themselves (`tools/hardware-test.py` checks that).
+
+| Who | How it asks |
+|---|---|
+| The apps (Python) | `computer()["gpio"]` |
+| Settings (QML) | `computer.has.gpio`; a page with `needs: "pi"` in `categories` (`qml/Main.qml`) is there only on such a computer |
+| The shell | `Computer.gpio` (`shell/Computer.qml`), asked again when the quick panel opens |
+| Root helpers | The same file, run or imported from the package. They check for themselves and refuse what cannot be done here |
+
+It tells: the name, the kind (`pi`, `laptop`, `pc`), which Raspberry Pi and its generation, and whether there are GPIO pins, a bootloader chip, starting from NVMe, a battery, a lid, a backlight, a touchpad and a fan. A battery in a wireless mouse does not count.
+
+What that hides now: without GPIO pins Pi Lab (Dock and Compass) and the case fan; on a computer that is no Pi the page Performance, the warnings of Pi health, *Whole system* in Backup, and the boot order, bootloader and `config.txt` in Startup; on a Pi 3 the boot order and bootloader; without a touchpad *Tap to click*; without a fan or power meter those numbers in the quick panel. The battery and the lid are known, but shown only from PC5 and PC6 on.
+
+`LYCHEE_COMPUTER=laptop` (or `pi5`, `pi4`, `pi3`, `pc`) pretends to be another computer, for tests. Root does not listen to it.
 
 **Known differences** (package lists of 22 December 2026):
 
@@ -197,7 +210,7 @@ A new page in an app needs a topic in every language: `tools/help-test.sh` check
 
 **How Setup runs.** LightDM starts `session/lychee-greeter-start` for the login screen. When nobody can log in yet (every user from uid 1000 up has `nologin`, as the placeholder user of Raspberry Pi OS Lite has until Imager or `userconf` sets one up), it starts Setup instead, in a labwc of its own (`session/setup`), as the user lightdm. When Imager did set a user (cloud-init), the login screen starts as always. Setup may run `lychee-setup` through sudo (`lychee-setup.sudoers`), and that helper refuses everything once someone can log in. It makes the first person the way Raspberry Pi OS does: `userconf` renames the placeholder user and gives it a login shell, and `cancel-rename` removes the SSH notice, turns `userconfig.service` off and lets the Pi start to the desktop with a password. Setup applies the keyboard layout at once (labwc reads its environment again), turns Wi-Fi on once the Wi-Fi country is set, keeps the network as a system connection, and then logs you in through LightDM with the new password. Passwords go to the helper on stdin, never on a command line. VNC needs no password during Setup (there is nobody to log in as yet); once the first person exists, the helper turns its password check (PAM) back on. `setup.py --demo` shows it in a window and runs the helper with `--dry-run`, so nothing changes.
 
-The apps share code in `apps/common`: the theme colours, languages and helpers (`lychee_app.py`), the controls (`qml/`), the drives (`udisks.py`) and the interfaces (`interfaces.py`, `InterfaceSwitches.qml`), with shared translations in `apps/common/i18n`. Every app ends through `run_app`, which takes the window down before the application; the other way round Qt waits forever for the thread that loads pictures, and the closed app stays behind.
+The apps share code in `apps/common`: the theme colours, languages and helpers (`lychee_app.py`), the controls (`qml/`), the drives (`udisks.py`) what the computer has (`hardware.py`, §2.1) and the interfaces (`interfaces.py`, `InterfaceSwitches.qml`), with shared translations in `apps/common/i18n`. Every app ends through `run_app`, which takes the window down before the application; the other way round Qt waits forever for the thread that loads pictures, and the closed app stays behind.
 
 ### 3.4 Utilities for the Pi
 

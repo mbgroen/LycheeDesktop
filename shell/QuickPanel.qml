@@ -676,7 +676,7 @@ PanelWindow {
                     }
                 }
 
-                // ---------- The Pi: health and numbers ----------
+                // ---------- The computer: health and numbers ----------
                 Rectangle {
                     id: piCard
                     width: parent.width
@@ -708,7 +708,7 @@ PanelWindow {
                                 }
                             }
                             Row {
-                                visible: Health.level === 0
+                                visible: Computer.isPi && Health.level === 0
                                 anchors { right: parent.right; verticalCenter: parent.verticalCenter }
                                 spacing: 4
                                 Icon { path: Icons.check; size: 14; color: piCard.good }
@@ -768,11 +768,11 @@ PanelWindow {
                                     [SystemInfo.temperature + "°C", I18n.tr("Temperature")],
                                     [Health.format(SystemInfo.memUsed, 1) + " GB", I18n.tr("of %1 GB memory").arg(Math.round(SystemInfo.memTotal))],
                                     [Health.clockMHz >= 1000 ? Health.format(Health.clockMHz / 1000, 1) + " GHz" : Health.clockMHz + " MHz", I18n.tr("Clock speed")],
-                                    [Health.fanRpm < 0 ? "–" : Health.fanRpm === 0 ? I18n.tr("Quiet") : I18n.tr("%1 rpm").arg(Health.fanRpm), Health.fanRpm < 0 ? I18n.tr("No fan") : I18n.tr("Fan")],
+                                    Health.fanRpm >= 0 ? [Health.fanRpm === 0 ? I18n.tr("Quiet") : I18n.tr("%1 rpm").arg(Health.fanRpm), I18n.tr("Fan")] : null,
                                     Health.watts >= 0
                                         ? ["≈ " + Health.format(Health.watts, 1) + " W", I18n.tr("Power use") + (Health.supplyVolts > 0 ? " · " + Health.format(Health.supplyVolts, 2) + " V" : "")]
-                                        : ["–", I18n.tr("Power use")]
-                                ]
+                                        : null
+                                ].filter(n => n !== null)   // only what this computer can tell
                                 Column {
                                     required property var modelData
                                     width: piCol.width / 3

@@ -22,7 +22,7 @@ Singleton {
     property string device: ""     // folder of the backlight, "" when there is none
     property int maximum: 0
     property real value: 0         // 0 to 1
-    readonly property bool available: device !== "" && maximum > 0
+    readonly property bool available: (Computer.backlight || Quickshell.env("LYCHEE_BACKLIGHT_DIR")) && device !== "" && maximum > 0
 
     // Find the first backlight we may write to, and read how bright it is.
     Process {

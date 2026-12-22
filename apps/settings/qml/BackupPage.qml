@@ -96,7 +96,9 @@ SettingsPage {
     }
 
     // ---- the whole system ------------------------------------------------------
+    // So far only for how a Raspberry Pi starts (session/lychee-copy)
     Text {
+        visible: computer.has.kind === "pi"
         topPadding: 18
         bottomPadding: 2
         text: qsTr("Whole system")
@@ -105,6 +107,7 @@ SettingsPage {
         color: theme.muted
     }
     Setting {
+        visible: computer.has.kind === "pi"
         title: qsTr("Copy to an SSD or USB drive")
         hint: boot.busy === "copy"
               ? (boot.copying.stage === "system" ? qsTr("Copying the system… %1 %.").arg(boot.progress)

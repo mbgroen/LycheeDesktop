@@ -4,11 +4,12 @@ import "../../common/qml"
 // Mouse, touchpad and keyboard. Changes work at once (labwc reads them again).
 SettingsPage {
     readonly property var v: input.values
+    Component.onCompleted: computer.refresh()
     function val(key, fallback) { return v[key] !== undefined ? v[key] : fallback; }
 
     Text {
         topPadding: 6; bottomPadding: 2
-        text: qsTr("Mouse and touchpad")
+        text: computer.has.touchpad ? qsTr("Mouse and touchpad") : qsTr("Mouse")
         font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
     }
     Setting {
@@ -45,6 +46,7 @@ SettingsPage {
         Switch { on: val("leftHanded", false); onClicked: input.set("leftHanded", !on) }
     }
     Setting {
+        visible: computer.has.touchpad
         title: qsTr("Tap to click")
         hint: qsTr("On a touchpad, a light tap counts as a click.")
         Switch { on: val("tap", true); onClicked: input.set("tap", !on) }

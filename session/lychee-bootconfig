@@ -16,7 +16,7 @@ Rotation is in cmdline.txt: with the KMS graphics driver the rotation settings
 of config.txt do nothing. All of it works from the next restart.
 
 For tests, LYCHEE_BOOTCONFIG_DIR (which sudo does not pass on) is a folder to use
-instead of /boot/firmware, and LYCHEE_BOOTCONFIG_MODEL the model of the Pi.
+instead of /boot/firmware, and LYCHEE_COMPUTER the Pi to be (hardware.py).
 """
 
 import errno
@@ -24,6 +24,12 @@ import json
 import os
 import re
 import sys
+
+# What this computer has: apps/common/hardware.py of the package (or of this copy)
+HERE = os.path.dirname(os.path.realpath(__file__))
+sys.path += [os.path.join(HERE, "../../share/lychee/apps/common"), os.path.join(HERE, "../apps/common")]
+sys.dont_write_bytecode = True
+from hardware import computer   # noqa: E402
 
 TEST_DIR = os.environ.get("LYCHEE_BOOTCONFIG_DIR")
 BOOT = TEST_DIR or "/boot/firmware"
@@ -62,16 +68,8 @@ def fail(text, code=2):
 
 def family():
     """pi5, pi4 or "" (other models, and Compute Modules 4, get no speed profile)."""
-    model = os.environ.get("LYCHEE_BOOTCONFIG_MODEL") if TEST_DIR else None
-    if model is None:
-        try:
-            with open("/proc/device-tree/model") as f:
-                model = f.read()
-        except OSError:
-            model = ""
-    if re.search(r"Raspberry Pi (5|500|Compute Module 5)\b", model):
-        return "pi5"
-    return "pi4" if re.search(r"Raspberry Pi (4|400)\b", model) else ""
+    pc = computer()
+    return "pi5" if pc["pi5"] else "pi4" if pc["pi"] in ("4", "400") else ""
 
 
 # ---- the files ------------------------------------------------------------------
@@ -263,6 +261,8 @@ def main():
         return
     if os.geteuid() != 0 and not TEST_DIR:
         fail("Run this with sudo.", 1)
+    if not computer()["pi"]:
+        fail("This computer has no config.txt.")
     if len(args) == 2 and args[0] == "overclock":
         change(speed=args[1])
     elif len(args) == 3 and args[0] == "overlay" and args[2] in ("on", "off"):

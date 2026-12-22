@@ -33,7 +33,8 @@ sys.path.insert(0, str(HERE.parent / "common"))   # shared with Pi Lab
 
 import themes   # noqa: E402
 from accessibility import Accessibility   # noqa: E402
-from lychee_app import HELPERS, IS_PI5, Theme, _, forgets_changes, formats, load_window, locale_hour12, make_app, pi_model, run_helper, run_app   # noqa: E402
+from hardware import computer   # noqa: E402
+from lychee_app import HELPERS, Computer, Theme, _, forgets_changes, formats, load_window, locale_hour12, make_app, run_helper, run_app   # noqa: E402
 from boot import Boot   # noqa: E402
 from devices import BluetoothDevices, Sound   # noqa: E402
 from drives import DefaultApps, Drives   # noqa: E402
@@ -1129,7 +1130,6 @@ class Performance(QObject):
     @Slot()
     def refresh(self):
         self._state = {
-            "pi5": IS_PI5,
             "usbUnlimited": raspi_get("usb_current") == "0",
             "fan": raspi_get("fan") == "0",
             "fanGpio": int(raspi_get("fan_gpio") or 14),
@@ -2015,7 +2015,7 @@ class About(QObject):
         os_name = run("sh", "-c", ". /etc/os-release; echo $PRETTY_NAME")
         version = run("dpkg-query", "-W", "-f", "${Version}", "lychee-desktop")
         self._rows = [
-            {"label": _("Model"), "value": pi_model()},
+            {"label": _("Model"), "value": computer()["name"]},
             {"label": _("Memory"), "value": loc.formattedDataSize(mem, 0, QLocale.DataSizeTraditionalFormat)},
             {"label": _("Storage"), "value": _("%s free of %s") % (
                 loc.formattedDataSize(disk.free, 1, QLocale.DataSizeTraditionalFormat),
@@ -2053,7 +2053,7 @@ def main():
         "formats": Formats(), "performance": Performance(), "boot": Boot(), "about": About(), "network": Network(), "users": Users(),
         "sound": Sound(), "bluetooth": BluetoothDevices(),
         "defaults": DefaultApps(), "drives": Drives(), "sharing": Sharing(),
-        "startPage": start,
+        "computer": Computer(), "startPage": start,
     })
     return run_app(app, engine)
 

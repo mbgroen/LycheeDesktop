@@ -79,6 +79,8 @@ You see the test window on the Pi's screen, or over VNC.
 | The pages Backup and Startup, clicked through with a pretend `sudo` | `tools/boot-pages-test.sh` |
 | Forgetting changes at restart (overlay file system), with the real `raspi-config` on pretend files, and its page; no restart | `tools/overlay-test.sh` |
 | The same for real: restarts the Pi twice, which forgets what is saved in between (asks for the sudo password) | `tools/overlay-restart-test.sh on`, then `off` |
+| What is found out about the computer (runs on any computer, no Pi needed) | `tools/hardware-test.py` |
+| The Dock and quick panel show only what the computer has, on this Pi, a pretend Pi 4 and a pretend laptop, off-screen | `tools/hardware-shell-test.sh` |
 | `config.txt` and rotation (runs on any computer, no Pi needed) | `tools/bootconfig-test.py` |
 | Your own themes: bad and good theme files, saving, adding and removing one, the shell, apps and login screen follow (`files`: only the files, on your own computer) | `tools/themes-test.sh` |
 | The help of every app: the button, topics and pictures, in English, Dutch and the fallback, without a network | `tools/help-test.sh` |
@@ -128,6 +130,14 @@ qs -p "$(cat ~/.cache/lychee/dir)/shell" ipc call bluetooth simulate confirm   #
 ```
 
 The **brightness** slider only shows with a screen whose backlight the Pi controls, such as the Raspberry Pi touch displays. Without one, point the shell at a fake backlight: a folder with `<name>/max_brightness` and `<name>/brightness` in `LYCHEE_BACKLIGHT_DIR`.
+
+## Another computer
+
+`LYCHEE_COMPUTER=laptop` (or `pi5`, `pi4`, `pi3`, `pc`) lets the shell and the apps think they run on that computer, to see what they hide. The root helpers do not listen to it. From a terminal on the Pi:
+
+```bash
+LYCHEE_COMPUTER=laptop python3 ~/lychee/apps/settings/settings.py
+```
 
 ## Another language
 
