@@ -73,6 +73,8 @@ You see the test window on the Pi's screen, or over VNC.
 | Ejecting and formatting, on a file that acts as a drive (asks for the sudo password) | `tools/drives-test.sh` |
 | Copying the system, on files that act as disks (asks for the sudo password) | `tools/copy-test.sh` |
 | The pages Backup and Startup, clicked through with a pretend `sudo` | `tools/boot-pages-test.sh` |
+| Forgetting changes at restart (overlay file system), with the real `raspi-config` on pretend files, and its page; no restart | `tools/overlay-test.sh` |
+| The same for real: restarts the Pi twice, which forgets what is saved in between (asks for the sudo password) | `tools/overlay-restart-test.sh on`, then `off` |
 | `config.txt` and rotation (runs on any computer, no Pi needed) | `tools/bootconfig-test.py` |
 | Texts without a translation (on the Mac) | `tools/i18n-check.py nl` |
 

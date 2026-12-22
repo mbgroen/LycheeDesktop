@@ -23,7 +23,7 @@ from pathlib import Path
 
 from PySide6.QtCore import QDate, QLocale, QObject, QTime, QProcess, Property, Signal, Slot
 
-from lychee_app import HELPERS, IS_PI5, _, run_helper
+from lychee_app import HELPERS, IS_PI5, _, forgets_changes, helper_problem, run_helper
 from udisks import belongs_to_system, formatting_flag
 
 CONFIG = Path.home() / ".config" / "lychee"
@@ -211,7 +211,8 @@ class Boot(QObject):
             devices = data["blockdevices"]
         except (ValueError, KeyError):
             devices = []
-        root = run("findmnt", "-no", "SOURCE", "/").strip()
+        # Under an overlay (Settings → Performance) the real system is at /media/root-ro
+        root = run("findmnt", "-no", "SOURCE", "/media/root-ro" if forgets_changes() else "/").strip()
         test = bool(os.environ.get("LYCHEE_BOOT_HELPER"))
         disks, drives, targets = [], [], []
         for dev in devices:
@@ -229,7 +230,7 @@ class Boot(QObject):
                     "name": p.get("label") or p.get("name"),
                     "fstype": p.get("fstype") or "",
                     "size": size_text(p.get("size")),
-                    "mount": p.get("mountpoint") or "",
+                    "mount": "/" if p.get("path") == root else p.get("mountpoint") or "",
                     "usage": _("%s free of %s") % (size_text(free), size_text(p.get("size"))) if free is not None else "",
                     "fraction": (int(used) / max(1, int(used) + int(free))) if used is not None and free is not None else -1,
                     "system": p.get("path") == root,
@@ -293,7 +294,7 @@ class Boot(QObject):
             err = bytes(proc.readAllStandardError()).decode(errors="replace").strip()
             proc.deleteLater()
             self._busy, self._progress = "", 0
-            finished(code == 0, "\n".join(out), err or _("no permission"))
+            finished(code == 0, "\n".join(out), helper_problem(err) or _("no permission"))
             self.changed.emit()
 
         proc.readyReadStandardOutput.connect(read)
@@ -494,6 +495,7 @@ class Boot(QObject):
     @staticmethod
     def _copy_problem(err):
         return {
+            "overlay": helper_problem("overlay"),
             "stopped": _("The copy is stopped."),
             "changed": _("This disk was taken out or changed. Choose it again."),
             "in use": _("The system uses this disk, so it cannot be erased."),

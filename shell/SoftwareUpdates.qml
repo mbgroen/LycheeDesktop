@@ -22,7 +22,9 @@ Singleton {
 
     Process {
         id: counter
-        command: ["sh", "-c", "n=$(LC_ALL=C apt-get -s -q -o Debug::NoLocking=1 upgrade --with-new-pkgs 2>/dev/null | grep -c '^Inst '); "
+        // With the overlay file system on (Settings → Performance) updates have to wait
+        command: ["sh", "-c", "[ \"$(findmnt -no FSTYPE / | tail -n 1)\" = overlay ] && { echo 0; exit; }; "
+                              + "n=$(LC_ALL=C apt-get -s -q -o Debug::NoLocking=1 upgrade --with-new-pkgs 2>/dev/null | grep -c '^Inst '); "
                               + "if [ ! -e /run/rpi-eeprom-update-pending ] && command -v rpi-eeprom-update >/dev/null; then "
                               + "rpi-eeprom-update >/dev/null 2>&1; [ $? -eq 1 ] && n=$((n+1)); fi; echo $n"]
         stdout: StdioCollector { onStreamFinished: root.count = parseInt(text) || 0 }

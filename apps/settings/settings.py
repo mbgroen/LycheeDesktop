@@ -32,7 +32,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))   # shared with Pi Lab
 
 from accessibility import Accessibility   # noqa: E402
-from lychee_app import HELPERS, IS_PI5, Theme, _, load_window, make_app, pi_model, run_helper, run_app   # noqa: E402
+from lychee_app import HELPERS, IS_PI5, Theme, _, forgets_changes, load_window, make_app, pi_model, run_helper, run_app   # noqa: E402
 from boot import Boot   # noqa: E402
 from devices import BluetoothDevices, Sound   # noqa: E402
 from drives import DefaultApps, Drives   # noqa: E402
@@ -968,7 +968,8 @@ class Notifications(QObject):
 
 class Performance(QObject):
     """What raspi-config offers under Performance Options for this model:
-    the USB current limit on a Pi 5, a case fan on a GPIO pin on a Pi 4."""
+    the USB current limit on a Pi 5, a case fan on a GPIO pin on a Pi 4, and the
+    overlay file system: a system that forgets all changes at each restart."""
     changed = Signal()
     failed = Signal(str)
     done = Signal(str)
@@ -988,8 +989,26 @@ class Performance(QObject):
             "fanGpio": int(raspi_get("fan_gpio") or 14),
             "fanTemp": int(raspi_get("fan_temp") or 80),
             "temp": self._temp(),
+            **self._overlay(),
         }
         self.changed.emit()
+
+    @staticmethod
+    def _overlay():
+        """forgets: on now; forgetsNext: on from the next restart; the choice is in cmdline.txt."""
+        now, chosen = forgets_changes(), raspi_get("overlay_conf") == "0"
+        try:
+            asked = "overlayroot=tmpfs" in Path("/proc/cmdline").read_text()
+        except OSError:
+            asked = False
+        return {
+            "forgets": now,
+            "forgetsNext": chosen,
+            "forgetsFailed": chosen and asked and not now,       # the Pi started with it, but it is not there
+            "forgetsReady": run("dpkg-query", "-W", "-f", "${db:Status-Status}", "overlayroot") == "installed",
+            # Left behind when it was turned off with raspi-config
+            "bootLocked": not now and not chosen and "0" in (raspi_get("bootro_now"), raspi_get("bootro_conf")),
+        }
 
     @staticmethod
     def _temp():
@@ -998,7 +1017,7 @@ class Performance(QObject):
         except (OSError, ValueError):
             return 0
 
-    def _helper(self, key, args):
+    def _helper(self, key, args, text=None):
         if self._busy:
             return
         self._busy = key
@@ -1007,7 +1026,7 @@ class Performance(QObject):
         def done(ok, err):
             self._busy = ""
             if ok:
-                self.done.emit(_("This works after a restart."))
+                self.done.emit(text or _("This works after a restart."))
             else:
                 self.failed.emit(_("That did not work: %s") % err)
             self.refresh()
@@ -1021,6 +1040,41 @@ class Performance(QObject):
     def setFan(self, on, gpio, temp):
         self._helper("fan", ["lychee-system", "fan", "off"] if not on
                      else ["lychee-system", "fan", str(gpio), str(temp)])
+
+    @Slot(bool)
+    def setForgets(self, on):
+        """Turning it on for the first time also installs what it needs: the page
+        says so on the button."""
+        change = ["lychee-system", "overlay", "on" if on else "off"]
+        # Back to how it is now: nothing waits for a restart any more
+        text = _("Nothing changes at the next restart.") if on == self._state["forgets"] else None
+        if self._state["bootLocked"] and not on:
+            text = _("The boot partition can be written again.")
+        if not on or self._state["forgetsReady"]:
+            self._helper("overlay", change, text)
+            return
+        if self._busy:
+            return
+        self._busy = "install"
+        self.changed.emit()
+
+        def stop(err):
+            self._busy = ""
+            self.failed.emit(_("Installing did not work: %s") % (err.splitlines()[-1] if err else ""))
+            self.refresh()
+
+        def installed(ok, err):
+            if not ok:
+                stop(err)
+                return
+            self._busy = ""
+            self._helper("overlay", change, text)
+        run_helper(self, ["lychee-packages", "refresh"], lambda _ok, _err: run_helper(
+            self, ["lychee-packages", "install", "overlayroot"], installed))
+
+    @Slot()
+    def restart(self):
+        QProcess.startDetached("systemctl", ["reboot"])
 
     state = Property("QVariantMap", lambda self: self._state, notify=changed)
     busy = Property(str, lambda self: self._busy, notify=changed)

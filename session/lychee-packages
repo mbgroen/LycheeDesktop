@@ -42,6 +42,13 @@ def fail(text, code=2):
     sys.exit(code)
 
 
+def forgets_changes():
+    """The overlay file system is on (Settings → Performance): what is written to
+    the system is gone at the next restart. The apps have a text for "overlay"."""
+    out = subprocess.run(["findmnt", "-no", "FSTYPE", "/"], capture_output=True, text=True)
+    return out.stdout.split()[-1:] == ["overlay"]
+
+
 def say(percent, text):
     print(f"progress {int(percent)} {text}", flush=True)
 
@@ -156,6 +163,12 @@ def main():
     if len(sys.argv) < 2:
         fail(__doc__.strip())
     command, names = sys.argv[1], sys.argv[2:]
+    # Updates would be gone at the restart, and a new kernel cannot be written.
+    # Installing an app to try it, until the restart, is fine.
+    if command in ("upgrade", "update", "auto", "auto-run") and forgets_changes():
+        if command == "auto-run":
+            return
+        fail("overlay")
 
     if command == "refresh" and not names:
         say(5, "Fetching the lists of software")

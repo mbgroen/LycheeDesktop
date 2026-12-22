@@ -25,7 +25,8 @@ sys.path.insert(0, str(HERE.parent / "common"))
 
 from PySide6.QtCore import QObject, QProcess, Property, Signal, Slot  # noqa: E402
 
-from lychee_app import HELPERS, Theme, _, load_window, make_app, system_languages, run_app, run_helper  # noqa: E402
+from lychee_app import (HELPERS, Theme, _, forgets_changes, helper_problem, load_window, make_app, system_languages,   # noqa: E402
+                        run_app, run_helper)
 
 CATALOGUE = Path("/var/lib/swcatalog/yaml")
 ICONS = Path("/var/lib/swcatalog/icons")
@@ -74,6 +75,7 @@ def apt_names():
 
 
 # Packages Market never offers to remove: the desktop itself.
+FORGETS = forgets_changes()     # Settings → Performance; only a restart changes it
 KEEP = {"lychee-desktop"}
 
 
@@ -444,6 +446,8 @@ class Market(QObject):
         self.updatesChanged.emit()
 
     def _count(self):
+        if FORGETS:              # nothing can be updated now
+            return 0
         boot = self._system["bootloader"]
         return len(self._updates) + (1 if boot and not boot["waiting"] else 0)
 
@@ -463,6 +467,7 @@ class Market(QObject):
     restartNeeded = Property(bool, lambda self: self._system["restart"], notify=updatesChanged)
     autoUpdates = Property(bool, lambda self: self._system["auto"], notify=updatesChanged)
     lastAuto = Property("QVariant", lambda self: self._system["last"], notify=updatesChanged)
+    forgets = Property(bool, lambda self: FORGETS, constant=True)
     checking = Property(bool, lambda self: self._checking, notify=updatesChanged)
 
     @Slot(bool)
@@ -547,7 +552,7 @@ class Market(QObject):
         def end(code, _status):
             err = bytes(proc.readAllStandardError()).decode(errors="replace").strip()
             proc.deleteLater()
-            finished(code == 0, err)
+            finished(code == 0, helper_problem(err))
 
         proc.readyReadStandardOutput.connect(read)
         proc.finished.connect(end)
@@ -586,7 +591,8 @@ class Market(QObject):
             self.changed.emit()
             self.checkUpdates()
             if ok:
-                self.done.emit((_("%1 is installed.") if action == "install" else _("%1 is removed.")).replace("%1", name))
+                text = (_("%1 is installed.") if action == "install" else _("%1 is removed.")).replace("%1", name)
+                self.done.emit(text + " " + _("This Pi forgets that at the next restart.") if FORGETS else text)
             elif "a password is required" in err or "not allowed" in err:
                 self.failed.emit(_("You are not allowed to install software. Ask the owner of this Pi."))
             else:

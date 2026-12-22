@@ -31,6 +31,8 @@ PROPERTIES = "org.freedesktop.DBus.Properties"
 
 # Drives mounted here were plugged in; anything mounted elsewhere belongs to the system.
 REMOVABLE_PLACES = ("/media/", "/run/media/")
+# But overlayroot (Settings → Performance: forget changes) puts the system itself there.
+SYSTEM_PLACES = ("/media/root-ro", "/media/root-rw")
 FOREVER = 2 ** 31 - 1                     # formatting and writing the last data can take long
 MBR_LIMIT = 2 * 1000 ** 4                 # a bigger drive needs GPT
 
@@ -62,7 +64,7 @@ def _text(value):
 
 
 def _removable_place(path):
-    return path.startswith(REMOVABLE_PLACES)
+    return path.startswith(REMOVABLE_PLACES) and not path.startswith(SYSTEM_PLACES)
 
 
 def belongs_to_system(node):

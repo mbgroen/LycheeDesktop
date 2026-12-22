@@ -13,12 +13,42 @@
 #   lychee-system languages                   make the languages of Lychee usable (login screen)
 #   lychee-system greeter-theme Kiwi [dark]   the theme of the login screen (the last one chosen), light or dark
 #   lychee-system usb-current limited|unlimited   Pi 5: more current for USB devices
+#   lychee-system overlay on|off             forget all changes at each restart (overlay file system)
 #   lychee-system fan off | fan GPIO TEMP     Pi 4: a case fan on GPIO pin 2-27, on at 60-120 °C
 set -eu
 
 [ "$(id -u)" -eq 0 ] || { echo "Run this with sudo." >&2; exit 1; }
 value="${2:-}"
 no() { echo "$1" >&2; exit 2; }
+
+# While the overlay file system is on, / is an overlay in memory: a change is
+# gone at the restart that most of these settings wait for, and the boot
+# partition cannot be written. The apps have a text for the answer "overlay".
+overlay_now() { [ "$(findmnt -no FSTYPE / | tail -n 1)" = overlay ]; }
+if overlay_now; then
+    case "${1:-}" in overlay|languages|greeter-theme) ;; *) no overlay ;; esac
+fi
+# The real system disk while the overlay is on, mounted read-only by overlayroot
+LOWER="${LYCHEE_SYSTEM_LOWER:-/media/root-ro}"     # sudo does not pass this on: only for tests
+
+# raspi-config also write-protects the boot partition, in /etc/fstab, but while
+# the overlay is on it leaves that alone. Turning off would then leave a boot
+# partition that config.txt, new kernels and updates cannot write to. So the
+# real /etc/fstab gets the same change here.   real_fstab on|off
+real_fstab() {
+    [ -f "$LOWER/etc/fstab" ] || return 1
+    if [ "$1" = on ]; then
+        change='\#^[^\#].*[[:space:]]/boot/firmware[[:space:]]#{/defaults,ro/!s/defaults/defaults,ro/}'
+    else
+        change='\#^[^\#].*[[:space:]]/boot/firmware[[:space:]]#s/defaults,ro/defaults/'
+    fi
+    [ "$(sed "$change" "$LOWER/etc/fstab")" != "$(cat "$LOWER/etc/fstab")" ] || return 0
+    mount -o remount,rw "$LOWER" || return 1
+    ok=0
+    sed -i "$change" "$LOWER/etc/fstab" && sync || ok=1
+    mount -o remount,ro "$LOWER" || echo "$LOWER is still writable until the restart." >&2
+    return $ok
+}
 
 # Start and login go together in raspi-config: B1 console, B2 console with
 # automatic login, B3 desktop, B4 desktop with automatic login.
@@ -85,6 +115,21 @@ case "${1:-}" in
   usb-current)
     raspi-config nonint is_pifive || no "Only a Raspberry Pi 5 has this setting."
     case "$value" in unlimited) raspi-config nonint do_usb_current 0 ;; limited) raspi-config nonint do_usb_current 1 ;; *) no "Choose limited or unlimited." ;; esac ;;
+  overlay)
+    case "$value" in on) wanted=0 ;; off) wanted=1 ;; *) no "Choose on or off." ;; esac
+    if [ "$value" = on ]; then
+        # raspi-config would install it without asking; Settings asks first
+        [ "$(dpkg-query -W -f '${db:Status-Status}' overlayroot 2>/dev/null)" = installed ] || no packages
+        [ "$(awk '/^MemTotal/{print $2}' /proc/meminfo)" -gt 262144 ] || no memory
+    fi
+    # Also when this fails raspi-config says it went well, so look for ourselves
+    raspi-config nonint do_overlayfs "$wanted" >/dev/null || true
+    [ "$(raspi-config nonint get_overlay_conf)" = "$wanted" ] || no "raspi-config could not change it."
+    if overlay_now; then
+        real_fstab "$value" || no "The boot partition could not be changed."
+    elif [ "$value" = off ] && [ "$(raspi-config nonint get_bootro_now)" = 0 ]; then
+        mount -o remount,rw /boot/firmware     # left behind by an earlier time: no restart needed
+    fi ;;
   fan)
     # raspi-config offers this only for a Pi 4 and older; a Pi 5 has its own fan connector
     raspi-config nonint is_pifive && no "A Raspberry Pi 5 controls its fan itself."
@@ -97,6 +142,6 @@ case "${1:-}" in
     echo "Usage: lychee-system hostname NAME | login automatic|password | start desktop|console" >&2
     echo "       | splash on|off | language xx_XX.UTF-8 | keyboard LAYOUT | wifi-country XX" >&2
     echo "       | languages | greeter-theme NAME" >&2
-    echo "       | usb-current limited|unlimited | fan off | fan GPIO TEMP" >&2
+    echo "       | overlay on|off | usb-current limited|unlimited | fan off | fan GPIO TEMP" >&2
     exit 2 ;;
 esac
