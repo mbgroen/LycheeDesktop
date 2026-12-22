@@ -76,6 +76,10 @@ rm -f "$share/session/lychee-firstnet.service"
 install -D -m 644 "$src/session/lychee-slowkeys.service" "$root/usr/lib/systemd/system/lychee-slowkeys.service"
 rm -f "$share/session/lychee-slowkeys.service"
 
+# Mail and others find the keyring at someone's first login too
+install -D -m 644 "$src/session/lychee-keyring.conf" "$root/usr/lib/systemd/user/gnome-keyring-daemon.service.d/lychee.conf"
+rm -f "$share/session/lychee-keyring.conf"
+
 # Automatic updates (Market, Updates turns them on)
 for unit in lychee-update.service lychee-update.timer; do
     install -D -m 644 "$src/session/$unit" "$root/usr/lib/systemd/system/$unit"
