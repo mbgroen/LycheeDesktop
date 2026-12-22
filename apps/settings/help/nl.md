@@ -136,6 +136,8 @@ Kies na hoeveel tijd het scherm uitgaat, wanneer om je wachtwoord wordt gevraagd
 <!-- pages: region -->
 Kies de **taal** voor menu's, datums en getallen, het **toetsenbord**, de **tijdzone** en het wifi-land. De datum en tijd zet je in de kalender onder de klok.
 
+De **Klok** is 24-uurs (14:30) of 12-uurs (2:30 PM), en de **Eerste dag van de week** is maandag, zaterdag of zondag. *Automatisch* doet wat je taal doet. Beide werken meteen: in de bovenbalk, de kalender en op het vergrendel- en inlogscherm. GNOME Agenda volgt ook de 12 of 24 uur, maar begint de week zoals je taal dat doet.
+
 ## Opstarten
 <!-- pages: boot -->
 Voor wat er gebeurt als de Pi start:

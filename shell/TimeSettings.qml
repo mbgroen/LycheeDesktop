@@ -91,10 +91,11 @@ Singleton {
         return Math.ceil(((t - yearStart) / 86400000 + 1) / 7);
     }
 
-    // 6 weeks × 7 days for a month, starting on monday
-    function monthGrid(year, month) {
+    // 6 weeks × 7 days for a month, each week starting on firstDay (0 = Sunday).
+    // A week has the number of its Thursday: right also when it starts on Sunday or Saturday.
+    function monthGrid(year, month, firstDay) {
         const first = new Date(year, month, 1);
-        const start = new Date(year, month, 1 - ((first.getDay() + 6) % 7));
+        const start = new Date(year, month, 1 - ((first.getDay() - firstDay + 7) % 7));
         const weeks = [];
         for (let w = 0; w < 6; w++) {
             const days = [];
@@ -102,7 +103,7 @@ Singleton {
                 const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + w * 7 + i);
                 days.push(d);
             }
-            weeks.push({ week: weekNumber(days[0]), days: days });
+            weeks.push({ week: weekNumber(days.find(d => d.getDay() === 4)), days: days });
         }
         return weeks;
     }

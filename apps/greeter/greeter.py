@@ -101,6 +101,16 @@ def network_name():
     return name
 
 
+def clock_choice():
+    """12 or 24 hours, as chosen last on the desktop, or "auto": as the
+    language of the person logging in writes it."""
+    try:
+        value = Path("/var/lib/lychee/greeter-clock").read_text().strip()
+    except OSError:
+        value = ""
+    return value if value in ("12", "24") else "auto"
+
+
 def use_language(code):
     """Switches the texts of the greeter to this language."""
     os.environ["LANGUAGE"] = code.split(".")[0]
@@ -255,7 +265,7 @@ def main():
     holder = {}
     greeter = Greeter(lambda: holder.get("engine"))
     engine = load_window(app, HERE / "qml" / "Main.qml", {
-        "greeter": greeter, "colors": last_theme(), "demo": DEMO,
+        "greeter": greeter, "colors": last_theme(), "demo": DEMO, "clockChoice": clock_choice(),
     })
     if engine is None:
         return 1

@@ -136,6 +136,8 @@ Choose after how long the screen turns off, when your password is asked, and wha
 <!-- pages: region -->
 Choose the **language** for menus, dates and numbers, the **keyboard**, the **time zone** and the Wi-Fi country. The date and time are set in the calendar under the clock.
 
+**Clock** is 24-hour (14:30) or 12-hour (2:30 PM), and **First day of the week** is Monday, Saturday or Sunday. *Automatic* does what your language does. Both work at once: in the top bar, the calendar and on the lock and login screen. GNOME Calendar follows the 12 or 24 hours too, but starts its week as your language does.
+
 ## Startup
 <!-- pages: boot -->
 For what happens when the Pi starts:

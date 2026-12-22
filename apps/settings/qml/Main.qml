@@ -90,7 +90,7 @@ Window {
         ] },
         { label: qsTr("System"), tint: "#6A6FD8", pages: [
             { key: "region", file: "Region.qml", label: qsTr("Language and region"),
-              words: qsTr("time zone clock date keyboard layout wi-fi country"),
+              words: qsTr("time zone clock date keyboard layout wi-fi country 24-hour 12-hour am pm week monday sunday calendar"),
               icon: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.5 9h17M3.5 15h17M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z" },
             { key: "boot", file: "BootPage.qml", label: qsTr("Startup"),
               words: qsTr("boot order bootloader ssd splash desktop console config.txt overclock rotation overlay infrared clock sound card"),

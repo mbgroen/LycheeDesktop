@@ -26,7 +26,7 @@ sys.path.insert(0, str(HERE.parent / "common"))
 from PySide6.QtCore import QObject, QProcess, Property, Signal, Slot  # noqa: E402
 
 from lychee_app import (HELPERS, Theme, _, forgets_changes, helper_problem, load_window, make_app, system_languages,   # noqa: E402
-                        run_app, run_helper)
+                        run_app, run_helper, time_format)
 
 CATALOGUE = Path("/var/lib/swcatalog/yaml")
 ICONS = Path("/var/lib/swcatalog/icons")
@@ -184,7 +184,7 @@ def automatic_updates():
     out = subprocess.run(["systemctl", "is-enabled", "lychee-update.timer"], capture_output=True, text=True)
     try:
         last = json.loads(AUTO_LAST.read_text())
-        when = datetime.fromisoformat(last["date"]).astimezone().strftime("%Y-%m-%d %H:%M")
+        when = datetime.fromisoformat(last["date"]).astimezone().strftime("%Y-%m-%d " + time_format())
         last = {"date": when, "count": int(last["count"]), "ok": bool(last["ok"])}
     except (OSError, ValueError, KeyError, TypeError):
         last = {}

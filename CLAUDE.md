@@ -92,6 +92,7 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/themes-test.sh` tests own themes (half a minute; `files`: only the theme files, on this Mac).
 - `tools/wastebasket-test.sh` checks off-screen that the Wastebasket shows when it is full.
 - Testing keys in Files (pcmanfm) off-screen with `wtype` is unreliable: let the user try it.
+- `tools/formats-test.sh` pictures the clock (24/12 hours) and first day of the week everywhere, off-screen.
 - `tools/power-test.sh` checks notifications, lock, idle and the power button
   off-screen.
 - Headless tests run in their own `dbus-run-session`, HOME and runtime folder,

@@ -33,7 +33,7 @@ sys.path.insert(0, str(HERE.parent / "common"))   # shared with Pi Lab
 
 import themes   # noqa: E402
 from accessibility import Accessibility   # noqa: E402
-from lychee_app import HELPERS, IS_PI5, Theme, _, forgets_changes, load_window, make_app, pi_model, run_helper, run_app   # noqa: E402
+from lychee_app import HELPERS, IS_PI5, Theme, _, forgets_changes, formats, load_window, locale_hour12, make_app, pi_model, run_helper, run_app   # noqa: E402
 from boot import Boot   # noqa: E402
 from devices import BluetoothDevices, Sound   # noqa: E402
 from drives import DefaultApps, Drives   # noqa: E402
@@ -72,6 +72,33 @@ def run(*args, timeout=5):
 
 def raspi_get(name):
     return run("raspi-config", "nonint", "get_" + name)
+
+
+class Formats(QObject):
+    """A 24 or 12-hour clock and the first day of the week, kept in
+    ~/.config/lychee/formats.json. The shell (shell/Formats.qml) watches that
+    file and applies a change at once, also for the login screen."""
+    changed = Signal()
+
+    def __init__(self):
+        super().__init__()
+        self._values = formats()
+
+    @Slot(str, str)
+    def set(self, key, value):
+        allowed = {"clock": ("auto", "24", "12"), "weekStart": ("auto", "monday", "saturday", "sunday")}
+        if value not in allowed.get(key, ()):
+            return
+        self._values = dict(self._values, **{key: value})
+        CONFIG.mkdir(parents=True, exist_ok=True)
+        (CONFIG / "formats.json").write_text(json.dumps(self._values, indent=2))
+        self.changed.emit()
+
+    values = Property("QVariantMap", lambda self: self._values, notify=changed)
+    # What "auto" means: how the language writes it
+    localeHour12 = Property(bool, lambda self: locale_hour12(), constant=True)
+    localeFirstDay = Property(str, lambda self: QLocale.system().standaloneDayName(
+        QLocale.system().firstDayOfWeek().value, QLocale.LongFormat), constant=True)
 
 
 class System(QObject):
@@ -2023,7 +2050,7 @@ def main():
     engine = load_window(app, HERE / "qml" / "Main.qml", {
         "theme": Theme(), "look": look, "editor": ThemeEditor(look), "system": System(), "screens": Screens(),
         "accessibility": Accessibility(), "input": Input(), "shortcuts": Shortcuts(), "printers": Printers(), "lock": Lock(), "notifications": Notifications(),
-        "performance": Performance(), "boot": Boot(), "about": About(), "network": Network(), "users": Users(),
+        "formats": Formats(), "performance": Performance(), "boot": Boot(), "about": About(), "network": Network(), "users": Users(),
         "sound": Sound(), "bluetooth": BluetoothDevices(),
         "defaults": DefaultApps(), "drives": Drives(), "sharing": Sharing(),
         "startPage": start,

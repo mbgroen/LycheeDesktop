@@ -246,5 +246,6 @@
   "on": "aan",
   "Accessibility": "Toegankelijkheid",
   "Not installed yet": "Nog niet geïnstalleerd",
-  "Turn it on once in Settings → Accessibility, which installs it.": "Zet het één keer aan in Instellingen → Toegankelijkheid; dan wordt het geïnstalleerd."
+  "Turn it on once in Settings → Accessibility, which installs it.": "Zet het één keer aan in Instellingen → Toegankelijkheid; dan wordt het geïnstalleerd.",
+  "h:mm AM or PM": "u:mm AM of PM"
 }

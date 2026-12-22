@@ -37,7 +37,7 @@ PanelWindow {
         anchors.centerIn: parent
         clickable: true
         color: ShellState.calendarOpen ? Theme.card : (hovered ? Theme.glassHover : Theme.glass)
-        name: Qt.locale().toString(clock.date, "dddd d MMMM") + ", " + Qt.formatTime(clock.date, "HH:mm")
+        name: Qt.locale().toString(clock.date, "dddd d MMMM") + ", " + Formats.time(clock.date)
         onClicked: ShellState.toggleCalendar()
         Text {
             text: Qt.locale().toString(clock.date, "ddd d MMM")
@@ -47,7 +47,7 @@ PanelWindow {
         }
         Rectangle { width: 4; height: 4; radius: 2; color: Theme.inkMuted; anchors.verticalCenter: parent.verticalCenter }
         Text {
-            text: Qt.formatTime(clock.date, "HH:mm")
+            text: Formats.time(clock.date)
             font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold }
             color: Theme.ink
             anchors.verticalCenter: parent.verticalCenter
