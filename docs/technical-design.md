@@ -523,7 +523,7 @@ What is still to do and what is done is in the [backlog](backlog.md), in three l
 - [x] **Every app of our own gets a help with screenshots, built into the app so it works offline, from Markdown files that are also readable on GitHub** — 17 December 2026
 - [x] **PCs and laptops (AMD64) in the same project:** one version number, packages `lychee-pi` and `lychee-pc` next to the shared one, and three backlog lists; a plain Debian 13 underneath (§2.1) — 22 December 2026
 - [ ] On a PC: Raspberry Pi's package source next to Debian's, or Debian only (decided with PC1, §2.1)
-- [x] **First test PC: a virtual machine with a basic Debian 13**, reached over SSH with a key — 22 December 2026
+- [x] **First test PC: a real laptop** (Dell Latitude E6420, UEFI, Intel), not a virtual machine, so battery, lid and sleep can be tested; Debian 13 is put on it from a distance ([Testing on a PC](testing-on-the-pc.md)) — 22 December 2026
 - [ ] Which laptop to test battery, lid and sleep on (from step 2 of the PC list)
 - [ ] A domain name for the package repository (optional)
 - [x] ~~Extend the themes to 5–6~~ → five built-in themes, and everyone can add their own — 22 December 2026
