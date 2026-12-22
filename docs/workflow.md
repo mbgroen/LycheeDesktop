@@ -50,7 +50,7 @@ Themes: make the Kiwi colours lighter
 
 The numbers are MAJOR.MINOR.PATCH:
 
-- **MAJOR** stays 0 during development. 1.0.0 is the first full release; `1.0.0-rc.1`, `1.0.0-rc.2`… are the release candidates before it.
+- **MAJOR** goes up with a complete new version, and the other two go back to 0. It was 0 during development; 1.0.0 (22 December 2026) is the first full release, and `1.0.0-rc.1` to `1.0.0-rc.4` were the release candidates before it.
 - **MINOR** goes up with every new feature, and PATCH goes back to 0: 0.9.2 → 0.10.0 (after 9 comes 10).
 - **PATCH** goes up when there are only fixes or documentation: 0.9.0 → 0.9.1.
 
