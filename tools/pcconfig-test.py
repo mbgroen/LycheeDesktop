@@ -124,6 +124,7 @@ check("refuses an unknown country", s.code == 2 and s.run("get_wifi_country") ==
 # ---- VNC
 s = system({"etc/hostname": "pc\n"})
 s.run("do_vnc", "0")
+s_config = s.text("etc/wayvnc/config")
 check("VNC asks for a password and has its own check", "enable_auth=true" in s.text("etc/wayvnc/config") and "lychee-vnc allowed" in s.text("etc/pam.d/wayvnc"))
 s.put("etc/wayvnc/config", "mine\n")
 s.run("do_vnc", "0")
@@ -136,6 +137,14 @@ vnc = importlib.util.module_from_spec(importlib.util.spec_from_loader("lychee_vn
 sys.dont_write_bytecode = True
 loader.exec_module(vnc)
 people = {"anna": 1000, "bob": 1001, "root": 0, "lightdm": 104}
+with tempfile.TemporaryDirectory() as folder:
+    ours, folder = s_config, Path(folder)
+    (folder / "config").write_text(ours)
+    new = vnc.settings(folder)
+    check("wayvnc offers no login with a certificate (it crashes later on who refuses it)", "certificate" not in new and "\nprivate_key" not in new)
+    check("but the other encrypted login, and asks for a password", f"rsa_private_key_file={folder}/rsa_key.pem\n" in new and "enable_auth=true" in new)
+    (folder / "config").write_text("certificate_file=mine.pem\nprivate_key_file=mine.key\n")
+    check("your own settings with only a certificate stay", vnc.settings(folder) == folder / "config")
 vnc.pwd = SimpleNamespace(getpwnam=lambda n: SimpleNamespace(pw_uid=people[n]))
 for name, who, wanted in (("anna", "anna", True), ("bob", "anna", False), ("anna", "greeter", True), ("bob", "greeter", True), ("root", "greeter", False),
                           ("lightdm", "greeter", False), ("nobody", "greeter", False), ("anna", "", False), ("", "greeter", False), ("root", "root", False)):

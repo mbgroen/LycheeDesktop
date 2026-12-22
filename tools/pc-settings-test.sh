@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Tests the system settings of a PC for real (lychee-config, lychee-vnc) on the test PC: changes
 # each one with the installed helpers, looks at the system itself, and puts it back. The desktop
-# there restarts twice, so save your work. Asks for the sudo password: run it in a Terminal tab.
+# there restarts three times, so save your work. Asks for the sudo password: run it in a Terminal tab.
 #
 #   tools/pc-settings-test.sh          first: ON=pc tools/package.sh && ON=pc tools/install-test.sh
 set -euo pipefail

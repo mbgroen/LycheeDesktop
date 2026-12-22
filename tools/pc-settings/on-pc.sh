@@ -101,6 +101,12 @@ is "after logging out: the login screen" shows "login screen"
 sleep 5
 is "with a password: a picture of the login screen" viewer picture
 is "not with a wrong password" env VNC_PASSWORD=wrong python3 "$here/viewer.py" refused "$person"
+# From one login screen to the next, next to an app that looks around and hangs up: who may see both stays
+python3 "$here/viewer.py" through "$person" 25 > "$here/through" 2>&1 & through=$!
+sleep 3
+for _ in 1 2 3; do python3 -c 'import socket; s = socket.create_connection(("127.0.0.1", 5900)); s.recv(12)'; done
+systemctl restart lightdm
+wait "$through"; is "who may see the next screen stays connected" grep -q stayed "$here/through"
 viewer stay > "$here/stay" 2>&1 & viewer=$!
 sleep 3
 is "a second viewer next to it" viewer picture
