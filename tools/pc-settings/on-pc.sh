@@ -74,13 +74,14 @@ is "starts to the console" [ "$(systemctl get-default)" = multi-user.target ]
 sys start desktop
 is "starts to the desktop" [ "$(systemctl get-default)" = graphical.target ]
 
-# ---- VNC: from the desktop to the login screen and back, with a viewer that needs no password
-# (only from this computer itself, for the test)
+# ---- VNC: from the desktop to the login screen and back, as a VNC app does it: with a password
+# (of a person made for this test) and with a second connection that is still logging in
 "$H/lychee-access" vnc on || no "VNC cannot be turned on"
-cp -p /etc/wayvnc/config "$here/config"
-restore() { cp -p "$here/config" /etc/wayvnc/config; systemctl try-restart lychee-vnc; }
-trap restore EXIT
-sed 's/^enable_auth=.*/enable_auth=false/; s/^enable_pam=.*//; s/^address=.*/address=127.0.0.1/' "$here/config" > /etc/wayvnc/config
+person=lychee-vnc-test
+VNC_PASSWORD="$(od -An -N12 -tx1 /dev/urandom | tr -d ' \n')"; export VNC_PASSWORD
+useradd --no-create-home --shell /bin/bash "$person" && echo "$person:$VNC_PASSWORD" | chpasswd || no "the test person"
+trap 'userdel "$person" 2>/dev/null' EXIT
+viewer() { python3 "$here/viewer.py" "$1" "$person"; }
 since="$(date '+%Y-%m-%d %H:%M:%S')"
 shows() {   # waits until the service says that it shows this
     for _ in $(seq 40); do
@@ -93,14 +94,16 @@ systemctl restart lychee-vnc
 is "Lychee sees that VNC is on" [ "$(systemctl is-active wayvnc)" = active ]
 is "VNC shows the desktop" shows "desktop of"
 is "wayvnc runs as the user vnc" sh -c 'ps -o user= -C wayvnc | grep -qx vnc'
-is "the desktop is not for somebody without a name" sh -c "! python3 '$here/viewer.py' picture"
+is "the desktop is not for another person" viewer refused
 sys login password
 systemctl restart lightdm
 is "after logging out: the login screen" shows "login screen"
 sleep 5
-is "a viewer gets a picture of the login screen" python3 "$here/viewer.py" picture
-python3 "$here/viewer.py" stay > "$here/stay" 2>&1 & viewer=$!
+is "with a password: a picture of the login screen" viewer picture
+is "not with a wrong password" env VNC_PASSWORD=wrong python3 "$here/viewer.py" refused "$person"
+viewer stay > "$here/stay" 2>&1 & viewer=$!
 sleep 3
+is "a second viewer next to it" viewer picture
 sys login automatic
 systemctl restart lightdm
 is "after logging in: the desktop" shows "desktop of"
@@ -108,9 +111,8 @@ wait "$viewer"; is "who may not see it is sent away" grep -q "sent away" "$here/
 is "wayvnc went on all the time" [ "$(systemctl show -p NRestarts --value lychee-vnc)" = 0 ]
 "$H/lychee-access" vnc off
 is "VNC off" sh -c '[ "$(systemctl is-active wayvnc)" != active ] && ! ss -Hltn sport = :5900 | grep -q .'
-restore; trap - EXIT
 "$H/lychee-access" vnc on
-is "VNC on again, with a password" sh -c 'grep -q "^enable_auth=true" /etc/wayvnc/config && sleep 2 && [ "$(systemctl is-active wayvnc)" = active ]'
+is "VNC on again" sh -c 'sleep 2 && [ "$(systemctl is-active wayvnc)" = active ]'
 # shellcheck disable=SC2086
 wait $pids
 for part in language keyboard splash ssh; do cat "$here/$part.log"; done

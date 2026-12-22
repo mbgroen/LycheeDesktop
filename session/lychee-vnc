@@ -136,6 +136,9 @@ class Wayvnc:
             sys.exit("wayvnc does not answer.")
         self.socket.settimeout(15)
         self.text, self.number, self.events = "", 0, []
+        # Who is watching: {number: name}. Kept here, because Debian's wayvnc crashes when it is
+        # asked (client-list) while another connection is still logging in, as VNC apps do
+        self.viewers = {}
         self.command("event-receive")
 
     def check(self):
@@ -149,6 +152,11 @@ class Wayvnc:
             try:
                 message, end = json.JSONDecoder().raw_decode(self.text)
                 self.text = self.text[end:]
+                about = message.get("params") or {}
+                if message.get("method") == "client-connected":
+                    self.viewers[about["id"]] = about.get("username")
+                elif message.get("method") == "client-disconnected":
+                    self.viewers.pop(about["id"], None)
                 return message
             except ValueError:
                 pass
@@ -178,11 +186,11 @@ class Wayvnc:
 
 
 def send_away(vnc, who):
-    for client in vnc.command("client-list").get("data") or []:
+    for number, name in list(vnc.viewers.items()):
         # Without a name: only when Setup lets everybody in (no password yet), on the login screen
-        name = client.get("username")
         if not (may(name, who) if name else who == "greeter"):
-            vnc.command("client-disconnect", id=client["id"])
+            # (should wayvnc crash on this, everybody is sent away and systemd starts us again)
+            vnc.command("client-disconnect", id=number)
 
 
 def serve():
