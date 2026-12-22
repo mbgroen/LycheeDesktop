@@ -153,6 +153,8 @@ When you click **Start**, the Pi makes your account and logs you in.
 - **Wi-Fi:** in the quick panel, the pill at the top right; known and hidden networks are in Settings → Network.
 - **More people:** add them in Settings → Users and groups.
 - **Backup:** plug in a USB drive and choose it in Settings → Backup to copy your home folder to it. Eject the drive before you take it out.
+- **From an SD card to an SSD:** connect the SSD and choose it in Settings → Backup, under **Whole system**. Everything on the SSD is erased, so it asks for your password. When the copy is ready, choose the SSD under **Try first** in Settings → Startup and restart. The SD card stays as it was. The page Startup says what the Pi started from.
+- **config.txt:** Settings → Startup has speed profiles and extra hardware. If the Pi no longer starts after a change there, put its SD card or SSD in another computer, open `config.txt` and remove the lines between the two `Lychee Desktop` marks; `config.txt.before-lychee` is the file as it was before the first change.
 - **Remote access:** VNC and SSH stay on. You can turn them off in Settings → Remote access. There you can also share folders with a Mac or PC.
 - **The Pi's own network:** `Lychee-Setup` was only there for Setup. It does not come back.
 

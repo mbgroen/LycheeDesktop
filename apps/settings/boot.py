@@ -1,8 +1,9 @@
 """The pages Startup and Backup of Settings, and the Pi's own drives on the page
-Drives: what the Pi starts from, the bootloader (EEPROM) and its updates, the
-disks, and a backup of your home folder to a USB drive. Reading needs no root;
-changes go through the root helper lychee-boot (session/lychee-boot), which
-checks every value.
+Drives: what the Pi starts from, the bootloader (EEPROM) and its updates, speed
+profiles and extras (config.txt), the disks, a backup of your home folder to a
+USB drive, and a copy of the whole system on another disk. Reading needs no root;
+changes go through the root helpers lychee-boot, lychee-bootconfig and
+lychee-copy (in session/), which check every value.
 
 For a test without installing, LYCHEE_BOOT_HELPER can hold the command to
 run the helper with, for example
@@ -15,15 +16,18 @@ import os
 import re
 import shlex
 import subprocess
+import sys
 import threading
 from datetime import datetime
 from pathlib import Path
 
 from PySide6.QtCore import QDate, QLocale, QObject, QTime, QProcess, Property, Signal, Slot
 
-from lychee_app import HELPERS, IS_PI5, _
+from lychee_app import HELPERS, IS_PI5, _, run_helper
+from udisks import belongs_to_system, formatting_flag
 
 CONFIG = Path.home() / ".config" / "lychee"
+BOOTCONFIG = Path(__file__).resolve().parents[2] / "session" / "lychee-bootconfig"   # only to read
 PENDING_FLAG = Path("/run/rpi-eeprom-update-pending")
 WRITTEN_ORDER = Path("/run/lychee-boot-order")   # see session/lychee-boot
 
@@ -94,18 +98,24 @@ class Boot(QObject):
         self._firmware = {"loading": True}
         self._disks = []
         self._drives = []
+        self._targets = []
         self._busy = ""
         self._progress = 0
         self._backup = self._read_backup()
         self._drive_info = {}
         self._asked = ""                 # the backup drive the helper was asked about
+        self._config = {}
+        self._copy = {"stage": "", "result": ""}
+        self._copier = None              # lychee-copy, while it runs
         self._loaded.connect(self._got_firmware)
+        self.readConfig()
         self.refresh()
 
     # -- reading -----------------------------------------------------------------
     @Slot()
     def refresh(self):
         self._read_disks()
+        self.readConfig()
         self.changed.emit()
         threading.Thread(target=self._read_firmware, daemon=True).start()
         self.checkDrive()
@@ -196,13 +206,14 @@ class Boot(QObject):
     def _read_disks(self):
         try:
             data = json.loads(run("lsblk", "-J", "-b", "-o",
-                                  "NAME,PATH,PKNAME,TYPE,TRAN,FSTYPE,SIZE,FSUSED,FSAVAIL,LABEL,UUID,MOUNTPOINT,MODEL"))
+                                  "NAME,PATH,PKNAME,TYPE,TRAN,FSTYPE,SIZE,FSUSED,FSAVAIL,LABEL,UUID,MOUNTPOINT,"
+                                  "MOUNTPOINTS,MODEL,DISK-SEQ,RO"))
             devices = data["blockdevices"]
         except (ValueError, KeyError):
             devices = []
         root = run("findmnt", "-no", "SOURCE", "/").strip()
         test = bool(os.environ.get("LYCHEE_BOOT_HELPER"))
-        disks, drives = [], []
+        disks, drives, targets = [], [], []
         for dev in devices:
             if dev.get("type") != "disk" and not (test and dev.get("type") == "loop"):
                 continue
@@ -232,6 +243,12 @@ class Boot(QObject):
                     "system": system,
                     "parts": rows,
                 })
+            # Where the whole system can be copied to (lychee-copy checks it again)
+            if kind in ("usb", "nvme") and not system and not dev.get("ro") and not belongs_to_system(dev):
+                names = [p.get("label") or p.get("name") for p in parts]
+                targets.append({"value": f"{dev.get('path')} {dev.get('disk-seq')}",
+                                "label": f"{(dev.get('model') or '').strip() or kind_name(kind)} ({size_text(dev.get('size'))})",
+                                "holds": ", ".join(names)})
             if (kind in ("usb", "loop")) and not system:
                 for p in parts:
                     if p.get("fstype") in ("ext4", "ext3", "ext2", "btrfs", "xfs", "f2fs",
@@ -241,7 +258,7 @@ class Boot(QObject):
                                        "label": f"{label} ({size_text(p.get('size'))})"})
         order = {"sd": 0, "nvme": 1, "usb": 2}
         disks.sort(key=lambda d: (not d["system"], order.get(d["kind"], 3)))
-        self._disks, self._drives = disks, drives
+        self._disks, self._drives, self._targets = disks, drives, targets
         self._state = {"pi5": IS_PI5, "startedFrom": kind_name(self._started_from()),
                        "runsFrom": next((d["title"] for d in disks if d["system"]), "")}
 
@@ -408,6 +425,163 @@ class Boot(QObject):
             "hasBackup": bool(info.get("last")),
         }
 
+    # -- the whole system to another disk ----------------------------------------
+    # lychee-copy erases a disk, so it has no sudo rule without a password: sudo
+    # checks yours first, and it is not kept.
+    @Slot(str, str)
+    def copySystem(self, target, secret):
+        if self._busy or not any(t["value"] == target for t in self._targets):
+            return
+        self._busy, self._progress = "copy", 0
+        self._copy = {"stage": "", "result": ""}
+        self.changed.emit()
+        proc = QProcess(self)
+
+        def checked(code, _status):
+            proc.deleteLater()
+            if code == 0:
+                self._start_copy(target, secret)
+            else:
+                self._busy = ""
+                self.changed.emit()
+                self.failed.emit(_("The password is not right."))
+        proc.finished.connect(checked)
+        proc.started.connect(lambda: (proc.write((secret + "\n").encode()), proc.closeWriteChannel()))
+        proc.start("sudo", ["-k", "-S", "-p", "", "-v"])
+
+    def _start_copy(self, target, secret):
+        proc = self._copier = QProcess(self)
+        rest = [b""]
+        # The watcher of plugged in drives leaves the new partitions alone
+        flag = formatting_flag()
+
+        def read():
+            *lines, rest[0] = (rest[0] + bytes(proc.readAllStandardOutput())).split(b"\n")
+            for line in lines:
+                word, _space, value = line.decode(errors="replace").partition(" ")
+                if word == "progress" and value.isdigit():
+                    self._progress = int(value)
+                elif word == "stage":
+                    self._copy = {"stage": value, "result": ""}
+            try:
+                flag.touch()
+            except OSError:
+                pass
+            self.changed.emit()
+
+        def end(code, _status):
+            err = bytes(proc.readAllStandardError()).decode(errors="replace").strip()
+            proc.deleteLater()
+            self._copier = None
+            self._busy, self._progress = "", 0
+            erased = self._copy["stage"] not in ("", "prepare")
+            self._copy = {"stage": "", "result": "done" if code == 0 else ""}
+            flag.unlink(missing_ok=True)
+            if code == 0:
+                self.done.emit(_("The copy is ready."))
+            else:
+                text = self._copy_problem(err.splitlines()[-1] if err else "")
+                self.failed.emit(text + (" " + _("The other disk cannot be used to start from now.") if erased else ""))
+            self.refresh()
+        proc.readyReadStandardOutput.connect(read)
+        proc.finished.connect(end)
+        # Your password first (sudo reads that one line). Then stdin stays open:
+        # closing it stops the copy, also when Settings goes away.
+        proc.started.connect(lambda: proc.write((secret + "\n").encode()))
+        path, seq = target.split(" ")
+        proc.start("sudo", ["-k", "-S", "-p", "", "--", str(HELPERS / "lychee-copy"), path, seq])
+
+    @staticmethod
+    def _copy_problem(err):
+        return {
+            "stopped": _("The copy is stopped."),
+            "changed": _("This disk was taken out or changed. Choose it again."),
+            "in use": _("The system uses this disk, so it cannot be erased."),
+            "busy": _("A file or folder on this disk is still open."),
+            "small": _("This disk is too small for your system."),
+            "full": _("This disk is too small for your system."),
+            "layout": _("This system is set up in a way that cannot be copied."),
+        }.get(err) or _("The copy did not work: %s") % (err or _("no permission"))
+
+    @Slot()
+    def stopCopy(self):
+        if self._copier:
+            self._copier.closeWriteChannel()
+
+    # -- config.txt and rotation -------------------------------------------------
+    @Slot()
+    def readConfig(self):
+        """What the helper finds in config.txt and cmdline.txt; reading needs no root."""
+        try:
+            state = json.loads(run(sys.executable, "-B", str(BOOTCONFIG), "show"))
+        except ValueError:
+            state = {}
+        if state:
+            state["screens"] = self._connected()
+            state["fan"] = any(self._first_line(p) == "pwmfan" for p in Path("/sys/class/hwmon").glob("hwmon*/name"))
+        self._config = state
+        self.changed.emit()
+
+    @staticmethod
+    def _first_line(path):
+        try:
+            return path.read_text().strip()
+        except OSError:
+            return ""
+
+    @classmethod
+    def _connected(cls):
+        """The screens that are connected now, by their kernel name (HDMI-A-1)."""
+        found = [p.parent.name.split("-", 1)[1] for p in sorted(Path("/sys/class/drm").glob("card*-*/status"))
+                 if cls._first_line(p) == "connected"]
+        return [n for n in found if n.startswith(("HDMI-A-", "DSI-", "DPI-", "DP-", "Composite-"))]
+
+    @staticmethod
+    def _extra_name(name):
+        return {
+            "wifi-off": _("Turn off built-in Wi-Fi"),
+            "bluetooth-off": _("Turn off built-in Bluetooth"),
+            "pcie-gen3": _("Faster SSD connection (PCIe Gen 3)"),
+            "infrared": _("Infrared receiver"),
+            "power-button": _("Power button on the GPIO pins"),
+            "clock-ds3231": _("Clock module (DS3231)"),
+            "sound-dac": _("Sound card"), "sound-dacplus": _("Sound card"), "sound-iqaudio": _("Sound card"),
+            "i2c": "I²C",
+        }.get(name, name)
+
+    def _change_config(self, args):
+        if self._busy:
+            return
+        self._busy = "config"
+        self.changed.emit()
+
+        def finished(ok, err):
+            self._busy = ""
+            if ok:
+                self.done.emit(_("This works after a restart."))
+            elif err.startswith("clash "):
+                self.failed.emit(_("This needs the same pins as: %s. Turn that off first.")
+                                 % self._extra_name(err.split(" ", 1)[1]))
+            else:
+                self.failed.emit(_("That did not work: %s") % err)
+            self.readConfig()
+        run_helper(self, ["lychee-bootconfig", *args], finished)
+
+    @Slot(str)
+    def setOverclock(self, profile):
+        self._change_config(["overclock", profile])
+
+    @Slot(str, bool)
+    def setExtra(self, name, on):
+        self._change_config(["overlay", name, "on" if on else "off"])
+
+    @Slot(str, str)
+    def setTurn(self, screen, degrees):
+        self._change_config(["rotate", screen, degrees])
+
+    config = Property("QVariantMap", lambda self: self._config, notify=changed)
+    targets = Property("QVariantList", lambda self: self._targets, notify=changed)
+    copying = Property("QVariantMap", lambda self: self._copy, notify=changed)
     state = Property("QVariantMap", lambda self: self._state, notify=changed)
     firmware = Property("QVariantMap", lambda self: self._firmware, notify=changed)
     disks = Property("QVariantList", lambda self: self._disks, notify=changed)

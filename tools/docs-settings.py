@@ -36,13 +36,13 @@ class PretendUDisks:
 
 
 def disk(name, tran, model, parts):
-    return {"name": name, "path": "/dev/" + name, "type": "disk", "tran": tran, "model": model,
+    return {"name": name, "path": "/dev/" + name, "type": "disk", "tran": tran, "model": model, "disk-seq": 1,
             "size": sum(p["size"] for p in parts), "children": parts}
 
 
 def part(name, label, fstype, size, used, mount):
     return {"name": name, "path": "/dev/" + name, "label": label, "fstype": fstype, "size": size, "uuid": name,
-            "fsused": used, "fsavail": size - used, "mountpoint": mount}
+            "fsused": used, "fsavail": size - used, "mountpoint": mount, "mountpoints": [mount], "type": "part"}
 
 
 LSBLK = {"blockdevices": [
@@ -69,7 +69,12 @@ import boot      # noqa: E402
 import devices   # noqa: E402
 import drives    # noqa: E402
 real_run = boot.run
+extras = ("pcie-gen3", "infrared", "wifi-off", "bluetooth-off", "sound-dac", "sound-dacplus", "sound-iqaudio")
+CONFIG = {"family": "pi5", "overclock": "none", "profiles": {"fast": 2600, "faster": 2800}, "ownSpeed": False, "i2c": False,
+          "overlays": {n: {"on": n == "pcie-gen3", "byHand": False} for n in extras}, "turns": {}}
+boot.Boot._connected = classmethod(lambda cls: ["HDMI-A-1"])
 boot.run = lambda *args, **more: (json.dumps(LSBLK) if args[0] == "lsblk" else "/dev/mmcblk0p2" if args[0] == "findmnt"
+                                  else json.dumps(CONFIG) if args[-1] == "show"
                                   else real_run(*args, **more))
 drives.UDisks = PretendUDisks
 

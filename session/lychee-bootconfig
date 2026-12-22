@@ -1,0 +1,277 @@
+#!/usr/bin/python3
+"""config.txt and the screen rotation at startup, for the Settings app of
+Lychee Desktop (Settings → Startup). Changes run as root via sudo (see
+lychee-bootconfig.sudoers); only the choices listed here can be written, so no
+program can put something of its own in config.txt with it.
+
+    lychee-bootconfig show                       what is chosen and possible (JSON; needs no root)
+    lychee-bootconfig overclock none|fast|faster a speed profile for this Pi
+    lychee-bootconfig overlay NAME on|off        one of the extras in OVERLAYS
+    lychee-bootconfig rotate HDMI-A-1 0|90|180|270
+                                                 turn the text and picture while starting
+
+What we write in config.txt is one block at the end, between two marks. The
+rest of the file is never changed, and is kept once as config.txt.before-lychee.
+Rotation is in cmdline.txt: with the KMS graphics driver the rotation settings
+of config.txt do nothing. All of it works from the next restart.
+
+For tests, LYCHEE_BOOTCONFIG_DIR (which sudo does not pass on) is a folder to use
+instead of /boot/firmware, and LYCHEE_BOOTCONFIG_MODEL the model of the Pi.
+"""
+
+import json
+import os
+import re
+import sys
+
+TEST_DIR = os.environ.get("LYCHEE_BOOTCONFIG_DIR")
+BOOT = TEST_DIR or "/boot/firmware"
+START = "# >>> Lychee Desktop: made by Settings, Startup. Change it there."
+END = "# <<< Lychee Desktop"
+
+# The filter keeps a profile from another model when the card moves to another Pi.
+PROFILES = {
+    "pi5": {"fast": ["arm_freq=2600"],
+            "faster": ["arm_freq=2800", "over_voltage_delta=50000"]},
+    "pi4": {"fast": ["arm_freq=2000", "over_voltage=6"]},
+}
+
+# name: the lines, what they need on the GPIO header, and the models they are for ("" = all)
+SOUND_PINS = {"gpio18", "gpio19", "gpio20", "gpio21"}
+OVERLAYS = {
+    "wifi-off": {"lines": ["dtoverlay=disable-wifi"]},
+    "bluetooth-off": {"lines": ["dtoverlay=disable-bt"]},
+    "pcie-gen3": {"lines": ["dtparam=pciex1_gen=3"], "only": "pi5"},
+    "infrared": {"lines": ["dtoverlay=gpio-ir,gpio_pin=18"], "pins": {"gpio18"}},
+    "power-button": {"lines": ["dtoverlay=gpio-shutdown"], "pins": {"gpio3"}, "not": "pi5"},
+    "clock-ds3231": {"lines": ["dtparam=i2c_arm=on", "dtoverlay=i2c-rtc,ds3231"], "i2c": True, "not": "pi5"},
+    "sound-dac": {"lines": ["dtoverlay=hifiberry-dac"], "pins": SOUND_PINS},
+    "sound-dacplus": {"lines": ["dtoverlay=hifiberry-dacplus-std"], "pins": SOUND_PINS, "i2c": True},
+    "sound-iqaudio": {"lines": ["dtoverlay=iqaudio-dacplus"], "pins": SOUND_PINS, "i2c": True},
+}
+# The kernel's names for how a screen hangs, with the same turn as in Settings → Screens
+TURNS = {"0": "", "90": "right_side_up", "180": "upside_down", "270": "left_side_up"}
+CONNECTOR = re.compile(r"^(HDMI-A|DSI|DPI|DP|Composite)-[1-4]$")
+
+
+def fail(text, code=2):
+    print(text, file=sys.stderr)
+    sys.exit(code)
+
+
+def family():
+    """pi5, pi4 or "" (other models, and Compute Modules 4, get no speed profile)."""
+    model = os.environ.get("LYCHEE_BOOTCONFIG_MODEL") if TEST_DIR else None
+    if model is None:
+        try:
+            with open("/proc/device-tree/model") as f:
+                model = f.read()
+        except OSError:
+            model = ""
+    if re.search(r"Raspberry Pi (5|500|Compute Module 5)\b", model):
+        return "pi5"
+    return "pi4" if re.search(r"Raspberry Pi (4|400)\b", model) else ""
+
+
+# ---- the files ------------------------------------------------------------------
+
+def read(name):
+    # latin-1 gives back every byte as it was
+    try:
+        with open(os.path.join(BOOT, name), encoding="latin-1", newline="") as f:
+            return f.read()
+    except OSError as e:
+        fail(f"{name} could not be read: {e.strerror}", 1)
+
+
+def write(name, text):
+    """Writes the new file next to the old one first, so a power cut leaves one of the two."""
+    path = os.path.join(BOOT, name)
+    old = path + ".before-lychee"
+    try:
+        if not os.path.exists(old):
+            save(old, read(name))
+        save(path + ".new", text)
+        os.replace(path + ".new", path)
+        folder = os.open(BOOT, os.O_RDONLY)
+        os.fsync(folder)
+        os.close(folder)
+    except OSError as e:
+        fail(f"{name} could not be written: {e.strerror}", 1)
+
+
+def save(path, text):
+    with open(path, "w", encoding="latin-1", newline="") as f:
+        f.write(text)
+        f.flush()
+        os.fsync(f.fileno())
+
+
+def split(text):
+    """config.txt as (the lines of others, the lines in our block)."""
+    others, ours, inside = [], [], False
+    lines = text.splitlines()
+    closed = END in [l.strip() for l in lines]
+    for line in lines:
+        if line.strip() == START and closed:      # without an end mark it is not our block any more
+            inside = True
+        elif line.strip() == END:
+            inside = False
+        elif line.strip() != START:
+            (ours if inside else others).append(line)
+    return others, ours
+
+
+def active(lines, model):
+    """The settings that count for this Pi: no comments, and only the filters that fit."""
+    out, on = [], True
+    for line in lines:
+        line = line.strip()
+        m = re.match(r"^\[(.+)\]$", line)
+        if m:
+            on = m.group(1).lower() in ("all", model)
+        elif on and line and not line.startswith("#"):
+            out.append(line)
+    return out
+
+
+def allowed(name, model):
+    o = OVERLAYS[name]
+    return o.get("only", model) == model and o.get("not") != model
+
+
+def state(text, model):
+    others, ours = split(text)
+    ours, others = active(ours, model), active(others, model)
+    profiles = PROFILES.get(model, {})
+    chosen = next((p for p, lines in profiles.items() if lines[0] in ours), "none")
+
+    def by_hand(o):       # dtoverlay=disable-wifi counts too when it is written as disable-wifi-pi5
+        want = o["lines"][-1]
+        return any(re.sub(r"-pi5\b", "", l).split(",gpio_pin")[0] == want.split(",gpio_pin")[0] for l in others)
+    return {
+        "family": model,
+        "overclock": chosen,
+        "profiles": {p: int(lines[0].split("=")[1]) for p, lines in profiles.items()},
+        "ownSpeed": any(re.match(r"(arm_freq|over_voltage(_delta)?|gpu_freq|core_freq|force_turbo)\s*=", l) for l in others),
+        "overlays": {n: {"on": o["lines"][-1] in ours, "byHand": by_hand(o)}
+                     for n, o in OVERLAYS.items() if allowed(n, model)},
+        "i2c": any(re.match(r"dtparam=(.*,)?i2c(_arm)?(=on)?(,|$)", l) for l in others),
+    }
+
+
+def block(speed, names, model):
+    lines = []
+    if speed != "none":
+        lines += [f"[{model}]", *PROFILES[model][speed]]
+    if names:
+        lines.append("[all]")
+        for name in OVERLAYS:                        # always in the same order
+            if name in names:
+                lines += [l for l in OVERLAYS[name]["lines"] if l not in lines]
+    # [all] first and last: a filter above us, or a line added below us, is not mixed up
+    return [START, "[all]", *lines, "[all]", END] if lines else []
+
+
+def clash(name, others, i2c):
+    """Another chosen extra that needs the same pins, or ""."""
+    mine = OVERLAYS[name]
+
+    def uses(o):
+        return o.get("pins", set()) | ({"gpio2", "gpio3"} if o.get("i2c") else set())
+    for other in others:
+        o = OVERLAYS[other]
+        shared = uses(mine) & uses(o)
+        if mine.get("i2c") and o.get("i2c"):         # I2C can be shared
+            shared -= {"gpio2", "gpio3"}
+        if shared:
+            return other
+    return "i2c" if i2c and "gpio3" in mine.get("pins", set()) else ""
+
+
+def change(speed=None, overlay=None, on=False):
+    model, text = family(), read("config.txt")
+    now = state(text, model)
+    names = {n for n, o in now["overlays"].items() if o["on"]}
+    if speed is None:
+        speed = now["overclock"]
+    elif speed != "none" and speed not in PROFILES.get(model, {}):
+        fail("This speed is not for this Pi.")
+    if overlay:
+        if overlay not in OVERLAYS or not allowed(overlay, model):
+            fail("This is not possible on this Pi.")
+        names.discard(overlay)
+        if on:
+            if overlay.startswith("sound-"):         # one sound card at a time
+                names = {n for n in names if not n.startswith("sound-")}
+            hand = {n for n, o in now["overlays"].items() if o["byHand"]}
+            other = clash(overlay, (names | hand) - {overlay}, now["i2c"])
+            if other:
+                fail("clash " + other, 3)
+            names.add(overlay)
+    others, _ours = split(text)
+    while others and not others[-1].strip():
+        others.pop()
+    end = "\r\n" if "\r\n" in text else "\n"
+    ours = block(speed, names, model)
+    new = end.join(others + ([""] + ours if ours else [])) + end
+    if new != text:
+        write("config.txt", new)
+
+
+# ---- rotation ---------------------------------------------------------------------
+
+def turns(cmdline):
+    found = {}
+    for word in cmdline.split():
+        m = re.match(r"^video=([A-Za-z]+(?:-[A-Z])?-\d):(.*)$", word)
+        if m:
+            for option in m.group(2).split(","):
+                for degrees, name in TURNS.items():
+                    if name and option == "panel_orientation=" + name or option == "rotate=" + degrees:
+                        found[m.group(1)] = degrees
+    return found
+
+
+def rotate(connector, degrees):
+    if not CONNECTOR.fullmatch(connector) or degrees not in TURNS:
+        fail("Choose a screen, and 0, 90, 180 or 270.")
+    old = read("cmdline.txt")
+    words, options = [], []
+    for word in old.split():
+        if word.startswith(f"video={connector}:"):   # keep a resolution that was set there
+            options += [o for o in word.split(":", 1)[1].split(",")
+                        if o and not o.startswith(("rotate=", "panel_orientation="))]
+        else:
+            words.append(word)
+    if not any(w.startswith("root=") for w in words):
+        fail("cmdline.txt is not as expected, so it was left alone.", 1)
+    if TURNS[degrees]:
+        options.append("panel_orientation=" + TURNS[degrees])
+    if options:
+        words.append(f"video={connector}:" + ",".join(options))
+    new = " ".join(words) + "\n"                     # it has to stay one line
+    if new.split() != old.split():
+        write("cmdline.txt", new)
+
+
+def main():
+    args = sys.argv[1:]
+    if args == ["show"]:
+        print(json.dumps({**state(read("config.txt"), family()), "turns": turns(read("cmdline.txt"))}))
+        return
+    if os.geteuid() != 0 and not TEST_DIR:
+        fail("Run this with sudo.", 1)
+    if len(args) == 2 and args[0] == "overclock":
+        change(speed=args[1])
+    elif len(args) == 3 and args[0] == "overlay" and args[2] in ("on", "off"):
+        change(overlay=args[1], on=args[2] == "on")
+    elif len(args) == 3 and args[0] == "rotate":
+        rotate(args[1], args[2])
+    else:
+        fail(__doc__.strip())
+    print("done")
+
+
+if __name__ == "__main__":
+    main()
