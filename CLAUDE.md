@@ -96,7 +96,8 @@ A feature is not finished until its documentation is, in the same pull request:
 - Testing keys in Files (pcmanfm) off-screen with `wtype` is unreliable: let the user try it.
 - `tools/formats-test.sh` pictures the clock (24/12 hours) and first day of the week everywhere, off-screen.
 - `tools/power-test.sh` checks notifications, lock, idle and the power button
-  off-screen.
+  off-screen; `tools/blank-test.sh` that a screen turned off comes back (never run
+  `wlr-randr --output NOOP-1 --off` on the desktop: it ends the session).
 - Headless tests run in their own `dbus-run-session`, HOME and runtime folder,
   never on the user's real session bus (a test once emptied the real Wastebasket).
 - `sudo` on the Pi asks for a password. Claude never types it: run a script in

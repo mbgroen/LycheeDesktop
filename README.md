@@ -79,7 +79,7 @@ With the keyboard: type to search, the arrow keys choose a page, Enter opens it,
 
 ![Settings: changing the colours of a theme](docs/screenshots/settings-theme-editor.png)
 
-**Power and lock** sets when the screen turns off and locks, and what the power button does. **Notifications** has do not disturb, a switch per app and whether they show on the lock screen.
+**Power and lock** sets when the screen turns off and locks, and what the power button does (without a monitor, over VNC, the screen stays on; it still locks). **Notifications** has do not disturb, a switch per app and whether they show on the lock screen.
 
 | Power and lock | Notifications |
 |---|---|

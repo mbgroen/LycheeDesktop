@@ -15,6 +15,11 @@ import Quickshell.Io
 // Turning the screen off and locking when idle is done by swayidle, started
 // here with the choices from Settings (~/.config/lychee/lock.json).
 //
+// Only real screens are turned off, never the virtual one labwc makes when no
+// monitor is connected (NOOP-1, seen over VNC). It has no panel to save, and
+// wayvnc takes over the power of a screen while somebody is watching it, so
+// wlopm could no longer turn it on again.
+//
 // The power button: labwc sends it here (qs ... ipc call power button); the
 // shell keeps logind from switching the Pi off by itself.
 Scope {
@@ -66,10 +71,18 @@ Scope {
         else if (ShellState.powerOpen) Quickshell.execDetached(["systemctl", "poweroff"]);   // pressed twice
         else ShellState.openPower();
     }
+    // Turns off every screen but a virtual one (see the top)
+    readonly property string screensOff: 'wlopm | while read -r name _; do case $name in NOOP-*|HEADLESS-*) ;; *) wlopm --off "$name" ;; esac; done'
     // Screen off until the mouse or a key is used; not when this press woke it
     Process {
         id: screenOff
-        command: ["sh", "-c", '[ -e "$XDG_RUNTIME_DIR/lychee-blank" ] || exec swayidle -w timeout 1 "wlopm --off \'*\'" resume "wlopm --on \'*\'; kill \\$PPID"']
+        command: ["sh", "-c", '[ -e "$XDG_RUNTIME_DIR/lychee-blank" ] || exec swayidle -w timeout 1 "$1" resume "wlopm --on \'*\'; kill \\$PPID"', "sh", root.screensOff]
+    }
+    // A screen still off when the shell starts (it stopped while the screen was
+    // off) goes on: the new swayidle never saw the idle, so it would not wake it
+    Process {
+        command: ["sh", "-c", 'wlopm --on \'*\'; rm -f "$XDG_RUNTIME_DIR/lychee-blank"']
+        running: true
     }
     // Without this logind switches the Pi off at once when the button is pressed
     Process {
@@ -158,7 +171,7 @@ Scope {
         // Locking comes first, so the screen is locked before it turns off
         if (lockAfter > 0) c.push("timeout", String(lockAfter), lockCommand);
         if (blankMinutes > 0) c.push("timeout", String(blankMinutes * unit),
-            "wlopm --off '*'; touch \"$XDG_RUNTIME_DIR/lychee-blank\"",
+            screensOff + "; touch \"$XDG_RUNTIME_DIR/lychee-blank\"",
             "resume", "wlopm --on '*'; sleep 1; rm -f \"$XDG_RUNTIME_DIR/lychee-blank\"");
         // Before the Pi goes to sleep, and when the system asks (loginctl lock-session)
         c.push("before-sleep", lockCommand + "; sleep 1", "lock", lockCommand);

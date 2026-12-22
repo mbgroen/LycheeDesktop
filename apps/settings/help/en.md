@@ -132,6 +132,8 @@ Change your **password**, and choose whether the Pi asks for it when it starts. 
 <!-- pages: power -->
 Choose after how long the screen turns off, when your password is asked, and what the **power button** does. Holding the button down for a few seconds always switches the Pi off. **Super+L** locks the screen at once.
 
+A Pi without a monitor, used over VNC, has nothing to turn off: its screen stays on and still locks at the chosen time.
+
 ## Language and region
 <!-- pages: region -->
 Choose the **language** for menus, dates and numbers, the **keyboard**, the **time zone** and the Wi-Fi country. The date and time are set in the calendar under the clock.
