@@ -25,8 +25,12 @@ Window {
 
     property string page: startPage     // the key of the open page; "" is the overview
 
-    // The pages in their categories. words: what else a search finds a page by.
-    readonly property var categories: [
+    // The pages in their categories. words: what else a search finds a page by. needs: what the
+    // computer must have (apps/common/hardware.py), or the page is not there.
+    readonly property var categories: allCategories
+        .map(c => Object.assign({}, c, { pages: c.pages.filter(p => !p.needs || computer.has[p.needs]) }))
+        .filter(c => c.pages.length > 0)
+    readonly property var allCategories: [
         { label: qsTr("Appearance and screen"), tint: "#D9506A", pages: [
             { key: "appearance", file: "Appearance.qml", label: qsTr("Appearance"),
               words: qsTr("theme colours dark light mode text size font wallpaper background dock wastebasket"),
@@ -95,7 +99,7 @@ Window {
             { key: "boot", file: "BootPage.qml", label: qsTr("Startup"),
               words: qsTr("boot order bootloader ssd splash desktop console config.txt overclock rotation overlay infrared clock sound card"),
               icon: "M12 3v8M7.5 6.5a7 7 0 1 0 9 0" },
-            { key: "performance", file: "PerformancePage.qml", label: qsTr("Performance"),
+            { key: "performance", needs: "pi", file: "PerformancePage.qml", label: qsTr("Performance"),
               words: qsTr("fan temperature speed led usb current overlay file system read-only forget changes restart classroom"),
               icon: "M4 15a8 8 0 1 1 16 0M12 15l4-5M3 19h18" },
             { key: "about", file: "About.qml", label: qsTr("About this Pi"),
@@ -106,6 +110,8 @@ Window {
     // The category and the page that are open; -1 and null in the overview
     readonly property int category: categories.findIndex(c => c.pages.some(p => p.key === page))
     readonly property var openPage: category < 0 ? null : categories[category].pages.find(p => p.key === page)
+
+    Component.onCompleted: if (page !== "" && !openPage) page = ""     // asked for by name, but not for this computer
 
     // keys: chosen with the keyboard, so the keyboard goes along (a click shows no focus line)
     function openByKey(key, keys) {

@@ -38,7 +38,10 @@ Singleton {
     readonly property var hidden: ["qt5ct", "qt6ct", "obconf", "lxsession-default-apps", "lxsession-edit",
         "lxrandr", "pishutdown", "zutty", "gui-runcmd", "org.xfce.mousepad-settings",
         "display-im7.q16", "display-im6.q16", "lxappearance", "lxinput"]
-    function isHidden(id) { return hidden.includes(id) || missing.includes(id); }
+    function isHidden(id) { return hidden.includes(id) || missing.includes(id) || useless.includes(id); }
+
+    // Apps for something this computer does not have
+    readonly property var useless: Computer.gpio ? [] : ["lychee-pilab"]
 
     // Menu entries of apps that are not installed (Raspberry Pi OS ships entries for
     // its whole menu): session/lychee-missing-apps lists them, again when apps are
@@ -68,7 +71,7 @@ Singleton {
     // What the Dock shows: the pinned apps that are installed
     readonly property var docked: {
         DesktopEntries.applications.values;    // look again when apps are installed or removed
-        return pinned.filter(id => DesktopEntries.byId(id) !== null && !missing.includes(id));
+        return pinned.filter(id => DesktopEntries.byId(id) !== null && !missing.includes(id) && !useless.includes(id));
     }
     FileView {
         id: dockFile

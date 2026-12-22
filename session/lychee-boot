@@ -31,6 +31,12 @@ import sys
 import tempfile
 from datetime import datetime, timezone
 
+# What this computer has: apps/common/hardware.py of the package (or of this copy)
+HERE = os.path.dirname(os.path.realpath(__file__))
+sys.path += [os.path.join(HERE, "../../share/lychee/apps/common"), os.path.join(HERE, "../apps/common")]
+sys.dont_write_bytecode = True
+from hardware import computer   # noqa: E402
+
 TEST = os.environ.get("LYCHEE_BOOT_TEST") == "1"
 FOLDER = "Lychee backup"
 LINUX_FS = {"ext4", "ext3", "ext2", "btrfs", "xfs", "f2fs"}     # keep owners, links, rights
@@ -223,12 +229,7 @@ def boot_order_of(config):
 
 def order_value(choice):
     """The BOOT_ORDER raspi-config uses for B1 (sd) and B2 (usb) on this model."""
-    try:
-        with open("/proc/device-tree/model") as f:
-            model = f.read()
-    except OSError:
-        model = ""
-    nvme = "Raspberry Pi 5" in model or "Compute Module 4" in model
+    nvme = computer()["nvmeBoot"]
     if choice == "sd":
         return "0xf461" if nvme else "0xf41"
     return "0xf146" if nvme else "0xf14"
@@ -284,6 +285,8 @@ def main():
         fail(__doc__.strip())
     command, value = args
 
+    if command in ("order", "firmware") and not computer()["bootloader"]:
+        fail("This computer has no Raspberry Pi bootloader.")
     # Gone at the restart, or the boot partition cannot be written
     if command in ("order", "firmware", "restore") and forgets_changes():
         fail("overlay")

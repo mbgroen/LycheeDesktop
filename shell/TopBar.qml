@@ -181,7 +181,7 @@ PanelWindow {
 
     function hintText(key) {
         if (key === "temp")
-            return I18n.tr("Temperature %1 °C").arg(SystemInfo.temperature) + " · " + Health.summary;
+            return I18n.tr("Temperature %1 °C").arg(SystemInfo.temperature) + (Computer.isPi ? " · " + Health.summary : "");
         if (key === "wifi") {
             if (!Wifi.enabled) return I18n.tr("Wi-Fi is off");
             if (Wifi.current) return "Wi-Fi: " + Wifi.current.name + " · " + ["", I18n.tr("weak signal"), I18n.tr("fair signal"), I18n.tr("strong signal")][Wifi.bars(Wifi.current)];

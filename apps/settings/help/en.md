@@ -72,7 +72,7 @@ For a device you already have you can connect or disconnect it, give it another 
 
 ## Mouse and keyboard
 <!-- pages: input -->
-Set how fast the pointer moves and how quickly you must double-click, choose natural scrolling (as on a phone), swap the buttons for left-handed use, or turn on tap to click on a touchpad. For the keyboard: how soon and how fast a held key repeats. The keyboard **layout** is under *Language and region*.
+Set how fast the pointer moves and how quickly you must double-click, choose natural scrolling (as on a phone), swap the buttons for left-handed use, or, when there is a touchpad, turn on tap to click. For the keyboard: how soon and how fast a held key repeats. The keyboard **layout** is under *Language and region*.
 
 ## Keyboard shortcuts
 <!-- pages: shortcuts -->

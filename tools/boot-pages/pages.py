@@ -17,7 +17,7 @@ GB = 1024 ** 3
 bootfs, tools = Path(tempfile.mkdtemp()), Path(tempfile.mkdtemp())
 (bootfs / "config.txt").write_text("dtparam=audio=on\n[all]\ndtoverlay=disable-bt\n")
 (bootfs / "cmdline.txt").write_text("console=tty1 root=PARTUUID=1-02 rootwait\n")
-os.environ.update(LYCHEE_BOOTCONFIG_DIR=str(bootfs), LYCHEE_BOOTCONFIG_MODEL="Raspberry Pi 5 Model B",
+os.environ.update(LYCHEE_BOOTCONFIG_DIR=str(bootfs), LYCHEE_COMPUTER="pi5",
                   PATH=f"{tools}:{os.environ['PATH']}")
 (tools / "sudo").write_text(f'''#!/usr/bin/python3
 import os, select, sys, time

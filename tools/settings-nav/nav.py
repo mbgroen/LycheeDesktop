@@ -1,6 +1,6 @@
 """Walks through Settings with mouse and keyboard events; run by tools/settings-nav-test.sh.
 
-    python3 nav.py <lychee folder> <folder for the pictures> mouse|keys|search|largest
+    python3 nav.py <lychee folder> <folder for the pictures> mouse|keys|search|largest|laptop
 """
 import os
 import re
@@ -13,6 +13,9 @@ from pathlib import Path
 code, out, part = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
 sys.path[:0] = [str(code / "apps/settings"), str(code / "apps/common")]
 sys.argv = ["settings.py"]
+if part == "laptop":      # a pretend one, asked for a page that only a Pi has
+    os.environ["LYCHEE_COMPUTER"] = "laptop"
+    sys.argv.append("--performance")
 import settings  # noqa: E402
 from PySide6.QtCore import QCoreApplication, QEvent, QPointF, Qt  # noqa: E402
 from PySide6.QtGui import QFocusEvent, QKeyEvent, QMouseEvent  # noqa: E402
@@ -187,6 +190,29 @@ def walk(app, engine):
         key(K.Key_Return)
         picture("largest-page")
 
+    def laptop(keys):
+        check("a page this computer does not need gives the overview", page(), "")
+        check("only that page is left out", [k for k in keys if not items("page-" + k)], ["performance"])
+        picture("laptop")
+
+        def texts():
+            found, todo = set(), [win.contentItem()]
+            while todo:
+                item = todo.pop()
+                if item.isVisible():
+                    found.add(item.property("text"))
+                    todo += item.childItems()
+            return found
+        for key_, here, gone in (("boot", "Picture while starting", ("Try first", "Bootloader", "Extra hardware")),
+                                 ("backup", "Backup drive", ("Whole system",)),
+                                 ("input", "Tap to click", ("Mouse",))):
+            click("page-" + key_)
+            pump(1)
+            seen = texts()
+            check(f"{key_}: only what a laptop has", (here in seen, [g for g in gone if g in seen]), (True, []))
+            picture("laptop-" + key_)
+            click("back")
+
     # A screen without a keyboard never makes a window active: do that here
     QCoreApplication.sendEvent(win, QFocusEvent(QEvent.Type.FocusIn))
     pump(1)
@@ -197,6 +223,8 @@ def walk(app, engine):
         arrows(keys)
     elif part == "search":
         search(keys)
+    elif part == "laptop":
+        laptop(keys)
     else:
         largest()
 

@@ -4,11 +4,11 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// What the Pi is doing: model, processor load, temperature and memory.
+// What the computer is doing: processor load, temperature and memory; and its name, made short.
 Singleton {
     id: root
 
-    property string model: "Raspberry Pi"
+    readonly property string model: Computer.name.replace(/ Model B| Rev [\d.]+/g, "").trim() || "Raspberry Pi"
     property int temperature: 0      // °C
     property int cpu: 0              // % busy
     property real memUsed: 0         // GB
@@ -16,7 +16,6 @@ Singleton {
 
     property var lastCpu: null
 
-    FileView { id: modelFile; path: "/proc/device-tree/model" }
     FileView { id: tempFile; path: "/sys/class/thermal/thermal_zone0/temp" }
     FileView { id: statFile; path: "/proc/stat" }
     FileView { id: memFile; path: "/proc/meminfo" }
@@ -24,10 +23,7 @@ Singleton {
     Timer {
         interval: 3000; running: true; repeat: true; triggeredOnStart: true
         onTriggered: {
-            modelFile.reload(); tempFile.reload(); statFile.reload(); memFile.reload();
-
-            const m = modelFile.text().replace(/\0/g, "").replace(/ Model B| Rev [\d.]+/g, "").trim();
-            if (m) root.model = m;
+            tempFile.reload(); statFile.reload(); memFile.reload();
 
             root.temperature = Math.round(parseInt(tempFile.text()) / 1000) || 0;
 

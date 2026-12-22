@@ -9,7 +9,10 @@ from pathlib import Path
 
 from PySide6.QtCore import QLocale, QObject, QProcess, Property, QTimer, Signal, Slot
 
-from lychee_app import IS_PI5, _, run_helper
+from hardware import computer
+from lychee_app import _, run_helper
+
+PI5 = computer()["pi5"]
 
 INTERFACES = [
     # key, name, pins, what it is for, raspi-config name
@@ -67,7 +70,7 @@ class Connections(QObject):
         if key == "spi":
             return Path("/dev/spidev0.0").exists()
         if key == "serial":
-            return Path("/dev/ttyAMA0").exists() if IS_PI5 else Path("/dev/serial0").exists()
+            return Path("/dev/ttyAMA0").exists() if PI5 else Path("/dev/serial0").exists()
         return any(Path("/sys/bus/w1/devices").glob("w1_bus_master*"))
 
     def _read_items(self):
@@ -132,7 +135,7 @@ class Connections(QObject):
 
     @staticmethod
     def _read_pcie():
-        if not IS_PI5:
+        if not PI5:
             return []
         devices = []
         for nvme in sorted(Path("/sys/class/nvme").glob("nvme*")):
@@ -229,5 +232,5 @@ class Connections(QObject):
     hat = Property(str, lambda self: self._hat, notify=changed)
     pcie = Property("QVariantList", lambda self: self._pcie, notify=changed)
     busy = Property(str, lambda self: self._busy, notify=changed)
-    isPi5 = Property(bool, lambda self: IS_PI5, constant=True)
+    isPi5 = Property(bool, lambda self: PI5, constant=True)
     needsRestart = Property(bool, lambda self: any(i["restart"] for i in self._items), notify=changed)

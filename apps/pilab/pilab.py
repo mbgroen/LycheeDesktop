@@ -17,7 +17,8 @@ from PySide6.QtCore import QObject, QProcess, Property, QTimer, Signal, Slot
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))   # shared with Settings
 
-from lychee_app import Theme, _, load_window, make_app, pi_model, run_app   # noqa: E402
+from lychee_app import Theme, _, load_window, make_app, run_app   # noqa: E402
+from hardware import computer                                       # noqa: E402
 from interfaces import Connections                                   # noqa: E402
 
 
@@ -65,7 +66,7 @@ class Pins(QObject):
         self._original = {}       # gpio -> pinctrl words, before Pi Lab changed it
         self._pwm = {}            # gpio -> (duty cycle in %, frequency), while Pi Lab drives PWM
         self._chip = None         # lgpio handle, opened when PWM is first used
-        self._model = pi_model()
+        self._model = computer()["name"]
         self._timer = QTimer(self, interval=300, timeout=self.refresh)
         self._timer.start()
         self.refresh()

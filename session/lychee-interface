@@ -12,6 +12,13 @@ set -eu
 # While the overlay file system is on, config.txt cannot be written (see lychee-system)
 [ "$(findmnt -no FSTYPE / | tail -n 1)" != overlay ] || { echo overlay >&2; exit 2; }
 
+# What this computer has: apps/common/hardware.py of the package (or of this copy)
+here="$(dirname "$(readlink -f "$0")")"
+hardware="$here/../../share/lychee/apps/common/hardware.py"
+[ -f "$hardware" ] || hardware="$here/../apps/common/hardware.py"
+has() { python3 -I -B "$hardware" has "$1"; }
+has gpio || { echo "This computer has no GPIO pins." >&2; exit 2; }
+
 # Removes overlays that were loaded while the Pi was running, by name.
 remove_overlay() {
   dtoverlay -l 2>/dev/null | sed -n "s/^\([0-9][0-9]*\):[[:space:]]*$1\$/\1/p" | sort -rn |
@@ -27,7 +34,7 @@ case "${1:-}" in
   serial)
     # Only the serial port on GPIO 14 and 15. The login console stays as it is.
     raspi-config nonint do_serial_hw "$value"
-    if grep -q "Raspberry Pi 5" /proc/device-tree/model 2>/dev/null; then
+    if has pi5; then
       if [ "$value" = 0 ]; then dtparam uart0=on 2>/dev/null || true
       else remove_overlay 'dtparam[[:space:]]*uart0=on'; fi
     fi ;;
