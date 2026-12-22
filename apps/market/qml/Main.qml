@@ -57,11 +57,9 @@ Window {
     // ---- the groups on the left ---------------------------------------------
     Rectangle {
         id: side
-        anchors { left: parent.left; top: parent.top; bottom: parent.bottom; margins: 18 }
+        anchors { left: parent.left; top: parent.top; bottom: parent.bottom; margins: 18; leftMargin: 10 }
         width: Math.round(240 * Math.max(1, theme.textScale))
-        radius: 18
-        color: theme.card
-        border.color: win.line
+        color: "transparent"      // the list lies on the window, only the page is a card
 
         Text {
             id: heading
@@ -94,7 +92,7 @@ Window {
                     Keys.onSpacePressed: win.choose(modelData.key)
                     Keys.onReturnPressed: win.choose(modelData.key)
                     FocusRing { anchors.margins: 0 }
-                    color: chosen ? theme.soft : (area.containsMouse ? theme.subtle : "transparent")
+                    color: chosen ? theme.soft : (area.containsMouse ? theme.field : "transparent")
                     Behavior on color { ColorAnimation { duration: 120 } }
                     Row {
                         anchors.verticalCenter: parent.verticalCenter
@@ -126,7 +124,8 @@ Window {
             anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 10 }
             height: 52
             radius: 12
-            color: theme.subtle
+            color: theme.card
+            border.color: win.line
             Column {
                 anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
                 Text { text: qsTr("Advanced"); font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); font.weight: Font.DemiBold; color: win.ink }

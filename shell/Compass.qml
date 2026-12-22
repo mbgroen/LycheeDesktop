@@ -53,6 +53,7 @@ PanelWindow {
 
     MouseArea { anchors.fill: parent; onClicked: root.close() }
 
+    Shadow { target: panel; spread: 24 }
     Rectangle {
         id: panel
         width: Math.min(780, parent.width - 40)

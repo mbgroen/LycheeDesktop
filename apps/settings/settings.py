@@ -31,6 +31,7 @@ from PySide6.QtCore import (QDateTime, QFileSystemWatcher, QLocale, QObject, QPr
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))   # shared with Pi Lab
 
+import themes   # noqa: E402
 from accessibility import Accessibility   # noqa: E402
 from lychee_app import HELPERS, IS_PI5, Theme, _, forgets_changes, load_window, make_app, pi_model, run_helper, run_app   # noqa: E402
 from boot import Boot   # noqa: E402
@@ -40,14 +41,8 @@ from sharing import Sharing   # noqa: E402
 
 CONFIG = Path.home() / ".config" / "lychee"
 
-# The themes of the shell (shell/Theme.qml): name and the colours of its swatch.
-THEMES = [
-    {"name": "Lychee", "accent": "#B8304F", "soft": "#FBE4EA", "hill": "#7E2E4A"},
-    {"name": "Blueberry", "accent": "#3559C7", "soft": "#E1E8FA", "hill": "#33406E"},
-    {"name": "Kiwi", "accent": "#11806A", "soft": "#DDEFEA", "hill": "#2C5D4A"},
-    {"name": "Orange", "accent": "#C95A14", "soft": "#FCE8D8", "hill": "#97401A"},
-    {"name": "Plum", "accent": "#7B3FA0", "soft": "#EEE3F5", "hill": "#4E2A68"},
-]
+# The themes with their landscape, for the pictures to choose from.
+THEMES = [{"name": name, "accent": colours["accent"], "scene": colours} for name, colours in themes.THEMES.items()]
 
 # Languages offered first: those Raspberry Pi OS itself is translated into.
 LANGUAGES = ["en_GB", "en_US", "nl_NL", "de_DE", "fr_FR", "es_ES", "it_IT", "pt_PT", "pt_BR",

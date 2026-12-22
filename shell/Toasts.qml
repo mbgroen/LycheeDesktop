@@ -11,15 +11,18 @@ PanelWindow {
     WlrLayershell.namespace: "lychee-notifications"
     exclusionMode: ExclusionMode.Ignore
     anchors { top: true; right: true }
-    margins { top: 52; right: 12 }
-    implicitWidth: 360
-    implicitHeight: Math.max(1, stack.implicitHeight)
+    // Larger than the cards, for the shadow around them
+    margins { top: 40 }
+    implicitWidth: 384
+    implicitHeight: Math.max(1, stack.implicitHeight + 36)
+    mask: Region { item: stack }
     color: "transparent"
 
     Column {
         id: stack
-        width: parent.width
-        spacing: 8
+        x: 12; y: 12
+        width: 360
+        spacing: 10
 
         Repeater {
             model: Notifs.popups.slice(-3)

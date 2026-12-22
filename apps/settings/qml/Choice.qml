@@ -55,13 +55,12 @@ Item {
             elide: Text.ElideRight
             font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.dark
         }
-        Text {
+        Icon {
             id: arrow
             anchors.right: parent.right
-            anchors.rightMargin: 14
+            anchors.rightMargin: 12
             anchors.verticalCenter: parent.verticalCenter
-            text: "⌄"
-            font.pixelSize: Math.round(16 * theme.textScale); color: theme.dark
+            path: "M6 9.5l6 6 6-6"; size: 16; stroke: 2; color: theme.dark
         }
         MouseArea {
             id: area

@@ -35,6 +35,7 @@ Item {
                 source: row.modelData.favicon || ""
                 icon: win.icons.radio
                 color: theme.field
+                around: row.color.a > 0 ? row.color : theme.card
             }
             Column {
                 anchors { left: logo.right; leftMargin: 14; right: heart.left; rightMargin: 12; verticalCenter: parent.verticalCenter }

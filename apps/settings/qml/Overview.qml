@@ -24,8 +24,8 @@ Item {
         for (const c of categories)
             for (const p of c.pages) {
                 const name = plain(p.label), all = name + " " + plain(c.label + " " + p.words);
-                if (words.every(w => name.includes(w))) named.push({ page: p, note: c.label });
-                else if (words.every(w => all.includes(w))) others.push({ page: p, note: c.label });
+                if (words.every(w => name.includes(w))) named.push({ page: p, note: c.label, tint: c.tint });
+                else if (words.every(w => all.includes(w))) others.push({ page: p, note: c.label, tint: c.tint });
             }
         return named.concat(others);
     }
@@ -63,7 +63,7 @@ Item {
 
     Text {
         id: title
-        x: 26; y: 20
+        x: 8; y: 20
         text: qsTr("Settings")
         font.family: "Inter"; font.pixelSize: Math.round(20 * theme.textScale); font.weight: Font.Bold; color: theme.ink
         Accessible.role: Accessible.Heading
@@ -71,11 +71,11 @@ Item {
     }
 
     Rectangle {
-        anchors { right: parent.right; rightMargin: 64; verticalCenter: title.verticalCenter }   // the help button is right of it
+        anchors { right: parent.right; rightMargin: 44; verticalCenter: title.verticalCenter }   // the help button is right of it
         width: Math.min(Math.round(300 * Math.max(1, theme.textScale)), root.width - title.width - 110)
         height: Math.round(38 * Math.max(1, theme.textScale))
         radius: 12
-        color: theme.field
+        color: theme.card
         border.color: field.activeFocus ? theme.accent : theme.line
         border.width: field.activeFocus ? 1.5 : 1
         Icon { x: 12; anchors.verticalCenter: parent.verticalCenter; size: 16; color: theme.muted; path: "M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M20 20l-3.5-3.5" }
@@ -107,7 +107,7 @@ Item {
 
     Flickable {
         id: scroll
-        anchors { top: title.bottom; topMargin: 20; left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 26; rightMargin: 26; bottomMargin: 18 }
+        anchors { top: title.bottom; topMargin: 20; left: parent.left; right: parent.right; bottom: parent.bottom; bottomMargin: 0 }
         contentHeight: root.searching ? list.height : grid.height
         clip: true
         boundsBehavior: Flickable.StopAtBounds
@@ -134,7 +134,7 @@ Item {
                     width: Math.floor((grid.width - (root.columns - 1) * root.gap) / root.columns)
                     height: name.y + name.height + 6 + most * Math.round(38 * Math.max(1, theme.textScale)) + 8
                     radius: 14
-                    color: "transparent"
+                    color: theme.card
                     border.color: theme.line
                     Accessible.role: Accessible.Grouping
                     Accessible.name: modelData.label
@@ -156,6 +156,7 @@ Item {
                                 required property int index
                                 width: parent.width
                                 page: modelData
+                                tint: card.modelData.tint
                                 stop: root.current === modelData.key
                                 onPicked: keys => root.picked(modelData.key, keys)
                                 Keys.onDownPressed: index + 1 < entries.count ? root.go(card.index, index + 1) : root.go(card.index + root.columns, 0)
@@ -183,6 +184,7 @@ Item {
                     required property int index
                     width: parent.width
                     page: modelData.page
+                    tint: modelData.tint
                     note: modelData.note
                     stop: results.stop === index
                     onPicked: keys => root.picked(modelData.page.key, keys)

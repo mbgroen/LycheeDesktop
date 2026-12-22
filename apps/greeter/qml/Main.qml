@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Shapes
 import QtQuick.Window
 import QtQuick.Controls.Basic
 import "../../common/qml"
@@ -15,6 +14,7 @@ Window {
     title: qsTr("Log in")
     color: colors.sky3
 
+    readonly property var scene: colors       // the name "colors" is the landscape's own inside it
     readonly property color ink: colors.ink
     readonly property color muted: colors.muted
     readonly property color card: colors.card
@@ -23,60 +23,7 @@ Window {
     Timer { interval: 1000; running: true; repeat: true; onTriggered: win.now = new Date() }
 
     // ---- the landscape (as the desktop draws it) ---------------------------
-    Rectangle {
-        anchors.fill: parent
-        gradient: Gradient {
-            GradientStop { position: 0.0; color: colors.sky1 }
-            GradientStop { position: 0.55; color: colors.sky2 }
-            GradientStop { position: 1.0; color: colors.sky3 }
-        }
-    }
-    Item {
-        id: scene
-        readonly property real fill: Math.max(win.width / 1440, win.height / 900)
-        width: 1440; height: 900
-        x: (win.width - 1440 * fill) / 2
-        y: win.height - 900 * fill
-        transform: Scale { xScale: scene.fill; yScale: scene.fill }
-        Repeater {   // at night: stars (the same sky as the desktop)
-            model: {
-                if (!colors.night) return [];
-                let seed = 7, out = [];
-                const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-                while (out.length < 90) {
-                    const x = rnd() * 1440, y = rnd() * 520, s = rnd();
-                    if (Math.hypot(x - 1040, y - 330) < 170) continue;
-                    out.push({ x: x, y: y, size: s < 0.85 ? 2 : 3, glow: 0.35 + rnd() * 0.65 });
-                }
-                return out;
-            }
-            Rectangle {
-                required property var modelData
-                x: modelData.x; y: modelData.y
-                width: modelData.size; height: modelData.size; radius: modelData.size / 2
-                color: "#FFFFFF"; opacity: modelData.glow
-            }
-        }
-        Repeater {   // a soft glow around the moon
-            model: colors.night ? [150, 128, 108, 94] : []
-            Rectangle {
-                required property int modelData
-                x: 1040 - modelData; y: 330 - modelData; width: 2 * modelData; height: 2 * modelData; radius: modelData
-                color: colors.sun; opacity: 0.035
-            }
-        }
-        Rectangle {   // the sun, or a smaller moon at night
-            readonly property real r: colors.night ? 80 : 120
-            x: 1040 - r; y: 330 - r; width: 2 * r; height: 2 * r; radius: r; color: colors.sun
-        }
-        Shape {
-            anchors.fill: parent
-            preferredRendererType: Shape.CurveRenderer
-            ShapePath { strokeWidth: -1; fillColor: colors.hill1; PathSvg { path: "M0 560 C240 470 420 520 640 480 S1080 400 1440 470 V900 H0 Z" } }
-            ShapePath { strokeWidth: -1; fillColor: colors.hill2; PathSvg { path: "M0 650 C300 580 520 640 760 600 S1200 540 1440 600 V900 H0 Z" } }
-            ShapePath { strokeWidth: -1; fillColor: colors.hill3; PathSvg { path: "M0 760 C260 700 560 760 860 720 S1240 680 1440 720 V900 H0 Z" } }
-        }
-    }
+    Shell.Landscape { anchors.fill: parent; colors: win.scene; night: win.scene.night === true }
 
     // ---- the time -----------------------------------------------------------
     Column {

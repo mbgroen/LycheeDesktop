@@ -14,6 +14,8 @@ Rectangle {
     color: popup ? Theme.panel : Theme.card
     border.color: popup ? Theme.glassBorder : Theme.line
 
+    Shadow { target: root; z: -1; visible: root.popup && !Theme.contrast; spread: 12 }
+
     readonly property string iconSource: {
         const n = notification;
         if (!n) return "";

@@ -27,7 +27,7 @@ Window {
 
     // The pages in their categories. words: what else a search finds a page by.
     readonly property var categories: [
-        { label: qsTr("Appearance and screen"), pages: [
+        { label: qsTr("Appearance and screen"), tint: "#D9506A", pages: [
             { key: "appearance", file: "Appearance.qml", label: qsTr("Appearance"),
               words: qsTr("theme colours dark light mode text size font wallpaper background dock wastebasket"),
               icon: "M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.4-4-7.8-9-7.8zM7.5 12a1 1 0 1 0 0-.1M10 8a1 1 0 1 0 0-.1M14.5 8a1 1 0 1 0 0-.1" },
@@ -41,7 +41,7 @@ Window {
               words: qsTr("contrast magnifier zoom screen reader orca on-screen keyboard sticky slow keys"),
               icon: "M12 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM4 8.5l8 1.5 8-1.5M12 10v5M12 14l-3.5 7M12 14l3.5 7" }
         ] },
-        { label: qsTr("Devices"), pages: [
+        { label: qsTr("Devices"), tint: "#4F7BD9", pages: [
             { key: "sound", file: "SoundPage.qml", label: qsTr("Sound"),
               words: qsTr("volume speaker microphone balance audio alert"),
               icon: "M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" },
@@ -58,7 +58,7 @@ Window {
               words: qsTr("printing ink queue"),
               icon: "M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2M7 14h10v6H7z" }
         ] },
-        { label: qsTr("Network"), pages: [
+        { label: qsTr("Network"), tint: "#2F8FB8", pages: [
             { key: "network", file: "NetworkPage.qml", label: qsTr("Network"),
               words: qsTr("wifi wi-fi internet ip address name hidden ethernet"),
               icon: "M10 3h4v4h-4zM4 17h4v4H4zM16 17h4v4h-4zM12 7v5M6 17v-5h12v5" },
@@ -66,7 +66,7 @@ Window {
               words: qsTr("ssh vnc raspberry pi connect remote desktop share folder samba smb mac windows file sharing"),
               icon: "M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01M2 9a15 15 0 0 1 20 0" }
         ] },
-        { label: qsTr("Apps and storage"), pages: [
+        { label: qsTr("Apps and storage"), tint: "#C9822B", pages: [
             { key: "defaults", file: "DefaultsPage.qml", label: qsTr("Default apps"),
               words: qsTr("browser mail music video pictures pdf open with file type"),
               icon: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 17l2 2 4-4" },
@@ -77,7 +77,7 @@ Window {
               words: qsTr("copy restore home folder usb clone sd card ssd whole system"),
               icon: "M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" }
         ] },
-        { label: qsTr("People and security"), pages: [
+        { label: qsTr("People and security"), tint: "#2F7D5B", pages: [
             { key: "users", file: "UsersPage.qml", label: qsTr("Users and groups"),
               words: qsTr("people accounts administrator password"),
               icon: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 3.1a4 4 0 0 1 0 7.8M22 21v-1a6 6 0 0 0-4-5.6" },
@@ -88,7 +88,7 @@ Window {
               words: qsTr("screen off blank lock power button password switch off"),
               icon: "M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z" }
         ] },
-        { label: qsTr("System"), pages: [
+        { label: qsTr("System"), tint: "#6A6FD8", pages: [
             { key: "region", file: "Region.qml", label: qsTr("Language and region"),
               words: qsTr("time zone clock date keyboard layout wi-fi country"),
               icon: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.5 9h17M3.5 15h17M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z" },
@@ -140,13 +140,10 @@ Window {
     Connections { target: system; function onPasswordDone(ok, t) { win.say(t, !ok) } }
 
     // ---- the overview --------------------------------------------------------
-    Rectangle {
+    Item {
         anchors.fill: parent
         anchors.margins: 18
         visible: win.page === ""
-        radius: 18
-        color: theme.card
-        border.color: win.line
         Overview {
             id: overview
             anchors.fill: parent
@@ -163,10 +160,9 @@ Window {
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         anchors.margins: 18
+        anchors.leftMargin: 10
         width: Math.round(240 * Math.max(1, theme.textScale))
-        radius: 18
-        color: theme.card
-        border.color: win.line
+        color: "transparent"      // the list lies on the window, only the page is a card
 
         Rectangle {
             id: backButton
@@ -175,7 +171,7 @@ Window {
             width: parent.width - 20
             height: Math.round(38 * Math.max(1, theme.textScale))
             radius: 11
-            color: backArea.containsMouse ? theme.subtle : "transparent"
+            color: backArea.containsMouse ? theme.field : "transparent"
             activeFocusOnTab: true
             Accessible.role: Accessible.Button
             Accessible.name: qsTr("All settings")
@@ -230,6 +226,7 @@ Window {
                         required property int index
                         width: parent.width
                         page: modelData
+                        tint: win.categories[win.category].tint
                         chosen: win.page === modelData.key
                         stop: chosen
                         onPicked: keys => { if (keys) list.go(index); else win.page = modelData.key; }
@@ -304,7 +301,7 @@ Window {
 
     // At the top right of the overview and of every page
     HelpButton {
-        anchors { right: parent.right; rightMargin: 40 }
+        anchors { right: parent.right; rightMargin: win.page === "" ? 20 : 40 }
         y: 35
         page: win.page
     }

@@ -1,9 +1,9 @@
 import QtQuick
-import QtQuick.Shapes
 import QtQuick.Window
 import QtQuick.Controls.Basic
 import "../../common/qml"
 import "../../settings/qml"
+import "../../../shell" as Shell
 
 // Setup: the landscape of the chosen theme (as on the login screen), with a
 // card that goes through the steps: language, keyboard and time zone, Wi-Fi,
@@ -28,30 +28,7 @@ Window {
     Component.onCompleted: if (step === 2) setup.startWifi()
 
     // ---- the landscape ------------------------------------------------------
-    Rectangle {
-        anchors.fill: parent
-        gradient: Gradient {
-            GradientStop { position: 0.0; color: theme.sky1 }
-            GradientStop { position: 0.55; color: theme.sky2 }
-            GradientStop { position: 1.0; color: theme.sky3 }
-        }
-    }
-    Item {
-        id: scene
-        readonly property real fill: Math.max(win.width / 1440, win.height / 900)
-        width: 1440; height: 900
-        x: (win.width - 1440 * fill) / 2
-        y: win.height - 900 * fill
-        transform: Scale { xScale: scene.fill; yScale: scene.fill }
-        Rectangle { x: 920; y: 210; width: 240; height: 240; radius: 120; color: theme.sun }
-        Shape {
-            anchors.fill: parent
-            preferredRendererType: Shape.CurveRenderer
-            ShapePath { strokeWidth: -1; fillColor: theme.hill1; PathSvg { path: "M0 560 C240 470 420 520 640 480 S1080 400 1440 470 V900 H0 Z" } }
-            ShapePath { strokeWidth: -1; fillColor: theme.hill2; PathSvg { path: "M0 650 C300 580 520 640 760 600 S1200 540 1440 600 V900 H0 Z" } }
-            ShapePath { strokeWidth: -1; fillColor: theme.hill3; PathSvg { path: "M0 760 C260 700 560 760 860 720 S1240 680 1440 720 V900 H0 Z" } }
-        }
-    }
+    Shell.Landscape { anchors.fill: parent; colors: theme }
 
     // ---- small parts ----------------------------------------------------------
     component Title: Text {
@@ -331,13 +308,12 @@ Window {
                             color: "white"
                             border.width: chosen ? 3 : 1
                             border.color: chosen ? modelData.accent : "#E4E6EC"
-                            Rectangle {
+                            Shell.Landscape {
                                 x: 8; y: 8
-                                width: parent.width - 16; height: 66; radius: 9
-                                clip: true
-                                color: modelData.soft
-                                Rectangle { width: parent.width * 1.4; height: 60; radius: 30; x: -20; y: 36; color: modelData.accent; opacity: 0.55 }
-                                Rectangle { width: parent.width * 1.2; height: 50; radius: 25; x: parent.width * 0.2; y: 46; color: modelData.hill }
+                                width: parent.width - 16; height: 66
+                                colors: modelData.scene
+                                detailed: false
+                                Corners { radius: 9; color: "white" }
                             }
                             Row {
                                 x: 10

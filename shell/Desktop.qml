@@ -313,6 +313,7 @@ PanelWindow {
         }
 
         // The right-click menu, in the style of the Dock's menu; it stays on the screen
+        Shadow { target: menu; z: 10 }
         Rectangle {
             id: menu
             z: 10
@@ -473,12 +474,12 @@ PanelWindow {
                                 label: item.modelData.label
                                 size: 44
                             }
-                            Icon {
+                            FileIcon {
                                 anchors.centerIn: parent
                                 visible: item.modelData.kind !== "app"
-                                path: root.iconFor(item.modelData)
+                                kind: item.modelData.kind === "trash" || item.modelData.kind === "folder" ? item.modelData.kind : "file"
+                                glyph: root.iconFor(item.modelData)
                                 size: 48
-                                color: item.isSelected ? Theme.accentDark : Theme.ink
                             }
                         }
 
@@ -488,7 +489,7 @@ PanelWindow {
                         Rectangle {
                             anchors.horizontalCenter: parent.horizontalCenter
                             y: 64
-                            width: item.isRenaming ? parent.width : Math.min(parent.width + 14, label.implicitWidth + 12)
+                            width: item.isRenaming ? parent.width : Math.min(parent.width + 14, label.contentWidth + 12)
                             height: label.implicitHeight + 4
                             radius: 6
                             color: item.isRenaming ? Theme.card : (item.isSelected ? Theme.accentSoft : Theme.glass)
@@ -529,6 +530,9 @@ PanelWindow {
                                 anchors.centerIn: parent
                                 width: Math.min(implicitWidth, item.width + 2)
                                 horizontalAlignment: Text.AlignHCenter
+                                // A long name gets a second line, when there is room for it
+                                wrapMode: Text.Wrap
+                                maximumLineCount: Theme.textScale > 1.15 ? 1 : 2
                                 elide: Text.ElideRight
                                 text: item.modelData.label
                                 font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale) }
