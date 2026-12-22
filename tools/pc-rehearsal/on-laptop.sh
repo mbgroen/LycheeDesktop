@@ -42,7 +42,6 @@ prepare() {
         disc=$(mktemp -d)
         mount -o ro /dev/sr0 "$disc" || fail "no disc in the drive"
         mounted=$disc
-    else
     fi
     iface=$(ip -o route show default | sed -n 's/.* dev \([^ ]*\).*/\1/p' | head -n1)
     con=$(nmcli --escape no -g GENERAL.CONNECTION device show "$iface")
@@ -59,6 +58,7 @@ prepare() {
     [ -n "$mounted" ] && umount "$mounted" && rmdir "$mounted"
 
     uuid=$(findmnt -nr -o UUID --target "$dir")
+    [ -n "$uuid" ] || fail "cannot tell GRUB which disk $dir is on"
     # GRUB sees the file system, not the folder it is mounted on.
     path=$dir
     mountpoint -q /boot && path=/lychee-rehearsal
