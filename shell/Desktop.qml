@@ -2,9 +2,12 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
+import "desktop-layout.js" as Layout
 
 // The desktop icons: everything placed in the desktop folder appears here,
 // in columns from the top-left; when they do not fit, the desktop scrolls sideways.
+// An icon can be dragged to any place; from then on every icon stays where it is,
+// until "Put the icons back in columns" in the right-click menu.
 // A folder opens in Files (pcmanfm), an app launcher (.desktop) starts its app,
 // another file opens with its default app (xdg-open).
 // A single click selects, a double click or Enter opens, Escape deselects,
@@ -63,6 +66,69 @@ PanelWindow {
     readonly property int topRoom: 64
     readonly property int bottomRoom: 130
 
+    // ---- Where the icons are ----
+    // ~/.config/lychee/desktop-icons.json: the place of every icon, by name. No file, or an
+    // empty one: the columns. The places are only changed by dragging, so a smaller
+    // screen moves the icons for as long as it is there (desktop-layout.js).
+    property var saved: ({})
+    property bool savedRead: false
+    readonly property bool placed: Object.keys(saved).length > 0
+    property var wanted: null        // where the next new icon goes: { x, y }
+    readonly property var names: entries.map(e => e.name)
+    readonly property var spots: flick.width > 200 && flick.height > 200
+        ? Layout.place(names, saved, flick.width, flick.height, wanted) : ({})
+    onSpotsChanged: Qt.callLater(keepNewcomers)
+
+    FileView {
+        id: placesFile
+        path: Theme.home + "/.config/lychee/desktop-icons.json"
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: {
+            let read = {};
+            try { read = JSON.parse(text()) || {}; } catch (e) {}
+            root.saved = read;
+            root.savedRead = true;
+        }
+        onLoadFailed: { root.saved = ({}); root.savedRead = true; }
+    }
+    function keep(places) {
+        saved = places;
+        placesFile.setText(JSON.stringify(places, null, 2) + "\n");
+    }
+    // Once the icons have places of their own, a new one keeps the place it gets
+    function keepNewcomers() {
+        if (!visible || !placed || !savedRead || lastListing === "") return;
+        const fresh = names.filter(n => !saved[n] && spots[n]);
+        if (fresh.length === 0) return;
+        const places = Object.assign({}, saved);
+        const width = Layout.areaWidth(names.length, flick.width, flick.height);
+        for (const n of fresh) places[n] = Layout.encode(spots[n].x, spots[n].y, width, flick.height);
+        keep(places);
+        wanted = null;
+    }
+    // A new or dropped file appears at this point of the desktop (only with free places)
+    function want(x, y) {
+        if (!placed) return;
+        wanted = { x: x + flick.contentX - Layout.ICON_W / 2, y: y - topRoom - 30 };
+        forgetWanted.restart();
+    }
+    Timer { id: forgetWanted; interval: 10000; onTriggered: root.wanted = null }
+
+    // The icons being dragged, and where the pointer holds the one that was pressed
+    property var dragging: []
+    property var held: ({ name: "", x: 0, y: 0 })
+    // Dropped on the desktop again at (x, y): the icons move there
+    function moveIcons(x, y) {
+        const from = spots[held.name];
+        if (!from || dragging.length === 0) return;
+        const places = Layout.move(names, saved, spots, dragging,
+            x + flick.contentX - held.x - from.x, y - topRoom - held.y - from.y, flick.width, flick.height);
+        for (const n in places)    // forget what is not on the desktop any more
+            if (n !== "/trash" && !names.includes(n)) delete places[n];
+        keep(places);
+    }
+
     // Quickshell cannot list a directory itself, so ask the shell.
     // The first line is the desktop folder, then one line per entry, fields split by a tab:
     //   d <name>                    a folder (also a link to one)
@@ -100,6 +166,14 @@ PanelWindow {
                     const [k, name, label, icon] = line.split("\t");
                     if (!kinds[k] || !name) continue;
                     list.push({ kind: kinds[k], name, label: label || name.replace(/\.desktop$/, ""), icon: icon || "" });
+                }
+                // A new icon goes where it was asked for, not to the place
+                // something else with that name had before
+                if (root.wanted) {
+                    const before = root.files.map(f => f.name);
+                    const places = Object.assign({}, root.saved);
+                    for (const f of list) if (!before.includes(f.name)) delete places[f.name];
+                    root.saved = places;
                 }
                 root.files = list;
             }
@@ -165,6 +239,9 @@ PanelWindow {
         newName = newName.trim();
         if (!newName || newName === oldName || newName.includes("/") || newName === "." || newName === "..") return;
         Quickshell.execDetached(["sh", "-c", '[ -e "$0/$2" ] || mv -n -- "$0/$1" "$0/$2"', root.desktopDir, oldName, newName]);
+        // The new name takes over the place of the old one
+        if (saved[oldName] && !names.includes(newName))
+            keep(Object.assign({}, saved, { [newName]: saved[oldName] }));
         root.pickOnly(newName);
         root.look();
     }
@@ -227,10 +304,11 @@ PanelWindow {
         return desktopItems;
     }
     readonly property var desktopItems: [
-        { text: I18n.tr("New folder"), run: () => root.create(true) },
-        { text: I18n.tr("New text file"), run: () => root.create(false) },
-        { text: I18n.tr("Open the desktop folder"), run: () => Quickshell.execDetached(["pcmanfm", root.desktopDir]) }
-    ]
+        { text: I18n.tr("New folder"), run: () => { root.want(root.menuAt.x, root.menuAt.y); root.create(true); } },
+        { text: I18n.tr("New text file"), run: () => { root.want(root.menuAt.x, root.menuAt.y); root.create(false); } },
+        { text: I18n.tr("Open the desktop folder"), run: () => Quickshell.execDetached(["pcmanfm", root.desktopDir]) },
+        { text: I18n.tr("Put the icons back in columns"), run: () => root.keep({}), show: root.placed }
+    ].filter(x => x.show !== false)
 
     // An Icons.* path that fits the kind of file, by its extension
     readonly property var fileIcons: ({
@@ -292,11 +370,17 @@ PanelWindow {
         DropArea {
             id: dropZone
             anchors.fill: parent
-            keys: ["text/uri-list"]
+            keys: ["text/uri-list", "application/x-lychee-desktop"]
             onDropped: d => {
+                if (d.formats.includes("application/x-lychee-desktop")) {   // an icon of the desktop itself
+                    root.moveIcons(d.x, d.y);
+                    d.accept(Qt.MoveAction);
+                    return;
+                }
                 const paths = d.urls.map(u => u.toString()).filter(u => u.startsWith("file://"))
                                     .map(u => decodeURIComponent(u.slice(7)));
                 if (paths.length === 0) return;
+                root.want(d.x, d.y);
                 const copy = d.proposedAction === Qt.CopyAction;
                 root.receive(paths, copy);
                 d.accept(copy ? Qt.CopyAction : Qt.MoveAction);
@@ -305,7 +389,7 @@ PanelWindow {
         // A soft frame while something is dragged over the desktop
         Rectangle {
             anchors { fill: parent; topMargin: root.topRoom - 12; bottomMargin: root.bottomRoom - 12; leftMargin: 12; rightMargin: 12 }
-            visible: dropZone.containsDrag
+            visible: dropZone.containsDrag && root.dragging.length === 0
             radius: 18
             color: "transparent"
             border.color: Theme.accent
@@ -375,7 +459,7 @@ PanelWindow {
             // Dragging over the desktop draws the selection box, so the desktop
             // scrolls sideways with the mouse wheel instead of by dragging
             interactive: false
-            contentWidth: grid.width
+            contentWidth: Object.values(root.spots).reduce((w, p) => Math.max(w, p.x + Layout.ICON_W + Layout.LEFT), width)
             contentHeight: height
             clip: true
 
@@ -433,14 +517,7 @@ PanelWindow {
                 border.color: Theme.accent
             }
 
-            Flow {
-                id: grid
-                flow: Flow.TopToBottom
-                height: flick.height
-                leftPadding: 24
-                rightPadding: 24
-                spacing: 16
-
+            Item {
                 Repeater {
                     id: icons
                     model: root.entries
@@ -452,6 +529,10 @@ PanelWindow {
                         readonly property bool isSelected: root.isPicked(modelData.name)
                         readonly property bool canTake: modelData.kind === "trash" || modelData.kind === "folder"
                         readonly property bool isRenaming: root.renaming === modelData.name
+                        readonly property var spot: root.spots[modelData.name]
+                        x: spot ? spot.x : 0
+                        y: spot ? spot.y : 0
+                        visible: !!spot
                         width: 88
                         height: 92
 
@@ -550,9 +631,15 @@ PanelWindow {
                             enabled: !item.isRenaming
                             // Dragging an icon takes the file along (with the rest of the selection):
                             // to Files, to another app, to a folder or the Wastebasket on the desktop or in the Dock
-                            drag.target: item.modelData.kind === "trash" ? null : dragProxy
+                            drag.target: dragProxy
                             // Pressing an icon that is not selected selects it, so a drag takes that one
                             onPressed: m => {
+                                if (m.button === Qt.LeftButton) {
+                                    root.held = { name: item.modelData.name, x: m.x, y: m.y };
+                                    // The picture that goes along with the pointer
+                                    dragProxy.Drag.hotSpot = Qt.point(m.x, m.y);
+                                    item.grabToImage(r => dragProxy.Drag.imageSource = r.url);
+                                }
                                 if (m.button === Qt.LeftButton && !(m.modifiers & (Qt.ControlModifier | Qt.ShiftModifier))
                                         && !item.isSelected)
                                     root.pickOnly(item.modelData.name);
@@ -572,23 +659,33 @@ PanelWindow {
                             onDoubleClicked: m => { if (m.button === Qt.LeftButton) root.open(item.modelData); }
                         }
 
-                        // What is dragged: the file itself, as a link other apps understand
+                        // What is dragged: the file itself, as a link other apps understand,
+                        // and a mark that tells the desktop it is one of its own icons
                         Item {
                             id: dragProxy
                             width: 1; height: 1
                             Drag.active: mouse.drag.active
                             Drag.dragType: Drag.Automatic
                             Drag.supportedActions: Qt.MoveAction | Qt.CopyAction
-                            Drag.mimeData: ({ "text/uri-list": (item.isSelected ? root.pickedFiles.map(e => e.name) : [item.modelData.name])
-                                                               .map(n => root.uriFor(n) + "\r\n").join("") })
-                            Drag.onDragFinished: { dragProxy.x = 0; dragProxy.y = 0; root.look(); Trash.look(); }
+                            readonly property var taken: item.isSelected ? root.picked : [item.modelData.name]
+                            readonly property var takenFiles: taken.filter(n => n !== "/trash")
+                            Drag.mimeData: takenFiles.length === 0 ? ({ "application/x-lychee-desktop": "1" })
+                                : ({ "application/x-lychee-desktop": "1",
+                                     "text/uri-list": takenFiles.map(n => root.uriFor(n) + "\r\n").join("") })
+                            Drag.onDragStarted: root.dragging = taken
+                            Drag.onDragFinished: {
+                                dragProxy.x = 0; dragProxy.y = 0;
+                                root.dragging = [];
+                                root.look(); Trash.look();
+                            }
                         }
 
                         // Files dropped on the Wastebasket go into it; on a folder, into that folder
                         DropArea {
                             id: itemDrop
                             anchors.fill: parent
-                            enabled: item.canTake
+                            // Not one that is being dragged itself: that one just moves
+                            enabled: item.canTake && !root.dragging.includes(item.modelData.name)
                             keys: ["text/uri-list"]
                             onDropped: d => {
                                 const paths = d.urls.map(u => u.toString()).filter(u => u.startsWith("file://"))

@@ -96,6 +96,8 @@ A feature is not finished until its documentation is, in the same pull request:
   topic in `apps/<app>/help/*.md` (pictures: `tools/docs-shots.sh help-pictures`).
 - `tools/themes-test.sh` tests own themes (half a minute; `files`: only the theme files, on this Mac).
 - `tools/wastebasket-test.sh` checks off-screen that the Wastebasket shows when it is full.
+- `tools/desktop-icons-test.sh` tests placing the desktop icons: the places on this Mac
+  (`desktop-layout-test.js`), then dragging with a pretend mouse off-screen on the Pi.
 - Testing keys in Files (pcmanfm) off-screen with `wtype` is unreliable: let the user try it.
 - `tools/formats-test.sh` pictures the clock (24/12 hours) and first day of the week everywhere, off-screen.
 - `tools/power-test.sh` checks notifications, lock, idle and the power button

@@ -12,7 +12,7 @@
 # in English and in Dutch, into apps/<app>/help/images. "help-pictures" takes all of them.
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
-ALL="desktop compass shelf-search calendar quick-panel themes dark high-contrast lock-screen login setup
+ALL="desktop desktop-icons compass shelf-search calendar quick-panel themes dark high-contrast lock-screen login setup
      market market-updates pi-lab pi-lab-projects music
      settings settings-appearance settings-theme-editor settings-power settings-notifications settings-sound settings-bluetooth settings-accessibility
      settings-region settings-drives settings-backup settings-boot settings-performance settings-network settings-access settings-printers settings-users
@@ -76,6 +76,15 @@ app music 14 python3 -B $code/apps/music/music.py
 app help 9 python3 -B $there/docs-settings.py $code help
 
 wanted desktop && grab desktop
+if wanted desktop-icons; then    # the icons dragged to places of their own
+    places=$HOME/.config/lychee/desktop-icons.json; mkdir -p "${places%/*}"
+    cat > "$places" <<'JSON'
+{ "/trash": { "x": 60, "y": 40, "r": true, "b": true },
+  "Holiday photos": { "x": 330, "y": 80, "r": false, "b": false },
+  "Shopping list.txt": { "x": 190, "y": 270, "r": false, "b": false } }
+JSON
+    sleep 3; grab desktop-icons; rm "$places"; sleep 3
+fi
 if wanted compass; then ipc compass open; sleep 2; grab compass; ipc compass close; sleep 1; fi
 if wanted shelf-search; then ipc shelf type term; sleep 2; grab shelf-search; ipc shelf type ""; ipc compass close; sleep 1; fi
 if wanted calendar; then ipc calendar toggle; sleep 2; grab calendar; ipc calendar toggle; sleep 1; fi
