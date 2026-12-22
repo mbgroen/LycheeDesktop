@@ -96,7 +96,7 @@ close_hotspot() {
 
 needed || { close_hotspot 2>/dev/null; exit 0; }
 wifi_file
-[ "$dry" = 1 ] && { online && say "on a network" || say "no network: would open the Pi's own network after a minute"; exit 0; }
+[ "$dry" = 1 ] && { online && say "on a network" || say "no network: would open the computer's own network after a minute"; exit 0; }
 
 waited=0
 while needed; do

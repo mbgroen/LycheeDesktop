@@ -8,7 +8,7 @@ import Quickshell.Io
 Singleton {
     id: root
 
-    readonly property string model: Computer.name.replace(/ Model B| Rev [\d.]+/g, "").trim() || "Raspberry Pi"
+    readonly property string model: Computer.name.replace(/ Model B| Rev [\d.]+/g, "").trim() || "Computer"
     property int temperature: 0      // °C
     property int cpu: 0              // % busy
     property real memUsed: 0         // GB

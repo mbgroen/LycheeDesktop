@@ -150,7 +150,7 @@ class Radio(QObject):
             except OSError:
                 found = None
             if found is None:
-                self.failed.emit(_("The list of radio stations cannot be reached. Is the Pi on the internet?"))
+                self.failed.emit(_("The list of radio stations cannot be reached. Is the computer on the internet?"))
                 found = []
             done(found)
             self._loading = ""

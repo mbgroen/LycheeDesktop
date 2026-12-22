@@ -21,7 +21,7 @@
   "Motion sensor (MPU6050)": "Bewegingssensor (MPU6050)",
   "Pin expander (MCP23017)": "Uitbreiding voor pinnen (MCP23017)",
   "Restart now": "Nu herstarten",
-  "Restart the Pi to make the change work.": "Herstart de Pi om de wijziging te laten werken.",
+  "Restart the computer to make the change work.": "Herstart de computer om de wijziging te laten werken.",
   "Serial": "Serieel",
   "Serial port (UART) for GPS, Arduino and other boards.": "Seriële poort (UART) voor GPS, Arduino en andere borden.",
   "Small OLED screen (SSD1306)": "OLED-schermpje (SSD1306)",
@@ -40,7 +40,7 @@
   "pins 19, 21, 23, 24 and 26": "pin 19, 21, 23, 24 en 26",
   "pins 3 and 5": "pin 3 en 5",
   "pins 8 and 10": "pin 8 en 10",
-  "This Pi forgets changes at every restart. Turn that off first, in Settings → Performance.": "Deze Pi vergeet wijzigingen bij elke herstart. Zet dat eerst uit, in Instellingen → Prestaties.",
+  "This computer forgets changes at every restart. Turn that off first, in Settings → Performance.": "Deze computer vergeet wijzigingen bij elke herstart. Zet dat eerst uit, in Instellingen → Prestaties.",
   "The boot partition can only be read. Settings → Performance can turn that off.": "De opstartpartitie kan alleen gelezen worden. Dat zet je uit in Instellingen → Prestaties.",
   "Help": "Help",
   "Help topics": "Onderwerpen van de help"

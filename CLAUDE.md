@@ -13,6 +13,7 @@ The design is in `docs/technical-design.md`; read only the section you need.
   its list (`docs/workflow.md`, Raspberry Pi and PC). New code asks what the computer has (battery,
   GPIO pins), never which model or processor: `apps/common/hardware.py` (`computer()` in Python, `Computer` in the
   shell, `computer.has` in Settings, `needs` for a page). Design: `docs/technical-design.md` §2.1.
+- Interface text and help say *computer*, not *Pi*; *Pi* only for Raspberry Pi products, models and Pi Lab.
 - Everything in the repository is in English (code, docs, commits). Chat with
   the user in their language.
 - Each finished change raises `packaging/VERSION` and names it in the commit title,

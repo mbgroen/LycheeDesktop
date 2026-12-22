@@ -122,8 +122,8 @@ SettingsPage {
                 Switch { id: addAdmin; anchors.verticalCenter: parent.verticalCenter; onClicked: on = !on }
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
-                    text: addAdmin.on ? qsTr("Administrator: can change the whole Pi, and this page")
-                                      : qsTr("Standard user: can use the Pi, not change its settings")
+                    text: addAdmin.on ? qsTr("Administrator: can change the whole computer, and this page")
+                                      : qsTr("Standard user: can use the computer, not change its settings")
                     font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
                 }
             }

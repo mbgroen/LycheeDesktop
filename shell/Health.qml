@@ -68,7 +68,7 @@ Singleton {
         for (const p of problems) {
             if ((w[p.group] ?? 0) >= p.level) continue;
             w[p.group] = p.level;
-            Quickshell.execDetached(["notify-send", "-a", I18n.tr("Pi health"), "-i", "dialog-warning",
+            Quickshell.execDetached(["notify-send", "-a", I18n.tr("Computer health"), "-i", "dialog-warning",
                                      "-u", p.level === 2 ? "critical" : "normal", p.title, p.advice]);
         }
         warned = w;

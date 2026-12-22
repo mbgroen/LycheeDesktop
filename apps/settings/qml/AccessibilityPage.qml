@@ -70,7 +70,7 @@ SettingsPage {
     }
     Setting {
         title: qsTr("Slow keys")
-        hint: qsTr("A key only counts when you hold it down this long. For everybody on this Pi, also when logging in.")
+        hint: qsTr("A key only counts when you hold it down this long. For everybody on this computer, also when logging in.")
         Choice {
             width: 240
             busy: accessibility.busy === "slowKeys"

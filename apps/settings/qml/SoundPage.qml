@@ -53,7 +53,7 @@ SettingsPage {
     // ---- output --------------------------------------------------------------
     Setting {
         title: qsTr("Play sound on")
-        hint: page.s.outputs.length === 0 ? qsTr("No speakers found. A Pi 5 has sound over HDMI, USB, Bluetooth and the network.") : ""
+        hint: page.s.outputs.length === 0 ? qsTr("No speakers found. Connect one over HDMI, USB, Bluetooth or the network.") : ""
         Choice {
             visible: page.s.outputs.length > 0
             options: page.options(page.s.outputs)

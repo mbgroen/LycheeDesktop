@@ -57,11 +57,11 @@ SettingsPage {
         title: qsTr("Forget changes at restart")
         hint: performance.busy === "install" ? qsTr("Installing what this needs… This can take a few minutes.")
             : s.forgets ? (s.forgetsNext
-                ? qsTr("This is on. Everything you save on this Pi, also in your home folder, is gone at the next restart. Files on a USB drive or another computer stay. Updates have to wait until this is off.")
-                : qsTr("Off from the next restart. Until then it is still on: what you save on this Pi before that is gone."))
-            : s.forgetsFailed ? qsTr("This is chosen, but it did not work: the Pi started as usual and keeps your changes. Turn it off here.")
+                ? qsTr("This is on. Everything you save on this computer, also in your home folder, is gone at the next restart. Files on a USB drive or another computer stay. Updates have to wait until this is off.")
+                : qsTr("Off from the next restart. Until then it is still on: what you save on this computer before that is gone."))
+            : s.forgetsFailed ? qsTr("This is chosen, but it did not work: the computer started as usual and keeps your changes. Turn it off here.")
             : s.forgetsNext ? qsTr("On from the next restart. What you save before that is kept.")
-            : qsTr("Every restart brings the Pi back to how it is when you turn this on, for example for a classroom or an exhibition. The SD card also wears less, and can take it when the power is cut.")
+            : qsTr("Every restart brings the computer back to how it is when you turn this on, for example for a classroom or an exhibition. The SD card also wears less, and can take it when the power is cut.")
         Switch {
             on: s.forgetsNext === true || page.asking
             opacity: page.working ? 0.5 : 1
@@ -77,7 +77,7 @@ SettingsPage {
     Setting {
         visible: page.asking
         title: qsTr("Everything you save from then on is lost at each restart")
-        hint: qsTr("Also documents, photos and settings in the home folder of everybody on this Pi, new apps and updates. Save what you want to keep on a USB drive or another computer. You can turn this off again on this page; that also takes a restart.")
+        hint: qsTr("Also documents, photos and settings in the home folder of everybody on this computer, new apps and updates. Save what you want to keep on a USB drive or another computer. You can turn this off again on this page; that also takes a restart.")
               + (s.forgetsReady ? "" : " " + qsTr("The first time, some extra software from Debian (overlayroot) is installed."))
         Row {
             spacing: 8

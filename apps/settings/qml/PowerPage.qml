@@ -59,7 +59,7 @@ SettingsPage {
     }
     Setting {
         title: qsTr("When you press the power button")
-        hint: qsTr("Holding it down for a few seconds always switches the Pi off.")
+        hint: qsTr("Holding it down for a few seconds always switches the computer off.")
         Choice {
             width: 240
             value: lock.values.powerButton

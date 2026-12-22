@@ -76,7 +76,7 @@ Item {
                             visible: !!row.modelData.refused
                             width: parent.width
                             elide: Text.ElideRight
-                            text: qsTr("Does not allow this Pi · click for help")
+                            text: qsTr("Does not allow this computer · click for help")
                             font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: "#B4434F"
                         }
                     }

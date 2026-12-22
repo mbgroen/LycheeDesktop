@@ -181,7 +181,7 @@ def main():
         if p.pw_name == caller():
             fail("You cannot remove yourself.")
         if admins() == {p.pw_name}:
-            fail("The Pi needs at least one administrator.")
+            fail("The computer needs at least one administrator.")
         if logged_in(p.pw_name):
             fail("This person is logged in. They have to log out first.")
         # deluser also removes their personal group when nobody else is in it
@@ -199,7 +199,7 @@ def main():
             if group == ADMIN and p.pw_name == caller():
                 fail("You cannot take away your own administrator rights.")
             if group == ADMIN and admins() == {p.pw_name}:
-                fail("The Pi needs at least one administrator.")
+                fail("The computer needs at least one administrator.")
             if p.pw_name in members:
                 run("gpasswd", "-d", p.pw_name, group)
 

@@ -27,20 +27,20 @@ Scope {
         const t = SystemInfo.temperature;
         if (bit(0))
             p.push({ group: "power", level: 2, title: I18n.tr("Too little power"),
-                     advice: I18n.tr("The power supply is not giving enough power now, so the Pi may stall or damage files. Use the official Raspberry Pi power supply (27 W for the Pi 5, 15 W for the Pi 4) and a short cable.") });
+                     advice: I18n.tr("The power supply is not giving enough power now, so the computer may stall or damage files. Use the official Raspberry Pi power supply (27 W for the Pi 5, 15 W for the Pi 4) and a short cable.") });
         else if (bit(16))
             p.push({ group: "power", level: 1, title: I18n.tr("Briefly too little power"),
-                     advice: I18n.tr("Since it started, the Pi had too little power for a moment. If that happens more often, use the official Raspberry Pi power supply or unplug heavy USB devices.") });
+                     advice: I18n.tr("Since it started, the computer had too little power for a moment. If that happens more often, use the official Raspberry Pi power supply or unplug heavy USB devices.") });
 
         if (t >= 80 || (bit(2) && !bit(0)))
-            p.push({ group: "heat", level: 2, title: bit(2) ? I18n.tr("Too hot: the Pi slows down") : I18n.tr("Too hot"),
-                     advice: I18n.tr("The Pi is %1 °C and works more slowly to cool down. Give it some air, or use a cooler or a case with a fan.").arg(t) });
+            p.push({ group: "heat", level: 2, title: bit(2) ? I18n.tr("Too hot: the computer slows down") : I18n.tr("Too hot"),
+                     advice: I18n.tr("The computer is %1 °C and works more slowly to cool down. Give it some air, or use a cooler or a case with a fan.").arg(t) });
         else if (t >= 70 || bit(3))
             p.push({ group: "heat", level: 1, title: I18n.tr("Warm"),
-                     advice: I18n.tr("The Pi is %1 °C. Above 80 °C it starts working more slowly. A cooler or fan helps.").arg(t) });
+                     advice: I18n.tr("The computer is %1 °C. Above 80 °C it starts working more slowly. A cooler or fan helps.").arg(t) });
         else if (bit(18) && !bit(16))
             p.push({ group: "heat", level: 1, title: I18n.tr("Slowed down by heat earlier"),
-                     advice: I18n.tr("Since it started, the Pi was too hot for a while and worked more slowly. It is fine again now.") });
+                     advice: I18n.tr("Since it started, the computer was too hot for a while and worked more slowly. It is fine again now.") });
 
         if (usbLimited)
             p.push({ group: "usb", level: 1, title: I18n.tr("USB ports get less power"),

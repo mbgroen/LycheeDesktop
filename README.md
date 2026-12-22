@@ -71,7 +71,7 @@ Lychee's own Control Centre. It starts with an overview of every page, in six ca
 | Network | Network, Remote access |
 | Apps and storage | Default apps, Drives, Backup |
 | People and security | Users and groups, Login, Power and lock |
-| System | Language and region, Startup, Performance, About this Pi |
+| System | Language and region, Startup, Performance, About this computer |
 
 With the keyboard: type to search, the arrow keys choose a page, Enter opens it, **Alt+Left** goes back and **Ctrl+F** searches again.
 
@@ -171,7 +171,7 @@ You need a Raspberry Pi 4, 400, 5, 500, CM4 or CM5 with a fresh **Raspberry Pi O
    curl -fsSL https://mbgroen.github.io/LycheeDesktop/install.sh | sudo sh
    ```
 
-3. Restart the Pi. It starts in Lychee Desktop.
+3. Restart the computer. It starts in Lychee Desktop.
 
 The web browser (Chromium), text editor (Mousepad), media player (VLC) and code editor (Geany) come in a package of their own, `lychee-apps`, which the desktop brings along. You can remove any of them in Market without losing the others. What only a Raspberry Pi needs, like Pi Lab and the boot settings, is in the package `lychee-pi`, which comes along by itself.
 

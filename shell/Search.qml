@@ -113,10 +113,11 @@ Singleton {
               desc: I18n.tr("Closes Lychee Desktop and goes back to the login screen."), glyph: Icons.logout,
               run: () => Quickshell.execDetached(["labwc", "--exit"]) },
             { name: I18n.tr("Restart"), words: Apps.words("restart reboot"),
-              desc: I18n.tr("Restarts the Raspberry Pi."), glyph: Icons.restart,
+              desc: I18n.tr("Restarts the computer."), glyph: Icons.restart,
               run: () => Quickshell.execDetached(["systemctl", "reboot"]) },
             { name: I18n.tr("Shut down"), words: Apps.words("shut down shutdown power off turn off"),
-              desc: I18n.tr("Turns the Raspberry Pi off. Only unplug the power after that."), glyph: Icons.power,
+              desc: Computer.battery ? I18n.tr("Turns the computer off.")
+                                     : I18n.tr("Turns the computer off. Only unplug the power after that."), glyph: Icons.power,
               run: () => Quickshell.execDetached(["systemctl", "poweroff"]) }
         );
         if (!q) return [];

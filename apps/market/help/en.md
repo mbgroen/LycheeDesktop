@@ -2,7 +2,7 @@
 
 ## Finding and installing apps
 <!-- pages: picks all internet office graphics media education programming games tools -->
-Market is where you get software for your Pi. **Recommended** is a short list of good apps; the groups on the left show the rest, and *Search apps…* finds an app by name or by what it does.
+Market is where you get software for your computer. **Recommended** is a short list of good apps; the groups on the left show the rest, and *Search apps…* finds an app by name or by what it does.
 
 ![Market with the recommended apps](images/recommended.png)
 
@@ -14,14 +14,14 @@ Under **Installed** are the apps you added with Market. Open one and click **Rem
 
 ## Updates
 <!-- pages: updates -->
-Everything that can be updated is here in one place: your apps, Raspberry Pi OS, Lychee Desktop and the **bootloader** (the Pi's own start program).
+Everything that can be updated is here in one place: your apps, the system, Lychee Desktop and the **bootloader** (the computer's own start program).
 
 ![The Updates page](images/updates.png)
 
 - **Update all** installs everything. **Update applications** and **Update system** do only one of the two.
 - **Install updates automatically** does it every day in the background. The bootloader is only updated when you choose *Update all* or *Update system*.
-- Sometimes Market asks you to **restart the Pi** to finish.
-- When the Pi forgets changes at every restart (Settings → Performance), updates wait until you turn that off.
+- Sometimes Market asks you to **restart the computer** to finish.
+- When the computer forgets changes at every restart (Settings → Performance), updates wait until you turn that off.
 
 ## All packages
 <!-- pages: packages -->

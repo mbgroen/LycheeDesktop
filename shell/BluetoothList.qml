@@ -97,7 +97,7 @@ Rectangle {
                         if (r.type === "display") return I18n.tr("Type this code on %1, then press Enter:").arg(r.name);
                         if (r.type === "pin") return I18n.tr("Enter the PIN of %1. It is often 0000 or 1234.").arg(r.name);
                         if (r.type === "passkey") return I18n.tr("Enter the code that %1 shows.").arg(r.name);
-                        return I18n.tr("%1 wants to pair with this Raspberry Pi. Allow it?").arg(r.name);
+                        return I18n.tr("%1 wants to pair with this computer. Allow it?").arg(r.name);
                     }
                 }
                 // The code, big

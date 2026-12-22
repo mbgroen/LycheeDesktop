@@ -1490,7 +1490,7 @@ class Printers(QObject):
             known = {p["uri"] for p in self._printers}
             for f in found:
                 f["added"] = any(u in known for u in f.get("uris", [f["uri"]]))
-                f["kind"] = {"network": _("Network"), "direct": "USB", "file": _("On this Pi")}.get(f["kind"], "")
+                f["kind"] = {"network": _("Network"), "direct": "USB", "file": _("On this computer")}.get(f["kind"], "")
             self._found = found
             self.changed.emit()
         proc.finished.connect(finished)
@@ -1804,7 +1804,7 @@ class Users(QObject):
 
     @staticmethod
     def _about():
-        return {"sudo": _("Administrator: can change the whole Pi"), "adm": _("Read the system logs"),
+        return {"sudo": _("Administrator: can change the whole computer"), "adm": _("Read the system logs"),
                 "lpadmin": _("Manage printers"), "audio": _("Sound"), "video": _("Screen and camera"),
                 "render": _("Graphics acceleration"), "input": _("Mouse, keyboard and game controllers"),
                 "plugdev": _("USB sticks and devices"), "netdev": _("Network settings"),
@@ -1996,7 +1996,7 @@ class Users(QObject):
 
 
 class About(QObject):
-    """What this Pi is: model, memory, storage, versions, address."""
+    """What this computer is: model, memory, storage, versions, address."""
     def __init__(self):
         super().__init__()
         mem = 0
@@ -2020,8 +2020,8 @@ class About(QObject):
             {"label": _("Storage"), "value": _("%s free of %s") % (
                 loc.formattedDataSize(disk.free, 1, QLocale.DataSizeTraditionalFormat),
                 loc.formattedDataSize(disk.total, 1, QLocale.DataSizeTraditionalFormat))},
-            {"label": _("System"), "value": "Raspberry Pi OS Lite" + (" · " + issue if issue else "")
-                                              + (" · " + os_name if os_name else "")},
+            {"label": _("System"), "value": " · ".join(filter(None, (
+                computer()["kind"] == "pi" and "Raspberry Pi OS Lite", issue, os_name)))},
             {"label": "Lychee Desktop", "value": version or _("development version")},
             {"label": _("Network address"), "value": run("hostname", "-I").split(" ")[0] or "—"},
         ]

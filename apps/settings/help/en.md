@@ -52,7 +52,7 @@ Choose the **resolution**, the **size of text and buttons** and the **rotation**
 
 ## Accessibility
 <!-- pages: accessibility -->
-Makes the Pi easier to see, hear and type on.
+Makes the computer easier to see, hear and type on.
 
 - **Seeing**: high contrast, larger text, a larger pointer, and a magnifier: hold **Super** (the Windows key) and scroll.
 - **Listening**: the screen reader Orca reads aloud what you reach with Tab and the arrow keys. It is installed the first time you turn it on.
@@ -84,23 +84,23 @@ Some handy ones: **Super+Space** opens Compass, **Super+D** shows the desktop, *
 <!-- pages: printers -->
 Printers on your network or on USB are found by themselves. Click **Add a printer…**, then **Add** next to yours. Here you also print a **test page**, make a printer the **default**, see its ink and cancel print jobs.
 
-Not in the list? Check that the printer is on, and connected with USB or to the same network as the Pi.
+Not in the list? Check that the printer is on, and connected with USB or to the same network as the computer.
 
 ## Network
 <!-- pages: network -->
 You choose a Wi-Fi network in the **quick panel** at the top right of the screen. This page shows the rest:
 
-- the **name** of the Pi, and its **address**, with a code you can scan with your phone;
-- the Wi-Fi networks the Pi knows: the first one in the list that is nearby is used; you can forget them, or join a **hidden network**;
+- the **name** of the computer, and its **address**, with a code you can scan with your phone;
+- the Wi-Fi networks the computer knows: the first one in the list that is nearby is used; you can forget them, or join a **hidden network**;
 - the **Wi-Fi country**;
-- a **fixed address**, for a Pi that works as a server. With a wrong address you can only reach the Pi again with a screen and keyboard.
+- a **fixed address**, for a computer that works as a server. With a wrong address you can only reach the computer again with a screen and keyboard.
 
 ## Remote access
 <!-- pages: access -->
-- **SSH** and **VNC**: use this Pi from another computer, with a terminal or with the whole desktop.
-- **Share folders**: open a folder of this Pi on a Mac or PC. First choose a **password for sharing** (another one than your login password), then **Choose a folder…** and whether others may only look or also change files.
+- **SSH** and **VNC**: use this computer from another computer, with a terminal or with the whole desktop.
+- **Share folders**: open a folder of this computer on a Mac or PC. First choose a **password for sharing** (another one than your login password), then **Choose a folder…** and whether others may only look or also change files.
 
-On a Mac the Pi shows in the Finder under *Network*; on Windows, type `\\` and the name of the Pi in the address bar of Explorer.
+On a Mac the computer shows in the Finder under *Network*; on Windows, type `\\` and the name of the computer in the address bar of Explorer.
 
 ![The Remote access page](images/access.png)
 
@@ -112,27 +112,27 @@ Choose which app opens web pages, mail, music, video, pictures and text. Under *
 <!-- pages: drives -->
 Choose what happens when you plug in a USB drive, stick or memory card. For each drive you can **Open** it, **Eject** it (do this before you take it out) or **Format** it.
 
-**Formatting erases everything on the drive** and cannot be undone. The disks the Pi itself uses are only shown.
+**Formatting erases everything on the drive** and cannot be undone. The disks the computer itself uses are only shown.
 
 ## Backup
 <!-- pages: backup -->
 - **Back up now** copies your home folder to a USB drive you choose. Files you removed are also removed from the backup.
-- **Restore…** brings files back. Newer files on the Pi are kept.
-- **Whole system** copies everything to an SSD or USB drive the Pi can start from, for example to move away from an SD card. Everything on that disk is erased.
+- **Restore…** brings files back. Newer files on the computer are kept.
+- **Whole system** copies everything to an SSD or USB drive the computer can start from, for example to move away from an SD card. Everything on that disk is erased.
 
 ## Users and groups
 <!-- pages: users -->
-Add people, remove them, change names and passwords, and put people in **groups** that give them extra rights. To change anything, an administrator first clicks **Unlock** with their own password. An *administrator* can change the whole Pi; a *standard user* can use it, but not change its settings.
+Add people, remove them, change names and passwords, and put people in **groups** that give them extra rights. To change anything, an administrator first clicks **Unlock** with their own password. An *administrator* can change the whole computer; a *standard user* can use it, but not change its settings.
 
 ## Login
 <!-- pages: system -->
-Change your **password**, and choose whether the Pi asks for it when it starts. *Ask for the password anyway* starts the Pi by itself, but with the lock screen.
+Change your **password**, and choose whether the computer asks for it when it starts. *Ask for the password anyway* starts the computer by itself, but with the lock screen.
 
 ## Power and lock
 <!-- pages: power -->
-Choose after how long the screen turns off, when your password is asked, and what the **power button** does. Holding the button down for a few seconds always switches the Pi off. **Super+L** locks the screen at once.
+Choose after how long the screen turns off, when your password is asked, and what the **power button** does. Holding the button down for a few seconds always switches the computer off. **Super+L** locks the screen at once.
 
-A Pi without a monitor, used over VNC, has nothing to turn off: its screen stays on and still locks at the chosen time.
+A computer without a monitor, used over VNC, has nothing to turn off: its screen stays on and still locks at the chosen time.
 
 ## Language and region
 <!-- pages: region -->
@@ -142,11 +142,11 @@ Choose the **language** for menus, dates and numbers, the **keyboard**, the **ti
 
 ## Startup
 <!-- pages: boot -->
-For what happens when the Pi starts:
+For what happens when the computer starts:
 
 - start to the desktop or to a text screen, with a picture or with text;
-- **Starts from**: whether the Pi first tries the SD card, the SSD or a USB drive;
-- updating the **bootloader**, the Pi's own start program;
+- **Starts from**: whether the computer first tries the SD card, the SSD or a USB drive;
+- updating the **bootloader**, the computer's own start program;
 - a faster processor (only with good cooling), and extra hardware such as a sound card, infrared receiver or clock module.
 
 Most changes work after a restart.
@@ -155,8 +155,8 @@ Most changes work after a restart.
 <!-- pages: performance -->
 See the temperature, give USB devices more power on a Pi 5 (only with the official 27 W power supply or one of 5 A), or set up a case fan.
 
-**Forget changes at restart** brings the Pi back to how it was at every restart, for example in a classroom. Everything you save after turning it on is lost at the next restart, also documents and photos in your home folder. Files on a USB drive stay. Turn it off on the same page; that takes a restart too.
+**Forget changes at restart** brings the computer back to how it was at every restart, for example in a classroom. Everything you save after turning it on is lost at the next restart, also documents and photos in your home folder. Files on a USB drive stay. Turn it off on the same page; that takes a restart too.
 
-## About this Pi
+## About this computer
 <!-- pages: about -->
-The model of your Pi, its memory and the versions of the system and Lychee Desktop.
+The model of your computer, its memory and the versions of the system and Lychee Desktop.

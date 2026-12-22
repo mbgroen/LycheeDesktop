@@ -327,7 +327,7 @@ class Boot(QObject):
     @Slot()
     def installFirmware(self):
         self._simple("firmware", ["firmware", "update"],
-                     _("The bootloader is updated at the next restart. Do not switch the Pi off while it starts."))
+                     _("The bootloader is updated at the next restart. Do not switch the computer off while it starts."))
 
     @Slot()
     def cancelFirmware(self):

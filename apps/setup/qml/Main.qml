@@ -113,7 +113,7 @@ Window {
                             source: Qt.resolvedUrl("../../../branding/lychee.svg") }
                 }
                 Title { text: qsTr("Welcome to Lychee Desktop") }
-                Hint { text: qsTr("Let's get your Raspberry Pi ready. It takes a minute. First choose your language.") }
+                Hint { text: qsTr("Let's get your computer ready. It takes a minute. First choose your language.") }
                 Item { width: 1; height: 4 }
                 Choice {
                     width: parent.width; height: 44
@@ -152,7 +152,7 @@ Window {
                 spacing: 10
                 Title { text: qsTr("Wi-Fi") }
                 Hint {
-                    text: setup.cable ? qsTr("Your Pi is connected by cable. You can also choose a Wi-Fi network, or skip this.")
+                    text: setup.cable ? qsTr("Your computer is connected by cable. You can also choose a Wi-Fi network, or skip this.")
                                       : qsTr("Choose your network to get updates and apps. You can also skip this.")
                 }
                 Rectangle {   // reached through the Pi's own Wi-Fi network (lychee-firstnet)
@@ -166,7 +166,7 @@ Window {
                         x: 14; y: 12
                         width: parent.width - 28
                         color: theme.ink
-                        text: qsTr("You are connected through the Pi's own network, %1. Once the Pi joins your network, that one closes and VNC disconnects: put your computer back on your own network and connect VNC to %2.local.")
+                        text: qsTr("You are connected through the computer's own network, %1. Once the computer joins your network, that one closes and VNC disconnects: put your computer back on your own network and connect VNC to %2.local.")
                               .arg(setup.hotspot).arg(setup.hostName)
                     }
                 }
@@ -352,7 +352,7 @@ Window {
                 spacing: 6
                 property bool nameEdited: false
                 Title { text: qsTr("About you") }
-                Hint { text: qsTr("You log in to your Pi with this name and password. Over VNC the connection closes once when you start: connect again and log in with this name and password.") ; bottomPadding: 6 }
+                Hint { text: qsTr("You log in to your computer with this name and password. Over VNC the connection closes once when you start: connect again and log in with this name and password.") ; bottomPadding: 6 }
                 FieldLabel { text: qsTr("Your name") }
                 Field { id: fullName; placeholderText: qsTr("For example Anna de Vries")
                         onTextChanged: if (!you.nameEdited) userName.text = setup.suggestUserName(text)
@@ -395,7 +395,7 @@ Window {
                         }
                     }
                 }
-                Title { text: qsTr("Getting your Pi ready"); horizontalAlignment: Text.AlignHCenter }
+                Title { text: qsTr("Getting your computer ready"); horizontalAlignment: Text.AlignHCenter }
                 Hint { text: setup.progress; horizontalAlignment: Text.AlignHCenter }
                 Hint { id: finalProblem; visible: text !== ""; color: theme.dark; horizontalAlignment: Text.AlignHCenter }
             }

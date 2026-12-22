@@ -147,7 +147,7 @@ SettingsPage {
                 Small {
                     visible: drive.modelData.volumes.length === 0
                     leftPadding: 14
-                    text: qsTr("Nothing on it that the Pi can read. Format it to use it.")
+                    text: qsTr("Nothing on it that the computer can read. Format it to use it.")
                 }
 
                 // ---- formatting: a form, so it never happens with one click
@@ -171,7 +171,7 @@ SettingsPage {
                         Small {
                             text: page.fstype === "exfat" ? qsTr("Works on Windows, Mac and Linux. The best choice for most drives.")
                                 : page.fstype === "vfat" ? qsTr("Works on almost everything, also old devices. No files larger than 4 GB.")
-                                : qsTr("Only for Linux, such as this Pi. Best for a drive that stays connected.")
+                                : qsTr("Only for Linux, such as this computer. Best for a drive that stays connected.")
                         }
                         TextField {
                             id: nameField
@@ -213,7 +213,7 @@ SettingsPage {
     // ---- the drives of the Pi itself --------------------------------------------
     Text {
         topPadding: 22; bottomPadding: 4
-        text: qsTr("In use by the Pi")
+        text: qsTr("In use by the computer")
         font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
     }
     Repeater {

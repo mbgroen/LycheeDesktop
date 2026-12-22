@@ -195,10 +195,10 @@ def change(speed=None, overlay=None, on=False):
     if speed is None:
         speed = now["overclock"]
     elif speed != "none" and speed not in PROFILES.get(model, {}):
-        fail("This speed is not for this Pi.")
+        fail("This speed is not for this computer.")
     if overlay:
         if overlay not in OVERLAYS or not allowed(overlay, model):
-            fail("This is not possible on this Pi.")
+            fail("This is not possible on this computer.")
         names.discard(overlay)
         if on:
             if overlay.startswith("sound-"):         # one sound card at a time

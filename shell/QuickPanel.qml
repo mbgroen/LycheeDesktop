@@ -28,10 +28,11 @@ PanelWindow {
           question: I18n.tr("Log out? Open apps will be closed."), yes: I18n.tr("Log out"),
           command: ["labwc", "--exit"] },
         { key: "restart", icon: Icons.restart, label: I18n.tr("Restart"),
-          question: I18n.tr("Restart the Raspberry Pi?"), yes: I18n.tr("Restart"),
+          question: I18n.tr("Restart the computer?"), yes: I18n.tr("Restart"),
           command: ["systemctl", "reboot"] },
         { key: "poweroff", icon: Icons.power, label: I18n.tr("Turn off"),
-          question: I18n.tr("Turn the Raspberry Pi off? Only unplug the power after that."), yes: I18n.tr("Turn off"),
+          question: Computer.battery ? I18n.tr("Turn the computer off?")
+                                     : I18n.tr("Turn the computer off? Only unplug the power after that."), yes: I18n.tr("Turn off"),
           command: ["systemctl", "poweroff"] }
     ]
 
