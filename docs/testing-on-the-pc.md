@@ -68,7 +68,7 @@ The disc must stay in the drive: the installer reads parts of itself from it. No
 
 ### The test laptop
 
-Dell Latitude E6420 (Intel i5-2520M, Intel graphics, Wi-Fi Intel 6205, 16 GB, 250 GB SSD, UEFI). Debian 13.8 was put on it this way on 22 December 2026, over Wi-Fi, in eight minutes.
+Dell Latitude E6420 (Intel i5-2520M, Intel graphics, Wi-Fi Intel 6205, 16 GB, 250 GB SSD, UEFI). Debian 13.8 was put on it this way on 22 December 2026, over Wi-Fi, in eight minutes, and it came back by itself after two restarts. The emergency installer has been taken off it.
 
 ### Trying it without a laptop
 
