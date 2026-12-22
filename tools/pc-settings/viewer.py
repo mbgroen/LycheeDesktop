@@ -1,5 +1,6 @@
 """A very small VNC viewer, for tools/pc-settings-test.sh. It logs in with a name and the password in
-VNC_PASSWORD, and as VNC apps do keeps a second connection open that is still logging in.
+VNC_PASSWORD, and as VNC apps do has a second connection that is still
+logging in at the same time.
    viewer.py picture NAME    exit 0 when it gets a picture with something on it
    viewer.py stay NAME       stays until it is sent away
    viewer.py refused NAME    exit 0 when it may not come in"""
@@ -48,6 +49,8 @@ try:
     if refused or what == "refused":
         print("refused" if refused else "came in")
         sys.exit(refused != (what == "refused"))
+    if not os.environ.get("VNC_HALF"):
+        half.close()            # an app does not keep it (Debian's wayvnc stops when there is one while the screen changes)
     s.sendall(b"\1")
     width, height = struct.unpack(">HH", get(4))
     get(16)
