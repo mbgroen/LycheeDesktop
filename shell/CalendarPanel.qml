@@ -55,6 +55,7 @@ PanelWindow {
 
     MouseArea { anchors.fill: parent; onClicked: root.close() }
 
+    Shadow { target: panel }
     Rectangle {
         id: panel
         anchors { top: parent.top; horizontalCenter: parent.horizontalCenter; topMargin: 52 }

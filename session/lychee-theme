@@ -38,10 +38,12 @@ if [ "$mode" = dark ]; then
     ink="#E8E9F0"; muted="#A6AABB"; faint="#8A8FA5"; insens="#6E7389"
     bg="#23263A"; base="#2A2D44"; bar="#262940"; unfocus="#1F2134"
     line="#34374F"; border="#41455F"; slider="#5A5E78"; basetheme=PiXonyx
+    window="#1B1D2E"   # the window of our own apps (NEUTRALS in lychee_app.py)
 else
     ink="#1C2033"; muted="#5B6072"; faint="#8A8EA0"; insens="#A0A3B1"
     bg="#F6F6F9"; base="#FFFFFF"; bar="#FAFAFC"; unfocus="#F1F1F5"
     line="#E4E5EB"; border="#D9DAE2"; slider="#B9BBC8"; basetheme=PiXtrix
+    window="#F4F5F8"
 fi
 
 # High contrast (Settings → Accessibility): black or white text, clear lines and
@@ -53,12 +55,12 @@ if grep -qs '"highContrast": *true' "$HOME/.config/lychee/accessibility.json"; t
         dark="$(mix "$accent" "#FFFFFF" 75)"; soft="$(mix "$accent" "#000000" 65)"
         ink="#FFFFFF"; muted="#E3E5EE"; faint="#C9CCDA"; insens="#9DA1B4"
         bg="#0B0C14"; base="#000000"; bar="#000000"; unfocus="#14151F"
-        line="#8F94AC"; border="#C9CCDA"; slider="#C9CCDA"; btnbg="#FFFFFF"
+        line="#8F94AC"; border="#C9CCDA"; slider="#C9CCDA"; btnbg="#FFFFFF"; window="$soft"
     else
         dark="$(mix "$dark" "#000000" 35)"
         ink="#000000"; muted="#2B2E3B"; faint="#454959"; insens="#696D7E"
         bg="#FFFFFF"; base="#FFFFFF"; bar="#FFFFFF"; unfocus="#F1F1F5"
-        line="#6A6E80"; border="#3A3D4B"; slider="#454959"
+        line="#6A6E80"; border="#3A3D4B"; slider="#454959"; window="$soft"
     fi
 fi
 [ "$contrast" = high ] && on=true || on=false
@@ -73,7 +75,7 @@ mkdir -p "$new"
 cp -R "$source/." "$new/"
 find "$new" -type f \( -name '*.svg' -o -name '*.css' -o -name 'themerc' \) -exec \
     sed -i "s/@ACCENT@/$accent/g; s/@DARK@/$dark/g; s/@SOFT@/$soft/g; s/@DEEP@/$deep/g; s/@BTNBG@/$btnbg/g; s/@INK@/$ink/g; s/@FAINT@/$faint/g
-            s/@INSENS@/$insens/g; s/@BG@/$bg/g; s/@BASE@/$base/g; s/@BAR@/$bar/g; s/@UNFOCUS@/$unfocus/g
+            s/@INSENS@/$insens/g; s/@BG@/$bg/g; s/@WINDOW@/$window/g; s/@BASE@/$base/g; s/@BAR@/$bar/g; s/@UNFOCUS@/$unfocus/g
             s/@LINE@/$line/g; s/@BORDER@/$border/g; s/@SLIDER@/$slider/g; s/@BASETHEME@/$basetheme/g" {} +
 
 # Qt apps (VLC, qt5ct …): the Fusion style with the colours of the theme,

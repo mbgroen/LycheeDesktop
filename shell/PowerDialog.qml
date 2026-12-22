@@ -24,7 +24,9 @@ PanelWindow {
         Keys.onEscapePressed: root.close()
     }
 
+    Shadow { target: dialog }
     Rectangle {
+        id: dialog
         anchors.centerIn: parent
         width: row.implicitWidth + 40
         height: row.implicitHeight + 40

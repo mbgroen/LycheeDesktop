@@ -26,6 +26,8 @@ Rectangle {
 
     Behavior on color { ColorAnimation { duration: 120 } }
 
+    Shadow { target: root; z: -1; spread: 7; strength: Theme.isDark ? 0.3 : 0.12 }
+
     Row {
         id: row
         anchors.centerIn: parent

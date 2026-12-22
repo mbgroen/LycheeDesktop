@@ -138,60 +138,7 @@ ShellRoot {
                 SystemClock { id: clock; precision: SystemClock.Minutes }
 
                 // The landscape, as the desktop and the login screen draw it
-                Rectangle {
-                    anchors.fill: parent
-                    gradient: Gradient {
-                        GradientStop { position: 0.0; color: root.colors.sky1 }
-                        GradientStop { position: 0.55; color: root.colors.sky2 }
-                        GradientStop { position: 1.0; color: root.colors.sky3 }
-                    }
-                }
-                Item {
-                    id: scene
-                    readonly property real fill: Math.max(screen.width / 1440, screen.height / 900)
-                    width: 1440; height: 900
-                    x: (screen.width - 1440 * fill) / 2
-                    y: screen.height - 900 * fill
-                    transform: Scale { xScale: scene.fill; yScale: scene.fill }
-                    Repeater {   // at night: stars (the same sky as the desktop)
-                        model: {
-                            if (!root.colors.night) return [];
-                            let seed = 7, out = [];
-                            const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-                            while (out.length < 90) {
-                                const x = rnd() * 1440, y = rnd() * 520, s = rnd();
-                                if (Math.hypot(x - 1040, y - 330) < 170) continue;
-                                out.push({ x: x, y: y, size: s < 0.85 ? 2 : 3, glow: 0.35 + rnd() * 0.65 });
-                            }
-                            return out;
-                        }
-                        Rectangle {
-                            required property var modelData
-                            x: modelData.x; y: modelData.y
-                            width: modelData.size; height: modelData.size; radius: modelData.size / 2
-                            color: "#FFFFFF"; opacity: modelData.glow
-                        }
-                    }
-                    Repeater {   // a soft glow around the moon
-                        model: root.colors.night ? [150, 128, 108, 94] : []
-                        Rectangle {
-                            required property int modelData
-                            x: 1040 - modelData; y: 330 - modelData; width: 2 * modelData; height: 2 * modelData; radius: modelData
-                            color: root.colors.sun; opacity: 0.035
-                        }
-                    }
-                    Rectangle {   // the sun, or a smaller moon at night
-                        readonly property real r: root.colors.night ? 80 : 120
-                        x: 1040 - r; y: 330 - r; width: 2 * r; height: 2 * r; radius: r; color: root.colors.sun
-                    }
-                    Shape {
-                        anchors.fill: parent
-                        preferredRendererType: Shape.CurveRenderer
-                        ShapePath { strokeWidth: -1; fillColor: root.colors.hill1; PathSvg { path: "M0 560 C240 470 420 520 640 480 S1080 400 1440 470 V900 H0 Z" } }
-                        ShapePath { strokeWidth: -1; fillColor: root.colors.hill2; PathSvg { path: "M0 650 C300 580 520 640 760 600 S1200 540 1440 600 V900 H0 Z" } }
-                        ShapePath { strokeWidth: -1; fillColor: root.colors.hill3; PathSvg { path: "M0 760 C260 700 560 760 860 720 S1240 680 1440 720 V900 H0 Z" } }
-                    }
-                }
+                Landscape { anchors.fill: parent; colors: root.colors; night: root.colors.night === true }
 
                 // The time and the date
                 Column {

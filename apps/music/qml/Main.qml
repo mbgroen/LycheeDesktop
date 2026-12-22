@@ -75,11 +75,9 @@ Window {
     // ---- the list on the left -------------------------------------------------------
     Rectangle {
         id: side
-        anchors { left: parent.left; top: parent.top; bottom: bar.top; margins: 18; bottomMargin: 12 }
+        anchors { left: parent.left; top: parent.top; bottom: bar.top; margins: 18; leftMargin: 10; bottomMargin: 12 }
         width: Math.round(240 * Math.max(1, theme.textScale))
-        radius: 18
-        color: theme.card
-        border.color: win.line
+        color: "transparent"      // the list lies on the window, only the page is a card
 
         Text {
             id: heading
@@ -121,7 +119,7 @@ Window {
                     Keys.onSpacePressed: win.choose(entry.key)
                     Keys.onReturnPressed: win.choose(entry.key)
                     FocusRing { anchors.margins: 0 }
-                    color: chosen ? theme.soft : (area.containsMouse ? theme.subtle : "transparent")
+                    color: chosen ? theme.soft : (area.containsMouse ? theme.field : "transparent")
                     Row {
                         anchors.verticalCenter: parent.verticalCenter
                         x: 12

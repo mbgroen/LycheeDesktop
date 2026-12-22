@@ -14,9 +14,11 @@ PanelWindow {
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.None   // the keyboard stays in the field
     exclusionMode: ExclusionMode.Ignore
     anchors.bottom: true
-    margins.bottom: 14 + ShellState.shelfHeight + 10
-    implicitWidth: Math.max(420, ShellState.shelfWidth * 0.6)
-    implicitHeight: card.height
+    // Larger than the list, for the shadow around it
+    margins.bottom: 14 + ShellState.shelfHeight
+    implicitWidth: Math.max(420, ShellState.shelfWidth * 0.6) + 40
+    implicitHeight: card.height + 10 + 20
+    mask: Region { item: card }
     color: "transparent"
 
     function start(item) {
@@ -24,9 +26,11 @@ PanelWindow {
         if (item) item.run();
     }
 
+    Shadow { target: card }
     Rectangle {
         id: card
-        width: parent.width
+        x: 20; y: 20
+        width: parent.width - 40
         height: list.implicitHeight + 16
         radius: 20
         color: Theme.panel

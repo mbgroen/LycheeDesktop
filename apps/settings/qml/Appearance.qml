@@ -1,5 +1,6 @@
 import QtQuick
 import "../../common/qml"
+import "../../../shell" as Shell
 
 // The theme of the whole desktop: shell, window frames and apps.
 SettingsPage {
@@ -25,16 +26,14 @@ SettingsPage {
                 border.width: chosen ? 2 : 1
                 border.color: chosen ? modelData.accent : theme.line
 
-                Rectangle {   // a small picture of the theme
+                Shell.Landscape {   // a small picture of the theme
                     x: 10; y: 10
                     width: parent.width - 20
                     height: 92
-                    radius: 10
-                    clip: true
-                    color: modelData.soft
-                    Rectangle { width: parent.width * 1.4; height: 60; radius: 30; x: -20; y: 52; color: modelData.accent; opacity: 0.55 }
-                    Rectangle { width: parent.width * 1.2; height: 50; radius: 25; x: parent.width * 0.2; y: 66; color: modelData.hill }
-                    Rectangle { width: 70; height: 14; radius: 7; anchors.horizontalCenter: parent.horizontalCenter; y: 8; color: "white"; opacity: 0.9 }
+                    colors: theme.isDark ? modelData.scene.night : modelData.scene
+                    night: theme.isDark
+                    detailed: false
+                    Corners { radius: 10 }
                 }
                 Row {
                     x: 14
@@ -118,7 +117,7 @@ SettingsPage {
                 required property string modelData
                 readonly property bool chosen: look.wallpaper === modelData
                 width: 160; height: 100; radius: 12
-                color: theme.soft
+                color: theme.card
                 border.width: chosen ? 3 : 1
                 border.color: chosen ? theme.accent : theme.line
                 clip: true
@@ -130,14 +129,16 @@ SettingsPage {
                     fillMode: Image.PreserveAspectCrop
                     asynchronous: true
                 }
-                Item {   // the landscape of the theme, small
+                Shell.Landscape {   // the landscape of the theme, small
                     anchors.fill: parent; anchors.margins: 3
                     visible: modelData === ""
-                    clip: true
-                    Rectangle { width: parent.width * 1.4; height: 50; radius: 25; x: -20; y: 50; color: theme.accent; opacity: 0.55 }
-                    Rectangle { width: parent.width * 1.2; height: 40; radius: 20; x: parent.width * 0.2; y: 64; color: theme.deep }
-                    Text { x: 10; y: 8; text: qsTr("Landscape"); font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.DemiBold; color: theme.dark }
+                    readonly property var scene: (look.themes.find(t => t.name === look.name) ?? look.themes[0]).scene
+                    colors: theme.isDark ? scene.night : scene
+                    night: theme.isDark
+                    detailed: false
+                    Text { x: 10; y: 8; text: qsTr("Landscape"); font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.DemiBold; color: theme.ink }
                 }
+                Corners { anchors.margins: 3; radius: 9; color: parent.chosen ? theme.accent : theme.card }
                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: look.setWallpaper(modelData) }
             }
         }

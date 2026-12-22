@@ -20,10 +20,17 @@ Item {
     implicitHeight: size
 
     Rectangle {
+        id: tile
         anchors.fill: parent
         visible: root.known !== null || root.glyph !== "" || root.systemPath === ""
         radius: root.size * 0.3
-        color: root.known ? Apps.tintFor(root.desktopId) : (root.glyph ? Theme.accentSoft : Theme.faint)
+        // Our own tiles go from a little lighter to a little darker, as if light falls on them
+        readonly property color tint: root.known ? Apps.tintFor(root.desktopId) : (root.glyph ? Theme.accentSoft : Theme.faint)
+        readonly property bool shaded: root.known !== null && !Theme.contrast
+        gradient: Gradient {
+            GradientStop { position: 0; color: tile.shaded ? Theme.mix(tile.tint, "#FFFFFF", 0.20) : tile.tint }
+            GradientStop { position: 1; color: tile.shaded ? Theme.mix(tile.tint, "#000000", 0.10) : tile.tint }
+        }
 
         Icon {
             anchors.centerIn: parent

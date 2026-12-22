@@ -6,6 +6,7 @@ Rectangle {
     id: entry
 
     property var page: ({})          // from win.categories
+    property color tint: theme.accent    // the colour of its category
     property bool chosen: false      // the page that is open
     property bool stop: false        // the one entry of its list that the Tab key stops at
     property string note: ""         // what a search shows on the right: the category
@@ -14,7 +15,7 @@ Rectangle {
     objectName: "page-" + page.key
     height: Math.round(38 * Math.max(1, theme.textScale))
     radius: 11
-    color: chosen ? theme.soft : (area.containsMouse ? theme.subtle : "transparent")
+    color: chosen ? theme.soft : (area.containsMouse ? theme.field : "transparent")
     Behavior on color { ColorAnimation { duration: 120 } }
 
     activeFocusOnTab: stop
@@ -27,11 +28,12 @@ Rectangle {
     Keys.onEnterPressed: picked(true)
     FocusRing { anchors.margins: 0 }
 
-    Icon {
+    IconTile {
         id: icon
-        x: 12
+        x: 9
         anchors.verticalCenter: parent.verticalCenter
-        path: entry.page.icon; size: 18; color: entry.chosen ? theme.dark : theme.muted
+        path: entry.page.icon
+        tint: entry.tint
     }
     Text {
         id: label

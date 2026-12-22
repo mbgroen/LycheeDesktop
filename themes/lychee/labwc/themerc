@@ -1,8 +1,11 @@
 # Lychee Desktop: window frames. Filled in by lychee-theme with the colours
 # of the chosen theme (@ACCENT@, @DARK@, @SOFT@ …), light or dark.
 
-# Title bar: the soft theme colour when active, quiet grey when not
+# Title bar: the soft theme colour that runs into the colour of the window when
+# active, quiet when not
+window.active.title.bg: Gradient Vertical
 window.active.title.bg.color: @SOFT@
+window.active.title.bg.colorTo: @WINDOW@
 window.inactive.title.bg.color: @UNFOCUS@
 window.active.label.text.color: @DARK@
 window.inactive.label.text.color: @FAINT@
@@ -14,9 +17,9 @@ window.titlebar.padding.width: 6
 border.width: 1
 window.active.border.color: @SOFT@
 window.inactive.border.color: @LINE@
-window.active.shadow.size: 28
+window.active.shadow.size: 44
 window.inactive.shadow.size: 14
-window.active.shadow.color: #1C203338
+window.active.shadow.color: #1C203348
 window.inactive.shadow.color: #1C203320
 
 # Buttons: line icons (svg files next to this one); colours for fallbacks

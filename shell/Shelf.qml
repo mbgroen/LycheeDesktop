@@ -9,10 +9,12 @@ PanelWindow {
 
     WlrLayershell.namespace: "lychee-shelf"
     anchors.bottom: true
-    margins.bottom: 14
-    implicitWidth: shelf.width
-    implicitHeight: shelf.height + (menu.visible ? menu.height + 16 : 34)   // room for the hover label or the menu
-    exclusiveZone: shelf.height + 14
+    // The window is larger than the Dock, for the shadow around it
+    readonly property int below: 14
+    readonly property int beside: 24
+    implicitWidth: shelf.width + 2 * beside
+    implicitHeight: below + shelf.height + (menu.visible ? menu.height + 16 : 34)   // room for the hover label or the menu
+    exclusiveZone: shelf.height + 2 * below
     color: "transparent"
 
     // Only the shelf itself catches the mouse, not the empty space above it.
@@ -91,9 +93,10 @@ PanelWindow {
         ShellState.openCompassWith(text);
     }
 
+    Shadow { target: shelf }
     Rectangle {
         id: shelf
-        anchors.bottom: parent.bottom
+        anchors { bottom: parent.bottom; bottomMargin: root.below; horizontalCenter: parent.horizontalCenter }
         width: content.implicitWidth + 24
         height: 74
         radius: 24
@@ -237,6 +240,7 @@ PanelWindow {
 
     // The menu above an app (keep it in the Dock or take it out, a new window,
     // close) or above the Wastebasket: the button gives its menuItems
+    Shadow { target: menu; spread: 10 }
     Rectangle {
         id: menu
         visible: root.menuButton !== null

@@ -9,6 +9,7 @@ Rectangle {
     property string source: ""
     property string icon: win.icons.library
     property real size: 48
+    property color around: theme.card     // what it lies on, for the round corners
 
     width: size
     height: size
@@ -34,4 +35,5 @@ Rectangle {
         smooth: true
         visible: status === Image.Ready
     }
+    Corners { visible: img.visible; radius: root.radius; color: root.around }
 }

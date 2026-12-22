@@ -14,7 +14,8 @@ Rectangle {
     width: 30
     height: 30
     radius: 15
-    color: area.containsMouse ? theme.soft : theme.field
+    color: area.containsMouse ? theme.soft : theme.card
+    border.color: theme.line
     activeFocusOnTab: true
     Accessible.role: Accessible.Button
     Accessible.name: qsTr("Help")

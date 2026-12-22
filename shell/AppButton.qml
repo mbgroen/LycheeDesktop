@@ -20,6 +20,8 @@ Item {
     readonly property bool running: windows.length > 0
     readonly property bool allMinimised: running && windows.every(t => t.minimized)
 
+    readonly property bool inFront: windows.some(t => t.activated && !t.minimized)
+
     implicitWidth: 50
     implicitHeight: 64
 
@@ -49,18 +51,13 @@ Item {
             systemIcon: root.systemIcon
             label: root.name
         }
-        Rectangle {   // soft highlight at the top edge of our own tiles
-            visible: icon.known !== null
-            anchors { left: parent.left; right: parent.right; top: parent.top; margins: 1 }
-            height: parent.height / 2; radius: 15
-            color: Qt.rgba(1, 1, 1, 0.12)
-        }
     }
 
     Rectangle {
-        width: 5; height: 5; radius: 2.5
+        width: root.inFront ? 18 : 5; height: 5; radius: 2.5       // a wide one for the window in front
+        Behavior on width { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
         anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 2 }
-        color: Theme.ink
+        color: root.inFront ? Theme.accentDark : Theme.ink
         opacity: root.allMinimised ? 0.35 : 1
         visible: root.running
     }
