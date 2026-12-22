@@ -20,7 +20,7 @@ A top bar with the date and the state of the Pi, and the Dock at the bottom. The
 
 ### Compass and the Dock
 
-The Dock holds your favourite apps and the apps that are open. Right-click an app to keep it in the Dock or take it out, and drag apps to change their order; Settings → Appearance puts back the standard apps. Type in the Dock's search field and the best results appear right above it; **Compass** opens with the coloured compass button in that field, the Lychee logo or **Super+Space**. Compass shows all apps, with chips to show one category (Internet, Office, Games…); it finds apps, works out sums like `12*7` and runs actions such as changing the theme or taking a screenshot.
+The Dock holds your favourite apps and the apps that are open. Right-click an app to keep it in the Dock or take it out, and drag apps to change their order; Settings → Appearance puts back the standard apps. Type in the Dock's search field and the best results appear right above it; **Compass** opens with the coloured compass button in that field, the Lychee logo or **Super+Space**. Compass shows all apps and has a **Settings** button next to its search field. Chips show one category (Internet, Office, Games…), and it finds apps, works out sums like `12*7` and runs actions such as changing the theme or taking a screenshot.
 
 | Compass | Searching from the Dock |
 |---|---|
@@ -28,7 +28,7 @@ The Dock holds your favourite apps and the apps that are open. Right-click an ap
 
 ### Calendar and the quick panel
 
-Click the clock for a calendar with week numbers and the time settings; a click on a day opens Calendar on that day. The pill at the top right opens the **quick panel**: Wi-Fi, Do not disturb, Bluetooth, dark mode, sound (choose the speakers, AirPlay speakers too), brightness on a touch display, remote access (SSH, VNC, Raspberry Pi Connect), how the Pi is doing, lock, log out, restart and turn off, and your notifications. When updates are waiting, an icon appears in that pill.
+Click the clock for a calendar with week numbers and the time settings; a click on a day opens Calendar on that day. The pill at the top right opens the **quick panel**: Wi-Fi, Do not disturb, Bluetooth, dark mode, sound (choose the speakers, AirPlay speakers too), brightness on a touch display, remote access (SSH, VNC, Raspberry Pi Connect), how the Pi is doing, a row with Settings, lock, log out, restart and turn off, and your notifications. When updates are waiting, an icon appears in that pill.
 
 | Calendar | Quick panel |
 |---|---|

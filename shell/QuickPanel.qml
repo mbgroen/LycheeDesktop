@@ -832,14 +832,14 @@ PanelWindow {
                                 }
                                 Text {
                                     anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom }
-                                    width: parent.width
+                                    width: parent.width - 2
                                     horizontalAlignment: Text.AlignHCenter
                                     fontSizeMode: Text.HorizontalFit
                                     minimumPixelSize: 9
                                     elide: Text.ElideRight
                                     text: action.modelData.label
                                     color: Theme.ink
-                                    font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale); weight: Font.Medium }
+                                    font { family: Theme.font; pixelSize: Math.round(10 * Theme.textScale); weight: Font.Medium }
                                 }
                                 MouseArea {
                                     id: actMouse
