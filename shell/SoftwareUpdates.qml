@@ -4,8 +4,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// How many software updates are waiting. The Pi fetches the lists of software
-// once a day (apt-daily); this counts what is newer, every hour and whenever
+// How many software updates are waiting (a newer bootloader counts as one). The Pi
+// fetches the lists of software once a day (apt-daily); this counts what is newer, every hour and whenever
 // Market has checked or installed something (it writes ~/.cache/lychee/updates).
 Singleton {
     id: root
@@ -22,13 +22,16 @@ Singleton {
 
     Process {
         id: counter
-        command: ["sh", "-c", "LC_ALL=C apt-get -s -q -o Debug::NoLocking=1 upgrade --with-new-pkgs 2>/dev/null | grep -c '^Inst '"]
+        command: ["sh", "-c", "n=$(LC_ALL=C apt-get -s -q -o Debug::NoLocking=1 upgrade --with-new-pkgs 2>/dev/null | grep -c '^Inst '); "
+                              + "if [ ! -e /run/rpi-eeprom-update-pending ] && command -v rpi-eeprom-update >/dev/null; then "
+                              + "rpi-eeprom-update >/dev/null 2>&1; [ $? -eq 1 ] && n=$((n+1)); fi; echo $n"]
         stdout: StdioCollector { onStreamFinished: root.count = parseInt(text) || 0 }
     }
 
     Timer { interval: 3600 * 1000; running: true; repeat: true; triggeredOnStart: true; onTriggered: root.check() }
 
-    // The time of the newest list of software: a new one means new updates may be there
+    // The time of the newest list of software and of the last installation (also an
+    // automatic one): a change means the count may be different
     FileView {
         path: Quickshell.env("HOME") + "/.cache/lychee/updates"
         watchChanges: true
@@ -38,7 +41,7 @@ Singleton {
     Process {
         id: listsCheck
         property string last: ""
-        command: ["sh", "-c", "stat -c %Y /var/lib/apt/lists/*_Packages 2>/dev/null | sort -n | tail -1"]
+        command: ["sh", "-c", "stat -c %Y /var/lib/apt/lists/*_Packages /var/lib/dpkg/status 2>/dev/null | sort -n | tail -1"]
         stdout: StdioCollector {
             onStreamFinished: {
                 if (listsCheck.last !== "" && text.trim() !== listsCheck.last) root.check();

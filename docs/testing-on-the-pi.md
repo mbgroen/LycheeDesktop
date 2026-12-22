@@ -163,6 +163,8 @@ Market installs and removes software through the root helper `lychee-packages` (
 apt-get -s remove <package>       # a dry run: shows what would be removed
 ```
 
+`tools/update-test.sh` tests the Updates page and automatic updates with pretend commands; `tools/package.sh && tools/auto-update-test.sh` installs the package and runs one real automatic update (asks for the sudo password).
+
 The top bar shows the updates icon when `apt` has updates; Market's **Check again** fetches the lists of software at once.
 
 ## An image for an SD card

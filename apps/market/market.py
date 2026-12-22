@@ -4,6 +4,8 @@
 It shows the apps of the software catalogue (AppStream, from Debian), the picks
 in picks.json (Raspberry Pi's own apps and favourites) and, under Advanced, every
 package. Installing and removing goes through the root helper lychee-packages.
+The Updates page is the one place for all updates: apt (Lychee Desktop comes
+that way too) and the Pi's bootloader (through lychee-boot).
 """
 
 import gzip
@@ -15,6 +17,7 @@ import subprocess
 import sys
 import threading
 import time
+from datetime import datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -22,13 +25,15 @@ sys.path.insert(0, str(HERE.parent / "common"))
 
 from PySide6.QtCore import QObject, QProcess, Property, Signal, Slot  # noqa: E402
 
-from lychee_app import HELPERS, Theme, _, load_window, make_app, system_languages, run_app  # noqa: E402
+from lychee_app import HELPERS, Theme, _, load_window, make_app, system_languages, run_app, run_helper  # noqa: E402
 
 CATALOGUE = Path("/var/lib/swcatalog/yaml")
 ICONS = Path("/var/lib/swcatalog/icons")
 CACHE = Path.home() / ".cache" / "lychee"
 LISTS = Path("/var/lib/apt/lists")
 REFRESH_AFTER = 24 * 3600   # fetch new lists of software when they are older than this
+BOOTLOADER_WAITS = Path("/run/rpi-eeprom-update-pending")
+AUTO_LAST = Path("/var/lib/lychee/auto-update.json")   # written by the automatic update
 
 # Our groups, from the main categories of freedesktop.org
 GROUPS = {
@@ -113,6 +118,58 @@ def pending_updates():
     return found
 
 
+def bootloader():
+    """The Pi's bootloader: {} when there is nothing to do, else {"from", "to", "waiting"}.
+    "waiting" means it is installed and works from the next restart. No root needed."""
+    try:
+        out = subprocess.run(["rpi-eeprom-update"], capture_output=True, text=True,
+                             env=dict(os.environ, LC_ALL="C"))
+    except OSError:
+        return {}       # no Pi
+    waiting = BOOTLOADER_WAITS.exists()
+    if out.returncode != 1 and not waiting:     # 1: a newer one is ready
+        return {}
+
+    def date(key):
+        m = re.search(rf"^\s*{key}:.*\((\d+)\)", out.stdout, re.M)
+        return time.strftime("%Y-%m-%d", time.localtime(int(m.group(1)))) if m else ""
+
+    return {"from": date("CURRENT"), "to": date("LATEST"), "waiting": waiting}
+
+
+def newer_kernel(running, installed):
+    """Whether a newer kernel than the running one is installed, of the same kind
+    (6.12.47+rpt-rpi-2712 is of the kind rpi-2712)."""
+    def kind(v):
+        return v.rsplit("+", 1)[-1].split("-", 1)[-1]
+
+    def order(v):
+        return [int(n) for n in re.findall(r"\d+", v.rsplit("+", 1)[0])]
+
+    return any(kind(v) == kind(running) and order(v) > order(running) for v in installed)
+
+
+def restart_needed():
+    if BOOTLOADER_WAITS.exists() or Path("/run/reboot-required").exists():
+        return True
+    try:
+        return newer_kernel(os.uname().release, os.listdir("/lib/modules"))
+    except OSError:
+        return False
+
+
+def automatic_updates():
+    """Whether updates are installed by themselves, and how the last time went."""
+    out = subprocess.run(["systemctl", "is-enabled", "lychee-update.timer"], capture_output=True, text=True)
+    try:
+        last = json.loads(AUTO_LAST.read_text())
+        when = datetime.fromisoformat(last["date"]).astimezone().strftime("%Y-%m-%d %H:%M")
+        last = {"date": when, "count": int(last["count"]), "ok": bool(last["ok"])}
+    except (OSError, ValueError, KeyError, TypeError):
+        last = {}
+    return {"on": out.stdout.strip() == "enabled", "last": last}
+
+
 def read_catalogue(langs):
     """The apps of the software catalogue, one per package, cached per language."""
     files = sorted(CATALOGUE.glob("*.yml.gz"))
@@ -181,7 +238,7 @@ class Market(QObject):
     done = Signal(str)
     failed = Signal(str)
     _loaded = Signal("QVariantList", "QVariantList")
-    _checked = Signal("QVariantList")
+    _checked = Signal("QVariantList", "QVariant")
     updatesChanged = Signal()
 
     def __init__(self):
@@ -198,6 +255,7 @@ class Market(QObject):
         self._refreshing = False
         self._proc = None
         self._updates = []
+        self._system = {"bootloader": {}, "restart": False, "auto": False, "last": {}}
         self._checking = False
         self._loaded.connect(self._take)
         self._checked.connect(self._take_updates)
@@ -338,28 +396,54 @@ class Market(QObject):
         self.updatesChanged.emit()
 
         def work():
-            self._checked.emit([{"package": p, "from": a, "to": b,
-                                "fromShort": short_version(a), "toShort": short_version(b)}
-                               for p, a, b in pending_updates()])
+            rows = [{"package": p, "from": a, "to": b,
+                     "fromShort": short_version(a), "toShort": short_version(b)}
+                    for p, a, b in pending_updates()]
+            auto = automatic_updates()
+            self._checked.emit(rows, {"bootloader": bootloader(), "restart": restart_needed(),
+                                      "auto": auto["on"], "last": auto["last"]})
         threading.Thread(target=work, daemon=True).start()
 
-    def _take_updates(self, rows):
+    def _take_updates(self, rows, system):
         for r in rows:
             a = self._by_pkg.get(r["package"])
             r["name"] = a["name"] if a else r["package"]
             r["icon"] = a["icon"] if a else ""
-        rows.sort(key=lambda r: (r["name"] == r["package"], r["name"].lower()))
+            if r["package"] == "lychee-desktop":
+                r["name"], r["icon"] = "Lychee Desktop", str(HERE.parent.parent / "branding" / "lychee.svg")
+        # Lychee first, then the apps by name, then the other packages
+        rows.sort(key=lambda r: (r["package"] != "lychee-desktop", r["name"] == r["package"], r["name"].lower()))
         self._updates = rows
+        self._system = system
         self._checking = False
         try:   # the shell watches this file for the icon in the top bar
             CACHE.mkdir(parents=True, exist_ok=True)
-            (CACHE / "updates").write_text(f"{len(rows)}\n")
+            (CACHE / "updates").write_text(f"{self._count()}\n")
         except OSError:
             pass
         self.updatesChanged.emit()
 
+    def _count(self):
+        boot = self._system["bootloader"]
+        return len(self._updates) + (1 if boot and not boot["waiting"] else 0)
+
     updates = Property("QVariantList", lambda self: self._updates, notify=updatesChanged)
+    updateCount = Property(int, _count, notify=updatesChanged)
+    bootloader = Property("QVariant", lambda self: self._system["bootloader"], notify=updatesChanged)
+    restartNeeded = Property(bool, lambda self: self._system["restart"], notify=updatesChanged)
+    autoUpdates = Property(bool, lambda self: self._system["auto"], notify=updatesChanged)
+    lastAuto = Property("QVariant", lambda self: self._system["last"], notify=updatesChanged)
     checking = Property(bool, lambda self: self._checking, notify=updatesChanged)
+
+    @Slot(bool)
+    def setAutoUpdates(self, on):
+        def finished(ok, err):
+            if not ok:
+                self.failed.emit(_("You are not allowed to install software. Ask the owner of this Pi.")
+                                 if "password is required" in err or "not allowed" in err
+                                 else _("Updating did not work: %1").replace("%1", err.splitlines()[-1]))
+            self.checkUpdates()
+        run_helper(self, ["lychee-packages", "auto", "on" if on else "off"], finished)
 
     @Slot()
     def upgradeAll(self):
@@ -376,11 +460,25 @@ class Market(QObject):
             self.changed.emit()
             self.checkUpdates()
             if ok:
-                self.done.emit(_("Everything is up to date."))
+                self.done.emit(_("Everything is up to date. Restart the Pi to finish.") if restart_needed()
+                               else _("Everything is up to date."))
             else:
                 self.failed.emit(_("Updating did not work: %1").replace("%1", err.splitlines()[-1] if err else "?"))
 
-        self._helper(["upgrade"], finished)
+        def then_bootloader(ok, err):
+            # Asked again here: the apt updates can bring a newer bootloader.
+            boot = bootloader() if ok else {}
+            if not boot or boot["waiting"]:
+                finished(ok, err)
+                return
+            self._progress, self._step = 100, _("Bootloader")
+            self.stateChanged.emit()
+            run_helper(self, ["lychee-boot", "firmware", "update"], finished)
+
+        if self._updates:
+            self._helper(["upgrade"], then_bootloader)
+        else:
+            then_bootloader(True, "")
 
     # ---- installing and removing --------------------------------------------
 

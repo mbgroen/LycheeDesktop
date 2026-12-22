@@ -1,0 +1,11 @@
+[Unit]
+Description=Install updates every day (Market, Updates)
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=1h
+# A Pi that was off catches up after it starts
+Persistent=true
+
+[Install]
+WantedBy=timers.target

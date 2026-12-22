@@ -148,7 +148,7 @@ When you click **Start**, the Pi makes your account and logs you in.
 
 ## 6. After Setup
 
-- **Updates:** Updates come through Market. You can also run `sudo apt update && sudo apt full-upgrade` in the Terminal.
+- **Updates:** Open **Market → Updates** (or click the updates icon in the top bar) and choose **Update all**. That covers Raspberry Pi OS, your apps, Lychee Desktop and the Pi's bootloader. Turn on **Install updates automatically** to have them installed every day; the bootloader still waits for **Update all**. When the page asks for it, restart the Pi. You can also run `sudo apt update && sudo apt full-upgrade` in the Terminal.
 - **Text and screen size:** change them in Settings → Appearance and Settings → Screens (over VNC, Screens also sets the size of the VNC window).
 - **Wi-Fi:** in the quick panel, the pill at the top right; known and hidden networks are in Settings → Network.
 - **More people:** add them in Settings → Users and groups.

@@ -10,7 +10,7 @@
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 ALL="desktop compass shelf-search calendar quick-panel themes dark high-contrast lock-screen login setup
-     market pi-lab pi-lab-projects music
+     market market-updates pi-lab pi-lab-projects music
      settings settings-appearance settings-power settings-notifications settings-sound settings-bluetooth settings-accessibility
      settings-drives settings-backup settings-network settings-access settings-printers settings-users"
 [ $# -gt 0 ] || set -- $ALL
@@ -21,7 +21,7 @@ pi "mkdir -p $there/code $there/out"
 for dir in shell session branding themes apps; do
     rsync -az -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/$dir/" "$PI:$there/code/$dir/"
 done
-scp -q "${SSH_OPTS[@]}" "$TOOLS_DIR/docs-settings.py" "$PI:$there/"
+scp -q "${SSH_OPTS[@]}" "$TOOLS_DIR/docs-settings.py" "$TOOLS_DIR/docs-market.py" "$PI:$there/"
 # Names from your own network never go in a picture: in this copy the quick panel
 # shows a made-up Wi-Fi network, and Music finds no media servers. Both stop the
 # script when the code they change has moved.
@@ -62,6 +62,7 @@ for page in overview appearance power notifications sound bluetooth accessibilit
     app $name 6 python3 -B $there/docs-settings.py $code $page
 done
 app market 14 python3 -B $code/apps/market/market.py
+app market-updates 14 python3 -B $there/docs-market.py $code
 app pi-lab 6 python3 -B $code/apps/pilab/pilab.py
 app pi-lab-projects 6 python3 -B $code/apps/pilab/pilab.py --projects
 app music 14 python3 -B $code/apps/music/music.py
