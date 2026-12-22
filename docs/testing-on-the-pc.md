@@ -40,6 +40,8 @@ It needs: UEFI without Secure Boot, GRUB, a Wi-Fi network with a WPA2 password t
    sudo sh pc-rehearsal/on-laptop.sh remove
    ```
 
+Done on the test laptop (Dell Latitude E6420) on 22 December 2026: the installer joined Wi-Fi, took the key login, reached the Debian mirror with the disk read-only, and `reboot -f` brought Ubuntu back. The hardware watchdog is there.
+
 ### What brings it back
 
 | What goes wrong | What happens |
