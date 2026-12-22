@@ -32,6 +32,13 @@ installed = ["6.18.41+rpt-rpi-2712", "6.18.41+rpt-rpi-v8", "6.18.65+rpt-rpi-v8"]
 check("newer kernel of this kind", market.newer_kernel("6.18.34+rpt-rpi-2712", installed), True)
 check("newer kernel of another kind only", market.newer_kernel("6.18.41+rpt-rpi-2712", installed), False)
 
+# ---- applications and system ----
+sources = {"vlc": "vlc", "vlc-plugin-base": "vlc", "libc6": "glibc"}
+group = lambda p: market.update_group(p, {"vlc"}, {"vlc": "1"}, sources)
+check("an application", group("vlc"), "apps")
+check("part of an application", group("vlc-plugin-base"), "apps")
+check("the system", group("libc6"), "system")
+
 # ---- the bootloader ----
 tmp = Path(tempfile.mkdtemp())
 market.BOOTLOADER_WAITS = tmp / "waits"

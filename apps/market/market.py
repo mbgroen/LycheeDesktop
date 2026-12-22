@@ -89,6 +89,23 @@ def installed_packages():
     return found
 
 
+def source_packages():
+    """The installed packages, with the source package each is built from."""
+    out = subprocess.run(["dpkg-query", "-W", "-f", "${Package} ${source:Package}\n"], capture_output=True, text=True)
+    return dict(line.split(None, 1) for line in out.stdout.splitlines() if len(line.split()) == 2)
+
+
+def update_group(package, apps, installed, sources):
+    """"apps" for an application and the packages that are part of it (the same
+    source, like chromium-common), "system" for everything else."""
+    if package in apps:
+        return "apps"
+    source = sources.get(package)
+    if source and any(sources.get(a) == source for a in apps if a in installed):
+        return "apps"
+    return "system"
+
+
 def short_version(version):
     """The part of a version a person cares about: 1:7.4.2-1+deb13u1 gives 7.4.2, and
     0.6.2~202612171201.9f404da (a Lychee build) gives 0.6.2."""
@@ -405,14 +422,17 @@ class Market(QObject):
         threading.Thread(target=work, daemon=True).start()
 
     def _take_updates(self, rows, system):
+        sources = source_packages()
         for r in rows:
+            r["group"] = update_group(r["package"], self._by_pkg, self._installed, sources)
             a = self._by_pkg.get(r["package"])
             r["name"] = a["name"] if a else r["package"]
             r["icon"] = a["icon"] if a else ""
             if r["package"] == "lychee-desktop":
                 r["name"], r["icon"] = "Lychee Desktop", str(HERE.parent.parent / "branding" / "lychee.svg")
-        # Lychee first, then the apps by name, then the other packages
-        rows.sort(key=lambda r: (r["package"] != "lychee-desktop", r["name"] == r["package"], r["name"].lower()))
+        # Applications first; in the system Lychee first, then packages with a name of their own
+        rows.sort(key=lambda r: (r["group"] != "apps", r["package"] != "lychee-desktop",
+                                 r["name"] == r["package"], r["name"].lower()))
         self._updates = rows
         self._system = system
         self._checking = False
@@ -427,9 +447,19 @@ class Market(QObject):
         boot = self._system["bootloader"]
         return len(self._updates) + (1 if boot and not boot["waiting"] else 0)
 
-    updates = Property("QVariantList", lambda self: self._updates, notify=updatesChanged)
+    def _rows(self):
+        """The list of the Updates page: the updates, and the bootloader as part of the system."""
+        rows = list(self._updates)
+        boot = self._system["bootloader"]
+        if boot and not boot["waiting"]:
+            first = next((i for i, r in enumerate(rows) if r["group"] == "system"), len(rows))
+            rows.insert(first, {"package": "", "name": "", "icon": "", "group": "system", "bootloader": True,
+                                "from": boot["from"], "to": boot["to"],
+                                "fromShort": boot["from"], "toShort": boot["to"]})
+        return rows
+
+    updates = Property("QVariantList", _rows, notify=updatesChanged)
     updateCount = Property(int, _count, notify=updatesChanged)
-    bootloader = Property("QVariant", lambda self: self._system["bootloader"], notify=updatesChanged)
     restartNeeded = Property(bool, lambda self: self._system["restart"], notify=updatesChanged)
     autoUpdates = Property(bool, lambda self: self._system["auto"], notify=updatesChanged)
     lastAuto = Property("QVariant", lambda self: self._system["last"], notify=updatesChanged)

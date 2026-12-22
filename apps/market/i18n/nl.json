@@ -67,5 +67,7 @@
   "%n update(s) installed.": [
     "1 update geïnstalleerd.",
     "%n updates geïnstalleerd."
-  ]
+  ],
+  "Applications": "Apps",
+  "System": "Systeem"
 }

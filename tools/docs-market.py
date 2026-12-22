@@ -11,6 +11,7 @@ sys.argv = [code + "/apps/market/market.py", "--updates"]
 
 import market  # noqa: E402
 
+market.source_packages = lambda: {}
 market.pending_updates = lambda: [
     ("lychee-desktop", "0.11.0", "0.12.0"),
     ("chromium", "142.0.7444.175-1", "143.0.7499.40-1"),

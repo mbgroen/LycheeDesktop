@@ -45,34 +45,6 @@ Item {
                 font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); font.weight: Font.DemiBold; color: theme.dark
             }
         }
-
-        // The bootloader is not a package, so it has a row of its own
-        Item {
-            readonly property var boot: market.bootloader
-            visible: boot.to !== undefined && !boot.waiting
-            width: parent.width; height: Math.max(48, bootText.implicitHeight + 12)
-            Icon { x: 16; anchors.verticalCenter: parent.verticalCenter; size: 20; color: win.muted; path: "M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4" }
-            Column {
-                id: bootText
-                anchors { left: parent.left; leftMargin: 52; right: bootVersion.left; rightMargin: 12; verticalCenter: parent.verticalCenter }
-                Text {
-                    width: parent.width; elide: Text.ElideRight
-                    text: qsTr("Bootloader")
-                    font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold; color: win.ink
-                }
-                Text {
-                    width: parent.width; wrapMode: Text.WordWrap
-                    text: qsTr("The Pi's own firmware. It works from the next restart.")
-                    font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: win.muted
-                }
-            }
-            Text {
-                id: bootVersion
-                anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
-                text: parent.boot.to !== undefined ? parent.boot.from + "  →  " + parent.boot.to : ""
-                font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: win.muted
-            }
-        }
     }
 
     ListView {
@@ -81,30 +53,58 @@ Item {
         clip: true
         spacing: 2
         boundsBehavior: Flickable.StopAtBounds
-        delegate: Rectangle {
-            id: row
+        // The list is a plain array, so each first row of a group draws its heading itself
+        delegate: Item {
+            id: entry
             required property var modelData
+            required property int index
+            readonly property bool heads: index === 0 || market.updates[index - 1]?.group !== modelData.group
             width: ListView.view.width
-            height: 48
-            radius: 12
-            color: hover.containsMouse ? theme.subtle : "transparent"
-            // Short versions; the full ones while the pointer is on the row.
-            MouseArea { id: hover; anchors.fill: parent; hoverEnabled: true }
-            AppLogo { id: logo; x: 10; anchors.verticalCenter: parent.verticalCenter; size: 30; source: row.modelData.icon; name: row.modelData.name }
+            height: row.height + (heads ? 30 : 0)
             Text {
-                anchors { left: logo.right; leftMargin: 12; right: version.left; rightMargin: 12; verticalCenter: parent.verticalCenter }
-                elide: Text.ElideRight
-                text: row.modelData.name
-                font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold; color: win.ink
+                visible: entry.heads
+                x: 10; y: 10
+                text: entry.modelData.group === "apps" ? qsTr("Applications") : qsTr("System")
+                Accessible.role: Accessible.Heading
+                Accessible.name: text
+                font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.Bold; color: win.muted
             }
-            Text {
-                id: version
-                anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
-                readonly property bool full: hover.containsMouse
-                                             || row.modelData.fromShort === row.modelData.toShort
-                text: full ? (row.modelData.from ? row.modelData.from + "  →  " : "") + row.modelData.to
-                           : (row.modelData.fromShort ? row.modelData.fromShort + "  →  " : "") + row.modelData.toShort
-                font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: win.muted
+            Rectangle {
+                id: row
+                readonly property bool boot: entry.modelData.bootloader === true   // not a package
+                y: entry.heads ? 30 : 0
+                width: entry.width
+                height: boot ? Math.max(48, names.implicitHeight + 12) : 48
+                radius: 12
+                color: hover.containsMouse ? theme.subtle : "transparent"
+                // Short versions; the full ones while the pointer is on the row.
+                MouseArea { id: hover; anchors.fill: parent; hoverEnabled: true }
+                AppLogo { id: logo; visible: !row.boot; x: 10; anchors.verticalCenter: parent.verticalCenter; size: 30; source: entry.modelData.icon; name: entry.modelData.name }
+                Icon { visible: row.boot; x: 15; anchors.verticalCenter: parent.verticalCenter; size: 20; color: win.muted; path: "M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4" }
+                Column {
+                    id: names
+                    anchors { left: parent.left; leftMargin: 52; right: version.left; rightMargin: 12; verticalCenter: parent.verticalCenter }
+                    Text {
+                        width: parent.width; elide: Text.ElideRight
+                        text: row.boot ? qsTr("Bootloader") : entry.modelData.name
+                        font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold; color: win.ink
+                    }
+                    Text {
+                        visible: row.boot
+                        width: parent.width; wrapMode: Text.WordWrap
+                        text: qsTr("The Pi's own firmware. It works from the next restart.")
+                        font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: win.muted
+                    }
+                }
+                Text {
+                    id: version
+                    anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
+                    readonly property bool full: hover.containsMouse
+                                                 || entry.modelData.fromShort === entry.modelData.toShort
+                    text: full ? (entry.modelData.from ? entry.modelData.from + "  →  " : "") + entry.modelData.to
+                               : (entry.modelData.fromShort ? entry.modelData.fromShort + "  →  " : "") + entry.modelData.toShort
+                    font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: win.muted
+                }
             }
         }
     }
