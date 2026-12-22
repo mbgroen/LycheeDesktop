@@ -53,16 +53,23 @@ Rectangle {
 
         // What it looks like
         Item {
-            width: parent.width; height: 150
+            width: parent.width; height: 170
             Shell.Landscape {
-                anchors.fill: parent
+                width: 302; height: parent.height      // the shape of a screen: all of the sky and the hills
                 colors: root.night ? editor.colours.night : editor.colours
                 night: root.night
                 Corners { radius: 12; color: root.color }
             }
-            Row {
-                anchors { left: parent.left; bottom: parent.bottom; margins: 14 }
-                spacing: 8
+            Column {
+                x: 326
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: 12
+                Seg {
+                    width: 210; name: qsTr("Preview")
+                    options: [{ value: "day", label: qsTr("Day") }, { value: "night", label: qsTr("Night") }]
+                    value: root.night ? "night" : "day"
+                    onPicked: v => root.night = v === "night"
+                }
                 Rectangle {
                     width: sampleA.width + 28; height: 32; radius: 16; color: root.c.accent
                     Text { id: sampleA; anchors.centerIn: parent; text: qsTr("Button"); color: "white"; font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); font.weight: Font.DemiBold }
@@ -71,13 +78,6 @@ Rectangle {
                     width: sampleB.width + 28; height: 32; radius: 16; color: root.c.soft
                     Text { id: sampleB; anchors.centerIn: parent; text: qsTr("Chosen"); color: root.c.dark; font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); font.weight: Font.DemiBold }
                 }
-            }
-            Seg {
-                anchors { right: parent.right; top: parent.top; margins: 10 }
-                width: 170; name: qsTr("Preview")
-                options: [{ value: "day", label: qsTr("Day") }, { value: "night", label: qsTr("Night") }]
-                value: root.night ? "night" : "day"
-                onPicked: v => root.night = v === "night"
             }
         }
 

@@ -26,16 +26,22 @@ def flat(theme):
 
 
 def follow(base, accent):
-    """The colours of a theme when its theme colour becomes this one: every colour turns
-    as far as the theme colour did, so the landscape keeps its depth. Text stays readable."""
+    """The colours of a theme when its theme colour becomes this one. Light and dark stay
+    as they are, so the landscape keeps its depth, and every hue turns along. The further
+    the theme colour turns, the closer the others come to it: what goes well with red
+    (a purple night) does not go well with blue when it is only turned (an olive one).
+    Text stays readable."""
     if accent == base["accent"]:
         return dict(base)
     (hue, light, strength), (old_hue, old_light, old_strength) = hls(accent), hls(base["accent"])
+    turn = (hue - old_hue + 0.5) % 1 - 0.5
+    near = 1 - 0.7 * min(1, abs(turn) * 12)          # from 30 degrees on: 0.3 of the distance
     out = {}
     for key, colour in base.items():
-        h, l, s = hls(colour)
-        s = min(1, s * strength / old_strength) if old_strength > 0.02 else strength * 0.6
-        out[key] = code(h + hue - old_hue, l, s)
+        h, l, s0 = hls(colour)
+        s = min(1, s0 * strength / old_strength) if old_strength > 0.02 else strength * 0.6
+        away = (h - old_hue + 0.5) % 1 - 0.5 if s0 else 0
+        out[key] = code(hue + away * near, l, s)
     out["accent"] = accent
     h, l, s = hls(out["dark"])
     l = min(l * light / old_light if old_light > 0.02 else l, 0.45)
