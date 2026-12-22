@@ -70,7 +70,7 @@ The disc must stay in the drive: the installer reads parts of itself from it. No
 
 Dell Latitude E6420 (Intel i5-2520M, Intel graphics, Wi-Fi Intel 6205, 16 GB, 250 GB SSD, UEFI). Debian 13.8 was put on it this way on 22 December 2026, over Wi-Fi, in eight minutes, and it came back by itself after two restarts. The emergency installer has been taken off it.
 
-It now runs Lychee (below), with Wi-Fi in NetworkManager, and logs in by itself (`/etc/lightdm/lightdm.conf.d/50-lychee-trial.conf`).
+It now runs Lychee (below), with Wi-Fi in NetworkManager, and logs in by itself. Two files of the trial are in `/var/backups/lychee-trial`.
 
 ### Trying it without a laptop
 
@@ -86,13 +86,14 @@ ON=pc tools/package.sh && ON=pc tools/install-test.sh
 
 The second one asks for the sudo password, so run it in a Terminal tab. On a PC that has no Lychee yet, use the installer with the packages that were built: `sudo sh ~/lychee-build/src/packaging/install.sh ~/lychee-build/out/lychee-desktop_….deb`. It moves Wi-Fi to NetworkManager at the next restart, without a way back when you can only reach the PC over that Wi-Fi: be near it.
 
-`tools/pc-vnc.sh` turns on VNC with the name and password of the user, until the switch in Settings works on a PC (PC3). It does not show the login screen: after logging out, VNC comes back only when you log in on the PC itself or restart it.
+`tools/pc-settings-test.sh` then tests the system settings for real: it changes each one, looks at the system and puts it back, and follows VNC from the desktop to the login screen and back. It restarts the desktop of the PC twice and also asks for the sudo password. Afterwards VNC and automatic login are on.
 
 ### Without a PC
 
 | Script | What it tests |
 |---|---|
 | `tools/pc-package-test.sh` | On a bare Debian in Docker: what `install.sh` refuses, the package repository for each kind of computer, and a dry run of the install (about a minute). With `real` it installs everything in the container (long) |
+| `tools/pcconfig-test.py` | The system settings the Debian way and who VNC lets in, in a pretend system on this Mac |
 | `tools/netmove-test.py` | Moving the network to NetworkManager, in a pretend system on this Mac |
 
 ### The tools on a PC

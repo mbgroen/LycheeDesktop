@@ -179,7 +179,7 @@ The installer adds Lychee's signed package repository, so updates arrive like ev
 
 ### On a PC with Debian (beta)
 
-Lychee Desktop also runs on a 64-bit PC or laptop (AMD64) with **Debian 13** (trixie) without a desktop. This is a beta: it was tried on one laptop with Intel graphics, and in Settings the name, language, keyboard, automatic login, SSH and VNC do not work on a PC yet.
+Lychee Desktop also runs on a 64-bit PC or laptop (AMD64) with **Debian 13** (trixie) without a desktop. This is a beta: it was tried on one laptop with Intel graphics.
 
 1. Install [Debian 13](https://www.debian.org/distrib/), and under *Software selection* choose no desktop environment (only *standard system utilities*). Leave the root password empty, so that you may use `sudo`.
 2. Log in and run (a bare Debian has no `curl`):

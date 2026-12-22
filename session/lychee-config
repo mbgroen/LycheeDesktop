@@ -1,0 +1,375 @@
+#!/usr/bin/python3 -IB
+"""Settings of the system the Debian way, for a computer that is no Raspberry Pi (package
+lychee-pc). It knows the same names and gives the same answers as "raspi-config nonint",
+which does this on a Pi; lychee-system, lychee-access, lychee-setup and Settings choose
+between the two.
+
+  get_hostname            the name
+  get_boot_cli            1: starts to the desktop, 0: to a text console
+  get_autologin           0: somebody is logged in by itself, 1: it asks for the password
+  get_boot_splash         0: a picture while starting, 1: none
+  get_wifi_country        NL, or nothing
+  get_ssh, get_vnc        0: on, 1: off
+
+  do_hostname NAME        do_boot_behaviour B1|B2|B3|B4   (console or desktop; even: log in by itself)
+  do_boot_splash 0|1      do_change_locale nl_NL.UTF-8
+  do_configure_keyboard LAYOUT    do_wifi_country NL
+  do_ssh 0|1              do_vnc 0|1
+
+Reading needs no root. Changing does, and has no sudo rule of its own: it goes through the
+helpers above.
+"""
+import os
+import pwd
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(os.environ.get("LYCHEE_ROOT", "/"))     # only for tests: commands are then only shown
+REAL = ROOT == Path("/")
+LIGHTDM = ROOT / "etc/lightdm/lightdm.conf"
+CONSOLE_LOGIN = ROOT / "etc/systemd/system/getty@tty1.service.d/autologin.conf"
+GRUB = ROOT / "etc/default/grub"
+WIFI = ROOT / "etc/modprobe.d/lychee-wifi.conf"
+KEYBOARD = ROOT / "etc/default/keyboard"
+VNC = ROOT / "etc/wayvnc"
+VNC_CONFIG = """use_relative_paths=true
+address=::
+enable_auth=true
+enable_pam=true
+private_key_file=tls_key.pem
+certificate_file=tls_cert.pem
+rsa_private_key_file=rsa_key.pem
+"""
+# Who may see the screen: with the password of this computer, and only when the screen is the
+# login screen or that person's own desktop (lychee-vnc)
+VNC_PAM = """# Written by Lychee Desktop, when VNC is turned on
+auth     requisite  pam_exec.so quiet /usr/libexec/lychee/lychee-vnc allowed
+auth     required   pam_unix.so
+account  required   pam_unix.so
+"""
+os.environ["PATH"] = "/usr/sbin:/usr/bin:/sbin:/bin"
+
+
+def no(text):
+    print(text, file=sys.stderr)
+    sys.exit(2)
+
+
+def run(*args, must=True, env=None):
+    """Runs a command. When one that must work fails, we stop with what it said."""
+    if not REAL:
+        print("would run:", *args)
+        return True
+    try:
+        done = subprocess.run(args, capture_output=True, text=True, stdin=subprocess.DEVNULL,
+                              env={**os.environ, "LC_ALL": "C", **(env or {})})
+    except OSError as problem:
+        if must:
+            no(f"{args[0]}: {problem.strerror}")
+        return False
+    if must and done.returncode:
+        said = (done.stderr or done.stdout).strip().splitlines()
+        no(said[-1] if said else f"{args[0]} failed.")
+    return done.returncode == 0
+
+
+def ask(*args):
+    try:
+        return subprocess.run(args, capture_output=True, text=True).stdout.strip() if REAL else ""
+    except OSError:
+        return ""
+
+
+def read(path):
+    try:
+        return path.read_text()
+    except OSError:
+        return ""
+
+
+def write(path, text, mode=0o644):
+    """All of it or nothing, also when the power fails; an existing file keeps its rights."""
+    path = path.resolve()
+    if read(path) == text:
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists():
+        mode = path.stat().st_mode & 0o777
+    fd, new = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.")
+    try:
+        with os.fdopen(fd, "w") as file:
+            file.write(text)
+            os.fchmod(fd, mode)
+            file.flush()
+            os.fsync(fd)
+        os.replace(new, path)
+    except BaseException:
+        Path(new).unlink(missing_ok=True)
+        raise
+
+
+# ---- name -------------------------------------------------------------------------
+
+def get_hostname():
+    return next((l.strip() for l in read(ROOT / "etc/hostname").splitlines() if l.strip() and l[0] != "#"), "")
+
+
+def do_hostname(name):
+    if not re.fullmatch(r"[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?", name):
+        no("This name cannot be used.")
+    # Debian's installer puts "127.0.1.1 name.domain name" in /etc/hosts: the domain stays
+    hosts = ROOT / "etc/hosts"
+    old, lines, found = get_hostname(), [], False
+    for line in read(hosts).splitlines():
+        words = line.split("#")[0].split()
+        if words and words[0] == "127.0.1.1":
+            domain = next((w[len(old):] for w in words[1:] if old and w.startswith(old + ".")), "")
+            others = [w for w in words[1:] if w not in (old, old + domain, name, name + domain)]
+            line = "127.0.1.1\t" + " ".join(([name + domain] if domain else []) + [name] + others)
+            found = True
+        lines.append(line)
+    if not found:
+        lines.insert(1 if lines else 0, "127.0.1.1\t" + name)
+    write(hosts, "\n".join(lines) + "\n")
+    run("hostnamectl", "hostname", name)
+
+
+# ---- desktop or console, and logging in by itself ---------------------------------
+
+def lightdm_user():
+    """Who LightDM logs in by itself. It reads these files in this order; the last one wins."""
+    user = ""
+    folders = [ROOT / "usr/share/lightdm/lightdm.conf.d", ROOT / "etc/lightdm/lightdm.conf.d"]
+    for file in [*(f for folder in folders for f in sorted(folder.glob("*.conf"))), LIGHTDM]:
+        section = ""
+        for line in read(file).splitlines():
+            line = line.strip()
+            if line.startswith("["):
+                section = line
+            key, equals, value = line.partition("=")
+            if section in ("[Seat:*]", "[SeatDefaults]") and equals and key.strip() == "autologin-user":
+                user = value.strip()
+    return user
+
+
+def set_lightdm_user(user):
+    """Always a line of its own, also an empty one: that wins from the other files."""
+    lines, section, place, out = read(LIGHTDM).splitlines(), "", None, []
+    for line in lines:
+        if line.strip().startswith("["):
+            section = line.strip()
+        elif section == "[Seat:*]" and re.match(r"#?\s*autologin-user\s*=", line.strip()):
+            if place is None:
+                place = len(out)
+            continue
+        out.append(line)
+        if line.strip() == "[Seat:*]" and place is None and not any(
+                re.match(r"#?\s*autologin-user\s*=", l.strip()) for l in lines):
+            place = len(out)
+    if place is None:
+        out.append("[Seat:*]")
+        place = len(out)
+    out.insert(place, "autologin-user=" + user)
+    write(LIGHTDM, "\n".join(out) + "\n")
+
+
+def console_user():
+    m = re.search(r"--autologin (\S+)", read(CONSOLE_LOGIN))
+    return m.group(1) if m else ""
+
+
+def get_boot_cli():
+    target = (ROOT / "etc/systemd/system/default.target")
+    name = os.path.basename(os.readlink(target)) if target.is_symlink() else "graphical.target"
+    return "1" if name == "graphical.target" else "0"
+
+
+def get_autologin():
+    return "0" if (lightdm_user() if get_boot_cli() == "1" else console_user()) else "1"
+
+
+def do_boot_behaviour(option):
+    if option not in ("B1", "B2", "B3", "B4"):
+        no("Choose B1, B2, B3 or B4.")
+    user = ""
+    if option in ("B2", "B4"):
+        # Who it was already, or else the person who asks for it
+        user = lightdm_user() or console_user() or os.environ.get("SUDO_USER", "")
+        if REAL:
+            try:
+                person = pwd.getpwnam(user)
+            except KeyError:
+                no("Who should be logged in is not known.")
+            if person.pw_uid < 1000:
+                no("Only a person can be logged in by itself.")
+    set_lightdm_user(user)
+    if user:
+        write(CONSOLE_LOGIN, "# Written by Lychee Desktop (Settings, Users)\n[Service]\nExecStart=\n"
+                             f"ExecStart=-/sbin/agetty --autologin {user} --noclear %I $TERM\n")
+    else:
+        CONSOLE_LOGIN.unlink(missing_ok=True)
+    run("systemctl", "--quiet", "set-default", "graphical.target" if option in ("B3", "B4") else "multi-user.target")
+    run("systemctl", "daemon-reload", must=False)         # not while an image is made
+
+
+# ---- the picture while starting ---------------------------------------------------
+
+GRUB_LINE = re.compile(r"""^(\s*GRUB_CMDLINE_LINUX_DEFAULT=)(["']?)(.*?)\2\s*$""", re.M)
+
+
+def get_boot_splash():
+    m = None
+    for m in GRUB_LINE.finditer(read(GRUB)):
+        pass                                # the last one counts
+    return "0" if m and "splash" in m.group(3).split() else "1"
+
+
+def do_boot_splash(value):
+    old = read(GRUB)
+    if not old or (REAL and not shutil.which("update-grub")):
+        no("This computer does not start with GRUB.")
+
+    def change(m):
+        words = [w for w in m.group(3).split() if w != "splash"]
+        if value == "0":
+            words += [w for w in ("quiet", "splash") if w not in words]
+        quote = m.group(2) or '"'
+        return f"{m.group(1)}{quote}{' '.join(words)}{quote}"
+
+    new = GRUB_LINE.sub(change, old)
+    if value == "0" and new == old and get_boot_splash() == "1":
+        new = old.rstrip("\n") + '\nGRUB_CMDLINE_LINUX_DEFAULT="quiet splash"\n'
+    write(GRUB, new)
+    if not run("update-grub", must=False):
+        write(GRUB, old)                    # the start menu is as it was
+        no("The start menu (GRUB) could not be changed.")
+
+
+# ---- language, keyboard, Wi-Fi country --------------------------------------------
+
+def do_change_locale(value):
+    line = next((l for l in read(ROOT / "usr/share/i18n/SUPPORTED").splitlines() if l.split()[:1] == [value]), "")
+    if not line:
+        no("Unknown language.")
+    file = ROOT / "etc/locale.gen"
+    if file.is_symlink():                   # every language: a choice in Debian's own question
+        have = read(file)
+        file.unlink()
+        write(file, have)
+    have = read(file)
+    if line not in [l.strip() for l in have.splitlines()]:
+        write(file, have + ("" if have.endswith("\n") or not have else "\n") + line + "\n")
+    run("locale-gen")
+    run("update-locale", f"LANG={value}", "LANGUAGE")      # no LANGUAGE: it would win from LANG
+
+
+def do_configure_keyboard(layout):
+    if not re.fullmatch(r"[a-z]{2,10}", layout):
+        no("Unknown keyboard layout.")
+
+    def set_layout():
+        text = read(KEYBOARD) or 'XKBMODEL="pc105"\nXKBOPTIONS=""\nBACKSPACE="guess"\n'
+        # A variant belongs to the old layout
+        for key, value in (("XKBLAYOUT", layout), ("XKBVARIANT", "")):
+            text, count = re.subn(rf"^{key}=.*$", f'{key}="{value}"', text, flags=re.M)
+            if not count:
+                text += f'{key}="{value}"\n'
+        write(KEYBOARD, text)
+
+    if f'XKBLAYOUT="{layout}"' in read(KEYBOARD).splitlines():
+        return
+    set_layout()
+    # Debian's own answers follow, so an update of the package does not put the old one back
+    run("dpkg-reconfigure", "-f", "noninteractive", "keyboard-configuration", must=False)
+    set_layout()
+    # The text console, now and at the next start (package console-setup)
+    run("setupcon", "--save-only", "-k", must=False)
+    run("systemctl", "restart", "keyboard-setup.service", must=False)
+    run("udevadm", "trigger", "--subsystem-match=input", "--action=change", must=False)
+
+
+def get_wifi_country():
+    m = re.search(r"^options cfg80211 .*ieee80211_regdom=([A-Z]{2})\b", read(WIFI), re.M)
+    if not m:       # what the network says; 00 is no country
+        m = re.search(r"^country ([A-Z]{2}):", ask("/usr/sbin/iw", "reg", "get").split("phy#")[0], re.M)
+    return m.group(1) if m else ""
+
+
+def do_wifi_country(country):
+    if not re.search(rf"^{re.escape(country)}\t", read(ROOT / "usr/share/zoneinfo/iso3166.tab"), re.M):
+        no("Unknown country.")
+    write(WIFI, f"# Written by Lychee Desktop (Settings, Network)\noptions cfg80211 ieee80211_regdom={country}\n")
+    run("iw", "reg", "set", country, must=False)            # at once; without a Wi-Fi card there is nothing to tell
+
+
+# ---- SSH and VNC ------------------------------------------------------------------
+
+def is_on(unit):
+    return "0" if ask("systemctl", "is-active", unit) == "active" else "1"
+
+
+def do_ssh(value):
+    if value == "1":
+        run("systemctl", "disable", "--now", "ssh.socket", must=False)      # another way to start it
+        run("systemctl", "disable", "--now", "ssh.service")
+        return
+    if not (ROOT / "usr/sbin/sshd").exists():
+        # Not a dependency: Debian turns it on as soon as it is installed
+        run("apt-get", "install", "-y", "-q", "openssh-server", env={"DEBIAN_FRONTEND": "noninteractive"})
+    run("ssh-keygen", "-A")
+    run("systemctl", "enable", "--now", "ssh.service")
+
+
+def do_vnc(value):
+    if value == "1":
+        run("systemctl", "disable", "--now", "lychee-vnc.service")
+        return
+    run("systemd-sysusers", "lychee-vnc.conf")
+    VNC.mkdir(parents=True, exist_ok=True)
+    if not (VNC / "config").exists():
+        write(VNC / "config", VNC_CONFIG)
+    write(ROOT / "etc/pam.d/wayvnc", VNC_PAM)
+    # Keys of this computer itself, only for the user vnc
+    old = os.umask(0o077)
+    rsa, key, cert = (VNC / name for name in ("rsa_key.pem", "tls_key.pem", "tls_cert.pem"))
+    if not rsa.exists():
+        run("ssh-keygen", "-q", "-m", "pem", "-t", "rsa", "-N", "", "-f", str(rsa))
+        Path(f"{rsa}.pub").unlink(missing_ok=True)
+    if not (key.exists() and cert.exists()):
+        name = get_hostname()
+        run("openssl", "req", "-x509", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:secp384r1", "-sha384",
+            "-days", "3650", "-nodes", "-keyout", str(key), "-out", str(cert), "-subj", f"/CN={name}",
+            "-addext", f"subjectAltName=DNS:localhost,DNS:{name},DNS:{name}.local")
+    os.umask(old)
+    run("chown", "root:vnc", str(rsa), str(key), str(cert))
+    run("chmod", "640", str(rsa), str(key), str(cert))
+    run("systemctl", "enable", "lychee-vnc.service")
+    run("systemctl", "restart", "lychee-vnc.service")
+
+
+GET = {"get_hostname": get_hostname, "get_boot_cli": get_boot_cli, "get_autologin": get_autologin,
+       "get_boot_splash": get_boot_splash, "get_wifi_country": get_wifi_country,
+       "get_ssh": lambda: is_on("ssh"), "get_vnc": lambda: is_on("lychee-vnc")}
+DO = {"do_hostname": do_hostname, "do_boot_behaviour": do_boot_behaviour, "do_boot_splash": do_boot_splash,
+      "do_change_locale": do_change_locale, "do_configure_keyboard": do_configure_keyboard,
+      "do_wifi_country": do_wifi_country, "do_ssh": do_ssh, "do_vnc": do_vnc}
+SWITCHES = ("do_boot_splash", "do_ssh", "do_vnc")
+
+
+def main(args):
+    if len(args) == 1 and args[0] in GET:
+        print(GET[args[0]]())
+    elif len(args) == 2 and args[0] in DO and (args[0] not in SWITCHES or args[1] in ("0", "1")):
+        if REAL and os.geteuid() != 0:
+            no("Run this with sudo.")
+        DO[args[0]](args[1])
+    else:
+        no(__doc__)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

@@ -26,4 +26,9 @@ conf="$dir/session/greeter"
 if [ ! -d /usr/share/icons/PiXtrix ] && own="$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/lychee-greeter.XXXXXX")"; then
     cp "$conf/"* "$own/" && pointer "$own" && conf="$own"
 fi
+# Passwords are typed with the keyboard layout of the computer
+if [ -z "${XKB_DEFAULT_LAYOUT:-}" ] && [ -f /etc/default/keyboard ]; then
+    . /etc/default/keyboard
+    export XKB_DEFAULT_LAYOUT="${XKBLAYOUT:-}" XKB_DEFAULT_VARIANT="${XKBVARIANT:-}"
+fi
 exec /usr/bin/labwc -C "$conf"

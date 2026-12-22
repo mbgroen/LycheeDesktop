@@ -3,7 +3,8 @@
 
 The window is QML (qml/Main.qml). Settings that need root go through our
 helpers in /usr/libexec/lychee (lychee-system, lychee-access, lychee-time), which
-use raspi-config, so Raspberry Pi OS stays in charge of how a setting is made.
+use raspi-config on a Pi, so Raspberry Pi OS stays in charge of how a setting is made, and
+lychee-config (the Debian way) on another computer.
 Screens are set with wlr-randr and kept with kanshi; mouse, keyboard and
 keyboard shortcuts go into the labwc settings through session/lychee-labwc;
 printers are CUPS, managed through the helper lychee-printers; shared folders are
@@ -72,7 +73,12 @@ def run(*args, timeout=5):
 
 
 def raspi_get(name):
-    return run("raspi-config", "nonint", "get_" + name)
+    """How a system setting is now: from raspi-config on a Pi, else from our own lychee-config,
+    which gives the same answers the Debian way."""
+    if computer()["pi"]:
+        return run("raspi-config", "nonint", "get_" + name)
+    helper = HELPERS / "lychee-config"
+    return run(str(helper if helper.exists() else HERE.parent.parent / "session" / helper.name), "get_" + name)
 
 
 class Formats(QObject):

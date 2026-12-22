@@ -1,13 +1,14 @@
 #!/bin/sh
 # System settings for the Settings app of Lychee Desktop.
 # Runs as root via sudo; checks every value itself (see the sudoers file).
-# It uses raspi-config, so Raspberry Pi OS stays in charge of how it is done.
+# On a Pi it uses raspi-config, so Raspberry Pi OS stays in charge of how it is done; on
+# another computer lychee-config, which does the same the Debian way.
 #
-#   lychee-system hostname pi-kitchen         the Pi's name on the network
+#   lychee-system hostname pi-kitchen         the computer's name on the network
 #   lychee-system login automatic|password    log in by itself, or ask for the password
 #   lychee-system start desktop|console       start to the desktop or a text console
-#   lychee-system splash on|off               the picture while the Pi starts
-#   lychee-system language nl_NL.UTF-8        language and formats of the whole Pi
+#   lychee-system splash on|off               the picture while the computer starts
+#   lychee-system language nl_NL.UTF-8        language and formats of the whole computer
 #   lychee-system keyboard us                 keyboard layout
 #   lychee-system wifi-country NL             the country for Wi-Fi rules
 #   lychee-system languages                   make the languages of Lychee usable (login screen)
@@ -29,6 +30,8 @@ themes="$here/../../share/lychee/apps/common/themes.py"
 [ -f "$themes" ] || themes="$here/../apps/common/themes.py"
 # What this computer has, from the same folder: has pi5
 has() { python3 -I -B "$(dirname "$themes")/hardware.py" has "$1"; }
+# How the system does it: raspi-config on a Pi, the Debian way on another computer
+config() { if has pi; then raspi-config nonint "$@"; else "$here/lychee-config" "$@"; fi; }
 
 # While the overlay file system is on, / is an overlay in memory: a change is
 # gone at the restart that most of these settings wait for, and the boot
@@ -81,26 +84,26 @@ ensure_languages() {
     [ "$added" = 0 ] || locale-gen >/dev/null
 }
 
-current_start() { [ "$(raspi-config nonint get_boot_cli)" = 1 ] && echo desktop || echo console; }
-current_login() { [ "$(raspi-config nonint get_autologin)" = 0 ] && echo 1 || echo 0; }
+current_start() { [ "$(config get_boot_cli)" = 1 ] && echo desktop || echo console; }
+current_login() { [ "$(config get_autologin)" = 0 ] && echo 1 || echo 0; }
 
 case "${1:-}" in
   hostname)
     echo "$value" | grep -Eq '^[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?$' \
         || no "Use letters, digits and hyphens (not at the start or end), at most 63."
-    raspi-config nonint do_hostname "$value" ;;
+    config do_hostname "$value" ;;
   login)
     case "$value" in automatic) login=1 ;; password) login=0 ;; *) no "Choose automatic or password." ;; esac
-    raspi-config nonint do_boot_behaviour "$(boot_option "$(current_start)" $login)" ;;
+    config do_boot_behaviour "$(boot_option "$(current_start)" $login)" ;;
   start)
     case "$value" in desktop|console) ;; *) no "Choose desktop or console." ;; esac
-    raspi-config nonint do_boot_behaviour "$(boot_option "$value" "$(current_login)")" ;;
+    config do_boot_behaviour "$(boot_option "$value" "$(current_login)")" ;;
   splash)
-    case "$value" in on) raspi-config nonint do_boot_splash 0 ;; off) raspi-config nonint do_boot_splash 1 ;; *) no "Choose on or off." ;; esac ;;
+    case "$value" in on) config do_boot_splash 0 ;; off) config do_boot_splash 1 ;; *) no "Choose on or off." ;; esac ;;
   language)
     echo "$value" | grep -Eq '^[a-z]{2,3}_[A-Z]{2}(@[a-z]+)?\.UTF-8$' || no "Unknown language."
     grep -q "^$value UTF-8\$" /usr/share/i18n/SUPPORTED || no "Unknown language."
-    raspi-config nonint do_change_locale "$value"
+    config do_change_locale "$value"
     ensure_languages
     # The login screen may have chosen a language for this person: follow the new one
     uid="$(id -u "${SUDO_USER:-}" 2>/dev/null || true)"
@@ -120,14 +123,15 @@ case "${1:-}" in
   keyboard)
     echo "$value" | grep -Eq '^[a-z]{2,10}$' || no "Unknown keyboard layout."
     sed -n '/^! layout/,/^ *$/p' /usr/share/X11/xkb/rules/evdev.lst | grep -q "^  $value " || no "Unknown keyboard layout."
-    raspi-config nonint do_configure_keyboard "$value" >/dev/null ;;
+    config do_configure_keyboard "$value" >/dev/null ;;
   wifi-country)
     echo "$value" | grep -Eq '^[A-Z]{2}$' || no "Unknown country."
-    raspi-config nonint do_wifi_country "$value" ;;
+    config do_wifi_country "$value" ;;
   usb-current)
     has pi5 || no "Only a Raspberry Pi 5 has this setting."
     case "$value" in unlimited) raspi-config nonint do_usb_current 0 ;; limited) raspi-config nonint do_usb_current 1 ;; *) no "Choose limited or unlimited." ;; esac ;;
   overlay)
+    has pi || no "Only a Raspberry Pi has this setting."
     case "$value" in on) wanted=0 ;; off) wanted=1 ;; *) no "Choose on or off." ;; esac
     if [ "$value" = on ]; then
         # raspi-config would install it without asking; Settings asks first

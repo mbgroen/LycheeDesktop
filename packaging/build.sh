@@ -42,7 +42,7 @@ rm -f "$share"/session/*.sudoers "$share"/session/*.pam
 install -D -m 755 "$src/session/lychee-session" "$root/usr/bin/lychee-session"
 
 # Helpers that run as root, only through the sudo rules below
-for helper in lychee-access lychee-time lychee-interface lychee-system lychee-packages lychee-printers lychee-users lychee-share lychee-backup lychee-boot lychee-bootconfig lychee-copy lychee-setup lychee-firstnet lychee-keys lychee-netmove; do
+for helper in lychee-access lychee-time lychee-interface lychee-system lychee-packages lychee-printers lychee-users lychee-share lychee-backup lychee-boot lychee-bootconfig lychee-copy lychee-setup lychee-firstnet lychee-keys lychee-netmove lychee-config lychee-vnc; do
     install -D -m 755 "$src/session/$helper" "$root/usr/libexec/lychee/$helper"
 done
 sudo_rules() {   # sudo_rules <file> <package's name> <sudoers of the helpers…>
@@ -79,6 +79,11 @@ rm -f "$share/session/lychee-slowkeys.service"
 # Mail and others find the keyring at someone's first login too
 install -D -m 644 "$src/session/lychee-keyring.conf" "$root/usr/lib/systemd/user/gnome-keyring-daemon.service.d/lychee.conf"
 rm -f "$share/session/lychee-keyring.conf"
+
+# VNC on a PC (Settings → Remote access turns it on)
+install -D -m 644 "$src/session/lychee-vnc.service" "$pc/usr/lib/systemd/system/lychee-vnc.service"
+install -D -m 644 "$src/session/lychee-vnc.sysusers" "$pc/usr/lib/sysusers.d/lychee-vnc.conf"
+rm -f "$share/session/lychee-vnc.service" "$share/session/lychee-vnc.sysusers"
 
 # Automatic updates (Market, Updates turns them on)
 for unit in lychee-update.service lychee-update.timer; do
