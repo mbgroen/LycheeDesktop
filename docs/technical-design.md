@@ -431,9 +431,13 @@ What Lychee Desktop still lacks to serve as an everyday computer, mostly in Sett
 | 7 | **SD card to SSD, config.txt** | Copy the running SD card to an SSD or USB drive (like `rpi-clone`); `config.txt` made visual: rotation, overclock profiles with a cooling warning, overlays with explanations | Backup (the copy) and Startup (`config.txt`) (§3.4), `lychee-copy`, `lychee-bootconfig` | Opus (writes whole disks) | **done** (0.12.0) |
 | 8 | **Overlay file system** | A read-only system that forgets changes at restart (`raspi-config nonint do_overlayfs`, needs extra packages) | Performance, `lychee-system` | Opus | **done** (0.13.0) |
 | 9 | **Help in every app** | Phase 5c: a Help button and `apps/<app>/help/<lang>.md` per app | §3.3 "Help in every app" | Sonnet | **done** (0.14.0) |
-| 10 | **Later** | VPN (WireGuard, OpenVPN) on the Network page; a firewall switch; date and time formats (24-hour clock, first day of the week) in Language and region; online accounts for mail and calendar; family controls | per item | per item | later |
 | 11 | **Settings in categories** | The list on the left has become too long (20 pages, it scrolls in the default window). Group the pages in categories and look at another way to navigate, for example an overview of categories with icons and a search field, instead of one long list. First show a few mock-ups and let the owner choose, then build | `apps/settings/qml/Main.qml` (`categories`), `Overview.qml`, `settings.py` (§3.3 "Finding a page") | Sonnet; Opus for the mock-ups | **done** (0.8.34): the overview with categories and search |
 | 12 | **Make visuals look better** | Runs first, before the other items that are still open. The prompt: "Make visuals look better.", for the whole project | the whole project: shell, themes, our own apps | Opus 5.6 | planned, **next** |
+| 13 | **VPN** | Add, connect and remove WireGuard and OpenVPN connections, also by importing the provider's file | Settings → Network (NetworkManager) | Opus (keys and a root helper) | planned |
+| 14 | **Firewall** | A switch that turns a firewall on and off, keeping what you switched on (SSH, VNC, sharing) reachable | Settings → Network, a root helper | Opus (security) | planned |
+| 15 | **Date and time formats** | 24-hour clock or not, first day of the week | Settings → Language and region; the clock in `shell/` | Sonnet | planned |
+| 16 | **Online accounts** | Accounts for mail and calendar: sign in once, the apps use it (research first) | Settings, a new page | Opus (stores passwords and sign-ins) | planned |
+| 17 | **Family controls** | Limits for a child's account (research first) | Settings → Users and groups | Opus (security) | planned |
 
 **Later.** Placing icons where you like instead of in columns.
 
