@@ -110,10 +110,12 @@ def update_group(package, apps, installed, sources):
 
 def short_version(version):
     """The part of a version a person cares about: 1:7.4.2-1+deb13u1 gives 7.4.2, and
-    0.6.2~202612171201.9f404da (a Lychee build) gives 0.6.2."""
+    0.6.2~202612171201.9f404da (a Lychee build) gives 0.6.2. A release candidate of Lychee,
+    1.0.0~~rc1~…, gives 1.0.0-rc.1 (see packaging/build.sh)."""
     v = version.split(":", 1)[-1]                       # the epoch
     v = re.sub(r"~\d{12}\.[0-9a-f]+(\.modified)?$", "", v)   # our build stamp
     v = re.split(r"[-+]", v, maxsplit=1)[0]             # Debian's revision and extras
+    v = re.sub(r"~~rc(\d+)$", r"-rc.\1", v)
     return v or version
 
 

@@ -50,7 +50,7 @@ Themes: make the Kiwi colours lighter
 
 The numbers are MAJOR.MINOR.PATCH:
 
-- **MAJOR** stays 0 during development. 1.0.0 is the first full release.
+- **MAJOR** stays 0 during development. 1.0.0 is the first full release; `1.0.0-rc.1`, `1.0.0-rc.2`… are the release candidates before it.
 - **MINOR** goes up with every new feature, and PATCH goes back to 0: 0.9.2 → 0.10.0 (after 9 comes 10).
 - **PATCH** goes up when there are only fixes or documentation: 0.9.0 → 0.9.1.
 
@@ -58,13 +58,15 @@ Until 0.8.34 every change, new features too, raised only the last number. 0.9.0 
 
 The version in `packaging/VERSION`, plus the time and commit, is the package version, for example `0.6.3~202612171207.cf7435d`: version 0.6.3, built on 17 December 2026 at 12:07 from commit `cf7435d`. A package built from local changes ends in `.modified`. Market shows only `0.6.3` and the full version on hover.
 
+A release candidate is `1.0.0-rc.1` in `packaging/VERSION`, in the tag (`v1.0.0-rc.1`) and in the name of the image. The package is then called `1.0.0~~rc1~<time>.<commit>`: with two tildes apt sees it as newer than 0.17.0 and older than 1.0.0, so 1.0.0 arrives as an update. `packaging/build.sh` does this. Only fixes go in between a candidate and the full release; each new candidate raises the last number.
+
 Every change that reaches `main` raises the version in `packaging/VERSION`, so the Pis that run Lychee Desktop see it as an update.
 
 ## Releases and the image
 
 A release is a version worth handing to others as an image. When `main` has the version you want:
 
-1. Claude makes the release on GitHub, with a tag after the version: `gh release create v0.8.0 --target main --title "Lychee Desktop 0.8.0" --notes "…"` (with `--prerelease` while it is a beta).
+1. Claude makes the release on GitHub, with a tag after the version: `gh release create v0.8.0 --target main --title "Lychee Desktop 0.8.0" --notes "…"` (with `--prerelease` for a beta or a release candidate).
 2. GitHub Actions (workflow **Image**) builds the package and the image on an Arm machine of GitHub, in about half an hour.
 3. The image (`lychee-desktop-<version>-<date>-arm64.img.zst`) and its checksum (`.sha256`) appear under the release as downloads. Raspberry Pi Imager writes it with "Use custom".
 

@@ -10,6 +10,10 @@ set -eu
 umask 022
 
 version="${1:?Usage: $0 <version> [output folder]}"
+# A release candidate, 1.0.0-rc.1~<time>, becomes 1.0.0~~rc1~<time>: for apt that is
+# newer than 0.17.0 and older than 1.0.0~<time>, so the full release is an update to it
+# (with one ~ the candidate would be the newer one).
+version="$(printf '%s\n' "$version" | sed -E 's/-rc\.([0-9]+)/~~rc\1/')"
 out="${2:-.}"
 src="$(cd "$(dirname "$0")/.." && pwd)"
 work="$(mktemp -d)"

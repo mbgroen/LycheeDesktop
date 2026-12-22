@@ -15,6 +15,7 @@ The design is in `docs/technical-design.md`; read only the section you need.
   e.g. "Music: … (0.10.0)". A new feature raises the second number and sets the
   third to 0 (0.9.2 → 0.10.0); only fixes or documentation raise the third
   (0.9.0 → 0.9.1). 1.0.0 is the first full release: only when the user says so.
+  Now 1.0.0-rc.N: fixes only raise N until then (how this works: `docs/workflow.md`, Versions).
 
 ## Design language (the whole project)
 The look set in backlog item 12 (0.15.0) is the design language of Lychee

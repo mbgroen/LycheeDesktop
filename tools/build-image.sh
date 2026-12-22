@@ -31,7 +31,7 @@ for tool in parted sfdisk resize2fs dumpe2fs e2fsck losetup fstrim "$packer"; do
 done
 
 src="$(cd "$(dirname "$0")/.." && pwd)"
-version="$(dpkg-deb -f "$deb" Version | cut -d~ -f1)"
+version="$(dpkg-deb -f "$deb" Version | sed -E 's/~~rc([0-9]+)/-rc.\1/' | cut -d~ -f1)"   # 1.0.0, or 1.0.0-rc.1
 work="$out/work"
 mnt="$work/root"
 mkdir -p "$work" "$mnt"
