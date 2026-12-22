@@ -6,7 +6,7 @@ set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 
 pi 'mkdir -p ~/lychee'
-for dir in shell session branding themes apps; do
+for dir in themes apps session branding shell; do   # the shell last: it reloads by itself, and reads the others
     rsync -az --delete -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/$dir/" "$PI:lychee/$dir/"
 done
 # Our own apps show up in the shelf and Compass through their desktop file

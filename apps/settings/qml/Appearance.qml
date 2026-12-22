@@ -1,9 +1,13 @@
 import QtQuick
+import QtQuick.Controls.Basic
 import "../../common/qml"
 import "../../../shell" as Shell
 
 // The theme of the whole desktop: shell, window frames and apps.
 SettingsPage {
+    id: page
+    property string removing: ""      // the theme you are asked about
+
     Text {
         width: parent.width
         wrapMode: Text.WordWrap
@@ -42,13 +46,79 @@ SettingsPage {
                     spacing: 8
                     Rectangle { width: 16; height: 16; radius: 8; color: modelData.accent; anchors.verticalCenter: parent.verticalCenter }
                     Text {
+                        width: 138; elide: Text.ElideRight
                         text: modelData.name
                         font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold
                         color: chosen ? modelData.accent : theme.ink
                     }
                 }
                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: look.choose(modelData.name) }
+
+                // One of your own: a button to remove it, which asks first
+                readonly property bool asking: modelData.own && page.removing === modelData.name
+                Rectangle {
+                    readonly property string removeName: modelData.name
+                    visible: modelData.own && !parent.asking
+                    anchors { right: parent.right; top: parent.top; margins: 16 }
+                    width: 26; height: 26; radius: 13
+                    color: cross.containsMouse ? theme.soft : theme.card
+                    activeFocusOnTab: true
+                    Accessible.role: Accessible.Button
+                    Accessible.name: qsTr("Remove the theme %1").arg(modelData.name)
+                    Accessible.onPressAction: page.removing = modelData.name
+                    Keys.onSpacePressed: page.removing = modelData.name
+                    Keys.onReturnPressed: page.removing = modelData.name
+                    FocusRing {}
+                    Icon { anchors.centerIn: parent; size: 13; stroke: 2.4; color: theme.dark; path: "M6 6l12 12M18 6L6 18" }
+                    MouseArea { id: cross; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: page.removing = modelData.name }
+                }
+                Rectangle {
+                    visible: parent.asking
+                    anchors.fill: parent; anchors.margins: 2
+                    radius: 14
+                    color: theme.card
+                    MouseArea { anchors.fill: parent }      // not the theme behind it
+                    Column {
+                        anchors.centerIn: parent
+                        spacing: 8
+                        Text {
+                            width: 166
+                            horizontalAlignment: Text.AlignHCenter
+                            wrapMode: Text.WordWrap; maximumLineCount: 2; elide: Text.ElideRight
+                            text: qsTr("Remove “%1”?").arg(modelData.name)
+                            font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); font.weight: Font.DemiBold; color: theme.ink
+                        }
+                        Btn { anchors.horizontalCenter: parent.horizontalCenter; primary: true; label: qsTr("Remove"); onClicked: { page.removing = ""; look.removeTheme(modelData.name); } }
+                        Btn { anchors.horizontalCenter: parent.horizontalCenter; label: qsTr("Cancel"); onClicked: page.removing = "" }
+                    }
+                }
             }
+        }
+    }
+    Item { width: 1; height: 8 }
+    Setting {
+        title: qsTr("Add a theme")
+        hint: qsTr("From a theme file, made by you or by someone else. A theme only holds a name and colours.")
+        Btn { label: qsTr("Choose a file…"); onClicked: look.chooseThemeFile() }
+    }
+    Setting {
+        title: qsTr("Save this theme")
+        hint: qsTr("The colours you have now as a file, to change them, keep them or share them. The help explains how to make a theme.")
+        Row {
+            spacing: 8
+            TextField {
+                id: saveName
+                width: 170; height: 34
+                text: look.suggestedName
+                maximumLength: 30
+                color: theme.ink
+                font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale)
+                background: Rectangle { radius: 11; color: theme.field; border.color: saveName.activeFocus ? theme.accent : "transparent" }
+                Accessible.name: qsTr("Name of the theme")
+                onAccepted: look.saveTheme(text)
+                Connections { target: look; function onChanged() { if (!saveName.activeFocus) saveName.text = look.suggestedName } }
+            }
+            Btn { label: qsTr("Save…"); onClicked: look.saveTheme(saveName.text) }
         }
     }
 

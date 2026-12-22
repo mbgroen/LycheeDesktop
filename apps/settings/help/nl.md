@@ -21,6 +21,25 @@ Met het toetsenbord: de pijltjes kiezen een pagina, Enter opent haar, **Alt+Link
 
 ![De pagina Uiterlijk](images/appearance-nl.png)
 
+## Eigen thema's
+- **Een thema toevoegen**: kies een themabestand, bijvoorbeeld een dat je van iemand kreeg. Het thema staat dan naast de ingebouwde en wordt meteen gebruikt. Met het kruisje op het plaatje verwijder je het.
+- **Dit thema bewaren**: zet de kleuren van nu in een themabestand.
+
+Zo maak je een thema:
+
+1. Kies het thema dat het meest lijkt op wat je wilt en bewaar het onder een nieuwe naam.
+2. Open het bestand in de teksteditor en verander de kleuren. Elke kleur is een `#` met zes cijfers of letters, zoals `#B8304F`.
+3. Voeg het bestand toe met *Een thema toevoegen*. Weer iets veranderd? Voeg het opnieuw toe: het thema wordt bijgewerkt.
+
+Waar de kleuren voor zijn:
+
+- `accent`: knoppen en wat gekozen is. Witte tekst moet erop te lezen zijn.
+- `dark`: een donkerdere, voor gekleurde tekst en een knop onder de muis.
+- `soft`: een heel lichte, achter tekst in de kleur `dark`.
+- `sky1`, `sky2`, `sky3`: de lucht van het landschap, van boven tot de horizon. `sun`: de zon.
+- `hill1`, `hill2`, `hill3`: de heuvels, van ver weg tot dichtbij.
+- `night`: dezelfde lucht, zon en heuvels voor de donkere modus. Houd ze donker; `sun` is dan de maan.
+
 ## Schermen
 <!-- pages: screens -->
 Kies voor elk scherm de **resolutie**, de **grootte van tekst en knoppen** en de **draaiing**. Heb je twee schermen, sleep ze dan naar waar ze op je bureau staan, kies het **hoofdscherm** (met de bovenbalk en het Dock), of **spiegel** ze zodat beide hetzelfde tonen, bijvoorbeeld voor een beamer.

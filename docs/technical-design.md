@@ -1,6 +1,6 @@
 # Lychee Desktop — technical design
 
-*Version 0.8 · 21 December 2026 · status: the desktop of Raspberry Pi OS Lite, installable with apt; a first image tested*
+*Version 0.9 · 22 December 2026 · status: the desktop of Raspberry Pi OS Lite, installable with apt; a first image tested*
 
 Lychee Desktop is **the desktop for Raspberry Pi OS Lite**, for the Raspberry Pi 4 and newer. It is the only desktop on the Pi, with its own apps and its own settings; it does not sit next to the Raspberry Pi desktop. It is meant for home users and beginners (ease of use) and for makers and hobbyists (tools like Pi Lab). This document describes how we build it: the base, the parts, the structure of the code and the order of the work.
 
@@ -139,7 +139,7 @@ A page that exists already is reused (one QML component), not built a second tim
 | Startup | Desktop or console, splash screen; what the Pi starts from and the boot order; the bootloader version and its updates; speed profiles, extra hardware and rotation while starting | rc-gui, raspi-config (Boot Order, Bootloader Version), `rpi-eeprom-update` |
 | Backup | The home folder to a USB drive, and back | — |
 | Language and region | Language, time zone, keyboard, Wi-Fi country | rc-gui, rasputin |
-| Appearance | Theme, light or dark, text size, background, the Dock, the Wastebasket | pipanel (our own themes) |
+| Appearance | Theme, your own themes (add, save, remove), light or dark, text size, background, the Dock, the Wastebasket | pipanel (our own themes) |
 | Mouse and keyboard | Speed, double-click, natural scrolling, left-handed, tap to click, pointer size, key repeat | rasputin |
 | Accessibility | High contrast, text and pointer size, magnifier, screen reader, on-screen keyboard, sticky and slow keys | — |
 | Printers | Your printers with their queue; adding one that is found on the network (driverless, IPP Everywhere) or on USB, the default printer, a test page, removing | rpinters (CUPS) |
@@ -237,7 +237,18 @@ Goal: in the Lychee session everything is one whole. Window frames, title bars a
 
 Apps get the theme through the system settings for the GTK and icon theme (`lychee-gtk`). The icon theme `Lychee` is Adwaita (which apps on Raspberry Pi OS Lite use) with its folders recoloured in soft shades of the accent colour by `lychee-theme`; window title bars keep the colourful Raspberry Pi app icons (PiXtrix). When you switch themes, open apps get the new colours at once.
 
-**The landscape** is one drawing, `shell/Landscape.qml`: a sky, a sun with a soft glow, thin clouds, four rows of hills that fade into the mist and three small trees in the colour of the hills. Kept simple on purpose: nothing dark or large stands in front. The background, the lock screen, the login screen, Setup and the small pictures of the themes in Settings all use it (the apps import it from `shell/`), so it uses only plain gradients: the lock screen is drawn in software. The colours are in `shell/Theme.qml` and, for the apps, in `apps/common/themes.py`.
+**The landscape** is one drawing, `shell/Landscape.qml`: a sky, a sun with a soft glow, thin clouds, four rows of hills that fade into the mist and three small trees in the colour of the hills. Kept simple on purpose: nothing dark or large stands in front. The background, the lock screen, the login screen, Setup and the small pictures of the themes in Settings all use it (the apps import it from `shell/`), so it uses only plain gradients: the lock screen is drawn in software. The colours come from the theme (see below).
+
+**One list of themes.** The built-in themes are in `themes/themes.json`. The shell (`shell/Theme.qml`), the apps, the login screen and Setup (`apps/common/themes.py`) and the scripts (`themes.py` as a command) all read that file, so a new built-in theme is one entry there.
+
+**Your own themes.** Settings → Appearance saves the colours of now as a theme file (`Mango.lychee-theme`, JSON with a name and colours) and adds a theme from such a file; [Making your own theme](themes.md) describes the file. Because it can come from anyone:
+
+- `themes.check()` keeps only the parts we know. Every colour has to be `#` and six hexadecimal digits, and a name has only letters, digits, spaces and hyphens (it also goes into CSS and the settings of other programs) and cannot be that of a built-in theme. A file is at most 64 kB.
+- Settings keeps the added themes in `~/.config/lychee/themes.json` (at most 50), a list like the built-in one. The shell watches it and checks the colours again. Adding a theme with a name you already have updates it; when the theme in use is removed, the desktop goes back to Lychee.
+- The login screen runs as another user and cannot read your files. `lychee-theme` sends an own theme to `lychee-system greeter-theme -` on stdin; that root helper runs the same check and writes a copy to `/var/lib/lychee/greeter`, and the login screen checks it once more when it reads it.
+- Settings warns when text would be hard to read (white on the accent below 3 : 1, white on the dark accent or dark on soft below 4.5 : 1), but adds the theme.
+
+The file windows are those of the system (the file chooser portal, `apps/settings/filewindow.py`). `tools/themes-test.sh` tests all of it.
 
 **Windows.** The title bar runs from the soft theme colour into the colour of the window (a gradient in the labwc theme). In Settings, Market and Music the list on the left lies on the window and only the page is a card. Settings gives every category a colour of its own, shown as small tiles (`IconTile.qml`, the `tint` in `categories`); Market gives an app without a picture a coloured tile with its first letter.
 
@@ -322,7 +333,7 @@ One package, `lychee-desktop` (architecture `all`), built by `packaging/build.sh
 | `/etc/sudoers.d/lychee-desktop` | Lets the sudo group run exactly those helper commands without a password |
 | `/usr/share/wayland-sessions/lychee.desktop` | The session `lychee`, which the login system starts |
 | `/usr/share/xgreeters/lychee-greeter.desktop` | The login screen, in a labwc of its own. It runs `apps/greeter/greeter.py` as the user lightdm (through python3-gi and gir1.2-lightdm-1); if that does not start, pi-greeter takes over. On the first start of an image it runs Setup instead (§3.3) |
-| `/var/lib/lychee/greeter` | The theme the login screen shows: the last one chosen (written by `lychee-system greeter-theme`) |
+| `/var/lib/lychee/greeter` | The theme the login screen shows: the last one chosen, by name, or with all its colours when it is one of your own (written by `lychee-system greeter-theme`) |
 | `/etc/apt/sources.list.d/lychee.sources` and `/usr/share/keyrings/lychee-archive-keyring.asc` | Our package repository and its key, so updates keep coming |
 
 The package depends on Quickshell, labwc, the login system, wayvnc, PySide6, lgpio and the rest, and recommends the basic apps (Chromium, Mousepad, VLC, Geany or VS Code), Raspberry Pi Connect and the camera tools. On install it makes Lychee the session in `lightdm.conf` (also for automatic login), sets its own login screen and lets the Pi start to the desktop. Splitting it into several packages (shell, session, themes, apps) can come later if it helps.
@@ -382,7 +393,7 @@ The image keeps the first-start setup of Raspberry Pi OS (cloud-init), so Raspbe
 LycheeDesktop/
 ├── shell/                  Lychee Shell (QML on Quickshell)
 ├── session/                session, start script, labwc and login-screen settings, root helpers
-├── themes/                 GTK, Qt and labwc themes
+├── themes/                 the built-in themes (themes.json); GTK, Qt and labwc themes
 ├── branding/               logo, wallpapers
 ├── apps/
 │   ├── common/             shared by the apps: theme, languages, helpers, controls
@@ -443,7 +454,7 @@ What Lychee Desktop still lacks to serve as an everyday computer, mostly in Sett
 | 15 | **Date and time formats** | 24-hour clock or not, first day of the week | Settings → Language and region; the clock in `shell/` | Sonnet | planned |
 | 16 | **Online accounts** | Accounts for mail and calendar: sign in once, the apps use it (research first) | Settings, a new page | Opus (stores passwords and sign-ins) | planned |
 | 17 | **Family controls** | Limits for a child's account (research first) | Settings → Users and groups | Opus (security) | planned |
-| 19 | **Own themes** | *Save*: store the look you have now as a theme file, to keep or share. *Import*: add a theme from such a file; it then shows next to the five built-in themes and can be removed again. *Documentation*: `docs/themes.md`, how to create a theme (every colour and what it is for, light and dark, readable contrast, a complete example), also in the help of Settings. A theme file holds only a name and colours, never code, and every value is checked on import, since it comes from someone else | Settings → Appearance. The list of themes is now fixed in `shell/Theme.qml`, `apps/common/themes.py`, `session/lychee-theme`, `session/lychee-system` (`greeter-theme`) and `session/lychee-setup`: first make it one list that all of them read. The login screen runs as another user, so it needs its own checked copy of an imported theme | Opus (one theme format across shell, apps and login screen; a root helper gets data from a stranger's file) | planned |
+| 19 | **Own themes** | *Save*: store the look you have now as a theme file, to keep or share. *Import*: add a theme from such a file; it then shows next to the five built-in themes and can be removed again. *Documentation*: `docs/themes.md`, how to create a theme (every colour and what it is for, light and dark, readable contrast, a complete example), also in the help of Settings. A theme file holds only a name and colours, never code, and every value is checked on import, since it comes from someone else | Settings → Appearance. The list of themes is now fixed in `shell/Theme.qml`, `apps/common/themes.py`, `session/lychee-theme`, `session/lychee-system` (`greeter-theme`) and `session/lychee-setup`: first make it one list that all of them read. The login screen runs as another user, so it needs its own checked copy of an imported theme | Opus (one theme format across shell, apps and login screen; a root helper gets data from a stranger's file) | **done** (0.17.0) |
 
 **Later.** Placing icons where you like instead of in columns.
 
@@ -480,7 +491,7 @@ What Lychee Desktop still lacks to serve as an everyday computer, mostly in Sett
 - [x] **Code editor: Geany, or VS Code when it is installed** (instead of Thonny) — 16 December 2026
 - [x] **Every app of our own gets a help with screenshots, built into the app so it works offline, from Markdown files that are also readable on GitHub** — 17 December 2026
 - [ ] A domain name for the package repository (optional)
-- [ ] Extend the themes to 5–6 (later)
+- [x] ~~Extend the themes to 5–6~~ → five built-in themes, and everyone can add their own — 22 December 2026
 - [ ] Minimum: **2 GB** or **4 GB** of memory?
 
 ---

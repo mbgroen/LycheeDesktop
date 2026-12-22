@@ -126,6 +126,7 @@ Window {
     // ---- messages at the bottom --------------------------------------------
     function say(text, bad) { toast.text = text; toast.bad = bad; toast.opacity = 1; toastTimer.restart(); toast.Accessible.announce(text); }
     Connections { target: system; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
+    Connections { target: look; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: screens; function onFailed(t) { win.say(t, true) } }
     Connections { target: bluetooth; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: performance; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }

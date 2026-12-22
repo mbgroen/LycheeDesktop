@@ -40,6 +40,8 @@ A feature is not finished until its documentation is, in the same pull request:
 - Settings: one class per page in `apps/settings/settings.py`, registered in
   `main()`; the page is `apps/settings/qml/<Page>.qml`, listed with its category and search words in
   `categories` in `qml/Main.qml`, and by name in `PAGES` in `settings.py`.
+- Themes: the built-in ones are only in `themes/themes.json`; `apps/common/themes.py` reads and checks
+  them (also as a command, as root for the login screen). The theme file is described in `docs/themes.md`.
 - Translations: `<part>/i18n/nl.json`. Add new texts at the end, keep the order.
   Check with `python3 tools/i18n-check.py nl` (must say 0 missing).
 
@@ -70,6 +72,7 @@ A feature is not finished until its documentation is, in the same pull request:
   with pretend data (see Documentation above).
 - `tools/help-test.sh` tests the help of every app; a new page in an app needs a
   topic in `apps/<app>/help/*.md` (pictures: `tools/docs-shots.sh help-pictures`).
+- `tools/themes-test.sh` tests own themes (half a minute; `files`: only the theme files, on this Mac).
 - `tools/power-test.sh` checks notifications, lock, idle and the power button
   off-screen.
 - Headless tests run in their own `dbus-run-session`, HOME and runtime folder,

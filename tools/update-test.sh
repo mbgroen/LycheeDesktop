@@ -6,7 +6,7 @@
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 there="$(pi 'mktemp -d /tmp/lychee-update-test.XXXXXX')"
-for dir in apps session; do rsync -az -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/$dir/" "$PI:$there/$dir/"; done
+for dir in apps session themes; do rsync -az -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/$dir/" "$PI:$there/$dir/"; done
 scp -q "${SSH_OPTS[@]}" "$TOOLS_DIR/update-test.py" "$PI:$there/"
 status=0
 pi "QT_QPA_PLATFORM=offscreen python3 -B $there/update-test.py $there" || status=$?

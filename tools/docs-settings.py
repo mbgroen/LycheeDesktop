@@ -67,6 +67,12 @@ with open(settings_dir + "/notification-apps.json", "w") as f:
 with open(settings_dir + "/notifications.json", "w") as f:
     json.dump({"lockScreen": True, "off": ["Market"]}, f)
 
+# A theme of your own: the example of docs/themes.md
+import themes    # noqa: E402
+themes.add({**themes.check({**themes.THEMES["Orange"], "name": "Mango"}), "accent": "#B45309", "dark": "#7C3A06", "soft": "#FDEFD5",
+            "sky1": "#FFF4DC", "sky2": "#FFE0B0", "sky3": "#F9C48A", "sun": "#FFFBEF",
+            "hill1": "#F0B062", "hill2": "#C97B2B", "hill3": "#6E4A1C"})
+
 import boot      # noqa: E402
 import devices   # noqa: E402
 import drives    # noqa: E402

@@ -21,6 +21,25 @@ With the keyboard: the arrow keys choose a page, Enter opens it, **Alt+Left** go
 
 ![The Appearance page](images/appearance.png)
 
+## Your own themes
+- **Add a theme**: choose a theme file, for example one that someone gave you. The theme shows next to the built-in ones and is used at once. The cross on its picture removes it.
+- **Save this theme**: puts the colours you have now in a theme file.
+
+To make a theme:
+
+1. Choose the theme that looks most like what you want and save it under a new name.
+2. Open the file in Text Editor and change the colours. Each one is written as `#` and six digits or letters, like `#B8304F`.
+3. Add the file with *Add a theme*. Changed something again? Add it again: the theme is updated.
+
+What the colours are for:
+
+- `accent`: buttons and what is chosen. White text has to be readable on it.
+- `dark`: a darker one, for coloured text and a button under the mouse.
+- `soft`: a very light one, behind text in the colour `dark`.
+- `sky1`, `sky2`, `sky3`: the sky of the landscape, from top to horizon. `sun`: the sun.
+- `hill1`, `hill2`, `hill3`: the hills, from far away to close by.
+- `night`: the same sky, sun and hills for dark mode. Keep them dark; `sun` is then the moon.
+
 ## Screens
 <!-- pages: screens -->
 Choose the **resolution**, the **size of text and buttons** and the **rotation** of each screen. With two screens, drag them to where they stand on your desk, choose the **main screen** (with the top bar and Dock), or **mirror** them so both show the same, for example for a projector.

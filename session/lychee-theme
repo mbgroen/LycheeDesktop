@@ -12,6 +12,7 @@ name="$1"; accent="$2"; dark="$3"; soft="$4"; mode="${5:-light}"
 for colour in "$accent" "$dark" "$soft"; do
     case "$colour" in \#[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]) ;; *) echo "Not a colour: $colour" >&2; exit 2 ;; esac
 done
+themes="$(dirname "$0")/../apps/common/themes.py"
 case "$mode" in light|dark) ;; *) echo "Not a mode: $mode (light or dark)" >&2; exit 2 ;; esac
 
 # One at a time: a second run waits until the first has finished
@@ -154,9 +155,7 @@ fi
 # is set too (open apps follow it at once); gtk-4.0/gtk.css gives the exact
 # colour to apps that start after this. The session sets ADW_DISABLE_PORTAL, so
 # libadwaita reads these settings itself, light or dark too.
-case "$name" in
-    Blueberry) adw=blue ;; Kiwi) adw=green ;; Orange) adw=orange ;; Plum) adw=purple ;; *) adw=pink ;;
-esac
+adw="$(python3 -B "$themes" gnome "$name" "$accent" 2>/dev/null || echo pink)"
 gsettings set org.gnome.desktop.interface accent-color "$adw" 2>/dev/null || true
 if [ "$mode" = dark ]; then scheme=prefer-dark; else scheme=default; fi
 gsettings set org.gnome.desktop.interface color-scheme "$scheme" 2>/dev/null || true
@@ -225,7 +224,13 @@ python3 "$(dirname "$0")/lychee-labwc" 2>/dev/null || true
 [ -n "${LABWC_PID:-}" ] && kill -HUP "$LABWC_PID" 2>/dev/null || true
 
 # The login screen shows the theme that was chosen last, light or dark
-sudo -n /usr/libexec/lychee/lychee-system greeter-theme "$name" "$mode" >/dev/null 2>&1 || true
+# (a theme of your own goes along with its colours: the login screen cannot read your files)
+own="$(python3 -B "$themes" own "$name" 2>/dev/null || true)"
+if [ -n "$own" ]; then
+    printf '%s\n' "$own" | sudo -n /usr/libexec/lychee/lychee-system greeter-theme - "$mode" >/dev/null 2>&1 || true
+else
+    sudo -n /usr/libexec/lychee/lychee-system greeter-theme "$name" "$mode" >/dev/null 2>&1 || true
+fi
 
 # Colours for our own apps (Pi Lab, Settings, Market), which watch this file.
 # "deep" is the dark accent of the day, for buttons with white text.

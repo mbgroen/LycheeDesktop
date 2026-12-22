@@ -5,7 +5,7 @@ import Quickshell
 import Quickshell.Io
 
 // All colours of Lychee Desktop live here. A theme is just a set of colours,
-// so adding a new one (e.g. "Orange") means adding one entry below.
+// kept in one list that the apps read too (see builtIn).
 //
 // Every theme can be light or dark. The mode is "light", "dark" or "auto"
 // (dark from 20:00 to 7:00), kept in ~/.config/lychee/mode. In dark mode the
@@ -16,46 +16,54 @@ import Quickshell.Io
 Singleton {
     id: root
 
-    readonly property var themes: ({
-        "Lychee": {
-            accent: "#B8304F", dark: "#8E1F3B", soft: "#FBE4EA",
-            sky1: "#FBEDE8", sky2: "#F2D4DA", sky3: "#DCC6D8", sun: "#FFF6F2",
-            hill1: "#E7A9B8", hill2: "#C86A85", hill3: "#7E2E4A",
-            night: { sky1: "#171329", sky2: "#2E1C3A", sky3: "#55294A", sun: "#F7E9EC",
-                     hill1: "#6E2F4B", hill2: "#4C1D35", hill3: "#2A0F20" }
-        },
-        "Blueberry": {
-            accent: "#3559C7", dark: "#233C8C", soft: "#E1E8FA",
-            sky1: "#F6D9C4", sky2: "#E9C6C9", sky3: "#B9B7D6", sun: "#FBEBDC",
-            hill1: "#8F9CC4", hill2: "#5E6FA3", hill3: "#33406E",
-            night: { sky1: "#0D1229", sky2: "#1B2348", sky3: "#383A6B", sun: "#EEF0FF",
-                     hill1: "#3C4A80", hill2: "#28335F", hill3: "#151B3A" }
-        },
-        "Kiwi": {
-            accent: "#11806A", dark: "#0B5E4E", soft: "#DDEFEA",
-            sky1: "#F3F1DC", sky2: "#DDEBD2", sky3: "#BBD8C6", sun: "#FBFAE8",
-            hill1: "#9DC8A5", hill2: "#5E9C7A", hill3: "#2C5D4A",
-            night: { sky1: "#0B181E", sky2: "#132E35", sky3: "#22504D", sun: "#F3F6E6",
-                     hill1: "#2D6656", hill2: "#1C483C", hill3: "#0E2822" }
-        },
-        "Orange": {
-            accent: "#C95A14", dark: "#9A3F0A", soft: "#FCE8D8",
-            sky1: "#FDF1E2", sky2: "#FADCC2", sky3: "#F0C2A8", sun: "#FFF8EC",
-            hill1: "#F4B27C", hill2: "#DE7A3E", hill3: "#97401A",
-            night: { sky1: "#1A1210", sky2: "#33201A", sky3: "#5A3424", sun: "#FBEFE3",
-                     hill1: "#7A3E1E", hill2: "#552812", hill3: "#2E1509" }
-        },
-        "Plum": {
-            accent: "#7B3FA0", dark: "#582A75", soft: "#EEE3F5",
-            sky1: "#F6E9F0", sky2: "#E6D3EA", sky3: "#C9BCE0", sun: "#FDF4F8",
-            hill1: "#C6A3D6", hill2: "#9466B2", hill3: "#4E2A68",
-            night: { sky1: "#150F24", sky2: "#261A3E", sky3: "#45295E", sun: "#F3ECFA",
-                     hill1: "#553478", hill2: "#3A2255", hill3: "#1F1131" }
-        }
-    })
+    // The built-in themes: themes/themes.json, which the apps and the login screen read too
+    property var builtIn: read(builtInFile.text(), {})
+    FileView {
+        id: builtInFile
+        path: root.lycheeDir + "/themes/themes.json"
+        blockLoading: true
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: { const t = root.read(text(), {}); if (t["Lychee"]) root.builtIn = t; }
+    }
+    // Your own, added in Settings → Appearance from a theme file (docs/themes.md).
+    // Settings checks a theme before it adds it (apps/common/themes.py).
+    property var own: ({})
+    property bool ownLoaded: false
+    FileView {
+        path: root.home + "/.config/lychee/themes.json"
+        blockLoading: true
+        printErrors: false
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: root.useOwn(root.read(text(), root.builtIn))
+        onLoadFailed: root.useOwn({})
+    }
+    readonly property var themes: Object.assign({}, builtIn, own)
     readonly property var names: Object.keys(themes)
 
+    // A list of themes as name: colours, without what is not a theme or in `taken`
+    function read(text, taken) {
+        const colour = /^#[0-9A-Fa-f]{6}$/, scene = ["sky1", "sky2", "sky3", "sun", "hill1", "hill2", "hill3"], found = {};
+        try {
+            for (const t of JSON.parse(text))
+                if (t.name && !taken[t.name] && ["accent", "dark", "soft", ...scene].every(k => colour.test(t[k]))
+                    && scene.every(k => colour.test(t.night[k]))) found[t.name] = t;
+        } catch (e) { console.warn("theme: cannot read the list of themes: " + e); }
+        return found;
+    }
+    function useOwn(found) {
+        const before = JSON.stringify(own[name]), first = !ownLoaded;
+        own = found;
+        ownLoaded = true;
+        if (names.includes(wanted)) name = wanted;       // the file with the name was read before this one
+        else if (!names.includes(name)) name = "Lychee"; // the theme in use was removed
+        if (first) firstApply();
+        else if (JSON.stringify(own[name]) !== before) applyTimer.restart();   // other colours, same name
+    }
+
     property string name: "Lychee"
+    property string wanted: "Lychee"      // what ~/.config/lychee/theme says
 
     // ---- light, dark or automatic ----
     readonly property var modes: ["light", "dark", "auto"]
@@ -75,7 +83,7 @@ Singleton {
         watchChanges: true                 // Settings writes the theme here too
         onFileChanged: reload()
         // The first time: apply the saved theme. After that a new name applies itself (onNameChanged).
-        onLoaded: { const first = !root.loaded; const n = text().trim(); if (root.themes[n]) root.name = n; root.loaded = true; if (first) root.firstApply(); }
+        onLoaded: { const first = !root.loaded; root.wanted = text().trim(); if (root.names.includes(root.wanted)) root.name = root.wanted; root.loaded = true; if (first) root.firstApply(); }
         onLoadFailed: { root.loaded = true; root.firstApply(); }
     }
     FileView {
@@ -95,13 +103,14 @@ Singleton {
         onLoaded: { const v = parseFloat(text()); root.textScale = (v >= 0.8 && v <= 1.6) ? v : 1.0; }
         onLoadFailed: root.textScale = 1.0
     }
-    onTextScaleChanged: if (loaded && modeLoaded) applyTimer.restart()
-    function firstApply() { if (loaded && modeLoaded) applyTimer.restart(); }
-    onNameChanged: if (loaded && modeLoaded) applyTimer.restart()
+    onTextScaleChanged: if (ready) applyTimer.restart()
+    readonly property bool ready: loaded && modeLoaded && ownLoaded
+    function firstApply() { if (ready) applyTimer.restart(); }
+    onNameChanged: { wanted = name; if (ready) applyTimer.restart(); }
     // High contrast (Settings → Accessibility)
     readonly property bool contrast: Accessibility.highContrast
-    onContrastChanged: if (loaded && modeLoaded) applyTimer.restart()
-    onIsDarkChanged: if (loaded && modeLoaded) applyTimer.restart()
+    onContrastChanged: if (ready) applyTimer.restart()
+    onIsDarkChanged: if (ready) applyTimer.restart()
     // A theme and a mode chosen together give one run of lychee-theme, with both
     Timer { id: applyTimer; interval: 150; onTriggered: root.apply() }
     function apply() {

@@ -37,12 +37,17 @@ from lychee_app import HELPERS, IS_PI5, Theme, _, forgets_changes, load_window, 
 from boot import Boot   # noqa: E402
 from devices import BluetoothDevices, Sound   # noqa: E402
 from drives import DefaultApps, Drives   # noqa: E402
+from filewindow import FileWindow   # noqa: E402
 from sharing import Sharing   # noqa: E402
 
 CONFIG = Path.home() / ".config" / "lychee"
 
 # The themes with their landscape, for the pictures to choose from.
-THEMES = [{"name": name, "accent": colours["accent"], "scene": colours} for name, colours in themes.THEMES.items()]
+def theme_list(table, own=False):
+    return [{"name": name, "accent": colours["accent"], "scene": colours, "own": own} for name, colours in table.items()]
+
+
+THEMES = theme_list(themes.THEMES)
 
 # Languages offered first: those Raspberry Pi OS itself is translated into.
 LANGUAGES = ["en_GB", "en_US", "nl_NL", "de_DE", "fr_FR", "es_ES", "it_IT", "pt_PT", "pt_BR",
@@ -328,9 +333,16 @@ class Look(QObject):
     ~/.config/lychee/theme and .../mode and applies them everywhere (shell,
     windows, apps)."""
     changed = Signal()
+    themesChanged = Signal()
+    failed = Signal(str)
+    done = Signal(str)
 
     def __init__(self):
         super().__init__()
+        self._own = theme_list(themes.load_own(), True)
+        self._save_name = ""
+        self._open_window = FileWindow(self, self.importTheme, self._no_window)
+        self._save_window = FileWindow(self, self._save_to, self._no_window)
         self._file = CONFIG / "theme"
         self._timer = QTimer(self, interval=1500, timeout=self._read)
         self._name = ""
@@ -427,10 +439,93 @@ class Look(QObject):
 
     @Slot(str)
     def choose(self, name):
-        if any(t["name"] == name for t in THEMES):
+        if any(t["name"] == name for t in THEMES + self._own):
             CONFIG.mkdir(parents=True, exist_ok=True)
             self._file.write_text(name + "\n")
             self._read()
+
+    # -- your own themes: save the colours of now as a file, add one from a file, remove one --
+    def _no_window(self, problem):
+        self.failed.emit(_("That did not work: %s") % problem)
+
+    def _theme_problem(self, e):
+        """Why a theme file or a name is refused, in words."""
+        if e.code == "missing":
+            return _("This theme is not complete: the colour “%s” is missing.") % e.detail
+        if e.code == "colour":
+            return _("The colour “%s” in this theme is not right. Write it like #B8304F.") % e.detail
+        return {
+            "name": _("Give the theme a name of at most 30 letters, digits, spaces and hyphens."),
+            "builtin": _("“%s” is the name of a built-in theme. Give your theme another name.") % e.detail,
+            "newer": _("This theme file is made for another version of Lychee Desktop."),
+            "many": _("You have %d themes of your own. Remove one first.") % themes.MAX_OWN,
+        }.get(e.code, _("This is not a theme file."))
+
+    def _suggested_name(self):
+        """The name to save the theme with: a built-in name is taken."""
+        return _("My %s") % self._name if self._name in themes.THEMES else self._name
+
+    @Slot(str)
+    def saveTheme(self, name):
+        try:
+            self._save_name = themes.check_name(name)
+        except themes.ThemeError as e:
+            self.failed.emit(self._theme_problem(e))
+            return
+        self._save_window.save(_("Save the theme"), _("Save"), self._save_name + themes.SUFFIX)
+
+    def _save_to(self, path):
+        colours = next((t["scene"] for t in THEMES + self._own if t["name"] == self._name), THEMES[0]["scene"])
+        try:
+            Path(path).write_text(themes.file_text(self._save_name, colours), encoding="utf-8")
+        except OSError as e:
+            self.failed.emit(_("That did not work: %s") % e.strerror)
+            return
+        self.done.emit(_("The theme is saved as “%s”.") % Path(path).name)
+
+    @Slot()
+    def chooseThemeFile(self):
+        self._open_window.open(_("Choose a theme file"), _("Add"))
+
+    @Slot(str)
+    def importTheme(self, path):
+        """Adds the theme in this file and uses it."""
+        try:
+            if not Path(path).is_file():
+                raise themes.ThemeError("format")
+            with open(path, "rb") as f:
+                theme = themes.parse(f.read(themes.MAX_SIZE + 1))
+            replaced = themes.add(theme)
+        except themes.ThemeError as e:
+            self.failed.emit(self._theme_problem(e))
+            return
+        except OSError as e:
+            self.failed.emit(_("That did not work: %s") % e.strerror)
+            return
+        self._own = theme_list(themes.load_own(), True)
+        self.themesChanged.emit()
+        self.choose(theme["name"])
+        text = _("The theme “%s” is updated.") if replaced else _("The theme “%s” is added.")
+        text %= theme["name"]
+        if themes.hard_to_read(theme):
+            text += " " + _("Some of its text may be hard to read: its colours are close together.")
+        self.done.emit(text)
+
+    @Slot(str)
+    def removeTheme(self, name):
+        own = themes.load_own()
+        if own.pop(name, None) is None:
+            return
+        if self._name == name:
+            self.choose("Lychee")       # first, so the desktop never misses its theme
+        try:
+            themes.save_own(own)
+        except OSError as e:
+            self.failed.emit(_("That did not work: %s") % e.strerror)
+            return
+        self._own = theme_list(own, True)
+        self.themesChanged.emit()
+        self.done.emit(_("The theme “%s” is removed.") % name)
 
     # -- the background: the landscape of the theme, or a picture ---------------
     def _wallpaper(self):
@@ -460,7 +555,8 @@ class Look(QObject):
         (CONFIG / "wallpaper").write_text(path + "\n")
         self.changed.emit()
 
-    themes = Property("QVariantList", lambda self: THEMES, constant=True)
+    themes = Property("QVariantList", lambda self: THEMES + self._own, notify=themesChanged)
+    suggestedName = Property(str, _suggested_name, notify=changed)
     name = Property(str, lambda self: self._name, notify=changed)
     mode = Property(str, lambda self: self._mode, notify=changed)
     textSize = Property(str, _text_size, notify=changed)

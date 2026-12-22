@@ -76,6 +76,7 @@ You see the test window on the Pi's screen, or over VNC.
 | Forgetting changes at restart (overlay file system), with the real `raspi-config` on pretend files, and its page; no restart | `tools/overlay-test.sh` |
 | The same for real: restarts the Pi twice, which forgets what is saved in between (asks for the sudo password) | `tools/overlay-restart-test.sh on`, then `off` |
 | `config.txt` and rotation (runs on any computer, no Pi needed) | `tools/bootconfig-test.py` |
+| Your own themes: bad and good theme files, saving, adding and removing one, the shell, apps and login screen follow (`files`: only the files, on your own computer) | `tools/themes-test.sh` |
 | The help of every app: the button, topics and pictures, in English, Dutch and the fallback, without a network | `tools/help-test.sh` |
 | Texts without a translation (on the Mac) | `tools/i18n-check.py nl` |
 

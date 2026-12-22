@@ -22,7 +22,10 @@
 #   lychee-setup --dry-run …             only print what would be done (also when Setup is not needed)
 set -eu
 
+# The themes and what a theme may be: apps/common/themes.py of the package (or of this copy)
 here="$(dirname "$(readlink -f "$0")")"
+themes="$here/../../share/lychee/apps/common/themes.py"
+[ -f "$themes" ] || themes="$here/../apps/common/themes.py"
 dry=0
 if [ "${1:-}" = --dry-run ]; then dry=1; shift; fi
 cmd="${1:-}"
@@ -98,7 +101,7 @@ case "$cmd" in
         || no "Use lower-case letters, digits and hyphens, starting with a letter, at most 32."
     case "$name" in root|lightdm|nobody) no "Choose another user name." ;; esac
     printf '%s' "$full" | grep -q '[:,=]' && no "The name cannot hold : , or =."
-    case "$theme" in Lychee|Blueberry|Kiwi|Orange|Plum) ;; *) no "Unknown theme." ;; esac
+    python3 -I -B "$themes" builtin "$theme" || no "Unknown theme."
     IFS= read -r password || true
     [ -n "$password" ] || no "The password cannot be empty."
 

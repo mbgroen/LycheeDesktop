@@ -8,7 +8,7 @@ Lychee Desktop turns a Raspberry Pi into a calm, modern computer: a clean top ba
 
 - **For home users and beginners:** everything works without a terminal. Find and install apps in Market, change settings in Settings, and keep the Pi up to date with one button.
 - **For makers and hobbyists:** Pi Lab shows the GPIO pins, turns interfaces like I²C and SPI on, and has starter projects with working Python code.
-- **Fruity:** choose a colour theme (Lychee, Blueberry, Kiwi, Orange or Plum) and the whole desktop follows, apps included.
+- **Fruity:** choose a colour theme (Lychee, Blueberry, Kiwi, Orange or Plum), or [make your own](docs/themes.md), and the whole desktop follows, apps included.
 
 > **Status: early development (0.15).** Lychee Desktop runs every day as the desktop of a Raspberry Pi 5 and installs with `apt`. It speaks English and Dutch so far; it follows the language of Raspberry Pi OS, and more languages are welcome.
 
@@ -73,7 +73,7 @@ Lychee's own Control Centre. It starts with an overview of every page, in six ca
 
 With the keyboard: type to search, the arrow keys choose a page, Enter opens it, **Alt+Left** goes back and **Ctrl+F** searches again.
 
-**Appearance** sets the theme, light or dark, the text size, the background, the Dock and the Wastebasket.
+**Appearance** sets the theme, light or dark, the text size, the background, the Dock and the Wastebasket. Save the colours you have now as a theme file, change them, and add your own theme or one that someone shared: see [Making your own theme](docs/themes.md).
 
 ![Settings: Appearance](docs/screenshots/settings-appearance.png)
 
