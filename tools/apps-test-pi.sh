@@ -83,6 +83,8 @@ entries = [e for e in open("/var/lib/dpkg/status").read().strip().split("\n\n")
 new = entry(desktop)
 if how == "none":
     new = re.sub(r"\nSuggests:.*(\n .*)*", "", new)
+    # another version, or apt takes the Suggests from the test source again
+    new = re.sub(r"\nVersion: (.*)", r"\nVersion: \1.none", new)
 entries.append(new)
 states = open("/var/lib/apt/extended_states").read()
 if how == "with":
@@ -102,7 +104,9 @@ for how in with without; do
         || no "autoremove $how lychee-apps removes:$lost"
 done
 after none
-echo "      (without Suggests and lychee-apps, autoremove would remove: $(removed | tr '\n' ' '))"
+gone="$(removed)"
+echo "$gone" | grep -qx mousepad && ok "(the check can fail: without Suggests, Mousepad would go)" \
+    || no "without Suggests nothing is removed: the check above proves nothing"
 after with
 sim -s remove vlc | grep -q "^Remv lychee-apps " && no "removing VLC takes lychee-apps along" \
     || ok "removing VLC keeps lychee-apps"
