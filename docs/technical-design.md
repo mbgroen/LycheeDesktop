@@ -1,6 +1,6 @@
 # Lychee Desktop — technical design
 
-*Version 0.9 · 22 December 2026 · status: the desktop of Raspberry Pi OS Lite, installable with apt; a first image tested*
+*Version 1.0 · 22 December 2026 · status: 1.0.0 released, the desktop of Raspberry Pi OS Lite, installable with apt or as an image*
 
 Lychee Desktop is **the desktop for Raspberry Pi OS Lite**, for the Raspberry Pi 4 and newer. It is the only desktop on the Pi, with its own apps and its own settings; it does not sit next to the Raspberry Pi desktop. It is meant for home users and beginners (ease of use) and for makers and hobbyists (tools like Pi Lab). This document describes how we build it: the base, the parts, the structure of the code and the order of the work.
 
