@@ -71,6 +71,7 @@ You see the test window on the Pi's screen, or over VNC.
 | Notifications, lock screen, idle and power button, off-screen | `tools/power-test.sh` |
 | A screen that was turned off always comes back; a virtual one (no monitor) stays on, off-screen | `tools/blank-test.sh` |
 | The Wastebasket on the desktop and in the Dock shows when it is full, off-screen | `tools/wastebasket-test.sh` |
+| Mail starts at someone's first login and later ones (the keyring is there), off-screen | `tools/keyring-test.sh` |
 | Dragging desktop icons to places of their own, with a pretend mouse, off-screen | `tools/desktop-icons-test.sh` |
 | The 24 or 12-hour clock and the first day of the week, off-screen (top bar, calendar, Settings, lock and login screen, GTK) | `tools/formats-test.sh` |
 | Accessibility: contrast, on-screen keyboard, sticky keys, lock and login, what a screen reader gets (or only the parts you name) | `tools/accessibility-test.sh` |

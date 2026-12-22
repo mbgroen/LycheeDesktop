@@ -480,6 +480,7 @@ Lychee Desktop is installed on Raspberry Pi OS Lite, or comes as a complete imag
 
 - The basic apps of Raspberry Pi OS (browser, files, terminal, text editor, VLC, Geany) come with the metapackage `lychee-apps` (§5.1), except files and terminal, which the desktop itself needs. Thonny and OpenHantek are left out.
 - The optional apps come through Market. Mail (Geary) and Calendar (GNOME Calendar) are recommended by the package and in the Dock; GTK 4 apps get the accent colour of the theme (`~/.config/gtk-4.0/gtk.css` and the `accent-color` setting).
+- Mail keeps its passwords in the keyring (`gnome-keyring`). Version 48 does not offer apps a keyring that is made while it runs, as at someone's first login, and Mail then stops at once. `session/lychee-keyring.conf`, installed as `/usr/lib/systemd/user/gnome-keyring-daemon.service.d/lychee.conf`, lets the service start without its `secrets` part; D-Bus starts that when the first app asks. `tools/keyring-test.sh` tests it.
 - Raspberry Pi's Control Centre, panel and appearance settings are not installed; Settings takes their place.
 
 ### 5.4 Image
