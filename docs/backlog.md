@@ -18,7 +18,7 @@ What is still to do and what is done, for the Raspberry Pi and for PCs (AMD64). 
 - **The model column is a hint:** Sonnet for ordinary pages, Opus for root helpers, security and anything that writes to disks.
 - **An item keeps its number.** A new Shared or Raspberry Pi item gets the next free number (they share one series), a new PC item the next PC number. When it is merged, move it to [Done](#done) with its version.
 
-**Order:** the installer on a USB stick (PC12) comes as soon as possible, but everything in it must work (decided on 22 December 2026). So first PC4, then PC12, before the laptop items of step 2 (PC1 to PC3 are done: Lychee installs and starts on Debian, and its settings work there). Shared, Raspberry Pi and PC items can take turns.
+**Order:** the installer on a USB stick (PC12) comes as soon as possible, but everything in it must work (decided on 22 December 2026). So now PC12, before the laptop items of step 2 (PC1 to PC4 are done: Lychee installs and starts on Debian, its settings work there, and it brings the firmware of common hardware). Shared, Raspberry Pi and PC items can take turns.
 
 ## To do
 
@@ -49,7 +49,6 @@ Debian 13 (trixie) for amd64, on PCs and laptops (§2.1). This list replaces ite
 
 | # | Item | What | Where | Model | Step | State |
 |---|---|---|---|---|---|---|
-| PC4 | **Common PC hardware** | On real computers: graphics of Intel (one old laptop works, PC1) and AMD, Wi-Fi and Bluetooth firmware, sound; what to do with NVIDIA (research first) | `lychee-pc`, `session/lychee-session` | Opus | 1 | planned |
 | PC12 | **Installer on a USB stick** | An ISO that starts from USB, installs Debian with Lychee, and continues in Setup, built by GitHub Actions for every release. Every function in it must work: Setup and Settings the Debian way (PC3), and the firmware for common Wi-Fi, Bluetooth and graphics on the stick itself (PC4), also without a network. What does not work on a PC is not shown. GitHub installs the ISO in a virtual machine and checks the result before it is published. Look into `live-build` with Calamares, and Debian's own installer | `tools/`, `.github/workflows/`, `apps/setup`, §5.4 | Opus (research first; erases disks) | 1, after PC3 and PC4 | planned |
 | PC5 | **Battery** | Charge and time left in the top bar and quick panel, warnings when it is low, power profiles (UPower, power-profiles-daemon). Shown wherever there is a battery | `shell/`, Settings → Power and lock | Sonnet | 2 | planned |
 | PC6 | **Sleep and the lid** | Sleep by the menu, the idle time and the power button; what closing the lid does, also with an external screen; locked before it sleeps | `shell/LockScreen.qml`, Settings → Power and lock | Opus | 2 | planned |
@@ -58,7 +57,7 @@ Debian 13 (trixie) for amd64, on PCs and laptops (§2.1). This list replaces ite
 | PC9 | **Hibernation** | Saving to the disk and turning off, and sleep that becomes hibernation. Needs enough swap space, and Debian normally blocks it while Secure Boot is on: offer it only where it works, and say why not | a root helper, Settings → Power and lock | Opus (writes to disks) | 2 | planned, after PC6 |
 | PC10 | **Startup and firmware** | The Startup page for a PC: the start menu (GRUB) and which system starts; firmware updates (fwupd) in Market → Updates | Settings → Startup, Market | Opus (root helper) | 3 | planned |
 | PC11 | **Copying the whole system** | Backup → Whole system for a PC: UEFI, GRUB, and disks above 2 TB | `session/lychee-copy` | Opus (erases disks) | 3 | planned |
-| PC13 | **Public beta on PCs** | Testing with others on several laptops and PCs; a list of what works. After this the PC version is no longer called beta | `docs/` | Sonnet | 3 | planned |
+| PC13 | **Public beta on PCs** | Testing with others on several laptops and PCs; a list of what works. Above all what PC4 could not try: AMD and NVIDIA graphics, and Wi-Fi, Bluetooth and sound of other makers than Intel (`tools/pc-hardware-test.sh`). After this the PC version is no longer called beta | `docs/` | Sonnet | 3 | planned |
 | PC14 | **labwc 0.8.3** | What the older labwc of Debian does not know (§2.1): *Show desktop* (perhaps by the shell), snapping to a quarter, the look of the Alt+Tab list and the title bars. Or hide the shortcuts it cannot do | `session/labwc`, `session/lychee-labwc`, `themes/lychee/labwc` | Sonnet | 1 | planned |
 
 ## Done
@@ -105,3 +104,4 @@ The numbered items (10 was split into 13 to 17):
 | PC1 | **A trial on a bare Debian** | Lychee starts on Debian 13 with packages from Debian only, on a real laptop: the replacements, what labwc 0.8.3 lacks, and moving Wi-Fi to NetworkManager (§2.1). `ON=pc` lets the tools reach a PC | 1.8.0 |
 | PC2 | **The `lychee-pc` package and the installer** | What a PC needs in a package of its own, with Debian's packages in place of those of Raspberry Pi OS (now in `lychee-pi`); `install.sh` recognises Debian on a PC and refuses one with another desktop; the network of Debian's installer goes to NetworkManager; `amd64` in the package repository; LightDM's login screen when ours does not start (§2.1, §5.1, §5.2) | 1.9.0 |
 | PC3 | **Settings without `raspi-config`** | On a PC the name, language, keyboard, Wi-Fi country, automatic login, start to desktop or console, startup picture, SSH and VNC work the Debian way (`lychee-config`), and VNC goes on from the login screen to the desktop and back (`lychee-vnc`), as on a Pi, where `raspi-config` stays. `lychee-setup` can make the first person on Debian (§2.1) | 1.10.0 |
+| PC4 | **Common PC hardware** | `lychee-pc` brings the firmware for common graphics, Wi-Fi, Bluetooth and sound; where the graphics chip does not work the desktop starts without it (`lychee-graphics`); NVIDIA with the free driver (§2.1). Tried on the laptop with Intel; AMD, NVIDIA and other makers come with PC13 | 1.11.0 |

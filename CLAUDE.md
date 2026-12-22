@@ -121,6 +121,8 @@ A feature is not finished until its documentation is, in the same pull request:
 - `ON=pc tools/package.sh && ON=pc tools/install-test.sh` builds and installs the packages there (sudo: Terminal tab).
 - `tools/pc-settings-test.sh` tests the system settings and VNC for real on the PC (restarts its desktop twice; sudo: Terminal tab);
   `tools/pcconfig-test.py` the same helper (`session/lychee-config`, the Debian way of `raspi-config nonint`) on this Mac.
+- `tools/pc-hardware-test.sh` checks drivers, firmware, 3D, Wi-Fi, Bluetooth and sound of the test PC, and starting without a working
+  graphics chip (`session/lychee-graphics`), in half a minute; `… log` also the log of the kernel (sudo: Terminal tab).
 - `tools/pc-package-test.sh` tests the installer and `lychee-pc` on a bare Debian in Docker (a minute; `real` installs everything, long);
   `tools/netmove-test.py` tests moving the network to NetworkManager, on this Mac.
 
