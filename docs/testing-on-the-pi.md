@@ -67,6 +67,7 @@ You see the test window on the Pi's screen, or over VNC.
 | One Settings page as a picture, off-screen, with the errors it gives | `tools/settings-shot.sh <page>` |
 | Settings: every page by mouse, keyboard, name and search, with pictures of the overview | `tools/settings-nav-test.sh` |
 | Notifications, lock screen, idle and power button, off-screen | `tools/power-test.sh` |
+| The Wastebasket on the desktop and in the Dock shows when it is full, off-screen | `tools/wastebasket-test.sh` |
 | Accessibility: contrast, on-screen keyboard, sticky keys, lock and login, what a screen reader gets (or only the parts you name) | `tools/accessibility-test.sh` |
 | Slow keys, on a pretend keyboard (asks for the sudo password) | `tools/accessibility-test.sh slow` |
 | Every app really ends when its window is closed; how busy Music is | `tools/close-test.sh`, `tools/close-test.sh load` |
@@ -90,7 +91,7 @@ The **Settings** button next to the search field opens Settings (so does Setting
 
 ## Desktop icons
 
-What is in your desktop folder shows on the background: `~/Desktop`, or the name in your language (`xdg-user-dir DESKTOP` tells which). One click selects, a double click or Enter opens, Escape or a click on the empty desktop deselects; F2 renames and Delete moves to the Wastebasket. Right click on the desktop for a new folder or text file, on an icon to open, rename or throw it away. Select several with Ctrl+click, Shift+click or a box drawn on the empty desktop, and drag them together. Drag files from Files onto the desktop or onto a folder on it, or icons to Files or the Wastebasket. The Wastebasket is the first icon on the desktop; Settings → Appearance → Wastebasket → On the desktop takes it away. A new or removed file shows within a few seconds. Putting a few things there to try it:
+What is in your desktop folder shows on the background: `~/Desktop`, or the name in your language (`xdg-user-dir DESKTOP` tells which). One click selects, a double click or Enter opens, Escape or a click on the empty desktop deselects; F2 renames and Delete moves to the Wastebasket. Right click on the desktop for a new folder or text file, on an icon to open, rename or throw it away. Select several with Ctrl+click, Shift+click or a box drawn on the empty desktop, and drag them together. Drag files from Files onto the desktop or onto a folder on it, or icons to Files or the Wastebasket. The Wastebasket is the first icon on the desktop, and crumpled paper sticks out of it when something is in it (also in the Dock); Settings → Appearance → Wastebasket → On the desktop takes it away. A new or removed file shows within a few seconds. Putting a few things there to try it:
 
 ```bash
 d=$(xdg-user-dir DESKTOP); mkdir -p "$d/A folder"; echo hello > "$d/A note.txt"

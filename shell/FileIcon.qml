@@ -2,12 +2,13 @@ import QtQuick
 import QtQuick.Shapes
 
 // The icon of something on the desktop, in the colours of the theme: a folder,
-// the Wastebasket, or a sheet of paper with a sign for the kind of file.
+// the Wastebasket (empty or with something in it), or a sheet of paper with a sign for the kind of file.
 Item {
     id: root
 
     property string kind: "file"     // "folder", "trash" or "file"
     property string glyph: ""        // an Icons.* path, for a file
+    property bool full: false        // the Wastebasket: something is in it
     property color tint: Theme.accent
     property real size: 48
     width: size
@@ -50,14 +51,36 @@ Item {
         scale: root.size / 48
         transformOrigin: Item.TopLeft
         preferredRendererType: Shape.CurveRenderer
+        visible: root.kind === "trash" && root.full
+        // Crumpled paper sticking out: the lid is off
+        ShapePath {
+            fillColor: "#FFFFFF"; strokeColor: root.tint; strokeWidth: 1.4; joinStyle: ShapePath.RoundJoin
+            PathSvg { path: "M12 18L9 10l6-4 6 3 1 9z" }
+        }
+        ShapePath {
+            fillColor: "#F1F1F6"; strokeColor: root.tint; strokeWidth: 1.4; joinStyle: ShapePath.RoundJoin
+            PathSvg { path: "M26 18l1-9 6-3 6 6-3 7z" }
+        }
+        ShapePath {
+            fillColor: "#FFFFFF"; strokeColor: root.tint; strokeWidth: 1.4; joinStyle: ShapePath.RoundJoin
+            PathSvg { path: "M18 18l0-9 7-5 6 6-2 8z" }
+        }
+    }
+
+    Shape {
+        width: 48; height: 48
+        scale: root.size / 48
+        transformOrigin: Item.TopLeft
+        preferredRendererType: Shape.CurveRenderer
         visible: root.kind === "trash"
         Part {   // the bin
             from: root.light; to: root.middle
             PathSvg { path: "M9.5 15h29l-2.3 25a4 4 0 0 1-4 3.6H15.8a4 4 0 0 1-4-3.6z" }
         }
-        Part {   // the lid
+        Part {   // the lid; when full only the rim, so the paper shows
             from: root.tint; to: root.tint
-            PathSvg { path: "M19 5h10a2.5 2.5 0 0 1 2.5 2.5V9H39a2.5 2.5 0 0 1 0 6H9a2.5 2.5 0 0 1 0-6h7.5V7.5A2.5 2.5 0 0 1 19 5z" }
+            PathSvg { path: root.full ? "M9 14h30a2.5 2.5 0 0 1 0 5H9a2.5 2.5 0 0 1 0-5z"
+                                     : "M19 5h10a2.5 2.5 0 0 1 2.5 2.5V9H39a2.5 2.5 0 0 1 0 6H9a2.5 2.5 0 0 1 0-6h7.5V7.5A2.5 2.5 0 0 1 19 5z" }
         }
         ShapePath {
             strokeColor: Qt.rgba(1, 1, 1, 0.85); strokeWidth: 2.6; fillColor: "transparent"; capStyle: ShapePath.RoundCap

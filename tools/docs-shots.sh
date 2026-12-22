@@ -59,6 +59,7 @@ app() {          # app <picture> <seconds> <command…>
 
 # A few things on the desktop, to show that icons work
 desk=$HOME/Desktop; mkdir -p "$desk/Holiday photos"; echo "Buy milk" > "$desk/Shopping list.txt"
+echo "Old" > "$desk/Old list.txt"; gio trash "$desk/Old list.txt"    # so the Wastebasket shows it is full
 
 # The autostart of the Lychee session starts the shell
 headless $code/session/labwc

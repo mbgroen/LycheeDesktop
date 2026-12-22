@@ -1,6 +1,5 @@
 import QtQuick
 import Quickshell
-import Quickshell.Io
 
 // The Wastebasket at the end of the Dock (Settings > Appearance turns it on).
 // Click: open it in Files. Right click: open or empty it. Drop files on it to
@@ -14,30 +13,14 @@ Item {
     implicitWidth: 50
     implicitHeight: 64
 
-    // How many things are in it: looked at every few seconds while it is shown
-    property int count: 0
-    Process {
-        id: counter
-        command: ["sh", "-c", "ls -A \"$HOME/.local/share/Trash/files\" 2>/dev/null | wc -l"]
-        stdout: StdioCollector { onStreamFinished: root.count = parseInt(text.trim()) || 0 }
-    }
-    Timer {
-        interval: 3000; repeat: true; triggeredOnStart: true
-        running: root.visible
-        onTriggered: if (!counter.running) counter.running = true
-    }
-    function look() { lookSoon.restart(); }
-    Timer { id: lookSoon; interval: 600; onTriggered: if (!counter.running) counter.running = true }
-
     function open() { Quickshell.execDetached(["pcmanfm", "trash:///"]); }
     Accessible.role: Accessible.Button
     Accessible.name: I18n.tr("Wastebasket")
     Accessible.onPressAction: open()
-    function empty() { Quickshell.execDetached(["gio", "trash", "--empty"]); look(); }
 
     readonly property var menuItems: [
         { text: I18n.tr("Open the Wastebasket"), run: () => root.open() },
-        { text: I18n.tr("Empty the Wastebasket"), run: () => root.empty(), show: count > 0 }
+        { text: I18n.tr("Empty the Wastebasket"), run: () => Trash.empty(), show: Trash.full }
     ].filter(x => x.show !== false)
 
     Rectangle {
@@ -49,16 +32,16 @@ Item {
         color: drop.containsDrag ? Theme.accentSoft : Theme.faint
         border.color: drop.containsDrag ? Theme.accent : "transparent"
         border.width: 2
-        Icon { anchors.centerIn: parent; path: Icons.trash; color: drop.containsDrag ? Theme.accentDark : Theme.ink; size: 24; stroke: 1.9 }
+        Icon { anchors.centerIn: parent; path: Trash.full ? Icons.trashFull : Icons.trash; color: drop.containsDrag ? Theme.accentDark : Theme.ink; size: 24; stroke: 1.9 }
         Rectangle {   // something in it: a small badge
-            visible: root.count > 0
+            visible: Trash.full
             anchors { right: parent.right; top: parent.top; margins: -3 }
             width: Math.max(18, badge.implicitWidth + 8); height: 18; radius: 9
             color: Theme.accent
             Text {
                 id: badge
                 anchors.centerIn: parent
-                text: root.count > 99 ? "99+" : root.count
+                text: Trash.count > 99 ? "99+" : Trash.count
                 color: "white"
                 font { family: Theme.font; pixelSize: 11; weight: Font.Bold }
             }
@@ -100,7 +83,7 @@ Item {
             if (uris.length === 0) return;
             Quickshell.execDetached(["gio", "trash"].concat(uris));
             d.accept(Qt.MoveAction);
-            root.look();
+            Trash.look();
         }
     }
 }
