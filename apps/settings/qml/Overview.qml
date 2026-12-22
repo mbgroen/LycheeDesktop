@@ -71,8 +71,8 @@ Item {
     }
 
     Rectangle {
-        anchors { right: parent.right; rightMargin: 26; verticalCenter: title.verticalCenter }
-        width: Math.min(Math.round(300 * Math.max(1, theme.textScale)), root.width - title.width - 72)
+        anchors { right: parent.right; rightMargin: 64; verticalCenter: title.verticalCenter }   // the help button is right of it
+        width: Math.min(Math.round(300 * Math.max(1, theme.textScale)), root.width - title.width - 110)
         height: Math.round(38 * Math.max(1, theme.textScale))
         radius: 12
         color: theme.field

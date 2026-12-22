@@ -69,6 +69,10 @@ Window {
             text: qsTr("Market")
             font.family: "Inter"; font.pixelSize: Math.round(20 * theme.textScale); font.weight: Font.Bold; color: win.ink
         }
+        HelpButton {
+            anchors { right: parent.right; rightMargin: 14; verticalCenter: heading.verticalCenter }
+            page: win.page
+        }
 
         Column {
             anchors { top: heading.bottom; topMargin: 14; left: parent.left; right: parent.right; margins: 10 }
