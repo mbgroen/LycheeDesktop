@@ -9,7 +9,7 @@ What is still to do and what is done, for the Raspberry Pi and for PCs (AMD64). 
 | List | What belongs there | Numbers | Tested on |
 |---|---|---|---|
 | [Shared](#shared) | Useful on both kinds of computer. Built once | 13, 14, 16 … | Pi and PC (see below) |
-| [Raspberry Pi](#raspberry-pi) | Only for the Pi's own hardware or image | 22, 25 … | Pi |
+| [Raspberry Pi](#raspberry-pi) | Only for the Pi's own hardware or image | 22, 26 … | Pi |
 | [PC](#pc) | Only for PCs and laptops, or for Debian underneath | PC1, PC2 … | PC; also a quick check on the Pi when it touches shared code |
 
 - **Choosing a list:** when an item is useful on both, it is Shared, also when one of the two needs a little extra. When most of the work differs, it becomes two items.
@@ -41,9 +41,7 @@ What is still to do and what is done, for the Raspberry Pi and for PCs (AMD64). 
 | # | Item | What | Where | Model | State |
 |---|---|---|---|---|---|
 | 22 | **Camera Studio** | An app for the Pi camera: live view, photo, video and timelapse | `apps/`, `picamera2` (§3.4) | Opus | planned |
-| 25 | **Setup in the browser** | A captive portal: a phone or laptop that joins the Pi's own hotspot opens Setup in the browser by itself | `session/lychee-firstnet` (§5.4) | Opus | planned |
 | 26 | **Lychee in Raspberry Pi Imager** | A small list on our GitHub Pages, so Imager shows Lychee Desktop as a choice and offers its settings | §5.4 | Sonnet | planned |
-| 27 | **Public beta** | Testing with others, on a Pi 4 and a Pi 5, with every way to install on a fresh card | §5.2 to §5.4 | Sonnet | in progress: GitHub builds an image for every release, and a first test image started on a Pi 5 |
 
 ### PC
 
