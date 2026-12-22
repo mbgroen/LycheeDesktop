@@ -1,5 +1,7 @@
 # Testing on the Pi
 
+The same tools work on a test PC with `ON=pc` in front ([Testing on a PC](testing-on-the-pc.md#the-tools-on-a-pc)).
+
 Lychee Desktop is tested on a Pi with a **fresh Raspberry Pi OS Lite** (trixie, 64-bit), so nothing works by accident because it was already installed. You can look at it in two ways:
 
 - as **the desktop** of the Pi, on the whole screen (over VNC when the Pi has no monitor);

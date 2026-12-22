@@ -25,6 +25,7 @@ one() (          # one <computer>: "real" is the Pi itself
     export part=$1 HOME=$there/home-$1 XDG_RUNTIME_DIR=$there/run-$1
     [ $1 = real ] || export LYCHEE_COMPUTER=$1
     [ $1 != laptop ] || export code=$there/pc LYCHEE_DIR=$there/pc
+    export LYCHEE_BACKLIGHT_DIR=$there/none      # never dim the real screen of a laptop
     if [ $1 = pi4 ]; then      # with a pretend screen that can be dimmed
         export LYCHEE_BACKLIGHT_DIR=$there/backlight
         mkdir -p $there/backlight/screen; echo 100 > $there/backlight/screen/max_brightness; echo 90 > $there/backlight/screen/brightness
@@ -52,12 +53,18 @@ for part in real pi4 laptop; do one $part & done; wait
 bad=0
 check() { if [ "$2" = "$3" ]; then echo "ok   $1"; else echo "FAIL $1"; bad=1; fi; }
 has() { grep -q "^dock.* $2\( \|$\)" $out/$1.txt && echo yes || echo no; }
+pi="$(python3 -I -B $code/apps/common/hardware.py has pi && echo yes || echo no)"
+if [ $pi = yes ]; then
 check "Pi Lab is in the Dock of this Pi" "$(has real lychee-pilab)" yes
+check "Pi health is on this Pi" "$(grep -c '^health.* [1-9][0-9.]* W | [1-9]' $out/real.txt)" 1
+check "and warns about the power" "$(grep '^bad power' $out/real.txt)" "bad power Too little power"
+else
+check "Pi Lab is not in the Dock of this computer" "$(has real lychee-pilab)" no
+check "and no warnings of Pi health" "$(grep '^bad power' $out/real.txt)" "bad power All good"
+fi
 check "and of another Pi" "$(has pi4 lychee-pilab)" yes
 check "not of a laptop" "$(has laptop lychee-pilab)" no
 check "which has the other apps" "$(has laptop lychee-market)" yes
-check "Pi health is on this Pi" "$(grep -c '^health.* [1-9][0-9.]* W | [1-9]' $out/real.txt)" 1
-check "and warns about the power" "$(grep '^bad power' $out/real.txt)" "bad power Too little power"
 check "not on a laptop without lychee-pi" "$(grep '^bad power' $out/laptop.txt)" "bad power All good"
 check "no fan speed on a Pi without a fan" "$(grep -c 'fan -1' $out/pi4.txt)" 1
 check "no power meter on a laptop" "$(grep -c -- '-1.00 W' $out/laptop.txt)" 1

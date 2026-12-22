@@ -39,7 +39,7 @@ The first plan was a distribution of its own, based on Debian. On 16 December 20
 
 ### 2.1 PCs and laptops (planned)
 
-Lychee Desktop will also run on PCs and laptops with an AMD64 (x86-64) processor. Only the first preparation is built (*Ask what the computer has*, below); the steps are in the [backlog](backlog.md#pc). Only 64-bit: Debian 13 has no installer for 32-bit PCs any more. The PC version belongs to **Lychee Desktop 2**.
+Lychee Desktop will also run on PCs and laptops with an AMD64 (x86-64) processor. The first preparation is built (*Ask what the computer has*, below) and it has been tried on a laptop (*Lychee starts on Debian only*); the steps are in the [backlog](backlog.md#pc). Only 64-bit: Debian 13 has no installer for 32-bit PCs any more. The PC version belongs to **Lychee Desktop 2**.
 
 **The base is a plain Debian 13 (trixie) without a desktop, with packages from Debian only** (decided on 22 December 2026). Raspberry Pi also publishes packages for PCs, and adding that source was the other choice (route A, to be tried first until then). It is not used:
 
@@ -76,11 +76,41 @@ What that hides now: without GPIO pins Pi Lab (Dock and Compass) and the case fa
 
 **Words that are right on every computer** (1.7.0). Interface text, translations and help say *computer*, not *Pi*. *Pi* stays only where it is about Raspberry Pi itself: its products (Raspberry Pi OS, Connect, the official power supply), models (Pi 4, Pi 5) and Pi Lab. A sentence that only fits some computers asks what the computer has: with a battery, *Turn off* does not tell you to unplug the power.
 
+**Lychee starts on Debian only** (tried on 22 December 2026, item PC1, on the [test laptop](testing-on-the-pc.md#the-test-laptop)): Debian 13.8 with Intel graphics (HD Graphics 3000), Quickshell 0.3 from trixie-backports and everything else from trixie. The login system starts the session, the shell draws on the graphics chip, and every page of Settings opens without errors. The off-screen tests in `tools/` that need no password pass there too, some after they learned what a PC does not have.
+
+![Lychee Desktop on a laptop with Debian](screenshots/pc-desktop.png)
+
+What takes the place of the packages Debian does not have (`tools/pc-trial/replacements`, the start of `lychee-pc`):
+
+| Raspberry Pi OS | On Debian |
+|---|---|
+| `rpd-common` | The parts Lychee uses, by name: `pcmanfm`, `lxterminal`, `polkitd`, `pkexec`, `lxpolkit`, `gvfs`, `gnome-keyring`, `rfkill`, `brightnessctl` and a few more. Its `setup_env` is not needed |
+| `pixtrix-icons` | `papirus-icon-theme` for the icons of apps, the pointer of `adwaita-icon-theme` (`lychee-session`, `lychee-labwc`) |
+| `pixtrix-theme` | Nothing: GTK's own Adwaita lies under our GTK theme (`lychee-theme`) |
+| `rpd-wallpaper`, `rpd-wallpaper-trixie` | Nothing: the landscape of the theme. Settings then offers no photos of its own, only those in Pictures |
+| `raspi-config-core` | Nothing yet: the settings of PC3 do nothing |
+| `raspi-utils-core`, `python3-lgpio` | Nothing: only for a Pi |
+| not named by us, but always there on a Pi | `appstream` (without it Market has no apps), `python3-yaml` (Market), `qt6-image-formats-plugins` (WebP pictures in Music) |
+
+The scripts choose by looking whether PiXtrix is there, so on a Pi nothing changes.
+
+**labwc 0.8.3 is new enough to start and use Lychee**; our session files are for 0.20. What it does not know, it skips:
+
+- *Show desktop* does nothing (no `ToggleShowDesktop`).
+- Snapping up or down after left or right gives half a screen, not a quarter (no `combine`).
+- Title bars have one soft colour instead of a gradient, and the list of Alt+Tab is not in our style (other names in `themerc`).
+- It does not start where it cannot make a socket for Xwayland; only a test needed that.
+
+**NetworkManager and Wi-Fi.** Installing `network-manager` does not touch a connection in `/etc/network/interfaces`: NetworkManager leaves such a card alone (*unmanaged*), so Wi-Fi goes on working but Lychee shows none. It has to be moved. `tools/pc-trial/net-switch` does that with a way back (see [Testing on a PC](testing-on-the-pc.md#lychee-on-the-test-pc)).
+
+**Remote access.** Debian's `wayvnc` is only the program. The service, the keys and the password check are Raspberry Pi's, so the VNC switch does nothing on Debian (PC3). The trial has a small service of its own.
+
+**Not tried yet:** our login screen (the trial logs in by itself; the fallback `pi-greeter` does not exist on Debian), sleep, and Bluetooth devices.
+
 **Known differences** (package lists of 22 December 2026):
 
 - *Raspberry Pi's source for amd64:* 888 packages, against 1533 for arm64; those in both have the same version, except three. Everything `lychee-desktop` depends on is there or in Debian (Quickshell 0.3 from trixie-backports, as on the Pi).
 - *In neither for amd64:* `pi-bluetooth` and `rpicam-apps-core`, which we only recommend and a PC does not need.
-- *Not in Debian itself* (what a PC needs a replacement for): `rpd-common`, `pixtrix-theme`, `pixtrix-icons`, `rpd-wallpaper`, `rpd-wallpaper-trixie`, `raspi-config-core`, `raspi-utils-core`, `python3-lgpio`; and a labwc newer than 0.8.3 if ours needs it.
 - *Settings through `raspi-config`:* name, language, keyboard, Wi-Fi country, automatic login, SSH and VNC may need the Debian way on a PC, also when `raspi-config` is installed (PC3).
 
 ### Why not KDE Plasma or GNOME?

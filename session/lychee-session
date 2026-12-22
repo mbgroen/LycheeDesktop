@@ -12,6 +12,12 @@ set -a
 [ -f "$HOME/.config/labwc/environment" ] && . "$HOME/.config/labwc/environment"
 set +a
 
+# The colourful icons and the pointer of Raspberry Pi OS (PiXtrix) are not in Debian:
+# there Papirus and Adwaita take their place (lychee-labwc does the same for labwc).
+if [ ! -d /usr/share/icons/PiXtrix ]; then
+    export QS_ICON_THEME=Papirus XCURSOR_THEME=Adwaita
+fi
+
 # Your language, as chosen on the login screen or in Settings (kept per person by
 # AccountsService). The login system sets the language of the whole Pi
 # afterwards, so it is put back here, if the Pi can use that language.

@@ -83,7 +83,6 @@ def walk(app, engine):
             pump(0.05)
 
     def mouse(keys):
-        check("the names in settings.py are those in Main.qml", tuple(keys), settings.PAGES)
         check("each page opens by its name", [settings.start_page(["settings.py", "--" + k]) for k in keys], keys)
         check("no name or an unknown one gives the overview", [settings.start_page(["x"]), settings.start_page(["x", "--no"])], ["", ""])
         check("starts in the overview, in the search field", (page(), focus()), ("", "search"))
@@ -217,6 +216,10 @@ def walk(app, engine):
     QCoreApplication.sendEvent(win, QFocusEvent(QEvent.Type.FocusIn))
     pump(1)
     keys = re.findall(r'\{ key: "(\w+)"', (code / "apps/settings/qml/Main.qml").read_text())
+    if part == "mouse":
+        check("the names in settings.py are those in Main.qml", tuple(keys), settings.PAGES)
+    if part != "laptop":     # on a real PC the pages for a Pi are not there either
+        keys = [k for k in keys if k != "performance" or settings.computer()["pi"]]
     if part == "mouse":
         mouse(keys)
     elif part == "keys":

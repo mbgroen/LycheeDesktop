@@ -79,6 +79,13 @@ find "$new" -type f \( -name '*.svg' -o -name '*.css' -o -name 'themerc' \) -exe
             s/@INSENS@/$insens/g; s/@BG@/$bg/g; s/@WINDOW@/$window/g; s/@BASE@/$base/g; s/@BAR@/$bar/g; s/@UNFOCUS@/$unfocus/g
             s/@LINE@/$line/g; s/@BORDER@/$border/g; s/@SLIDER@/$slider/g; s/@BASETHEME@/$basetheme/g" {} +
 
+# Without the theme of Raspberry Pi OS (on Debian) GTK's own Adwaita is underneath
+if [ ! -f /usr/share/themes/PiXtrix/gtk-3.0/gtk-contained.css ]; then
+    [ "$mode" = dark ] && adwaita_css=gtk-contained-dark.css || adwaita_css=gtk-contained.css
+    sed -i "s#^@import url(\"file:///usr/share/themes/PiXtrix/.*#@import url(\"resource:///org/gtk/libgtk/theme/Adwaita/$adwaita_css\");#
+            /^@import url(\"file:\/\/\/usr\/share\/themes\/PiX[a-z]*\/gtk-3.0\/gtk-colours.css/d" "$new/gtk-3.0/gtk.css"
+fi
+
 # Qt apps (VLC, qt5ct …): the Fusion style with the colours of the theme,
 # through qt5ct and qt6ct (the session sets QT_QPA_PLATFORMTHEME=qt5ct, which
 # Raspberry Pi OS's qt6ct answers to as well). Roles in the order of QPalette:
