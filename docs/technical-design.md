@@ -90,7 +90,7 @@ What takes the place of the packages Debian does not have (`tools/pc-trial/repla
 | `rpd-wallpaper`, `rpd-wallpaper-trixie` | Nothing: the landscape of the theme. Settings then offers no photos of its own, only those in Pictures |
 | `raspi-config-core` | Nothing yet: the settings of PC3 do nothing |
 | `raspi-utils-core`, `python3-lgpio` | Nothing: only for a Pi |
-| not named by us, but always there on a Pi | `appstream` (without it Market has no apps), `python3-yaml` (Market), `qt6-image-formats-plugins` (WebP pictures in Music) |
+| not named by us, but always there on a Pi | `appstream` (without it, and an `apt update` after it, Market has no apps), `python3-yaml` (Market), `qt6-image-formats-plugins` (WebP pictures in Music) |
 
 The scripts choose by looking whether PiXtrix is there, so on a Pi nothing changes.
 

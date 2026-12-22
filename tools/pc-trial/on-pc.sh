@@ -23,6 +23,7 @@ install)
     DEBIAN_FRONTEND=noninteractive apt-get install -y -o Dpkg::Use-Pty=0 "$deb" wtype mesa-utils gir1.2-atspi-2.0 \
         > /var/log/lychee-trial-install.log 2>&1 ||
         { tail -n 25 /var/log/lychee-trial-install.log; echo "Installing failed." >&2; exit 1; }
+    apt-get update -qq      # again: the list of apps for Market comes once appstream is there
     # Nobody sits at this computer: log in by itself
     mkdir -p /etc/lightdm/lightdm.conf.d
     printf '%s\n' "[Seat:*]" "autologin-user=$user" "autologin-session=lychee" "user-session=lychee" \
