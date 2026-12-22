@@ -33,6 +33,20 @@ feature/…          ●───●         ●───●            one topi
 5. Good? Then it is **merged** (squash) and the branch is deleted. Not good? You say what should change.
 6. When a step is finished, `develop` goes to `main`, and GitHub Actions publishes a new package.
 
+## Raspberry Pi and PC
+
+Lychee Desktop is being made ready for PCs and laptops (AMD64) too, in this same project ([technical design §2.1](technical-design.md#21-pcs-and-laptops-planned)). There is no separate branch or repository for it: a fix is made once, for both. Every item is in one of the three lists of the [backlog](backlog.md):
+
+| The change is for | Test it on | Before the merge |
+|---|---|---|
+| Shared | Pi and PC | Works on both; until step 1 of the PC list is finished, the Pi is enough |
+| Raspberry Pi | Pi | Works on the Pi |
+| PC | PC | Works on the PC; when it touches shared code, also a quick check on the Pi |
+
+- The pull request says which list the change belongs to and on which computers it was tested.
+- Code asks what the computer has (a battery, GPIO pins), never which processor it is.
+- `main` must always work on the Pi. An unfinished PC part may be in it, as long as a Pi does not notice.
+
 ## Language
 
 The repository is in English: code, comments, file names, commands, documentation, commit messages and pull requests. Lychee Desktop itself follows the language of Raspberry Pi OS (see [Languages](technical-design.md#37-languages)).
@@ -60,6 +74,8 @@ The version in `packaging/VERSION`, plus the time and commit, is the package ver
 
 A release candidate is `1.0.0-rc.1` in `packaging/VERSION`, in the tag (`v1.0.0-rc.1`) and in the name of the image. The package is then called `1.0.0~~rc1~<time>.<commit>`: with two tildes apt sees it as newer than 0.17.0 and older than 1.0.0, so 1.0.0 arrives as an update. `packaging/build.sh` does this. Only fixes go in between a candidate and the full release; each new candidate raises the last number.
 
+The Pi and the PC have the same version number, also when a change is for one of them. The PC version is called beta, whatever the number, until item PC13 is finished.
+
 Every change that reaches `main` raises the version in `packaging/VERSION`, so the Pis that run Lychee Desktop see it as an update.
 
 ## Releases and the image
@@ -69,5 +85,7 @@ A release is a version worth handing to others as an image. When `main` has the 
 1. Claude makes the release on GitHub, with a tag after the version: `gh release create v0.8.0 --target main --title "Lychee Desktop 0.8.0" --notes "…"` (with `--prerelease` for a beta or a release candidate).
 2. GitHub Actions (workflow **Image**) builds the package and the image on an Arm machine of GitHub, in about half an hour.
 3. The image (`lychee-desktop-<version>-<date>-arm64.img.zst`) and its checksum (`.sha256`) appear under the release as downloads. Raspberry Pi Imager writes it with "Use custom".
+
+The notes of a release say for each change whether it is for the Pi, the PC or both. The installer for PCs (item PC12) will come under the same release.
 
 A test image without a release: Actions → Image → Run workflow. It is then a download of that run for a week.

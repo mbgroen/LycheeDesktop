@@ -4,11 +4,14 @@ A desktop for Raspberry Pi OS Lite: a Quickshell shell (`shell/`, QML), labwc
 session files and root helpers (`session/`), and PySide6 + QML apps (`apps/`:
 settings, music, market, pilab, setup, greeter; shared parts in `apps/common`).
 The design is in `docs/technical-design.md`; read only the section you need.
-"Backlog item N" means the table in its §7.1 (to do); when merged, move the item to §7.2 (done).
+"Backlog item N" (or "PC3") is in `docs/backlog.md`: three lists, Shared, Raspberry Pi and PC (AMD64, planned). When merged, move the item to Done there.
 
 ## Working
 - Follow `docs/workflow.md`: a `feature/…` or `fix/…` branch from `develop`,
   a pull request to `develop` (squash). `main` builds the package on push.
+- Pi and PC are one project: no separate branch, one version number. Test a change on the computers of
+  its list (`docs/workflow.md`, Raspberry Pi and PC). New code asks what the computer has (battery,
+  GPIO pins), never which model or processor, once item 32 is there. Design: `docs/technical-design.md` §2.1.
 - Everything in the repository is in English (code, docs, commits). Chat with
   the user in their language.
 - Each finished change raises `packaging/VERSION` and names it in the commit title,
@@ -36,7 +39,7 @@ the design language only when the user asks, and then everywhere.
 ## Documentation (part of every new or changed feature)
 A feature is not finished until its documentation is, in the same pull request:
 - `README.md` (what users see), `docs/technical-design.md` (how it works, the
-  Settings table and helper list, the backlog state) and, when it applies,
+  Settings table and helper list) and the state in `docs/backlog.md`, and, when it applies,
   `docs/getting-started.md`, `docs/airplay.md`, `docs/testing-on-the-pi.md`
   (new test scripts).
 - Pictures: run `tools/docs-shots.sh` (all of them, or the names that changed).
