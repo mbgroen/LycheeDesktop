@@ -10,7 +10,7 @@ set -euo pipefail
 ON=pc
 . "$(dirname "$0")/lib.sh"
 if [ "${1:-}" = log ]; then
-    ssh -t "${SSH_OPTS[@]}" "$PI" "sudo journalctl -k -b --no-pager -o cat | grep -iE 'firmware' |
+    ssh -t "${SSH_OPTS[@]}" "$PI" "sudo journalctl -k -b --no-pager -o cat | grep -i firmware | grep -v 'Firmware Bug' |
         grep -iE 'fail|error|missing|not found|unable|direct firmware load' | sort -u | head -n 30 | grep . ||
         echo 'ok    the kernel misses no firmware'"
 fi
