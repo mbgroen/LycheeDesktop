@@ -1,0 +1,39 @@
+Package: lychee-pc
+Version: @VERSION@
+Architecture: all
+Maintainer: Lychee Desktop <46729648+mbgroen@users.noreply.github.com>
+Section: x11
+Priority: optional
+Installed-Size: @SIZE@
+Depends: lychee-desktop (= @VERSION@),
+ pcmanfm,
+ lxterminal,
+ polkitd,
+ pkexec,
+ lxpolkit,
+ gvfs,
+ gvfs-backends,
+ gvfs-fuse,
+ gnome-keyring,
+ libpam-gnome-keyring,
+ desktop-file-utils,
+ accountsservice,
+ locales,
+ rfkill,
+ wpasupplicant,
+ libspa-0.2-bluetooth,
+ brightnessctl,
+ fonts-noto-mono,
+ qt6-image-formats-plugins,
+ papirus-icon-theme,
+ adwaita-icon-theme,
+ lightdm-gtk-greeter
+Conflicts: lychee-pi
+Homepage: https://github.com/mbgroen/LycheeDesktop
+Description: Lychee Desktop on a PC or laptop with Debian
+ What only a PC needs of Lychee Desktop: the packages of Debian that take the
+ place of those of Raspberry Pi OS (files, terminal, icons, passwords, a login
+ screen to fall back on), and moving the network of the Debian installer to
+ NetworkManager.
+ .
+ Made for Debian 13 without a desktop. This is a beta.

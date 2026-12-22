@@ -1,11 +1,12 @@
 #!/bin/sh
 # Builds the Debian packages lychee-desktop, lychee-pi (what only a Raspberry Pi needs,
-# see pi.files) and lychee-apps (the basic apps) from this repository.
+# see pi.files), lychee-pc (what only a PC needs, see pc.files) and lychee-apps (the
+# basic apps) from this repository.
 # Runs on Debian or Raspberry Pi OS (it needs dpkg-deb and visudo):
 #
 #   packaging/build.sh <version> [output folder]
 #
-# It prints the path of lychee-desktop; the other two are put next to it with the
+# It prints the path of lychee-desktop; the others are put next to it with the
 # same version.
 #
 # tools/package.sh runs this on the test Pi and fetches the result;
@@ -24,7 +25,9 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 root="$work/root"
 pi="$work/pi"
+pc="$work/pc"
 pi_files="$(grep -v '^#' "$src/packaging/pi.files")"
+pc_files="$(grep -v '^#' "$src/packaging/pc.files")"
 share="$root/usr/share/lychee"
 
 # The shell, themes, apps and session settings
@@ -39,7 +42,7 @@ rm -f "$share"/session/*.sudoers "$share"/session/*.pam
 install -D -m 755 "$src/session/lychee-session" "$root/usr/bin/lychee-session"
 
 # Helpers that run as root, only through the sudo rules below
-for helper in lychee-access lychee-time lychee-interface lychee-system lychee-packages lychee-printers lychee-users lychee-share lychee-backup lychee-boot lychee-bootconfig lychee-copy lychee-setup lychee-firstnet lychee-keys; do
+for helper in lychee-access lychee-time lychee-interface lychee-system lychee-packages lychee-printers lychee-users lychee-share lychee-backup lychee-boot lychee-bootconfig lychee-copy lychee-setup lychee-firstnet lychee-keys lychee-netmove; do
     install -D -m 755 "$src/session/$helper" "$root/usr/libexec/lychee/$helper"
 done
 sudo_rules() {   # sudo_rules <file> <package's name> <sudoers of the helpers…>
@@ -123,22 +126,30 @@ License: GPL-3+
  version 3 can be found in /usr/share/common-licenses/GPL-3.
 EOF
 
-# What only a Raspberry Pi needs moves to lychee-pi
-to_pi() { mkdir -p "$pi/$(dirname "$1")"; mv "$root/$1" "$pi/$1"; }
-for file in $pi_files; do
-    to_pi "usr/share/lychee/$file"
-    case "$file" in
-        session/*) to_pi "usr/libexec/lychee/$(basename "$file")" ;;
-        apps/*) for app in "$src/$file"/lychee-*.desktop; do to_pi "usr/share/applications/$(basename "$app")"; done ;;
-    esac
-done
+# What only a Raspberry Pi or only a PC needs moves to lychee-pi or lychee-pc
+move() { mkdir -p "$1/$(dirname "$2")"; mv "$root/$2" "$1/$2"; }
+split() {   # split <folder of the package> <its files…>
+    to="$1"; shift
+    for file in "$@"; do
+        move "$to" "usr/share/lychee/$file"
+        case "$file" in
+            session/*) move "$to" "usr/libexec/lychee/$(basename "$file")" ;;
+            apps/*) for app in "$src/$file"/lychee-*.desktop; do move "$to" "usr/share/applications/$(basename "$app")"; done ;;
+        esac
+    done
+}
+# shellcheck disable=SC2086   # lists of files
+split "$pi" $pi_files
+# shellcheck disable=SC2086
+split "$pc" $pc_files
 install -D -m 644 "$root/usr/share/doc/lychee-desktop/copyright" "$pi/usr/share/doc/lychee-pi/copyright"
+install -D -m 644 "$root/usr/share/doc/lychee-desktop/copyright" "$pc/usr/share/doc/lychee-pc/copyright"
 
 # Nobody but root may change what is installed
-for tree in "$root" "$pi"; do
+for tree in "$root" "$pi" "$pc"; do
     chmod -R go-w "$tree"
     find "$tree" -type d -exec chmod 755 {} +
-    chmod 440 "$tree"/etc/sudoers.d/*
+    [ ! -d "$tree/etc/sudoers.d" ] || chmod 440 "$tree"/etc/sudoers.d/*
 done
 
 control() {   # control <folder of the package> <its .control.in>
@@ -161,6 +172,9 @@ pack "$root" lychee-desktop
 control "$pi" pi.control.in
 conffiles "$pi"
 pack "$pi" lychee-pi
+
+control "$pc" pc.control.in   # nothing in /etc, so no conffiles
+pack "$pc" lychee-pc
 
 # The metapackage of the basic apps: only its control file and the copyright
 apps="$work/apps"

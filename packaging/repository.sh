@@ -15,14 +15,19 @@ here="$(cd "$(dirname "$0")" && pwd)"
 site="$(cd "${1:?Usage: $0 <folder>}" && pwd)"
 apt="$site/apt"
 suite=trixie
-archs="arm64 armhf"
+archs="arm64 armhf amd64"
 
 [ -d "$apt/pool" ] || { echo "No packages in $apt/pool" >&2; exit 1; }
 cd "$apt"
 rm -rf "dists/$suite"
 for arch in $archs; do
     mkdir -p "dists/$suite/main/binary-$arch"
-    apt-ftparchive --arch "$arch" packages pool > "dists/$suite/main/binary-$arch/Packages"
+    # The packages are for every architecture, but a PC must not see lychee-pi and a Pi not
+    # lychee-pc: then apt can never choose the wrong one for lychee-desktop
+    [ "$arch" = amd64 ] && other=lychee-pi || other=lychee-pc
+    apt-ftparchive --arch "$arch" packages pool |
+        awk -v RS= -v ORS='\n\n' -v other="Package: $other" '{ split($0, line, "\n") } line[1] != other' \
+        > "dists/$suite/main/binary-$arch/Packages"
     gzip -9kf "dists/$suite/main/binary-$arch/Packages"
 done
 apt-ftparchive \
@@ -32,7 +37,7 @@ apt-ftparchive \
     -o APT::FTPArchive::Release::Codename="$suite" \
     -o APT::FTPArchive::Release::Architectures="$archs" \
     -o APT::FTPArchive::Release::Components=main \
-    -o APT::FTPArchive::Release::Description="Lychee Desktop for Raspberry Pi OS" \
+    -o APT::FTPArchive::Release::Description="Lychee Desktop for Raspberry Pi OS and Debian" \
     release "dists/$suite" > "dists/$suite/Release.new"
 mv "dists/$suite/Release.new" "dists/$suite/Release"
 gpg --batch --yes --clearsign -o "dists/$suite/InRelease" "dists/$suite/Release"

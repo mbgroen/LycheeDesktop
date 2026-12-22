@@ -9,6 +9,7 @@ trap 'rm -rf "$W"' EXIT
 chmod 755 "$W"
 mkdir -p "$W/repo" "$W/lists/partial" "$W/cache/archives/partial" "$W/sources.d"
 cp "$out"/*.deb "$W/repo/"
+rm -f "$W"/repo/lychee-pc_*   # as in the real one (packaging/repository.sh)
 desktop="$(ls "$out"/lychee-desktop_*.deb)"
 pi="$(ls "$out"/lychee-pi_*.deb)"
 apps="$(ls "$out"/lychee-apps_*.deb)"
@@ -22,7 +23,7 @@ for deb in "$W"/repo/*.deb; do
 done > "$W/repo/Packages"
 BASIC="chromium rpi-chromium-mods mousepad vlc geany"
 # What lychee-desktop brought itself before lychee-pi (1.6.0) was there
-PI="bluez-firmware raspi-config-core raspi-utils-core python3-lgpio rpi-connect pi-bluetooth rpicam-apps-core pciutils python3-smbus2 python3-gpiozero"
+PI="rpd-common pixtrix-theme pixtrix-icons rpd-wallpaper rpd-wallpaper-trixie bluez-firmware raspi-config-core raspi-utils-core python3-lgpio rpi-connect pi-bluetooth rpicam-apps-core pciutils python3-smbus2 python3-gpiozero"
 failed=0
 ok() { echo "ok    $*"; }
 no() { echo "FAIL  $*"; failed=1; }
@@ -77,10 +78,15 @@ sim() {   # sim <apt|apt-get> <arguments>
 }
 state now
 sim apt-get update -qq
-# The newest version people can have now
-published="$(sim apt-cache show lychee-desktop | sed -n 's/^Version: //p' | grep -vxF "$(dpkg-deb -f "$desktop" Version)" | sort -V | tail -1)"
-(cd "$W" && sim apt-get download "lychee-desktop=$published" >/dev/null)
-old="$(ls "$W"/lychee-desktop_*.deb)"
+# The newest version people can have now (from a source: the Pi itself may have a newer one),
+# and the newest one from before lychee-pi, as long as the source still has it
+versions="$(sim apt-cache madison lychee-desktop | awk -F'|' '/Packages/ { gsub(/ /, "", $2); print $2 }' | grep -vxF "$(dpkg-deb -f "$desktop" Version)" | sort -V)"
+published="$(echo "$versions" | tail -1)"
+before="$(for v in $versions; do dpkg --compare-versions "$v" lt 1.6.0~~ && echo "$v"; done | tail -1)"
+download() { (cd "$W" && sim apt-get download "$1=$2" >/dev/null && ls "$W/$1"_"$2"_*.deb); }
+old="$(download lychee-desktop "$published")"
+oldpi="$(download lychee-pi "$published")" || oldpi=""
+[ -z "$before" ] || beforedeb="$(download lychee-desktop "$before")"
 
 # Changes the state: put <with> in place of the Lychee packages that are there
 packages() {   # packages <deb…>; NOSUGGESTS=1 leaves out Suggests
@@ -124,11 +130,17 @@ updates() {   # updates <from>
     way "$1" "apt-get dist-upgrade" apt-get -s dist-upgrade
     # This one never installs a new package, so Lychee Desktop has to wait as a whole
     plan="$(sim apt-get -s upgrade)"
-    if echo "$plan" | grep -qE "^(Inst lychee-desktop|Remv) "; then no "$1, apt-get upgrade: Lychee Desktop without lychee-pi, or something removed"
+    if echo "$plan" | grep -q "^Remv "; then no "$1, apt-get upgrade: something removed"
+    elif echo "$plan" | grep -q "^Inst lychee-desktop "; then
+        echo "$plan" | grep -q "^Inst lychee-pi " && ok "$1, apt-get upgrade: updates both, nothing is lost" || no "$1, apt-get upgrade: Lychee Desktop without lychee-pi"
     else ok "$1, apt-get upgrade: Lychee Desktop waits, nothing is lost"; fi
 }
 from_now() { state from-now; updates "this Pi"; }
-from_published() { state from-published; packages "$old"; updates "$(echo "$published" | cut -d~ -f1)"; }
+from_published() { state from-published; packages "$old" ${oldpi:+"$oldpi"}; updates "$(echo "$published" | cut -d~ -f1)"; }
+from_before() {
+    [ -n "$before" ] || { ok "(no version from before lychee-pi in the source any more: not tested)"; return; }
+    state from-before; packages "$beforedeb"; updates "$(echo "$before" | cut -d~ -f1)"
+}
 
 # After the upgrade: with lychee-apps, and without it (someone removed it)
 removed() {
@@ -182,8 +194,9 @@ bare() {   # bare <deb> <new deb>
     dpkg-deb --root-owner-group -Znone -b "$2.d" "$2" >/dev/null
 }
 files() {
+    [ -n "$before" ] || { ok "(files moving to lychee-pi: not tested, no old version)"; return; }
     F="$W/files"; mkdir "$F"
-    bare "$old" "$F/old.deb"; bare "$desktop" "$F/desktop.deb"; bare "$pi" "$F/pi.deb"
+    bare "$beforedeb" "$F/old.deb"; bare "$desktop" "$F/desktop.deb"; bare "$pi" "$F/pi.deb"
     for order in "desktop pi" "pi desktop"; do
         R="$F/root"; rm -rf "$R"; mkdir -p "$R/var/lib/dpkg/info" "$R/var/lib/dpkg/updates"; : > "$R/var/lib/dpkg/status"
         dpkg_in() { unshare -r env PATH="$PATH:/usr/sbin:/sbin" dpkg --root="$R" --log=/dev/null --force-depends --force-breaks --force-confdef --force-confold "$@" >"$F/log" 2>&1; }
@@ -203,7 +216,7 @@ files() {
     done
 }
 
-parts="from_now from_published after checks_can_fail fresh files"
+parts="from_now from_published from_before after checks_can_fail fresh files"
 for part in $parts; do ($part) > "$W/$part.txt" 2>&1 & done
 wait
 for part in $parts; do

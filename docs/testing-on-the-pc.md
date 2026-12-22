@@ -70,7 +70,7 @@ The disc must stay in the drive: the installer reads parts of itself from it. No
 
 Dell Latitude E6420 (Intel i5-2520M, Intel graphics, Wi-Fi Intel 6205, 16 GB, 250 GB SSD, UEFI). Debian 13.8 was put on it this way on 22 December 2026, over Wi-Fi, in eight minutes, and it came back by itself after two restarts. The emergency installer has been taken off it.
 
-It now runs Lychee (below), with Wi-Fi in NetworkManager.
+It now runs Lychee (below), with Wi-Fi in NetworkManager, and logs in by itself (`/etc/lightdm/lightdm.conf.d/50-lychee-trial.conf`).
 
 ### Trying it without a laptop
 
@@ -78,26 +78,22 @@ It now runs Lychee (below), with Wi-Fi in NetworkManager.
 
 ## Lychee on the test PC
 
-`tools/pc-trial.sh` puts Lychee on a PC with a bare Debian 13, with packages from Debian only, until item PC2 makes a real package. It is for a test computer: it **logs in by itself**, without a password.
+Copy `tools/pc.env.example` to `tools/pc.env` and fill in the PC (that file is not committed). Then build the packages of your working copy there and install them:
 
-1. Copy `tools/pc.env.example` to `tools/pc.env` and fill in the PC. That file is not committed.
-2. Build the trial package on the PC:
+```bash
+ON=pc tools/package.sh && ON=pc tools/install-test.sh
+```
 
-   ```bash
-   tools/pc-trial.sh
-   ```
+The second one asks for the sudo password, so run it in a Terminal tab. On a PC that has no Lychee yet, use the installer with the packages that were built: `sudo sh ~/lychee-build/src/packaging/install.sh ~/lychee-build/out/lychee-desktop_….deb`. It moves Wi-Fi to NetworkManager at the next restart, without a way back when you can only reach the PC over that Wi-Fi: be near it.
 
-3. It shows the commands to run on the PC, with `sudo`:
+`tools/pc-vnc.sh` turns on VNC with the name and password of the user, until the switch in Settings works on a PC (PC3). It does not show the login screen: after logging out, VNC comes back only when you log in on the PC itself or restart it.
 
-   | Command | What it does |
-   |---|---|
-   | `on-pc.sh install …` | Adds trixie-backports, installs Lychee and what it needs, and starts it on the screen |
-   | `on-pc.sh vnc …` | VNC to that screen, with the name and password of the user |
-   | `on-pc.sh network` | Moves Wi-Fi from `/etc/network/interfaces` to NetworkManager |
+### Without a PC
 
-4. Start `tools/pc-trial.sh reached` on your own computer at the same time as `on-pc.sh network`. It logs in over the new connection and says that it works.
-
-The way back of the network step: when nobody says within 10 minutes that the PC can be reached, it puts the old settings back and restarts. After the first yes it restarts and asks once more. A power cut in between also leads back. On the test laptop both checks were passed at once; the way back was tested with pretend commands only.
+| Script | What it tests |
+|---|---|
+| `tools/pc-package-test.sh` | On a bare Debian in Docker: what `install.sh` refuses, the package repository for each kind of computer, and a dry run of the install (about a minute). With `real` it installs everything in the container (long) |
+| `tools/netmove-test.py` | Moving the network to NetworkManager, in a pretend system on this Mac |
 
 ### The tools on a PC
 
@@ -108,4 +104,4 @@ ON=pc tools/to-pi.sh
 ON=pc tools/settings-nav-test.sh
 ```
 
-Not for a PC: `boot.sh`, `prepare-pi.sh`, `package.sh install`, `login-session.sh install`, `overlay-test.sh`, `overlay-restart-test.sh`, `copy-test.sh` and `apps-test.sh`.
+Not for a PC: `boot.sh`, `prepare-pi.sh`, `login-session.sh install`, `overlay-test.sh`, `overlay-restart-test.sh`, `copy-test.sh` and `apps-test.sh`.
