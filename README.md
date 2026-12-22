@@ -16,7 +16,7 @@ Lychee Desktop turns a Raspberry Pi into a calm, modern computer: a clean top ba
 
 ### The desktop
 
-A top bar with the date and the state of the Pi, and the Dock at the bottom. The files, folders and app launchers in your desktop folder show on the background, with the Wastebasket first: open, rename, drag and drop them as you are used to.
+A top bar with the date and the state of the Pi, and the Dock at the bottom. The files, folders and app launchers in your desktop folder show on the background, with the Wastebasket first (it shows when something is in it): open, rename, drag and drop them as you are used to.
 
 ### Compass and the Dock
 

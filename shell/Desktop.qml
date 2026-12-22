@@ -176,8 +176,8 @@ PanelWindow {
         Quickshell.execDetached(["gio", "trash", "--"].concat(paths));
         root.pickOnly("");
         root.look();
+        Trash.look();
     }
-    function emptyTrash() { Quickshell.execDetached(["gio", "trash", "--empty"]); }
 
     // Files dropped on the desktop: moved here from the same disk, copied from another
     // one (a USB stick), or copied when the source asks for a copy (Ctrl).
@@ -217,7 +217,7 @@ PanelWindow {
         const t = menuTargets;
         if (t.length === 1 && t[0].kind === "trash") return [
             { text: I18n.tr("Open the Wastebasket"), run: () => root.open(t[0]) },
-            { text: I18n.tr("Empty the Wastebasket"), run: () => root.emptyTrash() }
+            { text: I18n.tr("Empty the Wastebasket"), run: () => Trash.empty() }
         ];
         if (t.length > 0) return [
             { text: I18n.tr("Open"), run: () => t.forEach(e => root.open(e)) },
@@ -479,6 +479,7 @@ PanelWindow {
                                 visible: item.modelData.kind !== "app"
                                 kind: item.modelData.kind === "trash" || item.modelData.kind === "folder" ? item.modelData.kind : "file"
                                 glyph: root.iconFor(item.modelData)
+                                full: Trash.full
                                 size: 48
                             }
                         }
@@ -580,7 +581,7 @@ PanelWindow {
                             Drag.supportedActions: Qt.MoveAction | Qt.CopyAction
                             Drag.mimeData: ({ "text/uri-list": (item.isSelected ? root.pickedFiles.map(e => e.name) : [item.modelData.name])
                                                                .map(n => root.uriFor(n) + "\r\n").join("") })
-                            Drag.onDragFinished: { dragProxy.x = 0; dragProxy.y = 0; root.look(); }
+                            Drag.onDragFinished: { dragProxy.x = 0; dragProxy.y = 0; root.look(); Trash.look(); }
                         }
 
                         // Files dropped on the Wastebasket go into it; on a folder, into that folder
@@ -597,6 +598,7 @@ PanelWindow {
                                     Quickshell.execDetached(["gio", "trash", "--"].concat(paths));
                                     root.pickOnly("");
                                     root.look();
+                                    Trash.look();
                                     d.accept(Qt.MoveAction);
                                 } else {
                                     const copy = d.proposedAction === Qt.CopyAction;
