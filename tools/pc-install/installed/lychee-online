@@ -1,0 +1,55 @@
+#!/bin/sh
+# After a remote install: which system the firmware starts.
+#   lychee-online first DISK PARTITION   (the installer) Debian once, after that the installer
+#   lychee-online                        (first start) on the network: Debian from now on;
+#                                        not within 10 minutes: back to the installer
+#   lychee-online finish                 take the installer away
+set -eu
+
+entry() { efibootmgr -v | grep -i "$1" | sed -n 's/^Boot\([0-9A-Fa-f]\{4\}\).*/\1/p' | head -n1; }
+debian() { entry '\\EFI\\debian\\'; }
+rescue() { entry '\\EFI\\ubuntu\\'; }
+# Sets the order: the given entries, then the others.
+order() {
+    others=$(efibootmgr | sed -n 's/^BootOrder: *//p' | tr ',' '\n')
+    for e in "$@"; do others=$(echo "$others" | grep -vix "$e" || true); done
+    efibootmgr -q -o "$(printf '%s\n' "$@" $others | paste -sd, -)"
+}
+
+case ${1:-} in
+first)
+    [ -n "$(rescue)" ] ||
+        efibootmgr -q -c -d "$2" -p "$3" -L "Lychee installer" -l '\EFI\ubuntu\shimx64.efi'
+    d=$(debian); r=$(rescue)
+    [ -n "$d" ] && [ -n "$r" ]
+    order "$r" "$d"
+    efibootmgr -q -n "$d"
+    ;;
+finish)
+    d=$(debian); r=$(rescue)
+    [ "$(efibootmgr | sed -n 's/^BootCurrent: *//p')" = "$d" ]
+    order "$d"
+    [ -z "$r" ] || efibootmgr -q -b "$r" -B
+    rm -rf /boot/efi/lychee-install /boot/efi/EFI/ubuntu
+    systemctl disable -q lychee-online.service
+    rm -f /etc/systemd/system/lychee-online.service /usr/local/sbin/lychee-online
+    systemctl daemon-reload
+    ;;
+"")
+    i=0
+    while [ $i -lt 60 ]; do
+        gw=$(ip route | sed -n 's/^default via \([^ ]*\).*/\1/p' | head -n1)
+        if [ -n "$gw" ] && ping -c1 -W3 "$gw" >/dev/null && systemctl -q is-active ssh; then
+            order "$(debian)" "$(rescue)"
+            systemctl disable -q lychee-online.service
+            echo "On the network: Debian is the usual system from now on."
+            exit 0
+        fi
+        i=$((i + 1))
+        sleep 10
+    done
+    echo "Not on the network: back to the installer."
+    efibootmgr -q -n "$(rescue)" || true
+    systemctl reboot
+    ;;
+esac

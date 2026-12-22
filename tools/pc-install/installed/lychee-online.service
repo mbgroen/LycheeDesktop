@@ -1,0 +1,10 @@
+[Unit]
+Description=Is this newly installed computer reachable? If not, back to the installer
+After=network.target ssh.service
+
+[Service]
+Type=exec
+ExecStart=/usr/local/sbin/lychee-online
+
+[Install]
+WantedBy=multi-user.target
