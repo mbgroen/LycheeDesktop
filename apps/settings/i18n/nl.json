@@ -576,7 +576,7 @@
   "people accounts administrator password": "personen accounts beheerder wachtwoord",
   "password automatic login log in": "wachtwoord automatisch inloggen aanmelden",
   "screen off blank lock power button password switch off": "scherm uit vergrendelen aan-uitknop wachtwoord uitschakelen",
-  "time zone clock date keyboard layout wi-fi country": "tijdzone klok datum toetsenbordindeling wifi-land",
+  "time zone clock date keyboard layout wi-fi country 24-hour 12-hour am pm week monday sunday calendar": "tijdzone klok datum toetsenbordindeling wifi-land 24-uurs 12-uurs am pm week maandag zondag kalender",
   "version model memory system information": "versie model geheugen systeem informatie",
   "Only an administrator can do this.": "Alleen een beheerder kan dit doen.",
   "Sharing is installed.": "Delen is geïnstalleerd.",
@@ -747,5 +747,14 @@
   "Lightness": "Helderheid",
   "Start with the theme colour: the other colours move along, until you change them yourself.": "Begin met de themakleur: de andere kleuren gaan mee, tot je ze zelf verandert.",
   "Save as my theme": "Bewaren als mijn thema",
-  "Start again": "Opnieuw beginnen"
+  "Start again": "Opnieuw beginnen",
+  "Clock": "Klok",
+  "Your language writes the time as %1.": "Je taal schrijft de tijd als %1.",
+  "24-hour": "24-uurs",
+  "12-hour": "12-uurs",
+  "First day of the week": "Eerste dag van de week",
+  "Automatic follows your language: %1.": "Automatisch volgt je taal: %1.",
+  "Monday": "Maandag",
+  "Saturday": "Zaterdag",
+  "Sunday": "Zondag"
 }

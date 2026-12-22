@@ -13,7 +13,7 @@ import re
 import sys
 from pathlib import Path
 
-from PySide6.QtCore import (QFileSystemWatcher, QObject, QProcess, Property, QTranslator,
+from PySide6.QtCore import (QFileSystemWatcher, QLocale, QObject, QProcess, Property, QTranslator,
                             QUrl, Signal, Slot)
 from PySide6.QtGui import QAccessible, QAccessibleEvent, QGuiApplication, QIcon
 from PySide6.QtQml import QQmlApplicationEngine
@@ -47,6 +47,31 @@ def system_languages():
             if lang not in out:
                 out.append(lang)
     return out
+
+
+def formats():
+    """The clock ("auto", "24", "12") and the first day of the week ("auto",
+    "monday", "saturday", "sunday") of Settings → Language and region."""
+    try:
+        saved = json.loads((Path.home() / ".config/lychee/formats.json").read_text())
+    except (OSError, ValueError):
+        saved = {}
+    saved = saved if isinstance(saved, dict) else {}
+    clock, week = saved.get("clock"), saved.get("weekStart")
+    return {"clock": clock if clock in ("24", "12") else "auto",
+            "weekStart": week if week in ("monday", "saturday", "sunday") else "auto"}
+
+
+def locale_hour12():
+    """Whether the language writes the time with AM and PM."""
+    fmt = QLocale.system().timeFormat(QLocale.ShortFormat)
+    return "a" in re.sub(r"'[^']*'", "", fmt).lower()
+
+
+def time_format():
+    """The chosen clock for strftime."""
+    clock = formats()["clock"]
+    return "%I:%M %p" if clock == "12" or (clock == "auto" and locale_hour12()) else "%H:%M"
 
 
 def load_translations():

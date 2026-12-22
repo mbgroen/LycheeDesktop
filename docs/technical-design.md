@@ -107,6 +107,7 @@ Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain
 | I²C, SPI, serial, 1-Wire | `lychee-interface` | Pi Lab → Interfaces (together with what is connected) |
 | SSH, VNC, Raspberry Pi Connect | `lychee-access` | Quick panel → Remote access, and Settings → Remote access |
 | Date, time, time zone | `lychee-time` | Calendar under the clock, and the same controls in Settings |
+| The clock of the login screen (24 or 12 hours) | `lychee-system greeter-clock` | The shell, after a change in Settings → Language and region |
 | Theme | `lychee-theme` (the shell watches `~/.config/lychee/theme`) | Settings, Compass, Setup |
 | Name, login, start, splash, language, keyboard, Wi-Fi country, fan, USB current, forgetting changes at restart (overlay file system) | `lychee-system` | Settings, Setup (through `lychee-setup`) |
 | Boot order, bootloader updates, backup of the home folder | `lychee-boot` | Settings → Startup and Backup |
@@ -138,7 +139,7 @@ A page that exists already is reused (one QML component), not built a second tim
 | Performance | Temperature, fan, USB current limit, forgetting changes at restart (overlay file system) | rc-gui |
 | Startup | Desktop or console, splash screen; what the Pi starts from and the boot order; the bootloader version and its updates; speed profiles, extra hardware and rotation while starting | rc-gui, raspi-config (Boot Order, Bootloader Version), `rpi-eeprom-update` |
 | Backup | The home folder to a USB drive, and back | — |
-| Language and region | Language, time zone, keyboard, Wi-Fi country | rc-gui, rasputin |
+| Language and region | Language, a 24 or 12-hour clock, the first day of the week, time zone, keyboard, Wi-Fi country | rc-gui, rasputin |
 | Appearance | Theme, your own themes (change colours, add, save, remove), light or dark, text size, background, the Dock, the Wastebasket | pipanel (our own themes) |
 | Mouse and keyboard | Speed, double-click, natural scrolling, left-handed, tap to click, pointer size, key repeat | rasputin |
 | Accessibility | High contrast, text and pointer size, magnifier, screen reader, on-screen keyboard, sticky and slow keys | — |
@@ -296,6 +297,8 @@ The shell and all our own apps support the same languages as Raspberry Pi OS and
 
 A translation file is a flat list of `"English": "translation"`; for a plural the value is `["singular", "plural"]`. The language comes from `LANGUAGE`, `LC_ALL`, `LC_MESSAGES` or `LANG`, as set in Raspberry Pi OS: for `nl_NL.UTF-8` Lychee tries `nl_NL.json`, then `nl.json`, and a text without a translation stays English. Dates, days, months and decimal commas follow the system language through Qt.
 
+**Clock and first day of the week.** Settings → Language and region keeps a 24 or 12-hour clock and the first day of the week (Monday, Saturday or Sunday) per person in `~/.config/lychee/formats.json`; *Automatic*, also without the file, does what the language does. The shell reads it in `shell/Formats.qml` and applies a change at once: the top bar, the calendar (the week's number is that of its Thursday, so it is right with any first day), setting the time by hand, notifications and the lock screen. It passes the clock on to GTK apps (`clock-format` of GNOME and the GTK file windows, so GNOME Calendar follows it) and, through `lychee-system greeter-clock`, to the login screen, which has one clock for everybody: the one chosen last. Python apps use `time_format()` in `apps/common/lychee_app.py` (Market's time of the last automatic update). Not covered: the first day of the week in GNOME Calendar and the dates in Files, which follow the language.
+
 Adding a language means copying `nl.json` to, say, `de.json` in both `i18n` folders and translating the values. `tools/i18n-check.py` shows what is still missing or no longer used.
 
 Dutch is the first translation.
@@ -425,7 +428,6 @@ Everything still to do is in one list (§7.1); what is finished is in §7.2.
 |---|---|---|---|---|---|
 | 13 | **VPN** | Add, connect and remove WireGuard and OpenVPN connections, also by importing the provider's file | Settings → Network (NetworkManager) | Opus (keys and a root helper) | planned |
 | 14 | **Firewall** | A switch that turns a firewall on and off, keeping what you switched on (SSH, VNC, sharing) reachable | Settings → Network, a root helper | Opus (security) | planned |
-| 15 | **Date and time formats** | 24-hour clock or not, first day of the week | Settings → Language and region; the clock in `shell/` | Sonnet | planned |
 | 16 | **Online accounts** | Accounts for mail and calendar: sign in once, the apps use it (research first) | Settings, a new page | Opus (stores passwords and sign-ins) | planned |
 | 17 | **Family controls** | Limits for a child's account (research first) | Settings → Users and groups | Opus (security) | planned |
 | 20 | **AI assistant** | An AI harness (an assistant that can also carry out tasks: read and change files, run commands, use tools) as an app, with a window and a command in the terminal. Proposal: [goose](https://github.com/aaif-goose/goose) (Apache-2.0, Linux Foundation's Agentic AI Foundation), which has an app and a CLI for any model provider, as `.deb` for arm64 and amd64 (about 125 MB; the CLI is a separate download). Alternative: [OpenCode](https://github.com/anomalyco/opencode) (MIT), more aimed at programming. First research and test on the Pi 5: whether it starts with the Pi's 16 KB memory pages, memory use, and how to install and update it (it is not in Debian's apt). Optional, installed through Market, never a dependency. The user chooses the model: an online service with their own key, or Ollama on a stronger computer in the network (models on the Pi itself are slow). It asks before it changes or runs something, and never gets password-free root. Also for x86-64 (item 29) | Market; a Dock and Compass entry; `apps/` only if it needs a setup page | Opus (research first; it runs commands and holds keys) | planned |
@@ -474,6 +476,7 @@ The numbered items (10 was split into 13 to 17):
 | 19 | **Own themes** | Changing, saving, sharing and importing themes ([themes.md](themes.md)) | 0.17.0 |
 | 21 | **Setup on a fresh card** | The release candidate on a freshly written card: Wi-Fi from the file on the boot partition, then Setup from start to finish (language, time zone, the first person) | 1.0.0-rc.1 |
 | 31 | **A Wastebasket that shows when it is full** | On the desktop and in the Dock the picture changes when something is in the Wastebasket, also when Files fills or empties it; one count for both (`Trash.qml`) | 1.1.0 |
+| 15 | **Date and time formats** | A 24 or 12-hour clock and the first day of the week (Settings → Language and region), for the top bar, calendar, lock and login screen and GTK apps; automatic follows the language | 1.2.0 |
 
 ---
 

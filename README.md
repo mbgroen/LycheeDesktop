@@ -28,7 +28,7 @@ The Dock holds your favourite apps and the apps that are open. Right-click an ap
 
 ### Calendar and the quick panel
 
-Click the clock for a calendar with week numbers and the time settings; a click on a day opens Calendar on that day. The pill at the top right opens the **quick panel**: Wi-Fi, Do not disturb, Bluetooth, dark mode, sound (choose the speakers, AirPlay speakers too), brightness on a touch display, remote access (SSH, VNC, Raspberry Pi Connect), how the Pi is doing, a row with Settings, lock, log out, restart and turn off, and your notifications. When updates are waiting, an icon appears in that pill.
+Click the clock for a calendar with week numbers and the time settings; a click on a day opens Calendar on that day. A 24 or 12-hour clock and the day your week starts on are in Settings → Language and region. The pill at the top right opens the **quick panel**: Wi-Fi, Do not disturb, Bluetooth, dark mode, sound (choose the speakers, AirPlay speakers too), brightness on a touch display, remote access (SSH, VNC, Raspberry Pi Connect), how the Pi is doing, a row with Settings, lock, log out, restart and turn off, and your notifications. When updates are waiting, an icon appears in that pill.
 
 | Calendar | Quick panel |
 |---|---|
@@ -102,6 +102,12 @@ With the keyboard: type to search, the arrow keys choose a page, Enter opens it,
 | Drives | Backup |
 |---|---|
 | ![Settings: Drives](docs/screenshots/settings-drives.png) | ![Settings: Backup](docs/screenshots/settings-backup.png) |
+
+**Language and region** has the language, keyboard and time zone, a 24 or 12-hour clock and the first day of the week.
+
+| Language and region |
+|---|
+| ![Settings: Language and region](docs/screenshots/settings-region.png) |
 
 **Startup** shows what the Pi starts from and in which order, and does what you would otherwise change in `config.txt` by hand: a faster processor (with a warning about cooling), rotation while starting, a faster SSD connection, and extra hardware such as a sound card, an infrared receiver or a clock module, each with an explanation.
 

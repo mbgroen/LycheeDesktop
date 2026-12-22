@@ -12,6 +12,7 @@
 #   lychee-system wifi-country NL             the country for Wi-Fi rules
 #   lychee-system languages                   make the languages of Lychee usable (login screen)
 #   lychee-system greeter-theme Kiwi [dark]   the theme of the login screen (the last one chosen), light or dark
+#   lychee-system greeter-clock auto|12|24   the clock of the login screen
 #   lychee-system greeter-theme - [dark] <file   the same, for an own theme: its theme file on stdin
 #   lychee-system usb-current limited|unlimited   Pi 5: more current for USB devices
 #   lychee-system overlay on|off             forget all changes at each restart (overlay file system)
@@ -32,7 +33,7 @@ themes="$here/../../share/lychee/apps/common/themes.py"
 # partition cannot be written. The apps have a text for the answer "overlay".
 overlay_now() { [ "$(findmnt -no FSTYPE / | tail -n 1)" = overlay ]; }
 if overlay_now; then
-    case "${1:-}" in overlay|languages|greeter-theme) ;; *) no overlay ;; esac
+    case "${1:-}" in overlay|languages|greeter-theme|greeter-clock) ;; *) no overlay ;; esac
 fi
 # The real system disk while the overlay is on, mounted read-only by overlayroot
 LOWER="${LYCHEE_SYSTEM_LOWER:-/media/root-ro}"     # sudo does not pass this on: only for tests
@@ -108,6 +109,12 @@ case "${1:-}" in
   greeter-theme)
     # It checks the name, or every colour of an own theme, and writes /var/lib/lychee/greeter
     python3 -I -B "$themes" greeter "$value" "${3:-light}" ;;
+  greeter-clock)
+    # The clock of the login screen: the choice made last on the desktop
+    case "$value" in auto|12|24) ;; *) no "Choose auto, 12 or 24." ;; esac
+    install -d -m 755 /var/lib/lychee
+    printf '%s\n' "$value" > /var/lib/lychee/greeter-clock
+    chmod 644 /var/lib/lychee/greeter-clock ;;
   keyboard)
     echo "$value" | grep -Eq '^[a-z]{2,10}$' || no "Unknown keyboard layout."
     sed -n '/^! layout/,/^ *$/p' /usr/share/X11/xkb/rules/evdev.lst | grep -q "^  $value " || no "Unknown keyboard layout."
@@ -144,7 +151,7 @@ case "${1:-}" in
   *)
     echo "Usage: lychee-system hostname NAME | login automatic|password | start desktop|console" >&2
     echo "       | splash on|off | language xx_XX.UTF-8 | keyboard LAYOUT | wifi-country XX" >&2
-    echo "       | languages | greeter-theme NAME|- [light|dark]" >&2
+    echo "       | languages | greeter-theme NAME|- [light|dark] | greeter-clock auto|12|24" >&2
     echo "       | overlay on|off | usb-current limited|unlimited | fan off | fan GPIO TEMP" >&2
     exit 2 ;;
 esac

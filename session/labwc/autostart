@@ -31,5 +31,5 @@ fi
 export LYCHEE_DIR
 echo "$LYCHEE_DIR" > "$state/dir"
 # The shell watches these files, so they should be there (empty: the defaults)
-mkdir -p "$HOME/.config/lychee" && touch "$HOME/.config/lychee/wallpaper"
+mkdir -p "$HOME/.config/lychee" && touch "$HOME/.config/lychee/wallpaper" "$HOME/.config/lychee/formats.json"
 qs -p "$LYCHEE_DIR/shell" > "$state/shell.log" 2>&1 &

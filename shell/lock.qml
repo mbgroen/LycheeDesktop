@@ -148,7 +148,7 @@ ShellRoot {
                     spacing: 2
                     Text {
                         anchors.horizontalCenter: parent.horizontalCenter
-                        text: Qt.formatTime(clock.date, "HH:mm")
+                        text: Formats.time(clock.date)
                         font { family: root.font; pixelSize: 76; weight: Font.Bold }
                         color: root.ink
                     }

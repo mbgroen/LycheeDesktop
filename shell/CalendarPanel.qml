@@ -90,13 +90,21 @@ PanelWindow {
                         Row {
                             spacing: 2
                             Text {
-                                text: Qt.formatTime(clock.date, "HH:mm")
+                                text: Formats.hourMinute(clock.date)
                                 color: Theme.ink
                                 font { family: Theme.font; pixelSize: 34; weight: Font.DemiBold }
                             }
                             Text {
                                 text: Qt.formatTime(clock.date, ":ss")
                                 color: Theme.accent
+                                font { family: Theme.font; pixelSize: Math.round(16 * Theme.textScale); weight: Font.DemiBold }
+                                anchors.baseline: parent.children[0].baseline
+                            }
+                            Text {
+                                visible: Formats.hour12
+                                leftPadding: 4
+                                text: Formats.ampm(clock.date)
+                                color: Theme.inkMuted
                                 font { family: Theme.font; pixelSize: Math.round(16 * Theme.textScale); weight: Font.DemiBold }
                                 anchors.baseline: parent.children[0].baseline
                             }
@@ -192,14 +200,13 @@ PanelWindow {
                                 font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale); weight: Font.DemiBold }
                             }
                             Repeater {
-                                model: [1, 2, 3, 4, 5, 6, 0].map(d => root.locale.dayName(d, Locale.ShortFormat))
+                                model: [0, 1, 2, 3, 4, 5, 6].map(i => (Formats.firstDay + i) % 7)
                                 Text {
-                                    required property string modelData
-                                    required property int index
+                                    required property int modelData      // 0 = Sunday
                                     width: parent.cell
-                                    text: modelData
+                                    text: root.locale.dayName(modelData, Locale.ShortFormat)
                                     horizontalAlignment: Text.AlignHCenter
-                                    color: index >= 5 ? Theme.accentDark : Theme.inkMuted
+                                    color: modelData === 0 || modelData === 6 ? Theme.accentDark : Theme.inkMuted
                                     font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale); weight: Font.DemiBold }
                                 }
                             }
@@ -207,7 +214,7 @@ PanelWindow {
 
                         // The weeks
                         Repeater {
-                            model: TimeSettings.monthGrid(root.viewYear, root.viewMonth)
+                            model: TimeSettings.monthGrid(root.viewYear, root.viewMonth, Formats.firstDay)
                             Row {
                                 id: weekRow
                                 required property var modelData
@@ -225,7 +232,6 @@ PanelWindow {
                                     Item {
                                         id: day
                                         required property var modelData
-                                        required property int index
                                         width: weekRow.cell; height: 34
                                         readonly property bool inMonth: modelData.getMonth() === root.viewMonth
                                         readonly property bool isToday: modelData.toDateString() === clock.date.toDateString()
@@ -238,7 +244,7 @@ PanelWindow {
                                             anchors.centerIn: parent
                                             text: day.modelData.getDate()
                                             opacity: day.inMonth ? 1 : 0.3
-                                            color: day.isToday ? "white" : day.index >= 5 ? Theme.accentDark : Theme.ink
+                                            color: day.isToday ? "white" : day.modelData.getDay() % 6 === 0 ? Theme.accentDark : Theme.ink
                                             font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: day.isToday ? Font.Bold : Font.Normal }
                                         }
                                         MouseArea {
@@ -302,24 +308,25 @@ PanelWindow {
                             property string error: ""
                             onVisibleChanged: if (visible) {
                                 dateField.text = Qt.formatDate(clock.date, "dd-MM-yyyy");
-                                timeField.text = Qt.formatTime(clock.date, "HH:mm");
+                                timeField.text = Formats.time(clock.date);
                                 error = "";
                             }
                             function apply() {
                                 const d = dateField.text.trim().match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/);
-                                const t = timeField.text.trim().match(/^(\d{1,2})[:.](\d{2})$/);
+                                // 14:30, or 2:30 pm
+                                const t = timeField.text.trim().match(/^(\d{1,2})[:.](\d{2})(?:\s*([ap])\.?(?:m\.?)?)?$/i);
                                 if (!d) { error = I18n.tr("Date as %1").arg(I18n.tr("dd-mm-yyyy")); return; }
-                                if (!t || +t[1] > 23 || +t[2] > 59) { error = I18n.tr("Time as %1").arg(I18n.tr("hh:mm")); return; }
+                                if (!t || +t[1] > 23 || +t[2] > 59 || (t[3] && (+t[1] < 1 || +t[1] > 12))) { error = I18n.tr("Time as %1").arg(Formats.hour12 ? I18n.tr("h:mm AM or PM") : I18n.tr("hh:mm")); return; }
                                 const pad = n => String(n).padStart(2, "0");
                                 error = "";
-                                TimeSettings.setTime(d[3] + "-" + pad(d[2]) + "-" + pad(d[1]), pad(t[1]) + ":" + t[2]);
+                                TimeSettings.setTime(d[3] + "-" + pad(d[2]) + "-" + pad(d[1]), pad(t[3] ? +t[1] % 12 + (t[3].toLowerCase() === "p" ? 12 : 0) : t[1]) + ":" + t[2]);
                             }
                             Row {
                                 anchors.verticalCenter: parent.verticalCenter
                                 x: 28
                                 spacing: 8
-                                Field { id: dateField; width: 112; hint: I18n.tr("dd-mm-yyyy"); onAccepted: manual.apply() }
-                                Field { id: timeField; width: 66; hint: I18n.tr("hh:mm"); onAccepted: manual.apply() }
+                                Field { id: dateField; width: Formats.hour12 ? 100 : 112; hint: I18n.tr("dd-mm-yyyy"); onAccepted: manual.apply() }
+                                Field { id: timeField; width: Formats.hour12 ? 84 : 66; hint: Formats.hour12 ? I18n.tr("h:mm AM or PM") : I18n.tr("hh:mm"); onAccepted: manual.apply() }
                                 Rectangle {
                                     width: setLabel.implicitWidth + 24; height: 32; radius: 16
                                     color: setMouse.containsMouse ? Theme.accentDeep : Theme.accent

@@ -20,6 +20,9 @@ Window {
     readonly property color card: colors.card
     readonly property var loc: Qt.locale(greeter.language.split(".")[0])
     property date now: new Date()
+    // 12 or 24 hours: the last choice on the desktop, else as the language writes it
+    readonly property bool hour12: clockChoice === "12" || (clockChoice !== "24"
+        && /a/i.test(loc.timeFormat(Locale.ShortFormat).replace(/'[^']*'/g, "")))
     Timer { interval: 1000; running: true; repeat: true; onTriggered: win.now = new Date() }
 
     // ---- the landscape (as the desktop draws it) ---------------------------
@@ -33,7 +36,7 @@ Window {
         spacing: 2
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
-            text: win.now.toLocaleTimeString(win.loc, "HH:mm")
+            text: Qt.formatTime(win.now, win.hour12 ? "h:mm AP" : "HH:mm")
             font.family: "Inter"; font.pixelSize: 76; font.weight: Font.Bold; color: win.ink
         }
         Text {

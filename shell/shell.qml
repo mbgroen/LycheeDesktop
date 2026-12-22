@@ -10,6 +10,13 @@ import Quickshell.Io
 import Quickshell.Wayland
 
 ShellRoot {
+    // The clock of Settings → Language and region, also for GTK apps and the login screen
+    Component.onCompleted: Formats.apply()
+    Connections {
+        target: Formats
+        function onClockChanged() { Formats.apply() }
+    }
+
     // Change the theme from a terminal:  qs -p <folder> ipc call theme set Kiwi
     IpcHandler {
         target: "theme"
