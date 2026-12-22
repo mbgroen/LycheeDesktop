@@ -4,8 +4,9 @@
 #   curl -fsSL https://mbgroen.github.io/LycheeDesktop/install.sh | sudo sh
 #   sudo sh install.sh lychee-desktop_<version>_all.deb     (a package you have)
 #
-# With a .deb file, lychee-apps (the basic apps) of the same version is installed
-# too when it lies next to it; otherwise it comes from the package source.
+# With a .deb file, lychee-pi (what only a Raspberry Pi needs) of the same version must lie
+# next to it. lychee-apps (the basic apps) is installed too when it lies there; otherwise
+# it comes from the package source.
 #
 # Lychee Desktop is made for Raspberry Pi OS Lite: it brings everything it
 # needs itself and becomes the desktop of the Pi.
@@ -21,10 +22,13 @@ if [ -n "$deb" ]; then
     [ -f "$deb" ] || { echo "Package not found: $deb" >&2; exit 1; }
     case "$deb" in /*) ;; *) deb="./$deb" ;; esac
 fi
-apps=""
+pi="" apps=""
 if [ -n "$deb" ]; then
-    apps="$(printf '%s\n' "$deb" | sed 's|lychee-desktop_\([^/]*\)$|lychee-apps_\1|')"
-    [ "$apps" != "$deb" ] && [ -f "$apps" ] || apps=""
+    beside() { printf '%s\n' "$deb" | sed "s|lychee-desktop_\([^/]*\)\$|$1_\1|"; }
+    pi="$(beside lychee-pi)"
+    [ "$pi" != "$deb" ] && [ -f "$pi" ] || { echo "Put lychee-pi of the same version next to $deb." >&2; exit 1; }
+    apps="$(beside lychee-apps)"
+    [ -f "$apps" ] || apps=""
 fi
 
 . /etc/os-release
@@ -60,8 +64,8 @@ if [ -z "$deb" ] && [ ! -f /etc/apt/sources.list.d/lychee.sources ]; then
 fi
 
 apt-get update -qq
-DEBIAN_FRONTEND=noninteractive apt-get install -y "${deb:-lychee-desktop}" ${apps:+"$apps"}
+DEBIAN_FRONTEND=noninteractive apt-get install -y "${deb:-lychee-desktop}" "${pi:-lychee-pi}" ${apps:+"$apps"}
 
 echo
-echo "Lychee Desktop is installed. Restart the Pi to start it: sudo reboot"
+echo "Lychee Desktop is installed. Restart the computer to start it: sudo reboot"
 echo "Updates come with: sudo apt update && sudo apt upgrade"
