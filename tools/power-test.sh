@@ -22,7 +22,8 @@ pkill_test() {
         grep -qz "^XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR$" /proc/$p/environ 2>/dev/null && kill $p
     done
 }
-WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER=pixman labwc >/dev/null 2>&1 &
+# TEST-1 stands for a real screen: the shell leaves NOOP and HEADLESS ones on
+WLR_BACKENDS=headless WLR_HEADLESS_OUTPUTS=0 LABWC_FALLBACK_OUTPUT=TEST-1 WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER=pixman labwc >/dev/null 2>&1 &
 labwc=$!
 for i in $(seq 30); do d=$(ls $XDG_RUNTIME_DIR | grep -m1 "^wayland-[0-9]*$"); [ -n "$d" ] && break; sleep 0.2; done
 export WAYLAND_DISPLAY=$d QT_QPA_PLATFORM=wayland LYCHEE_TEST=1 LYCHEE_LOCK_SECONDS=1 LYCHEE_DIR=$code

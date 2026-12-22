@@ -132,6 +132,8 @@ Wijzig je **wachtwoord** en kies of de Pi erom vraagt bij het starten. Met *Toch
 <!-- pages: power -->
 Kies na hoeveel tijd het scherm uitgaat, wanneer om je wachtwoord wordt gevraagd en wat de **aan/uit-knop** doet. De knop een paar seconden ingedrukt houden zet de Pi altijd uit. **Super+L** vergrendelt het scherm meteen.
 
+Bij een Pi zonder beeldscherm, die je via VNC gebruikt, valt er niets uit te zetten: het scherm blijft aan en vergrendelt wel op het gekozen moment.
+
 ## Taal en regio
 <!-- pages: region -->
 Kies de **taal** voor menu's, datums en getallen, het **toetsenbord**, de **tijdzone** en het wifi-land. De datum en tijd zet je in de kalender onder de klok.
