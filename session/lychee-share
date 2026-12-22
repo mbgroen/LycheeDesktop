@@ -1,0 +1,285 @@
+#!/usr/bin/python3
+"""Shares folders with a Mac or PC (Samba) for the Settings app of Lychee Desktop.
+Runs as root via sudo (see lychee-share.sudoers) and checks every value.
+
+    lychee-share install                     install Samba, turned off until "on"
+    lychee-share on | off                    start or stop sharing, also after a restart
+    lychee-share password                    your password for sharing; on stdin
+    lychee-share add NAME PATH read|write    share one of your folders
+    lychee-share access NAME read|write      look only, or change files too
+    lychee-share remove NAME                 stop sharing a folder (the files stay)
+    lychee-share prune                       forget people who are gone (used by lychee-users)
+
+Why this is safe without a password: you can only share folders you can open
+yourself (in your home folder, or on a drive in /media, /mnt or /srv, and not
+hidden), only you can log in to them, and Samba opens the files as you, never as root. The password for
+sharing is kept by Samba and is never the login password: "unix password sync"
+is off, since with it a changed Samba password would change the login password.
+
+The shares are in /var/lib/lychee/shares.json (Settings reads it), from which
+/etc/samba/lychee.conf is made. smb.conf itself only gets a line that includes it.
+"""
+
+import fcntl
+import json
+import os
+import pwd
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+STATE = Path("/var/lib/lychee/shares.json")
+CONF = Path("/etc/samba/lychee.conf")
+MAIN = Path("/etc/samba/smb.conf")
+DEFAULT = Path("/usr/share/samba/smb.conf")     # smb.conf as Debian ships it
+PLACES = ("/media", "/mnt", "/srv")             # besides the home folder: where drives are
+MARK = "# Lychee Desktop: the folders shared in Settings"
+INCLUDE = f"{MARK}\ninclude = {CONF}\n"
+NAME = re.compile(r"\w(?:[\w .-]{0,58}\w)?")     # letters of any language, no [ ] % / \
+RESERVED = {"global", "homes", "printers", "print$", "ipc$", "admin$"}
+ENV = {"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "LC_ALL": "C.UTF-8", "DEBIAN_FRONTEND": "noninteractive"}
+
+
+def fail(text, code=2):
+    print(text, file=sys.stderr)
+    sys.exit(code)
+
+
+def run(*args, stdin=None, check=True, timeout=60):
+    r = subprocess.run(args, input=stdin, capture_output=True, text=True, env=ENV, timeout=timeout)
+    if check and r.returncode != 0:
+        fail(r.stderr.strip() or r.stdout.strip() or "That was refused.", 1)
+    return r
+
+
+def caller():
+    """The person who asks: sudo sets SUDO_UID itself."""
+    try:
+        p = pwd.getpwuid(int(os.environ.get("SUDO_UID", "")))
+    except (ValueError, KeyError):
+        fail("Run this with sudo, as yourself.")
+    if not 1000 <= p.pw_uid < 60000:
+        fail("Only a person can share folders.")
+    return p
+
+
+def write(path, text):
+    new = path.with_name(path.name + ".new")
+    new.write_text(text, encoding="utf-8")
+    new.chmod(0o644)
+    new.replace(path)
+
+
+def load():
+    try:
+        state = json.loads(STATE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        state = {}
+    return {"shares": state.get("shares", []), "people": state.get("people", {})}
+
+
+def prune(state):
+    """Forgets people who are gone, so somebody new with the same name gets nothing."""
+    def here(name, uid):
+        try:
+            return pwd.getpwnam(name).pw_uid == uid
+        except KeyError:
+            return False
+    for name, uid in list(state["people"].items()):
+        if not here(name, uid):
+            run("pdbedit", "-x", "-u", name, check=False)
+            del state["people"][name]
+    state["shares"] = [s for s in state["shares"] if here(s["owner"], s["uid"])]
+
+
+def main_conf():
+    """smb.conf without our lines."""
+    try:
+        return MAIN.read_text(encoding="utf-8", errors="surrogateescape").replace("\n" + INCLUDE, "")
+    except OSError:
+        return ""
+
+
+def config(state, own_homes):
+    out = ["# Made by Lychee Desktop (Settings → Remote access). Changes here are overwritten.",
+           "[global]",
+           "   map to guest = never",
+           "   unix password sync = no",
+           "   disable netbios = yes",
+           "   smb ports = 445",
+           "   multicast dns register = yes",
+           "   load printers = no",
+           "   disable spoolss = yes"]
+    if not own_homes:      # Debian's own smb.conf shares every home folder and the printers
+        for section in ("homes", "printers", "print$"):
+            out += [f"[{section}]", "   available = no", "   browseable = no"]
+    for s in state["shares"]:
+        out += [f"[{s['name']}]",
+                f"   path = {s['path']}",
+                f"   valid users = {s['owner']}",
+                f"   read only = {'no' if s['write'] else 'yes'}",
+                "   browseable = yes",
+                "   guest ok = no",
+                "   create mask = 0644",
+                "   directory mask = 0755"]
+        if not s["path"].startswith(("/media/", "/mnt/")):     # FAT and exFAT cannot keep what a Mac adds
+            out += ["   vfs objects = streams_xattr"]
+    return "\n".join(out) + "\n"
+
+
+def apply(state):
+    """Writes the settings, checks them with Samba itself, and puts them to use."""
+    prune(state)
+    rest = main_conf()
+    try:
+        own_homes = rest.strip() != DEFAULT.read_text(encoding="utf-8", errors="surrogateescape").strip()
+    except OSError:
+        own_homes = True
+    old = CONF.read_text(encoding="utf-8") if CONF.exists() else None
+    write(CONF, config(state, own_homes))
+    r = run("testparm", "-s", str(CONF), check=False)
+    if r.returncode != 0:
+        if old is not None:
+            write(CONF, old)
+        fail(r.stderr.strip() or "Samba does not accept this.", 1)
+    if not MAIN.exists() or MAIN.read_text(encoding="utf-8", errors="surrogateescape") != rest + "\n" + INCLUDE:
+        new = MAIN.with_name("smb.conf.lychee-new")
+        new.write_text(rest + "\n" + INCLUDE, encoding="utf-8", errors="surrogateescape")
+        new.chmod(0o644)
+        new.replace(MAIN)
+    STATE.parent.mkdir(exist_ok=True)
+    write(STATE, json.dumps(state, ensure_ascii=False, indent=1) + "\n")
+    if run("systemctl", "is-active", "smbd", check=False).returncode == 0:
+        run("smbcontrol", "all", "reload-config", check=False)
+
+
+def others():
+    """The names of shares made outside Lychee, in small letters."""
+    return {m.strip().lower() for m in re.findall(r"^\s*\[([^\]\n]+)\]", main_conf(), re.M)}
+
+
+def folder(person, path):
+    """The real folder, looked up as the person, or an error."""
+    if not path.startswith("/") or path != path.strip() or re.search(r'[\x00-\x1f\x7f%\\"]', path):
+        fail("This folder has a character in its name that cannot be shared.")
+    os.setgroups(os.getgrouplist(person.pw_name, person.pw_gid))
+    os.setegid(person.pw_gid)
+    os.seteuid(person.pw_uid)
+    try:
+        real = os.path.realpath(path)
+        home = os.path.realpath(person.pw_dir)
+        os.listdir(real)
+    except OSError:
+        fail("You cannot open this folder.")
+    finally:
+        os.seteuid(0)
+        os.setegid(0)
+        os.setgroups([])
+    if real != real.strip() or re.search(r'[\x00-\x1f\x7f%\\"]', real):
+        fail("This folder has a character in its name that cannot be shared.")
+    for root in (home, *PLACES):
+        if real.startswith(root + "/"):
+            if any(part.startswith(".") for part in real[len(root) + 1:].split("/")):
+                fail("A hidden folder cannot be shared.")
+            return real
+    fail("Choose a folder inside your home folder, or a drive.")
+
+
+def mine(state, person, name):
+    for s in state["shares"]:
+        if s["name"] == name and s["owner"] == person.pw_name:
+            return s
+    fail("You do not share a folder with that name.")
+
+
+def level(text):
+    if text not in ("read", "write"):
+        fail("Say read or write.")
+    return text == "write"
+
+
+def main():
+    if os.geteuid() != 0:
+        fail("Run this with sudo.", 1)
+    args = sys.argv[1:]
+    cmd = args[0] if args else ""
+
+    STATE.parent.mkdir(exist_ok=True)
+    lock = open("/run/lychee-share.lock", "w")
+    fcntl.flock(lock, fcntl.LOCK_EX)
+
+    if cmd == "install" and len(args) == 1:
+        # Without the recommended packages: those are for a Windows domain, and change how people log in
+        had = Path("/usr/sbin/smbd").exists()
+        run("apt-get", "-y", "-q", "--no-install-recommends", "-o", "DPkg::Lock::Timeout=120",
+            "-o", "Dpkg::Options::=--force-confdef", "-o", "Dpkg::Options::=--force-confold",
+            "install", "samba", "avahi-daemon", timeout=1800)
+        if not had:
+            run("systemctl", "disable", "--now", "smbd", "nmbd", check=False)
+        apply(load())
+        return
+
+    if not Path("/usr/sbin/smbd").exists():
+        if cmd == "prune":
+            return
+        fail("Samba is not installed.", 4)
+    state = load()
+
+    if cmd == "prune" and len(args) == 1:
+        if STATE.exists():
+            apply(state)
+        return
+    person = caller()
+    me = person.pw_name
+
+    if cmd == "on" and len(args) == 1:
+        if state["people"].get(me) != person.pw_uid:
+            fail("Choose a password for sharing first.")
+        apply(state)
+        run("systemctl", "disable", "--now", "nmbd", check=False)     # only for Windows XP and older
+        run("systemctl", "enable", "smbd")
+        run("systemctl", "restart", "smbd")
+
+    elif cmd == "off" and len(args) == 1:
+        run("systemctl", "disable", "--now", "smbd")
+
+    elif cmd == "password" and len(args) == 1:
+        secret = sys.stdin.readline().rstrip("\n")
+        if not 8 <= len(secret) <= 127:
+            fail("Use at least 8 characters.")
+        apply(state)
+        run("smbpasswd", "-s", "-a", me, stdin=f"{secret}\n{secret}\n")
+        state["people"][me] = person.pw_uid
+        apply(state)
+
+    elif cmd == "add" and len(args) == 4:
+        name, path, write_too = args[1], folder(person, args[2]), level(args[3])
+        if not NAME.fullmatch(name):
+            fail("Use letters, digits, spaces, - and _ in the name.")
+        taken = {s["name"].lower() for s in state["shares"]}
+        if name.lower() in taken | RESERVED | others():
+            fail("There is a shared folder with that name already.")
+        if any(s["path"] == path and s["owner"] == me for s in state["shares"]):
+            fail("This folder is shared already.")
+        if len(state["shares"]) >= 50:
+            fail("That is too many shared folders.")
+        state["shares"].append({"name": name, "path": path, "owner": me, "uid": person.pw_uid, "write": write_too})
+        apply(state)
+
+    elif cmd == "access" and len(args) == 3:
+        mine(state, person, args[1])["write"] = level(args[2])
+        apply(state)
+        run("smbcontrol", "smbd", "close-share", args[1], check=False)    # who is connected gets it at once
+
+    elif cmd == "remove" and len(args) == 2:
+        state["shares"].remove(mine(state, person, args[1]))
+        apply(state)
+        run("smbcontrol", "smbd", "close-share", args[1], check=False)
+
+    else:
+        fail(__doc__.strip())
+
+
+if __name__ == "__main__":
+    main()

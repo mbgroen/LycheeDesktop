@@ -63,7 +63,7 @@ Window {
               words: qsTr("wifi wi-fi internet ip address name hidden ethernet"),
               icon: "M10 3h4v4h-4zM4 17h4v4H4zM16 17h4v4h-4zM12 7v5M6 17v-5h12v5" },
             { key: "access", file: "Access.qml", label: qsTr("Remote access"),
-              words: qsTr("ssh vnc raspberry pi connect remote desktop"),
+              words: qsTr("ssh vnc raspberry pi connect remote desktop share folder samba smb mac windows file sharing"),
               icon: "M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01M2 9a15 15 0 0 1 20 0" }
         ] },
         { label: qsTr("Apps and storage"), pages: [
@@ -131,6 +131,7 @@ Window {
     Connections { target: performance; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: printers; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: network; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
+    Connections { target: sharing; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: drives; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: accessibility; function onFailed(t) { win.say(t, true) } }
     Connections { target: defaults; function onFailed(t) { win.say(t, true) } }

@@ -1,0 +1,4 @@
+# Lets users in the sudo group share their own folders from Settings in Lychee
+# Desktop without a password. The helper checks every value, and only shares
+# folders of the person who asks, for that person.
+%sudo ALL=(root) NOPASSWD: /usr/libexec/lychee/lychee-share install, /usr/libexec/lychee/lychee-share on, /usr/libexec/lychee/lychee-share off, /usr/libexec/lychee/lychee-share password, /usr/libexec/lychee/lychee-share add *, /usr/libexec/lychee/lychee-share access *, /usr/libexec/lychee/lychee-share remove *

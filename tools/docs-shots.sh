@@ -12,7 +12,7 @@ set -euo pipefail
 ALL="desktop compass shelf-search calendar quick-panel themes dark high-contrast lock-screen login setup
      market pi-lab pi-lab-projects music
      settings settings-appearance settings-power settings-notifications settings-sound settings-bluetooth settings-accessibility
-     settings-drives settings-backup settings-network settings-printers settings-users"
+     settings-drives settings-backup settings-network settings-access settings-printers settings-users"
 [ $# -gt 0 ] || set -- $ALL
 shots="$*"
 
@@ -57,7 +57,7 @@ desk=$HOME/Desktop; mkdir -p "$desk/Holiday photos"; echo "Buy milk" > "$desk/Sh
 # The autostart of the Lychee session starts the shell
 headless $code/session/labwc
 sleep 8
-for page in overview appearance power notifications sound bluetooth accessibility drives backup network printers users; do
+for page in overview appearance power notifications sound bluetooth accessibility drives backup network access printers users; do
     name=settings-$page; [ $page = overview ] && name=settings
     app $name 6 python3 -B $there/docs-settings.py $code $page
 done
