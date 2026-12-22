@@ -15,6 +15,7 @@
 #
 # Adds two package sources: Lychee's own, for updates through apt, and
 # Debian's trixie-backports, for Quickshell. Nothing else comes from backports.
+# On a PC also Debian's firmware (non-free-firmware), when it is not there yet.
 set -eu
 
 web=https://mbgroen.github.io/LycheeDesktop/apt
@@ -104,6 +105,26 @@ fi
 
 # (stdin is this script itself when it comes through a pipe, so nothing else may read it)
 apt-get update -qq </dev/null
+# The firmware of Wi-Fi, Bluetooth, graphics and sound is in a part of Debian of its own.
+# Debian's installer turns that on, but not every Debian has it. (Not from backports:
+# those are for Quickshell only.)
+if [ "$own" = lychee-pc ] && ! apt-cache madison firmware-iwlwifi | grep -Eq ' (trixie|stable)/non-free-firmware '; then
+    echo "Adding Debian's firmware (non-free-firmware)…"
+    cat > /etc/apt/sources.list.d/debian-firmware.sources <<EOF
+Types: deb
+URIs: http://deb.debian.org/debian/
+Suites: trixie trixie-updates
+Components: non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.pgp
+
+Types: deb
+URIs: http://security.debian.org/debian-security/
+Suites: trixie-security
+Components: non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.pgp
+EOF
+    apt-get update -qq </dev/null
+fi
 # A settings file that is there already and differs stays: nobody can answer a question here
 DEBIAN_FRONTEND=noninteractive apt-get install -y -o Dpkg::Options::=--force-confdef \
     -o Dpkg::Options::=--force-confold "${deb:-lychee-desktop}" "${owndeb:-$own}" ${apps:+"$apps"} </dev/null
