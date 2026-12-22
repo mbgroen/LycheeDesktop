@@ -186,6 +186,8 @@ def main():
             fail("This person is logged in. They have to log out first.")
         # deluser also removes their personal group when nobody else is in it
         run("deluser", *(["--remove-home"] if args[2] == "delete" else []), p.pw_name)
+        # Their shared folders and password for sharing go too
+        run(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lychee-share"), "prune")
 
     elif cmd in ("join", "leave") and len(args) == 3:
         p, group = person(args[1]), joinable(args[2])

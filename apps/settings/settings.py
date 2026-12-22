@@ -6,7 +6,8 @@ helpers in /usr/libexec/lychee (lychee-system, lychee-access, lychee-time), whic
 use raspi-config, so Raspberry Pi OS stays in charge of how a setting is made.
 Screens are set with wlr-randr and kept with kanshi; mouse, keyboard and
 keyboard shortcuts go into the labwc settings through session/lychee-labwc;
-printers are CUPS, managed through the helper lychee-printers.
+printers are CUPS, managed through the helper lychee-printers; shared folders are
+Samba, through lychee-share (sharing.py).
 """
 
 import csv
@@ -35,6 +36,7 @@ from lychee_app import HELPERS, IS_PI5, Theme, _, load_window, make_app, pi_mode
 from boot import Boot   # noqa: E402
 from devices import BluetoothDevices, Sound   # noqa: E402
 from drives import DefaultApps, Drives   # noqa: E402
+from sharing import Sharing   # noqa: E402
 
 CONFIG = Path.home() / ".config" / "lychee"
 
@@ -1849,7 +1851,7 @@ def main():
         "accessibility": Accessibility(), "input": Input(), "shortcuts": Shortcuts(), "printers": Printers(), "lock": Lock(), "notifications": Notifications(),
         "performance": Performance(), "boot": Boot(), "about": About(), "network": Network(), "users": Users(),
         "sound": Sound(), "bluetooth": BluetoothDevices(),
-        "defaults": DefaultApps(), "drives": Drives(),
+        "defaults": DefaultApps(), "drives": Drives(), "sharing": Sharing(),
         "startPage": start,
     })
     return run_app(app, engine)

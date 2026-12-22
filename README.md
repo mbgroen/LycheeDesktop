@@ -99,6 +99,10 @@ With the keyboard: type to search, the arrow keys choose a page, Enter opens it,
 |---|---|
 | ![Settings: Drives](docs/screenshots/settings-drives.png) | ![Settings: Backup](docs/screenshots/settings-backup.png) |
 
+**Remote access** turns on SSH and VNC, and shares folders with a Mac or PC: choose a folder from your home folder or a USB drive, whether others may only look or also change files, and a password that is only for sharing. The Pi then shows in the Finder under Network; on Windows, type `\\` and the name of the Pi in the address bar of Explorer.
+
+![Settings: Remote access](docs/screenshots/settings-access.png)
+
 **Network** shows the Pi's address with a QR code and the Wi-Fi networks it knows. **Printers** adds a printer it finds on the network or on USB, and shows its ink. **Users and groups** adds and removes people; an administrator unlocks it with their own password.
 
 | Network | Printers |

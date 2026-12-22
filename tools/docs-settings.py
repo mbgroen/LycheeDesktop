@@ -150,5 +150,15 @@ class PretendUsers(settings.Users):
         pass
 
 
+class PretendSharing(settings.Sharing):
+    def refresh(self):
+        def share(name, place, write):
+            return {"name": name, "place": place, "write": write, "missing": False}
+        self._state = {"installed": True, "on": True, "password": True, "user": "pi", "address": "raspberrypi.local",
+                       "shares": [share("Documents", "Documents", True), share("Holiday photos", "Pictures › Holiday photos", False)]}
+        self.changed.emit()
+
+
 settings.Network, settings.Printers, settings.Users = PretendNetwork, PretendPrinters, PretendUsers
+settings.Sharing = PretendSharing
 sys.exit(settings.main())
