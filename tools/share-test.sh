@@ -85,11 +85,10 @@ try:
     check("access: look", helper("access", "Test één", "read").returncode == 0)
     time.sleep(1)
     check("… and writing is refused", not smb("Test één", "put /tmp/lychee-up.txt up2.txt"))
-    names = sh("avahi-browse", "-rpt", "_smb._tcp").stdout if os.path.exists("/usr/bin/avahi-browse") else None
-    print("     found by Finder:", "avahi-browse is missing" if names is None else bool(names))
 
     print("-- the login password")
     sh("smbpasswd", "-r", "127.0.0.1", "-U", WHO, "-s", input=f"{SECRET}\n{OTHER}\n{OTHER}\n")
+    check("the password for sharing can be changed over the network", smb("Test look", "ls", OTHER) and not smb("Test look", "ls"))
     check("changing the password over the network leaves the login password alone", shadow() == before)
     helper("password", stdin=SECRET + "\n")
     check("and so does Settings", shadow() == before)

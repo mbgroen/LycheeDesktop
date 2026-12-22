@@ -71,7 +71,7 @@ SettingsPage {
         title: qsTr("Share folders on the network")
         hint: !page.share.on ? qsTr("Open folders of this Pi on a Mac or PC in your network.")
               : qsTr("Mac: Finder → Network, or Go → Connect to Server: %1. Windows: type %2 in the address bar of Explorer. Log in as %3 with the password for sharing.")
-                .arg("smb://" + page.share.address).arg("\\\\" + page.share.address).arg(page.share.user)
+                .arg("smb://" + page.share.address).arg("\\\u2060\\\u2060" + page.share.address).arg(page.share.user)   // \u2060: no new line here
         Switch {
             objectName: "share"
             on: page.share.on
@@ -85,17 +85,17 @@ SettingsPage {
         hint: page.typing ? qsTr("At least 8 characters. Choose another one than your login password.")
               : page.share.password ? qsTr("Only for shared folders; your login password stays as it is.")
               : qsTr("Not chosen yet. You need it on the other computer.")
-        Btn {
-            visible: !page.typing
-            label: page.share.password ? qsTr("Change…") : qsTr("Choose…")
-            onClicked: page.askPassword(false)
-        }
-        Column {
-            visible: page.typing
+        Column {       // hidden things in a Column take no room
             spacing: 8
-            Field { id: pw; placeholderText: qsTr("Password"); onAccepted: again.forceActiveFocus() }
-            Field { id: again; placeholderText: qsTr("Password again"); onAccepted: save.clicked() }
+            Btn {
+                visible: !page.typing
+                label: page.share.password ? qsTr("Change…") : qsTr("Choose…")
+                onClicked: page.askPassword(false)
+            }
+            Field { id: pw; visible: page.typing; placeholderText: qsTr("Password"); onAccepted: again.forceActiveFocus() }
+            Field { id: again; visible: page.typing; placeholderText: qsTr("Password again"); onAccepted: save.clicked() }
             Row {
+                visible: page.typing
                 anchors.right: parent.right
                 spacing: 8
                 Btn { label: qsTr("Cancel"); onClicked: page.endPassword() }
@@ -119,11 +119,13 @@ SettingsPage {
                 spacing: 8
                 Seg {
                     anchors.verticalCenter: parent.verticalCenter
+                    width: Math.round(230 * Math.max(1, theme.textScale))
                     options: [{ value: "read", label: qsTr("Look only") }, { value: "write", label: qsTr("Change files") }]
                     value: modelData.write ? "write" : "read"
                     onPicked: v => { if (v !== value) sharing.setWrite(modelData.name, v === "write"); }
                 }
                 Btn {
+                    anchors.verticalCenter: parent.verticalCenter
                     label: page.removing === modelData.name ? qsTr("Stop sharing?") : qsTr("Stop")
                     primary: page.removing === modelData.name
                     onClicked: {

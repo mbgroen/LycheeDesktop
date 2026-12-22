@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Market
+Name[nl]=Markt
+Comment=Find, install and update software
+Comment[nl]=Software zoeken, installeren en bijwerken
+Exec=python3 @DIR@/market.py
+Icon=@DIR@/market.svg
+Categories=System;PackageManager;
+Keywords=apps;software;install;store;market;packages;updates;apt;
+Keywords[nl]=apps;software;installeren;winkel;markt;pakketten;updates;bijwerken;apt;
+StartupWMClass=lychee-market

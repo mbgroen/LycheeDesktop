@@ -1,0 +1,26 @@
+# The printers CUPS has, in one request to cupsd (ipptool -c, one CSV line
+# each). Much faster than lpstat and lpoptions, which look for printers on the
+# network first and take a second each.
+{
+	NAME "printers"
+	OPERATION CUPS-Get-Printers
+	GROUP operation
+	ATTR charset attributes-charset utf-8
+	ATTR language attributes-natural-language en
+	ATTR keyword requested-attributes printer-name,printer-info,printer-make-and-model,device-uri,printer-state,printer-state-reasons,printer-type,printer-is-temporary,marker-names,marker-levels,marker-low-levels,marker-colors,marker-types
+	STATUS successful-ok
+	STATUS client-error-not-found
+	DISPLAY printer-name
+	DISPLAY printer-info
+	DISPLAY printer-make-and-model
+	DISPLAY device-uri
+	DISPLAY printer-state
+	DISPLAY printer-state-reasons
+	DISPLAY printer-type
+	DISPLAY printer-is-temporary
+	DISPLAY marker-names
+	DISPLAY marker-levels
+	DISPLAY marker-low-levels
+	DISPLAY marker-colors
+	DISPLAY marker-types
+}
