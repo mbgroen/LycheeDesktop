@@ -1,10 +1,10 @@
 Package: lychee-desktop
 Architecture: all
-Version: 0.8.30~202612212052.5501c5b
+Version: 0.11.0~202612220907.047cbe0
 Priority: optional
 Section: x11
 Maintainer: Lychee Desktop <46729648+mbgroen@users.noreply.github.com>
-Installed-Size: 1964
+Installed-Size: 2140
 Depends: quickshell (>= 0.3),
  labwc,
  xwayland,
@@ -27,6 +27,7 @@ Depends: quickshell (>= 0.3),
  libnotify-bin,
  xdg-user-dirs,
  xdg-utils,
+ xdg-desktop-portal-gtk,
  shared-mime-info,
  udisks2,
  dosfstools,
@@ -75,16 +76,17 @@ Recommends: rpi-connect,
  python3-smbus2,
  python3-gpiozero,
  geany | code,
+ wvkbd,
  chromium,
  rpi-chromium-mods,
  mousepad,
  vlc
-Filename: pool/main/l/lychee-desktop/lychee-desktop_0.8.30~202612212052.5501c5b_all.deb
-Size: 218744
-MD5sum: 21761a8bb24a3d12665b9f57ab356dd6
-SHA1: f06482d96c638bf759233cc72e404ecbc02283b2
-SHA256: 36d70f1f9c9aa819daf5ba1236c23fa0149d5bab7630f9666f31280f2d6659c4
-SHA512: 14d2e72ce27f7be8b5534dc2d1d6c4d42cf71227d6069fd3c34059c267697e9eb6d6112ecf009007da3748ca51ef16b9e4a44acb1086c3fb4efa48f9a6c83a14
+Filename: pool/main/l/lychee-desktop/lychee-desktop_0.11.0~202612220907.047cbe0_all.deb
+Size: 242948
+MD5sum: 88a22c7427d574c70a05fd310fbdb3e3
+SHA1: 767266e7fa846aa9339abefa233f354ee16a38b1
+SHA256: e727944fd7b621b9ea5664bebc12670f0903ec5503a9e0e512a9454670993f21
+SHA512: bd9db1297e5e07c2ba6eabac243887f4d0a750ea4994f36931b9046f30b107d557ef2d4861311f6eadc5af3e52ec4587b4f19bf36dc5e540d62227afae5b5d14
 Homepage: https://github.com/mbgroen/LycheeDesktop
 Description: Lychee Desktop, a playful desktop for Raspberry Pi OS Lite
  A desktop for the Raspberry Pi 4 and newer: the labwc window manager with
