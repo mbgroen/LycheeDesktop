@@ -44,9 +44,11 @@ A pin map of the GPIO header that shows what each pin does and lets you use it a
 
 ### Market
 
-Find, install and remove software: the apps from Debian's catalogue, Raspberry Pi's own apps and a list of recommended ones. Updates for everything on the Pi are one button away, and **Advanced** shows every package for those who want it.
+Find, install and remove software: the apps from Debian's catalogue, Raspberry Pi's own apps and a list of recommended ones. **Updates** is the one place for everything: Raspberry Pi OS and your apps, Lychee Desktop itself and the Pi's bootloader, with your applications and the system listed apart and a button to update just one of the two, or **Update all**. It can also install updates every day by itself. **Advanced** shows every package for those who want it.
 
 ![Market](docs/screenshots/market.png)
+
+![Market's Updates page: the bootloader, Lychee Desktop and other updates, with a switch for automatic updates](docs/screenshots/market-updates.png)
 
 ### Music
 

@@ -1,0 +1,107 @@
+"""Run by tools/update-test.sh on the Pi: python3 update-test.py <lychee folder>."""
+import importlib.machinery
+import importlib.util
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+code = Path(sys.argv[1])
+sys.path[:0] = [str(code / "apps/market"), str(code / "apps/common")]
+import market  # noqa: E402
+
+failed = []
+
+
+def check(what, got, want):
+    print(("ok   " if got == want else "FAIL ") + what + ("" if got == want else f": {got!r}, not {want!r}"))
+    if got != want:
+        failed.append(what)
+
+
+def load_helper():
+    loader = importlib.machinery.SourceFileLoader("helper", str(code / "session/lychee-packages"))
+    module = importlib.util.module_from_spec(importlib.util.spec_from_loader("helper", loader))
+    loader.exec_module(module)
+    return module
+
+
+# ---- a newer kernel means: restart ----
+installed = ["6.18.41+rpt-rpi-2712", "6.18.41+rpt-rpi-v8", "6.18.65+rpt-rpi-v8"]
+check("newer kernel of this kind", market.newer_kernel("6.18.34+rpt-rpi-2712", installed), True)
+check("newer kernel of another kind only", market.newer_kernel("6.18.41+rpt-rpi-2712", installed), False)
+
+# ---- applications and system ----
+sources = {"vlc": "vlc", "vlc-plugin-base": "vlc", "libc6": "glibc"}
+group = lambda p: market.update_group(p, {"vlc"}, {"vlc": "1"}, sources)
+check("an application", group("vlc"), "apps")
+check("part of an application", group("vlc-plugin-base"), "apps")
+check("the system", group("libc6"), "system")
+
+# ---- the bootloader ----
+tmp = Path(tempfile.mkdtemp())
+market.BOOTLOADER_WAITS = tmp / "waits"
+answer = ["BOOTLOADER: update available\n CURRENT: x (1793836800)\n  LATEST: y (1796169600)\n", 1]
+real_run = subprocess.run
+market.subprocess.run = lambda *a, **k: subprocess.CompletedProcess(a, answer[1], answer[0], "")
+check("bootloader update", market.bootloader(), {"from": "2026-11-05", "to": "2026-12-02", "waiting": False})
+answer[1] = 0
+check("bootloader up to date", market.bootloader(), {})
+market.BOOTLOADER_WAITS.touch()
+check("bootloader waits for a restart", market.bootloader()["waiting"], True)
+market.subprocess.run = real_run
+
+# ---- updating only some packages ----
+helper = load_helper()
+calls, marks = [], [{"libfoo", "other"}, {"other"}]
+helper.is_installed = lambda n: n in ("vlc", "libfoo")
+helper.would_remove = lambda a: set()
+helper.auto_marked = lambda: marks.pop(0)
+helper.say = lambda *a: None
+helper.run_apt = lambda args, *a: calls.append(args)
+helper.subprocess.run = lambda args, **k: calls.append(args)
+helper.update(["vlc", "libfoo"])
+check("updates only the named ones", calls[0], ["install", "--only-upgrade", "vlc", "libfoo"])
+check("keeps the automatic mark", calls[1], ["apt-mark", "auto", "libfoo"])
+for bad in ("vlc-", "--reinstall", "notthere"):
+    try:
+        helper.update([bad])
+        check("refuses " + bad, "done", "refused")
+    except SystemExit:
+        check("refuses " + bad, "refused", "refused")
+helper.subprocess.run = real_run
+
+# ---- the automatic update ----
+helper = load_helper()
+helper.LAST = str(tmp / "lib/auto-update.json")
+market.AUTO_LAST = Path(helper.LAST)
+helper.say = lambda *a: None
+ran = []
+helper.refresh = lambda: ran.append("refresh")
+helper.upgrade = lambda: ran.append("upgrade")
+out = ["Inst a [1] (2)\nInst b (1)\nConf a\n"]
+helper.subprocess.run = lambda *a, **k: subprocess.CompletedProcess(a, 0, out[0], "")
+helper.auto_run()
+check("installs what is waiting", ran, ["refresh", "upgrade"])
+check("notes the number", json.loads(Path(helper.LAST).read_text())["count"], 2)
+ran.clear()
+out[0] = ""
+helper.auto_run()
+check("nothing waiting, nothing installed", ran, ["refresh"])
+
+
+def broken():
+    helper.fail("apt-get failed", 1)
+
+
+helper.refresh = broken
+try:
+    helper.auto_run()
+except SystemExit:
+    pass
+check("notes that it failed", json.loads(Path(helper.LAST).read_text())["ok"], False)
+market.subprocess.run = real_run
+check("Market reads the note", market.automatic_updates()["last"]["ok"], False)
+
+sys.exit(1 if failed else 0)

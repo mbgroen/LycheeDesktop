@@ -106,11 +106,11 @@ Window {
                         }
                     }
                     Rectangle {   // how many updates there are
-                        visible: modelData.key === "updates" && market.updates.length > 0
+                        visible: modelData.key === "updates" && market.updateCount > 0
                         anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
                         width: Math.max(22, countText.implicitWidth + 12); height: 20; radius: 10
                         color: theme.accent
-                        Text { id: countText; anchors.centerIn: parent; text: market.updates.length; color: "white"; font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); font.weight: Font.Bold }
+                        Text { id: countText; anchors.centerIn: parent; text: market.updateCount; color: "white"; font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); font.weight: Font.Bold }
                     }
                     MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: win.choose(modelData.key) }
                 }

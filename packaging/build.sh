@@ -48,6 +48,12 @@ rm -f "$share/session/lychee-firstnet.service"
 install -D -m 644 "$src/session/lychee-slowkeys.service" "$root/usr/lib/systemd/system/lychee-slowkeys.service"
 rm -f "$share/session/lychee-slowkeys.service"
 
+# Automatic updates (Market, Updates turns them on)
+for unit in lychee-update.service lychee-update.timer; do
+    install -D -m 644 "$src/session/$unit" "$root/usr/lib/systemd/system/$unit"
+    rm -f "$share/session/$unit"
+done
+
 # Login screen (or Setup on the first start of an image), menu, icons
 install -D -m 644 "$src/session/lychee.desktop" "$root/usr/share/wayland-sessions/lychee.desktop"
 install -D -m 644 "$src/session/lychee-greeter.desktop" "$root/usr/share/xgreeters/lychee-greeter.desktop"
