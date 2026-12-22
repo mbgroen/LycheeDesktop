@@ -39,14 +39,16 @@ The first plan was a distribution of its own, based on Debian. On 16 December 20
 
 ### 2.1 PCs and laptops (planned)
 
-Lychee Desktop will also run on PCs and laptops with an AMD64 (x86-64) processor. Only the first preparation is built (*Ask what the computer has*, below); the steps are in the [backlog](backlog.md#pc). The base there is a plain **Debian 13 (trixie) without a desktop**. Where the desktop packages underneath Lychee come from is still open, and is decided with a trial of both (PC1):
+Lychee Desktop will also run on PCs and laptops with an AMD64 (x86-64) processor. Only the first preparation is built (*Ask what the computer has*, below); the steps are in the [backlog](backlog.md#pc). Only 64-bit: Debian 13 has no installer for 32-bit PCs any more. The PC version belongs to **Lychee Desktop 2**.
 
-| | A. Debian with Raspberry Pi's package source added (tried first) | B. Debian only |
+**The base is a plain Debian 13 (trixie) without a desktop, with packages from Debian only** (decided on 22 December 2026). Raspberry Pi also publishes packages for PCs, and adding that source was the other choice (route A, to be tried first until then). It is not used:
+
+| | Debian only (chosen) | With Raspberry Pi's package source added (not chosen) |
 |---|---|---|
-| For | The same packages and versions as on the Pi, so one set to build for and test: labwc 0.20.2, `rpd-common`, the Pixtrix theme and icons, the wallpapers | Nothing of Raspberry Pi on a PC; one source less that can change under us |
-| Against | Brings Pi things along (`rpd-common` needs `raspi-config`); how well they look after it for PCs is not known; with both sources, apt must be told which one wins for shared packages | labwc 0.8.3, and a replacement for every package below |
+| For | Looked after by Debian, for PCs, with security updates; nothing of Raspberry Pi on a PC; one source less that can change under us | The same packages and versions as on the Pi: labwc 0.20.2, `rpd-common`, the Pixtrix theme and icons, the wallpapers |
+| Against | labwc 0.8.3, and a replacement for every package under *Known differences* | Raspberry Pi makes its system for its own computers first, so how long and how well the PC packages are looked after is uncertain; brings Pi things along (`rpd-common` needs `raspi-config`) |
 
-Raspberry Pi's source is no complete system for a PC: the kernel, graphics drivers and Chromium come from Debian in both cases.
+On a Raspberry Pi nothing changes: there the base stays Raspberry Pi OS Lite.
 
 **One project.** The shell, apps and themes are QML and Python and the same everywhere, so there is one repository, one `develop` and one version number. The packages become:
 
@@ -78,7 +80,7 @@ What that hides now: without GPIO pins Pi Lab (Dock and Compass) and the case fa
 
 - *Raspberry Pi's source for amd64:* 888 packages, against 1533 for arm64; those in both have the same version, except three. Everything `lychee-desktop` depends on is there or in Debian (Quickshell 0.3 from trixie-backports, as on the Pi).
 - *In neither for amd64:* `pi-bluetooth` and `rpicam-apps-core`, which we only recommend and a PC does not need.
-- *Not in Debian itself* (what route B has to replace): `rpd-common`, `pixtrix-theme`, `pixtrix-icons`, `rpd-wallpaper`, `rpd-wallpaper-trixie`, `raspi-config-core`, `raspi-utils-core`, `python3-lgpio`; and a labwc newer than 0.8.3 if ours needs it.
+- *Not in Debian itself* (what a PC needs a replacement for): `rpd-common`, `pixtrix-theme`, `pixtrix-icons`, `rpd-wallpaper`, `rpd-wallpaper-trixie`, `raspi-config-core`, `raspi-utils-core`, `python3-lgpio`; and a labwc newer than 0.8.3 if ours needs it.
 - *Settings through `raspi-config`:* name, language, keyboard, Wi-Fi country, automatic login, SSH and VNC may need the Debian way on a PC, also when `raspi-config` is installed (PC3).
 
 ### Why not KDE Plasma or GNOME?
@@ -522,7 +524,7 @@ What is still to do and what is done is in the [backlog](backlog.md), in three l
 - [x] **Code editor: Geany, or VS Code when it is installed** (instead of Thonny) — 16 December 2026
 - [x] **Every app of our own gets a help with screenshots, built into the app so it works offline, from Markdown files that are also readable on GitHub** — 17 December 2026
 - [x] **PCs and laptops (AMD64) in the same project:** one version number, packages `lychee-pi` and `lychee-pc` next to the shared one, and three backlog lists; a plain Debian 13 underneath (§2.1) — 22 December 2026
-- [ ] On a PC: Raspberry Pi's package source next to Debian's, or Debian only (decided with PC1, §2.1)
+- [x] **On a PC: Debian only**, without Raspberry Pi's package source, because it is uncertain how well the PC packages there are looked after; for Lychee Desktop 2 (§2.1) — 22 December 2026
 - [x] **First test PC: a real laptop** (Dell Latitude E6420, UEFI, Intel), not a virtual machine, so battery, lid and sleep can be tested; Debian 13 is put on it from a distance ([Testing on a PC](testing-on-the-pc.md)) — 22 December 2026
 - [ ] Which laptop to test battery, lid and sleep on (from step 2 of the PC list)
 - [ ] A domain name for the package repository (optional)

@@ -1,7 +1,7 @@
 #!/bin/sh
-# The rehearsal of a remote Debian install, on the computer that will get it
-# (Ubuntu or Debian, UEFI, GRUB, a netinst disc in the drive). It does not
-# partition, format or install anything.
+# A remote Debian install, on the computer that will get it (Ubuntu with UEFI
+# and GRUB, a netinst disc in the drive). Nothing here erases anything: that is
+# "lychee-go erase", in the installer.
 #
 #   sudo sh on-laptop.sh prepare   make the installer and add it to GRUB
 #   sudo sh on-laptop.sh restart   restart into it, once
@@ -12,10 +12,11 @@ set -eu
 umask 077
 
 here=$(cd "$(dirname "$0")" && pwd)
-dir=/boot/lychee-rehearsal
+# On the EFI partition, which stays: the installer must survive the old system.
+dir=/boot/efi/lychee-install
 custom=/boot/grub/custom.cfg
-entry=lychee-rehearsal
-mark="# lychee-rehearsal"
+entry=lychee-install
+mark="# lychee-install"
 
 fail() { echo "STOPPED: $*" >&2; exit 1; }
 [ "$(id -u)" = 0 ] || fail "run this with sudo"
@@ -36,6 +37,9 @@ current() { efibootmgr | sed -n 's/^BootCurrent: *//p'; }
 
 prepare() {
     check
+    for tool in dpkg-deb cpio xz openssl; do
+        command -v "$tool" >/dev/null || fail "$tool is not installed"
+    done
     disc=$(findmnt -n -l -o TARGET /dev/sr0 2>/dev/null | head -n1 || true)
     mounted=
     if [ -z "$disc" ]; then
@@ -48,45 +52,49 @@ prepare() {
     field() { nmcli --escape no -s -g "$1" connection show "$con"; }
     [ "$(field 802-11-wireless-security.key-mgmt)" = wpa-psk ] ||
         fail "only a Wi-Fi network with a WPA2 password works"
-    keys=/home/${SUDO_USER:?run this with sudo}/.ssh/authorized_keys
+    user=${SUDO_USER:?run this with sudo}
+    esp=$(findmnt -n -o UUID /boot/efi) && [ -n "$esp" ] || fail "no EFI partition on /boot/efi"
+    # The recipe in build-installer.sh only uses one of this size again.
+    [ "$(lsblk -bno SIZE "$(findmnt -n -o SOURCE /boot/efi)")" -ge 500000000 ] ||
+        fail "the EFI partition is smaller than 500 MB"
+
+    echo "Choose the password for $user on Debian (you need it for sudo; nothing shows while you type)."
+    trap 'stty echo' EXIT
+    stty -echo
+    while :; do
+        printf 'New password: '
+        read -r one
+        printf '\nThe same again: '
+        read -r two
+        echo
+        [ -n "$one" ] && [ "$one" = "$two" ] && break
+        echo "Not the same, or empty. Once more."
+    done
+    stty echo
+    trap - EXIT
+    hash=$(printf '%s\n' "$one" | openssl passwd -6 -stdin)
+    one= two=
 
     rm -rf "$dir"
     echo "Making the installer (about a minute)..."
+    # Swap a little larger than the memory, so that hibernation can be tested.
     ESSID=$(field 802-11-wireless.ssid) PSK=$(field 802-11-wireless-security.psk) \
-        IFACE=$iface NAME=$(hostname) KEYS=$keys \
+        IFACE=$iface NAME=$(hostname) KEYS=/home/$user/.ssh/authorized_keys \
+        PRODUCT=$(cat /sys/class/dmi/id/product_name) ESP_UUID=$esp \
+        USERNAME=$user USERHASH=$hash TIMEZONE=$(timedatectl show -P Timezone) \
+        SWAP_MB=$(awk '/^MemTotal/ { print int($2 * 1.024 / 1000 + 1024) }' /proc/meminfo) \
         sh "$here/build-installer.sh" "$disc" "$dir" >/dev/null
     [ -n "$mounted" ] && umount "$mounted" && rmdir "$mounted"
-
-    uuid=$(findmnt -nr -o UUID --target "$dir")
-    [ -n "$uuid" ] || fail "cannot tell GRUB which disk $dir is on"
-    # GRUB sees the file system, not the folder it is mounted on.
-    path=$dir
-    mountpoint -q /boot && path=/lychee-rehearsal
-    cat >"$custom" <<GRUB
-$mark
-menuentry 'Lychee rehearsal (Debian installer, changes nothing)' --id $entry {
-    insmod part_gpt
-    insmod ext2
-    search --no-floppy --fs-uuid --set=root $uuid
-    set gfxpayload=keep
-    linux  $path/vmlinuz auto=true priority=critical panic=30 ---
-    initrd $path/initrd.gz
-}
-GRUB
+    { echo "$mark"; cat "$dir/once.cfg"; } >"$custom"
     chmod 644 "$custom"
     grub-script-check "$custom" || fail "the GRUB entry is not right"
+    grub-script-check "$dir/rescue.cfg" || fail "the GRUB entry is not right"
+    sync
 
     echo
-    echo "Ready. Nothing starts differently yet."
+    echo "Ready. Nothing starts differently yet, and nothing has been erased."
     echo "  Network: $iface"
     echo "  Back to: UEFI entry $(current) ($(efibootmgr | sed -n "s/^Boot$(current)\*\? *//p" | cut -f1))"
-    modprobe iTCO_wdt 2>/dev/null || true
-    sleep 1
-    if [ -c /dev/watchdog ]; then
-        echo "  Hardware watchdog: present"
-    else
-        echo "  Hardware watchdog: none (only the timer in the installer)"
-    fi
 }
 
 restart() {
@@ -97,7 +105,7 @@ restart() {
     order=$(efibootmgr | sed -n 's/^BootOrder: *//p')
     rest=$(echo "$order" | tr ',' '\n' | grep -vx "$back" | paste -sd, -)
 
-    echo "This restarts the computer now. It comes back by itself, at the latest after 30 minutes."
+    echo "This restarts the computer now. Without a go-ahead it comes back by itself after 30 minutes."
     printf 'Type yes to restart: '
     read -r answer
     [ "$answer" = yes ] || fail "not restarted"

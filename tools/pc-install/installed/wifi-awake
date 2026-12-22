@@ -1,0 +1,4 @@
+#!/bin/sh
+# Wi-Fi power saving off, so SSH stays responsive.
+[ -d "/sys/class/net/$IFACE/wireless" ] || exit 0
+iw dev "$IFACE" set power_save off || true

@@ -2,28 +2,28 @@
 
 The PC trial (backlog PC1) runs on a real laptop, so battery, lid and sleep can be tested too. Debian 13 is put on it from a distance: the laptop runs Ubuntu, is reached over SSH and has the netinst disc in its drive.
 
-## Rehearsal: can the installer be reached?
+## Installing Debian from a distance
 
-Before anything is wiped, the laptop restarts once into the Debian installer, joins Wi-Fi, accepts a login and goes back to Ubuntu. Nothing is partitioned or installed. The scripts are in `tools/pc-rehearsal/`.
+The laptop restarts once into the Debian installer, which joins Wi-Fi, takes a login over SSH and then waits. Only after `lychee-go erase` does it erase anything; without that it goes back to Ubuntu, so everything up to that point is also a rehearsal. The result is Debian 13 without a desktop. The scripts are in `tools/pc-install/`.
 
-It needs: UEFI without Secure Boot, GRUB, a Wi-Fi network with a WPA2 password that works before anyone logs in, the mains adapter, and your public key in `~/.ssh/authorized_keys` on the laptop.
+It needs: Ubuntu with UEFI without Secure Boot, one disk with an EFI partition of at least 500 MB, a Wi-Fi network with a WPA2 password that works before anyone logs in, the mains adapter, and your public key in `~/.ssh/authorized_keys` on the laptop.
 
 1. Copy the scripts, from this repository on your own computer:
 
    ```bash
-   scp -r tools/pc-rehearsal user@laptop:
+   scp -r tools/pc-install user@laptop:
    ```
 
-2. On the laptop, make the installer. It reads the Wi-Fi name and password from Ubuntu's saved connection into a file only root can read, and adds a GRUB entry. A normal restart still gives Ubuntu.
+2. On the laptop, make the installer. It asks for the password you want on Debian. The Wi-Fi name and password go from Ubuntu's saved connection straight into the installer on the EFI partition, without being shown; other users of that Ubuntu could read it there, so do not leave it longer than needed. A normal restart still gives Ubuntu.
 
    ```bash
-   sudo sh pc-rehearsal/on-laptop.sh prepare
+   sudo sh pc-install/on-laptop.sh prepare
    ```
 
 3. Restart into the installer, once:
 
    ```bash
-   sudo sh pc-rehearsal/on-laptop.sh restart
+   sudo sh pc-install/on-laptop.sh restart
    ```
 
 4. After a few minutes, log in with your key. The installer has its own SSH host key, so do not let it into your list of known computers:
@@ -32,28 +32,44 @@ It needs: UEFI without Secure Boot, GRUB, a Wi-Fi network with a WPA2 password t
    ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@laptop
    ```
 
-   Look around (`ip addr`, `grep lychee /var/log/syslog`) and go back with `reboot -f`. Do not start the installer's menu.
+   `lychee-go` shows whether it is ready, and on which computer and disk. `reboot -f` goes back to Ubuntu; there, `sudo sh pc-install/on-laptop.sh remove` takes everything away.
 
-5. Back in Ubuntu, take it all away, including the file with the Wi-Fi password:
+5. **This erases the whole disk.** Within 30 minutes, with the model that `lychee-go` showed:
 
    ```bash
-   sudo sh pc-rehearsal/on-laptop.sh remove
+   lychee-go erase "Latitude E6420"
    ```
 
-Done on the test laptop (Dell Latitude E6420) on 22 December 2026: the installer joined Wi-Fi, took the key login, reached the Debian mirror with the disk read-only, and `reboot -f` brought Ubuntu back. The hardware watchdog is there.
+   Follow it with `tail -f /var/log/syslog`. It restarts by itself into Debian.
+
+6. Log in to Debian with your key and your own user name. When all is well, take the installer away, with the Wi-Fi password in it:
+
+   ```bash
+   sudo lychee-online finish
+   ```
+
+Debian gets your user (with `sudo`, no root login), your key, the Wi-Fi network, and swap a little larger than the memory. It does not sleep when the lid is closed or nobody uses it, and Wi-Fi does not save power.
 
 ### What brings it back
 
+The installer is on the EFI partition, which is not erased. At `lychee-go erase` it becomes what the computer starts, until Debian has shown that it can be reached.
+
 | What goes wrong | What happens |
 |---|---|
-| No Wi-Fi, a question nobody can answer, no login possible | Restart after 10 minutes |
-| Nothing goes wrong but nobody comes | Restart after 30 minutes |
-| The installer hangs | The chipset's hardware watchdog restarts it within a minute |
-| The kernel crashes | Restart after 30 seconds (`panic=30`) |
-| Anything else | The entry is used once: switching off and on gives Ubuntu |
+| Before the go-ahead: no network or login for 10 minutes, or no go-ahead for 30 | Restart into Ubuntu |
+| A question or an error during the install | It stops there; SSH still works |
+| No network for 30 minutes during the install | Restart into the installer, reachable again; `lychee-go erase` starts over |
+| The power fails or the kernel crashes during the install | The same |
+| The installer hangs | The chipset's hardware watchdog restarts it within a few minutes |
+| Debian does not start | The next restart gives the installer |
+| Debian starts, but is not on the network for 10 minutes | Restart into the installer |
 
-Disks are kept read-only, and reaching the installer's disk step restarts the computer. Not covered: a kernel that hangs before the installer's first script runs; then only the power button helps.
+The disc must stay in the drive: the installer reads parts of itself from it. Not covered: a broken disc or drive, a kernel that hangs before its first script runs (switch it off and on), and a Wi-Fi network that is gone.
+
+### The test laptop
+
+Dell Latitude E6420 (Intel i5-2520M, Intel graphics, Wi-Fi Intel 6205, 16 GB, 250 GB SSD, UEFI). Debian 13.8 was put on it this way on 22 December 2026, over Wi-Fi, in eight minutes.
 
 ### Trying it without a laptop
 
-`tools/pc-rehearsal/qemu-test.sh user@laptop disc.iso` builds the installer on the laptop with no password in it and runs it in QEMU with a cable instead of Wi-Fi: the login, the read-only disk, the watchdog and the restart without a network.
+`tools/pc-install/qemu-test.sh disc.iso EFI` does all of this on a pretend computer in QEMU, with a cable instead of Wi-Fi: going back to the old system, a hanging installer, a power cut halfway, the finished Debian, and a Debian without a network. `EFI` is a copy of `/boot/efi/EFI` of an Ubuntu computer.

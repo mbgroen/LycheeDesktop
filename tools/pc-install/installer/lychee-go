@@ -1,0 +1,29 @@
+#!/bin/sh
+# In the installer, over SSH. Without a word: what it is about to do.
+#   lychee-go erase NAME    erase the disk and install Debian; NAME is the model
+. /etc/lychee-install.conf
+model=$(cat /sys/class/dmi/id/product_name 2>/dev/null)
+echo "This computer: $model"
+if [ "${1:-}" != erase ]; then
+    if [ -e /run/lychee-go ]; then echo "State: installing"
+    elif [ -e /run/lychee-waiting ]; then echo "State: ready, waiting for the go-ahead"
+    else echo "State: still starting"; fi
+    grep -q lychee.rescue /proc/cmdline && echo "Started from the EFI partition: the old system is gone"
+    echo "Disks:"
+    for d in /sys/block/sd* /sys/block/nvme* /sys/block/mmcblk*; do
+        [ -e "$d/size" ] && echo "  ${d##*/} $(($(cat "$d/size") / 2000000)) GB $(cat "$d/device/model" 2>/dev/null)"
+    done
+    grep ' lychee' /var/log/syslog | tail -n 5
+    exit 0
+fi
+[ "${2:-}" = "$model" ] || { echo "STOPPED: this is not \"${2:-}\"" >&2; exit 1; }
+[ -e /run/lychee-waiting ] || { echo "STOPPED: not ready yet, try again in a minute" >&2; exit 1; }
+rm -f /run/lychee-refused
+: >/run/lychee-go
+for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
+    sleep 1
+    [ -e /run/lychee-refused ] && { echo "STOPPED: $(cat /run/lychee-refused)" >&2; exit 1; }
+    [ -e /run/lychee-disk ] && { echo "Installing."; exit 0; }
+done
+echo "No answer from the installer: see /var/log/syslog" >&2
+exit 1
