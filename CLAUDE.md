@@ -63,7 +63,9 @@ A feature is not finished until its documentation is, in the same pull request:
   (asks for the sudo password: run it in a Terminal tab).
 - `tools/close-test.sh` checks that every app really ends when its window closes;
   `… load` measures how busy Music is. New apps end with `run_app` (`lychee_app.py`).
-- `tools/overlay-test.sh` tests the overlay file system (Performance) without a restart or password.
+- `tools/overlay-test.sh` tests the overlay file system (Performance) without a restart or password;
+  `tools/overlay-restart-test.sh on` and then `off` does it for real (restarts the Pi, asks for the
+  sudo password: ask the user first, run it in a Terminal tab).
 - `tools/docs-shots.sh` retakes every picture of the documentation, off-screen
   with pretend data (see Documentation above).
 - `tools/power-test.sh` checks notifications, lock, idle and the power button
