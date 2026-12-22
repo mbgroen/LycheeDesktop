@@ -37,6 +37,35 @@ The first plan was a distribution of its own, based on Debian. On 16 December 20
 | Package repository | **signed apt repository on GitHub Pages** | `https://mbgroen.github.io/LycheeDesktop/apt`, built and signed by GitHub Actions on every push to `main` (§5.2). |
 | Supported hardware | Pi 4, Pi 400, Pi 5, Pi 500, CM4, CM5 | What Raspberry Pi OS supports. **4 GB or more recommended.** |
 
+### 2.1 PCs and laptops (planned)
+
+Lychee Desktop will also run on PCs and laptops with an AMD64 (x86-64) processor. **Nothing of this is built yet**; the steps are in the [backlog](backlog.md#pc). The base there is a plain **Debian 13 (trixie) without a desktop**. Where the desktop packages underneath Lychee come from is still open, and is decided with a trial of both (PC1):
+
+| | A. Debian with Raspberry Pi's package source added (tried first) | B. Debian only |
+|---|---|---|
+| For | The same packages and versions as on the Pi, so one set to build for and test: labwc 0.20.2, `rpd-common`, the Pixtrix theme and icons, the wallpapers | Nothing of Raspberry Pi on a PC; one source less that can change under us |
+| Against | Brings Pi things along (`rpd-common` needs `raspi-config`); how well they look after it for PCs is not known; with both sources, apt must be told which one wins for shared packages | labwc 0.8.3, and a replacement for every package below |
+
+Raspberry Pi's source is no complete system for a PC: the kernel, graphics drivers and Chromium come from Debian in both cases.
+
+**One project.** The shell, apps and themes are QML and Python and the same everywhere, so there is one repository, one `develop` and one version number. The packages become:
+
+| Package | For | Contents |
+|---|---|---|
+| `lychee-desktop` | both | The shell, themes, session and shared apps and helpers |
+| `lychee-pi` (item 33) | Raspberry Pi | Pi Lab, Pi health, fan, boot order and bootloader, `config.txt`, and the packages of Raspberry Pi OS |
+| `lychee-pc` (item PC2) | PC | The packages a PC needs, sleep and hibernation, firmware updates |
+| `lychee-apps` | both | The basic apps, as now |
+
+**Ask what the computer has, not which processor it has** (item 32). A battery shows the battery, GPIO pins show Pi Lab, a lid shows the choice for closing it. One shared piece of code finds this out; pages and helpers do not look at the model or architecture themselves. A root helper still checks for itself that what it is asked to do can be done here.
+
+**Known differences** (package lists of 22 December 2026):
+
+- *Raspberry Pi's source for amd64:* 888 packages, against 1533 for arm64; those in both have the same version, except three. Everything `lychee-desktop` depends on is there or in Debian (Quickshell 0.3 from trixie-backports, as on the Pi).
+- *In neither for amd64:* `pi-bluetooth` and `rpicam-apps-core`, which we only recommend and a PC does not need.
+- *Not in Debian itself* (what route B has to replace): `rpd-common`, `pixtrix-theme`, `pixtrix-icons`, `rpd-wallpaper`, `rpd-wallpaper-trixie`, `raspi-config-core`, `raspi-utils-core`, `python3-lgpio`; and a labwc newer than 0.8.3 if ours needs it.
+- *Settings through `raspi-config`:* name, language, keyboard, Wi-Fi country, automatic login, SSH and VNC may need the Debian way on a PC, also when `raspi-config` is installed (PC3).
+
 ### Why not KDE Plasma or GNOME?
 
 - There are current reports of **graphics bugs with Plasma 6 under Wayland on the Pi 4 and 5**.
@@ -383,7 +412,7 @@ The image keeps the first-start setup of Raspberry Pi OS (cloud-init), so Raspbe
 
 1. ✓ Session renamed to `lychee`, Lychee as the default desktop on request (0.1.2)
 2. ✓ Lychee on Raspberry Pi OS Lite only, without the Raspberry Pi desktop or a switch, tested on a fresh Lite card (0.2.0)
-3. ✓ Settings app: our own Control Centre (§3.3). What is still missing is in the list of things to do (§7.1)
+3. ✓ Settings app: our own Control Centre (§3.3). What is still missing is in the [backlog](backlog.md)
 4. ✓ Setup app for the first start, reusing the lists and controls of Settings: language, keyboard, time zone, Wi-Fi, theme and the first person, then it logs in; tested from start to finish on a freshly written card, with the Wi-Fi file (1.0.0-rc.1)
 5. ✓ A login screen of our own (0.5.0): the last theme, the language of the person or a choice, the Pi's name, restart and turn off. A lock screen of our own (§3.2)
 6. ◐ Market for the optional apps and updates (0.6.0), with readable versions (0.6.3); `lychee-apps` with the basic apps (1.3.0)
@@ -420,67 +449,7 @@ LycheeDesktop/
 
 ## 7. Roadmap and backlog
 
-**How we work:** the owner does not program; Claude writes the code and the owner tests and decides. Small steps, each with a pull request and a test on the Pi.
-
-Everything still to do is in one list (§7.1); what is finished is in §7.2.
-
-### 7.1 To do
-
-**One item per session and per branch, built one after another:** there is one test Pi (`tools/to-pi.sh` overwrites `~/lychee`), and almost every item touches `packaging/VERSION`, the end of the `i18n/nl.json` files and `apps/settings/qml/Main.qml`. Start a session with "build backlog item N"; it needs only this section and the sections it names. The model column is a hint: Sonnet for ordinary pages, Opus for root helpers, security and anything that writes to disks. An item keeps its number: when it is merged, move it to §7.2 with its version. A new item gets the next free number.
-
-| # | Item | What | Where | Model | State |
-|---|---|---|---|---|---|
-| 13 | **VPN** | Add, connect and remove WireGuard and OpenVPN connections, also by importing the provider's file | Settings → Network (NetworkManager) | Opus (keys and a root helper) | planned |
-| 14 | **Firewall** | A switch that turns a firewall on and off, keeping what you switched on (SSH, VNC, sharing) reachable | Settings → Network, a root helper | Opus (security) | planned |
-| 16 | **Online accounts** | Accounts for mail and calendar: sign in once, the apps use it (research first) | Settings, a new page | Opus (stores passwords and sign-ins) | planned |
-| 17 | **Family controls** | Limits for a child's account (research first) | Settings → Users and groups | Opus (security) | planned |
-| 20 | **AI assistant** | An AI harness (an assistant that can also carry out tasks: read and change files, run commands, use tools) as an app, with a window and a command in the terminal. Proposal: [goose](https://github.com/aaif-goose/goose) (Apache-2.0, Linux Foundation's Agentic AI Foundation), which has an app and a CLI for any model provider, as `.deb` for arm64 and amd64 (about 125 MB; the CLI is a separate download). Alternative: [OpenCode](https://github.com/anomalyco/opencode) (MIT), more aimed at programming. First research and test on the Pi 5: whether it starts with the Pi's 16 KB memory pages, memory use, and how to install and update it (it is not in Debian's apt). Optional, installed through Market, never a dependency. The user chooses the model: an online service with their own key, or Ollama on a stronger computer in the network (models on the Pi itself are slow). It asks before it changes or runs something, and never gets password-free root. Also for x86-64 (item 29) | Market; a Dock and Compass entry; `apps/` only if it needs a setup page | Opus (research first; it runs commands and holds keys) | planned |
-| 22 | **Camera Studio** | An app for the Pi camera: live view, photo, video and timelapse | `apps/`, `picamera2` (§3.4) | Opus | planned |
-| 24 | **More languages** | Lychee in every Raspberry Pi OS language, following the system language. English and Dutch are done for the shell and all our apps | the `i18n` folders (§3.7) | Sonnet | in progress |
-| 25 | **Setup in the browser** | A captive portal: a phone or laptop that joins the Pi's own hotspot opens Setup in the browser by itself | `session/lychee-firstnet` (§5.4) | Opus | planned |
-| 26 | **Lychee in Raspberry Pi Imager** | A small list on our GitHub Pages, so Imager shows Lychee Desktop as a choice and offers its settings | §5.4 | Sonnet | planned |
-| 27 | **Public beta** | Testing with others, on a Pi 4 and a Pi 5, with every way to install on a fresh card | §5.2 to §5.4 | Sonnet | in progress: GitHub builds an image for every release, and a first test image started on a Pi 5 |
-| 28 | **AirPlay 2** | Playing on Macs, Apple TVs and HomePods. These only accept AirPlay 2 with a one-time pairing (they answer 403 to the AirPlay 1 that PipeWire's `module-raop-sink` speaks, whatever "Allow AirPlay for" says). To look into: [OwnTone](https://owntone.github.io/owntone-server/), which pairs with them, as the way the Pi's sound reaches them; its packaging for trixie; and showing them in Music and the quick panel again. For now Music and the quick panel hide them (§3.3, [AirPlay speakers](airplay.md)) | Music, the quick panel (§3.3) | Opus (research first) | planned |
-| 29 | **x86-64** | Lychee on laptops and PCs. Lychee Desktop on Debian 13 (trixie) for amd64: the Pi parts (Pi Lab, Pi health, boot order and bootloader, Performance, `raspi-config`, Raspberry Pi Connect) hidden when the machine is not a Pi, and the Pi packages optional; new for laptops: battery, suspend when the lid closes, touchpad gestures, brightness keys, several screens; installing first as a package on a bare Debian (a light install without a desktop, as with Raspberry Pi OS Lite), later from an installer on a USB stick | the whole project | Opus | planned, after the Pi version is hardened |
-| 30 | **Placing desktop icons freely** | Icons where you like, instead of in columns | the desktop in `shell/` | Sonnet | planned |
-
-**Still to decide.** The labels above the Dock icons and under the top bar icons are glass with dark text (like the top bar pills) for now. The other candidate is the theme colour (`accentDeep`) with white text, which stands out more; the choice is in `Theme.labelInk` and the label backgrounds in `AppButton.qml` and `TopBar.qml`.
-
-### 7.2 Done
-
-The first steps, from before the numbered list:
-
-- **Workshop on the Pi:** the shell with top bar, Dock, Compass, quick panel and notifications, a session of its own, and helper scripts for the test Pi.
-- **Themes:** window frames, GTK 3/4 and Qt, wallpapers, fonts, light and dark mode.
-- **Package:** `lychee-desktop` installs with `apt` on a clean Raspberry Pi OS Lite and updates through our own repository.
-- **Pi health and access:** power and temperature warnings in the quick panel; SSH, VNC, Connect, and the IP address with a QR code.
-- **Finishing the shell:** Bluetooth, brightness, pinning apps, windows in the Dock, the Wastebasket, icons on the desktop.
-- **First impression:** a login screen and lock screen of our own; Setup for the first start.
-- **Maker:** Pi Lab with pin map, PWM, interfaces and starter projects; Settings; boot order and bootloader.
-- **Market:** installing apps, and update notifications.
-- **Image:** built by GitHub for every release; Setup over Wi-Fi without a cable.
-
-The numbered items (10 was split into 13 to 17):
-
-| # | Item | Result | Version |
-|---|---|---|---|
-| 1 | **Sound and Bluetooth** | Settings pages for sound (devices, balance, volume per app) and Bluetooth (pairing, renaming, battery level) | 0.8.27 |
-| 2 | **Power, screen lock and notifications** | Settings pages for both, and the power button (no suspend: the Pi cannot) | 0.8.28 |
-| 3 | **Default apps and drives** | Default app per kind of file; mounting, ejecting and formatting drives | 0.8.29 |
-| 4 | **Accessibility** | Screen reader, magnifier, high contrast, larger text, sticky and slow keys, on-screen keyboard | 0.8.33 |
-| 5 | **Sharing a folder** | Folders shared with a Mac or PC through Samba | 0.10.0 |
-| 6 | **One update button** | apt, firmware and Lychee in one place, and automatic updates | 0.11.0 |
-| 7 | **SD card to SSD, config.txt** | Copying the system to another disk (Backup), and `config.txt` made visual (Startup) | 0.12.0 |
-| 8 | **Overlay file system** | A system that forgets changes at restart (Performance) | 0.13.0 |
-| 9 | **Help in every app** | A Help button with offline help in each app | 0.14.0 |
-| 11 | **Settings in categories** | An overview with categories and search | 0.8.34 |
-| 12 | **Make visuals look better** | The design language: one softer landscape everywhere, shadows, coloured icons, calmer windows | 0.15.0 |
-| 18 | **Settings within reach** | A button in Compass and in the bottom row of the quick panel | 0.16.0 |
-| 19 | **Own themes** | Changing, saving, sharing and importing themes ([themes.md](themes.md)) | 0.17.0 |
-| 21 | **Setup on a fresh card** | The release candidate on a freshly written card: Wi-Fi from the file on the boot partition, then Setup from start to finish (language, time zone, the first person) | 1.0.0-rc.1 |
-| 31 | **A Wastebasket that shows when it is full** | On the desktop and in the Dock the picture changes when something is in the Wastebasket, also when Files fills or empties it; one count for both (`Trash.qml`) | 1.1.0 |
-| 15 | **Date and time formats** | A 24 or 12-hour clock and the first day of the week (Settings → Language and region), for the top bar, calendar, lock and login screen and GTK apps; automatic follows the language | 1.2.0 |
-| 23 | **The `lychee-apps` metapackage** | The basic apps in a package of their own, which `lychee-desktop` recommends; on upgrade no app disappears (§5.1) | 1.3.0 |
+What is still to do and what is done is in the [backlog](backlog.md), in three lists: Shared, Raspberry Pi and PC. How a change is made, tested and released is in the [workflow](workflow.md).
 
 ---
 
@@ -512,6 +481,10 @@ The numbered items (10 was split into 13 to 17):
 - [x] **The repository is English; English is the source language of the interface** — 16 December 2026
 - [x] **Code editor: Geany, or VS Code when it is installed** (instead of Thonny) — 16 December 2026
 - [x] **Every app of our own gets a help with screenshots, built into the app so it works offline, from Markdown files that are also readable on GitHub** — 17 December 2026
+- [x] **PCs and laptops (AMD64) in the same project:** one version number, packages `lychee-pi` and `lychee-pc` next to the shared one, and three backlog lists; a plain Debian 13 underneath (§2.1) — 22 December 2026
+- [ ] On a PC: Raspberry Pi's package source next to Debian's, or Debian only (decided with PC1, §2.1)
+- [x] **First test PC: a virtual machine with a basic Debian 13**, reached over SSH with a key — 22 December 2026
+- [ ] Which laptop to test battery, lid and sleep on (from step 2 of the PC list)
 - [ ] A domain name for the package repository (optional)
 - [x] ~~Extend the themes to 5–6~~ → five built-in themes, and everyone can add their own — 22 December 2026
 - [ ] Minimum: **2 GB** or **4 GB** of memory?

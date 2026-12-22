@@ -201,7 +201,8 @@ Step by step, with what to do when something doesn't work: [Getting started with
 ## Documentation
 
 - [Getting started with the image](docs/getting-started.md): writing the card, Wi-Fi without a cable, and Setup.
-- [Technical design](docs/technical-design.md): the parts, how they fit together, and the roadmap.
+- [Technical design](docs/technical-design.md): the parts, how they fit together, and the decisions.
+- [Backlog](docs/backlog.md): what is still to do and what is done, for the Raspberry Pi and for PCs.
 - [Testing on the Pi](docs/testing-on-the-pi.md): trying changes on a Raspberry Pi.
 - [Workflow](docs/workflow.md): branches, pull requests and versions.
 - [Concept and mock-ups](https://claude.ai/artifact/Sxy8yPUpuwjBitMoq8neu1): the design Lychee Desktop grew from.
