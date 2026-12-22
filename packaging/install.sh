@@ -67,5 +67,5 @@ apt-get update -qq
 DEBIAN_FRONTEND=noninteractive apt-get install -y "${deb:-lychee-desktop}" "${pi:-lychee-pi}" ${apps:+"$apps"}
 
 echo
-echo "Lychee Desktop is installed. Restart the Pi to start it: sudo reboot"
+echo "Lychee Desktop is installed. Restart the computer to start it: sudo reboot"
 echo "Updates come with: sudo apt update && sudo apt upgrade"

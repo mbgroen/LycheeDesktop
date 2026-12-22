@@ -36,8 +36,8 @@ SettingsPage {
     }
     Setting {
         title: qsTr("Log in automatically")
-        hint: system.state.autologin ? qsTr("The Pi starts without asking for your password.")
-                                     : qsTr("The Pi asks for your password when it starts.")
+        hint: system.state.autologin ? qsTr("The computer starts without asking for your password.")
+                                     : qsTr("The computer asks for your password when it starts.")
         Switch {
             on: system.state.autologin
             opacity: system.busy === "autologin" ? 0.5 : 1
@@ -47,7 +47,7 @@ SettingsPage {
     Setting {
         visible: system.state.autologin
         title: qsTr("Ask for the password anyway")
-        hint: qsTr("Starts with the lock screen, so the Pi starts by itself but nobody else can use it.")
+        hint: qsTr("Starts with the lock screen, so the computer starts by itself but nobody else can use it.")
         Switch {
             on: lock.values.lockAtStart
             onClicked: lock.set("lockAtStart", !lock.values.lockAtStart)

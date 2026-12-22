@@ -166,7 +166,7 @@ SettingsPage {
                 visible: out.modelData.virtual
                 width: parent.width
                 wrapMode: Text.WordWrap
-                text: qsTr("The Pi has no screen right now. This is the size of the desktop you see over VNC.")
+                text: qsTr("The computer has no screen right now. This is the size of the desktop you see over VNC.")
                 font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
             }
             Setting {

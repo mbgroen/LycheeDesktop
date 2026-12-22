@@ -236,7 +236,7 @@ class Speakers(QObject):
     def _tell(self, node, result):
         name = next((s["name"] for s in self._list if self._nodes.get(s["id"]) == node), "")
         if result == "refused":
-            self.warn.emit(_("%1 does not let this Pi play. Look in its settings, or its app, for who may use AirPlay, and allow everyone in the network.").replace("%1", name))
+            self.warn.emit(_("%1 does not let this computer play. Look in its settings, or its app, for who may use AirPlay, and allow everyone in the network.").replace("%1", name))
         elif result in ("password", "wrong"):
             self.needsPassword.emit(name, node, result == "wrong")
 

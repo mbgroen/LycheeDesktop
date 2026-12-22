@@ -4,7 +4,7 @@
   {"package": "scratch3", "name": "Scratch 3", "source": "Raspberry Pi", "summary": "Programming with blocks, for children and beginners", "description": "Make stories, games and animations by snapping blocks together. On the Raspberry Pi, Scratch can also use the GPIO pins.", "categories": ["Education", "Development"], "keywords": "scratch blocks kids children programming", "homepage": "https://scratch.mit.edu"},
   {"package": "thonny"},
   {"package": "realvnc-vnc-viewer", "name": "VNC Viewer", "source": "Raspberry Pi", "summary": "See and control another computer", "description": "RealVNC Viewer shows the screen of another computer and lets you use it with your own mouse and keyboard.", "categories": ["Network"], "keywords": "vnc remote desktop viewer", "homepage": "https://www.realvnc.com"},
-  {"package": "firefox", "name": "Firefox", "source": "Raspberry Pi", "summary": "Web browser from Mozilla", "description": "The Firefox web browser, built by Raspberry Pi for the Pi.", "categories": ["Network"], "keywords": "web browser internet mozilla", "homepage": "https://www.mozilla.org/firefox/"},
+  {"package": "firefox", "name": "Firefox", "source": "Raspberry Pi", "summary": "Web browser from Mozilla", "description": "The Firefox web browser, built by Raspberry Pi.", "categories": ["Network"], "keywords": "web browser internet mozilla", "homepage": "https://www.mozilla.org/firefox/"},
   {"package": "geary"},
   {"package": "gnome-calendar"},
   {"package": "libreoffice-writer"},

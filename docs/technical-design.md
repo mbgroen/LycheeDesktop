@@ -72,6 +72,8 @@ What that hides now: without GPIO pins Pi Lab (Dock and Compass) and the case fa
 
 `LYCHEE_COMPUTER=laptop` (or `pi5`, `pi4`, `pi3`, `pc`) pretends to be another computer, for tests. Root does not listen to it.
 
+**Words that are right on every computer** (1.7.0). Interface text, translations and help say *computer*, not *Pi*. *Pi* stays only where it is about Raspberry Pi itself: its products (Raspberry Pi OS, Connect, the official power supply), models (Pi 4, Pi 5) and Pi Lab. A sentence that only fits some computers asks what the computer has: with a battery, *Turn off* does not tell you to unplug the power.
+
 **Known differences** (package lists of 22 December 2026):
 
 - *Raspberry Pi's source for amd64:* 888 packages, against 1533 for arm64; those in both have the same version, except three. Everything `lychee-desktop` depends on is there or in Debian (Quickshell 0.3 from trixie-backports, as on the Pi).
@@ -174,7 +176,7 @@ A page that exists already is reused (one QML component), not built a second tim
 | Bluetooth | Pairing, connecting, renaming, forgetting, battery level | — |
 | Network | The Pi's name and address, known and hidden Wi-Fi networks, the Wi-Fi country, a fixed address | rc-gui, rasputin |
 | Users and groups | People (standard or administrator), passwords, groups | — |
-| About this Pi | The model, the system and the versions | — |
+| About this computer | The model, the system and the versions | — |
 | Default apps | The app for web, mail, music, video, pictures, PDF and text, and for any single file type (`Gio.AppInfo`, kept in `~/.config/mimeapps.list`) | rc-gui (default browser) |
 | Drives | USB drives, sticks and memory cards: open, eject, format; what happens when one is plugged in; the drives the Pi itself uses, with their free space | — |
 | Screens | Arrangement, mirroring, the main screen, resolution, scale, rotation; the size without a monitor (VNC) | raindrop, rc-gui |

@@ -23,7 +23,7 @@ SettingsPage {
     Setting {
         title: "Bluetooth"
         hint: !page.s.available ? qsTr("This computer has no Bluetooth, or it is switched off in the boot settings.")
-            : page.s.on ? qsTr("Other devices see this Pi as “%1”.").arg(page.s.name) : qsTr("Is off.")
+            : page.s.on ? qsTr("Other devices see this computer as “%1”.").arg(page.s.name) : qsTr("Is off.")
         Switch {
             visible: page.s.available
             on: page.s.on
@@ -83,7 +83,7 @@ SettingsPage {
             Setting {
                 visible: entry.shown
                 title: qsTr("Connect by itself")
-                hint: qsTr("The device is trusted: it may connect to this Pi without asking.")
+                hint: qsTr("The device is trusted: it may connect to this computer without asking.")
                 Switch {
                     on: entry.d.trusted === true
                     onClicked: bluetooth.setTrusted(entry.d.path, !on)

@@ -8,7 +8,7 @@ What is still to do and what is done, for the Raspberry Pi and for PCs (AMD64). 
 
 | List | What belongs there | Numbers | Tested on |
 |---|---|---|---|
-| [Shared](#shared) | Useful on both kinds of computer. Built once | 13, 14, 34 … | Pi and PC (see below) |
+| [Shared](#shared) | Useful on both kinds of computer. Built once | 13, 14, 16 … | Pi and PC (see below) |
 | [Raspberry Pi](#raspberry-pi) | Only for the Pi's own hardware or image | 22, 26 … | Pi |
 | [PC](#pc) | Only for PCs and laptops, or for Debian underneath | PC1, PC2 … | PC; also a quick check on the Pi when it touches shared code |
 
@@ -18,7 +18,7 @@ What is still to do and what is done, for the Raspberry Pi and for PCs (AMD64). 
 - **The model column is a hint:** Sonnet for ordinary pages, Opus for root helpers, security and anything that writes to disks.
 - **An item keeps its number.** A new Shared or Raspberry Pi item gets the next free number (they share one series), a new PC item the next PC number. When it is merged, move it to [Done](#done) with its version.
 
-**Order:** 34 (33, before it, is done; both make room for the PC and are tested on the Pi), then PC1. What PC1 finds decides where the packages come from and may change the rest of the PC list. After that, Shared, Raspberry Pi and PC items can take turns.
+**Order:** PC1 is next (33 and 34, which made room for the PC, are done). What PC1 finds decides where the packages come from and may change the rest of the PC list. After that, Shared, Raspberry Pi and PC items can take turns.
 
 ## To do
 
@@ -33,7 +33,6 @@ What is still to do and what is done, for the Raspberry Pi and for PCs (AMD64). 
 | 20 | **AI assistant** | An AI harness (an assistant that can also carry out tasks: read and change files, run commands, use tools) as an app, with a window and a command in the terminal. Proposal: [goose](https://github.com/aaif-goose/goose) (Apache-2.0, Linux Foundation's Agentic AI Foundation), which has an app and a CLI for any model provider, as `.deb` for arm64 and amd64 (about 125 MB; the CLI is a separate download). Alternative: [OpenCode](https://github.com/anomalyco/opencode) (MIT), more aimed at programming. First research and test on the Pi 5: whether it starts with the Pi's 16 KB memory pages, memory use, and how to install and update it (it is not in Debian's apt). Optional, installed through Market, never a dependency. The user chooses the model: an online service with their own key, or Ollama on a stronger computer in the network (models on the Pi itself are slow). It asks before it changes or runs something, and never gets password-free root. Also for PCs | Market; a Dock and Compass entry; `apps/` only if it needs a setup page | Opus (research first; it runs commands and holds keys) | planned | | |
 | 24 | **More languages** | Lychee in every Raspberry Pi OS language, following the system language. English and Dutch are done for the shell and all our apps | the `i18n` folders (§3.7) | Sonnet | in progress | | |
 | 28 | **AirPlay 2** | Playing on Macs, Apple TVs and HomePods. These only accept AirPlay 2 with a one-time pairing (they answer 403 to the AirPlay 1 that PipeWire's `module-raop-sink` speaks, whatever "Allow AirPlay for" says). To look into: [OwnTone](https://owntone.github.io/owntone-server/), which pairs with them, as the way the Pi's sound reaches them; its packaging for trixie; and showing them in Music and the quick panel again. For now Music and the quick panel hide them (§3.3, [AirPlay speakers](airplay.md)) | Music, the quick panel (§3.3) | Opus (research first) | planned | | |
-| 34 | **Neutral wording** | About 100 lines of interface text say "Pi" ("Turn the Raspberry Pi off?", "About this Pi"). Words that are right on every computer, or the name of the kind of computer from item 32; the Dutch translations and the help too | `shell/`, `apps/`, the `i18n` folders | Sonnet | planned | | |
 
 **Still to decide.** The labels above the Dock icons and under the top bar icons are glass with dark text (like the top bar pills) for now. The other candidate is the theme colour (`accentDeep`) with white text, which stands out more; the choice is in `Theme.labelInk` and the label backgrounds in `AppButton.qml` and `TopBar.qml`.
 
@@ -50,7 +49,7 @@ Debian 13 (trixie) for amd64, on PCs and laptops (§2.1). This list replaces ite
 
 | # | Item | What | Where | Model | Step | State |
 |---|---|---|---|---|---|---|
-| PC1 | **A trial on a bare Debian** | Does Lychee start on Debian 13 (trixie) without a desktop, in a virtual machine? Try both routes of §2.1: first with Raspberry Pi's package source added (the same versions as on the Pi; see what it brings along, whether it leaves Debian's own packages alone, and whether `raspi-config` does harm on a PC), then with Debian only (labwc 0.8.3, and a replacement for each missing package). The owner then chooses. The result is that decision and `docs/testing-on-the-pc.md`; the tools in `tools/` learn to reach a PC | `packaging/control.in`, `session/lychee-session`, `tools/lib.sh` | Opus (research first) | 1 | planned, after 34; the owner makes the virtual machine |
+| PC1 | **A trial on a bare Debian** | Does Lychee start on Debian 13 (trixie) without a desktop, in a virtual machine? Try both routes of §2.1: first with Raspberry Pi's package source added (the same versions as on the Pi; see what it brings along, whether it leaves Debian's own packages alone, and whether `raspi-config` does harm on a PC), then with Debian only (labwc 0.8.3, and a replacement for each missing package). The owner then chooses. The result is that decision and `docs/testing-on-the-pc.md`; the tools in `tools/` learn to reach a PC | `packaging/control.in`, `session/lychee-session`, `tools/lib.sh` | Opus (research first) | 1 | planned; the owner makes the virtual machine |
 | PC2 | **The `lychee-pc` package and the installer** | What only a PC needs, in a package of its own; `install.sh` recognises Debian on a PC and refuses one with another desktop; `amd64` in our package repository | `packaging/`, §5.1, §5.2 | Opus | 1 | planned |
 | PC3 | **Settings without `raspi-config`** | How much of this is needed follows from PC1. Name, language, keyboard, Wi-Fi country, automatic login, start to desktop or console, startup picture, SSH and VNC, the Debian way. On a Pi, `raspi-config` stays | `session/lychee-system`, `lychee-access`, `lychee-setup`, `settings.py` | Opus (root helpers) | 1 | planned |
 | PC4 | **Common PC hardware** | On real computers, not the virtual machine: graphics of Intel and AMD, Wi-Fi and Bluetooth firmware, sound; what to do with NVIDIA (research first) | `lychee-pc`, `session/lychee-session` | Opus | 1 | planned |
@@ -104,3 +103,4 @@ The numbered items (10 was split into 13 to 17):
 | 30 | **Placing desktop icons freely** | Drag an icon anywhere on the desktop; from then on every icon stays where it is, also after a restart and on a screen of another size. The right-click menu puts them back in columns (`desktop-layout.js`) | 1.4.0 |
 | 32 | **Know the hardware** | One shared piece of code says what this computer has (which Pi, GPIO pins, battery, lid, backlight, touchpad, fan); the shell, the apps and the root helpers ask it, and hide or refuse what does not apply. A pretend computer can be chosen for tests (§2.1) | 1.5.0 |
 | 33 | **The `lychee-pi` package** | What only a Pi needs in a package of its own: Pi Lab, Pi health, the boot, `config.txt` and interface helpers with their sudo rules, copying the whole system, and the Raspberry Pi packages. A Pi that updates gets it by itself; plain `apt-get upgrade` waits and loses nothing (§5.1). The home folder backup became a helper of its own, `lychee-backup` | 1.6.0 |
+| 34 | **Neutral wording** | Interface text, translations and help say “computer” instead of “Pi”, so they are right on every computer; names of Raspberry Pi products and models stay, and Pi Lab too (§2.1) | 1.7.0 |

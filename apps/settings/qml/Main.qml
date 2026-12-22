@@ -102,7 +102,7 @@ Window {
             { key: "performance", needs: "pi", file: "PerformancePage.qml", label: qsTr("Performance"),
               words: qsTr("fan temperature speed led usb current overlay file system read-only forget changes restart classroom"),
               icon: "M4 15a8 8 0 1 1 16 0M12 15l4-5M3 19h18" },
-            { key: "about", file: "About.qml", label: qsTr("About this Pi"),
+            { key: "about", file: "About.qml", label: qsTr("About this computer"),
               words: qsTr("version model memory system information"),
               icon: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8h.01" }
         ] }
@@ -286,7 +286,7 @@ Window {
                 id: forgetsText
                 x: 14; width: parent.width - 28; anchors.verticalCenter: parent.verticalCenter
                 wrapMode: Text.WordWrap
-                text: qsTr("This Pi forgets all changes at the next restart, also what you change here. Turn that off in Performance.")
+                text: qsTr("This computer forgets all changes at the next restart, also what you change here. Turn that off in Performance.")
                 font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.DemiBold; color: theme.dark
             }
             MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.openByKey("performance", false) }

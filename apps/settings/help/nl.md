@@ -52,7 +52,7 @@ Kies voor elk scherm de **resolutie**, de **grootte van tekst en knoppen** en de
 
 ## Toegankelijkheid
 <!-- pages: accessibility -->
-Maakt de Pi makkelijker om te zien, te horen en op te typen.
+Maakt de computer makkelijker om te zien, te horen en op te typen.
 
 - **Zien**: hoog contrast, grotere tekst, een grotere aanwijzer en een vergrootglas: houd **Super** (de Windows-toets) ingedrukt en scroll.
 - **Luisteren**: de schermlezer Orca leest voor waar je met Tab en de pijltjes komt. Hij wordt geïnstalleerd als je hem voor het eerst aanzet.
@@ -84,23 +84,23 @@ Handige sneltoetsen: **Super+Spatie** opent Compass, **Super+D** toont het burea
 <!-- pages: printers -->
 Printers op je netwerk of via USB worden vanzelf gevonden. Klik op **Printer toevoegen…** en dan op **Toevoegen** naast die van jou. Hier print je ook een **testpagina**, maak je een printer **standaard**, zie je de inkt en annuleer je printopdrachten.
 
-Staat hij er niet bij? Kijk of de printer aan staat, en met USB of op hetzelfde netwerk als de Pi is aangesloten.
+Staat hij er niet bij? Kijk of de printer aan staat, en met USB of op hetzelfde netwerk als de computer is aangesloten.
 
 ## Netwerk
 <!-- pages: network -->
 Een wifi-netwerk kies je in het **snelpaneel** rechtsboven in beeld. Deze pagina toont de rest:
 
-- de **naam** van de Pi en zijn **adres**, met een code die je met je telefoon kunt scannen;
-- de wifi-netwerken die de Pi kent: het eerste uit de lijst dat in de buurt is, wordt gebruikt; je kunt ze vergeten, of verbinden met een **verborgen netwerk**;
+- de **naam** van de computer en zijn **adres**, met een code die je met je telefoon kunt scannen;
+- de wifi-netwerken die de computer kent: het eerste uit de lijst dat in de buurt is, wordt gebruikt; je kunt ze vergeten, of verbinden met een **verborgen netwerk**;
 - het **wifi-land**;
-- een **vast adres**, voor een Pi die als server werkt. Met een verkeerd adres kun je alleen nog met een scherm en toetsenbord bij de Pi.
+- een **vast adres**, voor een computer die als server werkt. Met een verkeerd adres kun je alleen nog met een scherm en toetsenbord bij de computer.
 
 ## Op afstand
 <!-- pages: access -->
-- **SSH** en **VNC**: gebruik deze Pi vanaf een andere computer, met een terminal of met het hele bureaublad.
-- **Mappen delen**: open een map van deze Pi op een Mac of pc. Kies eerst een **wachtwoord voor delen** (een ander dan je inlogwachtwoord), dan **Kies een map…** en of anderen alleen mogen bekijken of ook bestanden mogen wijzigen.
+- **SSH** en **VNC**: gebruik deze computer vanaf een andere computer, met een terminal of met het hele bureaublad.
+- **Mappen delen**: open een map van deze computer op een Mac of pc. Kies eerst een **wachtwoord voor delen** (een ander dan je inlogwachtwoord), dan **Kies een map…** en of anderen alleen mogen bekijken of ook bestanden mogen wijzigen.
 
-Op een Mac zie je de Pi in de Finder onder *Netwerk*; in Windows typ je `\\` en de naam van de Pi in de adresbalk van Verkenner.
+Op een Mac zie je de computer in de Finder onder *Netwerk*; in Windows typ je `\\` en de naam van de computer in de adresbalk van Verkenner.
 
 ![De pagina Op afstand](images/access-nl.png)
 
@@ -112,27 +112,27 @@ Kies welke app webpagina's, e-mail, muziek, video, afbeeldingen en tekst opent. 
 <!-- pages: drives -->
 Kies wat er gebeurt als je een USB-schijf, stick of geheugenkaart aansluit. Elke schijf kun je **Openen**, **Uitwerpen** (doe dit voordat je hem eruit haalt) of **Formatteren**.
 
-**Formatteren wist alles op de schijf** en kan niet ongedaan worden gemaakt. De schijven die de Pi zelf gebruikt, worden alleen getoond.
+**Formatteren wist alles op de schijf** en kan niet ongedaan worden gemaakt. De schijven die de computer zelf gebruikt, worden alleen getoond.
 
 ## Back-up
 <!-- pages: backup -->
 - **Nu back-up maken** kopieert je persoonlijke map naar een USB-schijf die je kiest. Bestanden die je hebt verwijderd, gaan ook uit de back-up.
-- **Terugzetten…** haalt bestanden terug. Nieuwere bestanden op de Pi blijven staan.
-- **Hele systeem** kopieert alles naar een SSD of USB-schijf waarvan de Pi kan starten, bijvoorbeeld om van een SD-kaart af te stappen. Alles op die schijf wordt gewist.
+- **Terugzetten…** haalt bestanden terug. Nieuwere bestanden op de computer blijven staan.
+- **Hele systeem** kopieert alles naar een SSD of USB-schijf waarvan de computer kan starten, bijvoorbeeld om van een SD-kaart af te stappen. Alles op die schijf wordt gewist.
 
 ## Gebruikers en groepen
 <!-- pages: users -->
-Voeg mensen toe, verwijder ze, wijzig namen en wachtwoorden, en zet mensen in **groepen** die extra rechten geven. Om iets te wijzigen klikt een beheerder eerst op **Ontgrendel** met het eigen wachtwoord. Een *beheerder* kan de hele Pi aanpassen; een *standaardgebruiker* kan de Pi gebruiken, maar niet de instellingen wijzigen.
+Voeg mensen toe, verwijder ze, wijzig namen en wachtwoorden, en zet mensen in **groepen** die extra rechten geven. Om iets te wijzigen klikt een beheerder eerst op **Ontgrendel** met het eigen wachtwoord. Een *beheerder* kan de hele computer aanpassen; een *standaardgebruiker* kan de computer gebruiken, maar niet de instellingen wijzigen.
 
 ## Inloggen
 <!-- pages: system -->
-Wijzig je **wachtwoord** en kies of de Pi erom vraagt bij het starten. Met *Toch om het wachtwoord vragen* start de Pi vanzelf, maar met het vergrendelscherm.
+Wijzig je **wachtwoord** en kies of de computer erom vraagt bij het starten. Met *Toch om het wachtwoord vragen* start de computer vanzelf, maar met het vergrendelscherm.
 
 ## Aan/uit en vergrendelen
 <!-- pages: power -->
-Kies na hoeveel tijd het scherm uitgaat, wanneer om je wachtwoord wordt gevraagd en wat de **aan/uit-knop** doet. De knop een paar seconden ingedrukt houden zet de Pi altijd uit. **Super+L** vergrendelt het scherm meteen.
+Kies na hoeveel tijd het scherm uitgaat, wanneer om je wachtwoord wordt gevraagd en wat de **aan/uit-knop** doet. De knop een paar seconden ingedrukt houden zet de computer altijd uit. **Super+L** vergrendelt het scherm meteen.
 
-Bij een Pi zonder beeldscherm, die je via VNC gebruikt, valt er niets uit te zetten: het scherm blijft aan en vergrendelt wel op het gekozen moment.
+Bij een computer zonder beeldscherm, die je via VNC gebruikt, valt er niets uit te zetten: het scherm blijft aan en vergrendelt wel op het gekozen moment.
 
 ## Taal en regio
 <!-- pages: region -->
@@ -142,11 +142,11 @@ De **Klok** is 24-uurs (14:30) of 12-uurs (2:30 PM), en de **Eerste dag van de w
 
 ## Opstarten
 <!-- pages: boot -->
-Voor wat er gebeurt als de Pi start:
+Voor wat er gebeurt als de computer start:
 
 - opstarten naar het bureaublad of naar een tekstscherm, met een plaatje of met tekst;
-- **Start vanaf**: of de Pi eerst de SD-kaart, de SSD of een USB-schijf probeert;
-- de **bootloader** bijwerken, het eigen startprogramma van de Pi;
+- **Start vanaf**: of de computer eerst de SD-kaart, de SSD of een USB-schijf probeert;
+- de **bootloader** bijwerken, het eigen startprogramma van de computer;
 - een snellere processor (alleen met goede koeling), en extra hardware zoals een geluidskaart, infraroodontvanger of klokmodule.
 
 De meeste wijzigingen werken na een herstart.
@@ -155,8 +155,8 @@ De meeste wijzigingen werken na een herstart.
 <!-- pages: performance -->
 Bekijk de temperatuur, geef USB-apparaten op een Pi 5 meer stroom (alleen met de officiële voeding van 27 W of een van 5 A), of stel een behuizingsventilator in.
 
-**Wijzigingen vergeten bij herstart** brengt de Pi bij elke herstart terug naar hoe hij was, bijvoorbeeld in een klaslokaal. Alles wat je daarna bewaart, is bij de volgende herstart weg, ook documenten en foto's in je persoonlijke map. Bestanden op een USB-schijf blijven. Je zet het op dezelfde pagina weer uit; ook dat vraagt een herstart.
+**Wijzigingen vergeten bij herstart** brengt de computer bij elke herstart terug naar hoe hij was, bijvoorbeeld in een klaslokaal. Alles wat je daarna bewaart, is bij de volgende herstart weg, ook documenten en foto's in je persoonlijke map. Bestanden op een USB-schijf blijven. Je zet het op dezelfde pagina weer uit; ook dat vraagt een herstart.
 
-## Over deze Pi
+## Over deze computer
 <!-- pages: about -->
-Het model van je Pi, het geheugen en de versies van het systeem en Lychee Desktop.
+Het model van je computer, het geheugen en de versies van het systeem en Lychee Desktop.

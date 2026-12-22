@@ -12,7 +12,7 @@ Item {
             width: parent.width - (all.visible ? all.width : 0) - (check.width) - 24
             anchors.verticalCenter: parent.verticalCenter
             wrapMode: Text.WordWrap
-            text: market.forgets ? qsTr("Updates wait until this Pi keeps changes again.")
+            text: market.forgets ? qsTr("Updates wait until this computer keeps changes again.")
                 : market.checking ? qsTr("Looking for updates…")
                 : market.updateCount === 0 ? qsTr("Everything is up to date.")
                 : qsTr("%n update(s) ready to install.", "", market.updateCount)
@@ -42,7 +42,7 @@ Item {
                 id: forgets
                 x: 12; anchors.verticalCenter: parent.verticalCenter; width: parent.width - 24
                 wrapMode: Text.WordWrap
-                text: qsTr("This Pi forgets all changes at every restart, so updates would be gone too. To install them, turn that off in Settings → Performance and restart.")
+                text: qsTr("This computer forgets all changes at every restart, so updates would be gone too. To install them, turn that off in Settings → Performance and restart.")
                 font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); font.weight: Font.DemiBold; color: theme.dark
             }
         }
@@ -54,7 +54,7 @@ Item {
                 id: restart
                 x: 12; anchors.verticalCenter: parent.verticalCenter; width: parent.width - 24
                 wrapMode: Text.WordWrap
-                text: qsTr("Restart the Pi to finish updating.")
+                text: qsTr("Restart the computer to finish updating.")
                 font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); font.weight: Font.DemiBold; color: theme.dark
             }
         }
@@ -113,7 +113,7 @@ Item {
                     Text {
                         visible: row.boot
                         width: parent.width; wrapMode: Text.WordWrap
-                        text: qsTr("The Pi's own firmware. It works from the next restart.")
+                        text: qsTr("The computer's own firmware. It works from the next restart.")
                         font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: win.muted
                     }
                 }

@@ -47,7 +47,7 @@ needed() { [ -z "$(people)" ]; }
 if [ "$cmd" = needed ]; then needed; exit; fi
 if [ "$dry" = 0 ]; then
     [ "$(id -u)" -eq 0 ] || no "Run this with sudo."
-    needed || no "This Pi is set up already."
+    needed || no "This computer is set up already."
 fi
 
 # Our other helpers, without the name of whoever ran sudo (that is lightdm)
@@ -106,7 +106,7 @@ case "$cmd" in
     [ -n "$password" ] || no "The password cannot be empty."
 
     first="$(getent passwd 1000 | cut -d: -f1)"
-    [ -n "$first" ] || no "The Pi has no user to set up (uid 1000)."
+    [ -n "$first" ] || no "The computer has no user to set up (uid 1000)."
     if [ "$name" != "$first" ] && getent passwd "$name" >/dev/null; then
         no "This user name is taken."
     fi

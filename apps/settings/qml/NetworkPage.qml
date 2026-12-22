@@ -40,8 +40,8 @@ SettingsPage {
 
     // ---- 1. The name of this Pi --------------------------------------------
     Setting {
-        title: qsTr("Name of this Pi")
-        hint: qsTr("Other computers find the Pi as %1.local.").arg(system.state.hostname)
+        title: qsTr("Name of this computer")
+        hint: qsTr("Other computers find the computer as %1.local.").arg(system.state.hostname)
         Row {
             spacing: 8
             Field {
@@ -62,12 +62,12 @@ SettingsPage {
     }
 
     // ---- 2. This Pi on the network -----------------------------------------
-    Heading { text: qsTr("This Pi on the network") }
+    Heading { text: qsTr("This computer on the network") }
     Text {
         visible: network.devices.length === 0
         width: parent.width; wrapMode: Text.WordWrap
         topPadding: 6; bottomPadding: 12
-        text: qsTr("The Pi is not connected to a network. Choose a Wi-Fi network in the quick panel at the top right, or plug in a network cable.")
+        text: qsTr("The computer is not connected to a network. Choose a Wi-Fi network in the quick panel at the top right, or plug in a network cable.")
         font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.muted
     }
     Item {
@@ -156,8 +156,8 @@ SettingsPage {
     Text {
         width: parent.width; wrapMode: Text.WordWrap
         bottomPadding: 8
-        text: network.wifi.length === 0 ? qsTr("The Pi does not know any Wi-Fi network yet. Choose one in the quick panel at the top right.")
-                                        : qsTr("The Pi joins the first network in this list that is nearby.")
+        text: network.wifi.length === 0 ? qsTr("The computer does not know any Wi-Fi network yet. Choose one in the quick panel at the top right.")
+                                        : qsTr("The computer joins the first network in this list that is nearby.")
         font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
     }
     Repeater {
@@ -242,7 +242,7 @@ SettingsPage {
     Text {
         width: parent.width; wrapMode: Text.WordWrap
         bottomPadding: 4
-        text: qsTr("Normally the router gives the Pi an address. Give it a fixed one when the Pi works as a server, so others always find it at the same address.")
+        text: qsTr("Normally the router gives the computer an address. Give it a fixed one when the computer works as a server, so others always find it at the same address.")
         font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
     }
     Item {
@@ -322,7 +322,7 @@ SettingsPage {
                     Text {
                         visible: fixed.confirm
                         width: parent.width; wrapMode: Text.WordWrap
-                        text: qsTr("The connection restarts with the new setting. If you are connected over VNC or SSH, you lose the connection for a moment; with a wrong address, the Pi can only be reached again with a screen and keyboard.")
+                        text: qsTr("The connection restarts with the new setting. If you are connected over VNC or SSH, you lose the connection for a moment; with a wrong address, the computer can only be reached again with a screen and keyboard.")
                         font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.isDark ? "#F08A9C" : "#8E1F3B"
                     }
                     Row {

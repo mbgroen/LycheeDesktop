@@ -469,7 +469,7 @@ class Setup(QObject):
             except Exception as e:     # noqa: BLE001 - LightDM gives a GLib.Error
                 self.failed.emit(_("The desktop did not start: %s") % e)
         else:
-            self.failed.emit(_("Your account is ready, but logging in did not work. Restart the Pi and log in."))
+            self.failed.emit(_("Your account is ready, but logging in did not work. Restart the computer and log in."))
         self._busy = False
         self._progress = ""
         self.changed.emit()

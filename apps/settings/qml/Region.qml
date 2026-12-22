@@ -5,7 +5,7 @@ import "../../common/qml"
 SettingsPage {
     Setting {
         title: qsTr("Language")
-        hint: qsTr("For menus, dates and numbers, for the whole Pi.")
+        hint: qsTr("For menus, dates and numbers, for the whole computer.")
         Choice {
             options: system.choices("languages")
             value: system.state.language

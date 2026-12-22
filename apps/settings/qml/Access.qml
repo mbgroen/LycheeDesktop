@@ -23,7 +23,7 @@ SettingsPage {
 
     Setting {
         title: "SSH"
-        hint: qsTr("Log in to a terminal on this Pi from another computer.")
+        hint: qsTr("Log in to a terminal on this computer from another computer.")
         Switch {
             on: system.state.ssh
             opacity: system.busy === "ssh" ? 0.5 : 1
@@ -43,7 +43,7 @@ SettingsPage {
         topPadding: 14
         width: parent.width
         wrapMode: Text.WordWrap
-        text: qsTr("Raspberry Pi Connect and the Pi's address with a QR code are in the quick panel, under Remote access.")
+        text: qsTr("Raspberry Pi Connect and the computer's address with a QR code are in the quick panel, under Remote access.")
         font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
     }
 
@@ -58,7 +58,7 @@ SettingsPage {
     Setting {
         visible: !page.share.installed
         title: qsTr("Sharing is not installed")
-        hint: qsTr("Open folders of this Pi on a Mac or PC in your network, with Samba.")
+        hint: qsTr("Open folders of this computer on a Mac or PC in your network, with Samba.")
         Btn {
             primary: true
             label: sharing.busy === "install" ? qsTr("One moment…") : qsTr("Install")
@@ -68,7 +68,7 @@ SettingsPage {
     Setting {
         visible: page.share.installed
         title: qsTr("Share folders on the network")
-        hint: !page.share.on ? qsTr("Open folders of this Pi on a Mac or PC in your network.")
+        hint: !page.share.on ? qsTr("Open folders of this computer on a Mac or PC in your network.")
               : qsTr("Mac: Finder → Network, or Go → Connect to Server: %1. Windows: type %2 in the address bar of Explorer. Log in as %3 with the password for sharing.")
                 .arg("smb://" + page.share.address).arg("\\\u2060\\\u2060" + page.share.address).arg(page.share.user)   // \u2060: no new line here
         Switch {

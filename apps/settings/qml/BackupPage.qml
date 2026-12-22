@@ -30,7 +30,7 @@ SettingsPage {
 
     Setting {
         title: qsTr("Backup drive")
-        hint: boot.drives.length === 0 && !bk.drive ? qsTr("Connect a USB stick or disk. It is not the drive the Pi starts from.")
+        hint: boot.drives.length === 0 && !bk.drive ? qsTr("Connect a USB stick or disk. It is not the drive the computer starts from.")
             : bk.drive && !bk.connected ? qsTr("%1 is not connected.").arg(bk.label)
             : qsTr("Your home folder goes into the folder “Lychee backup” on it.") + (bk.free ? " " + bk.free + "." : "")
         Column {
@@ -75,7 +75,7 @@ SettingsPage {
         visible: bk.connected && bk.hasBackup
         title: qsTr("Restore")
         hint: page.confirmRestore
-            ? qsTr("Bring back the files from the backup? Files that are newer on the Pi are kept, and nothing is removed.")
+            ? qsTr("Bring back the files from the backup? Files that are newer on the computer are kept, and nothing is removed.")
             : boot.busy === "restore" ? qsTr("Restoring… %1 %").arg(boot.progress)
             : qsTr("Bring back files from the backup on this drive.")
         Row {
@@ -113,9 +113,9 @@ SettingsPage {
               ? (boot.copying.stage === "system" ? qsTr("Copying the system… %1 %.").arg(boot.progress)
                  : boot.copying.stage === "boot" || boot.copying.stage === "check" ? qsTr("Almost done: writing the last data and checking the copy…")
                  : qsTr("Getting the disk ready…")) + " " + qsTr("Keep Settings open. You can go on working, but new changes may not be in the copy.")
-            : boot.copying.result === "done" ? qsTr("The copy is ready. To start from it, choose the SSD or USB drive under Try first in Startup and restart, or switch the Pi off and take the SD card out.")
-            : boot.targets.length === 0 ? qsTr("The system, your apps and all files, on a disk the Pi can start from. Connect an SSD or USB drive.")
-            : qsTr("The system, your apps and all files, on a disk the Pi can start from. Everything that is on that disk now is erased.")
+            : boot.copying.result === "done" ? qsTr("The copy is ready. To start from it, choose the SSD or USB drive under Try first in Startup and restart, or switch the computer off and take the SD card out.")
+            : boot.targets.length === 0 ? qsTr("The system, your apps and all files, on a disk the computer can start from. Connect an SSD or USB drive.")
+            : qsTr("The system, your apps and all files, on a disk the computer can start from. Everything that is on that disk now is erased.")
         Column {
             spacing: 8
             Choice {

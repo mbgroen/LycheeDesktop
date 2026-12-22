@@ -306,8 +306,8 @@ SettingsPage {
             topPadding: 10
             wrapMode: Text.WordWrap
             text: printers.found.length === 0
-                  ? qsTr("No printers found. Check that the printer is on, and connected with USB or to the same network as this Pi.")
-                  : qsTr("Not in the list? Check that the printer is on, and connected with USB or to the same network as this Pi.")
+                  ? qsTr("No printers found. Check that the printer is on, and connected with USB or to the same network as this computer.")
+                  : qsTr("Not in the list? Check that the printer is on, and connected with USB or to the same network as this computer.")
             font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
         }
     }
