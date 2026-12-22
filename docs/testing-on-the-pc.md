@@ -88,6 +88,8 @@ The second one asks for the sudo password, so run it in a Terminal tab. On a PC 
 
 `tools/pc-settings-test.sh` then tests the system settings for real: it changes each one, looks at the system and puts it back, and follows VNC from the desktop to the login screen and back. It restarts the desktop of the PC twice and also asks for the sudo password. Afterwards VNC and automatic login are on.
 
+`tools/pc-hardware-test.sh` looks at the hardware: a driver for every graphics, network and sound chip, the firmware packages, 3D, Wi-Fi, Bluetooth and sound (it plays silence), and whether the desktop also starts when the graphics chip does not work (off-screen). It changes nothing and needs no password; with `log` it also looks for missing firmware in the log of the kernel and asks for the sudo password.
+
 ### Without a PC
 
 | Script | What it tests |

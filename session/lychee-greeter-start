@@ -9,6 +9,12 @@ export LYCHEE_DIR="$dir"
 # The pointer of Raspberry Pi OS (PiXtrix) is not in Debian; Adwaita takes its place
 pointer() { [ -d /usr/share/icons/PiXtrix ] || sed -i 's/^XCURSOR_THEME=PiXtrix$/XCURSOR_THEME=Adwaita/' "$1/environment"; }
 
+# On a PC lychee-graphics starts labwc (package lychee-pc): also when the graphics chip does not work
+labwc=/usr/bin/labwc
+if ! command -v raspi-config >/dev/null && [ -x "$dir/session/lychee-graphics" ]; then
+    labwc="$dir/session/lychee-graphics"
+fi
+
 if [ -x /usr/libexec/lychee/lychee-setup ] && /usr/libexec/lychee/lychee-setup needed; then
     # A copy of the settings that Setup may change: the keyboard layout
     # (labwc reads its environment file again when told to reconfigure)
@@ -20,7 +26,7 @@ if [ -x /usr/libexec/lychee/lychee-setup ] && /usr/libexec/lychee/lychee-setup n
     [ -f /etc/default/keyboard ] && . /etc/default/keyboard
     echo "XKB_DEFAULT_LAYOUT=${XKBLAYOUT:-gb}" >> "$conf/environment"
     export LYCHEE_SETUP_CONFIG="$conf"
-    exec /usr/bin/labwc -C "$conf"
+    exec "$labwc" -C "$conf"
 fi
 conf="$dir/session/greeter"
 if [ ! -d /usr/share/icons/PiXtrix ] && own="$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/lychee-greeter.XXXXXX")"; then
@@ -31,4 +37,4 @@ if [ -z "${XKB_DEFAULT_LAYOUT:-}" ] && [ -f /etc/default/keyboard ]; then
     . /etc/default/keyboard
     export XKB_DEFAULT_LAYOUT="${XKBLAYOUT:-}" XKB_DEFAULT_VARIANT="${XKBVARIANT:-}"
 fi
-exec /usr/bin/labwc -C "$conf"
+exec "$labwc" -C "$conf"

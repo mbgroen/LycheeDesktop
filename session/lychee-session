@@ -74,4 +74,9 @@ config="$HOME/.config/lychee"
 labwc_dir="$LYCHEE_DIR/session/labwc"
 python3 "$LYCHEE_DIR/session/lychee-labwc" && labwc_dir="$config/labwc"
 
-exec /usr/bin/labwc -C "$labwc_dir" "$@"
+# On a PC lychee-graphics starts it (package lychee-pc): also when the graphics chip does not work
+start=/usr/bin/labwc
+if ! command -v raspi-config >/dev/null && [ -x "$LYCHEE_DIR/session/lychee-graphics" ]; then
+    start="$LYCHEE_DIR/session/lychee-graphics"
+fi
+exec "$start" -C "$labwc_dir" "$@"

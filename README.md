@@ -190,6 +190,8 @@ Lychee Desktop also runs on a 64-bit PC or laptop (AMD64) with **Debian 13** (tr
 
 3. Restart the computer. It starts in Lychee Desktop, and Wi-Fi is then in the quick panel.
 
+It brings the firmware for common graphics, Wi-Fi, Bluetooth and sound (about 200 MB). Where the graphics chip does not work, as in some virtual machines, the desktop starts without it, a little slower. For NVIDIA it uses the free driver of Debian, which has not been tried yet; [more about NVIDIA](docs/technical-design.md#21-pcs-and-laptops-beta).
+
 The installer refuses a Debian that already has a desktop, such as GNOME or KDE. It moves the network connection of Debian's installer to NetworkManager, which Lychee uses; a connection with settings of its own, such as a fixed address, stays as it is. The old settings are kept in `/etc/network/interfaces.before-lychee`.
 
 ### The ready-made image (beta)

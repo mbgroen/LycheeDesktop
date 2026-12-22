@@ -128,6 +128,32 @@ The scripts choose by looking whether PiXtrix is there, so on a Pi nothing chang
 
 Ours starts on the test laptop after logging out.
 
+**Common PC hardware** (1.11.0).
+
+*Firmware.* Many Wi-Fi, Bluetooth, graphics and sound chips need a file from their maker. Debian's installer only installs those for the computer it runs on, so another Wi-Fi stick, or the disk in another computer, would not work. `lychee-pc` therefore recommends them all (about 200 MB to download); recommends, because a Debian without `non-free-firmware` must be able to install Lychee too. `install.sh` adds that part of Debian (`debian-firmware.sources`) when it is not there. The firmware comes from Debian 13 itself, never from backports.
+
+| For | Packages |
+|---|---|
+| Wi-Fi and Bluetooth (one package has both) | `firmware-iwlwifi` (Intel), `-realtek` (also network cards), `-atheros` (Qualcomm), `-mediatek`, `-brcm80211` (Broadcom), `-libertas` (Marvell, in Microsoft Surface; Debian adds `-marvell-prestera` to it) |
+| Graphics | `firmware-intel-graphics`, `-amd-graphics`, `-nvidia-graphics`, `-misc-nonfree` |
+| Sound | `firmware-sof-signed`, `-intel-sound`, `-cirrus`, and `alsa-ucm-conf` (a dependency) |
+| Processor | `intel-microcode`, `amd64-microcode`: only the right one does something |
+
+Not included: old Broadcom Wi-Fi that needs `firmware-b43-installer` or `broadcom-sta-dkms`, because those fetch or build their driver on the computer itself.
+
+*A graphics chip that does not work.* labwc draws with OpenGL on the graphics chip. Without a chip that can do 3D (no render node) it draws with the processor by itself, but when there is one and OpenGL fails, it stops: a virtual machine without 3D, or an NVIDIA chip its driver cannot handle. You would come back at the login screen for ever. `session/lychee-graphics` (package `lychee-pc`) starts labwc for the desktop, the login screen and Setup. When labwc does not get as far as its start command, or crashes within a minute, it starts it once more with `WLR_RENDERER=pixman`, without the chip: slower, but everything works. It says so in the log (`journalctl -t lychee-graphics`), and tries the chip again at the next login. `WLR_RENDERER` in `~/.config/labwc/environment` comes first. On a Raspberry Pi labwc is started directly, as before.
+
+*NVIDIA* (looked into on 23 December 2026): Lychee uses the free driver `nouveau` with its firmware, and does not install NVIDIA's own.
+
+| | `nouveau` (chosen) | NVIDIA's own driver, 550 in Debian 13 |
+|---|---|---|
+| For | Part of Debian's kernel, works with Secure Boot, nothing to build | Faster, for games and video |
+| Against | Slower; with labwc on Debian 13 crashes are known on some chips (an RTX 4060, while an RTX 4070 was fine) | From `non-free`; is built again for every new kernel; needs a key of your own with Secure Boot; nothing for the newest chips (RTX 50) nor for those older than Maxwell |
+
+Who wants NVIDIA's driver installs it as the [Debian wiki](https://wiki.debian.org/NvidiaGraphicsDrivers) says; `lychee-graphics` then lets labwc draw the pointer itself, which is otherwise invisible with that driver. When `nouveau` crashes only after a while, `WLR_RENDERER=pixman` in `~/.config/labwc/environment` and the kernel option `nouveau.noaccel=1` help. On a laptop with two chips labwc takes the one the computer starts with, usually Intel or AMD. A chip for which the kernel has no driver at all gives no desktop.
+
+*Tried:* Intel graphics, Wi-Fi, sound and the Bluetooth adapter of the test laptop, with `tools/pc-hardware-test.sh`, and there also starting without the chip. **Not tried on a real computer:** AMD and NVIDIA graphics, and firmware of other makers; that is for the public beta (PC13). Chips newer than Debian 13 can need a newer kernel and firmware than it has.
+
 **Not tried yet:** sleep, and Bluetooth devices.
 
 **Known differences** (package lists of 22 December 2026):
@@ -455,7 +481,7 @@ It depends on `raspi-config-core`, `raspi-utils-core`, `bluez-firmware` and `pyt
 
 `lychee-desktop` *depends* on `lychee-pi | lychee-pc` of exactly its own version and those two on `lychee-desktop` of that version, so the two never get out of step. Depends and not Recommends, because `apt-get upgrade` never installs a new package: with a recommendation it would take Pi Lab and the helpers away. Market never removes `lychee-pi` or `lychee-pc`.
 
-**`lychee-pc`** (1.9.0) holds what only a PC needs: the list `packaging/pc.files`, `lychee-netmove`, `lychee-config` and `lychee-vnc` with its service (§2.1), and as dependencies the packages of Debian that take the place of those of Raspberry Pi OS (table in §2.1). It cannot be installed next to `lychee-pi`. It has no sudo rules: `lychee-system` and `lychee-access` run `lychee-config`.
+**`lychee-pc`** (1.9.0) holds what only a PC needs: the list `packaging/pc.files`, `lychee-netmove`, `lychee-config`, `lychee-graphics` and `lychee-vnc` with its service (§2.1), and as dependencies the packages of Debian that take the place of those of Raspberry Pi OS (table in §2.1). It recommends the firmware of common hardware. It cannot be installed next to `lychee-pi`. It has no sudo rules: `lychee-system` and `lychee-access` run `lychee-config`.
 
 **`lychee-apps`** is a metapackage: it holds no files of its own and only *recommends* Chromium (with `rpi-chromium-mods`), Mousepad, VLC and Geany or VS Code. Recommends rather than depends, so removing one app does not remove `lychee-apps` and leave the others to `apt autoremove`. Files (PCManFM) and the terminal (LXTerminal) come with `rpd-common`, which the desktop depends on. Who does not want the apps installs `lychee-desktop` with `--no-install-recommends` (which leaves out the other recommendations too) or removes `lychee-apps`.
 
@@ -486,7 +512,7 @@ It looks at the system, not the model, since the image is made on a computer tha
 | Debian 13, amd64 | `lychee-pc` | It has a desktop: a session in `/usr/share/xsessions` or `wayland-sessions` other than those Lychee's own packages bring |
 | Anything else | | Always |
 
-It refuses before it changes anything. On a PC it works with `wget` when there is no `curl`, runs `lychee-netmove`, fetches the package lists once more (for Market), and says how to become an administrator when nobody is in the group `sudo`, as happens when a root password was set in Debian's installer. `tools/pc-package-test.sh` tests this on a bare Debian in Docker.
+It refuses before it changes anything. On a PC it works with `wget` when there is no `curl`, adds Debian's `non-free-firmware` when it is not there, runs `lychee-netmove`, fetches the package lists once more (for Market), and says how to become an administrator when nobody is in the group `sudo`, as happens when a root password was set in Debian's installer. `tools/pc-package-test.sh` tests this on a bare Debian in Docker.
 
 The package repository lives on the `gh-pages` branch and is published with GitHub Pages. On every push to `main`, GitHub Actions (`.github/workflows/package-repository.yml`) builds the packages, adds them to the repository (the last 5 versions of each stay, for arm64, armhf and amd64; a PC does not see `lychee-pi` there, nor a Pi `lychee-pc`, so apt cannot choose the wrong one), and signs it with the `LYCHEE_APT_KEY` secret (`packaging/repository.sh`). The public key is in `packaging/lychee-archive-keyring.asc`; the private key is kept outside the repository.
 
@@ -591,6 +617,7 @@ What is still to do and what is done is in the [backlog](backlog.md), in three l
 - [x] **PCs and laptops (AMD64) in the same project:** one version number, packages `lychee-pi` and `lychee-pc` next to the shared one, and three backlog lists; a plain Debian 13 underneath (§2.1) — 22 December 2026
 - [x] **On a PC: Debian only**, without Raspberry Pi's package source, because it is uncertain how well the PC packages there are looked after; for Lychee Desktop 2 (§2.1) — 22 December 2026
 - [x] **First test PC: a real laptop** (Dell Latitude E6420, UEFI, Intel), not a virtual machine, so battery, lid and sleep can be tested; Debian 13 is put on it from a distance ([Testing on a PC](testing-on-the-pc.md)) — 22 December 2026
+- [x] **NVIDIA: the free driver `nouveau`**, and the desktop without the graphics chip when that fails; NVIDIA's own driver is not installed (§2.1) — 23 December 2026
 - [ ] Which laptop to test battery, lid and sleep on (from step 2 of the PC list)
 - [ ] A domain name for the package repository (optional)
 - [x] ~~Extend the themes to 5–6~~ → five built-in themes, and everyone can add their own — 22 December 2026
@@ -602,6 +629,9 @@ What is still to do and what is done is in the [backlog](backlog.md), in three l
 
 - [Trixie, the new version of Raspberry Pi OS](https://www.raspberrypi.com/news/trixie-the-new-version-of-raspberry-pi-os/)
 - [Raspberry Pi OS moves to Wayland and labwc](https://www.tomshardware.com/raspberry-pi/latest-raspberry-pi-os-moves-the-desktop-over-to-wayland)
+- [Debian wiki: NVIDIA](https://wiki.debian.org/NvidiaGraphicsDrivers) and [firmware](https://wiki.debian.org/Firmware)
+- [labwc crashing with nouveau (Kicksecure forum)](https://forums.kicksecure.com/t/black-login-screen-crash-due-to-nouveau-gsp-killing-labwc/1556)
+- [How wlroots 0.18 chooses how to draw](https://sources.debian.org/src/wlroots/0.18.2-3/render/wlr_renderer.c)
 - [Quickshell](https://quickshell.org/about) · [Debian package](https://tracker.debian.org/pkg/quickshell)
 - [rpi-image-gen (GitHub)](https://github.com/raspberrypi/rpi-image-gen)
 - [pi-greeter (source of the login screen)](https://github.com/raspberrypi-ui/pi-greeter)

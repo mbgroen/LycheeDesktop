@@ -1,0 +1,51 @@
+#!/bin/sh
+# Starts labwc on a PC, whatever graphics chip it has. lychee-session and
+# lychee-greeter-start run it instead of labwc, with the same options.
+#
+# labwc draws with the graphics chip. Where that does not work (a virtual machine
+# without 3D, an NVIDIA chip its free driver cannot handle) it stops or crashes, and
+# you would come back at the login screen for ever. Then it is started once more
+# without the chip (WLR_RENDERER=pixman): slower, but everything works. The next login
+# tries the chip again, so a new driver or firmware needs no setting.
+#
+# Your own choice, WLR_RENDERER in ~/.config/labwc/environment, comes first.
+
+# NVIDIA's own driver, for who installed it, shows no pointer otherwise
+[ ! -d /sys/module/nvidia_drm ] || export WLR_NO_HARDWARE_CURSORS="${WLR_NO_HARDWARE_CURSORS:-1}"
+
+say() { logger -t lychee-graphics -- "$1" 2>/dev/null; echo "lychee-graphics: $1" >&2; }
+
+folder="$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/lychee-graphics.XXXXXX")" || exec /usr/bin/labwc "$@"
+started="$folder/started"
+pid="" stopping=""
+trap 'stopping=1; [ -z "$pid" ] || kill -TERM "$pid" 2>/dev/null' TERM INT HUP
+
+run() {   # runs labwc until it ends; its exit code is in $code
+    /usr/bin/labwc -s "touch '$started'" "$@" &
+    pid=$!
+    [ -z "$stopping" ] || kill -TERM "$pid" 2>/dev/null
+    while :; do
+        wait "$pid"; code=$?
+        kill -0 "$pid" 2>/dev/null || break    # else only wait was interrupted, by a signal
+    done
+    pid=""
+}
+
+begin="$(date +%s)"
+run "$@"
+if [ -z "$stopping" ] && [ "${WLR_RENDERER:-}" != pixman ]; then
+    again=""
+    if [ ! -e "$started" ]; then
+        [ "$code" = 0 ] || again="labwc did not start (exit code $code)"
+    elif [ $(($(date +%s) - begin)) -lt 60 ]; then
+        # 134 abort, 135 bus error, 139 segmentation fault: a driver that fails once in use
+        case "$code" in 134|135|139) again="labwc crashed right after it started (exit code $code)" ;; esac
+    fi
+    if [ -n "$again" ]; then
+        say "$again; trying again without the graphics chip"
+        export WLR_RENDERER=pixman
+        run "$@"
+    fi
+fi
+rm -rf "$folder"
+exit "$code"

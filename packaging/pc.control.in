@@ -34,7 +34,23 @@ Depends: lychee-desktop (= @VERSION@),
  qt6-image-formats-plugins,
  papirus-icon-theme,
  adwaita-icon-theme,
- lightdm-gtk-greeter
+ lightdm-gtk-greeter,
+ alsa-ucm-conf
+Recommends: firmware-iwlwifi,
+ firmware-realtek,
+ firmware-atheros,
+ firmware-mediatek,
+ firmware-brcm80211,
+ firmware-libertas,
+ firmware-misc-nonfree,
+ firmware-intel-graphics,
+ firmware-amd-graphics,
+ firmware-nvidia-graphics,
+ firmware-intel-sound,
+ firmware-sof-signed,
+ firmware-cirrus,
+ intel-microcode,
+ amd64-microcode
 Conflicts: lychee-pi
 Homepage: https://github.com/mbgroen/LycheeDesktop
 Description: Lychee Desktop on a PC or laptop with Debian
@@ -42,5 +58,6 @@ Description: Lychee Desktop on a PC or laptop with Debian
  place of those of Raspberry Pi OS (files, terminal, icons, passwords, a login
  screen to fall back on), and moving the network of the Debian installer to
  NetworkManager. Also the settings of the system the Debian way, and VNC.
+ It recommends the firmware for common graphics, Wi-Fi, Bluetooth and sound.
  .
  Made for Debian 13 without a desktop. This is a beta.

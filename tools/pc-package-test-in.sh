@@ -14,6 +14,7 @@ desktop="$W/out/lychee-desktop_${version}_all.deb"
 # What is in which package
 files() { dpkg-deb -c "$W/out/$1_${version}_all.deb" | awk '{print $6}' | sed 's|^\.||' | grep -v '/$'; }
 for f in usr/libexec/lychee/lychee-netmove usr/libexec/lychee/lychee-config usr/libexec/lychee/lychee-vnc \
+         usr/libexec/lychee/lychee-graphics usr/share/lychee/session/lychee-graphics \
          usr/lib/systemd/system/lychee-vnc.service usr/lib/sysusers.d/lychee-vnc.conf; do
     files lychee-pc | grep -qx "/$f" && ok "lychee-pc has $(basename "$f")" || no "lychee-pc lacks $f"
 done
@@ -66,6 +67,7 @@ if [ "${1:-}" != real ]; then
 fi
 installer && ok "the installer runs to the end" || no "the installer fails: $(grep -A4 "^dpkg: error" "$W/log"; tail -n 5 "$W/log")"
 grep -q "trixie-backports" /etc/apt/sources.list.d/debian-backports.sources && ok "adds trixie-backports" || no "no trixie-backports"
+grep -q "non-free-firmware" /etc/apt/sources.list.d/debian-firmware.sources && ok "adds Debian's firmware" || no "no firmware source"
 grep -q "usermod -aG sudo" "$W/log" && ok "says that nobody is an administrator" || no "does not say that nobody is an administrator"
 if [ "${1:-}" != real ]; then
     new="$(sed -n 's/^Inst \([^ ]*\).*/\1/p' "$W/log")"
@@ -83,7 +85,13 @@ for p in lychee-desktop lychee-pc lychee-apps quickshell labwc lightdm lightdm-g
          appstream network-manager chromium mousepad vlc geany geary; do
     echo "$new" | grep -qx "$p" || missing="$missing $p"
 done
-[ -z "$missing" ] && ok "brings lychee-pc, what it needs and the basic apps" || no "does not bring:$missing"
+firmware="$(dpkg-deb -f "$W/out/lychee-pc_${version}_all.deb" Recommends | tr -d ' \n' | tr ',' ' ')"
+for p in $firmware; do echo "$new" | grep -qx "$p" || missing="$missing $p"; done
+if [ "${1:-}" != real ]; then
+    backports="$(grep -E '^Inst (firmware-|[a-z0-9]*-microcode)' "$W/log" | grep backports || true)"
+    [ -z "$backports" ] && ok "takes the firmware from Debian 13 itself" || no "firmware from backports: $backports"
+fi
+[ -z "$missing" ] && ok "brings lychee-pc, what it needs, the firmware and the basic apps" || no "does not bring:$missing"
 wrong="$(echo "$new" | grep -E '^(lychee-pi|raspi-.*|rpd-.*|rpi-.*|pixtrix-.*|pi-.*|gnome-shell|plasma-desktop|xfce4-session|gdm3|sddm)$' || true)"
 [ -z "$wrong" ] && ok "brings nothing of Raspberry Pi, and no other desktop" || no "brings: $wrong"
 exit "$failed"
