@@ -21,6 +21,25 @@ With the keyboard: the arrow keys choose a page, Enter opens it, **Alt+Left** go
 
 ![The Appearance page](images/appearance.png)
 
+## Your own themes
+**Change the colours…** (on the page Appearance) makes a theme of your own from the one you have now:
+
+1. Start with the **theme colour**: slide *Colour*, *Strength* and *Lightness*, or type a colour code such as `#B8304F`. All other colours move along.
+2. Not right yet? Click another dot and change that colour too. It then no longer moves along. *Day* and *Night* show both landscapes.
+3. Type a name and choose **Save as my theme**. The theme shows next to the built-in ones and is used at once. To change it later, choose *Change the colours…* again and keep the name.
+
+![Changing the colours of a theme](images/theme-editor.png)
+
+What the colours are for:
+
+- **Theme colour**: buttons and what is chosen. White text has to be readable on it.
+- **Dark shade** and **light shade**: coloured text, and the quiet background behind it.
+- **Sky**, **sun** and **hills**: the landscape by day. At night, in dark mode, it has its own colours, with a moon.
+
+The cross on the picture of your theme removes it.
+
+**Share a theme**: *Save the theme to a file* makes a theme file that you can give to someone. **Add a theme** adds such a file. It holds only a name and colours, so trying one is safe.
+
 ## Screens
 <!-- pages: screens -->
 Choose the **resolution**, the **size of text and buttons** and the **rotation** of each screen. With two screens, drag them to where they stand on your desk, choose the **main screen** (with the top bar and Dock), or **mirror** them so both show the same, for example for a projector.

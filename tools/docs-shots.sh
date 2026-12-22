@@ -14,10 +14,10 @@ set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 ALL="desktop compass shelf-search calendar quick-panel themes dark high-contrast lock-screen login setup
      market market-updates pi-lab pi-lab-projects music
-     settings settings-appearance settings-power settings-notifications settings-sound settings-bluetooth settings-accessibility
+     settings settings-appearance settings-theme-editor settings-power settings-notifications settings-sound settings-bluetooth settings-accessibility
      settings-drives settings-backup settings-boot settings-performance settings-network settings-access settings-printers settings-users
      help help-pictures"
-HELP="help-settings-overview help-settings-appearance help-settings-sound help-settings-access
+HELP="help-settings-overview help-settings-appearance help-settings-theme-editor help-settings-sound help-settings-access
       help-market-recommended help-market-updates help-music-stations help-pilab-pins help-pilab-projects"
 [ $# -gt 0 ] || set -- $ALL
 shots="$(echo $(for name in "$@"; do if [ "$name" = help-pictures ]; then echo $HELP; else echo "$name"; fi; done))"
@@ -63,7 +63,7 @@ desk=$HOME/Desktop; mkdir -p "$desk/Holiday photos"; echo "Buy milk" > "$desk/Sh
 # The autostart of the Lychee session starts the shell
 headless $code/session/labwc
 sleep 8
-for page in overview appearance power notifications sound bluetooth accessibility drives backup boot performance network access printers users; do
+for page in overview appearance theme-editor power notifications sound bluetooth accessibility drives backup boot performance network access printers users; do
     name=settings-$page; [ $page = overview ] && name=settings
     app $name 6 python3 -B $there/docs-settings.py $code $page
 done
@@ -133,6 +133,7 @@ window() {       # window <picture> <width> <height> <seconds> <command…>
 }
 window settings-overview 980 640 6 python3 -B $there/docs-settings.py $code overview
 window settings-appearance 980 640 6 python3 -B $there/docs-settings.py $code appearance
+window settings-theme-editor 980 640 6 python3 -B $there/docs-settings.py $code theme-editor
 window settings-sound 980 640 6 python3 -B $there/docs-settings.py $code sound
 window settings-access 980 640 6 python3 -B $there/docs-settings.py $code access
 window market-recommended 1060 700 14 python3 -B $code/apps/market/market.py

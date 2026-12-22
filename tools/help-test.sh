@@ -11,7 +11,7 @@ set -euo pipefail
 mkdir -p "$REPO_DIR/shots"
 there="$(pi 'mktemp -d /tmp/lychee-help.XXXXXX')"
 trap 'pi "rm -rf $there"' EXIT
-rsync -az -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/apps" "$TOOLS_DIR/help/check.py" "$PI:$there/"
+rsync -az -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/apps" "$REPO_DIR/themes" "$TOOLS_DIR/help/check.py" "$PI:$there/"
 pi "bash -s" "$there" "$@" <<'REMOTE'
 export there=$1; shift
 [ $# -gt 0 ] || set -- settings market music pilab

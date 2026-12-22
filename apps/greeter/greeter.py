@@ -21,11 +21,10 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))
 
 import lychee_app                                                   # noqa: E402
-from themes import THEMES                                            # noqa: E402
+from themes import THEMES, read_greeter                              # noqa: E402,F401  (Setup uses THEMES)
 from lychee_app import _, load_window, make_app, run_app                     # noqa: E402
 
 DEMO = "--demo" in sys.argv
-STATE = Path("/var/lib/lychee/greeter")       # the last theme, from lychee-system
 SESSION = "lychee"
 
 
@@ -36,18 +35,13 @@ def mix(a, b, p):
 
 
 def last_theme():
-    """The theme chosen last, as "Kiwi" or "Kiwi dark", with the colours to use."""
-    try:
-        words = STATE.read_text().split()
-    except OSError:
-        words = []
-    name = words[0] if words and words[0] in THEMES else "Lychee"
-    night = len(words) > 1 and words[1] == "dark"
-    t = dict(THEMES[name])
+    """The theme chosen last, a built-in one or someone's own, with the colours to use."""
+    theme, night = read_greeter()
+    t = dict(theme)
     t["deep"] = t["dark"]      # under white text
     t["night"] = night
     if night:
-        t.update(THEMES[name]["night"])
+        t.update(theme["night"])
         t.update(soft=mix(t["accent"], "#1E2033", 0.70), dark=mix(t["accent"], "#FFFFFF", 0.55),
                  ink="#E8E9F0", muted="#A6AABB", card="#2A2D44", field="#363A54")
     else:

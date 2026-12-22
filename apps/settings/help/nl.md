@@ -21,6 +21,25 @@ Met het toetsenbord: de pijltjes kiezen een pagina, Enter opent haar, **Alt+Link
 
 ![De pagina Uiterlijk](images/appearance-nl.png)
 
+## Eigen thema's
+**Kleuren veranderen…** (op de pagina Uiterlijk) maakt een eigen thema van het thema dat je nu hebt:
+
+1. Begin met de **themakleur**: schuif *Kleur*, *Sterkte* en *Helderheid*, of typ een kleurcode zoals `#B8304F`. Alle andere kleuren gaan mee.
+2. Nog niet goed? Klik op een ander bolletje en verander die kleur ook. Die gaat dan niet meer mee. *Dag* en *Nacht* laten beide landschappen zien.
+3. Typ een naam en kies **Bewaren als mijn thema**. Het thema staat naast de ingebouwde en wordt meteen gebruikt. Later veranderen? Kies weer *Kleuren veranderen…* en houd dezelfde naam.
+
+![De kleuren van een thema veranderen](images/theme-editor-nl.png)
+
+Waar de kleuren voor zijn:
+
+- **Themakleur**: knoppen en wat gekozen is. Witte tekst moet erop te lezen zijn.
+- **Donkere tint** en **lichte tint**: gekleurde tekst, en de rustige achtergrond daarachter.
+- **Lucht**, **zon** en **heuvels**: het landschap overdag. 's Nachts, in de donkere modus, heeft het eigen kleuren, met een maan.
+
+Met het kruisje op het plaatje van je thema verwijder je het.
+
+**Een thema delen**: *Het thema bewaren als bestand* maakt een themabestand dat je aan iemand kunt geven. Met **Een thema toevoegen** voeg je zo'n bestand toe. Er staan alleen een naam en kleuren in, dus proberen is veilig.
+
 ## Schermen
 <!-- pages: screens -->
 Kies voor elk scherm de **resolutie**, de **grootte van tekst en knoppen** en de **draaiing**. Heb je twee schermen, sleep ze dan naar waar ze op je bureau staan, kies het **hoofdscherm** (met de bovenbalk en het Dock), of **spiegel** ze zodat beide hetzelfde tonen, bijvoorbeeld voor een beamer.

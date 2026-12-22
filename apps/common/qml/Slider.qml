@@ -8,6 +8,7 @@ Item {
     property real value: 0
     signal moved(real value)
 
+    property Gradient trackGradient: null     // the colours to choose from, instead of a filled track
     property string name: ""     // for the screen reader; else the title of the setting
     function step(by) { moved(Math.max(0, Math.min(1, value + by))); Accessible.announce(Math.round(value * 100) + "%"); }
     activeFocusOnTab: true
@@ -30,8 +31,10 @@ Item {
         height: 8
         radius: 4
         color: theme.track
+        gradient: root.trackGradient
 
         Rectangle {
+            visible: !root.trackGradient
             width: Math.max(height, track.width * Math.max(0, Math.min(1, root.value)))
             height: parent.height
             radius: 4
