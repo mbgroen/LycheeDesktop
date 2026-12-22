@@ -125,7 +125,8 @@ def check_disk(path, seq):
         mounts = [m for m in part.get("mountpoints") or [] if m]
         if (part["type"] not in ("disk", "part", "loop") or part["path"] in in_fstab
                 or part.get("fstype") in ("LVM2_member", "linux_raid_member", "zfs_member", "bcache")
-                or not all(m.startswith(("/media/", "/run/media/")) for m in mounts)):
+                or not all(m.startswith(("/media/", "/run/media/")) for m in mounts)
+                or any(m.startswith("/media/root-r") for m in mounts)):     # the system, under an overlay
             raise Problem("in use")
     return disk
 
@@ -144,6 +145,8 @@ def check_source():
     """The system must be the ordinary kind: files we can copy, not an overlay."""
     if TEST and SOURCE != "/":
         return
+    if run("findmnt", "-no", "FSTYPE", "/").split()[-1:] == ["overlay"]:
+        raise Problem("overlay")          # Settings → Performance: forget changes
     if run("findmnt", "-no", "FSTYPE", "/") != "ext4" or run("findmnt", "-no", "FSTYPE", BOOT, ok=(0, 1)) != "vfat":
         raise Problem("layout")
 

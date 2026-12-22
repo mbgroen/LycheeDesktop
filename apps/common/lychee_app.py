@@ -94,6 +94,24 @@ def pi_model():
 IS_PI5 = "Raspberry Pi 5" in pi_model()
 
 
+def forgets_changes():
+    """The overlay file system is on (Settings → Performance): what is written to
+    the system is gone at the next restart."""
+    try:
+        mounts = Path("/proc/mounts").read_text().splitlines()
+    except OSError:
+        return False
+    return [m.split()[2] for m in mounts if m.split()[1] == "/"][-1:] == ["overlay"]
+
+
+def helper_problem(err):
+    """What a root helper answered, in words: some answers are a code."""
+    return {
+        "overlay": _("This Pi forgets changes at every restart. Turn that off first, in Settings → Performance."),
+        "read-only": _("The boot partition can only be read. Settings → Performance can turn that off."),
+    }.get(err, err)
+
+
 def run_helper(parent, args, done):
     """Runs one of our root helpers through sudo, without waiting.
     done(ok, error text) is called when it has finished."""
@@ -102,7 +120,7 @@ def run_helper(parent, args, done):
     def finished(code, _status):
         err = bytes(proc.readAllStandardError()).decode(errors="replace").strip()
         proc.deleteLater()
-        done(code == 0, err or _("no permission"))
+        done(code == 0, helper_problem(err) or _("no permission"))
 
     proc.finished.connect(finished)
     proc.start("sudo", ["-n", str(HELPERS / args[0]), *map(str, args[1:])])

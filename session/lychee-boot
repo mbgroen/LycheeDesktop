@@ -48,6 +48,11 @@ def run(args, **kw):
     return subprocess.run(args, capture_output=True, text=True, **kw)
 
 
+def forgets_changes():
+    """The overlay file system is on (Settings → Performance). The apps have a text for "overlay"."""
+    return run(["findmnt", "-no", "FSTYPE", "/"]).stdout.split()[-1:] == ["overlay"]
+
+
 def lsblk(*args):
     out = run(["lsblk", "-J", "-b", "-o", "NAME,PATH,PKNAME,TYPE,TRAN,FSTYPE,SIZE,LABEL", *args])
     try:
@@ -64,7 +69,7 @@ def disk_of(path):
 
 def system_disks():
     disks = set()
-    for mount in ("/", "/boot/firmware"):
+    for mount in ("/", "/boot/firmware", "/media/root-ro"):     # the last: the system under an overlay
         source = run(["findmnt", "-no", "SOURCE", mount]).stdout.strip()
         if source.startswith("/dev/"):
             disks.add(disk_of(source))
@@ -278,6 +283,10 @@ def main():
     if len(args) != 2:
         fail(__doc__.strip())
     command, value = args
+
+    # Gone at the restart, or the boot partition cannot be written
+    if command in ("order", "firmware", "restore") and forgets_changes():
+        fail("overlay")
 
     steps = [] if TEST else None
     if command == "order":

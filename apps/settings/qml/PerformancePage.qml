@@ -4,7 +4,12 @@ import "../../common/qml"
 
 // What raspi-config offers under Performance Options for this Pi.
 SettingsPage {
+    id: page
     readonly property var s: performance.state
+    readonly property bool working: performance.busy === "install" || performance.busy === "overlay"
+    property bool asking: false        // turning "forget changes" on waits for your yes
+    property bool sure: false          // Restart now: the second click does it
+    Timer { id: unsure; interval: 4000; onTriggered: page.sure = false }
     Component.onCompleted: performance.refresh()
 
     Setting {
@@ -44,6 +49,67 @@ SettingsPage {
             Btn { height: 36; primary: true; label: qsTr("Save")
                   visible: fanGpio.value !== s.fanGpio || fanTemp.value !== s.fanTemp
                   onClicked: performance.setFan(true, fanGpio.value, fanTemp.value) }
+        }
+    }
+
+    // ---- the overlay file system ------------------------------------------------
+    Setting {
+        title: qsTr("Forget changes at restart")
+        hint: performance.busy === "install" ? qsTr("Installing what this needs… This can take a few minutes.")
+            : s.forgets ? (s.forgetsNext
+                ? qsTr("This is on. Everything you save on this Pi, also in your home folder, is gone at the next restart. Files on a USB drive or another computer stay. Updates have to wait until this is off.")
+                : qsTr("Off from the next restart. Until then it is still on: what you save on this Pi before that is gone."))
+            : s.forgetsFailed ? qsTr("This is chosen, but it did not work: the Pi started as usual and keeps your changes. Turn it off here.")
+            : s.forgetsNext ? qsTr("On from the next restart. What you save before that is kept.")
+            : qsTr("Every restart brings the Pi back to how it is when you turn this on, for example for a classroom or an exhibition. The SD card also wears less, and can take it when the power is cut.")
+        Switch {
+            on: s.forgetsNext === true || page.asking
+            opacity: page.working ? 0.5 : 1
+            onClicked: {
+                if (page.working) return;
+                if (page.asking) page.asking = false;
+                else if (s.forgetsNext) performance.setForgets(false);
+                else if (s.forgets) performance.setForgets(true);
+                else page.asking = true;
+            }
+        }
+    }
+    Setting {
+        visible: page.asking
+        title: qsTr("Everything you save from then on is lost at each restart")
+        hint: qsTr("Also documents, photos and settings in the home folder of everybody on this Pi, new apps and updates. Save what you want to keep on a USB drive or another computer. You can turn this off again on this page; that also takes a restart.")
+              + (s.forgetsReady ? "" : " " + qsTr("The first time, some extra software from Debian (overlayroot) is installed."))
+        Row {
+            spacing: 8
+            Btn { label: qsTr("Cancel"); onClicked: page.asking = false }
+            Btn {
+                primary: true
+                label: s.forgetsReady ? qsTr("Turn on") : qsTr("Install and turn on")
+                onClicked: { page.asking = false; performance.setForgets(true); }
+            }
+        }
+    }
+    Setting {
+        visible: !page.working && s.forgets !== undefined && s.forgets !== s.forgetsNext && !s.forgetsFailed
+        title: qsTr("Waiting for the next restart")
+        hint: s.forgets ? qsTr("Copy new files you want to keep to a USB drive first.") : qsTr("Save your work first.")
+        Btn {
+            primary: true
+            label: page.sure ? qsTr("Click once more") : qsTr("Restart now")
+            onClicked: {
+                if (page.sure) performance.restart();
+                else { page.sure = true; unsure.restart(); }
+            }
+        }
+    }
+    Setting {
+        visible: s.bootLocked === true
+        title: qsTr("The boot partition can only be read")
+        hint: qsTr("Changes in Startup and some updates do not work because of that. It was left like this when forgetting changes was turned off, or set with raspi-config.")
+        Btn {
+            opacity: page.working ? 0.5 : 1
+            label: qsTr("Make it writable")
+            onClicked: if (!page.working) performance.setForgets(false)
         }
     }
 }

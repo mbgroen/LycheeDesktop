@@ -12,7 +12,8 @@ Item {
             width: parent.width - (all.visible ? all.width : 0) - (check.width) - 24
             anchors.verticalCenter: parent.verticalCenter
             wrapMode: Text.WordWrap
-            text: market.checking ? qsTr("Looking for updates…")
+            text: market.forgets ? qsTr("Updates wait until this Pi keeps changes again.")
+                : market.checking ? qsTr("Looking for updates…")
                 : market.updateCount === 0 ? qsTr("Everything is up to date.")
                 : qsTr("%n update(s) ready to install.", "", market.updateCount)
             font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); color: win.ink
@@ -33,6 +34,18 @@ Item {
         anchors { top: top.bottom; topMargin: 16; left: parent.left; right: parent.right }
         spacing: 8
 
+        Rectangle {
+            visible: market.forgets
+            width: parent.width; height: forgets.implicitHeight + 20; radius: 12
+            color: theme.soft
+            Text {
+                id: forgets
+                x: 12; anchors.verticalCenter: parent.verticalCenter; width: parent.width - 24
+                wrapMode: Text.WordWrap
+                text: qsTr("This Pi forgets all changes at every restart, so updates would be gone too. To install them, turn that off in Settings → Performance and restart.")
+                font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); font.weight: Font.DemiBold; color: theme.dark
+            }
+        }
         Rectangle {
             visible: market.restartNeeded && market.busy === ""
             width: parent.width; height: restart.implicitHeight + 20; radius: 12
@@ -71,7 +84,7 @@ Item {
                 font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.Bold; color: win.muted
             }
             Btn {
-                visible: entry.heads && market.busy === ""
+                visible: entry.heads && market.busy === "" && !market.forgets
                 anchors.right: parent.right
                 y: entry.headHeight - height - 3
                 label: entry.modelData.group === "apps" ? qsTr("Update applications") : qsTr("Update system")
@@ -152,7 +165,8 @@ Item {
             anchors { right: parent.right; rightMargin: 14; verticalCenter: parent.verticalCenter }
             name: qsTr("Install updates automatically")
             on: market.autoUpdates
-            onClicked: market.setAutoUpdates(!market.autoUpdates)
+            opacity: market.forgets ? 0.5 : 1
+            onClicked: if (!market.forgets) market.setAutoUpdates(!market.autoUpdates)
         }
     }
 }

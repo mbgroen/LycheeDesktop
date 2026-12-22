@@ -164,6 +164,17 @@ class PretendSharing(settings.Sharing):
         self.changed.emit()
 
 
+class PretendPerformance(settings.Performance):
+    def refresh(self):
+        self._state = {"pi5": True, "usbUnlimited": True, "fan": False, "fanGpio": 14, "fanTemp": 80, "temp": 48,
+                       "forgets": True, "forgetsNext": True, "forgetsFailed": False, "forgetsReady": True, "bootLocked": False}
+        # The other pages show an ordinary Pi
+        if page != "performance":
+            self._state.update(forgets=False, forgetsNext=False)
+        self.changed.emit()
+
+
+settings.Performance = PretendPerformance
 settings.Network, settings.Printers, settings.Users = PretendNetwork, PretendPrinters, PretendUsers
 settings.Sharing = PretendSharing
 sys.exit(settings.main())

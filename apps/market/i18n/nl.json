@@ -73,5 +73,8 @@
   "Restart the Pi to finish.": "Herstart de Pi om het af te maken.",
   "Update applications": "Apps bijwerken",
   "Update system": "Systeem bijwerken",
-  "Every day, in the background. The bootloader is only updated when you choose Update all or Update system.": "Elke dag, op de achtergrond. De bootloader wordt alleen bijgewerkt als je Alles bijwerken of Systeem bijwerken kiest."
+  "Every day, in the background. The bootloader is only updated when you choose Update all or Update system.": "Elke dag, op de achtergrond. De bootloader wordt alleen bijgewerkt als je Alles bijwerken of Systeem bijwerken kiest.",
+  "Updates wait until this Pi keeps changes again.": "Updates wachten tot deze Pi wijzigingen weer bewaart.",
+  "This Pi forgets all changes at every restart, so updates would be gone too. To install them, turn that off in Settings → Performance and restart.": "Deze Pi vergeet alle wijzigingen bij elke herstart, dus updates zouden ook weer weg zijn. Wil je ze installeren, zet dat dan uit in Instellingen → Prestaties en herstart.",
+  "This Pi forgets that at the next restart.": "Bij de volgende herstart vergeet deze Pi dat weer."
 }

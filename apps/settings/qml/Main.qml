@@ -96,7 +96,7 @@ Window {
               words: qsTr("boot order bootloader ssd splash desktop console config.txt overclock rotation overlay infrared clock sound card"),
               icon: "M12 3v8M7.5 6.5a7 7 0 1 0 9 0" },
             { key: "performance", file: "PerformancePage.qml", label: qsTr("Performance"),
-              words: qsTr("fan temperature speed led usb current"),
+              words: qsTr("fan temperature speed led usb current overlay file system read-only forget changes restart classroom"),
               icon: "M4 15a8 8 0 1 1 16 0M12 15l4-5M3 19h18" },
             { key: "about", file: "About.qml", label: qsTr("About this Pi"),
               words: qsTr("version model memory system information"),
@@ -262,9 +262,35 @@ Window {
             font.family: "Inter"; font.pixelSize: Math.round(20 * theme.textScale); font.weight: Font.Bold; color: win.ink
         }
 
+        // While the overlay file system is on, on every page but the one that explains it
+        Rectangle {
+            id: forgets
+            objectName: "forgets"
+            visible: performance.state.forgets === true && win.page !== "performance"
+            anchors { top: title.bottom; topMargin: visible ? 12 : 0; left: parent.left; right: parent.right; leftMargin: 26; rightMargin: 26 }
+            height: visible ? forgetsText.implicitHeight + 18 : 0
+            radius: 12
+            color: theme.soft
+            activeFocusOnTab: visible
+            Accessible.role: Accessible.Button
+            Accessible.name: forgetsText.text
+            Accessible.onPressAction: win.openByKey("performance", true)
+            Keys.onSpacePressed: win.openByKey("performance", true)
+            Keys.onReturnPressed: win.openByKey("performance", true)
+            FocusRing {}
+            Text {
+                id: forgetsText
+                x: 14; width: parent.width - 28; anchors.verticalCenter: parent.verticalCenter
+                wrapMode: Text.WordWrap
+                text: qsTr("This Pi forgets all changes at the next restart, also what you change here. Turn that off in Performance.")
+                font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.DemiBold; color: theme.dark
+            }
+            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.openByKey("performance", false) }
+        }
+
         Loader {
             objectName: "loader"
-            anchors.top: title.bottom
+            anchors.top: forgets.bottom
             anchors.topMargin: 16
             anchors.left: parent.left
             anchors.right: parent.right

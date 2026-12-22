@@ -9,6 +9,9 @@ set -eu
 
 [ "$(id -u)" -eq 0 ] || { echo "Run this with sudo." >&2; exit 1; }
 
+# While the overlay file system is on, config.txt cannot be written (see lychee-system)
+[ "$(findmnt -no FSTYPE / | tail -n 1)" != overlay ] || { echo overlay >&2; exit 2; }
+
 # Removes overlays that were loaded while the Pi was running, by name.
 remove_overlay() {
   dtoverlay -l 2>/dev/null | sed -n "s/^\([0-9][0-9]*\):[[:space:]]*$1\$/\1/p" | sort -rn |

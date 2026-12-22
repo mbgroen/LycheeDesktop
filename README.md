@@ -107,6 +107,12 @@ With the keyboard: type to search, the arrow keys choose a page, Enter opens it,
 |---|
 | ![Settings: Startup](docs/screenshots/settings-boot.png) |
 
+**Performance** shows the temperature, and lets USB devices use more power on a Pi 5 or switches a case fan on a Pi 4. It can also make the Pi **forget changes at every restart**, for a classroom, an exhibition or a Pi that loses its power often: whatever somebody does, a restart brings the Pi back to how you left it. Everything saved on the Pi is then lost at a restart, also in your home folder, and updates wait until you turn it off again on the same page.
+
+| Performance |
+|---|
+| ![Settings: Performance](docs/screenshots/settings-performance.png) |
+
 **Remote access** turns on SSH and VNC, and shares folders with a Mac or PC: choose any folder in your home folder or on a drive, whether others may only look or also change files, and a password that is only for sharing. The Pi then shows in the Finder under Network; on Windows, type `\\` and the name of the Pi in the address bar of Explorer.
 
 ![Settings: Remote access](docs/screenshots/settings-access.png)
