@@ -78,6 +78,8 @@ A feature is not finished until its documentation is, in the same pull request:
   (asks for the sudo password: run it in a Terminal tab).
 - `tools/update-test.sh` tests updates with pretend commands; `tools/auto-update-test.sh`
   runs a real automatic update (asks for the sudo password).
+- `tools/apps-test.sh` checks with apt dry runs that `lychee-desktop` and `lychee-apps` install and
+  upgrade without losing the basic apps; `… real` updates the Pi for real (sudo: Terminal tab).
 - `tools/share-test.sh` tests sharing folders with the real Samba and a test person
   (asks for the sudo password: run it in a Terminal tab).
 - `tools/close-test.sh` checks that every app really ends when its window closes;

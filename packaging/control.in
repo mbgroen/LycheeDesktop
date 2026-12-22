@@ -77,12 +77,13 @@ Recommends: rpi-connect,
  pciutils,
  python3-smbus2,
  python3-gpiozero,
- geany | code,
  wvkbd,
- chromium,
+ lychee-apps
+Suggests: chromium,
  rpi-chromium-mods,
  mousepad,
- vlc
+ vlc,
+ geany | code
 Homepage: https://github.com/mbgroen/LycheeDesktop
 Description: Lychee Desktop, a playful desktop for Raspberry Pi OS Lite
  A desktop for the Raspberry Pi 4 and newer: the labwc window manager with

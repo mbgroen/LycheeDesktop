@@ -10,6 +10,8 @@
 # Runs as root on a 64-bit Arm machine: a Raspberry Pi with Raspberry Pi OS,
 # or the GitHub Arm runner of .github/workflows/image.yml (for every release):
 #
+# lychee-apps of the same version must lie next to the given package.
+#
 #   sudo tools/build-image.sh <lychee-desktop.deb> <output folder>        → .img.zst
 #   sudo tools/build-image.sh --xz <lychee-desktop.deb> <output folder>   → .img.xz (smaller, ~6× slower)
 #
@@ -25,6 +27,8 @@ out="$(readlink -f "${2:?Usage: $0 [--xz] <lychee-desktop.deb> <output folder>}"
 [ "$(id -u)" = 0 ] || { echo "Run this with sudo." >&2; exit 1; }
 [ "$(uname -m)" = aarch64 ] || { echo "Run this on a 64-bit Arm machine, like a Raspberry Pi." >&2; exit 1; }
 [ -f "$deb" ] || { echo "Package not found: $deb" >&2; exit 1; }
+apps="$(printf '%s\n' "$deb" | sed 's|lychee-desktop_\([^/]*\)$|lychee-apps_\1|')"
+[ "$apps" != "$deb" ] && [ -f "$apps" ] || { echo "lychee-apps of the same version is not next to $deb" >&2; exit 1; }
 packer=zstd; [ "$pack" = xz ] && packer=xz
 for tool in parted sfdisk resize2fs dumpe2fs e2fsck losetup fstrim "$packer"; do
     command -v "$tool" >/dev/null || { echo "Missing: $tool" >&2; exit 1; }
@@ -75,12 +79,13 @@ mv "$mnt/etc/resolv.conf" "$mnt/etc/resolv.conf.orig" 2>/dev/null || true
 cp /etc/resolv.conf "$mnt/etc/resolv.conf"
 
 step "Installing Lychee Desktop"
-cp "$deb" "$mnt/tmp/lychee-desktop.deb"
+# Keep the names: install.sh finds lychee-apps by the name of lychee-desktop
+cp "$deb" "$apps" "$mnt/tmp/"
 cp "$src/packaging/install.sh" "$mnt/tmp/lychee-install.sh"
 # Services must not start inside the image while it is built
 printf '#!/bin/sh\nexit 101\n' > "$mnt/usr/sbin/policy-rc.d"
 chmod 755 "$mnt/usr/sbin/policy-rc.d"
-in_image 'sh /tmp/lychee-install.sh /tmp/lychee-desktop.deb'
+in_image "sh /tmp/lychee-install.sh '/tmp/$(basename "$deb")'"
 # Updates later come from our package repository (the package adds it)
 in_image 'apt-get update -qq && apt-get clean'
 
@@ -133,7 +138,7 @@ else
 fi
 
 step "Tidying up"
-rm -f "$mnt/usr/sbin/policy-rc.d" "$mnt/tmp/lychee-desktop.deb" "$mnt/tmp/lychee-install.sh"
+rm -f "$mnt/usr/sbin/policy-rc.d" "$mnt/tmp/$(basename "$deb")" "$mnt/tmp/$(basename "$apps")" "$mnt/tmp/lychee-install.sh"
 rm -f "$mnt/etc/resolv.conf"
 mv "$mnt/etc/resolv.conf.orig" "$mnt/etc/resolv.conf" 2>/dev/null || true
 rm -rf "$mnt/var/lib/apt/lists/partial"/* "$mnt/var/cache/apt/archives"/*.deb

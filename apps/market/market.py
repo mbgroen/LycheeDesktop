@@ -434,6 +434,8 @@ class Market(QObject):
             r["icon"] = a["icon"] if a else ""
             if r["package"] == "lychee-desktop":
                 r["name"], r["icon"] = "Lychee Desktop", str(HERE.parent.parent / "branding" / "lychee.svg")
+            elif r["package"] == "lychee-apps":
+                r["name"], r["icon"] = "Lychee Apps", str(HERE.parent.parent / "branding" / "lychee.svg")
         # Applications first; in the system Lychee first, then packages with a name of their own
         rows.sort(key=lambda r: (r["group"] != "apps", r["package"] != "lychee-desktop",
                                  r["name"] == r["package"], r["name"].lower()))

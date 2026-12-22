@@ -174,6 +174,8 @@ apt-get -s remove <package>       # a dry run: shows what would be removed
 
 `tools/update-test.sh` tests the Updates page and automatic updates with pretend commands; `tools/package.sh && tools/auto-update-test.sh` installs the package and runs one real automatic update (asks for the sudo password).
 
+`tools/apps-test.sh` builds `lychee-desktop` and `lychee-apps` and checks with apt dry runs (nothing changes, no password) that a new install brings the basic apps, that an upgrade keeps them and that removing one keeps the others; `tools/apps-test.sh real` updates the Pi the way Market does and checks the result (asks for the sudo password).
+
 The top bar shows the updates icon when `apt` has updates; Market's **Check again** fetches the lists of software at once.
 
 ## An image for an SD card
@@ -181,8 +183,8 @@ The top bar shows the updates icon when `apt` has updates; Market's **Check agai
 `tools/build-image.sh` builds an image with Raspberry Pi OS Lite and Lychee Desktop. It runs on a 64-bit Pi, as root, with a built package:
 
 ```bash
-tools/package.sh                  # on the Mac: build the package on the Pi, into build/
-# then on the Pi, with the package and this repository there:
+tools/package.sh                  # on the Mac: build the packages on the Pi, into build/
+# then on the Pi, with both packages (side by side) and this repository there:
 sudo tools/build-image.sh lychee-desktop_<version>_all.deb ~/images        # .img.zst
 sudo tools/build-image.sh --xz lychee-desktop_<version>_all.deb ~/images   # .img.xz, smaller but much slower
 ```
