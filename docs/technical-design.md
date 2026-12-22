@@ -377,7 +377,7 @@ The image keeps the first-start setup of Raspberry Pi OS (cloud-init), so Raspbe
 1. ✓ Session renamed to `lychee`, Lychee as the default desktop on request (0.1.2)
 2. ✓ Lychee on Raspberry Pi OS Lite only, without the Raspberry Pi desktop or a switch, tested on a fresh Lite card (0.2.0)
 3. ✓ Settings app: our own Control Centre (§3.3). What is still missing is in the list of things to do (§7.1)
-4. ◐ Setup app for the first start, reusing the lists and controls of Settings: language, keyboard, time zone, Wi-Fi, theme and the first person, then it logs in; still to test on a freshly written card
+4. ✓ Setup app for the first start, reusing the lists and controls of Settings: language, keyboard, time zone, Wi-Fi, theme and the first person, then it logs in; tested from start to finish on a freshly written card, with the Wi-Fi file (1.0.0-rc.1)
 5. ✓ A login screen of our own (0.5.0): the last theme, the language of the person or a choice, the Pi's name, restart and turn off. A lock screen of our own (§3.2)
 6. ◐ Market for the optional apps and updates (0.6.0), with readable versions (0.6.3); `lychee-apps` with the basic apps still to come
 7. ✓ The Qt theme, so Qt apps match too, and a dark mode for every theme
@@ -429,7 +429,6 @@ Everything still to do is in one list (§7.1); what is finished is in §7.2.
 | 16 | **Online accounts** | Accounts for mail and calendar: sign in once, the apps use it (research first) | Settings, a new page | Opus (stores passwords and sign-ins) | planned |
 | 17 | **Family controls** | Limits for a child's account (research first) | Settings → Users and groups | Opus (security) | planned |
 | 20 | **AI assistant** | An AI harness (an assistant that can also carry out tasks: read and change files, run commands, use tools) as an app, with a window and a command in the terminal. Proposal: [goose](https://github.com/aaif-goose/goose) (Apache-2.0, Linux Foundation's Agentic AI Foundation), which has an app and a CLI for any model provider, as `.deb` for arm64 and amd64 (about 125 MB; the CLI is a separate download). Alternative: [OpenCode](https://github.com/anomalyco/opencode) (MIT), more aimed at programming. First research and test on the Pi 5: whether it starts with the Pi's 16 KB memory pages, memory use, and how to install and update it (it is not in Debian's apt). Optional, installed through Market, never a dependency. The user chooses the model: an online service with their own key, or Ollama on a stronger computer in the network (models on the Pi itself are slow). It asks before it changes or runs something, and never gets password-free root. Also for x86-64 (item 29) | Market; a Dock and Compass entry; `apps/` only if it needs a setup page | Opus (research first; it runs commands and holds keys) | planned |
-| 21 | **Setup on a fresh card** | Setup is built; test it from start to finish on a freshly written card | `apps/setup`, §5.4 | Sonnet | in progress |
 | 22 | **Camera Studio** | An app for the Pi camera: live view, photo, video and timelapse | `apps/`, `picamera2` (§3.4) | Opus | planned |
 | 23 | **The `lychee-apps` metapackage** | The basic apps in a package of their own, instead of recommended by `lychee-desktop` | `packaging/` (§5.3) | Sonnet | planned |
 | 24 | **More languages** | Lychee in every Raspberry Pi OS language, following the system language. English and Dutch are done for the shell and all our apps | the `i18n` folders (§3.7) | Sonnet | in progress |
@@ -452,7 +451,7 @@ The first steps, from before the numbered list:
 - **Package:** `lychee-desktop` installs with `apt` on a clean Raspberry Pi OS Lite and updates through our own repository.
 - **Pi health and access:** power and temperature warnings in the quick panel; SSH, VNC, Connect, and the IP address with a QR code.
 - **Finishing the shell:** Bluetooth, brightness, pinning apps, windows in the Dock, the Wastebasket, icons on the desktop.
-- **First impression:** a login screen and lock screen of our own; Setup is built (its test is item 21).
+- **First impression:** a login screen and lock screen of our own; Setup for the first start.
 - **Maker:** Pi Lab with pin map, PWM, interfaces and starter projects; Settings; boot order and bootloader.
 - **Market:** installing apps, and update notifications.
 - **Image:** built by GitHub for every release; Setup over Wi-Fi without a cable.
@@ -474,6 +473,7 @@ The numbered items (10 was split into 13 to 17):
 | 12 | **Make visuals look better** | The design language: one softer landscape everywhere, shadows, coloured icons, calmer windows | 0.15.0 |
 | 18 | **Settings within reach** | A button in Compass and in the bottom row of the quick panel | 0.16.0 |
 | 19 | **Own themes** | Changing, saving, sharing and importing themes ([themes.md](themes.md)) | 0.17.0 |
+| 21 | **Setup on a fresh card** | The release candidate on a freshly written card: Wi-Fi from the file on the boot partition, then Setup from start to finish (language, time zone, the first person) | 1.0.0-rc.1 |
 
 ---
 
