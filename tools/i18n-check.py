@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PARTS = {   # translation folder: the code that uses it
-    "shell/i18n": ["shell/*.qml"],
+    "shell/i18n": ["shell/*.qml", "shell/pi/*.qml"],
     "apps/common/i18n": ["apps/common/*.py", "apps/common/qml/*.qml"],
     "apps/pilab/i18n": ["apps/pilab/*.py", "apps/pilab/qml/*.qml"],
     "apps/settings/i18n": ["apps/settings/*.py", "apps/settings/qml/*.qml",

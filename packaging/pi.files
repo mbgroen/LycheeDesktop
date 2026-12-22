@@ -1,0 +1,9 @@
+# What only a Raspberry Pi needs: build.sh puts it in the package lychee-pi instead of
+# lychee-desktop (a helper in session/ with its sudo rules). tools/hardware-shell-test.sh
+# leaves it out for its pretend laptop.
+apps/pilab
+shell/pi
+session/lychee-boot
+session/lychee-bootconfig
+session/lychee-copy
+session/lychee-interface

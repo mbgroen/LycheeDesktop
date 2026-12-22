@@ -53,7 +53,7 @@ Raspberry Pi's source is no complete system for a PC: the kernel, graphics drive
 | Package | For | Contents |
 |---|---|---|
 | `lychee-desktop` | both | The shell, themes, session and shared apps and helpers |
-| `lychee-pi` (item 33) | Raspberry Pi | Pi Lab, Pi health, fan, boot order and bootloader, `config.txt`, and the packages of Raspberry Pi OS |
+| `lychee-pi` (1.6.0, §5.1) | Raspberry Pi | Pi Lab, Pi health, boot order and bootloader, `config.txt`, the interfaces, copying the whole system, and the packages of Raspberry Pi OS |
 | `lychee-pc` (item PC2) | PC | The packages a PC needs, sleep and hibernation, firmware updates |
 | `lychee-apps` | both | The basic apps, as now |
 
@@ -152,7 +152,8 @@ Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain
 | The clock of the login screen (24 or 12 hours) | `lychee-system greeter-clock` | The shell, after a change in Settings → Language and region |
 | Theme | `lychee-theme` (the shell watches `~/.config/lychee/theme`) | Settings, Compass, Setup |
 | Name, login, start, splash, language, keyboard, Wi-Fi country, fan, USB current, forgetting changes at restart (overlay file system) | `lychee-system` | Settings, Setup (through `lychee-setup`) |
-| Boot order, bootloader updates, backup of the home folder | `lychee-boot` | Settings → Startup and Backup |
+| Boot order, bootloader updates | `lychee-boot` | Settings → Startup |
+| Backup of the home folder | `lychee-backup` | Settings → Backup |
 | Speed profiles and extra hardware (`config.txt`), rotation at startup (`cmdline.txt`) | `lychee-bootconfig` | Settings → Startup |
 | Copying the system to another disk | `lychee-copy` (asks for your password) | Settings → Backup |
 | Printers: adding, removing, default | `lychee-printers` | Settings → Printers |
@@ -196,8 +197,8 @@ A page that exists already is reused (one QML component), not built a second tim
 
 - *State.* On now: `/` is an overlay (`forgets_changes` in `lychee_app.py`). On from the next restart: `raspi-config nonint get_overlay_conf` (`overlayroot=tmpfs` in `cmdline.txt`). When the Pi started with that word and `/` is still ordinary, the page says that it did not work.
 - *The boot partition.* `raspi-config nonint do_overlayfs` also makes `/boot/firmware` read-only in `/etc/fstab`. That is what we want while it is on: a new kernel written there would lose its modules at the restart. But `raspi-config` cannot change `/etc/fstab` while the overlay is on, so after turning off the boot partition would stay read-only, and `config.txt` and kernel updates would fail. So `lychee-system overlay off` also corrects the real `/etc/fstab`, on the system disk that `overlayroot` keeps at `/media/root-ro` (writable for that moment). One restart is then enough. A Pi where `raspi-config` left it read-only gets a button on the page.
-- *While it is on* the helpers refuse what would be lost or cannot be written, with the answer `overlay`, which `helper_problem` in `lychee_app.py` turns into words: all other settings of `lychee-system`, `lychee-interface`, the boot order, bootloader updates and restoring a backup (`lychee-boot`), copying the system (`lychee-copy`), and updates (`lychee-packages`). `lychee-bootconfig` answers `read-only`. The daily automatic update does nothing, Market says why updates wait and the top bar does not count them. Installing an app to try it until the restart works. Every page of Settings says that changes are forgotten.
-- *Disks.* `/media/root-ro` and `/media/root-rw` never count as a drive that was plugged in (`udisks.py`, `lychee-copy`, `lychee-boot`), so the system disk cannot be ejected, formatted or copied over.
+- *While it is on* the helpers refuse what would be lost or cannot be written, with the answer `overlay`, which `helper_problem` in `lychee_app.py` turns into words: all other settings of `lychee-system`, `lychee-interface`, the boot order and bootloader updates (`lychee-boot`), restoring a backup (`lychee-backup`), copying the system (`lychee-copy`), and updates (`lychee-packages`). `lychee-bootconfig` answers `read-only`. The daily automatic update does nothing, Market says why updates wait and the top bar does not count them. Installing an app to try it until the restart works. Every page of Settings says that changes are forgotten.
+- *Disks.* `/media/root-ro` and `/media/root-rw` never count as a drive that was plugged in (`udisks.py`, `lychee-copy`, `lychee-backup`), so the system disk cannot be ejected, formatted or copied over.
 
 **Help in every app** (0.14.0). Settings, Market, Music and Pi Lab each have a help of their own, with screenshots, that works offline. It is one Markdown file per language next to the app (`apps/<app>/help/en.md`, `nl.md`, pictures in `apps/<app>/help/images`, the Dutch ones ending in `-nl.png`); on GitHub the same file reads as it is, and the README links to it. A round **?** button in the app (and **F1**) opens it in a window of its own, so it can stay next to the app, at the topic about the page that is open. `apps/common` holds it all: `HelpButton.qml`, `HelpWindow.qml` and the reader in `lychee_app.py`; an app only adds its texts and `HelpButton { page: … }`.
 
@@ -227,6 +228,8 @@ In the order we build them:
 | 5 | **Camera Studio** | Live view, photo, video and timelapse. | `picamera2` |
 | 6 | **Smaller things** | Backing up your home folder to USB (**done**, Settings → Backup); one update button (apt, firmware, Lychee; **done**, Market → Updates). | `rsync`, PackageKit |
 
+Pi health is `shell/pi/PiHealth.qml`, which `Health.qml` loads only on a Raspberry Pi (elsewhere the file is not installed); the clock and fan speed are for every computer and in `Health.qml` itself.
+
 Pi health and remote access live partly in the quick panel and partly in **Settings**; Pi Lab and Camera Studio are apps of their own.
 
 **Drives** (a page in Settings). `apps/common/udisks.py` asks UDisks2 over D-Bus as the logged-in user, so there is no root helper and no sudo rule; polkit allows it for the person at the desktop. A drive that is mounted outside `/media`, holds swap, is in `fstab`, is part of RAID or LVM or is marked as a system drive is never listed, and formatting looks the drive up again (the same one, still plugged in since) right before it erases it; when `lsblk` cannot tell, nothing is listed. Formatting makes one partition (MBR, or GPT above 2 TB) with exFAT, FAT32 or ext4. When a drive is plugged in, `session/lychee-drives` (started by `shell/Drives.qml`) does what `~/.config/lychee/drives.json` says: mount and notify with Open and Eject (the default), open it in Files, or nothing. `tools/drives-test.sh` tests the formatting on a file that acts as a drive.
@@ -235,7 +238,7 @@ Pi health and remote access live partly in the quick panel and partly in **Setti
 
 The helper has a sudo rule without a password, so it has to be harmless in the hands of any program you run: it only shares folders of the person who asks that they can open themselves (inside the home folder, or on a drive in `/media`, `/mnt` or `/srv`, and not hidden), only that person can log in, and Samba opens the files as that person. The password for sharing is Samba's own. `unix password sync` is off: with Debian's setting, changing the Samba password over the network would change the login password too, and with that give administrator rights. Removing a person in Users and groups also removes their shares and password (`lychee-share prune`). A drive with a shared folder that is open on another computer is in use, so it cannot be ejected until that computer disconnects. `tools/share-test.sh` tests all of this with the real Samba and a person made for the test.
 
-**Startup and Backup** (pages in Settings; one page, Boot and storage, until 0.8.30). Reading needs no root: `rpi-eeprom-config` and `rpi-eeprom-update` (the user is in the `video` group), `lsblk`, and what the Pi started from (`/proc/device-tree/chosen/bootloader/boot-mode`). Changes go through the root helper `lychee-boot`:
+**Startup and Backup** (pages in Settings; one page, Boot and storage, until 0.8.30). Reading needs no root: `rpi-eeprom-config` and `rpi-eeprom-update` (the user is in the `video` group), `lsblk`, and what the Pi started from (`/proc/device-tree/chosen/bootloader/boot-mode`). Changes go through the root helpers `lychee-boot` (boot order and bootloader) and `lychee-backup` (one helper, `lychee-boot`, until 1.6.0):
 
 - *Boot order*: two choices, as in raspi-config — SD card first (`0xf461`, or `0xf41` without NVMe) or SSD/USB first (`0xf146`, `0xf14`), through `raspi-config nonint do_boot_order B1|B2`. The other drives stay a fallback; it works from the next restart. A change to the bootloader waits in the boot partition (`pieeprom.upd`) until then; a new boot order and a bootloader update each keep what the other one is waiting with.
 - *Bootloader*: the version and whether a newer one is ready (`rpi-eeprom-update`); *Install at next restart* runs `rpi-eeprom-update -a`, *Cancel* `-r`. The settings in the EEPROM are kept.
@@ -367,13 +370,13 @@ The repository itself is English: code, comments, file names, commands and docum
 
 ### 5.1 The package
 
-Two packages (architecture `all`), both built by `packaging/build.sh` with the same version: `lychee-desktop`, the desktop, and `lychee-apps`, the basic apps (below). `lychee-desktop` holds:
+Three packages (architecture `all`), all built by `packaging/build.sh` with the same version: `lychee-desktop`, the desktop, `lychee-pi`, what only a Raspberry Pi needs, and `lychee-apps`, the basic apps (both below). `lychee-desktop` holds:
 
 | Where | What |
 |---|---|
 | `/usr/share/lychee` | Shell, session settings, themes, branding and apps |
 | `/usr/bin` | `lychee-session` (started by the login system) |
-| `/usr/libexec/lychee` | Helpers that run as root: `lychee-access`, `lychee-time`, `lychee-interface`, `lychee-system`, `lychee-packages` (Market: install, remove, update, automatic updates; never removes Lychee Desktop, which Market marks as *Required*), `lychee-boot` (boot order, bootloader updates, backups to USB), `lychee-bootconfig` (`config.txt`, rotation at startup), `lychee-copy` (the system to another disk), `lychee-printers`, `lychee-users`, `lychee-share` (shared folders, Samba), `lychee-keys` (slow keys, run by `lychee-slowkeys.service`), `lychee-firstnet` (the network for Setup, run by its service), `lychee-setup` (only on the first start, for Setup) |
+| `/usr/libexec/lychee` | Helpers that run as root: `lychee-access`, `lychee-time`, `lychee-system`, `lychee-packages` (Market: install, remove, update, automatic updates; never removes Lychee Desktop, which Market marks as *Required*), `lychee-backup` (the home folder to a USB drive), `lychee-printers`, `lychee-users`, `lychee-share` (shared folders, Samba), `lychee-keys` (slow keys, run by `lychee-slowkeys.service`), `lychee-firstnet` (the network for Setup, run by its service), `lychee-setup` (only on the first start, for Setup) |
 | `/etc/apt/apt.conf.d/60lychee-app-icons` | Fetches the icons of the software catalogue, and the lists of software once a day |
 | `/etc/sudoers.d/lychee-desktop` | Lets the sudo group run exactly those helper commands without a password |
 | `/usr/share/wayland-sessions/lychee.desktop` | The session `lychee`, which the login system starts |
@@ -381,11 +384,33 @@ Two packages (architecture `all`), both built by `packaging/build.sh` with the s
 | `/var/lib/lychee/greeter` | The theme the login screen shows: the last one chosen, by name, or with all its colours when it is one of your own (written by `lychee-system greeter-theme`) |
 | `/etc/apt/sources.list.d/lychee.sources` and `/usr/share/keyrings/lychee-archive-keyring.asc` | Our package repository and its key, so updates keep coming |
 
-The package depends on Quickshell, labwc, the login system, wayvnc, PySide6, lgpio and the rest, and recommends `lychee-apps`, Raspberry Pi Connect and the camera tools. On install it makes Lychee the session in `lightdm.conf` (also for automatic login), sets its own login screen and lets the Pi start to the desktop. Splitting it into several packages (shell, session, themes, our own apps) can come later if it helps.
+The package depends on Quickshell, labwc, the login system, wayvnc, PySide6 and the rest, and on `lychee-pi`; it recommends `lychee-apps`. On install it makes Lychee the session in `lightdm.conf` (also for automatic login), sets its own login screen and lets the Pi start to the desktop. Splitting it into several packages (shell, session, themes, our own apps) can come later if it helps.
+
+**`lychee-pi`** (1.6.0) holds what only a Raspberry Pi needs. The list is `packaging/pi.files`; `build.sh` puts those files in this package instead of in `lychee-desktop`, in the same places:
+
+| What | Where |
+|---|---|
+| Pi Lab | `/usr/share/lychee/apps/pilab` |
+| Pi health (warnings about power and heat, power use) | `/usr/share/lychee/shell/pi` |
+| `lychee-boot` (boot order, bootloader updates), `lychee-bootconfig` (`config.txt`, rotation at startup), `lychee-interface` (I²C, SPI, serial, 1-Wire), `lychee-copy` (the system to another disk) | `/usr/libexec/lychee` |
+| The sudo rules of those helpers | `/etc/sudoers.d/lychee-pi` |
+
+It depends on `raspi-config-core`, `raspi-utils-core`, `bluez-firmware` and `python3-lgpio`, and recommends Raspberry Pi Connect, `pi-bluetooth`, the camera tools and what Pi Lab's examples use. Three things of `lychee-system` that only a Pi has (the case fan, the current for USB, the overlay file system) are still in `lychee-desktop`; that helper refuses them elsewhere.
+
+`lychee-desktop` *depends* on `lychee-pi | lychee-pc` of exactly its own version (`lychee-pc` comes with item PC2), and `lychee-pi` on `lychee-desktop` of that version, so the two never get out of step. Depends and not Recommends, because `apt-get upgrade` never installs a new package: with a recommendation it would take Pi Lab and the helpers away. Market never removes `lychee-pi`.
 
 **`lychee-apps`** is a metapackage: it holds no files of its own and only *recommends* Chromium (with `rpi-chromium-mods`), Mousepad, VLC and Geany or VS Code. Recommends rather than depends, so removing one app does not remove `lychee-apps` and leave the others to `apt autoremove`. Files (PCManFM) and the terminal (LXTerminal) come with `rpd-common`, which the desktop depends on. Who does not want the apps installs `lychee-desktop` with `--no-install-recommends` (which leaves out the other recommendations too) or removes `lychee-apps`.
 
 **Upgrading** from a version that recommended the apps itself: `apt upgrade`, `apt full-upgrade` and Market install the new recommendation `lychee-apps`, which then holds the apps. The old `apt-get upgrade` and `dpkg -i` do not install it, so `lychee-desktop` also *suggests* the apps: `apt autoremove` keeps what is suggested, and no app disappears.
+
+**Upgrading** from a version without `lychee-pi` (before 1.6.0; `tools/apps-test.sh` checks all of this):
+
+| Way | What happens |
+|---|---|
+| `apt upgrade`, `apt full-upgrade`, `apt-get dist-upgrade`, Market, automatic updates | `lychee-pi` comes along by itself and takes over its files (`Breaks` and `Replaces`); nothing is removed |
+| `apt-get upgrade` | Keeps Lychee Desktop back as a whole, at the old version that still has everything, until one of the other ways runs |
+
+Because `lychee-pi` is new to such a Pi, its recommendations are installed too: someone who had removed Raspberry Pi Connect, for example, gets it back once.
 
 ### 5.2 Installing
 
@@ -393,7 +418,7 @@ The package depends on Quickshell, labwc, the login system, wayvnc, PySide6, lgp
 curl -fsSL https://mbgroen.github.io/LycheeDesktop/install.sh | sudo sh
 ```
 
-`install.sh` turns on Debian trixie-backports (for Quickshell; Debian only installs from it what you explicitly ask for) and our own package repository, then installs `lychee-desktop`, which brings `lychee-apps`. With a `.deb` file as its argument it installs that file instead, together with the `lychee-apps` of the same version when it lies next to it. It refuses a Pi that has the Raspberry Pi desktop (`rpd-wayland-core` or `rpd-x-core`).
+`install.sh` turns on Debian trixie-backports (for Quickshell; Debian only installs from it what you explicitly ask for) and our own package repository, then installs `lychee-desktop` and `lychee-pi`, which bring `lychee-apps`. With a `.deb` file as its argument it installs that file instead, together with the `lychee-pi` of the same version, which must lie next to it, and `lychee-apps` when it is there. It refuses a Pi that has the Raspberry Pi desktop (`rpd-wayland-core` or `rpd-x-core`).
 
 The package repository lives on the `gh-pages` branch and is published with GitHub Pages. On every push to `main`, GitHub Actions (`.github/workflows/package-repository.yml`) builds the packages, adds them to the repository (the last 5 versions of each stay), and signs it with the `LYCHEE_APT_KEY` secret (`packaging/repository.sh`). The public key is in `packaging/lychee-archive-keyring.asc`; the private key is kept outside the repository.
 
@@ -409,7 +434,7 @@ Lychee Desktop is installed on Raspberry Pi OS Lite, or comes as a complete imag
 
 A ready-made image "Lychee Desktop for Raspberry Pi OS", **based on Raspberry Pi OS Lite**, with Lychee Desktop as the only desktop. Mind the name (see §8): the image must not be presented as Raspberry Pi OS itself.
 
-**Now:** `tools/build-image.sh` builds a test image on a Pi. It downloads the newest Lite image, makes it 5 GB larger, installs `lychee-desktop` and `lychee-apps` (with what they recommend, like Mail and Calendar) in it with chroot, shrinks it again to what it holds plus 256 MB (the Pi grows it to the whole card on its first start, as Raspberry Pi OS always does), gives the free space back as zeros, turns on SSH and VNC (wayvnc) so a Pi without a screen can be set up from another computer, and packs it as `.img.zst` (zstd level 9; `--xz` makes a smaller `.img.xz`). On a Pi 5 zstd packs a gigabyte in about 25 seconds where `xz -6` takes about 160, for an image about 15% larger. Raspberry Pi Imager writes `.zst` images (since version 1.7). The first image (0.6.0, 17 December 2026) starts into Lychee Desktop, and Market updated it to the next version.
+**Now:** `tools/build-image.sh` builds a test image on a Pi. It downloads the newest Lite image, makes it 5 GB larger, installs `lychee-desktop`, `lychee-pi` and `lychee-apps` (with what they recommend, like Mail and Calendar) in it with chroot, shrinks it again to what it holds plus 256 MB (the Pi grows it to the whole card on its first start, as Raspberry Pi OS always does), gives the free space back as zeros, turns on SSH and VNC (wayvnc) so a Pi without a screen can be set up from another computer, and packs it as `.img.zst` (zstd level 9; `--xz` makes a smaller `.img.xz`). On a Pi 5 zstd packs a gigabyte in about 25 seconds where `xz -6` takes about 160, for an image about 15% larger. Raspberry Pi Imager writes `.zst` images (since version 1.7). The first image (0.6.0, 17 December 2026) starts into Lychee Desktop, and Market updated it to the next version.
 
 **What the first test taught us.** Raspberry Pi Imager offers its settings (user, password, Wi-Fi, SSH) only for the images it lists itself, not for "Use custom". Without them the image has a placeholder user with no login shell, Wi-Fi switched off (`WirelessEnabled=false` in NetworkManager, the Wi-Fi radio blocked), and an SSH notice that no user is set up yet. So the image has a first start of its own: **Setup** (§3.3) asks for the language, keyboard, time zone, Wi-Fi, theme and the first person on the screen, and then logs in. With Imager's settings (once the image is listed for Imager, below) Setup does not start. The first build also showed that 3 GB more room was too little (the build ran out of space), and that the package `rpd-common` turned on automatic login for the person who ran the build; the image now runs its commands with a clean environment and turns automatic login off. Later the image may move to **[rpi-image-gen](https://github.com/raspberrypi/rpi-image-gen)**, Raspberry Pi's own tool.
 
@@ -452,7 +477,7 @@ LycheeDesktop/
 │   ├── greeter/            the login screen
 │   ├── market/             Market (QML + Python)
 │   └── music/              Music: radio, your own music, media servers
-├── packaging/              the package, the package repository and the installer
+├── packaging/              the packages (pi.files: what goes in lychee-pi), the package repository and the installer
 ├── tools/                  helper scripts for the test Pi
 ├── docs/                   this document and more
 └── .github/workflows/      building and publishing the package

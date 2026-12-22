@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Tests on the test Pi that lychee-desktop and lychee-apps (the basic apps)
-# install and upgrade correctly.
+# Tests on the test Pi that lychee-desktop, lychee-pi (what only a Raspberry Pi needs)
+# and lychee-apps (the basic apps) install and upgrade correctly, with every way to update.
 #
 #   tools/apps-test.sh          dry runs with apt on a copy of the Pi's state:
 #                               nothing on the Pi changes, no password

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the lychee-desktop and lychee-apps packages on the test Pi and puts
+# Builds the lychee-desktop, lychee-pi and lychee-apps packages on the test Pi and puts
 # them in build/.
 #
 #   tools/package.sh            build
@@ -20,10 +20,11 @@ rsync -az -e "ssh ${SSH_OPTS[*]}" --exclude __pycache__ \
     "$REPO_DIR/apps" "$REPO_DIR/packaging" "$PI:lychee-build/src/"
 deb=$(pi "sh ~/lychee-build/src/packaging/build.sh '$version' ~/lychee-build/out")
 mkdir -p "$REPO_DIR/build"
-apps="${deb%/*}/lychee-apps_${deb##*/lychee-desktop_}"
-scp -q "${SSH_OPTS[@]}" "$PI:$deb" "$PI:$apps" "$REPO_DIR/build/"
-echo "$REPO_DIR/build/$(basename "$deb")"
-echo "$REPO_DIR/build/$(basename "$apps")"
+for name in lychee-desktop lychee-pi lychee-apps; do
+    file="${name}_${deb##*/lychee-desktop_}"
+    scp -q "${SSH_OPTS[@]}" "$PI:${deb%/*}/$file" "$REPO_DIR/build/"
+    echo "$REPO_DIR/build/$file"
+done
 
 if [ "${1:-}" = install ]; then
     pi "sudo -n sh ~/lychee-build/src/packaging/install.sh $deb"

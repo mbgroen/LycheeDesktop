@@ -1,5 +1,4 @@
-# Lets users in the sudo group choose the boot order, install bootloader updates
-# and back up their home folder to a USB drive from the Settings app of Lychee
-# Desktop without a password. The helper checks every value (only USB drives
-# that the system does not run from; backups only of the user's own home folder).
-%sudo ALL=(root) NOPASSWD: /usr/libexec/lychee/lychee-boot order sd, /usr/libexec/lychee/lychee-boot order usb, /usr/libexec/lychee/lychee-boot firmware update, /usr/libexec/lychee/lychee-boot firmware cancel, /usr/libexec/lychee/lychee-boot drive *, /usr/libexec/lychee/lychee-boot backup *, /usr/libexec/lychee/lychee-boot restore *
+# Lets users in the sudo group choose the boot order and install bootloader
+# updates from the Settings app of Lychee Desktop without a password. Only these
+# exact commands are allowed.
+%sudo ALL=(root) NOPASSWD: /usr/libexec/lychee/lychee-boot order sd, /usr/libexec/lychee/lychee-boot order usb, /usr/libexec/lychee/lychee-boot firmware update, /usr/libexec/lychee/lychee-boot firmware cancel

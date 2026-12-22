@@ -2,12 +2,12 @@
 Drives: what the Pi starts from, the bootloader (EEPROM) and its updates, speed
 profiles and extras (config.txt), the disks, a backup of your home folder to a
 USB drive, and a copy of the whole system on another disk. Reading needs no root;
-changes go through the root helpers lychee-boot, lychee-bootconfig and
-lychee-copy (in session/), which check every value.
+changes go through the root helpers lychee-backup and, on a Raspberry Pi, lychee-boot,
+lychee-bootconfig and lychee-copy (in session/), which check every value.
 
 For a test without installing, LYCHEE_BOOT_HELPER can hold the command to
 run the helper with, for example
-    "sudo -n env LYCHEE_BOOT_TEST=1 LYCHEE_BOOT_TEST_HOME=/tmp/home /path/session/lychee-boot"
+    "sudo -n env LYCHEE_BACKUP_TEST=1 LYCHEE_BACKUP_TEST_HOME=/tmp/home /path/session/lychee-backup"
 and LYCHEE_BOOT_FAKE can point to a file with a pretend bootloader config.
 """
 
@@ -273,10 +273,11 @@ class Boot(QObject):
         if prefix:
             parts = shlex.split(prefix)
             return parts[0], parts[1:] + args
-        return "sudo", ["-n", str(HELPERS / "lychee-boot"), *args]
+        helper = "lychee-boot" if args[0] in ("order", "firmware") else "lychee-backup"
+        return "sudo", ["-n", str(HELPERS / helper), *args]
 
     def _helper(self, key, args, finished):
-        """Runs lychee-boot; reads "progress N" lines; finished(ok, output, error)."""
+        """Runs lychee-boot or lychee-backup; reads "progress N" lines; finished(ok, output, error)."""
         if self._busy:
             return
         self._busy, self._progress = key, 0

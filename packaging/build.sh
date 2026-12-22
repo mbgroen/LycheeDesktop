@@ -1,11 +1,12 @@
 #!/bin/sh
-# Builds the lychee-desktop and lychee-apps Debian packages from this repository.
+# Builds the Debian packages lychee-desktop, lychee-pi (what only a Raspberry Pi needs,
+# see pi.files) and lychee-apps (the basic apps) from this repository.
 # Runs on Debian or Raspberry Pi OS (it needs dpkg-deb and visudo):
 #
 #   packaging/build.sh <version> [output folder]
 #
-# It prints the path of lychee-desktop; lychee-apps, the basic apps, is put next
-# to it with the same version.
+# It prints the path of lychee-desktop; the other two are put next to it with the
+# same version.
 #
 # tools/package.sh runs this on the test Pi and fetches the result;
 # GitHub Actions runs it for the package repository.
@@ -22,6 +23,8 @@ src="$(cd "$(dirname "$0")/.." && pwd)"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 root="$work/root"
+pi="$work/pi"
+pi_files="$(grep -v '^#' "$src/packaging/pi.files")"
 share="$root/usr/share/lychee"
 
 # The shell, themes, apps and session settings
@@ -36,16 +39,31 @@ rm -f "$share"/session/*.sudoers "$share"/session/*.pam
 install -D -m 755 "$src/session/lychee-session" "$root/usr/bin/lychee-session"
 
 # Helpers that run as root, only through the sudo rules below
-for helper in lychee-access lychee-time lychee-interface lychee-system lychee-packages lychee-printers lychee-users lychee-share lychee-boot lychee-bootconfig lychee-copy lychee-setup lychee-firstnet lychee-keys; do
+for helper in lychee-access lychee-time lychee-interface lychee-system lychee-packages lychee-printers lychee-users lychee-share lychee-backup lychee-boot lychee-bootconfig lychee-copy lychee-setup lychee-firstnet lychee-keys; do
     install -D -m 755 "$src/session/$helper" "$root/usr/libexec/lychee/$helper"
 done
-mkdir -p "$root/etc/sudoers.d"
-{
-    echo "# Lychee Desktop: what members of the sudo group may do without a password."
-    for rules in "$src"/session/*.sudoers; do grep -v '^#' "$rules"; done
-} > "$root/etc/sudoers.d/lychee-desktop"
-chmod 440 "$root/etc/sudoers.d/lychee-desktop"
-PATH="$PATH:/usr/sbin" visudo -c -q -f "$root/etc/sudoers.d/lychee-desktop"   # checking a file needs no root
+sudo_rules() {   # sudo_rules <file> <package's name> <sudoers of the helpers…>
+    file="$1"; name="$2"; shift 2
+    mkdir -p "$(dirname "$file")"
+    {
+        echo "# $name: what members of the sudo group may do without a password."
+        for rules in "$@"; do grep -v '^#' "$rules"; done
+    } > "$file"
+    chmod 440 "$file"
+    PATH="$PATH:/usr/sbin" visudo -c -q -f "$file"   # checking a file needs no root
+}
+shared_rules="" pi_rules=""
+for rules in "$src"/session/*.sudoers; do
+    if printf '%s\n' "$pi_files" | grep -qx "session/$(basename "$rules" .sudoers)"; then
+        pi_rules="$pi_rules $rules"
+    else
+        shared_rules="$shared_rules $rules"
+    fi
+done
+# shellcheck disable=SC2086   # a list of files
+sudo_rules "$root/etc/sudoers.d/lychee-desktop" "Lychee Desktop" $shared_rules
+# shellcheck disable=SC2086
+sudo_rules "$pi/etc/sudoers.d/lychee-pi" "Lychee Desktop on a Raspberry Pi" $pi_rules
 
 # A network for Setup on a Pi without a cable (turned on in the Lychee image only)
 install -D -m 644 "$src/session/lychee-firstnet.service" "$root/usr/lib/systemd/system/lychee-firstnet.service"
@@ -105,29 +123,49 @@ License: GPL-3+
  version 3 can be found in /usr/share/common-licenses/GPL-3.
 EOF
 
-# Nobody but root may change what is installed
-chmod -R go-w "$root"
-find "$root" -type d -exec chmod 755 {} +
-chmod 440 "$root/etc/sudoers.d/lychee-desktop"
+# What only a Raspberry Pi needs moves to lychee-pi
+to_pi() { mkdir -p "$pi/$(dirname "$1")"; mv "$root/$1" "$pi/$1"; }
+for file in $pi_files; do
+    to_pi "usr/share/lychee/$file"
+    case "$file" in
+        session/*) to_pi "usr/libexec/lychee/$(basename "$file")" ;;
+        apps/*) for app in "$src/$file"/lychee-*.desktop; do to_pi "usr/share/applications/$(basename "$app")"; done ;;
+    esac
+done
+install -D -m 644 "$root/usr/share/doc/lychee-desktop/copyright" "$pi/usr/share/doc/lychee-pi/copyright"
 
-# Package information, and scripts that clean up after older versions
-mkdir -p "$root/DEBIAN"
-size=$(du -sk --exclude=DEBIAN "$root" | cut -f1)
-sed "s/@VERSION@/$version/; s/@SIZE@/$size/" "$src/packaging/control.in" > "$root/DEBIAN/control"
-(cd "$root" && find etc -type f | sed 's|^|/|') > "$root/DEBIAN/conffiles"
+# Nobody but root may change what is installed
+for tree in "$root" "$pi"; do
+    chmod -R go-w "$tree"
+    find "$tree" -type d -exec chmod 755 {} +
+    chmod 440 "$tree"/etc/sudoers.d/*
+done
+
+control() {   # control <folder of the package> <its .control.in>
+    mkdir -p -m 755 "$1/DEBIAN"
+    size=$(du -sk --exclude=DEBIAN "$1" | cut -f1)
+    sed "s/@VERSION@/$version/g; s/@SIZE@/$size/" "$src/packaging/$2" > "$1/DEBIAN/control"
+}
+conffiles() { (cd "$1" && find etc -type f | sed 's|^|/|') > "$1/DEBIAN/conffiles"; }
+pack() { dpkg-deb --root-owner-group -Zxz --build "$1" "$out/$2_${version}_all.deb" >/dev/null; }
+mkdir -p "$out"
+
+# The desktop, with scripts that clean up after older versions
+control "$root" control.in
+conffiles "$root"
 for script in preinst postinst postrm; do
     install -m 755 "$src/packaging/maintscript" "$root/DEBIAN/$script"
 done
+pack "$root" lychee-desktop
 
-mkdir -p "$out"
-dpkg-deb --root-owner-group -Zxz --build "$root" "$out/lychee-desktop_${version}_all.deb" >/dev/null
+control "$pi" pi.control.in
+conffiles "$pi"
+pack "$pi" lychee-pi
 
 # The metapackage of the basic apps: only its control file and the copyright
 apps="$work/apps"
 install -D -m 644 "$root/usr/share/doc/lychee-desktop/copyright" "$apps/usr/share/doc/lychee-apps/copyright"
 find "$apps" -type d -exec chmod 755 {} +
-mkdir -m 755 "$apps/DEBIAN"
-size=$(du -sk --exclude=DEBIAN "$apps" | cut -f1)
-sed "s/@VERSION@/$version/; s/@SIZE@/$size/" "$src/packaging/apps.control.in" > "$apps/DEBIAN/control"
-dpkg-deb --root-owner-group -Zxz --build "$apps" "$out/lychee-apps_${version}_all.deb" >/dev/null
+control "$apps" apps.control.in
+pack "$apps" lychee-apps
 echo "$out/lychee-desktop_${version}_all.deb"
