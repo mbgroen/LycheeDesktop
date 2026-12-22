@@ -43,6 +43,11 @@ PanelWindow {
 
     function close() { ShellState.compassOpen = false; }
 
+    function openSettings() {
+        close();
+        Apps.launch(DesktopEntries.byId("lychee-settings"));
+    }
+
     function run(item) {
         if (!item) return;
         close();
@@ -66,10 +71,43 @@ PanelWindow {
 
         MouseArea { anchors.fill: parent }   // clicks inside do not close Compass
 
+        // Settings, always here: open Compass, click Settings
+        Rectangle {
+            id: settingsButton
+            anchors { right: parent.right; top: parent.top; margins: 14 }
+            width: settingsRow.implicitWidth + 32
+            height: 52
+            radius: 14
+            color: settingsMouse.containsMouse ? Theme.accentSoft : Theme.card
+            border.color: Theme.line
+            Accessible.role: Accessible.Button
+            Accessible.name: I18n.tr("Settings")
+            Accessible.onPressAction: root.openSettings()
+            Row {
+                id: settingsRow
+                anchors.centerIn: parent
+                spacing: 8
+                Icon { anchors.verticalCenter: parent.verticalCenter; path: Icons.sliders; size: 18; color: Theme.accentDark }
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: I18n.tr("Settings")
+                    color: Theme.ink
+                    font { family: Theme.font; pixelSize: Math.round(14 * Theme.textScale); weight: Font.DemiBold }
+                }
+            }
+            MouseArea {
+                id: settingsMouse
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onClicked: root.openSettings()
+            }
+        }
+
         // Search field
         Rectangle {
             id: field
-            anchors { left: parent.left; right: parent.right; top: parent.top; margins: 14 }
+            anchors { left: parent.left; right: settingsButton.left; top: parent.top; margins: 14; rightMargin: 10 }
             height: 52
             radius: 14
             color: Theme.card
@@ -92,6 +130,7 @@ PanelWindow {
 
                 Text {
                     visible: input.text === ""
+                    width: parent.width; elide: Text.ElideRight
                     text: I18n.tr("Search for an app, work out a sum or choose an action…")
                     color: Theme.inkMuted
                     font: input.font

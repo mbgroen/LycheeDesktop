@@ -20,7 +20,9 @@ PanelWindow {
     property string confirmRemote: ""  // "ssh" or "vnc" waiting for "yes, turn off"
     property bool confirmWifiOff: false
 
+    // The row at the bottom; Settings comes first, in the accent colour
     readonly property var powerActions: [
+        { key: "settings", icon: Icons.sliders, label: I18n.tr("Settings"), app: "lychee-settings" },
         { key: "lock", icon: Icons.lock, label: I18n.tr("Lock"), lock: true },   // locks at once
         { key: "logout", icon: Icons.logout, label: I18n.tr("Log out"),
           question: I18n.tr("Log out? Open apps will be closed."), yes: I18n.tr("Log out"),
@@ -782,38 +784,7 @@ PanelWindow {
                     }
                 }
 
-                // ---------- All settings: a whole row, so it is easy to find ----------
-                Rectangle {
-                    width: parent.width
-                    height: 46
-                    radius: 16
-                    color: allSettingsMouse.containsMouse ? Theme.hover : Theme.subtle
-                    Rectangle {
-                        x: 10; anchors.verticalCenter: parent.verticalCenter
-                        width: 28; height: 28; radius: 9
-                        color: Theme.accentSoft
-                        Icon { anchors.centerIn: parent; path: Icons.sliders; size: 16; color: Theme.accentDark }
-                    }
-                    Text {
-                        x: 48; anchors.verticalCenter: parent.verticalCenter
-                        text: I18n.tr("All settings")
-                        color: Theme.ink
-                        font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold }
-                    }
-                    Icon {
-                        anchors { right: parent.right; rightMargin: 14; verticalCenter: parent.verticalCenter }
-                        path: Icons.chevron; size: 16; color: Theme.inkMuted
-                    }
-                    MouseArea {
-                        id: allSettingsMouse
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: { root.close(); Apps.launch(DesktopEntries.byId("lychee-settings")); }
-                    }
-                }
-
-                // ---------- Lock, log out, restart, turn off ----------
+                // ---------- Settings, lock, log out, restart, turn off ----------
                 Rectangle {
                     width: parent.width
                     height: 76
@@ -823,7 +794,7 @@ PanelWindow {
                     Row {
                         visible: root.confirm === null
                         anchors.centerIn: parent
-                        spacing: 6
+                        spacing: 4
                         Repeater {
                             model: root.powerActions
                             Item {
@@ -846,24 +817,29 @@ PanelWindow {
                                 Keys.onSpacePressed: press()
                                 Keys.onReturnPressed: press()
                                 FocusRing { radius: 12 }
-                                width: (panel.width - 40) / root.powerActions.length
+                                width: (panel.width - 40 - 4 * (root.powerActions.length - 1)) / root.powerActions.length
                                 height: 60
                                 Rectangle {
                                     anchors.horizontalCenter: parent.horizontalCenter
                                     width: 36; height: 36; radius: 18
-                                    color: actMouse.containsMouse ? Theme.accentSoft : Theme.card
+                                    color: actMouse.containsMouse || action.modelData.app ? Theme.accentSoft : Theme.card
                                     Icon {
                                         anchors.centerIn: parent
                                         path: action.modelData.icon
                                         size: 17
-                                        color: actMouse.containsMouse ? Theme.accentDark : Theme.ink
+                                        color: actMouse.containsMouse || action.modelData.app ? Theme.accentDark : Theme.ink
                                     }
                                 }
                                 Text {
                                     anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom }
+                                    width: parent.width - 2
+                                    horizontalAlignment: Text.AlignHCenter
+                                    fontSizeMode: Text.HorizontalFit
+                                    minimumPixelSize: 9
+                                    elide: Text.ElideRight
                                     text: action.modelData.label
                                     color: Theme.ink
-                                    font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale); weight: Font.Medium }
+                                    font { family: Theme.font; pixelSize: Math.round(10 * Theme.textScale); weight: Font.Medium }
                                 }
                                 MouseArea {
                                     id: actMouse
