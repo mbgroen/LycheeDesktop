@@ -10,6 +10,12 @@
 set -a
 [ -f /etc/xdg/labwc/environment ] && . /etc/xdg/labwc/environment
 [ -f "$HOME/.config/labwc/environment" ] && . "$HOME/.config/labwc/environment"
+# On Debian nothing else gives labwc the layout of the computer; Raspberry Pi OS writes it above
+if [ -z "${XKB_DEFAULT_LAYOUT:-}" ] && [ -f /etc/default/keyboard ]; then
+    . /etc/default/keyboard
+    XKB_DEFAULT_MODEL="${XKBMODEL:-}" XKB_DEFAULT_LAYOUT="${XKBLAYOUT:-}"
+    XKB_DEFAULT_VARIANT="${XKBVARIANT:-}" XKB_DEFAULT_OPTIONS="${XKBOPTIONS:-}"
+fi
 set +a
 
 # The colourful icons and the pointer of Raspberry Pi OS (PiXtrix) are not in Debian:

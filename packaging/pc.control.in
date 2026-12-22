@@ -20,6 +20,13 @@ Depends: lychee-desktop (= @VERSION@),
  accountsservice,
  locales,
  rfkill,
+ console-setup,
+ keyboard-configuration,
+ plymouth,
+ iw,
+ wireless-regdb,
+ openssh-client,
+ openssl,
  wpasupplicant,
  libspa-0.2-bluetooth,
  brightnessctl,
@@ -34,6 +41,6 @@ Description: Lychee Desktop on a PC or laptop with Debian
  What only a PC needs of Lychee Desktop: the packages of Debian that take the
  place of those of Raspberry Pi OS (files, terminal, icons, passwords, a login
  screen to fall back on), and moving the network of the Debian installer to
- NetworkManager.
+ NetworkManager. Also the settings of the system the Debian way, and VNC.
  .
  Made for Debian 13 without a desktop. This is a beta.

@@ -12,9 +12,10 @@
 #   lychee-setup wifi-list               the Wi-Fi networks nearby: SIGNAL:SECURITY:IN-USE:SSID
 #   lychee-setup wifi-connect SSID       join a network; the password on stdin (empty: open network)
 #   lychee-setup user NAME "Full name" THEME
-#                                        make the first person, as Raspberry Pi's userconf does:
+#                                        make the first person. On a Pi as Raspberry Pi's userconf does:
 #                                        the image's placeholder user gets this name, a login shell
-#                                        and the password on stdin; then the theme
+#                                        and the password on stdin; then the theme.
+#                                        On another computer a new user, as Debian's installer makes
 #
 #   lychee-setup screen-size 1600x900    the size of the virtual screen of a Pi without a monitor
 #                                        (for VNC; see lychee-screen-size)
@@ -106,15 +107,29 @@ case "$cmd" in
     [ -n "$password" ] || no "The password cannot be empty."
 
     first="$(getent passwd 1000 | cut -d: -f1)"
-    [ -n "$first" ] || no "The computer has no user to set up (uid 1000)."
+    pi=0
+    ! python3 -I -B "$(dirname "$themes")/hardware.py" has pi || pi=1
+    [ -n "$first" ] || [ "$pi" = 0 ] || no "The computer has no user to set up (uid 1000)."
     if [ "$name" != "$first" ] && getent passwd "$name" >/dev/null; then
         no "This user name is taken."
     fi
-    [ -x /usr/lib/userconf-pi/userconf ] || no "userconf-pi is missing."
-    # Raspberry Pi's own way: rename the placeholder user, give it a login shell,
-    # then cancel-rename takes the SSH notice away, turns userconfig.service off
-    # and lets the Pi start to the desktop with a password (B3).
-    run /usr/lib/userconf-pi/userconf "$first" "$name" ""
+    if [ "$pi" = 1 ]; then
+        [ -x /usr/lib/userconf-pi/userconf ] || no "userconf-pi is missing."
+        # Raspberry Pi's own way: rename the placeholder user, give it a login shell,
+        # then cancel-rename takes the SSH notice away, turns userconfig.service off
+        # and lets the Pi start to the desktop with a password (B3).
+        run /usr/lib/userconf-pi/userconf "$first" "$name" ""
+    else
+        # Debian has no placeholder: a new person, in the groups its own installer gives the
+        # first one (those that are there), who may change settings (sudo)
+        ! getent group "$name" >/dev/null || no "This user name is taken."
+        groups=""
+        for g in audio cdrom dip floppy video plugdev users netdev bluetooth lpadmin scanner sudo; do
+            ! getent group "$g" >/dev/null || groups="$groups${groups:+,}$g"
+        done
+        run useradd --create-home --shell /bin/bash --groups "$groups" "$name"
+        run "$here/lychee-config" do_boot_behaviour B3
+    fi
     if [ "$dry" = 1 ]; then
         echo "would set the password of $name"
     else

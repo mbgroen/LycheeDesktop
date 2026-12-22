@@ -5,7 +5,7 @@ import Quickshell
 import Quickshell.Io
 
 // Op afstand: reach this Pi from another computer or phone.
-// SSH and VNC are switched with raspi-config (through a small root helper),
+// SSH and VNC are switched through a small root helper (lychee-access),
 // Raspberry Pi Connect with its own command. Also the name, address and a QR code.
 Singleton {
     id: root

@@ -13,7 +13,10 @@ desktop="$W/out/lychee-desktop_${version}_all.deb"
 
 # What is in which package
 files() { dpkg-deb -c "$W/out/$1_${version}_all.deb" | awk '{print $6}' | sed 's|^\.||' | grep -v '/$'; }
-files lychee-pc | grep -qx /usr/libexec/lychee/lychee-netmove && ok "lychee-pc has lychee-netmove" || no "lychee-pc lacks lychee-netmove"
+for f in usr/libexec/lychee/lychee-netmove usr/libexec/lychee/lychee-config usr/libexec/lychee/lychee-vnc \
+         usr/lib/systemd/system/lychee-vnc.service usr/lib/sysusers.d/lychee-vnc.conf; do
+    files lychee-pc | grep -qx "/$f" && ok "lychee-pc has $(basename "$f")" || no "lychee-pc lacks $f"
+done
 twice="$( (files lychee-desktop; files lychee-pi; files lychee-pc; files lychee-apps) | sort | uniq -d)"
 [ -z "$twice" ] && ok "no file is in two packages" || no "in two packages: $twice"
 

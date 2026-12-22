@@ -88,7 +88,7 @@ What takes the place of the packages Debian does not have (the dependencies of `
 | `pixtrix-icons` | `papirus-icon-theme` for the icons of apps, the pointer of `adwaita-icon-theme` (`lychee-session`, `lychee-labwc`) |
 | `pixtrix-theme` | Nothing: GTK's own Adwaita lies under our GTK theme (`lychee-theme`) |
 | `rpd-wallpaper`, `rpd-wallpaper-trixie` | Nothing: the landscape of the theme. Settings then offers no photos of its own, only those in Pictures |
-| `raspi-config-core` | Nothing yet: the settings of PC3 do nothing |
+| `raspi-config-core` | Our own `lychee-config` (below), with `console-setup`, `plymouth` and `iw` |
 | `raspi-utils-core`, `python3-lgpio` | Nothing: only for a Pi |
 | `pi-greeter` | `lightdm-gtk-greeter`, when our own login screen does not start |
 | not named by us, but always there on a Pi | `appstream` (without it, and an `apt update` after it, Market has no apps) and `python3-yaml` (Market), now named by `lychee-desktop`; `accountsservice` (the language of each person) and `locales` |
@@ -105,7 +105,24 @@ The scripts choose by looking whether PiXtrix is there, so on a Pi nothing chang
 
 **NetworkManager and Wi-Fi.** Installing `network-manager` does not touch a connection in `/etc/network/interfaces`, where Debian's installer puts it: NetworkManager leaves such a card alone (*unmanaged*), so Wi-Fi goes on working but Lychee shows none. `install.sh` therefore runs `lychee-netmove` (package `lychee-pc`). It moves only what is certain to work the same: a cable or Wi-Fi card that gets its address by itself, Wi-Fi with a WPA password or without one. Anything else (a fixed address, a bridge, WEP, commands of its own) stays, and it says so. It checks that NetworkManager reads the name and password the same way before it changes the file, and keeps the old one as `interfaces.before-lychee`. The move happens at the next restart, so an SSH connection does not break off during the install. `tools/netmove-test.py` tests it.
 
-**Remote access.** Debian's `wayvnc` is only the program. The service, the keys and the password check are Raspberry Pi's, so the VNC switch does nothing on Debian (PC3). The trial has a small service of its own.
+**Settings without `raspi-config`** (1.10.0). `session/lychee-config` (package `lychee-pc`) knows the same names and gives the same answers as `raspi-config nonint`, for the settings a PC has too. `lychee-system`, `lychee-access`, `lychee-setup` and Settings ask `hardware.py` whether this is a Pi: there `raspi-config` stays, elsewhere they use `lychee-config`. It has no sudo rule of its own.
+
+| Setting | On Debian |
+|---|---|
+| Name | `hostnamectl`, and the name in `/etc/hosts` (a domain in it stays) |
+| Language | Added to `/etc/locale.gen` next to the others, `locale-gen`, `update-locale` |
+| Keyboard | `/etc/default/keyboard`, the answers of `keyboard-configuration`, and `setupcon` for the text console. `lychee-session` and `lychee-greeter-start` give the layout to labwc, since nothing else does on Debian |
+| Wi-Fi country | `/etc/modprobe.d/lychee-wifi.conf`, and `iw reg set` for now |
+| Log in automatically | `autologin-user` in `/etc/lightdm/lightdm.conf`, always as a line of its own, so that it wins from the files in `lightdm.conf.d`; for the console a drop-in of `getty@tty1` |
+| Desktop or console | The default target of systemd |
+| Picture while starting | The word `splash` in `/etc/default/grub`, then `update-grub`; when that fails the old file comes back. The picture is Debian's (Plymouth) |
+| SSH | `ssh.service`. `openssh-server` is no dependency, because Debian turns it on as soon as it is installed: the switch installs it when it is not there |
+| VNC | `lychee-vnc.service` (below) |
+| The first person (`lychee-setup user`) | `useradd`, in the groups Debian's installer gives its first person, and `sudo` |
+
+`tools/pcconfig-test.py` tests it on this Mac, `tools/pc-settings-test.sh` for real on the test PC.
+
+**VNC on Debian.** Debian's `wayvnc` is only the program; the service, the keys and the password check on a Pi are Raspberry Pi's, and need a newer `wayvnc` that takes over an opened screen. `session/lychee-vnc` does the same for Debian's version. `wayvnc` runs all the time as the user `vnc`, who can do nothing else than read the passwords to check them. That user cannot reach the folder of the person whose screen it is, so `lychee-vnc` (as root) puts the socket of the screen in front in the private mounts of its service, tells `wayvnc` to attach to it, and does so again when another screen comes to the front (`/sys/class/tty/tty0/active` tells). So VNC goes on from the login screen to the desktop and back. On the login screen every person with a password may come in, on a desktop only the person it belongs to: PAM asks `lychee-vnc allowed`, and who may not see the next screen is sent away before it is shown. The service keeps its own list of viewers: Debian's `wayvnc` 0.9.1 crashes when it is asked for one (`client-list`) while another connection is still logging in, and VNC apps open two. It also stops when a connection is still logging in at the very moment the screen changes; that cannot be avoided from outside, and systemd starts it again within a few seconds, so the VNC app has to connect again. The keys are made when VNC is first turned on. The service is also called `wayvnc.service`, as on a Pi.
 
 **The login screen.** Ours is used on a PC too. When it does not start, `session/greeter/autostart` starts `pi-greeter` or, where that is not there, `lightdm-gtk-greeter`: an X11 program, so through Xwayland, without a title bar (`rc.xml`), since closing it would leave an empty screen. This was tried off-screen on the laptop with a login screen that fails and a pretend LightDM.
 
@@ -117,7 +134,6 @@ Ours starts on the test laptop after logging out.
 
 - *Raspberry Pi's source for amd64:* 888 packages, against 1533 for arm64; those in both have the same version, except three. Everything `lychee-desktop` depends on is there or in Debian (Quickshell 0.3 from trixie-backports, as on the Pi).
 - *In neither for amd64:* `pi-bluetooth` and `rpicam-apps-core`, which we only recommend and a PC does not need.
-- *Settings through `raspi-config`:* name, language, keyboard, Wi-Fi country, automatic login, SSH and VNC may need the Debian way on a PC, also when `raspi-config` is installed (PC3).
 
 ### Why not KDE Plasma or GNOME?
 
@@ -439,7 +455,7 @@ It depends on `raspi-config-core`, `raspi-utils-core`, `bluez-firmware` and `pyt
 
 `lychee-desktop` *depends* on `lychee-pi | lychee-pc` of exactly its own version and those two on `lychee-desktop` of that version, so the two never get out of step. Depends and not Recommends, because `apt-get upgrade` never installs a new package: with a recommendation it would take Pi Lab and the helpers away. Market never removes `lychee-pi` or `lychee-pc`.
 
-**`lychee-pc`** (1.9.0) holds what only a PC needs: the list `packaging/pc.files`, now only `lychee-netmove` (§2.1), and as dependencies the packages of Debian that take the place of those of Raspberry Pi OS (table in §2.1). It cannot be installed next to `lychee-pi`. It has no sudo rules yet.
+**`lychee-pc`** (1.9.0) holds what only a PC needs: the list `packaging/pc.files`, `lychee-netmove`, `lychee-config` and `lychee-vnc` with its service (§2.1), and as dependencies the packages of Debian that take the place of those of Raspberry Pi OS (table in §2.1). It cannot be installed next to `lychee-pi`. It has no sudo rules: `lychee-system` and `lychee-access` run `lychee-config`.
 
 **`lychee-apps`** is a metapackage: it holds no files of its own and only *recommends* Chromium (with `rpi-chromium-mods`), Mousepad, VLC and Geany or VS Code. Recommends rather than depends, so removing one app does not remove `lychee-apps` and leave the others to `apt autoremove`. Files (PCManFM) and the terminal (LXTerminal) come with `rpd-common`, which the desktop depends on. Who does not want the apps installs `lychee-desktop` with `--no-install-recommends` (which leaves out the other recommendations too) or removes `lychee-apps`.
 
