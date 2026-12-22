@@ -97,13 +97,26 @@ SettingsPage {
     }
     Item { width: 1; height: 8 }
     Setting {
+        visible: !editor.isOpen
+        title: qsTr("Make your own theme")
+        hint: qsTr("Change the colours of the theme you have now, and keep the result as a theme of your own.")
+        Btn { label: qsTr("Change the colours…"); onClicked: editor.start() }
+    }
+    Loader {        // made when you open it
+        objectName: "themeEditor"
+        width: parent.width
+        active: editor.isOpen
+        visible: active
+        source: "ThemeEditor.qml"
+    }
+    Setting {
         title: qsTr("Add a theme")
         hint: qsTr("From a theme file, made by you or by someone else. A theme only holds a name and colours.")
         Btn { label: qsTr("Choose a file…"); onClicked: look.chooseThemeFile() }
     }
     Setting {
-        title: qsTr("Save this theme")
-        hint: qsTr("The colours you have now as a file, to change them, keep them or share them. The help explains how to make a theme.")
+        title: qsTr("Save the theme to a file")
+        hint: qsTr("The colours you have now, to keep them or to share them with someone.")
         Row {
             spacing: 8
             TextField {

@@ -9,7 +9,8 @@ import sys
 
 code, page = sys.argv[1:3]
 show_help = page == "help"      # the Appearance page with its help open
-page = "appearance" if show_help else page
+show_editor = page == "theme-editor"      # the Appearance page with the colours of a theme open
+page = "appearance" if show_help or show_editor else page
 sys.path[:0] = [code + "/apps/settings", code + "/apps/common"]
 sys.argv = [code + "/apps/settings/settings.py", "--" + page]
 GB = 1024 ** 3
@@ -132,6 +133,30 @@ if show_help:
         return engine
 
     lychee_app.load_window = load_and_open
+
+if show_editor:
+    from PySide6.QtCore import QObject, QPointF, QTimer
+    load = lychee_app.load_window
+
+    def load_and_edit(*args):
+        engine = load(*args)
+        editor = engine._context["editor"]
+
+        def start():
+            editor.start()
+            editor.type("#0E7490")
+
+        def scroll():
+            item = engine.rootObjects()[0].findChild(QObject, "themeEditor")
+            page = item
+            while page.property("contentY") is None:
+                page = page.parentItem()
+            page.setProperty("contentY", item.mapToItem(page, QPointF(0, 0)).y() + page.property("contentY") - 8)
+        QTimer.singleShot(1000, start)
+        QTimer.singleShot(2000, scroll)
+        return engine
+
+    lychee_app.load_window = load_and_edit
 
 import settings  # noqa: E402
 

@@ -39,6 +39,7 @@ from devices import BluetoothDevices, Sound   # noqa: E402
 from drives import DefaultApps, Drives   # noqa: E402
 from filewindow import FileWindow   # noqa: E402
 from sharing import Sharing   # noqa: E402
+from themeeditor import ThemeEditor   # noqa: E402
 
 CONFIG = Path.home() / ".config" / "lychee"
 
@@ -474,8 +475,37 @@ class Look(QObject):
             return
         self._save_window.save(_("Save the theme"), _("Save"), self._save_name + themes.SUFFIX)
 
+    def current(self):
+        """The theme in use: its name and its colours."""
+        now = next((t for t in THEMES + self._own if t["name"] == self._name), THEMES[0])
+        return now["name"], now["scene"]
+
+    def keepTheme(self, name, colours, started_from):
+        """Keeps the colours of the editor as a theme of your own, and uses it."""
+        try:
+            theme = themes.check({**colours, "name": name})
+            if theme["name"].casefold() != started_from.casefold() \
+                    and theme["name"].casefold() in (t["name"].casefold() for t in self._own):
+                self.failed.emit(_("You already have a theme called “%s”. Choose another name.") % theme["name"])
+                return False
+            themes.add(theme)
+        except themes.ThemeError as e:
+            self.failed.emit(self._theme_problem(e))
+            return False
+        except OSError as e:
+            self.failed.emit(_("That did not work: %s") % e.strerror)
+            return False
+        self._use_own(theme["name"])
+        self.done.emit(_("The theme “%s” is saved.") % theme["name"])
+        return True
+
+    def _use_own(self, name):
+        self._own = theme_list(themes.load_own(), True)
+        self.themesChanged.emit()
+        self.choose(name)
+
     def _save_to(self, path):
-        colours = next((t["scene"] for t in THEMES + self._own if t["name"] == self._name), THEMES[0]["scene"])
+        _name, colours = self.current()
         try:
             Path(path).write_text(themes.file_text(self._save_name, colours), encoding="utf-8")
         except OSError as e:
@@ -502,9 +532,7 @@ class Look(QObject):
         except OSError as e:
             self.failed.emit(_("That did not work: %s") % e.strerror)
             return
-        self._own = theme_list(themes.load_own(), True)
-        self.themesChanged.emit()
-        self.choose(theme["name"])
+        self._use_own(theme["name"])
         text = _("The theme “%s” is updated.") if replaced else _("The theme “%s” is added.")
         text %= theme["name"]
         if themes.hard_to_read(theme):
@@ -1990,9 +2018,10 @@ def start_page(argv):
 
 def main():
     app = make_app("Settings", "lychee-settings", HERE / "settings.svg")
+    look = Look()
     start = start_page(sys.argv)
     engine = load_window(app, HERE / "qml" / "Main.qml", {
-        "theme": Theme(), "look": Look(), "system": System(), "screens": Screens(),
+        "theme": Theme(), "look": look, "editor": ThemeEditor(look), "system": System(), "screens": Screens(),
         "accessibility": Accessibility(), "input": Input(), "shortcuts": Shortcuts(), "printers": Printers(), "lock": Lock(), "notifications": Notifications(),
         "performance": Performance(), "boot": Boot(), "about": About(), "network": Network(), "users": Users(),
         "sound": Sound(), "bluetooth": BluetoothDevices(),

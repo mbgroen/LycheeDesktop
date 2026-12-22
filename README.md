@@ -73,9 +73,11 @@ Lychee's own Control Centre. It starts with an overview of every page, in six ca
 
 With the keyboard: type to search, the arrow keys choose a page, Enter opens it, **Alt+Left** goes back and **Ctrl+F** searches again.
 
-**Appearance** sets the theme, light or dark, the text size, the background, the Dock and the Wastebasket. Save the colours you have now as a theme file, change them, and add your own theme or one that someone shared: see [Making your own theme](docs/themes.md).
+**Appearance** sets the theme, light or dark, the text size, the background, the Dock and the Wastebasket. **Change the colours…** makes a theme of your own: pick a theme colour and the rest moves along, landscape included. Themes can be saved to a file and shared; see [Making your own theme](docs/themes.md).
 
 ![Settings: Appearance](docs/screenshots/settings-appearance.png)
+
+![Settings: changing the colours of a theme](docs/screenshots/settings-theme-editor.png)
 
 **Power and lock** sets when the screen turns off and locks, and what the power button does. **Notifications** has do not disturb, a switch per app and whether they show on the lock screen.
 

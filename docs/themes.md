@@ -4,15 +4,22 @@ A theme gives the whole desktop its colours: the top bar, the Dock, windows, app
 
 A theme file is a small text file with a name and colours, nothing else. It cannot hold programs or pictures, and Settings checks every value before it adds a theme, so a theme from someone else is safe to try.
 
-## In five steps
+## In Settings
 
-1. Open **Settings → Appearance** and choose the theme that looks most like what you want.
-2. At **Save this theme**, type a new name and click **Save…**. You get a file like `Mango.lychee-theme`.
-3. Open that file in a text editor (right-click it in Files → *Open with*) and change the colours.
-4. At **Add a theme**, choose the file. The theme shows next to the built-in ones and is used at once.
-5. Not right yet? Change the file and add it again: a theme with the same name is updated.
+1. Open **Settings → Appearance**, choose the theme that looks most like what you want, and click **Change the colours…**.
+2. Start with the **theme colour**: the sliders change its colour, strength and lightness, or type a colour code. All other colours move along, so the landscape keeps its depth and text stays readable.
+3. Click another dot to change that colour as well. A colour you changed yourself no longer moves along. **Day** and **Night** show the landscape for light and dark mode.
+4. Type a name and click **Save as my theme**. It shows next to the built-in themes and is used at once.
 
-The cross on the picture of your theme removes it. To share a theme, give someone the file.
+![The colour editor in Settings](screenshots/settings-theme-editor.png)
+
+To change it later, choose **Change the colours…** again and keep the name. The cross on the picture of your theme removes it.
+
+## As a file
+
+To share a theme, choose it and click **Save…** at **Save the theme to a file**. You get a file like `Mango.lychee-theme`. **Add a theme** adds such a file; one with a name you already have updates that theme.
+
+You can also write or change the file in a text editor. The rest of this page is about that.
 
 ## A complete example
 
@@ -62,7 +69,7 @@ Every line is needed. Mind the quotes and the commas: a comma after every line, 
 
 ## Light and dark
 
-You only make `accent`, `dark` and `soft` once, for light mode. In dark mode Lychee works out the other two from `accent`: a deep tint for the background and a light tint for the text on it. Only the landscape has colours of its own for the night. The other colours (text, windows, cards, lines) are the same in every theme, so text stays readable; high contrast (Settings → Accessibility) works with your theme too.
+You only choose `accent`, `dark` and `soft` once, for light mode. In dark mode Lychee works out the other two from `accent`: a deep tint for the background and a light tint for the text on it. Only the landscape has colours of its own for the night. The other colours (text, windows, cards, lines) are the same in every theme, so text stays readable; high contrast (Settings → Accessibility) works with your theme too.
 
 Look at your theme both ways: **Light or dark** is on the same page of Settings.
 
