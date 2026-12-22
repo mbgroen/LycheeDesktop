@@ -9,7 +9,6 @@ SettingsPage {
 
     property bool typing: false        // the password for sharing is being chosen
     property bool turnOn: false        // … because the switch was turned on
-    property bool choosing: false      // a folder to share is being chosen
     property string removing: ""       // the shared folder that asks "Stop sharing?"
     readonly property var share: sharing.state
 
@@ -139,43 +138,11 @@ SettingsPage {
 
     Setting {
         visible: page.share.installed
-        title: page.choosing && sharing.place ? sharing.placeLabel : page.choosing ? qsTr("Choose a folder") : qsTr("Share a folder")
-        hint: page.choosing ? qsTr("Click a folder to look inside it.") : qsTr("From your home folder or a USB drive.")
-        Row {
-            spacing: 8
-            Btn {
-                visible: !page.choosing
-                label: qsTr("Choose a folder…")
-                onClicked: { sharing.browse(""); page.choosing = true; }
-            }
-            Btn { visible: page.choosing; label: qsTr("Cancel"); onClicked: page.choosing = false }
-            Btn { visible: page.choosing && sharing.place !== ""; label: qsTr("Back"); onClicked: sharing.up() }
-            Btn {
-                visible: page.choosing && sharing.place !== ""
-                primary: true
-                label: qsTr("Share this folder")
-                onClicked: { page.choosing = false; sharing.add(sharing.place); }
-            }
-        }
-    }
-    Flow {
-        visible: page.share.installed && page.choosing
-        width: parent.width
-        topPadding: 12
-        spacing: 8
-        Repeater {
-            model: page.choosing ? sharing.folders : []
-            delegate: Btn {
-                required property var modelData
-                label: modelData.label
-                icon: modelData.drive ? "M8 10V4h8v6M6 10h12v8a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" : "M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
-                onClicked: sharing.browse(modelData.path)
-            }
-        }
-        Text {
-            visible: sharing.folders.length === 0
-            text: qsTr("There are no folders in this one.")
-            font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
+        title: qsTr("Share a folder")
+        hint: qsTr("From your home folder or a drive.")
+        Btn {
+            label: sharing.busy === "choose" ? qsTr("One moment…") : qsTr("Choose a folder…")
+            onClicked: sharing.choose()
         }
     }
     Item { width: 1; height: 20 }

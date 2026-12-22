@@ -10,9 +10,9 @@ Runs as root via sudo (see lychee-share.sudoers) and checks every value.
     lychee-share remove NAME                 stop sharing a folder (the files stay)
     lychee-share prune                       forget people who are gone (used by lychee-users)
 
-Why this is safe without a password: you can only share your own folders (in
-your home folder, not hidden, or on a drive of yours in /media), only you can log
-in to them, and Samba opens the files as you, never as root. The password for
+Why this is safe without a password: you can only share folders you can open
+yourself (in your home folder, or on a drive in /media, /mnt or /srv, and not
+hidden), only you can log in to them, and Samba opens the files as you, never as root. The password for
 sharing is kept by Samba and is never the login password: "unix password sync"
 is off, since with it a changed Samba password would change the login password.
 
@@ -33,6 +33,7 @@ STATE = Path("/var/lib/lychee/shares.json")
 CONF = Path("/etc/samba/lychee.conf")
 MAIN = Path("/etc/samba/smb.conf")
 DEFAULT = Path("/usr/share/samba/smb.conf")     # smb.conf as Debian ships it
+PLACES = ("/media", "/mnt", "/srv")             # besides the home folder: where drives are
 MARK = "# Lychee Desktop: the folders shared in Settings"
 INCLUDE = f"{MARK}\ninclude = {CONF}\n"
 NAME = re.compile(r"\w(?:[\w .-]{0,58}\w)?")     # letters of any language, no [ ] % / \
@@ -122,7 +123,7 @@ def config(state, own_homes):
                 "   guest ok = no",
                 "   create mask = 0644",
                 "   directory mask = 0755"]
-        if not s["path"].startswith("/media/"):     # FAT and exFAT cannot keep what a Mac adds
+        if not s["path"].startswith(("/media/", "/mnt/")):     # FAT and exFAT cannot keep what a Mac adds
             out += ["   vfs objects = streams_xattr"]
     return "\n".join(out) + "\n"
 
@@ -177,7 +178,7 @@ def folder(person, path):
         os.setgroups([])
     if real != real.strip() or re.search(r'[\x00-\x1f\x7f%\\"]', real):
         fail("This folder has a character in its name that cannot be shared.")
-    for root in (home, f"/media/{person.pw_name}"):
+    for root in (home, *PLACES):
         if real.startswith(root + "/"):
             if any(part.startswith(".") for part in real[len(root) + 1:].split("/")):
                 fail("A hidden folder cannot be shared.")

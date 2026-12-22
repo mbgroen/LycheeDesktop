@@ -606,12 +606,13 @@
   "Change files": "Bestanden wijzigen",
   "Stop sharing?": "Stoppen met delen?",
   "Stop": "Stop",
-  "Choose a folder": "Kies een map",
   "Share a folder": "Deel een map",
-  "Click a folder to look inside it.": "Klik op een map om erin te kijken.",
-  "From your home folder or a USB drive.": "Uit je thuismap of van een USB-schijf.",
   "Choose a folder…": "Kies een map…",
-  "Back": "Terug",
-  "Share this folder": "Deel deze map",
-  "There are no folders in this one.": "Er staan geen mappen in deze map."
+  "From your home folder or a drive.": "Uit je thuismap of van een schijf.",
+  "Share": "Deel",
+  "Choose a folder to share": "Kies een map om te delen",
+  "Your whole home folder cannot be shared: it also holds your passwords and keys. Choose a folder in it.": "Je hele thuismap kan niet gedeeld worden: daar staan ook je wachtwoorden en sleutels in. Kies een map erin.",
+  "System folders cannot be shared. Choose a folder in your home folder or on a drive.": "Systeemmappen kunnen niet gedeeld worden. Kies een map in je thuismap of op een schijf.",
+  "A hidden folder cannot be shared.": "Een verborgen map kan niet gedeeld worden.",
+  "This folder is shared already.": "Deze map wordt al gedeeld."
 }

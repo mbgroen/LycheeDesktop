@@ -99,7 +99,7 @@ With the keyboard: type to search, the arrow keys choose a page, Enter opens it,
 |---|---|
 | ![Settings: Drives](docs/screenshots/settings-drives.png) | ![Settings: Backup](docs/screenshots/settings-backup.png) |
 
-**Remote access** turns on SSH and VNC, and shares folders with a Mac or PC: choose a folder from your home folder or a USB drive, whether others may only look or also change files, and a password that is only for sharing. The Pi then shows in the Finder under Network; on Windows, type `\\` and the name of the Pi in the address bar of Explorer.
+**Remote access** turns on SSH and VNC, and shares folders with a Mac or PC: choose any folder in your home folder or on a drive, whether others may only look or also change files, and a password that is only for sharing. The Pi then shows in the Finder under Network; on Windows, type `\\` and the name of the Pi in the address bar of Explorer.
 
 ![Settings: Remote access](docs/screenshots/settings-access.png)
 

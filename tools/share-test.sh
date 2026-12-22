@@ -13,6 +13,7 @@ set -euo pipefail
 cat > "${TMPDIR:-/tmp}/lychee-share-inner.py" <<'EOF2'
 import json, os, pwd, subprocess, sys, time
 HELPER, WHO = sys.argv[1] + "/lychee-share", "lycheetest"
+DRIVE = "/mnt/lychee-share-test"
 SECRET, OTHER = "shared-Pass 1", "shared-Pass 2"
 bad = 0
 def check(what, ok):
@@ -56,7 +57,7 @@ try:
     for what, path in (("the whole home folder", home), ("a hidden folder", home + "/.secret"), ("/etc", "/etc"),
                        ("a link to /etc", home + "/link"), ("a way around", home + "/Docs/../../../etc"),
                        ("a folder that is not there", home + "/nothing"), ("a % in the name", home + "/50%u"),
-                       ("a new line", home + "/Docs\n[evil]\npath=/"), ("root's home", "/root")):
+                       ("a new line", home + "/Docs\n[evil]\npath=/"), ("root's home", "/root"), ("a system folder", "/usr/share"), ("/mnt itself", "/mnt")):
         check(what, helper("add", "Test", path, "read").returncode == 2)
     for name in ("global", "Homes", "a]b", "a\n[x]", "a/b", "", " a", "a%u", "print$"):
         check("the name " + repr(name), helper("add", name, home + "/Docs", "read").returncode == 2)
@@ -86,6 +87,11 @@ try:
     time.sleep(1)
     check("… and writing is refused", not smb("Test één", "put /tmp/lychee-up.txt up2.txt"))
 
+    os.makedirs(DRIVE + "/closed", mode=0o700)
+    check("a folder on a drive in /mnt", helper("add", "Drive", DRIVE, "read").returncode == 0 and smb("Drive", "ls"))
+    check("not one you cannot open yourself", helper("add", "Closed", DRIVE + "/closed", "read").returncode == 2)
+    helper("remove", "Drive")
+
     print("-- the login password")
     sh("smbpasswd", "-r", "127.0.0.1", "-U", WHO, "-s", input=f"{SECRET}\n{OTHER}\n{OTHER}\n")
     check("the password for sharing can be changed over the network", smb("Test look", "ls", OTHER) and not smb("Test look", "ls"))
@@ -108,6 +114,9 @@ try:
     check("still off after a restart", sh("systemctl", "is-enabled", "smbd").stdout.strip() == "disabled")
 finally:
     sh("userdel", "-r", WHO)
+    for d in (DRIVE + "/closed", DRIVE):
+        if os.path.isdir(d):
+            os.rmdir(d)
     helper("prune")
     left = json.load(open("/var/lib/lychee/shares.json"))
     check("a removed person leaves nothing", WHO not in left["people"] and all(s["owner"] != WHO for s in left["shares"])
