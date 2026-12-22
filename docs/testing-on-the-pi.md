@@ -67,6 +67,7 @@ You see the test window on the Pi's screen, or over VNC.
 | One Settings page as a picture, off-screen, with the errors it gives | `tools/settings-shot.sh <page>` |
 | Settings: every page by mouse, keyboard, name and search, with pictures of the overview | `tools/settings-nav-test.sh` |
 | Notifications, lock screen, idle and power button, off-screen | `tools/power-test.sh` |
+| The Wastebasket on the desktop and in the Dock shows when it is full, off-screen | `tools/wastebasket-test.sh` |
 | Accessibility: contrast, on-screen keyboard, sticky keys, lock and login, what a screen reader gets (or only the parts you name) | `tools/accessibility-test.sh` |
 | Slow keys, on a pretend keyboard (asks for the sudo password) | `tools/accessibility-test.sh slow` |
 | Every app really ends when its window is closed; how busy Music is | `tools/close-test.sh`, `tools/close-test.sh load` |

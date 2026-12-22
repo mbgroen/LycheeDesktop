@@ -90,6 +90,8 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/help-test.sh` tests the help of every app; a new page in an app needs a
   topic in `apps/<app>/help/*.md` (pictures: `tools/docs-shots.sh help-pictures`).
 - `tools/themes-test.sh` tests own themes (half a minute; `files`: only the theme files, on this Mac).
+- `tools/wastebasket-test.sh` checks off-screen that the Wastebasket shows when it is full.
+- Testing keys in Files (pcmanfm) off-screen with `wtype` is unreliable: let the user try it.
 - `tools/power-test.sh` checks notifications, lock, idle and the power button
   off-screen.
 - Headless tests run in their own `dbus-run-session`, HOME and runtime folder,
