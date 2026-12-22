@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 from PySide6.QtCore import (QFileSystemWatcher, QObject, QProcess, Property, QTranslator,
-                            QUrl, Signal)
+                            QUrl, Signal, Slot)
 from PySide6.QtGui import QAccessible, QAccessibleEvent, QGuiApplication, QIcon
 from PySide6.QtQml import QQmlApplicationEngine
 from PySide6.QtQuick import QQuickWindow   # noqa: F401  (so the windows of the engine are QQuickWindows here)
@@ -80,6 +80,74 @@ class Translator(QTranslator):
         if isinstance(t, list) and len(t) >= 2:
             return t[0] if n == 1 else t[1]
         return t if isinstance(t, str) and t else None   # None: keep the English text
+
+
+# ---- help ---------------------------------------------------------------------
+# Each app has its help in help/<language>.md, readable on GitHub as it is. A
+# "## " heading starts a topic; a line <!-- pages: a b --> under it names the
+# pages of the app the topic is about; a picture stands on a line of its own.
+
+def parse_help(text, folder):
+    title, topics, lines = "", [], []
+    topic = {"title": "", "pages": [], "blocks": []}
+
+    def end_text():
+        block = "\n".join(lines).strip()
+        if block:
+            topic["blocks"].append({"text": block, "picture": "", "description": ""})
+        lines.clear()
+
+    def end_topic():
+        end_text()
+        if topic["blocks"]:
+            topic["title"] = topic["title"] or title
+            topics.append(topic)
+
+    for line in text.splitlines():
+        picture = re.fullmatch(r"!\[(.*)\]\(([^)\s]+)\)", line.strip())
+        pages = re.fullmatch(r"<!--\s*pages:(.*?)-->", line.strip())
+        if line.startswith("# ") and not title:
+            title = line[2:].strip()
+        elif line.startswith("## "):
+            end_topic()
+            topic = {"title": line[3:].strip(), "pages": [], "blocks": []}
+        elif pages:
+            topic["pages"] = pages.group(1).split()
+        elif picture:
+            end_text()
+            path = (folder / picture.group(2)).resolve()
+            if path.is_relative_to(folder.resolve()) and path.is_file():   # only our own, never from the network
+                topic["blocks"].append({"text": "", "picture": QUrl.fromLocalFile(str(path)).toString(),
+                                        "description": picture.group(1)})
+        else:
+            lines.append(line)
+    end_topic()
+    return title, topics
+
+
+def read_help(folder, languages):
+    """The help in the first of these languages that there is, else in English."""
+    for lang in [*languages, "en"]:
+        try:
+            text = (folder / (lang + ".md")).read_text(encoding="utf-8")
+        except (OSError, ValueError):
+            continue
+        return parse_help(text, folder)
+    return "", []
+
+
+class Help(QObject):
+    """The help of the running app, for HelpButton.qml."""
+    def __init__(self, folder=APP_DIR / "help"):
+        super().__init__()
+        self._title, self._topics = read_help(folder, system_languages())
+
+    title = Property(str, lambda self: self._title, constant=True)
+    topics = Property("QVariantList", lambda self: self._topics, constant=True)
+
+    @Slot(QObject)
+    def watch(self, window):
+        tell_focus(window)
 
 
 # ---- the Pi -------------------------------------------------------------------
@@ -235,6 +303,7 @@ def load_window(app, qml, context):
     """Loads the QML window with these objects in its context. Returns the engine,
     or None when the window could not be made."""
     engine = QQmlApplicationEngine(app)
+    context = {"appHelp": Help(), **context}
     engine._context = context   # keeps the Python objects alive as long as the window
     for key, value in context.items():
         engine.rootContext().setContextProperty(key, value)

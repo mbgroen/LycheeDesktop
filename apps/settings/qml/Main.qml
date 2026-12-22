@@ -302,6 +302,13 @@ Window {
         }
     }
 
+    // At the top right of the overview and of every page
+    HelpButton {
+        anchors { right: parent.right; rightMargin: 40 }
+        y: 35
+        page: win.page
+    }
+
     Rectangle {
         id: toast
         property alias text: toastText.text

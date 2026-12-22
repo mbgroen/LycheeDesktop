@@ -68,6 +68,8 @@ A feature is not finished until its documentation is, in the same pull request:
   sudo password: ask the user first, run it in a Terminal tab).
 - `tools/docs-shots.sh` retakes every picture of the documentation, off-screen
   with pretend data (see Documentation above).
+- `tools/help-test.sh` tests the help of every app; a new page in an app needs a
+  topic in `apps/<app>/help/*.md` (pictures: `tools/docs-shots.sh help-pictures`).
 - `tools/power-test.sh` checks notifications, lock, idle and the power button
   off-screen.
 - Headless tests run in their own `dbus-run-session`, HOME and runtime folder,

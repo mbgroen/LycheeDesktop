@@ -10,7 +10,7 @@ Lychee Desktop turns a Raspberry Pi into a calm, modern computer: a clean top ba
 - **For makers and hobbyists:** Pi Lab shows the GPIO pins, turns interfaces like I²C and SPI on, and has starter projects with working Python code.
 - **Fruity:** choose a colour theme (Lychee, Blueberry, Kiwi, Orange or Plum) and the whole desktop follows, apps included.
 
-> **Status: early development (0.8).** Lychee Desktop runs every day as the desktop of a Raspberry Pi 5 and installs with `apt`. It speaks English and Dutch so far; it follows the language of Raspberry Pi OS, and more languages are welcome.
+> **Status: early development (0.14).** Lychee Desktop runs every day as the desktop of a Raspberry Pi 5 and installs with `apt`. It speaks English and Dutch so far; it follows the language of Raspberry Pi OS, and more languages are welcome.
 
 ## A quick tour
 
@@ -136,6 +136,19 @@ A login screen of its own, in the colours of the last theme, with a choice of la
 ![Dark mode](docs/screenshots/dark.png)
 
 ![The Lychee, Blueberry and Kiwi themes](docs/screenshots/themes.png)
+
+### Help
+
+Every app of its own has a help with pictures that also works without internet: click the **?** button or press **F1**. It opens at the page you are on, in the language of the system. You can read it here too:
+
+| App | English | Nederlands |
+|---|---|---|
+| Settings | [Settings help](apps/settings/help/en.md) | [Hulp bij Instellingen](apps/settings/help/nl.md) |
+| Market | [Market help](apps/market/help/en.md) | [Hulp bij Markt](apps/market/help/nl.md) |
+| Music | [Music help](apps/music/help/en.md) | [Hulp bij Muziek](apps/music/help/nl.md) |
+| Pi Lab | [Pi Lab help](apps/pilab/help/en.md) | [Hulp bij Pi Lab](apps/pilab/help/nl.md) |
+
+![The help of Settings, next to the app](docs/screenshots/help.png)
 
 ## Installing
 

@@ -76,6 +76,7 @@ You see the test window on the Pi's screen, or over VNC.
 | Forgetting changes at restart (overlay file system), with the real `raspi-config` on pretend files, and its page; no restart | `tools/overlay-test.sh` |
 | The same for real: restarts the Pi twice, which forgets what is saved in between (asks for the sudo password) | `tools/overlay-restart-test.sh on`, then `off` |
 | `config.txt` and rotation (runs on any computer, no Pi needed) | `tools/bootconfig-test.py` |
+| The help of every app: the button, topics and pictures, in English, Dutch and the fallback, without a network | `tools/help-test.sh` |
 | Texts without a translation (on the Mac) | `tools/i18n-check.py nl` |
 
 A Pi you can no longer reach because Wi-Fi is off: put its SD card in the Mac and run `tools/sd-wifi.sh`.
@@ -203,6 +204,13 @@ The pictures in `docs/screenshots` are taken by one script, off-screen, with its
 ```bash
 tools/docs-shots.sh                          # all pictures
 tools/docs-shots.sh desktop settings-users   # only these
+```
+
+The pictures in the help of the apps (`apps/<app>/help/images`) come from the same script: it takes the window alone, in English and in Dutch.
+
+```bash
+tools/docs-shots.sh help-pictures                # all of them
+tools/docs-shots.sh help-market-updates          # one
 ```
 
 A new picture is a new name in the script. Before a picture goes into the repository, look at it for anything private: names of Wi-Fi networks or servers in your network, IP addresses and your user name. The script already replaces the Wi-Fi name in the quick panel and hides media servers in Music.

@@ -8,6 +8,8 @@ import os
 import sys
 
 code, page = sys.argv[1:3]
+show_help = page == "help"      # the Appearance page with its help open
+page = "appearance" if show_help else page
 sys.path[:0] = [code + "/apps/settings", code + "/apps/common"]
 sys.argv = [code + "/apps/settings/settings.py", "--" + page]
 GB = 1024 ** 3
@@ -111,6 +113,20 @@ class PretendBluetooth(devices.BluetoothDevices):
 
 
 devices.Sound, devices.BluetoothDevices = PretendSound, PretendBluetooth
+import lychee_app  # noqa: E402
+
+if show_help:
+    from PySide6.QtCore import QMetaObject, QObject, QTimer
+    load = lychee_app.load_window
+
+    def load_and_open(*args):
+        engine = load(*args)
+        button = engine.rootObjects()[0].findChild(QObject, "helpButton")
+        QTimer.singleShot(1500, lambda: QMetaObject.invokeMethod(button, "open"))
+        return engine
+
+    lychee_app.load_window = load_and_open
+
 import settings  # noqa: E402
 
 

@@ -1,0 +1,139 @@
+# Hulp bij Instellingen
+
+## De weg vinden
+Instellingen begint met een overzicht van alle pagina's, in zes groepen.
+
+![Het overzicht van Instellingen](images/overview-nl.png)
+
+- **Typ wat je zoekt** in het zoekveld, bijvoorbeeld "wifi" of "wachtwoord". Enter opent het eerste resultaat.
+- Klik op een pagina om haar te openen. De andere pagina's van de groep blijven links staan.
+- Met **Alle instellingen** ga je terug naar het overzicht.
+
+Met het toetsenbord: de pijltjes kiezen een pagina, Enter opent haar, **Alt+Links** gaat terug, **Ctrl+F** zoekt en **F1** opent deze hulp. De knop **?** opent de hulp over de pagina waarop je bent.
+
+## Uiterlijk
+<!-- pages: appearance -->
+- **Thema**: kleurt de bovenbalk, het Dock, vensters en apps, met een passende achtergrond.
+- **Licht of donker**: *Automatisch* is donker van 20:00 tot 7:00.
+- **Tekstgrootte** en **Achtergrond**: het landschap van het thema, of een eigen afbeelding uit de map Afbeeldingen.
+- **Dock**: *Standaardapps terugzetten* maakt je wijzigingen aan het Dock ongedaan. Een app toevoegen of weghalen doe je met de rechtermuisknop in het Dock.
+- **Prullenmand**: kies of hij in Bestanden, in het Dock of op het bureaublad staat.
+
+![De pagina Uiterlijk](images/appearance-nl.png)
+
+## Schermen
+<!-- pages: screens -->
+Kies voor elk scherm de **resolutie**, de **grootte van tekst en knoppen** en de **draaiing**. Heb je twee schermen, sleep ze dan naar waar ze op je bureau staan, kies het **hoofdscherm** (met de bovenbalk en het Dock), of **spiegel** ze zodat beide hetzelfde tonen, bijvoorbeeld voor een beamer.
+
+## Meldingen
+<!-- pages: notifications -->
+- **Niet storen**: geen pop-ups en geen geluid. Meldingen wachten in het snelpaneel rechtsboven.
+- **Op het vergrendelscherm tonen**: iedereen die het scherm ziet, kan dan de app en de titel lezen.
+- **Apps**: zet de meldingen van één app uit. Een app verschijnt hier na zijn eerste melding.
+
+## Toegankelijkheid
+<!-- pages: accessibility -->
+Maakt de Pi makkelijker om te zien, te horen en op te typen.
+
+- **Zien**: hoog contrast, grotere tekst, een grotere aanwijzer en een vergrootglas: houd **Super** (de Windows-toets) ingedrukt en scroll.
+- **Luisteren**: de schermlezer Orca leest voor waar je met Tab en de pijltjes komt. Hij wordt geïnstalleerd als je hem voor het eerst aanzet.
+- **Typen**: een schermtoetsenbord; met *plaktoetsen* druk je Shift, Ctrl of Alt vóór de andere toets in plaats van tegelijk; met *trage toetsen* telt een toets pas als je hem even ingedrukt houdt.
+
+## Geluid
+<!-- pages: sound -->
+Kies waar het geluid uitkomt en welke microfoon wordt gebruikt, stel het volume en de balans tussen links en rechts in, en het volume per app zolang die speelt. Het **waarschuwingsgeluid** klinkt als er een melding binnenkomt.
+
+![De pagina Geluid](images/sound-nl.png)
+
+## Bluetooth
+<!-- pages: bluetooth -->
+**Een apparaat toevoegen:** zet het in de koppelstand (zie de handleiding ervan) en klik op **Koppel** ernaast. Vraagt het om een code, dan verschijnt de vraag rechtsboven in beeld.
+
+Een apparaat dat je al hebt, kun je verbinden of verbreken, een andere naam geven of **Vergeten**. Wil je een vergeten apparaat weer gebruiken, koppel het dan opnieuw.
+
+## Muis en toetsenbord
+<!-- pages: input -->
+Stel in hoe snel de aanwijzer beweegt en hoe snel je moet dubbelklikken, kies natuurlijk scrollen (zoals op een telefoon), wissel de knoppen voor linkshandig gebruik of zet tikken om te klikken aan op een touchpad. Voor het toetsenbord: hoe snel een ingedrukte toets gaat herhalen. De toetsenbord**indeling** vind je bij *Taal en regio*.
+
+## Sneltoetsen
+<!-- pages: shortcuts -->
+Klik op een sneltoets en druk de nieuwe toetsen in. **Esc** annuleert en **Backspace** zet de sneltoets uit. Gebruik Super, Ctrl of Alt samen met een andere toets. Onder **Een app starten** geef je een app een eigen sneltoets.
+
+Handige sneltoetsen: **Super+Spatie** opent Compass, **Super+D** toont het bureaublad, **Super+L** vergrendelt het scherm.
+
+## Printers
+<!-- pages: printers -->
+Printers op je netwerk of via USB worden vanzelf gevonden. Klik op **Printer toevoegen…** en dan op **Toevoegen** naast die van jou. Hier print je ook een **testpagina**, maak je een printer **standaard**, zie je de inkt en annuleer je printopdrachten.
+
+Staat hij er niet bij? Kijk of de printer aan staat, en met USB of op hetzelfde netwerk als de Pi is aangesloten.
+
+## Netwerk
+<!-- pages: network -->
+Een wifi-netwerk kies je in het **snelpaneel** rechtsboven in beeld. Deze pagina toont de rest:
+
+- de **naam** van de Pi en zijn **adres**, met een code die je met je telefoon kunt scannen;
+- de wifi-netwerken die de Pi kent: het eerste uit de lijst dat in de buurt is, wordt gebruikt; je kunt ze vergeten, of verbinden met een **verborgen netwerk**;
+- het **wifi-land**;
+- een **vast adres**, voor een Pi die als server werkt. Met een verkeerd adres kun je alleen nog met een scherm en toetsenbord bij de Pi.
+
+## Op afstand
+<!-- pages: access -->
+- **SSH** en **VNC**: gebruik deze Pi vanaf een andere computer, met een terminal of met het hele bureaublad.
+- **Mappen delen**: open een map van deze Pi op een Mac of pc. Kies eerst een **wachtwoord voor delen** (een ander dan je inlogwachtwoord), dan **Kies een map…** en of anderen alleen mogen bekijken of ook bestanden mogen wijzigen.
+
+Op een Mac zie je de Pi in de Finder onder *Netwerk*; in Windows typ je `\\` en de naam van de Pi in de adresbalk van Verkenner.
+
+![De pagina Op afstand](images/access-nl.png)
+
+## Standaardapps
+<!-- pages: defaults -->
+Kies welke app webpagina's, e-mail, muziek, video, afbeeldingen en tekst opent. Onder **Eén bestandstype** kies je voor één soort bestand een andere app.
+
+## Schijven
+<!-- pages: drives -->
+Kies wat er gebeurt als je een USB-schijf, stick of geheugenkaart aansluit. Elke schijf kun je **Openen**, **Uitwerpen** (doe dit voordat je hem eruit haalt) of **Formatteren**.
+
+**Formatteren wist alles op de schijf** en kan niet ongedaan worden gemaakt. De schijven die de Pi zelf gebruikt, worden alleen getoond.
+
+## Back-up
+<!-- pages: backup -->
+- **Nu back-up maken** kopieert je persoonlijke map naar een USB-schijf die je kiest. Bestanden die je hebt verwijderd, gaan ook uit de back-up.
+- **Terugzetten…** haalt bestanden terug. Nieuwere bestanden op de Pi blijven staan.
+- **Hele systeem** kopieert alles naar een SSD of USB-schijf waarvan de Pi kan starten, bijvoorbeeld om van een SD-kaart af te stappen. Alles op die schijf wordt gewist.
+
+## Gebruikers en groepen
+<!-- pages: users -->
+Voeg mensen toe, verwijder ze, wijzig namen en wachtwoorden, en zet mensen in **groepen** die extra rechten geven. Om iets te wijzigen klikt een beheerder eerst op **Ontgrendel** met het eigen wachtwoord. Een *beheerder* kan de hele Pi aanpassen; een *standaardgebruiker* kan de Pi gebruiken, maar niet de instellingen wijzigen.
+
+## Inloggen
+<!-- pages: system -->
+Wijzig je **wachtwoord** en kies of de Pi erom vraagt bij het starten. Met *Toch om het wachtwoord vragen* start de Pi vanzelf, maar met het vergrendelscherm.
+
+## Aan/uit en vergrendelen
+<!-- pages: power -->
+Kies na hoeveel tijd het scherm uitgaat, wanneer om je wachtwoord wordt gevraagd en wat de **aan/uit-knop** doet. De knop een paar seconden ingedrukt houden zet de Pi altijd uit. **Super+L** vergrendelt het scherm meteen.
+
+## Taal en regio
+<!-- pages: region -->
+Kies de **taal** voor menu's, datums en getallen, het **toetsenbord**, de **tijdzone** en het wifi-land. De datum en tijd zet je in de kalender onder de klok.
+
+## Opstarten
+<!-- pages: boot -->
+Voor wat er gebeurt als de Pi start:
+
+- opstarten naar het bureaublad of naar een tekstscherm, met een plaatje of met tekst;
+- **Start vanaf**: of de Pi eerst de SD-kaart, de SSD of een USB-schijf probeert;
+- de **bootloader** bijwerken, het eigen startprogramma van de Pi;
+- een snellere processor (alleen met goede koeling), en extra hardware zoals een geluidskaart, infraroodontvanger of klokmodule.
+
+De meeste wijzigingen werken na een herstart.
+
+## Prestaties
+<!-- pages: performance -->
+Bekijk de temperatuur, geef USB-apparaten op een Pi 5 meer stroom (alleen met de officiële voeding van 27 W of een van 5 A), of stel een behuizingsventilator in.
+
+**Wijzigingen vergeten bij herstart** brengt de Pi bij elke herstart terug naar hoe hij was, bijvoorbeeld in een klaslokaal. Alles wat je daarna bewaart, is bij de volgende herstart weg, ook documenten en foto's in je persoonlijke map. Bestanden op een USB-schijf blijven. Je zet het op dezelfde pagina weer uit; ook dat vraagt een herstart.
+
+## Over deze Pi
+<!-- pages: about -->
+Het model van je Pi, het geheugen en de versies van het systeem en Lychee Desktop.

@@ -84,6 +84,13 @@ Window {
     }
 
     // ---- page ---------------------------------------------------------------
+    HelpButton {
+        x: 18 + 10 + 290 + 8    // right of the tabs on each page
+        y: 18 + 10
+        z: 1
+        page: win.page
+    }
+
     Item {
         anchors.fill: parent
         anchors.margins: 18

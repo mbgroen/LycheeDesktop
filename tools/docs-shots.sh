@@ -7,14 +7,20 @@
 #
 #   tools/docs-shots.sh                        all of them
 #   tools/docs-shots.sh desktop settings-users only these (two or three runs with different names can go at the same time)
+#
+# A name help-<app>-<picture> takes a picture for the help of an app: the window alone,
+# in English and in Dutch, into apps/<app>/help/images. "help-pictures" takes all of them.
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 ALL="desktop compass shelf-search calendar quick-panel themes dark high-contrast lock-screen login setup
      market market-updates pi-lab pi-lab-projects music
      settings settings-appearance settings-power settings-notifications settings-sound settings-bluetooth settings-accessibility
-     settings-drives settings-backup settings-boot settings-performance settings-network settings-access settings-printers settings-users"
+     settings-drives settings-backup settings-boot settings-performance settings-network settings-access settings-printers settings-users
+     help help-pictures"
+HELP="help-settings-overview help-settings-appearance help-settings-sound help-settings-access
+      help-market-recommended help-market-updates help-music-stations help-pilab-pins help-pilab-projects"
 [ $# -gt 0 ] || set -- $ALL
-shots="$*"
+shots="$(echo $(for name in "$@"; do if [ "$name" = help-pictures ]; then echo $HELP; else echo "$name"; fi; done))"
 
 there="$(pi 'mktemp -d /tmp/lychee-docs.XXXXXX')"
 pi "mkdir -p $there/code $there/out"
@@ -66,6 +72,7 @@ app market-updates 14 python3 -B $there/docs-market.py $code
 app pi-lab 6 python3 -B $code/apps/pilab/pilab.py
 app pi-lab-projects 6 python3 -B $code/apps/pilab/pilab.py --projects
 app music 14 python3 -B $code/apps/music/music.py
+app help 9 python3 -B $there/docs-settings.py $code help
 
 wanted desktop && grab desktop
 if wanted compass; then ipc compass open; sleep 2; grab compass; ipc compass close; sleep 1; fi
@@ -107,6 +114,33 @@ pkill_test() {
 pkill_test "qs -p $code/shell"; pkill_test swayidle
 kill $labwc; wait $labwc 2>/dev/null
 
+# The pictures of the help: the window of an app at its own size, without a frame
+mkdir -p $there/window
+cat > $there/window/rc.xml <<'XML'
+<?xml version="1.0"?>
+<labwc_config><windowRules><windowRule identifier="*" serverDecoration="no"><action name="ToggleFullscreen"/></windowRule></windowRules></labwc_config>
+XML
+window() {       # window <picture> <width> <height> <seconds> <command…>
+    picture=$1; size=$2x$3; wait=$4; shift 4
+    wanted help-$picture || return 0
+    for lang in en nl; do
+        headless $there/window; wlr-randr --output HEADLESS-1 --custom-mode $size; sleep 1
+        name=help-$picture; [ $lang = en ] || name=$name-$lang
+        LANGUAGE=$lang "$@" > $out/$name.log 2>&1 &
+        pid=$!; sleep $wait; grab $name; kill $pid; wait $pid 2>/dev/null
+        kill $labwc; wait $labwc 2>/dev/null
+    done
+}
+window settings-overview 980 640 6 python3 -B $there/docs-settings.py $code overview
+window settings-appearance 980 640 6 python3 -B $there/docs-settings.py $code appearance
+window settings-sound 980 640 6 python3 -B $there/docs-settings.py $code sound
+window settings-access 980 640 6 python3 -B $there/docs-settings.py $code access
+window market-recommended 1060 700 14 python3 -B $code/apps/market/market.py
+window market-updates 1060 700 14 python3 -B $there/docs-market.py $code
+window music-stations 1100 720 14 python3 -B $code/apps/music/music.py
+window pilab-pins 960 560 6 python3 -B $code/apps/pilab/pilab.py
+window pilab-projects 960 560 6 python3 -B $code/apps/pilab/pilab.py --projects
+
 # The login screen and Setup: each in its own labwc, as on a real Pi
 for part in login setup; do
     wanted $part || continue
@@ -130,12 +164,18 @@ export there=$there shots="$shots"
 export HOME=\$(mktemp -d) XDG_RUNTIME_DIR=\$(mktemp -d) LANG=en_GB.UTF-8 LANGUAGE=en
 unset DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY DISPLAY
 chmod 700 "\$XDG_RUNTIME_DIR"
-timeout 400 dbus-run-session -- bash $there/inner.sh < /dev/null > $there/run.log 2>/dev/null
+timeout 900 dbus-run-session -- bash $there/inner.sh < /dev/null > $there/run.log 2>/dev/null
 grep -hiE "traceback|^\w*error|\.qml:[0-9]+" $there/out/*.log 2>/dev/null | grep -v xdg-desktop-portal | sort | uniq -c | head
 rm -rf "\$HOME" "\$XDG_RUNTIME_DIR" 2>/dev/null || true
 REMOTE
 
 for name in $shots; do
-    scp -q "${SSH_OPTS[@]}" "$PI:$there/out/$name.png" "$REPO_DIR/docs/screenshots/" && echo "docs/screenshots/$name.png"
+    case $name in
+    help-*) rest=${name#help-}; to=apps/${rest%%-*}/help/images; picture=${rest#*-}
+            for suffix in "" -nl; do
+                scp -q "${SSH_OPTS[@]}" "$PI:$there/out/$name$suffix.png" "$REPO_DIR/$to/$picture$suffix.png" && echo "$to/$picture$suffix.png"
+            done ;;
+    *)      scp -q "${SSH_OPTS[@]}" "$PI:$there/out/$name.png" "$REPO_DIR/docs/screenshots/" && echo "docs/screenshots/$name.png" ;;
+    esac
 done
 pi "rm -rf $there"

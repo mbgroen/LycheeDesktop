@@ -1,0 +1,139 @@
+# Settings help
+
+## Finding your way
+Settings starts with an overview of every page, in six groups.
+
+![The overview of Settings](images/overview.png)
+
+- **Type what you are looking for** in *Search settings*, for example "wifi" or "password". Enter opens the first result.
+- Click a page to open it. The other pages of its group stay on the left.
+- **All settings** takes you back to the overview.
+
+With the keyboard: the arrow keys choose a page, Enter opens it, **Alt+Left** goes back, **Ctrl+F** searches and **F1** opens this help. The **?** button opens the help about the page you are on.
+
+## Appearance
+<!-- pages: appearance -->
+- **Theme**: colours the top bar, the Dock, windows and apps, with a wallpaper to match.
+- **Light or dark**: *Automatic* is dark from 20:00 to 7:00.
+- **Text size** and **Background**: the landscape of the theme, or your own picture from the Pictures folder.
+- **Dock**: *Put back the standard apps* undoes your changes to the Dock. To add or remove an app, right-click it in the Dock.
+- **Wastebasket**: choose whether it shows in Files, in the Dock or on the desktop.
+
+![The Appearance page](images/appearance.png)
+
+## Screens
+<!-- pages: screens -->
+Choose the **resolution**, the **size of text and buttons** and the **rotation** of each screen. With two screens, drag them to where they stand on your desk, choose the **main screen** (with the top bar and Dock), or **mirror** them so both show the same, for example for a projector.
+
+## Notifications
+<!-- pages: notifications -->
+- **Do not disturb**: no pop-ups and no sound. Messages wait in the quick panel at the top right.
+- **Show on the lock screen**: anyone who sees the screen can then read the app and title.
+- **Apps**: turn off the notifications of one app. An app appears here after its first notification.
+
+## Accessibility
+<!-- pages: accessibility -->
+Makes the Pi easier to see, hear and type on.
+
+- **Seeing**: high contrast, larger text, a larger pointer, and a magnifier: hold **Super** (the Windows key) and scroll.
+- **Listening**: the screen reader Orca reads aloud what you reach with Tab and the arrow keys. It is installed the first time you turn it on.
+- **Typing**: an on-screen keyboard; *sticky keys* let you press Shift, Ctrl or Alt before the other key instead of together; *slow keys* count a key only when you hold it a moment.
+
+## Sound
+<!-- pages: sound -->
+Choose where sound comes out and which microphone is used, set the volume, the balance between left and right, and the volume of each app while it plays. **Alert sound** plays when a notification arrives.
+
+![The Sound page](images/sound.png)
+
+## Bluetooth
+<!-- pages: bluetooth -->
+**To add a device**, put it in pairing mode (see its manual) and click **Pair** next to it. If it asks for a code, the question shows at the top right of the screen.
+
+For a device you already have you can connect or disconnect it, give it another name, or **Forget** it. To use a forgotten device again, pair it again.
+
+## Mouse and keyboard
+<!-- pages: input -->
+Set how fast the pointer moves and how quickly you must double-click, choose natural scrolling (as on a phone), swap the buttons for left-handed use, or turn on tap to click on a touchpad. For the keyboard: how soon and how fast a held key repeats. The keyboard **layout** is under *Language and region*.
+
+## Keyboard shortcuts
+<!-- pages: shortcuts -->
+Click a shortcut and press the new keys. **Esc** cancels and **Backspace** turns the shortcut off. Use Super, Ctrl or Alt together with another key. Under **Start an app** you give an app its own shortcut.
+
+Some handy ones: **Super+Space** opens Compass, **Super+D** shows the desktop, **Super+L** locks the screen.
+
+## Printers
+<!-- pages: printers -->
+Printers on your network or on USB are found by themselves. Click **Add a printer…**, then **Add** next to yours. Here you also print a **test page**, make a printer the **default**, see its ink and cancel print jobs.
+
+Not in the list? Check that the printer is on, and connected with USB or to the same network as the Pi.
+
+## Network
+<!-- pages: network -->
+You choose a Wi-Fi network in the **quick panel** at the top right of the screen. This page shows the rest:
+
+- the **name** of the Pi, and its **address**, with a code you can scan with your phone;
+- the Wi-Fi networks the Pi knows: the first one in the list that is nearby is used; you can forget them, or join a **hidden network**;
+- the **Wi-Fi country**;
+- a **fixed address**, for a Pi that works as a server. With a wrong address you can only reach the Pi again with a screen and keyboard.
+
+## Remote access
+<!-- pages: access -->
+- **SSH** and **VNC**: use this Pi from another computer, with a terminal or with the whole desktop.
+- **Share folders**: open a folder of this Pi on a Mac or PC. First choose a **password for sharing** (another one than your login password), then **Choose a folder…** and whether others may only look or also change files.
+
+On a Mac the Pi shows in the Finder under *Network*; on Windows, type `\\` and the name of the Pi in the address bar of Explorer.
+
+![The Remote access page](images/access.png)
+
+## Default apps
+<!-- pages: defaults -->
+Choose which app opens web pages, mail, music, video, pictures and text. Under **One file type** you can choose another app for one kind of file.
+
+## Drives
+<!-- pages: drives -->
+Choose what happens when you plug in a USB drive, stick or memory card. For each drive you can **Open** it, **Eject** it (do this before you take it out) or **Format** it.
+
+**Formatting erases everything on the drive** and cannot be undone. The disks the Pi itself uses are only shown.
+
+## Backup
+<!-- pages: backup -->
+- **Back up now** copies your home folder to a USB drive you choose. Files you removed are also removed from the backup.
+- **Restore…** brings files back. Newer files on the Pi are kept.
+- **Whole system** copies everything to an SSD or USB drive the Pi can start from, for example to move away from an SD card. Everything on that disk is erased.
+
+## Users and groups
+<!-- pages: users -->
+Add people, remove them, change names and passwords, and put people in **groups** that give them extra rights. To change anything, an administrator first clicks **Unlock** with their own password. An *administrator* can change the whole Pi; a *standard user* can use it, but not change its settings.
+
+## Login
+<!-- pages: system -->
+Change your **password**, and choose whether the Pi asks for it when it starts. *Ask for the password anyway* starts the Pi by itself, but with the lock screen.
+
+## Power and lock
+<!-- pages: power -->
+Choose after how long the screen turns off, when your password is asked, and what the **power button** does. Holding the button down for a few seconds always switches the Pi off. **Super+L** locks the screen at once.
+
+## Language and region
+<!-- pages: region -->
+Choose the **language** for menus, dates and numbers, the **keyboard**, the **time zone** and the Wi-Fi country. The date and time are set in the calendar under the clock.
+
+## Startup
+<!-- pages: boot -->
+For what happens when the Pi starts:
+
+- start to the desktop or to a text screen, with a picture or with text;
+- **Starts from**: whether the Pi first tries the SD card, the SSD or a USB drive;
+- updating the **bootloader**, the Pi's own start program;
+- a faster processor (only with good cooling), and extra hardware such as a sound card, infrared receiver or clock module.
+
+Most changes work after a restart.
+
+## Performance
+<!-- pages: performance -->
+See the temperature, give USB devices more power on a Pi 5 (only with the official 27 W power supply or one of 5 A), or set up a case fan.
+
+**Forget changes at restart** brings the Pi back to how it was at every restart, for example in a classroom. Everything you save after turning it on is lost at the next restart, also documents and photos in your home folder. Files on a USB drive stay. Turn it off on the same page; that takes a restart too.
+
+## About this Pi
+<!-- pages: about -->
+The model of your Pi, its memory and the versions of the system and Lychee Desktop.
