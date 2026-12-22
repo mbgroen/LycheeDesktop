@@ -60,19 +60,27 @@ Item {
             required property int index
             readonly property bool heads: index === 0 || market.updates[index - 1]?.group !== modelData.group
             width: ListView.view.width
-            height: row.height + (heads ? 30 : 0)
+            readonly property int headHeight: Math.round(42 * Math.max(1, theme.textScale))
+            height: row.height + (heads ? headHeight : 0)
             Text {
                 visible: entry.heads
-                x: 10; y: 10
+                x: 10; y: entry.headHeight - implicitHeight - 10
                 text: entry.modelData.group === "apps" ? qsTr("Applications") : qsTr("System")
                 Accessible.role: Accessible.Heading
                 Accessible.name: text
                 font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.Bold; color: win.muted
             }
+            Btn {
+                visible: entry.heads && market.busy === ""
+                anchors.right: parent.right
+                y: entry.headHeight - height - 3
+                label: entry.modelData.group === "apps" ? qsTr("Update applications") : qsTr("Update system")
+                onClicked: market.upgradeGroup(entry.modelData.group)
+            }
             Rectangle {
                 id: row
                 readonly property bool boot: entry.modelData.bootloader === true   // not a package
-                y: entry.heads ? 30 : 0
+                y: entry.heads ? entry.headHeight : 0
                 width: entry.width
                 height: boot ? Math.max(48, names.implicitHeight + 12) : 48
                 radius: 12
@@ -126,7 +134,7 @@ Item {
             }
             Text {
                 width: parent.width; wrapMode: Text.WordWrap
-                text: qsTr("Every day, in the background. The bootloader is only updated when you choose Update all.")
+                text: qsTr("Every day, in the background. The bootloader is only updated when you choose Update all or Update system.")
                 font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: win.muted
             }
             Text {

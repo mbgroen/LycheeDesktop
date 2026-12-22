@@ -52,6 +52,26 @@ market.BOOTLOADER_WAITS.touch()
 check("bootloader waits for a restart", market.bootloader()["waiting"], True)
 market.subprocess.run = real_run
 
+# ---- updating only some packages ----
+helper = load_helper()
+calls, marks = [], [{"libfoo", "other"}, {"other"}]
+helper.is_installed = lambda n: n in ("vlc", "libfoo")
+helper.would_remove = lambda a: set()
+helper.auto_marked = lambda: marks.pop(0)
+helper.say = lambda *a: None
+helper.run_apt = lambda args, *a: calls.append(args)
+helper.subprocess.run = lambda args, **k: calls.append(args)
+helper.update(["vlc", "libfoo"])
+check("updates only the named ones", calls[0], ["install", "--only-upgrade", "vlc", "libfoo"])
+check("keeps the automatic mark", calls[1], ["apt-mark", "auto", "libfoo"])
+for bad in ("vlc-", "--reinstall", "notthere"):
+    try:
+        helper.update([bad])
+        check("refuses " + bad, "done", "refused")
+    except SystemExit:
+        check("refuses " + bad, "refused", "refused")
+helper.subprocess.run = real_run
+
 # ---- the automatic update ----
 helper = load_helper()
 helper.LAST = str(tmp / "lib/auto-update.json")

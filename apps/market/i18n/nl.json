@@ -57,11 +57,9 @@
   "Version: %1": "Versie: %1",
   "Version: %1 (available: %2)": "Versie: %1 (beschikbaar: %2)",
   "Restart the Pi to finish updating.": "Herstart de Pi om het bijwerken af te maken.",
-  "Everything is up to date. Restart the Pi to finish.": "Alles is bijgewerkt. Herstart de Pi om het af te maken.",
   "Bootloader": "Bootloader",
   "The Pi's own firmware. It works from the next restart.": "De eigen firmware van de Pi. Hij werkt vanaf de volgende herstart.",
   "Install updates automatically": "Updates automatisch installeren",
-  "Every day, in the background. The bootloader is only updated when you choose Update all.": "Elke dag, op de achtergrond. De bootloader wordt alleen bijgewerkt als je Alles bijwerken kiest.",
   "The last time, %1, it did not work.": "De laatste keer, %1, lukte het niet.",
   "Last checked %1.": "Laatst gekeken op %1.",
   "%n update(s) installed.": [
@@ -69,5 +67,11 @@
     "%n updates geïnstalleerd."
   ],
   "Applications": "Apps",
-  "System": "Systeem"
+  "System": "Systeem",
+  "Your applications are up to date.": "Je apps zijn bijgewerkt.",
+  "The system is up to date.": "Het systeem is bijgewerkt.",
+  "Restart the Pi to finish.": "Herstart de Pi om het af te maken.",
+  "Update applications": "Apps bijwerken",
+  "Update system": "Systeem bijwerken",
+  "Every day, in the background. The bootloader is only updated when you choose Update all or Update system.": "Elke dag, op de achtergrond. De bootloader wordt alleen bijgewerkt als je Alles bijwerken of Systeem bijwerken kiest."
 }

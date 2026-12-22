@@ -477,6 +477,14 @@ class Market(QObject):
 
     @Slot()
     def upgradeAll(self):
+        self._upgrade("")
+
+    @Slot(str)
+    def upgradeGroup(self, group):
+        """Only the applications ("apps") or only the system ("system", with the bootloader)."""
+        self._upgrade(group)
+
+    def _upgrade(self, group):
         if self._busy or self._refreshing:
             self.failed.emit(_("Wait until the other change is finished."))
             return
@@ -490,14 +498,15 @@ class Market(QObject):
             self.changed.emit()
             self.checkUpdates()
             if ok:
-                self.done.emit(_("Everything is up to date. Restart the Pi to finish.") if restart_needed()
-                               else _("Everything is up to date."))
+                text = {"apps": _("Your applications are up to date."),
+                        "system": _("The system is up to date.")}.get(group, _("Everything is up to date."))
+                self.done.emit(text + " " + _("Restart the Pi to finish.") if restart_needed() else text)
             else:
                 self.failed.emit(_("Updating did not work: %1").replace("%1", err.splitlines()[-1] if err else "?"))
 
         def then_bootloader(ok, err):
             # Asked again here: the apt updates can bring a newer bootloader.
-            boot = bootloader() if ok else {}
+            boot = bootloader() if ok and group != "apps" else {}
             if not boot or boot["waiting"]:
                 finished(ok, err)
                 return
@@ -505,7 +514,10 @@ class Market(QObject):
             self.stateChanged.emit()
             run_helper(self, ["lychee-boot", "firmware", "update"], finished)
 
-        if self._updates:
+        names = [r["package"] for r in self._updates if r["group"] == group]
+        if names:
+            self._helper(["update", *names], then_bootloader)
+        elif not group and self._updates:
             self._helper(["upgrade"], then_bootloader)
         else:
             then_bootloader(True, "")

@@ -6,6 +6,8 @@ Runs as root via sudo (see lychee-packages.sudoers) and checks every value.
     lychee-packages install NAME...      install packages
     lychee-packages remove NAME...       remove packages (never Lychee Desktop itself)
     lychee-packages upgrade              install all updates (never removes anything)
+    lychee-packages update NAME...       update only these installed packages (and what
+                                         they need; never removes anything)
     lychee-packages auto on|off          install updates by itself every day, or not
                                          (lychee-update.timer)
     lychee-packages auto-run             what that timer runs: refresh and upgrade, and
@@ -24,6 +26,7 @@ import sys
 from datetime import datetime, timezone
 
 NAME = re.compile(r"^[a-z0-9][a-z0-9+.-]{0,99}$")
+INSTALLED_NAME = re.compile(r"^[a-z0-9][a-z0-9+.-]{0,99}(:[a-z0-9]{1,20})?$")
 KEEP = {"lychee-desktop"}   # removing these would take the desktop away
 ENV = dict(os.environ, DEBIAN_FRONTEND="noninteractive", LC_ALL="C.UTF-8")
 APT = ["apt-get", "-y", "-q",
@@ -93,6 +96,34 @@ def upgrade():
     run_apt(UPGRADE, 0, 100)
 
 
+def is_installed(name):
+    out = subprocess.run(["dpkg-query", "-W", "-f", "${db:Status-Status}", "--", name], capture_output=True, text=True)
+    return out.returncode == 0 and "installed" == out.stdout.strip()
+
+
+def auto_marked():
+    """The packages apt installed because another one needs them."""
+    return set(subprocess.run(["apt-mark", "showauto"], env=ENV, capture_output=True, text=True).stdout.split())
+
+
+def update(names):
+    # Only what is installed: apt-get reads "name-" as "remove name".
+    if len(names) > 2000 or not all(INSTALLED_NAME.match(n) and is_installed(n) for n in names):
+        fail("Not an installed package.")
+    args = ["install", "--only-upgrade"] + names
+    if would_remove(args):
+        fail("Some updates would remove software, so nothing was done.")
+    was_auto = auto_marked()
+    say(1, "Starting")
+    try:
+        run_apt(args, 0, 100)
+    finally:
+        # Naming a package marks it as chosen by hand: put the mark back.
+        lost = sorted(was_auto - auto_marked())
+        if lost:
+            subprocess.run(["apt-mark", "auto"] + lost, env=ENV, capture_output=True)
+
+
 def note(count, ok):
     os.makedirs(os.path.dirname(LAST), exist_ok=True)
     with open(LAST + ".new", "w") as f:
@@ -131,6 +162,8 @@ def main():
         refresh()
     elif command == "upgrade" and not names:
         upgrade()
+    elif command == "update" and names:
+        update(names)
     elif command == "auto" and names in (["on"], ["off"]):
         verb = "enable" if names == ["on"] else "disable"
         out = subprocess.run(["systemctl", verb, "--now", TIMER], capture_output=True, text=True)
