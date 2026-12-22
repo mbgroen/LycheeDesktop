@@ -16,6 +16,22 @@ The design is in `docs/technical-design.md`; read only the section you need.
   third to 0 (0.9.2 → 0.10.0); only fixes or documentation raise the third
   (0.9.0 → 0.9.1). 1.0.0 is the first full release: only when the user says so.
 
+## Design language (the whole project)
+The look set in backlog item 12 (0.15.0) is the design language of Lychee
+Desktop. Use it for everything new or changed: shell, apps, themes, window
+frames, login, lock and Setup. Do not give one part a style of its own; change
+the design language only when the user asks, and then everywhere.
+- Soft and calm: one theme's colours everywhere, light and dark. Take colours
+  from `shell/Theme.qml` and `apps/common/themes.py`, never fixed ones in a page.
+- One landscape, `shell/Landscape.qml`, wherever a background is needed; plain
+  gradients only, nothing dark or large in front.
+- Soft shadows (`shell/Shadow.qml`) and coloured icons (`IconTile.qml`, the
+  coloured file icons on the desktop).
+- Calm windows: the title bar runs from the soft theme colour into the window;
+  a list on the left lies on the window and only the page is a card.
+- Details: `docs/technical-design.md` §3.6 Themes. Reuse the shared parts there
+  and in `apps/common/qml` before drawing a new one.
+
 ## Documentation (part of every new or changed feature)
 A feature is not finished until its documentation is, in the same pull request:
 - `README.md` (what users see), `docs/technical-design.md` (how it works, the
