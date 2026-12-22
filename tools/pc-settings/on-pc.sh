@@ -4,6 +4,7 @@ set -u
 [ "$(id -u)" = 0 ] || { echo "Run this with sudo." >&2; exit 1; }
 here="$(cd "$(dirname "$0")" && pwd)"
 H=/usr/libexec/lychee
+export PYTHONDONTWRITEBYTECODE=1    # or the folder of this test cannot be removed afterwards
 failed=0
 ok() { echo "ok    $*"; }
 no() { echo "FAIL  $*"; failed=1; : > "$here/failed"; }     # the file: also from a part that runs beside the others
@@ -85,7 +86,8 @@ viewer() { python3 "$here/viewer.py" "$1" "$person"; }
 since="$(date '+%Y-%m-%d %H:%M:%S')"
 shows() {   # waits until the service says that it shows this
     for _ in $(seq 40); do
-        journalctl -q -u lychee-vnc --since "$since" -o cat | grep Shows | tail -n 1 | grep -q "$1" && return 0
+        # (only of the service as it runs now: after a restart the old one said the same a moment ago)
+        journalctl -q "_SYSTEMD_INVOCATION_ID=$(systemctl show -p InvocationID --value lychee-vnc)" -o cat | grep Shows | tail -n 1 | grep -q "$1" && return 0
         sleep 1
     done
     return 1
