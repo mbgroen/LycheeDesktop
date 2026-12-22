@@ -91,7 +91,7 @@ What takes the place of the packages Debian does not have (the dependencies of `
 | `raspi-config-core` | Nothing yet: the settings of PC3 do nothing |
 | `raspi-utils-core`, `python3-lgpio` | Nothing: only for a Pi |
 | `pi-greeter` | `lightdm-gtk-greeter`, when our own login screen does not start |
-| not named by us, but always there on a Pi | `appstream` (without it, and an `apt update` after it, Market has no apps) and `python3-yaml` (Market), now named by `lychee-desktop`; `accountsservice` (the language of each person) |
+| not named by us, but always there on a Pi | `appstream` (without it, and an `apt update` after it, Market has no apps) and `python3-yaml` (Market), now named by `lychee-desktop`; `accountsservice` (the language of each person) and `locales` |
 | not on a Pi either | `qt6-image-formats-plugins` (WebP pictures in Music) |
 
 The scripts choose by looking whether PiXtrix is there, so on a Pi nothing changes.

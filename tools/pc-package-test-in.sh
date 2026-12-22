@@ -61,7 +61,7 @@ if [ "${1:-}" != real ]; then
     chmod 755 "$W/bin/apt-get"
     PATH="$W/bin:$PATH"; export PATH
 fi
-installer && ok "the installer runs to the end" || no "the installer fails: $(tail -n 15 "$W/log")"
+installer && ok "the installer runs to the end" || no "the installer fails: $(grep -A4 "^dpkg: error" "$W/log"; tail -n 5 "$W/log")"
 grep -q "trixie-backports" /etc/apt/sources.list.d/debian-backports.sources && ok "adds trixie-backports" || no "no trixie-backports"
 grep -q "usermod -aG sudo" "$W/log" && ok "says that nobody is an administrator" || no "does not say that nobody is an administrator"
 if [ "${1:-}" != real ]; then
@@ -70,6 +70,8 @@ else
     new="$(dpkg-query -W -f '${db:Status-Status} ${Package}\n' | sed -n 's/^installed //p')"
     dpkg --audit | grep . && no "packages are not set up well" || ok "every package is set up"
     grep -q '^greeter-session=lychee-greeter' /etc/lightdm/lightdm.conf && grep -q '^user-session=lychee' /etc/lightdm/lightdm.conf && ok "Lychee is the desktop" || no "lightdm.conf"
+    # As after a power cut: the desktop is not set up yet, but its sessions are there
+    dpkg --force-depends --remove lychee-desktop >/dev/null 2>&1
     installer && ok "installing again works" || no "installing again: $(tail -n 3 "$W/log")"
 fi
 echo "      ($(echo "$new" | wc -l) packages)"

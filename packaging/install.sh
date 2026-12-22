@@ -58,7 +58,8 @@ fi
 # with Lychee's own packages, so installing again after a power cut works too.
 if [ "$own" = lychee-pc ] && ! installed lychee-desktop; then
     desktop=""
-    installed lxde-core && desktop=LXDE
+    # (LXDE by its own packages: Lychee's bring its session and even lxde-core along)
+    ! installed lxde task-lxde-desktop || desktop=LXDE
     for session in /usr/share/xsessions/*.desktop /usr/share/wayland-sessions/*.desktop; do
         [ -e "$session" ] || continue
         case "${session##*/}" in lychee.desktop|labwc.desktop|openbox.desktop|LXDE.desktop|lightdm-xsession.desktop) continue ;; esac
@@ -103,7 +104,9 @@ fi
 
 # (stdin is this script itself when it comes through a pipe, so nothing else may read it)
 apt-get update -qq </dev/null
-DEBIAN_FRONTEND=noninteractive apt-get install -y "${deb:-lychee-desktop}" "${owndeb:-$own}" ${apps:+"$apps"} </dev/null
+# A settings file that is there already and differs stays: nobody can answer a question here
+DEBIAN_FRONTEND=noninteractive apt-get install -y -o Dpkg::Options::=--force-confdef \
+    -o Dpkg::Options::=--force-confold "${deb:-lychee-desktop}" "${owndeb:-$own}" ${apps:+"$apps"} </dev/null
 
 if [ "$own" = lychee-pc ]; then
     # Again: the list of apps for Market comes only once appstream is there
