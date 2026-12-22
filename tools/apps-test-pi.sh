@@ -10,8 +10,9 @@ chmod 755 "$W"
 mkdir -p "$W/repo" "$W/lists/partial" "$W/cache/archives/partial" "$W/sources.d"
 cp "$out"/*.deb "$W/repo/"
 desktop="$(ls "$out"/lychee-desktop_*.deb)"
+pi="$(ls "$out"/lychee-pi_*.deb)"
 apps="$(ls "$out"/lychee-apps_*.deb)"
-# A little package source with the two new packages
+# A little package source with the new packages
 for deb in "$W"/repo/*.deb; do
     dpkg-deb -f "$deb"
     echo "Filename: ./$(basename "$deb")"
@@ -20,6 +21,8 @@ for deb in "$W"/repo/*.deb; do
     echo
 done > "$W/repo/Packages"
 BASIC="chromium rpi-chromium-mods mousepad vlc geany"
+# What lychee-desktop brought itself before lychee-pi (1.6.0) was there
+PI="bluez-firmware raspi-config-core raspi-utils-core python3-lgpio rpi-connect pi-bluetooth rpicam-apps-core pciutils python3-smbus2 python3-gpiozero"
 failed=0
 ok() { echo "ok    $*"; }
 no() { echo "FAIL  $*"; failed=1; }
@@ -31,90 +34,181 @@ if [ "${1:-}" = real ]; then
     sudo apt-get update -qq
     # Market's "update" of one package
     sudo /usr/libexec/lychee/lychee-packages update lychee-desktop >/dev/null
-    for p in lychee-desktop lychee-apps $BASIC; do
+    for p in lychee-desktop lychee-pi lychee-apps $BASIC $PI; do
         state="$(dpkg-query -W -f '${db:Status-Status}' "$p" 2>/dev/null || true)"
         [ "$state" = installed ] && ok "$p installed $(dpkg-query -W -f '${Version}' "$p")" || no "$p is not installed"
     done
     gone="$(apt-get -s autoremove | grep '^Remv' || true)"
-    for p in $BASIC; do
+    for p in lychee-pi $BASIC $PI; do
         echo "$gone" | grep -q "^Remv $p " && no "autoremove would remove $p" || ok "autoremove keeps $p"
     done
     sim="$(apt-get -s remove vlc)"
     echo "$sim" | grep -q "^Remv lychee-apps " && no "removing VLC takes lychee-apps along" || ok "removing VLC keeps lychee-apps"
+    for h in lychee-boot lychee-bootconfig lychee-copy lychee-interface lychee-backup; do
+        [ -x "/usr/libexec/lychee/$h" ] && ok "$h is there" || no "$h is gone"
+    done
+    # A sudo rule of each package, with a value the helper itself refuses (-k: as if
+    # no password was given just now)
+    for rule in "lychee-bootconfig overlay nothing on" "lychee-backup drive /dev/nothing"; do
+        # shellcheck disable=SC2086   # a command with its arguments
+        answer="$(sudo -k -n /usr/libexec/lychee/$rule 2>&1 || true)"
+        case "$answer" in ""|*password*|*"not found"*) no "$rule: $answer" ;; *) ok "no password for ${rule%% *}" ;; esac
+    done
     exit "$failed"
 fi
 
-# Dry runs: apt with its own lists, and a copy of what is installed
+# Dry runs: apt with its own lists, and a copy of what is installed. Every part has
+# its own folder with a state ($S), so the parts run at the same time.
 cp /etc/apt/sources.list.d/*.sources /etc/apt/sources.list.d/*.list "$W/sources.d/" 2>/dev/null || true
 echo "deb [trusted=yes] file:$W/repo ./" > "$W/sources.d/zz-lychee-test.list"
-cp /var/lib/dpkg/status "$W/status"
-cp /var/lib/apt/extended_states "$W/extended"
-sim() {
-    apt-get -o Dir::State::Lists="$W/lists" -o Dir::State::status="$W/status" \
-        -o Dir::State::extended_states="$W/extended" -o Dir::Cache="$W/cache" \
-        -o Dir::Etc::sourcelist=/dev/null -o Dir::Etc::sourceparts="$W/sources.d" \
-        -o Debug::NoLocking=1 -o APT::Sandbox::User="$(id -un)" "$@"
+S="$W/now"
+state() {   # state <name>: a new folder with what the Pi has now
+    S="$W/$1"
+    mkdir -p "$S/cache/archives/partial"
+    cp /var/lib/dpkg/status "$S/status"
+    cp /var/lib/apt/extended_states "$S/extended"
 }
-sim update -qq
+sim() {   # sim <apt|apt-get> <arguments>
+    tool="$1"; shift
+    "$tool" -o Dir::State::Lists="$W/lists" -o Dir::State::status="$S/status" \
+        -o Dir::State::extended_states="$S/extended" -o Dir::Cache="$S/cache" \
+        -o Dir::Etc::sourcelist=/dev/null -o Dir::Etc::sourceparts="$W/sources.d" \
+        -o Debug::NoLocking=1 -o APT::Sandbox::User="$(id -un)" "$@" 2>/dev/null
+}
+state now
+sim apt-get update -qq
+# The newest version people can have now
+published="$(sim apt-cache show lychee-desktop | sed -n 's/^Version: //p' | grep -vxF "$(dpkg-deb -f "$desktop" Version)" | sort -V | tail -1)"
+(cd "$W" && sim apt-get download "lychee-desktop=$published" >/dev/null)
+old="$(ls "$W"/lychee-desktop_*.deb)"
 
-# What the Pi has now
-if sim -s upgrade --with-new-pkgs | grep -q "^Inst lychee-apps "; then
-    ok "apt upgrade brings lychee-apps"
-else
-    no "apt upgrade does not bring lychee-apps"
-fi
-if sim -s install --only-upgrade lychee-desktop | grep -q "^Inst lychee-apps "; then
-    ok "Market updating Lychee Desktop brings lychee-apps"
-else
-    no "Market updating Lychee Desktop does not bring lychee-apps"
-fi
-
-# The Pi after the upgrade: with lychee-apps, and without it (apt-get upgrade,
-# dpkg -i). "none": without Suggests, to see that the check can fail at all.
-after() {   # with | without | none
-    python3 - "$W" "$desktop" "$apps" "$1" <<'PY'
-import re, subprocess, sys
-work, desktop, apps, how = sys.argv[1:]
-def entry(deb):
+# Changes the state: put <with> in place of the Lychee packages that are there
+packages() {   # packages <deb…>; NOSUGGESTS=1 leaves out Suggests
+    python3 - "$S" "$@" <<'PY'
+import os, re, subprocess, sys
+state, debs = sys.argv[1], sys.argv[2:]
+entries = [e for e in open(state + "/status").read().strip().split("\n\n")
+           if not re.match(r"Package: lychee-(desktop|pi|apps)\n", e)]
+marks = [e for e in open(state + "/extended").read().strip().split("\n\n")
+         if not re.match(r"Package: lychee-(desktop|pi|apps)\n", e)]
+for deb in debs:
     control = subprocess.check_output(["dpkg-deb", "-f", deb], text=True).strip()
-    return control.replace("\n", "\nStatus: install ok installed\n", 1)
-entries = [e for e in open("/var/lib/dpkg/status").read().strip().split("\n\n")
-           if not re.match(r"Package: lychee-(desktop|apps)\n", e)]
-new = entry(desktop)
-if how == "none":
-    new = re.sub(r"\nSuggests:.*(\n .*)*", "", new)
-    # another version, or apt takes the Suggests from the test source again
-    new = re.sub(r"\nVersion: (.*)", r"\nVersion: \1.none", new)
-entries.append(new)
-states = open("/var/lib/apt/extended_states").read()
-if how == "with":
-    entries.append(entry(apps))
-    states += "Package: lychee-apps\nArchitecture: arm64\nAuto-Installed: 1\n\n"
-open(work + "/status", "w").write("\n\n".join(entries) + "\n\n")
-open(work + "/extended", "w").write(states)
+    if os.environ.get("NOSUGGESTS"):
+        control = re.sub(r"\nSuggests:.*(\n .*)*", "", control)
+        # another version (everywhere), or apt takes the Suggests from the test source again
+        version = re.search(r"\nVersion: (.*)", control).group(1)
+        control = control.replace(version, version + ".none")
+    entries.append(control.replace("\n", "\nStatus: install ok installed\n", 1))
+    name = re.match(r"Package: (\S+)", control).group(1)
+    if name != "lychee-desktop":
+        marks.append(f"Package: {name}\nArchitecture: arm64\nAuto-Installed: 1")
+open(state + "/status", "w").write("\n\n".join(entries) + "\n\n")
+open(state + "/extended", "w").write("\n\n".join(marks) + "\n\n")
 PY
 }
-removed() { sim -s autoremove | sed -n 's/^Remv \([^ ]*\).*/\1/p'; }
-for how in with without; do
-    after $how
+
+# Every way to update brings lychee-pi and removes nothing
+way() {   # way <from> <what> <apt command…>
+    from="$1"; what="$2"; shift 2
+    plan="$(sim "$@")" || { no "$from, $what: apt fails"; return; }
+    if ! echo "$plan" | grep -q "^Inst lychee-desktop "; then no "$from, $what: does not update Lychee Desktop"
+    elif ! echo "$plan" | grep -q "^Inst lychee-pi "; then no "$from, $what: does not bring lychee-pi"
+    elif echo "$plan" | grep -q "^Remv "; then no "$from, $what: removes $(echo "$plan" | sed -n 's/^Remv \([^ ]*\).*/\1/p' | tr '\n' ' ')"
+    else ok "$from, $what: brings lychee-pi, removes nothing"; fi
+}
+updates() {   # updates <from>
+    way "$1" "apt upgrade" apt -s upgrade
+    way "$1" "apt full-upgrade" apt -s full-upgrade
+    way "$1" "Market, everything, and automatic updates" apt-get -s upgrade --with-new-pkgs
+    way "$1" "Market, only Lychee Desktop" apt-get -s install --only-upgrade lychee-desktop
+    way "$1" "apt-get dist-upgrade" apt-get -s dist-upgrade
+    # This one never installs a new package, so Lychee Desktop has to wait as a whole
+    plan="$(sim apt-get -s upgrade)"
+    if echo "$plan" | grep -qE "^(Inst lychee-desktop|Remv) "; then no "$1, apt-get upgrade: Lychee Desktop without lychee-pi, or something removed"
+    else ok "$1, apt-get upgrade: Lychee Desktop waits, nothing is lost"; fi
+}
+from_now() { state from-now; updates "this Pi"; }
+from_published() { state from-published; packages "$old"; updates "$(echo "$published" | cut -d~ -f1)"; }
+
+# After the upgrade: with lychee-apps, and without it (someone removed it)
+removed() {
+    plan="$(sim apt-get -s autoremove)" || { echo apt-failed; return; }
+    echo "$plan" | sed -n 's/^Remv \([^ ]*\).*/\1/p'
+}
+after() {
+    for how in with without; do
+        state "after-$how"
+        if [ $how = with ]; then packages "$desktop" "$pi" "$apps"; else packages "$desktop" "$pi"; fi
+        gone="$(removed)"
+        lost=""
+        for p in apt-failed lychee-pi $BASIC $PI; do echo "$gone" | grep -qx "$p" && lost="$lost $p"; done
+        [ -z "$lost" ] && ok "autoremove keeps the basic apps and the Pi's packages, $how lychee-apps" \
+            || no "autoremove $how lychee-apps removes:$lost"
+    done
+    state after-remove
+    packages "$desktop" "$pi" "$apps"
+    takes() { plan="$(sim apt-get -s remove "$1")" && echo "$plan" | grep -q "^Remv $1 " && echo "$plan" | grep -q "^Remv $2"; }
+    keeps() { plan="$(sim apt-get -s remove "$1")" && echo "$plan" | grep -q "^Remv $1 " && ! echo "$plan" | grep -q "^Remv $2"; }
+    keeps vlc lychee- && ok "removing VLC keeps Lychee" || no "removing VLC takes Lychee along, or fails"
+    keeps rpi-connect lychee- && ok "removing Raspberry Pi Connect keeps Lychee" || no "removing Raspberry Pi Connect takes Lychee along, or fails"
+    # Market refuses what would take lychee-desktop along
+    takes lychee-pi "lychee-desktop " && ok "Lychee Desktop does not stay behind without lychee-pi" || no "lychee-pi can go alone"
+}
+checks_can_fail() {
+    state none
+    NOSUGGESTS=1 packages "$desktop" "$pi"
     gone="$(removed)"
-    lost=""
-    for p in $BASIC; do echo "$gone" | grep -qx "$p" && lost="$lost $p"; done
-    [ -z "$lost" ] && ok "autoremove keeps the basic apps, $how lychee-apps" \
-        || no "autoremove $how lychee-apps removes:$lost"
-done
-after none
-gone="$(removed)"
-echo "$gone" | grep -qx mousepad && ok "(the check can fail: without Suggests, Mousepad would go)" \
-    || no "without Suggests nothing is removed: the check above proves nothing"
-after with
-sim -s remove vlc | grep -q "^Remv lychee-apps " && no "removing VLC takes lychee-apps along" \
-    || ok "removing VLC keeps lychee-apps"
+    echo "$gone" | grep -qx mousepad && ok "(the check can fail: without Suggests, Mousepad would go)" \
+        || no "without Suggests nothing is removed: the check of autoremove proves nothing"
+}
 
 # A new Pi: nothing installed yet
-: > "$W/status"; : > "$W/extended"
-fresh="$(sim -s install lychee-desktop | sed -n 's/^Inst \([^ ]*\).*/\1/p')"
-for p in lychee-apps $BASIC pcmanfm-pi lxterminal; do
-    echo "$fresh" | grep -qx "$p" && ok "a new install brings $p" || no "a new install does not bring $p"
+fresh() {
+    state fresh
+    : > "$S/status"; : > "$S/extended"
+    new="$(sim apt-get -s install lychee-desktop | sed -n 's/^Inst \([^ ]*\).*/\1/p')"
+    missing=""
+    for p in lychee-pi lychee-apps $BASIC $PI pcmanfm-pi lxterminal; do
+        echo "$new" | grep -qx "$p" || missing="$missing $p"
+    done
+    [ -z "$missing" ] && ok "a new install brings lychee-pi, the basic apps and the Pi's packages" || no "a new install does not bring:$missing"
+}
+
+# The files really move from the one package to the other: dpkg itself, in a folder of
+# its own, with copies of the packages without their scripts
+bare() {   # bare <deb> <new deb>
+    dpkg-deb -R "$1" "$2.d"
+    rm -f "$2.d"/DEBIAN/preinst "$2.d"/DEBIAN/postinst "$2.d"/DEBIAN/postrm
+    dpkg-deb --root-owner-group -Znone -b "$2.d" "$2" >/dev/null
+}
+files() {
+    F="$W/files"; mkdir "$F"
+    bare "$old" "$F/old.deb"; bare "$desktop" "$F/desktop.deb"; bare "$pi" "$F/pi.deb"
+    for order in "desktop pi" "pi desktop"; do
+        R="$F/root"; rm -rf "$R"; mkdir -p "$R/var/lib/dpkg/info" "$R/var/lib/dpkg/updates"; : > "$R/var/lib/dpkg/status"
+        dpkg_in() { unshare -r env PATH="$PATH:/usr/sbin:/sbin" dpkg --root="$R" --log=/dev/null --force-depends --force-breaks --force-confdef --force-confold "$@" >"$F/log" 2>&1; }
+        dpkg_in -i "$F/old.deb" || { no "files: the old package does not install: $(tail -1 "$F/log")"; return; }
+        for one in $order; do
+            dpkg_in --unpack "$F/$one.deb" || { no "files, $order: $one does not unpack: $(grep -m1 error -A1 "$F/log" | tr '\n' ' ')"; return; }
+        done
+        dpkg_in --configure -a || { no "files, $order: $(tail -1 "$F/log")"; return; }
+        bad=""
+        for f in $(dpkg-deb -c "$pi" | awk '{print $6}' | grep -v '/$' | sed 's|^\.||'); do
+            [ -e "$R$f" ] || bad="$bad $f(gone)"
+            dpkg --root="$R" -S "$f" 2>/dev/null | grep -q "^lychee-pi: " || bad="$bad $f(owner)"
+        done
+        for f in "$F/old.deb.d"/usr/libexec/lychee/*; do [ -e "$R/usr/libexec/lychee/$(basename "$f")" ] || bad="$bad $(basename "$f")(gone)"; done
+        cmp -s "$F/desktop.deb.d/etc/sudoers.d/lychee-desktop" "$R/etc/sudoers.d/lychee-desktop" || bad="$bad sudoers"
+        [ -z "$bad" ] && ok "files move to lychee-pi, unpacked in the order: $order" || no "files, $order:$bad"
+    done
+}
+
+parts="from_now from_published after checks_can_fail fresh files"
+for part in $parts; do ($part) > "$W/$part.txt" 2>&1 & done
+wait
+for part in $parts; do
+    cat "$W/$part.txt"
+    grep -qE "^(ok|FAIL) " "$W/$part.txt" || { echo "FAIL  $part gave no result"; failed=1; }
 done
+! grep -q "^FAIL" "$W"/*.txt || failed=1
 exit "$failed"

@@ -77,7 +77,7 @@ def apt_names():
 
 # Packages Market never offers to remove: the desktop itself.
 FORGETS = forgets_changes()     # Settings → Performance; only a restart changes it
-KEEP = {"lychee-desktop"}
+KEEP = {"lychee-desktop", "lychee-pi"}
 
 
 def installed_packages():
@@ -437,6 +437,8 @@ class Market(QObject):
             r["icon"] = a["icon"] if a else ""
             if r["package"] == "lychee-desktop":
                 r["name"], r["icon"] = "Lychee Desktop", str(HERE.parent.parent / "branding" / "lychee.svg")
+            elif r["package"] == "lychee-pi":
+                r["name"], r["icon"] = "Lychee Pi", str(HERE.parent.parent / "branding" / "lychee.svg")
             elif r["package"] == "lychee-apps":
                 r["name"], r["icon"] = "Lychee Apps", str(HERE.parent.parent / "branding" / "lychee.svg")
         # Applications first; in the system Lychee first, then packages with a name of their own

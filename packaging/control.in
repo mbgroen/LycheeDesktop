@@ -5,7 +5,8 @@ Maintainer: Lychee Desktop <46729648+mbgroen@users.noreply.github.com>
 Section: x11
 Priority: optional
 Installed-Size: @SIZE@
-Depends: quickshell (>= 0.3),
+Depends: lychee-pi (= @VERSION@) | lychee-pc (= @VERSION@),
+ quickshell (>= 0.3),
  labwc,
  xwayland,
  x11-xserver-utils,
@@ -36,7 +37,6 @@ Depends: quickshell (>= 0.3),
  exfatprogs,
  network-manager,
  bluez,
- bluez-firmware,
  brightness-udev,
  wireplumber,
  pipewire-pulse,
@@ -46,13 +46,10 @@ Depends: quickshell (>= 0.3),
  grim,
  fonts-inter,
  fonts-dejavu-core,
- raspi-config-core,
- raspi-utils-core,
  python3,
  python3-pyside6.qtquick,
  python3-pyside6.qtqml,
  python3-pyside6.qtgui,
- python3-lgpio,
  python3-gi,
  gir1.2-gstreamer-1.0,
  gstreamer1.0-plugins-base,
@@ -62,21 +59,15 @@ Depends: quickshell (>= 0.3),
  gir1.2-lightdm-1,
  rpd-wallpaper,
  rpd-wallpaper-trixie
-Recommends: rpi-connect,
- gstreamer1.0-libav,
+Recommends: gstreamer1.0-libav,
  gstreamer1.0-plugins-bad,
  cups,
  cups-client,
  cups-ipp-utils,
  avahi-daemon,
  ipp-usb,
- pi-bluetooth,
  geary,
  gnome-calendar,
- rpicam-apps-core,
- pciutils,
- python3-smbus2,
- python3-gpiozero,
  wvkbd,
  lychee-apps
 Suggests: chromium,
@@ -89,7 +80,8 @@ Description: Lychee Desktop, a playful desktop for Raspberry Pi OS Lite
  A desktop for the Raspberry Pi 4 and newer: the labwc window manager with
  Lychee Shell (top bar, Dock, Compass, quick panel and notifications),
  five colour themes for the shell, window frames and apps, and apps of its
- own: Settings, Market, Music and Pi Lab for the GPIO pins.
+ own: Settings, Market and Music. The package lychee-pi adds what only a
+ Raspberry Pi has.
  .
  Made for Raspberry Pi OS Lite: it brings what it needs, becomes the
  desktop of the Pi and starts after the next restart.

@@ -62,7 +62,7 @@ helper() { sh $there/session/lychee-system "\$@" 2>&1; }
 real() { findmnt -no OPTIONS $t/ro | cut -d, -f1; cat $t/ro/etc/fstab; }
 check "it is on" "\$(findmnt -no FSTYPE / | tail -n 1)" overlay
 check "other settings are refused" "\$(helper hostname kitchen)\$(helper splash on)" overlayoverlay
-for h in "lychee-packages upgrade" "lychee-packages update sed" "lychee-packages auto on" "lychee-boot order sd" "lychee-interface i2c on"; do
+for h in "lychee-packages upgrade" "lychee-packages update sed" "lychee-packages auto on" "lychee-boot order sd" "lychee-backup restore /dev/sda1" "lychee-interface i2c on"; do
     set -- \$h; f=$there/session/\$1; shift
     check "\$h is refused" "\$(\$f "\$@" 2>&1)" overlay
 done

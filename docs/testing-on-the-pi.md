@@ -182,7 +182,7 @@ In the quick panel, the **Remote access** tile opens a short list of switches fo
 
 ## Market
 
-Market installs and removes software through the root helper `lychee-packages` (sudo without a password, only for its own commands). It never removes `lychee-desktop`. Try what a removal would do without doing it:
+Market installs and removes software through the root helper `lychee-packages` (sudo without a password, only for its own commands). It never removes `lychee-desktop` or `lychee-pi`. Try what a removal would do without doing it:
 
 ```bash
 apt-get -s remove <package>       # a dry run: shows what would be removed
@@ -190,7 +190,7 @@ apt-get -s remove <package>       # a dry run: shows what would be removed
 
 `tools/update-test.sh` tests the Updates page and automatic updates with pretend commands; `tools/package.sh && tools/auto-update-test.sh` installs the package and runs one real automatic update (asks for the sudo password).
 
-`tools/apps-test.sh` builds `lychee-desktop` and `lychee-apps` and checks with apt dry runs (nothing changes, no password) that a new install brings the basic apps, that an upgrade keeps them and that removing one keeps the others; `tools/apps-test.sh real` updates the Pi the way Market does and checks the result (asks for the sudo password).
+`tools/apps-test.sh` builds `lychee-desktop`, `lychee-pi` and `lychee-apps` and checks with apt dry runs (nothing changes, no password; under a minute) that a new install brings everything, that every way to update brings `lychee-pi` and removes nothing (from what the Pi has now and from the newest published version), that `autoremove` keeps the apps and the Pi's packages, and that the files really move from the one package to the other; `tools/apps-test.sh real` updates the Pi the way Market does and checks the result (asks for the sudo password).
 
 The top bar shows the updates icon when `apt` has updates; Market's **Check again** fetches the lists of software at once.
 

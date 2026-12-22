@@ -17,6 +17,8 @@ Singleton {
 
     readonly property string name: has.name
     readonly property bool isPi: has.kind === "pi"
+    // The same, but only once the answer is there (one look at "has", so never half an answer)
+    readonly property bool surelyPi: has.kind === "pi" && has.name !== ""
     readonly property bool pi5: has.pi5
     readonly property bool gpio: has.gpio
     readonly property bool bootloader: has.bootloader

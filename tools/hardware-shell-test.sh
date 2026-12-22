@@ -14,6 +14,9 @@ pi "mkdir -p $there/code $there/out"
 for dir in shell session branding themes apps; do
     rsync -az -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/$dir/" "$PI:$there/code/$dir/"
 done
+# The laptop has no lychee-pi: a copy without its files (packaging/pi.files)
+gone="$(grep -v '^#' "$REPO_DIR/packaging/pi.files" | sed "s|^|$there/pc/|" | tr '\n' ' ')"
+pi "cp -r $there/code $there/pc && rm -r $gone"
 code=0
 pi "bash -s" "$there" <<'REMOTE' || code=$?
 export there=$1 code=$1/code out=$1/out LYCHEE_DIR=$1/code LYCHEE_TEST=1 LANG=en_GB.UTF-8 LANGUAGE=en
@@ -21,6 +24,7 @@ unset DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY DISPLAY XDG_CONFIG_HOME XDG_DATA_
 one() (          # one <computer>: "real" is the Pi itself
     export part=$1 HOME=$there/home-$1 XDG_RUNTIME_DIR=$there/run-$1
     [ $1 = real ] || export LYCHEE_COMPUTER=$1
+    [ $1 != laptop ] || export code=$there/pc LYCHEE_DIR=$there/pc
     if [ $1 = pi4 ]; then      # with a pretend screen that can be dimmed
         export LYCHEE_BACKLIGHT_DIR=$there/backlight
         mkdir -p $there/backlight/screen; echo 100 > $there/backlight/screen/max_brightness; echo 90 > $there/backlight/screen/brightness
@@ -36,6 +40,7 @@ one() (          # one <computer>: "real" is the Pi itself
       ipc() { timeout 5 qs -p $code/shell ipc call "$@"; }
       echo "dock $(ipc dock list)" > $out/$part.txt
       echo "health $(ipc health status)" >> $out/$part.txt
+      echo "bad power $(ipc health simulate 0x50005)" >> $out/$part.txt; ipc health real
       ipc quickpanel open; sleep 4; ipc bar brightness 40; sleep 1; grim $out/hardware-$part.png
       cp $HOME/.cache/lychee/shell.log $out/$part.log
       for p in $(pgrep -f "qs -p $code/shell|swayidle"); do
@@ -51,6 +56,9 @@ check "Pi Lab is in the Dock of this Pi" "$(has real lychee-pilab)" yes
 check "and of another Pi" "$(has pi4 lychee-pilab)" yes
 check "not of a laptop" "$(has laptop lychee-pilab)" no
 check "which has the other apps" "$(has laptop lychee-market)" yes
+check "Pi health is on this Pi" "$(grep -c '^health.* [1-9][0-9.]* W | [1-9]' $out/real.txt)" 1
+check "and warns about the power" "$(grep '^bad power' $out/real.txt)" "bad power Too little power"
+check "not on a laptop without lychee-pi" "$(grep '^bad power' $out/laptop.txt)" "bad power All good"
 check "no fan speed on a Pi without a fan" "$(grep -c 'fan -1' $out/pi4.txt)" 1
 check "no power meter on a laptop" "$(grep -c -- '-1.00 W' $out/laptop.txt)" 1
 check "a screen that can be dimmed gets its slider" "$(cat $there/backlight/screen/brightness)" 40

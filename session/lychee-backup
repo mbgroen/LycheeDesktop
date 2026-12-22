@@ -1,0 +1,227 @@
+#!/usr/bin/python3
+"""Home folder backups on a USB drive for the Settings app of Lychee Desktop. Runs as
+root via sudo (see lychee-backup.sudoers) and checks every value.
+
+    lychee-backup drive /dev/sdb1       about a USB drive: size, free space, last backup (JSON)
+    lychee-backup backup /dev/sdb1      copy your home folder to "Lychee backup" on the drive
+    lychee-backup restore /dev/sdb1     bring files back from that backup (keeps newer files)
+
+Backups only go to a USB drive that is not the one the system runs from. While a
+backup or restore works it prints "progress 42" lines; the last line is "done",
+or the error is on stderr with a non-zero exit code.
+
+For tests, LYCHEE_BACKUP_TEST=1 (which sudo does not pass on) allows loop devices
+and uses LYCHEE_BACKUP_TEST_HOME instead of your home folder.
+"""
+
+import json
+import os
+import pwd
+import re
+import subprocess
+import sys
+import tempfile
+from datetime import datetime, timezone
+
+TEST = os.environ.get("LYCHEE_BACKUP_TEST") == "1"
+FOLDER = "Lychee backup"
+LINUX_FS = {"ext4", "ext3", "ext2", "btrfs", "xfs", "f2fs"}     # keep owners, links, rights
+OTHER_FS = {"vfat", "exfat", "ntfs", "ntfs3"}                   # only files and times
+DEVICE = re.compile(r"^/dev/(sd[a-z]{1,2}[0-9]{0,3}|loop[0-9]{1,3}(p[0-9]{1,3})?)$")
+EXCLUDE = [".cache/", ".local/share/Trash/", ".thumbnails/"]
+
+
+def fail(text, code=2):
+    print(text, file=sys.stderr)
+    sys.exit(code)
+
+
+def run(args, **kw):
+    return subprocess.run(args, capture_output=True, text=True, **kw)
+
+
+def forgets_changes():
+    """The overlay file system is on (Settings → Performance). The apps have a text for "overlay"."""
+    return run(["findmnt", "-no", "FSTYPE", "/"]).stdout.split()[-1:] == ["overlay"]
+
+
+def lsblk(*args):
+    out = run(["lsblk", "-J", "-b", "-o", "NAME,PATH,PKNAME,TYPE,TRAN,FSTYPE,SIZE,LABEL", *args])
+    try:
+        return json.loads(out.stdout)["blockdevices"]
+    except (ValueError, KeyError):
+        return []
+
+
+def disk_of(path):
+    """The whole disk a partition belongs to: /dev/sda2 → sda."""
+    out = run(["lsblk", "-no", "PKNAME", path]).stdout.strip()
+    return out or os.path.basename(path)
+
+
+def system_disks():
+    disks = set()
+    for mount in ("/", "/boot/firmware", "/media/root-ro"):     # the last: the system under an overlay
+        source = run(["findmnt", "-no", "SOURCE", mount]).stdout.strip()
+        if source.startswith("/dev/"):
+            disks.add(disk_of(source))
+    return disks
+
+
+def check_drive(path):
+    """A partition (or a disk without partitions) of a USB drive with a file system
+    we can write to, and not on the disk the system runs from. Returns its fstype."""
+    if not DEVICE.match(path) or (path.startswith("/dev/loop") and not TEST):
+        fail("Choose a USB drive.")
+    found = lsblk(path)
+    if not found:
+        fail("This drive is not there any more.")
+    dev = found[0]
+    disk = dev.get("pkname") or dev["name"]
+    if disk in system_disks():
+        fail("This is the drive the system runs from.")
+    parent = lsblk("/dev/" + disk)
+    tran = parent[0].get("tran") if parent else None
+    if tran != "usb" and not (TEST and disk.startswith("loop")):
+        fail("Choose a USB drive.")
+    fstype = dev.get("fstype") or ""
+    if fstype not in LINUX_FS | OTHER_FS:
+        fail("This drive has no file system Lychee can use. Format it first, for example as exFAT or ext4.")
+    return fstype
+
+
+class Mounted:
+    """Uses the drive where it is mounted already, or mounts it for a moment."""
+    def __init__(self, path, write):
+        self.path, self.write, self.ours = path, write, None
+
+    def __enter__(self):
+        where = run(["findmnt", "-nr", "-o", "TARGET", "--source", self.path]).stdout.split("\n")[0].strip()
+        if where:
+            if self.write and not os.access(where, os.W_OK):
+                fail("The drive can only be read.")
+            return where
+        os.makedirs("/run/lychee-backup", exist_ok=True)
+        self.ours = tempfile.mkdtemp(dir="/run/lychee-backup")
+        options = "nosuid,nodev,noexec" + ("" if self.write else ",ro")
+        out = run(["mount", "-o", options, self.path, self.ours])
+        if out.returncode != 0:
+            os.rmdir(self.ours)
+            fail("The drive could not be opened: " + (out.stderr.strip() or "mount failed"), 1)
+        return self.ours
+
+    def __exit__(self, *exc):
+        if self.ours:
+            run(["umount", self.ours])     # also writes everything to the drive
+            try:
+                os.rmdir(self.ours)
+            except OSError:
+                pass
+
+
+def person():
+    """The user who asked (sudo tells us), with their home folder."""
+    name = os.environ.get("SUDO_USER") or ""
+    try:
+        user = pwd.getpwnam(name)
+    except KeyError:
+        fail("Run this with sudo as yourself.", 1)
+    if user.pw_uid == 0:
+        fail("Not for root.", 1)
+    home = os.environ.get("LYCHEE_BACKUP_TEST_HOME") if TEST else user.pw_dir
+    if not home or not os.path.isdir(home):
+        fail("Your home folder is not there.", 1)
+    return user, home.rstrip("/")
+
+
+def say(percent):
+    print(f"progress {int(percent)}", flush=True)
+
+
+def rsync(args):
+    """Runs rsync and turns its overall progress into "progress" lines."""
+    proc = subprocess.Popen(["rsync", "--info=progress2", "--no-inc-recursive", *args],
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=dict(os.environ, LC_ALL="C"))
+    buf, last = b"", -1
+    while True:
+        chunk = proc.stdout.read1(4096) if hasattr(proc.stdout, "read1") else proc.stdout.read(4096)
+        if not chunk:
+            break
+        buf += chunk
+        parts = re.split(rb"[\r\n]", buf)
+        buf = parts.pop()
+        for part in parts:
+            m = re.search(rb"\s(\d{1,3})%", part)
+            if m and int(m.group(1)) != last:
+                last = int(m.group(1))
+                say(min(last, 99))
+    err = proc.stderr.read().decode(errors="replace")
+    code = proc.wait()
+    if code in (0, 24):              # 24: some files vanished while copying (normal for a live home)
+        return
+    if "No space left" in err:
+        fail("The drive is full.", 1)
+    lines = [l for l in err.splitlines() if l.strip() and not l.startswith("rsync error:")]
+    if code == 23:                   # some files could not be copied
+        fail("Some files could not be copied: " + (lines[0] if lines else ""), 1)
+    fail(lines[0] if lines else f"rsync failed ({code})", 1)
+
+
+def copy_options(fstype):
+    if fstype in LINUX_FS:
+        return ["-aHX"]
+    return ["-rt", "--modify-window=2"]     # FAT and friends: no owners or links
+
+
+def main():
+    args = sys.argv[1:]
+    if os.geteuid() != 0:
+        fail("Run this with sudo.", 1)
+    if len(args) != 2:
+        fail(__doc__.strip())
+    command, value = args
+
+    # Gone at the restart
+    if command == "restore" and forgets_changes():
+        fail("overlay")
+
+    if command == "drive":
+        check_drive(value)
+        user, _home = person()
+        with Mounted(value, write=False) as where:
+            st = os.statvfs(where)
+            info = {"size": st.f_blocks * st.f_frsize, "free": st.f_bavail * st.f_frsize, "last": ""}
+            try:
+                with open(os.path.join(where, FOLDER, user.pw_name + ".json")) as f:
+                    info["last"] = json.load(f).get("date", "")
+            except (OSError, ValueError):
+                pass
+        print(json.dumps(info))
+        return
+    elif command in ("backup", "restore"):
+        fstype = check_drive(value)
+        user, home = person()
+        say(0)
+        with Mounted(value, write=command == "backup") as where:
+            target = os.path.join(where, FOLDER, user.pw_name)
+            if command == "backup":
+                os.makedirs(target, exist_ok=True)
+                rsync([*copy_options(fstype), "-x", "--delete", "--delete-excluded",
+                       *[f"--exclude={e}" for e in EXCLUDE], home + "/", target + "/"])
+                with open(os.path.join(where, FOLDER, user.pw_name + ".json"), "w") as f:
+                    json.dump({"date": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                               "home": home}, f)
+            else:
+                if not os.path.isdir(target):
+                    fail("There is no backup of you on this drive.")
+                # Never deletes, and keeps files that are newer than the backup.
+                rsync([*copy_options(fstype), "--update", "-og",
+                       f"--chown={user.pw_uid}:{user.pw_gid}", target + "/", home + "/"])
+        say(100)
+    else:
+        fail(__doc__.strip())
+    print("done", flush=True)
+
+
+if __name__ == "__main__":
+    main()
