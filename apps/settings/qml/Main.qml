@@ -74,7 +74,7 @@ Window {
               words: qsTr("usb stick disk memory card eject format storage"),
               icon: "M8 10V4h8v6M6 10h12v8a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3zM10.5 7h.01M13.5 7h.01" },
             { key: "backup", file: "BackupPage.qml", label: qsTr("Backup"),
-              words: qsTr("copy restore home folder usb"),
+              words: qsTr("copy restore home folder usb clone sd card ssd whole system"),
               icon: "M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" }
         ] },
         { label: qsTr("People and security"), pages: [
@@ -93,7 +93,7 @@ Window {
               words: qsTr("time zone clock date keyboard layout wi-fi country"),
               icon: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.5 9h17M3.5 15h17M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z" },
             { key: "boot", file: "BootPage.qml", label: qsTr("Startup"),
-              words: qsTr("boot order bootloader ssd splash desktop console"),
+              words: qsTr("boot order bootloader ssd splash desktop console config.txt overclock rotation overlay infrared clock sound card"),
               icon: "M12 3v8M7.5 6.5a7 7 0 1 0 9 0" },
             { key: "performance", file: "PerformancePage.qml", label: qsTr("Performance"),
               words: qsTr("fan temperature speed led usb current"),

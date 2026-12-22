@@ -52,6 +52,9 @@ A feature is not finished until its documentation is, in the same pull request:
   prints only errors and the picture's path (in `shots/`, not committed).
 - `tools/drives-test.sh` tests ejecting and formatting on a file that acts as a drive
   (asks for the sudo password: run it in a Terminal tab).
+- `tools/copy-test.sh` tests copying the system on files that act as disks (asks for the
+  sudo password: run it in a Terminal tab); `tools/boot-pages-test.sh` clicks through Backup
+  and Startup with a pretend sudo; `tools/bootconfig-test.py` tests config.txt on this Mac.
 - `tools/accessibility-test.sh [part…]` tests Accessibility off-screen; `… slow` tests slow keys
   (asks for the sudo password: run it in a Terminal tab).
 - `tools/update-test.sh` tests updates with pretend commands; `tools/auto-update-test.sh`

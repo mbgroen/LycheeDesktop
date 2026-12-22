@@ -95,11 +95,17 @@ With the keyboard: type to search, the arrow keys choose a page, Enter opens it,
 |---|---|
 | ![Settings: Accessibility](docs/screenshots/settings-accessibility.png) | ![The desktop in high contrast](docs/screenshots/high-contrast.png) |
 
-**Drives** shows your USB drives, sticks and memory cards: open, eject or format them, and choose what happens when you plug one in. The drives the Pi itself uses are only shown there, never formatted. **Backup** copies your home folder to a USB drive, and brings files back from it.
+**Drives** shows your USB drives, sticks and memory cards: open, eject or format them, and choose what happens when you plug one in. The drives the Pi itself uses are only shown there, never formatted. **Backup** copies your home folder to a USB drive, and brings files back from it. It can also copy the **whole system** to an SSD or USB drive that the Pi can start from, for example to move from an SD card to an SSD.
 
 | Drives | Backup |
 |---|---|
 | ![Settings: Drives](docs/screenshots/settings-drives.png) | ![Settings: Backup](docs/screenshots/settings-backup.png) |
+
+**Startup** shows what the Pi starts from and in which order, and does what you would otherwise change in `config.txt` by hand: a faster processor (with a warning about cooling), rotation while starting, a faster SSD connection, and extra hardware such as a sound card, an infrared receiver or a clock module, each with an explanation.
+
+| Startup |
+|---|
+| ![Settings: Startup](docs/screenshots/settings-boot.png) |
 
 **Remote access** turns on SSH and VNC, and shares folders with a Mac or PC: choose any folder in your home folder or on a drive, whether others may only look or also change files, and a password that is only for sharing. The Pi then shows in the Finder under Network; on Windows, type `\\` and the name of the Pi in the address bar of Explorer.
 

@@ -1,11 +1,29 @@
 import QtQuick
 import "../../common/qml"
 
-// Startup: what the Pi starts to and from, and the bootloader.
+// Startup: what the Pi starts to and from, the bootloader, and config.txt: speed and extras.
 SettingsPage {
     id: page
     readonly property var s: boot.state
     readonly property var fw: boot.firmware
+    readonly property var cfg: boot.config
+    property string wanted: ""         // a speed that waits for your yes
+    readonly property bool changing: boot.busy !== ""
+
+    // An extra in config.txt with a switch
+    component Extra: Setting {
+        id: extra
+        property string key
+        readonly property var now: page.cfg.overlays ? page.cfg.overlays[key] : undefined
+        property string about
+        visible: now !== undefined
+        hint: about + (now && now.byHand ? " " + qsTr("This is in config.txt itself, so it can only be changed there.") : "")
+        Switch {
+            on: extra.now !== undefined && (extra.now.on || extra.now.byHand)
+            opacity: page.changing || (extra.now && extra.now.byHand) ? 0.5 : 1
+            onClicked: if (!page.changing && !extra.now.byHand) boot.setExtra(extra.key, !extra.now.on)
+        }
+    }
     Component.onCompleted: boot.refresh()
 
     component Heading: Text {
@@ -37,6 +55,22 @@ SettingsPage {
             on: system.state.splash
             opacity: system.busy === "splash" ? 0.5 : 1
             onClicked: system.setSplash(!system.state.splash)
+        }
+    }
+
+    Repeater {
+        model: cfg.screens || []
+        Setting {
+            required property string modelData
+            title: cfg.screens.length > 1 ? qsTr("Rotation while starting (%1)").arg(modelData) : qsTr("Rotation while starting")
+            hint: qsTr("Turns the picture and the text while the Pi starts, for a screen that hangs on its side or upside down. The desktop has its own rotation, in Screens.")
+            Seg {
+                width: 260
+                opacity: page.changing ? 0.5 : 1
+                options: [{ value: "0", label: "0°" }, { value: "90", label: "90°" }, { value: "180", label: "180°" }, { value: "270", label: "270°" }]
+                value: (cfg.turns && cfg.turns[modelData]) || "0"
+                onPicked: (v) => { if (!page.changing) boot.setTurn(modelData, v) }
+            }
         }
     }
 
@@ -86,5 +120,95 @@ SettingsPage {
             label: fw.pending ? qsTr("Cancel") : qsTr("Install at next restart")
             onClicked: if (boot.busy === "") { fw.pending ? boot.cancelFirmware() : boot.installFirmware() }
         }
+    }
+
+    // ---- speed ----------------------------------------------------------------
+    Heading { visible: speed.visible; text: qsTr("Speed") }
+    Setting {
+        id: speed
+        readonly property var profiles: cfg.profiles || ({})
+        visible: Object.keys(profiles).length > 0
+        title: qsTr("Processor speed")
+        hint: qsTr("Faster than normal makes the Pi warmer and use more power. Not every Pi can do it.")
+              + (cfg.ownSpeed ? " " + qsTr("There are also speed settings in config.txt itself; a faster choice here goes first.") : "")
+        Seg {
+            width: 340
+            opacity: page.changing ? 0.5 : 1
+            options: [{ value: "none", label: qsTr("Normal") }].concat(
+                Object.keys(speed.profiles).map(p => ({ value: p, label: qsTr("%1 GHz").arg((speed.profiles[p] / 1000).toLocaleString(Qt.locale(), "f", 1)) })))
+            value: page.wanted || cfg.overclock || "none"
+            onPicked: (v) => {
+                if (page.changing) return;
+                if (v === "none" || v === cfg.overclock) { page.wanted = ""; if (v !== cfg.overclock) boot.setOverclock(v); }
+                else page.wanted = v;
+            }
+        }
+    }
+    Setting {
+        visible: page.wanted !== ""
+        title: qsTr("Does this Pi have good cooling?")
+        hint: (s.pi5 && !cfg.fan ? qsTr("No fan was found on this Pi.") + " " : "")
+              + qsTr("Use this only with a fan or a large cooler and a good power supply. If the Pi crashes, choose Normal again. If it no longer starts: put its SD card or SSD in another computer, open config.txt and remove the lines between the two Lychee Desktop marks.")
+        Row {
+            spacing: 8
+            Btn { label: qsTr("Cancel"); onClicked: page.wanted = "" }
+            Btn {
+                primary: true
+                opacity: page.changing ? 0.5 : 1
+                label: qsTr("Use it")
+                onClicked: if (!page.changing) { const v = page.wanted; page.wanted = ""; boot.setOverclock(v); }
+            }
+        }
+    }
+
+    // ---- extras: overlays with an explanation -----------------------------------
+    Heading { visible: cfg.overlays !== undefined; text: qsTr("Extra hardware") }
+    Extra {
+        key: "pcie-gen3"
+        title: qsTr("Faster SSD connection (PCIe Gen 3)")
+        about: qsTr("For an NVMe SSD: about twice as fast. Raspberry Pi does not promise that it works with every SSD; turn it off when the SSD gives errors.")
+    }
+    Setting {
+        id: sound
+        readonly property var cards: ["sound-dac", "sound-dacplus", "sound-iqaudio"]
+        readonly property var names: ({ "sound-dac": qsTr("HiFiBerry DAC, or another PCM5102 card"), "sound-dacplus": "HiFiBerry DAC+ / Amp2", "sound-iqaudio": "Raspberry Pi DAC+ (IQaudio)" })
+        readonly property string chosen: cfg.overlays ? (cards.find(c => cfg.overlays[c].on || cfg.overlays[c].byHand) || "") : ""
+        readonly property bool byHand: chosen !== "" && cfg.overlays[chosen].byHand
+        visible: cfg.overlays !== undefined
+        title: qsTr("Sound card on the GPIO pins")
+        hint: qsTr("For a sound card that does not make itself known. Try it without first: many cards do.")
+              + (byHand ? " " + qsTr("This is in config.txt itself, so it can only be changed there.") : "")
+        Choice {
+            width: 260
+            options: [{ value: "none", label: qsTr("None") }].concat(sound.cards.map(c => ({ value: c, label: sound.names[c] })))
+            value: sound.chosen || "none"
+            busy: page.changing || sound.byHand
+            onPicked: (v) => { if (v === "none") boot.setExtra(sound.chosen, false); else boot.setExtra(v, true); }
+        }
+    }
+    Extra {
+        key: "infrared"
+        title: qsTr("Infrared receiver")
+        about: qsTr("For a remote control, with a receiver like the TSOP38238 on GPIO 18 (pin 12).")
+    }
+    Extra {
+        key: "power-button"
+        title: qsTr("Power button on the GPIO pins")
+        about: qsTr("A button between GPIO 3 (pin 5) and ground (pin 6) switches the Pi off, and on again. It cannot be used together with I²C.")
+    }
+    Extra {
+        key: "clock-ds3231"
+        title: qsTr("Clock module (DS3231)")
+        about: qsTr("Keeps the time while the Pi is off and has no network. It is connected through I²C, which is turned on too.")
+    }
+    Extra {
+        key: "wifi-off"
+        title: qsTr("Turn off built-in Wi-Fi")
+        about: qsTr("For a Pi with a network cable or a Wi-Fi stick. Without one of those, the Pi has no network after the restart.")
+    }
+    Extra {
+        key: "bluetooth-off"
+        title: qsTr("Turn off built-in Bluetooth")
+        about: qsTr("Bluetooth keyboards, mice and speakers stop working, unless you use a Bluetooth stick.")
     }
 }

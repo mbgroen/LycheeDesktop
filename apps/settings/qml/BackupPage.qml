@@ -1,7 +1,8 @@
 import QtQuick
+import QtQuick.Controls.Basic
 import "../../common/qml"
 
-// Backup: your home folder to a USB drive, and back.
+// Backup: your home folder to a USB drive, and back; and the whole system to another disk.
 SettingsPage {
     id: page
     readonly property var bk: boot.backup
@@ -9,6 +10,11 @@ SettingsPage {
     readonly property var plugged: bk.connected ? drives.drives.find(d => d.device === bk.disk) : undefined
     readonly property bool working: boot.busy !== "" || drives.busy.id !== undefined
     property bool confirmRestore: false
+    property string target: ""        // the disk to copy the system to
+    readonly property var targetDisk: boot.targets.find(t => t.value === target)
+    property bool confirmCopy: false
+    onTargetDiskChanged: if (!targetDisk) confirmCopy = false      // it was taken out
+    onConfirmCopyChanged: secret.text = ""                         // a password never stays in a field
     Component.onCompleted: { boot.refreshDrives(); drives.open(); }
     Connections { target: drives; function onRead() { boot.refreshDrives() } }   // one was plugged in or taken out
 
@@ -88,11 +94,84 @@ SettingsPage {
             }
         }
     }
+
+    // ---- the whole system ------------------------------------------------------
     Text {
-        width: parent.width
-        topPadding: 14
-        wrapMode: Text.WordWrap
-        text: qsTr("This does not copy the system or your apps. Raspberry Pi's SD Card Copier can copy the whole card to another drive.")
-        font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
+        topPadding: 18
+        bottomPadding: 2
+        text: qsTr("Whole system")
+        font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.Bold
+        font.capitalization: Font.AllUppercase; font.letterSpacing: 0.6
+        color: theme.muted
+    }
+    Setting {
+        title: qsTr("Copy to an SSD or USB drive")
+        hint: boot.busy === "copy"
+              ? (boot.copying.stage === "system" ? qsTr("Copying the system… %1 %.").arg(boot.progress)
+                 : boot.copying.stage === "boot" || boot.copying.stage === "check" ? qsTr("Almost done: writing the last data and checking the copy…")
+                 : qsTr("Getting the disk ready…")) + " " + qsTr("Keep Settings open. You can go on working, but new changes may not be in the copy.")
+            : boot.copying.result === "done" ? qsTr("The copy is ready. To start from it, choose the SSD or USB drive under Try first in Startup and restart, or switch the Pi off and take the SD card out.")
+            : boot.targets.length === 0 ? qsTr("The system, your apps and all files, on a disk the Pi can start from. Connect an SSD or USB drive.")
+            : qsTr("The system, your apps and all files, on a disk the Pi can start from. Everything that is on that disk now is erased.")
+        Column {
+            spacing: 8
+            Choice {
+                visible: boot.targets.length > 0 && boot.busy !== "copy"
+                width: 260
+                name: qsTr("Copy to")
+                options: boot.targets
+                value: page.targetDisk ? page.target : ""
+                placeholder: qsTr("Choose a disk")
+                busy: page.working
+                onPicked: (v) => { page.target = v; page.confirmCopy = false; }
+            }
+            Bar { visible: boot.busy === "copy"; width: 200; value: boot.progress / 100 }
+            Btn {
+                anchors.right: parent.right
+                visible: boot.busy === "copy"
+                label: qsTr("Stop")
+                onClicked: boot.stopCopy()
+            }
+            Btn {
+                anchors.right: parent.right
+                visible: page.targetDisk !== undefined && !page.confirmCopy && boot.busy !== "copy"
+                opacity: page.working ? 0.5 : 1
+                label: qsTr("Copy…")
+                onClicked: if (!page.working) { page.confirmCopy = true; secret.forceActiveFocus(); }
+            }
+        }
+    }
+    Setting {
+        visible: page.confirmCopy && page.targetDisk !== undefined
+        title: page.targetDisk ? qsTr("Erase %1?").arg(page.targetDisk.label) : ""
+        hint: (page.targetDisk && page.targetDisk.holds ? qsTr("On it now: %1.").arg(page.targetDisk.holds) + " " : "")
+              + qsTr("Everything on this disk is lost and cannot be brought back. Type your password to go on.")
+        Column {
+            spacing: 8
+            function go() {
+                if (page.working || secret.text === "") return;
+                const word = secret.text;
+                page.confirmCopy = false;
+                boot.copySystem(page.target, word);
+            }
+            id: confirm
+            TextField {
+                id: secret
+                width: 260; height: 36
+                echoMode: TextInput.Password
+                placeholderText: qsTr("Your password")
+                Accessible.name: placeholderText
+                font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.ink
+                placeholderTextColor: theme.muted
+                background: Rectangle { radius: 11; color: theme.field; border.width: secret.activeFocus ? 2 : 0; border.color: theme.accent }
+                onAccepted: confirm.go()
+            }
+            Row {
+                anchors.right: parent.right
+                spacing: 8
+                Btn { label: qsTr("Cancel"); onClicked: page.confirmCopy = false }
+                Btn { primary: true; opacity: secret.text === "" || page.working ? 0.5 : 1; label: qsTr("Erase and copy"); onClicked: confirm.go() }
+            }
+        }
     }
 }
