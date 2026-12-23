@@ -7,7 +7,7 @@ it: the ISO as it is, a pretend screen, mouse and keyboard, and no network.
     secureboot   UEFI with Secure Boot: erase the disk, install, Setup, log in
     bios         an old computer without UEFI: the same
     beside       next to another system (Debian's cloud image, --other), which must still start
-    black        the menu entry for a screen that stays black (nomodeset): the installer opens
+    simple       the menu entry with simple graphics: the installer opens
 
 .github/workflows/iso.yml runs them at the same time, before a release gets its ISO. On a
 Linux computer with KVM a test takes a few minutes; elsewhere the processor is imitated
@@ -34,6 +34,7 @@ Description=Shell for the test
 DefaultDependencies=no
 After=systemd-user-sessions.service
 [Service]
+ExecStartPre=/bin/echo LYCHEE-SHELL
 ExecStart=/bin/bash --noprofile --norc
 StandardInput=tty-force
 StandardOutput=tty
@@ -78,7 +79,8 @@ class Machine:
                    "-drive", f"file={disk},format=qcow2,if=none,id=disk,cache=unsafe,discard=unmap",
                    "-device", "ide-hd,drive=disk,bootindex=2,serial=LYCHEETEST",
                    *credential("systemd.extra-unit.lychee-test.service", SHELL),
-                   *credential("systemd.unit-dropin.sysinit.target", "[Unit]\nWants=lychee-test.service\n")]
+                   *credential("systemd.unit-dropin.sysinit.target", "[Unit]\nWants=lychee-test.service\n"),
+                   *credential("systemd.unit-dropin.serial-getty@ttyS0.service", "[Unit]\nConditionPathExists=/nowhere\n")]
         if firmware != "bios":
             variables = disk.with_suffix(".vars")
             secure = firmware == "secureboot"
@@ -98,6 +100,7 @@ class Machine:
         self.ask("qmp_capabilities")
         self.serial = self._connect("serial")
         self.buffer = b""
+        self.open = False
 
     def _connect(self, name):
         for _ in range(100):
@@ -149,12 +152,25 @@ class Machine:
     # ---- the shell inside
     def run(self, command, seconds=60):
         """Runs a command as root; gives (exit code, output), or (None, "") without an answer."""
+        limit = time.monotonic() + seconds * SLOW
+        self.serial.settimeout(1)
+        while not self.open:      # type nothing before it is there: the boot menu listens here too
+            if time.monotonic() > limit:
+                return None, ""
+            try:
+                got = self.serial.recv(65536)
+            except (TimeoutError, socket.timeout):
+                got = None
+            except OSError:
+                return None, ""
+            if got == b"":
+                return None, ""
+            self.buffer = (self.buffer + (got or b""))[-4000:]
+            self.open = b"LYCHEE-SHELL" in self.buffer
         mark = f"M{time.monotonic_ns()}"
         packed = base64.b64encode(command.encode()).decode()
         self.serial.sendall(f"stty -echo; echo {packed} | base64 -d > /run/t.sh; bash /run/t.sh > /run/t.out 2>&1 < /dev/null; "
                             f"c=$?; echo; echo \"{mark[:1]}\"\"{mark[1:]} $c $(tail -c 60000 /run/t.out | base64 -w0) .\"\n".encode())
-        limit = time.monotonic() + seconds * SLOW
-        self.serial.settimeout(1)
         self.buffer = b""
         while time.monotonic() < limit:
             try:
@@ -241,7 +257,7 @@ def install(m, choose):
     time.sleep(2 * SLOW)
     m.picture("sure")
     m.key("alt", "i")
-    m.until(f"grep -q 'Starting job' {log}", 30, "installing")
+    m.until("findmnt -ln -o TARGET | grep -q calamares-root", 60, "installing")
     time.sleep(20 * SLOW)
     m.picture("installing")
     m.until(f"grep -q 'lychee-installed: ==> Ready' {log} || grep -q 'Installation failed\\|Lychee could not' {log}", 900, "the installer is done")
@@ -260,7 +276,7 @@ def installed(m, firmware):
     m.picture("setup")
     calm(m, "installed")
     gone = m.out_of("dpkg-query -W -f '${db:Status-Status} ${Package}\\n' 'live-*' calamares user-setup 2>/dev/null | grep '^installed' ; "
-                    "ls -d /usr/share/lychee-installer /etc/calamares /usr/bin/lychee-install /usr/share/applications/lychee-install.desktop "
+                    "ls -d /usr/share/lychee-installer /etc/calamares /usr/bin/lychee-install /usr/share/applications/io.calamares.calamares.desktop "
                     "/usr/lib/systemd/system/*.timer.d/lychee-live.conf 2>/dev/null")
     check(not gone, "nothing of the stick is left", gone)
     check(m.run("dpkg --audit | grep -q . && exit 1; apt-get check")[0] == 0, "the packages are in order")
@@ -313,18 +329,21 @@ def new_disk(out, size="40G"):
 
 
 def erase(m):
-    m.click(*ERASE)
+    m.click(*FIRST)
 
 
 def choose_beside(m):
-    m.click(*BESIDE)
-    m.click(*PARTITION)
+    m.click(*FIRST)
+    time.sleep(2 * SLOW)
+    m.picture("disks-beside")
+    # The bar of the disk is somewhere at the bottom; its large part is that of the other system
+    for y in range(480, 620, 12):
+        m.click(0.75, y / 800)
 
 
-# Places on the page of the disks, on the screen of 1280×800, read from its pictures
-ERASE = (0.5, 0.5)
-BESIDE = (0.5, 0.4)
-PARTITION = (0.6, 0.6)
+# The first choice on the page of the disks (on an empty disk that is Erase disk, next to
+# another system Install alongside), on the screen of 1280×800, read from its pictures
+FIRST = (312 / 1280, 196 / 800)
 
 
 def whole(args, firmware):
@@ -379,7 +398,7 @@ def beside(args):
         m.stop()
 
 
-def black(args):
+def simple(args):
     m = Machine(args.out, new_disk(args.out), "uefi", args.iso)
     try:
         time.sleep(6 * SLOW)
@@ -387,7 +406,7 @@ def black(args):
         m.picture("menu")
         m.key("ret")
         open_installer(m)
-        check("nomodeset" in m.out_of("cat /proc/cmdline"), "started without the driver of the graphics chip")
+        check(m.run("tr '\\0' '\\n' < /proc/$(pgrep -u live -x labwc | head -n1)/environ | grep -qx WLR_RENDERER=pixman")[0] == 0, "drawn without the graphics chip")
     finally:
         m.stop()
 
@@ -396,7 +415,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("iso", type=Path)
     parser.add_argument("out", type=Path)
-    parser.add_argument("test", choices=["secureboot", "bios", "beside", "black"])
+    parser.add_argument("test", choices=["secureboot", "bios", "beside", "simple"])
     parser.add_argument("--other", type=Path, help="the disk of another system (qcow2), for beside")
     args = parser.parse_args()
     args.out = args.out.resolve()
@@ -404,8 +423,8 @@ def main():
     for old in args.out.glob("*.png"):
         old.unlink()
     try:
-        if args.test == "black":
-            black(args)
+        if args.test == "simple":
+            simple(args)
         elif args.test == "beside":
             if not args.other:
                 parser.error("beside needs --other")

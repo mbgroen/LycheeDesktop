@@ -9,4 +9,4 @@ Icon=lychee
 Categories=System;
 Keywords=install;disk;setup;
 Keywords[nl]=installeren;schijf;
-StartupWMClass=calamares
+StartupWMClass=io.calamares.calamares

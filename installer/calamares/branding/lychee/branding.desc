@@ -4,7 +4,7 @@ componentName: lychee
 welcomeStyleCalamares: false
 welcomeExpandingLogo: true
 windowExpanding: normal
-windowSize: 860px,600px
+windowSize: 860px,560px
 windowPlacement: center
 
 strings:

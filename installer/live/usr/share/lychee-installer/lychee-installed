@@ -18,7 +18,10 @@ echo "==> The boot loader ($kind)"
 # other systems on the disks get a place in the start menu, and a picture while starting
 answer() { for package in grub-pc grub-efi-amd64; do echo "$package $*"; done | debconf-set-selections; }
 answer grub2/enable_os_prober boolean true
-answer grub2/linux_cmdline_default string quiet splash
+options="quiet splash"
+# Who needed the simple graphics on the stick needs them on the computer too
+! grep -qsw 'lychee.graphics=simple' /proc/cmdline || options="$options lychee.graphics=simple nouveau.noaccel=1"
+answer grub2/linux_cmdline_default string "$options"
 # On UEFI also in the place every computer looks (EFI/BOOT): some forget their list of systems
 answer grub2/force_efi_extra_removable boolean true
 case "$kind" in
@@ -38,7 +41,7 @@ case "$kind" in
     grub-install --target=i386-pc "$disk" ;;
   *) echo "Usage: lychee-installed efi | bios DISK" >&2; exit 2 ;;
 esac
-for line in GRUB_DISABLE_OS_PROBER=false 'GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"'; do
+for line in GRUB_DISABLE_OS_PROBER=false "GRUB_CMDLINE_LINUX_DEFAULT=\"$options\""; do
     grep -qx "$line" /etc/default/grub || { echo "/etc/default/grub does not have $line" >&2; exit 1; }
 done
 

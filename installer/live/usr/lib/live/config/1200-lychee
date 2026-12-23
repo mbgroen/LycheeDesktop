@@ -14,8 +14,8 @@ echo -n " lychee"
 
 mkdir -p "$home/.config/lychee" "$home/.config/autostart" "$home/Desktop"
 echo '{"blank": 0, "lock": -1}' > "$home/.config/lychee/lock.json"
-cp /usr/share/applications/lychee-install.desktop "$home/Desktop/"
-cp /usr/share/applications/lychee-install.desktop "$home/.config/autostart/"
-chmod 755 "$home/Desktop/lychee-install.desktop"
+for folder in Desktop .config/autostart; do
+    install -m 755 /usr/share/applications/io.calamares.calamares.desktop "$home/$folder/"
+done
 chown -R "$LIVE_USERNAME:$(id -gn "$LIVE_USERNAME")" "$home/.config" "$home/Desktop"
 touch /var/lib/live/config/lychee

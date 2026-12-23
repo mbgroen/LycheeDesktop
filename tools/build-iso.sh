@@ -73,6 +73,8 @@ set -e
 export DEBIAN_FRONTEND=noninteractive HOME=/root
 sh /tmp/lychee/install.sh /tmp/lychee/lychee-desktop_*_all.deb
 rm -rf /tmp/lychee
+# The menu entry of Calamares itself: ours takes its place
+rm -f /usr/share/applications/calamares.desktop
 echo lychee > /etc/hostname
 printf '127.0.0.1\tlocalhost\n127.0.1.1\tlychee\n\n::1\tlocalhost ip6-localhost ip6-loopback\nff02::1\tip6-allnodes\nff02::2\tip6-allrouters\n' > /etc/hosts
 # The boot loader of the installed computer: BIOS and UEFI cannot be installed together, so

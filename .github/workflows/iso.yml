@@ -10,6 +10,7 @@ on:
   pull_request:
     paths:
       - "installer/**"
+      - "session/lychee-graphics"
       - "tools/build-iso.sh"
       - "tools/iso-test.py"
       - ".github/workflows/iso.yml"
@@ -68,7 +69,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [secureboot, bios, beside, black]
+        test: [secureboot, bios, beside, simple]
     steps:
       - uses: actions/checkout@v4
         with:
