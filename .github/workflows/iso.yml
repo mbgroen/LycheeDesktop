@@ -1,0 +1,118 @@
+# Builds the installer for PCs, an ISO for a USB stick (tools/build-iso.sh), installs it in
+# virtual machines (tools/iso-test.py) and only then puts it under the release. A pull
+# request that changes the installer runs it too. Started by hand (Actions → Installer for
+# PCs → Run workflow), or for a pull request, the ISO is a download of the run for a week.
+name: Installer for PCs
+
+on:
+  release:
+    types: [published]
+  pull_request:
+    paths:
+      - "installer/**"
+      - "tools/build-iso.sh"
+      - "tools/iso-test.py"
+      - ".github/workflows/iso.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iso-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Build the packages
+        run: |
+          version="$(cat packaging/VERSION)~$(date -u +%Y%m%d%H%M).$(git rev-parse --short HEAD)"
+          sh packaging/build.sh "$version" build
+          df -h /
+
+      - name: Build the ISO
+        run: |
+          docker run --rm --privileged -v "$PWD:/src" debian:trixie \
+            sh /src/tools/build-iso.sh "/src/$(ls build/lychee-desktop_*_all.deb)" /src/build/iso
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iso
+          path: |
+            build/iso/*.iso
+            build/iso/*.sha256
+          compression-level: 0
+          retention-days: 7
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-log
+          path: |
+            build/iso/build.log
+            build/iso/packages.txt
+          if-no-files-found: ignore
+          retention-days: 7
+
+  test:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [secureboot, bios, black]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: iso
+          path: iso
+
+      - name: Virtual machine
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends qemu-system-x86 qemu-utils ovmf
+          sudo chmod 666 /dev/kvm
+
+      - name: Install and look
+        run: python3 tools/iso-test.py iso/*.iso out ${{ matrix.test }}
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-${{ matrix.test }}
+          path: |
+            out/*.png
+            out/*.txt
+            out/*.log
+          retention-days: 7
+
+  release:
+    needs: [build, test]
+    if: github.event_name == 'release'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: iso
+          path: iso
+
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" iso/* --clobber

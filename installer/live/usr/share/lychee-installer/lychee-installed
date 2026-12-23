@@ -1,0 +1,59 @@
+#!/bin/sh
+# Makes the copy of the USB stick on the disk a system of its own. The step "lychee" of
+# Calamares runs it inside that system (chroot), without a network:
+#
+#   lychee-installed efi
+#   lychee-installed bios /dev/sda      the disk the computer starts from
+#
+# It installs the boot loader and takes away what belongs to the stick. After it the
+# computer has nobody who can log in, so it starts with Setup.
+set -eu
+export DEBIAN_FRONTEND=noninteractive
+here=/usr/share/lychee-installer
+kind="${1:-}" disk="${2:-}"
+! grep -q "^live:" /etc/passwd || { echo "This is the stick itself." >&2; exit 1; }
+
+echo "==> The boot loader ($kind)"
+# Other systems on the disks get a place in the start menu
+if grep -q '^#*GRUB_DISABLE_OS_PROBER=' /etc/default/grub 2>/dev/null; then
+    sed -i 's/^#*GRUB_DISABLE_OS_PROBER=.*/GRUB_DISABLE_OS_PROBER=false/' /etc/default/grub
+fi
+case "$kind" in
+  efi)
+    # Also in the place every computer looks (EFI/BOOT): some forget their list of systems
+    echo "grub2-common grub2/force_efi_extra_removable boolean true" | debconf-set-selections
+    echo "grub-efi-amd64 grub2/force_efi_extra_removable boolean true" | debconf-set-selections
+    dpkg -i "$here"/debs/grub-efi-amd64_*.deb
+    # Debian's grub-install puts its signed files there, for Secure Boot. That needs the name debian
+    grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=debian --force-extra-removable ;;
+  bios)
+    [ -b "$disk" ] || { echo "No disk to start from: '$disk'" >&2; exit 1; }
+    # By its own name, which stays the same: later updates of GRUB go there too
+    lasting="$disk"
+    for name in /dev/disk/by-id/*; do
+        if [ "$(readlink -f "$name")" = "$(readlink -f "$disk")" ]; then lasting="$name"; break; fi
+    done
+    echo "grub-pc grub-pc/install_devices multiselect $lasting" | debconf-set-selections
+    dpkg -i "$here"/debs/grub-pc_*.deb
+    grub-install --target=i386-pc "$disk" ;;
+  *) echo "Usage: lychee-installed efi | bios DISK" >&2; exit 2 ;;
+esac
+if ! grep -q '^GRUB_DISABLE_OS_PROBER=' /etc/default/grub; then
+    printf '\n# Other systems on this computer in the start menu\nGRUB_DISABLE_OS_PROBER=false\n' >> /etc/default/grub
+fi
+sed -i 's/^GRUB_CMDLINE_LINUX_DEFAULT=.*/GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"/' /etc/default/grub
+
+echo "==> Taking away what belongs to the stick"
+only="$(dpkg-query -W -f '${db:Status-Status} ${Package}\n' live-boot live-boot-initramfs-tools live-boot-doc live-config \
+    live-config-systemd live-config-doc live-tools user-setup calamares 2>/dev/null | sed -n 's/^installed //p')"
+# shellcheck disable=SC2086   # a list of packages
+apt-get purge -y $only
+apt-get autoremove -y --purge
+while read -r file; do rm -f "/$file"; rmdir -p "/$(dirname "$file")" 2>/dev/null || true; done < "$here/files"
+rm -rf /etc/calamares /etc/live /var/lib/live "$here"
+
+echo "==> Starting"
+update-initramfs -u -k all
+update-grub
+/usr/libexec/lychee/lychee-setup needed || { echo "Somebody can log in already, so Setup would not start." >&2; exit 1; }
+echo "==> Ready"

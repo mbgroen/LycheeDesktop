@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Install Lychee
+Name[nl]=Lychee installeren
+Comment=Put Lychee Desktop on this computer
+Comment[nl]=Lychee Desktop op deze computer zetten
+Exec=lychee-install
+Icon=lychee
+Categories=System;
+Keywords=install;disk;setup;
+Keywords[nl]=installeren;schijf;
+StartupWMClass=calamares

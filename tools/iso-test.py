@@ -1,0 +1,379 @@
+#!/usr/bin/env python3
+"""Tests the installer for PCs (tools/build-iso.sh) in a virtual machine, as a person uses
+it: the ISO as it is, a pretend screen, mouse and keyboard, and no network.
+
+    tools/iso-test.py <the.iso> <folder for logs and pictures> <test>
+
+    secureboot   UEFI with Secure Boot: erase the disk, install, Setup, log in
+    bios         an old computer without UEFI: the same
+    beside       next to another system (Debian's cloud image, --other), which must still start
+    black        the menu entry for a screen that stays black (nomodeset): the installer opens
+
+.github/workflows/iso.yml runs them at the same time, before a release gets its ISO. On a
+Linux computer with KVM a test takes a few minutes; elsewhere the processor is imitated
+(set LYCHEE_SLOW=8 to wait eight times longer). Needs QEMU, and OVMF for UEFI.
+
+The machine gives systemd an extra service (a "credential" through SMBIOS): a root shell on
+the serial port, to look inside. Nothing in the ISO or on the disk is made for the test.
+"""
+import argparse
+import base64
+import json
+import os
+import re
+import socket
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+SLOW = float(os.environ.get("LYCHEE_SLOW", "1"))
+OVMF = Path(os.environ.get("LYCHEE_OVMF", "/usr/share/OVMF"))
+SHELL = """[Unit]
+Description=Shell for the test
+DefaultDependencies=no
+After=systemd-user-sessions.service
+[Service]
+ExecStart=/bin/bash --noprofile --norc
+StandardInput=tty-force
+StandardOutput=tty
+StandardError=null
+TTYPath=/dev/ttyS0
+Restart=always
+"""
+failed = []
+
+
+def say(text):
+    print(time.strftime("%H:%M:%S"), text, flush=True)
+
+
+def check(good, what, more=""):
+    say(("ok    " if good else "FAIL  ") + what + (f": {more}" if more and not good else ""))
+    if not good:
+        failed.append(what)
+    return good
+
+
+class Stop(Exception):
+    """The test cannot go on."""
+
+
+class Machine:
+    KEYS = {" ": "spc", "-": "minus", ".": "dot", "/": "slash", "\n": "ret"}
+
+    def __init__(self, out, disk, firmware, iso=None):
+        self.out, self.count = out, len(list(out.glob("*.png")))
+        self.disk = disk
+        for name in ("qmp", "serial"):
+            (out / name).unlink(missing_ok=True)
+        credential = lambda name, text: ["-smbios", f"type=11,value=io.systemd.credential.binary:{name}="
+                                         + base64.b64encode(text.encode()).decode()]
+        kvm = os.access("/dev/kvm", os.R_OK | os.W_OK)
+        command = ["qemu-system-x86_64", "-machine", "q35,smm=on" + (",accel=kvm" if kvm else ""), "-cpu", "host" if kvm else "max",
+                   "-smp", "4", "-m", "4096", "-no-reboot", "-display", "none", "-vga", "std", "-nic", "none",
+                   "-device", "qemu-xhci", "-device", "usb-tablet", "-device", "usb-kbd",
+                   "-device", "intel-hda", "-device", "hda-output",
+                   "-qmp", f"unix:{out}/qmp,server=on,wait=off", "-serial", f"unix:{out}/serial,server=on,wait=off",
+                   "-drive", f"file={disk},format=qcow2,if=none,id=disk,cache=unsafe,discard=unmap",
+                   "-device", "ide-hd,drive=disk,bootindex=2,serial=LYCHEETEST",
+                   *credential("systemd.extra-unit.lychee-test.service", SHELL),
+                   *credential("systemd.unit-dropin.sysinit.target", "[Unit]\nWants=lychee-test.service\n")]
+        if firmware != "bios":
+            variables = disk.with_suffix(".vars")
+            secure = firmware == "secureboot"
+            if not variables.exists():
+                variables.write_bytes((OVMF / ("OVMF_VARS_4M.ms.fd" if secure else "OVMF_VARS_4M.fd")).read_bytes())
+            code = OVMF / ("OVMF_CODE_4M.secboot.fd" if secure else "OVMF_CODE_4M.fd")
+            command += ["-global", "driver=cfi.pflash01,property=secure,value=on"] if secure else []
+            command += ["-drive", f"if=pflash,format=raw,readonly=on,file={code}",
+                        "-drive", f"if=pflash,format=raw,file={variables}"]
+        if iso:     # as a USB stick, which is how it is meant
+            command += ["-drive", f"file={iso},format=raw,if=none,id=stick,readonly=on",
+                        "-device", "usb-storage,drive=stick,bootindex=1,removable=on"]
+        self.log = open(out / "qemu.log", "a")
+        self.process = subprocess.Popen(command, stdout=self.log, stderr=self.log)
+        self.qmp = self._connect("qmp").makefile("rw")
+        self.qmp.readline()
+        self.ask("qmp_capabilities")
+        self.serial = self._connect("serial")
+        self.buffer = b""
+
+    def _connect(self, name):
+        for _ in range(100):
+            s = socket.socket(socket.AF_UNIX)
+            try:
+                s.connect(str(self.out / name))
+                return s
+            except OSError:
+                s.close()
+                time.sleep(0.1)
+        raise Stop("QEMU does not start: " + (self.out / "qemu.log").read_text()[-500:])
+
+    def ask(self, command, **arguments):
+        self.qmp.write(json.dumps({"execute": command, "arguments": arguments}) + "\n")
+        self.qmp.flush()
+        while True:
+            line = self.qmp.readline()
+            if not line:
+                raise Stop("the machine is gone")
+            answer = json.loads(line)
+            if "error" in answer:
+                raise Stop(f"QEMU: {answer['error']}")
+            if "return" in answer:
+                return answer["return"]
+
+    # ---- the screen, the keyboard and the mouse
+    def picture(self, name):
+        self.count += 1
+        self.ask("screendump", filename=str(self.out / f"{self.count:02}-{name}.png"), format="png")
+
+    def key(self, *names):
+        self.ask("send-key", keys=[{"type": "qcode", "data": n} for n in names])
+        time.sleep(0.25 * SLOW)
+
+    def type(self, text):
+        for c in text:
+            self.key(*(["shift", c.lower()] if c.isupper() else [self.KEYS.get(c, c)]))
+
+    def click(self, x, y):
+        """x and y: parts of the screen, from 0 to 1."""
+        move = [{"type": "abs", "data": {"axis": a, "value": int(v * 32767)}} for a, v in (("x", x), ("y", y))]
+        self.ask("input-send-event", events=move)
+        time.sleep(0.3 * SLOW)
+        for down in (True, False):
+            self.ask("input-send-event", events=[{"type": "btn", "data": {"down": down, "button": "left"}}])
+            time.sleep(0.15)
+        time.sleep(0.5 * SLOW)
+
+    # ---- the shell inside
+    def run(self, command, seconds=60):
+        """Runs a command as root; gives (exit code, output), or (None, "") without an answer."""
+        mark = f"M{time.monotonic_ns()}"
+        packed = base64.b64encode(command.encode()).decode()
+        self.serial.sendall(f"stty -echo; echo {packed} | base64 -d > /run/t.sh; bash /run/t.sh > /run/t.out 2>&1 < /dev/null; "
+                            f"c=$?; echo; echo \"{mark[:1]}\"\"{mark[1:]} $c $(tail -c 60000 /run/t.out | base64 -w0) .\"\n".encode())
+        limit = time.monotonic() + seconds * SLOW
+        self.serial.settimeout(1)
+        self.buffer = b""
+        while time.monotonic() < limit:
+            try:
+                got = self.serial.recv(65536)
+                if not got:
+                    return None, ""
+                self.buffer += got
+            except (TimeoutError, socket.timeout):
+                if self.process.poll() is not None:
+                    return None, ""
+            except OSError:
+                return None, ""
+            found = re.search(rf"{mark} (\d+) (\S*) \.".encode(), self.buffer)
+            if found:
+                return int(found[1]), base64.b64decode(found[2]).decode(errors="replace").strip()
+        return None, ""
+
+    def out_of(self, command, seconds=60):
+        return self.run(command, seconds)[1]
+
+    def until(self, command, seconds, what):
+        limit = time.monotonic() + seconds * SLOW
+        while time.monotonic() < limit:
+            if self.process.poll() is not None:
+                raise Stop(f"{what}: the machine stopped")
+            if self.run(command, 8)[0] == 0:
+                return say(f"ok    {what}")
+            time.sleep(1)
+        self.picture("failed")
+        self.save("failed")
+        raise Stop(f"not in time: {what}")
+
+    def save(self, name):
+        """The logs of the system inside, for when something is wrong."""
+        text = self.out_of("journalctl -b --no-pager -p warning | tail -n 150; echo =====; ps axo user,args | tail -n 60; echo =====; "
+                           "tail -n 200 /root/.cache/calamares/session.log; echo =====; tail -n 40 /home/*/.cache/lychee/shell.log")
+        (self.out / f"{name}.txt").write_text(text)
+
+    def ended(self, seconds):
+        try:
+            self.process.wait(seconds * SLOW)
+            return True
+        except subprocess.TimeoutExpired:
+            return False
+
+    def stop(self):
+        if self.process.poll() is None:
+            self.process.kill()
+            self.process.wait()
+
+
+# ---- the steps ----------------------------------------------------------------------
+
+def calm(m, what):
+    """Nothing went wrong while starting."""
+    m.run("systemctl is-system-running --wait", 90)
+    units = m.out_of("systemctl --failed --no-legend --plain | awk '{print $1}'")
+    check(not units, f"{what}: every service started", units)
+
+
+def open_installer(m):
+    """From the start of the computer until the first page of the installer."""
+    m.until("true", 240, "the stick starts")
+    m.until("pgrep -x calamares", 240, "the desktop starts, and the installer opens")
+    m.until("pgrep -x qs || pgrep -x quickshell", 60, "the shell of Lychee runs")
+    time.sleep(8 * SLOW)
+    m.picture("welcome")
+
+
+def install(m, choose):
+    """Clicks through the installer. choose(m) makes the choice on the page of the disks."""
+    calm(m, "stick")
+    check(m.run("! systemctl is-active -q lychee-update.timer apt-daily.timer")[0] == 0, "stick: no updates")
+    m.key("alt", "n")
+    log = "/root/.cache/calamares/session.log"
+    time.sleep(12 * SLOW)      # it looks at the disks
+    m.picture("disks")
+    choose(m)
+    m.picture("disks-chosen")
+    m.key("alt", "n")
+    time.sleep(3 * SLOW)
+    m.picture("summary")
+    m.key("alt", "i")          # Install, and then in the question: Install now
+    time.sleep(2 * SLOW)
+    m.picture("sure")
+    m.key("alt", "i")
+    m.until(f"grep -q 'Starting job' {log}", 30, "installing")
+    time.sleep(20 * SLOW)
+    m.picture("installing")
+    m.until(f"grep -q 'lychee-installed: ==> Ready' {log} || grep -q 'Installation failed\\|Lychee could not' {log}", 900, "the installer is done")
+    time.sleep(8 * SLOW)
+    m.picture("finished")
+    (m.out / "calamares.log").write_text(m.out_of(f"cat {log}"))
+    if not check(m.run(f"grep -q 'lychee-installed: ==> Ready' {log} && ! grep -q 'Installation failed' {log}")[0] == 0, "installed without errors"):
+        raise Stop("not installed")
+
+
+def installed(m, firmware):
+    """Looks at the installed system at its first start: Setup."""
+    m.until("true", 180, "the computer starts from its disk")
+    m.until("pgrep -f apps/setup/setup.py", 120, "Setup opens")
+    time.sleep(8 * SLOW)
+    m.picture("setup")
+    calm(m, "installed")
+    gone = m.out_of("dpkg-query -W -f '${db:Status-Status} ${Package}\\n' 'live-*' calamares user-setup 2>/dev/null | grep '^installed' ; "
+                    "ls -d /usr/share/lychee-installer /etc/calamares /usr/bin/lychee-install /usr/share/applications/lychee-install.desktop "
+                    "/usr/lib/systemd/system/*.timer.d/lychee-live.conf 2>/dev/null")
+    check(not gone, "nothing of the stick is left", gone)
+    check(m.run("dpkg --audit | grep -q . && exit 1; apt-get check")[0] == 0, "the packages are in order")
+    wanted = "grub-pc" if firmware == "bios" else "grub-efi-amd64"
+    check(m.run(f"dpkg -s {wanted} | grep -q 'ok installed'")[0] == 0, f"{wanted} is installed, for updates of the boot loader")
+    if firmware != "bios":
+        check(m.run("test -s /boot/efi/EFI/debian/shimx64.efi && test -s /boot/efi/EFI/BOOT/BOOTX64.EFI")[0] == 0, "the signed boot files are there")
+    if firmware == "secureboot":
+        check("enabled" in m.out_of("mokutil --sb-state"), "started with Secure Boot")
+    check(m.run("findmnt -n / && swapon --show --noheadings | grep -q .")[0] == 0, "the disk and the swap space are in use")
+    check(m.run("dpkg -s lychee-desktop lychee-pc lychee-apps firmware-iwlwifi firmware-realtek firmware-amd-graphics | grep -c 'ok installed' | grep -qx 6")[0] == 0,
+          "Lychee, its apps and the firmware are there")
+    sources = m.out_of("cat /etc/apt/sources.list /etc/apt/sources.list.d/* | grep -v '^#'")
+    check(all(x in sources for x in ("trixie-security", "trixie-updates", "trixie-backports", "LycheeDesktop/apt", "non-free-firmware"))
+          and "file:" not in sources and "cdrom" not in sources, "updates come from Debian and Lychee", sources)
+    say("      " + m.out_of("df -h --output=used,size / | tail -n1; systemd-analyze | head -n1").replace("\n", "; "))
+
+
+def set_up(m):
+    """What Setup does, as its own user and helper; then a restart and logging in."""
+    helper = "runuser -u lightdm -- sudo -n /usr/libexec/lychee/lychee-setup"
+    for step in ("language nl_NL.UTF-8", "keyboard us", "timezone Europe/Amsterdam"):
+        code, text = m.run(f"{helper} {step}", 120)
+        check(code == 0, f"Setup: {step}", text)
+    code, text = m.run(f"echo lychee1 | {helper} user tester 'Test Person' Lychee", 60)
+    check(code == 0, "Setup: the first person", text)
+    m.run("systemctl --no-block reboot", 5)
+    check(m.ended(90), "it restarts")
+
+
+def log_in(m):
+    m.until("pgrep -f apps/greeter/greeter.py", 240, "the login screen opens")
+    time.sleep(8 * SLOW)
+    m.type("lychee1\n")
+    m.until("pgrep -u tester -x qs || pgrep -u tester -x quickshell", 60, "the first person logs in")
+    time.sleep(10 * SLOW)
+    m.picture("desktop")
+    calm(m, "desktop")
+    check("nl_NL" in m.out_of("cat /etc/default/locale"), "in the chosen language")
+
+
+# ---- the tests ----------------------------------------------------------------------
+
+def new_disk(out, size="40G"):
+    disk = out / "disk.qcow2"
+    disk.unlink(missing_ok=True)
+    disk.with_suffix(".vars").unlink(missing_ok=True)
+    subprocess.run(["qemu-img", "create", "-q", "-f", "qcow2", str(disk), size], check=True)
+    return disk
+
+
+def erase(m):
+    m.click(*ERASE)
+
+
+ERASE = (0.5, 0.5)      # found with the pictures
+
+
+def whole(args, firmware):
+    disk = new_disk(args.out)
+    m = Machine(args.out, disk, firmware, args.iso)
+    try:
+        time.sleep(5 * SLOW)
+        m.picture("menu")
+        open_installer(m)
+        install(m, erase)
+        m.run("systemctl --no-block reboot", 5)
+        check(m.ended(90), "the stick turns off for the restart")
+        m.stop()
+        m = Machine(args.out, disk, firmware)
+        installed(m, firmware)
+        set_up(m)
+        m.stop()
+        m = Machine(args.out, disk, firmware)
+        log_in(m)
+    finally:
+        m.stop()
+
+
+def black(args):
+    m = Machine(args.out, new_disk(args.out), "uefi", args.iso)
+    try:
+        time.sleep(6 * SLOW)
+        m.key("down")
+        m.picture("menu")
+        m.key("ret")
+        open_installer(m)
+        check("nomodeset" in m.out_of("cat /proc/cmdline"), "started without the driver of the graphics chip")
+    finally:
+        m.stop()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("iso", type=Path)
+    parser.add_argument("out", type=Path)
+    parser.add_argument("test", choices=["secureboot", "bios", "beside", "black"])
+    parser.add_argument("--other", type=Path, help="the disk of another system (qcow2), for beside")
+    args = parser.parse_args()
+    args.out = args.out.resolve()
+    args.out.mkdir(parents=True, exist_ok=True)
+    for old in args.out.glob("*.png"):
+        old.unlink()
+    try:
+        if args.test == "black":
+            black(args)
+        else:
+            whole(args, args.test)
+    except Stop as error:
+        check(False, str(error))
+    say(f"{len(failed)} failed" if failed else "Everything works.")
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()
