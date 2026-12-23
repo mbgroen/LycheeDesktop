@@ -28,7 +28,7 @@ A Mac or Windows may say afterwards that it cannot read the stick. That is right
    | Asus | Esc or F8 |
    | MSI | F11 |
 
-3. In the menu of the stick, choose **Try or install Lychee Desktop**. Does the screen stay black? Start again and choose **Lychee Desktop with simple graphics**: slower, but it works on more computers. The installed computer then starts that way too.
+3. In the menu of the stick, choose **Try or install Lychee Desktop**. Does the screen stay black? Start again and choose **Simple graphics, if the screen stays black**: slower, but it works on more computers. The installed computer then starts that way too.
 
 Secure Boot can stay on.
 

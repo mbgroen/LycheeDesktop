@@ -78,7 +78,8 @@ laptop = look({"sys/class/dmi/id/sys_vendor": "Dell Inc.", "sys/class/dmi/id/pro
                "sys/class/hwmon/hwmon3/fan1_input": "0", **device(0, switches=(0,)), **touchpad})
 check("a laptop has it all, but nothing of a Pi", laptop, {
     "name": "Dell Inc. Latitude E6420", "kind": "laptop", "pi": "", "generation": 0, "pi5": False, "gpio": False,
-    "bootloader": False, "nvmeBoot": False, "battery": True, "lid": True, "backlight": True, "touchpad": True, "fan": True, "sensor": ""})
+    "bootloader": False, "nvmeBoot": False, "battery": True, "lid": True, "backlight": True, "touchpad": True, "fan": True, "sensor": "", "stick": False})
+check("the stick of the installer", look({"run/live/medium/.disk/info": "Lychee"})["stick"], True)
 check("a PC with a wireless mouse has no battery",
       look({"sys/class/power_supply/hidpp_battery_0/type": "Battery",
             "sys/class/power_supply/hidpp_battery_0/scope": "Device"})["battery"], False)

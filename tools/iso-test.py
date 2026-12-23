@@ -132,6 +132,23 @@ class Machine:
         self.count += 1
         self.ask("screendump", filename=str(self.out / f"{self.count:02}-{name}.png"), format="png")
 
+    def lychee_menu(self):
+        """The start menu looks like Lychee: the chosen line is a red bar (boot/grub/theme.txt)."""
+        end = time.time() + 8 * SLOW
+        while time.time() < end:
+            self.ask("screendump", filename=str(self.out / "menu.ppm"))
+            try:
+                kind, size, _, data = (self.out / "menu.ppm").read_bytes().split(b"\n", 3)
+                width, height = map(int, size.split())
+                at = 3 * ((height * 9 // 100 + 221) * width + width // 2 + 320)
+                red, green, blue = data[at:at + 3]
+                if red > 150 and green < 90 and blue < 120:
+                    return True
+            except (OSError, ValueError):       # not written yet, or a small screen before the menu
+                pass
+            time.sleep(0.4)
+        return False
+
     def key(self, *names):
         self.ask("send-key", keys=[{"type": "qcode", "data": n} for n in names])
         time.sleep(0.25 * SLOW)
@@ -375,7 +392,8 @@ def whole(args, firmware):
     disk = new_disk(args.out)
     m = Machine(args.out, disk, firmware, args.iso)
     try:
-        time.sleep(5 * SLOW)
+        time.sleep(2 * SLOW)
+        check(m.lychee_menu(), "the start menu of the stick looks like Lychee")
         m.picture("menu")
         open_installer(m)
         install(m, erase)

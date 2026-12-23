@@ -17,6 +17,8 @@ root helpers ask here, and never look at the model or the processor themselves.
     fan         a fan that tells how fast it turns
     sensor      the file with the temperature of the processor, in thousandths of a degree;
                 "" when there is none (a virtual machine)
+    stick       it runs from the USB stick or DVD of the installer, which forgets everything
+                and where nobody knows the password
 
 In Python: computer()["gpio"]. The shell and the scripts use it as a command:
 
@@ -37,7 +39,7 @@ ROOT = Path("/")
 
 NOTHING = {"name": "PC", "kind": "pc", "pi": "", "generation": 0, "pi5": False, "gpio": False, "bootloader": False,
            "nvmeBoot": False, "battery": False, "lid": False, "backlight": False, "touchpad": False, "fan": False,
-           "sensor": ""}
+           "sensor": "", "stick": False}
 LAPTOPS = {"8", "9", "10", "14", "30", "31", "32"}      # chassis_type: portable, laptop, notebook, tablet, 2-in-1…
 FILLERS = re.compile(r"^(|to be filled by o\.?e\.?m\.?|system (product name|manufacturer|version)|default string"
                      r"|not (specified|applicable)|none|unknown|o\.?e\.?m\.?|invalid|0+)$", re.I)
@@ -140,6 +142,7 @@ def _parts(root):
         "touchpad": any(_is_touchpad(i) for i in inputs),
         "fan": bool(_files(root / "sys/class/hwmon", "hwmon*/fan*_input")),
         "sensor": _sensor(root),
+        "stick": (root / "run/live/medium").is_dir(),
     }
 
 
