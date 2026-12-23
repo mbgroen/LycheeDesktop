@@ -86,6 +86,6 @@ A release is a version worth handing to others as an image. When `main` has the 
 2. GitHub Actions (workflow **Image**) builds the package and the image on an Arm machine of GitHub, in about half an hour.
 3. The image (`lychee-desktop-<version>-<date>-arm64.img.zst`) and its checksum (`.sha256`) appear under the release as downloads. Raspberry Pi Imager writes it with "Use custom".
 
-The notes of a release say for each change whether it is for the Pi, the PC or both. The installer for PCs comes under the same release: workflow **Installer for PCs** builds the ISO (`lychee-desktop-<version>-<date>-amd64.iso`), installs it in virtual machines and publishes it only when that works. It also runs for a pull request that changes the installer (`installer/`, `tools/build-iso.sh`, `tools/iso-test.py`). A change elsewhere can break it too, so look at that run before you announce a release.
+The notes of a release say for each change whether it is for the Pi, the PC or both. The installer for PCs comes under the same release: workflow **Installer for PCs** builds the ISO (`lychee-setup.iso`), installs it in virtual machines and publishes it only when that works. It also runs for a pull request that changes the installer (`installer/`, `tools/build-iso.sh`, `tools/iso-test.py`). A change elsewhere can break it too, so look at that run before you announce a release.
 
 A test image without a release: Actions → Image → Run workflow. It is then a download of that run for a week.

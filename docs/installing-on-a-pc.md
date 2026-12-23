@@ -10,7 +10,7 @@ You need:
 
 ## 1. Make the USB stick
 
-1. Download the installer (`lychee-desktop-….amd64.iso`) from the newest [release](https://github.com/mbgroen/LycheeDesktop/releases).
+1. Download the installer (`lychee-setup.iso`) from the newest [release](https://github.com/mbgroen/LycheeDesktop/releases).
 2. Write it to the stick with [balenaEtcher](https://etcher.balena.io/) (Windows, Mac, Linux), or with Raspberry Pi Imager (**Use custom**; choose **No** when it offers settings). Copying the file to the stick does not work.
 
 A Mac or Windows may say afterwards that it cannot read the stick. That is right: choose **Eject**, not *Format*.

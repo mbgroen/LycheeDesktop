@@ -181,7 +181,7 @@ The installer adds Lychee's signed package repository, so updates arrive like ev
 
 Lychee Desktop also runs on a 64-bit PC or laptop (AMD64), on top of **Debian 13** (trixie). This is a beta: it was tried on one laptop with Intel graphics.
 
-**From a USB stick.** Each [release](https://github.com/mbgroen/LycheeDesktop/releases) has an installer (`…-amd64.iso`). Write it to a USB stick and start the computer from it: you can try Lychee first, without changing anything, and install it with a few clicks, on the whole disk or next to another system. It needs no network. After the restart, Setup asks for your language, keyboard, Wi-Fi, theme and account. Step by step: [Installing on a PC](docs/installing-on-a-pc.md).
+**From a USB stick.** Each [release](https://github.com/mbgroen/LycheeDesktop/releases) has an installer (`lychee-setup.iso`). Write it to a USB stick and start the computer from it: you can try Lychee first, without changing anything, and install it with a few clicks, on the whole disk or next to another system. It needs no network. After the restart, Setup asks for your language, keyboard, Wi-Fi, theme and account. Step by step: [Installing on a PC](docs/installing-on-a-pc.md).
 
 ![The installer on the desktop of the USB stick](docs/screenshots/pc-installer.png)
 

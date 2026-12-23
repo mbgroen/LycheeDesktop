@@ -100,7 +100,7 @@ fi
 cp chroot.packages.live "$out/packages.txt" 2>/dev/null || true
 
 step "The ISO"
-name="lychee-desktop-$version-$(date -u +%Y%m%d)-amd64.iso"
+name="lychee-setup.iso"        # always the same: the version is on the page of the release and in the start menu
 mv ./*.iso "$out/$name"
 size="$(stat -c %s "$out/$name")"
 echo "$((size / 1000000)) MB"
