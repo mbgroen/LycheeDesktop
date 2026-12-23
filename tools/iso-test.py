@@ -365,6 +365,10 @@ def whole(args, firmware):
         m.stop()
         m = Machine(args.out, disk, firmware)
         log_in(m)
+        m.run("systemctl --no-block poweroff", 5)
+        if not check(m.ended(90), "the computer turns off"):
+            m.picture("not-off")
+            (args.out / "not-off.txt").write_text(m.out_of("systemctl list-jobs --no-pager; journalctl -b --no-pager | tail -n 60", 20))
     finally:
         m.stop()
 
@@ -378,9 +382,10 @@ def beside(args):
     try:
         # Its first start makes it as large as the disk
         m.until("test $(df --output=size -BG / | tail -n1 | tr -dc 0-9) -gt 50 && touch /root/old-system && sync", 240, "the other system starts")
-        m.run("systemctl is-system-running --wait", 90)      # turning off halfway its start can hang
-        m.run("systemctl --no-block poweroff", 5)
-        check(m.ended(120), "the other system turns off")
+        m.run("systemctl is-system-running --wait", 90)
+        # A restart ends the machine too (-no-reboot); this image does not turn off on GitHub
+        m.run("systemctl --no-block reboot", 5)
+        check(m.ended(120), "the other system stops")
         m.stop()
         m = Machine(args.out, disk, "uefi", args.iso)
         open_installer(m)
