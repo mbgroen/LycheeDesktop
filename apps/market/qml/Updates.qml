@@ -42,7 +42,8 @@ Item {
                 id: forgets
                 x: 12; anchors.verticalCenter: parent.verticalCenter; width: parent.width - 24
                 wrapMode: Text.WordWrap
-                text: qsTr("This computer forgets all changes at every restart, so updates would be gone too. To install them, turn that off in Settings → Performance and restart.")
+                text: market.stick ? qsTr("Lychee runs from the USB stick or DVD, so updates would be gone at the next restart. Install it first.")
+                    : qsTr("This computer forgets all changes at every restart, so updates would be gone too. To install them, turn that off in Settings → Performance and restart.")
                 font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); font.weight: Font.DemiBold; color: theme.dark
             }
         }

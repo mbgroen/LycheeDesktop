@@ -47,7 +47,8 @@ def run(*args, timeout=10):
 
 def kind_name(kind):
     return {"sd": _("SD card"), "usb": _("USB drive"), "nvme": _("NVMe SSD"),
-            "network": _("Network")}.get(kind, kind)
+            "network": _("Network"),
+            "ssd": _("SSD"), "hdd": _("Hard disk"), "disk": _("Disk"), "live": _("USB stick or DVD")}.get(kind, kind)
 
 
 def parse_order(value):
@@ -84,7 +85,18 @@ def disk_kind(dev):
         return "nvme"
     if tran == "usb":
         return "usb"
-    return "loop" if name.startswith("loop") else "other"
+    if name.startswith("loop"):
+        return "loop"
+    if name.startswith("vd") or tran == "virtio":        # of a virtual machine, that cannot tell more
+        return "disk"
+    if tran in ("sata", "ata", "sas", "scsi") or name.startswith("sd"):
+        return "hdd" if str(dev.get("rota")) in ("1", "True", "true") else "ssd"
+    return "other"
+
+
+def family(dev):
+    """A disk or a partition with everything on it: an encrypted disk has its system one deeper."""
+    return [dev] + [d for child in dev.get("children") or [] for d in family(child)]
 
 
 class Boot(QObject):
@@ -211,7 +223,7 @@ class Boot(QObject):
         try:
             data = json.loads(run("lsblk", "-J", "-b", "-o",
                                   "NAME,PATH,PKNAME,TYPE,TRAN,FSTYPE,SIZE,FSUSED,FSAVAIL,LABEL,UUID,MOUNTPOINT,"
-                                  "MOUNTPOINTS,MODEL,DISK-SEQ,RO"))
+                                  "MOUNTPOINTS,MODEL,DISK-SEQ,RO,ROTA"))
             devices = data["blockdevices"]
         except (ValueError, KeyError):
             devices = []
@@ -226,7 +238,7 @@ class Boot(QObject):
             if kind == "other" or (kind == "loop" and not test):
                 continue
             parts = dev.get("children") or ([dev] if dev.get("fstype") else [])
-            system = any(p.get("path") == root for p in parts)
+            system = any(p.get("path") == root for p in family(dev))
             rows = []
             for p in parts:
                 used, free = p.get("fsused"), p.get("fsavail")
@@ -234,10 +246,10 @@ class Boot(QObject):
                     "name": p.get("label") or p.get("name"),
                     "fstype": p.get("fstype") or "",
                     "size": size_text(p.get("size")),
-                    "mount": "/" if p.get("path") == root else p.get("mountpoint") or "",
+                    "mount": "/" if any(d.get("path") == root for d in family(p)) else p.get("mountpoint") or "",
                     "usage": _("%s free of %s") % (size_text(free), size_text(p.get("size"))) if free is not None else "",
                     "fraction": (int(used) / max(1, int(used) + int(free))) if used is not None and free is not None else -1,
-                    "system": p.get("path") == root,
+                    "system": any(d.get("path") == root for d in family(p)),
                 })
             if kind != "loop":
                 disks.append({
@@ -265,7 +277,8 @@ class Boot(QObject):
         disks.sort(key=lambda d: (not d["system"], order.get(d["kind"], 3)))
         self._disks, self._drives, self._targets = disks, drives, targets
         self._state = {"startedFrom": kind_name(self._started_from()),
-                       "runsFrom": next((d["title"] for d in disks if d["system"]), "")}
+                       "runsFrom": next((d["title"] for d in disks if d["system"]), "")
+                       or (kind_name("live") if Path("/run/live/medium").is_dir() else "")}
 
     # -- the helper --------------------------------------------------------------
     def _command(self, args):

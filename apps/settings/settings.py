@@ -35,7 +35,7 @@ sys.path.insert(0, str(HERE.parent / "common"))   # shared with Pi Lab
 import themes   # noqa: E402
 from accessibility import Accessibility   # noqa: E402
 from hardware import computer   # noqa: E402
-from lychee_app import HELPERS, Computer, Theme, _, forgets_changes, formats, load_window, locale_hour12, make_app, run_helper, run_app   # noqa: E402
+from lychee_app import HELPERS, Computer, Theme, _, forgets_changes, on_stick, formats, load_window, locale_hour12, make_app, run_helper, run_app   # noqa: E402
 from boot import Boot   # noqa: E402
 from devices import BluetoothDevices, Sound   # noqa: E402
 from drives import DefaultApps, Drives   # noqa: E402
@@ -1154,7 +1154,7 @@ class Performance(QObject):
         except OSError:
             asked = False
         return {
-            "forgets": now,
+            "forgets": now, "stick": on_stick(),
             "forgetsNext": chosen,
             "forgetsFailed": chosen and asked and not now,       # the Pi started with it, but it is not there
             "forgetsReady": run("dpkg-query", "-W", "-f", "${db:Status-Status}", "overlayroot") == "installed",
@@ -1165,7 +1165,7 @@ class Performance(QObject):
     @staticmethod
     def _temp():
         try:
-            return round(int(Path("/sys/class/thermal/thermal_zone0/temp").read_text()) / 1000)
+            return round(int(Path(computer()["sensor"]).read_text()) / 1000)
         except (OSError, ValueError):
             return 0
 

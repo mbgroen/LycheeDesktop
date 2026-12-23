@@ -13,7 +13,8 @@ Singleton {
     // Until the answer is there (a moment after the start) it is a Raspberry Pi, so nothing
     // disappears from the Dock and comes back
     property var has: ({ name: "", kind: "pi", pi: "", generation: 0, pi5: false, gpio: true, bootloader: true,
-                         nvmeBoot: false, battery: false, lid: false, backlight: true, touchpad: false, fan: false })
+                         nvmeBoot: false, battery: false, lid: false, backlight: true, touchpad: false, fan: false,
+                         sensor: "/sys/class/thermal/thermal_zone0/temp", stick: false })
 
     readonly property string name: has.name
     readonly property bool isPi: has.kind === "pi"
@@ -27,6 +28,8 @@ Singleton {
     readonly property bool backlight: has.backlight
     readonly property bool touchpad: has.touchpad
     readonly property bool fan: has.fan
+    readonly property bool stick: has.stick         // runs from the USB stick or DVD of the installer
+    readonly property string sensor: has.sensor     // the file with the temperature; "" without one
 
     Process {
         id: reader

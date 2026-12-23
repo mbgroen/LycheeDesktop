@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Lychee
+Description=The landscape of Lychee Desktop, while the computer starts and turns off
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/lychee
+ScriptFile=/usr/share/plymouth/themes/lychee/lychee.script

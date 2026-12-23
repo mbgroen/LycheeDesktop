@@ -1,0 +1,59 @@
+# The start menu of Lychee Desktop on a PC (GRUB), on the disk and on the USB stick. The
+# pictures and fonts next to it are made by tools/boot-look.sh. With Secure Boot GRUB takes
+# only its own font, so everything must fit with that one too.
+title-text: ""
+desktop-image: "background.png"
+desktop-image-scale-method: "crop"
+desktop-image-v-align: "bottom"
+terminal-font: "GNU Unifont Regular 16"
+terminal-left: "0"
+terminal-top: "0"
+terminal-width: "100%"
+terminal-height: "100%"
+terminal-border: "0"
+
++ image {
+    left = 50%-48
+    top = 9%
+    width = 96
+    height = 96
+    file = "logo.png"
+}
++ label {
+    left = 0
+    top = 9%+108
+    width = 100%
+    height = 34
+    text = "Lychee Desktop"
+    align = "center"
+    color = "#1C2033"
+    font = "Inter SemiBold 24"
+}
++ boot_menu {
+    left = 50%-370
+    width = 740
+    top = 9%+166
+    height = 290
+    menu_pixmap_style = "card_*.png"
+    item_color = "#1C2033"
+    item_font = "Inter Regular 17"
+    selected_item_color = "#FFFFFF"
+    selected_item_font = "Inter Regular 17"
+    selected_item_pixmap_style = "pill_*.png"
+    # Every line has an edge of 8 around it, so nothing moves when it becomes the red bar
+    item_pixmap_style = "item_*.png"
+    item_height = 30
+    item_padding = 16
+    item_spacing = 16
+    scrollbar = false
+}
++ progress_bar {
+    id = "__timeout__"
+    left = 50%-120
+    top = 9%+476
+    width = 240
+    height = 18
+    show_text = false
+    bar_style = "bar_*.png"
+    highlight_style = "fill_*.png"
+}

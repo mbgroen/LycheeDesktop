@@ -43,9 +43,9 @@ PanelWindow {
                 model: [
                     { label: I18n.tr("Shut down"), icon: Icons.power, run: () => Quickshell.execDetached(["systemctl", "poweroff"]) },
                     { label: I18n.tr("Restart"), icon: Icons.restart, run: () => Quickshell.execDetached(["systemctl", "reboot"]) },
-                    { label: I18n.tr("Lock"), icon: "M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z", run: () => ShellState.lockRequested() },
+                    { label: I18n.tr("Lock"), icon: "M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z", run: () => ShellState.lockRequested(), password: true },
                     { label: I18n.tr("Cancel"), icon: Icons.close, run: () => {} }
-                ]
+                ].filter(a => !a.password || !Computer.stick)
                 Rectangle {
                     required property var modelData
                     width: Math.round(112 * Theme.textScale)

@@ -1,0 +1,53 @@
+/* The buttons, lists and bars of Calamares, in the shapes of Lychee's own apps. The colours of
+   texts and backgrounds come from the theme (qt6ct); @…@ is filled in by installer/look.py. */
+/* The page is a card on the window, as in Settings */
+#mainApp QStackedWidget { background: palette(base); border: 1px solid palette(mid); border-radius: 18px; }
+QStackedWidget .QWidget, QStackedWidget QLabel, QStackedWidget QAbstractItemView, QStackedWidget QScrollArea { background: transparent; border: none; }
+
+QTabWidget::pane { border: none; }
+QStackedWidget QQuickWidget, QStackedWidget QFrame { border: none; }
+
+QPushButton {
+    background: palette(base); color: palette(window-text);
+    border: 1px solid palette(mid); border-radius: 15px;
+    min-height: 28px; padding: 0 18px;
+}
+QPushButton:hover { background: @SOFT@; color: @DARK@; border-color: @HILL1@; }
+QPushButton:pressed { background: @HILL1@; }
+QPushButton:focus { border: 2px solid @ACCENT@; padding: 0 17px; }
+QPushButton:disabled { background: transparent; color: palette(dark); }
+QPushButton:flat { background: transparent; border: none; color: @DARK@; }
+#view-button-next, QMessageBox QPushButton:default { background: @ACCENT@; color: #FFFFFF; border: 1px solid @ACCENT@; font-weight: 600; }
+#view-button-next:hover, QMessageBox QPushButton:default:hover { background: @DARK@; border-color: @DARK@; }
+#view-button-next:focus, QMessageBox QPushButton:default:focus { border: 2px solid @DARK@; padding: 0 17px; }
+#view-button-next:disabled { background: @SOFT@; color: @HILL1@; border-color: @SOFT@; }
+
+QComboBox {
+    background: palette(base); color: palette(window-text);
+    border: 1px solid palette(mid); border-radius: 12px;
+    min-height: 32px; padding: 0 14px;
+}
+QComboBox:hover, QComboBox:focus { border-color: @ACCENT@; }
+QComboBox::drop-down { border: none; width: 32px; }
+QComboBox::down-arrow { image: url(/etc/calamares/branding/lychee/down.svg); width: 14px; height: 14px; }
+QComboBox QAbstractItemView {
+    background: palette(base); color: palette(window-text); border: 1px solid palette(mid);
+    selection-background-color: @SOFT@; selection-color: @DARK@; outline: none;
+}
+
+QProgressBar {
+    background: @SOFT@; color: palette(window-text);
+    border: none; border-radius: 9px; min-height: 18px; max-height: 18px; text-align: center;
+}
+QProgressBar::chunk { background: @HILL1@; border-radius: 9px; }
+
+QCheckBox { spacing: 10px; }
+QCheckBox::indicator { width: 20px; height: 20px; border: 1.5px solid palette(dark); border-radius: 6px; background: palette(base); }
+QCheckBox::indicator:hover { border-color: @ACCENT@; }
+QCheckBox::indicator:checked { background: @ACCENT@; border-color: @ACCENT@; image: url(/etc/calamares/branding/lychee/check.svg); }
+QRadioButton::indicator { width: 18px; height: 18px; border: 1.5px solid palette(dark); border-radius: 10px; background: palette(base); }
+QRadioButton::indicator:hover { border-color: @ACCENT@; }
+QRadioButton::indicator:checked { width: 9px; height: 9px; border: 6px solid @ACCENT@; background: #FFFFFF; }
+
+QToolTip { background: palette(base); color: palette(window-text); border: 1px solid palette(mid); }
+QMessageBox { messagebox-question-icon: url(/etc/calamares/branding/lychee/question.svg); }

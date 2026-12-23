@@ -57,7 +57,8 @@ Description: Lychee Desktop on a PC or laptop with Debian
  What only a PC needs of Lychee Desktop: the packages of Debian that take the
  place of those of Raspberry Pi OS (files, terminal, icons, passwords, a login
  screen to fall back on), and moving the network of the Debian installer to
- NetworkManager. Also the settings of the system the Debian way, and VNC.
+ NetworkManager. Also the settings of the system the Debian way, VNC, and the
+ look of the start menu and of the picture while the computer starts.
  It recommends the firmware for common graphics, Wi-Fi, Bluetooth and sound.
  .
  Made for Debian 13 without a desktop. This is a beta.

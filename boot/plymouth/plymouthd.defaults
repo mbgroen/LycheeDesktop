@@ -1,0 +1,6 @@
+# The choice of Lychee Desktop (package lychee-pc), in the place of Debian's own file, which is
+# plymouthd.defaults.debian now. A choice of your own goes in /etc/plymouth/plymouthd.conf.
+[Daemon]
+Theme=lychee
+ShowDelay=0
+DeviceTimeout=8

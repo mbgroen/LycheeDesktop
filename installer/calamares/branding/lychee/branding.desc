@@ -1,0 +1,36 @@
+# @…@ is filled in by installer/look.py, from the theme Lychee
+---
+componentName: lychee
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 860px,560px
+windowPlacement: center
+
+strings:
+    productName:         "Lychee Desktop"
+    shortProductName:    "Lychee"
+    version:             "@VERSION@"
+    shortVersion:        "@VERSION@"
+    versionedName:       "Lychee Desktop @VERSION@"
+    shortVersionedName:  "Lychee @VERSION@"
+    bootloaderEntryName: "Lychee"
+    productUrl:          "https://github.com/mbgroen/LycheeDesktop"
+    supportUrl:          "https://github.com/mbgroen/LycheeDesktop/blob/HEAD/docs/installing-on-a-pc.md"
+
+sidebar: qml
+navigation: widget
+
+images:
+    productLogo:    "logo.png"
+    productIcon:    "logo.png"
+    productWelcome: "welcome.png"
+
+slideshow: "show.qml"
+slideshowAPI: 2
+
+style:
+    SidebarBackground:        "@SOFT@"
+    SidebarText:              "@INK@"
+    SidebarTextCurrent:       "#FFFFFF"
+    SidebarBackgroundCurrent: "@ACCENT@"

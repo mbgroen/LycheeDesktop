@@ -1,0 +1,16 @@
+#!/bin/sh
+# Starts the installer on the USB stick (Calamares, as root, in this desktop). The icon on
+# the desktop and the start of the session run it.
+! pgrep -x calamares >/dev/null || exit 0
+# At the first start the shell still has to write the colours and the font for Qt programs
+for _ in 1 2 3 4 5 6 7 8 9 10; do
+    [ ! -s "$HOME/.config/qt6ct/qt6ct.conf" ] || break
+    sleep 1
+done
+run=/run/lychee-install
+sudo -n install -d -m 700 "$run"
+# Root draws in the window system of this person; the colours come from this person's theme
+exec sudo -n env XDG_RUNTIME_DIR="$run" WAYLAND_DISPLAY="$XDG_RUNTIME_DIR/${WAYLAND_DISPLAY:-wayland-0}" \
+    QT_QPA_PLATFORM=wayland QT_QPA_PLATFORMTHEME=qt5ct XDG_CONFIG_HOME="$HOME/.config" \
+    XCURSOR_THEME="${XCURSOR_THEME:-Adwaita}" XCURSOR_SIZE="${XCURSOR_SIZE:-24}" LANG="${LANG:-C.UTF-8}" \
+    HOME=/root calamares "$@"

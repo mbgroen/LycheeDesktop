@@ -10,6 +10,7 @@ Singleton {
 
     readonly property var device: Networking.devices.values.find(d => d.type === DeviceType.Wifi) ?? null
     readonly property var wired: Networking.devices.values.find(d => d.type === DeviceType.Wired) ?? null
+    readonly property bool none: device === null      // a computer without Wi-Fi
     readonly property bool enabled: Networking.wifiEnabled
     readonly property var networks: device ? device.networks.values : []
     readonly property var current: networks.find(n => n.connected) ?? null
@@ -34,7 +35,8 @@ Singleton {
     // 0 to 3 bars
     function bars(n) { return !n ? 0 : n.signalStrength > 0.66 ? 3 : n.signalStrength > 0.33 ? 2 : 1; }
 
-    readonly property string summary: !enabled ? I18n.tr("Off")
+    readonly property string summary: none ? (wiredConnected ? I18n.tr("Cable") : I18n.tr("Not connected"))
+        : !enabled ? I18n.tr("Off")
         : current ? current.name
         : wiredConnected ? I18n.tr("Cable")
         : I18n.tr("Not connected")

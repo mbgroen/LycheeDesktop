@@ -9,23 +9,24 @@ Singleton {
     id: root
 
     readonly property string model: Computer.name.replace(/ Model B| Rev [\d.]+/g, "").trim() || "Computer"
-    property int temperature: 0      // °C
+    property int temperature: 0      // °C; only with Computer.sensor
     property int cpu: 0              // % busy
     property real memUsed: 0         // GB
     property real memTotal: 0        // GB
 
     property var lastCpu: null
 
-    FileView { id: tempFile; path: "/sys/class/thermal/thermal_zone0/temp" }
+    FileView { id: tempFile; path: Computer.sensor }
     FileView { id: statFile; path: "/proc/stat" }
     FileView { id: memFile; path: "/proc/meminfo" }
 
     Timer {
         interval: 3000; running: true; repeat: true; triggeredOnStart: true
         onTriggered: {
-            tempFile.reload(); statFile.reload(); memFile.reload();
+            if (Computer.sensor) tempFile.reload();
+            statFile.reload(); memFile.reload();
 
-            root.temperature = Math.round(parseInt(tempFile.text()) / 1000) || 0;
+            root.temperature = Computer.sensor ? Math.round(parseInt(tempFile.text()) / 1000) || 0 : 0;
 
             // First line of /proc/stat: time spent per kind of work since boot.
             const f = statFile.text().split("\n")[0].trim().split(/\s+/).slice(1).map(Number);

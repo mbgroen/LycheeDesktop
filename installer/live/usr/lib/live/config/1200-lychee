@@ -1,0 +1,21 @@
+#!/bin/sh
+# A part of live-config: prepares the person of the USB stick. The desktop never locks
+# there (nobody knows the password) and the screen stays on, also while installing; the
+# installer has an icon on the desktop and opens by itself.
+. /usr/lib/live/config.sh
+
+for parameter in ${LIVE_CONFIG_CMDLINE:-$(cat /proc/cmdline)}; do
+    case "$parameter" in live-config.username=*|username=*) LIVE_USERNAME="${parameter#*username=}" ;; esac
+done
+component_was_executed lychee && exit 0
+home="$(getent passwd "${LIVE_USERNAME:-user}" | cut -d: -f6)"
+[ -d "$home" ] || exit 0
+echo -n " lychee"
+
+mkdir -p "$home/.config/lychee" "$home/.config/autostart" "$home/Desktop"
+echo '{"blank": 0, "lock": -1}' > "$home/.config/lychee/lock.json"
+for folder in Desktop .config/autostart; do
+    install -m 755 /usr/share/applications/io.calamares.calamares.desktop "$home/$folder/"
+done
+chown -R "$LIVE_USERNAME:$(id -gn "$LIVE_USERNAME")" "$home/.config" "$home/Desktop"
+touch /var/lib/live/config/lychee

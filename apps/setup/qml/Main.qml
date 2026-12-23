@@ -76,6 +76,7 @@ Window {
                 delegate: Row {
                     required property int index
                     required property string modelData
+                    height: 24      // as high as the name, so the dots are on its middle line
                     spacing: 6
                     Rectangle {
                         anchors.verticalCenter: parent.verticalCenter

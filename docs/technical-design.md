@@ -39,7 +39,7 @@ The first plan was a distribution of its own, based on Debian. On 16 December 20
 
 ### 2.1 PCs and laptops (beta)
 
-Lychee Desktop will also run on PCs and laptops with an AMD64 (x86-64) processor. The first preparation is built (*Ask what the computer has*, below) and it has been tried on a laptop (*Lychee starts on Debian only*), and it installs with `install.sh` and the package `lychee-pc` (1.9.0, §5.1 and §5.2); the steps are in the [backlog](backlog.md#pc). Only 64-bit: Debian 13 has no installer for 32-bit PCs any more. The PC version belongs to **Lychee Desktop 2**.
+Lychee Desktop will also run on PCs and laptops with an AMD64 (x86-64) processor. The first preparation is built (*Ask what the computer has*, below) and it has been tried on a laptop (*Lychee starts on Debian only*), and it installs from a USB stick (1.12.0, §5.5), or on an existing Debian with `install.sh` and the package `lychee-pc` (1.9.0, §5.1 and §5.2); the steps are in the [backlog](backlog.md#pc). Only 64-bit: Debian 13 has no installer for 32-bit PCs any more. The PC version belongs to **Lychee Desktop 2**.
 
 **The base is a plain Debian 13 (trixie) without a desktop, with packages from Debian only** (decided on 22 December 2026). Raspberry Pi also publishes packages for PCs, and adding that source was the other choice (route A, to be tried first until then). It is not used:
 
@@ -68,9 +68,9 @@ On a Raspberry Pi nothing changes: there the base stays Raspberry Pi OS Lite.
 | The shell | `Computer.gpio` (`shell/Computer.qml`), asked again when the quick panel opens |
 | Root helpers | The same file, run or imported from the package. They check for themselves and refuse what cannot be done here |
 
-It tells: the name, the kind (`pi`, `laptop`, `pc`), which Raspberry Pi and its generation, and whether there are GPIO pins, a bootloader chip, starting from NVMe, a battery, a lid, a backlight, a touchpad and a fan. A battery in a wireless mouse does not count.
+It tells: the name, the kind (`pi`, `laptop`, `pc`), which Raspberry Pi and its generation, and whether there are GPIO pins, a bootloader chip, starting from NVMe, a battery, a lid, a backlight, a touchpad and a fan, and whether it runs from the stick of the installer. A battery in a wireless mouse does not count.
 
-What that hides now: without GPIO pins Pi Lab (Dock and Compass) and the case fan; on a computer that is no Pi the page Performance, the warnings of Pi health, *Whole system* in Backup, and the boot order, bootloader and `config.txt` in Startup; on a Pi 3 the boot order and bootloader; without a touchpad *Tap to click*; without a fan or power meter those numbers in the quick panel. The battery and the lid are known, but shown only from PC5 and PC6 on.
+What that hides now: without GPIO pins Pi Lab (Dock and Compass) and the case fan; on a computer that is no Pi the page Performance, the warnings of Pi health, *Whole system* in Backup, and the boot order, bootloader and `config.txt` in Startup; on a Pi 3 the boot order and bootloader; without a touchpad *Tap to click*; without a fan or power meter those numbers in the quick panel; on the stick of the installer *Lock* and *Log out*, since nobody knows the password there. The battery and the lid are known, but shown only from PC5 and PC6 on.
 
 `LYCHEE_COMPUTER=laptop` (or `pi5`, `pi4`, `pi3`, `pc`) pretends to be another computer, for tests. Root does not listen to it.
 
@@ -115,7 +115,7 @@ The scripts choose by looking whether PiXtrix is there, so on a Pi nothing chang
 | Wi-Fi country | `/etc/modprobe.d/lychee-wifi.conf`, and `iw reg set` for now |
 | Log in automatically | `autologin-user` in `/etc/lightdm/lightdm.conf`, always as a line of its own, so that it wins from the files in `lightdm.conf.d`; for the console a drop-in of `getty@tty1` |
 | Desktop or console | The default target of systemd |
-| Picture while starting | The word `splash` in `/etc/default/grub`, then `update-grub`; when that fails the old file comes back. The picture is Debian's (Plymouth) |
+| Picture while starting | The word `splash` in `/etc/default/grub`, then `update-grub`; when that fails the old file comes back. The picture is ours (*Start menu and start picture*, §5.5) |
 | SSH | `ssh.service`. `openssh-server` is no dependency, because Debian turns it on as soon as it is installed: the switch installs it when it is not there |
 | VNC | `lychee-vnc.service` (below) |
 | The first person (`lychee-setup user`) | `useradd`, in the groups Debian's installer gives its first person, and `sudo` |
@@ -141,7 +141,7 @@ Ours starts on the test laptop after logging out.
 
 Not included: old Broadcom Wi-Fi that needs `firmware-b43-installer` or `broadcom-sta-dkms`, because those fetch or build their driver on the computer itself.
 
-*A graphics chip that does not work.* labwc draws with OpenGL on the graphics chip. Without a chip that can do 3D (no render node) it draws with the processor by itself, but when there is one and OpenGL fails, it stops: a virtual machine without 3D, or an NVIDIA chip its driver cannot handle. You would come back at the login screen for ever. `session/lychee-graphics` (package `lychee-pc`) starts labwc for the desktop, the login screen and Setup. When labwc does not get as far as its start command, or crashes within a minute, it starts it once more with `WLR_RENDERER=pixman`, without the chip: slower, but everything works. It says so in the log (`journalctl -t lychee-graphics`), and tries the chip again at the next login. `WLR_RENDERER` in `~/.config/labwc/environment` comes first. On a Raspberry Pi labwc is started directly, as before.
+*A graphics chip that does not work.* labwc draws with OpenGL on the graphics chip. Without a chip that can do 3D (no render node) it draws with the processor by itself, but when there is one and OpenGL fails, it stops: a virtual machine without 3D, or an NVIDIA chip its driver cannot handle. You would come back at the login screen for ever. `session/lychee-graphics` (package `lychee-pc`) starts labwc for the desktop, the login screen and Setup. When labwc does not get as far as its start command, or crashes within a minute, it starts it once more with `WLR_RENDERER=pixman`, without the chip: slower, but everything works. It says so in the log (`journalctl -t lychee-graphics`), and tries the chip again at the next login. `WLR_RENDERER` in `~/.config/labwc/environment` comes first. With `lychee.graphics=simple` among the options of the kernel nothing uses the chip, the apps neither (§5.5). On a Raspberry Pi labwc is started directly, as before.
 
 *NVIDIA* (looked into on 23 December 2026): Lychee uses the free driver `nouveau` with its firmware, and does not install NVIDIA's own.
 
@@ -481,7 +481,7 @@ It depends on `raspi-config-core`, `raspi-utils-core`, `bluez-firmware` and `pyt
 
 `lychee-desktop` *depends* on `lychee-pi | lychee-pc` of exactly its own version and those two on `lychee-desktop` of that version, so the two never get out of step. Depends and not Recommends, because `apt-get upgrade` never installs a new package: with a recommendation it would take Pi Lab and the helpers away. Market never removes `lychee-pi` or `lychee-pc`.
 
-**`lychee-pc`** (1.9.0) holds what only a PC needs: the list `packaging/pc.files`, `lychee-netmove`, `lychee-config`, `lychee-graphics` and `lychee-vnc` with its service (§2.1), and as dependencies the packages of Debian that take the place of those of Raspberry Pi OS (table in §2.1). It recommends the firmware of common hardware. It cannot be installed next to `lychee-pi`. It has no sudo rules: `lychee-system` and `lychee-access` run `lychee-config`.
+**`lychee-pc`** (1.9.0) holds what only a PC needs: the list `packaging/pc.files`, `lychee-netmove`, `lychee-config`, `lychee-graphics` and `lychee-vnc` with its service (§2.1), the look of the start menu and the start picture (§5.5), and as dependencies the packages of Debian that take the place of those of Raspberry Pi OS (table in §2.1). It recommends the firmware of common hardware. It cannot be installed next to `lychee-pi`. It has no sudo rules: `lychee-system` and `lychee-access` run `lychee-config`.
 
 **`lychee-apps`** is a metapackage: it holds no files of its own and only *recommends* Chromium (with `rpi-chromium-mods`), Mousepad, VLC and Geany or VS Code. Recommends rather than depends, so removing one app does not remove `lychee-apps` and leave the others to `apt autoremove`. Files (PCManFM) and the terminal (LXTerminal) come with `rpd-common`, which the desktop depends on. Who does not want the apps installs `lychee-desktop` with `--no-install-recommends` (which leaves out the other recommendations too) or removes `lychee-apps`.
 
@@ -554,6 +554,55 @@ The image keeps the first-start setup of Raspberry Pi OS (cloud-init), so Raspbe
 9. ◐ Image build: a first test image with `tools/build-image.sh` (0.6.0) starts and updates; a first start of its own (Setup) and faster packing (zstd, a shrunk image) done, and GitHub builds the image for every release; the list for Raspberry Pi Imager still to come
 10. Tests on a Pi 4 (4 GB) and a Pi 5, from a fresh card, with settings from Raspberry Pi Imager
 
+### 5.5 Installer on a USB stick
+
+An ISO for PCs (1.12.0): the stick starts the real Lychee desktop, to try it on this computer, with the installer in front. Installing copies that finished system to the disk, so it needs no network, and the first start continues in Setup (§3.3). For people: [Installing on a PC](installing-on-a-pc.md). The parts are in `installer/`, `tools/build-iso.sh` builds it.
+
+**Why `live-build` with Calamares** (looked into on 23 December 2026), and not Debian's own installer:
+
+| | `live-build` and Calamares (chosen) | Debian's installer |
+|---|---|---|
+| Trying first | Yes: you see whether graphics, Wi-Fi and sound work | No |
+| Without a network | The stick holds the finished system | Needs all 1500 packages with their lists on the stick, and installs them one by one |
+| Questions | Only where to install; Setup asks the rest, as on a Pi | Many, partly the same as Setup's |
+| Look | Our colours, logo and landscape | Its own |
+| Against | A disk with RAID, LVM or encryption is not for this installer | Can do almost everything |
+
+Both are packages of Debian 13 (Calamares 3.3.14, `live-build` 20250505). A third way, an installer of our own, would mean writing the code that divides disks ourselves.
+
+**The stick.** `build-iso.sh` lets `live-build` make a Debian 13 and installs Lychee in it with `install.sh`, as on any PC, with all the firmware `lychee-pc` recommends. `live-boot` runs it from the stick with its changes in memory; `live-config` makes a person `live`, who logs in by itself. Because somebody can log in, Setup does not start there. `installer/live` adds what is only for the stick:
+
+- `lychee-install` starts Calamares as root in the desktop of `live`, by itself and with an icon.
+- `live-config/1200-lychee`: the screen never locks (nobody knows the password) and stays on.
+- No automatic updates in the memory of the stick (a condition on the timers).
+
+`openssh-server` is on the stick too, so that the switch in Settings → Remote access also works without internet. It is off and has no keys: the switch makes them, so every computer has its own. Settings and Market see that they run from a stick (`on_stick()` in `lychee_app.py`) and say that changes are gone at the next restart.
+
+The menu of the stick is GRUB for BIOS and UEFI, with Debian's signed files for Secure Boot. With Secure Boot GRUB takes only the font inside itself, so `grub.cfg` asks for `unicode` first and for the file only without it; else the menu would be plain and black. Its second entry, *simple graphics*, gives the kernel `lychee.graphics=simple nouveau.noaccel=1`: `lychee-graphics` (§2.1) then lets labwc and the apps draw with the processor from the start, and `lychee-installed` puts the same words in the start menu of the installed computer. The usual `nomodeset` is of no use here: Debian's kernel has no driver for a plain screen (`simpledrm`), and labwc needs one.
+
+**The installer.** Calamares shows three pages: language, disk and summary. On the page of the disk you can erase a disk, install next to another system, or replace a partition; always ext4. A whole disk gets a swap partition; in the other two cases Calamares makes none, and `lychee-installed` makes a swap file, as large as the memory, but at most 4 GiB and a tenth of the free space. Dividing by hand and encryption are switched off (`partition.conf`), because we show only what works.
+
+After copying comes our own step (`installer/live/usr/lib/calamares/modules/lychee`). It takes the Wi-Fi networks of the stick along, readable for root only, and the language of the installer, which Setup then has filled in, and runs `lychee-installed` in the new system:
+
+1. The boot loader. `grub-pc` and `grub-efi-amd64` exclude each other, so both wait on the stick as packages, and the right one is installed; later updates of GRUB then work as usual. On UEFI, `grub-install` also writes the signed files to `EFI/BOOT`, for computers that forget their list of systems. Calamares' own step for this is not used: it puts an unsigned file there, which breaks Secure Boot.
+2. `live-boot`, `live-config`, Calamares and the files of the stick go (`files` lists them).
+3. A new initramfs and start menu, with the other systems on the computer in it.
+4. A check that nobody can log in, so that Setup starts.
+
+**The look** comes from what Lychee has: `installer/look.py` makes the colours, the pictures and the menu of the stick from `themes/themes.json`, `Landscape.qml` and the logo, and while copying Calamares shows the landscape itself. The list of steps is our own (`calamares-sidebar.qml`), the buttons and the card are a style sheet (`stylesheet.qss`). The colours of the partitions and a few icons are fixed inside Calamares: `installer/repaint/repaint.py` changes them in its files while the ISO is built, and stops the build when Calamares is not the version it knows. Calamares is only on the stick, so nothing changed stays on the computer.
+
+**Start menu and start picture.** `boot/` has a theme for GRUB and one for Plymouth, with the landscape and the logo; `tools/boot-look.sh` makes their pictures and fonts (in Docker), and both are in the repository. The menu of the stick uses the same theme. On every PC they come with `lychee-pc`:
+
+- `/etc/default/grub.d/lychee.cfg` chooses the theme and the background, unless `/etc/default/grub` has its own, and names the system *Lychee Desktop GNU/Linux* in the menu. Only there: the folder of the signed boot files must be called `debian`, so the list of systems of the computer itself (UEFI) still says *debian*.
+- `/etc/grub.d/06_lychee` gives the lines *Loading Linux …* after the menu GRUB's own font. With Secure Boot GRUB loads no other font at all; the menu fits with that one too.
+- Plymouth takes its theme from `plymouthd.defaults`. `lychee-pc` puts Debian's file aside with `dpkg-divert` and brings its own; a choice in `/etc/plymouth/plymouthd.conf` still goes first.
+- The text console greets as *Lychee Desktop* (`boot/console`, a drop-in for `getty@.service`; `/etc/issue` and `os-release` stay Debian's, since programs read those) and starts after the login screen, the first time only when the screen has really left tty1, so that it does not flash by before it.
+- `packaging/pc.maintscript` makes a new menu and initramfs, only when the look has changed, and gives Debian's look back when the package goes.
+
+**Tested before it is published.** `.github/workflows/iso.yml` builds the ISO and installs it in virtual machines, at the same time, without a network (`tools/iso-test.py`): with Secure Boot, on an old computer with a BIOS, next to another system that must still start afterwards, and with the menu entry for simple graphics. The test looks whether the start menu has the look of Lychee, clicks through the real installer, starts the installed computer, looks whether everything is in order, makes the first person through Setup's helper and logs in. The ISO has nothing in it for the test: the virtual machine gives systemd a root shell on its serial port (a *credential* through SMBIOS). Only when all of this works does the ISO go under the release. A pull request that changes the installer is tested in the same way.
+
+*Not tried:* next to a real Windows.
+
 ---
 
 ## 6. Structure of the code
@@ -572,6 +621,8 @@ LycheeDesktop/
 │   ├── greeter/            the login screen
 │   ├── market/             Market (QML + Python)
 │   └── music/              Music: radio, your own music, media servers
+├── boot/                   the look of a starting PC: start menu (GRUB), start picture (Plymouth), text console
+├── installer/              the USB stick for PCs: Calamares, its look, the files that are only on the stick
 ├── packaging/              the packages (pi.files and pc.files: what goes in lychee-pi and lychee-pc), the package repository and the installer
 ├── tools/                  helper scripts for the test Pi
 ├── docs/                   this document and more

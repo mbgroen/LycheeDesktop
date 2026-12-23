@@ -85,6 +85,16 @@ install -D -m 644 "$src/session/lychee-vnc.service" "$pc/usr/lib/systemd/system/
 install -D -m 644 "$src/session/lychee-vnc.sysusers" "$pc/usr/lib/sysusers.d/lychee-vnc.conf"
 rm -f "$share/session/lychee-vnc.service" "$share/session/lychee-vnc.sysusers"
 
+# The start menu and the picture while a PC starts (made by tools/boot-look.sh)
+mkdir -p "$pc/usr/share/grub/themes/lychee" "$pc/usr/share/plymouth/themes/lychee"
+install -m 644 "$src"/boot/grub/*.png "$src"/boot/grub/*.pf2 "$src/boot/grub/theme.txt" "$pc/usr/share/grub/themes/lychee/"
+install -m 644 "$src"/boot/plymouth/lychee.* "$src"/boot/plymouth/*.png "$pc/usr/share/plymouth/themes/lychee/"
+install -m 644 "$src/boot/plymouth/plymouthd.defaults" "$pc/usr/share/plymouth/"
+install -D -m 644 "$src/boot/grub/lychee.cfg" "$pc/etc/default/grub.d/lychee.cfg"
+install -D -m 755 "$src/boot/grub/06_lychee" "$pc/etc/grub.d/06_lychee"
+install -D -m 644 "$src/boot/console/issue" "$pc/usr/share/lychee/issue"
+install -D -m 644 "$src/boot/console/10-lychee.conf" "$pc/usr/lib/systemd/system/getty@.service.d/10-lychee.conf"
+
 # Automatic updates (Market, Updates turns them on)
 for unit in lychee-update.service lychee-update.timer; do
     install -D -m 644 "$src/session/$unit" "$root/usr/lib/systemd/system/$unit"
@@ -182,7 +192,11 @@ control "$pi" pi.control.in
 conffiles "$pi"
 pack "$pi" lychee-pi
 
-control "$pc" pc.control.in   # nothing in /etc, so no conffiles
+control "$pc" pc.control.in
+conffiles "$pc"
+for script in preinst postinst postrm; do
+    install -m 755 "$src/packaging/pc.maintscript" "$pc/DEBIAN/$script"
+done
 pack "$pc" lychee-pc
 
 # The metapackage of the basic apps: only its control file and the copyright

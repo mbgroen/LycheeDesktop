@@ -1,0 +1,5 @@
+---
+type:       "job"
+name:       "lychee"
+interface:  "python"
+script:     "main.py"

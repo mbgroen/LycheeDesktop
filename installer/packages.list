@@ -1,0 +1,35 @@
+# What the stick needs next to Lychee itself (which install.sh of the package installs).
+# Those under "Only on the stick" go again when Lychee is installed (lychee-installed).
+
+# Only on the stick
+live-boot
+live-config
+live-config-systemd
+user-setup
+calamares
+squashfs-tools
+
+# Also on the installed computer: what Debian's own installer always gives
+! Packages Priority standard
+zstd
+sudo
+curl
+rsync
+ca-certificates
+# For the switch in Settings → Remote access, also without internet. Off, and without keys (build-iso.sh)
+openssh-server
+# Other systems on the same disk, and making room next to them
+os-prober
+ntfs-3g
+parted
+# Windows of Qt programs on Wayland (Calamares)
+qt6-wayland
+qt6-svg-plugins
+# Starting the computer: both kinds; lychee-installed adds the one that is needed
+grub2-common
+ucf
+grub-pc-bin
+grub-efi-amd64-bin
+grub-efi-amd64-signed
+shim-signed
+efibootmgr

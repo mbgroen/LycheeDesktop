@@ -8,10 +8,17 @@
 # without the chip (WLR_RENDERER=pixman): slower, but everything works. The next login
 # tries the chip again, so a new driver or firmware needs no setting.
 #
+# With lychee.graphics=simple on the command line of the kernel (a choice in the menu of the
+# USB stick) everything is drawn without the chip from the start, the apps too.
+#
 # Your own choice, WLR_RENDERER in ~/.config/labwc/environment, comes first.
 
 # NVIDIA's own driver, for who installed it, shows no pointer otherwise
 [ ! -d /sys/module/nvidia_drm ] || export WLR_NO_HARDWARE_CURSORS="${WLR_NO_HARDWARE_CURSORS:-1}"
+
+if grep -qsw 'lychee.graphics=simple' /proc/cmdline; then
+    export WLR_RENDERER="${WLR_RENDERER:-pixman}" LIBGL_ALWAYS_SOFTWARE=1
+fi
 
 say() { logger -t lychee-graphics -- "$1" 2>/dev/null; echo "lychee-graphics: $1" >&2; }
 

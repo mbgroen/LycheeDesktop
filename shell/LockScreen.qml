@@ -35,7 +35,8 @@ Scope {
     }
 
     function lock() {
-        if (keep.locked) return;
+        // Never on the stick of the installer: nobody knows the password there
+        if (keep.locked || Computer.stick) return;
         ShellState.compassOpen = false;
         ShellState.quickOpen = false;
         ShellState.calendarOpen = false;

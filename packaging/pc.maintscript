@@ -1,0 +1,32 @@
+#!/bin/sh
+# preinst, postinst and postrm of lychee-pc: the start menu (GRUB) and the picture while the
+# computer starts (Plymouth) get the look of Lychee, and the one they had when it goes.
+set -e
+defaults=/usr/share/plymouth/plymouthd.defaults
+stamp=/var/lib/lychee/boot-look
+
+# A computer that cannot make its menu now keeps the old one: no reason to stop the package.
+# While the USB stick is made there is no grub.cfg yet.
+renew() {
+    if [ -s /boot/grub/grub.cfg ] && command -v update-grub >/dev/null; then update-grub || true; fi
+    if command -v update-initramfs >/dev/null; then update-initramfs -u || true; fi
+}
+
+case "$(basename "$0" | sed 's/.*\.//') $1" in
+  "preinst install"|"preinst upgrade")
+    dpkg-divert --package lychee-pc --divert "$defaults.debian" --rename --add "$defaults" ;;
+  "postinst configure")
+    # Only when something has changed: it takes a while
+    look="$(cat /usr/share/plymouth/themes/lychee/* "$defaults" /usr/share/grub/themes/lychee/* \
+        /etc/default/grub.d/lychee.cfg /etc/grub.d/06_lychee 2>/dev/null | sha256sum | cut -d' ' -f1)"
+    if [ "$(cat "$stamp" 2>/dev/null)" != "$look" ]; then
+        renew
+        mkdir -p "$(dirname "$stamp")"
+        echo "$look" > "$stamp"
+    fi ;;
+  "postrm remove")
+    dpkg-divert --package lychee-pc --rename --remove "$defaults"
+    rm -f "$stamp"
+    renew ;;
+esac
+exit 0
