@@ -29,13 +29,14 @@ from pathlib import Path
 
 SLOW = float(os.environ.get("LYCHEE_SLOW", "1"))
 OVMF = Path(os.environ.get("LYCHEE_OVMF", "/usr/share/OVMF"))
+# It greets when it really listens, and takes one line at a time: half a line, typed too early,
+# must not leave it waiting for the other quote
 SHELL = """[Unit]
 Description=Shell for the test
 DefaultDependencies=no
 After=systemd-user-sessions.service
 [Service]
-ExecStartPre=/bin/echo LYCHEE-SHELL
-ExecStart=/bin/bash --noprofile --norc
+ExecStart=/bin/bash --noprofile --norc -c 'stty -echo; echo LYCHEE-SHELL; while read -r line; do eval "$$line"; done'
 StandardInput=tty-force
 StandardOutput=tty
 StandardError=null
@@ -343,7 +344,7 @@ def choose_beside(m):
 
 # The first choice on the page of the disks (on an empty disk that is Erase disk, next to
 # another system Install alongside), on the screen of 1280×800, read from its pictures
-FIRST = (312 / 1280, 196 / 800)
+FIRST = (334 / 1280, 187 / 800)
 
 
 def whole(args, firmware):
