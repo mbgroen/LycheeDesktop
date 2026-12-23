@@ -76,5 +76,6 @@
   "Every day, in the background. The bootloader is only updated when you choose Update all or Update system.": "Elke dag, op de achtergrond. De bootloader wordt alleen bijgewerkt als je Alles bijwerken of Systeem bijwerken kiest.",
   "Updates wait until this computer keeps changes again.": "Updates wachten tot deze computer wijzigingen weer bewaart.",
   "This computer forgets all changes at every restart, so updates would be gone too. To install them, turn that off in Settings → Performance and restart.": "Deze computer vergeet alle wijzigingen bij elke herstart, dus updates zouden ook weer weg zijn. Wil je ze installeren, zet dat dan uit in Instellingen → Prestaties en herstart.",
-  "This computer forgets that at the next restart.": "Bij de volgende herstart vergeet deze computer dat weer."
+  "This computer forgets that at the next restart.": "Bij de volgende herstart vergeet deze computer dat weer.",
+  "Lychee runs from the USB stick or DVD, so updates would be gone at the next restart. Install it first.": "Lychee draait vanaf de USB-stick of dvd, dus updates zouden na de volgende herstart weer weg zijn. Installeer het eerst."
 }

@@ -758,5 +758,10 @@
   "Saturday": "Zaterdag",
   "Sunday": "Zondag",
   "Mouse": "Muis",
-  "The computer's address with a QR code is in the quick panel, under Remote access.": "Het adres van de computer met een QR-code staat in het snelpaneel, onder Op afstand."
+  "The computer's address with a QR code is in the quick panel, under Remote access.": "Het adres van de computer met een QR-code staat in het snelpaneel, onder Op afstand.",
+  "SSD": "SSD",
+  "Hard disk": "Harde schijf",
+  "Disk": "Schijf",
+  "USB stick or DVD": "USB-stick of dvd",
+  "Lychee runs from the USB stick or DVD, so what you change here is gone at the next restart.": "Lychee draait vanaf de USB-stick of dvd, dus wat je hier verandert is weg na de volgende herstart."
 }

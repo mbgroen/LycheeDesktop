@@ -1,0 +1,90 @@
+// The picture while a PC starts and turns off: the landscape and the logo, as on the login
+// screen that follows, with three dots that breathe. It can also ask the password of an
+// encrypted disk, and shows messages (a disk check, for example).
+
+Window.SetBackgroundTopColor(0.984, 0.929, 0.910);
+Window.SetBackgroundBottomColor(0.494, 0.180, 0.290);
+
+landscape = Image("background.png");
+logo = Image("logo.png");
+dot = Image("dot.png");
+
+// Every screen has its own landscape, that fills it from the bottom
+for (n = 0; Window.GetWidth(n) > 0; n++) {
+    width = Window.GetWidth(n);
+    height = Window.GetHeight(n);
+    scale = Math.Max(width / landscape.GetWidth(), height / landscape.GetHeight());
+    back[n].image = landscape.Scale(landscape.GetWidth() * scale, landscape.GetHeight() * scale);
+    back[n].sprite = Sprite(back[n].image);
+    back[n].sprite.SetPosition(Window.GetX(n) + (width - back[n].image.GetWidth()) / 2, Window.GetY(n) + height - back[n].image.GetHeight(), -100);
+
+    size = Math.Int(Math.Min(width, height) * 0.16);
+    mark[n].image = logo.Scale(size, size);
+    mark[n].sprite = Sprite(mark[n].image);
+    mark[n].sprite.SetPosition(Window.GetX(n) + (width - size) / 2, Window.GetY(n) + height * 0.30 - size / 2, 10);
+
+    side = Math.Max(8, Math.Int(size * 0.09));
+    for (i = 0; i < 3; i++) {
+        dots[n][i] = Sprite(dot.Scale(side, side));
+        dots[n][i].SetPosition(Window.GetX(n) + width / 2 + (i - 1) * side * 2.2 - side / 2, Window.GetY(n) + height * 0.30 + size * 0.85, 10);
+    }
+}
+screens = n;
+
+time = 0;
+asking = 0;
+fun refresh() {
+    time++;
+    for (n = 0; n < screens; n++)
+        for (i = 0; i < 3; i++) {
+            if (asking) dots[n][i].SetOpacity(0);
+            else dots[n][i].SetOpacity(0.6 + 0.4 * Math.Sin(time / 9 - i * 0.9));
+        }
+}
+Plymouth.SetRefreshFunction(refresh);
+
+// ---- a password, for an encrypted disk
+middle = Window.GetX(0) + Window.GetWidth(0) / 2;
+line = Window.GetY(0) + Window.GetHeight(0) * 0.30 + Window.GetHeight(0) * 0.13;
+field.image = Image("field.png");
+field.sprite = Sprite();
+question = Sprite();
+message = Sprite();
+// Made here: what a function makes is gone when it ends
+for (i = 0; i < 18; i++) {
+    bullets[i] = Sprite(dot.Scale(10, 10));
+    bullets[i].SetPosition(middle - field.image.GetWidth() / 2 + 28 + i * 15, line + 34 + field.image.GetHeight() / 2 - 5, 20);
+    bullets[i].SetOpacity(0);
+}
+
+fun words(sprite, text, y) {
+    image = Image.Text(text, 0.110, 0.125, 0.200, 1, "Inter 13");
+    sprite.SetImage(image);
+    sprite.SetPosition(middle - image.GetWidth() / 2, y, 20);
+    sprite.SetOpacity(1);
+}
+fun ask(prompt, count) {
+    asking = 1;
+    words(question, prompt, line);
+    field.sprite.SetImage(field.image);
+    field.sprite.SetPosition(middle - field.image.GetWidth() / 2, line + 34, 15);
+    field.sprite.SetOpacity(1);
+    for (i = 0; i < 18; i++) {
+        if (i < count) bullets[i].SetOpacity(1);
+        else bullets[i].SetOpacity(0);
+    }
+}
+Plymouth.SetDisplayPasswordFunction(ask);
+fun normal() {
+    asking = 0;
+    question.SetOpacity(0);
+    field.sprite.SetOpacity(0);
+    for (i = 0; i < 18; i++) bullets[i].SetOpacity(0);
+}
+Plymouth.SetDisplayNormalFunction(normal);
+
+// ---- messages
+fun show(text) { words(message, text, Window.GetY(0) + Window.GetHeight(0) * 0.56); }
+fun hide(text) { message.SetOpacity(0); }
+Plymouth.SetDisplayMessageFunction(show);
+Plymouth.SetHideMessageFunction(hide);

@@ -1,0 +1,11 @@
+#!/bin/sh
+# Part of grub-mkconfig: the lines "Loading Linux …" after the start menu, dark on the
+# landscape of Lychee and in GRUB's own font (Inter is not made for a terminal).
+set -e
+[ "$GRUB_BACKGROUND" = /usr/share/grub/themes/lychee/background.png ] || exit 0
+cat <<'END'
+set gfxterm_font="GNU Unifont Regular 16"
+set color_normal=black/black
+set color_highlight=white/black
+export gfxterm_font color_normal color_highlight
+END

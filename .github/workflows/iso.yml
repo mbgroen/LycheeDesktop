@@ -10,6 +10,8 @@ on:
   pull_request:
     paths:
       - "installer/**"
+      - "boot/**"
+      - "packaging/pc.maintscript"
       - "session/lychee-graphics"
       - "tools/build-iso.sh"
       - "tools/iso-test.py"

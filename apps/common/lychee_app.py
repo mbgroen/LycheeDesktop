@@ -15,7 +15,7 @@ from pathlib import Path
 
 from PySide6.QtCore import (QFileSystemWatcher, QLocale, QObject, QProcess, Property, QTranslator,
                             QUrl, Signal, Slot)
-from PySide6.QtGui import QAccessible, QAccessibleEvent, QGuiApplication, QIcon
+from PySide6.QtGui import QAccessible, QAccessibleEvent, QGuiApplication, QIcon, QSurfaceFormat
 from PySide6.QtQml import QQmlApplicationEngine
 from PySide6.QtQuick import QQuickWindow   # noqa: F401  (so the windows of the engine are QQuickWindows here)
 from shiboken6 import delete
@@ -208,10 +208,16 @@ def forgets_changes():
     return [m.split()[2] for m in mounts if m.split()[1] == "/"][-1:] == ["overlay"]
 
 
+def on_stick():
+    """Lychee runs from the USB stick or DVD of the installer: that always forgets everything."""
+    return Path("/run/live/medium").is_dir()
+
+
 def helper_problem(err):
     """What a root helper answered, in words: some answers are a code."""
     return {
-        "overlay": _("This computer forgets changes at every restart. Turn that off first, in Settings → Performance."),
+        "overlay": _("This does not work while Lychee runs from the USB stick or DVD. Install it first.") if on_stick()
+        else _("This computer forgets changes at every restart. Turn that off first, in Settings → Performance."),
         "read-only": _("The boot partition can only be read. Settings → Performance can turn that off."),
     }.get(err, err)
 
@@ -325,6 +331,13 @@ class Theme(QObject):
 def make_app(name, desktop_id, icon):
     """The application object, with its name, icon and translations."""
     os.environ.setdefault("QT_QUICK_CONTROLS_STYLE", "Basic")
+    # Full colour. Without a real graphics chip (a virtual machine) Qt gets 16 bits otherwise: less
+    # smooth, and Mesa draws a window with an odd width slanted then
+    full = QSurfaceFormat.defaultFormat()
+    full.setRedBufferSize(8)
+    full.setGreenBufferSize(8)
+    full.setBlueBufferSize(8)
+    QSurfaceFormat.setDefaultFormat(full)
     app = QGuiApplication(sys.argv)
     app.setApplicationName(name)
     app.setDesktopFileName(desktop_id)

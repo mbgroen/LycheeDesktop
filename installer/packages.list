@@ -11,10 +11,13 @@ squashfs-tools
 
 # Also on the installed computer: what Debian's own installer always gives
 ! Packages Priority standard
+zstd
 sudo
 curl
 rsync
 ca-certificates
+# For the switch in Settings → Remote access, also without internet. Off, and without keys (build-iso.sh)
+openssh-server
 # Other systems on the same disk, and making room next to them
 os-prober
 ntfs-3g

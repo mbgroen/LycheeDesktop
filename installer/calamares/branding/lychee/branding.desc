@@ -18,7 +18,7 @@ strings:
     productUrl:          "https://github.com/mbgroen/LycheeDesktop"
     supportUrl:          "https://github.com/mbgroen/LycheeDesktop/blob/HEAD/docs/installing-on-a-pc.md"
 
-sidebar: widget
+sidebar: qml
 navigation: widget
 
 images:

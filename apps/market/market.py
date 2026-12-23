@@ -26,7 +26,7 @@ sys.path.insert(0, str(HERE.parent / "common"))
 from PySide6.QtCore import QObject, QProcess, Property, Signal, Slot  # noqa: E402
 
 from hardware import computer   # noqa: E402
-from lychee_app import (HELPERS, Theme, _, forgets_changes, helper_problem, load_window, make_app, system_languages,   # noqa: E402
+from lychee_app import (HELPERS, Theme, _, forgets_changes, helper_problem, load_window, on_stick, make_app, system_languages,   # noqa: E402
                         run_app, run_helper, time_format)
 
 CATALOGUE = Path("/var/lib/swcatalog/yaml")
@@ -479,6 +479,7 @@ class Market(QObject):
     autoUpdates = Property(bool, lambda self: self._system["auto"], notify=updatesChanged)
     lastAuto = Property("QVariant", lambda self: self._system["last"], notify=updatesChanged)
     forgets = Property(bool, lambda self: FORGETS, constant=True)
+    stick = Property(bool, lambda self: on_stick(), constant=True)
     checking = Property(bool, lambda self: self._checking, notify=updatesChanged)
 
     @Slot(bool)

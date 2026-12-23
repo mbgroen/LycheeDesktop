@@ -32,6 +32,8 @@ A Mac or Windows may say afterwards that it cannot read the stick. That is right
 
 Secure Boot can stay on.
 
+A virtual machine can start from `lychee-setup.iso` itself, as a DVD; so can a computer, from a DVD you burn it on.
+
 ## 3. Try it
 
 The desktop opens, with the installer in front. Close the installer to look around first: check that Wi-Fi (in the quick panel), sound and the touchpad work. What you change is forgotten when you turn the computer off. **Install Lychee** on the desktop opens the installer again.
@@ -48,7 +50,7 @@ A Wi-Fi network that you join here goes along to the installed computer.
 
    With more than one disk, look at the name and size at the top: that is the disk that changes.
 3. Check the summary and click **Install**. From here the disk is changed.
-4. After a few minutes it is ready. Click **Done** to restart, and take the stick out when the screen goes black.
+4. After a few minutes it is ready. Click **Done** to restart, and take the stick out when the screen goes black. Without the mark at **Restart now**, you stay on the desktop of the stick.
 
 Next to Windows: first turn off *Fast startup* and, when it is on, BitLocker (*Device encryption*) in Windows, or its part cannot be made smaller. This has not been tried yet with a real Windows.
 
@@ -58,7 +60,8 @@ On its first start the computer shows **Setup**: your language (the one of the i
 
 ## When something does not work
 
-- **The computer does not start from the stick.** Look in the settings of the computer (often F2 or Del while it starts) whether starting from USB is allowed. Write the stick again; the menu of the stick has **Check this USB stick for errors**.
+- **The start menu of the computer itself** (F12 and the like) calls Lychee *debian*. That is right: Secure Boot needs that name.
+- **The computer does not start from the stick.** Look in the settings of the computer (often F2 or Del while it starts) whether starting from USB is allowed. Write the stick again; the menu of the stick has **Check the installer for errors**.
 - **No Wi-Fi.** A few older Broadcom chips need a driver that is not on the stick. Use a cable or another Wi-Fi stick. Installing works without a network.
 - **The installer does not see the disk.** Some PCs have their disks in *RAID* or *Intel RST* mode. Set it to *AHCI* in the settings of the computer. An installed Windows may then not start any more.
 - **Not offered:** encrypting the disk, and dividing it by hand. For those, install Debian 13 without a desktop with [Debian's own installer](https://www.debian.org/distrib/) and then [add Lychee](../README.md#on-a-pc-beta).

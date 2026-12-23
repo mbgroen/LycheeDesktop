@@ -291,6 +291,13 @@ def installed(m, firmware):
     check(m.run("grep -qx LANG=en_US.UTF-8 /etc/default/locale && locale -a | grep -qi en_US.utf8")[0] == 0, "Setup has the language of the installer")
     check(m.run("dpkg -s lychee-desktop lychee-pc lychee-apps firmware-iwlwifi firmware-realtek firmware-amd-graphics | grep -c 'ok installed' | grep -qx 6")[0] == 0,
           "Lychee, its apps and the firmware are there")
+    check("menuentry 'Lychee Desktop GNU/Linux'" in m.out_of("grep '^menuentry' /boot/grub/grub.cfg")
+          and m.run("grep -q themes/lychee/theme.txt /boot/grub/grub.cfg")[0] == 0, "the start menu is that of Lychee")
+    check(m.run("lsinitramfs /boot/initrd.img-* | grep -q plymouth/themes/lychee/lychee.script")[0] == 0, "and so is the picture while it starts")
+    check(m.run("systemctl cat getty@tty2.service | grep -q share/lychee/issue && grep -q '^Lychee Desktop' /usr/share/lychee/issue")[0] == 0,
+          "the text console greets as Lychee")
+    check(m.run("test -x /usr/sbin/sshd && ! systemctl is-enabled -q ssh.service ssh.socket && ! ls /etc/ssh/ssh_host_*")[0] == 0,
+          "SSH is there for the switch in Settings: off, and without keys")
     sources = m.out_of("cat /etc/apt/sources.list /etc/apt/sources.list.d/* | grep -v '^#'")
     check(all(x in sources for x in ("trixie-security", "trixie-updates", "trixie-backports", "LycheeDesktop/apt", "non-free-firmware"))
           and "file:" not in sources and "cdrom" not in sources, "updates come from Debian and Lychee", sources)
@@ -339,13 +346,29 @@ def choose_beside(m):
     time.sleep(2 * SLOW)
     m.picture("disks-beside")
     # The bar of the disk is somewhere at the bottom; its large part is that of the other system
-    for y in range(480, 620, 12):
+    for y in range(456, 600, 12):
         m.click(0.75, y / 800)
 
 
 # The first choice on the page of the disks (on an empty disk that is Erase disk, next to
 # another system Install alongside), on the screen of 1280×800, read from its pictures
-FIRST = (334 / 1280, 187 / 800)
+FIRST = (340 / 1280, 191 / 800)
+# On the last page: Restart now, and Done
+RESTART = (690 / 1280, 462 / 800)
+DONE = (1101 / 1280, 648 / 800)
+
+
+def finish(m, restart):
+    """The last page. It does what its box says: restart at once, or leave the stick running."""
+    if not restart:
+        m.click(*RESTART)
+        m.picture("no-restart")
+    m.click(*DONE)
+    if not restart:
+        m.until("! pgrep -x calamares", 30, "Done closes the installer")
+        check(not m.ended(15) and m.run("true")[0] == 0, "without Restart now, the stick stays on")
+        m.run("systemctl --no-block reboot", 5)
+    check(m.ended(90), "Restart now restarts" if restart else "the stick turns off for the restart")
 
 
 def whole(args, firmware):
@@ -356,10 +379,12 @@ def whole(args, firmware):
         m.picture("menu")
         open_installer(m)
         install(m, erase)
-        m.run("systemctl --no-block reboot", 5)
-        check(m.ended(90), "the stick turns off for the restart")
+        finish(m, restart=firmware != "bios")
         m.stop()
         m = Machine(args.out, disk, firmware)
+        for i in range(1, 9):      # the start menu, "Loading …" and the picture after it
+            time.sleep(1.5)
+            m.picture(f"start-{i}")
         installed(m, firmware)
         set_up(m)
         m.stop()

@@ -11,11 +11,11 @@ Item {
     readonly property bool dutch: Qt.locale().name.startsWith("nl")
     readonly property var texts: dutch ? [
         ["Lychee komt op je computer", "Dit duurt een paar minuten. Je hebt er geen internet voor nodig."],
-        ["Daarna start je opnieuw op", "Haal de USB-stick eruit als het scherm zwart wordt."],
+        ["Daarna start je opnieuw op", "Startte je van een USB-stick of dvd? Haal die eruit als het scherm zwart wordt."],
         ["Setup helpt je op weg", "Je kiest je taal, toetsenbord, wifi en thema, en maakt je eigen account."]
     ] : [
         ["Lychee is coming to your computer", "This takes a few minutes. It needs no internet."],
-        ["Then you restart", "Take the USB stick out when the screen goes black."],
+        ["Then you restart", "Did you start from a USB stick or DVD? Take it out when the screen goes black."],
         ["Setup helps you on your way", "You choose your language, keyboard, Wi-Fi and theme, and make your own account."]
     ]
     property int page: 0

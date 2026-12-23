@@ -78,7 +78,7 @@ laptop = look({"sys/class/dmi/id/sys_vendor": "Dell Inc.", "sys/class/dmi/id/pro
                "sys/class/hwmon/hwmon3/fan1_input": "0", **device(0, switches=(0,)), **touchpad})
 check("a laptop has it all, but nothing of a Pi", laptop, {
     "name": "Dell Inc. Latitude E6420", "kind": "laptop", "pi": "", "generation": 0, "pi5": False, "gpio": False,
-    "bootloader": False, "nvmeBoot": False, "battery": True, "lid": True, "backlight": True, "touchpad": True, "fan": True})
+    "bootloader": False, "nvmeBoot": False, "battery": True, "lid": True, "backlight": True, "touchpad": True, "fan": True, "sensor": ""})
 check("a PC with a wireless mouse has no battery",
       look({"sys/class/power_supply/hidpp_battery_0/type": "Battery",
             "sys/class/power_supply/hidpp_battery_0/scope": "Device"})["battery"], False)
@@ -95,7 +95,15 @@ dmi = "sys/class/dmi/id/"
 check("a ThinkPad by its name", look({dmi + "sys_vendor": "LENOVO", dmi + "product_name": "20L5CTO1WW",
                                       dmi + "product_version": "ThinkPad T480"})["name"], "LENOVO ThinkPad T480")
 check("the maker is not said twice", look({dmi + "sys_vendor": "HP", dmi + "product_name": "HP EliteBook 840"})["name"], "HP EliteBook 840")
+check("a virtual computer", look({dmi + "sys_vendor": "QEMU", dmi + "product_name": "Standard PC (Q35 + ICH9, 2009)"})["name"], "Virtual computer (QEMU)")
 check("a home-built PC", look({dmi + "sys_vendor": "To Be Filled By O.E.M.", dmi + "product_name": "System Product Name"})["name"], "PC")
+zone, chip = "sys/class/thermal/thermal_zone", "sys/class/hwmon/hwmon"
+check("temperature: a Pi", look({zone + "0/type": "cpu-thermal", zone + "0/temp": "51000"})["sensor"], "/sys/class/thermal/thermal_zone0/temp")
+check("temperature: Intel, not the BIOS", look({zone + "0/type": "acpitz", zone + "0/temp": "25000", zone + "3/type": "x86_pkg_temp",
+                                                zone + "3/temp": "48000"})["sensor"], "/sys/class/thermal/thermal_zone3/temp")
+check("temperature: AMD, not the BIOS", look({zone + "0/type": "acpitz", zone + "0/temp": "25000", chip + "2/name": "k10temp",
+                                              chip + "2/temp1_input": "44000"})["sensor"], "/sys/class/hwmon/hwmon2/temp1_input")
+check("temperature: a sensor that does not work", look({zone + "0/type": "acpitz", zone + "0/temp": "0"})["sensor"], "")
 nothing = look({})
 check("nothing to be found: a plain PC", nothing, hardware.NOTHING)
 

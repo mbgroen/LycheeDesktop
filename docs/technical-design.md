@@ -115,7 +115,7 @@ The scripts choose by looking whether PiXtrix is there, so on a Pi nothing chang
 | Wi-Fi country | `/etc/modprobe.d/lychee-wifi.conf`, and `iw reg set` for now |
 | Log in automatically | `autologin-user` in `/etc/lightdm/lightdm.conf`, always as a line of its own, so that it wins from the files in `lightdm.conf.d`; for the console a drop-in of `getty@tty1` |
 | Desktop or console | The default target of systemd |
-| Picture while starting | The word `splash` in `/etc/default/grub`, then `update-grub`; when that fails the old file comes back. The picture is Debian's (Plymouth) |
+| Picture while starting | The word `splash` in `/etc/default/grub`, then `update-grub`; when that fails the old file comes back. The picture is ours (*Start menu and start picture*, §5.5) |
 | SSH | `ssh.service`. `openssh-server` is no dependency, because Debian turns it on as soon as it is installed: the switch installs it when it is not there |
 | VNC | `lychee-vnc.service` (below) |
 | The first person (`lychee-setup user`) | `useradd`, in the groups Debian's installer gives its first person, and `sudo` |
@@ -481,7 +481,7 @@ It depends on `raspi-config-core`, `raspi-utils-core`, `bluez-firmware` and `pyt
 
 `lychee-desktop` *depends* on `lychee-pi | lychee-pc` of exactly its own version and those two on `lychee-desktop` of that version, so the two never get out of step. Depends and not Recommends, because `apt-get upgrade` never installs a new package: with a recommendation it would take Pi Lab and the helpers away. Market never removes `lychee-pi` or `lychee-pc`.
 
-**`lychee-pc`** (1.9.0) holds what only a PC needs: the list `packaging/pc.files`, `lychee-netmove`, `lychee-config`, `lychee-graphics` and `lychee-vnc` with its service (§2.1), and as dependencies the packages of Debian that take the place of those of Raspberry Pi OS (table in §2.1). It recommends the firmware of common hardware. It cannot be installed next to `lychee-pi`. It has no sudo rules: `lychee-system` and `lychee-access` run `lychee-config`.
+**`lychee-pc`** (1.9.0) holds what only a PC needs: the list `packaging/pc.files`, `lychee-netmove`, `lychee-config`, `lychee-graphics` and `lychee-vnc` with its service (§2.1), the look of the start menu and the start picture (§5.5), and as dependencies the packages of Debian that take the place of those of Raspberry Pi OS (table in §2.1). It recommends the firmware of common hardware. It cannot be installed next to `lychee-pi`. It has no sudo rules: `lychee-system` and `lychee-access` run `lychee-config`.
 
 **`lychee-apps`** is a metapackage: it holds no files of its own and only *recommends* Chromium (with `rpi-chromium-mods`), Mousepad, VLC and Geany or VS Code. Recommends rather than depends, so removing one app does not remove `lychee-apps` and leave the others to `apt autoremove`. Files (PCManFM) and the terminal (LXTerminal) come with `rpd-common`, which the desktop depends on. Who does not want the apps installs `lychee-desktop` with `--no-install-recommends` (which leaves out the other recommendations too) or removes `lychee-apps`.
 
@@ -576,6 +576,8 @@ Both are packages of Debian 13 (Calamares 3.3.14, `live-build` 20250505). A thir
 - `live-config/1200-lychee`: the screen never locks (nobody knows the password) and stays on.
 - No automatic updates in the memory of the stick (a condition on the timers).
 
+`openssh-server` is on the stick too, so that the switch in Settings → Remote access also works without internet. It is off and has no keys: the switch makes them, so every computer has its own. Settings and Market see that they run from a stick (`on_stick()` in `lychee_app.py`) and say that changes are gone at the next restart.
+
 The menu of the stick is GRUB for BIOS and UEFI, with Debian's signed files for Secure Boot. Its second entry, *simple graphics*, gives the kernel `lychee.graphics=simple nouveau.noaccel=1`: `lychee-graphics` (§2.1) then lets labwc and the apps draw with the processor from the start, and `lychee-installed` puts the same words in the start menu of the installed computer. The usual `nomodeset` is of no use here: Debian's kernel has no driver for a plain screen (`simpledrm`), and labwc needs one.
 
 **The installer.** Calamares shows three pages: language, disk and summary. On the page of the disk you can erase a disk, install next to another system, or replace a partition; always ext4. A whole disk gets a swap partition; in the other two cases Calamares makes none, and `lychee-installed` makes a swap file, as large as the memory, but at most 4 GiB and a tenth of the free space. Dividing by hand and encryption are switched off (`partition.conf`), because we show only what works.
@@ -587,7 +589,15 @@ After copying comes our own step (`installer/live/usr/lib/calamares/modules/lych
 3. A new initramfs and start menu, with the other systems on the computer in it.
 4. A check that nobody can log in, so that Setup starts.
 
-**The look** comes from what Lychee has: `installer/look.py` makes the colours, the pictures and the menu of the stick from `themes/themes.json`, `Landscape.qml` and the logo, and while copying Calamares shows the landscape itself.
+**The look** comes from what Lychee has: `installer/look.py` makes the colours, the pictures and the menu of the stick from `themes/themes.json`, `Landscape.qml` and the logo, and while copying Calamares shows the landscape itself. The list of steps is our own (`calamares-sidebar.qml`), the buttons and the card are a style sheet (`stylesheet.qss`). The colours of the partitions and a few icons are fixed inside Calamares: `installer/repaint/repaint.py` changes them in its files while the ISO is built, and stops the build when Calamares is not the version it knows. Calamares is only on the stick, so nothing changed stays on the computer.
+
+**Start menu and start picture.** `boot/` has a theme for GRUB and one for Plymouth, with the landscape and the logo; `tools/boot-look.sh` makes their pictures and fonts (in Docker), and both are in the repository. The menu of the stick uses the same theme. On every PC they come with `lychee-pc`:
+
+- `/etc/default/grub.d/lychee.cfg` chooses the theme and the background, unless `/etc/default/grub` has its own, and names the system *Lychee Desktop GNU/Linux* in the menu. Only there: the folder of the signed boot files must be called `debian`, so the list of systems of the computer itself (UEFI) still says *debian*.
+- `/etc/grub.d/06_lychee` gives the lines *Loading Linux …* after the menu GRUB's own font. With Secure Boot GRUB loads no other font at all; the menu fits with that one too.
+- Plymouth takes its theme from `plymouthd.defaults`. `lychee-pc` puts Debian's file aside with `dpkg-divert` and brings its own; a choice in `/etc/plymouth/plymouthd.conf` still goes first.
+- The text console greets as *Lychee Desktop* (`boot/console`, a drop-in for `getty@.service`; `/etc/issue` and `os-release` stay Debian's, since programs read those) and starts after the login screen, so that it does not flash by before it.
+- `packaging/pc.maintscript` makes a new menu and initramfs, only when the look has changed, and gives Debian's look back when the package goes.
 
 **Tested before it is published.** `.github/workflows/iso.yml` builds the ISO and installs it in virtual machines, at the same time, without a network (`tools/iso-test.py`): with Secure Boot, on an old computer with a BIOS, next to another system that must still start afterwards, and with the menu entry for simple graphics. The test clicks through the real installer, starts the installed computer, looks whether everything is in order, makes the first person through Setup's helper and logs in. The ISO has nothing in it for the test: the virtual machine gives systemd a root shell on its serial port (a *credential* through SMBIOS). Only when all of this works does the ISO go under the release. A pull request that changes the installer is tested in the same way.
 
@@ -611,6 +621,7 @@ LycheeDesktop/
 │   ├── greeter/            the login screen
 │   ├── market/             Market (QML + Python)
 │   └── music/              Music: radio, your own music, media servers
+├── boot/                   the look of a starting PC: start menu (GRUB), start picture (Plymouth), text console
 ├── installer/              the USB stick for PCs: Calamares, its look, the files that are only on the stick
 ├── packaging/              the packages (pi.files and pc.files: what goes in lychee-pi and lychee-pc), the package repository and the installer
 ├── tools/                  helper scripts for the test Pi

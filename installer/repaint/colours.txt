@@ -1,0 +1,12 @@
+#2980b9 #8E9BC8 what is on the disk already, one after another
+#27ae60 #86B3A6
+#c9ce3b #B7A3CF
+#3daee9 #A3B4C9
+#9b59b6 #CDA88F
+#c0392b @ACCENT@ new: Lychee, and what comes with it
+#f39c1f @HILL1@
+#f1b7bc @HILL3@
+#fed999 @HILL2@
+#777777 #D5D6E0 free
+#aaaaaa #E4E5EC an extended partition
+#4d4151 #6B5A72 a disk that cannot be read

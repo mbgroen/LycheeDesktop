@@ -91,11 +91,12 @@ PanelWindow {
                     spacing: 10
                     Tile {
                         width: (parent.width - 10) / 2
-                        icon: !Wifi.enabled ? Icons.wifiOff : Wifi.current ? Icons.wifi : Wifi.wiredConnected ? Icons.cable : Icons.wifiOff
-                        title: "Wi-Fi"
+                        icon: Wifi.none ? (Wifi.wiredConnected ? Icons.cable : Icons.wifiOff)
+                            : !Wifi.enabled ? Icons.wifiOff : Wifi.current ? Icons.wifi : Wifi.wiredConnected ? Icons.cable : Icons.wifiOff
+                        title: Wifi.none ? I18n.tr("Network") : "Wi-Fi"
                         subtitle: Wifi.summary
-                        on: Wifi.enabled
-                        expandable: true
+                        on: Wifi.none ? Wifi.wiredConnected : Wifi.enabled
+                        expandable: !Wifi.none
                         expanded: ShellState.wifiListOpen
                         onExpand: { ShellState.soundOpen = false; ShellState.remoteOpen = false; ShellState.bluetoothOpen = false; ShellState.wifiListOpen = !ShellState.wifiListOpen; }
                     }
@@ -766,9 +767,9 @@ PanelWindow {
                             Repeater {
                                 model: [
                                     [SystemInfo.cpu + "%", I18n.tr("Processor")],
-                                    [SystemInfo.temperature + "°C", I18n.tr("Temperature")],
+                                    Computer.sensor ? [SystemInfo.temperature + "°C", I18n.tr("Temperature")] : null,
                                     [Health.format(SystemInfo.memUsed, 1) + " GB", I18n.tr("of %1 GB memory").arg(Math.round(SystemInfo.memTotal))],
-                                    [Health.clockMHz >= 1000 ? Health.format(Health.clockMHz / 1000, 1) + " GHz" : Health.clockMHz + " MHz", I18n.tr("Clock speed")],
+                                    Health.clockMHz > 0 ? [Health.clockMHz >= 1000 ? Health.format(Health.clockMHz / 1000, 1) + " GHz" : Health.clockMHz + " MHz", I18n.tr("Clock speed")] : null,
                                     Health.fanRpm >= 0 ? [Health.fanRpm === 0 ? I18n.tr("Quiet") : I18n.tr("%1 rpm").arg(Health.fanRpm), I18n.tr("Fan")] : null,
                                     Health.watts >= 0
                                         ? ["≈ " + Health.format(Health.watts, 1) + " W", I18n.tr("Power use") + (Health.supplyVolts > 0 ? " · " + Health.format(Health.supplyVolts, 2) + " V" : "")]

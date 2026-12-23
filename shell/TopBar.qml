@@ -97,11 +97,13 @@ PanelWindow {
         }
         Row {
             id: temp
+            visible: Computer.sensor !== "" || Health.level > 0
             spacing: 3
             anchors.verticalCenter: parent.verticalCenter
             readonly property color tint: Health.level === 2 ? "#C93C3C" : Health.level === 1 ? "#B7791F" : Theme.accentDark
             Icon { path: Health.level > 0 ? Icons.warning : Icons.thermometer; color: parent.tint; size: 16 }
             Text {
+                visible: Computer.sensor !== ""
                 text: SystemInfo.temperature + "°"
                 font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold }
                 color: parent.tint
@@ -121,7 +123,8 @@ PanelWindow {
             Icon {
                 anchors.centerIn: parent
                 size: 17
-                path: !Wifi.enabled ? Icons.wifiOff
+                path: Wifi.none ? (Wifi.wiredConnected ? Icons.cable : Icons.wifiOff)
+                    : !Wifi.enabled ? Icons.wifiOff
                     : wifi.bars === 3 ? Icons.wifi : wifi.bars === 2 ? Icons.wifi2 : wifi.bars === 1 ? Icons.wifi1
                     : Wifi.wiredConnected ? Icons.cable : Icons.wifiOff
                 opacity: Wifi.enabled && !Wifi.current && !Wifi.wiredConnected ? 0.45 : 1
@@ -183,6 +186,7 @@ PanelWindow {
         if (key === "temp")
             return I18n.tr("Temperature %1 °C").arg(SystemInfo.temperature) + (Computer.isPi ? " · " + Health.summary : "");
         if (key === "wifi") {
+            if (Wifi.none) return Wifi.wiredConnected ? I18n.tr("Connected by cable") : I18n.tr("Not connected");
             if (!Wifi.enabled) return I18n.tr("Wi-Fi is off");
             if (Wifi.current) return "Wi-Fi: " + Wifi.current.name + " · " + ["", I18n.tr("weak signal"), I18n.tr("fair signal"), I18n.tr("strong signal")][Wifi.bars(Wifi.current)];
             return Wifi.wiredConnected ? I18n.tr("Connected by cable") : I18n.tr("Wi-Fi: not connected");

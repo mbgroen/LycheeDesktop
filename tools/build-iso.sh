@@ -64,6 +64,8 @@ find "$files" \( -name __pycache__ -o -name .DS_Store \) -prune -exec rm -rf {} 
 chmod -R go-w,a+rX "$files"
 (cd "$files" && find usr etc -type f ! -path 'usr/share/lychee-installer/*') > "$work/list"
 mv "$work/list" "$files/usr/share/lychee-installer/files"
+mkdir -p "$files/tmp/lychee/repaint"
+cp -R look/repaint/. "$files/tmp/lychee/repaint/"
 cp "$deb" "$(beside lychee-pc)" "$(beside lychee-apps)" "$src/packaging/install.sh" "$files/tmp/lychee/"
 
 cat > config/hooks/normal/0100-lychee.hook.chroot <<'HOOK'
@@ -72,7 +74,14 @@ cat > config/hooks/normal/0100-lychee.hook.chroot <<'HOOK'
 set -e
 export DEBIAN_FRONTEND=noninteractive HOME=/root
 sh /tmp/lychee/install.sh /tmp/lychee/lychee-desktop_*_all.deb
+# The colours of the page of the disks (only on the stick: Calamares goes after installing)
+python3 -B /tmp/lychee/repaint/repaint.py /tmp/lychee/repaint
 rm -rf /tmp/lychee
+# SSH waits for the switch in Settings, which also makes keys: every computer its own
+systemctl disable ssh.service ssh.socket
+rm -f /etc/ssh/ssh_host_*
+# Comes along with Calamares, and has nothing to do here
+rm -f /usr/share/applications/kdesystemsettings.desktop /usr/share/applications/systemsettings.desktop
 # The menu entry of Calamares itself: ours takes its place
 rm -f /usr/share/applications/calamares.desktop
 echo lychee > /etc/hostname
