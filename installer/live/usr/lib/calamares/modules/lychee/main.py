@@ -1,6 +1,7 @@
 """Lychee's own step in Calamares, after the system has been copied to the disk: it takes
 the Wi-Fi networks of the stick along, and runs lychee-installed inside the new system."""
 import glob
+import locale
 import os
 import subprocess
 
@@ -33,6 +34,12 @@ def copy_networks(root):
             f.writelines(lines)
 
 
+def language():
+    """The language chosen in the installer ("nl", "pt_BR"), as the name of a locale: nl_NL.UTF-8."""
+    chosen = (libcalamares.globalstorage.value("localeConf") or {}).get("LANG") or "en_US"
+    return locale.normalize(chosen.split(".")[0]).split(".")[0].split("@")[0] + ".UTF-8"
+
+
 def run():
     storage = libcalamares.globalstorage
     root = storage.value("rootMountPoint")
@@ -42,7 +49,7 @@ def run():
         libcalamares.utils.warning(f"The Wi-Fi networks were not copied: {error}")
 
     command = ["chroot", root, "/usr/bin/env", "-i", "PATH=/usr/sbin:/usr/bin:/sbin:/bin", "HOME=/root", "LANG=C.UTF-8",
-               "sh", SCRIPT]
+               "sh", SCRIPT, language()]
     if storage.value("firmwareType") == "efi":
         command.append("efi")
     else:

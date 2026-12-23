@@ -288,6 +288,7 @@ def installed(m, firmware):
     if firmware == "secureboot":
         check("enabled" in m.out_of("mokutil --sb-state"), "started with Secure Boot")
     check(m.run("findmnt -n / && swapon --show --noheadings | grep -q .")[0] == 0, "the disk and the swap space are in use")
+    check(m.run("grep -qx LANG=en_US.UTF-8 /etc/default/locale && locale -a | grep -qi en_US.utf8")[0] == 0, "Setup has the language of the installer")
     check(m.run("dpkg -s lychee-desktop lychee-pc lychee-apps firmware-iwlwifi firmware-realtek firmware-amd-graphics | grep -c 'ok installed' | grep -qx 6")[0] == 0,
           "Lychee, its apps and the firmware are there")
     sources = m.out_of("cat /etc/apt/sources.list /etc/apt/sources.list.d/* | grep -v '^#'")
@@ -377,6 +378,7 @@ def beside(args):
     try:
         # Its first start makes it as large as the disk
         m.until("test $(df --output=size -BG / | tail -n1 | tr -dc 0-9) -gt 50 && touch /root/old-system && sync", 240, "the other system starts")
+        m.run("systemctl is-system-running --wait", 90)      # turning off halfway its start can hang
         m.run("systemctl --no-block poweroff", 5)
         check(m.ended(120), "the other system turns off")
         m.stop()

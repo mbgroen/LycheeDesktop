@@ -578,9 +578,9 @@ Both are packages of Debian 13 (Calamares 3.3.14, `live-build` 20250505). A thir
 
 The menu of the stick is GRUB for BIOS and UEFI, with Debian's signed files for Secure Boot. Its second entry, *simple graphics*, gives the kernel `lychee.graphics=simple nouveau.noaccel=1`: `lychee-graphics` (§2.1) then lets labwc and the apps draw with the processor from the start, and `lychee-installed` puts the same words in the start menu of the installed computer. The usual `nomodeset` is of no use here: Debian's kernel has no driver for a plain screen (`simpledrm`), and labwc needs one.
 
-**The installer.** Calamares shows three pages: language, disk and summary. On the page of the disk you can erase a disk, install next to another system, or replace a partition; always ext4, with a swap partition. Dividing by hand and encryption are switched off (`partition.conf`), because we show only what works.
+**The installer.** Calamares shows three pages: language, disk and summary. On the page of the disk you can erase a disk, install next to another system, or replace a partition; always ext4. A whole disk gets a swap partition; in the other two cases Calamares makes none, and `lychee-installed` makes a swap file, as large as the memory, but at most 4 GiB and a tenth of the free space. Dividing by hand and encryption are switched off (`partition.conf`), because we show only what works.
 
-After copying comes our own step (`installer/live/usr/lib/calamares/modules/lychee`). It takes the Wi-Fi networks of the stick along, readable for root only, and runs `lychee-installed` in the new system:
+After copying comes our own step (`installer/live/usr/lib/calamares/modules/lychee`). It takes the Wi-Fi networks of the stick along, readable for root only, and the language of the installer, which Setup then has filled in, and runs `lychee-installed` in the new system:
 
 1. The boot loader. `grub-pc` and `grub-efi-amd64` exclude each other, so both wait on the stick as packages, and the right one is installed; later updates of GRUB then work as usual. On UEFI, `grub-install` also writes the signed files to `EFI/BOOT`, for computers that forget their list of systems. Calamares' own step for this is not used: it puts an unsigned file there, which breaks Secure Boot.
 2. `live-boot`, `live-config`, Calamares and the files of the stick go (`files` lists them).

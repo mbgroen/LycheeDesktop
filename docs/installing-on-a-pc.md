@@ -54,7 +54,7 @@ Next to Windows: first turn off *Fast startup* and, when it is on, BitLocker (*D
 
 ## 5. Setup
 
-On its first start the computer shows **Setup**: your language, keyboard, time zone, Wi-Fi, theme, and your name and password. Then you log in, and Lychee is ready. Updates come in Market.
+On its first start the computer shows **Setup**: your language (the one of the installer is filled in), keyboard, time zone, Wi-Fi, theme, and your name and password. Then you log in, and Lychee is ready. Updates come in Market.
 
 ## When something does not work
 

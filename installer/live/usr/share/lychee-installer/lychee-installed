@@ -2,15 +2,15 @@
 # Makes the copy of the USB stick on the disk a system of its own. The step "lychee" of
 # Calamares runs it inside that system (chroot), without a network:
 #
-#   lychee-installed efi
-#   lychee-installed bios /dev/sda      the disk the computer starts from
+#   lychee-installed nl_NL.UTF-8 efi
+#   lychee-installed nl_NL.UTF-8 bios /dev/sda      the disk the computer starts from
 #
 # It installs the boot loader and takes away what belongs to the stick. After it the
 # computer has nobody who can log in, so it starts with Setup.
 set -eu
 export DEBIAN_FRONTEND=noninteractive
 here=/usr/share/lychee-installer
-kind="${1:-}" disk="${2:-}"
+language="${1:-}" kind="${2:-}" disk="${3:-}"
 ! grep -q "^live:" /etc/passwd || { echo "This is the stick itself." >&2; exit 1; }
 
 echo "==> The boot loader ($kind)"
@@ -39,11 +39,28 @@ case "$kind" in
     echo "grub-pc grub-pc/install_devices multiselect $lasting" | debconf-set-selections
     dpkg -i "$here"/debs/grub-pc_*.deb
     grub-install --target=i386-pc "$disk" ;;
-  *) echo "Usage: lychee-installed efi | bios DISK" >&2; exit 2 ;;
+  *) echo "Usage: lychee-installed LANGUAGE efi | bios DISK" >&2; exit 2 ;;
 esac
 for line in GRUB_DISABLE_OS_PROBER=false "GRUB_CMDLINE_LINUX_DEFAULT=\"$options\""; do
     grep -qx "$line" /etc/default/grub || { echo "/etc/default/grub does not have $line" >&2; exit 1; }
 done
+
+echo "==> The language"
+# Setup opens in the language of the installer, and asks for it
+grep -q "^$language UTF-8\$" /usr/share/i18n/SUPPORTED || language=en_US.UTF-8
+/usr/libexec/lychee/lychee-config do_change_locale "$language"
+
+# Next to another system the installer makes no swap space: then a file, as large as the memory,
+# but at most 4 GiB and a tenth of the free space
+if ! awk '$3 == "swap" { found = 1 } END { exit !found }' /etc/fstab; then
+    echo "==> A swap file"
+    memory="$(awk '/^MemTotal:/ { print int($2 / 1024) }' /proc/meminfo)"
+    size="$(df --output=avail -BM / | awk -v m="$memory" 'NR == 2 { s = int($1 / 10); if (m < s) s = m; if (s > 4096) s = 4096; print s }')"
+    fallocate -l "${size}M" /swapfile
+    chmod 600 /swapfile
+    mkswap /swapfile
+    echo "/swapfile none swap sw 0 0" >> /etc/fstab
+fi
 
 echo "==> Taking away what belongs to the stick"
 only="$(dpkg-query -W -f '${db:Status-Status} ${Package}\n' live-boot live-boot-initramfs-tools live-boot-doc live-config \
