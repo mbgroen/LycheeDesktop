@@ -39,7 +39,7 @@ The first plan was a distribution of its own, based on Debian. On 16 December 20
 
 ### 2.1 PCs and laptops (beta)
 
-Lychee Desktop will also run on PCs and laptops with an AMD64 (x86-64) processor. The first preparation is built (*Ask what the computer has*, below) and it has been tried on a laptop (*Lychee starts on Debian only*), and it installs with `install.sh` and the package `lychee-pc` (1.9.0, §5.1 and §5.2); the steps are in the [backlog](backlog.md#pc). Only 64-bit: Debian 13 has no installer for 32-bit PCs any more. The PC version belongs to **Lychee Desktop 2**.
+Lychee Desktop will also run on PCs and laptops with an AMD64 (x86-64) processor. The first preparation is built (*Ask what the computer has*, below) and it has been tried on a laptop (*Lychee starts on Debian only*), and it installs from a USB stick (1.12.0, §5.5), or on an existing Debian with `install.sh` and the package `lychee-pc` (1.9.0, §5.1 and §5.2); the steps are in the [backlog](backlog.md#pc). Only 64-bit: Debian 13 has no installer for 32-bit PCs any more. The PC version belongs to **Lychee Desktop 2**.
 
 **The base is a plain Debian 13 (trixie) without a desktop, with packages from Debian only** (decided on 22 December 2026). Raspberry Pi also publishes packages for PCs, and adding that source was the other choice (route A, to be tried first until then). It is not used:
 
@@ -554,6 +554,45 @@ The image keeps the first-start setup of Raspberry Pi OS (cloud-init), so Raspbe
 9. ◐ Image build: a first test image with `tools/build-image.sh` (0.6.0) starts and updates; a first start of its own (Setup) and faster packing (zstd, a shrunk image) done, and GitHub builds the image for every release; the list for Raspberry Pi Imager still to come
 10. Tests on a Pi 4 (4 GB) and a Pi 5, from a fresh card, with settings from Raspberry Pi Imager
 
+### 5.5 Installer on a USB stick
+
+An ISO for PCs (1.12.0): the stick starts the real Lychee desktop, to try it on this computer, with the installer in front. Installing copies that finished system to the disk, so it needs no network, and the first start continues in Setup (§3.3). For people: [Installing on a PC](installing-on-a-pc.md). The parts are in `installer/`, `tools/build-iso.sh` builds it.
+
+**Why `live-build` with Calamares** (looked into on 23 December 2026), and not Debian's own installer:
+
+| | `live-build` and Calamares (chosen) | Debian's installer |
+|---|---|---|
+| Trying first | Yes: you see whether graphics, Wi-Fi and sound work | No |
+| Without a network | The stick holds the finished system | Needs all 1500 packages with their lists on the stick, and installs them one by one |
+| Questions | Only where to install; Setup asks the rest, as on a Pi | Many, partly the same as Setup's |
+| Look | Our colours, logo and landscape | Its own |
+| Against | A disk with RAID, LVM or encryption is not for this installer | Can do almost everything |
+
+Both are packages of Debian 13 (Calamares 3.3.14, `live-build` 20250505). A third way, an installer of our own, would mean writing the code that divides disks ourselves.
+
+**The stick.** `build-iso.sh` lets `live-build` make a Debian 13 and installs Lychee in it with `install.sh`, as on any PC, with all the firmware `lychee-pc` recommends. `live-boot` runs it from the stick with its changes in memory; `live-config` makes a person `live`, who logs in by itself. Because somebody can log in, Setup does not start there. `installer/live` adds what is only for the stick:
+
+- `lychee-install` starts Calamares as root in the desktop of `live`, by itself and with an icon.
+- `live-config/1200-lychee`: the screen never locks (nobody knows the password) and stays on.
+- No automatic updates in the memory of the stick (a condition on the timers).
+
+The menu of the stick is GRUB for BIOS and UEFI, with Debian's signed files for Secure Boot. Its second entry starts with `nomodeset`, for a graphics chip whose driver does not work; labwc then draws with the processor (`lychee-graphics`, §2.1).
+
+**The installer.** Calamares shows three pages: language, disk and summary. On the page of the disk you can erase a disk, install next to another system, or replace a partition; always ext4, with a swap partition. Dividing by hand and encryption are switched off (`partition.conf`), because we show only what works.
+
+After copying comes our own step (`installer/live/usr/lib/calamares/modules/lychee`). It takes the Wi-Fi networks of the stick along, readable for root only, and runs `lychee-installed` in the new system:
+
+1. The boot loader. `grub-pc` and `grub-efi-amd64` exclude each other, so both wait on the stick as packages, and the right one is installed; later updates of GRUB then work as usual. On UEFI, `grub-install` also writes the signed files to `EFI/BOOT`, for computers that forget their list of systems. Calamares' own step for this is not used: it puts an unsigned file there, which breaks Secure Boot.
+2. `live-boot`, `live-config`, Calamares and the files of the stick go (`files` lists them).
+3. A new initramfs and start menu, with the other systems on the computer in it.
+4. A check that nobody can log in, so that Setup starts.
+
+**The look** comes from what Lychee has: `installer/look.py` makes the colours, the pictures and the menu of the stick from `themes/themes.json`, `Landscape.qml` and the logo, and while copying Calamares shows the landscape itself.
+
+**Tested before it is published.** `.github/workflows/iso.yml` builds the ISO and installs it in virtual machines, at the same time, without a network (`tools/iso-test.py`): with Secure Boot, on an old computer with a BIOS, next to another system that must still start afterwards, and with the menu entry for a black screen. The test clicks through the real installer, starts the installed computer, looks whether everything is in order, makes the first person through Setup's helper and logs in. The ISO has nothing in it for the test: the virtual machine gives systemd a root shell on its serial port (a *credential* through SMBIOS). Only when all of this works does the ISO go under the release. A pull request that changes the installer is tested in the same way.
+
+*Not tried:* next to a real Windows.
+
 ---
 
 ## 6. Structure of the code
@@ -572,6 +611,7 @@ LycheeDesktop/
 │   ├── greeter/            the login screen
 │   ├── market/             Market (QML + Python)
 │   └── music/              Music: radio, your own music, media servers
+├── installer/              the USB stick for PCs: Calamares, its look, the files that are only on the stick
 ├── packaging/              the packages (pi.files and pc.files: what goes in lychee-pi and lychee-pc), the package repository and the installer
 ├── tools/                  helper scripts for the test Pi
 ├── docs/                   this document and more

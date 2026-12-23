@@ -80,9 +80,10 @@ printf '127.0.0.1\tlocalhost\n127.0.1.1\tlychee\n\n::1\tlocalhost ip6-localhost 
 mkdir -p /usr/share/lychee-installer/debs
 cd /usr/share/lychee-installer/debs
 apt-get download grub-pc grub-efi-amd64
-# They must fit the parts that are installed, or the installer would need a network
+# Everything they need must be installed already, or the installer would need a network
 for deb in *.deb; do
-    [ "$(dpkg-deb -f "$deb" Version)" = "$(dpkg-query -W -f '${Version}' grub2-common)" ] || { echo "$deb does not fit" >&2; exit 1; }
+    new="$(apt-get install -s "./$deb" | sed -n 's/^Inst \([^ ]*\).*/\1/p' | grep -vx "${deb%%_*}" || true)"
+    [ -z "$new" ] || { echo "$deb also needs: $new" >&2; exit 1; }
 done
 /usr/libexec/lychee/lychee-setup needed || { echo "Somebody can log in already: Setup would not start." >&2; exit 1; }
 apt-get clean

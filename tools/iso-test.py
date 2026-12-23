@@ -316,7 +316,15 @@ def erase(m):
     m.click(*ERASE)
 
 
-ERASE = (0.5, 0.5)      # found with the pictures
+def choose_beside(m):
+    m.click(*BESIDE)
+    m.click(*PARTITION)
+
+
+# Places on the page of the disks, on the screen of 1280×800, read from its pictures
+ERASE = (0.5, 0.5)
+BESIDE = (0.5, 0.4)
+PARTITION = (0.6, 0.6)
 
 
 def whole(args, firmware):
@@ -336,6 +344,37 @@ def whole(args, firmware):
         m.stop()
         m = Machine(args.out, disk, firmware)
         log_in(m)
+    finally:
+        m.stop()
+
+
+def beside(args):
+    """Another system fills the disk. Lychee comes next to it, and both start."""
+    disk = new_disk(args.out)
+    subprocess.run(["cp", str(args.other), str(disk)], check=True)
+    subprocess.run(["qemu-img", "resize", "-q", str(disk), "60G"], check=True)
+    m = Machine(args.out, disk, "uefi")
+    try:
+        # Its first start makes it as large as the disk
+        m.until("test $(df --output=size -BG / | tail -n1 | tr -dc 0-9) -gt 50 && touch /root/old-system && sync", 240, "the other system starts")
+        m.run("systemctl --no-block poweroff", 5)
+        check(m.ended(120), "the other system turns off")
+        m.stop()
+        m = Machine(args.out, disk, "uefi", args.iso)
+        open_installer(m)
+        install(m, choose_beside)
+        m.run("systemctl --no-block reboot", 5)
+        check(m.ended(90), "the stick turns off for the restart")
+        m.stop()
+        m = Machine(args.out, disk, "uefi")
+        installed(m, "uefi")
+        entry = m.out_of("grep -o \"osprober-gnulinux-simple-[^']*\" /boot/grub/grub.cfg | head -n1")
+        if check(entry, "the start menu has the other system too"):
+            m.run(f"grub-reboot '{entry}' && systemctl --no-block reboot", 10)
+            check(m.ended(90), "it restarts")
+            m.stop()
+            m = Machine(args.out, disk, "uefi")
+            m.until("test -e /root/old-system", 240, "the other system still starts")
     finally:
         m.stop()
 
@@ -367,6 +406,10 @@ def main():
     try:
         if args.test == "black":
             black(args)
+        elif args.test == "beside":
+            if not args.other:
+                parser.error("beside needs --other")
+            beside(args)
         else:
             whole(args, args.test)
     except Stop as error:

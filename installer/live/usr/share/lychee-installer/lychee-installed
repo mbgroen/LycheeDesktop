@@ -14,15 +14,15 @@ kind="${1:-}" disk="${2:-}"
 ! grep -q "^live:" /etc/passwd || { echo "This is the stick itself." >&2; exit 1; }
 
 echo "==> The boot loader ($kind)"
-# Other systems on the disks get a place in the start menu
-if grep -q '^#*GRUB_DISABLE_OS_PROBER=' /etc/default/grub 2>/dev/null; then
-    sed -i 's/^#*GRUB_DISABLE_OS_PROBER=.*/GRUB_DISABLE_OS_PROBER=false/' /etc/default/grub
-fi
+# The answers to the questions of Debian's packages, which write /etc/default/grub with them:
+# other systems on the disks get a place in the start menu, and a picture while starting
+answer() { for package in grub-pc grub-efi-amd64; do echo "$package $*"; done | debconf-set-selections; }
+answer grub2/enable_os_prober boolean true
+answer grub2/linux_cmdline_default string quiet splash
+# On UEFI also in the place every computer looks (EFI/BOOT): some forget their list of systems
+answer grub2/force_efi_extra_removable boolean true
 case "$kind" in
   efi)
-    # Also in the place every computer looks (EFI/BOOT): some forget their list of systems
-    echo "grub2-common grub2/force_efi_extra_removable boolean true" | debconf-set-selections
-    echo "grub-efi-amd64 grub2/force_efi_extra_removable boolean true" | debconf-set-selections
     dpkg -i "$here"/debs/grub-efi-amd64_*.deb
     # Debian's grub-install puts its signed files there, for Secure Boot. That needs the name debian
     grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=debian --force-extra-removable ;;
@@ -38,10 +38,9 @@ case "$kind" in
     grub-install --target=i386-pc "$disk" ;;
   *) echo "Usage: lychee-installed efi | bios DISK" >&2; exit 2 ;;
 esac
-if ! grep -q '^GRUB_DISABLE_OS_PROBER=' /etc/default/grub; then
-    printf '\n# Other systems on this computer in the start menu\nGRUB_DISABLE_OS_PROBER=false\n' >> /etc/default/grub
-fi
-sed -i 's/^GRUB_CMDLINE_LINUX_DEFAULT=.*/GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"/' /etc/default/grub
+for line in GRUB_DISABLE_OS_PROBER=false 'GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"'; do
+    grep -qx "$line" /etc/default/grub || { echo "/etc/default/grub does not have $line" >&2; exit 1; }
+done
 
 echo "==> Taking away what belongs to the stick"
 only="$(dpkg-query -W -f '${db:Status-Status} ${Package}\n' live-boot live-boot-initramfs-tools live-boot-doc live-config \

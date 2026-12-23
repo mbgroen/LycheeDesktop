@@ -125,6 +125,9 @@ A feature is not finished until its documentation is, in the same pull request:
   graphics chip (`session/lychee-graphics`), in half a minute; `… log` also the log of the kernel (sudo: Terminal tab).
 - `tools/pc-package-test.sh` tests the installer and `lychee-pc` on a bare Debian in Docker (a minute; `real` installs everything, long);
   `tools/netmove-test.py` tests moving the network to NetworkManager, on this Mac.
+- The USB stick for PCs is in `installer/` (design: §5.5), built by `tools/build-iso.sh`. `.github/workflows/iso.yml` builds it and
+  installs it in virtual machines (`tools/iso-test.py`) for a pull request that changes it and for a release; its screenshots are downloads of the run.
+  A push cancels a run that is still busy. A new page or file of the stick only: `installer/live`, which `lychee-installed` removes again.
 
 ## Saving tokens
 - Send command output through `tail`, `grep` or `head`; send noisy logs

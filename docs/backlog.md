@@ -18,7 +18,7 @@ What is still to do and what is done, for the Raspberry Pi and for PCs (AMD64). 
 - **The model column is a hint:** Sonnet for ordinary pages, Opus for root helpers, security and anything that writes to disks.
 - **An item keeps its number.** A new Shared or Raspberry Pi item gets the next free number (they share one series), a new PC item the next PC number. When it is merged, move it to [Done](#done) with its version.
 
-**Order:** the installer on a USB stick (PC12) comes as soon as possible, but everything in it must work (decided on 22 December 2026). So now PC12, before the laptop items of step 2 (PC1 to PC4 are done: Lychee installs and starts on Debian, its settings work there, and it brings the firmware of common hardware). Shared, Raspberry Pi and PC items can take turns.
+**Order:** the installer on a USB stick (PC12) is there, so now the laptop items of step 2, starting with PC5 (PC1 to PC4 and PC12 are done: Lychee installs and starts on Debian, its settings work there, it brings the firmware of common hardware, and it installs from a USB stick). Shared, Raspberry Pi and PC items can take turns.
 
 ## To do
 
@@ -49,7 +49,6 @@ Debian 13 (trixie) for amd64, on PCs and laptops (§2.1). This list replaces ite
 
 | # | Item | What | Where | Model | Step | State |
 |---|---|---|---|---|---|---|
-| PC12 | **Installer on a USB stick** | An ISO that starts from USB, installs Debian with Lychee, and continues in Setup, built by GitHub Actions for every release. Every function in it must work: Setup and Settings the Debian way (PC3), and the firmware for common Wi-Fi, Bluetooth and graphics on the stick itself (PC4), also without a network. What does not work on a PC is not shown. GitHub installs the ISO in a virtual machine and checks the result before it is published. Look into `live-build` with Calamares, and Debian's own installer | `tools/`, `.github/workflows/`, `apps/setup`, §5.4 | Opus (research first; erases disks) | 1, after PC3 and PC4 | planned |
 | PC5 | **Battery** | Charge and time left in the top bar and quick panel, warnings when it is low, power profiles (UPower, power-profiles-daemon). Shown wherever there is a battery | `shell/`, Settings → Power and lock | Sonnet | 2 | planned |
 | PC6 | **Sleep and the lid** | Sleep by the menu, the idle time and the power button; what closing the lid does, also with an external screen; locked before it sleeps | `shell/LockScreen.qml`, Settings → Power and lock | Opus | 2 | planned |
 | PC7 | **Laptop keys and touchpad** | Keys for brightness, sound, media and flight mode, with a picture on the screen; tapping, scrolling and gestures of the touchpad | `session/labwc`, `shell/`, Settings → Mouse and keyboard | Sonnet | 2 | planned |
@@ -105,3 +104,4 @@ The numbered items (10 was split into 13 to 17):
 | PC2 | **The `lychee-pc` package and the installer** | What a PC needs in a package of its own, with Debian's packages in place of those of Raspberry Pi OS (now in `lychee-pi`); `install.sh` recognises Debian on a PC and refuses one with another desktop; the network of Debian's installer goes to NetworkManager; `amd64` in the package repository; LightDM's login screen when ours does not start (§2.1, §5.1, §5.2) | 1.9.0 |
 | PC3 | **Settings without `raspi-config`** | On a PC the name, language, keyboard, Wi-Fi country, automatic login, start to desktop or console, startup picture, SSH and VNC work the Debian way (`lychee-config`), and VNC goes on from the login screen to the desktop and back (`lychee-vnc`), as on a Pi, where `raspi-config` stays. `lychee-setup` can make the first person on Debian (§2.1) | 1.10.0 |
 | PC4 | **Common PC hardware** | `lychee-pc` brings the firmware for common graphics, Wi-Fi, Bluetooth and sound; where the graphics chip does not work the desktop starts without it (`lychee-graphics`); NVIDIA with the free driver (§2.1). Tried on the laptop with Intel; AMD, NVIDIA and other makers come with PC13 | 1.11.0 |
+| PC12 | **Installer on a USB stick** | An ISO that starts Lychee from a USB stick, to try it, and installs it with Calamares without a network, on the whole disk or next to another system; the first start continues in Setup. GitHub builds it for every release and first installs it in virtual machines, with Secure Boot and with a BIOS (§5.5). Not tried next to a real Windows; that comes with PC13 | 1.12.0 |

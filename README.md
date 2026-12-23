@@ -1,6 +1,6 @@
 # Lychee Desktop
 
-**A cheerful, simple desktop for Raspberry Pi OS Lite**, on the Raspberry Pi 4 and newer. There is a beta for [PCs with Debian](#on-a-pc-with-debian-beta).
+**A cheerful, simple desktop for Raspberry Pi OS Lite**, on the Raspberry Pi 4 and newer. There is a beta for [PCs](#on-a-pc-beta), which you install from a USB stick.
 
 Lychee Desktop turns a Raspberry Pi into a calm, modern computer: a clean top bar, a Dock with your apps, search that also does sums, and apps of its own for the things a Pi is good at. It is the only desktop on the Pi, with its own apps and settings; it does not sit next to the Raspberry Pi desktop.
 
@@ -177,9 +177,15 @@ The web browser (Chromium), text editor (Mousepad), media player (VLC) and code 
 
 The installer adds Lychee's signed package repository, so updates arrive like every other update: in Market, or with `sudo apt update && sudo apt full-upgrade`. It refuses a Pi that already has the Raspberry Pi desktop.
 
-### On a PC with Debian (beta)
+### On a PC (beta)
 
-Lychee Desktop also runs on a 64-bit PC or laptop (AMD64) with **Debian 13** (trixie) without a desktop. This is a beta: it was tried on one laptop with Intel graphics.
+Lychee Desktop also runs on a 64-bit PC or laptop (AMD64), on top of **Debian 13** (trixie). This is a beta: it was tried on one laptop with Intel graphics.
+
+**From a USB stick.** Each [release](https://github.com/mbgroen/LycheeDesktop/releases) has an installer (`…-amd64.iso`). Write it to a USB stick and start the computer from it: you can try Lychee first, without changing anything, and install it with a few clicks, on the whole disk or next to another system. It needs no network. After the restart, Setup asks for your language, keyboard, Wi-Fi, theme and account. Step by step: [Installing on a PC](docs/installing-on-a-pc.md).
+
+![The installer on the desktop of the USB stick](docs/screenshots/pc-installer.png)
+
+**On a Debian you already have**, without a desktop:
 
 1. Install [Debian 13](https://www.debian.org/distrib/), and under *Software selection* choose no desktop environment (only *standard system utilities*). Leave the root password empty, so that you may use `sudo`.
 2. Log in and run (a bare Debian has no `curl`):
@@ -220,6 +226,7 @@ Step by step, with what to do when something doesn't work: [Getting started with
 ## Documentation
 
 - [Getting started with the image](docs/getting-started.md): writing the card, Wi-Fi without a cable, and Setup.
+- [Installing on a PC](docs/installing-on-a-pc.md): the USB stick, trying Lychee and installing it.
 - [Technical design](docs/technical-design.md): the parts, how they fit together, and the decisions.
 - [Backlog](docs/backlog.md): what is still to do and what is done, for the Raspberry Pi and for PCs.
 - [Testing on the Pi](docs/testing-on-the-pi.md): trying changes on a Raspberry Pi.

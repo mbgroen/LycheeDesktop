@@ -68,7 +68,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [secureboot, bios, black]
+        test: [secureboot, bios, beside, black]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -85,8 +85,14 @@ jobs:
           sudo apt-get install -y -qq --no-install-recommends qemu-system-x86 qemu-utils ovmf
           sudo chmod 666 /dev/kvm
 
+      - name: Another system, to install next to
+        if: matrix.test == 'beside'
+        run: |
+          curl -fsSL --retry 3 --remote-name-all https://cloud.debian.org/images/cloud/trixie/latest/{debian-13-generic-amd64.qcow2,SHA512SUMS}
+          sha512sum --check --ignore-missing SHA512SUMS
+
       - name: Install and look
-        run: python3 tools/iso-test.py iso/*.iso out ${{ matrix.test }}
+        run: python3 tools/iso-test.py iso/*.iso out ${{ matrix.test }} --other debian-13-generic-amd64.qcow2
 
       - uses: actions/upload-artifact@v4
         if: always()

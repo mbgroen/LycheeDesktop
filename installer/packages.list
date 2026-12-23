@@ -24,6 +24,7 @@ qt6-wayland
 qt6-svg-plugins
 # Starting the computer: both kinds; lychee-installed adds the one that is needed
 grub2-common
+ucf
 grub-pc-bin
 grub-efi-amd64-bin
 grub-efi-amd64-signed
