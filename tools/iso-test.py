@@ -373,6 +373,13 @@ def whole(args, firmware):
         m.stop()
 
 
+def stop_other(m):
+    """Stops the other system at once, with its disk clean and read-only. Debian's cloud image does
+    not shut down in time on GitHub (why is not known), and it is not what we test."""
+    m.run("sync; echo u > /proc/sysrq-trigger; sleep 3; echo b > /proc/sysrq-trigger", 10)
+    check(m.ended(30), "the other system stops")
+
+
 def beside(args):
     """Another system fills the disk. Lychee comes next to it, and both start."""
     disk = new_disk(args.out)
@@ -383,9 +390,7 @@ def beside(args):
         # Its first start makes it as large as the disk
         m.until("test $(df --output=size -BG / | tail -n1 | tr -dc 0-9) -gt 50 && touch /root/old-system && sync", 240, "the other system starts")
         m.run("systemctl is-system-running --wait", 90)
-        # A restart ends the machine too (-no-reboot); this image does not turn off on GitHub
-        m.run("systemctl --no-block reboot", 5)
-        check(m.ended(120), "the other system stops")
+        stop_other(m)
         m.stop()
         m = Machine(args.out, disk, "uefi", args.iso)
         open_installer(m)
