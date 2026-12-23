@@ -18,7 +18,7 @@ What is still to do and what is done, for the Raspberry Pi and for PCs (AMD64). 
 - **The model column is a hint:** Sonnet for ordinary pages, Opus for root helpers, security and anything that writes to disks.
 - **An item keeps its number.** A new Shared or Raspberry Pi item gets the next free number (they share one series), a new PC item the next PC number. When it is merged, move it to [Done](#done) with its version.
 
-**Order:** the installer on a USB stick (PC12) is there, so now the laptop items of step 2, starting with PC5 (PC1 to PC4 and PC12 are done: Lychee installs and starts on Debian, its settings work there, it brings the firmware of common hardware, and it installs from a USB stick). Shared, Raspberry Pi and PC items can take turns.
+**Order:** the installer on a USB stick (PC12) is there, so now first item 35 (the login screen for several people), then the laptop items of step 2, starting with PC5 (PC1 to PC4 and PC12 are done: Lychee installs and starts on Debian, its settings work there, it brings the firmware of common hardware, and it installs from a USB stick). Shared, Raspberry Pi and PC items can take turns.
 
 ## To do
 
@@ -26,6 +26,7 @@ What is still to do and what is done, for the Raspberry Pi and for PCs (AMD64). 
 
 | # | Item | What | Where | Model | State | Pi | PC |
 |---|---|---|---|---|---|---|---|
+| 35 | **Login screen for several people** | Choosing who logs in when the computer has more people. The names now stand in one row in a card of 380 wide, so about three fit; they can only be chosen with the mouse; and the first name is chosen, not who logged in last. Make it: a list that also fits many and long names, choosing with the keyboard and the screen reader, and remembering who was last. Also look at switching person from the lock screen, which now only takes the password of who is logged in (log out first) | `apps/greeter`, `shell/lock.qml` | Sonnet | next, as soon as possible | | |
 | 13 | **VPN** | Add, connect and remove WireGuard and OpenVPN connections, also by importing the provider's file | Settings → Network (NetworkManager) | Opus (keys and a root helper) | planned | | |
 | 14 | **Firewall** | A switch that turns a firewall on and off, keeping what you switched on (SSH, VNC, sharing) reachable | Settings → Network, a root helper | Opus (security) | planned | | |
 | 16 | **Online accounts** | Accounts for mail and calendar: sign in once, the apps use it (research first) | Settings, a new page | Opus (stores passwords and sign-ins) | planned | | |
