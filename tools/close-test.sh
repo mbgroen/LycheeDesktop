@@ -35,7 +35,7 @@ busy() (         # busy idle|play
 )
 if [ "${1:-}" = load ]; then busy idle & busy play & wait; exit; fi
 if [ $# -gt 0 ]; then app=$1; shift; list=$(printf "$app:%s " "$@")
-else list="music:1 music:2 music:3 music:4 music:6 music:9 market:1 market:3 market:6 market:10 settings:3 pilab:3 greeter:3 setup:3"; fi
+else list="music:1 music:2 music:3 music:4 music:6 music:9 market:1 market:3 market:6 market:10 settings:3 backup:3 pilab:3 greeter:3 setup:3"; fi
 n=0
 for x in $list; do one ${x%:*} ${x#*:} & n=$((n+1)); [ $((n % 3)) = 0 ] && wait; done; wait
 REMOTE

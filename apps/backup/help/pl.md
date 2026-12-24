@@ -1,0 +1,35 @@
+# Pomoc: Kopia zapasowa
+
+## Kopia folderu domowego
+<!-- pages: home -->
+W folderze domowym są Twoje dokumenty, zdjęcia, muzyka i ustawienia aplikacji. Podłącz pendrive lub dysk USB, wybierz go w **Dysk kopii zapasowej** i kliknij **Utwórz kopię teraz**. Kopia trafia do folderu *Lychee backup*; reszta dysku zostaje bez zmian.
+
+- Usunięte pliki znikają też z kopii. Pliki tymczasowe i kosz są pomijane.
+- **Przywróć…** odzyskuje pliki. Nowsze pliki na komputerze zostają i nic nie jest usuwane.
+- Kliknij **Wysuń**, zanim odłączysz dysk.
+
+## Kopiowanie całego systemu
+<!-- pages: system -->
+Kopiuje wszystko na inny dysk, z którego komputer może startować: system, Twoje aplikacje i pliki wszystkich osób. Przydaje się przy przejściu na większy lub szybszy dysk albo żeby mieć zapasowy.
+
+- Wybierz dysk. Producent, rozmiar i obecna zawartość pomagają wybrać właściwy. **Wszystko na nim zostanie skasowane**, dlatego trzeba podać hasło.
+- Nie można wybrać dysku, który jest za mały lub którego używa system.
+- Podczas kopiowania możesz pracować. Jeśli je zatrzymasz, z tego dysku nie da się startować.
+- *Raspberry Pi*: kopia może być na SSD, dysku USB lub karcie pamięci. W Ustawienia → Uruchamianie wybierasz, co próbuje najpierw.
+- *PC lub laptop*: wybierz dysk w menu startowym samego komputera, często klawiszem F12, F11, F8 lub Esc. Kopia nie zmienia kolejności startu komputera.
+- Stary i nowy dysk mogą być podłączone jednocześnie.
+
+## Jeden komputer czy dwa
+- **Ten komputer**: kopia jest identyczna, także nazwa, klucze SSH i połączenia VPN. Tak jest dobrze przy zmianie dysku i jako zapas. Nie używaj obu jednocześnie.
+- **Drugi komputer**: kopia dostaje nową tożsamość w sieci i nowe klucze SSH. Połączenia VPN zostają, ale nie uruchamiają się same, bo klucz często działa tylko na jednym komputerze naraz. Nadaj drugiemu komputerowi inną nazwę w Ustawienia → Sieć.
+
+Zapora jest w obu taka sama. Jeśli komputer zapomina zmiany przy każdym uruchomieniu (Ustawienia → Wydajność), wyłącz to przed kopiowaniem.
+
+## Czego nie można skopiować
+Jest to sprawdzane, zanim cokolwiek zostanie skasowane. Na PC nie można skopiować systemu, który
+
+- uruchamia się ze starym BIOS-em zamiast UEFI;
+- jest na zaszyfrowanym dysku albo na dysku podzielonym za pomocą LVM lub RAID;
+- dzieli dysk z innymi partycjami, na przykład Windows, albo ma foldery domowe na osobnej partycji.
+
+Pamięć wymiany (swap) staje się w kopii plikiem. Nie można też skopiować systemu z pendrive'a lub DVD instalatora: najpierw go zainstaluj.

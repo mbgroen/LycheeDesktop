@@ -44,5 +44,19 @@
   "The boot partition can only be read. Settings → Performance can turn that off.": "Startpartitionen kan kun læses. Indstillinger → Ydeevne kan slå det fra.",
   "Help": "Hjælp",
   "Help topics": "Hjælpeemner",
-  "This does not work while Lychee runs from the USB stick or DVD. Install it first.": "Det virker ikke, mens Lychee kører fra USB-stikket eller DVD'en. Installer det først."
+  "This does not work while Lychee runs from the USB stick or DVD. Install it first.": "Det virker ikke, mens Lychee kører fra USB-stikket eller DVD'en. Installer det først.",
+  "SD card": "SD-kort",
+  "USB drive": "USB-drev",
+  "NVMe SSD": "NVMe-SSD",
+  "Network": "Netværk",
+  "SSD": "SSD",
+  "Hard disk": "Harddisk",
+  "Disk": "Disk",
+  "USB stick or DVD": "USB-stik eller dvd",
+  "A file or folder on the drive is still open. Close it and try again.": "En fil eller mappe på drevet er åben. Luk den, og prøv igen.",
+  "This drive has changed or is not there any more. Nothing was done.": "Drevet er ændret eller væk. Intet blev gjort.",
+  "This name cannot be used on the drive. Use a shorter one, without special characters.": "Navnet kan ikke bruges på drevet. Brug et kortere uden specialtegn.",
+  "This drive cannot be written to. Some memory cards have a lock switch.": "Der kan ikke skrives til drevet. Nogle hukommelseskort har en skrivebeskyttelse.",
+  "You have no permission to do this.": "Du har ikke tilladelse til det.",
+  "Search": "Søg"
 }

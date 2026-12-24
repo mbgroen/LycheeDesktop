@@ -282,5 +282,7 @@
   "The same on every screen": "Samma på alla skärmar",
   "No other screen": "Ingen annan skärm",
   "Only this screen": "Endast denna skärm",
-  "Only the other screens": "Endast de andra skärmarna"
+  "Only the other screens": "Endast de andra skärmarna",
+  "Backup": "Säkerhetskopia",
+  "backup copy restore home folder usb clone sd card ssd whole system": "säkerhetskopia kopiera återställa hemmapp usb klona sd-kort ssd hela systemet"
 }

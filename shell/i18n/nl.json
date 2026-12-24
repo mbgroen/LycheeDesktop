@@ -282,5 +282,7 @@
   "The same on every screen": "Hetzelfde op elk scherm",
   "No other screen": "Geen ander scherm",
   "Only this screen": "Alleen dit scherm",
-  "Only the other screens": "Alleen de andere schermen"
+  "Only the other screens": "Alleen de andere schermen",
+  "Backup": "Back-up",
+  "backup copy restore home folder usb clone sd card ssd whole system": "back-up kopie kopiëren terugzetten herstellen thuismap usb klonen sd-kaart ssd hele systeem"
 }

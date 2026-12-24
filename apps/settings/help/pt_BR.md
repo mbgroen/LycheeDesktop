@@ -132,12 +132,6 @@ Escolha o que acontece ao ligar uma unidade USB, pen drive ou cartão. Cada unid
 
 **Formatar apaga tudo na unidade** e não se pode desfazer. Os discos que o computador usa só são mostrados.
 
-## Backup
-<!-- pages: backup -->
-- **Fazer cópia agora** copia a pasta pessoal para uma unidade USB à sua escolha. Os arquivos removidos saem também da cópia.
-- **Restaurar…** recupera arquivos. Os mais recentes no computador mantêm-se.
-- **Sistema completo** copia tudo para um SSD ou USB de onde o computador possa iniciar, por exemplo para deixar o cartão SD. Tudo nesse disco é apagado.
-
 ## Usuárioes e grupos
 <!-- pages: users -->
 Adicione pessoas, remova-as, mude nomes e senhas e ponha-as em **grupos** que lhes dão direitos extra. Para alterar algo, um administrador clica primeiro em **Desbloquear para alterar** com a sua senha. Um *administrador* pode alterar todo o computador; um *usuário normal* pode usá-lo, mas não mudar as configurações.

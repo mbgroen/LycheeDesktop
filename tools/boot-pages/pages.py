@@ -1,8 +1,11 @@
-"""Clicks through the copy on the page Backup and config.txt on the page Startup; run
+"""Clicks through the app Backup and config.txt on the page Startup of Settings; run
 by tools/boot-pages-test.sh. `sudo` is a pretend one that copies nothing, and
 config.txt is a file in a temporary folder.
 
-    python3 pages.py <lychee folder> <folder for the pictures> backup|boot
+    python3 pages.py <lychee folder> <folder for the pictures> home|system|pc|refused|boot
+
+home: the home folder; system: the whole system, on a Pi; pc: the same on a PC, for a
+second computer; refused: a system that cannot be copied; boot: Settings → Startup.
 """
 import json
 import os
@@ -17,7 +20,7 @@ GB = 1024 ** 3
 bootfs, tools = Path(tempfile.mkdtemp()), Path(tempfile.mkdtemp())
 (bootfs / "config.txt").write_text("dtparam=audio=on\n[all]\ndtoverlay=disable-bt\n")
 (bootfs / "cmdline.txt").write_text("console=tty1 root=PARTUUID=1-02 rootwait\n")
-os.environ.update(LYCHEE_BOOTCONFIG_DIR=str(bootfs), LYCHEE_COMPUTER="pi5",
+os.environ.update(LYCHEE_BOOTCONFIG_DIR=str(bootfs), LYCHEE_COMPUTER="pc" if part in ("pc", "refused") else "pi5",
                   PATH=f"{tools}:{os.environ['PATH']}")
 (tools / "sudo").write_text(f'''#!/usr/bin/python3
 import os, select, sys, time
@@ -25,6 +28,14 @@ a = sys.argv[1:]
 if a[0] == "-n":
     if a[1].endswith("/lychee-bootconfig"):
         os.execv(sys.executable, [sys.executable, "-B", "{code}/session/lychee-bootconfig", *a[2:]])
+    if a[1].endswith("/lychee-backup"):
+        open("{tools}/asked", "a").write(" ".join(a[1:]) + "\\n")
+        if a[2] == "drive":
+            print('{{"free": 9000000000, "size": 500000000000, "last": "2026-12-20T20:00:00+01:00"}}')
+        for n in range(0, 101, 5) if a[2] != "drive" else ():
+            print("progress", n, flush=True)
+            time.sleep(0.05)
+        sys.exit(0)
     sys.exit(1)
 word = b""
 while not word.endswith(b"\\n"):
@@ -33,7 +44,7 @@ if word != b"right\\n":
     sys.exit("sudo: 1 incorrect password attempt")
 if a[-1] == "-v":
     sys.exit(0)
-open("{tools}/asked", "a").write(" ".join(a[-3:]) + "\\n")
+open("{tools}/asked", "a").write(" ".join(a[a.index("--") + 1:]) + "\\n")
 print("stage prepare", flush=True)
 for n in range(0, 101, 5):
     if n == 5: print("stage system", flush=True)
@@ -43,26 +54,43 @@ for n in range(0, 101, 5):
 print("done")
 ''')
 (tools / "sudo").chmod(0o755)
-sys.path[:0] = [str(code / "apps/settings"), str(code / "apps/common")]
-sys.argv = ["settings.py", "--" + part]
-import boot      # noqa: E402
-import settings  # noqa: E402
+name = "settings" if part == "boot" else "backup"
+sys.path[:0] = [str(code / "apps" / name), str(code / "apps/common")]
+sys.argv = [str(code / "apps" / name / (name + ".py")), "--" + (part if part in ("boot", "home") else "system")]
+import disks     # noqa: E402
+if part == "boot":
+    import boot              # noqa: E402
+    import settings as tested      # noqa: E402
+else:
+    import backup as tested  # noqa: E402
 from PySide6.QtCore import QCoreApplication, QEvent, QPointF, Qt  # noqa: E402
 from PySide6.QtGui import QMouseEvent  # noqa: E402
 
 
-def disk(name, tran, model, seq, mount, label):
-    return {"name": name, "path": "/dev/" + name, "type": "disk", "tran": tran, "model": model, "size": 500 * GB, "disk-seq": seq,
+def disk(name, tran, model, seq, mount, label, size=500):
+    return {"name": name, "path": "/dev/" + name, "type": "disk", "tran": tran, "model": model, "size": size * GB, "disk-seq": seq,
             "ro": False, "mountpoints": [None], "children": [
-                {"name": name + "1", "path": f"/dev/{name}1", "type": "part", "label": label, "fstype": "ext4", "size": 500 * GB,
+                {"name": name + "1", "path": f"/dev/{name}1", "type": "part", "label": label, "fstype": "ext4", "size": size * GB,
                  "uuid": name, "fsused": GB, "fsavail": 9 * GB, "mountpoint": mount, "mountpoints": [mount]}]}
 
 
-LSBLK = json.dumps({"blockdevices": [disk("mmcblk0", "mmc", None, 1, "/", "rootfs"), disk("sda", "usb", "Portable SSD", 7, None, "Photos"),
-                                     disk("sdb", "usb", "Server disk", 8, "/srv/data", "Data")]})
-real_run = boot.run
-boot.run = lambda *a, **k: LSBLK if a[0] == "lsblk" else "/dev/mmcblk01" if a[0] == "findmnt" else real_run(*a, **k)
-boot.Boot._connected = classmethod(lambda cls: ["HDMI-A-1"])
+LSBLK = json.dumps({"blockdevices": [
+    disk("mmcblk0", "mmc", None, 1, "/", "rootfs"), disk("sda", "usb", "Portable SSD", 7, None, "Photos"),
+    disk("sdb", "usb", "Server disk", 8, "/srv/data", "Data"), disk("sdc", "usb", "Little stick", 9, None, "Old", 4),
+    disk("sdd", "sata", "Built-in SSD", 10, None, "Windows")]})
+real_run = disks.run
+
+
+def pretend_run(*a, **k):
+    return LSBLK if a[0] == "lsblk" else "/dev/mmcblk01" if a[0] == "findmnt" else real_run(*a, **k)
+
+
+disks.run = tested.run = pretend_run
+if part == "boot":
+    boot.run = pretend_run
+    boot.Boot._connected = classmethod(lambda cls: ["HDMI-A-1"])
+else:
+    tested.can_copy = lambda: {"problem": "encrypted" if part == "refused" else "", "need": 20 * GB}
 failed = 0
 
 
@@ -73,7 +101,8 @@ def check(what, ok):
 
 
 def walk(app, engine):
-    win, b = engine.rootObjects()[0], engine._context["boot"]
+    win, context = engine.rootObjects()[0], engine._context
+    b = context["boot" if part == "boot" else "tasks"]
     said = []
     b.failed.connect(lambda t: said.append(t))
     b.done.connect(lambda t: said.append(t))
@@ -130,22 +159,54 @@ def walk(app, engine):
         subprocess.run(["grim", f"{out}/boot-pages-{name}.png"])
 
     def idle():
-        pump(lambda: b.property("busy") == "", 10)
+        pump(lambda: b.property("busy" if part == "boot" else "what") in ("", None), 10)
         pump()
 
     pump(seconds=1.5)
-    if part == "backup":
-        asked = tools / "asked"
-        check("only the free disk is offered", [t["value"] for t in b.property("targets")] == ["/dev/sda 7"])
-        choice = find("placeholder", "Choose a disk")
-        choice.picked.emit("/dev/sda 7")
+    asked = tools / "asked"
+    if part == "home":
+        home = context["home"]
+        check("the drives to choose from", [d["label"][:6] for d in home.property("drives")] == ["Photos", "Data (", "Old (4"])
+        check("no back up without a drive", not home.property("state")["connected"])
+        picture("home-empty")
+        find("placeholder", "Choose a drive").picked.emit("sda")
+        idle()
+        check("the drive is asked about", asked.read_text() == "/usr/libexec/lychee/lychee-backup drive /dev/sda1\n"
+              and home.property("state")["hasBackup"])
+        click(button("Back up now"))
+        pump(lambda: b.property("percent") > 20, 5)
+        picture("home-busy")
+        win.close()
         pump()
+        check("the window stays while it is busy", win.isVisible())
+        idle()
+        check("backed up", said[-1].startswith("Your home folder is backed up.") and "lychee-backup backup /dev/sda1\n" in asked.read_text())
+        idle()
+        picture("home")
+    elif part == "refused":
+        system = context["system"]
+        check("it says why not", system.property("system")["problem"].startswith("The disk of this system is encrypted."))
+        check("nothing to click", button("Copy…") is None and not items(lambda i: i.objectName().startswith("disk-")))
+        system.copy("/dev/sda 7", False, "right")
+        check("nor is it copied", not asked.exists() and b.property("what") == "")
+        picture("refused")
+    elif part in ("system", "pc"):
+        system = context["system"]
+        row = lambda name: find("objectName", "disk-/dev/" + name)      # noqa: E731
+        check("only the free disks are offered", [t["value"] for t in system.property("targets")]
+              == ["/dev/sda 7", "/dev/sdc 9"] + (["/dev/sdd 10"] if part == "pc" else []))
+        click(row("sdc 9"))
+        check("a disk that is too small cannot be chosen", button("Copy…") is None)
+        click(row("sda 7"))
+        if part == "pc":
+            click(items(lambda i: i.property("options") is not None)[0], 0.8)
+        picture(part)
         click(button("Copy…"))
-        check("it says what is lost", find("title", "Erase Portable SSD (500.0 GB)?") is not None
-              and "Photos" in find("title", "Erase Portable SSD (500.0 GB)?").property("hint"))
-        picture("confirm")
+        check("it says what is lost", (sure := items(lambda i: str(i.property("title")).startswith("Erase "))) != []
+              and "Portable SSD" in sure[0].property("title") and "500" in sure[0].property("title") and "Photos" in sure[0].property("hint"))
+        picture(part + "-confirm")
         click(button("Erase and copy"))
-        check("nothing without a password", b.property("busy") == "" and not asked.exists())
+        check("nothing without a password", b.property("what") == "" and not asked.exists())
         secret = find("placeholderText", "Your password")
         secret.setProperty("text", "wrong")
         click(button("Erase and copy"))
@@ -155,9 +216,9 @@ def walk(app, engine):
         check("the password is not kept", secret.property("text") == "")
         secret.setProperty("text", "right")
         click(button("Erase and copy"))
-        pump(lambda: b.property("progress") > 20, 10)
-        check("this disk, by its number", asked.read_text() == "/usr/libexec/lychee/lychee-copy /dev/sda 7\n")
-        picture("copying")
+        pump(lambda: b.property("percent") > 20, 10)
+        check("this disk, by its number", asked.read_text() == "/usr/libexec/lychee/lychee-copy /dev/sda 7" + (" second" if part == "pc" else "") + "\n")
+        picture(part + "-copying")
         click(button("Stop"))
         idle()
         check("stopped", said[-1].startswith("The copy is stopped. The other disk cannot"))
@@ -165,9 +226,9 @@ def walk(app, engine):
         secret.setProperty("text", "right")
         click(button("Erase and copy"))
         idle()
-        check("ready", said[-1] == "The copy is ready." and b.property("copying")["result"] == "done")
+        check("ready", said[-1] == "The copy is ready." and system.property("ready") == "usb")
         check("the watcher of drives works again", not (Path(os.environ["XDG_RUNTIME_DIR"]) / "lychee-formatting").exists())
-        picture("ready")
+        picture(part + "-ready")
     else:
         config = lambda: (bootfs / "config.txt").read_text()     # noqa: E731
         find("settingTitle", "Processor speed")
@@ -214,5 +275,5 @@ def run_app(app, engine):
     os._exit(bool(failed))
 
 
-settings.run_app = run_app
-settings.main()
+tested.run_app = run_app
+tested.main()

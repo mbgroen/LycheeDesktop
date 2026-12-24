@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Window
 import QtQuick.Controls.Basic
 import "../../common/qml"
-import "../../settings/qml"
 import "../../../shell" as Shell
 
 // Setup: the landscape of the chosen theme (as on the login screen), with a

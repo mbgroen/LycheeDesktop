@@ -44,5 +44,19 @@
   "The boot partition can only be read. Settings → Performance can turn that off.": "Spouštěcí oddíl lze jen číst. Lze to vypnout v Nastavení → Výkon.",
   "Help": "Nápověda",
   "Help topics": "Témata nápovědy",
-  "This does not work while Lychee runs from the USB stick or DVD. Install it first.": "To nefunguje, když Lychee běží z USB flash disku nebo DVD. Nejprve ho nainstalujte."
+  "This does not work while Lychee runs from the USB stick or DVD. Install it first.": "To nefunguje, když Lychee běží z USB flash disku nebo DVD. Nejprve ho nainstalujte.",
+  "SD card": "Karta SD",
+  "USB drive": "USB disk",
+  "NVMe SSD": "NVMe SSD",
+  "Network": "Síť",
+  "SSD": "SSD",
+  "Hard disk": "Pevný disk",
+  "Disk": "Disk",
+  "USB stick or DVD": "Flash disk nebo DVD",
+  "A file or folder on the drive is still open. Close it and try again.": "Soubor nebo složka na disku je otevřená. Zavřete ji a zkuste znovu.",
+  "This drive has changed or is not there any more. Nothing was done.": "Disk se změnil nebo už tu není. Nic se nestalo.",
+  "This name cannot be used on the drive. Use a shorter one, without special characters.": "Tento název nelze použít. Zkraťte ho a bez zvláštních znaků.",
+  "This drive cannot be written to. Some memory cards have a lock switch.": "Na disk nelze zapisovat. Některé karty mají zámek.",
+  "You have no permission to do this.": "K tomu nemáte oprávnění.",
+  "Search": "Hledat"
 }

@@ -132,12 +132,6 @@ Velg hva som skjer når du kobler til en disk, pinne eller kort. Hver disk kan d
 
 **Formatering sletter alt** og kan ikke angres. Disker datamaskinen selv bruker vises bare.
 
-## Sikkerhetskopi
-<!-- pages: backup -->
-- **Ta sikkerhetskopi nå** kopierer hjemmemappen til USB-disken du velger. Filer du har fjernet, fjernes også fra kopien.
-- **Gjenopprett…** henter filer tilbake. Nyere filer beholdes.
-- **Hele systemet** kopierer alt til en SSD eller USB-disk som datamaskinen kan starte fra, for eksempel for å gå fra SD-kort til SSD. Alt på disken slettes.
-
 ## Brukere og grupper
 <!-- pages: users -->
 Legg til personer, fjern dem, endre navn og passord og sett dem i **grupper** som gir ekstra rettigheter. For å endre noe klikker en administrator først på **Lås opp for å endre** med sitt passord. En *administrator* kan endre alt; en *vanlig bruker* kan bruke datamaskinen uten å endre innstillingene.

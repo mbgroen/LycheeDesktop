@@ -9,8 +9,9 @@ import threading
 from pathlib import Path
 
 from gi.repository import Gio, GLib
-from PySide6.QtCore import QLocale, QObject, QTimer, Property, Signal, Slot
+from PySide6.QtCore import QObject, QTimer, Property, Signal, Slot
 
+from disks import drive_problem, size_text
 from lychee_app import _
 from udisks import DriveError, FORMATS, UDisks
 
@@ -30,10 +31,6 @@ KINDS = {
     "pdf": ["application/pdf"],
     "text": ["text/plain", "text/markdown", "text/x-log"],
 }
-
-
-def size_text(n):
-    return QLocale().formattedDataSize(int(n), 1, QLocale.DataSizeTraditionalFormat)
 
 
 class DefaultApps(QObject):
@@ -244,13 +241,7 @@ class Drives(QObject):
             elif what == "format":
                 self.done.emit(_("The drive is formatted and ready to use."))
         else:
-            self.failed.emit({
-                "busy": _("A file or folder on the drive is still open. Close it and try again."),
-                "changed": _("This drive has changed or is not there any more. Nothing was done."),
-                "name": _("This name cannot be used on the drive. Use a shorter one, without special characters."),
-                "readonly": _("This drive cannot be written to. Some memory cards have a lock switch."),
-                "denied": _("You have no permission to do this."),
-            }.get(code) or _("That did not work: %s") % text)
+            self.failed.emit(drive_problem(code, text))
         self.changed.emit()
         self.refresh()
 

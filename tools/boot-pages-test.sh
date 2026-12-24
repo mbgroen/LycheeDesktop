@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Clicks through Settings → Backup (copying the system) and Startup (config.txt)
-# on the Pi, off-screen, with a pretend sudo and a config.txt of its own: nothing
-# real is copied or changed. Both pages at the same time, under a minute.
+# Clicks through the app Backup (the home folder; the whole system on a Pi and on a PC)
+# and Settings → Startup (config.txt), off-screen, with a pretend sudo and a config.txt
+# of its own: nothing real is copied or changed. All at the same time, under a minute.
 # Pictures go to shots/boot-pages-*.png.
 #
 #   tools/boot-pages-test.sh
@@ -27,7 +27,7 @@ one() (
       python3 -B $there/pages.py $there $there/out $part 2>$there/$part.log; code=$?
       kill $labwc; exit $code' >$there/$part.txt 2>/dev/null </dev/null || echo "FAIL $part" >>$there/$part.txt
 )
-for part in backup boot; do one $part & done; wait
+for part in home system pc refused boot; do one $part & done; wait
 cat $there/*.txt | grep -v ^SpiRegistry
 cat $there/*.log | grep -E "Traceback|Error|File|\.qml:[0-9]+" | grep -v portal | sort | uniq -c | head -20
 ! grep -q FAIL $there/*.txt

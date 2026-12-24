@@ -132,12 +132,6 @@ Valitse, mitä tapahtuu, kun liität levyn, tikun tai kortin. Jokaisen voi **Ava
 
 **Alustaminen tyhjentää kaiken** eikä sitä voi perua. Tietokoneen käyttämät asemat vain näytetään.
 
-## Varmuuskopio
-<!-- pages: backup -->
-- **Varmuuskopioi nyt** kopioi kotikansion valitulle USB-asemalle. Poistamasi tiedostot poistuvat kopiostakin.
-- **Palauta…** palauttaa tiedostot. Uudemmat säilyvät.
-- **Koko järjestelmä** kopioi kaiken SSD:lle tai USB-asemalle, jolta voi käynnistää, esimerkiksi SD-kortilta SSD:lle siirtymiseen. Koko levy tyhjennetään.
-
 ## Käyttäjät ja ryhmät
 <!-- pages: users -->
 Lisää ja poista henkilöitä, muuta nimiä ja salasanoja ja liitä heidät **ryhmiin**, jotka antavat lisäoikeuksia. Ennen muutoksia ylläpitäjä napsauttaa **Avaa muutoksia varten** ja antaa salasanansa. *Ylläpitäjä* voi muuttaa kaiken; *peruskäyttäjä* käyttää tietokonetta muuttamatta asetuksia.

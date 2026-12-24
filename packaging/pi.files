@@ -5,5 +5,4 @@ apps/pilab
 shell/pi
 session/lychee-boot
 session/lychee-bootconfig
-session/lychee-copy
 session/lychee-interface

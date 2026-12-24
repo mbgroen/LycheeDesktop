@@ -2082,7 +2082,7 @@ class About(QObject):
 PAGES = ("appearance", "screens", "notifications", "accessibility",
          "sound", "bluetooth", "input", "shortcuts", "printers",
          "network", "access",
-         "defaults", "drives", "backup",
+         "defaults", "drives",
          "users", "system", "power",
          "region", "boot", "performance", "about")
 
@@ -2093,6 +2093,8 @@ def start_page(argv):
 
 
 def main():
+    if "--backup" in sys.argv[1:]:       # a page of Settings until 1.20.0, now an app
+        os.execv(sys.executable, [sys.executable, str(HERE.parent / "backup" / "backup.py")])
     app = make_app("Settings", "lychee-settings", HERE / "settings.svg")
     look = Look()
     start = start_page(sys.argv)

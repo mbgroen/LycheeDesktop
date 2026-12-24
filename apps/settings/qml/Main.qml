@@ -76,10 +76,7 @@ Window {
               icon: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 17l2 2 4-4" },
             { key: "drives", file: "DrivesPage.qml", label: qsTr("Drives"),
               words: qsTr("usb stick disk memory card eject format storage"),
-              icon: "M8 10V4h8v6M6 10h12v8a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3zM10.5 7h.01M13.5 7h.01" },
-            { key: "backup", file: "BackupPage.qml", label: qsTr("Backup"),
-              words: qsTr("copy restore home folder usb clone sd card ssd whole system"),
-              icon: "M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" }
+              icon: "M8 10V4h8v6M6 10h12v8a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3zM10.5 7h.01M13.5 7h.01" }
         ] },
         { label: qsTr("People and security"), tint: "#2F7D5B", pages: [
             { key: "users", file: "UsersPage.qml", label: qsTr("Users and groups"),

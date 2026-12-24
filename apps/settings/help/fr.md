@@ -132,12 +132,6 @@ Choisissez ce qui se passe quand vous branchez un disque, une clé ou une carte.
 
 **Le formatage efface tout** et est irréversible. Les disques utilisés par l’ordinateur sont seulement affichés.
 
-## Sauvegarde
-<!-- pages: backup -->
-- **Sauvegarder maintenant** copie votre dossier personnel sur le disque USB choisi. Les fichiers supprimés sont aussi retirés de la sauvegarde.
-- **Restaurer…** récupère des fichiers. Les plus récents sont gardés.
-- **Système complet** copie tout sur un SSD ou disque USB amorçable, pour quitter la carte SD par exemple. Tout ce disque est effacé.
-
 ## Utilisateurs et groupes
 <!-- pages: users -->
 Ajoutez des personnes, supprimez-les, changez noms et mots de passe et placez-les dans des **groupes** qui donnent des droits en plus. Pour modifier, un administrateur clique d’abord sur **Déverrouiller pour modifier** avec son mot de passe. Un *administrateur* peut tout changer ; un *utilisateur standard* peut utiliser l’ordinateur sans changer ses réglages.

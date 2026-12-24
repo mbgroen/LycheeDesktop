@@ -285,5 +285,7 @@
   "The same on every screen": "To samo na wszystkich ekranach",
   "No other screen": "Brak innego ekranu",
   "Only this screen": "Tylko ten ekran",
-  "Only the other screens": "Tylko pozostałe ekrany"
+  "Only the other screens": "Tylko pozostałe ekrany",
+  "Backup": "Kopia zapasowa",
+  "backup copy restore home folder usb clone sd card ssd whole system": "kopia zapasowa kopia przywracanie folder domowy usb klon karta sd ssd cały system"
 }

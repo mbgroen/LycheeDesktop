@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Controls.Basic
-import "../../common/qml"
-import "../../common/qml/A11y.js" as A11y
+import "A11y.js" as A11y
 
 // A drop-down list with a search field, for long lists like time zones.
 Item {
