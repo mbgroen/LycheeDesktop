@@ -64,7 +64,7 @@ Window {
         ] },
         { label: qsTr("Network"), tint: "#2F8FB8", pages: [
             { key: "network", file: "NetworkPage.qml", label: qsTr("Network"),
-              words: qsTr("wifi wi-fi internet ip address name hidden ethernet firewall security ports block"),
+              words: qsTr("wifi wi-fi internet ip address name hidden ethernet firewall security ports block vpn wireguard openvpn tunnel privacy"),
               icon: "M10 3h4v4h-4zM4 17h4v4H4zM16 17h4v4h-4zM12 7v5M6 17v-5h12v5" },
             { key: "access", file: "Access.qml", label: qsTr("Remote access"),
               words: qsTr("ssh vnc raspberry pi connect remote desktop share folder samba smb mac windows file sharing"),
@@ -140,6 +140,7 @@ Window {
     Connections { target: printers; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: network; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: firewall; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
+    Connections { target: vpn; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: sharing; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: drives; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: accessibility; function onFailed(t) { win.say(t, true) } }

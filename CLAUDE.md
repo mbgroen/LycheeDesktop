@@ -92,6 +92,8 @@ A feature is not finished until its documentation is, in the same pull request:
   (asks for the sudo password: run it in a Terminal tab).
 - `tools/firewall-test.sh [basic|switches|outside|others]` tests the firewall in containers of its own on this Mac (Docker must run; half a minute, no password).
 - `tools/firewall-real.sh` tests the installed firewall on the Pi (`ON=pc`: the PC) from this Mac, with SSH and VNC connected, and leaves it as it was; `… look` only looks (after a restart).
+- `tools/vpn-test.sh [files|keys|wireguard|openvpn|page|install]` tests VPN connections in containers of its own on this Mac, with a WireGuard
+  and an OpenVPN server (Docker must run; a minute, no password). `LYCHEE_VPN=Name` pretends one in the top bar.
 - `tools/close-test.sh` checks that every app really ends when its window closes;
   `… load` measures how busy Music is. New apps end with `run_app` (`lychee_app.py`).
 - `tools/overlay-test.sh` tests the overlay file system (Performance) without a restart or password;

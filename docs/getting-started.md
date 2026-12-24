@@ -158,6 +158,7 @@ When you click **Start**, the Pi makes your account and logs you in.
 - **config.txt:** Settings → Startup has speed profiles and extra hardware. If the Pi no longer starts after a change there, put its SD card or SSD in another computer, open `config.txt` and remove the lines between the two `Lychee Desktop` marks; `config.txt.before-lychee` is the file as it was before the first change.
 - **Remote access:** VNC and SSH stay on. You can turn them off in Settings → Remote access. There you can also share folders with a Mac or PC.
 - **Firewall:** off at first. Settings → Network turns it on; what you turned on in Remote access stays reachable.
+- **VPN:** download the WireGuard file (`.conf`) or OpenVPN file (`.ovpn`) from your provider and choose it in Settings → Network. A shield in the top bar shows that it is connected.
 - **The Pi's own network:** `Lychee-Setup` was only there for Setup. It does not come back.
 
 ## If something doesn't work

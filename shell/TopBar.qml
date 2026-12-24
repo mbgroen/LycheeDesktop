@@ -68,7 +68,7 @@ PanelWindow {
     }
     Pill {
         id: status
-        name: ["temp", "wifi", "sound"].concat(Battery.available ? ["battery"] : [], ["notifications"]).map(k => root.hintText(k)).join(", ")
+        name: ["temp", "wifi"].concat(Vpn.connected ? ["vpn"] : [], ["sound"], Battery.available ? ["battery"] : [], ["notifications"]).map(k => root.hintText(k)).join(", ")
         anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
         padding: 12
         clickable: true
@@ -130,6 +130,11 @@ PanelWindow {
                 opacity: Wifi.enabled && !Wifi.current && !Wifi.wiredConnected ? 0.45 : 1
             }
         }
+        Icon {   // only while a VPN is connected
+            id: vpn
+            visible: Vpn.connected
+            path: Icons.shield; size: 17
+        }
         Icon {   // Bluetooth: only while a device is connected
             id: bluetooth
             visible: Bluetooth.connected.length > 0
@@ -181,7 +186,7 @@ PanelWindow {
         return p.x >= -5 && p.x <= item.width + 5;
     }
     readonly property string hoverHint: ShellState.quickOpen ? ""
-        : updates.visible && hintAt(updates) ? "updates" : hintAt(temp) ? "temp" : hintAt(wifi) ? "wifi" : bluetooth.visible && hintAt(bluetooth) ? "bluetooth" : hintAt(speaker) ? "sound" : battery.visible && hintAt(battery) ? "battery" : hintAt(bell) ? "notifications" : ""
+        : updates.visible && hintAt(updates) ? "updates" : hintAt(temp) ? "temp" : hintAt(wifi) ? "wifi" : vpn.visible && hintAt(vpn) ? "vpn" : bluetooth.visible && hintAt(bluetooth) ? "bluetooth" : hintAt(speaker) ? "sound" : battery.visible && hintAt(battery) ? "battery" : hintAt(bell) ? "notifications" : ""
     property string shownHint: ""
     onHoverHintChanged: {
         if (hoverHint === "") { hintDelay.stop(); shownHint = ""; }
@@ -191,7 +196,7 @@ PanelWindow {
     Timer { id: hintDelay; interval: 500; onTriggered: root.shownHint = root.hoverHint }
 
     readonly property string hintKey: ShellState.barHint || shownHint
-    readonly property var hintItem: ({ temp: temp, wifi: wifi, bluetooth: bluetooth, sound: speaker, battery: battery, notifications: bell, updates: updates })[hintKey] ?? null
+    readonly property var hintItem: ({ temp: temp, wifi: wifi, vpn: vpn, bluetooth: bluetooth, sound: speaker, battery: battery, notifications: bell, updates: updates })[hintKey] ?? null
     // Show the window one moment later, once its text (and so its size) is known.
     property bool hintVisible: false
     onHintItemChanged: { if (!hintItem) hintVisible = false; else Qt.callLater(() => hintVisible = hintItem !== null); }
@@ -205,6 +210,8 @@ PanelWindow {
             if (Wifi.current) return "Wi-Fi: " + Wifi.current.name + " · " + ["", I18n.tr("weak signal"), I18n.tr("fair signal"), I18n.tr("strong signal")][Wifi.bars(Wifi.current)];
             return Wifi.wiredConnected ? I18n.tr("Connected by cable") : I18n.tr("Wi-Fi: not connected");
         }
+        if (key === "vpn")
+            return "VPN: " + Vpn.name;
         if (key === "bluetooth")
             return "Bluetooth: " + Bluetooth.connected.map(d => d.name).join(", ");
         if (key === "sound") {
