@@ -1,9 +1,0 @@
-# The login screen of Lychee, in a small labwc of its own. Should it not
-# start, the login screen of Raspberry Pi OS or (on a PC) of LightDM takes over, so you
-# can always log in. LightDM's own needs X11, which labwc offers through Xwayland.
-/usr/bin/kanshi &
-# First the screens: a size that fits, and not on the screen in a closed lid.
-sh -c 'timeout 8 python3 "${LYCHEE_DIR:-/usr/share/lychee}/apps/common/screens.py" login
-       python3 /usr/share/lychee/apps/greeter/greeter.py && exit
-       [ -x /usr/sbin/pi-greeter ] && exec /usr/sbin/pi-greeter
-       GDK_BACKEND=x11 exec /usr/sbin/lightdm-gtk-greeter' &

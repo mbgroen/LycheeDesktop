@@ -1,4 +1,0 @@
-# Lets the Setup app, which runs as the user lightdm on the first start of an
-# image, make the first person, join Wi-Fi and set language, keyboard and time
-# zone. The helper refuses everything once a person can log in.
-lightdm ALL=(root) NOPASSWD: /usr/libexec/lychee/lychee-setup *

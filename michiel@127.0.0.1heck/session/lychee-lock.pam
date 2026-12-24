@@ -1,4 +1,0 @@
-#%PAM-1.0
-# Lychee Desktop's lock screen: checks your password the same way logging in does.
-# Installed as /etc/pam.d/lychee-lock.
-auth include login

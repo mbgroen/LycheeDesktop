@@ -1,9 +1,0 @@
-# Extra environment for the Lychee Desktop session. Keyboard layout and the like
-# come from the Raspberry Pi settings (see lychee-session).
-QT_WAYLAND_DISABLE_WINDOWDECORATION=1
-XCURSOR_THEME=PiXtrix
-XCURSOR_SIZE=24
-# Apps get the Lychee look through the system setting for the GTK theme,
-# set by lychee-gtk.
-# A screen to show (and share over VNC) when the Pi has no monitor
-LABWC_FALLBACK_OUTPUT=NOOP-1

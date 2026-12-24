@@ -1,3 +1,0 @@
-# Lets users in the sudo group add and manage printers from Settings in
-# Lychee Desktop without a password. The helper checks every value.
-%sudo ALL=(root) NOPASSWD: /usr/libexec/lychee/lychee-printers discover, /usr/libexec/lychee/lychee-printers add *, /usr/libexec/lychee/lychee-printers remove *, /usr/libexec/lychee/lychee-printers default *, /usr/libexec/lychee/lychee-printers resume *, /usr/libexec/lychee/lychee-printers cancel *

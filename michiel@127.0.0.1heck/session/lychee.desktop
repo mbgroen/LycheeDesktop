@@ -1,7 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Lychee Desktop
-Comment=Lychee Desktop for Raspberry Pi OS
-Comment[nl]=Lychee Desktop voor Raspberry Pi OS
-Exec=/usr/bin/lychee-session
-DesktopNames=Lychee;labwc;wlroots

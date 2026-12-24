@@ -1,4 +1,0 @@
-# Lets users in the sudo group choose a speed profile, extras and the rotation at
-# startup from the Settings app of Lychee Desktop without a password. The helper
-# only writes lines from its own list.
-%sudo ALL=(root) NOPASSWD: /usr/libexec/lychee/lychee-bootconfig overclock *, /usr/libexec/lychee/lychee-bootconfig overlay *, /usr/libexec/lychee/lychee-bootconfig rotate *

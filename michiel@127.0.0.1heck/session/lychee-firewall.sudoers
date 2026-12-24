@@ -1,3 +1,0 @@
-# Lets users in the sudo group turn the firewall on or off from Settings in Lychee
-# Desktop without a password. Only these exact commands are allowed.
-%sudo ALL=(root) NOPASSWD: /usr/libexec/lychee/lychee-firewall on, /usr/libexec/lychee/lychee-firewall off, /usr/libexec/lychee/lychee-firewall status

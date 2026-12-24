@@ -1,5 +1,0 @@
-# Lets users in the sudo group back up their home folder to a USB drive from the
-# Settings app of Lychee Desktop without a password. The helper checks every value
-# (only USB drives that the system does not run from; backups only of the user's
-# own home folder).
-%sudo ALL=(root) NOPASSWD: /usr/libexec/lychee/lychee-backup drive *, /usr/libexec/lychee/lychee-backup backup *, /usr/libexec/lychee/lychee-backup restore *
