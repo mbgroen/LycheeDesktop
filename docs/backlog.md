@@ -9,7 +9,7 @@ What is still to do and what is done, for the Raspberry Pi and for PCs (AMD64). 
 | List | What belongs there | Numbers | Tested on |
 |---|---|---|---|
 | [Shared](#shared) | Useful on both kinds of computer. Built once | 13, 14, 16 … | Pi and PC (see below) |
-| [Raspberry Pi](#raspberry-pi) | Only for the Pi's own hardware or image | 22, 26 … | Pi |
+| [Raspberry Pi](#raspberry-pi) | Only for the Pi's own hardware or image | 22 … | Pi |
 | [PC](#pc) | Only for PCs and laptops, or for Debian underneath | PC1, PC2 … | PC; also a quick check on the Pi when it touches shared code |
 
 - **Choosing a list:** when an item is useful on both, it is Shared, also when one of the two needs a little extra. When most of the work differs, it becomes two items.
@@ -40,7 +40,6 @@ What is still to do and what is done, for the Raspberry Pi and for PCs (AMD64). 
 | # | Item | What | Where | Model | State |
 |---|---|---|---|---|---|
 | 22 | **Camera Studio** | An app for the Pi camera: live view, photo, video and timelapse | `apps/`, `picamera2` (§3.4) | Opus | planned |
-| 26 | **Lychee in Raspberry Pi Imager** | A small list on our GitHub Pages, so Imager shows Lychee Desktop as a choice and offers its settings | §5.4 | Sonnet | planned |
 
 ### PC
 
@@ -107,5 +106,6 @@ The numbered items (10 was split into 13 to 17):
 | PC8 | **External screens** | A monitor, projector or dock works at once, side by side and with a fitting scale; the arrangement is remembered per set of screens; Super+P and the screen key; a screen can be left unused; a change you cannot read goes back; login screen and closed lid (§3.6). Tested off-screen with pretend screens; not tried yet with real monitors ([steps](testing-on-the-pc.md#external-screens-by-hand)) | 1.16.0 |
 | PC15 | **Restarting no longer hangs now and then** | Restarting sometimes took a minute and a half, on the stick and possibly on every computer with Lychee: one of three programs of Debian (Bluetooth media keys, portal for documents, search for network printers) then hung while it stopped. systemd now ends it after 3 or 10 seconds instead of 90 (§5.3); 8 of 449 restarts of the stick hung before, measured with `tools/restart-test.py` (§5.5) | 1.15.1 |
 | PC14 | **labwc 0.8.3** | On Debian *Show desktop* and snapping to a quarter work as on the Pi, and the list of Alt+Tab has our style; no shortcut had to be hidden (§2.1). Title bars without a gradient stay. Tested off-screen on the test laptop and, for what labwc 0.20 does, on the Pi | 1.16.0 |
-| 13 | **VPN** | WireGuard and OpenVPN in Settings → Network: add with the provider's file (or WireGuard by hand), connect, disconnect, remove; a shield in the top bar while one is on (`apps/settings/vpn.py`, `lychee-vpn`, §3.4). Commands in a file are never run, and nothing goes around a VPN that takes all traffic. Tested in containers with servers of our own (`tools/vpn-test.sh`). Not tried yet: a Pi, a PC and a real provider | 1.18.0 |
-| 14 | **Firewall** | A switch in Settings → Network: other computers cannot connect, except to SSH, VNC and shared folders when those are on; a firewall somebody set up themselves is left alone (`lychee-firewall`, nftables, §3.4). Tested in containers and on the Pi (`tools/firewall-real.sh`). Not tried yet: on the Pi a restart with it on, sharing, AirPlay, IPv6 and the `.local` name; on a PC everything | 1.17.0 |
+| 13 | **VPN** | WireGuard and OpenVPN in Settings → Network: add with the provider's file (or WireGuard by hand), connect, disconnect, remove; a shield in the top bar while one is on (`apps/settings/vpn.py`, `lychee-vpn`, §3.4). Commands in a file are never run, and nothing goes around a VPN that takes all traffic. Tested in containers with servers of our own (`tools/vpn-test.sh`). Tried on a Pi by hand (24 December 2026, 1.19.0): a WireGuard connection, and VNC to the Pi on its WireGuard address, with the firewall on. Not tried yet: OpenVPN on a Pi, and the VPN on a PC | 1.18.0 |
+| 14 | **Firewall** | A switch in Settings → Network: other computers cannot connect, except to SSH, VNC and shared folders when those are on; a firewall somebody set up themselves is left alone (`lychee-firewall`, nftables, §3.4). Tested in containers and on the Pi (`tools/firewall-real.sh`). Tried on the Pi by hand (24 December 2026): a restart with it on, and sharing folders with it on. Not tried yet: on the Pi AirPlay, IPv6 and the `.local` name; on a PC everything | 1.17.0 |
+| 26 | **Lychee in Raspberry Pi Imager** | A list on our GitHub Pages (`imager.json`), made from the releases, so Imager shows Lychee Desktop and offers its settings (user, Wi-Fi, SSH, time zone, keyboard, name); VNC asks for a password again for a user from Imager (§5.4). Checked in a container (`tools/imager-test.sh`). Goes live with the first full release from 1.20.0; not tried yet with a real Imager and SD card | 1.20.0 |

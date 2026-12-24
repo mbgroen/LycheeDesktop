@@ -1,0 +1,61 @@
+# Writes the list for Raspberry Pi Imager (imager.json, tools/imager-list.py) to
+# GitHub Pages (branch gh-pages), next to the package source: it points to the
+# image of the newest full release that applies Imager's settings. Runs after
+# the image of a release is built (image.yml), when a release candidate becomes
+# a full release or a release is deleted, and by hand.
+name: Imager list
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  release:
+    types: [released, deleted]
+
+permissions:
+  contents: write
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Make the list and publish it
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          status=0
+          python3 tools/imager-list.py build --repo "$GITHUB_REPOSITORY" -o "$RUNNER_TEMP/imager.json" || status=$?
+          if [ "$status" = 3 ]; then
+            echo "No image to list yet; the list stays as it is."
+            exit 0
+          fi
+          [ "$status" = 0 ] || exit "$status"
+          python3 tools/imager-list.py check "$RUNNER_TEMP/imager.json"
+
+          if ! git ls-remote --exit-code origin gh-pages >/dev/null; then
+            echo "No gh-pages branch yet: publish the packages first." >&2
+            exit 1
+          fi
+          git fetch -q --depth 1 origin gh-pages
+          git worktree add site origin/gh-pages
+          cp "$RUNNER_TEMP/imager.json" site/imager.json
+          cp branding/lychee.svg site/imager.svg
+          cd site
+          git add imager.json imager.svg
+          if git diff --cached --quiet; then
+            echo "The list has not changed."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Imager list"
+          # The package source is pushed to this branch too
+          for attempt in 1 2 3 4 5; do
+            git push origin HEAD:gh-pages && exit 0
+            git fetch -q origin gh-pages
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              rebase -q origin/gh-pages
+          done
+          exit 1

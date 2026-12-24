@@ -18,6 +18,8 @@
 # It downloads the newest Lite image, makes it 5 GB larger, installs the package
 # (with what it recommends) in it with chroot, shrinks it again to what it holds
 # (the Pi grows it to the whole card on its first start), and packs it.
+# Next to it comes <image>.imager.json: what the list for Raspberry Pi Imager
+# needs (tools/imager-list.py); only for an image that applies Imager's settings.
 set -eu
 
 pack=zst
@@ -34,7 +36,7 @@ for other in "$pi" "$apps"; do
     [ "$other" != "$deb" ] && [ -f "$other" ] || { echo "lychee-pi and lychee-apps of the same version are not next to $deb" >&2; exit 1; }
 done
 packer=zstd; [ "$pack" = xz ] && packer=xz
-for tool in parted sfdisk resize2fs dumpe2fs e2fsck losetup fstrim "$packer"; do
+for tool in parted sfdisk resize2fs dumpe2fs e2fsck losetup fstrim python3 "$packer"; do
     command -v "$tool" >/dev/null || { echo "Missing: $tool" >&2; exit 1; }
 done
 
@@ -114,6 +116,10 @@ certificate_file=tls_cert.pem
 rsa_private_key_file=rsa_key.pem
 VNC
 in_image 'systemctl enable wayvnc.service ssh.service lychee-firstnet.service'
+# That VNC is open: lychee-firstnet closes it once somebody can log in, also when
+# that somebody came from Raspberry Pi Imager and Setup never ran
+mkdir -p "$mnt/var/lib/lychee"
+touch "$mnt/var/lib/lychee/vnc-open"
 # Without a cable: a Wi-Fi file on the boot partition, or else the Pi's own
 # Wi-Fi network for Setup (session/lychee-firstnet). An example to copy:
 cat > "$mnt/boot/firmware/lychee-wifi-example.txt" <<'WIFI'
@@ -139,6 +145,16 @@ if in_image '/usr/libexec/lychee/lychee-setup needed'; then
     echo "Setup starts on the first start, unless Raspberry Pi Imager sets a user."
 else
     echo "Warning: the image already has someone who can log in; Setup will not start." >&2
+fi
+
+# Imager's settings come as cloud-init files on the boot partition, which
+# Raspberry Pi OS applies. Without that the image is not put in Imager's list.
+imager=0
+if [ -x "$mnt/usr/lib/userconf-pi/userconf" ] && [ -x "$mnt/usr/bin/cloud-init" ] &&
+    grep -rqs 'seedfrom: file:///boot/firmware' "$mnt/etc/cloud/cloud.cfg.d"; then
+    imager=1
+else
+    echo "Warning: this image would not apply Raspberry Pi Imager's settings; no file for its list." >&2
 fi
 
 step "Tidying up"
@@ -173,6 +189,8 @@ trap - EXIT
 step "Packing ($pack)"
 name="lychee-desktop-$version-$(date -u +%Y%m%d)-arm64.img"
 mv "$img" "$out/$name"
+raw_size="$(stat -c %s "$out/$name")"
+raw_sha="$(sha256sum "$out/$name" | cut -d' ' -f1)"
 if [ "$pack" = xz ]; then
     xz -T0 -6 -f "$out/$name"
     file="$name.xz"
@@ -182,5 +200,8 @@ else
     file="$name.zst"
 fi
 (cd "$out" && sha256sum "$file" > "$file.sha256")
+if [ "$imager" = 1 ]; then
+    python3 -I "$src/tools/imager-list.py" describe "$out/$file" --raw-size "$raw_size" --raw-sha256 "$raw_sha"
+fi
 echo
 echo "Ready: $out/$file"

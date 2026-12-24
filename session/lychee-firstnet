@@ -19,7 +19,13 @@
 #
 # Everything stops once Setup has made the first person.
 #
+# 3. VNC of the image asks for no password, so Setup can be reached. Once a
+#    person can log in (made by Setup, by Raspberry Pi Imager's settings or
+#    otherwise), it asks for a user and password again. Once only: what you
+#    set later stays.
+#
 #   lychee-firstnet            do the above (the service)
+#   lychee-firstnet --lock-vnc only 3., if somebody can log in already
 #   lychee-firstnet --dry-run  only say what it would do
 set -u
 
@@ -30,6 +36,8 @@ FILE=/boot/firmware/lychee-wifi.txt
 HOTSPOT=lychee-setup-hotspot
 STATE=/run/lychee-hotspot          # "name password" while the Pi's own network is open
 SCAN=/run/lychee-wifi-scan         # the networks nearby, seen before it opened
+VNC_OPEN=/var/lib/lychee/vnc-open  # the image's mark: VNC still asks for no password
+VNC_CONFIG=/etc/wayvnc/config
 PASSWORD=lychee-setup
 
 say() { echo "lychee-firstnet: $*"; }
@@ -94,7 +102,19 @@ close_hotspot() {
     run rm -f "$STATE" "$SCAN"
 }
 
-needed || { close_hotspot 2>/dev/null; exit 0; }
+lock_vnc() {
+    [ -f "$VNC_OPEN" ] || return 0
+    needed && return 0
+    # Setup has done it itself: restarting VNC again would drop its viewer twice
+    if ! grep -q '^enable_auth=false' "$VNC_CONFIG"; then run rm -f "$VNC_OPEN"; return 0; fi
+    say "somebody can log in: VNC asks for a password from now on"
+    run sed -i 's/^enable_auth=false/enable_auth=true/' "$VNC_CONFIG" || return 1
+    run rm -f "$VNC_OPEN"
+    run systemctl try-restart --no-block wayvnc.service
+}
+
+if [ "${1:-}" = --lock-vnc ]; then lock_vnc; exit; fi
+needed || { lock_vnc; close_hotspot 2>/dev/null; exit 0; }
 wifi_file
 [ "$dry" = 1 ] && { online && say "on a network" || say "no network: would open the computer's own network after a minute"; exit 0; }
 
@@ -111,4 +131,5 @@ while needed; do
     sleep 5
 done
 close_hotspot
+lock_vnc
 say "Setup is done"
