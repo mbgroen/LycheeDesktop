@@ -28,7 +28,8 @@ one() (          # one <computer>: "real" is the Pi itself
     [ $1 != laptop ] || export code=$there/pc LYCHEE_DIR=$there/pc
     export LYCHEE_BACKLIGHT_DIR=$there/none      # never dim the real screen of a laptop
     # A pretend battery: shown on the laptop only, whatever the test computer has
-    export LYCHEE_BATTERY="64 discharging 7800"
+    # Pretend battery and power profiles, but not for "real", which tells its own
+    [ $1 = real ] || export LYCHEE_BATTERY="64 discharging 7800" PATH=$there/code/battery:$PATH
     if [ $1 = pi4 ]; then      # with a pretend screen that can be dimmed
         export LYCHEE_BACKLIGHT_DIR=$there/backlight
         mkdir -p $there/backlight/screen; echo 100 > $there/backlight/screen/max_brightness; echo 90 > $there/backlight/screen/brightness
@@ -61,7 +62,6 @@ one() (          # one <computer>: "real" is the Pi itself
       kill $labwc' >/dev/null 2>&1 </dev/null
 )
 # Pretend power profiles (tools/battery/powerprofilesctl)
-export PATH=$there/code/battery:$PATH
 for part in real pi4 laptop pc; do one $part & done; wait
 bad=0
 check() { if [ "$2" = "$3" ]; then echo "ok   $1"; else echo "FAIL $1"; bad=1; fi; }
@@ -89,7 +89,7 @@ check "an almost empty battery is told" "$(grep -c '"Battery"' $out/laptop.apps)
 check "a full one says so" "$(grep -c '^full 100% full | Fully charged' $out/laptop.txt)" 1
 check "a power profile can be chosen" "$(grep -c '^picked .*| power-saver$' $out/laptop.txt)" 1
 check "a screen that can be dimmed gets its slider" "$(cat $there/backlight/screen/brightness)" 40
-grep -h '^health' $out/real.txt
+grep -h -E '^(health|battery)' $out/real.txt
 cat $out/*.log | grep -E "Computer|SystemInfo|Health|Apps|QuickPanel|hardware" | grep -iE "error|warn|qml:[0-9]+" | grep -v "File does not exist" | sort | uniq -c | head
 exit $bad
 REMOTE
