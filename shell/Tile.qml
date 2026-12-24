@@ -50,7 +50,9 @@ Rectangle {
         x: 58; anchors.verticalCenter: parent.verticalCenter
         width: parent.width - x - (root.expandable ? 30 : 12)
         Text {
+            // a long name in some languages gets a bit smaller before it is cut off
             width: parent.width; elide: Text.ElideRight
+            fontSizeMode: Text.HorizontalFit; minimumPixelSize: 11
             text: root.title
             color: Theme.ink
             font { family: Theme.font; pixelSize: Math.round(14 * Theme.textScale); weight: Font.DemiBold }

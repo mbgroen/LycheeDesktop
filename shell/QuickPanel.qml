@@ -786,7 +786,7 @@ PanelWindow {
                                     required property var modelData
                                     width: piCol.width / 3
                                     Text { text: modelData[0]; color: Theme.ink; font { family: Theme.font; pixelSize: Math.round(18 * Theme.textScale); weight: Font.Bold } }
-                                    Text { width: parent.width - 4; elide: Text.ElideRight; text: modelData[1]; color: Theme.inkMuted; font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale) } }
+                                    Text { width: parent.width - 4; elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 9; text: modelData[1]; color: Theme.inkMuted; font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale) } }
                                 }
                             }
                         }
