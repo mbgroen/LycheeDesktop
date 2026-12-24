@@ -10,6 +10,9 @@
 #
 # A name help-<app>-<picture> takes a picture for the help of an app: the window alone,
 # in English and in Dutch, into apps/<app>/help/images. "help-pictures" takes all of them.
+#
+# To check a translation, the same screens in another language go to shots/<language>/
+# (not for the documentation):  DOCS_LANGUAGE=de_DE tools/docs-shots.sh settings setup
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 ALL="desktop desktop-icons compass shelf-search calendar quick-panel battery settings-battery settings-sleep settings-input keys themes dark high-contrast lock-screen login setup
@@ -208,7 +211,7 @@ INNER
 
 pi "bash -s" <<REMOTE
 export there=$there shots="$shots"
-export HOME=\$(mktemp -d) XDG_RUNTIME_DIR=\$(mktemp -d) LANG=en_GB.UTF-8 LANGUAGE=en
+export HOME=\$(mktemp -d) XDG_RUNTIME_DIR=\$(mktemp -d) LANG=${DOCS_LANGUAGE:-en_GB}.UTF-8 LANGUAGE=${DOCS_LANGUAGE:-en}
 unset DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY DISPLAY
 chmod 700 "\$XDG_RUNTIME_DIR"
 timeout 900 dbus-run-session -- bash $there/inner.sh < /dev/null > $there/run.log 2>/dev/null
@@ -217,6 +220,12 @@ rm -rf "\$HOME" "\$XDG_RUNTIME_DIR" 2>/dev/null || true
 REMOTE
 
 for name in $shots; do
+    if [ -n "${DOCS_LANGUAGE:-}" ]; then
+        case $name in help-*) continue ;; esac
+        mkdir -p "$REPO_DIR/shots/$DOCS_LANGUAGE"
+        scp -q "${SSH_OPTS[@]}" "$PI:$there/out/$name.png" "$REPO_DIR/shots/$DOCS_LANGUAGE/" && echo "shots/$DOCS_LANGUAGE/$name.png"
+        continue
+    fi
     case $name in
     help-*) rest=${name#help-}; to=apps/${rest%%-*}/help/images; picture=${rest#*-}
             for suffix in "" -nl; do

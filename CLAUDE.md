@@ -13,6 +13,10 @@ The design is in `docs/technical-design.md`; read only the section you need.
   its list (`docs/workflow.md`, Raspberry Pi and PC). New code asks what the computer has (battery,
   GPIO pins), never which model or processor: `apps/common/hardware.py` (`computer()` in Python, `Computer` in the
   shell, `computer.has` in Settings, `needs` for a page). Design: `docs/technical-design.md` §2.1.
+- Every Lychee app, also one still to be made, supports all the languages of Lychee (the ones in
+  `shell/i18n`, and English): its interface texts (`apps/<app>/i18n`), its help (`apps/<app>/help/<language>.md`)
+  and its menu entry (`Name[..]`, `Comment[..]`, `Keywords[..]`). Add a new app to the folders in
+  `tools/i18n-check.py`, so it checks them. An app is not finished while a language is missing.
 - Interface text and help say *computer*, not *Pi*; *Pi* only for Raspberry Pi products, models and Pi Lab.
 - Everything in the repository is in English (code, docs, commits). Chat with
   the user in their language.
@@ -100,7 +104,7 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/overlay-test.sh` tests the overlay file system (Performance) without a restart or password;
   `tools/overlay-restart-test.sh on` and then `off` does it for real (restarts the Pi, asks for the
   sudo password: ask the user first, run it in a Terminal tab).
-- `tools/docs-shots.sh` retakes every picture of the documentation, off-screen
+- `tools/docs-shots.sh` retakes every picture of the documentation (`DOCS_LANGUAGE=de_DE`: in that language, to check it, into `shots/de_DE/`), off-screen
   with pretend data (see Documentation above).
 - `tools/help-test.sh` tests the help of every app; a new page in an app needs a
   topic in `apps/<app>/help/*.md` (pictures: `tools/docs-shots.sh help-pictures`).
