@@ -21,7 +21,7 @@ import lychee_app  # noqa: E402
 from PySide6.QtCore import QCoreApplication, QEvent, QMetaObject, QObject, Qt  # noqa: E402
 from PySide6.QtGui import QGuiApplication, QKeyEvent  # noqa: E402
 
-PAGES = {"backup": "home system",
+PAGES = {"backup": "home system", "drives": "drives",
          "market": "picks all internet office graphics media education programming games tools installed updates packages",
          "music": "radio favourites library server", "pilab": "pins interfaces projects"}
 failed = 0

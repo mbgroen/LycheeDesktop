@@ -126,11 +126,7 @@ En un Mac el ordenador aparece en el Finder, en *Red*; en Windows escribe `\\` y
 <!-- pages: defaults -->
 Elige qué app abre páginas web, correo, música, vídeo, imágenes y texto. En **Un tipo de archivo** puedes elegir otra app para una clase de archivo.
 
-## Unidades
-<!-- pages: drives -->
-Elige qué pasa al conectar una unidad USB, memoria o tarjeta. Cada unidad la puedes **Abrir**, **Expulsar** (antes de sacarla) o **Formatear**.
-
-**Formatear borra todo lo de la unidad** y no se puede deshacer. Los discos que usa el propio ordenador solo se muestran.
+Debajo eliges qué pasa al conectar una unidad: una notificación, abrirla en Archivos o nada. Las propias unidades están en la app **Unidades**: abrir, expulsar, cambiar el nombre y formatear.
 
 ## Usuarios y grupos
 <!-- pages: users -->

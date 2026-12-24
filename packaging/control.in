@@ -82,7 +82,7 @@ Description: Lychee Desktop, a playful desktop for Raspberry Pi OS Lite and Debi
  A desktop for the Raspberry Pi 4 and newer, and for PCs (beta): the labwc window manager with
  Lychee Shell (top bar, Dock, Compass, quick panel and notifications),
  five colour themes for the shell, window frames and apps, and apps of its
- own: Settings, Market, Music and Backup. The package lychee-pi adds what only a
+ own: Settings, Market, Music, Backup and Drives. The package lychee-pi adds what only a
  Raspberry Pi has, lychee-pc what a PC needs.
  .
  Made for Raspberry Pi OS Lite and for Debian 13 without a desktop: it brings

@@ -1,6 +1,5 @@
-"""The page Startup of Settings, and the computer's own drives on the page Drives: what
-the computer starts from, the bootloader (EEPROM) and its updates, speed profiles and
-extras (config.txt), and the disks. Reading needs no root; changes go through the root
+"""The page Startup of Settings: what the computer starts from, the bootloader (EEPROM)
+and its updates, speed profiles and extras (config.txt). Reading needs no root; changes go through the root
 helpers lychee-boot and lychee-bootconfig (in session/), which check every value.
 
 For a test, LYCHEE_BOOT_FAKE can point to a file with a pretend bootloader config.
@@ -17,7 +16,7 @@ from pathlib import Path
 from PySide6.QtCore import QDate, QLocale, QObject, QProcess, Property, Signal, Slot
 
 from hardware import computer
-from disks import disk_title, kind_name, parts_of, read_devices, run, size_text
+from disks import disk_title, kind_name, read_devices, run
 from lychee_app import HELPERS, _, helper_problem, run_helper
 
 BOOTCONFIG = Path(__file__).resolve().parents[2] / "session" / "lychee-bootconfig"   # only to read
@@ -62,7 +61,6 @@ class Boot(QObject):
         super().__init__()
         self._state = {}
         self._firmware = {"loading": True}
-        self._disks = []
         self._busy = ""
         self._config = {}
         self._loaded.connect(self._got_firmware)
@@ -76,12 +74,6 @@ class Boot(QObject):
         self.readConfig()
         self.changed.emit()
         threading.Thread(target=self._read_firmware, daemon=True).start()
-
-    @Slot()
-    def refreshDrives(self):
-        """Only the drives: quick, for when one is plugged in or taken out."""
-        self._read_disks()
-        self.changed.emit()
 
     def _read_firmware(self):
         """Slow (a second or two), so in a thread."""
@@ -158,28 +150,9 @@ class Boot(QObject):
         return STARTED_FROM.get(mode, "")
 
     def _read_disks(self):
-        disks = []
-        for dev in read_devices():
-            rows = []
-            for p in parts_of(dev):
-                used, free = p.get("fsused"), p.get("fsavail")
-                rows.append({
-                    "name": p.get("label") or p.get("name"),
-                    "fstype": p.get("fstype") or "",
-                    "size": size_text(p.get("size")),
-                    "mount": "/" if p["system"] else p.get("mountpoint") or "",
-                    "usage": _("%s free of %s") % (size_text(free), size_text(p.get("size"))) if free is not None else "",
-                    "fraction": (int(used) / max(1, int(used) + int(free))) if used is not None and free is not None else -1,
-                    "system": p["system"],
-                })
-            disks.append({"kind": dev["kind"], "device": dev.get("path"), "title": disk_title(dev),
-                          "size": size_text(dev.get("size")), "system": dev["system"], "parts": rows})
-        order = {"sd": 0, "nvme": 1, "usb": 2}
-        disks.sort(key=lambda d: (not d["system"], order.get(d["kind"], 3)))
-        self._disks = disks
+        runs = next((disk_title(dev) for dev in read_devices() if dev["system"]), "")
         self._state = {"startedFrom": kind_name(self._started_from()),
-                       "runsFrom": next((d["title"] for d in disks if d["system"]), "")
-                       or (kind_name("live") if Path("/run/live/medium").is_dir() else "")}
+                       "runsFrom": runs or (kind_name("live") if Path("/run/live/medium").is_dir() else "")}
 
     # -- the helper --------------------------------------------------------------
     def _helper(self, key, args, finished):
@@ -300,5 +273,4 @@ class Boot(QObject):
     config = Property("QVariantMap", lambda self: self._config, notify=changed)
     state = Property("QVariantMap", lambda self: self._state, notify=changed)
     firmware = Property("QVariantMap", lambda self: self._firmware, notify=changed)
-    disks = Property("QVariantList", lambda self: self._disks, notify=changed)
     busy = Property(str, lambda self: self._busy, notify=changed)

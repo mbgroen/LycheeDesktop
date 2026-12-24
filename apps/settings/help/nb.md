@@ -126,11 +126,7 @@ På en Mac vises datamaskinen i Finder under *Nettverk*; i Windows skriver du `\
 <!-- pages: defaults -->
 Velg hvilken app som åpner nettsider, e-post, musikk, video, bilder og tekst. Under **Én filtype** velger du en annen app for én type.
 
-## Disker
-<!-- pages: drives -->
-Velg hva som skjer når du kobler til en disk, pinne eller kort. Hver disk kan du **Åpne**, **Løs ut** (før du tar den ut) eller **Formater**.
-
-**Formatering sletter alt** og kan ikke angres. Disker datamaskinen selv bruker vises bare.
+Nedenfor velger du hva som skjer når du kobler til en disk: et varsel, åpne den i Filer, eller ingenting. Selve diskene finner du i appen **Disker**: åpne, løse ut, gi nytt navn og formatere.
 
 ## Brukere og grupper
 <!-- pages: users -->

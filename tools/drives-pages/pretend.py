@@ -1,0 +1,110 @@
+"""Starts the app Drives with pretend disks: for the pictures in the documentation
+(tools/docs-shots.sh) and for tools/drives-pages-test.sh. Nothing real is touched.
+
+    python3 pretend.py <lychee folder> [device to show, such as /dev/sda [format]]
+"""
+import json
+import sys
+import time
+
+code = sys.argv[1]
+sys.path[:0] = [code + "/apps/drives", code + "/apps/common"]
+show = sys.argv[2] if len(sys.argv) > 2 else "/dev/sdb"
+form = "format" in sys.argv[3:]      # with the form to format it open
+sys.argv = [code + "/apps/drives/drives.py"]     # its help is next to it
+import disks      # noqa: E402
+import drives     # noqa: E402
+import udisks     # noqa: E402
+
+GB = 1024 ** 3
+
+
+def part(name, label, fstype, size, used=None, mount=None):
+    return {"name": name, "path": "/dev/" + name, "label": label, "fstype": fstype, "size": size, "uuid": name, "type": "part",
+            "fsused": used, "fsavail": None if used is None else size - used, "mountpoint": mount, "mountpoints": [mount]}
+
+
+def disk(name, tran, maker, model, size, *parts):
+    return {"name": name, "path": "/dev/" + name, "type": "disk", "tran": tran, "vendor": maker, "model": model, "disk-seq": 1,
+            "size": size, "ro": False, "rota": False, "mountpoints": [None], "children": list(parts)}
+
+
+DISKS = [
+    disk("mmcblk0", "mmc", None, None, 64 * GB, part("mmcblk0p1", "bootfs", "vfat", GB // 2, GB // 12, "/boot/firmware"),
+         part("mmcblk0p2", "rootfs", "ext4", 63 * GB, 14 * GB, "/")),
+    disk("sda", "usb", "Example", "USB stick", 32 * GB, part("sda1", "HOLIDAY", "exfat", 32 * GB, 13 * GB, "/media/pi/HOLIDAY")),
+    disk("sdb", "usb", "Example", "Portable SSD", 500 * GB, part("sdb1", "Backup", "ext4", 380 * GB, 136 * GB, "/media/pi/Backup"),
+         part("sdb2", "Photos", "exfat", 120 * GB, 81 * GB, "/media/pi/Photos")),
+    disk("nvme0n1", "nvme", None, "Example NVMe 1TB", 1000 * GB, part("nvme0n1p1", None, "vfat", GB // 4),
+         part("nvme0n1p2", "Data", "ext4", 980 * GB), part("nvme0n1p3", None, "swap", 19 * GB))]
+
+
+class Pretend:
+    slow = 0             # seconds that eject, rename and format take
+    problem = ""         # the DriveError the next action gives
+    free = ["/dev/sda", "/dev/sdb"]
+    log = []
+
+    def objects(self):
+        return {}
+
+    def watch(self, changed):
+        Pretend.changed = changed
+
+    def can_format(self):
+        return ["exfat", "vfat", "ext4"]
+
+    def health(self, _objects=None):
+        return {"/dev/sdb": {"bad": False, "celsius": 34, "hours": 1240}, "/dev/nvme0n1": {"bad": True, "celsius": 51, "hours": 40210}}
+
+    def drives(self, _objects=None):
+        return [{"id": d["path"] + "|1", "device": d["path"], "model": d["model"], "card": False, "size": d["size"], "readOnly": False,
+                 "volumes": [{"path": "/" + p["name"], "device": p["path"], "label": p["label"] or "", "fstype": p["fstype"],
+                              "size": p["size"], "free": p["fsavail"] if p["fsavail"] is not None else -1,
+                              "mount": p["mountpoint"] or "", "mounts": 1, "locked": False} for p in d["children"]]}
+                for d in DISKS if d["path"] in self.free]
+
+    def _do(self, *what):
+        time.sleep(self.slow)
+        if self.problem:
+            code, Pretend.problem = self.problem, ""
+            raise udisks.DriveError(code)
+        self.log.append(what)
+        return next(d for d in DISKS if d["path"] + "|1" == what[1])
+
+    def mount(self, volume):
+        return next(p["mountpoint"] for d in DISKS for p in d["children"] if "/" + p["name"] == volume)
+
+    def eject(self, drive_id):
+        DISKS.remove(self._do("eject", drive_id))
+
+    def rename(self, drive_id, volume, name):
+        found = next(p for d in DISKS for p in d["children"] if "/" + p["name"] == volume)
+        name = udisks.check_name(found["fstype"], name)
+        self._do("rename", drive_id, volume, name)
+        found["label"] = name
+
+    def format_drive(self, drive_id, fstype, name):
+        name = udisks.check_name(fstype, name)
+        dev = self._do("format", drive_id, fstype, name)
+        dev["children"] = [part(dev["name"] + "1", name, fstype, dev["size"], 0, "/media/pi/" + name)]
+
+
+drives.UDisks = Pretend
+drives.can_rename = lambda fstype: fstype in udisks.NAMES
+disks.run = lambda *a, **k: json.dumps({"blockdevices": DISKS}) if a[0] == "lsblk" else "/dev/mmcblk0p2" if a[0] == "findmnt" else ""
+
+if __name__ == "__main__":
+    from PySide6.QtCore import QObject, QTimer
+    load = drives.load_window
+
+    def load_and_choose(*args):
+        engine = load(*args)
+        engine.rootObjects()[0].setProperty("device", show)
+        if form:
+            page = engine.rootObjects()[0].findChild(QObject, "page")
+            QTimer.singleShot(1500, lambda: page.setProperty("formatting", True))
+        return engine
+
+    drives.load_window = load_and_choose
+    sys.exit(drives.main())

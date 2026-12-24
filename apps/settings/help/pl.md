@@ -126,11 +126,7 @@ Na Macu komputer widać w Finderze w *Sieci*; w Windows wpisz `\\` i nazwę komp
 <!-- pages: defaults -->
 Wybierz program do stron WWW, poczty, muzyki, wideo, obrazów i tekstu. W **Jeden typ pliku** wybierzesz inny program dla wybranego typu.
 
-## Dyski
-<!-- pages: drives -->
-Wybierz, co ma się stać po podłączeniu dysku, pendrive’a lub karty. Każdy można **Otwórz**, **Wysuń** (przed wyjęciem) lub **Formatuj**.
-
-**Formatowanie kasuje wszystko** i nie da się go cofnąć. Dyski używane przez komputer są tylko pokazane.
+Poniżej wybierasz, co ma się stać po podłączeniu dysku: powiadomienie, otwarcie w Plikach albo nic. Same dyski są w programie **Dyski**: otwieranie, wysuwanie, zmiana nazwy i formatowanie.
 
 ## Użytkownicy i grupy
 <!-- pages: users -->

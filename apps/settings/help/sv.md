@@ -126,11 +126,7 @@ På Mac syns datorn i Finder under *Nätverk*; i Windows skriver du `\\` och dat
 <!-- pages: defaults -->
 Välj vilken app som öppnar webbsidor, e-post, musik, video, bilder och text. Under **En filtyp** väljer du en annan app för en viss typ.
 
-## Diskar
-<!-- pages: drives -->
-Välj vad som händer när du ansluter en disk, ett minne eller kort. Varje disk kan du **Öppna**, **Mata ut** (innan du tar ut den) eller **Formatera**.
-
-**Formatering raderar allt** och kan inte ångras. Diskar datorn själv använder visas bara.
+Därunder väljer du vad som händer när du ansluter en disk: en notis, öppna den i Filer eller ingenting. Själva diskarna finns i appen **Diskar**: öppna, mata ut, byta namn och formatera.
 
 ## Användare och grupper
 <!-- pages: users -->

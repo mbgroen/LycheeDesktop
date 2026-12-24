@@ -1,4 +1,4 @@
-"""Starts Settings with pretend drives, speakers, Bluetooth devices, networks, printers, people and apps, for the
+"""Starts Settings with pretend speakers, Bluetooth devices, networks, printers, people and apps, for the
 pictures in the documentation, so nobody's own things are in them. Used on the Pi by tools/docs-shots.sh:
 
     python3 docs-settings.py <lychee folder> <page>      page "overview": the overview Settings starts with
@@ -14,30 +14,8 @@ show_help = page == "help"      # the Appearance page with its help open
 show_editor = page == "theme-editor"      # the Appearance page with the colours of a theme open
 page = "appearance" if show_help or show_editor else page
 sys.path[:0] = [code + "/apps/settings", code + "/apps/common"]
-sys.argv = [code + "/apps/settings/settings.py", "--" + page]
+sys.argv = [code + "/apps/settings/settings.py", "--" + page] + (["--plugged"] if page == "defaults" else [])     # the end of Default apps
 GB = 1024 ** 3
-
-
-def volume(label, fstype, size, free, mount):
-    return {"path": "/" + label, "label": label, "fstype": fstype, "size": size, "free": free,
-            "mount": mount, "mounts": 1, "locked": False}
-
-
-def drive(device, model, size, volumes):
-    return {"id": device, "device": device, "model": model, "card": False, "size": size,
-            "readOnly": False, "volumes": volumes}
-
-
-class PretendUDisks:
-    def watch(self, changed):
-        pass
-
-    def can_format(self):
-        return ["exfat", "vfat", "ext4"]
-
-    def drives(self):
-        return [drive("/dev/sda", "USB stick", 32 * GB, [volume("HOLIDAY", "exfat", 32 * GB, 19 * GB, "/media/pi/HOLIDAY")]),
-                drive("/dev/sdb", "Portable SSD", 500 * GB, [volume("Backup", "ext4", 500 * GB, 364 * GB, "/media/pi/Backup")])]
 
 
 def disk(name, tran, model, parts):
@@ -72,7 +50,6 @@ themes.add({**themes.check({**themes.THEMES["Orange"], "name": "Mango"}), "accen
 import boot      # noqa: E402
 import devices   # noqa: E402
 import disks     # noqa: E402
-import drives    # noqa: E402
 real_run = boot.run
 extras = ("pcie-gen3", "infrared", "wifi-off", "bluetooth-off", "sound-dac", "sound-dacplus", "sound-iqaudio")
 CONFIG = {"family": "pi5", "overclock": "none", "profiles": {"fast": 2600, "faster": 2800}, "ownSpeed": False, "i2c": False,
@@ -81,7 +58,6 @@ boot.Boot._connected = classmethod(lambda cls: ["HDMI-A-1"])
 disks.run = boot.run = lambda *args, **more: (json.dumps(LSBLK) if args[0] == "lsblk" else "/dev/mmcblk0p2" if args[0] == "findmnt"
                                   else json.dumps(CONFIG) if args[-1] == "show"
                                   else real_run(*args, **more))
-drives.UDisks = PretendUDisks
 
 
 def speaker(name, volume):

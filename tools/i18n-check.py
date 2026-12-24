@@ -27,6 +27,7 @@ PARTS = {   # translation folder: the code that uses it
                            "session/labwc/shortcuts.json"],
     "apps/market/i18n": ["apps/market/*.py", "apps/market/qml/*.qml"],
     "apps/backup/i18n": ["apps/backup/*.py", "apps/backup/qml/*.qml"],
+    "apps/drives/i18n": ["apps/drives/*.py", "apps/drives/qml/*.qml"],
     "apps/music/i18n": ["apps/music/*.py", "apps/music/qml/*.qml"],
     "apps/greeter/i18n": ["apps/greeter/*.py", "apps/greeter/qml/*.qml"],
     "apps/setup/i18n": ["apps/setup/*.py", "apps/setup/qml/*.qml"],

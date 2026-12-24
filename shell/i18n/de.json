@@ -284,5 +284,6 @@
   "Only this screen": "Nur dieser Bildschirm",
   "Only the other screens": "Nur die anderen Bildschirme",
   "Backup": "Sicherung",
-  "backup copy restore home folder usb clone sd card ssd whole system": "sicherung kopie wiederherstellen persönlicher ordner usb klonen sd-karte ssd ganzes system"
+  "backup copy restore home folder usb clone sd card ssd whole system": "sicherung kopie wiederherstellen persönlicher ordner usb klonen sd-karte ssd ganzes system",
+  "drives usb stick disk memory card eject format storage name rename partition health": "laufwerke usb stick festplatte speicherkarte auswerfen formatieren speicher name umbenennen partition zustand"
 }

@@ -284,5 +284,6 @@
   "Only this screen": "Kun denne skærm",
   "Only the other screens": "Kun de andre skærme",
   "Backup": "Sikkerhedskopi",
-  "backup copy restore home folder usb clone sd card ssd whole system": "sikkerhedskopi kopiere gendanne hjemmemappe usb klone sd-kort ssd hele systemet"
+  "backup copy restore home folder usb clone sd card ssd whole system": "sikkerhedskopi kopiere gendanne hjemmemappe usb klone sd-kort ssd hele systemet",
+  "drives usb stick disk memory card eject format storage name rename partition health": "drev usb stik disk hukommelseskort skub ud formater lager navn omdøb partition tilstand"
 }

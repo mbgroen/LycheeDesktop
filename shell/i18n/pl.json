@@ -287,5 +287,6 @@
   "Only this screen": "Tylko ten ekran",
   "Only the other screens": "Tylko pozostałe ekrany",
   "Backup": "Kopia zapasowa",
-  "backup copy restore home folder usb clone sd card ssd whole system": "kopia zapasowa kopia przywracanie folder domowy usb klon karta sd ssd cały system"
+  "backup copy restore home folder usb clone sd card ssd whole system": "kopia zapasowa kopia przywracanie folder domowy usb klon karta sd ssd cały system",
+  "drives usb stick disk memory card eject format storage name rename partition health": "dyski usb pendrive dysk karta pamięci wysuń formatuj nazwa partycja stan zdrowie"
 }

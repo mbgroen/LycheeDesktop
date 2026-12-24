@@ -126,11 +126,7 @@ Na Macu je počítač ve Finderu v *Síti*; ve Windows napište `\\` a název po
 <!-- pages: defaults -->
 Zvolte aplikaci pro weby, poštu, hudbu, video, obrázky a text. V **Jeden typ souboru** vyberete jinou pro konkrétní typ.
 
-## Disky
-<!-- pages: drives -->
-Zvolte, co se stane po připojení disku, flash disku nebo karty. Každý lze **Otevřít**, **Vysunout** (před vyjmutím) nebo **Formátovat**.
-
-**Formátování smaže vše** a nelze ho vrátit. Disky používané počítačem se jen zobrazují.
+Níže zvolíte, co se stane po připojení disku: oznámení, otevření v Souborech, nebo nic. Samotné disky najdete v aplikaci **Disky**: otevření, vysunutí, přejmenování a formátování.
 
 ## Uživatelé a skupiny
 <!-- pages: users -->

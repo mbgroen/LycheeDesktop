@@ -126,11 +126,7 @@ På en Mac vises computeren i Finder under *Netværk*; i Windows skriver du `\\`
 <!-- pages: defaults -->
 Vælg, hvilket program der åbner websider, mail, musik, video, billeder og tekst. Under **Én filtype** vælger du et andet program til en bestemt type.
 
-## Drev
-<!-- pages: drives -->
-Vælg, hvad der sker, når du tilslutter et drev, et stik eller kort. Hvert drev kan du **Åbn**, **Skub ud** (før du tager det ud) eller **Formater**.
-
-**Formatering sletter alt** og kan ikke fortrydes. Drev, computeren selv bruger, vises kun.
+Nedenunder vælger du, hvad der sker, når du tilslutter et drev: en meddelelse, åbn det i Filer eller ingenting. Selve drevene finder du i appen **Drev**: åbne, skubbe ud, omdøbe og formatere.
 
 ## Brugere og grupper
 <!-- pages: users -->

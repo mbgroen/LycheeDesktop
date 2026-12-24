@@ -1,6 +1,6 @@
 """USB drives, sticks and memory cards through UDisks2, the system service that
-mounts, ejects and formats them. Used by Settings → Drives and by the watcher
-of the shell (session/lychee-drives).
+mounts, ejects, names and formats them. Used by the apps Drives and Backup and by
+the watcher of the shell (session/lychee-drives).
 
 Everything is asked of UDisks as the person who is logged in, so there is no
 root helper and no sudo rule: polkit decides, as it does for Files. What we add
@@ -27,6 +27,7 @@ ROOT = "/org/freedesktop/UDisks2"
 BLOCK, DRIVE = NAME + ".Block", NAME + ".Drive"
 FILESYSTEM, ENCRYPTED = NAME + ".Filesystem", NAME + ".Encrypted"
 TABLE, PARTITION = NAME + ".PartitionTable", NAME + ".Partition"
+ATA, NVME = NAME + ".Drive.Ata", NAME + ".NVMe.Controller"
 PROPERTIES = "org.freedesktop.DBus.Properties"
 
 # Drives mounted here were plugged in; anything mounted elsewhere belongs to the system.
@@ -36,13 +37,19 @@ SYSTEM_PLACES = ("/media/root-ro", "/media/root-rw")
 FOREVER = 2 ** 31 - 1                     # formatting and writing the last data can take long
 MBR_LIMIT = 2 * 1000 ** 4                 # a bigger drive needs GPT
 
-# type: (MBR partition type, GPT partition type, longest name in bytes)
+# type: (MBR partition type, GPT partition type)
 MICROSOFT = "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7"
 LINUX = "0fc63daf-8483-4772-8e79-3d69d8477de4"
 FORMATS = {
-    "exfat": ("0x07", MICROSOFT, 15),
-    "vfat": ("0x0c", MICROSOFT, 11),
-    "ext4": ("0x83", LINUX, 16),
+    "exfat": ("0x07", MICROSOFT),
+    "vfat": ("0x0c", MICROSOFT),
+    "ext4": ("0x83", LINUX),
+}
+# Whose name can be changed: the longest name (in bytes; exFAT and NTFS count characters), and the program UDisks needs for it
+NAMES = {
+    "exfat": (11, "tune.exfat"), "vfat": (11, "fatlabel"), "ntfs": (32, "ntfslabel"),
+    "ext2": (16, "tune2fs"), "ext3": (16, "tune2fs"), "ext4": (16, "tune2fs"),
+    "btrfs": (255, "btrfs"), "xfs": (12, "xfs_admin"),
 }
 
 
@@ -54,7 +61,7 @@ class DriveError(Exception):
 
 
 def formatting_flag():
-    """Exists while Settings formats a drive, so the watcher leaves it alone."""
+    """Exists while a drive is formatted or renamed, so the watcher leaves it alone."""
     return Path(os.environ.get("XDG_RUNTIME_DIR") or "/tmp") / "lychee-formatting"
 
 
@@ -96,19 +103,24 @@ def free_disks():
 
 
 def check_name(fstype, name):
-    """The name for a new file system, or DriveError("name")."""
+    """The name for a file system, or DriveError("name")."""
     name = name.strip()
-    if fstype not in FORMATS:
+    if fstype not in NAMES:
         raise DriveError("other", "unknown file system")
-    if len(name.encode()) > FORMATS[fstype][2] or any(ord(c) < 32 or ord(c) == 127 for c in name):
+    length = len(name.encode("utf-16-le")) // 2 if fstype in ("exfat", "ntfs") else len(name.encode())
+    if length > NAMES[fstype][0] or any(ord(c) < 32 or ord(c) == 127 for c in name):
         raise DriveError("name")
-    if fstype in ("vfat", "exfat") and re.search(r'[*?.,;:/\\|+=<>\[\]"]', name):
+    if fstype in ("vfat", "exfat", "ntfs") and re.search(r'[*?.,;:/\\|+=<>\[\]"]', name):
         raise DriveError("name")
     if fstype == "vfat":
         if not name.isascii():
             raise DriveError("name")
         name = name.upper()              # Windows expects capitals here
     return name
+
+
+def can_rename(fstype):
+    return fstype in NAMES and shutil.which(NAMES[fstype][1], path="/usr/sbin:/usr/bin:/sbin:/bin") is not None
 
 
 class UDisks:
@@ -193,7 +205,7 @@ class UDisks:
     def _volume(path, interfaces):
         block = interfaces[BLOCK]
         mounts = [_text(m) for m in interfaces.get(FILESYSTEM, {}).get("MountPoints", [])]
-        volume = {"path": path, "label": block.get("IdLabel", ""), "fstype": block.get("IdType", ""),
+        volume = {"path": path, "device": _text(block.get("Device")), "label": block.get("IdLabel", ""), "fstype": block.get("IdType", ""),
                   "size": int(block.get("Size", 0)), "mount": mounts[0] if mounts else "",
                   "mounts": len(mounts), "locked": ENCRYPTED in interfaces, "free": -1}
         if mounts:
@@ -203,6 +215,27 @@ class UDisks:
             except OSError:
                 pass
         return volume
+
+    def health(self, objects=None):
+        """What disks tell about their own health (SMART): {"/dev/sda": {"bad", "celsius", "hours"}}.
+        UDisks reads it now and then by itself; a disk that has told nothing is not in it."""
+        objects = objects or self.objects()
+        found = {}
+        for path, interfaces in objects.items():
+            if BLOCK not in interfaces or PARTITION in interfaces:
+                continue
+            drive = objects.get(interfaces[BLOCK].get("Drive", "/"), {})
+            ata, nvme = drive.get(ATA, {}), drive.get(NVME, {})
+            told = ata if ata.get("SmartEnabled") else nvme
+            if not told.get("SmartUpdated"):
+                continue
+            kelvin = told.get("SmartTemperature") or 0
+            found[_text(interfaces[BLOCK]["Device"])] = {
+                "bad": bool(told.get("SmartFailing") or told.get("SmartCriticalWarning")),
+                "celsius": round(kelvin - 273.15) if kelvin > 0 else None,
+                "hours": int(told.get("SmartPowerOnSeconds") or 0) // 3600 or int(told.get("SmartPowerOnHours") or 0),
+            }
+        return found
 
     def find(self, drive_id):
         """The drive, only when it is still the same one and still not the system's."""
@@ -243,6 +276,32 @@ class UDisks:
         elif drive["ejectable"]:
             self.call(drive["drive"], DRIVE, "Eject", GLib.Variant("(a{sv})", ({},)), 60000)
 
+    # -- the name ----------------------------------------------------------------
+    def rename(self, drive_id, volume_path, name):
+        """Gives one file system of a drive another name; what is on it stays. It is unmounted
+        meanwhile (never by force), because its folder is called after its name."""
+        volume = next((v for v in self.find(drive_id)["volumes"] if v["path"] == volume_path), None)
+        if not volume or volume["locked"]:
+            raise DriveError("changed")
+        name = check_name(volume["fstype"], name)
+        if self.find(drive_id)["readOnly"]:
+            raise DriveError("readonly")
+        if name == volume["label"]:
+            return
+        flag = formatting_flag()
+        flag.write_text(str(os.getpid()))
+        nothing = GLib.Variant("(a{sv})", ({},))
+        try:
+            for _n in range(volume["mounts"]):
+                self.call(volume_path, FILESYSTEM, "Unmount", nothing, FOREVER)
+            try:
+                self.call(volume_path, FILESYSTEM, "SetLabel", GLib.Variant("(sa{sv})", (name, {})), 60000)
+            finally:
+                if volume["mounts"]:
+                    self.call(volume_path, FILESYSTEM, "Mount", nothing, 60000)
+        finally:
+            flag.unlink(missing_ok=True)
+
     # -- formatting --------------------------------------------------------------
     def can_format(self):
         """The kinds of file system this Pi can make."""
@@ -258,6 +317,8 @@ class UDisks:
 
     def format_drive(self, drive_id, fstype, name):
         """Erases the whole drive and makes one file system on it. Returns its folder."""
+        if fstype not in FORMATS:
+            raise DriveError("other", "unknown file system")
         name = check_name(fstype, name)
         if self.find(drive_id)["readOnly"]:
             raise DriveError("readonly")
@@ -269,7 +330,7 @@ class UDisks:
             if any(v["mount"] for v in drive["volumes"]):
                 raise DriveError("busy")
             table = "gpt" if drive["size"] > MBR_LIMIT else "dos"
-            mbr, gpt, _longest = FORMATS[fstype]
+            mbr, gpt = FORMATS[fstype]
             whole = drive["block"]
             self.call(whole, BLOCK, "Format", GLib.Variant("(sa{sv})", (table, {})), FOREVER)
             self._wait_for(whole, TABLE)

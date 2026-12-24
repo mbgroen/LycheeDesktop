@@ -16,6 +16,7 @@ for dir in shell session branding themes apps; do
     rsync -az --delete -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/$dir/" "$PI:/tmp/lychee-a11y/code/$dir/"
 done
 rsync -az --delete -e "ssh ${SSH_OPTS[*]}" "$TOOLS_DIR/accessibility/" "$PI:/tmp/lychee-a11y/test/"
+rsync -az -e "ssh ${SSH_OPTS[*]}" "$TOOLS_DIR/drives-pages/pretend.py" "$PI:/tmp/lychee-a11y/test/"
 
 if [ "${1:-}" = slow ]; then
     exec ssh -t "${SSH_OPTS[@]}" "$PI" 'sudo python3 -B /tmp/lychee-a11y/test/slow-keys.py /tmp/lychee-a11y/code/session/lychee-keys'
@@ -23,11 +24,11 @@ fi
 
 rm -f "$REPO_DIR"/shots/a11y-*.png
 pi "bash -s" "$@" <<'REMOTE'
-[ $# -gt 0 ] || set -- page contrast dark largest reader speech lock login
+[ $# -gt 0 ] || set -- page contrast dark largest reader drives speech lock login
 cd /tmp/lychee-a11y && rm -f out/*
 # wvkbd and the AT-SPI bindings, unpacked here when the Pi does not have them
-if [ ! -d root ]; then
-    mkdir -p debs && (cd debs && apt-get download wvkbd gir1.2-atspi-2.0 >/dev/null 2>&1)
+if ! ls root/usr/lib/*/girepository-1.0/DBus-1.0.typelib >/dev/null 2>&1; then
+    mkdir -p debs && (cd debs && apt-get download wvkbd gir1.2-atspi-2.0 gir1.2-freedesktop >/dev/null 2>&1)
     for d in debs/*.deb; do dpkg -x "$d" root; done
 fi
 python3 -B test/sticky-keys.py code/session/lychee-labwc

@@ -33,6 +33,9 @@ case $part in
     reader)     # what a screen reader gets
         busctl --user set-property org.a11y.Bus /org/a11y/bus org.a11y.Status IsEnabled b true
         settings; ipc quickpanel open; sleep 2; timeout 20 python3 -B test/tree.py ;;
+    drives)     # the same for the app Drives, with pretend disks
+        busctl --user set-property org.a11y.Bus /org/a11y/bus org.a11y.Status IsEnabled b true
+        python3 -B test/pretend.py $code > $out/drives.log 2>&1 & sleep 6; timeout 20 python3 -B test/tree.py; kill $! ;;
     speech)     # what the shell says itself, written down by a pretend spd-say
         ipc accessibility toggle screenReader; sleep 1
         ipc compass open; sleep 2; notify-send -a Mail "New message" "From Anna"; sleep 1; ipc compass close

@@ -126,11 +126,7 @@ Su un Mac il computer compare nel Finder in *Rete*; su Windows scrivi `\\` e il 
 <!-- pages: defaults -->
 Scegli quale app apre pagine web, posta, musica, video, immagini e testo. In **Un tipo di file** puoi scegliere un'altra app per un genere di file.
 
-## Unità
-<!-- pages: drives -->
-Scegli cosa succede quando colleghi un'unità USB, chiavetta o scheda. Ogni unità la puoi **Aprire**, **Espellere** (prima di toglierla) o **Formattare**.
-
-**La formattazione cancella tutto** e non si può annullare. I dischi usati dal computer sono solo mostrati.
+Sotto scegli cosa succede quando colleghi un'unità: una notifica, aprirla in File o niente. Le unità stesse sono nell'app **Unità**: aprire, espellere, rinominare e formattare.
 
 ## Utenti e gruppi
 <!-- pages: users -->

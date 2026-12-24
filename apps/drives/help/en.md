@@ -1,0 +1,29 @@
+# Drives help
+
+## What you see
+<!-- pages: drives -->
+On the left are the disks of this computer. **Connected drives** are the USB drives, sticks and memory cards that you can take out or format. **In this computer** are the disks that are built in or that the system uses: you can look at them, but nothing on them can be changed here.
+
+On the right you see how the chosen disk is divided, and for each part its name, its free space and the kind of file system.
+
+- **Open** shows the files.
+- **Eject** writes the last files and makes the drive safe to take out. Always do this first.
+- An encrypted drive opens in Files, with its password.
+
+## Changing the name
+**Rename…** gives a drive another name. The files on it stay. The drive is closed for a moment, so first close files that are open on it.
+
+A name can have 11 characters with FAT32 and exFAT, and 16 with ext4; with FAT32 it is always in capitals.
+
+## Formatting
+**Format…** makes a drive empty and ready for use. **This erases everything on the whole drive** and cannot be undone, so check the maker, the size and the names on it first.
+
+- **exFAT** works on Windows, Mac and Linux: the best choice for most drives.
+- **FAT32** also works on old devices, but not with files larger than 4 GB.
+- **ext4** is only for Linux: the best for a drive that stays connected to this computer.
+
+## The health of a disk
+Many disks keep an eye on themselves (SMART). When a disk tells something, you see it under **Health**. If it says that it may fail soon, copy your files to another disk at once, for example with the app Backup. Sticks, memory cards and some USB cases tell nothing; then there is no such line.
+
+## When you plug in a drive
+A notification, opening the folder at once, or nothing: you choose that in Settings, on the page **Default apps**. The button **When you plug in a drive…** at the bottom left brings you there.

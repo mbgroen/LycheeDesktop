@@ -1,0 +1,217 @@
+"""Uses the app Drives with a pretend mouse and keyboard and pretend disks; run by
+tools/drives-pages-test.sh.
+
+    python3 pages.py <lychee folder> <folder for the pictures> mouse|keys|dark|largest|<language>
+"""
+import os
+import subprocess
+import sys
+import time
+import traceback
+from pathlib import Path
+
+out, part = sys.argv[2], sys.argv[3]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pretend import DISKS, Pretend, drives   # noqa: E402
+from PySide6.QtCore import QCoreApplication, QEvent, QPointF, Qt   # noqa: E402
+from PySide6.QtGui import QFocusEvent, QKeyEvent, QMouseEvent   # noqa: E402
+
+started = []
+drives.subprocess = type("Pretend", (), {"Popen": lambda *a, **k: started.append(a[0]), "DEVNULL": None})
+K = Qt.Key
+failed = 0
+
+
+def check(what, got, wanted=True):
+    global failed
+    ok = got == wanted
+    failed += not ok
+    print(("ok   " if ok else "FAIL ") + what + ("" if ok else f": {got!r}, not {wanted!r}"))
+
+
+def walk(app, engine):
+    win, model = engine.rootObjects()[0], engine._context["drives"]
+    said = []
+    model.failed.connect(said.append)
+    model.done.connect(lambda _what, text: said.append(text))
+
+    def pump(seconds=0.2, until=lambda: False):
+        end = time.time() + seconds
+        while time.time() < end and not until():
+            app.processEvents()
+            time.sleep(0.005)
+
+    def idle():
+        pump(5, lambda: not model.property("busy"))
+        pump(0.4)
+
+    def key(k, text=""):
+        for kind in (QEvent.Type.KeyPress, QEvent.Type.KeyRelease):
+            QCoreApplication.sendEvent(win, QKeyEvent(kind, k, Qt.KeyboardModifier.NoModifier, text))
+        pump(0.08)
+
+    def write(text):
+        for c in text:
+            key(K(ord(c.upper())), c)
+
+    def items(name):
+        found, todo = [], [win.contentItem()]
+        while todo:
+            item = todo.pop()
+            if item.isVisible():
+                if item.objectName() == name:
+                    found.append(item)
+                todo += item.childItems()
+        return sorted(found, key=lambda i: i.mapToScene(QPointF(0, 0)).y())
+
+    def click(name, n=0):
+        item = items(name)[n]
+        at = item.mapToScene(QPointF(item.width() / 2, item.height() / 2))
+        for kind, held in ((QEvent.Type.MouseButtonPress, Qt.MouseButton.LeftButton), (QEvent.Type.MouseButtonRelease, Qt.MouseButton.NoButton)):
+            QCoreApplication.sendEvent(win, QMouseEvent(kind, at, win.mapToGlobal(at), Qt.MouseButton.LeftButton, held, Qt.KeyboardModifier.NoModifier))
+        pump()
+
+    def focus():
+        item = win.activeFocusItem()
+        return item.objectName() if item else ""
+
+    def picture(name):
+        pump(0.6)
+        subprocess.run(["grim", f"{out}/drives-{name}.png"])
+
+    def mouse():
+        check("the drives you can take out come first, then the system",
+              [d["device"] for d in model.property("disks")], ["/dev/sda", "/dev/sdb", "/dev/mmcblk0", "/dev/nvme0n1"])
+        for device, buttons in (("/dev/mmcblk0", 0), ("/dev/nvme0n1", 0), ("/dev/sdb", 1)):
+            click("disk-" + device)
+            check(f"{device}: buttons only on a drive the system does not use",
+                  [len(items(n)) for n in ("eject", "format")] + [len(items("open")) > 0, len(items("rename")) > 0], [buttons] * 2 + [bool(buttons)] * 2)
+            picture(device[5:])
+        click("open", 1)
+        idle()
+        check("Open is for the second partition", started[-1][0], "pcmanfm")
+        # a new name
+        click("rename")
+        check("the name is in the field, ready to be replaced", (focus(), items("nameField")[0].property("text")), ("nameField", "Backup"))
+        write("Films")
+        picture("rename")
+        click("saveName")
+        idle()
+        check("renamed", (Pretend.log[-1], DISKS[2]["children"][0]["label"], len(items("nameField"))), (("rename", "/dev/sdb|1", "/sdb1", "Films"), "Films", 0))
+        check("and it says so", said[-1], "The name is changed.")
+        click("rename")
+        Pretend.problem = "busy"
+        write("Other")
+        click("saveName")
+        idle()
+        check("a file is open on it: it says so, and the field stays", (said[-1].startswith("A file or folder"), len(items("nameField"))), (True, 1))
+        # another disk closes what was open
+        click("disk-/dev/sda")
+        click("disk-/dev/sdb")
+        check("choosing another disk closes the field", len(items("nameField")), 0)
+        # formatting
+        before = len(Pretend.log)
+        click("disk-/dev/sda")
+        click("format")
+        check("Format opens a form and does nothing yet", (len(items("erase")), len(Pretend.log)), (1, before))
+        texts, todo = [], [win.contentItem()]
+        while todo:
+            item = todo.pop()
+            if item.isVisible():
+                texts.append(str(item.property("text")))
+                todo += item.childItems()
+        check("it names the maker, the size and what is on it",
+              ("Erase Example USB stick (32.0 GB)?" in texts, any(t.startswith("On it now: HOLIDAY (32.0 GB).") for t in texts)), (True, True))
+        picture("format")
+        click("newName")
+        write("NEW")
+        Pretend.slow = 1
+        click("erase")
+        win.close()
+        pump()
+        check("the window stays open while it formats", win.isVisible())
+        click("eject")
+        idle()
+        check("formatted once, and nothing else meanwhile", Pretend.log[before:], [("format", "/dev/sda|1", "exfat", "NEW")])
+        check("the form is closed", len(items("erase")), 0)
+        # taken out
+        Pretend.slow = 0
+        click("eject")
+        idle()
+        check("ejected: another disk is shown", (said[-1], len(items("disk-/dev/sda"))), ("You can take the drive out.", 0))
+        click("format")
+        DISKS[:] = [d for d in DISKS if d["path"] != "/dev/sdb"]
+        Pretend.changed()
+        pump(1.5)
+        check("pulled out with the form open: the form is gone", (len(items("erase")), len(items("disk-/dev/sdb"))), (0, 0))
+        picture("none")
+        click("plugged")
+        check("the button goes to Settings", started[-1][-2:], ["--defaults", "--plugged"])
+
+    def keys():
+        for _ in range(12):
+            key(K.Key_Tab)
+            if focus().startswith("disk-"):
+                break
+        check("Tab goes to the disks", focus(), "disk-/dev/sda")
+        key(K.Key_Down)
+        check("Down chooses the next one", (focus(), win.property("device")), ("disk-/dev/sdb", "/dev/sdb"))
+        seen = []
+        for _ in range(8):
+            key(K.Key_Tab)
+            seen.append(focus())
+        check("Tab goes along the buttons", [s for s in seen if s], ["plugged", "helpButton", "format", "eject", "rename", "open", "rename", "open"])
+        for _ in range(20):
+            if focus() == "rename":
+                break
+            key(K.Key_Tab)
+        key(K.Key_Return)
+        check("Enter opens the name", focus(), "nameField")
+        key(K.Key_Escape)
+        check("Escape closes it, back to the button", (focus(), len(items("nameField"))), ("rename", 0))
+        key(K.Key_Return)
+        write("Zee")
+        key(K.Key_Return)
+        idle()
+        check("Enter saves", Pretend.log[-1][0], "rename")
+        for _ in range(20):
+            if focus() == "format":
+                break
+            key(K.Key_Tab)
+        key(K.Key_Space)
+        check("Format puts the keyboard in the form", focus(), "kinds")
+        key(K.Key_Right)
+        key(K.Key_Right)
+        key(K.Key_Tab)
+        check("then the name", focus(), "newName")
+        key(K.Key_Escape)
+        check("Escape closes the form", (focus(), len(items("erase"))), ("format", 0))
+
+    # A screen without a keyboard never makes a window active: do that here
+    QCoreApplication.sendEvent(win, QFocusEvent(QEvent.Type.FocusIn))
+    pump(1.5)
+    if part == "mouse":
+        mouse()
+    elif part == "keys":
+        keys()
+    else:
+        if part == "largest":
+            win.setWidth(840)
+            win.setHeight(540)
+        click("disk-/dev/sdb")
+        picture(part)
+        click("format")
+        picture(part + "-format")
+
+
+def run(app, engine):
+    try:
+        walk(app, engine)
+        print(f"     {part}: " + (f"{failed} failed" if failed else "all good"), flush=True)
+    except Exception:
+        print(f"FAIL {part}: " + traceback.format_exc(), flush=True)
+    os._exit(0)
+
+
+drives.run_app = run
+drives.main()

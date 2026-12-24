@@ -1,4 +1,4 @@
-"""Asks the accessibility bus what Settings tells a screen reader.
+"""Asks the accessibility bus what an app of ours tells a screen reader.
 The shell is not on it: Quickshell shows no windows there, so it speaks itself (shell/Speech.qml)."""
 import gi
 gi.require_version("Atspi", "2.0")
