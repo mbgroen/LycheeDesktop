@@ -14,7 +14,7 @@ set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 ALL="desktop desktop-icons compass shelf-search calendar quick-panel battery settings-battery settings-sleep settings-input keys themes dark high-contrast lock-screen login setup
      market market-updates pi-lab pi-lab-projects music
-     settings settings-appearance settings-theme-editor settings-power settings-notifications settings-sound settings-bluetooth settings-accessibility
+     settings settings-appearance settings-screens settings-theme-editor settings-power settings-notifications settings-sound settings-bluetooth settings-accessibility
      settings-region settings-drives settings-backup settings-boot settings-performance settings-network settings-access settings-printers settings-users
      help help-pictures"
 HELP="help-settings-overview help-settings-appearance help-settings-theme-editor help-settings-sound help-settings-access
@@ -65,7 +65,7 @@ echo "Old" > "$desk/Old list.txt"; gio trash "$desk/Old list.txt"    # so the Wa
 # The autostart of the Lychee session starts the shell
 headless $code/session/labwc
 sleep 8
-for page in overview appearance theme-editor power notifications sound bluetooth accessibility region drives backup boot performance network access printers users; do
+for page in overview appearance screens theme-editor power notifications sound bluetooth accessibility region drives backup boot performance network access printers users; do
     name=settings-$page; [ $page = overview ] && name=settings
     app $name 6 python3 -B $there/docs-settings.py $code $page
 done

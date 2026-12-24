@@ -38,7 +38,9 @@ Singleton {
         ?? Quickshell.screens.slice().sort((a, b) => a.x - b.x || a.y - b.y)[0]
     function showsBars(screen) {
         const m = mainScreen;
-        return !m || screen === m || (screen.x === m.x && screen.y === m.y);
+        // One of another size shows the bars of the main screen itself, so not a second time
+        return !m || screen === m || (screen.x === m.x && screen.y === m.y
+            && Math.abs(screen.width - m.width) < 6 && Math.abs(screen.height - m.height) < 6);
     }
 
     signal shelfStop()

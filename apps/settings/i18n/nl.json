@@ -11,7 +11,6 @@
   "Backing up… %1 %": "Back-up maken… %1 %",
   "Backup": "Back-up",
   "Backup drive": "Back-upschijf",
-  "Bigger is easier to read on a small or far-away screen.": "Groter leest makkelijker op een klein of ver weg staand scherm.",
   "Bootloader": "Bootloader",
   "Bootloader (EEPROM)": "Bootloader (EEPROM)",
   "Bring back files from the backup on this drive.": "Zet bestanden terug uit de back-up op deze schijf.",
@@ -807,5 +806,16 @@
   "Scrolling speed": "Scrollsnelheid",
   "Ignore while typing": "Negeren tijdens het typen",
   "A hand that touches the touchpad while you type does nothing.": "Een hand die tijdens het typen de touchpad raakt, doet niets.",
-  "Off while a mouse is plugged in": "Uit zolang er een muis is aangesloten"
+  "Off while a mouse is plugged in": "Uit zolang er een muis is aangesloten",
+  "Built-in screen": "Ingebouwd scherm",
+  "Is the picture good?": "Is het beeld goed?",
+  "Without an answer it goes back to how it was in %1 seconds.": "Zonder antwoord wordt het over %1 seconden weer zoals het was.",
+  "Go back": "Terug",
+  "Keep": "Behouden",
+  "Arrange automatically": "Automatisch indelen",
+  "Side by side, each at its best resolution and a fitting size. Your arrangement is remembered for each set of screens. With %1 you switch between the ways to use them.": "Naast elkaar, elk met de beste resolutie en een passende grootte. Je indeling wordt per combinatie van schermen onthouden. Met %1 wissel je tussen de manieren om ze te gebruiken.",
+  "Use this screen": "Dit scherm gebruiken",
+  "The only screen that is on stays on.": "Het enige scherm dat aan is, blijft aan.",
+  "Bigger is easier to read on a small or far-away screen. ★ fits this screen.": "Groter leest makkelijker op een klein scherm of van verder weg. ★ past bij dit scherm.",
+  "Switch between the screens": "Wisselen tussen de schermen"
 }

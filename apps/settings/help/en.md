@@ -44,6 +44,10 @@ The cross on the picture of your theme removes it.
 <!-- pages: screens -->
 Choose the **resolution**, the **size of text and buttons** and the **rotation** of each screen. With two screens, drag them to where they stand on your desk, choose the **main screen** (with the top bar and Dock), or **mirror** them so both show the same, for example for a projector.
 
+A screen you plug in works at once, next to the others and with text of a fitting size (★). What you change is **remembered for these screens**: at home, at work and with a projector it can be different. After a change you are asked whether the picture is good; without an answer it goes back after 15 seconds.
+
+**Super+P**, or the key with a screen on a laptop, switches between the screens side by side, the same on every screen, only the other screen and only the computer's own. **Arrange automatically** starts afresh.
+
 ## Notifications
 <!-- pages: notifications -->
 - **Do not disturb**: no pop-ups and no sound. Messages wait in the quick panel at the top right.

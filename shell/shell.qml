@@ -94,7 +94,8 @@ ShellRoot {
     Toasts { screen: ShellState.mainScreen }
     LockScreen {}
     Drives {}
-    LaptopKeys {}
+    LaptopKeys { id: keys }
+    Screens { keys: keys }
     PowerDialog { screen: ShellState.mainScreen }
 
     // Open or close the calendar:  qs -p <folder> ipc call calendar toggle

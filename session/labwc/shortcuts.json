@@ -8,6 +8,8 @@
    "actions": [{"name": "Execute", "command": "lab-sensible-terminal"}]},
   {"id": "lock", "group": "desktop", "label": "Lock the screen", "keys": ["W-l"],
    "actions": [{"name": "Execute", "command": "sh -c 'qs -p \"$LYCHEE_DIR/shell\" ipc call lock lock'"}]},
+  {"id": "screens", "group": "desktop", "label": "Switch between the screens", "keys": ["W-p"],
+   "actions": [{"name": "Execute", "command": "sh -c 'qs -p \"$LYCHEE_DIR/shell\" ipc call screens next'"}]},
 
   {"id": "zoom-in", "group": "accessibility", "label": "Magnifier: on, or larger", "keys": ["W-equal", "W-plus", "W-KP_Add"],
    "actions": [{"name": "ZoomIn"}]},
