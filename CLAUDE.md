@@ -85,7 +85,7 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/drives-test.sh` tests ejecting and formatting on a file that acts as a drive
   (asks for the sudo password: run it in a Terminal tab).
 - `tools/copy-test.sh [pi|pc|start|refuse]` tests copying the system on files that act as disks, in containers on this Mac (Docker must run; `start`:
-  in a virtual machine with Secure Boot); `… real` on the Pi (sudo: Terminal tab). `tools/boot-pages-test.sh` clicks through the app Backup
+  in a virtual machine with Secure Boot); `… real` on the Pi, `… disk <model>` really copies the Pi to a USB disk and erases that (sudo: Terminal tab). `tools/boot-pages-test.sh` clicks through the app Backup
   and Settings → Startup with a pretend sudo; `tools/bootconfig-test.py` tests config.txt on this Mac.
 - `tools/accessibility-test.sh [part…]` tests Accessibility off-screen; `… slow` tests slow keys
   (asks for the sudo password: run it in a Terminal tab).

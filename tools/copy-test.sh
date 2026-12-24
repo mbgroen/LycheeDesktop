@@ -10,6 +10,8 @@
 #   tools/copy-test.sh start      starts that copy in a virtual machine with Secure Boot
 #   tools/copy-test.sh refuse     what cannot be copied: BIOS, encryption, LVM, other partitions
 #   tools/copy-test.sh real       "pi" on the test Pi (sudo asks for your password: run it in a terminal)
+#   tools/copy-test.sh disk ST9320325AS   really copies the test Pi to its USB disk of this model, and
+#                                 ERASES it: only after a yes of whoever owns it (terminal, as above)
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 work=lychee-copy-test       # a volume of Docker: the Mac has no files with holes for Docker
@@ -47,10 +49,27 @@ real() {
     scp -q "${SSH_OPTS[@]}" "$TOOLS_DIR/copy/pi.py" "$PI:$there/"
     ssh -t "${SSH_OPTS[@]}" "$PI" "sudo python3 -B $there/pi.py $there/session/lychee-copy real; code=\$?; rm -rf $there; exit \$code"
 }
+disk() {    # the disk is found by its model at the last moment, never by sda or sdb
+    there="$(pi 'mktemp -d /tmp/lychee-copy.XXXXXX')"
+    pi "mkdir -p $there/session $there/apps/common"
+    scp -q "${SSH_OPTS[@]}" "$REPO_DIR/session/lychee-copy" "$PI:$there/session/"
+    scp -q "${SSH_OPTS[@]}" "$REPO_DIR/apps/common/hardware.py" "$PI:$there/apps/common/"
+    cat <<'ONPI' | pi "cat > $there/go.sh"
+found=$(lsblk -dnbro PATH,MODEL,TRAN,DISK-SEQ,SIZE | awk -v m="$1" '$2 == m && $3 == "usb"')
+[ "$(printf '%s\n' "$found" | grep -c .)" = 1 ] || { echo "No USB disk of model $1, or more than one."; exit 1; }
+set -- $found
+echo "This disk will be erased, and gets a copy of this Pi:"; lsblk -o PATH,MODEL,SIZE,LABEL,MOUNTPOINT "$1"
+sudo python3 -B "$(dirname "$0")/session/lychee-copy" "$1" "$4" | grep -v "^progress .*[1-9]$" || exit 1
+sudo -n true 2>/dev/null; sync; udevadm settle; lsblk -o PATH,SIZE,LABEL,PARTUUID "$1"
+echo "This Pi itself:"; findmnt -no SOURCE,PARTUUID /
+ONPI
+    ssh -t "${SSH_OPTS[@]}" "$PI" "bash -o pipefail $there/go.sh '$1'; code=\$?; rm -rf $there; [ \$code = 0 ] && echo 'The copy is ready.' || echo 'NOT copied.'; exit \$code"
+}
 case "${1:-all}" in
     all) build; refuse; pi_way & one=$!; pc_way; wait $one; start ;;
     pi) pi_way ;;
     pc) pc_way "${2:-}" ;;
     start|refuse|real) "$1" ;;
-    *) sed -n '2,14s/^# \{0,1\}//p' "$0"; exit 1 ;;
+    disk) disk "${2:?which model? see: lsblk -dno MODEL}" ;;
+    *) sed -n '2,16s/^# \{0,1\}//p' "$0"; exit 1 ;;
 esac
