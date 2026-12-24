@@ -1,0 +1,186 @@
+# Hjälp för Inställningar
+
+## Hitta rätt
+Inställningar öppnas med en översikt över alla sidor, i sex grupper.
+
+![Översikten i Inställningar](images/overview.png)
+
+- **Skriv det du söker** i *Sök i inställningar*, till exempel ”wifi” eller ”lösenord”. Enter öppnar första träffen.
+- Klicka på en sida för att öppna den. De andra sidorna i gruppen står kvar till vänster.
+- **Alla inställningar** går tillbaka till översikten.
+
+Med tangentbordet: pilarna väljer sida, Enter öppnar, **Alt+Vänster** går tillbaka, **Ctrl+F** söker och **F1** öppnar hjälpen. Knappen **?** öppnar hjälp om sidan du är på.
+
+## Utseende
+<!-- pages: appearance -->
+- **Tema**: färgar toppraden, Dockan, fönster och appar, med passande bakgrund.
+- **Ljust eller mörkt**: *Automatiskt* är mörkt 20:00–7:00.
+- **Textstorlek** och **Bakgrund**: temats landskap eller en egen bild från mappen Bilder.
+- **Dockan**: *Återställ standardapparna* ångrar ändringarna. Högerklicka på en app i Dockan för att lägga till eller ta bort.
+- **Papperskorg**: välj om den syns i Filer, i Dockan eller på skrivbordet.
+
+![Sidan Utseende](images/appearance.png)
+
+## Egna teman
+**Ändra färgerna…** (sidan Utseende) gör ett tema utifrån det nuvarande:
+
+1. Börja med **Temafärg**: ställ *Färg*, *Styrka* och *Ljushet*, eller skriv en kod som `#B8304F`. De andra färgerna följer med.
+2. Inte riktigt bra? Klicka på en annan punkt och ändra även den färgen. Den följer då inte längre. *Dag* och *Natt* visar de två landskapen.
+3. Skriv ett namn och välj **Spara som mitt tema**. Det visas bredvid de inbyggda och används direkt. Ändra senare med *Ändra färgerna…* och behåll namnet.
+
+![Ändra färgerna i ett tema](images/theme-editor.png)
+
+Vad färgerna används till:
+
+- **Temafärg**: knappar och valda saker. Vit text måste gå att läsa på den.
+- **Mörk nyans** och **Ljus nyans**: färgad text och mjuk bakgrund.
+- **Himmel**, **Sol** och **Kullar**: landskapet på dagen. På natten, i mörkt läge, har det egna färger med en måne.
+
+Krysset på bilden av ditt tema tar bort det.
+
+**Dela ett tema**: *Spara temat till en fil* skapar en fil att ge bort. **Lägg till ett tema** lägger till en sådan. Den har bara namn och färger, så det är ofarligt att prova.
+
+## Skärmar
+<!-- pages: screens -->
+Välj **upplösning**, **storlek på text och knappar** och **rotation** för varje skärm. Med två skärmar drar du dem dit de står, väljer **Huvudskärm** (topprad och Dockan) eller **Spegla skärmarna**, till exempel för en projektor.
+
+En ansluten skärm fungerar direkt, bredvid de andra och med passande textstorlek (★). Inställningarna sparas **för de skärmarna**: hemma, på jobbet och med projektor kan det skilja sig. Efter en ändring frågar den om bilden är bra; utan svar går den tillbaka efter 15 sekunder.
+
+**Super+P**, eller skärmtangenten på en bärbar, växlar mellan skärmar bredvid varandra, samma överallt, bara den andra och bara datorns egen. **Ordna automatiskt** börjar om.
+
+## Notiser
+<!-- pages: notifications -->
+- **Stör ej**: inga popup-fönster eller ljud. Meddelanden väntar i snabbpanelen uppe till höger.
+- **Visa på låsskärmen**: alla som ser skärmen kan läsa app och rubrik.
+- **Appar**: stäng av notiser för en app. En app visas här efter sin första notis.
+
+## Hjälpmedel
+<!-- pages: accessibility -->
+Gör det lättare att se, höra och skriva.
+
+- **Syn**: hög kontrast, större text, större pekare och förstoringsglas: håll **Super** (Windows-tangenten) och rulla.
+- **Hörsel**: skärmläsaren Orca läser upp det du når med Tabb och piltangenterna. Den installeras första gången du slår på den.
+- **Skrivning**: skärmtangentbord; *klistriga tangenter* låter dig trycka Skift, Ctrl eller Alt före den andra tangenten; *tröga tangenter* räknar en tangent först när du håller den en stund.
+
+## Ljud
+<!-- pages: sound -->
+Välj vart ljudet går och vilken mikrofon, ställ volym, balans vänster–höger och volym per app medan den spelar. **Aviseringsljud** spelas när en notis kommer.
+
+![Sidan Ljud](images/sound.png)
+
+## Bluetooth
+<!-- pages: bluetooth -->
+**Lägga till en enhet**: sätt den i parkopplingsläge (se bruksanvisningen) och klicka på **Parkoppla** bredvid. Ber den om en kod visas frågan uppe till höger.
+
+En tillagd enhet kan anslutas, kopplas från, få nytt namn, eller **Glöm enheten**. För att använda den igen måste du parkoppla på nytt.
+
+## Mus och tangentbord
+<!-- pages: input -->
+Ställ pekarens och dubbelklickets hastighet, välj naturlig rullning (som på telefonen) och byt knappar om du är vänsterhänt. För tangentbordet: när och hur snabbt en tangent upprepas. **Tangentbordslayout** finns under *Språk och region*.
+
+Finns en **styrplatta** har den egen hastighet och rullning: tryck för att klicka (två fingrar för högerklick), tryck och dra, hur du högerklickar genom att trycka ner den, ignorera vid skrivning och av när en mus är ansluten. Rulla med två fingrar. Nypzoom fungerar i appar som stöder det, som webbläsaren; att byta fönster med tre eller fyra fingrar går inte.
+
+**Tangenterna för ljusstyrka, ljud och media** på en bärbar eller ett tangentbord fungerar direkt och visar kort vad som ändras. Mediatangenterna styr det som spelas, som Musik eller en video i webbläsaren. Flygplanstangenten stänger av och slår på wifi och Bluetooth.
+
+## Kortkommandon
+<!-- pages: shortcuts -->
+Klicka på ett kortkommando och tryck de nya tangenterna. **Esc** avbryter och **Backsteg** stänger av det. Använd Super, Ctrl eller Alt med en annan tangent. Under **Starta en app** ger du en app ett eget kortkommando.
+
+Några användbara: **Super+Blanksteg** öppnar Kompass, **Super+D** visar skrivbordet, **Super+L** låser skärmen.
+
+## Skrivare
+<!-- pages: printers -->
+Skrivare i nätverket eller via USB hittas av sig själva. Klicka på **Lägg till skrivare…** och sedan **Lägg till** vid din. Här skriver du även ut en **Testsida**, väljer **Gör till standard**, ser bläcket och avbryter utskrifter.
+
+Inte i listan? Kontrollera att skrivaren är på och ansluten via USB eller till samma nätverk som datorn.
+
+## Nätverk
+<!-- pages: network -->
+Wifi väljer du i **snabbpanelen** uppe till höger. Den här sidan visar resten:
+
+- datorns **namn** och **nätverksadress**, med en kod att skanna med telefonen;
+- kända wifi-nätverk: det första i listan i närheten används; du kan glömma dem eller ansluta till ett **dolt nätverk**;
+- **brandväggen**: hindrar andra datorer att ansluta. Det du slår på i **Fjärråtkomst** (SSH, VNC, delade mappar) går fortfarande att nå, liksom skrivare och högtalare. En server du installerat själv nås inte när brandväggen är på. Har du en egen brandvägg förblir den som den är och reglaget fungerar inte;
+- **VPN**: skickar trafiken via en leverantörs server, eller sätter dig på hemmets eller jobbets nätverk. Se nedan;
+- **Wifi-land**;
+- **Fast adress**, för en dator som är server. Med fel adress krävs skärm och tangentbord för att nå den.
+
+**Ett VPN.** Ladda ner leverantörens fil (WireGuard, `.conf`, eller OpenVPN, `.ovpn`) och klicka på **Välj en fil…**. Kommer den med separata certifikatfiler, lägg dem i samma mapp. När det lagts till, klicka på **Anslut**; en sköld i toppraden visar att det är på. Med WireGuard kan du även fylla i allt **För hand…**.
+
+- Kommandon i filen körs aldrig; Inställningar säger vilka som utelämnas.
+- Nycklar och lösenord sparas så att bara systemet kan läsa dem. Du kan sedan ta bort filen.
+- När all trafik går genom VPN:et kommer inget förbi medan det är anslutet. Bryts det går trafiken den vanliga vägen igen.
+- Med OpenVPN väljer du om all trafik går genom, eller bara trafiken till VPN:ets nätverk.
+- Det du slagit på i **Fjärråtkomst** går att nå via VPN:et. Brandväggen stoppar resten.
+
+## Fjärråtkomst
+<!-- pages: access -->
+- **SSH** och **VNC**: använd datorn från en annan, i terminal eller med hela skrivbordet.
+- **Dela mappar**: öppna en mapp på en Mac eller PC. Välj först ett **Lösenord för delning** (annat än inloggningen), sedan **Välj en mapp…** och om andra bara får titta eller även ändra.
+
+På Mac syns datorn i Finder under *Nätverk*; i Windows skriver du `\\` och datorns namn i Utforskarens adressfält.
+
+![Sidan Fjärråtkomst](images/access.png)
+
+## Standardappar
+<!-- pages: defaults -->
+Välj vilken app som öppnar webbsidor, e-post, musik, video, bilder och text. Under **En filtyp** väljer du en annan app för en viss typ.
+
+## Diskar
+<!-- pages: drives -->
+Välj vad som händer när du ansluter en disk, ett minne eller kort. Varje disk kan du **Öppna**, **Mata ut** (innan du tar ut den) eller **Formatera**.
+
+**Formatering raderar allt** och kan inte ångras. Diskar datorn själv använder visas bara.
+
+## Säkerhetskopia
+<!-- pages: backup -->
+- **Säkerhetskopiera nu** kopierar hemmappen till vald USB-disk. Borttagna filer tas även bort ur kopian.
+- **Återställ…** hämtar tillbaka filer. Nyare filer behålls.
+- **Hela systemet** kopierar allt till en SSD eller USB-disk datorn kan starta från, till exempel för att gå från SD-kort till SSD. Allt på disken raderas.
+
+## Användare och grupper
+<!-- pages: users -->
+Lägg till och ta bort personer, ändra namn och lösenord och placera dem i **grupper** som ger extra rättigheter. För att ändra något klickar en administratör först på **Lås upp för att ändra** med sitt lösenord. En *administratör* kan ändra allt; en *vanlig användare* kan använda datorn utan att ändra inställningarna.
+
+## Inloggning
+<!-- pages: system -->
+Ändra ditt **lösenord** och välj om datorn frågar efter det vid start. *Fråga ändå efter lösenord* startar själv, men på låsskärmen.
+
+## Ström och lås
+<!-- pages: power -->
+Välj hur länge skärmen är på, när lösenordet krävs och vad **Strömknappen** gör. Håller du in den några sekunder stängs datorn alltid av. **Super+L** låser direkt.
+
+På en dator med **vänteläge** väljer du även efter hur lång tid utan användning; medan musik eller film spelas är den vaken. *Vänteläge* finns även i Kompass, snabbpanelen och knappens fönster. Den låses alltid först. I vänteläge drar den mycket lite ström och apparna förblir öppna, men andra kan inte nå den.
+
+På en bärbar väljer du vad **stängning av locket** gör: vänteläge, lås eller inget. Med en annan skärm fortsätter datorn där och bärbarens skärm stängs av, om du inte väljer *Som utan den*.
+
+Med **batteri** börjar sidan med laddning, tid kvar och **Energiläge**: *Energisparläge* ger längre batteritid, *Prestanda* är snabbare. Toppraden visar batteriet och snabbpanelen kan byta läge. Du varnas vid 20 %, 10 % och 5 %; de två sista även med **Stör ej** på. Stäng av *Batteri* i Notiser för att slippa varningarna.
+
+En dator utan skärm som används via VNC har ingen skärm att stänga av: skärmen förblir på och låses ändå vid vald tid.
+
+## Språk och region
+<!-- pages: region -->
+Välj **språk** för menyer, datum och tal, **tangentbordslayout**, **tidszon** och wifi-land. Datum och tid ställs i kalendern under klockan.
+
+**Klockan** är 24-timmars (14:30) eller 12-timmars (2:30 PM), och **Veckans första dag** är måndag, lördag eller söndag. *Automatiskt* följer språket. Båda gäller direkt: topprad, kalender, lås- och inloggningsskärm. GNOME Kalender följer även 12- eller 24-timmars, men börjar veckan som språket.
+
+## Start
+<!-- pages: boot -->
+För det som händer vid start:
+
+- starta till skrivbordet eller text, med bild eller text;
+- **Startar från**: om datorn först provar SD-kort, SSD eller USB-disk;
+- uppdatera **starthanteraren**;
+- snabbare processor (bara med god kylning) och extra maskinvara: ljudkort, infraröd mottagare eller klockmodul.
+
+De flesta ändringar gäller efter omstart.
+
+## Prestanda
+<!-- pages: performance -->
+Se hur varm datorn är, ge USB-enheter mer ström på en Pi 5 (bara med den officiella 27 W-adaptern eller en på 5 A) eller ställ in en chassifläkt.
+
+**Glöm ändringar vid omstart** återställer datorn vid varje omstart, till exempel i ett klassrum. Allt du sparar efteråt försvinner, även dokument och foton. Filer på USB finns kvar. Stäng av det på samma sida; det kräver omstart.
+
+## Om den här datorn
+<!-- pages: about -->
+Datorns modell, minne och versionerna av systemet och Lychee Desktop.

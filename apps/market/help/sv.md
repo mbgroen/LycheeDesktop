@@ -1,0 +1,28 @@
+# Hjälp för Butik
+
+## Hitta och installera appar
+<!-- pages: picks all internet office graphics media education programming games tools -->
+Butik är platsen för nya program. **Rekommenderat** är en kort lista med bra appar; grupperna till vänster visar resten, och *Sök appar…* hittar en app efter namn eller användning.
+
+![Butik med rekommenderade appar](images/recommended.png)
+
+Klicka på en app för att läsa mer och sedan på **Installera**. **Öppna** startar en installerad app. Installation kräver internet.
+
+## Ta bort en app
+<!-- pages: installed -->
+Under **Installerade** finns apparna du lagt till med Butik. Öppna en, klicka på **Ta bort** och sedan **Ta verkligen bort?** för att bekräfta.
+
+## Uppdateringar
+<!-- pages: updates -->
+Allt som kan uppdateras finns här: dina program, systemet, Lychee Desktop och **starthanteraren** (programmet som startar datorn).
+
+![Sidan Uppdateringar](images/updates.png)
+
+- **Uppdatera allt** installerar allt. **Uppdatera programmen** och **Uppdatera systemet** tar bara en del.
+- **Installera uppdateringar automatiskt** gör det varje dag i bakgrunden. Starthanteraren uppdateras bara med *Uppdatera allt* eller *Uppdatera systemet*.
+- Ibland ber Butik dig att **starta om datorn** för att slutföra.
+- Om datorn glömmer ändringar vid varje omstart (Inställningar → Prestanda) väntar uppdateringarna tills du stänger av det.
+
+## Alla paket
+<!-- pages: packages -->
+För den som vill: slå på **Avancerat** nere till vänster för att söka bland alla paket, även de som inte är appar, som bibliotek och terminalverktyg. Behövs inte till vardags.
