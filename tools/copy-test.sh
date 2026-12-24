@@ -60,7 +60,7 @@ found=$(lsblk -dnbro PATH,MODEL,TRAN,DISK-SEQ,SIZE | awk -v m="$1" '$2 == m && $
 set -- $found
 echo "This disk will be erased, and gets a copy of this Pi:"; lsblk -o PATH,MODEL,SIZE,LABEL,MOUNTPOINT "$1"
 sudo python3 -B "$(dirname "$0")/session/lychee-copy" "$1" "$4" | grep -v "^progress .*[1-9]$" || exit 1
-sudo -n true 2>/dev/null; sync; udevadm settle; lsblk -o PATH,SIZE,LABEL,PARTUUID "$1"
+sync; udevadm settle; lsblk -o PATH,SIZE,LABEL,PARTUUID "$1"
 echo "This Pi itself:"; findmnt -no SOURCE,PARTUUID /
 ONPI
     ssh -t "${SSH_OPTS[@]}" "$PI" "bash -o pipefail $there/go.sh '$1'; code=\$?; rm -rf $there; [ \$code = 0 ] && echo 'The copy is ready.' || echo 'NOT copied.'; exit \$code"
