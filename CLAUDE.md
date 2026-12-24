@@ -65,8 +65,9 @@ A feature is not finished until its documentation is, in the same pull request:
   `categories` in `qml/Main.qml`, and by name in `PAGES` in `settings.py`.
 - Themes: the built-in ones are only in `themes/themes.json`; `apps/common/themes.py` reads and checks
   them (also as a command, as root for the login screen). The theme file is described in `docs/themes.md`.
-- Translations: `<part>/i18n/nl.json`. Add new texts at the end, keep the order.
-  Check with `python3 tools/i18n-check.py nl` (must say 0 missing).
+- Translations: `<part>/i18n/<language>.json` (13 languages, `nl` is the example). Every new text goes into all of them:
+  add it at the end, keep the order, and translate the help of the app too (`apps/<app>/help/<language>.md`).
+  Check with `python3 tools/i18n-check.py` (must say 0 missing, unused and wrong).
 
 ## Testing on the Pi (pi5.lan, user michiel, key ~/.ssh/rsa_michiel)
 - `tools/to-pi.sh` copies the repo to `~/lychee` on the Pi; while that folder
