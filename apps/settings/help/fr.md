@@ -1,0 +1,186 @@
+# Aide des Paramètres
+
+## S’y retrouver
+Les Paramètres s’ouvrent sur une vue d’ensemble de toutes les pages, en six groupes.
+
+![La vue d’ensemble des Paramètres](images/overview.png)
+
+- **Tapez ce que vous cherchez** dans *Chercher un paramètre*, par exemple « wifi » ou « mot de passe ». Entrée ouvre le premier résultat.
+- Cliquez sur une page pour l’ouvrir. Les autres pages du groupe restent à gauche.
+- **Tous les paramètres** ramène à la vue d’ensemble.
+
+Au clavier : les flèches choisissent une page, Entrée l’ouvre, **Alt+Gauche** revient, **Ctrl+F** cherche et **F1** ouvre cette aide. Le bouton **?** ouvre l’aide sur la page actuelle.
+
+## Apparence
+<!-- pages: appearance -->
+- **Thème** : colore la barre du haut, le Dock, les fenêtres et les applis, avec un fond assorti.
+- **Clair ou sombre** : *Automatique* est sombre de 20:00 à 7:00.
+- **Taille du texte** et **Fond d’écran** : le paysage du thème ou votre image du dossier Images.
+- **Dock** : *Remettre les applis standard* annule vos changements. Pour ajouter ou retirer une appli, faites un clic droit dessus dans le Dock.
+- **Corbeille** : choisissez si elle apparaît dans Fichiers, le Dock ou sur le bureau.
+
+![La page Apparence](images/appearance.png)
+
+## Vos propres thèmes
+**Changer les couleurs…** (page Apparence) crée un thème à partir de l’actuel :
+
+1. Commencez par la **Couleur du thème** : réglez *Couleur*, *Intensité* et *Luminosité*, ou tapez un code comme `#B8304F`. Les autres couleurs suivent.
+2. Pas encore bon ? Cliquez sur un autre point et changez aussi cette couleur. Elle ne suivra plus. *Jour* et *Nuit* montrent les deux paysages.
+3. Tapez un nom et choisissez **Enregistrer comme mon thème**. Il apparaît à côté des intégrés et s’applique aussitôt. Pour le modifier, choisissez à nouveau *Changer les couleurs…* et gardez le nom.
+
+![Changer les couleurs d’un thème](images/theme-editor.png)
+
+À quoi servent les couleurs :
+
+- **Couleur du thème** : boutons et éléments choisis. Le texte blanc doit y rester lisible.
+- **Teinte foncée** et **Teinte claire** : texte coloré et fond doux derrière.
+- **Ciel**, **Soleil** et **Collines** : le paysage de jour. La nuit, en mode sombre, il a ses couleurs, avec une lune.
+
+La croix sur l’image de votre thème le supprime.
+
+**Partager un thème** : *Enregistrer le thème dans un fichier* crée un fichier à donner. **Ajouter un thème** en ajoute un. Il ne contient qu’un nom et des couleurs, l’essayer est sans risque.
+
+## Écrans
+<!-- pages: screens -->
+Choisissez la **résolution**, la **taille du texte et des boutons** et la **rotation** de chaque écran. Avec deux écrans, placez-les comme sur votre bureau, choisissez l’**Écran principal** (barre du haut et Dock) ou **dupliquez les écrans**, pour un projecteur par exemple.
+
+Un écran branché fonctionne aussitôt, à côté des autres et avec une taille de texte adaptée (★). Vos réglages sont **mémorisés pour ces écrans** : à la maison, au travail et avec un projecteur, cela peut différer. Après un changement, on vous demande si l’image est bonne ; sans réponse, retour après 15 secondes.
+
+**Super+P**, ou la touche écran d’un portable, passe entre écrans côte à côte, le même partout, l’autre écran seul et celui de l’ordinateur seul. **Disposer automatiquement** repart de zéro.
+
+## Notifications
+<!-- pages: notifications -->
+- **Ne pas déranger** : ni fenêtres ni son. Les messages attendent dans le panneau rapide en haut à droite.
+- **Afficher sur l’écran verrouillé** : qui voit l’écran peut lire l’appli et le titre.
+- **Applis** : désactivez les notifications d’une appli. Elle apparaît ici après sa première notification.
+
+## Accessibilité
+<!-- pages: accessibility -->
+Facilite la vue, l’écoute et la saisie.
+
+- **Vue** : contraste élevé, texte plus grand, pointeur plus grand et loupe : maintenez **Super** (la touche Windows) et faites défiler.
+- **Ouïe** : le lecteur d’écran Orca lit à voix haute ce que vous atteignez avec Tab et les flèches. Il est installé à la première activation.
+- **Saisie** : un clavier visuel ; les *touches rémanentes* permettent d’appuyer sur Maj, Ctrl ou Alt avant l’autre touche ; les *touches lentes* ne comptent une touche que maintenue un instant.
+
+## Son
+<!-- pages: sound -->
+Choisissez la sortie du son et le micro, réglez le volume, la balance gauche-droite et le volume de chaque appli pendant qu’elle joue. Le **Son d’alerte** retentit à l’arrivée d’une notification.
+
+![La page Son](images/sound.png)
+
+## Bluetooth
+<!-- pages: bluetooth -->
+**Pour ajouter un appareil**, mettez-le en mode d’association (voir sa notice) et cliquez sur **Associer** à côté. S’il demande un code, la question apparaît en haut à droite.
+
+Un appareil déjà ajouté peut être connecté, déconnecté, renommé, ou **Oublier cet appareil**. Pour le réutiliser, associez-le à nouveau.
+
+## Souris et clavier
+<!-- pages: input -->
+Réglez la vitesse du pointeur et du double-clic, choisissez le défilement naturel (comme sur un téléphone) et inversez les boutons pour les gauchers. Pour le clavier : quand et à quelle vitesse une touche maintenue se répète. La **disposition** est sous *Langue et région*.
+
+S’il y a un **pavé tactile**, il a sa vitesse et son défilement : toucher pour cliquer (deux doigts : clic droit), toucher et glisser, comment faire un clic droit en appuyant, l’ignorer pendant la saisie et le couper quand une souris est branchée. Défilez à deux doigts. Le zoom par pincement fonctionne dans les applis qui le gèrent, comme le navigateur ; changer de fenêtre à trois ou quatre doigts n’est pas possible.
+
+**Les touches de luminosité, son et média** d’un portable ou clavier fonctionnent seules et montrent brièvement ce qui change. Les touches média commandent ce qui joue, comme Musique ou une vidéo du navigateur. La touche mode avion coupe et réactive Wi-Fi et Bluetooth.
+
+## Raccourcis clavier
+<!-- pages: shortcuts -->
+Cliquez sur un raccourci et appuyez sur les nouvelles touches. **Échap** annule et **Retour arrière** le désactive. Utilisez Super, Ctrl ou Alt avec une autre touche. Sous **Lancer une appli**, vous donnez à une appli son raccourci.
+
+Quelques utiles : **Super+Espace** ouvre Boussole, **Super+D** montre le bureau, **Super+L** verrouille l’écran.
+
+## Imprimantes
+<!-- pages: printers -->
+Les imprimantes du réseau ou USB sont trouvées seules. Cliquez sur **Ajouter une imprimante…**, puis sur **Ajouter** à côté de la vôtre. Ici vous imprimez aussi une **Page de test**, la mettez **Par défaut**, voyez son encre et annulez les travaux.
+
+Pas dans la liste ? Vérifiez qu’elle est allumée, en USB ou sur le même réseau que l’ordinateur.
+
+## Réseau
+<!-- pages: network -->
+Le Wi-Fi se choisit dans le **panneau rapide** en haut à droite. Cette page montre le reste :
+
+- le **nom** de l’ordinateur et son **adresse**, avec un code à scanner avec le téléphone ;
+- les réseaux Wi-Fi connus : le premier de la liste à proximité est utilisé ; vous pouvez les oublier ou rejoindre un **réseau masqué** ;
+- le **pare-feu** : empêche les autres ordinateurs de se connecter à celui-ci. Ce que vous activez dans **Accès à distance** (SSH, VNC, dossiers partagés) reste accessible, comme les imprimantes et haut-parleurs. Un serveur installé par vous ne l’est pas tant que le pare-feu est actif. Vous avez votre propre pare-feu ? Il reste tel quel et le bouton ne fonctionne pas ;
+- **VPN** : fait passer votre trafic par le serveur d’un fournisseur ou vous place sur le réseau du travail ou de la maison. Voir ci-dessous ;
+- le **Pays du Wi-Fi** ;
+- une **Adresse fixe**, pour un ordinateur serveur. Avec une mauvaise adresse, seuls un écran et un clavier permettent d’y accéder.
+
+**Un VPN.** Téléchargez le fichier de votre fournisseur (WireGuard, `.conf`, ou OpenVPN, `.ovpn`) et cliquez sur **Choisir un fichier…**. Des certificats séparés ? Mettez-les dans le même dossier. Après l’ajout, cliquez sur **Connecter** ; un bouclier dans la barre du haut indique qu’il est actif. Avec WireGuard, vous pouvez aussi tout remplir **À la main…**.
+
+- Les commandes du fichier ne sont jamais exécutées ; les Paramètres disent lesquelles sont ignorées.
+- Vos clés et mot de passe sont enregistrés de sorte que seul le système les lise. Vous pouvez ensuite supprimer le fichier.
+- Quand tout le trafic passe par le VPN, rien ne le contourne tant qu’il est connecté. Si la connexion tombe, le trafic reprend le chemin normal.
+- Avec OpenVPN, vous choisissez si tout le trafic y passe ou seulement celui du réseau du VPN.
+- Ce que vous avez activé dans **Accès à distance** reste joignable par le VPN. Le pare-feu bloque le reste.
+
+## Accès à distance
+<!-- pages: access -->
+- **SSH** et **VNC** : utiliser cet ordinateur depuis un autre, en terminal ou avec tout le bureau.
+- **Partager des dossiers** : ouvrir un dossier sur un Mac ou un PC. Choisissez d’abord un **Mot de passe de partage** (différent de celui de connexion), puis **Choisir un dossier…** et si les autres peuvent seulement lire ou aussi modifier.
+
+Sur Mac, l’ordinateur apparaît dans le Finder sous *Réseau* ; sous Windows, tapez `\\` et le nom de l’ordinateur dans la barre d’adresse de l’Explorateur.
+
+![La page Accès à distance](images/access.png)
+
+## Applis par défaut
+<!-- pages: defaults -->
+Choisissez quelle appli ouvre pages web, courriel, musique, vidéo, images et texte. Sous **Un type de fichier**, choisissez une autre appli pour un type donné.
+
+## Lecteurs
+<!-- pages: drives -->
+Choisissez ce qui se passe quand vous branchez un disque, une clé ou une carte. Chaque lecteur peut être **Ouvert**, **Éjecté** (avant de le retirer) ou **Formaté**.
+
+**Le formatage efface tout** et est irréversible. Les disques utilisés par l’ordinateur sont seulement affichés.
+
+## Sauvegarde
+<!-- pages: backup -->
+- **Sauvegarder maintenant** copie votre dossier personnel sur le disque USB choisi. Les fichiers supprimés sont aussi retirés de la sauvegarde.
+- **Restaurer…** récupère des fichiers. Les plus récents sont gardés.
+- **Système complet** copie tout sur un SSD ou disque USB amorçable, pour quitter la carte SD par exemple. Tout ce disque est effacé.
+
+## Utilisateurs et groupes
+<!-- pages: users -->
+Ajoutez des personnes, supprimez-les, changez noms et mots de passe et placez-les dans des **groupes** qui donnent des droits en plus. Pour modifier, un administrateur clique d’abord sur **Déverrouiller pour modifier** avec son mot de passe. Un *administrateur* peut tout changer ; un *utilisateur standard* peut utiliser l’ordinateur sans changer ses réglages.
+
+## Connexion
+<!-- pages: system -->
+Changez votre **mot de passe** et choisissez si l’ordinateur le demande au démarrage. *Demander quand même le mot de passe* démarre seul, mais sur l’écran verrouillé.
+
+## Alimentation et verrouillage
+<!-- pages: power -->
+Choisissez après combien de temps l’écran s’éteint, quand le mot de passe est demandé et ce que fait le **Bouton d’alimentation**. Le maintenir quelques secondes éteint toujours l’ordinateur. **Super+L** verrouille aussitôt.
+
+Sur un ordinateur qui peut se mettre en **veille**, choisissez aussi après combien de temps d’inactivité ; pendant la musique ou un film, il reste éveillé. *Veille* est aussi dans Boussole, le panneau rapide et la fenêtre du bouton. Il se verrouille toujours d’abord. En veille, il consomme très peu et vos applis restent ouvertes, mais les autres ne peuvent pas l’atteindre.
+
+Sur un portable, choisissez ce que fait **la fermeture du capot** : veille, verrouillage ou rien. Avec un autre écran, l’ordinateur continue dessus et l’écran du portable s’éteint, sauf avec *Comme sans*.
+
+Avec une **batterie**, la page commence par sa charge, son autonomie et le **Mode d’énergie** : *Économie d’énergie* prolonge la batterie, *Performances* est plus rapide. La barre du haut montre aussi la batterie et le panneau rapide change de mode. Vous êtes prévenu à 20 %, 10 % et 5 % ; les deux derniers aussi avec **Ne pas déranger**. Pour arrêter les alertes, désactivez *Batterie* dans Notifications.
+
+Un ordinateur sans écran utilisé par VNC n’a rien à éteindre : son écran reste allumé et se verrouille tout de même à l’heure choisie.
+
+## Langue et région
+<!-- pages: region -->
+Choisissez la **langue** des menus, dates et nombres, le **clavier**, le **fuseau horaire** et le pays du Wi-Fi. La date et l’heure se règlent dans le calendrier sous l’horloge.
+
+L’**Horloge** est en 24 heures (14:30) ou 12 heures (2:30 PM), et le **Premier jour de la semaine** est lundi, samedi ou dimanche. *Automatique* suit la langue. Les deux agissent aussitôt : barre du haut, calendrier, écrans de verrouillage et de connexion. GNOME Agenda suit aussi les 12 ou 24 heures, mais commence la semaine comme la langue.
+
+## Démarrage
+<!-- pages: boot -->
+Pour ce qui se passe au démarrage :
+
+- démarrer sur le bureau ou en mode texte, avec image ou texte ;
+- **Démarre depuis** : si l’ordinateur essaie d’abord la carte SD, le SSD ou un disque USB ;
+- mettre à jour le **chargeur d’amorçage** ;
+- un processeur plus rapide (seulement bien refroidi) et du matériel en plus : carte son, récepteur infrarouge ou module horloge.
+
+La plupart des changements agissent après redémarrage.
+
+## Performances
+<!-- pages: performance -->
+Voyez la température, donnez plus de courant aux appareils USB sur un Pi 5 (seulement avec l’alimentation officielle 27 W ou une de 5 A) ou installez un ventilateur de boîtier.
+
+**Oublier les changements au redémarrage** remet l’ordinateur comme avant à chaque redémarrage, par exemple en classe. Tout ce que vous enregistrez ensuite est perdu, aussi documents et photos. Les fichiers sur USB restent. Désactivez-le sur la même page ; il faut redémarrer.
+
+## À propos de cet ordinateur
+<!-- pages: about -->
+Le modèle de l’ordinateur, sa mémoire et les versions du système et de Lychee Desktop.
