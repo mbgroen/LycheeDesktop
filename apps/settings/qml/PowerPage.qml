@@ -1,11 +1,15 @@
 import QtQuick
 import "../../common/qml"
 
-// When the screen turns off and locks, and what the power button does.
+// When the screen turns off and locks, what the power button does, and sleep and the lid.
 SettingsPage {
+    readonly property bool canSleep: computer.has.sleep && !computer.has.stick
+
+    BatteryBlock {}
+
     // ---- turning off and locking (the shell applies it: shell/LockScreen.qml) ----
     Text {
-        topPadding: 6
+        topPadding: battery.info.percent !== undefined ? 18 : 6
         bottomPadding: 2
         text: qsTr("Turning off and locking")
         font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
@@ -62,11 +66,13 @@ SettingsPage {
         hint: qsTr("Holding it down for a few seconds always switches the computer off.")
         Choice {
             width: 240
-            value: lock.values.powerButton
-            options: [{ value: "ask", label: qsTr("Ask what to do") }, { value: "shutdown", label: qsTr("Shut down") },
+            value: lock.values.powerButton === "sleep" && !canSleep ? "ask" : lock.values.powerButton
+            options: [{ value: "ask", label: qsTr("Ask what to do") }, { value: "shutdown", label: qsTr("Shut down") }].concat(canSleep ? [{ value: "sleep", label: qsTr("Sleep") }] : [], [
                       { value: "lock", label: qsTr("Lock the screen") }, { value: "off", label: qsTr("Turn the screen off") },
-                      { value: "nothing", label: qsTr("Do nothing") }]
+                      { value: "nothing", label: qsTr("Do nothing") }])
             onPicked: v => lock.set("powerButton", v)
         }
     }
+
+    SleepBlock {}
 }

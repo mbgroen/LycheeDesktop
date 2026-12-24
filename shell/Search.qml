@@ -109,6 +109,9 @@ Singleton {
             { name: I18n.tr("Lock"), words: Apps.words("lock screen away password"),
               desc: I18n.tr("Locks the screen. Your password unlocks it."), glyph: Icons.lock,
               run: () => ShellState.lockRequested(), password: true },
+            { name: I18n.tr("Sleep"), words: Apps.words("sleep suspend standby away"),
+              desc: I18n.tr("Locks the screen and lets the computer sleep. Your apps stay open."), glyph: Icons.sleep,
+              run: () => ShellState.sleepRequested(), sleep: true },
             { name: I18n.tr("Log out"), words: Apps.words("log out sign out logout session end"),
               desc: I18n.tr("Closes Lychee Desktop and goes back to the login screen."), glyph: Icons.logout,
               run: () => Quickshell.execDetached(["labwc", "--exit"]), password: true },
@@ -122,7 +125,7 @@ Singleton {
         );
         if (!q) return [];
         return actions
-            .filter(a => !a.password || !Computer.stick)
+            .filter(a => (!a.password || !Computer.stick) && (!a.sleep || Computer.canSleep))
             .map(a => ({ a: a, s: Math.max(score(q, a.name, 65), score(q, a.words, 55)) }))
             .filter(x => x.s > 0)
             .map(x => ({

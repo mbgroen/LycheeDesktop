@@ -36,6 +36,7 @@ import themes   # noqa: E402
 from accessibility import Accessibility   # noqa: E402
 from hardware import computer   # noqa: E402
 from lychee_app import HELPERS, Computer, Theme, _, forgets_changes, on_stick, formats, load_window, locale_hour12, make_app, run_helper, run_app   # noqa: E402
+from battery import Battery   # noqa: E402
 from boot import Boot   # noqa: E402
 from devices import BluetoothDevices, Sound   # noqa: E402
 from drives import DefaultApps, Drives   # noqa: E402
@@ -1030,14 +1031,17 @@ class Shortcuts(QObject):
 
 class Lock(QObject):
     """Turning the screen off and locking when idle, locking after an
-    automatic login, and the power button. Kept in ~/.config/lychee/lock.json; the shell
-    (shell/LockScreen.qml) watches that file and applies a change at once."""
+    automatic login, the power button, sleep and the lid. Kept in ~/.config/lychee/lock.json; the shell
+    (shell/LockScreen.qml and Sleep.qml) watches that file and applies a change at once."""
     changed = Signal()
     DEFAULTS = {"blank": 10,          # minutes without use before the screen turns off; 0 = never
                 "lock": 0,            # minutes before locking; 0 = when the screen turns off, -1 = never
                 "lockAtStart": False,  # lock right after an automatic login
                 "grace": 0,           # seconds from screen off to locking, when "lock" is 0
-                "powerButton": "ask"}  # ask, shutdown, lock, off (the screen) or nothing
+                "powerButton": "ask",  # ask, shutdown, sleep, lock, off (the screen) or nothing
+                "sleep": 0,           # minutes without use before the computer sleeps; 0 = never
+                "lid": "sleep",       # closing the lid: sleep, lock or nothing
+                "lidExternal": "screen"}  # with another screen: go on there, or "same" as without
 
     def __init__(self):
         super().__init__()
@@ -2057,7 +2061,7 @@ def main():
         "theme": Theme(), "look": look, "editor": ThemeEditor(look), "system": System(), "screens": Screens(),
         "accessibility": Accessibility(), "input": Input(), "shortcuts": Shortcuts(), "printers": Printers(), "lock": Lock(), "notifications": Notifications(),
         "formats": Formats(), "performance": Performance(), "boot": Boot(), "about": About(), "network": Network(), "users": Users(),
-        "sound": Sound(), "bluetooth": BluetoothDevices(),
+        "sound": Sound(), "battery": Battery(), "bluetooth": BluetoothDevices(),
         "defaults": DefaultApps(), "drives": Drives(), "sharing": Sharing(),
         "computer": Computer(), "startPage": start,
     })

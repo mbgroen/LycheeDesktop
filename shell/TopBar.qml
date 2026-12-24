@@ -68,7 +68,7 @@ PanelWindow {
     }
     Pill {
         id: status
-        name: ["temp", "wifi", "sound", "notifications"].map(k => root.hintText(k)).join(", ")
+        name: ["temp", "wifi", "sound"].concat(Battery.available ? ["battery"] : [], ["notifications"]).map(k => root.hintText(k)).join(", ")
         anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
         padding: 12
         clickable: true
@@ -142,6 +142,20 @@ PanelWindow {
                 : Audio.volume < 0.34 ? Icons.volumeLow
                 : Audio.volume < 0.67 ? Icons.volume : Icons.volumeHigh
         }
+        Row {   // only with a battery
+            id: battery
+            visible: Battery.available
+            spacing: 3
+            anchors.verticalCenter: parent.verticalCenter
+            readonly property color tint: Battery.level === 2 ? "#C93C3C" : Battery.level === 1 ? "#B7791F" : Theme.ink
+            BatteryIcon { color: parent.tint }
+            Text {
+                text: Battery.percent + "%"
+                font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold }
+                color: parent.tint
+                anchors.verticalCenter: parent.verticalCenter
+            }
+        }
         Item {
             id: bell
             width: 17; height: 17
@@ -167,7 +181,7 @@ PanelWindow {
         return p.x >= -5 && p.x <= item.width + 5;
     }
     readonly property string hoverHint: ShellState.quickOpen ? ""
-        : updates.visible && hintAt(updates) ? "updates" : hintAt(temp) ? "temp" : hintAt(wifi) ? "wifi" : bluetooth.visible && hintAt(bluetooth) ? "bluetooth" : hintAt(speaker) ? "sound" : hintAt(bell) ? "notifications" : ""
+        : updates.visible && hintAt(updates) ? "updates" : hintAt(temp) ? "temp" : hintAt(wifi) ? "wifi" : bluetooth.visible && hintAt(bluetooth) ? "bluetooth" : hintAt(speaker) ? "sound" : battery.visible && hintAt(battery) ? "battery" : hintAt(bell) ? "notifications" : ""
     property string shownHint: ""
     onHoverHintChanged: {
         if (hoverHint === "") { hintDelay.stop(); shownHint = ""; }
@@ -177,7 +191,7 @@ PanelWindow {
     Timer { id: hintDelay; interval: 500; onTriggered: root.shownHint = root.hoverHint }
 
     readonly property string hintKey: ShellState.barHint || shownHint
-    readonly property var hintItem: ({ temp: temp, wifi: wifi, bluetooth: bluetooth, sound: speaker, notifications: bell, updates: updates })[hintKey] ?? null
+    readonly property var hintItem: ({ temp: temp, wifi: wifi, bluetooth: bluetooth, sound: speaker, battery: battery, notifications: bell, updates: updates })[hintKey] ?? null
     // Show the window one moment later, once its text (and so its size) is known.
     property bool hintVisible: false
     onHintItemChanged: { if (!hintItem) hintVisible = false; else Qt.callLater(() => hintVisible = hintItem !== null); }
@@ -199,6 +213,8 @@ PanelWindow {
             if (Audio.muted) return I18n.tr("Sound muted");
             return I18n.tr("Sound %1% · scroll to change").arg(Math.round(Audio.volume * 100));
         }
+        if (key === "battery")
+            return I18n.tr("Battery %1%").arg(Battery.percent) + " · " + Battery.status;
         if (key === "updates")
             return I18n.trn("1 update ready · click to install", "%1 updates ready · click to install", SoftwareUpdates.count);
         if (key === "notifications") {

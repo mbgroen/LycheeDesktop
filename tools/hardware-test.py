@@ -75,16 +75,25 @@ laptop = look({"sys/class/dmi/id/sys_vendor": "Dell Inc.", "sys/class/dmi/id/pro
                "sys/class/power_supply/AC/type": "Mains",
                "sys/class/power_supply/BAT0/type": "Battery", "sys/class/power_supply/BAT0/present": "1",
                "sys/class/backlight/intel_backlight/max_brightness": "4437",
+               "sys/power/state": "freeze mem disk",
                "sys/class/hwmon/hwmon3/fan1_input": "0", **device(0, switches=(0,)), **touchpad})
 check("a laptop has it all, but nothing of a Pi", laptop, {
     "name": "Dell Inc. Latitude E6420", "kind": "laptop", "pi": "", "generation": 0, "pi5": False, "gpio": False,
-    "bootloader": False, "nvmeBoot": False, "battery": True, "lid": True, "backlight": True, "touchpad": True, "fan": True, "sensor": "", "stick": False})
+    "bootloader": False, "nvmeBoot": False, "battery": True, "lid": True, "backlight": True, "touchpad": True, "fan": True,
+    "sleep": True, "sensor": "", "stick": False})
 check("the stick of the installer", look({"run/live/medium/.disk/info": "Lychee"})["stick"], True)
 check("a PC with a wireless mouse has no battery",
       look({"sys/class/power_supply/hidpp_battery_0/type": "Battery",
             "sys/class/power_supply/hidpp_battery_0/scope": "Device"})["battery"], False)
 check("a battery that was taken out does not count",
       look({"sys/class/power_supply/BAT0/type": "Battery", "sys/class/power_supply/BAT0/present": "0"})["battery"], False)
+check("a kernel that only knows freeze and disk cannot sleep", look({"sys/power/state": "freeze disk"})["sleep"], False)
+with tempfile.TemporaryDirectory() as folder:
+    for name in ("sys/power", "etc/systemd/system"):
+        Path(folder, name).mkdir(parents=True)
+    Path(folder, "sys/power/state").write_text("mem\n")
+    Path(folder, "etc/systemd/system/sleep.target").symlink_to("/dev/null")
+    check("nor when sleep.target is turned off", hardware.look(Path(folder))["sleep"], False)
 check("a mouse is no touchpad", look(device(1, keys=(LEFT,)))["touchpad"], False)
 check("a touch screen is no touchpad", look(device(1, keys=(TOUCH, FINGER), axes=(0, 1), properties=(1,)))["touchpad"], False)
 check("a drawing tablet is no touchpad", look(device(1, keys=(TOUCH, FINGER, PEN), axes=(0, 1)))["touchpad"], False)

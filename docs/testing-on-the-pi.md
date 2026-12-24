@@ -70,6 +70,7 @@ You see the test window on the Pi's screen, or over VNC.
 | Settings: every page by mouse, keyboard, name and search, with pictures of the overview | `tools/settings-nav-test.sh` |
 | The login screen with one, three and many people, light and dark: keys, clicks, who logged in last, what a screen reader gets, off-screen | `tools/login-test.sh` |
 | Notifications, lock screen, idle and power button, off-screen | `tools/power-test.sh` |
+| Sleep and the lid, with a pretend logind and UPower: every way to sleep, that the lock screen shows first, the lid with and without another screen, off-screen (a minute; or only the parts you name) | `tools/sleep-test.sh` |
 | A screen that was turned off always comes back; a virtual one (no monitor) stays on, off-screen | `tools/blank-test.sh` |
 | The Wastebasket on the desktop and in the Dock shows when it is full, off-screen | `tools/wastebasket-test.sh` |
 | Mail starts at someone's first login and later ones (the keyring is there), off-screen | `tools/keyring-test.sh` |
@@ -84,7 +85,7 @@ You see the test window on the Pi's screen, or over VNC.
 | Forgetting changes at restart (overlay file system), with the real `raspi-config` on pretend files, and its page; no restart | `tools/overlay-test.sh` |
 | The same for real: restarts the Pi twice, which forgets what is saved in between (asks for the sudo password) | `tools/overlay-restart-test.sh on`, then `off` |
 | What is found out about the computer (runs on any computer, no Pi needed) | `tools/hardware-test.py` |
-| The Dock and quick panel show only what the computer has, on this Pi, a pretend Pi 4 and a pretend laptop, off-screen | `tools/hardware-shell-test.sh` |
+| The Dock and quick panel show only what the computer has, on this Pi, a pretend Pi 4, laptop and PC, off-screen; the battery, its warning and the power profiles with pretend ones | `tools/hardware-shell-test.sh` |
 | `config.txt` and rotation (runs on any computer, no Pi needed) | `tools/bootconfig-test.py` |
 | Your own themes: bad and good theme files, saving, adding and removing one, the shell, apps and login screen follow (`files`: only the files, on your own computer) | `tools/themes-test.sh` |
 | The help of every app: the button, topics and pictures, in English, Dutch and the fallback, without a network | `tools/help-test.sh` |

@@ -6,8 +6,9 @@
 // It runs as a small program of its own, started by the shell (LockScreen.qml):
 //   QT_QUICK_BACKEND=software qs -p <shell folder>/lock.qml
 // It locks at once, checks the password with PAM, and when it is right it
-// unlocks, prints "lychee-lock: unlocked" and stops. If it stops in any other way, the
-// screens stay locked (black) and the shell starts it again.
+// unlocks, prints "lychee-lock: unlocked" and stops. As soon as it covers every
+// screen it prints "lychee-lock: shown": only then the computer may sleep. If it
+// stops in any other way, the screens stay locked (black) and the shell starts it again.
 //
 // Why a program of its own, drawn without the graphics chip: labwc on the Pi
 // shows lock surfaces drawn by the graphics chip garbled (their tiled buffers
@@ -111,6 +112,25 @@ ShellRoot {
         onTriggered: { console.info("lychee-lock: unlocked"); Qt.quit(); }
     }
 
+    // The compositor covers every screen from "secure" on, first in one colour. Then wait
+    // until the lock screen itself is drawn on each: that is what a screen keeps showing
+    // while the computer sleeps and what comes back first. A screen that is off draws
+    // nothing, so not longer than two seconds; it is covered anyway
+    property int drawn: 0
+    Timer {
+        id: shown
+        property int turns: 0
+        interval: 200
+        repeat: true
+        onTriggered: {
+            const ready = root.drawn >= Quickshell.screens.length;
+            if (!ready && ++turns < 10) return;
+            if (ready && turns < 100) { turns = 100; return; }     // one turn more, for the compositor
+            stop();
+            if (sessionLock.secure) console.info("lychee-lock: shown");
+        }
+    }
+
     // ---- new notifications, if Settings → Notifications allows it --------------
     property var notes: []
     FileView {
@@ -127,6 +147,7 @@ ShellRoot {
     WlSessionLock {
         id: sessionLock
         locked: true
+        onSecureChanged: if (secure) shown.start()
 
         WlSessionLockSurface {
             color: root.colors.sky3
@@ -134,6 +155,11 @@ ShellRoot {
             Item {
                 id: screen
                 anchors.fill: parent
+                property bool drawn: false
+                Connections {
+                    target: screen.Window.window
+                    function onFrameSwapped() { if (!screen.drawn) { screen.drawn = true; root.drawn++; } }
+                }
 
                 SystemClock { id: clock; precision: SystemClock.Minutes }
 

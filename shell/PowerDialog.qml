@@ -2,7 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 
-// The window of the power button: shut down, restart, lock or cancel.
+// The window of the power button: shut down, restart, sleep, lock or cancel.
 // Pressing the button again shuts down (LockScreen.qml).
 PanelWindow {
     id: root
@@ -43,9 +43,10 @@ PanelWindow {
                 model: [
                     { label: I18n.tr("Shut down"), icon: Icons.power, run: () => Quickshell.execDetached(["systemctl", "poweroff"]) },
                     { label: I18n.tr("Restart"), icon: Icons.restart, run: () => Quickshell.execDetached(["systemctl", "reboot"]) },
+                    { label: I18n.tr("Sleep"), icon: Icons.sleep, run: () => ShellState.sleepRequested(), sleep: true },
                     { label: I18n.tr("Lock"), icon: "M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z", run: () => ShellState.lockRequested(), password: true },
                     { label: I18n.tr("Cancel"), icon: Icons.close, run: () => {} }
-                ].filter(a => !a.password || !Computer.stick)
+                ].filter(a => (!a.password || !Computer.stick) && (!a.sleep || Computer.canSleep))
                 Rectangle {
                     required property var modelData
                     width: Math.round(112 * Theme.textScale)

@@ -12,7 +12,7 @@
 # in English and in Dutch, into apps/<app>/help/images. "help-pictures" takes all of them.
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
-ALL="desktop desktop-icons compass shelf-search calendar quick-panel themes dark high-contrast lock-screen login setup
+ALL="desktop desktop-icons compass shelf-search calendar quick-panel battery settings-battery settings-sleep themes dark high-contrast lock-screen login setup
      market market-updates pi-lab pi-lab-projects music
      settings settings-appearance settings-theme-editor settings-power settings-notifications settings-sound settings-bluetooth settings-accessibility
      settings-region settings-drives settings-backup settings-boot settings-performance settings-network settings-access settings-printers settings-users
@@ -24,6 +24,7 @@ shots="$(echo $(for name in "$@"; do if [ "$name" = help-pictures ]; then echo $
 
 there="$(pi 'mktemp -d /tmp/lychee-docs.XXXXXX')"
 pi "mkdir -p $there/code $there/out"
+rsync -az -e "ssh ${SSH_OPTS[*]}" "$TOOLS_DIR/battery/" "$PI:$there/battery/"
 for dir in shell session branding themes apps; do
     rsync -az -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/$dir/" "$PI:$there/code/$dir/"
 done
@@ -123,6 +124,24 @@ pkill_test() {
 }
 pkill_test "qs -p $code/shell"; pkill_test swayidle
 kill $labwc; wait $labwc 2>/dev/null
+
+# The battery, on a pretend laptop: the quick panel and the page Power and lock
+if wanted settings-sleep; then      # on a pretend laptop, the end of the page Power and lock
+    ( export LYCHEE_COMPUTER=laptop; headless $code/session/labwc; sleep 8
+      app settings-sleep 6 python3 -B $there/docs-settings.py $code power end
+      pkill_test "qs -p $code/shell"; pkill_test swayidle; kill $labwc; wait $labwc 2>/dev/null )
+fi
+if wanted battery || wanted settings-battery; then
+    (
+        export LYCHEE_COMPUTER=laptop LYCHEE_BATTERY="64 discharging 7800" LYCHEE_BACKLIGHT_DIR=$there/none PATH=$there/battery:$PATH
+        headless $code/session/labwc
+        sleep 8
+        app settings-battery 6 python3 -B $there/docs-settings.py $code power
+        if wanted battery; then ipc quickpanel open; sleep 3; grab battery; ipc quickpanel close; fi
+        pkill_test "qs -p $code/shell"; pkill_test swayidle
+        kill $labwc; wait $labwc 2>/dev/null
+    )
+fi
 
 # The pictures of the help: the window of an app at its own size, without a frame
 mkdir -p $there/window
