@@ -36,6 +36,7 @@ import themes   # noqa: E402
 from accessibility import Accessibility   # noqa: E402
 from hardware import computer   # noqa: E402
 from lychee_app import HELPERS, Computer, Theme, _, forgets_changes, on_stick, formats, load_window, locale_hour12, make_app, run_helper, run_app   # noqa: E402
+from battery import Battery   # noqa: E402
 from boot import Boot   # noqa: E402
 from devices import BluetoothDevices, Sound   # noqa: E402
 from drives import DefaultApps, Drives   # noqa: E402
@@ -2060,7 +2061,7 @@ def main():
         "theme": Theme(), "look": look, "editor": ThemeEditor(look), "system": System(), "screens": Screens(),
         "accessibility": Accessibility(), "input": Input(), "shortcuts": Shortcuts(), "printers": Printers(), "lock": Lock(), "notifications": Notifications(),
         "formats": Formats(), "performance": Performance(), "boot": Boot(), "about": About(), "network": Network(), "users": Users(),
-        "sound": Sound(), "bluetooth": BluetoothDevices(),
+        "sound": Sound(), "battery": Battery(), "bluetooth": BluetoothDevices(),
         "defaults": DefaultApps(), "drives": Drives(), "sharing": Sharing(),
         "computer": Computer(), "startPage": start,
     })

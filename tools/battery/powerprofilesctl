@@ -1,0 +1,10 @@
+#!/bin/sh
+# A pretend powerprofilesctl for tools/hardware-shell-test.sh and tools/docs-shots.sh:
+# it says and does what the one of power-profiles-daemon does.
+state="$HOME/pretend-profile"
+[ "$1" = set ] && { echo "$2" > "$state"; exit; }
+now="$(cat "$state" 2>/dev/null || echo balanced)"
+for p in performance balanced power-saver; do
+    [ $p = "$now" ] && echo "* $p:" || echo "  $p:"
+    printf '    PlatformDriver:\tpretend\n\n'
+done
