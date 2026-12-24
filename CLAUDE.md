@@ -109,7 +109,8 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/formats-test.sh` pictures the clock (24/12 hours) and first day of the week everywhere, off-screen.
 - `tools/login-test.sh` uses the login screen off-screen with one, three and many people, light and dark, with pretend
   keys and clicks (two minutes; pictures in `shots/login/`).
-- `tools/sleep-test.sh [part…]` tests sleep and the lid off-screen with a pretend logind and UPower (a minute); real sleep only by hand.
+- `tools/sleep-test.sh [part…]` tests sleep and the lid off-screen with a pretend logind and UPower (a minute); real sleep by hand,
+  followed by `ON=pc tools/sleep-real.sh start` and `show`; `… alarm` sleeps and wakes by itself (sudo: Terminal tab).
 - `tools/screens-test.py` tests choosing and keeping the arrangement of screens (`apps/common/screens.py`) on this Mac; `ON=docker tools/screens-test.sh [part…]`
   plugs pretend screens in and out of labwc. Docker's default 64 MB of shared memory crashes labwc with several screens; `tools/docker.sh` gives 1 GB.
 - `ON=docker tools/<test>` runs an off-screen test in a container on this Mac (`tools/docker.sh start` first), when the Pi is in use; `DOCKER_PORT=2223` before both: a container of your own.

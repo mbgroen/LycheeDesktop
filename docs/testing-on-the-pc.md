@@ -112,6 +112,17 @@ The second one asks for the sudo password, so run it in a Terminal tab. On a PC 
 5. Close the lid again and unplug the monitor: it sleeps after about ten seconds.
 6. In Settings → Power and lock, set the power button to *Sleep* and press it. After waking, Wi-Fi and sound work.
 
+`ON=pc tools/sleep-real.sh start` writes down what happens meanwhile (the lock screen, the lid, the screens, Wi-Fi, sound) and `… show` shows it. When nobody is at the laptop, `… alarm` sets the alarm clock of the computer and lets Lychee put it to sleep for 90 seconds (sudo: Terminal tab). If it does not wake, someone must go there.
+
+**Results on the Dell Latitude E6420**
+
+| What | Result |
+|---|---|
+| Sleep and wake by the alarm clock, started over SSH through Lychee's own way to sleep (24 December 2026, with the code of 31751ed, PC7; `Sleep.qml`, `LockScreen.qml` and `lock.qml` are those of 1.14.0) | Works, tried once. The lock screen covered the desktop before it slept and until the password was typed. 87 seconds in deep sleep (S3), Wi-Fi back 5 seconds after waking. The sound output is there and plays without an error (silence, nobody listened). The kernel reports the screen on; a VNC viewer was connected |
+| Steps 1 to 6 above: quick panel, power button, lid, another screen, what is seen first, sound that can be heard | Not tried yet: someone must be at the laptop |
+
+The kernel log says `xHC error in resume … Reinit` for the USB 3 chip: it starts that chip again by itself. USB devices after waking were not tried.
+
 ### External screens, by hand
 
 `tools/screens-test.sh` uses pretend screens. They have no maker, size or list of resolutions, so real monitors are tried by someone at the laptop.
