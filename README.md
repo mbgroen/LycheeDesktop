@@ -87,6 +87,12 @@ With the keyboard: type to search, the arrow keys choose a page, Enter opens it,
 |---|---|
 | ![Settings: Power and lock](docs/screenshots/settings-power.png) | ![Settings: Notifications](docs/screenshots/settings-notifications.png) |
 
+On a laptop the top bar and quick panel show the **battery**, you are warned when it runs low, and you choose between saving power and speed.
+
+| Quick panel with a battery | Power and lock with a battery |
+|---|---|
+| ![Quick panel on a laptop](docs/screenshots/battery.png) | ![Settings: the battery](docs/screenshots/settings-battery.png) |
+
 **Sound** chooses the speaker and the microphone, with the volume per app, the balance and an alert sound. **Bluetooth** pairs new devices and shows the battery of those you have; you can rename or forget them.
 
 | Sound | Bluetooth |
