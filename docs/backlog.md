@@ -18,7 +18,7 @@ What is still to do and what is done, for the Raspberry Pi and for PCs (AMD64). 
 - **The model column is a hint:** Sonnet for ordinary pages, Opus for root helpers, security and anything that writes to disks.
 - **An item keeps its number.** A new Shared or Raspberry Pi item gets the next free number (they share one series), a new PC item the next PC number. When it is merged, move it to [Done](#done) with its version.
 
-**Order:** the installer on a USB stick (PC12) is there, so now first PC15 (the hanging restart), then the laptop items of step 2: PC16 (trying real sleep, by hand), next PC7 (PC1 to PC6 and PC12 are done: Lychee installs and starts on Debian, its settings work there, it brings the firmware of common hardware, and it installs from a USB stick). Shared, Raspberry Pi and PC items can take turns.
+**Order:** the installer on a USB stick (PC12) is there, so now first PC15 (the hanging restart), then the laptop items of step 2: PC16 (trying real sleep, by hand), next PC8 (PC1 to PC7 and PC12 are done: Lychee installs and starts on Debian, its settings work there, it brings the firmware of common hardware, and it installs from a USB stick). Shared, Raspberry Pi and PC items can take turns.
 
 ## To do
 
@@ -51,7 +51,6 @@ Debian 13 (trixie) for amd64, on PCs and laptops (§2.1). This list replaces ite
 | # | Item | What | Where | Model | Step | State |
 |---|---|---|---|---|---|---|
 | PC16 | **Try real sleep on the laptop** | PC6 went out tested only with a pretend logind. By someone at the test laptop: sleep and wake from the quick panel, the power button and the lid, also with another screen, Wi-Fi and sound after waking; the lock screen must be the first thing to see ([steps](testing-on-the-pc.md#sleep-and-the-lid-by-hand)). Fix what does not work. Best before a release, and before PC9 | the test laptop, `shell/Sleep.qml` | Opus | 2 | planned |
-| PC7 | **Laptop keys and touchpad** | Keys for brightness, sound, media and flight mode, with a picture on the screen; tapping, scrolling and gestures of the touchpad | `session/labwc`, `shell/`, Settings → Mouse and keyboard | Sonnet | 2 | planned |
 | PC8 | **External screens** | Plugging in and removing a screen or dock: a sensible arrangement at once, remembered per set of screens; sharp on high-resolution screens | Settings → Screens, kanshi | Opus | 2 | planned |
 | PC9 | **Hibernation** | Saving to the disk and turning off, and sleep that becomes hibernation. Needs enough swap space, and Debian normally blocks it while Secure Boot is on: offer it only where it works, and say why not | a root helper, Settings → Power and lock | Opus (writes to disks) | 2 | planned |
 | PC10 | **Startup and firmware** | The Startup page for a PC: the start menu (GRUB) and which system starts; firmware updates (fwupd) in Market → Updates | Settings → Startup, Market | Opus (root helper) | 3 | planned |
@@ -109,3 +108,4 @@ The numbered items (10 was split into 13 to 17):
 | PC12 | **Installer on a USB stick** | An ISO that starts Lychee from a USB stick, to try it, and installs it with Calamares without a network, on the whole disk or next to another system; the first start continues in Setup. GitHub builds it for every release and first installs it in virtual machines, with Secure Boot and with a BIOS (§5.5). Not tried next to a real Windows; that comes with PC13 | 1.12.0 |
 | PC5 | **Battery** | Charge and time left in the top bar and quick panel, warnings at 20%, 10% and 5%, and power profiles in the quick panel and Settings → Power and lock (UPower, power-profiles-daemon), wherever there is a battery (§3.1) | 1.13.0 |
 | PC6 | **Sleep and the lid** | Sleep from Compass, the quick panel, the power button, the sleep key and after the idle time; what closing the lid does, also with another screen; the lock screen really shows before it sleeps (§3.1). Tested with a pretend logind; real sleep is still to be tried: PC16 | 1.14.0 |
+| PC7 | **Laptop keys and touchpad** | Keys for brightness, sound, microphone, media and flight mode, with a picture on the screen; settings of its own for a touchpad (tapping, right-click, scrolling, ignoring while typing, off with a mouse); Music answers the media keys. No three or four finger gestures: labwc has none. Tried by hand on the test laptop | 1.15.0 |
