@@ -68,6 +68,7 @@ You see the test window on the Pi's screen, or over VNC.
 |---|---|
 | One Settings page as a picture, off-screen, with the errors it gives | `tools/settings-shot.sh <page>` |
 | Settings: every page by mouse, keyboard, name and search, with pictures of the overview | `tools/settings-nav-test.sh` |
+| The login screen with one, three and many people, light and dark: keys, clicks, who logged in last, what a screen reader gets, off-screen | `tools/login-test.sh` |
 | Notifications, lock screen, idle and power button, off-screen | `tools/power-test.sh` |
 | A screen that was turned off always comes back; a virtual one (no monitor) stays on, off-screen | `tools/blank-test.sh` |
 | The Wastebasket on the desktop and in the Dock shows when it is full, off-screen | `tools/wastebasket-test.sh` |

@@ -25,12 +25,23 @@ Window {
         && /a/i.test(loc.timeFormat(Locale.ShortFormat).replace(/'[^']*'/g, "")))
     Timer { interval: 1000; running: true; repeat: true; onTriggered: win.now = new Date() }
 
+    // With more people the card holds a list of them
+    readonly property bool many: greeter.users.length > 1
+    readonly property int chosenIndex: greeter.users.findIndex(u => u.name === greeter.user)
+    readonly property real below: keys.visible ? keys.height + 100 : 88     // the keys and the bottom row
+    // As many rows as fit between the top and the bottom row, five at most
+    readonly property int rows: Math.max(1, Math.min(5, greeter.users.length, Math.floor((height - below - 164) / 50)))
+    function step(by) {
+        const to = chosenIndex + by;
+        if (to >= 0 && to < greeter.users.length) greeter.chooseUser(greeter.users[to].name);
+    }
+
     // ---- the landscape (as the desktop draws it) ---------------------------
     Shell.Landscape { anchors.fill: parent; colors: win.scene; night: win.scene.night === true }
 
     // ---- the time -----------------------------------------------------------
     Column {
-        visible: !keys.visible || y + height < card.y    // no room on a low screen
+        visible: (!keys.visible && !win.many) || y + height < card.y    // no room on a low screen
         anchors.horizontalCenter: parent.horizontalCenter
         y: win.height * 0.1
         spacing: 2
@@ -50,7 +61,7 @@ Window {
     Rectangle {
         id: card
         anchors.centerIn: parent
-        anchors.verticalCenterOffset: keys.visible ? Math.min(40, win.height / 2 - 80 - keys.height - 20 - height / 2) : 40   // above the keys
+        anchors.verticalCenterOffset: keys.visible || win.many ? Math.min(40, win.height / 2 - win.below - height / 2) : 40   // above the keys and the bottom row
         width: 380
         height: cardCol.implicitHeight + 56
         radius: 26
@@ -63,6 +74,7 @@ Window {
             spacing: 14
 
             Rectangle {   // the first letter of the name
+                visible: !win.many
                 anchors.horizontalCenter: parent.horizontalCenter
                 width: 76; height: 76; radius: 38
                 color: colors.soft
@@ -72,28 +84,83 @@ Window {
                     font.family: "Inter"; font.pixelSize: 32; font.weight: Font.Bold; color: colors.dark
                 }
             }
-            Row {   // the name, or a choice when there are more people
-                anchors.horizontalCenter: parent.horizontalCenter
-                spacing: 8
-                Repeater {
-                    model: greeter.users
-                    delegate: Rectangle {
-                        required property var modelData
-                        readonly property bool chosen: modelData.name === greeter.user
-                        visible: chosen || greeter.users.length > 1
-                        width: nameText.implicitWidth + (greeter.users.length > 1 ? 24 : 0)
-                        height: 32; radius: 16
-                        color: chosen && greeter.users.length > 1 ? colors.soft : "transparent"
+            Text {
+                visible: !win.many
+                width: parent.width
+                horizontalAlignment: Text.AlignHCenter
+                elide: Text.ElideRight
+                textFormat: Text.PlainText
+                text: greeter.users.length === 1 ? greeter.users[0].label : ""
+                font.family: "Inter"; font.pixelSize: 18; font.weight: Font.DemiBold; color: win.ink
+            }
+            // Everyone on the computer: click, or the arrow keys (also from the password)
+            ListView {
+                id: people
+                visible: win.many
+                width: parent.width
+                // Half a row more shows that there is more below
+                height: win.rows * 50 - 4 + (count > win.rows ? 24 : 0)
+                spacing: 4
+                clip: true
+                boundsBehavior: Flickable.StopAtBounds
+                model: win.many ? greeter.users : []
+                currentIndex: win.chosenIndex
+                highlightMoveDuration: 0
+                highlightFollowsCurrentItem: false
+                keyNavigationEnabled: false
+                Accessible.role: Accessible.List
+                Accessible.name: qsTr("Who logs in")
+                onHeightChanged: Qt.callLater(show)
+                onCurrentIndexChanged: Qt.callLater(show)
+                Component.onCompleted: Qt.callLater(show)
+                function show() { if (currentIndex >= 0) positionViewAtIndex(currentIndex, ListView.Contain); }
+                ScrollBar.vertical: ScrollBar {
+                    id: bar
+                    policy: people.contentHeight > people.height ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
+                    contentItem: Rectangle { implicitWidth: 4; radius: 2; color: win.muted; opacity: bar.pressed ? 0.8 : 0.4 }
+                }
+                delegate: Rectangle {
+                    id: person
+                    required property var modelData
+                    required property int index
+                    readonly property bool chosen: modelData.name === greeter.user
+                    width: people.width - (people.count > win.rows ? 10 : 0); height: 46; radius: 14
+                    color: chosen ? colors.soft : (over.containsMouse ? colors.field : "transparent")
+                    border.width: 2
+                    border.color: activeFocus ? colors.accent : "transparent"
+                    // Tab comes to the chosen person; the arrows then move on
+                    activeFocusOnTab: chosen
+                    onChosenChanged: if (!chosen && activeFocus) Qt.callLater(() => { const to = people.itemAtIndex(win.chosenIndex); if (to) to.forceActiveFocus(Qt.TabFocusReason); })
+                    Accessible.role: Accessible.ListItem
+                    Accessible.name: modelData.label
+                    Accessible.selectable: true
+                    Accessible.selected: chosen
+                    Accessible.focusable: true
+                    Accessible.onPressAction: pick()
+                    function pick() { greeter.chooseUser(modelData.name); password.forceActiveFocus(); }
+                    Keys.onUpPressed: win.step(-1)
+                    Keys.onDownPressed: win.step(1)
+                    Keys.onReturnPressed: pick()
+                    Keys.onEnterPressed: pick()
+                    Keys.onSpacePressed: pick()
+                    Rectangle {
+                        x: 8; anchors.verticalCenter: parent.verticalCenter
+                        width: 32; height: 32; radius: 16
+                        color: person.chosen ? win.card : colors.soft
                         Text {
-                            id: nameText
                             anchors.centerIn: parent
-                            text: modelData.label
-                            font.family: "Inter"; font.pixelSize: 18; font.weight: Font.DemiBold
-                            color: chosen ? win.ink : win.muted
+                            text: person.modelData.label.charAt(0).toUpperCase()
+                            font.family: "Inter"; font.pixelSize: 14; font.weight: Font.Bold; color: colors.dark
                         }
-                        MouseArea { anchors.fill: parent; enabled: greeter.users.length > 1; cursorShape: Qt.PointingHandCursor
-                                    onClicked: { greeter.chooseUser(modelData.name); password.forceActiveFocus(); } }
                     }
+                    Text {
+                        anchors { left: parent.left; leftMargin: 50; right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
+                        text: person.modelData.label
+                        textFormat: Text.PlainText
+                        elide: Text.ElideRight
+                        font.family: "Inter"; font.pixelSize: 15; font.weight: person.chosen ? Font.DemiBold : Font.Medium; color: win.ink
+                    }
+                    MouseArea { id: over; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: person.pick() }
                 }
             }
             Row {
@@ -106,7 +173,14 @@ Window {
                     focus: true
                     echoMode: TextInput.Password
                     enabled: !greeter.busy
+                    activeFocusOnTab: true
+                    Keys.onUpPressed: win.step(-1)
+                    Keys.onDownPressed: win.step(1)
+                    // What was typed belongs to the person chosen before
+                    readonly property string who: greeter.user
+                    onWhoChanged: { text = ""; problem.text = ""; }
                     placeholderText: qsTr("Password")
+                    // With more people the screen reader hears whose password it is
                     Accessible.name: placeholderText
                     color: win.ink
                     placeholderTextColor: win.muted
