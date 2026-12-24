@@ -10,7 +10,8 @@ Name[..], and help that does not have the topics and pictures of en.md.
 
 The code is English. Each part has its own i18n/<language>.json (the apps
 also use the shared one in apps/common/i18n) with
-"English": "translation" (for a plural: "singular": ["singular", "plural"]).
+"English": "translation" (for a plural: "singular": ["singular", "plural"]; three
+forms for Polish and Czech: one, a few, many).
 """
 import json
 import re
@@ -101,11 +102,11 @@ def check_tables(lang, show_same):
                 bad.append(("plural", text))
                 continue
             forms = value if isinstance(value, list) else [value]
-            if isinstance(value, list) and (len(value) != 2 or not all(value)):
+            if isinstance(value, list) and (len(value) != (3 if lang in ("pl", "cs") else 2) or not all(value)):
                 bad.append(("plural", text))
                 continue
             # the singular is the English key; the plural's placeholders are those of the Dutch plural
-            wanted = [text] + ([dutch[1]] if isinstance(value, list) else [])
+            wanted = [text] + ([dutch[1]] * (len(value) - 1) if isinstance(value, list) else [])
             # in a singular the number may be written out ("1 update" for "%n update(s)")
             def kept(f, w, one):
                 got, want = marks(f), marks(w)

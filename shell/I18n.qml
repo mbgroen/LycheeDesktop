@@ -50,11 +50,18 @@ Singleton {
         return typeof t === "string" && t !== "" ? t : text;
     }
 
-    // Plural: the file holds the singular as key and [singular, plural] as value
-    // (enough for the languages so far; other plural rules can come later)
+    // Plural: the file holds the singular as key and the forms as value:
+    // [one, many], or [one, a few, many] for Polish and Czech
+    function pluralIndex(n) {
+        if (n === 1) return 0;
+        if (language === "pl") return n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? 1 : 2;
+        if (language === "cs") return n >= 2 && n <= 4 ? 1 : 2;
+        return 1;
+    }
+
     function trn(one, other, n) {
         const t = table[one];
         const forms = Array.isArray(t) && t.length >= 2 ? t : [one, other];
-        return (n === 1 ? forms[0] : forms[1]).replace("%1", n);
+        return forms[Math.min(pluralIndex(n), forms.length - 1)].replace("%1", n);
     }
 }

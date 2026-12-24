@@ -1,0 +1,186 @@
+# Pomoc Ustawień
+
+## Poruszanie się
+Ustawienia otwierają się na przeglądzie wszystkich stron w sześciu grupach.
+
+![Przegląd Ustawień](images/overview.png)
+
+- **Wpisz, czego szukasz** w *Szukaj w ustawieniach*, np. „wifi” lub „hasło”. Enter otwiera pierwszy wynik.
+- Kliknij stronę, aby ją otworzyć. Inne strony z grupy zostają po lewej.
+- **Wszystkie ustawienia** wraca do przeglądu.
+
+Klawiaturą: strzałki wybierają stronę, Enter otwiera, **Alt+Lewo** wraca, **Ctrl+F** szuka, a **F1** otwiera tę pomoc. Przycisk **?** otwiera pomoc o bieżącej stronie.
+
+## Wygląd
+<!-- pages: appearance -->
+- **Motyw**: barwi górny pasek, Dock, okna i programy, z pasującym tłem.
+- **Jasny lub ciemny**: *Automatyczny* jest ciemny od 20:00 do 7:00.
+- **Rozmiar tekstu** i **Tło**: krajobraz motywu lub własny obraz z folderu Obrazy.
+- **Dock**: *Przywróć standardowe programy* cofa zmiany. Aby dodać lub usunąć program, kliknij go prawym przyciskiem w Docku.
+- **Kosz**: wybierz, czy widać go w Plikach, w Docku czy na pulpicie.
+
+![Strona Wygląd](images/appearance.png)
+
+## Własne motywy
+**Zmień kolory…** (strona Wygląd) tworzy motyw na podstawie obecnego:
+
+1. Zacznij od **Kolor motywu**: ustaw *Kolor*, *Nasycenie* i *Jasność* lub wpisz kod, np. `#B8304F`. Pozostałe kolory pójdą za nim.
+2. Jeszcze nie to? Kliknij inny punkt i zmień też ten kolor. Nie będzie już się dopasowywać. *Dzień* i *Noc* pokazują oba krajobrazy.
+3. Wpisz nazwę i wybierz **Zapisz jako mój motyw**. Pojawi się obok wbudowanych i od razu działa. Aby go zmienić, wybierz ponownie *Zmień kolory…* i zostaw nazwę.
+
+![Zmiana kolorów motywu](images/theme-editor.png)
+
+Do czego służą kolory:
+
+- **Kolor motywu**: przyciski i wybrane elementy. Biały tekst musi być na nim czytelny.
+- **Ciemny odcień** i **Jasny odcień**: kolorowy tekst i łagodne tło.
+- **Niebo**, **Słońce** i **Wzgórza**: krajobraz w dzień. Nocą, w trybie ciemnym, ma własne kolory i księżyc.
+
+Krzyżyk na obrazku własnego motywu usuwa go.
+
+**Udostępnianie motywu**: *Zapisz motyw do pliku* tworzy plik dla kogoś. **Dodaj motyw** dodaje taki plik. Zawiera tylko nazwę i kolory, więc można go bezpiecznie wypróbować.
+
+## Ekrany
+<!-- pages: screens -->
+Wybierz **rozdzielczość**, **rozmiar tekstu i przycisków** i **obrót** każdego ekranu. Przy dwóch ekranach przeciągnij je tak, jak stoją, wybierz **Ekran główny** (górny pasek i Dock) albo **Powielaj ekrany**, np. dla projektora.
+
+Podłączony ekran działa od razu, obok pozostałych i z pasującym rozmiarem tekstu (★). Ustawienia są pamiętane **dla tych ekranów**: w domu, w pracy i z projektorem mogą być różne. Po zmianie pojawia się pytanie, czy obraz jest dobry; bez odpowiedzi po 15 sekundach wraca poprzedni.
+
+**Super+P** lub klawisz ekranu w laptopie przełącza: ekrany obok siebie, to samo wszędzie, tylko drugi ekran, tylko własny. **Ułóż automatycznie** zaczyna od nowa.
+
+## Powiadomienia
+<!-- pages: notifications -->
+- **Nie przeszkadzać**: bez okienek i dźwięku. Wiadomości czekają w panelu szybkim u góry po prawej.
+- **Pokazuj na ekranie blokady**: każdy, kto widzi ekran, przeczyta program i tytuł.
+- **Programy**: wyłącz powiadomienia programu. Program pojawia się tu po pierwszym powiadomieniu.
+
+## Dostępność
+<!-- pages: accessibility -->
+Ułatwia widzenie, słyszenie i pisanie.
+
+- **Wzrok**: wysoki kontrast, większy tekst, większy wskaźnik i lupa: przytrzymaj **Super** (klawisz Windows) i przewijaj.
+- **Słuch**: czytnik ekranu Orca czyta to, co osiągasz klawiszem Tab i strzałkami. Instaluje się przy pierwszym włączeniu.
+- **Pisanie**: klawiatura ekranowa; *klawisze trwałe* pozwalają nacisnąć Shift, Ctrl lub Alt przed drugim klawiszem; *klawisze powolne* liczą klawisz dopiero po chwili przytrzymania.
+
+## Dźwięk
+<!-- pages: sound -->
+Wybierz wyjście dźwięku i mikrofon, ustaw głośność, balans lewo–prawo i głośność każdego grającego programu. **Dźwięk alertu** gra, gdy przychodzi powiadomienie.
+
+![Strona Dźwięk](images/sound.png)
+
+## Bluetooth
+<!-- pages: bluetooth -->
+**Aby dodać urządzenie**, włącz w nim tryb parowania (zobacz instrukcję) i kliknij obok **Sparuj**. Jeśli prosi o kod, pytanie pojawi się u góry po prawej.
+
+Dodane urządzenie możesz połączyć, rozłączyć, zmienić nazwę albo **Zapomnij to urządzenie**. Aby użyć ponownie, sparuj od nowa.
+
+## Mysz i klawiatura
+<!-- pages: input -->
+Ustaw szybkość wskaźnika i dwukliku, naturalne przewijanie (jak w telefonie) i zamianę przycisków dla leworęcznych. Dla klawiatury: kiedy i jak szybko powtarza się klawisz. **Układ klawiatury** jest w *Język i region*.
+
+Jeśli jest **gładzik**, ma własną szybkość i przewijanie: stuknięcie jako kliknięcie (dwa palce: prawy przycisk), stuknij i przeciągnij, sposób kliknięcia prawym przez wciśnięcie, ignorowanie podczas pisania i wyłączanie przy podłączonej myszy. Przewijaj dwoma palcami. Powiększanie szczypnięciem działa w programach, które to obsługują, np. w przeglądarce; przełączanie okien trzema lub czterema palcami nie jest możliwe.
+
+**Klawisze jasności, dźwięku i multimediów** w laptopie lub klawiaturze działają same i na chwilę pokazują zmianę. Klawisze multimediów sterują tym, co gra, np. Muzyką lub filmem w przeglądarce. Klawisz trybu samolotowego wyłącza i włącza Wi-Fi oraz Bluetooth.
+
+## Skróty klawiszowe
+<!-- pages: shortcuts -->
+Kliknij skrót i naciśnij nowe klawisze. **Esc** anuluje, **Backspace** wyłącza. Użyj Super, Ctrl lub Alt z innym klawiszem. W **Uruchom program** nadasz programowi własny skrót.
+
+Przydatne: **Super+Spacja** otwiera Kompas, **Super+D** pokazuje pulpit, **Super+L** blokuje ekran.
+
+## Drukarki
+<!-- pages: printers -->
+Drukarki w sieci lub na USB są znajdowane same. Kliknij **Dodaj drukarkę…**, a potem **Dodaj** przy swojej. Tu też wydrukujesz **Stronę testową**, klikniesz **Ustaw domyślną**, zobaczysz tusz i anulujesz wydruki.
+
+Nie ma na liście? Sprawdź, czy drukarka jest włączona i podłączona przez USB lub do tej samej sieci.
+
+## Sieć
+<!-- pages: network -->
+Wi-Fi wybierasz w **panelu szybkim** u góry po prawej. Ta strona pokazuje resztę:
+
+- **nazwę** komputera i **adres sieciowy**, z kodem do zeskanowania telefonem;
+- znane sieci Wi-Fi: używana jest pierwsza dostępna z listy; możesz je zapomnieć lub dołączyć do **ukrytej sieci**;
+- **zaporę**: blokuje połączenia z innych komputerów. To, co włączysz w **Dostępie zdalnym** (SSH, VNC, udostępnione foldery), pozostaje dostępne, podobnie drukarki i głośniki. Serwer zainstalowany samodzielnie nie jest dostępny, gdy zapora działa. Masz własną zaporę? Zostaje bez zmian, a przełącznik nie działa;
+- **VPN**: kieruje ruch przez serwer dostawcy lub łączy z siecią w domu czy w pracy. Zobacz niżej;
+- **Kraj Wi-Fi**;
+- **Stały adres**, dla komputera-serwera. Przy złym adresie dostęp tylko z ekranem i klawiaturą.
+
+**VPN.** Pobierz plik od dostawcy (WireGuard, `.conf`, lub OpenVPN, `.ovpn`) i kliknij **Wybierz plik…**. Osobne pliki certyfikatów umieść w tym samym folderze. Po dodaniu kliknij **Połącz**; tarcza na górnym pasku pokazuje, że działa. Dla WireGuard możesz też wypełnić wszystko **Ręcznie…**.
+
+- Poleceń z pliku nigdy się nie uruchamia; Ustawienia pokazują, które pominięto.
+- Klucze i hasło są zapisane tak, że czyta je tylko system. Plik możesz potem usunąć.
+- Gdy cały ruch idzie przez VPN, nic nie przechodzi obok, dopóki jest połączony. Po zerwaniu ruch wraca zwykłą drogą.
+- W OpenVPN wybierasz, czy idzie przez niego cały ruch, czy tylko do sieci VPN.
+- To, co włączono w **Dostępie zdalnym**, jest dostępne przez VPN. Resztę zatrzymuje zapora.
+
+## Dostęp zdalny
+<!-- pages: access -->
+- **SSH** i **VNC**: używaj tego komputera z innego, w terminalu lub z całym pulpitem.
+- **Udostępniaj foldery**: otwórz folder na Macu lub PC. Najpierw wybierz **Hasło udostępniania** (inne niż logowania), potem **Wybierz folder…** i czy inni mogą tylko czytać, czy też zmieniać.
+
+Na Macu komputer widać w Finderze w *Sieci*; w Windows wpisz `\\` i nazwę komputera w pasku adresu Eksploratora.
+
+![Strona Dostęp zdalny](images/access.png)
+
+## Domyślne programy
+<!-- pages: defaults -->
+Wybierz program do stron WWW, poczty, muzyki, wideo, obrazów i tekstu. W **Jeden typ pliku** wybierzesz inny program dla wybranego typu.
+
+## Dyski
+<!-- pages: drives -->
+Wybierz, co ma się stać po podłączeniu dysku, pendrive’a lub karty. Każdy można **Otwórz**, **Wysuń** (przed wyjęciem) lub **Formatuj**.
+
+**Formatowanie kasuje wszystko** i nie da się go cofnąć. Dyski używane przez komputer są tylko pokazane.
+
+## Kopia zapasowa
+<!-- pages: backup -->
+- **Utwórz kopię teraz** kopiuje folder domowy na wybrany dysk USB. Usunięte pliki znikają też z kopii.
+- **Przywróć…** odzyskuje pliki. Nowsze pliki zostają.
+- **Cały system** kopiuje wszystko na SSD lub dysk USB, z którego można startować, np. aby przejść z karty SD na SSD. Cały dysk zostanie skasowany.
+
+## Użytkownicy i grupy
+<!-- pages: users -->
+Dodawaj i usuwaj osoby, zmieniaj imiona i hasła i przypisuj je do **grup** dających dodatkowe prawa. Aby coś zmienić, administrator najpierw klika **Odblokuj, aby zmieniać** i podaje hasło. *Administrator* może zmienić wszystko; *zwykły użytkownik* może używać komputera bez zmiany ustawień.
+
+## Logowanie
+<!-- pages: system -->
+Zmień swoje **hasło** i wybierz, czy komputer pyta o nie przy starcie. *Mimo to pytaj o hasło* uruchamia komputer sam, ale na ekranie blokady.
+
+## Zasilanie i blokada
+<!-- pages: power -->
+Wybierz, po jakim czasie ekran się wyłącza, kiedy potrzebne jest hasło i co robi **Przycisk zasilania**. Przytrzymany kilka sekund zawsze wyłącza komputer. **Super+L** blokuje od razu.
+
+Na komputerze z **uśpieniem** wybierz też czas bezczynności; gdy gra muzyka lub film, nie zasypia. *Uśpienie* jest też w Kompasie, panelu szybkim i oknie przycisku. Zawsze najpierw się blokuje. Uśpiony pobiera bardzo mało prądu, programy zostają otwarte, ale inni się z nim nie połączą.
+
+Na laptopie wybierz, co robi **zamknięcie pokrywy**: uśpienie, blokadę lub nic. Z drugim ekranem komputer pracuje dalej na nim, a ekran laptopa się wyłącza, chyba że wybierzesz *Tak jak bez niego*.
+
+Z **baterią** strona zaczyna się od naładowania, pozostałego czasu i **Trybu zasilania**: *Oszczędzanie energii* wydłuża pracę, *Wydajność* jest szybsza. Górny pasek też pokazuje baterię, a panel szybki zmienia tryb. Ostrzeżenia pojawiają się przy 20%, 10% i 5%; dwa ostatnie także przy **Nie przeszkadzać**. Aby je wyłączyć, wyłącz *Bateria* w Powiadomieniach.
+
+Komputer bez ekranu używany przez VNC nie ma czego wyłączać: ekran zostaje włączony, ale i tak blokuje się o wybranym czasie.
+
+## Język i region
+<!-- pages: region -->
+Wybierz **język** menu, dat i liczb, **układ klawiatury**, **strefę czasową** i kraj Wi-Fi. Datę i godzinę ustawia się w kalendarzu pod zegarem.
+
+**Zegar** jest 24-godzinny (14:30) lub 12-godzinny (2:30 PM), a **Pierwszy dzień tygodnia** to poniedziałek, sobota lub niedziela. *Automatycznie* stosuje zasady języka. Oba działają od razu: górny pasek, kalendarz, ekran blokady i logowania. GNOME Kalendarz stosuje też format 12 lub 24 godzin, ale tydzień zaczyna według języka.
+
+## Uruchamianie
+<!-- pages: boot -->
+Dotyczy tego, co dzieje się podczas startu:
+
+- start do pulpitu lub tekstu, z obrazem lub tekstem;
+- **Startuje z**: czy komputer najpierw próbuje karty SD, SSD czy dysku USB;
+- aktualizacja **programu rozruchowego**;
+- szybszy procesor (tylko z dobrym chłodzeniem) i dodatkowy sprzęt: karta dźwiękowa, odbiornik podczerwieni lub moduł zegara.
+
+Większość zmian działa po ponownym uruchomieniu.
+
+## Wydajność
+<!-- pages: performance -->
+Zobacz temperaturę, daj urządzeniom USB więcej prądu na Pi 5 (tylko z oficjalnym zasilaczem 27 W lub 5 A) albo ustaw wentylator obudowy.
+
+**Zapominaj zmiany po uruchomieniu** przywraca komputer przy każdym starcie, np. w klasie. Wszystko zapisane potem przepada, także dokumenty i zdjęcia. Pliki na USB zostają. Wyłączysz to na tej samej stronie; wymaga ponownego uruchomienia.
+
+## O tym komputerze
+<!-- pages: about -->
+Model komputera, pamięć oraz wersje systemu i Lychee Desktop.
