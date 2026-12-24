@@ -42,6 +42,7 @@ from boot import Boot   # noqa: E402
 from devices import BluetoothDevices, Sound   # noqa: E402
 from drives import DefaultApps, Drives   # noqa: E402
 from filewindow import FileWindow   # noqa: E402
+from firewall import Firewall   # noqa: E402
 from sharing import Sharing   # noqa: E402
 from themeeditor import ThemeEditor   # noqa: E402
 
@@ -2099,7 +2100,7 @@ def main():
         "accessibility": Accessibility(), "input": Input(), "shortcuts": Shortcuts(), "printers": Printers(), "lock": Lock(), "notifications": Notifications(),
         "formats": Formats(), "performance": Performance(), "boot": Boot(), "about": About(), "network": Network(), "users": Users(),
         "sound": Sound(), "battery": Battery(), "bluetooth": BluetoothDevices(),
-        "defaults": DefaultApps(), "drives": Drives(), "sharing": Sharing(),
+        "defaults": DefaultApps(), "drives": Drives(), "sharing": Sharing(), "firewall": Firewall(),
         "computer": Computer(), "startPage": start,
     })
     return run_app(app, engine)

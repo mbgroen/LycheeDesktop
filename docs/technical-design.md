@@ -246,6 +246,7 @@ Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain
 | People and groups | `lychee-users` | Settings → Users and groups |
 | Slow keys | `lychee-keys` | Settings → Accessibility |
 | Sharing folders with a Mac or PC | `lychee-share` | Settings → Remote access |
+| Firewall | `lychee-firewall` | Settings → Network |
 
 A page that exists already is reused (one QML component), not built a second time.
 
@@ -258,7 +259,7 @@ A page that exists already is reused (one QML component), not built a second tim
 | Notifications | Do not disturb, off per app, on the lock screen or not | — |
 | Sound | Speaker and microphone, volume per app, balance, alert sound, AirPlay speakers | — |
 | Bluetooth | Pairing, connecting, renaming, forgetting, battery level | — |
-| Network | The Pi's name and address, known and hidden Wi-Fi networks, the Wi-Fi country, a fixed address | rc-gui, rasputin |
+| Network | The Pi's name and address, known and hidden Wi-Fi networks, the Wi-Fi country, a fixed address, the firewall | rc-gui, rasputin |
 | Users and groups | People (standard or administrator), passwords, groups | — |
 | About this computer | The model, the system and the versions | — |
 | Default apps | The app for web, mail, music, video, pictures, PDF and text, and for any single file type (`Gio.AppInfo`, kept in `~/.config/mimeapps.list`) | rc-gui (default browser) |
@@ -323,6 +324,28 @@ Pi health and remote access live partly in the quick panel and partly in **Setti
 **Sharing folders** (Settings → Remote access; `apps/settings/sharing.py`). The root helper `lychee-share` installs Samba (without its recommended packages, which are for a Windows domain and change how people log in) and leaves it off until you turn it on. It keeps the shared folders in `/var/lib/lychee/shares.json`, which Settings reads, and makes `/etc/samba/lychee.conf` from it; `smb.conf` only gets a line that includes that file. While `smb.conf` is still Debian's own, its shares of every home folder and the printers are turned off. Samba makes itself known through Avahi, so the Pi shows in the Finder; on Windows you type its address. You choose a folder in the folder window that other apps use too (the file chooser portal, `xdg-desktop-portal-gtk`).
 
 The helper has a sudo rule without a password, so it has to be harmless in the hands of any program you run: it only shares folders of the person who asks that they can open themselves (inside the home folder, or on a drive in `/media`, `/mnt` or `/srv`, and not hidden), only that person can log in, and Samba opens the files as that person. The password for sharing is Samba's own. `unix password sync` is off: with Debian's setting, changing the Samba password over the network would change the login password too, and with that give administrator rights. Removing a person in Users and groups also removes their shares and password (`lychee-share prune`). A drive with a shared folder that is open on another computer is in use, so it cannot be ejected until that computer disconnects. `tools/share-test.sh` tests all of this with the real Samba and a person made for the test.
+
+**Firewall** (Settings → Network, 1.17.0; `apps/settings/firewall.py`). One switch: on, another computer cannot start a connection to this one, except to SSH, VNC and shared folders when those are on. Off is the default. The root helper `lychee-firewall` does it with **nftables**, directly:
+
+- *Why nftables:* it is what Debian 13 and Raspberry Pi OS use themselves (`iptables` there only translates to it), it does IPv4 and IPv6 in one set of rules, and it replaces rules in one step. ufw and firewalld are layers on top that want to own the whole firewall, and firewalld also changes how NetworkManager works; we need one switch and a dozen rules.
+- *A table of our own*, `inet lychee`. Everything the helper does stays in that table, so rules of Docker, NetworkManager, fail2ban or of the user are never changed. It only looks at what comes in; what is passed on (containers, virtual machines) is left alone, so a port that Docker publishes stays reachable.
+- *A firewall of somebody else* (ufw or firewalld that is on, or rules that drop or reject incoming traffic in nftables or iptables): `on` refuses and Settings says so. Does it come later, then both work and Settings says that too.
+
+What may come in, besides answers to what the computer itself started:
+
+| What | Why |
+|---|---|
+| SSH, VNC, sharing (445), each only when it is on | The port is read from the settings of sshd (`sshd -G`) and wayvnc, so another port works too |
+| Packets without SYN | Only SYN starts a TCP connection. Connections from before the firewall was turned on are not known to the kernel as such; without this rule a quiet one would break |
+| ICMP, ICMPv6, IGMP | IPv6 does not work without it, and ping helps to find problems |
+| DHCP answers | The address from the router |
+| mDNS (UDP 5353) | `name.local`, finding printers and AirPlay speakers, being found in the Finder |
+| UDP 6001 to 6010 | An AirPlay speaker asks PipeWire for the time on these ports before it plays |
+| UDP ports that just asked the whole network something (10 seconds) | The answer comes from another address than the question went to, so it does not count as an answer: media servers (SSDP), printers (SNMP), Windows computers. The rules in `output` remember the port |
+
+The rules follow the switches in three ways. `lychee-access` and `lychee-share` renew them themselves, before they say they are ready. A start of SSH, VNC or Samba in any other way (`raspi-config`, `systemctl`) starts `lychee-firewall-changed.service`, which is tied to those services only while the firewall is on. And `lychee-firewall-changed.path` watches the files with the ports. Watching `/etc/systemd/system` instead did not work: `systemctl enable` makes systemd reload, and it then misses the change. A service that is turned off outside Settings leaves its port open, with nobody listening, until the next change or restart.
+
+At the start `lychee-firewall.service` loads the rules before `network-pre.target`, so before NetworkManager. An update renews them, and removing Lychee Desktop takes them away. The sudo rule only allows `on`, `off` and `status`; the helper takes no other values. Not covered: servers people install themselves (there is no list of extra ports yet), and sharing the internet connection with NetworkManager, whose DHCP and DNS are closed off. `tools/firewall-test.sh` tests all of this in Docker, with a second container that tries the ports over IPv4 and IPv6.
 
 **Startup and Backup** (pages in Settings; one page, Boot and storage, until 0.8.30). Reading needs no root: `rpi-eeprom-config` and `rpi-eeprom-update` (the user is in the `video` group), `lsblk`, and what the Pi started from (`/proc/device-tree/chosen/bootloader/boot-mode`). Changes go through the root helpers `lychee-boot` (boot order and bootloader) and `lychee-backup` (one helper, `lychee-boot`, until 1.6.0):
 
@@ -476,7 +499,7 @@ Four packages (architecture `all`), all built by `packaging/build.sh` with the s
 |---|---|
 | `/usr/share/lychee` | Shell, session settings, themes, branding and apps |
 | `/usr/bin` | `lychee-session` (started by the login system) |
-| `/usr/libexec/lychee` | Helpers that run as root: `lychee-access`, `lychee-time`, `lychee-system`, `lychee-packages` (Market: install, remove, update, automatic updates; never removes Lychee Desktop, which Market marks as *Required*), `lychee-backup` (the home folder to a USB drive), `lychee-printers`, `lychee-users`, `lychee-share` (shared folders, Samba), `lychee-keys` (slow keys, run by `lychee-slowkeys.service`), `lychee-firstnet` (the network for Setup, run by its service), `lychee-setup` (only on the first start, for Setup) |
+| `/usr/libexec/lychee` | Helpers that run as root: `lychee-access`, `lychee-time`, `lychee-system`, `lychee-packages` (Market: install, remove, update, automatic updates; never removes Lychee Desktop, which Market marks as *Required*), `lychee-backup` (the home folder to a USB drive), `lychee-printers`, `lychee-users`, `lychee-share` (shared folders, Samba), `lychee-firewall` (the firewall, loaded at the start by `lychee-firewall.service`), `lychee-keys` (slow keys, run by `lychee-slowkeys.service`), `lychee-firstnet` (the network for Setup, run by its service), `lychee-setup` (only on the first start, for Setup) |
 | `/etc/apt/apt.conf.d/60lychee-app-icons` | Fetches the icons of the software catalogue, and the lists of software once a day |
 | `/etc/sudoers.d/lychee-desktop` | Lets the sudo group run exactly those helper commands without a password |
 | `/usr/share/wayland-sessions/lychee.desktop` | The session `lychee`, which the login system starts |

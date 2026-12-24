@@ -225,6 +225,12 @@ class PretendSharing(settings.Sharing):
         self.changed.emit()
 
 
+class PretendFirewall(settings.Firewall):
+    def refresh(self):
+        self._state = {"known": True, "on": True, "failed": False, "other": "", "open": ["ssh", "vnc", "share"]}
+        self.changed.emit()
+
+
 class PretendPerformance(settings.Performance):
     def refresh(self):
         self._state = {"pi5": True, "usbUnlimited": True, "fan": False, "fanGpio": 14, "fanTemp": 80, "temp": 48,
@@ -237,7 +243,7 @@ class PretendPerformance(settings.Performance):
 
 settings.Performance = PretendPerformance
 settings.Network, settings.Printers, settings.Users = PretendNetwork, PretendPrinters, PretendUsers
-settings.Sharing = PretendSharing
+settings.Sharing, settings.Firewall = PretendSharing, PretendFirewall
 if to_end:
     from PySide6.QtCore import QTimer
     from PySide6.QtQuick import QQuickItem

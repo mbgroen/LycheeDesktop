@@ -42,7 +42,7 @@ rm -f "$share"/session/*.sudoers "$share"/session/*.pam
 install -D -m 755 "$src/session/lychee-session" "$root/usr/bin/lychee-session"
 
 # Helpers that run as root, only through the sudo rules below
-for helper in lychee-access lychee-time lychee-interface lychee-system lychee-packages lychee-printers lychee-users lychee-share lychee-backup lychee-boot lychee-bootconfig lychee-copy lychee-setup lychee-firstnet lychee-keys lychee-netmove lychee-config lychee-vnc lychee-graphics; do
+for helper in lychee-access lychee-time lychee-interface lychee-system lychee-packages lychee-printers lychee-users lychee-share lychee-firewall lychee-backup lychee-boot lychee-bootconfig lychee-copy lychee-setup lychee-firstnet lychee-keys lychee-netmove lychee-config lychee-vnc lychee-graphics; do
     install -D -m 755 "$src/session/$helper" "$root/usr/libexec/lychee/$helper"
 done
 sudo_rules() {   # sudo_rules <file> <package's name> <sudoers of the helpers…>
@@ -75,6 +75,12 @@ rm -f "$share/session/lychee-firstnet.service"
 # Slow keys (Settings → Accessibility turns it on)
 install -D -m 644 "$src/session/lychee-slowkeys.service" "$root/usr/lib/systemd/system/lychee-slowkeys.service"
 rm -f "$share/session/lychee-slowkeys.service"
+
+# The firewall (Settings → Network turns it on)
+for unit in lychee-firewall.service lychee-firewall-changed.service lychee-firewall-update.service lychee-firewall-changed.path; do
+    install -D -m 644 "$src/session/$unit" "$root/usr/lib/systemd/system/$unit"
+    rm -f "$share/session/$unit"
+done
 
 # Mail and others find the keyring at someone's first login too
 install -D -m 644 "$src/session/lychee-keyring.conf" "$root/usr/lib/systemd/user/gnome-keyring-daemon.service.d/lychee.conf"

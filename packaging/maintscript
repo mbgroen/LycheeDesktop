@@ -38,4 +38,13 @@ if [ "$(basename "$0" .postinst)" != "$(basename "$0")" ] && [ "$1" = configure 
   # The login screen offers the languages of Lychee, and shows the last theme
   /usr/libexec/lychee/lychee-system languages || true
   [ -f /var/lib/lychee/greeter ] || /usr/libexec/lychee/lychee-system greeter-theme Lychee || true
+  # A firewall that is on gets the rules of this version
+  /usr/libexec/lychee/lychee-firewall update || true
+fi
+
+# Without Lychee nothing opens the firewall for a service that is turned on later: take it away
+if [ "$(basename "$0" .postrm)" != "$(basename "$0")" ] && [ "$1" = remove ]; then
+  rm -f /etc/systemd/system/*.wants/lychee-firewall*
+  systemctl stop lychee-firewall-changed.path >/dev/null 2>&1 || true
+  nft delete table inet lychee >/dev/null 2>&1 || true
 fi

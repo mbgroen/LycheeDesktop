@@ -100,6 +100,7 @@ You choose a Wi-Fi network in the **quick panel** at the top right of the screen
 
 - the **name** of the computer, and its **address**, with a code you can scan with your phone;
 - the Wi-Fi networks the computer knows: the first one in the list that is nearby is used; you can forget them, or join a **hidden network**;
+- the **firewall**: stops other computers from connecting to this one. What you turn on in **Remote access** (SSH, VNC, shared folders) stays reachable, and so do printers and speakers. A server that you installed yourself cannot be reached while the firewall is on. Did you set up a firewall of your own? Then it stays as it is, and the switch does not work;
 - the **Wi-Fi country**;
 - a **fixed address**, for a computer that works as a server. With a wrong address you can only reach the computer again with a screen and keyboard.
 

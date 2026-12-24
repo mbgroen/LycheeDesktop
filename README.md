@@ -153,7 +153,7 @@ The keys for brightness, sound, media and flight mode work, and a short picture 
 
 ![Settings: Remote access](docs/screenshots/settings-access.png)
 
-**Network** shows the Pi's address with a QR code and the Wi-Fi networks it knows. **Printers** adds a printer it finds on the network or on USB, and shows its ink. **Users and groups** adds and removes people; an administrator unlocks it with their own password.
+**Network** shows the Pi's address with a QR code and the Wi-Fi networks it knows, and has a **firewall**: one switch that keeps other computers out, except for what you turned on in Remote access. **Printers** adds a printer it finds on the network or on USB, and shows its ink. **Users and groups** adds and removes people; an administrator unlocks it with their own password.
 
 | Network | Printers |
 |---|---|
