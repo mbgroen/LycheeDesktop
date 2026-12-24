@@ -816,6 +816,10 @@ class Input(QObject):
             self._values = json.loads(self._file.read_text())
         except (OSError, ValueError):
             self._values = {}
+        # The touchpad had no settings of its own before; then it took those of the mouse
+        for mouse, pad in (("pointerSpeed", "touchpadSpeed"), ("naturalScroll", "touchpadNaturalScroll")):
+            if mouse in self._values:
+                self._values.setdefault(pad, self._values[mouse])
         self._timer = QTimer(self, singleShot=True, interval=300, timeout=self._write)
 
     @Slot(str, "QVariant")

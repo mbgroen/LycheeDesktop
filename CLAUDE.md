@@ -105,6 +105,7 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/desktop-icons-test.sh` tests placing the desktop icons: the places on this Mac
   (`desktop-layout-test.js`), then dragging with a pretend mouse off-screen on the Pi.
 - Testing keys in Files (pcmanfm) off-screen with `wtype` is unreliable: let the user try it.
+- `tools/keys-test.sh` tests the laptop keys and touchpad settings off-screen (`ON=docker`: also the key bindings, with `wtype`).
 - `tools/formats-test.sh` pictures the clock (24/12 hours) and first day of the week everywhere, off-screen.
 - `tools/login-test.sh` uses the login screen off-screen with one, three and many people, light and dark, with pretend
   keys and clicks (two minutes; pictures in `shots/login/`).

@@ -67,5 +67,14 @@ Singleton {
     // Sun: bright and dim, for the brightness of the screen
     readonly property string sun: "M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
     readonly property string sunDim: "M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6M12 4.5v.01M12 19.5v.01M4.5 12h.01M19.5 12h.01M6.7 6.7h.01M17.3 17.3h.01M6.7 17.3h.01M17.3 6.7h.01"
+    // The keys of a laptop (LaptopKeys.qml)
+    readonly property string playing: "M8 5l11 7-11 7z"
+    readonly property string paused: "M9 5v14M15 5v14"
+    readonly property string stopped: "M7 7h10v10H7z"
+    readonly property string skipNext: "M6 6l9 6-9 6zM18 6v12"
+    readonly property string skipPrevious: "M18 6l-9 6 9 6zM6 6v12"
+    readonly property string mic: "M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"
+    readonly property string micOff: "M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M4 4l16 16"
+    readonly property string plane: "M12 2.5c.8 0 1.5.9 1.5 2.2V9l7.5 4.5v2l-7.5-2.2v4.2l2.2 1.8V21L12 20l-3.7 1v-1.7l2.2-1.8v-4.2L3 15.5v-2L10.5 9V4.7c0-1.3.7-2.2 1.5-2.2z"
     readonly property string thermometer: "M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"
 }

@@ -99,6 +99,13 @@ The computer **sleeps** from Compass, the quick panel, the power button, after a
 |---|
 | ![Settings: sleep and the lid](docs/screenshots/settings-sleep.png) |
 
+### Laptop keys and touchpad
+
+The keys for brightness, sound, media and flight mode work, and a short picture shows what changed. The media keys control whatever plays: Music, a video in the browser, VLC. **Mouse and keyboard** has settings of its own for a touchpad: tap to click and drag, right-click with two fingers or in the corner, scrolling direction and speed, ignoring it while you type, and off while a mouse is plugged in. Swiping with three or four fingers is not possible (labwc, the window manager, cannot do that); pinch to zoom works in apps that support it.
+
+| ![The brightness key on a laptop](docs/screenshots/keys.png) | ![Settings: the touchpad](docs/screenshots/settings-input.png) |
+|---|---|
+
 **Sound** chooses the speaker and the microphone, with the volume per app, the balance and an alert sound. **Bluetooth** pairs new devices and shows the battery of those you have; you can rename or forget them.
 
 | Sound | Bluetooth |

@@ -53,7 +53,7 @@ Window {
               words: qsTr("wireless headphones pair connect battery"),
               icon: "M7 7l10 10-5 4V3l5 4L7 17" },
             { key: "input", file: "InputPage.qml", label: qsTr("Mouse and keyboard"),
-              words: qsTr("pointer speed scrolling double-click left-handed touchpad key repeat"),
+              words: qsTr("pointer speed scrolling double-click left-handed touchpad key repeat tap drag right-click typing"),
               icon: "M12 3a5 5 0 0 0-5 5v8a5 5 0 0 0 10 0V8a5 5 0 0 0-5-5zM12 7v3" },
             { key: "shortcuts", file: "ShortcutsPage.qml", label: qsTr("Keyboard shortcuts"),
               words: qsTr("keys hotkeys combination"),
