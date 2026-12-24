@@ -126,7 +126,7 @@
   "Too hot": "Liian kuuma",
   "Too hot: the computer slows down": "Liian kuuma: tietokone hidastaa",
   "Too little power": "Liian vähän virtaa",
-  "Turn %1 off? Whoever is connected over %1 now is disconnected.": "Poistetaanko %1 käytöstä? Sen kautta yhdistetyt katkeavat.",
+  "Turn %1 off? Whoever is connected over %1 now is disconnected.": "Poistetaanko %1 käytöstä? Ne, joilla on yhteys (%1), katkeavat.",
   "Turn Wi-Fi off? If you are connected over Wi-Fi, for example with VNC, that connection is lost.": "Poistetaanko Wi-Fi käytöstä? Jos olet yhteydessä Wi-Fin kautta, esimerkiksi VNC:llä, yhteys katkeaa.",
   "Turn off": "Sammuta",
   "Turn the computer off? Only unplug the power after that.": "Sammutetaanko tietokone? Irrota virta vasta sen jälkeen.",
