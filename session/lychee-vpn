@@ -1,0 +1,105 @@
+#!/usr/bin/python3 -IB
+"""Keeps the certificates and keys of OpenVPN connections for the Settings app of Lychee
+Desktop. Runs as root via sudo (see lychee-vpn.sudoers).
+
+    lychee-vpn store     reads {"uuid": …, "files": {"ca": …, "key": …}} from stdin
+    lychee-vpn remove    reads {"uuid": …}: takes away those of a VPN that is gone
+
+NetworkManager keeps everything of a WireGuard connection itself, and the passwords of
+OpenVPN, readable for root only. But certificates and keys of OpenVPN it only knows as names
+of files, so those are put here: /var/lib/lychee/vpn/<uuid>/, for root only. Everything comes
+through stdin, never on the command line, and no message repeats any of it. Only the PEM
+parts themselves are written, each of the kind that belongs in that file, under names of our
+own; what is there already is never replaced.
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+PLACE = Path("/var/lib/lychee/vpn")
+UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+LARGEST = 1024 * 1024
+CERTIFICATE = r"(?:X509 |TRUSTED )?CERTIFICATE"
+KINDS = {"ca": CERTIFICATE, "cert": CERTIFICATE, "extra-certs": CERTIFICATE, "crl-verify": "X509 CRL",
+         "key": r"(?:[A-Z]+ )?PRIVATE KEY", "tls-auth": "OpenVPN Static key V1", "tls-crypt": "OpenVPN Static key V1",
+         "tls-crypt-v2": "OpenVPN tls-crypt-v2 client key"}
+ENV = {"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "LC_ALL": "C.UTF-8"}
+
+
+def fail(text, code=1):
+    print(text, file=sys.stderr)
+    sys.exit(code)
+
+
+def asked():
+    data = sys.stdin.buffer.read(LARGEST + 1)
+    try:
+        found = json.loads(data) if len(data) <= LARGEST else None
+    except (ValueError, RecursionError):
+        found = None
+    if not isinstance(found, dict) or not isinstance(found.get("uuid"), str) or not UUID.fullmatch(found["uuid"]):
+        fail("Not a VPN.", 2)
+    return found
+
+
+def known():
+    """The connections of NetworkManager, or None when it does not answer."""
+    try:
+        r = subprocess.run(["nmcli", "-g", "UUID", "connection", "show"], capture_output=True, text=True, env=ENV, timeout=20)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return set(r.stdout.split()) if r.returncode == 0 else None
+
+
+def store(uuid, files):
+    if not isinstance(files, dict) or not files or set(files) - set(KINDS):
+        fail("Not the files of a VPN.", 2)
+    for kind, text in files.items():
+        block = r"-----BEGIN %s-----[A-Za-z0-9+/=\s:,.-]*?-----END %s-----\n" % (KINDS[kind], KINDS[kind])
+        if not isinstance(text, str) or not text.isascii() or not re.fullmatch(f"(?:{block})+", text):
+            fail(f"Not a certificate or key ({kind}).", 2)
+    PLACE.mkdir(mode=0o700, parents=True, exist_ok=True)
+    os.chmod(PLACE, 0o700)
+    if (PLACE / uuid).exists():
+        fail("There is a VPN with this number already.")
+    new = Path(tempfile.mkdtemp(dir=PLACE, prefix="new-"))        # for root only
+    try:
+        for kind, text in files.items():
+            with open(os.open(new / f"{kind}.pem", os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as f:
+                f.write(text)
+                f.flush()
+                os.fsync(f.fileno())
+        os.rename(new, PLACE / uuid)
+    except OSError as e:
+        shutil.rmtree(new, ignore_errors=True)
+        fail(e.strerror or "The files could not be written.")
+
+
+def remove(uuid):
+    there = known()
+    if there is None or uuid in there:
+        fail("This VPN is still there.")
+    if (PLACE / uuid).is_dir():
+        shutil.rmtree(PLACE / uuid)
+
+
+def main(args):
+    if args not in (["store"], ["remove"]):
+        fail(__doc__.strip(), 2)
+    if os.geteuid() != 0:
+        fail("Run this with sudo.")
+    os.umask(0o077)
+    found = asked()
+    if args == ["store"]:
+        store(found["uuid"], found.get("files"))
+    else:
+        remove(found["uuid"])
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

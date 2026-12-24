@@ -9,6 +9,7 @@ import sys
 
 code, page = sys.argv[1:3]
 to_end = "end" in sys.argv[3:]     # scrolled to the end of the page
+to_vpn = "vpn" in sys.argv[3:]     # the VPN part of Network
 show_help = page == "help"      # the Appearance page with its help open
 show_editor = page == "theme-editor"      # the Appearance page with the colours of a theme open
 page = "appearance" if show_help or show_editor else page
@@ -231,6 +232,15 @@ class PretendFirewall(settings.Firewall):
         self.changed.emit()
 
 
+class PretendVpn(settings.Vpn):
+    def refresh(self):
+        def one(name, kind, state, everything):
+            return {"uuid": name, "path": "", "name": name, "kind": kind, "state": state, "all": everything, "dns": True,
+                    "choice": kind == "OpenVPN", "networks": []}
+        self._list = [one("Holiday", "WireGuard", "on", True), one("Work", "OpenVPN", "off", False)]
+        self.changed.emit()
+
+
 class PretendPerformance(settings.Performance):
     def refresh(self):
         self._state = {"pi5": True, "usbUnlimited": True, "fan": False, "fanGpio": 14, "fanTemp": 80, "temp": 48,
@@ -243,7 +253,7 @@ class PretendPerformance(settings.Performance):
 
 settings.Performance = PretendPerformance
 settings.Network, settings.Printers, settings.Users = PretendNetwork, PretendPrinters, PretendUsers
-settings.Sharing, settings.Firewall = PretendSharing, PretendFirewall
+settings.Sharing, settings.Firewall, settings.Vpn = PretendSharing, PretendFirewall, PretendVpn
 if to_end:
     from PySide6.QtCore import QTimer
     from PySide6.QtQuick import QQuickItem
@@ -255,6 +265,21 @@ if to_end:
             for item in engine.rootObjects()[0].findChildren(QQuickItem):
                 if item.metaObject().className().startswith("PowerPage"):
                     item.setProperty("contentY", item.property("contentHeight") - item.height())
+        QTimer.singleShot(2500, engine, down)
+        return engine
+    settings.load_window = load_window
+if to_vpn:
+    from PySide6.QtCore import QPointF, QTimer
+    from PySide6.QtQuick import QQuickItem
+
+    def load_window(*args, load=settings.load_window):
+        engine = load(*args)
+
+        def down():
+            items = engine.rootObjects()[0].findChildren(QQuickItem)
+            scroll = next(i for i in items if i.metaObject().className().startswith("NetworkPage"))
+            title = next(i for i in items if i.property("text") == "VPN")
+            scroll.setProperty("contentY", title.mapToItem(scroll, QPointF(0, 0)).y() + scroll.property("contentY"))
         QTimer.singleShot(2500, engine, down)
         return engine
     settings.load_window = load_window

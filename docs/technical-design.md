@@ -247,6 +247,7 @@ Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain
 | Slow keys | `lychee-keys` | Settings → Accessibility |
 | Sharing folders with a Mac or PC | `lychee-share` | Settings → Remote access |
 | Firewall | `lychee-firewall` | Settings → Network |
+| Certificates of OpenVPN | `lychee-vpn` | Settings → Network |
 
 A page that exists already is reused (one QML component), not built a second time.
 
@@ -259,7 +260,7 @@ A page that exists already is reused (one QML component), not built a second tim
 | Notifications | Do not disturb, off per app, on the lock screen or not | — |
 | Sound | Speaker and microphone, volume per app, balance, alert sound, AirPlay speakers | — |
 | Bluetooth | Pairing, connecting, renaming, forgetting, battery level | — |
-| Network | The Pi's name and address, known and hidden Wi-Fi networks, the Wi-Fi country, a fixed address, the firewall | rc-gui, rasputin |
+| Network | The Pi's name and address, known and hidden Wi-Fi networks, the Wi-Fi country, a fixed address, the firewall, VPN connections | rc-gui, rasputin |
 | Users and groups | People (standard or administrator), passwords, groups | — |
 | About this computer | The model, the system and the versions | — |
 | Default apps | The app for web, mail, music, video, pictures, PDF and text, and for any single file type (`Gio.AppInfo`, kept in `~/.config/mimeapps.list`) | rc-gui (default browser) |
@@ -346,6 +347,18 @@ What may come in, besides answers to what the computer itself started:
 The rules follow the switches in three ways. `lychee-access` and `lychee-share` renew them themselves, before they say they are ready. A start of SSH, VNC or Samba in any other way (`raspi-config`, `systemctl`) starts `lychee-firewall-changed.service`, which is tied to those services only while the firewall is on. And `lychee-firewall-changed.path` watches the files with the ports. Watching `/etc/systemd/system` instead did not work: `systemctl enable` makes systemd reload, and it then misses the change. A service that is turned off outside Settings leaves its port open, with nobody listening, until the next change or restart.
 
 At the start `lychee-firewall.service` loads the rules before `network-pre.target`, so before NetworkManager. An update renews them, and removing Lychee Desktop takes them away. The sudo rule only allows `on`, `off` and `status`; the helper takes no other values. Not covered: servers people install themselves (there is no list of extra ports yet), and sharing the internet connection with NetworkManager, whose DHCP and DNS are closed off. `tools/firewall-test.sh` tests all of this in Docker, with a second container that tries the ports over IPv4 and IPv6.
+
+**VPN** (Settings → Network, 1.18.0; `apps/settings/vpn.py` and `vpnfile.py`). Adds, connects, disconnects and removes WireGuard and OpenVPN connections, from the provider's file or, for WireGuard, by hand. NetworkManager does the work, asked over D-Bus as the logged-in user (polkit allows an administrator at the screen to add one, and everybody at the screen to connect). WireGuard is part of the kernel and NetworkManager; OpenVPN needs `network-manager-openvpn`, which Settings installs with the first OpenVPN file. We only *suggest* it: most people do not need it, and for a new recommendation a plain `apt-get upgrade` would hold Lychee Desktop back.
+
+- *The file is not trusted.* `vpnfile.py` reads it as the user and never gives it to a VPN program. Only options it knows are taken over, each value checked; a value that starts with `-` is refused, since NetworkManager passes values to `openvpn` as arguments. Commands (`PostUp`, `up`, `plugin`, `script-security`…) are left out and named on the page. An option without which the connection would be less safe or not work (`verify-hash`, a proxy, `dev tap`, a code for every login) refuses the file. Certificates it mentions are only looked for in its own folder, and a file with a password that it names is never read.
+- *Keys and passwords* are stored by NetworkManager in `/etc/NetworkManager/system-connections`, for root only. Certificates and keys of OpenVPN it wants as files: the root helper `lychee-vpn` puts them in `/var/lib/lychee/vpn/<uuid>/`, for root only. It reads everything from stdin, writes only PEM parts of the right kind under fixed names, replaces nothing, and deletes only those of a connection that is gone. Nothing secret is on a command line, in a message or in the log.
+- *All traffic means all.* DNS priority -50: only the DNS servers of the VPN are asked. A VPN without IPv6 makes IPv6 to the internet unreachable instead of letting it go around: for WireGuard with two routing rules (which leave the own network and the VPN's own packets alone), for OpenVPN with a route that only counts when the server gives no IPv6. A list like `0.0.0.0/1, 128.0.0.0/1` becomes `0.0.0.0/0`, because only then NetworkManager keeps the VPN's own packets out of the tunnel. If the VPN has no DNS server, the page says that names are looked up outside it.
+- *Only a part:* for WireGuard the file decides (`AllowedIPs`). With OpenVPN NetworkManager sends everything through the VPN whatever the server says, so there is a switch for each connection.
+- *Connected* means that the server answered. NetworkManager calls WireGuard connected as soon as it is set up; we send an empty packet and wait 15 seconds for the first bytes back, and otherwise turn it off again. One VPN at a time.
+- *The top bar* shows a shield while NetworkManager has a VPN on (`shell/Vpn.qml`, which listens to `nmcli monitor`).
+- *The firewall* treats the VPN as any other network: nobody comes in through it, except to SSH, VNC and shared folders when those are on.
+
+Not there: blocking all traffic when a VPN drops (a "kill switch"), connecting by itself at the start, changing a password (remove it and add it again), OpenVPN by hand, and one-time codes. `tools/vpn-test.sh` tests all of this in Docker with a WireGuard and an OpenVPN server of its own, which count what goes around the VPN.
 
 **Startup and Backup** (pages in Settings; one page, Boot and storage, until 0.8.30). Reading needs no root: `rpi-eeprom-config` and `rpi-eeprom-update` (the user is in the `video` group), `lsblk`, and what the Pi started from (`/proc/device-tree/chosen/bootloader/boot-mode`). Changes go through the root helpers `lychee-boot` (boot order and bootloader) and `lychee-backup` (one helper, `lychee-boot`, until 1.6.0):
 
@@ -499,7 +512,7 @@ Four packages (architecture `all`), all built by `packaging/build.sh` with the s
 |---|---|
 | `/usr/share/lychee` | Shell, session settings, themes, branding and apps |
 | `/usr/bin` | `lychee-session` (started by the login system) |
-| `/usr/libexec/lychee` | Helpers that run as root: `lychee-access`, `lychee-time`, `lychee-system`, `lychee-packages` (Market: install, remove, update, automatic updates; never removes Lychee Desktop, which Market marks as *Required*), `lychee-backup` (the home folder to a USB drive), `lychee-printers`, `lychee-users`, `lychee-share` (shared folders, Samba), `lychee-firewall` (the firewall, loaded at the start by `lychee-firewall.service`), `lychee-keys` (slow keys, run by `lychee-slowkeys.service`), `lychee-firstnet` (the network for Setup, run by its service), `lychee-setup` (only on the first start, for Setup) |
+| `/usr/libexec/lychee` | Helpers that run as root: `lychee-access`, `lychee-time`, `lychee-system`, `lychee-packages` (Market: install, remove, update, automatic updates; never removes Lychee Desktop, which Market marks as *Required*), `lychee-backup` (the home folder to a USB drive), `lychee-printers`, `lychee-users`, `lychee-share` (shared folders, Samba), `lychee-firewall` (the firewall, loaded at the start by `lychee-firewall.service`), `lychee-vpn` (the certificates of OpenVPN connections), `lychee-keys` (slow keys, run by `lychee-slowkeys.service`), `lychee-firstnet` (the network for Setup, run by its service), `lychee-setup` (only on the first start, for Setup) |
 | `/etc/apt/apt.conf.d/60lychee-app-icons` | Fetches the icons of the software catalogue, and the lists of software once a day |
 | `/etc/sudoers.d/lychee-desktop` | Lets the sudo group run exactly those helper commands without a password |
 | `/usr/share/wayland-sessions/lychee.desktop` | The session `lychee`, which the login system starts |

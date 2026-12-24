@@ -1,0 +1,4 @@
+# Lets users in the sudo group keep the certificates of their VPN connections from Settings
+# in Lychee Desktop without a password. The helper takes no values here, reads them from
+# stdin and checks each; it only writes certificates and keys, in a folder of its own.
+%sudo ALL=(root) NOPASSWD: /usr/libexec/lychee/lychee-vpn store, /usr/libexec/lychee/lychee-vpn remove
