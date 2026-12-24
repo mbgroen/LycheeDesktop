@@ -132,12 +132,6 @@ Kies wat er gebeurt als je een USB-schijf, stick of geheugenkaart aansluit. Elke
 
 **Formatteren wist alles op de schijf** en kan niet ongedaan worden gemaakt. De schijven die de computer zelf gebruikt, worden alleen getoond.
 
-## Back-up
-<!-- pages: backup -->
-- **Nu back-up maken** kopieert je persoonlijke map naar een USB-schijf die je kiest. Bestanden die je hebt verwijderd, gaan ook uit de back-up.
-- **Terugzetten…** haalt bestanden terug. Nieuwere bestanden op de computer blijven staan.
-- **Hele systeem** kopieert alles naar een SSD of USB-schijf waarvan de computer kan starten, bijvoorbeeld om van een SD-kaart af te stappen. Alles op die schijf wordt gewist.
-
 ## Gebruikers en groepen
 <!-- pages: users -->
 Voeg mensen toe, verwijder ze, wijzig namen en wachtwoorden, en zet mensen in **groepen** die extra rechten geven. Om iets te wijzigen klikt een beheerder eerst op **Ontgrendel** met het eigen wachtwoord. Een *beheerder* kan de hele computer aanpassen; een *standaardgebruiker* kan de computer gebruiken, maar niet de instellingen wijzigen.

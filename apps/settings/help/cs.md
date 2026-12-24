@@ -132,12 +132,6 @@ Zvolte, co se stane po připojení disku, flash disku nebo karty. Každý lze **
 
 **Formátování smaže vše** a nelze ho vrátit. Disky používané počítačem se jen zobrazují.
 
-## Záloha
-<!-- pages: backup -->
-- **Zálohovat nyní** zkopíruje domovskou složku na vybraný USB disk. Smazané soubory zmizí i ze zálohy.
-- **Obnovit…** vrátí soubory. Novější zůstanou.
-- **Celý systém** zkopíruje vše na SSD nebo USB disk, ze kterého lze startovat, třeba pro přechod z karty SD na SSD. Celý disk se smaže.
-
 ## Uživatelé a skupiny
 <!-- pages: users -->
 Přidávejte a odebírejte osoby, měňte jména a hesla a zařazujte je do **skupin**, které dávají další práva. Před změnami správce klikne na **Odemknout pro úpravy** a zadá heslo. *Správce* může měnit vše; *běžný uživatel* počítač používá bez změny nastavení.

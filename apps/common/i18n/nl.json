@@ -44,5 +44,19 @@
   "The boot partition can only be read. Settings → Performance can turn that off.": "De opstartpartitie kan alleen gelezen worden. Dat zet je uit in Instellingen → Prestaties.",
   "Help": "Help",
   "Help topics": "Onderwerpen van de help",
-  "This does not work while Lychee runs from the USB stick or DVD. Install it first.": "Dit kan niet zolang Lychee vanaf de USB-stick of dvd draait. Installeer het eerst."
+  "This does not work while Lychee runs from the USB stick or DVD. Install it first.": "Dit kan niet zolang Lychee vanaf de USB-stick of dvd draait. Installeer het eerst.",
+  "SD card": "SD-kaart",
+  "USB drive": "USB-schijf",
+  "NVMe SSD": "NVMe-SSD",
+  "Network": "Netwerk",
+  "SSD": "SSD",
+  "Hard disk": "Harde schijf",
+  "Disk": "Schijf",
+  "USB stick or DVD": "USB-stick of dvd",
+  "A file or folder on the drive is still open. Close it and try again.": "Er is nog een bestand of map van de schijf open. Sluit die en probeer het opnieuw.",
+  "This drive has changed or is not there any more. Nothing was done.": "Deze schijf is veranderd of er niet meer. Er is niets gedaan.",
+  "This name cannot be used on the drive. Use a shorter one, without special characters.": "Deze naam kan niet op de schijf. Gebruik een kortere, zonder bijzondere tekens.",
+  "This drive cannot be written to. Some memory cards have a lock switch.": "Op deze schijf kan niet worden geschreven. Sommige geheugenkaarten hebben een schuifje dat ze op slot zet.",
+  "You have no permission to do this.": "Je hebt geen toestemming om dit te doen.",
+  "Search": "Zoeken"
 }

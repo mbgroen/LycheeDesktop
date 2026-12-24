@@ -282,5 +282,7 @@
   "The same on every screen": "Sama kaikilla näytöillä",
   "No other screen": "Ei muuta näyttöä",
   "Only this screen": "Vain tämä näyttö",
-  "Only the other screens": "Vain muut näytöt"
+  "Only the other screens": "Vain muut näytöt",
+  "Backup": "Varmuuskopio",
+  "backup copy restore home folder usb clone sd card ssd whole system": "varmuuskopio kopio palauta kotikansio usb klooni sd-kortti ssd koko järjestelmä"
 }

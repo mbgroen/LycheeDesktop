@@ -44,5 +44,19 @@
   "The boot partition can only be read. Settings → Performance can turn that off.": "Startpartitionen kan bara läsas. Inställningar → Prestanda kan stänga av det.",
   "Help": "Hjälp",
   "Help topics": "Hjälpavsnitt",
-  "This does not work while Lychee runs from the USB stick or DVD. Install it first.": "Detta fungerar inte när Lychee körs från USB-minnet eller DVD:n. Installera först."
+  "This does not work while Lychee runs from the USB stick or DVD. Install it first.": "Detta fungerar inte när Lychee körs från USB-minnet eller DVD:n. Installera först.",
+  "SD card": "SD-kort",
+  "USB drive": "USB-disk",
+  "NVMe SSD": "NVMe-SSD",
+  "Network": "Nätverk",
+  "SSD": "SSD",
+  "Hard disk": "Hårddisk",
+  "Disk": "Disk",
+  "USB stick or DVD": "USB-minne eller DVD",
+  "A file or folder on the drive is still open. Close it and try again.": "En fil eller mapp på disken är öppen. Stäng den och försök igen.",
+  "This drive has changed or is not there any more. Nothing was done.": "Disken har ändrats eller finns inte längre. Inget gjordes.",
+  "This name cannot be used on the drive. Use a shorter one, without special characters.": "Namnet går inte att använda på disken. Använd ett kortare utan specialtecken.",
+  "This drive cannot be written to. Some memory cards have a lock switch.": "Det går inte att skriva till disken. Vissa minneskort har en skrivskyddsspärr.",
+  "You have no permission to do this.": "Du har inte behörighet till detta.",
+  "Search": "Sök"
 }

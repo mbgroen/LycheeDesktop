@@ -1,154 +1,75 @@
 #!/usr/bin/env bash
-# Tests copying the system to another disk (session/lychee-copy) on the test Pi.
-# A small pretend system is copied to a file of 700 MB that acts as a disk: no
-# real disk is written to, and nothing on the Pi is changed. It needs root, so
-# sudo asks for your password on the Pi: run it in a terminal.
+# Tests copying the system to another disk (session/lychee-copy) on files that act as
+# disks: no real disk is written to.
 #
-#   tools/copy-test.sh
+#   tools/copy-test.sh            all but real, in containers on this Mac (Docker must run; the
+#                                 first time it takes a while: the processor of a PC is imitated)
+#   tools/copy-test.sh pi         only the way of a Raspberry Pi, with a small pretend system
+#   tools/copy-test.sh pc         only the way of a PC: a real Debian is copied, for this and for
+#                                 a second computer, stopped halfway, and to a disk above 2 TB
+#   tools/copy-test.sh start      starts that copy in a virtual machine with Secure Boot
+#   tools/copy-test.sh refuse     what cannot be copied: BIOS, encryption, LVM, other partitions
+#   tools/copy-test.sh real       "pi" on the test Pi (sudo asks for your password: run it in a terminal)
+#   tools/copy-test.sh disk ST9320325AS   really copies the test Pi to its USB disk of this model, and
+#                                 ERASES it: only after a yes of whoever owns it (terminal, as above)
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
+work=lychee-copy-test       # a volume of Docker: the Mac has no files with holes for Docker
 
-cat > "${TMPDIR:-/tmp}/lychee-copy-inner.py" <<'EOF2'
-import json, os, subprocess, sys, tempfile, time
-HELPER = sys.argv[1]
-bad = 0
-def check(what, ok):
-    global bad
-    bad += not ok
-    print("ok  " if ok else "FAIL", what, flush=True)
-def sh(*a, **k):
-    return subprocess.run(a, capture_output=True, text=True, check=True, **k).stdout.strip()
-
-work = tempfile.mkdtemp(dir="/var/tmp")
-source, boot = work + "/source", work + "/source-boot"
-for d in ("etc", "home/anna", "usr/bin", "proc", "tmp", "var/cache/apt/archives", "boot/firmware"):
-    os.makedirs(source + "/" + d)
-os.makedirs(boot + "/overlays")
-def put(path, text):
-    with open(path, "w") as f:
-        f.write(text)
-put(source + "/etc/fstab", "proc /proc proc defaults 0 0\nPARTUUID=aaaa-01  /boot/firmware  vfat  defaults  0  2\n"
-    "PARTUUID=aaaa-02  /  ext4  defaults,noatime  0  1\nUUID=other  /mnt/data  ext4  nofail  0  2\n")
-put(source + "/home/anna/één file.txt", "hello")
-os.chown(source + "/home/anna/één file.txt", 1234, 1235)
-put(source + "/usr/bin/tool", "x")
-os.chmod(source + "/usr/bin/tool", 0o4755)
-os.link(source + "/usr/bin/tool", source + "/usr/bin/tool2")
-os.symlink("tool", source + "/usr/bin/link")
-os.setxattr(source + "/usr/bin/tool", "user.test", b"1")
-put(source + "/tmp/skip", "x")
-put(source + "/var/cache/apt/archives/a.deb", "x")
-put(boot + "/cmdline.txt", "console=tty1 root=PARTUUID=aaaa-02 rootfstype=ext4 rootwait\n")
-put(boot + "/config.txt", "arm_64bit=1\n")
-put(boot + "/pieeprom.upd", "x")
-with open(source + "/home/anna/big", "wb") as f:
-    f.write(os.urandom(150 * 1000 ** 2))
-
-ENV = dict(os.environ, LYCHEE_COPY_TEST="1", LYCHEE_COPY_SOURCE=source, LYCHEE_COPY_BOOT=boot)
-def start(path, seq, env=ENV):
-    return subprocess.Popen([sys.executable, "-B", HELPER, path, str(seq)], env=env, text=True,
-                            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-def copy(path, seq, env=ENV):
-    p = start(path, seq, env)
-    out, err = p.stdout.read(), p.stderr.read()      # stdin stays open: closing it means stop
-    return p.wait(), out, err.strip()
-def image(size):
-    f = tempfile.NamedTemporaryFile(dir=work, suffix=".img", delete=False)
-    f.truncate(size)
-    f.close()
-    loop = sh("losetup", "-P", "-f", "--show", f.name)
-    sh("udevadm", "settle")
-    return loop, json.loads(sh("lsblk", "-J", "-d", "-o", "DISK-SEQ", loop))["blockdevices"][0]["disk-seq"]
-def start_of(path):
-    with open(path, "rb") as f:
-        return f.read(1024 * 1024)
-
-real = "/dev/" + sh("lsblk", "-no", "PKNAME", sh("findmnt", "-no", "SOURCE", "/"))
-real_seq = json.loads(sh("lsblk", "-J", "-d", "-o", "DISK-SEQ", real))["blockdevices"][0]["disk-seq"]
-spot = work + "/spot"
-os.mkdir(spot)
-loop, seq = image(700 * 1000 ** 2)
-try:
-    # What must never be erased. These run the real check, which stops before anything is written.
-    sys.dont_write_bytecode = True
-    from importlib.machinery import SourceFileLoader
-    os.environ["LYCHEE_COPY_TEST"] = "1"
-    helper = SourceFileLoader("helper", HELPER).load_module()
-    def refused(path, number):
-        try:
-            helper.check_disk(path, str(number))
-        except helper.Problem as e:
-            return str(e)
-        return ""
-    check("the disk the Pi runs from is refused: " + refused(real, real_seq), refused(real, real_seq))
-    check("a partition is refused", refused(real + "1", real_seq) != "" and refused(loop + "p1", seq) != "")
-    check("another disk in its place is refused", refused(loop, int(seq) + 1) == "changed")
-    helper.TEST = False
-    check("a loop device is refused outside a test", refused(loop, seq) != "")
-    helper.TEST = True
-
-    sh("mkfs.ext4", "-q", "-F", loop)
-    sh("mount", loop, spot)
-    before = start_of(loop)
-    code, out, err = copy(loop, seq)
-    check("a disk the system uses is refused", code != 0 and err == "in use" and os.path.ismount(spot))
-    sh("umount", spot)
-
-    broken = dict(ENV, LYCHEE_COPY_BOOT=work)
-    before = start_of(loop)
-    code, out, err = copy(loop, seq, broken)
-    check("a system we do not know: nothing is erased", code != 0 and start_of(loop) == before)
-
-    p = start(loop, seq)
-    for line in p.stdout:
-        if line.startswith("stage system"):
-            break
-    p.stdin.close()
-    err = p.stderr.read().strip()
-    check("stopping works", p.wait() != 0 and err == "stopped")
-    check("nothing stays mounted", "/run/lychee-copy" not in sh("findmnt", "-rn", "-o", "TARGET"))
-    sh("udevadm", "settle")
-    check("a stopped copy has nothing to start from", sh("blkid", "-p", "-o", "value", "-s", "TYPE", loop + "p2") == "ext4"
-          and subprocess.run(["blkid", "-p", "-s", "TYPE", loop + "p1"], capture_output=True, text=True).stdout.strip() == "")
-
-    code, out, err = copy(loop, seq)
-    check("copied " + err, code == 0 and out.strip().endswith("done") and "progress 100" in out)
-    sh("udevadm", "settle")
-    parts = json.loads(sh("lsblk", "-J", "-o", "PATH,FSTYPE,LABEL,PARTUUID", loop + "p1", loop + "p2"))["blockdevices"]
-    check("two partitions", [(q["fstype"], q["label"]) for q in parts] == [("vfat", "bootfs"), ("ext4", "rootfs")])
-    b, r = parts[0]["partuuid"], parts[1]["partuuid"]
-    sh("mount", "-o", "ro", loop + "p2", spot)
-    fstab = open(spot + "/etc/fstab").read()
-    check("fstab points to the new disk", f"PARTUUID={r}  /  ext4" in fstab and f"PARTUUID={b}  /boot/firmware" in fstab
-          and "aaaa" not in fstab and "UUID=other  /mnt/data" in fstab)
-    st = os.stat(spot + "/home/anna/één file.txt")
-    tool = os.stat(spot + "/usr/bin/tool")
-    check("owners, rights, links and attributes", (st.st_uid, st.st_gid) == (1234, 1235) and tool.st_mode & 0o7777 == 0o4755
-          and tool.st_ino == os.stat(spot + "/usr/bin/tool2").st_ino and os.readlink(spot + "/usr/bin/link") == "tool"
-          and os.getxattr(spot + "/usr/bin/tool", "user.test") == b"1")
-    check("the big file is the same", subprocess.run(["cmp", source + "/home/anna/big", spot + "/home/anna/big"]).returncode == 0)
-    check("temporary files are skipped", os.path.isdir(spot + "/tmp") and not os.path.exists(spot + "/tmp/skip")
-          and not os.path.exists(spot + "/var/cache/apt/archives/a.deb"))
-    sh("umount", spot)
-    sh("mount", "-o", "ro", loop + "p1", spot)
-    check("cmdline.txt points to the new disk", open(spot + "/cmdline.txt").read()
-          == f"console=tty1 root=PARTUUID={r} rootfstype=ext4 rootwait\n")
-    check("boot files are there, a waiting bootloader is not", os.path.exists(spot + "/config.txt")
-          and not os.path.exists(spot + "/pieeprom.upd"))
-    sh("umount", spot)
-    check("the source did not change", "aaaa-02" in open(source + "/etc/fstab").read() and "aaaa-02" in open(boot + "/cmdline.txt").read())
-
-    small, small_seq = image(200 * 1000 ** 2)
-    code, out, err = copy(small, small_seq)
-    check("a disk that is too small says so: " + err, code != 0 and err == "full")
-    sh("losetup", "-d", small)
-finally:
-    subprocess.run(["umount", spot], stderr=subprocess.DEVNULL)
-    subprocess.run(["losetup", "-d", loop], stderr=subprocess.DEVNULL)
-    subprocess.run(["rm", "-rf", "--one-file-system", work])
-print("All good." if not bad else f"{bad} failed.")
-sys.exit(bool(bad))
-EOF2
-scp -q "${SSH_OPTS[@]}" "${TMPDIR:-/tmp}/lychee-copy-inner.py" "$PI:/tmp/lychee-copy-inner.py"
-scp -q "${SSH_OPTS[@]}" "$REPO_DIR/session/lychee-copy" "$PI:/tmp/lychee-copy-under-test"
-ssh -t "${SSH_OPTS[@]}" "$PI" 'sudo python3 -B /tmp/lychee-copy-inner.py /tmp/lychee-copy-under-test; code=$?; rm -f /tmp/lychee-copy-inner.py /tmp/lychee-copy-under-test; exit $code'
+box() {     # box <platform> <image> <command…>: may use loop devices, and has a udev of its own
+    platform=$1; image=$2; shift 2
+    docker run --rm --privileged --platform "$platform" -v /dev:/dev -v "$REPO_DIR:/src:ro" -v "$work:/work" "$image" \
+        sh -c '/usr/lib/systemd/systemd-udevd --daemon >/dev/null 2>&1; exec "$@"' sh "$@"
+}
+build() { docker build -q --platform linux/amd64 -t lychee-copy-test "$TOOLS_DIR/copy" >/dev/null; }
+pi_way() { build; box linux/amd64 lychee-copy-test python3 -B /src/tools/copy/pi.py /src/session/lychee-copy; }
+pc_way() {  # its three parts at the same time
+    build
+    jobs=""; set -- ${1:-stopped second same}
+    for part in "$@"; do
+        box linux/amd64 lychee-copy-test python3 -B /src/tools/copy/pc.py /src/session/lychee-copy /work $part 2>&1 | sed "s/^/$part: /" &
+        jobs="$jobs $!"
+    done
+    code=0; for job in $jobs; do wait "$job" || code=1; done
+    return $code
+}
+start() {
+    docker build -q -t lychee-copy-start - >/dev/null <<'DOCKER'
+FROM debian:trixie
+RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends qemu-system-x86 ovmf python3 >/dev/null
+DOCKER
+    docker run --rm -v "$REPO_DIR:/src:ro" -v "$work:/work" lychee-copy-start python3 -B /src/tools/copy/start.py /work
+}
+refuse() { python3 -B "$TOOLS_DIR/copy/refuse.py"; }
+real() {
+    there="$(pi 'mktemp -d /tmp/lychee-copy.XXXXXX')"
+    pi "mkdir -p $there/session $there/apps/common"
+    scp -q "${SSH_OPTS[@]}" "$REPO_DIR/session/lychee-copy" "$PI:$there/session/"
+    scp -q "${SSH_OPTS[@]}" "$REPO_DIR/apps/common/hardware.py" "$PI:$there/apps/common/"
+    scp -q "${SSH_OPTS[@]}" "$TOOLS_DIR/copy/pi.py" "$PI:$there/"
+    ssh -t "${SSH_OPTS[@]}" "$PI" "sudo python3 -B $there/pi.py $there/session/lychee-copy real; code=\$?; rm -rf $there; exit \$code"
+}
+disk() {    # the disk is found by its model at the last moment, never by sda or sdb
+    there="$(pi 'mktemp -d /tmp/lychee-copy.XXXXXX')"
+    pi "mkdir -p $there/session $there/apps/common"
+    scp -q "${SSH_OPTS[@]}" "$REPO_DIR/session/lychee-copy" "$PI:$there/session/"
+    scp -q "${SSH_OPTS[@]}" "$REPO_DIR/apps/common/hardware.py" "$PI:$there/apps/common/"
+    cat <<'ONPI' | pi "cat > $there/go.sh"
+found=$(lsblk -dnbro PATH,MODEL,TRAN,DISK-SEQ,SIZE | awk -v m="$1" '$2 == m && $3 == "usb"')
+[ "$(printf '%s\n' "$found" | grep -c .)" = 1 ] || { echo "No USB disk of model $1, or more than one."; exit 1; }
+set -- $found
+echo "This disk will be erased, and gets a copy of this Pi:"; lsblk -o PATH,MODEL,SIZE,LABEL,MOUNTPOINT "$1"
+sudo python3 -B "$(dirname "$0")/session/lychee-copy" "$1" "$4" | grep -v "^progress .*[1-9]$" || exit 1
+sync; udevadm settle; lsblk -o PATH,SIZE,LABEL,PARTUUID "$1"
+echo "This Pi itself:"; findmnt -no SOURCE,PARTUUID /
+ONPI
+    ssh -t "${SSH_OPTS[@]}" "$PI" "bash -o pipefail $there/go.sh '$1'; code=\$?; rm -rf $there; [ \$code = 0 ] && echo 'The copy is ready.' || echo 'NOT copied.'; exit \$code"
+}
+case "${1:-all}" in
+    all) build; refuse; pi_way & one=$!; pc_way; wait $one; start ;;
+    pi) pi_way ;;
+    pc) pc_way "${2:-}" ;;
+    start|refuse|real) "$1" ;;
+    disk) disk "${2:?which model? see: lsblk -dno MODEL}" ;;
+    *) sed -n '2,16s/^# \{0,1\}//p' "$0"; exit 1 ;;
+esac

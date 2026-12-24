@@ -132,12 +132,6 @@ Wybierz, co ma się stać po podłączeniu dysku, pendrive’a lub karty. Każdy
 
 **Formatowanie kasuje wszystko** i nie da się go cofnąć. Dyski używane przez komputer są tylko pokazane.
 
-## Kopia zapasowa
-<!-- pages: backup -->
-- **Utwórz kopię teraz** kopiuje folder domowy na wybrany dysk USB. Usunięte pliki znikają też z kopii.
-- **Przywróć…** odzyskuje pliki. Nowsze pliki zostają.
-- **Cały system** kopiuje wszystko na SSD lub dysk USB, z którego można startować, np. aby przejść z karty SD na SSD. Cały dysk zostanie skasowany.
-
 ## Użytkownicy i grupy
 <!-- pages: users -->
 Dodawaj i usuwaj osoby, zmieniaj imiona i hasła i przypisuj je do **grup** dających dodatkowe prawa. Aby coś zmienić, administrator najpierw klika **Odblokuj, aby zmieniać** i podaje hasło. *Administrator* może zmienić wszystko; *zwykły użytkownik* może używać komputera bez zmiany ustawień.

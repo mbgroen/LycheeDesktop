@@ -44,5 +44,19 @@
   "The boot partition can only be read. Settings → Performance can turn that off.": "Käynnistysosiota voi vain lukea. Sen voi poistaa käytöstä kohdassa Asetukset → Suorituskyky.",
   "Help": "Ohje",
   "Help topics": "Ohjeen aiheet",
-  "This does not work while Lychee runs from the USB stick or DVD. Install it first.": "Tämä ei toimi, kun Lychee on käynnissä USB-tikulta tai DVD:ltä. Asenna se ensin."
+  "This does not work while Lychee runs from the USB stick or DVD. Install it first.": "Tämä ei toimi, kun Lychee on käynnissä USB-tikulta tai DVD:ltä. Asenna se ensin.",
+  "SD card": "SD-kortti",
+  "USB drive": "USB-asema",
+  "NVMe SSD": "NVMe SSD",
+  "Network": "Verkko",
+  "SSD": "SSD",
+  "Hard disk": "Kiintolevy",
+  "Disk": "Levy",
+  "USB stick or DVD": "USB-tikku tai DVD",
+  "A file or folder on the drive is still open. Close it and try again.": "Asemalla on tiedosto tai kansio auki. Sulje se ja yritä uudelleen.",
+  "This drive has changed or is not there any more. Nothing was done.": "Asema on muuttunut tai sitä ei enää ole. Mitään ei tehty.",
+  "This name cannot be used on the drive. Use a shorter one, without special characters.": "Tätä nimeä ei voi käyttää asemalla. Käytä lyhyempää ilman erikoismerkkejä.",
+  "This drive cannot be written to. Some memory cards have a lock switch.": "Asemalle ei voi kirjoittaa. Joissakin muistikorteissa on lukituskytkin.",
+  "You have no permission to do this.": "Sinulla ei ole lupaa tehdä tätä.",
+  "Search": "Haku"
 }

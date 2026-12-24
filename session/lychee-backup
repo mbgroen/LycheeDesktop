@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Home folder backups on a USB drive for the Settings app of Lychee Desktop. Runs as
+"""Home folder backups on a USB drive for the app Backup of Lychee Desktop. Runs as
 root via sudo (see lychee-backup.sudoers) and checks every value.
 
     lychee-backup drive /dev/sdb1       about a USB drive: size, free space, last backup (JSON)

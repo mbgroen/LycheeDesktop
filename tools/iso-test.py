@@ -7,6 +7,9 @@ it: the ISO as it is, a pretend screen, mouse and keyboard, and no network.
     secureboot   UEFI with Secure Boot: erase the disk, install, Setup, log in
     bios         an old computer without UEFI: the same
     beside       next to another system (Debian's cloud image, --other), which must still start
+    copy         install, and copy the system to a second disk with the app Backup: the copy starts
+                 alone in another computer (Secure Boot, an empty list of systems), and with both
+                 disks each starts from itself
     simple       the menu entry with simple graphics: the installer opens
 
 .github/workflows/iso.yml runs them at the same time, before a release gets its ISO. On a
@@ -362,6 +365,70 @@ def log_in(m):
     check(stops.split() == ["3s", "3s", "10s"], "a program that hangs does not hold up a restart (session/lychee-stop*.conf)", stops)
 
 
+def second_disk(disk, bootindex):
+    return ["-drive", f"file={disk},format=qcow2,if=none,id=second,cache=unsafe,discard=unmap",
+            "-device", f"ide-hd,drive=second,bus=ide.3,bootindex={bootindex},serial=LYCHEESECOND"]
+
+
+# The app Backup in the session of the person, that does what a click on "Erase and copy" does
+BACKUP = """
+import sys
+sys.path[:0] = ["/usr/share/lychee/apps/backup", "/usr/share/lychee/apps/common"]
+sys.argv = ["/usr/share/lychee/apps/backup/backup.py", "--system"]
+import backup
+from PySide6.QtCore import QTimer
+
+def run_app(app, engine):
+    system, tasks = engine._context["system"], engine._context["tasks"]
+    def end(good, text):
+        print("DONE" if good else "FAILED", text, flush=True)
+        QTimer.singleShot(20000, lambda: app.exit(0))
+    tasks.done.connect(lambda text: end(True, text))
+    tasks.failed.connect(lambda text: end(False, text))
+    def start():
+        print("TARGETS", system.property("targets"), system.property("system"), flush=True)
+        if not system.property("targets"):
+            return end(False, "no disk to copy to")
+        system.copy(system.property("targets")[0]["value"], False, "lychee1")
+    QTimer.singleShot(10000, start)
+    app.exec()
+
+backup.run_app = run_app
+backup.main()
+"""
+
+
+def copy(m):
+    """Copies the system with the app Backup, as the person who is logged in."""
+    before = m.out_of("efibootmgr | grep -v ^BootCurrent")
+    packed = base64.b64encode(BACKUP.encode()).decode()
+    m.run(f"echo {packed} | base64 -d > /tmp/backup.py; chmod 644 /tmp/backup.py; rm -f /tmp/backup.log")
+    m.run("u=$(id -u tester); setsid runuser -u tester -- env XDG_RUNTIME_DIR=/run/user/$u DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$u/bus "
+          "WAYLAND_DISPLAY=$(ls /run/user/$u | grep -m1 '^wayland-[0-9]*$') QT_QPA_PLATFORM=wayland python3 /tmp/backup.py > /tmp/backup.log 2>&1 &")
+    m.until("grep -q ^TARGETS /tmp/backup.log", 60, "Backup opens")
+    time.sleep(20 * SLOW)
+    m.picture("backup-copying")
+    m.until("grep -q '^DONE\\|^FAILED' /tmp/backup.log", 1200, "the copy ends")
+    time.sleep(2)
+    m.picture("backup-ready")
+    log = m.out_of("cat /tmp/backup.log")
+    (m.out / "backup.txt").write_text(log)
+    if not check("\nDONE" in log, "Backup copies the system", log[-600:]):
+        raise Stop("no copy")
+    check(before == m.out_of("efibootmgr | grep -v ^BootCurrent"), "the list of systems of this computer is as it was")
+    return m.out_of("findmnt -no UUID /")
+
+
+def from_itself(m, old, what):
+    """Which disk it runs from: every file system in use is on the disk with the system."""
+    m.until("true", 180, f"{what}: it starts")
+    root = m.out_of("findmnt -no UUID /")
+    disk = "lsblk -no PKNAME $(findmnt -no SOURCE %s)"
+    check(m.out_of(disk % "/") == m.out_of("ls /boot/efi >/dev/null; " + disk % "-t vfat /boot/efi"), f"{what}: with its own EFI partition")
+    check(m.run("swapon --show --noheadings | grep -q .")[0] == 0, f"{what}: with swap space")
+    return root == old
+
+
 # ---- the tests ----------------------------------------------------------------------
 
 def new_disk(out, size="40G"):
@@ -407,7 +474,7 @@ def finish(m, restart):
         check(m.ended(90), "Restart now restarts")
 
 
-def whole(args, firmware):
+def whole(args, firmware, then_copy=False):
     disk = new_disk(args.out)
     m = Machine(args.out, disk, firmware, args.iso)
     try:
@@ -425,9 +492,31 @@ def whole(args, firmware):
         installed(m, firmware)
         set_up(m)
         m.stop()
-        m = Machine(args.out, disk, firmware)
+        other = disk.with_name("copy.qcow2")
+        if then_copy:       # smaller than the first
+            other.unlink(missing_ok=True)
+            other.with_suffix(".vars").unlink(missing_ok=True)
+            subprocess.run(["qemu-img", "create", "-q", "-f", "qcow2", str(other), "30G"], check=True)
+        m = Machine(args.out, disk, firmware, extra=second_disk(other, 3) if then_copy else ())
         log_in(m)
+        if then_copy:
+            old = copy(m)
         m.turns_off("poweroff", "the computer turns off")
+        if then_copy:
+            m.stop()
+            m = Machine(args.out, other, firmware)      # alone, in a computer that does not know it
+            check(not from_itself(m, old, "the copy alone"), "the copy has numbers of its own")
+            check("enabled" in m.out_of("mokutil --sb-state"), "the copy started with Secure Boot")
+            log_in(m)
+            m.turns_off("poweroff", "the copy turns off")
+            m.stop()
+            m = Machine(args.out, disk, firmware, extra=second_disk(other, 3))
+            check(from_itself(m, old, "both, the old one first"), "the old disk starts the old system")
+            m.turns_off("poweroff", "it turns off")
+            m.stop()
+            m = Machine(args.out, other, firmware, extra=second_disk(disk, 3))
+            check(not from_itself(m, old, "both, the copy first"), "the new disk starts the copy")
+            calm(m, "both disks")
     finally:
         m.stop()
 
@@ -486,7 +575,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("iso", type=Path)
     parser.add_argument("out", type=Path)
-    parser.add_argument("test", choices=["secureboot", "bios", "beside", "simple"])
+    parser.add_argument("test", choices=["secureboot", "bios", "beside", "copy", "simple"])
     parser.add_argument("--other", type=Path, help="the disk of another system (qcow2), for beside")
     args = parser.parse_args()
     args.out = args.out.resolve()
@@ -500,6 +589,8 @@ def main():
             if not args.other:
                 parser.error("beside needs --other")
             beside(args)
+        elif args.test == "copy":
+            whole(args, "secureboot", then_copy=True)
         else:
             whole(args, args.test)
     except Stop as error:

@@ -12,6 +12,7 @@ on:
       - "installer/**"
       - "boot/**"
       - "packaging/pc.maintscript"
+      - "session/lychee-copy"
       - "session/lychee-graphics"
       - "session/lychee-stop*.conf"
       - "tools/build-iso.sh"
@@ -72,7 +73,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [secureboot, bios, beside, simple]
+        test: [secureboot, bios, beside, copy, simple]
     steps:
       - uses: actions/checkout@v4
         with:

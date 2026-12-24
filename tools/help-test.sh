@@ -14,7 +14,7 @@ trap 'pi "rm -rf $there"' EXIT
 rsync -az -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/apps" "$REPO_DIR/themes" "$TOOLS_DIR/help/check.py" "$PI:$there/"
 pi "bash -s" "$there" "$@" <<'REMOTE'
 export there=$1; shift
-[ $# -gt 0 ] || set -- settings market music pilab
+[ $# -gt 0 ] || set -- settings market music pilab backup
 export apps="$*" LANG=en_GB.UTF-8 HOME=$there/home XDG_RUNTIME_DIR=$there/run
 unset DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY DISPLAY
 mkdir -p $there/out $HOME; mkdir -m 700 $XDG_RUNTIME_DIR

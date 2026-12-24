@@ -132,12 +132,6 @@ Scegli cosa succede quando colleghi un'unità USB, chiavetta o scheda. Ogni unit
 
 **La formattazione cancella tutto** e non si può annullare. I dischi usati dal computer sono solo mostrati.
 
-## Backup
-<!-- pages: backup -->
-- **Esegui backup ora** copia la cartella personale su un'unità USB a tua scelta. I file rimossi spariscono anche dal backup.
-- **Ripristina…** recupera i file. Quelli più recenti sul computer restano.
-- **Sistema intero** copia tutto su un SSD o USB avviabile, per esempio per lasciare la scheda SD. Tutto su quel disco viene cancellato.
-
 ## Utenti e gruppi
 <!-- pages: users -->
 Aggiungi persone, rimuovile, cambia nomi e password e mettile in **gruppi** che danno diritti extra. Per modificare, un amministratore clicca prima **Sblocca per modificare** con la sua password. Un *amministratore* può cambiare tutto il computer; un *utente standard* può usarlo ma non cambiarne le impostazioni.

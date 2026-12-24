@@ -26,10 +26,10 @@ PARTS = {   # translation folder: the code that uses it
     "apps/settings/i18n": ["apps/settings/*.py", "apps/settings/qml/*.qml",
                            "session/labwc/shortcuts.json"],
     "apps/market/i18n": ["apps/market/*.py", "apps/market/qml/*.qml"],
+    "apps/backup/i18n": ["apps/backup/*.py", "apps/backup/qml/*.qml"],
     "apps/music/i18n": ["apps/music/*.py", "apps/music/qml/*.qml"],
     "apps/greeter/i18n": ["apps/greeter/*.py", "apps/greeter/qml/*.qml"],
-    # Setup also shows the drop-down list of Settings
-    "apps/setup/i18n": ["apps/setup/*.py", "apps/setup/qml/*.qml", "apps/settings/qml/Choice.qml"],
+    "apps/setup/i18n": ["apps/setup/*.py", "apps/setup/qml/*.qml"],
 }
 SHARED = "apps/common/i18n"   # the apps also use these translations
 STRING = r'"((?:[^"\\]|\\.)*)"'

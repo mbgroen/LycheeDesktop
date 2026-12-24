@@ -132,12 +132,6 @@ Elige qué pasa al conectar una unidad USB, memoria o tarjeta. Cada unidad la pu
 
 **Formatear borra todo lo de la unidad** y no se puede deshacer. Los discos que usa el propio ordenador solo se muestran.
 
-## Copia de seguridad
-<!-- pages: backup -->
-- **Hacer copia ahora** copia tu carpeta personal a una unidad USB que elijas. Los archivos borrados también se quitan de la copia.
-- **Restaurar…** recupera archivos. Los más nuevos del ordenador se conservan.
-- **Sistema completo** copia todo a un SSD o USB del que se pueda arrancar, por ejemplo para dejar la tarjeta SD. Se borra todo lo de ese disco.
-
 ## Usuarios y grupos
 <!-- pages: users -->
 Añade personas, elimínalas, cambia nombres y contraseñas y ponlas en **grupos** que les dan permisos extra. Para cambiar algo, un administrador hace clic primero en **Desbloquear para cambiar** con su contraseña. Un *administrador* puede cambiar todo el ordenador; un *usuario estándar* puede usarlo, pero no cambiar sus ajustes.

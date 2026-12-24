@@ -132,12 +132,6 @@ Välj vad som händer när du ansluter en disk, ett minne eller kort. Varje disk
 
 **Formatering raderar allt** och kan inte ångras. Diskar datorn själv använder visas bara.
 
-## Säkerhetskopia
-<!-- pages: backup -->
-- **Säkerhetskopiera nu** kopierar hemmappen till vald USB-disk. Borttagna filer tas även bort ur kopian.
-- **Återställ…** hämtar tillbaka filer. Nyare filer behålls.
-- **Hela systemet** kopierar allt till en SSD eller USB-disk datorn kan starta från, till exempel för att gå från SD-kort till SSD. Allt på disken raderas.
-
 ## Användare och grupper
 <!-- pages: users -->
 Lägg till och ta bort personer, ändra namn och lösenord och placera dem i **grupper** som ger extra rättigheter. För att ändra något klickar en administratör först på **Lås upp för att ändra** med sitt lösenord. En *administratör* kan ändra allt; en *vanlig användare* kan använda datorn utan att ändra inställningarna.

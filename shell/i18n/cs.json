@@ -285,5 +285,7 @@
   "The same on every screen": "Totéž na všech obrazovkách",
   "No other screen": "Žádná další obrazovka",
   "Only this screen": "Jen tato obrazovka",
-  "Only the other screens": "Jen ostatní obrazovky"
+  "Only the other screens": "Jen ostatní obrazovky",
+  "Backup": "Záloha",
+  "backup copy restore home folder usb clone sd card ssd whole system": "záloha kopie obnovit domovská složka usb klon karta sd ssd celý systém"
 }

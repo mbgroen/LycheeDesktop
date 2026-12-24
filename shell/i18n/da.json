@@ -282,5 +282,7 @@
   "The same on every screen": "Det samme på alle skærme",
   "No other screen": "Ingen anden skærm",
   "Only this screen": "Kun denne skærm",
-  "Only the other screens": "Kun de andre skærme"
+  "Only the other screens": "Kun de andre skærme",
+  "Backup": "Sikkerhedskopi",
+  "backup copy restore home folder usb clone sd card ssd whole system": "sikkerhedskopi kopiere gendanne hjemmemappe usb klone sd-kort ssd hele systemet"
 }

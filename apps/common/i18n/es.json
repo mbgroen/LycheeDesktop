@@ -44,5 +44,19 @@
   "The boot partition can only be read. Settings → Performance can turn that off.": "La partición de arranque es de solo lectura. Ajustes → Rendimiento puede desactivarlo.",
   "Help": "Ayuda",
   "Help topics": "Temas de ayuda",
-  "This does not work while Lychee runs from the USB stick or DVD. Install it first.": "Esto no funciona mientras Lychee se ejecuta desde el USB o el DVD. Instálalo primero."
+  "This does not work while Lychee runs from the USB stick or DVD. Install it first.": "Esto no funciona mientras Lychee se ejecuta desde el USB o el DVD. Instálalo primero.",
+  "SD card": "Tarjeta SD",
+  "USB drive": "Unidad USB",
+  "NVMe SSD": "SSD NVMe",
+  "Network": "Red",
+  "SSD": "SSD",
+  "Hard disk": "Disco duro",
+  "Disk": "Disco",
+  "USB stick or DVD": "USB o DVD",
+  "A file or folder on the drive is still open. Close it and try again.": "Hay un archivo o carpeta abiertos en la unidad. Ciérralo y reintenta.",
+  "This drive has changed or is not there any more. Nothing was done.": "La unidad ha cambiado o ya no está. No se ha hecho nada.",
+  "This name cannot be used on the drive. Use a shorter one, without special characters.": "Ese nombre no sirve en la unidad. Usa uno más corto, sin caracteres especiales.",
+  "This drive cannot be written to. Some memory cards have a lock switch.": "No se puede escribir en la unidad. Algunas tarjetas tienen un bloqueo físico.",
+  "You have no permission to do this.": "No tienes permiso para hacerlo.",
+  "Search": "Buscar"
 }

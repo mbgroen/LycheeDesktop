@@ -132,12 +132,6 @@ Wählen Sie, was beim Anschließen eines USB-Laufwerks, Sticks oder einer Speich
 
 **Formatieren löscht alles auf dem Laufwerk** und lässt sich nicht rückgängig machen. Die Datenträger, die der Computer selbst benutzt, werden nur angezeigt.
 
-## Sicherung
-<!-- pages: backup -->
-- **Jetzt sichern** kopiert Ihren persönlichen Ordner auf ein USB-Laufwerk Ihrer Wahl. Gelöschte Dateien werden auch aus der Sicherung entfernt.
-- **Zurückholen…** holt Dateien zurück. Neuere Dateien auf dem Computer bleiben erhalten.
-- **Ganzes System** kopiert alles auf eine SSD oder ein USB-Laufwerk, von dem der Computer starten kann, zum Beispiel, um von der SD-Karte wegzukommen. Alles auf diesem Datenträger wird gelöscht.
-
 ## Benutzer und Gruppen
 <!-- pages: users -->
 Fügen Sie Personen hinzu, entfernen Sie sie, ändern Sie Namen und Passwörter und nehmen Sie Personen in **Gruppen** auf, die ihnen zusätzliche Rechte geben. Zum Ändern klickt ein Administrator zuerst mit seinem eigenen Passwort auf **Zum Ändern entsperren**. Ein *Administrator* kann den ganzen Computer ändern; ein *Standardbenutzer* kann ihn nutzen, aber nicht seine Einstellungen ändern.

@@ -1,58 +1,92 @@
 #!/usr/bin/python3
-"""Copies the running system (the SD card, or whatever the Pi runs from) to an
-SSD or USB drive that the Pi can start from. For Settings → Backup.
+"""Copies the running system to another disk that the computer can start from. For
+the app Backup, on a Raspberry Pi and on a PC.
 
-    lychee-copy /dev/sda 26      26 is the number Linux gave the disk when it was
-                                 connected (DISK-SEQ in lsblk)
+    lychee-copy check                    can this system be copied, and how large must the disk
+                                         be? {"problem": "", "need": 9000000000} (needs no root)
+    lychee-copy /dev/sda 26              26 is the number Linux gave the disk when it was
+                                         connected (DISK-SEQ in lsblk)
+    lychee-copy /dev/sda 26 second       the copy is for a second computer: it gets an identity
+                                         of its own (machine-id, SSH host keys), and its VPN
+                                         connections do not start by themselves
 
 EVERYTHING ON THAT DISK IS ERASED. So there is no sudo rule without a password
-for it (as with lychee-users): Settings asks for your password. The copy also
-holds the files and password hashes of everybody on this Pi.
+for it (as with lychee-users): the app asks for your password. The copy also
+holds the files and password hashes of everybody on this computer.
 
-Only a USB or NVMe disk that nothing of the system uses is accepted: not the
-disk the Pi runs from, nothing that is mounted outside /media, in /etc/fstab,
-used as swap, or part of RAID, LVM or an opened encrypted disk. The number has
-to match, so a disk that was swapped after you chose it is refused.
+Only a disk that nothing of the system uses is accepted: not the disk the computer
+runs from, nothing that is mounted outside /media, in /etc/fstab, used as swap, or
+part of RAID, LVM or an opened encrypted disk. The number has to match, so a disk
+that was swapped after you chose it is refused.
 
-It makes two new partitions like Raspberry Pi OS has, copies the files with
-rsync, and writes the boot files last. A copy that was stopped or failed loses
-its boot partition again, so the Pi never starts from half a system. The new partitions get numbers of
-their own, so the old and the new disk can stay connected together.
+It makes two new partitions, copies the files with rsync, and makes the copy start
+last. A copy that was stopped or failed loses its boot partition again, so no
+computer ever starts from half a system. The new partitions get numbers of their
+own, so the old and the new disk can stay connected together.
+
+- A Raspberry Pi: an MBR with the boot partition and the system, as Raspberry Pi OS
+  has it, with new PARTUUIDs in fstab and cmdline.txt.
+- A PC that starts with UEFI: a GPT with an EFI partition and the system. In the copy
+  itself (chroot) it makes the initramfs and the start menu again and installs GRUB,
+  with Debian's signed files for Secure Boot, also in EFI/BOOT, where every computer
+  looks. What this computer remembers about starting (NVRAM) is not touched. Swap space
+  becomes a file, and nothing points to the swap space of the old disk. Refused: starting
+  with a BIOS, encryption, LVM, and a disk with other partitions than those of Lychee.
 
 It prints "stage prepare|system|boot|check" and "progress 42" lines, and at the
 end "done"; or the error on stderr with a non-zero exit code. It stops when
-stdin closes, so when you press Stop or Settings goes away.
+stdin closes, so when you press Stop or the app goes away.
 
 For tests, LYCHEE_COPY_TEST=1 (which sudo does not pass on) also allows loop
-devices, and LYCHEE_COPY_SOURCE and LYCHEE_COPY_BOOT are folders to copy
-instead of / and /boot/firmware.
+devices, LYCHEE_COPY_SOURCE and LYCHEE_COPY_BOOT are folders to copy instead of
+/ and the boot partition, and LYCHEE_COPY_AS=pi or pc says how to copy.
 """
 
+import glob
 import json
 import os
 import re
 import select
+import shutil
 import signal
 import subprocess
 import sys
 import tempfile
 import threading
 import time
+import uuid
+
+# What this computer has: apps/common/hardware.py of the package (or of this copy)
+HERE = os.path.dirname(os.path.realpath(__file__))
+sys.path += [os.path.join(HERE, "../../share/lychee/apps/common"), os.path.join(HERE, "../apps/common")]
+sys.dont_write_bytecode = True
+from hardware import computer   # noqa: E402
 
 TEST = os.environ.get("LYCHEE_COPY_TEST") == "1"
 SOURCE = (TEST and os.environ.get("LYCHEE_COPY_SOURCE")) or "/"
-BOOT = (TEST and os.environ.get("LYCHEE_COPY_BOOT")) or "/boot/firmware"
-DISK = re.compile(r"^/dev/(sd[a-z]{1,2}|nvme[0-9]{1,2}n[0-9]{1,2}|loop[0-9]{1,3})$")
+PC = (os.environ["LYCHEE_COPY_AS"] == "pc") if TEST and os.environ.get("LYCHEE_COPY_AS") else computer()["kind"] != "pi"
+BOOT_AT = "/boot/efi" if PC else "/boot/firmware"
+BOOT = (TEST and os.environ.get("LYCHEE_COPY_BOOT")) or BOOT_AT
+DISK = re.compile(r"^/dev/(sd[a-z]{1,2}|nvme[0-9]{1,2}n[0-9]{1,2}|mmcblk[0-9]{1,2}|vd[a-z]{1,2}|loop[0-9]{1,3})$")
+# How the disk is connected. A PC also has disks built in; "virtio" is that of a virtual machine
+CONNECTED = {"usb", "nvme", "mmc"} | ({"sata", "ata", "virtio"} if PC else set())
 MIB = 1024 ** 2
 BOOT_MIB = 512                      # as Raspberry Pi OS makes it
 MBR_MIB = 2 * 1024 * 1024 - 8       # an MBR, which every Pi can start from, reaches to 2 TB
 SKIP = ["/proc/*", "/sys/*", "/dev/*", "/run/*", "/tmp/*", "/media/*", "/lost+found",
-        "/var/cache/apt/archives/*.deb"]
+        "/var/cache/apt/archives/*.deb", "/var/lib/systemd/random-seed"]
 # A bootloader update that waits for the next restart belongs to this Pi, not to the copy
 SKIP_BOOT = ["/cmdline.txt", "/pieeprom.upd", "/pieeprom.sig", "/recovery.bin", "/recovery.000"]
 ENV = dict(os.environ, LC_ALL="C.UTF-8", PATH="/usr/sbin:/usr/bin:/sbin:/bin")
 
 stopped = threading.Event()
+# The parts of a PC's disk (GPT) that belong to Lychee, next to the system itself and swap space
+ESP, BIOS_BOOT = "c12a7328-f81f-11d2-ba4b-00a0c93ec93b", "21686148-6449-6e6f-744e-656564454649"
+# Folders of the system: on a partition of their own they would not be in the copy
+SYSTEM_FOLDERS = ("/boot", "/etc", "/home", "/opt", "/root", "/srv", "/usr", "/var")
+LOCAL = ("UUID=", "LABEL=", "PARTUUID=", "PARTLABEL=", "/dev/")     # how fstab names a partition
+GRUB = "/usr/lib/grub/x86_64-efi"
+
 working = None                      # the program that is running now
 
 
@@ -63,7 +97,7 @@ class Problem(Exception):
 def say(text):
     try:
         print(text, flush=True)
-    except OSError:                 # Settings is gone
+    except OSError:                 # the app is gone
         stopped.set()
 
 
@@ -82,21 +116,41 @@ def run(*args, stdin=None, ok=(0,)):
 
 
 def watch_stdin():
-    """Stops the copy when stdin closes. Settings keeps it open while it wants the copy."""
+    """Stops the copy when stdin closes. The app keeps it open while it wants the copy."""
     while True:
         select.select([0], [], [])
         if not os.read(0, 4096):
             break
+    stop()
+
+
+def stop(*_signal):
+    """Ends the program that is running, with everything it started."""
     stopped.set()
     if working and working.poll() is None:
-        working.terminate()
+        try:
+            os.killpg(working.pid, signal.SIGTERM)       # each has a group of its own
+        except ProcessLookupError:
+            pass
+
+
+def wait_for_all():
+    """Waits for the program and for everything it started: until then the disk is in use."""
+    code = working.wait()
+    for n in range(100):
+        try:
+            os.killpg(working.pid, signal.SIGKILL if n > 50 else 0)
+        except ProcessLookupError:
+            break
+        time.sleep(0.1)
+    return code
 
 
 # ---- the disks --------------------------------------------------------------------
 
 def lsblk(path=None):
     out = run("lsblk", "-J", "-b", "-o",
-              "NAME,PATH,PKNAME,TYPE,TRAN,FSTYPE,SIZE,RO,DISK-SEQ,PARTN,PARTUUID,MOUNTPOINTS", *([path] if path else []))
+              "NAME,PATH,PKNAME,TYPE,TRAN,FSTYPE,SIZE,RO,DISK-SEQ,PARTN,PARTTYPE,PARTUUID,UUID,MOUNTPOINTS", *([path] if path else []))
     return json.loads(out)["blockdevices"]
 
 
@@ -106,10 +160,15 @@ def everything_on(node):
         yield from everything_on(child)
 
 
+def connection(disk):
+    """usb, nvme, sata…; lsblk does not tell it for every memory card and virtual disk."""
+    return disk.get("tran") or {"mmcblk": "mmc", "vd": "virtio"}.get(re.match("[a-z]*", disk["name"])[0], "")
+
+
 def check_disk(path, seq):
     """The disk to write to, or a Problem. Asked again right before it is erased."""
     if not DISK.fullmatch(path) or (path.startswith("/dev/loop") and not TEST):
-        raise Problem("choose a USB or NVMe disk")
+        raise Problem("not this disk")
     try:
         disk = lsblk(path)[0]
     except (Problem, IndexError, KeyError, ValueError):
@@ -118,8 +177,8 @@ def check_disk(path, seq):
         raise Problem("changed")
     if disk["type"] != ("loop" if path.startswith("/dev/loop") else "disk") or disk.get("ro"):
         raise Problem("this disk can only be read")
-    if not path.startswith("/dev/loop") and disk.get("tran") not in ("usb", "nvme"):
-        raise Problem("choose a USB or NVMe disk")
+    if not path.startswith("/dev/loop") and connection(disk) not in CONNECTED:
+        raise Problem("not this disk")
     in_fstab = set(run("findmnt", "--fstab", "--evaluate", "-nr", "-o", "SOURCE", ok=(0, 1)).split())
     for part in everything_on(disk):
         mounts = [m for m in part.get("mountpoints") or [] if m]
@@ -141,13 +200,51 @@ def release(disk):
                     raise Problem("busy") from None
 
 
+def fstab_lines(text):
+    """The lines of fstab that say something, as their fields."""
+    return [f for f in map(str.split, text.splitlines()) if len(f) >= 3 and not f[0].startswith("#")]
+
+
 def check_source():
     """The system must be the ordinary kind: files we can copy, not an overlay."""
     if TEST and SOURCE != "/":
         return
     if run("findmnt", "-no", "FSTYPE", "/").split()[-1:] == ["overlay"]:
-        raise Problem("overlay")          # Settings → Performance: forget changes
+        raise Problem("overlay")          # Settings → Performance: forget changes; or the USB stick
+    if PC:
+        check_pc()
     if run("findmnt", "-no", "FSTYPE", "/") != "ext4" or run("findmnt", "-no", "FSTYPE", BOOT, ok=(0, 1)) != "vfat":
+        raise Problem("layout")
+
+
+def check_pc():
+    """What we cannot copy of a PC has a name of its own, so the app can say it."""
+    if not os.path.isdir("/sys/firmware/efi"):
+        raise Problem("bios")
+    source = os.path.realpath(run("findmnt", "-no", "SOURCE", "/"))
+    chain = []                            # from the disk to the system
+    def look(node, above):
+        if node["path"] == source or os.path.realpath(node["path"]) == source:
+            chain[:] = [*above, node]
+        for child in node.get("children") or []:
+            look(child, [*above, node])
+    for disk in lsblk():
+        look(disk, [])
+    kinds = [node["type"] for node in chain]
+    if "crypt" in kinds or any(l.strip() and not l.startswith("#") for l in read_if("/etc/crypttab").splitlines()):
+        raise Problem("encrypted")
+    if "lvm" in kinds:
+        raise Problem("lvm")
+    if kinds != ["disk", "part"]:
+        raise Problem("layout")
+    for name, place, *_rest in fstab_lines(read("/etc/fstab")):
+        if name.startswith(LOCAL) and place != BOOT_AT and (place + "/").startswith(tuple(f + "/" for f in SYSTEM_FOLDERS)):
+            raise Problem("divided")
+    for part in chain[0]["children"]:
+        if not (part["path"] == chain[1]["path"] or part.get("fstype") == "swap"
+                or (part.get("parttype") or "").lower() in (ESP, BIOS_BOOT)):
+            raise Problem("others")       # perhaps another system
+    if not (os.path.isdir(GRUB) and all(map(shutil.which, ("grub-install", "update-grub", "update-initramfs", "unshare")))):
         raise Problem("layout")
 
 
@@ -162,13 +259,15 @@ def total(path):
 
 
 def make_partitions(path, size, boot_mib):
-    """Two partitions, as on Raspberry Pi OS. Returns them as lsblk tells them."""
+    """Two partitions: on a Pi as Raspberry Pi OS has them, on a PC with a GPT, which
+    also reaches above 2 TB. Returns them as lsblk tells them."""
     run("wipefs", "-a", path)
-    root_mib = min(size // MIB, MBR_MIB) - 8 - boot_mib - 1
+    root_mib = (size // MIB if PC else min(size // MIB, MBR_MIB)) - 8 - boot_mib - 1
+    label, boot_type, root_type = ("gpt", "U", "L") if PC else ("dos", "c", "83")
     run("sfdisk", "--wipe", "always", "--wipe-partitions", "always", path, stdin=(
-        "label: dos\n"
-        f"start=8MiB, size={boot_mib}MiB, type=c\n"
-        f"start={8 + boot_mib}MiB, size={root_mib}MiB, type=83\n"))
+        f"label: {label}\n"
+        f"start=8MiB, size={boot_mib}MiB, type={boot_type}\n"
+        f"start={8 + boot_mib}MiB, size={root_mib}MiB, type={root_type}\n"))
     for _n in range(50):
         subprocess.run(["udevadm", "settle", "--timeout=5"], env=ENV, capture_output=True)
         parts = {p.get("partn"): p for p in lsblk(path)[0].get("children") or []}
@@ -186,9 +285,10 @@ def rsync(args, low, high):
     check_stop()
     with tempfile.TemporaryFile() as errors:         # a file, so many messages cannot block it
         working = subprocess.Popen(["rsync", "--info=progress2", "--no-inc-recursive", *args],
-                                   stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=errors, env=ENV)
+                                   stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=errors, env=ENV,
+                                   start_new_session=True)
         if stopped.is_set():                         # stopped just before it began
-            working.terminate()
+            stop()
         buf, last = b"", -1
         while chunk := working.stdout.read1(4096):
             *lines, buf = re.split(rb"[\r\n]", buf + chunk)
@@ -198,7 +298,7 @@ def rsync(args, low, high):
                 if now > last:
                     last = now
                     say(f"progress {now}")
-        code = working.wait()
+        code = wait_for_all()
         errors.seek(0)
         err = errors.read().decode(errors="replace")
     check_stop()
@@ -210,17 +310,26 @@ def rsync(args, low, high):
     raise Problem(lines[0] if lines else f"rsync failed ({code})")
 
 
-def new_fstab(text, boot, root):
-    """The same fstab, with / and /boot/firmware from the new disk."""
-    out = []
+def new_fstab(text, places):
+    """The same fstab with other partitions: places is {"/": "PARTUUID=…", …}. On a PC without
+    the old swap space, and what is on another disk may be missing: the copy still starts."""
+    out, found = [], set()
     for line in text.splitlines():
         fields = line.split()
-        if len(fields) >= 2 and not line.lstrip().startswith("#"):
-            new = {"/": root, "/boot/firmware": boot}.get(fields[1])
-            if new:
-                line = line.replace(fields[0], "PARTUUID=" + new, 1)
+        if len(fields) >= 3 and not fields[0].startswith("#"):
+            name, place, kind = fields[:3]
+            if PC and kind == "swap":
+                continue
+            if place in places:
+                line = line.replace(name, places[place], 1)
+                found.add(place)
+            elif PC and name.startswith(LOCAL) and place.startswith("/") and "bind" not in fields[3:4]:
+                options = fields[3] if len(fields) > 3 else "defaults"
+                if "nofail" not in options.split(","):
+                    fields[3:4] = [options + ",nofail"]
+                    line = " ".join(fields)
         out.append(line)
-    if not any(l.split()[:2] == ["PARTUUID=" + root, "/"] for l in out):
+    if "/" not in found or (PC and found != set(places)):
         raise Problem("layout")
     return "\n".join(out) + "\n"
 
@@ -244,33 +353,205 @@ def write(path, text):
         os.fsync(f.fileno())
 
 
-def swap_file():
+def read_if(path):
+    try:
+        return read(path)
+    except OSError:
+        return ""
+
+
+def swap_files():
+    """Swap files are not copied: on a PC the copy gets a new one."""
+    if PC:
+        return [f[0] for f in fstab_lines(read(os.path.join(SOURCE, "etc/fstab"))) if f[2] == "swap" and not f[0].startswith(LOCAL)]
+    return pi_swap_file()
+
+
+def pi_swap_file():
     """Raspberry Pi OS makes its swap file again at the start, so it is not copied."""
     ours = os.path.exists("/usr/lib/rpi-swap/bin/rpi-resize-swap-file")
     return ["/var/swap"] if ours and "/var/swap" not in read("/etc/fstab") else []
 
 
-def copy(path, seq):
+# ---- how the copy of a PC starts --------------------------------------------------
+
+# In a mount namespace of its own, so nothing stays mounted whatever happens. /sys is there
+# without efivars: nothing here can change what this computer remembers about starting.
+INSIDE = """set -e
+root=$1 boot=$2; shift 2
+mkdir -p "$root/boot/efi"
+mount -o remount,bind,nosuid,nodev,exec "$root"
+mount --bind "$boot" "$root/boot/efi"
+for d in dev proc sys; do mount --bind "/$d" "$root/$d"; done
+mount -t tmpfs -o mode=755 tmpfs "$root/run"
+if [ -d /run/udev ]; then mkdir "$root/run/udev"; mount --bind -o ro /run/udev "$root/run/udev"; fi
+mount -t tmpfs tmpfs "$root/tmp"
+exec chroot "$root" "$@"
+"""
+
+
+def inside(new_root, new_boot, *args):
+    """Runs a program of the copy, in the copy. Stopping ends it."""
+    global working
+    check_stop()
+    with tempfile.TemporaryFile() as said:
+        working = subprocess.Popen(["unshare", "--mount", "sh", "-c", INSIDE, "sh", new_root, new_boot, *args],
+                                   stdin=subprocess.DEVNULL, stdout=said, stderr=said, start_new_session=True,
+                                   env={"PATH": ENV["PATH"], "LC_ALL": "C.UTF-8", "HOME": "/root", "DEBIAN_FRONTEND": "noninteractive"})
+        if stopped.is_set():
+            stop()
+        code = wait_for_all()
+        said.seek(0)
+        lines = [l for l in said.read().decode(errors="replace").splitlines() if l.strip()]
+    check_stop()
+    if code:
+        raise Problem(f"{args[0]}: {' / '.join(lines[-3:]) or code}")
+
+
+def without_resume(text):
+    """Settings of GRUB without the swap space to wake up from."""
+    return re.sub(r"""\bresume(_offset)?=[^\s"']+[ \t]*""", "", text)
+
+
+def add_swap(new_root):
+    """A swap file as the installer makes it: as large as the memory, but at most 4 GiB and
+    a tenth of the free space."""
+    st = os.statvfs(new_root)
+    size = min(os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES"), 4 * 1024 ** 3, st.f_bavail * st.f_frsize // 10) // MIB
+    if size < 64:
+        return
+    path = os.path.join(new_root, "swapfile")
+    run("fallocate", "-l", f"{size}M", path)
+    os.chmod(path, 0o600)
+    run("mkswap", path)
+    with open(os.path.join(new_root, "etc/fstab"), "a", encoding="utf-8") as f:
+        f.write("/swapfile none swap sw 0 0\n")
+
+
+def start_pc(new_root, new_boot, root_id):
+    """Makes the copy of a PC start by itself. GRUB comes last: before it nothing starts."""
+    at = lambda *parts: os.path.join(new_root, *parts)     # noqa: E731
+    for path in [at("etc/default/grub"), *glob.glob(at("etc/default/grub.d/*.cfg"))]:
+        if (old := read_if(path)) != (new := without_resume(old)):
+            write(path, new)
+    # Never the swap space of the old disk, and drivers for every computer, not only for this one
+    os.makedirs(at("etc/initramfs-tools/conf.d"), exist_ok=True)
+    write(at("etc/initramfs-tools/conf.d/resume"), "RESUME=none\n")
+    if re.search(r"^\s*MODULES=(?!most)", "".join(map(read_if, [at("etc/initramfs-tools/initramfs.conf"),
+                                                                *glob.glob(at("etc/initramfs-tools/conf.d/*"))])), re.M):
+        write(at("etc/initramfs-tools/conf.d/zz-lychee-copy"), "MODULES=most\n")
+    kernels = [k for k in sorted(os.listdir(at("lib/modules"))) if os.path.exists(at("boot/vmlinuz-" + k))]
+    if not kernels:
+        raise Problem("layout")
+    for n, kernel in enumerate(kernels):
+        inside(new_root, new_boot, "update-initramfs", "-c", "-k", kernel)
+        say(f"progress {92 + 3 * (n + 1) // len(kernels)}")
+    # The systems on the disks that are connected now do not belong in the menu of the copy
+    alone = at("etc/default/grub.d/zzz-lychee-copy.cfg")
+    os.makedirs(os.path.dirname(alone), exist_ok=True)
+    write(alone, "GRUB_DISABLE_OS_PROBER=true\n")
+    inside(new_root, new_boot, "update-grub")
+    os.unlink(alone)
+    say("progress 96")
+    # "debian" is the name inside Debian's signed files (Secure Boot)
+    inside(new_root, new_boot, "grub-install", "--target=x86_64-efi", "--efi-directory=/boot/efi",
+           "--bootloader-id=debian", "--force-extra-removable", "--no-nvram")
+    # This one would add the copy to the start menu of every computer it starts in
+    for name in glob.glob(os.path.join(new_boot, "EFI/BOOT/fb*.efi")) + glob.glob(os.path.join(new_boot, "EFI/BOOT/FB*.EFI")):
+        os.unlink(name)
+    menu = read(at("boot/grub/grub.cfg"))
+    old_id = "" if TEST and SOURCE != "/" else run("findmnt", "-no", "UUID", "/")
+    if root_id not in menu or (old_id and old_id in menu):
+        raise Problem("the start menu of the copy does not point to the copy")
+
+
+# ---- a second computer ------------------------------------------------------------
+
+def own_identity(new_root):
+    """The numbers and keys that belong to one computer are new in the copy."""
+    at = lambda *parts: os.path.join(new_root, *parts)     # noqa: E731
+    number = uuid.uuid4().hex + "\n"
+    for path in (at("etc/machine-id"), at("var/lib/dbus/machine-id")):
+        if os.path.exists(path) and not os.path.islink(path):
+            write(path, number)
+    keys = glob.glob(at("etc/ssh/ssh_host_*"))
+    for path in [*keys, at("var/lib/NetworkManager/secret_key")]:
+        if os.path.lexists(path):
+            os.unlink(path)
+    if keys:
+        run("ssh-keygen", "-A", "-f", new_root)
+    # The key of a VPN connection works for one computer at a time
+    for path in glob.glob(at("etc/NetworkManager/system-connections/*")):
+        text = read(path)
+        if re.search(r"^type=(vpn|wireguard)\s*$", text, re.M):
+            text = re.sub(r"^autoconnect=.*\n", "", text, flags=re.M)
+            write(path, re.sub(r"^\[connection\]\n", "[connection]\nautoconnect=false\n", text, count=1, flags=re.M))
+
+
+# ---- the copy ---------------------------------------------------------------------
+
+def boot_size():
+    return 64 if TEST and SOURCE != "/" and not PC else BOOT_MIB if PC else max(BOOT_MIB, -(-total(BOOT) // MIB))
+
+
+def needed():
+    return int(used(SOURCE) * 1.1) + (boot_size() + 256) * MIB if SOURCE == "/" else 0
+
+
+def check():
+    """For the app, before anybody chooses a disk or types a password."""
+    try:
+        check_source()
+        trial()
+        return {"problem": "", "need": needed()}
+    except Problem as e:
+        return {"problem": str(e), "need": 0}
+
+
+def trial():
+    """Tries out what will change in the copy: when that cannot be done, nothing is erased."""
+    new_fstab(read(os.path.join(SOURCE, "etc/fstab")), {"/": "x", BOOT_AT: "y"})
+    if not PC:
+        new_cmdline(read(os.path.join(BOOT, "cmdline.txt")), "y")
+
+
+def keep_awake():
+    """A laptop does not go to sleep halfway, also when its lid is closed. It ends when we do."""
+    try:
+        return subprocess.Popen(["systemd-inhibit", "--what=sleep:idle:handle-lid-switch", "--mode=block", "--who=Lychee Backup",
+                                 "--why=Copying the system", "cat"], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
+                                stderr=subprocess.DEVNULL, env=ENV, start_new_session=True)
+    except OSError:
+        return None
+
+
+def unmake(path):
+    """Takes the boot partition away, also when something still holds on to it."""
+    for n in range(20):
+        if subprocess.run(["wipefs", "-a", *(["-f"] if n > 14 else []), path], env=ENV, capture_output=True).returncode == 0:
+            return
+        time.sleep(0.5)
+
+
+def copy(path, seq, second=False):
     say("stage prepare")
     check_source()
     disk = check_disk(path, seq)
-    boot_mib = max(BOOT_MIB, -(-total(BOOT) // MIB)) if not TEST else 64
-    need = int(used(SOURCE) * 1.1) + (boot_mib + 256) * MIB if SOURCE == "/" else 0
-    if disk["size"] < need:
+    if disk["size"] < needed():
         raise Problem("small")
-    # Both are tried out first: when they cannot be changed, nothing is erased
-    new_fstab(read(os.path.join(SOURCE, "etc/fstab")), "x", "y")
-    new_cmdline(read(os.path.join(BOOT, "cmdline.txt")), "y")
+    trial()
     release(disk)
     check_stop()
     disk = check_disk(path, seq)                     # nothing may have changed
     if any(m for p in everything_on(disk) for m in p.get("mountpoints") or []):
         raise Problem("busy")
 
+    awake = keep_awake()                             # noqa: F841  (until this program ends)
     # From here on the disk is erased
-    boot, root = make_partitions(path, disk["size"], boot_mib)
-    run("mkfs.vfat", "-F", "32", "-n", "bootfs", boot["path"])
-    run("mkfs.ext4", "-F", "-q", "-L", "rootfs", root["path"])
+    boot, root = make_partitions(path, disk["size"], boot_size())
+    boot_id, root_id = uuid.uuid4().hex[:8].upper(), str(uuid.uuid4())
+    run("mkfs.vfat", "-F", "32", "-i", boot_id, "-n", "EFI" if PC else "bootfs", boot["path"])
+    run("mkfs.ext4", "-F", "-q", "-U", root_id, "-L", "lychee" if PC else "rootfs", root["path"])
     check_stop()
 
     os.makedirs("/run/lychee-copy", mode=0o700, exist_ok=True)
@@ -284,19 +565,28 @@ def copy(path, seq):
             mounted.append(spot)
         new_root, new_boot = mounted
         say("stage system")
-        full = ["-aHAXx", "--numeric-ids", "--delete", *(f"--exclude={e}" for e in SKIP + swap_file()),
+        full = ["-aHAXx", "--numeric-ids", "--delete", *(f"--exclude={e}" for e in SKIP + swap_files()),
                 SOURCE.rstrip("/") + "/", new_root + "/"]
-        rsync(full, 0, 93)
-        rsync(full, 93, 95)                          # what changed while the first round worked
-        write(os.path.join(new_root, "etc/fstab"),
-              new_fstab(read(os.path.join(SOURCE, "etc/fstab")), boot["partuuid"], root["partuuid"]))
+        rsync(full, 0, 90 if PC else 93)
+        rsync(full, 90 if PC else 93, 92 if PC else 95)      # what changed while the first round worked
+        names = ({"/": "UUID=" + root_id, BOOT_AT: f"UUID={boot_id[:4]}-{boot_id[4:]}"} if PC
+                 else {"/": "PARTUUID=" + root["partuuid"], BOOT_AT: "PARTUUID=" + boot["partuuid"]})
+        old_fstab = read(os.path.join(SOURCE, "etc/fstab"))
+        write(os.path.join(new_root, "etc/fstab"), new_fstab(old_fstab, names))
+        if second:
+            own_identity(new_root)
+        if PC and any(f[2] == "swap" for f in fstab_lines(old_fstab)):
+            add_swap(new_root)
         run("sync", "-f", new_root)
         check_stop()
         say("stage boot")
-        rsync(["-rt", "--modify-window=2", *(f"--exclude={e}" for e in SKIP_BOOT),
-               BOOT.rstrip("/") + "/", new_boot + "/"], 95, 97)
-        write(os.path.join(new_boot, "cmdline.txt"),
-              new_cmdline(read(os.path.join(BOOT, "cmdline.txt")), root["partuuid"]))
+        if PC:
+            start_pc(new_root, new_boot, root_id)
+        else:
+            rsync(["-rt", "--modify-window=2", *(f"--exclude={e}" for e in SKIP_BOOT),
+                   BOOT.rstrip("/") + "/", new_boot + "/"], 95, 97)
+            write(os.path.join(new_boot, "cmdline.txt"),
+                  new_cmdline(read(os.path.join(BOOT, "cmdline.txt")), root["partuuid"]))
         say("stage check")
         say("progress 98")
         while mounted:
@@ -304,6 +594,7 @@ def copy(path, seq):
             mounted.pop()
         run("e2fsck", "-f", "-n", root["path"])
         run("fsck.vfat", "-n", boot["path"])
+        check_stop()
         say("progress 100")
         finished = True
     finally:
@@ -315,24 +606,31 @@ def copy(path, seq):
             except OSError:
                 pass
         if not finished:                             # never start from half a system
-            subprocess.run(["wipefs", "-a", boot["path"]], env=ENV, capture_output=True)
+            unmake(boot["path"])
 
 
 def main():
     args = sys.argv[1:]
+    if args == ["check"]:
+        try:
+            print(json.dumps(check()))
+        except (OSError, ValueError, KeyError, IndexError) as e:
+            print(json.dumps({"problem": str(e) or "layout", "need": 0}))
+        return
+    second = args[2:] == ["second"]
     if os.geteuid() != 0:
         print("Run this with sudo.", file=sys.stderr)
         sys.exit(1)
-    if len(args) != 2 or not args[1].isdigit():
+    if len(args) != 2 + second or not args[1].isdigit():
         print(__doc__.strip(), file=sys.stderr)
         sys.exit(2)
     # A closed window or a logout stops it in order, with everything unmounted
     for sig in (signal.SIGHUP, signal.SIGTERM, signal.SIGINT):
-        signal.signal(sig, lambda *_a: (stopped.set(), working and working.poll() is None and working.terminate()))
+        signal.signal(sig, stop)
     signal.signal(signal.SIGPIPE, signal.SIG_IGN)
     threading.Thread(target=watch_stdin, daemon=True).start()
     try:
-        copy(*args)
+        copy(*args[:2], second)
     except (Problem, OSError, ValueError) as e:
         print(e, file=sys.stderr)
         sys.exit(1)

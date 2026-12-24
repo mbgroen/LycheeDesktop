@@ -27,7 +27,7 @@ Homepage: https://github.com/mbgroen/LycheeDesktop
 Description: Lychee Desktop on a Raspberry Pi
  What only a Raspberry Pi needs of Lychee Desktop: Pi Lab for the GPIO pins,
  Pi health (warnings about power and heat), and changing the boot order, the
- bootloader, config.txt and the interfaces, and copying the whole system. It
+ bootloader, config.txt and the interfaces. It
  also brings the packages of Raspberry Pi OS that the desktop uses.
  .
  Lychee Desktop brings this package along on a Raspberry Pi.

@@ -132,12 +132,6 @@ Choose what happens when you plug in a USB drive, stick or memory card. For each
 
 **Formatting erases everything on the drive** and cannot be undone. The disks the computer itself uses are only shown.
 
-## Backup
-<!-- pages: backup -->
-- **Back up now** copies your home folder to a USB drive you choose. Files you removed are also removed from the backup.
-- **Restore…** brings files back. Newer files on the computer are kept.
-- **Whole system** copies everything to an SSD or USB drive the computer can start from, for example to move away from an SD card. Everything on that disk is erased.
-
 ## Users and groups
 <!-- pages: users -->
 Add people, remove them, change names and passwords, and put people in **groups** that give them extra rights. To change anything, an administrator first clicks **Unlock** with their own password. An *administrator* can change the whole computer; a *standard user* can use it, but not change its settings.

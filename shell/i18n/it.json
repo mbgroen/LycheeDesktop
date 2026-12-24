@@ -282,5 +282,7 @@
   "The same on every screen": "Lo stesso su tutti",
   "No other screen": "Nessun altro schermo",
   "Only this screen": "Solo questo schermo",
-  "Only the other screens": "Solo gli altri schermi"
+  "Only the other screens": "Solo gli altri schermi",
+  "Backup": "Backup",
+  "backup copy restore home folder usb clone sd card ssd whole system": "backup copia ripristina cartella personale usb clona scheda sd ssd sistema intero"
 }

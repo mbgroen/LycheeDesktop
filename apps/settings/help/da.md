@@ -132,12 +132,6 @@ Vælg, hvad der sker, når du tilslutter et drev, et stik eller kort. Hvert drev
 
 **Formatering sletter alt** og kan ikke fortrydes. Drev, computeren selv bruger, vises kun.
 
-## Sikkerhedskopi
-<!-- pages: backup -->
-- **Lav sikkerhedskopi nu** kopierer hjemmemappen til det valgte USB-drev. Fjernede filer fjernes også fra kopien.
-- **Gendan…** henter filer tilbage. Nyere filer beholdes.
-- **Hele systemet** kopierer alt til en SSD eller et USB-drev, computeren kan starte fra, fx for at gå fra SD-kort til SSD. Alt på drevet slettes.
-
 ## Brugere og grupper
 <!-- pages: users -->
 Tilføj og fjern personer, skift navne og adgangskoder, og læg dem i **grupper**, der giver ekstra rettigheder. For at ændre noget klikker en administrator først på **Lås op for at ændre** med sin adgangskode. En *administrator* kan ændre alt; en *almindelig bruger* kan bruge computeren uden at ændre indstillingerne.
