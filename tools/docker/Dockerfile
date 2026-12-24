@@ -5,7 +5,7 @@ RUN echo 'deb http://deb.debian.org/debian trixie-backports main' > /etc/apt/sou
  && apt-get install -y --no-install-recommends openssh-server rsync sudo procps labwc xwayland kanshi wlr-randr swayidle \
     wlopm grim wtype libglib2.0-bin libnotify-bin dbus dbus-user-session systemd upower gvfs xdg-user-dirs xdg-utils \
     shared-mime-info qml6-module-qtquick-shapes qt6-svg-plugins qt6-wayland fonts-inter fonts-dejavu-core pulseaudio-utils \
-    python3 python3-gi python3-yaml python3-mutagen python3-pyside6.qtquick python3-pyside6.qtqml python3-pyside6.qtgui \
+    gir1.2-gstreamer-1.0 gstreamer1.0-plugins-base gstreamer1.0-plugins-good python3 python3-gi python3-yaml python3-mutagen python3-pyside6.qtquick python3-pyside6.qtqml python3-pyside6.qtgui \
     python3-pyside6.qtwidgets python3-pyside6.qtquickcontrols2 qml6-module-qtquick-controls qml6-module-qtquick-templates \
     qml6-module-qtquick-layouts qml6-module-qtquick-window qml6-module-qtquick-effects papirus-icon-theme hicolor-icon-theme \
     udisks2 network-manager locales \

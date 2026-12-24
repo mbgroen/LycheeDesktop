@@ -126,9 +126,9 @@ pkill_test "qs -p $code/shell"; pkill_test swayidle
 kill $labwc; wait $labwc 2>/dev/null
 
 # The battery, on a pretend laptop: the quick panel and the page Power and lock
-if wanted settings-sleep; then      # a laptop that says nothing about its battery, so the lid is in the picture
+if wanted settings-sleep; then      # on a pretend laptop, the end of the page Power and lock
     ( export LYCHEE_COMPUTER=laptop; headless $code/session/labwc; sleep 8
-      app settings-sleep 6 python3 -B $there/docs-settings.py $code power
+      app settings-sleep 6 python3 -B $there/docs-settings.py $code power end
       pkill_test "qs -p $code/shell"; pkill_test swayidle; kill $labwc; wait $labwc 2>/dev/null )
 fi
 if wanted battery || wanted settings-battery; then
