@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""The screen in the lid of a laptop, while the lid is closed and another screen is used.
+
+    lychee-lid-screen off     turns it off, so every window is on the other screen
+    lychee-lid-screen on      turns it on again, as it was; nothing when it was not off
+
+The shell runs it (shell/Sleep.qml), as the person who is logged in. How the screen was is
+kept in $XDG_RUNTIME_DIR, so it also comes back when the shell started again in between.
+Never turns off the only screen."""
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+KEPT = Path(os.environ.get("XDG_RUNTIME_DIR", "/nonexistent")) / "lychee-lid-screen.json"
+TEST = os.environ.get("LYCHEE_LID_SCREEN", "") if os.environ.get("LYCHEE_TEST") else ""
+
+
+def outputs():
+    try:
+        r = subprocess.run(["wlr-randr", "--json"], capture_output=True, text=True, timeout=5)
+        return json.loads(r.stdout or "[]")
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return []
+
+
+def own(name):
+    return name == TEST if TEST else re.match(r"(eDP|LVDS|DSI)-", name) is not None
+
+
+def real(name):
+    return bool(TEST) or not name.startswith(("NOOP", "HEADLESS"))
+
+
+def off():
+    lit = [o for o in outputs() if o.get("enabled")]
+    mine = [o for o in lit if own(o["name"])]
+    if not mine or not any(real(o["name"]) for o in lit if o not in mine):
+        return
+    KEPT.write_text(json.dumps(mine))
+    for o in mine:
+        subprocess.run(["wlr-randr", "--output", o["name"], "--off"])
+
+
+def on():
+    try:
+        kept = json.loads(KEPT.read_text())
+    except (OSError, ValueError):
+        return
+    now = {o["name"]: o for o in outputs()}
+    for o in kept:
+        if o["name"] not in now or now[o["name"]].get("enabled"):
+            continue
+        args = ["wlr-randr", "--output", o["name"], "--on"]
+        mode = next((m for m in o.get("modes", []) if m.get("current")), None)
+        if mode:
+            args += ["--mode", "%dx%d@%.3fHz" % (mode["width"], mode["height"], mode["refresh"])]
+        place = o.get("position", {})
+        args += ["--pos", "%d,%d" % (place.get("x", 0), place.get("y", 0)),
+                 "--scale", "%g" % (o.get("scale") or 1), "--transform", o.get("transform") or "normal"]
+        if subprocess.run(args).returncode:      # better at its own size than not at all
+            subprocess.run(["wlr-randr", "--output", o["name"], "--on"])
+    KEPT.unlink(missing_ok=True)
+
+
+if sys.argv[1:] == ["off"]:
+    off()
+elif sys.argv[1:] == ["on"]:
+    on()
+else:
+    sys.exit(__doc__)

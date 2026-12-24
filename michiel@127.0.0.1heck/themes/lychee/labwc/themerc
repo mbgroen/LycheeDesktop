@@ -1,0 +1,56 @@
+# Lychee Desktop: window frames. Filled in by lychee-theme with the colours
+# of the chosen theme (@ACCENT@, @DARK@, @SOFT@ …), light or dark.
+
+# Title bar: the soft theme colour that runs into the colour of the window when
+# active, quiet when not
+window.active.title.bg: Gradient Vertical
+window.active.title.bg.color: @SOFT@
+window.active.title.bg.colorTo: @WINDOW@
+window.inactive.title.bg.color: @UNFOCUS@
+window.active.label.text.color: @DARK@
+window.inactive.label.text.color: @FAINT@
+window.label.text.justify: center
+window.titlebar.padding.height: 4
+window.titlebar.padding.width: 6
+
+# Thin border with a soft shadow
+border.width: 1
+window.active.border.color: @SOFT@
+window.inactive.border.color: @LINE@
+window.active.shadow.size: 44
+window.inactive.shadow.size: 14
+window.active.shadow.color: #1C203348
+window.inactive.shadow.color: #1C203320
+
+# Buttons: line icons (svg files next to this one); colours for fallbacks
+window.button.width: 28
+window.button.height: 28
+window.button.spacing: 4
+window.button.hover.bg.corner-radius: 14
+window.active.button.unpressed.image.color: @INK@
+window.inactive.button.unpressed.image.color: @INSENS@
+
+# Menus (right-click on a title bar)
+menu.border.width: 1
+menu.border.color: @BORDER@
+menu.items.bg.color: @BASE@
+menu.items.text.color: @INK@
+menu.items.active.bg.color: @SOFT@
+menu.items.active.text.color: @DARK@
+menu.separator.color: @LINE@
+menu.title.bg.color: @UNFOCUS@
+menu.title.text.color: @INK@
+menu.overlap.x: 0
+
+# Window switcher (Alt+Tab) and messages
+osd.bg.color: @BAR@
+osd.border.color: @BORDER@
+osd.border.width: 1
+osd.label.text.color: @INK@
+osd.window-switcher.style-classic.item.active.border.color: @ACCENT@
+osd.window-switcher.style-classic.item.active.bg.color: @SOFT@
+# The same list for the labwc 0.8.3 of Debian, which has these names (each skips the other's)
+osd.window-switcher.padding: 8
+osd.window-switcher.item.padding.x: 12
+osd.window-switcher.item.padding.y: 6
+osd.window-switcher.item.active.border.width: 2

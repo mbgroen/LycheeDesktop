@@ -3,7 +3,8 @@ import QtQuick.Controls.Basic
 import "../../common/qml"
 
 // Network: the Pi's name, where it is on the network, the Wi-Fi networks it
-// knows (order, forget, a hidden network), the Wi-Fi country and a fixed address.
+// knows (order, forget, a hidden network), the firewall (firewall.py), the Wi-Fi
+// country and a fixed address.
 SettingsPage {
     id: page
 
@@ -36,7 +37,7 @@ SettingsPage {
         font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
     }
 
-    Component.onCompleted: network.refresh()
+    Component.onCompleted: { network.refresh(); firewall.refresh(); }
 
     // ---- 1. The name of this Pi --------------------------------------------
     Setting {
@@ -58,6 +59,27 @@ SettingsPage {
                 label: qsTr("Save")
                 onClicked: system.setHostname(nameField.text)
             }
+        }
+    }
+
+    // ---- The firewall --------------------------------------------------------
+    Setting {
+        id: wall
+        readonly property var now: firewall.state
+        readonly property bool blocked: now.other !== "" && !now.on && !now.failed   // somebody's own firewall
+        title: qsTr("Firewall")
+        hint: blocked ? qsTr("This computer already has a firewall that was set up outside Settings (%1). It stays as it is. To use this switch, turn that firewall off first.").arg(now.other)
+              : now.failed ? qsTr("The firewall is turned on, but it did not start. Turn it off and on again.")
+              : now.on && now.other !== "" ? qsTr("On. There is also a firewall that was set up outside Settings (%1): other computers only get in when both allow it.").arg(now.other)
+              : now.on && now.open.length ? qsTr("On. Other computers can only reach what you turned on in Remote access: %1.").arg(now.open.map(o => o === "share" ? qsTr("shared folders") : o.toUpperCase()).join(", "))
+              : now.on ? qsTr("On. Other computers cannot connect to this one. What you turn on in Remote access stays reachable.")
+              : qsTr("Stops other computers from connecting to this one, except for what you turn on in Remote access.")
+        Switch {
+            objectName: "firewall"
+            on: wall.now.on || wall.now.failed
+            enabled: wall.now.known && !wall.blocked
+            opacity: firewall.busy || !enabled ? 0.5 : 1
+            onClicked: firewall.turn(!on)
         }
     }
 

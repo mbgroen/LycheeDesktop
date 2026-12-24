@@ -233,6 +233,9 @@ def main():
     person = caller()
     me = person.pw_name
 
+    def firewall():        # when it is on, it lets in what is on
+        run(str(Path(__file__).resolve().parent / "lychee-firewall"), "update")
+
     if cmd == "on" and len(args) == 1:
         if state["people"].get(me) != person.pw_uid:
             fail("Choose a password for sharing first.")
@@ -240,9 +243,11 @@ def main():
         run("systemctl", "disable", "--now", "nmbd", check=False)     # only for Windows XP and older
         run("systemctl", "enable", "smbd")
         run("systemctl", "restart", "smbd")
+        firewall()
 
     elif cmd == "off" and len(args) == 1:
         run("systemctl", "disable", "--now", "smbd")
+        firewall()
 
     elif cmd == "password" and len(args) == 1:
         secret = sys.stdin.readline().rstrip("\n")

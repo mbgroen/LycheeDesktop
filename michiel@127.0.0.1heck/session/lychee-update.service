@@ -1,0 +1,11 @@
+[Unit]
+Description=Automatic updates for Lychee Desktop (Market, Updates)
+Wants=network-online.target
+After=network-online.target apt-daily.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/lychee/lychee-packages auto-run
+# Never cut off the installation of software
+KillMode=process
+TimeoutStopSec=900

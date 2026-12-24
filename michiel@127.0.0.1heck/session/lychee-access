@@ -1,0 +1,27 @@
+#!/bin/sh
+# Turns SSH or VNC on or off, for the remote access part of the quick panel.
+# Runs as root via sudo; only these exact choices are allowed (see the sudoers file).
+#
+#   lychee-access ssh on|off
+#   lychee-access vnc on|off
+#
+# On a Pi it uses raspi-config, so Raspberry Pi OS stays in charge of how it is done; on
+# another computer lychee-config, which does the same the Debian way.
+set -eu
+
+[ "$(id -u)" -eq 0 ] || { echo "Run this with sudo." >&2; exit 1; }
+
+case "${1:-}" in ssh|vnc) service=$1 ;; *) echo "Choose ssh or vnc." >&2; exit 2 ;; esac
+# For both: 0 = on, 1 = off
+case "${2:-}" in on) value=0 ;; off) value=1 ;; *) echo "Choose on or off." >&2; exit 2 ;; esac
+
+here="$(dirname "$(readlink -f "$0")")"
+hardware="$here/../../share/lychee/apps/common/hardware.py"
+[ -f "$hardware" ] || hardware="$here/../apps/common/hardware.py"
+if python3 -I -B "$hardware" has pi; then
+    raspi-config nonint "do_$service" "$value"
+else
+    "$here/lychee-config" "do_$service" "$value"
+fi
+# The firewall, when it is on, lets in what is on (does nothing when it is off)
+"$here/lychee-firewall" update

@@ -1,0 +1,254 @@
+#!/usr/bin/python3 -IB
+"""The firewall for the Settings app of Lychee Desktop (nftables). Runs as root via sudo
+(see lychee-firewall.sudoers); it takes no values, only these words.
+
+    lychee-firewall on | off     turn it on or off, also after a restart
+    lychee-firewall status       what is on and open, as JSON
+    lychee-firewall load         put the rules in place (lychee-firewall.service, at the start)
+    lychee-firewall unload       take them away
+    lychee-firewall update       after SSH, VNC or sharing changed: the rules again, if it is on
+                                 (lychee-access, lychee-share, lychee-firewall-update.service)
+
+What it does: another computer cannot start a connection to this one, except to what is
+turned on: SSH, VNC and shared folders. What this computer starts itself just works. All
+rules are in one table of our own, so rules of others (Docker, NetworkManager, a firewall
+somebody made) are never touched. Is there such a firewall already? Then "on" refuses.
+Forwarding (containers, virtual machines) is left alone.
+"""
+import fcntl
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+TABLE = "lychee"
+SERVICE = "lychee-firewall.service"
+PATH, CHANGED = "lychee-firewall-changed.path", "lychee-firewall-changed.service"
+ENV = {"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "LC_ALL": "C.UTF-8", "DEBIAN_FRONTEND": "noninteractive"}
+
+RULES = """table inet lychee {
+    # Ports from which this computer just asked everybody on the network something. The
+    # answers come from an address of their own, so "established" does not know them:
+    # printers (SNMP), media servers and TVs (SSDP), Windows computers (WS-Discovery)
+    set asked {
+        type inet_service
+        size 1024
+        flags dynamic,timeout
+        timeout 10s
+    }
+    chain input {
+        type filter hook input priority filter; policy drop;
+        iif "lo" accept
+        ct state established,related accept
+        # Only a packet with SYN starts a connection. The rest belongs to connections from
+        # before the firewall was turned on, which must not break
+        tcp flags & syn == 0 accept
+        # Finding neighbours and routers (IPv6 does not work without), errors, ping
+        meta l4proto { icmp, ipv6-icmp, igmp } accept
+        udp sport 67 udp dport 68 accept comment "address from the router"
+        ip6 saddr fe80::/10 udp sport 547 udp dport 546 accept comment "address from the router"
+        udp dport 5353 accept comment "names on the network (mDNS)"
+        udp dport 6001-6010 accept comment "AirPlay speakers ask for the time"
+        udp dport @asked accept
+%s    }
+    chain output {
+        type filter hook output priority filter; policy accept;
+        meta l4proto udp fib daddr type { broadcast, multicast } update @asked { udp sport }
+    }
+}
+"""
+
+# Chains in "input" of programs that manage themselves: no firewall of a person
+HELPERS_OF_OTHERS = re.compile(r"(LIBVIRT_|DOCKER|KUBE-|ts-|f2b-|nm-|sshguard)")
+TABLES_OF_OTHERS = re.compile(r"(nm-|libvirt|docker|f2b|sshguard|podman|netavark|incus|lxc|lxd)")
+
+
+def fail(text, code=1):
+    print(text, file=sys.stderr)
+    sys.exit(code)
+
+
+def run(*args, stdin=None, timeout=30):
+    try:
+        return subprocess.run(args, input=stdin, capture_output=True, text=True, env=ENV, timeout=timeout)
+    except (OSError, subprocess.SubprocessError) as e:
+        return subprocess.CompletedProcess(args, 127, "", str(e))
+
+
+# ---- what is turned on ---------------------------------------------------------
+
+def is_on(*units):
+    """Running, or starting with the computer: at the start the firewall comes first."""
+    for unit in units:
+        if run("systemctl", "is-enabled", unit).stdout.strip() in ("enabled", "enabled-runtime", "alias"):
+            return True
+        if run("systemctl", "is-active", unit).stdout.strip() in ("active", "activating", "reloading"):
+            return True
+    return False
+
+
+def ports(numbers, otherwise):
+    found = sorted({int(n) for n in numbers if n.isdigit() and 0 < int(n) < 65536})
+    return found or [otherwise]
+
+
+def ssh_ports():
+    found = []
+    if is_on("ssh.service"):
+        found += ports(re.findall(r"^port (\d+)$", run("sshd", "-G").stdout, re.M), 22)
+    if is_on("ssh.socket"):        # another way to start it, with ports of its own
+        found += ports(re.findall(r":(\d+) \(Stream\)", run("systemctl", "show", "-p", "Listen", "ssh.socket").stdout), 22)
+    return sorted(set(found))
+
+
+def vnc_ports():
+    # wayvnc: Raspberry Pi OS; lychee-vnc: a PC; the last: RealVNC, of older systems
+    if not is_on("wayvnc.service", "lychee-vnc.service", "vncserver-x11-serviced.service"):
+        return []
+    try:
+        config = Path("/etc/wayvnc/config").read_text(errors="replace")
+    except OSError:
+        config = ""
+    return ports(re.findall(r"^\s*port\s*=\s*(\d+)\s*$", config, re.M), 5900)
+
+
+def services():
+    """{name: ports} of what is on."""
+    found = {"ssh": ssh_ports(), "vnc": vnc_ports(), "share": [445] if is_on("smbd.service") else []}
+    return {name: numbers for name, numbers in found.items() if numbers}
+
+
+# ---- a firewall of somebody else -------------------------------------------------
+
+def closes(chain, rules):
+    """Does this chain on "input" keep things out, other than for a program that manages itself?"""
+    if chain.get("policy") == "drop":
+        return True
+    for rule in rules:
+        for step in rule.get("expr", []):
+            if "drop" in step or "reject" in step:
+                return True
+            target = (step.get("jump") or step.get("goto") or {}).get("target", "")
+            if target and not HELPERS_OF_OTHERS.match(target):
+                return True
+            # What iptables adds and nft has no word for
+            if step.get("xt", {}).get("name") in ("REJECT", "DROP"):
+                return True
+    return False
+
+
+def other_firewall():
+    """The name of a firewall that is not ours, or ""."""
+    try:
+        if re.search(r"^\s*ENABLED\s*=\s*[\"']?yes", Path("/etc/ufw/ufw.conf").read_text(), re.M | re.I):
+            return "ufw"
+    except OSError:
+        pass
+    if is_on("firewalld.service"):
+        return "firewalld"
+    try:
+        items = json.loads(run("nft", "-j", "list", "ruleset").stdout)["nftables"]
+    except (ValueError, KeyError):
+        items = []
+    for item in items:
+        chain = item.get("chain", {})
+        if chain.get("hook") != "input" or chain.get("type") != "filter":
+            continue
+        if (chain["family"], chain["table"]) == ("inet", TABLE) or TABLES_OF_OTHERS.match(chain["table"]):
+            continue
+        same = ("family", "table")
+        rules = [i["rule"] for i in items if "rule" in i and i["rule"]["chain"] == chain["name"]
+                 and all(i["rule"][k] == chain[k] for k in same)]
+        if closes(chain, rules):
+            return "nftables"
+    for command in ("iptables-legacy-save", "ip6tables-legacy-save"):       # the old kind, not seen by nft
+        for line in run(command).stdout.splitlines():
+            target = re.match(r"-A INPUT\b.* -j (\S+)", line)
+            if line.startswith(":INPUT DROP") or (target and target[1] not in ("ACCEPT", "LOG", "RETURN")
+                                                  and not HELPERS_OF_OTHERS.match(target[1])):
+                return "iptables"
+    # Rules in a file that are loaded at the next start, though not now
+    if is_on("nftables.service"):
+        try:
+            if re.search(r"\b(drop|reject)\b", re.sub(r"#.*", "", Path("/etc/nftables.conf").read_text())):
+                return "nftables"
+        except OSError:
+            pass
+    return ""
+
+
+# ---- our own rules -----------------------------------------------------------------
+
+def loaded():
+    return run("nft", "list", "table", "inet", TABLE).returncode == 0
+
+
+def enabled():
+    return run("systemctl", "is-enabled", SERVICE).stdout.strip() == "enabled"
+
+
+def load():
+    lines = "".join(f'        tcp dport {{ {", ".join(map(str, numbers))} }} accept comment "{name}"\n'
+                    for name, numbers in services().items())
+    # In one step: the old rules stay until the new ones are there
+    r = run("nft", "-f", "-", stdin=f"table inet {TABLE} {{}}\ndelete table inet {TABLE}\n" + RULES % lines)
+    if r.returncode != 0:
+        fail("The firewall could not be changed: " + (r.stderr.strip() or "nft failed.").splitlines()[0])
+
+
+def unload():
+    if loaded():
+        r = run("nft", "delete", "table", "inet", TABLE)
+        if r.returncode != 0:
+            fail(r.stderr.strip())
+
+
+def status():
+    there, wanted = loaded(), enabled()
+    print(json.dumps({"on": there, "failed": wanted and not there, "other": other_firewall(),
+                      "open": list(services())}))
+
+
+def main(args):
+    if len(args) != 1 or args[0] not in ("on", "off", "status", "load", "unload", "update"):
+        fail(__doc__.strip(), 2)
+    if os.geteuid() != 0:
+        fail("Run this with sudo.")
+    word = args[0]
+    if word == "status":
+        return status()
+    lock = open("/run/lychee-firewall.lock", "w")
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    if word == "on":
+        other = other_firewall()
+        if other:
+            fail(f"This computer already has a firewall of its own ({other}).", 3)
+        if not shutil.which("nft", path=ENV["PATH"]):
+            # Part of nearly every Debian. No dependency: apt would hold an update back for it
+            run("apt-get", "-y", "-q", "-o", "DPkg::Lock::Timeout=120", "install", "nftables", timeout=900)
+        load()
+        r = run("systemctl", "enable", SERVICE, PATH, CHANGED)
+        if r.returncode == 0:
+            r = run("systemctl", "start", PATH)
+        if r.returncode != 0:
+            run("systemctl", "disable", "--now", PATH, CHANGED, SERVICE)
+            unload()
+            fail(r.stderr.strip() or "The firewall could not be turned on.")
+    elif word == "off":
+        r = run("systemctl", "disable", "--now", PATH, CHANGED, SERVICE)
+        unload()
+        if r.returncode != 0:
+            fail(r.stderr.strip() or "The firewall could not be turned off.")
+    elif word == "load":
+        load()
+    elif word == "unload":
+        unload()
+    elif enabled():       # update
+        load()
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

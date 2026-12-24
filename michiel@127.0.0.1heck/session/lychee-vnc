@@ -1,0 +1,287 @@
+#!/usr/bin/python3 -IB
+"""VNC on a computer that is no Raspberry Pi (package lychee-pc; lychee-vnc.service).
+
+Debian's wayvnc is only the program. On a Pi, Raspberry Pi OS adds a service that shows
+whatever is on the screen: the login screen, and after that the desktop of who logged in.
+This does the same for the older wayvnc of Debian.
+
+wayvnc runs as the user vnc, who can do nothing else, and may only read the passwords to
+check them. That user cannot reach the screen of a person, so this (as root) hands it over:
+the socket of the screen in front appears as /run/lychee-vnc/screen, in the private folders
+of this service only.
+
+  lychee-vnc              the service
+  lychee-vnc allowed      may PAM_USER come in now? (asked by PAM, /etc/pam.d/wayvnc)
+
+Who may come in: on the login screen every person with a password; on a desktop only the
+person it belongs to. When the screen changes hands, who may not see it is sent away first.
+"""
+import ctypes
+import json
+import os
+import pwd
+import re
+import select
+import signal
+import socket
+import stat
+import struct
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+RUN = Path("/run/lychee-vnc")
+CONTROL = RUN / "wayvnc/control"         # in a folder of the user vnc
+SCREEN = RUN / "screen"
+WHO = RUN / "who"                        # "greeter", a user name, or empty: nobody may come in
+MS_BIND, MNT_DETACH = 4096, 2
+libc = ctypes.CDLL(None, use_errno=True)
+
+
+def session_in_front():
+    """(session, user id, name, class) of what is on the screen, or None."""
+    def ask(*args):
+        done = subprocess.run(["loginctl", *args], capture_output=True, text=True)
+        return dict(l.split("=", 1) for l in done.stdout.splitlines() if "=" in l)
+
+    session = ask("show-seat", "seat0", "-p", "ActiveSession").get("ActiveSession", "")
+    if not session:
+        return None
+    facts = ask("show-session", session, "-p", "User", "-p", "Name", "-p", "Class", "-p", "State")
+    if facts.get("Class") not in ("greeter", "user") or facts.get("State") != "active" or not facts.get("User", "").isdigit():
+        return None
+    return session, int(facts["User"]), facts["Name"], facts["Class"]
+
+
+def may(name, who):
+    """May this person see the screen of `who`?"""
+    if not name or not who:
+        return False
+    try:
+        if pwd.getpwnam(name).pw_uid < 1000:
+            return False
+    except KeyError:
+        return False
+    return who == "greeter" or name == who
+
+
+def set_who(who):
+    new = RUN / "who.new"
+    new.write_text(who)
+    new.chmod(0o644)
+    new.replace(WHO)
+
+
+def unmount():
+    libc.umount2(os.fsencode(SCREEN), MNT_DETACH)
+
+
+def hand_over(path, uid, group):
+    """Puts the socket of a screen at SCREEN, where the user vnc can use it. The folder it is in
+    belongs to a person, so everything goes through one opened file, that cannot be swapped."""
+    fd = os.open(path, os.O_PATH | os.O_NOFOLLOW)
+    try:
+        facts = os.fstat(fd)
+        if not stat.S_ISSOCK(facts.st_mode) or facts.st_uid != uid:
+            return False
+        this = f"/proc/self/fd/{fd}"
+        unmount()
+        SCREEN.touch()
+        if libc.mount(os.fsencode(this), os.fsencode(SCREEN), None, MS_BIND, None):
+            return False
+        with socket.socket(socket.AF_UNIX) as probe:      # is somebody there, and is it really this user?
+            probe.settimeout(2)
+            probe.connect(str(SCREEN))
+            owner = struct.unpack("3i", probe.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12))[1]
+        if owner != uid:
+            return False
+        os.chown(this, -1, group)
+        os.chmod(this, stat.S_IMODE(facts.st_mode) | 0o060)
+        return True
+    except OSError:
+        return False
+    finally:
+        os.close(fd)
+
+
+def settings(folder=Path("/etc/wayvnc")):
+    """The settings of /etc/wayvnc/config, without the login with a certificate (VeNCrypt).
+
+    A VNC app that does not trust our own certificate hangs up in the middle of that login.
+    Debian's wayvnc keeps such a viewer for ever, and crashes on it when the screen changes:
+    everybody was cut off at every login and logout. The other login (RSA-AES) is encrypted
+    too, and does not have this. Without a key for that one the settings stay as they are."""
+    lines = (folder / "config").read_text().splitlines()
+    values = dict(l.split("=", 1) for l in lines if "=" in l and not l.lstrip().startswith("#"))
+    if not values.get("rsa_private_key_file"):
+        return folder / "config"
+    relative = values.get("use_relative_paths") == "true"
+    new = []
+    for line in lines:
+        key, _, value = line.partition("=")
+        if key in ("private_key_file", "certificate_file", "use_relative_paths"):
+            continue
+        if key == "rsa_private_key_file" and relative:
+            line = f"{key}={folder / value}"        # this copy is in another folder
+        new.append(line)
+    return "\n".join(new) + "\n"
+
+
+class Wayvnc:
+    """The running wayvnc and its control socket (JSON messages, wayvncctl(1))."""
+
+    def __init__(self):
+        vnc = pwd.getpwnam("vnc")
+        self.group = vnc.pw_gid
+        CONTROL.parent.mkdir(mode=0o700, exist_ok=True)
+        os.chown(CONTROL.parent, vnc.pw_uid, vnc.pw_gid)
+        CONTROL.unlink(missing_ok=True)
+        env = {"PATH": "/usr/bin:/bin", "XDG_RUNTIME_DIR": str(CONTROL.parent), "HOME": "/nonexistent"}
+        try:        # what is typed goes through the layout of this computer
+            for key, value in re.findall(r'^XKB(MODEL|LAYOUT|VARIANT)="?([\w,-]*)"?$',
+                                         Path("/etc/default/keyboard").read_text(), re.M):
+                env["XKB_DEFAULT_" + key] = value
+        except OSError:
+            pass
+        config = settings()
+        if isinstance(config, str):
+            own = RUN / "config"
+            own.unlink(missing_ok=True)
+            fd = os.open(own, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            os.fchown(fd, 0, vnc.pw_gid)
+            os.fchmod(fd, 0o640)            # there can be a password in it
+            with os.fdopen(fd, "w") as out:
+                out.write(config)
+            config = own
+        self.process = subprocess.Popen(
+            ["wayvnc", "--detached", "--config", str(config), "--socket", str(CONTROL)],
+            env=env, user=vnc.pw_uid, group=vnc.pw_gid, extra_groups=["shadow"], cwd="/")
+        self.socket = socket.socket(socket.AF_UNIX)
+        for _ in range(100):
+            try:
+                self.socket.connect(str(CONTROL))
+                break
+            except OSError:
+                self.check()
+                time.sleep(0.1)
+        else:
+            sys.exit("wayvnc does not answer.")
+        self.socket.settimeout(15)
+        self.text, self.number, self.events = "", 0, []
+        # Who is watching: {number: name}. Kept here, because Debian's wayvnc crashes when it is
+        # asked (client-list) while another connection is still logging in, as VNC apps do
+        self.viewers = {}
+        self.command("event-receive")
+
+    def check(self):
+        if self.process.poll() is not None:
+            sys.exit(f"wayvnc stopped ({self.process.returncode}).")     # systemd starts us again
+
+    def receive(self):
+        """The next message; waits for it."""
+        while True:
+            self.text = self.text.lstrip()
+            try:
+                message, end = json.JSONDecoder().raw_decode(self.text)
+                self.text = self.text[end:]
+                about = message.get("params") or {}
+                if message.get("method") == "client-connected":
+                    self.viewers[about["id"]] = about.get("username")
+                elif message.get("method") == "client-disconnected":
+                    self.viewers.pop(about["id"], None)
+                return message
+            except ValueError:
+                pass
+            data = self.socket.recv(65536)
+            if not data:
+                sys.exit("wayvnc closed the connection.")
+            self.text += data.decode(errors="replace")
+
+    def command(self, method, **params):
+        self.number += 1
+        self.socket.sendall(json.dumps({"method": method, "id": self.number, "params": params}).encode())
+        while True:
+            message = self.receive()
+            if message.get("id") == self.number and "code" in message:
+                return message
+            self.events.append(message)
+
+    def waiting(self, seconds, *others):
+        """Waits for an event, for one of the others, or for some seconds. (events, others changed)"""
+        changed = False
+        if not self.events and not self.text.strip():
+            changed = bool(select.select([self.socket], [], others, seconds)[2])
+        while self.text.strip() or select.select([self.socket], [], [], 0)[0]:
+            self.events.append(self.receive())
+        events, self.events = self.events, []
+        return events, changed
+
+
+def send_away(vnc, who):
+    for number, name in list(vnc.viewers.items()):
+        # Without a name: only when Setup lets everybody in (no password yet), on the login screen
+        if not (may(name, who) if name else who == "greeter"):
+            # (should wayvnc crash on this, everybody is sent away and systemd starts us again)
+            vnc.command("client-disconnect", id=number)
+
+
+def serve():
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+    set_who("")
+    unmount()
+    vnc = Wayvnc()
+    now = None              # the session that is shown
+    # The kernel tells when another screen comes to the front
+    front = open("/sys/class/tty/tty0/active")
+    looked = time.monotonic()               # since when nothing changed
+    while True:
+        front.seek(0)
+        front.read()
+        wanted = session_in_front()
+        if wanted and wanted != now:
+            session, uid, name, kind = wanted
+            who = "greeter" if kind == "greeter" else name
+            for path in sorted(Path(f"/run/user/{uid}").glob("wayland-*")):
+                if path.suffix == ".lock" or not hand_over(path, uid, vnc.group):
+                    continue
+                set_who("")             # nobody new while it changes
+                send_away(vnc, who)
+                shown = vnc.command("attach", display=str(SCREEN)).get("code") == 0
+                unmount()               # wayvnc has its connection
+                if shown:
+                    # Its own "detached" of the old screen belongs to this change
+                    vnc.events = [e for e in vnc.events if e.get("method") != "detached"]
+                    now = wanted
+                    set_who(who)
+                    send_away(vnc, who)
+                    print(f"Shows the {'login screen' if kind == 'greeter' else 'desktop of ' + name}.", flush=True)
+                    break
+        # After a change it takes a moment before the new screen is there: then look every second
+        quiet = time.monotonic() - looked > 20
+        events, changed = vnc.waiting(1 if not quiet else 30 if now and now == wanted else 5, front)
+        if events or changed:
+            looked = time.monotonic()
+        for event in events:
+            if event.get("method") == "detached":
+                now = None
+                set_who("")
+            elif event.get("method") == "client-connected":
+                send_away(vnc, WHO.read_text())
+        vnc.check()
+
+
+def main(args):
+    if args == ["allowed"]:
+        try:
+            who = WHO.read_text()
+        except OSError:
+            who = ""
+        sys.exit(0 if may(os.environ.get("PAM_USER", ""), who) else 1)
+    if args:
+        sys.exit(__doc__)
+    serve()
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

@@ -1,0 +1,114 @@
+#!/bin/sh
+# The network of a new Pi without a cable, so Setup can be reached over VNC.
+# Runs as root (lychee-firstnet.service, turned on in the Lychee image only),
+# and only while the Pi still needs Setup.
+#
+# 1. A Wi-Fi file on the card: whoever writes the card may put
+#    lychee-wifi.txt on its boot partition (the one a computer shows, also
+#    on Windows), with the lines
+#        country = NL
+#        name = My network
+#        password = my password
+#    The Pi joins that network, and the file is removed (it holds a password).
+#
+# 2. The Pi's own Wi-Fi network: with no network after a minute, the Pi opens
+#    "Lychee-Setup" with the password "lychee-setup". Join it with a laptop,
+#    tablet or phone and open VNC at 10.42.0.1. Setup's Wi-Fi step then joins your own network, which
+#    closes this one (one Wi-Fi chip does one thing at a time); should that
+#    fail, the Pi's own network comes back.
+#
+# Everything stops once Setup has made the first person.
+#
+#   lychee-firstnet            do the above (the service)
+#   lychee-firstnet --dry-run  only say what it would do
+set -u
+
+dry=0
+[ "${1:-}" = --dry-run ] && dry=1
+here="$(dirname "$(readlink -f "$0")")"
+FILE=/boot/firmware/lychee-wifi.txt
+HOTSPOT=lychee-setup-hotspot
+STATE=/run/lychee-hotspot          # "name password" while the Pi's own network is open
+SCAN=/run/lychee-wifi-scan         # the networks nearby, seen before it opened
+PASSWORD=lychee-setup
+
+say() { echo "lychee-firstnet: $*"; }
+run() { if [ "$dry" = 1 ]; then say "would run: $*"; else "$@"; fi; }
+needed() { "$here/lychee-setup" needed; }
+# On a network: a cable or Wi-Fi that is connected (not the Pi's own network)
+online() {
+    nmcli -t -f TYPE,STATE,CONNECTION device 2>/dev/null |
+        grep -E '^(ethernet|wifi):connected:' | grep -qv ":$HOTSPOT\$"
+}
+hotspot_on() { nmcli -t -f NAME connection show --active 2>/dev/null | grep -qx "$HOTSPOT"; }
+value() {   # the value of a "key = value" line in the Wi-Fi file
+    sed -n -E "s/^[[:space:]]*$1[[:space:]]*[=:][[:space:]]*//Ip" "$FILE" | head -n 1 | tr -d '\r' |
+        sed -E 's/[[:space:]]+$//; s/^"(.*)"$/\1/'
+}
+
+wifi_file() {
+    [ -f "$FILE" ] || return 0
+    name="$(value name)"; [ -n "$name" ] || name="$(value ssid)"
+    password="$(value password)"
+    country="$(value country | tr a-z A-Z)"
+    if [ -n "$country" ]; then
+        run "$here/lychee-system" wifi-country "$country" || say "unknown country $country"
+    fi
+    run rfkill unblock wifi; run nmcli radio wifi on
+    if [ -n "$name" ] && [ ${#name} -le 32 ]; then
+        say "joining \"$name\" from $FILE"
+        run nmcli connection delete "$name" >/dev/null 2>&1
+        if [ -n "$password" ]; then
+            run nmcli connection add type wifi con-name "$name" ssid "$name" \
+                wifi-sec.key-mgmt wpa-psk wifi-sec.psk "$password" connection.autoconnect yes >/dev/null
+        else
+            run nmcli connection add type wifi con-name "$name" ssid "$name" connection.autoconnect yes >/dev/null
+        fi
+        run nmcli connection up "$name" >/dev/null 2>&1 || say "could not join \"$name\" yet"
+    else
+        say "$FILE has no network name"
+    fi
+    run rm -f "$FILE"     # it holds a password
+}
+
+open_hotspot() {
+    nmcli -t -f TYPE device 2>/dev/null | grep -qx wifi || { say "no Wi-Fi"; return 1; }
+    ssid="Lychee-Setup"
+    run rfkill unblock wifi; run nmcli radio wifi on
+    # Setup lists the networks nearby; once the chip is a network itself it sees no others
+    if [ "$dry" = 0 ]; then
+        nmcli device wifi rescan >/dev/null 2>&1; sleep 4
+        nmcli -t -e yes -f SIGNAL,SECURITY,IN-USE,SSID device wifi list > "$SCAN" 2>/dev/null
+    fi
+    say "opening the Wi-Fi network $ssid"
+    run nmcli connection delete "$HOTSPOT" >/dev/null 2>&1
+    # Channel 6: without a Wi-Fi country (a new card) the chip would pick channel
+    # 13, which many phones and laptops (iPhones, Macs) do not show
+    run nmcli device wifi hotspot ifname wlan0 con-name "$HOTSPOT" ssid "$ssid" band bg channel 6 password "$PASSWORD" >/dev/null || return 1
+    run nmcli connection modify "$HOTSPOT" connection.autoconnect no
+    [ "$dry" = 1 ] || echo "$ssid $PASSWORD" > "$STATE"
+}
+
+close_hotspot() {
+    run nmcli connection delete "$HOTSPOT" >/dev/null 2>&1
+    run rm -f "$STATE" "$SCAN"
+}
+
+needed || { close_hotspot 2>/dev/null; exit 0; }
+wifi_file
+[ "$dry" = 1 ] && { online && say "on a network" || say "no network: would open the computer's own network after a minute"; exit 0; }
+
+waited=0
+while needed; do
+    if online; then
+        waited=0
+        hotspot_on && close_hotspot
+    elif ! hotspot_on; then
+        waited=$((waited + 5))
+        # A minute to find a cable or a known network first (after a failed join: again)
+        if [ "$waited" -ge 60 ]; then open_hotspot || waited=0; fi
+    fi
+    sleep 5
+done
+close_hotspot
+say "Setup is done"

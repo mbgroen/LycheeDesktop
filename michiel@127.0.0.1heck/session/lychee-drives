@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""Does what Settings → Drives says when a USB drive, stick or memory card is
+plugged in: open it in Files, only make it ready and tell you, or nothing.
+
+The shell starts it (shell/Drives.qml) with the texts in your language as JSON
+in its only argument, and it quits when stdin closes, so it goes away with the
+shell. The choice is in ~/.config/lychee/drives.json: {"plugged": "open",
+"tell" or "nothing"}; without a file it is "tell".
+
+Drives that were there already when you logged in are left alone.
+"""
+import json
+import os
+import subprocess
+import sys
+import threading
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "apps" / "common"))
+from gi.repository import Gio, GLib   # noqa: E402
+from udisks import DriveError, UDisks, formatting_flag   # noqa: E402
+
+CHOICE = Path.home() / ".config" / "lychee" / "drives.json"
+FRESH = 30                # seconds after plugging in that a drive counts as new
+SERVICE = "org.freedesktop.Notifications"
+SERVICE_PATH = "/org/freedesktop/Notifications"
+
+texts = json.loads(sys.argv[1]) if len(sys.argv) > 1 else {}
+disks = UDisks()
+session = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+done = {}                 # drive id → volumes that were handled
+shown = {}                # notification id → (drive id, folder)
+timer = 0
+
+
+def text(key, english, value=""):
+    return texts.get(key, english).replace("%1", value)
+
+
+def choice():
+    try:
+        value = json.loads(CHOICE.read_text()).get("plugged")
+    except (OSError, ValueError, AttributeError):
+        value = None
+    return value if value in ("open", "nothing") else "tell"
+
+
+def notify(title, body, actions=()):
+    try:
+        return session.call_sync(SERVICE, SERVICE_PATH, SERVICE, "Notify", GLib.Variant(
+            "(susssasa{sv}i)", (text("app", "Drives"), 0, "drive-removable-media", title, body, list(actions), {}, -1)),
+            None, Gio.DBusCallFlags.NONE, 5000, None).unpack()[0]
+    except GLib.Error as e:
+        print("lychee-drives:", e.message, file=sys.stderr)
+        return 0
+
+
+def show(folder):
+    subprocess.Popen(["pcmanfm", folder], start_new_session=True,
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def formatting():
+    try:
+        return time.time() - formatting_flag().stat().st_mtime < 3600
+    except OSError:
+        return False
+
+
+def look():
+    """After UDisks said something: is there a new file system on a new drive?"""
+    global timer
+    timer = 0
+    try:
+        drives = disks.drives()
+    except DriveError:
+        return False
+    for gone in set(done) - {d["id"] for d in drives}:
+        del done[gone]
+    wanted = choice()
+    for drive in drives:
+        if time.time() - drive["detected"] / 1e6 > FRESH:
+            continue
+        handled = done.setdefault(drive["id"], set())
+        for volume in drive["volumes"]:
+            if volume["path"] in handled or volume["locked"]:
+                continue
+            handled.add(volume["path"])
+            if formatting() or wanted == "nothing" or volume["mount"]:
+                continue
+            name = volume["label"] or drive["model"] or text("drive", "Drive")
+            try:
+                folder = disks.mount(volume["path"])
+            except DriveError as e:
+                notify(text("failed", "%1 could not be opened", name), e.text)
+                continue
+            if wanted == "open":
+                show(folder)
+            else:
+                number = notify(text("ready", "%1 is ready to use", name), "",
+                                ("default", text("open", "Open"), "open", text("open", "Open"),
+                                 "eject", text("eject", "Eject")))
+                shown[number] = (drive["id"], name, folder)
+    return False
+
+
+def changed():
+    """UDisks sends many signals for one drive: look when it has been quiet for a moment."""
+    global timer
+    if timer:
+        GLib.source_remove(timer)
+    timer = GLib.timeout_add(700, look)
+
+
+def eject(drive_id, name):
+    try:
+        disks.eject(drive_id)
+        message = (text("out", "You can take %1 out", name), "")
+    except DriveError as e:
+        if e.code == "changed":
+            return               # it is out already
+        message = (text("stuck", "%1 cannot be ejected yet", name),
+                   text("busy", "A file or folder on it is still open.") if e.code == "busy" else e.text)
+    GLib.idle_add(lambda: notify(*message) and False)
+
+
+def on_action(_bus, _sender, _path, _interface, _signal, params):
+    number, action = params.unpack()
+    if number not in shown:
+        return
+    drive_id, name, folder = shown[number]
+    if action == "eject":        # writing the last data can take a while
+        threading.Thread(target=eject, args=(drive_id, name), daemon=True).start()
+    elif os.path.ismount(folder):
+        show(folder)
+
+
+def main():
+    loop = GLib.MainLoop()
+    disks.watch(changed)
+    session.signal_subscribe(None, SERVICE, "ActionInvoked", SERVICE_PATH, None,
+                             Gio.DBusSignalFlags.NONE, on_action)
+    GLib.io_add_watch(sys.stdin.fileno(), GLib.PRIORITY_DEFAULT, GLib.IOCondition.HUP | GLib.IOCondition.ERR,
+                      lambda *_args: loop.quit())
+    for drive in disks.drives():         # there already: not new
+        done[drive["id"]] = {v["path"] for v in drive["volumes"]}
+    loop.run()
+
+
+if __name__ == "__main__":
+    main()

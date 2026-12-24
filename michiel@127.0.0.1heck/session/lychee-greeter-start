@@ -1,0 +1,40 @@
+#!/bin/sh
+# LightDM starts this as the user lightdm, for the login screen. On the first
+# start of a Lychee Desktop image, when nobody can log in yet (Raspberry Pi
+# Imager set no user), it starts Setup instead, in a labwc of its own.
+# When Imager did set a user (through cloud-init), the login screen starts.
+dir="${LYCHEE_DIR:-/usr/share/lychee}"
+export LYCHEE_DIR="$dir"
+
+# The pointer of Raspberry Pi OS (PiXtrix) is not in Debian; Adwaita takes its place
+pointer() { [ -d /usr/share/icons/PiXtrix ] || sed -i 's/^XCURSOR_THEME=PiXtrix$/XCURSOR_THEME=Adwaita/' "$1/environment"; }
+
+# On a PC lychee-graphics starts labwc (package lychee-pc): also when the graphics chip does not work
+labwc=/usr/bin/labwc
+if ! command -v raspi-config >/dev/null && [ -x "$dir/session/lychee-graphics" ]; then
+    labwc="$dir/session/lychee-graphics"
+fi
+
+if [ -x /usr/libexec/lychee/lychee-setup ] && /usr/libexec/lychee/lychee-setup needed; then
+    # A copy of the settings that Setup may change: the keyboard layout
+    # (labwc reads its environment file again when told to reconfigure)
+    conf="${XDG_RUNTIME_DIR:-/tmp}/lychee-setup"
+    rm -rf "$conf"
+    mkdir -p "$conf"
+    cp "$dir/session/setup/"* "$conf/"
+    pointer "$conf"
+    [ -f /etc/default/keyboard ] && . /etc/default/keyboard
+    echo "XKB_DEFAULT_LAYOUT=${XKBLAYOUT:-gb}" >> "$conf/environment"
+    export LYCHEE_SETUP_CONFIG="$conf"
+    exec "$labwc" -C "$conf"
+fi
+conf="$dir/session/greeter"
+if [ ! -d /usr/share/icons/PiXtrix ] && own="$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/lychee-greeter.XXXXXX")"; then
+    cp "$conf/"* "$own/" && pointer "$own" && conf="$own"
+fi
+# Passwords are typed with the keyboard layout of the computer
+if [ -z "${XKB_DEFAULT_LAYOUT:-}" ] && [ -f /etc/default/keyboard ]; then
+    . /etc/default/keyboard
+    export XKB_DEFAULT_LAYOUT="${XKBLAYOUT:-}" XKB_DEFAULT_VARIANT="${XKBVARIANT:-}"
+fi
+exec "$labwc" -C "$conf"

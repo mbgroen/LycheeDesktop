@@ -566,7 +566,7 @@
   "pointer speed scrolling double-click left-handed touchpad key repeat tap drag right-click typing": "aanwijzer snelheid scrollen dubbelklikken linkshandig touchpad toetsherhaling tikken slepen rechtsklikken typen",
   "keys hotkeys combination": "toetsen toetscombinatie sneltoets",
   "printing ink queue": "afdrukken inkt wachtrij",
-  "wifi wi-fi internet ip address name hidden ethernet": "wifi wi-fi internet ip-adres naam verborgen ethernet",
+  "wifi wi-fi internet ip address name hidden ethernet firewall security ports block": "wifi wi-fi internet ip-adres naam verborgen ethernet firewall beveiliging poorten blokkeren",
   "ssh vnc raspberry pi connect remote desktop share folder samba smb mac windows file sharing": "ssh vnc raspberry pi connect extern bureaublad overnemen map delen samba smb mac windows bestandsdeling",
   "browser mail music video pictures pdf open with file type": "browser mail muziek video afbeeldingen pdf openen met bestandstype",
   "usb stick disk memory card eject format storage": "usb-stick schijf geheugenkaart uitwerpen formatteren opslag",
@@ -817,5 +817,15 @@
   "Use this screen": "Dit scherm gebruiken",
   "The only screen that is on stays on.": "Het enige scherm dat aan is, blijft aan.",
   "Bigger is easier to read on a small or far-away screen. ★ fits this screen.": "Groter leest makkelijker op een klein scherm of van verder weg. ★ past bij dit scherm.",
-  "Switch between the screens": "Wisselen tussen de schermen"
+  "Switch between the screens": "Wisselen tussen de schermen",
+  "Firewall": "Firewall",
+  "This computer already has a firewall that was set up outside Settings (%1). It stays as it is. To use this switch, turn that firewall off first.": "Deze computer heeft al een firewall die buiten Instellingen om is ingesteld (%1). Die blijft zoals hij is. Zet die firewall eerst uit om deze schakelaar te gebruiken.",
+  "The firewall is turned on, but it did not start. Turn it off and on again.": "De firewall staat aan, maar is niet gestart. Zet hem uit en weer aan.",
+  "On. There is also a firewall that was set up outside Settings (%1): other computers only get in when both allow it.": "Aan. Er is ook een firewall die buiten Instellingen om is ingesteld (%1): andere computers komen er alleen in als beide dat toestaan.",
+  "On. Other computers can only reach what you turned on in Remote access: %1.": "Aan. Andere computers bereiken alleen wat je bij Op afstand hebt aangezet: %1.",
+  "shared folders": "gedeelde mappen",
+  "On. Other computers cannot connect to this one. What you turn on in Remote access stays reachable.": "Aan. Andere computers kunnen geen verbinding maken met deze. Wat je bij Op afstand aanzet, blijft bereikbaar.",
+  "Stops other computers from connecting to this one, except for what you turn on in Remote access.": "Houdt verbindingen van andere computers tegen, behalve voor wat je bij Op afstand aanzet.",
+  "The firewall is on.": "De firewall staat aan.",
+  "The firewall is off.": "De firewall staat uit."
 }

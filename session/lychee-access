@@ -23,3 +23,5 @@ if python3 -I -B "$hardware" has pi; then
 else
     "$here/lychee-config" "do_$service" "$value"
 fi
+# The firewall, when it is on, lets in what is on (does nothing when it is off)
+"$here/lychee-firewall" update

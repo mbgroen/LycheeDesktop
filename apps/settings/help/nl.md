@@ -100,6 +100,7 @@ Een wifi-netwerk kies je in het **snelpaneel** rechtsboven in beeld. Deze pagina
 
 - de **naam** van de computer en zijn **adres**, met een code die je met je telefoon kunt scannen;
 - de wifi-netwerken die de computer kent: het eerste uit de lijst dat in de buurt is, wordt gebruikt; je kunt ze vergeten, of verbinden met een **verborgen netwerk**;
+- de **firewall**: houdt verbindingen van andere computers tegen. Wat je bij **Op afstand** aanzet (SSH, VNC, gedeelde mappen) blijft bereikbaar, en printers en luidsprekers blijven werken. Een server die je zelf hebt geïnstalleerd, is niet bereikbaar zolang de firewall aan staat. Heb je zelf al een firewall ingesteld? Dan blijft die zoals hij is, en werkt de schakelaar niet;
 - het **wifi-land**;
 - een **vast adres**, voor een computer die als server werkt. Met een verkeerd adres kun je alleen nog met een scherm en toetsenbord bij de computer.
 

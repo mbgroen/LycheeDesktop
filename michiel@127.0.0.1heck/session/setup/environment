@@ -1,0 +1,4 @@
+XCURSOR_THEME=PiXtrix
+XCURSOR_SIZE=24
+# A screen to show (and share over VNC) when the Pi has no monitor
+LABWC_FALLBACK_OUTPUT=NOOP-1

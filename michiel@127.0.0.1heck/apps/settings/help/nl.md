@@ -1,0 +1,177 @@
+# Hulp bij Instellingen
+
+## De weg vinden
+Instellingen begint met een overzicht van alle pagina's, in zes groepen.
+
+![Het overzicht van Instellingen](images/overview-nl.png)
+
+- **Typ wat je zoekt** in het zoekveld, bijvoorbeeld "wifi" of "wachtwoord". Enter opent het eerste resultaat.
+- Klik op een pagina om haar te openen. De andere pagina's van de groep blijven links staan.
+- Met **Alle instellingen** ga je terug naar het overzicht.
+
+Met het toetsenbord: de pijltjes kiezen een pagina, Enter opent haar, **Alt+Links** gaat terug, **Ctrl+F** zoekt en **F1** opent deze hulp. De knop **?** opent de hulp over de pagina waarop je bent.
+
+## Uiterlijk
+<!-- pages: appearance -->
+- **Thema**: kleurt de bovenbalk, het Dock, vensters en apps, met een passende achtergrond.
+- **Licht of donker**: *Automatisch* is donker van 20:00 tot 7:00.
+- **Tekstgrootte** en **Achtergrond**: het landschap van het thema, of een eigen afbeelding uit de map Afbeeldingen.
+- **Dock**: *Standaardapps terugzetten* maakt je wijzigingen aan het Dock ongedaan. Een app toevoegen of weghalen doe je met de rechtermuisknop in het Dock.
+- **Prullenmand**: kies of hij in Bestanden, in het Dock of op het bureaublad staat.
+
+![De pagina Uiterlijk](images/appearance-nl.png)
+
+## Eigen thema's
+**Kleuren veranderen…** (op de pagina Uiterlijk) maakt een eigen thema van het thema dat je nu hebt:
+
+1. Begin met de **themakleur**: schuif *Kleur*, *Sterkte* en *Helderheid*, of typ een kleurcode zoals `#B8304F`. Alle andere kleuren gaan mee.
+2. Nog niet goed? Klik op een ander bolletje en verander die kleur ook. Die gaat dan niet meer mee. *Dag* en *Nacht* laten beide landschappen zien.
+3. Typ een naam en kies **Bewaren als mijn thema**. Het thema staat naast de ingebouwde en wordt meteen gebruikt. Later veranderen? Kies weer *Kleuren veranderen…* en houd dezelfde naam.
+
+![De kleuren van een thema veranderen](images/theme-editor-nl.png)
+
+Waar de kleuren voor zijn:
+
+- **Themakleur**: knoppen en wat gekozen is. Witte tekst moet erop te lezen zijn.
+- **Donkere tint** en **lichte tint**: gekleurde tekst, en de rustige achtergrond daarachter.
+- **Lucht**, **zon** en **heuvels**: het landschap overdag. 's Nachts, in de donkere modus, heeft het eigen kleuren, met een maan.
+
+Met het kruisje op het plaatje van je thema verwijder je het.
+
+**Een thema delen**: *Het thema bewaren als bestand* maakt een themabestand dat je aan iemand kunt geven. Met **Een thema toevoegen** voeg je zo'n bestand toe. Er staan alleen een naam en kleuren in, dus proberen is veilig.
+
+## Schermen
+<!-- pages: screens -->
+Kies voor elk scherm de **resolutie**, de **grootte van tekst en knoppen** en de **draaiing**. Heb je twee schermen, sleep ze dan naar waar ze op je bureau staan, kies het **hoofdscherm** (met de bovenbalk en het Dock), of **spiegel** ze zodat beide hetzelfde tonen, bijvoorbeeld voor een beamer.
+
+Een scherm dat je aansluit werkt meteen, naast de andere en met tekst van een passende grootte (★). Wat je wijzigt, wordt **onthouden voor deze schermen**: thuis, op het werk en met een beamer kan het anders zijn. Na een wijziging wordt gevraagd of het beeld goed is; zonder antwoord wordt het na 15 seconden weer zoals het was.
+
+**Super+P**, of de toets met een scherm op een laptop, wisselt tussen de schermen naast elkaar, hetzelfde op elk scherm, alleen het andere scherm en alleen het eigen scherm. **Automatisch indelen** begint opnieuw.
+
+## Meldingen
+<!-- pages: notifications -->
+- **Niet storen**: geen pop-ups en geen geluid. Meldingen wachten in het snelpaneel rechtsboven.
+- **Op het vergrendelscherm tonen**: iedereen die het scherm ziet, kan dan de app en de titel lezen.
+- **Apps**: zet de meldingen van één app uit. Een app verschijnt hier na zijn eerste melding.
+
+## Toegankelijkheid
+<!-- pages: accessibility -->
+Maakt de computer makkelijker om te zien, te horen en op te typen.
+
+- **Zien**: hoog contrast, grotere tekst, een grotere aanwijzer en een vergrootglas: houd **Super** (de Windows-toets) ingedrukt en scroll.
+- **Luisteren**: de schermlezer Orca leest voor waar je met Tab en de pijltjes komt. Hij wordt geïnstalleerd als je hem voor het eerst aanzet.
+- **Typen**: een schermtoetsenbord; met *plaktoetsen* druk je Shift, Ctrl of Alt vóór de andere toets in plaats van tegelijk; met *trage toetsen* telt een toets pas als je hem even ingedrukt houdt.
+
+## Geluid
+<!-- pages: sound -->
+Kies waar het geluid uitkomt en welke microfoon wordt gebruikt, stel het volume en de balans tussen links en rechts in, en het volume per app zolang die speelt. Het **waarschuwingsgeluid** klinkt als er een melding binnenkomt.
+
+![De pagina Geluid](images/sound-nl.png)
+
+## Bluetooth
+<!-- pages: bluetooth -->
+**Een apparaat toevoegen:** zet het in de koppelstand (zie de handleiding ervan) en klik op **Koppel** ernaast. Vraagt het om een code, dan verschijnt de vraag rechtsboven in beeld.
+
+Een apparaat dat je al hebt, kun je verbinden of verbreken, een andere naam geven of **Vergeten**. Wil je een vergeten apparaat weer gebruiken, koppel het dan opnieuw.
+
+## Muis en toetsenbord
+<!-- pages: input -->
+Stel in hoe snel de aanwijzer beweegt en hoe snel je moet dubbelklikken, kies natuurlijk scrollen (zoals op een telefoon) en wissel de knoppen voor linkshandig gebruik. Voor het toetsenbord: hoe snel een ingedrukte toets gaat herhalen. De toetsenbord**indeling** vind je bij *Taal en regio*.
+
+Is er een **touchpad**, dan heeft die een eigen snelheid en scrolrichting: tikken om te klikken (twee vingers: rechtsklikken), tikken en slepen, hoe je rechtsklikt door hem in te drukken, negeren tijdens het typen, en uitzetten zolang er een muis is aangesloten. Scrollen doe je met twee vingers. Knijpen om te zoomen werkt in apps die dat kunnen, zoals de browser; vegen met drie of vier vingers om van venster te wisselen kan niet.
+
+**Toetsen voor helderheid, geluid en media** op een laptop of toetsenbord werken vanzelf en laten even zien wat er veranderde. De mediatoetsen bedienen wat er speelt, zoals Muziek of een video in de browser. De toets voor de vliegtuigstand zet wifi en Bluetooth uit en weer aan.
+
+## Sneltoetsen
+<!-- pages: shortcuts -->
+Klik op een sneltoets en druk de nieuwe toetsen in. **Esc** annuleert en **Backspace** zet de sneltoets uit. Gebruik Super, Ctrl of Alt samen met een andere toets. Onder **Een app starten** geef je een app een eigen sneltoets.
+
+Handige sneltoetsen: **Super+Spatie** opent Compass, **Super+D** toont het bureaublad, **Super+L** vergrendelt het scherm.
+
+## Printers
+<!-- pages: printers -->
+Printers op je netwerk of via USB worden vanzelf gevonden. Klik op **Printer toevoegen…** en dan op **Toevoegen** naast die van jou. Hier print je ook een **testpagina**, maak je een printer **standaard**, zie je de inkt en annuleer je printopdrachten.
+
+Staat hij er niet bij? Kijk of de printer aan staat, en met USB of op hetzelfde netwerk als de computer is aangesloten.
+
+## Netwerk
+<!-- pages: network -->
+Een wifi-netwerk kies je in het **snelpaneel** rechtsboven in beeld. Deze pagina toont de rest:
+
+- de **naam** van de computer en zijn **adres**, met een code die je met je telefoon kunt scannen;
+- de wifi-netwerken die de computer kent: het eerste uit de lijst dat in de buurt is, wordt gebruikt; je kunt ze vergeten, of verbinden met een **verborgen netwerk**;
+- de **firewall**: houdt verbindingen van andere computers tegen. Wat je bij **Op afstand** aanzet (SSH, VNC, gedeelde mappen) blijft bereikbaar, en printers en luidsprekers blijven werken. Een server die je zelf hebt geïnstalleerd, is niet bereikbaar zolang de firewall aan staat. Heb je zelf al een firewall ingesteld? Dan blijft die zoals hij is, en werkt de schakelaar niet;
+- het **wifi-land**;
+- een **vast adres**, voor een computer die als server werkt. Met een verkeerd adres kun je alleen nog met een scherm en toetsenbord bij de computer.
+
+## Op afstand
+<!-- pages: access -->
+- **SSH** en **VNC**: gebruik deze computer vanaf een andere computer, met een terminal of met het hele bureaublad.
+- **Mappen delen**: open een map van deze computer op een Mac of pc. Kies eerst een **wachtwoord voor delen** (een ander dan je inlogwachtwoord), dan **Kies een map…** en of anderen alleen mogen bekijken of ook bestanden mogen wijzigen.
+
+Op een Mac zie je de computer in de Finder onder *Netwerk*; in Windows typ je `\\` en de naam van de computer in de adresbalk van Verkenner.
+
+![De pagina Op afstand](images/access-nl.png)
+
+## Standaardapps
+<!-- pages: defaults -->
+Kies welke app webpagina's, e-mail, muziek, video, afbeeldingen en tekst opent. Onder **Eén bestandstype** kies je voor één soort bestand een andere app.
+
+## Schijven
+<!-- pages: drives -->
+Kies wat er gebeurt als je een USB-schijf, stick of geheugenkaart aansluit. Elke schijf kun je **Openen**, **Uitwerpen** (doe dit voordat je hem eruit haalt) of **Formatteren**.
+
+**Formatteren wist alles op de schijf** en kan niet ongedaan worden gemaakt. De schijven die de computer zelf gebruikt, worden alleen getoond.
+
+## Back-up
+<!-- pages: backup -->
+- **Nu back-up maken** kopieert je persoonlijke map naar een USB-schijf die je kiest. Bestanden die je hebt verwijderd, gaan ook uit de back-up.
+- **Terugzetten…** haalt bestanden terug. Nieuwere bestanden op de computer blijven staan.
+- **Hele systeem** kopieert alles naar een SSD of USB-schijf waarvan de computer kan starten, bijvoorbeeld om van een SD-kaart af te stappen. Alles op die schijf wordt gewist.
+
+## Gebruikers en groepen
+<!-- pages: users -->
+Voeg mensen toe, verwijder ze, wijzig namen en wachtwoorden, en zet mensen in **groepen** die extra rechten geven. Om iets te wijzigen klikt een beheerder eerst op **Ontgrendel** met het eigen wachtwoord. Een *beheerder* kan de hele computer aanpassen; een *standaardgebruiker* kan de computer gebruiken, maar niet de instellingen wijzigen.
+
+## Inloggen
+<!-- pages: system -->
+Wijzig je **wachtwoord** en kies of de computer erom vraagt bij het starten. Met *Toch om het wachtwoord vragen* start de computer vanzelf, maar met het vergrendelscherm.
+
+## Aan/uit en vergrendelen
+<!-- pages: power -->
+Kies na hoeveel tijd het scherm uitgaat, wanneer om je wachtwoord wordt gevraagd en wat de **aan/uit-knop** doet. De knop een paar seconden ingedrukt houden zet de computer altijd uit. **Super+L** vergrendelt het scherm meteen.
+
+Op een computer die een **slaapstand** heeft kies je ook na hoeveel tijd hij gaat slapen als je hem niet gebruikt; zolang er muziek of een film speelt blijft hij wakker. *Slaapstand* staat ook in Compass, het snelpaneel en het venster van de aan/uit-knop. Hij vergrendelt altijd eerst. In de slaapstand gebruikt hij heel weinig stroom en blijven je apps open, maar andere computers kunnen hem niet bereiken.
+
+Op een laptop kies je wat er gebeurt als je **de klep sluit**: slapen, vergrendelen of niets. Is er een ander scherm aangesloten, dan gaat de computer daarop door en gaat het eigen scherm van de laptop uit, tenzij je *Hetzelfde als zonder* kiest.
+
+Met een **accu** begint de pagina met hoe vol die is en hoe lang je nog kunt, en de **energiestand**: met *Energie besparen* gaat de accu langer mee, *Prestaties* is sneller. Ook de bovenbalk toont de accu, en in het snelpaneel kun je de stand wijzigen. Je wordt gewaarschuwd bij 20%, 10% en 5%; de laatste twee komen ook als **Niet storen** aanstaat. Wil je geen waarschuwingen, zet dan *Accu* uit bij Meldingen.
+
+Bij een computer zonder beeldscherm, die je via VNC gebruikt, valt er niets uit te zetten: het scherm blijft aan en vergrendelt wel op het gekozen moment.
+
+## Taal en regio
+<!-- pages: region -->
+Kies de **taal** voor menu's, datums en getallen, het **toetsenbord**, de **tijdzone** en het wifi-land. De datum en tijd zet je in de kalender onder de klok.
+
+De **Klok** is 24-uurs (14:30) of 12-uurs (2:30 PM), en de **Eerste dag van de week** is maandag, zaterdag of zondag. *Automatisch* doet wat je taal doet. Beide werken meteen: in de bovenbalk, de kalender en op het vergrendel- en inlogscherm. GNOME Agenda volgt ook de 12 of 24 uur, maar begint de week zoals je taal dat doet.
+
+## Opstarten
+<!-- pages: boot -->
+Voor wat er gebeurt als de computer start:
+
+- opstarten naar het bureaublad of naar een tekstscherm, met een plaatje of met tekst;
+- **Start vanaf**: of de computer eerst de SD-kaart, de SSD of een USB-schijf probeert;
+- de **bootloader** bijwerken, het eigen startprogramma van de computer;
+- een snellere processor (alleen met goede koeling), en extra hardware zoals een geluidskaart, infraroodontvanger of klokmodule.
+
+De meeste wijzigingen werken na een herstart.
+
+## Prestaties
+<!-- pages: performance -->
+Bekijk de temperatuur, geef USB-apparaten op een Pi 5 meer stroom (alleen met de officiële voeding van 27 W of een van 5 A), of stel een behuizingsventilator in.
+
+**Wijzigingen vergeten bij herstart** brengt de computer bij elke herstart terug naar hoe hij was, bijvoorbeeld in een klaslokaal. Alles wat je daarna bewaart, is bij de volgende herstart weg, ook documenten en foto's in je persoonlijke map. Bestanden op een USB-schijf blijven. Je zet het op dezelfde pagina weer uit; ook dat vraagt een herstart.
+
+## Over deze computer
+<!-- pages: about -->
+Het model van je computer, het geheugen en de versies van het systeem en Lychee Desktop.

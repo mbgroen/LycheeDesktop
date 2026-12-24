@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Lychee login screen
+Comment=The login screen of Lychee Desktop, or Setup on the first start; only started by LightDM
+Exec=/usr/share/lychee/session/lychee-greeter-start
+Type=Application
+X-LightDM-Session-Type=wayland

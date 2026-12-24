@@ -157,6 +157,7 @@ When you click **Start**, the Pi makes your account and logs you in.
 - **A Pi that forgets everything at restart:** set the Pi up the way you want it, install the updates, and turn on **Forget changes at restart** in Settings → Performance. From the next restart nothing that is saved on the Pi stays, also not in your home folder; use a USB drive for what you want to keep. To install updates or change something for good: turn it off on the same page, restart, make the change, and turn it on again.
 - **config.txt:** Settings → Startup has speed profiles and extra hardware. If the Pi no longer starts after a change there, put its SD card or SSD in another computer, open `config.txt` and remove the lines between the two `Lychee Desktop` marks; `config.txt.before-lychee` is the file as it was before the first change.
 - **Remote access:** VNC and SSH stay on. You can turn them off in Settings → Remote access. There you can also share folders with a Mac or PC.
+- **Firewall:** off at first. Settings → Network turns it on; what you turned on in Remote access stays reachable.
 - **The Pi's own network:** `Lychee-Setup` was only there for Setup. It does not come back.
 
 ## If something doesn't work

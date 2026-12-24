@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Runs the AirPlay helper: a small PipeWire next to the user's own, which finds
+AirPlay speakers on the network and adds them as outputs (see
+pipewire-airplay.conf). shell/Audio.qml starts this while the AirPlay switch is
+on, and stops it with the switch or the session.
+
+Macs, Apple TVs and HomePods only take AirPlay 2, which PipeWire cannot do:
+they are marked (lychee.airplay = "2") and Music and the quick panel leave them
+out.
+
+Some speakers ask for a password (a Mac or Apple TV set to "Everyone on the same
+network" with "Require password"). Music keeps those in
+~/.config/lychee/airplay-passwords, as {"Host-Name.local": "password"}, readable
+only by the user. Each is given to PipeWire with a rule for that speaker; the
+other speakers get a rule without a password. A rule for every speaker plus one
+for a password speaker would add that speaker twice, so the general rule skips
+them. When the file changes, the helper starts again with the new rules.
+"""
+
+import json
+import os
+import re
+import signal
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+BASE = HERE / "pipewire-airplay.conf"
+PASSWORDS = Path.home() / ".config" / "lychee" / "airplay-passwords"
+RUNTIME = Path(os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}")
+CONF = RUNTIME / "lychee-airplay.conf"
+HOST = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.-]*$")    # a speaker's .local name
+# Macs, Apple TVs and HomePods (the model they announce, "am="): they only let in
+# AirPlay 2 with a pairing PipeWire cannot do, and answer 403. Other AirPlay
+# speakers (receivers, AirPort Express, speakers of other makes) take AirPlay 1.
+APPLE = "~^(Mac|iMac|AppleTV|AudioAccessory)"
+
+
+def passwords():
+    try:
+        data = json.loads(PASSWORDS.read_text())
+    except (OSError, ValueError):
+        return {}
+    return {h: p for h, p in data.items() if isinstance(h, str) and HOST.match(h) and isinstance(p, str) and p}
+
+
+def write_conf(known):
+    text = BASE.read_text()
+    # Every speaker matches exactly one rule (two would add it twice):
+    # - Apple devices get a mark, lychee.airplay = "2": Music and the quick panel
+    #   leave them out
+    # - each speaker with a password gets it
+    # - all other speakers: as they are
+    rules = ['{ matches = [ { device.model = "%s" } ] actions = { create-stream = '
+             '{ stream.props = { lychee.airplay = "2" } } } }' % APPLE]
+    not_apple = 'device.model = "!%s"' % APPLE
+    for host, pw in sorted(known.items()):
+        # json.dumps gives a quoted string PipeWire's config reads the same way
+        rules.append('{ matches = [ { raop.hostname = %s %s } ] actions = { create-stream = { raop.password = %s } } }'
+                     % (json.dumps(host), not_apple, json.dumps(pw)))
+    if known:
+        hosts = "|".join(h.replace(".", "[.]") for h in sorted(known))
+        rules.append('{ matches = [ { raop.hostname = "!~^(%s)$" %s } ] actions = { create-stream = { } } }'
+                     % (hosts, not_apple))
+    else:
+        rules.append('{ matches = [ { %s } ] actions = { create-stream = { } } }' % not_apple)
+    module = "{ name = libpipewire-module-raop-discover args = { stream.rules = [ %s ] } }" % " ".join(rules)
+    text = text.replace("{ name = libpipewire-module-raop-discover }", module)
+    # Only the user may read it: it can hold passwords
+    fd = os.open(CONF, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as f:
+        f.write(text)
+
+
+def stamp():
+    try:
+        return PASSWORDS.stat().st_mtime
+    except OSError:
+        return 0
+
+
+def main():
+    child = None
+
+    def stop(*_args):
+        if child and child.poll() is None:
+            child.terminate()
+            try:
+                child.wait(3)
+            except subprocess.TimeoutExpired:
+                child.kill()
+        try:
+            CONF.unlink()
+        except OSError:
+            pass
+        sys.exit(0)
+
+    signal.signal(signal.SIGTERM, stop)
+    signal.signal(signal.SIGINT, stop)
+    signal.signal(signal.SIGHUP, stop)
+    while True:
+        seen = stamp()
+        write_conf(passwords())
+        child = subprocess.Popen(["pipewire", "-c", str(CONF)])
+        # Start again when a password is added or changed, or when PipeWire stops
+        while child.poll() is None and stamp() == seen:
+            time.sleep(1)
+        if child.poll() is None:
+            child.terminate()
+            try:
+                child.wait(5)
+            except subprocess.TimeoutExpired:
+                child.kill()        # PipeWire does not always stop when asked
+                child.wait()
+        else:
+            time.sleep(3)      # stopped by itself: wait a little before trying again
+
+
+if __name__ == "__main__":
+    main()

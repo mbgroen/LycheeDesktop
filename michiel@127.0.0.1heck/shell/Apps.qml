@@ -1,0 +1,153 @@
+pragma Singleton
+
+import QtQuick
+import Quickshell
+import Quickshell.Io
+
+// How Lychee Desktop shows well-known apps: a friendly name, our own icon and colour,
+// and extra search words. Used by the shelf and by Compass.
+// Apps that are not listed here keep their own name and icon.
+Singleton {
+    id: root
+
+    readonly property var known: ({
+        "pcmanfm":           { name: I18n.tr("Files"),       icon: Icons.folder,   tint: "#4F7BD9", words: words("files folders file manager explorer") },
+        "chromium":          { name: I18n.tr("Web"),         icon: Icons.globe,    tint: "accent",  words: words("web internet browser chromium") },
+        "org.xfce.mousepad": { name: I18n.tr("Text editor"), icon: Icons.note,     tint: "#D9A23A", words: words("text editor notepad notes mousepad") },
+        "lxterminal":        { name: I18n.tr("Terminal"),    icon: Icons.terminal, tint: "#2B3050", words: words("terminal console command shell command line") },
+        "code":              { name: "VS Code",                icon: Icons.code,     tint: "#2F7D5B", words: words("python programming code editor vscode visual studio") },
+        "geany":             { name: I18n.tr("Code"),        icon: Icons.code,     tint: "#2F7D5B", words: words("python programming code editor geany") },
+        "vlc":               { name: I18n.tr("Media"),       icon: Icons.play,     tint: "#E0784F", words: words("video music film movie media player vlc") },
+        "lychee-music":      { name: I18n.tr("Music"),       icon: Icons.music,    tint: "#D9506A", words: words("music radio stations songs albums player dlna upnp nas airplay") },
+        "lychee-pilab":      { name: "Pi Lab",                 icon: Icons.chip,     tint: "#2F7D5B", words: words("pi lab gpio pins electronics led button sensor maker") },
+        "org.gnome.Geary":   { name: I18n.tr("Mail"),        icon: Icons.mail,     tint: "#2F8FB8", words: words("mail email e-mail inbox geary icloud gmail outlook") },
+        "org.gnome.Calendar": { name: I18n.tr("Calendar"),   icon: Icons.calendar, tint: "#C9506E", words: words("calendar agenda appointments events schedule") },
+        "lychee-market":     { name: I18n.tr("Market"),      icon: Icons.store,    tint: "#6A6FD8", words: words("apps install software market store packages updates") },
+        "lychee-settings":   { name: I18n.tr("Settings"),    icon: Icons.sliders,  tint: "#5B6072", words: words("settings preferences control centre screen resolution theme language keyboard name login") }
+    })
+
+    // Tools that come with Raspberry Pi OS but that Lychee Desktop does itself,
+    // or that would undo its look: not shown in Compass and the search of the Dock.
+    // - Qt5/Qt6 settings, Openbox settings, LXSession default apps, screen settings
+    //   (lxrandr), the shutdown dialog: Settings and the top bar do this, and
+    //   lychee-theme writes the Qt, GTK and window settings again at every login
+    //   and theme change
+    // - Zutty (a terminal that needs a screen with OpenGL), Run (gui-runcmd: Compass
+    //   runs commands), the settings of Mousepad (they are in its own menu),
+    //   ImageMagick's viewer (opens with a file, not on its own)
+    readonly property var hidden: ["qt5ct", "qt6ct", "obconf", "lxsession-default-apps", "lxsession-edit",
+        "lxrandr", "pishutdown", "zutty", "gui-runcmd", "org.xfce.mousepad-settings",
+        "display-im7.q16", "display-im6.q16", "lxappearance", "lxinput"]
+    function isHidden(id) { return hidden.includes(id) || missing.includes(id) || useless.includes(id); }
+
+    // Apps for something this computer does not have
+    readonly property var useless: Computer.gpio ? [] : ["lychee-pilab"]
+
+    // Menu entries of apps that are not installed (Raspberry Pi OS ships entries for
+    // its whole menu): session/lychee-missing-apps lists them, again when apps are
+    // installed or removed
+    property var missing: []
+    Process {
+        id: missingCheck
+        command: ["python3", Theme.lycheeDir + "/session/lychee-missing-apps"]
+        stdout: StdioCollector { onStreamFinished: root.missing = text.split("\n").filter(l => l !== "") }
+    }
+    Connections {
+        target: DesktopEntries.applications
+        function onValuesChanged() { missingSoon.restart(); }
+    }
+    Timer { id: missingSoon; interval: 500; onTriggered: missingCheck.running = true }
+    Component.onCompleted: missingCheck.running = true
+
+    // The standard apps in the Dock, in this order.
+    // For code: Visual Studio Code when it is installed, otherwise Geany (lighter, always there).
+    readonly property string codeEditor: DesktopEntries.byId("code") ? "code" : "geany"
+    readonly property var standard: ["pcmanfm", "chromium", "org.xfce.mousepad", "lxterminal", codeEditor, "lychee-pilab", "lychee-music", "vlc", "org.gnome.Geary", "org.gnome.Calendar", "lychee-market"]
+
+    // The Dock of this user: ~/.config/lychee/dock, one app (desktop id) per line.
+    // No file, or "default" in it (Settings > Appearance > Reset the Dock): the standard apps.
+    property var saved: null
+    readonly property var pinned: saved ?? standard
+    // What the Dock shows: the pinned apps that are installed
+    readonly property var docked: {
+        DesktopEntries.applications.values;    // look again when apps are installed or removed
+        return pinned.filter(id => DesktopEntries.byId(id) !== null && !missing.includes(id) && !useless.includes(id));
+    }
+    FileView {
+        id: dockFile
+        path: Theme.home + "/.config/lychee/dock"
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: {
+            const t = text().trim();
+            root.saved = t === "default" ? null : t.split("\n").map(l => l.trim()).filter(l => l !== "");
+        }
+        onLoadFailed: root.saved = null
+    }
+    function save(list) {
+        saved = list;
+        dockFile.setText(list.join("\n") + "\n");
+    }
+    function isDocked(id) { return pinned.includes(id); }
+    function dock(id) { if (id && !isDocked(id)) save(pinned.concat([id])); }
+    function undock(id) { save(pinned.filter(x => x !== id)); }
+    // Put an app at place `to` of the Dock as you see it (apps that are not
+    // installed keep their place at the end, for when they come back)
+    function moveTo(id, to) {
+        const shown = docked.filter(x => x !== id);
+        shown.splice(Math.max(0, Math.min(to, shown.length)), 0, id);
+        save(shown.concat(pinned.filter(x => !shown.includes(x))));
+    }
+    // The Wastebasket at the end of the Dock: ~/.config/lychee/dock-trash says "on"
+    // (Settings > Appearance)
+    property bool dockTrash: false
+    FileView {
+        path: Theme.home + "/.config/lychee/dock-trash"
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: root.dockTrash = text().trim() === "on"
+        onLoadFailed: root.dockTrash = false
+    }
+    // The Wastebasket as an icon on the desktop: on, unless ~/.config/lychee/desktop-trash
+    // says "off" (Settings > Appearance)
+    property bool desktopTrash: true
+    FileView {
+        path: Theme.home + "/.config/lychee/desktop-trash"
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: root.desktopTrash = text().trim() !== "off"
+        onLoadFailed: root.desktopTrash = true
+    }
+
+    function reset() { saved = null; dockFile.setText("default\n"); }
+
+    // Search words in English and in the system language, so both work
+    function words(english) { const t = I18n.tr(english); return t === english ? english : english + " " + t; }
+
+    function info(id) { return known[id] ?? null; }
+
+    // Start an app. Quickshell's execute() ignores Terminal=true, so apps that
+    // live in a terminal (htop, alsamixer, mc...) would
+    // not open: those start in LXTerminal (or the system's terminal), with the
+    // field codes (%f, %U ...) left out, as nothing is opened with them.
+    function launch(entry) {
+        if (!entry) return;
+        if (!entry.runInTerminal) { entry.execute(); return; }
+        const cmd = entry.execString.replace(/\s+%[a-zA-Z]/g, "").replace(/%%/g, "%").trim();
+        Quickshell.execDetached(["sh", "-c",
+            'if command -v lxterminal >/dev/null; then exec lxterminal --command="$0"; else exec x-terminal-emulator -e sh -c "$0"; fi',
+            cmd]);
+    }
+
+    // The window app ids that count as this app: "org.xfce.mousepad" also
+    // matches a window of "mousepad"; appId is the window's own id, if known.
+    function idsFor(desktopId, appId) {
+        return [appId, desktopId, desktopId.split(".").pop()].filter(x => x).map(x => x.toLowerCase());
+    }
+
+    function tintFor(id) {
+        const k = known[id];
+        if (!k) return Theme.accent;
+        return k.tint === "accent" ? Theme.accent : k.tint;
+    }
+}

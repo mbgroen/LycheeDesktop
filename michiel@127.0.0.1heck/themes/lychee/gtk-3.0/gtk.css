@@ -1,0 +1,104 @@
+/* Lychee Desktop: GTK 3 apps (Files, Terminal, Text Editor, Chromium, …) in the
+   colours of the chosen theme. Built on the Raspberry Pi theme PiXtrix (its dark
+   colours PiXonyx in dark mode), so every widget keeps working; on top of that our colours and softer shapes.
+   Filled in by lychee-theme (@ACCENT@, @DARK@, @SOFT@, and @INK@ … for light or dark); chosen by lychee-gtk. */
+
+@import url("file:///usr/share/themes/PiXtrix/gtk-3.0/gtk-contained.css");
+@import url("file:///usr/share/themes/@BASETHEME@/gtk-3.0/gtk-colours.css");
+
+/* ---- Colours ---- */
+@define-color accent @ACCENT@;
+@define-color accent_dark @DARK@;
+@define-color accent_soft @SOFT@;
+/* Selected files, rows and text: the same soft colour as the title bars,
+   with dark text, so a selection stays calm and readable in every theme. */
+@define-color selection @SOFT@;
+
+@define-color theme_fg_color @INK@;
+@define-color theme_text_color @INK@;
+@define-color theme_bg_color @BG@;
+@define-color theme_base_color @BASE@;
+@define-color theme_selected_bg_color @selection;
+@define-color theme_selected_fg_color @DARK@;
+@define-color theme_unfocused_selected_bg_color mix(@SOFT@, @BASE@, 0.4);
+@define-color theme_unfocused_selected_fg_color @DARK@;
+@define-color theme_unfocused_fg_color @FAINT@;
+@define-color theme_unfocused_bg_color @UNFOCUS@;
+@define-color insensitive_fg_color @INSENS@;
+@define-color borders @BORDER@;
+@define-color menu_border_color @BORDER@;
+@define-color separator_color @LINE@;
+@define-color scrollbar_active @ACCENT@;
+@define-color scrollbar_slider @SLIDER@;
+@define-color scrollbar_slider_hover @FAINT@;
+@define-color switch_border_checked @ACCENT@;
+@define-color text_entry_border @BORDER@;
+@define-color text_entry_shadow transparent;
+@define-color labwc_csd_border @BORDER@;
+@define-color labwc_csd_client @BAR@;
+@define-color bar_bg_color @BAR@;
+@define-color bar_fg_color @INK@;
+
+/* ---- Fonts and shapes ---- */
+* { font-family: "Inter", "Nunito Sans", sans-serif; }
+
+button { border-radius: 8px; }
+entry, spinbutton { border-radius: 8px; }
+entry:focus, spinbutton:focus { border-color: @accent; box-shadow: inset 0 0 0 1px @accent; }
+
+button.suggested-action, button.default:focus {
+    background-image: none;
+    background-color: @accent;
+    border-color: @accent_dark;
+    color: #FFFFFF;
+}
+button.suggested-action:hover { background-color: @accent_dark; }
+
+/* Switches and check boxes in the accent colour */
+switch { border-radius: 14px; }
+switch slider { border-radius: 50%; }
+switch:checked { background-image: none; background-color: @accent; border-color: @accent; }
+check:checked, radio:checked {
+    background-image: none;
+    background-color: @accent;
+    border-color: @accent;
+    color: #FFFFFF;
+    -gtk-icon-source: -gtk-icontheme("object-select-symbolic");
+}
+radio:checked { -gtk-icon-source: -gtk-icontheme("media-record-symbolic"); }
+
+/* Sliders and progress */
+scale highlight, progressbar progress, levelbar block.filled { background-image: none; background-color: @accent; border-color: @accent; }
+
+/* Lists, sidebars and selection */
+*:selected, *:selected:focus { background-color: @selection; color: @accent_dark; }
+*:selected:backdrop { background-color: @theme_unfocused_selected_bg_color; color: @accent_dark; }
+treeview.view:selected, treeview.view:selected:focus, iconview:selected, iconview:selected:focus,
+.view:selected, .view:selected:focus, row:selected, row:selected:focus {
+    background-image: none;
+    background-color: @selection;
+    color: @accent_dark;
+}
+placessidebar row:selected, .sidebar row:selected { background-color: @accent_soft; color: @accent_dark; }
+placessidebar row:selected label, .sidebar row:selected label,
+placessidebar row:selected image, .sidebar row:selected image { color: @accent_dark; }
+
+/* Tabs: the open tab gets an accent line */
+notebook > header tab:checked { box-shadow: inset 0 -2px @accent; }
+
+/* Menus: rounded, hover in the soft accent */
+menu, .menu, .context-menu { border-radius: 8px; }
+menu menuitem:hover, .menu menuitem:hover { background-color: @accent_soft; color: @accent_dark; }
+menu menuitem:hover label, .menu menuitem:hover label { color: @accent_dark; }
+
+/* Links */
+*:link, button.link { color: @accent_dark; }
+
+/* Title bars that apps draw themselves (header bars, Chromium) */
+headerbar, .titlebar {
+    background-image: none;
+    background-color: @BAR@;
+    border-bottom: 1px solid @LINE@;
+    color: @INK@;
+}
+headerbar:backdrop, .titlebar:backdrop { background-color: @UNFOCUS@; color: @FAINT@; }

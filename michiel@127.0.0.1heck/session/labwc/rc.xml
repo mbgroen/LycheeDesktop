@@ -1,0 +1,112 @@
+<?xml version="1.0"?>
+<!-- labwc settings for the Lychee Desktop session -->
+<labwc_config>
+  <core>
+    <gap>8</gap>
+    <!-- Keep Xwayland once it runs: apps as root (GParted) are let in when the
+         session starts (labwc/autostart), and a new Xwayland would forget that -->
+    <xwaylandPersistence>yes</xwaylandPersistence>
+  </core>
+  <theme>
+    <!-- Lychee window frames, made by lychee-theme in ~/.local/share/themes/Lychee -->
+    <name>Lychee</name>
+    <!-- App icons in the title bars: the colourful Raspberry Pi ones -->
+    <icon>PiXtrix</icon>
+    <titlebar>
+      <layout>icon:iconify,max,close</layout>
+    </titlebar>
+    <dropShadows>yes</dropShadows>
+    <cornerRadius>12</cornerRadius>
+    <font place="ActiveWindow" name="Inter" size="10" weight="bold"/>
+    <font place="InactiveWindow" name="Inter" size="10" weight="bold"/>
+    <!-- The list of Alt+Tab -->
+    <font place="OnScreenDisplay" name="Inter" size="10"/>
+  </theme>
+  <keyboard>
+    <default/>
+    <!-- Compass: tap the Super (Windows/Command) key, or press Super+Space or Alt+Space -->
+    <keybind key="Super_L" onRelease="yes">
+      <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call compass toggle'"/>
+    </keybind>
+    <!-- Over VNC from a Mac, the Command key may arrive under another name. -->
+    <keybind key="Super_R" onRelease="yes">
+      <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call compass toggle'"/>
+    </keybind>
+    <keybind key="Meta_L" onRelease="yes">
+      <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call compass toggle'"/>
+    </keybind>
+    <keybind key="Meta_R" onRelease="yes">
+      <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call compass toggle'"/>
+    </keybind>
+    <!-- The power button: what Settings → Power and lock says (LockScreen.qml) -->
+    <keybind key="XF86Sleep" onRelease="yes" allowWhenLocked="yes">
+      <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call power sleep'"/>
+    </keybind>
+    <keybind key="XF86PowerOff" onRelease="yes" allowWhenLocked="yes">
+      <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call power button'"/>
+    </keybind>
+    <!-- The keys of a laptop, or of a keyboard with such keys (shell/LaptopKeys.qml). Debian's
+         labwc 0.8.3 has names of its own wrong for these, so they are all here. -->
+    <keybind key="XF86MonBrightnessUp" allowWhenLocked="yes">
+      <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call keys brightnessUp'"/>
+    </keybind>
+    <keybind key="XF86MonBrightnessDown" allowWhenLocked="yes">
+      <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call keys brightnessDown'"/>
+    </keybind>
+    <keybind key="XF86AudioRaiseVolume" allowWhenLocked="yes">
+      <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call keys volumeUp'"/>
+    </keybind>
+    <keybind key="XF86AudioLowerVolume" allowWhenLocked="yes">
+      <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call keys volumeDown'"/>
+    </keybind>
+    <keybind key="XF86AudioMute" allowWhenLocked="yes">
+      <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call keys mute'"/>
+    </keybind>
+    <keybind key="XF86AudioMicMute" allowWhenLocked="yes">
+      <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call keys micMute'"/>
+    </keybind>
+    <keybind key="XF86AudioPlay" allowWhenLocked="yes">
+      <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call keys playPause'"/>
+    </keybind>
+    <keybind key="XF86AudioPause" allowWhenLocked="yes">
+      <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call keys playPause'"/>
+    </keybind>
+    <keybind key="XF86AudioStop" allowWhenLocked="yes">
+      <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call keys stop'"/>
+    </keybind>
+    <keybind key="XF86AudioNext" allowWhenLocked="yes">
+      <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call keys next'"/>
+    </keybind>
+    <keybind key="XF86AudioPrev" allowWhenLocked="yes">
+      <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call keys previous'"/>
+    </keybind>
+    <keybind key="XF86RFKill" allowWhenLocked="yes">
+      <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call keys flight'"/>
+    </keybind>
+    <keybind key="XF86WLAN" allowWhenLocked="yes">
+      <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call keys flight'"/>
+    </keybind>
+    <!-- The key for screens (shell/Screens.qml); many laptops send Super+P instead (shortcuts.json) -->
+    <keybind key="XF86Display" allowWhenLocked="yes">
+      <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call screens next'"/>
+    </keybind>
+    <keybind key="W-space">
+      <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call compass toggle'"/>
+    </keybind>
+    <keybind key="A-space">
+      <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call compass toggle'"/>
+    </keybind>
+    <!-- Lock the screen -->
+    <keybind key="W-l">
+      <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call lock lock'"/>
+    </keybind>
+  </keyboard>
+  <mouse>
+    <default/>
+    <!-- The magnifier: hold Super and scroll (Settings → Accessibility) -->
+    <context name="All">
+      <mousebind direction="W-Up" action="Scroll"><action name="ZoomIn"/></mousebind>
+      <mousebind direction="W-Down" action="Scroll"><action name="ZoomOut"/></mousebind>
+    </context>
+  </mouse>
+</labwc_config>

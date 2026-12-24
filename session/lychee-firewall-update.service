@@ -1,0 +1,10 @@
+# Started again by lychee-firewall-changed.service
+[Unit]
+Description=Lychee Desktop: the rules of the firewall again
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+# Several changes often come together, and a service that is turned off is still stopping
+ExecStartPre=/usr/bin/sleep 1
+ExecStart=/usr/libexec/lychee/lychee-firewall update

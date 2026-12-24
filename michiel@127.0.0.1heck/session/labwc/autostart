@@ -1,0 +1,35 @@
+# Started by labwc when Lychee Desktop starts (the real session and the test window).
+
+# Remember which Wayland display and D-Bus this session uses, for tools over SSH.
+state="$HOME/.cache/lychee"
+mkdir -p "$state"
+echo "$WAYLAND_DISPLAY" > "$state/display"
+echo "$DBUS_SESSION_BUS_ADDRESS" > "$state/dbus"
+
+if [ -z "$LYCHEE_TEST" ]; then
+    # Only in the real session: let services and apps started by D-Bus or
+    # systemd find this display, set up the screens, and start the usual
+    # background helpers (password prompts, Raspberry Pi Connect and so on).
+    dbus-update-activation-environment --systemd LANG ADW_DISABLE_PORTAL QT_QPA_PLATFORMTHEME WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP DESKTOP_SESSION XCURSOR_THEME XCURSOR_SIZE &
+    systemctl --user unset-environment GTK_THEME   # left over from older versions
+    # kanshi stops at once without a settings file (Settings writes it later)
+    mkdir -p "$HOME/.config/kanshi" && touch "$HOME/.config/kanshi/config"
+    /usr/bin/kanshi &
+    # No monitor (only a virtual screen for VNC): a size that suits a VNC window
+    python3 "${LYCHEE_DIR:-/usr/share/lychee}/session/lychee-screen-size" &
+    /usr/bin/lxsession-xdg-autostart &
+    # Apps that run as root through pkexec (GParted, Raspberry Pi Imager) open their
+    # window on Xwayland; Debian's GParted does not ask for that itself, and the
+    # window never came after the password
+    command -v xhost >/dev/null && xhost +SI:localuser:root >/dev/null 2>&1 &
+    # The Wastebasket in Files, once per user (Settings > Appearance can turn it off)
+    python3 "${LYCHEE_DIR:-/usr/share/lychee}/session/lychee-files-trash" first &
+fi
+
+# LYCHEE_DIR comes from lychee-session; the test window has none
+[ -n "$LYCHEE_DIR" ] || { [ -d "$HOME/lychee/shell" ] && LYCHEE_DIR="$HOME/lychee" || LYCHEE_DIR=/usr/share/lychee; }
+export LYCHEE_DIR
+echo "$LYCHEE_DIR" > "$state/dir"
+# The shell watches these files, so they should be there (empty: the defaults)
+mkdir -p "$HOME/.config/lychee" && touch "$HOME/.config/lychee/wallpaper" "$HOME/.config/lychee/formats.json"
+qs -p "$LYCHEE_DIR/shell" > "$state/shell.log" 2>&1 &

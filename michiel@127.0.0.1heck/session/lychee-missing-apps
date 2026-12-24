@@ -1,0 +1,79 @@
+#!/usr/bin/python3
+"""Print the ids of apps whose program is not installed, one per line.
+
+Raspberry Pi OS puts menu entries for many apps in /usr/share/raspi-ui-overrides
+(calculator, archiver, LibreOffice and more), also when the app is not there; its
+own menu hides them because of TryExec. The shell (Quickshell) does not look at
+TryExec, so Compass and the Dock ask this helper which apps to leave out.
+
+For each desktop id, the entry that counts is the first one in the data
+directories (as in the menu): its TryExec, or else the first word of Exec, must be
+a program that exists.
+"""
+import os
+import shlex
+import shutil
+from pathlib import Path
+
+
+def data_dirs():
+    home = os.environ.get("XDG_DATA_HOME") or str(Path.home() / ".local/share")
+    dirs = [home] + (os.environ.get("XDG_DATA_DIRS") or "/usr/local/share:/usr/share").split(":")
+    return [os.path.expanduser(d) for d in dirs if d]
+
+
+def entry(path):
+    """TryExec and Exec of the [Desktop Entry] group."""
+    values, group = {}, ""
+    try:
+        for line in path.read_text(errors="replace").splitlines():
+            line = line.strip()
+            if line.startswith("["):
+                group = line
+            elif group == "[Desktop Entry]" and "=" in line:
+                key, value = line.split("=", 1)
+                values.setdefault(key.strip(), value.strip())
+    except OSError:
+        pass
+    return values
+
+
+def program(values):
+    if values.get("TryExec"):
+        return values["TryExec"]
+    try:
+        words = shlex.split(values.get("Exec", ""))
+    except ValueError:
+        return ""
+    # Skip "env A=B" in front of the program
+    while words and (words[0] == "env" or ("=" in words[0] and not words[0].startswith("/"))):
+        words.pop(0)
+    return words[0] if words else ""
+
+
+def exists(name):
+    if not name:
+        return True          # nothing to check: keep it
+    if name.startswith("/"):
+        return os.access(name, os.X_OK)
+    return shutil.which(name) is not None
+
+
+def main():
+    seen = set()
+    for d in data_dirs():
+        apps = Path(d) / "applications"
+        if not apps.is_dir():
+            continue
+        for path in sorted(apps.rglob("*.desktop")):
+            desktop_id = str(path.relative_to(apps))[:-len(".desktop")].replace("/", "-")
+            if desktop_id in seen:
+                continue
+            seen.add(desktop_id)
+            values = entry(path)
+            if values.get("Type", "Application") == "Application" and not exists(program(values)):
+                print(desktop_id)
+
+
+if __name__ == "__main__":
+    main()

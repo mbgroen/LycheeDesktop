@@ -1,0 +1,3 @@
+# Lets users in the sudo group turn slow keys on or off in the Settings app of
+# Lychee Desktop without a password. The helper only takes a number.
+%sudo ALL=(root) NOPASSWD: /usr/libexec/lychee/lychee-keys slow *

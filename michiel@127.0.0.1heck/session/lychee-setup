@@ -1,0 +1,167 @@
+#!/bin/sh
+# The first start of a Lychee Desktop image: what the Setup app needs root for.
+# Setup runs as the user lightdm, before anyone can log in; it may run this
+# helper through sudo (see lychee-setup.sudoers), and only while the Pi still
+# needs its first person. Once a person can log in, it refuses everything.
+#
+#   lychee-setup needed                  exit 0 when the Pi still needs Setup (no root needed)
+#   lychee-setup language nl_NL.UTF-8    language of the whole Pi        (lychee-system)
+#   lychee-setup keyboard us             keyboard layout                 (lychee-system)
+#   lychee-setup timezone Europe/Amsterdam                               (lychee-time)
+#   lychee-setup wifi-country NL         the country for Wi-Fi rules; turns Wi-Fi on
+#   lychee-setup wifi-list               the Wi-Fi networks nearby: SIGNAL:SECURITY:IN-USE:SSID
+#   lychee-setup wifi-connect SSID       join a network; the password on stdin (empty: open network)
+#   lychee-setup user NAME "Full name" THEME
+#                                        make the first person. On a Pi as Raspberry Pi's userconf does:
+#                                        the image's placeholder user gets this name, a login shell
+#                                        and the password on stdin; then the theme.
+#                                        On another computer a new user, as Debian's installer makes
+#
+#   lychee-setup screen-size 1600x900    the size of the virtual screen of a Pi without a monitor
+#                                        (for VNC; see lychee-screen-size)
+#
+#   lychee-setup --dry-run …             only print what would be done (also when Setup is not needed)
+set -eu
+
+# The themes and what a theme may be: apps/common/themes.py of the package (or of this copy)
+here="$(dirname "$(readlink -f "$0")")"
+themes="$here/../../share/lychee/apps/common/themes.py"
+[ -f "$themes" ] || themes="$here/../apps/common/themes.py"
+dry=0
+if [ "${1:-}" = --dry-run ]; then dry=1; shift; fi
+cmd="${1:-}"
+if [ $# -gt 0 ]; then shift; fi
+
+no() { echo "$1" >&2; exit 2; }
+run() {   # run a command, or only show it
+    if [ "$dry" = 1 ]; then echo "would run: $*"; else "$@"; fi
+}
+
+# Someone can log in: a user from 1000 up with a real login shell. Raspberry Pi
+# OS Lite ships a placeholder user (uid 1000) with /usr/sbin/nologin until
+# Raspberry Pi Imager (cloud-init) or userconf sets one up.
+people() {
+    awk -F: '$3 >= 1000 && $3 < 60000 && $7 !~ /(nologin|false)$/ { print $1 }' /etc/passwd
+}
+needed() { [ -z "$(people)" ]; }
+
+if [ "$cmd" = needed ]; then needed; exit; fi
+if [ "$dry" = 0 ]; then
+    [ "$(id -u)" -eq 0 ] || no "Run this with sudo."
+    needed || no "This computer is set up already."
+fi
+
+# Our other helpers, without the name of whoever ran sudo (that is lightdm)
+helper() { _h="$1"; shift; run env -u SUDO_USER -u SUDO_UID -u SUDO_GID "$here/$_h" "$@"; }
+
+wifi_on() {
+    run rfkill unblock wifi || true
+    run nmcli radio wifi on || true
+}
+
+case "$cmd" in
+  language)     helper lychee-system language "${1:-}" ;;
+  keyboard)     helper lychee-system keyboard "${1:-}" ;;
+  timezone)     helper lychee-time zone "${1:-}" ;;
+  wifi-country)
+    helper lychee-system wifi-country "${1:-}"
+    wifi_on ;;
+  wifi-list)
+    wifi_on
+    if [ "$dry" = 1 ]; then exit 0; fi
+    # The Pi is a Wi-Fi network itself (lychee-firstnet): it cannot look for
+    # others, so the list from just before it opened
+    if [ -f /run/lychee-hotspot ]; then cat /run/lychee-wifi-scan 2>/dev/null; exit 0; fi
+    nmcli device wifi rescan >/dev/null 2>&1 || true
+    sleep 2
+    # SSID last: it may hold a colon (nmcli escapes it as \:)
+    nmcli -t -e yes -f SIGNAL,SECURITY,IN-USE,SSID device wifi list ;;
+  wifi-connect)
+    ssid="${1:-}"
+    [ -n "$ssid" ] && [ ${#ssid} -le 32 ] || no "Choose a network."
+    IFS= read -r password || true
+    wifi_on
+    if [ "$dry" = 1 ]; then echo "would join the network \"$ssid\""; exit 0; fi
+    # The Pi's own network closes first: the Wi-Fi chip does one thing at a time
+    # (lychee-firstnet opens it again when joining fails)
+    if [ -f /run/lychee-hotspot ]; then
+        nmcli connection delete lychee-setup-hotspot >/dev/null 2>&1 || true
+        rm -f /run/lychee-hotspot
+        sleep 2
+    fi
+    # A connection of the system (made by root), so the new person has it too
+    if [ -n "$password" ]; then
+        nmcli --wait 45 device wifi connect "$ssid" password "$password" >/dev/null
+    else
+        nmcli --wait 45 device wifi connect "$ssid" >/dev/null
+    fi ;;
+  user)
+    name="${1:-}"; full="${2:-}"; theme="${3:-Lychee}"
+    # The same rules as Raspberry Pi's userconf
+    echo "$name" | grep -Eq '^[a-z][a-z0-9-]{0,31}$' \
+        || no "Use lower-case letters, digits and hyphens, starting with a letter, at most 32."
+    case "$name" in root|lightdm|nobody) no "Choose another user name." ;; esac
+    printf '%s' "$full" | grep -q '[:,=]' && no "The name cannot hold : , or =."
+    python3 -I -B "$themes" builtin "$theme" || no "Unknown theme."
+    IFS= read -r password || true
+    [ -n "$password" ] || no "The password cannot be empty."
+
+    first="$(getent passwd 1000 | cut -d: -f1)"
+    pi=0
+    ! python3 -I -B "$(dirname "$themes")/hardware.py" has pi || pi=1
+    [ -n "$first" ] || [ "$pi" = 0 ] || no "The computer has no user to set up (uid 1000)."
+    if [ "$name" != "$first" ] && getent passwd "$name" >/dev/null; then
+        no "This user name is taken."
+    fi
+    if [ "$pi" = 1 ]; then
+        [ -x /usr/lib/userconf-pi/userconf ] || no "userconf-pi is missing."
+        # Raspberry Pi's own way: rename the placeholder user, give it a login shell,
+        # then cancel-rename takes the SSH notice away, turns userconfig.service off
+        # and lets the Pi start to the desktop with a password (B3).
+        run /usr/lib/userconf-pi/userconf "$first" "$name" ""
+    else
+        # Debian has no placeholder: a new person, in the groups its own installer gives the
+        # first one (those that are there), who may change settings (sudo)
+        ! getent group "$name" >/dev/null || no "This user name is taken."
+        groups=""
+        for g in audio cdrom dip floppy video plugdev users netdev bluetooth lpadmin scanner sudo; do
+            ! getent group "$g" >/dev/null || groups="$groups${groups:+,}$g"
+        done
+        run useradd --create-home --shell /bin/bash --groups "$groups" "$name"
+        run "$here/lychee-config" do_boot_behaviour B3
+    fi
+    if [ "$dry" = 1 ]; then
+        echo "would set the password of $name"
+    else
+        printf '%s:%s\n' "$name" "$password" | chpasswd
+    fi
+    [ -z "$full" ] || run chfn -f "$full" "$name"
+    # VNC: the image lets you reach Setup without a password (there is nobody to
+    # log in as yet); from now on it asks for a user and password again (PAM)
+    if [ -f /etc/wayvnc/config ] && grep -q '^enable_auth=false' /etc/wayvnc/config; then
+        run sed -i 's/^enable_auth=false/enable_auth=true/' /etc/wayvnc/config
+        run systemctl try-restart --no-block wayvnc.service || true
+    fi
+    # The theme: for the login screen and for this person's desktop
+    helper lychee-system greeter-theme "$theme"
+    home="$(getent passwd "$name" | cut -d: -f6)"
+    [ "$dry" = 1 ] && home="/home/$name"
+    run install -d -o "$name" -g "$(id -gn "$name" 2>/dev/null || echo "$name")" -m 755 "$home/.config" "$home/.config/lychee"
+    if [ "$dry" = 1 ]; then
+        echo "would write $theme to $home/.config/lychee/theme"
+    else
+        echo "$theme" > "$home/.config/lychee/theme"
+        chown "$name:$(id -gn "$name")" "$home/.config/lychee/theme"
+    fi ;;
+  screen-size)
+    case "${1:-}" in 1280x720|1600x900|1920x1080|2560x1440) ;; *) no "Unknown screen size." ;; esac
+    if [ "$dry" = 1 ]; then
+        echo "would write $1 to /etc/lychee/screen-size"
+    else
+        mkdir -p /etc/lychee && echo "$1" > /etc/lychee/screen-size
+    fi ;;
+  *)
+    echo "Usage: lychee-setup [--dry-run] needed | language CODE | keyboard LAYOUT | timezone ZONE" >&2
+    echo "       | wifi-country XX | wifi-list | wifi-connect SSID | user NAME FULLNAME THEME | screen-size WxH" >&2
+    exit 2 ;;
+esac

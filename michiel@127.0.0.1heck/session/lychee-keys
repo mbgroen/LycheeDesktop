@@ -1,0 +1,241 @@
+#!/usr/bin/python3
+"""Slow keys: a key only counts when it is held down for a moment, so brushing
+past a key types nothing. labwc has no slow keys, so this sits between the
+keyboard and the desktop.
+
+    lychee-keys slow MS     hold keys for MS milliseconds (100-2000); 0 = off
+    lychee-keys run         the service itself (lychee-slowkeys.service)
+
+"slow" runs as root through sudo (see lychee-keys.sudoers), keeps the choice in
+/etc/lychee/slow-keys and starts or stops the service. The service takes each
+keyboard for itself and passes the keys on through a virtual keyboard. When it
+stops, for whatever reason, the kernel gives the keyboards back at once. It
+keeps nothing it reads, and the service has no network and no writable files.
+
+For tests: LYCHEE_KEYS_ONLY=<name> makes "run" take only the device with that name.
+"""
+
+import fcntl
+import os
+import re
+import select
+import signal
+import struct
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+CONFIG = Path("/etc/lychee/slow-keys")
+SERVICE = "lychee-slowkeys.service"
+OURS = "Lychee slow keys"
+MIN, MAX = 100, 2000
+
+EVENT = struct.Struct("llHHi")      # struct input_event: time, type, code, value
+EV_SYN, EV_KEY, EV_REL, EV_ABS, EV_MSC, EV_LED = 0, 1, 2, 3, 4, 17
+KEY_BYTES = 0x300 // 8
+KEY_ENTER, KEY_A, KEY_SPACE, BTN_MOUSE = 28, 30, 57, 0x110
+
+
+def ioc(direction, group, number, size):
+    return direction << 30 | size << 16 | ord(group) << 8 | number
+
+
+EVIOCGID = ioc(2, "E", 0x02, 8)
+EVIOCGRAB = ioc(1, "E", 0x90, 4)
+UI_DEV_CREATE, UI_DEV_DESTROY = ioc(0, "U", 1, 0), ioc(0, "U", 2, 0)
+UI_DEV_SETUP = ioc(1, "U", 3, 92)
+UI_SET = {kind: ioc(1, "U", number, 4)
+          for kind, number in (("ev", 100), (EV_KEY, 101), (EV_REL, 102), (EV_MSC, 104), (EV_LED, 105))}
+
+
+def read_bits(fd, number, size):
+    data = bytearray(size)
+    fcntl.ioctl(fd, ioc(2, "E", number, size), data)
+    return {i for i in range(size * 8) if data[i // 8] >> (i % 8) & 1}
+
+
+class SlowKeys:
+    """Which keys count, apart from the devices so it can be tested on its own."""
+
+    def __init__(self, delay):
+        self.delay = delay
+        self.waiting = {}       # key: when it counts
+        self.down = set()       # keys passed on as pressed
+
+    def key(self, code, value, now):
+        """A key goes down (1) or up (0). Returns the events to pass on."""
+        if value == 1:
+            if code not in self.down:
+                self.waiting[code] = now + self.delay
+        elif value == 0:
+            self.waiting.pop(code, None)
+            if code in self.down:
+                self.down.discard(code)
+                return [(code, 0)]
+        return []               # 2 is a repeat: the desktop repeats keys itself
+
+    def due(self, now):
+        ready = sorted((t, c) for c, t in self.waiting.items() if t <= now)
+        for _t, code in ready:
+            del self.waiting[code]
+            self.down.add(code)
+        return [(code, 1) for _t, code in ready]
+
+    def next(self):
+        return min(self.waiting.values(), default=None)
+
+
+class Keyboard:
+    def __init__(self, path, delay):
+        self.fd = os.open(path, os.O_RDWR | os.O_NONBLOCK | os.O_CLOEXEC)
+        self.out = -1
+        self.usable = self.grabbed = False
+        try:
+            name = bytearray(80)
+            fcntl.ioctl(self.fd, ioc(2, "E", 0x06, 80), name)
+            self.name = bytes(name).split(b"\0")[0].decode(errors="replace")
+            only = os.environ.get("LYCHEE_KEYS_ONLY")
+            kinds = read_bits(self.fd, 0x20, 4)
+            keys = read_bits(self.fd, 0x20 + EV_KEY, KEY_BYTES) if EV_KEY in kinds else set()
+            # Real keyboards only: no power button, remote control or mouse
+            self.usable = ({KEY_ENTER, KEY_A, KEY_SPACE} <= keys and BTN_MOUSE not in keys and EV_ABS not in kinds
+                           and not self.name.startswith(OURS) and (not only or self.name == only))
+            if not self.usable:
+                return
+            self.keys = SlowKeys(delay)
+            self.out = os.open("/dev/uinput", os.O_RDWR | os.O_NONBLOCK | os.O_CLOEXEC)
+            codes = {EV_KEY: keys}
+            for kind in (EV_REL, EV_MSC, EV_LED):
+                if kind in kinds:
+                    codes[kind] = read_bits(self.fd, 0x20 + kind, 2)
+            for kind, values in codes.items():
+                fcntl.ioctl(self.out, UI_SET["ev"], kind)
+                for code in values:
+                    fcntl.ioctl(self.out, UI_SET[kind], code)
+            ident = bytearray(8)
+            fcntl.ioctl(self.fd, EVIOCGID, ident)
+            label = f"{OURS}: {self.name}".encode()[:79]
+            fcntl.ioctl(self.out, UI_DEV_SETUP, bytes(ident) + label.ljust(80, b"\0") + struct.pack("I", 0))
+            fcntl.ioctl(self.out, UI_DEV_CREATE)
+        except OSError:
+            self.close()
+            raise
+
+    def grab(self):
+        """Take the keyboard, but not while a key is down: the desktop would
+        never see that key come up again."""
+        if not self.grabbed and not read_bits(self.fd, 0x18, KEY_BYTES):
+            fcntl.ioctl(self.fd, EVIOCGRAB, 1)
+            self.grabbed = True
+
+    def send(self, events):
+        if events:
+            os.write(self.out, b"".join(EVENT.pack(0, 0, *e) for e in [*events, (EV_SYN, 0, 0)]))
+
+    def read(self):
+        data = os.read(self.fd, EVENT.size * 64)
+        for *_t, kind, code, value in EVENT.iter_unpack(data):
+            if not self.grabbed:
+                continue        # the desktop still gets these itself
+            if kind == EV_KEY:
+                self.send([(EV_KEY, c, v) for c, v in self.keys.key(code, value, time.monotonic())])
+            elif kind == EV_REL:
+                self.send([(kind, code, value)])
+
+    def lights(self):
+        """Caps Lock and Num Lock: the desktop sets them on the virtual keyboard."""
+        data = os.read(self.out, EVENT.size * 16)
+        events = [(k, c, v) for *_t, k, c, v in EVENT.iter_unpack(data) if k == EV_LED]
+        if events:
+            os.write(self.fd, b"".join(EVENT.pack(0, 0, *e) for e in [*events, (EV_SYN, 0, 0)]))
+
+    def close(self):
+        for fd in (self.out, self.fd):
+            if fd >= 0:
+                os.close(fd)    # also ends the grab and the virtual keyboard
+        self.out = self.fd = -1
+
+
+def read_delay():
+    try:
+        value = int(CONFIG.read_text().strip())
+    except (OSError, ValueError):
+        return 0
+    return value if MIN <= value <= MAX else 0
+
+
+def serve():
+    delay = read_delay() if "LYCHEE_KEYS_DELAY" not in os.environ else int(os.environ["LYCHEE_KEYS_DELAY"])
+    if not delay:
+        return
+    signal.signal(signal.SIGTERM, lambda *_a: sys.exit(0))
+    boards, ignored, looked = {}, set(), 0.0
+    while True:
+        now = time.monotonic()
+        if now - looked >= 1:       # keyboards that were plugged in or taken out
+            looked = now
+            there = {str(p) for p in Path("/dev/input").glob("event*")}
+            ignored &= there
+            for path in there - boards.keys() - ignored:
+                try:
+                    board = Keyboard(path, delay / 1000)
+                except OSError:
+                    continue        # not ready yet: the next round
+                if board.usable:
+                    boards[path] = board
+                else:
+                    board.close()
+                    ignored.add(path)
+        for path, board in list(boards.items()):
+            try:
+                board.grab()
+                board.send([(EV_KEY, c, v) for c, v in board.keys.due(now)])
+            except OSError:
+                boards.pop(path).close()
+        times = [t for t in (b.keys.next() for b in boards.values()) if t is not None]
+        wait = max(0.0, min([looked + 1, *times]) - time.monotonic())
+        by_fd = {fd: (path, fd == b.out) for path, b in boards.items() for fd in (b.fd, b.out)}
+        for fd in select.select(list(by_fd), [], [], wait)[0]:
+            path, light = by_fd[fd]
+            if path not in boards:
+                continue
+            try:
+                boards[path].lights() if light else boards[path].read()
+            except BlockingIOError:
+                pass
+            except OSError:         # taken out
+                boards.pop(path).close()
+
+
+def fail(text, code=2):
+    print(text, file=sys.stderr)
+    sys.exit(code)
+
+
+def choose(value):
+    if os.geteuid() != 0:
+        fail("Run this with sudo.", 1)
+    if not re.fullmatch(r"[0-9]{1,4}", value) or (int(value) and not MIN <= int(value) <= MAX):
+        fail(f"Not a time: choose 0 (off) or {MIN} to {MAX} milliseconds.")
+    if int(value):
+        CONFIG.parent.mkdir(mode=0o755, exist_ok=True)
+        CONFIG.write_text(str(int(value)) + "\n")
+        CONFIG.chmod(0o644)
+        steps = [["enable", SERVICE], ["restart", SERVICE]]
+    else:
+        CONFIG.unlink(missing_ok=True)
+        steps = [["disable", "--now", SERVICE]]
+    for step in steps:
+        out = subprocess.run(["systemctl", "-q", *step], capture_output=True, text=True)
+        if out.returncode != 0:
+            fail(out.stderr.strip() or "systemctl failed", 1)
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["run"]:
+        serve()
+    elif len(sys.argv) == 3 and sys.argv[1] == "slow":
+        choose(sys.argv[2])
+    else:
+        fail(__doc__.strip())

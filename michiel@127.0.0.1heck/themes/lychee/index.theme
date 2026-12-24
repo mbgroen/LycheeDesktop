@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Lychee
+Comment=Lychee Desktop: vensters en apps in de kleuren van het gekozen thema
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Lychee

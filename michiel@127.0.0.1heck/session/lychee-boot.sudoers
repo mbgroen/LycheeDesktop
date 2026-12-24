@@ -1,0 +1,4 @@
+# Lets users in the sudo group choose the boot order and install bootloader
+# updates from the Settings app of Lychee Desktop without a password. Only these
+# exact commands are allowed.
+%sudo ALL=(root) NOPASSWD: /usr/libexec/lychee/lychee-boot order sd, /usr/libexec/lychee/lychee-boot order usb, /usr/libexec/lychee/lychee-boot firmware update, /usr/libexec/lychee/lychee-boot firmware cancel

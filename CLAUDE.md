@@ -90,6 +90,7 @@ A feature is not finished until its documentation is, in the same pull request:
   and upgrade with every way to update, without losing anything (under a minute); `… real` updates the Pi for real (sudo: Terminal tab).
 - `tools/share-test.sh` tests sharing folders with the real Samba and a test person
   (asks for the sudo password: run it in a Terminal tab).
+- `tools/firewall-test.sh [basic|switches|outside|others]` tests the firewall in containers of its own on this Mac (Docker must run; half a minute, no password).
 - `tools/close-test.sh` checks that every app really ends when its window closes;
   `… load` measures how busy Music is. New apps end with `run_app` (`lychee_app.py`).
 - `tools/overlay-test.sh` tests the overlay file system (Performance) without a restart or password;
