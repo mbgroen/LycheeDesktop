@@ -9,7 +9,6 @@ import sys
 
 code, page = sys.argv[1:3]
 to_end = "end" in sys.argv[3:]     # scrolled to the end of the page
-to_vpn = "vpn" in sys.argv[3:]     # the VPN part of Network
 show_help = page == "help"      # the Appearance page with its help open
 show_editor = page == "theme-editor"      # the Appearance page with the colours of a theme open
 page = "appearance" if show_help or show_editor else page
@@ -235,21 +234,6 @@ if to_end:
             for item in engine.rootObjects()[0].findChildren(QQuickItem):
                 if item.metaObject().className().startswith("PowerPage"):
                     item.setProperty("contentY", item.property("contentHeight") - item.height())
-        QTimer.singleShot(2500, engine, down)
-        return engine
-    settings.load_window = load_window
-if to_vpn:
-    from PySide6.QtCore import QPointF, QTimer
-    from PySide6.QtQuick import QQuickItem
-
-    def load_window(*args, load=settings.load_window):
-        engine = load(*args)
-
-        def down():
-            items = engine.rootObjects()[0].findChildren(QQuickItem)
-            scroll = next(i for i in items if i.metaObject().className().startswith("NetworkPage"))
-            title = next(i for i in items if i.property("text") == "VPN")
-            scroll.setProperty("contentY", title.mapToItem(scroll, QPointF(0, 0)).y() + scroll.property("contentY"))
         QTimer.singleShot(2500, engine, down)
         return engine
     settings.load_window = load_window

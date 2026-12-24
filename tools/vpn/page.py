@@ -1,4 +1,4 @@
-"""Clicks through the VPN part of Settings → Network, without a screen but with the real
+"""Clicks through the VPN page of Settings, without a screen but with the real
 NetworkManager. For tools/vpn-test.sh; the files are in ~/vpn."""
 import sys
 import time
@@ -9,7 +9,7 @@ from PySide6.QtCore import QEventLoop, QMetaObject, QTimer  # noqa: E402
 
 import settings  # noqa: E402
 
-sys.argv = ["settings", "--network"]
+sys.argv = ["settings", "--vpn"]
 folder = Path.home() / "vpn"
 bad = 0
 

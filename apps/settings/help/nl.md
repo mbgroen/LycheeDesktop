@@ -48,12 +48,6 @@ Een scherm dat je aansluit werkt meteen, naast de andere en met tekst van een pa
 
 **Super+P**, of de toets met een scherm op een laptop, wisselt tussen de schermen naast elkaar, hetzelfde op elk scherm, alleen het andere scherm en alleen het eigen scherm. **Automatisch indelen** begint opnieuw.
 
-## Meldingen
-<!-- pages: notifications -->
-- **Niet storen**: geen pop-ups en geen geluid. Meldingen wachten in het snelpaneel rechtsboven.
-- **Op het vergrendelscherm tonen**: iedereen die het scherm ziet, kan dan de app en de titel lezen.
-- **Apps**: zet de meldingen van één app uit. Een app verschijnt hier na zijn eerste melding.
-
 ## Toegankelijkheid
 <!-- pages: accessibility -->
 Maakt de computer makkelijker om te zien, te horen en op te typen.
@@ -100,18 +94,24 @@ Een wifi-netwerk kies je in het **snelpaneel** rechtsboven in beeld. Deze pagina
 
 - de **naam** van de computer en zijn **adres**, met een code die je met je telefoon kunt scannen;
 - de wifi-netwerken die de computer kent: het eerste uit de lijst dat in de buurt is, wordt gebruikt; je kunt ze vergeten, of verbinden met een **verborgen netwerk**;
-- de **firewall**: houdt verbindingen van andere computers tegen. Wat je bij **Op afstand** aanzet (SSH, VNC, gedeelde mappen) blijft bereikbaar, en printers en luidsprekers blijven werken. Een server die je zelf hebt geïnstalleerd, is niet bereikbaar zolang de firewall aan staat. Heb je zelf al een firewall ingesteld? Dan blijft die zoals hij is, en werkt de schakelaar niet;
-- **VPN**: stuurt je verkeer via de server van een VPN-aanbieder, of brengt je op het netwerk van je werk of je huis. Zie hieronder;
 - het **wifi-land**;
 - een **vast adres**, voor een computer die als server werkt. Met een verkeerd adres kun je alleen nog met een scherm en toetsenbord bij de computer.
 
-**Een VPN.** Download het bestand van je aanbieder (WireGuard, `.conf`, of OpenVPN, `.ovpn`) en klik op **Kies een bestand…**. Horen er losse certificaten bij? Bewaar die in dezelfde map. Klik na het toevoegen op **Verbind**; een schildje in de bovenbalk laat zien dat het aan staat. Bij WireGuard kun je alles ook **Met de hand…** invullen.
+## VPN
+<!-- pages: vpn -->
+Met een VPN gaat deze computer via de server van een VPN-aanbieder het internet op, of bereikt hij van elders het netwerk van je werk of je huis. Er kan er één tegelijk verbonden zijn.
+
+Download het bestand van je aanbieder (WireGuard, `.conf`, of OpenVPN, `.ovpn`) en klik op **Kies een bestand…**. Horen er losse certificaten bij? Bewaar die in dezelfde map. Klik na het toevoegen op **Verbind**; een schildje in de bovenbalk laat zien dat het aan staat. Bij WireGuard kun je alles ook **Met de hand…** invullen.
 
 - Opdrachten in het bestand worden nooit uitgevoerd; Instellingen zegt welke zijn weggelaten.
 - Je sleutels en wachtwoord worden zo bewaard dat alleen het systeem ze kan lezen. Het bestand kun je daarna weggooien.
 - Gaat al het verkeer door het VPN, dan gaat er niets omheen zolang het verbonden is. Valt de verbinding weg, dan gaat je verkeer weer de gewone weg.
 - Bij OpenVPN kies je of al het verkeer erdoor gaat, of alleen dat voor het netwerk van het VPN.
 - Wat je bij **Op afstand** hebt aangezet, is ook via het VPN bereikbaar. De firewall houdt de rest tegen.
+
+## Firewall
+<!-- pages: firewall -->
+De **firewall** houdt verbindingen van andere computers tegen. Wat je bij **Op afstand** aanzet (SSH, VNC, gedeelde mappen) blijft bereikbaar, en printers en luidsprekers blijven werken. Een server die je zelf hebt geïnstalleerd, is niet bereikbaar zolang de firewall aan staat. Heb je zelf al een firewall ingesteld? Dan blijft die zoals hij is, en werkt de schakelaar niet.
 
 ## Op afstand
 <!-- pages: access -->
@@ -127,6 +127,12 @@ Op een Mac zie je de computer in de Finder onder *Netwerk*; in Windows typ je `\
 Kies welke app webpagina's, e-mail, muziek, video, afbeeldingen en tekst opent. Onder **Eén bestandstype** kies je voor één soort bestand een andere app.
 
 Daaronder kies je wat er gebeurt **als je een schijf aansluit**: een melding, openen in Bestanden, of niets. De schijven zelf vind je in de app **Schijven**: openen, uitwerpen, een andere naam geven en formatteren.
+
+## Meldingen
+<!-- pages: notifications -->
+- **Niet storen**: geen pop-ups en geen geluid. Meldingen wachten in het snelpaneel rechtsboven.
+- **Op het vergrendelscherm tonen**: iedereen die het scherm ziet, kan dan de app en de titel lezen.
+- **Apps**: zet de meldingen van één app uit. Een app verschijnt hier na zijn eerste melding.
 
 ## Gebruikers en groepen
 <!-- pages: users -->

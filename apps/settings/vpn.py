@@ -1,4 +1,4 @@
-"""VPN connections for Settings → Network, through NetworkManager as the person who is logged in.
+"""VPN connections for Settings → VPN, through NetworkManager as the person who is logged in.
 
 vpnfile.py reads the provider's file. NetworkManager keeps the connection, with its keys and
 passwords, readable for root only (/etc/NetworkManager/system-connections); they go there over

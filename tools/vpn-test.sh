@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests VPN connections (Settings → Network) for real, in Docker on this Mac: one container is the
+# Tests VPN connections (Settings → VPN) for real, in Docker on this Mac: one container is the
 # computer, with systemd, NetworkManager, the firewall and the packages of this folder unpacked in
 # it; another is the router at home, a website, and the WireGuard and OpenVPN server. The keys are
 # made during the test. Nothing on the test computers changes, no password. A minute; the first

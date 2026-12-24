@@ -1,4 +1,4 @@
-"""Reads the file of a VPN provider (WireGuard .conf, OpenVPN .ovpn) for Settings → Network.
+"""Reads the file of a VPN provider (WireGuard .conf, OpenVPN .ovpn) for Settings → VPN.
 
 The file comes from somebody else, so nothing in it is trusted. We never hand it to a VPN
 program: only the options listed here are taken over, each value checked, into settings for

@@ -48,12 +48,6 @@ En ansluten skärm fungerar direkt, bredvid de andra och med passande textstorle
 
 **Super+P**, eller skärmtangenten på en bärbar, växlar mellan skärmar bredvid varandra, samma överallt, bara den andra och bara datorns egen. **Ordna automatiskt** börjar om.
 
-## Notiser
-<!-- pages: notifications -->
-- **Stör ej**: inga popup-fönster eller ljud. Meddelanden väntar i snabbpanelen uppe till höger.
-- **Visa på låsskärmen**: alla som ser skärmen kan läsa app och rubrik.
-- **Appar**: stäng av notiser för en app. En app visas här efter sin första notis.
-
 ## Hjälpmedel
 <!-- pages: accessibility -->
 Gör det lättare att se, höra och skriva.
@@ -100,18 +94,24 @@ Wifi väljer du i **snabbpanelen** uppe till höger. Den här sidan visar resten
 
 - datorns **namn** och **nätverksadress**, med en kod att skanna med telefonen;
 - kända wifi-nätverk: det första i listan i närheten används; du kan glömma dem eller ansluta till ett **dolt nätverk**;
-- **brandväggen**: hindrar andra datorer att ansluta. Det du slår på i **Fjärråtkomst** (SSH, VNC, delade mappar) går fortfarande att nå, liksom skrivare och högtalare. En server du installerat själv nås inte när brandväggen är på. Har du en egen brandvägg förblir den som den är och reglaget fungerar inte;
-- **VPN**: skickar trafiken via en leverantörs server, eller sätter dig på hemmets eller jobbets nätverk. Se nedan;
 - **Wifi-land**;
 - **Fast adress**, för en dator som är server. Med fel adress krävs skärm och tangentbord för att nå den.
 
-**Ett VPN.** Ladda ner leverantörens fil (WireGuard, `.conf`, eller OpenVPN, `.ovpn`) och klicka på **Välj en fil…**. Kommer den med separata certifikatfiler, lägg dem i samma mapp. När det lagts till, klicka på **Anslut**; en sköld i toppraden visar att det är på. Med WireGuard kan du även fylla i allt **För hand…**.
+## VPN
+<!-- pages: vpn -->
+Med VPN går datorn ut på internet via en VPN-leverantörs server, eller når jobbets eller hemmets nätverk. En i taget.
+
+Ladda ner leverantörens fil (WireGuard, `.conf`, eller OpenVPN, `.ovpn`) och klicka på **Välj en fil…**. Kommer den med separata certifikatfiler, lägg dem i samma mapp. När det lagts till, klicka på **Anslut**; en sköld i toppraden visar att det är på. Med WireGuard kan du även fylla i allt **För hand…**.
 
 - Kommandon i filen körs aldrig; Inställningar säger vilka som utelämnas.
 - Nycklar och lösenord sparas så att bara systemet kan läsa dem. Du kan sedan ta bort filen.
 - När all trafik går genom VPN:et kommer inget förbi medan det är anslutet. Bryts det går trafiken den vanliga vägen igen.
 - Med OpenVPN väljer du om all trafik går genom, eller bara trafiken till VPN:ets nätverk.
 - Det du slagit på i **Fjärråtkomst** går att nå via VPN:et. Brandväggen stoppar resten.
+
+## Brandvägg
+<!-- pages: firewall -->
+**Brandväggen** hindrar andra datorer att ansluta. Det du slår på i **Fjärråtkomst** (SSH, VNC, delade mappar) går fortfarande att nå, liksom skrivare och högtalare. En server du installerat själv nås inte när brandväggen är på. Har du en egen brandvägg förblir den som den är och reglaget fungerar inte.
 
 ## Fjärråtkomst
 <!-- pages: access -->
@@ -127,6 +127,12 @@ På Mac syns datorn i Finder under *Nätverk*; i Windows skriver du `\\` och dat
 Välj vilken app som öppnar webbsidor, e-post, musik, video, bilder och text. Under **En filtyp** väljer du en annan app för en viss typ.
 
 Därunder väljer du vad som händer när du ansluter en disk: en notis, öppna den i Filer eller ingenting. Själva diskarna finns i appen **Diskar**: öppna, mata ut, byta namn och formatera.
+
+## Notiser
+<!-- pages: notifications -->
+- **Stör ej**: inga popup-fönster eller ljud. Meddelanden väntar i snabbpanelen uppe till höger.
+- **Visa på låsskärmen**: alla som ser skärmen kan läsa app och rubrik.
+- **Appar**: stäng av notiser för en app. En app visas här efter sin första notis.
 
 ## Användare och grupper
 <!-- pages: users -->

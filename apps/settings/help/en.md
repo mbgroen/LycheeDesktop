@@ -48,12 +48,6 @@ A screen you plug in works at once, next to the others and with text of a fittin
 
 **Super+P**, or the key with a screen on a laptop, switches between the screens side by side, the same on every screen, only the other screen and only the computer's own. **Arrange automatically** starts afresh.
 
-## Notifications
-<!-- pages: notifications -->
-- **Do not disturb**: no pop-ups and no sound. Messages wait in the quick panel at the top right.
-- **Show on the lock screen**: anyone who sees the screen can then read the app and title.
-- **Apps**: turn off the notifications of one app. An app appears here after its first notification.
-
 ## Accessibility
 <!-- pages: accessibility -->
 Makes the computer easier to see, hear and type on.
@@ -100,18 +94,24 @@ You choose a Wi-Fi network in the **quick panel** at the top right of the screen
 
 - the **name** of the computer, and its **address**, with a code you can scan with your phone;
 - the Wi-Fi networks the computer knows: the first one in the list that is nearby is used; you can forget them, or join a **hidden network**;
-- the **firewall**: stops other computers from connecting to this one. What you turn on in **Remote access** (SSH, VNC, shared folders) stays reachable, and so do printers and speakers. A server that you installed yourself cannot be reached while the firewall is on. Did you set up a firewall of your own? Then it stays as it is, and the switch does not work;
-- **VPN**: sends your traffic through the server of a VPN provider, or brings you onto the network of your work or home. See below;
 - the **Wi-Fi country**;
 - a **fixed address**, for a computer that works as a server. With a wrong address you can only reach the computer again with a screen and keyboard.
 
-**A VPN.** Download the file of your provider (WireGuard, `.conf`, or OpenVPN, `.ovpn`) and click **Choose a file…**. Does it come with separate certificates? Keep them in the same folder. After adding it, click **Connect**; a shield in the top bar shows that it is on. With WireGuard you can also fill in everything **By hand…**.
+## VPN
+<!-- pages: vpn -->
+With a VPN this computer goes to the internet through the server of a VPN provider, or reaches the network of your work or home from elsewhere. One can be connected at a time.
+
+Download the file of your provider (WireGuard, `.conf`, or OpenVPN, `.ovpn`) and click **Choose a file…**. Does it come with separate certificates? Keep them in the same folder. After adding it, click **Connect**; a shield in the top bar shows that it is on. With WireGuard you can also fill in everything **By hand…**.
 
 - Commands in the file are never run; Settings says which ones it left out.
 - Your keys and password are stored so that only the system can read them. You can delete the file afterwards.
 - When all traffic goes through the VPN, nothing goes around it while it is connected. If the connection is lost, your traffic goes the ordinary way again.
 - With OpenVPN you choose whether all traffic goes through it, or only that for the network of the VPN.
 - What you turned on in **Remote access** can also be reached through the VPN. The firewall stops the rest.
+
+## Firewall
+<!-- pages: firewall -->
+The **firewall** stops other computers from connecting to this one. What you turn on in **Remote access** (SSH, VNC, shared folders) stays reachable, and so do printers and speakers. A server that you installed yourself cannot be reached while the firewall is on. Did you set up a firewall of your own? Then it stays as it is, and the switch does not work.
 
 ## Remote access
 <!-- pages: access -->
@@ -127,6 +127,12 @@ On a Mac the computer shows in the Finder under *Network*; on Windows, type `\\`
 Choose which app opens web pages, mail, music, video, pictures and text. Under **One file type** you can choose another app for one kind of file.
 
 Below that you choose what happens **when you plug in a drive**: a notification, opening it in Files, or nothing. The drives themselves are in the app **Drives**: opening, ejecting, renaming and formatting.
+
+## Notifications
+<!-- pages: notifications -->
+- **Do not disturb**: no pop-ups and no sound. Messages wait in the quick panel at the top right.
+- **Show on the lock screen**: anyone who sees the screen can then read the app and title.
+- **Apps**: turn off the notifications of one app. An app appears here after its first notification.
 
 ## Users and groups
 <!-- pages: users -->

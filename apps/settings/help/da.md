@@ -48,12 +48,6 @@ En tilsluttet skærm virker straks, ved siden af de andre og med passende teksts
 
 **Super+P**, eller skærmtasten på en bærbar, skifter mellem skærme side om side, det samme overalt, kun den anden og kun computerens egen. **Arranger automatisk** begynder forfra.
 
-## Meddelelser
-<!-- pages: notifications -->
-- **Forstyr ikke**: ingen pop op-vinduer eller lyd. Beskeder venter i hurtigpanelet øverst til højre.
-- **Vis på låseskærmen**: alle, der ser skærmen, kan læse program og titel.
-- **Programmer**: slå meddelelser fra for et program. Et program vises her efter sin første meddelelse.
-
 ## Tilgængelighed
 <!-- pages: accessibility -->
 Gør det lettere at se, høre og skrive.
@@ -100,18 +94,24 @@ Wifi vælger du i **hurtigpanelet** øverst til højre. Denne side viser resten:
 
 - computerens **navn** og **netværksadresse** med en kode, du kan scanne med telefonen;
 - kendte wifi-netværk: det første på listen i nærheden bruges; du kan glemme dem eller forbinde til et **skjult netværk**;
-- **firewallen**: forhindrer andre computere i at forbinde. Det, du slår til i **Fjernadgang** (SSH, VNC, delte mapper), kan stadig nås, ligesom printere og højttalere. En server, du selv har installeret, nås ikke, mens firewallen er slået til. Har du din egen firewall, bliver den, som den er, og kontakten virker ikke;
-- **VPN**: sender trafikken gennem en udbyders server eller sætter dig på hjemmets eller arbejdets netværk. Se nedenfor;
 - **Wifi-land**;
 - **Fast adresse** til en computer, der er server. Med forkert adresse kræves skærm og tastatur for at nå den.
 
-**Et VPN.** Hent udbyderens fil (WireGuard, `.conf`, eller OpenVPN, `.ovpn`), og klik på **Vælg en fil…**. Kommer der separate certifikatfiler med, så læg dem i samme mappe. Når det er tilføjet, klik på **Forbind**; et skjold i toplinjen viser, at det er slået til. Med WireGuard kan du også udfylde alt **Manuelt…**.
+## VPN
+<!-- pages: vpn -->
+Med et VPN går computeren på nettet via en udbyders server eller når arbejdets eller hjemmets netværk. Ét ad gangen.
+
+Hent udbyderens fil (WireGuard, `.conf`, eller OpenVPN, `.ovpn`), og klik på **Vælg en fil…**. Kommer der separate certifikatfiler med, så læg dem i samme mappe. Når det er tilføjet, klik på **Forbind**; et skjold i toplinjen viser, at det er slået til. Med WireGuard kan du også udfylde alt **Manuelt…**.
 
 - Kommandoer i filen køres aldrig; Indstillinger siger, hvilke der udelades.
 - Nøgler og adgangskode gemmes, så kun systemet kan læse dem. Du kan derefter slette filen.
 - Når al trafik går gennem VPN'et, kommer intet udenom, mens det er forbundet. Afbrydes det, går trafikken den normale vej igen.
 - Med OpenVPN vælger du, om al trafik skal gennem, eller kun trafikken til VPN'ets netværk.
 - Det, du har slået til i **Fjernadgang**, kan nås via VPN'et. Firewallen holder resten ude.
+
+## Firewall
+<!-- pages: firewall -->
+**Firewallen** forhindrer andre computere i at forbinde. Det, du slår til i **Fjernadgang** (SSH, VNC, delte mapper), kan stadig nås, ligesom printere og højttalere. En server, du selv har installeret, nås ikke, mens firewallen er slået til. Har du din egen firewall, bliver den, som den er, og kontakten virker ikke.
 
 ## Fjernadgang
 <!-- pages: access -->
@@ -127,6 +127,12 @@ På en Mac vises computeren i Finder under *Netværk*; i Windows skriver du `\\`
 Vælg, hvilket program der åbner websider, mail, musik, video, billeder og tekst. Under **Én filtype** vælger du et andet program til en bestemt type.
 
 Nedenunder vælger du, hvad der sker, når du tilslutter et drev: en meddelelse, åbn det i Filer eller ingenting. Selve drevene finder du i appen **Drev**: åbne, skubbe ud, omdøbe og formatere.
+
+## Meddelelser
+<!-- pages: notifications -->
+- **Forstyr ikke**: ingen pop op-vinduer eller lyd. Beskeder venter i hurtigpanelet øverst til højre.
+- **Vis på låseskærmen**: alle, der ser skærmen, kan læse program og titel.
+- **Programmer**: slå meddelelser fra for et program. Et program vises her efter sin første meddelelse.
 
 ## Brugere og grupper
 <!-- pages: users -->

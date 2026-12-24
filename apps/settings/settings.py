@@ -2079,10 +2079,10 @@ class About(QObject):
 
 
 # The pages, by the names in qml/Main.qml (tools/settings-nav-test.sh compares the two)
-PAGES = ("appearance", "screens", "notifications", "accessibility",
+PAGES = ("appearance", "screens", "accessibility",
          "sound", "bluetooth", "input", "shortcuts", "printers",
-         "network", "access",
-         "defaults",
+         "network", "vpn", "firewall", "access",
+         "defaults", "notifications",
          "users", "system", "power",
          "region", "boot", "performance", "about")
 

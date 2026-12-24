@@ -5,7 +5,7 @@ import Quickshell
 import Quickshell.Io
 
 // Whether a VPN is connected (NetworkManager): the shield in the top bar. Connecting is in
-// Settings → Network (apps/settings/vpn.py). nmcli tells when something changes; then we look.
+// Settings → VPN (apps/settings/vpn.py). nmcli tells when something changes; then we look.
 //
 // For testing without one: LYCHEE_VPN="Name"
 Singleton {

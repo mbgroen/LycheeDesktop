@@ -48,12 +48,6 @@ Připojená obrazovka funguje hned, vedle ostatních a s vhodnou velikostí text
 
 **Super+P** nebo klávesa obrazovky na notebooku přepíná: obrazovky vedle sebe, totéž všude, jen druhá, jen vlastní. **Uspořádat automaticky** začne znovu.
 
-## Oznámení
-<!-- pages: notifications -->
-- **Nerušit**: bez vyskakovacích oken a zvuku. Zprávy čekají v rychlém panelu vpravo nahoře.
-- **Zobrazovat na zamčené obrazovce**: kdo vidí obrazovku, přečte aplikaci a název.
-- **Aplikace**: vypněte oznámení aplikace. Aplikace se zde objeví po prvním oznámení.
-
 ## Přístupnost
 <!-- pages: accessibility -->
 Usnadňuje vidění, slyšení a psaní.
@@ -100,18 +94,24 @@ Wi-Fi volíte v **rychlém panelu** vpravo nahoře. Tato stránka ukazuje zbytek
 
 - **název** počítače a **síťovou adresu** s kódem k naskenování telefonem;
 - známé sítě Wi-Fi: používá se první dostupná ze seznamu; lze je zapomenout nebo se připojit ke **skryté síti**;
-- **firewall**: brání jiným počítačům v připojení. Co zapnete ve **Vzdáleném přístupu** (SSH, VNC, sdílené složky), zůstává dostupné, stejně jako tiskárny a reproduktory. Server nainstalovaný vámi dostupný není, dokud je firewall zapnutý. Máte vlastní firewall? Zůstane, jak je, a přepínač nefunguje;
-- **VPN**: posílá provoz přes server poskytovatele nebo vás připojí do sítě doma či v práci. Viz níže;
 - **Země Wi-Fi**;
 - **Pevná adresa** pro počítač-server. Se špatnou adresou se k němu dostanete jen s obrazovkou a klávesnicí.
 
-**VPN.** Stáhněte soubor od poskytovatele (WireGuard, `.conf`, nebo OpenVPN, `.ovpn`) a klikněte na **Vybrat soubor…**. Samostatné soubory certifikátů uložte do stejné složky. Po přidání klikněte na **Připojit**; štít v horní liště ukazuje, že je zapnutá. U WireGuard lze vše vyplnit i **Ručně…**.
+## VPN
+<!-- pages: vpn -->
+S VPN jde počítač na internet přes server poskytovatele nebo do sítě v práci či doma. Vždy jen jedna.
+
+Stáhněte soubor od poskytovatele (WireGuard, `.conf`, nebo OpenVPN, `.ovpn`) a klikněte na **Vybrat soubor…**. Samostatné soubory certifikátů uložte do stejné složky. Po přidání klikněte na **Připojit**; štít v horní liště ukazuje, že je zapnutá. U WireGuard lze vše vyplnit i **Ručně…**.
 
 - Příkazy v souboru se nikdy nespouštějí; Nastavení ukáže, které se vynechávají.
 - Klíče a heslo se ukládají tak, že je čte jen systém. Soubor pak můžete smazat.
 - Když jde veškerý provoz přes VPN, nic ji neobejde, dokud je připojena. Po výpadku jde provoz zase běžnou cestou.
 - U OpenVPN volíte, zda jde přes ni vše, nebo jen provoz do sítě VPN.
 - Co je zapnuto ve **Vzdáleném přístupu**, je dostupné i přes VPN. Zbytek zastaví firewall.
+
+## Brána firewall
+<!-- pages: firewall -->
+**Firewall** brání jiným počítačům v připojení. Co zapnete ve **Vzdáleném přístupu** (SSH, VNC, sdílené složky), zůstává dostupné, stejně jako tiskárny a reproduktory. Server nainstalovaný vámi dostupný není, dokud je firewall zapnutý. Máte vlastní firewall? Zůstane, jak je, a přepínač nefunguje.
 
 ## Vzdálený přístup
 <!-- pages: access -->
@@ -127,6 +127,12 @@ Na Macu je počítač ve Finderu v *Síti*; ve Windows napište `\\` a název po
 Zvolte aplikaci pro weby, poštu, hudbu, video, obrázky a text. V **Jeden typ souboru** vyberete jinou pro konkrétní typ.
 
 Níže zvolíte, co se stane po připojení disku: oznámení, otevření v Souborech, nebo nic. Samotné disky najdete v aplikaci **Disky**: otevření, vysunutí, přejmenování a formátování.
+
+## Oznámení
+<!-- pages: notifications -->
+- **Nerušit**: bez vyskakovacích oken a zvuku. Zprávy čekají v rychlém panelu vpravo nahoře.
+- **Zobrazovat na zamčené obrazovce**: kdo vidí obrazovku, přečte aplikaci a název.
+- **Aplikace**: vypněte oznámení aplikace. Aplikace se zde objeví po prvním oznámení.
 
 ## Uživatelé a skupiny
 <!-- pages: users -->

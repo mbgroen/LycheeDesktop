@@ -76,7 +76,7 @@ rm -f "$share/session/lychee-firstnet.service"
 install -D -m 644 "$src/session/lychee-slowkeys.service" "$root/usr/lib/systemd/system/lychee-slowkeys.service"
 rm -f "$share/session/lychee-slowkeys.service"
 
-# The firewall (Settings → Network turns it on)
+# The firewall (Settings → Firewall turns it on)
 for unit in lychee-firewall.service lychee-firewall-changed.service lychee-firewall-update.service lychee-firewall-changed.path; do
     install -D -m 644 "$src/session/$unit" "$root/usr/lib/systemd/system/$unit"
     rm -f "$share/session/$unit"

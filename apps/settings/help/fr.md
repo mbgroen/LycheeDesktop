@@ -48,12 +48,6 @@ Un écran branché fonctionne aussitôt, à côté des autres et avec une taille
 
 **Super+P**, ou la touche écran d’un portable, passe entre écrans côte à côte, le même partout, l’autre écran seul et celui de l’ordinateur seul. **Disposer automatiquement** repart de zéro.
 
-## Notifications
-<!-- pages: notifications -->
-- **Ne pas déranger** : ni fenêtres ni son. Les messages attendent dans le panneau rapide en haut à droite.
-- **Afficher sur l’écran verrouillé** : qui voit l’écran peut lire l’appli et le titre.
-- **Applis** : désactivez les notifications d’une appli. Elle apparaît ici après sa première notification.
-
 ## Accessibilité
 <!-- pages: accessibility -->
 Facilite la vue, l’écoute et la saisie.
@@ -100,18 +94,24 @@ Le Wi-Fi se choisit dans le **panneau rapide** en haut à droite. Cette page mon
 
 - le **nom** de l’ordinateur et son **adresse**, avec un code à scanner avec le téléphone ;
 - les réseaux Wi-Fi connus : le premier de la liste à proximité est utilisé ; vous pouvez les oublier ou rejoindre un **réseau masqué** ;
-- le **pare-feu** : empêche les autres ordinateurs de se connecter à celui-ci. Ce que vous activez dans **Accès à distance** (SSH, VNC, dossiers partagés) reste accessible, comme les imprimantes et haut-parleurs. Un serveur installé par vous ne l’est pas tant que le pare-feu est actif. Vous avez votre propre pare-feu ? Il reste tel quel et le bouton ne fonctionne pas ;
-- **VPN** : fait passer votre trafic par le serveur d’un fournisseur ou vous place sur le réseau du travail ou de la maison. Voir ci-dessous ;
 - le **Pays du Wi-Fi** ;
 - une **Adresse fixe**, pour un ordinateur serveur. Avec une mauvaise adresse, seuls un écran et un clavier permettent d’y accéder.
 
-**Un VPN.** Téléchargez le fichier de votre fournisseur (WireGuard, `.conf`, ou OpenVPN, `.ovpn`) et cliquez sur **Choisir un fichier…**. Des certificats séparés ? Mettez-les dans le même dossier. Après l’ajout, cliquez sur **Connecter** ; un bouclier dans la barre du haut indique qu’il est actif. Avec WireGuard, vous pouvez aussi tout remplir **À la main…**.
+## VPN
+<!-- pages: vpn -->
+Avec un VPN, l’ordinateur passe par le serveur d’un fournisseur, ou rejoint le réseau du travail ou de la maison. Un seul à la fois.
+
+Téléchargez le fichier de votre fournisseur (WireGuard, `.conf`, ou OpenVPN, `.ovpn`) et cliquez sur **Choisir un fichier…**. Des certificats séparés ? Mettez-les dans le même dossier. Après l’ajout, cliquez sur **Connecter** ; un bouclier dans la barre du haut indique qu’il est actif. Avec WireGuard, vous pouvez aussi tout remplir **À la main…**.
 
 - Les commandes du fichier ne sont jamais exécutées ; les Paramètres disent lesquelles sont ignorées.
 - Vos clés et mot de passe sont enregistrés de sorte que seul le système les lise. Vous pouvez ensuite supprimer le fichier.
 - Quand tout le trafic passe par le VPN, rien ne le contourne tant qu’il est connecté. Si la connexion tombe, le trafic reprend le chemin normal.
 - Avec OpenVPN, vous choisissez si tout le trafic y passe ou seulement celui du réseau du VPN.
 - Ce que vous avez activé dans **Accès à distance** reste joignable par le VPN. Le pare-feu bloque le reste.
+
+## Pare-feu
+<!-- pages: firewall -->
+Le **pare-feu** empêche les autres ordinateurs de se connecter à celui-ci. Ce que vous activez dans **Accès à distance** (SSH, VNC, dossiers partagés) reste accessible, comme les imprimantes et haut-parleurs. Un serveur installé par vous ne l’est pas tant que le pare-feu est actif. Vous avez votre propre pare-feu ? Il reste tel quel et le bouton ne fonctionne pas.
 
 ## Accès à distance
 <!-- pages: access -->
@@ -127,6 +127,12 @@ Sur Mac, l’ordinateur apparaît dans le Finder sous *Réseau* ; sous Windows,
 Choisissez quelle appli ouvre pages web, courriel, musique, vidéo, images et texte. Sous **Un type de fichier**, choisissez une autre appli pour un type donné.
 
 En dessous, choisissez ce qui se passe quand vous branchez un lecteur : une notification, l'ouvrir dans Fichiers ou rien. Les lecteurs eux-mêmes sont dans l'appli **Lecteurs** : ouvrir, éjecter, renommer et formater.
+
+## Notifications
+<!-- pages: notifications -->
+- **Ne pas déranger** : ni fenêtres ni son. Les messages attendent dans le panneau rapide en haut à droite.
+- **Afficher sur l’écran verrouillé** : qui voit l’écran peut lire l’appli et le titre.
+- **Applis** : désactivez les notifications d’une appli. Elle apparaît ici après sa première notification.
 
 ## Utilisateurs et groupes
 <!-- pages: users -->

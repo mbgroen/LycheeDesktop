@@ -48,12 +48,6 @@ Liitetty näyttö toimii heti, muiden vieressä ja sopivalla tekstikoolla (★).
 
 **Super+P** tai kannettavan näyttönäppäin vaihtaa: näytöt vierekkäin, sama kaikkialla, vain toinen näyttö, vain oma. **Järjestä automaattisesti** aloittaa alusta.
 
-## Ilmoitukset
-<!-- pages: notifications -->
-- **Älä häiritse**: ei ponnahduksia eikä ääntä. Viestit odottavat oikean yläkulman pikapaneelissa.
-- **Näytä lukitusnäytöllä**: näytön näkevä lukee sovelluksen ja otsikon.
-- **Sovellukset**: poista sovelluksen ilmoitukset käytöstä. Sovellus näkyy täällä ensimmäisen ilmoituksensa jälkeen.
-
 ## Esteettömyys
 <!-- pages: accessibility -->
 Helpottaa näkemistä, kuulemista ja kirjoittamista.
@@ -100,18 +94,24 @@ Wi-Fi valitaan oikean yläkulman **pikapaneelista**. Tämä sivu näyttää muun
 
 - tietokoneen **nimi** ja **verkko-osoite** sekä puhelimella skannattava koodi;
 - tunnetut Wi-Fi-verkot: ensimmäistä lähellä olevaa käytetään; voit unohtaa verkkoja tai liittyä **piilotettuun verkkoon**;
-- **palomuuri**: estää muita tietokoneita yhdistämästä. **Etäkäytössä** käyttöön otettu (SSH, VNC, jaetut kansiot) pysyy tavoitettavana, samoin tulostimet ja kaiuttimet. Itse asentamaasi palvelinta ei tavoiteta, kun muuri on päällä. Onko sinulla oma palomuuri? Se jää ennalleen, eikä kytkin toimi;
-- **VPN**: ohjaa liikenteen palveluntarjoajan palvelimen kautta tai liittää koti- tai työverkkoon. Katso alla;
 - **Wi-Fi-maa**;
 - **kiinteä osoite** palvelinkäytössä. Väärällä osoitteella pääsee vain näytöllä ja näppäimistöllä.
 
-**VPN.** Lataa tiedosto palveluntarjoajalta (WireGuard, `.conf`, tai OpenVPN, `.ovpn`) ja napsauta **Valitse tiedosto…**. Laita erilliset varmennetiedostot samaan kansioon. Lisäämisen jälkeen napsauta **Yhdistä**; yläpalkin kilpi kertoo, että se on päällä. WireGuardin voi täyttää myös **Käsin…**.
+## VPN
+<!-- pages: vpn -->
+VPN:llä tietokone menee internetiin palveluntarjoajan palvelimen kautta tai tavoittaa työ- tai kotiverkon muualta. Vain yksi kerrallaan.
+
+Lataa tiedosto palveluntarjoajalta (WireGuard, `.conf`, tai OpenVPN, `.ovpn`) ja napsauta **Valitse tiedosto…**. Laita erilliset varmennetiedostot samaan kansioon. Lisäämisen jälkeen napsauta **Yhdistä**; yläpalkin kilpi kertoo, että se on päällä. WireGuardin voi täyttää myös **Käsin…**.
 
 - Tiedoston komentoja ei koskaan suoriteta; Asetukset näyttää, mitkä jätettiin pois.
 - Avaimet ja salasana tallennetaan niin, että vain järjestelmä lukee ne. Tiedoston voi sitten poistaa.
 - Kun kaikki liikenne kulkee VPN:n kautta, mikään ei ohita sitä, kun se on yhdistetty. Katkeamisen jälkeen liikenne palaa tavalliselle reitille.
 - OpenVPN:ssä valitset, kulkeeko kaikki vai vain VPN:n verkkoon menevä.
 - **Etäkäytössä** käyttöön otettu tavoitetaan VPN:n kautta. Muun palomuuri estää.
+
+## Palomuuri
+<!-- pages: firewall -->
+**Palomuuri** estää muita tietokoneita yhdistämästä. **Etäkäytössä** käyttöön otettu (SSH, VNC, jaetut kansiot) pysyy tavoitettavana, samoin tulostimet ja kaiuttimet. Itse asentamaasi palvelinta ei tavoiteta, kun muuri on päällä. Onko sinulla oma palomuuri? Se jää ennalleen, eikä kytkin toimi.
 
 ## Etäkäyttö
 <!-- pages: access -->
@@ -127,6 +127,12 @@ Macissa tietokone näkyy Finderin *Verkossa*; Windowsissa kirjoita Resurssienhal
 Valitse sovellus verkkosivuille, sähköpostille, musiikille, videoille, kuville ja tekstille. **Yksi tiedostotyyppi** -kohdassa valitset muun tietylle tyypille.
 
 Sen alla valitset, mitä tapahtuu, kun liität aseman: ilmoitus, avaaminen Tiedostoissa tai ei mitään. Itse asemat löydät **Asemat**-sovelluksesta: avaaminen, irrottaminen, nimeäminen ja alustaminen.
+
+## Ilmoitukset
+<!-- pages: notifications -->
+- **Älä häiritse**: ei ponnahduksia eikä ääntä. Viestit odottavat oikean yläkulman pikapaneelissa.
+- **Näytä lukitusnäytöllä**: näytön näkevä lukee sovelluksen ja otsikon.
+- **Sovellukset**: poista sovelluksen ilmoitukset käytöstä. Sovellus näkyy täällä ensimmäisen ilmoituksensa jälkeen.
 
 ## Käyttäjät ja ryhmät
 <!-- pages: users -->

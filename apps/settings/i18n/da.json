@@ -499,9 +499,7 @@
   "Magnifier on or off": "Forstørrelsesglas til eller fra",
   "Screen reader on or off": "Skærmlæser til eller fra",
   "On-screen keyboard on or off": "Skærmtastatur til eller fra",
-  "Appearance and screen": "Udseende og skærm",
   "Devices": "Enheder",
-  "Apps and storage": "Programmer og lager",
   "People and security": "Personer og sikkerhed",
   "All settings": "Alle indstillinger",
   "Search settings": "Søg i indstillinger",
@@ -781,7 +779,6 @@
   "Fill in the password of the key.": "Udfyld nøglens adgangskode.",
   "There is a character in it that cannot be used.": "Der er et tegn, som ikke kan bruges.",
   "OpenVPN could not be installed: %s": "OpenVPN kunne ikke installeres: %s",
-  "wifi wi-fi internet ip address name hidden ethernet firewall security ports block vpn wireguard openvpn tunnel privacy": "wifi internet ip-adresse navn skjult ethernet firewall sikkerhed porte blokere vpn wireguard openvpn tunnel privatliv",
   "With a VPN this computer goes to the internet through the server of a VPN provider, or reaches the network of your work or home from elsewhere. One can be connected at a time.": "Med et VPN går computeren på nettet via en udbyders server eller når arbejdets eller hjemmets netværk. Ét ad gangen.",
   "connecting…": "forbinder…",
   "Turned on, but the server does not answer.": "Slået til, men serveren svarer ikke.",
@@ -816,5 +813,11 @@
   "browser mail music video pictures pdf open with file type plug in usb drive stick memory card": "browser mail musik video billeder pdf åbn med filtype tilslut usb-drev usb-nøgle hukommelseskort",
   "usb stick disk memory card eject format storage name rename partition health": "usb stik disk hukommelseskort skub ud formater lager navn omdøb partition tilstand",
   "Backup": "Sikkerhedskopi",
-  "copy restore home folder usb clone sd card ssd whole system": "kopiere gendanne hjemmemappe usb klone sd-kort ssd hele systemet"
+  "copy restore home folder usb clone sd card ssd whole system": "kopiere gendanne hjemmemappe usb klone sd-kort ssd hele systemet",
+  "Display": "Visning",
+  "What stays reachable": "Det kan stadig nås",
+  "What you turn on in Remote access, printers and speakers. A server that you installed yourself cannot be reached while the firewall is on.": "Det, du slår til under Fjernadgang, samt printere og højttalere. En server, du selv har installeret, kan ikke nås, mens firewallen er slået til.",
+  "wifi wi-fi internet ip address name hidden ethernet": "wifi internet ip-adresse navn skjult ethernet",
+  "wireguard openvpn tunnel privacy": "wireguard openvpn tunnel privatliv",
+  "security ports block": "firewall sikkerhed porte blokere"
 }

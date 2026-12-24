@@ -499,9 +499,7 @@
   "Magnifier on or off": "Lupa ligar ou desligar",
   "Screen reader on or off": "Leitor de tela ligar ou desligar",
   "On-screen keyboard on or off": "Teclado na tela ligar ou desligar",
-  "Appearance and screen": "Aparência e tela",
   "Devices": "Dispositivos",
-  "Apps and storage": "Apps e armazenamento",
   "People and security": "Pessoas e segurança",
   "All settings": "Todas as configurações",
   "Search settings": "Procurar nas configurações",
@@ -781,7 +779,6 @@
   "Fill in the password of the key.": "Preencha a senha da chave.",
   "There is a character in it that cannot be used.": "Há um carácter que não pode ser usado.",
   "OpenVPN could not be installed: %s": "Não foi possível instalar o OpenVPN: %s",
-  "wifi wi-fi internet ip address name hidden ethernet firewall security ports block vpn wireguard openvpn tunnel privacy": "wifi internet ip endereço nome oculta ethernet firewall segurança portas bloquear vpn wireguard openvpn túnel privacidade",
   "With a VPN this computer goes to the internet through the server of a VPN provider, or reaches the network of your work or home from elsewhere. One can be connected at a time.": "Com uma VPN o computador vai à internet pelo servidor de um fornecedor, ou chega à rede do trabalho ou de casa de outro lado. Só uma de cada vez.",
   "connecting…": "conectando…",
   "Turned on, but the server does not answer.": "Ligada, mas o servidor não responde.",
@@ -816,5 +813,11 @@
   "browser mail music video pictures pdf open with file type plug in usb drive stick memory card": "navegador e-mail música vídeo imagens pdf abrir com tipo de arquivo conectar unidade usb pendrive cartão memória",
   "usb stick disk memory card eject format storage name rename partition health": "pen usb disco cartão memória ejetar formatar armazenamento nome renomear partição saúde",
   "Backup": "Backup",
-  "copy restore home folder usb clone sd card ssd whole system": "cópia restaurar pasta pessoal usb clonar cartão sd ssd sistema completo"
+  "copy restore home folder usb clone sd card ssd whole system": "cópia restaurar pasta pessoal usb clonar cartão sd ssd sistema completo",
+  "Display": "Exibição",
+  "What stays reachable": "O que continua acessível",
+  "What you turn on in Remote access, printers and speakers. A server that you installed yourself cannot be reached while the firewall is on.": "O que você ativar em Acesso remoto, as impressoras e as caixas de som. Um servidor que você mesmo instalou não pode ser acessado enquanto o firewall estiver ligado.",
+  "wifi wi-fi internet ip address name hidden ethernet": "wifi internet ip endereço nome oculta ethernet",
+  "wireguard openvpn tunnel privacy": "wireguard openvpn túnel privacidade",
+  "security ports block": "firewall segurança portas bloquear"
 }
