@@ -42,6 +42,17 @@ def ended(m, seconds):
     return None
 
 
+def back(m):
+    """Back to the last page of the installer. A machine that has stopped first wants a reset."""
+    m.ask("stop")
+    m.ask("set-action", reboot="reset")
+    m.ask("system_reset")
+    time.sleep(1)
+    m.ask("set-action", reboot="shutdown")
+    monitor(m, "loadvm done")
+    m.buffer = b""
+
+
 def look(m, name):
     m.picture(name)
     code, text = m.run(LOOK, 8)
@@ -100,9 +111,7 @@ def main():
                 m.picture(f"slow-{number}-end")
             times.append(took)
             say(f"      restart {number}: {took:.1f} seconds")
-            m.ask("stop")
-            monitor(m, "loadvm done")
-            m.buffer = b""
+            back(m)
     except iso.Stop as error:
         iso.check(False, str(error))
     finally:
