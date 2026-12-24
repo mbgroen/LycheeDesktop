@@ -9,15 +9,46 @@ import libcalamares
 
 SCRIPT = "/usr/share/lychee-installer/lychee-installed"
 NETWORKS = "etc/NetworkManager/system-connections"
-DUTCH = {
-    "Making the computer start Lychee": "De computer Lychee laten starten",
-    "Lychee could not be made ready to start.": "Lychee kon niet startklaar worden gemaakt.",
+STEP = "Making the computer start Lychee"
+FAILED = "Lychee could not be made ready to start."
+# per language: the name of the step and what is said when it fails
+TEXTS = {
+    "nl": ("De computer Lychee laten starten",
+           "Lychee kon niet startklaar worden gemaakt."),
+    "cs": ("Nastavuje se spouštění Lychee",
+           "Lychee se nepodařilo připravit ke spuštění."),
+    "da": ("Gør computeren klar til at starte Lychee",
+           "Lychee kunne ikke gøres klar til start."),
+    "de": ("Der Computer wird auf den Start von Lychee eingerichtet",
+           "Lychee konnte nicht startklar gemacht werden."),
+    "es": ("Preparando el arranque de Lychee",
+           "No se pudo preparar Lychee para arrancar."),
+    "fi": ("Laitetaan tietokone käynnistämään Lychee",
+           "Lycheetä ei voitu tehdä käynnistysvalmiiksi."),
+    "fr": ("Préparation du démarrage de Lychee",
+           "Impossible de préparer le démarrage de Lychee."),
+    "it": ("Preparazione dell'avvio di Lychee",
+           "Non è stato possibile preparare l'avvio di Lychee."),
+    "nb": ("Gjør datamaskinen klar til å starte Lychee",
+           "Lychee kunne ikke gjøres klar til start."),
+    "pl": ("Przygotowywanie uruchamiania Lychee",
+           "Nie udało się przygotować Lychee do uruchomienia."),
+    "pt_BR": ("Preparando a inicialização do Lychee",
+              "Não foi possível preparar o Lychee para iniciar."),
+    "pt": ("A preparar o arranque do Lychee",
+           "Não foi possível preparar o Lychee para arrancar."),
+    "sv": ("Gör datorn redo att starta Lychee",
+           "Lychee kunde inte göras redo att starta."),
 }
 
 
 def _(text):
-    languages = libcalamares.utils.gettext_languages()
-    return DUTCH[text] if languages and languages[0].startswith("nl") else text
+    for code in libcalamares.utils.gettext_languages() or []:    # "pt_BR" before "pt"
+        code = code.split(".")[0].split("@")[0]
+        for name in (code, code.split("_")[0]):
+            if name in TEXTS:
+                return TEXTS[name][(STEP, FAILED).index(text)]
+    return text
 
 
 def pretty_name():

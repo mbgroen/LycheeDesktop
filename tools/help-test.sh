@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Tests on the Pi the help of every app: the button, the topics and pictures, English,
-# Dutch and the fallback to English (German), all without a network. Off-screen, with its
+# Dutch, German, Finnish and the fallback to English (Japanese), all without a network. Off-screen, with its
 # own copy of the code, headless labwc, D-Bus session, HOME and runtime folder.
 # Pictures of the help window go to shots/help-*.png.
 #
@@ -25,7 +25,7 @@ timeout -k 5 200 dbus-run-session -- bash -c '
   for i in $(seq 30); do d=$(ls $XDG_RUNTIME_DIR | grep -m1 "^wayland-[0-9]*$"); [ -n "$d" ] && break; sleep 0.2; done
   export WAYLAND_DISPLAY=$d QT_QPA_PLATFORM=wayland
   wlr-randr --output HEADLESS-1 --custom-mode 1200x800 >/dev/null 2>&1
-  for app in $apps; do for lang in en nl de; do
+  for app in $apps; do for lang in en nl de fi ja; do
       LANGUAGE=$lang timeout 40 unshare --map-current-user --net python3 -B $there/check.py $there $app $there/out 2>>$there/errors.log || echo "FAIL $app $lang: did not finish"
   done; done
   kill $labwc' < /dev/null 2>/dev/null
