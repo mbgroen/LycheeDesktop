@@ -132,6 +132,7 @@ A feature is not finished until its documentation is, in the same pull request:
 - The USB stick for PCs is in `installer/` (design: §5.5), built by `tools/build-iso.sh`. `.github/workflows/iso.yml` builds it and
   installs it in virtual machines (`tools/iso-test.py`) for a pull request that changes it and for a release; its screenshots are downloads of the run.
   A push cancels a run that is still busy. A new page or file of the stick only: `installer/live`, which `lychee-installed` removes again.
+- `tools/restart-test.py` restarts the stick many times in a virtual machine (Linux with KVM, so on GitHub) and looks what a slow restart waits for.
 - `tools/boot-look.sh` makes the pictures and fonts of the start menu and start picture of a PC (`boot/`, in Docker) after a change of the logo or landscape.
 
 ## Saving tokens

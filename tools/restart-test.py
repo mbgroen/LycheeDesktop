@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Restarts the installer for PCs many times in a row, to find a restart that hangs.
 
-    tools/restart-test.py <the.iso> <folder for logs> [--minutes 20] [--console]
+    tools/restart-test.py <the.iso> <folder for logs> [--minutes 20] [--slow 10] [--console]
 
 It installs once in a virtual machine, as tools/iso-test.py does, and freezes the machine at
 the last page of the installer. From there it goes on again and again: Done without Restart
-now, wait, restart. When a restart takes too long it looks inside, at what it waits for.
+now, wait, restart. When a restart takes longer than --slow seconds (normal
+is one or two) it looks inside, at what it waits for, and keeps that in slow-<number>.txt.
 --console starts the kernel without the menu, with the log of the kernel on a second serial port.
 """
 import argparse
@@ -19,12 +20,6 @@ spec = importlib.util.spec_from_file_location("iso_test", Path(__file__).with_na
 iso = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(iso)
 say = iso.say
-SLOW_AFTER = 10     # seconds; a restart normally takes one or two
-LOOK = ("systemctl list-jobs --no-pager; echo =====; ps axo pid,ppid,stat,etimes,wchan:32,user,unit:40,args; echo =====; "
-        "journalctl -b --no-pager -o short-monotonic | tail -n 120; echo =====; "
-        "for p in $(ps axo pid=,stat= | awk '$2 ~ /D/ {print $1}'); do echo \"$p $(cat /proc/$p/comm)\"; cat /proc/$p/stack; done")
-
-
 def monitor(m, line):
     text = m.ask("human-monitor-command", **{"command-line": line})
     if text.strip():
@@ -55,9 +50,11 @@ def back(m):
 
 def look(m, name):
     m.picture(name)
-    code, text = m.run(LOOK, 8)
+    code, text = m.run(iso.WAITS, 8)
     say(f"      the shell inside {'answers' if code is not None else 'does not answer'}")
     (m.out / f"{name}.txt").write_text(text)
+    if not m.ask("query-status")["running"]:
+        return
     for key in "9wt":       # the kernel: everything on the console, what is blocked, all tasks
         m.key("alt", "sysrq", key)
         time.sleep(1)
@@ -69,6 +66,7 @@ def main():
     parser.add_argument("iso", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--minutes", type=float, default=20)
+    parser.add_argument("--slow", type=float, default=10)
     parser.add_argument("--console", action="store_true")
     args = parser.parse_args()
     out = args.out.resolve()
@@ -100,13 +98,13 @@ def main():
             m.until("! pgrep -x calamares", 30, "Done closes the installer")
             time.sleep(number % 4 * 5)      # the test waited 15 seconds; a person can be faster
             m.run("systemctl --no-block reboot", 3)
-            took = ended(m, SLOW_AFTER)
+            took = ended(m, args.slow)
             if took is None:
                 hung += 1
                 start = time.monotonic()
                 look(m, f"slow-{number}")
                 more = ended(m, 200)
-                took = SLOW_AFTER + time.monotonic() - start
+                took = args.slow + time.monotonic() - start
                 say(f"SLOW  restart {number}: " + (f"{took:.0f} seconds" if more is not None else f"not after {took:.0f} seconds"))
                 m.picture(f"slow-{number}-end")
             times.append(took)

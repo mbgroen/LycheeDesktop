@@ -9,22 +9,59 @@ concurrency:
   group: restart
   cancel-in-progress: true
 jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Build the packages
+        run: |
+          version="$(cat packaging/VERSION)~$(date -u +%Y%m%d%H%M).$(git rev-parse --short HEAD)"
+          sh packaging/build.sh "$version" build
+          df -h /
+
+      - name: Build the ISO
+        run: |
+          docker run --rm --privileged -v "$PWD:/src" debian:trixie \
+            sh /src/tools/build-iso.sh "/src/$(ls build/lychee-desktop_*_all.deb)" /src/build/iso
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iso
+          path: |
+            build/iso/*.iso
+            build/iso/*.sha256
+          compression-level: 0
+          retention-days: 7
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-log
+          path: |
+            build/iso/build.log
+            build/iso/packages.txt
+          if-no-files-found: ignore
+          retention-days: 7
+
   restart:
+    needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
         nr: [1, 2, 3, 4, 5, 6]
-        console: ["", "--console"]
+        console: ["--slow 10", "--slow 2.5"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: iso
           path: iso
-          run-id: 51452582337
-          github-token: ${{ github.token }}
       - run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends qemu-system-x86 qemu-utils ovmf libarchive-tools
@@ -33,7 +70,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: restart-${{ matrix.nr }}${{ matrix.console }}
+          name: restart-${{ matrix.nr }}-${{ strategy.job-index }}
           path: |
             out/*.png
             out/*.txt

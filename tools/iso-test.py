@@ -57,6 +57,12 @@ def check(good, what, more=""):
     return good
 
 
+# What a restart waits for: the jobs of systemd, every process, the log, and processes stuck in the kernel
+WAITS = ("systemctl list-jobs --no-pager; echo =====; ps axo pid,ppid,stat,etimes,wchan:32,user,unit:40,args; echo =====; "
+         "journalctl -b --no-pager -o short-monotonic | tail -n 120; echo =====; "
+         "for p in $(ps axo pid=,stat= | awk '$2 ~ /D/ {print $1}'); do echo \"$p $(cat /proc/$p/comm)\"; cat /proc/$p/stack; done")
+
+
 class Stop(Exception):
     """The test cannot go on."""
 
@@ -235,6 +241,15 @@ class Machine:
         except subprocess.TimeoutExpired:
             return False
 
+    def turns_off(self, action, what):
+        """Restarts or turns off (action), and keeps what it waits for when that takes long."""
+        self.run(f"systemctl --no-block {action}", 5)
+        if not self.ended(20):
+            say(f"      {what}: slow, see waits.txt")
+            self.picture("waits")
+            (self.out / "waits.txt").write_text(self.out_of(WAITS, 20))
+        return check(self.ended(70), what)
+
     def stop(self):
         if self.process.poll() is None:
             self.process.kill()
@@ -330,8 +345,7 @@ def set_up(m):
         check(code == 0, f"Setup: {step}", text)
     code, text = m.run(f"echo lychee1 | {helper} user tester 'Test Person' Lychee", 60)
     check(code == 0, "Setup: the first person", text)
-    m.run("systemctl --no-block reboot", 5)
-    check(m.ended(90), "it restarts")
+    m.turns_off("reboot", "it restarts")
 
 
 def log_in(m):
@@ -343,6 +357,8 @@ def log_in(m):
     m.picture("desktop")
     calm(m, "desktop")
     check("nl_NL" in m.out_of("cat /etc/default/locale"), "in the chosen language")
+    stops = m.out_of("runuser -u tester -- env XDG_RUNTIME_DIR=/run/user/$(id -u tester) systemctl --user show -P TimeoutStopUSec mpris-proxy xdg-document-portal")
+    check(stops.split() == ["3s", "3s"], "a program that hangs does not hold up a restart (session/lychee-stop.conf)", stops)
 
 
 # ---- the tests ----------------------------------------------------------------------
@@ -385,8 +401,9 @@ def finish(m, restart):
     if not restart:
         m.until("! pgrep -x calamares", 30, "Done closes the installer")
         check(not m.ended(15) and m.run("true")[0] == 0, "without Restart now, the stick stays on")
-        m.run("systemctl --no-block reboot", 5)
-    check(m.ended(90), "Restart now restarts" if restart else "the stick turns off for the restart")
+        m.turns_off("reboot", "the stick turns off for the restart")
+    else:
+        check(m.ended(90), "Restart now restarts")
 
 
 def whole(args, firmware):
@@ -409,10 +426,7 @@ def whole(args, firmware):
         m.stop()
         m = Machine(args.out, disk, firmware)
         log_in(m)
-        m.run("systemctl --no-block poweroff", 5)
-        if not check(m.ended(90), "the computer turns off"):
-            m.picture("not-off")
-            (args.out / "not-off.txt").write_text(m.out_of("systemctl list-jobs --no-pager; journalctl -b --no-pager | tail -n 60", 20))
+        m.turns_off("poweroff", "the computer turns off")
     finally:
         m.stop()
 
@@ -439,8 +453,7 @@ def beside(args):
         m = Machine(args.out, disk, "uefi", args.iso)
         open_installer(m)
         install(m, choose_beside)
-        m.run("systemctl --no-block reboot", 5)
-        check(m.ended(90), "the stick turns off for the restart")
+        m.turns_off("reboot", "the stick turns off for the restart")
         m.stop()
         m = Machine(args.out, disk, "uefi")
         installed(m, "uefi")

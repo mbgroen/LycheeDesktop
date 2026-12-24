@@ -80,6 +80,12 @@ rm -f "$share/session/lychee-slowkeys.service"
 install -D -m 644 "$src/session/lychee-keyring.conf" "$root/usr/lib/systemd/user/gnome-keyring-daemon.service.d/lychee.conf"
 rm -f "$share/session/lychee-keyring.conf"
 
+# Restarting does not wait for programs that hang while they stop
+for unit in mpris-proxy xdg-document-portal; do
+    install -D -m 644 "$src/session/lychee-stop.conf" "$root/usr/lib/systemd/user/$unit.service.d/lychee-stop.conf"
+done
+rm -f "$share/session/lychee-stop.conf"
+
 # VNC on a PC (Settings → Remote access turns it on)
 install -D -m 644 "$src/session/lychee-vnc.service" "$pc/usr/lib/systemd/system/lychee-vnc.service"
 install -D -m 644 "$src/session/lychee-vnc.sysusers" "$pc/usr/lib/sysusers.d/lychee-vnc.conf"
