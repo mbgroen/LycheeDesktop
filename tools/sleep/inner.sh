@@ -38,6 +38,7 @@ unlock() {   # the first key of a new pretend keyboard is sometimes lost
     echo "FAIL  could not unlock"; bad=1
 }
 finish() {   # finish: stop everything, and show what the shell complained about
+    kill -9 $shell; sleep 1; ok "nothing stays behind when the shell stops" "$(mine 'gdbus monitor')" ""
     stop; kill $labwc $logind
     grep -E "TypeError|ReferenceError|(Sleep|LockScreen|lock)\.qml.*(rror|arning)" $out/shell.log | grep -v "No such file" | sort | uniq -c | head
     tail -n 5 $out/logind.log

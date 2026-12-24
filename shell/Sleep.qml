@@ -162,7 +162,10 @@ Scope {
     }
     Process {
         id: lidMoves
-        command: ["gdbus", "monitor", "--system", "--dest", "org.freedesktop.UPower", "--object-path", "/org/freedesktop/UPower"]
+        // cat stops when the shell does, and then gdbus too
+        command: ["sh", "-c", "gdbus monitor --system --dest org.freedesktop.UPower --object-path /org/freedesktop/UPower & "
+                  + "trap 'kill $!' EXIT; trap exit TERM INT; cat > /dev/null"]
+        stdinEnabled: true
         running: Computer.lid
         stdout: SplitParser {
             onRead: line => {
