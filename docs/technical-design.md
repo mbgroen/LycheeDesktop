@@ -96,11 +96,12 @@ What takes the place of the packages Debian does not have (the dependencies of `
 
 The scripts choose by looking whether PiXtrix is there, so on a Pi nothing changes.
 
-**labwc 0.8.3 is new enough to start and use Lychee**; our session files are for 0.20. What it does not know, it skips:
+**labwc 0.8.3 is new enough to start and use Lychee**; our session files are for 0.20. What it does not know, it skips. So `lychee-labwc` asks `labwc --version`, and gives a labwc older than 0.20 another way to do the same; on a Pi nothing changes. `tools/windows-test.sh` checks that both do the same.
 
-- *Show desktop* does nothing (no `ToggleShowDesktop`).
-- Snapping up or down after left or right gives half a screen, not a quarter (no `combine`).
-- Title bars have one soft colour instead of a gradient, and the list of Alt+Tab is not in our style (other names in `themerc`).
+- *Show desktop* (no `ToggleShowDesktop`): the shell minimises the windows and brings them back, `shell/Windows.qml`.
+- Snapping to a quarter (no `combine`): the quarters are regions, and the shortcut looks where the window is (`If` with `tiled` and `tiled_region`). An `If` inside another is not possible there, so they stand in a row.
+- The list of Alt+Tab: `themerc` has the old names of the settings too, and the list shows the name of the app and the title. The chosen window has a border in the text colour, without the soft colour behind it, and there are no app icons.
+- What stays different: title bars have one soft colour instead of a gradient, and dragging a window into a corner gives no quarter (the shortcuts do).
 - It does not start where it cannot make a socket for Xwayland; only a test needed that.
 
 **NetworkManager and Wi-Fi.** Installing `network-manager` does not touch a connection in `/etc/network/interfaces`, where Debian's installer puts it: NetworkManager leaves such a card alone (*unmanaged*), so Wi-Fi goes on working but Lychee shows none. `install.sh` therefore runs `lychee-netmove` (package `lychee-pc`). It moves only what is certain to work the same: a cable or Wi-Fi card that gets its address by itself, Wi-Fi with a WPA password or without one. Anything else (a fixed address, a bridge, WEP, commands of its own) stays, and it says so. It checks that NetworkManager reads the name and password the same way before it changes the file, and keeps the old one as `interfaces.before-lychee`. The move happens at the next restart, so an SSH connection does not break off during the install. `tools/netmove-test.py` tests it.

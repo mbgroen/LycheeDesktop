@@ -19,6 +19,8 @@
     <cornerRadius>12</cornerRadius>
     <font place="ActiveWindow" name="Inter" size="10" weight="bold"/>
     <font place="InactiveWindow" name="Inter" size="10" weight="bold"/>
+    <!-- The list of Alt+Tab -->
+    <font place="OnScreenDisplay" name="Inter" size="10"/>
   </theme>
   <keyboard>
     <default/>

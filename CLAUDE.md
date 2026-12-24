@@ -106,6 +106,8 @@ A feature is not finished until its documentation is, in the same pull request:
   (`desktop-layout-test.js`), then dragging with a pretend mouse off-screen on the Pi.
 - Testing keys in Files (pcmanfm) off-screen with `wtype` is unreliable: let the user try it.
 - `tools/keys-test.sh` tests the laptop keys and touchpad settings off-screen (`ON=docker`: also the key bindings, with `wtype`).
+- `tools/windows-test.sh [snap|desktop]` tests the shortcuts for windows (halves, quarters, Show the desktop) off-screen, the same on labwc 0.8.3 (`ON=pc` or
+  `ON=docker`) and 0.20 (the Pi, which borrows `wtype` from the container: Docker must run).
 - `tools/formats-test.sh` pictures the clock (24/12 hours) and first day of the week everywhere, off-screen.
 - `tools/login-test.sh` uses the login screen off-screen with one, three and many people, light and dark, with pretend
   keys and clicks (two minutes; pictures in `shots/login/`).
