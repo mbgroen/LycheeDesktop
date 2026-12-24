@@ -174,6 +174,6 @@ Scope {
     }
     Timer { id: watchAgain; interval: 5000; onTriggered: if (Computer.lid) { lidMoves.running = true; lidNow.running = true; } }
 
-    readonly property string status: "can=" + can + " going=" + going + " idle=" + idle + " lid=" + (closed ? "closed" : "open")
+    readonly property string status: "can=" + can + " going=" + going + " idle=" + idle + " lid=" + (!lidKnown ? "unknown" : closed ? "closed" : "open")
         + " external=" + external + " screens=" + Quickshell.screens.map(s => s.name).join("+") + " does=" + lidDoes
 }

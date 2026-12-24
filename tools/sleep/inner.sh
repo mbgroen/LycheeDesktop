@@ -26,7 +26,9 @@ screen() {   # screen <variables…>: labwc with those screens
     python3 $tools/logind.py $out 2>> $out/logind.log & logind=$!
     sleep 1
 }
-start() { echo "$1" > $c/lock.json; qs -p $code/shell >> $out/shell.log 2>&1 & shell=$!; sleep 6; }
+start() { echo "$1" > $c/lock.json; qs -p $code/shell >> $out/shell.log 2>&1 & shell=$!; sleep 5
+    # a slow computer needs longer; a Pi has no lid to know about
+    for i in $(seq 20); do ipc power status | grep -qE "can=false|lid=(open|closed)" && break; sleep 0.5; done; sleep 1; }
 stop() {
     kill $shell $(mine swayidle) $(mine "gdbus monitor") 2>/dev/null; wait $shell 2>/dev/null
     kill $(mine "qs -p $code/shell/lock.qml") 2>/dev/null; sleep 0.5

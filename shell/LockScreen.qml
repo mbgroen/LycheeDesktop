@@ -106,7 +106,8 @@ Scope {
     // and lets it sleep when the lid closes, whatever Settings says
     Process {
         command: ["systemd-inhibit", "--what=handle-power-key:handle-suspend-key:handle-lid-switch", "--who=Lychee Desktop",
-                  "--why=The power button and the lid do what Settings says", "sleep", "infinity"]
+                  "--why=The power button and the lid do what Settings says", "cat"]
+        stdinEnabled: true     // cat stops when the shell does, so nothing stays blocked after logging out
         running: !Quickshell.env("LYCHEE_TEST")
     }
 

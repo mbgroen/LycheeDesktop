@@ -2,7 +2,8 @@
 # Tests sleep and the lid off-screen, with a pretend logind and UPower (tools/sleep/logind.py):
 # every way to sleep, that the lock screen really shows before it sleeps, and the lid with and
 # without another screen. The computer itself stays awake. It has its own copy of the code,
-# headless labwc, buses, HOME and runtime folder. The parts run at the same time: a minute.
+# headless labwc, buses, HOME and runtime folder. The parts run at the same time, as many as the
+# computer can handle: a minute, two on an old laptop.
 #
 #   tools/sleep-test.sh             everything
 #   tools/sleep-test.sh lid docked  only these: ways idle lid docked never locks
@@ -28,7 +29,11 @@ one() (
         exec dbus-run-session -- bash $tools/inner.sh' </dev/null >$there/result 2>$there/errors
     echo $? > $there/code-of-end
 )
-for part in "$@"; do one $part & done; wait
+most=$(( ($(nproc) + 1) / 2 )); [ $most -ge 2 ] || most=2      # at the same time: more is too much for an old laptop
+for part in "$@"; do
+    while [ "$(jobs -rp | wc -l)" -ge $most ]; do wait -n; done
+    one $part &
+done; wait
 bad=0
 for part in "$@"; do
     echo "-- $part"; cat $all/$part/result
