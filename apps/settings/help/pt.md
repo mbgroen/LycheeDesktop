@@ -105,7 +105,7 @@ A rede Wi-Fi escolhe-se no **painel rápido** em cima à direita. Esta página m
 - o **País do Wi-Fi**;
 - um **Endereço fixo**, para um computador que sirva de servidor. Com um endereço errado só volta a aceder com ecrã e teclado.
 
-**Uma VPN.** Transfira o ficheiro do fornecedor (WireGuard, `.conf`, ou OpenVPN, `.ovpn`) e clique em **Escolher ficheiro…**. Vem com certificados à parte? Ponha-os na mesma pasta. Depois de a adicionar, clique em **Ligar**; um escudo na barra superior mostra que está ligada. Com WireGuard também pode preencher tudo **À mão…**.
+**Uma VPN.** Transfira o ficheiro do fornecedor (WireGuard, `.conf`, ou OpenVPN, `.ovpn`) e clique em **Escolher ficheiro…**. Vem com certificados à parte? Ponha-os na mesma pasta. Depois de a adicionar, clique em **Ligar**; um escudo na barra superior mostra que está ativa. Com WireGuard também pode preencher tudo **À mão…**.
 
 - Os comandos do ficheiro nunca são executados; as Definições dizem quais ignoraram.
 - As chaves e a palavra-passe são guardadas de modo que só o sistema as lê. Depois pode apagar o ficheiro.

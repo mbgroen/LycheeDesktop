@@ -19,7 +19,7 @@ Os pinos trabalham a **3,3 volts**. Nunca conecte 5 volts a um pino GPIO e ponha
 
 ## Interfaces
 <!-- pages: interfaces -->
-Conecte ou desligue **I²C**, **SPI**, **serial** e **1-Wire**: formas de o Pi falar com sensores e outras peças. Às vezes é preciso reiniciar para funcionar. À direita vê o que está ligado: sensores, uma câmera, um HAT (placa de expansão) ou um dispositivo PCIe.
+Ligue ou desligue **I²C**, **SPI**, **serial** e **1-Wire**: formas de o Pi falar com sensores e outras peças. Às vezes é preciso reiniciar para funcionar. À direita vê o que está ligado: sensores, uma câmera, um HAT (placa de expansão) ou um dispositivo PCIe.
 
 ## Primeiros projetos
 <!-- pages: projects -->
