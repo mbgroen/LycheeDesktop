@@ -65,9 +65,9 @@ app() {          # app <picture> <seconds> <command…>
 desk=$HOME/Desktop; mkdir -p "$desk/Holiday photos"; echo "Buy milk" > "$desk/Shopping list.txt"
 echo "Old" > "$desk/Old list.txt"; gio trash "$desk/Old list.txt"    # so the Wastebasket shows it is full
 
-# The apps of this code, also when the Lychee that is installed there does not have them yet
+# The apps of this code in the menu, also when the Lychee that is installed there does not have them yet
 menu=$HOME/.local/share/applications; mkdir -p "$menu"
-for entry in $code/apps/*/lychee-*.desktop; do sed "s|@DIR@|${entry%/*}|" "$entry" > "$menu/${entry##*/}"; done
+for entry in $code/apps/*/lychee-*.desktop; do app=${entry%/*}; sed "/^Icon/s|@DIR@|$app|; s|@DIR@|/usr/share/lychee/apps/${app##*/}|" "$entry" > "$menu/${entry##*/}"; done
 
 # The autostart of the Lychee session starts the shell
 headless $code/session/labwc
