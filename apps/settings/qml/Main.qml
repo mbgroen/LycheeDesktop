@@ -89,7 +89,7 @@ Window {
               words: qsTr("password automatic login log in"),
               icon: "M14 4h5v16h-5M4 12h10M10 8l4 4-4 4" },
             { key: "power", file: "PowerPage.qml", label: qsTr("Power and lock"),
-              words: qsTr("screen off blank lock power button password switch off"),
+              words: qsTr("screen off blank lock power button password switch off sleep suspend lid close"),
               icon: "M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z" }
         ] },
         { label: qsTr("System"), tint: "#6A6FD8", pages: [

@@ -42,6 +42,7 @@ Singleton {
     readonly property string volumeHigh: "M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"
     readonly property string volumeOff: "M4 10v4h4l5 4V6L8 10zM16 10l4 4M20 10l-4 4"
     readonly property string moon: "M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"
+    readonly property string sleep: "M4 6h7l-7 8h7M14 12h6l-6 7h6"
     readonly property string lock: "M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z"
     readonly property string close: "M6 6l12 12M18 6L6 18"
     readonly property string chevron: "M9 6l6 6-6 6"

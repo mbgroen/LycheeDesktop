@@ -250,5 +250,8 @@
   "Put the icons back in columns": "Pictogrammen weer in kolommen zetten",
   "Turn the computer off?": "De computer uitzetten?",
   "Turns the computer off.": "Zet de computer uit.",
-  "Network": "Netwerk"
+  "Network": "Netwerk",
+  "Sleep": "Slaapstand",
+  "Locks the screen and lets the computer sleep. Your apps stay open.": "Vergrendelt het scherm en zet de computer in de slaapstand. Je apps blijven open.",
+  "sleep suspend standby away": "slaapstand slapen sluimeren stand-by weg"
 }

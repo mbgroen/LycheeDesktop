@@ -24,6 +24,7 @@ PanelWindow {
     readonly property var powerActions: [
         { key: "settings", icon: Icons.sliders, label: I18n.tr("Settings"), app: "lychee-settings" },
         { key: "lock", icon: Icons.lock, label: I18n.tr("Lock"), lock: true, password: true },   // locks at once
+        { key: "sleep", icon: Icons.sleep, label: I18n.tr("Sleep"), sleep: true },               // at once too
         { key: "logout", icon: Icons.logout, label: I18n.tr("Log out"), password: true,
           question: I18n.tr("Log out? Open apps will be closed."), yes: I18n.tr("Log out"),
           command: ["labwc", "--exit"] },
@@ -34,7 +35,7 @@ PanelWindow {
           question: Computer.battery ? I18n.tr("Turn the computer off?")
                                      : I18n.tr("Turn the computer off? Only unplug the power after that."), yes: I18n.tr("Turn off"),
           command: ["systemctl", "poweroff"] }
-    ].filter(a => !a.password || !Computer.stick)   // nobody knows the password of the installer's stick
+    ].filter(a => (!a.password || !Computer.stick) && (!a.sleep || Computer.canSleep))   // nobody knows the password of the installer's stick
 
     onVisibleChanged: {
         if (visible) {
@@ -810,6 +811,9 @@ PanelWindow {
                                     } else if (action.modelData.lock) {
                                         root.close();
                                         ShellState.lockRequested();
+                                    } else if (action.modelData.sleep) {
+                                        root.close();
+                                        ShellState.sleepRequested();
                                     } else root.confirm = action.modelData;
                                 }
                                 activeFocusOnTab: true

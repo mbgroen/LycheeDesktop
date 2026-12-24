@@ -21,7 +21,8 @@ import Quickshell.Io
 // wlopm could no longer turn it on again.
 //
 // The power button: labwc sends it here (qs ... ipc call power button); the
-// shell keeps logind from switching the Pi off by itself.
+// shell keeps logind from switching the computer off by itself. Sleep and the
+// lid are in Sleep.qml.
 Scope {
     id: root
 
@@ -47,25 +48,36 @@ Scope {
     Connections {
         target: ShellState
         function onLockRequested() { root.lock(); }
+        function onSleepRequested() { sleeper.sleep("menu"); }
     }
 
     IpcHandler {
         target: "lock"
         function lock(): void { root.lock(); }
         function isLocked(): bool { return keep.locked; }
+        // the lock screen covers every screen (on the installer's stick it never will)
+        function isCovered(): bool { return root.covered || Computer.stick; }
     }
 
     // ---- the power button ----------------------------------------------------
-    // Settings → Power and lock: "ask", "shutdown", "lock", "off" (the screen) or "nothing"
+    // Settings → Power and lock: "ask", "shutdown", "sleep", "lock", "off" (the screen) or "nothing"
     property string powerButton: "ask"
     IpcHandler {
         target: "power"
         function button(): void { root.pressed(); }
         function choice(): string { return root.powerButton; }
+        function sleep(): void { sleeper.sleep("key"); }
+        // swayidle: long enough not used, used again, about to sleep, awake again
+        function idle(): void { sleeper.idleLongEnough(); }
+        function used(): void { sleeper.used(); }
+        function sleeping(): void { root.lock(); sleeper.sleeping(); }
+        function awake(): void { sleeper.awake(); }
+        function status(): string { return sleeper.status; }
     }
     function pressed() {
-        if (powerButton === "nothing") return;
+        if (powerButton === "nothing" || sleeper.going) return;     // going to sleep, or this press woke it
         if (powerButton === "shutdown") Quickshell.execDetached(["systemctl", "poweroff"]);
+        else if (powerButton === "sleep" && sleeper.can) sleeper.sleep("button");
         else if (keep.locked) screenOff.running = true;   // nothing can be asked on a locked screen
         else if (powerButton === "lock") lock();
         else if (powerButton === "off") screenOff.running = true;
@@ -85,10 +97,16 @@ Scope {
         command: ["sh", "-c", 'wlopm --on \'*\'; rm -f "$XDG_RUNTIME_DIR/lychee-blank"']
         running: true
     }
-    // Without this logind switches the Pi off at once when the button is pressed
+    function turnOff() { screenOff.running = true; }
+    function turnOn() {      // the lid opened, which does not count as using the mouse or a key
+        screenOff.running = false;
+        Quickshell.execDetached(["sh", "-c", "wlopm --on '*'; rm -f \"$XDG_RUNTIME_DIR/lychee-blank\""]);
+    }
+    // Without this logind switches the computer off at once when the button is pressed,
+    // and lets it sleep when the lid closes, whatever Settings says
     Process {
-        command: ["systemd-inhibit", "--what=handle-power-key", "--who=Lychee Desktop",
-                  "--why=The power button does what Settings says", "sleep", "infinity"]
+        command: ["systemd-inhibit", "--what=handle-power-key:handle-suspend-key:handle-lid-switch", "--who=Lychee Desktop",
+                  "--why=The power button and the lid do what Settings says", "sleep", "infinity"]
         running: !Quickshell.env("LYCHEE_TEST")
     }
 
@@ -99,6 +117,11 @@ Scope {
         subtle: "" + Theme.subtle, ink: "" + Theme.ink, muted: "" + Theme.inkMuted, faint: "" + Theme.faint, card: "" + Theme.card, field: "" + Theme.hover
     })
     property bool unlocked: false   // the lock screen said the password was right
+    property bool covered: false    // the lock screen said it shows on every screen
+    function hear(line) {
+        if (line.includes("lychee-lock: unlocked")) { unlocked = true; covered = false; }
+        else if (line.includes("lychee-lock: shown")) covered = true;
+    }
     Binding { target: Notifs; property: "locked"; value: keep.locked }
     Process {
         id: locker
@@ -107,10 +130,11 @@ Scope {
         command: ["env", "QT_QUICK_BACKEND=software", "LYCHEE_LOCK_COLORS=" + JSON.stringify(root.lockColors),
                   "LYCHEE_LOCK_NOTES=" + Notifs.lockNotesPath, "LYCHEE_LOCK_READER=" + (Accessibility.screenReader ? 1 : 0), "LYCHEE_LOCK_KEYS=" + (Accessibility.keyboard ? 1 : 0),
                   "qs", "-p", Quickshell.shellDir + "/lock.qml"]
-        onStarted: root.unlocked = false
-        stdout: SplitParser { onRead: line => { if (line.includes("lychee-lock: unlocked")) root.unlocked = true; } }
-        stderr: SplitParser { onRead: line => { if (line.includes("lychee-lock: unlocked")) root.unlocked = true; } }
+        onStarted: { root.unlocked = false; root.covered = false; }
+        stdout: SplitParser { onRead: line => root.hear(line) }
+        stderr: SplitParser { onRead: line => root.hear(line) }
         onExited: code => {
+            root.covered = false;
             if (root.unlocked) keep.locked = false;
             else if (keep.locked) {   // stopped without the password: the screens stay locked; start it again
                 console.warn("lock: the lock screen stopped (" + code + "), starting it again");
@@ -129,7 +153,9 @@ Scope {
     // "lock": minutes (0 = when the screen turns off, -1 = never),
     // "lockAtStart": ask for the password after logging in automatically,
     // "grace": seconds between the screen turning off and locking (with "lock": 0),
-    // "powerButton": see above }
+    // "powerButton": see above,
+    // "sleep": minutes before the computer sleeps (0 = never),
+    // "lid" and "lidExternal": what closing the lid does (see Sleep.qml) }
     property int blankMinutes: 10
     property int lockMinutes: 0
     property bool lockAtStart: false
@@ -146,7 +172,10 @@ Scope {
             root.lockMinutes = typeof c.lock === "number" && c.lock >= -1 ? c.lock : 0;
             root.lockAtStart = c.lockAtStart === true;
             root.graceSeconds = typeof c.grace === "number" && c.grace >= 0 ? c.grace : 0;
-            root.powerButton = ["ask", "shutdown", "lock", "off", "nothing"].includes(c.powerButton) ? c.powerButton : "ask";
+            root.powerButton = ["ask", "shutdown", "sleep", "lock", "off", "nothing"].includes(c.powerButton) ? c.powerButton : "ask";
+            sleeper.sleepMinutes = typeof c.sleep === "number" && c.sleep >= 0 ? c.sleep : 0;
+            sleeper.lidChoice = ["sleep", "lock", "nothing"].includes(c.lid) ? c.lid : "sleep";
+            sleeper.lidExternal = c.lidExternal === "same" ? "same" : "screen";
             root.choicesRead = true;
         }
         onLoadFailed: {   // not there: the defaults
@@ -155,9 +184,14 @@ Scope {
             root.lockAtStart = false;
             root.graceSeconds = 0;
             root.powerButton = "ask";
+            sleeper.sleepMinutes = 0;
+            sleeper.lidChoice = "sleep";
+            sleeper.lidExternal = "screen";
             root.choicesRead = true;
         }
     }
+
+    Sleep { id: sleeper; lock: root; unit: root.unit }
 
     // The idle times in seconds; in the test window LYCHEE_LOCK_SECONDS=1 makes
     // them seconds instead of minutes, for testing.
@@ -166,7 +200,8 @@ Scope {
     readonly property int lockAfter: lockMinutes === -1 ? 0
         : lockMinutes > 0 ? lockMinutes * unit
         : blankMinutes > 0 ? blankMinutes * unit + graceSeconds : 0
-    readonly property string lockCommand: "qs -p '" + Quickshell.shellDir + "' ipc call lock lock"
+    readonly property string ipc: "qs -p '" + Quickshell.shellDir + "' ipc call "
+    readonly property string lockCommand: ipc + "lock lock"
     readonly property var idleCommand: {
         const c = ["swayidle", "-w"];
         // Locking comes first, so the screen is locked before it turns off
@@ -174,8 +209,14 @@ Scope {
         if (blankMinutes > 0) c.push("timeout", String(blankMinutes * unit),
             screensOff + "; touch \"$XDG_RUNTIME_DIR/lychee-blank\"",
             "resume", "wlopm --on '*'; sleep 1; rm -f \"$XDG_RUNTIME_DIR/lychee-blank\"");
-        // Before the Pi goes to sleep, and when the system asks (loginctl lock-session)
-        c.push("before-sleep", lockCommand + "; sleep 1", "lock", lockCommand);
+        if (sleeper.can && sleeper.sleepMinutes > 0)
+            c.push("timeout", String(sleeper.sleepMinutes * unit), ipc + "power idle", "resume", ipc + "power used");
+        // Before the computer sleeps, whoever asked for it: logind waits (five seconds at
+        // most) until the lock screen shows. After waking the screens are on.
+        c.push("before-sleep", ipc + "power sleeping; i=0; until [ \"$(" + ipc + "lock isCovered)\" = true ] || [ $i -ge 45 ]; do sleep 0.1; i=$((i+1)); done",
+               "after-resume", "wlopm --on '*'; rm -f \"$XDG_RUNTIME_DIR/lychee-blank\"; " + ipc + "power awake");
+        // When the system asks (loginctl lock-session)
+        c.push("lock", lockCommand);
         return c;
     }
     Process {
