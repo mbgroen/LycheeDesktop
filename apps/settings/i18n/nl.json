@@ -763,5 +763,21 @@
   "Hard disk": "Harde schijf",
   "Disk": "Schijf",
   "USB stick or DVD": "USB-stick of dvd",
-  "Lychee runs from the USB stick or DVD, so what you change here is gone at the next restart.": "Lychee draait vanaf de USB-stick of dvd, dus wat je hier verandert is weg na de volgende herstart."
+  "Lychee runs from the USB stick or DVD, so what you change here is gone at the next restart.": "Lychee draait vanaf de USB-stick of dvd, dus wat je hier verandert is weg na de volgende herstart.",
+  "%1 min": "%1 min",
+  "%1 h %2 min": "%1 u %2 min",
+  "Fully charged": "Helemaal opgeladen",
+  "Plugged in, not charging": "Aan de lader, laadt niet",
+  "Charging · %1 until full": "Laadt op · nog %1 tot vol",
+  "Charging": "Laadt op",
+  "%1 left": "nog %1",
+  "On battery": "Op de accu",
+  "Battery": "Accu",
+  "Balanced": "Gebalanceerd",
+  "Charge": "Lading",
+  "You are warned when it is low. The top bar always shows it.": "Je wordt gewaarschuwd als hij bijna leeg is. De bovenbalk toont het altijd.",
+  "Power mode": "Energiestand",
+  "Saving makes the battery last longer, at the cost of speed.": "Met energie besparen gaat de accu langer mee, maar is de computer trager.",
+  "Power saver": "Energie besparen",
+  "battery charge power saver performance mode": "accu batterij opladen energie besparen prestaties stand"
 }

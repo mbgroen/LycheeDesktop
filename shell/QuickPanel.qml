@@ -678,6 +678,12 @@ PanelWindow {
                     }
                 }
 
+                // ---------- Battery and power profile (only with a battery) ----------
+                BatteryCard {
+                    visible: Battery.available
+                    width: parent.width
+                }
+
                 // ---------- The computer: health and numbers ----------
                 Rectangle {
                     id: piCard

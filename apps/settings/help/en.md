@@ -132,6 +132,8 @@ Change your **password**, and choose whether the computer asks for it when it st
 <!-- pages: power -->
 Choose after how long the screen turns off, when your password is asked, and what the **power button** does. Holding the button down for a few seconds always switches the computer off. **Super+L** locks the screen at once.
 
+With a **battery** the page starts with how full it is and how long it lasts, and the **power mode**: *Power saver* makes the battery last longer, *Performance* is faster. The top bar shows the battery too, and the quick panel lets you change the mode. You are warned at 20%, 10% and 5%; the last two also come while **Do not disturb** is on. To stop the warnings, turn off *Battery* under Notifications.
+
 A computer without a monitor, used over VNC, has nothing to turn off: its screen stays on and still locks at the chosen time.
 
 ## Language and region

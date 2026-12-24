@@ -250,5 +250,21 @@
   "Put the icons back in columns": "Pictogrammen weer in kolommen zetten",
   "Turn the computer off?": "De computer uitzetten?",
   "Turns the computer off.": "Zet de computer uit.",
-  "Network": "Netwerk"
+  "Network": "Netwerk",
+  "%1 h %2 min": "%1 u %2 min",
+  "Fully charged": "Helemaal opgeladen",
+  "Plugged in, not charging": "Aan de lader, laadt niet",
+  "Charging · %1 until full": "Laadt op · nog %1 tot vol",
+  "Charging": "Laadt op",
+  "%1 left": "nog %1",
+  "On battery": "Op de accu",
+  "Battery": "Accu",
+  "Balanced": "Gebalanceerd",
+  "Battery %1%": "Accu %1%",
+  "Battery low: %1%": "Accu bijna leeg: %1%",
+  "Battery almost empty: %1%": "Accu vrijwel leeg: %1%",
+  "Plug in the charger soon.": "Sluit binnenkort de lader aan.",
+  "Plug in the charger now, or save your work and turn the computer off.": "Sluit nu de lader aan, of bewaar je werk en zet de computer uit.",
+  "Saver": "Zuinig",
+  "Fast": "Snel"
 }
