@@ -230,7 +230,17 @@ The installer refuses a Debian that already has a desktop, such as GNOME or KDE.
 
 ### The ready-made image (beta)
 
-Each [release](https://github.com/mbgroen/LycheeDesktop/releases) has an image with Lychee Desktop installed. Write it with Raspberry Pi Imager (*Use custom*) and start the Pi: **Setup** asks for your language, keyboard, Wi-Fi, theme and account. With a screen, you do that on the Pi itself; without one, over VNC (the address is `raspberrypi.local`).
+Each [release](https://github.com/mbgroen/LycheeDesktop/releases) has an image with Lychee Desktop installed.
+
+**With your settings from Raspberry Pi Imager** (from Lychee Desktop 1.20.0, Imager 2.0 or newer): add our list once. In Imager choose **App Options → Content Repository → Edit → Use custom URL**, fill in
+
+```text
+https://mbgroen.github.io/LycheeDesktop/imager.json
+```
+
+and choose **Apply & Restart**. **Lychee Desktop** is then in the list of systems, and Imager offers to set your user name and password, Wi-Fi, SSH, time zone, keyboard and computer name. With a user set there, the Pi starts at the login screen.
+
+**Without that list**, download the image, write it with Imager (*Use custom*) and start the Pi: **Setup** asks for your language, keyboard, Wi-Fi, theme and account. With a screen, you do that on the Pi itself; without one, over VNC (the address is `raspberrypi.local`).
 
 ![Setup: choosing a theme](docs/screenshots/setup.png)
 

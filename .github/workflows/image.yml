@@ -28,7 +28,7 @@ jobs:
       - name: Tools
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq parted zstd xz-utils e2fsprogs fdisk dpkg-dev
+          sudo apt-get install -y -qq parted zstd xz-utils e2fsprogs fdisk dpkg-dev python3
           df -h "$RUNNER_TEMP"
 
       - name: Build the package
@@ -57,3 +57,11 @@ jobs:
           path: ${{ runner.temp }}/image/*.img.*
           compression-level: 0
           retention-days: 7
+
+  # The list for Raspberry Pi Imager points to the newest full release
+  list:
+    needs: image
+    if: github.event_name == 'release'
+    uses: ./.github/workflows/imager-list.yml
+    permissions:
+      contents: write

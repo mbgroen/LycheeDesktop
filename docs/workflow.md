@@ -84,7 +84,8 @@ A release is a version worth handing to others as an image. When `main` has the 
 
 1. Claude makes the release on GitHub, with a tag after the version: `gh release create v0.8.0 --target main --title "Lychee Desktop 0.8.0" --notes "…"` (with `--prerelease` for a beta or a release candidate).
 2. GitHub Actions (workflow **Image**) builds the package and the image on an Arm machine of GitHub, in about half an hour.
-3. The image (`lychee-desktop-<version>-<date>-arm64.img.zst`) and its checksum (`.sha256`) appear under the release as downloads. Raspberry Pi Imager writes it with "Use custom".
+3. The image (`lychee-desktop-<version>-<date>-arm64.img.zst`), its checksum (`.sha256`) and its description for Imager (`.imager.json`) appear under the release as downloads. Raspberry Pi Imager writes it with "Use custom".
+4. For a full release, the workflow then writes the list for Raspberry Pi Imager to GitHub Pages (`imager.json`, workflow **Imager list**; [technical design §5.4](technical-design.md#54-image)). Release candidates never go into it. Check it with `python3 tools/imager-list.py check imager.json` (add `--download` to unpack the image too); to try the list with a candidate, `imager-list.py build --candidates` and open the file in Imager.
 
 The notes of a release say for each change whether it is for the Pi, the PC or both. The installer for PCs comes under the same release: workflow **Installer for PCs** builds the ISO (`lychee-setup.iso`), installs it in virtual machines and publishes it only when that works. It also runs for a pull request that changes the installer (`installer/`, `tools/build-iso.sh`, `tools/iso-test.py`). A change elsewhere can break it too, so look at that run before you announce a release.
 

@@ -64,4 +64,11 @@ jobs:
           git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -q -m "Package repository: $(ls apt/pool/main/l/lychee-desktop | sort -V | tail -1)"
-          git push origin HEAD:gh-pages
+          # The list for Raspberry Pi Imager (imager-list.yml) lives on the same
+          # branch and may have been pushed meanwhile
+          for attempt in 1 2 3 4 5; do
+            git push origin HEAD:gh-pages && exit 0
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              pull -q --rebase origin gh-pages
+          done
+          exit 1

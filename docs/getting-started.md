@@ -16,12 +16,31 @@ You need:
 
 ## 1. Write the image
 
+There are two ways. With **our list in Raspberry Pi Imager** you fill in your account and Wi-Fi while writing the card, and Imager downloads the image itself. With **Use custom** you download the image yourself and Setup asks on the Pi.
+
+### With our list: settings from Imager
+
+This needs Raspberry Pi Imager **2.0 or newer** (older versions seem to accept the settings, but the Pi ignores them) and Lychee Desktop 1.20.0 or newer.
+
+1. Open [Raspberry Pi Imager](https://www.raspberrypi.com/software/) and choose **App Options** → **Content Repository** → **Edit** → **Use custom URL**. Fill in `https://mbgroen.github.io/LycheeDesktop/imager.json` and choose **Apply & Restart**. Imager remembers it. (Choose the Raspberry Pi list there again to get the other systems back.)
+2. Choose your Pi (4 or 5), then **Lychee Desktop**, then your card.
+3. In Imager's settings:
+   - **User:** choose a user name **and a password**. You need the password to log in on the screen and over VNC; with only an SSH key you cannot log in there.
+   - **Wi-Fi:** your network and country.
+   - **Time zone, keyboard and computer name** as you like.
+   - **SSH:** SSH and VNC are on in the Lychee image whether you choose this or not. You can turn them off later in Settings → Remote access.
+4. Write the card, put it in the Pi and start it (step 3 below). Setup does not appear: the login screen does, with your account. Over the network, connect VNC to the computer name you chose (`<name>.local`).
+
+Imager does not ask for a language: the Pi starts in English. Choose yours in **Settings → Language and region**, and a theme in **Settings → Appearance**. Without a user in Imager's settings, Setup starts as described below.
+
+### With Use custom
+
 1. Download the image (`lychee-desktop-….img.zst`) from the newest [release](https://github.com/mbgroen/LycheeDesktop/releases).
 2. Open [Raspberry Pi Imager](https://www.raspberrypi.com/software/):
    - **Device:** choose your Pi.
    - **Operating system:** scroll down and choose **Use custom**, then pick the file you downloaded.
    - **Storage:** choose your card.
-3. When Imager offers to apply OS customisation settings, choose **No**. Setup asks for all of that on the first start. If you do set a user there, Setup is skipped and the Pi starts at the login screen.
+3. Imager offers no settings for an image you chose yourself: Setup asks for all of that on the first start.
 4. Write the card. Don't put it in the Pi yet if you want to use the Wi-Fi file (step 2).
 
 ## 2. The Wi-Fi file (optional)
