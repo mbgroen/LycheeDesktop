@@ -499,10 +499,8 @@
   "Magnifier on or off": "Vergrootglas aan of uit",
   "Screen reader on or off": "Schermlezer aan of uit",
   "On-screen keyboard on or off": "Schermtoetsenbord aan of uit",
-  "Appearance and screen": "Uiterlijk en scherm",
   "Devices": "Apparaten",
-  "Apps and storage": "Apps en opslag",
-  "People and security": "Personen en veiligheid",
+  "People and security": "Personen en beveiliging",
   "All settings": "Alle instellingen",
   "Search settings": "Zoeken in Instellingen",
   "Nothing found. Try another word.": "Niets gevonden. Probeer een ander woord.",
@@ -781,7 +779,6 @@
   "Fill in the password of the key.": "Vul het wachtwoord van de sleutel in.",
   "There is a character in it that cannot be used.": "Er staat een teken in dat niet kan worden gebruikt.",
   "OpenVPN could not be installed: %s": "OpenVPN kon niet worden geïnstalleerd: %s",
-  "wifi wi-fi internet ip address name hidden ethernet firewall security ports block vpn wireguard openvpn tunnel privacy": "wifi wi-fi internet ip-adres naam verborgen ethernet firewall beveiliging poorten blokkeren vpn wireguard openvpn tunnel privacy",
   "With a VPN this computer goes to the internet through the server of a VPN provider, or reaches the network of your work or home from elsewhere. One can be connected at a time.": "Met een VPN gaat deze computer via de server van een VPN-aanbieder het internet op, of bereikt hij van elders het netwerk van je werk of je huis. Er kan er één tegelijk verbonden zijn.",
   "connecting…": "verbinden…",
   "Turned on, but the server does not answer.": "Staat aan, maar de server antwoordt niet.",
@@ -816,5 +813,11 @@
   "browser mail music video pictures pdf open with file type plug in usb drive stick memory card": "browser mail muziek video afbeeldingen pdf openen met bestandstype aansluiten usb-schijf stick geheugenkaart",
   "usb stick disk memory card eject format storage name rename partition health": "usb-stick schijf geheugenkaart uitwerpen formatteren opslag naam hernoemen partitie gezondheid",
   "Backup": "Back-up",
-  "copy restore home folder usb clone sd card ssd whole system": "kopie kopiëren terugzetten herstellen thuismap usb klonen sd-kaart ssd hele systeem"
+  "copy restore home folder usb clone sd card ssd whole system": "kopie kopiëren terugzetten herstellen thuismap usb klonen sd-kaart ssd hele systeem",
+  "Display": "Weergave",
+  "What stays reachable": "Wat bereikbaar blijft",
+  "What you turn on in Remote access, printers and speakers. A server that you installed yourself cannot be reached while the firewall is on.": "Wat je aanzet in Op afstand, en printers en speakers. Een server die je zelf hebt geïnstalleerd is niet bereikbaar zolang de firewall aanstaat.",
+  "wifi wi-fi internet ip address name hidden ethernet": "wifi wi-fi internet ip-adres naam verborgen ethernet",
+  "wireguard openvpn tunnel privacy": "wireguard openvpn tunnel privacy",
+  "security ports block": "firewall beveiliging poorten blokkeren"
 }

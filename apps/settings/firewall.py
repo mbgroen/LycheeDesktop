@@ -1,4 +1,4 @@
-"""The firewall for Settings → Network, through the root helper lychee-firewall."""
+"""The firewall for Settings → Firewall, through the root helper lychee-firewall."""
 import json
 
 from PySide6.QtCore import QObject, QProcess, Property, Signal, Slot

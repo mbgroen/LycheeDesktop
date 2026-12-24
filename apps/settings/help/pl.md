@@ -48,12 +48,6 @@ Podłączony ekran działa od razu, obok pozostałych i z pasującym rozmiarem t
 
 **Super+P** lub klawisz ekranu w laptopie przełącza: ekrany obok siebie, to samo wszędzie, tylko drugi ekran, tylko własny. **Ułóż automatycznie** zaczyna od nowa.
 
-## Powiadomienia
-<!-- pages: notifications -->
-- **Nie przeszkadzać**: bez okienek i dźwięku. Wiadomości czekają w panelu szybkim u góry po prawej.
-- **Pokazuj na ekranie blokady**: każdy, kto widzi ekran, przeczyta program i tytuł.
-- **Programy**: wyłącz powiadomienia programu. Program pojawia się tu po pierwszym powiadomieniu.
-
 ## Dostępność
 <!-- pages: accessibility -->
 Ułatwia widzenie, słyszenie i pisanie.
@@ -100,18 +94,24 @@ Wi-Fi wybierasz w **panelu szybkim** u góry po prawej. Ta strona pokazuje reszt
 
 - **nazwę** komputera i **adres sieciowy**, z kodem do zeskanowania telefonem;
 - znane sieci Wi-Fi: używana jest pierwsza dostępna z listy; możesz je zapomnieć lub dołączyć do **ukrytej sieci**;
-- **zaporę**: blokuje połączenia z innych komputerów. To, co włączysz w **Dostępie zdalnym** (SSH, VNC, udostępnione foldery), pozostaje dostępne, podobnie drukarki i głośniki. Serwer zainstalowany samodzielnie nie jest dostępny, gdy zapora działa. Masz własną zaporę? Zostaje bez zmian, a przełącznik nie działa;
-- **VPN**: kieruje ruch przez serwer dostawcy lub łączy z siecią w domu czy w pracy. Zobacz niżej;
 - **Kraj Wi-Fi**;
 - **Stały adres**, dla komputera-serwera. Przy złym adresie dostęp tylko z ekranem i klawiaturą.
 
-**VPN.** Pobierz plik od dostawcy (WireGuard, `.conf`, lub OpenVPN, `.ovpn`) i kliknij **Wybierz plik…**. Osobne pliki certyfikatów umieść w tym samym folderze. Po dodaniu kliknij **Połącz**; tarcza na górnym pasku pokazuje, że działa. Dla WireGuard możesz też wypełnić wszystko **Ręcznie…**.
+## VPN
+<!-- pages: vpn -->
+Z VPN komputer łączy się z internetem przez serwer dostawcy lub z siecią w pracy czy w domu. Jeden naraz.
+
+Pobierz plik od dostawcy (WireGuard, `.conf`, lub OpenVPN, `.ovpn`) i kliknij **Wybierz plik…**. Osobne pliki certyfikatów umieść w tym samym folderze. Po dodaniu kliknij **Połącz**; tarcza na górnym pasku pokazuje, że działa. Dla WireGuard możesz też wypełnić wszystko **Ręcznie…**.
 
 - Poleceń z pliku nigdy się nie uruchamia; Ustawienia pokazują, które pominięto.
 - Klucze i hasło są zapisane tak, że czyta je tylko system. Plik możesz potem usunąć.
 - Gdy cały ruch idzie przez VPN, nic nie przechodzi obok, dopóki jest połączony. Po zerwaniu ruch wraca zwykłą drogą.
 - W OpenVPN wybierasz, czy idzie przez niego cały ruch, czy tylko do sieci VPN.
 - To, co włączono w **Dostępie zdalnym**, jest dostępne przez VPN. Resztę zatrzymuje zapora.
+
+## Zapora
+<!-- pages: firewall -->
+**Zapora** blokuje połączenia z innych komputerów. To, co włączysz w **Dostępie zdalnym** (SSH, VNC, udostępnione foldery), pozostaje dostępne, podobnie drukarki i głośniki. Serwer zainstalowany samodzielnie nie jest dostępny, gdy zapora działa. Masz własną zaporę? Zostaje bez zmian, a przełącznik nie działa.
 
 ## Dostęp zdalny
 <!-- pages: access -->
@@ -127,6 +127,12 @@ Na Macu komputer widać w Finderze w *Sieci*; w Windows wpisz `\\` i nazwę komp
 Wybierz program do stron WWW, poczty, muzyki, wideo, obrazów i tekstu. W **Jeden typ pliku** wybierzesz inny program dla wybranego typu.
 
 Poniżej wybierasz, co ma się stać po podłączeniu dysku: powiadomienie, otwarcie w Plikach albo nic. Same dyski są w programie **Dyski**: otwieranie, wysuwanie, zmiana nazwy i formatowanie.
+
+## Powiadomienia
+<!-- pages: notifications -->
+- **Nie przeszkadzać**: bez okienek i dźwięku. Wiadomości czekają w panelu szybkim u góry po prawej.
+- **Pokazuj na ekranie blokady**: każdy, kto widzi ekran, przeczyta program i tytuł.
+- **Programy**: wyłącz powiadomienia programu. Program pojawia się tu po pierwszym powiadomieniu.
 
 ## Użytkownicy i grupy
 <!-- pages: users -->

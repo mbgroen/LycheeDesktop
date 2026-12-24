@@ -48,12 +48,6 @@ Ein angeschlossener Bildschirm funktioniert sofort, neben den anderen und mit pa
 
 **Super+P** oder die Taste mit dem Bildschirm an einem Laptop wechselt zwischen Bildschirme nebeneinander, auf allen Bildschirmen dasselbe, nur der andere Bildschirm und nur der eingebaute. **Automatisch anordnen** beginnt von vorn.
 
-## Mitteilungen
-<!-- pages: notifications -->
-- **Nicht stören**: keine Einblendungen und kein Ton. Meldungen warten in den Schnelleinstellungen oben rechts.
-- **Auf dem Sperrbildschirm zeigen**: Dann kann jeder, der den Bildschirm sieht, App und Titel lesen.
-- **Apps**: Die Mitteilungen einer App ausschalten. Eine App erscheint hier nach ihrer ersten Mitteilung.
-
 ## Barrierefreiheit
 <!-- pages: accessibility -->
 Macht den Computer leichter zu sehen, zu hören und zu bedienen.
@@ -100,18 +94,24 @@ Ein WLAN wählen Sie in den **Schnelleinstellungen** oben rechts. Diese Seite ze
 
 - den **Namen** des Computers und seine **Adresse**, mit einem Code, den Sie mit dem Telefon scannen können;
 - die WLAN-Netzwerke, die der Computer kennt: Das erste der Liste, das in der Nähe ist, wird verwendet; Sie können sie vergessen oder sich mit einem **versteckten Netzwerk** verbinden;
-- die **Firewall**: verhindert, dass andere Computer sich mit diesem verbinden. Was Sie unter **Fernzugriff** einschalten (SSH, VNC, freigegebene Ordner), bleibt erreichbar, ebenso Drucker und Lautsprecher. Ein selbst installierter Server ist bei eingeschalteter Firewall nicht erreichbar. Haben Sie eine eigene Firewall eingerichtet? Dann bleibt sie, wie sie ist, und der Schalter funktioniert nicht;
-- **VPN**: schickt Ihren Verkehr über den Server eines VPN-Anbieters oder bringt Sie in das Netzwerk Ihrer Arbeit oder Ihres Zuhauses. Siehe unten;
 - das **WLAN-Land**;
 - eine **feste Adresse**, für einen Computer, der als Server läuft. Mit falscher Adresse erreichen Sie den Computer nur noch mit Bildschirm und Tastatur.
 
-**Ein VPN.** Laden Sie die Datei Ihres Anbieters herunter (WireGuard, `.conf`, oder OpenVPN, `.ovpn`) und klicken Sie auf **Datei wählen…**. Gehören separate Zertifikate dazu? Legen Sie sie in denselben Ordner. Nach dem Hinzufügen klicken Sie auf **Verbinden**; ein Schild in der oberen Leiste zeigt, dass es an ist. Bei WireGuard können Sie auch alles **Von Hand…** eingeben.
+## VPN
+<!-- pages: vpn -->
+Mit einem VPN geht dieser Computer über den Server eines VPN-Anbieters ins Internet oder erreicht von anderswo das Netzwerk Ihrer Arbeit oder Ihres Zuhauses. Es kann nur eines verbunden sein.
+
+Laden Sie die Datei Ihres Anbieters herunter (WireGuard, `.conf`, oder OpenVPN, `.ovpn`) und klicken Sie auf **Datei wählen…**. Gehören separate Zertifikate dazu? Legen Sie sie in denselben Ordner. Nach dem Hinzufügen klicken Sie auf **Verbinden**; ein Schild in der oberen Leiste zeigt, dass es an ist. Bei WireGuard können Sie auch alles **Von Hand…** eingeben.
 
 - Befehle in der Datei werden nie ausgeführt; die Einstellungen sagen, welche weggelassen wurden.
 - Ihre Schlüssel und Ihr Passwort werden so gespeichert, dass nur das System sie lesen kann. Die Datei dürfen Sie danach löschen.
 - Geht der gesamte Verkehr durch das VPN, geht nichts daran vorbei, solange es verbunden ist. Bricht die Verbindung ab, geht Ihr Verkehr wieder den normalen Weg.
 - Bei OpenVPN wählen Sie, ob der gesamte Verkehr hindurchgeht oder nur der für das VPN-Netzwerk.
 - Was Sie unter **Fernzugriff** eingeschaltet haben, ist auch über das VPN erreichbar. Den Rest hält die Firewall an.
+
+## Firewall
+<!-- pages: firewall -->
+Die **Firewall** verhindert, dass andere Computer sich mit diesem verbinden. Was Sie unter **Fernzugriff** einschalten (SSH, VNC, freigegebene Ordner), bleibt erreichbar, ebenso Drucker und Lautsprecher. Ein selbst installierter Server ist bei eingeschalteter Firewall nicht erreichbar. Haben Sie eine eigene Firewall eingerichtet? Dann bleibt sie, wie sie ist, und der Schalter funktioniert nicht.
 
 ## Fernzugriff
 <!-- pages: access -->
@@ -127,6 +127,12 @@ Auf einem Mac erscheint der Computer im Finder unter *Netzwerk*; unter Windows g
 Wählen Sie, welche App Webseiten, Mail, Musik, Video, Bilder und Text öffnet. Unter **Ein Dateityp** wählen Sie für eine Dateiart eine andere App.
 
 Darunter wählen Sie, was beim Anschließen eines Laufwerks passiert: eine Benachrichtigung, in „Dateien“ öffnen oder nichts. Die Laufwerke selbst finden Sie in der App **Laufwerke**: öffnen, auswerfen, umbenennen und formatieren.
+
+## Mitteilungen
+<!-- pages: notifications -->
+- **Nicht stören**: keine Einblendungen und kein Ton. Meldungen warten in den Schnelleinstellungen oben rechts.
+- **Auf dem Sperrbildschirm zeigen**: Dann kann jeder, der den Bildschirm sieht, App und Titel lesen.
+- **Apps**: Die Mitteilungen einer App ausschalten. Eine App erscheint hier nach ihrer ersten Mitteilung.
 
 ## Benutzer und Gruppen
 <!-- pages: users -->

@@ -18,7 +18,7 @@ set -euo pipefail
 ALL="desktop desktop-icons compass shelf-search calendar quick-panel battery settings-battery settings-sleep settings-input keys themes dark high-contrast lock-screen login setup
      market market-updates pi-lab pi-lab-projects music backup backup-system drives drives-format
      settings settings-appearance settings-screens settings-theme-editor settings-power settings-notifications settings-sound settings-bluetooth settings-accessibility
-     settings-region settings-defaults settings-boot settings-performance settings-network settings-vpn settings-access settings-printers settings-users
+     settings-region settings-defaults settings-boot settings-performance settings-network settings-vpn settings-firewall settings-access settings-printers settings-users
      help help-pictures"
 HELP="help-settings-overview help-settings-appearance help-settings-theme-editor help-settings-sound help-settings-access
       help-market-recommended help-market-updates help-music-stations help-pilab-pins help-pilab-projects"
@@ -72,11 +72,10 @@ for entry in $code/apps/*/lychee-*.desktop; do app=${entry%/*}; sed "/^Icon/s|@D
 # The autostart of the Lychee session starts the shell
 headless $code/session/labwc
 sleep 8
-for page in overview appearance screens theme-editor power notifications sound bluetooth accessibility region defaults boot performance network access printers users; do
+for page in overview appearance screens theme-editor power notifications sound bluetooth accessibility region defaults boot performance network vpn firewall access printers users; do
     name=settings-$page; [ $page = overview ] && name=settings
     app $name 6 python3 -B $there/docs-settings.py $code $page
 done
-app settings-vpn 6 python3 -B $there/docs-settings.py $code network vpn
 app market 14 python3 -B $code/apps/market/market.py
 app market-updates 14 python3 -B $there/docs-market.py $code
 app pi-lab 6 python3 -B $code/apps/pilab/pilab.py

@@ -499,9 +499,7 @@
   "Magnifier on or off": "Włącz lub wyłącz lupę",
   "Screen reader on or off": "Włącz lub wyłącz czytnik ekranu",
   "On-screen keyboard on or off": "Włącz lub wyłącz klawiaturę ekranową",
-  "Appearance and screen": "Wygląd i ekran",
   "Devices": "Urządzenia",
-  "Apps and storage": "Programy i dyski",
   "People and security": "Osoby i bezpieczeństwo",
   "All settings": "Wszystkie ustawienia",
   "Search settings": "Szukaj w ustawieniach",
@@ -781,7 +779,6 @@
   "Fill in the password of the key.": "Podaj hasło klucza.",
   "There is a character in it that cannot be used.": "Jest w nim znak, którego nie można użyć.",
   "OpenVPN could not be installed: %s": "Nie udało się zainstalować OpenVPN: %s",
-  "wifi wi-fi internet ip address name hidden ethernet firewall security ports block vpn wireguard openvpn tunnel privacy": "wifi internet adres ip nazwa ukryta ethernet zapora bezpieczeństwo porty blokada vpn wireguard openvpn tunel prywatność",
   "With a VPN this computer goes to the internet through the server of a VPN provider, or reaches the network of your work or home from elsewhere. One can be connected at a time.": "Z VPN komputer łączy się z internetem przez serwer dostawcy lub z siecią w pracy czy w domu. Jeden naraz.",
   "connecting…": "łączenie…",
   "Turned on, but the server does not answer.": "Włączony, ale serwer nie odpowiada.",
@@ -816,5 +813,11 @@
   "browser mail music video pictures pdf open with file type plug in usb drive stick memory card": "przeglądarka poczta muzyka wideo obrazy pdf otwórz typ pliku podłączanie dysk usb pendrive karta pamięci",
   "usb stick disk memory card eject format storage name rename partition health": "usb pendrive dysk karta pamięci wysuń formatuj nazwa partycja stan zdrowie",
   "Backup": "Kopia zapasowa",
-  "copy restore home folder usb clone sd card ssd whole system": "kopia przywracanie folder domowy usb klon karta sd ssd cały system"
+  "copy restore home folder usb clone sd card ssd whole system": "kopia przywracanie folder domowy usb klon karta sd ssd cały system",
+  "Display": "Wyświetlanie",
+  "What stays reachable": "Co pozostaje dostępne",
+  "What you turn on in Remote access, printers and speakers. A server that you installed yourself cannot be reached while the firewall is on.": "To, co włączysz w sekcji Dostęp zdalny, oraz drukarki i głośniki. Z serwerem zainstalowanym samodzielnie nie można się połączyć, gdy zapora jest włączona.",
+  "wifi wi-fi internet ip address name hidden ethernet": "wifi internet adres ip nazwa ukryta ethernet",
+  "wireguard openvpn tunnel privacy": "wireguard openvpn tunel prywatność",
+  "security ports block": "zapora bezpieczeństwo porty blokada"
 }

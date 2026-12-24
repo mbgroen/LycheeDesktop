@@ -48,12 +48,6 @@ Uma tela que conecta funciona logo, ao lado dos outros e com um tamanho de texto
 
 **Super+P**, ou a tecla com uma tela num portátil, alterna entre telas lado a lado, o mesmo em todos, só o outra tela e só o do computador. **Dispor automaticamente** recomeça.
 
-## Notificações
-<!-- pages: notifications -->
-- **Não incomodar**: sem janelas emergentes nem som. As mensagens esperam no painel rápido em cima à direita.
-- **Mostrar na tela de bloqueio**: quem vir a tela pode ler a app e o título.
-- **Apps**: desligue as notificações de uma app. Aparece aqui após a primeira notificação.
-
 ## Acessibilidade
 <!-- pages: accessibility -->
 Torna o computador mais fácil de ver, ouvir e escrever.
@@ -100,18 +94,24 @@ A rede Wi-Fi escolhe-se no **painel rápido** em cima à direita. Esta página m
 
 - o **nome** do computador e o seu **endereço**, com um código que pode ler com o celular;
 - as redes Wi-Fi que o computador conhece: usa-se a primeira da lista que esteja perto; pode esquecê-las ou entrar numa **rede oculta**;
-- a **firewall**: impede outros computadores de se conectarem a este. O que conectar em **Acesso remoto** (SSH, VNC, pastas compartilhadas) continua acessível, tal como impressoras e caixas de som. Um servidor instalado por si não fica acessível com a firewall ligada. Configurou a sua própria firewall? Então fica como está e o botão não funciona;
-- **VPN**: envia o tráfego pelo servidor de um fornecedor de VPN ou leva-o à rede do trabalho ou de casa. Ver abaixo;
 - o **País do Wi-Fi**;
 - um **Endereço fixo**, para um computador que sirva de servidor. Com um endereço errado só volta a acessar com tela e teclado.
 
-**Uma VPN.** Baixe o arquivo do fornecedor (WireGuard, `.conf`, ou OpenVPN, `.ovpn`) e clique em **Escolher arquivo…**. Vem com certificados à parte? Ponha-os na mesma pasta. Depois de a adicionar, clique em **Conectar**; um escudo na barra superior mostra que está conectada. Com WireGuard também pode preencher tudo **À mão…**.
+## VPN
+<!-- pages: vpn -->
+Com uma VPN o computador vai à internet pelo servidor de um fornecedor, ou chega à rede do trabalho ou de casa de outro lado. Só uma de cada vez.
+
+Baixe o arquivo do fornecedor (WireGuard, `.conf`, ou OpenVPN, `.ovpn`) e clique em **Escolher arquivo…**. Vem com certificados à parte? Ponha-os na mesma pasta. Depois de a adicionar, clique em **Conectar**; um escudo na barra superior mostra que está conectada. Com WireGuard também pode preencher tudo **À mão…**.
 
 - Os comandos do arquivo nunca são executados; as Configurações dizem quais ignoraram.
 - As chaves e a senha são salvas de modo que só o sistema as lê. Depois pode apagar o arquivo.
 - Quando todo o tráfego vai pela VPN, nada a contorna enquanto está ligada. Se a conexão cair, o tráfego volta ao caminho normal.
 - Com OpenVPN escolhe se todo o tráfego passa por ela ou só o da rede da VPN.
 - O que ligou em **Acesso remoto** também é acessível pela VPN. A firewall bloqueia o resto.
+
+## Firewall
+<!-- pages: firewall -->
+A **firewall** impede outros computadores de se conectarem a este. O que conectar em **Acesso remoto** (SSH, VNC, pastas compartilhadas) continua acessível, tal como impressoras e caixas de som. Um servidor instalado por si não fica acessível com a firewall ligada. Configurou a sua própria firewall? Então fica como está e o botão não funciona.
 
 ## Acesso remoto
 <!-- pages: access -->
@@ -127,6 +127,12 @@ Num Mac o computador aparece no Finder em *Rede*; no Windows escreva `\\` e o no
 Escolha que app abre páginas web, e-mail, música, vídeo, imagens e texto. Em **Um tipo de arquivo** pode escolher outra app para um género de arquivo.
 
 Abaixo você escolhe o que acontece ao conectar uma unidade: uma notificação, abri-la em Arquivos ou nada. As próprias unidades estão no app **Unidades**: abrir, ejetar, renomear e formatar.
+
+## Notificações
+<!-- pages: notifications -->
+- **Não incomodar**: sem janelas emergentes nem som. As mensagens esperam no painel rápido em cima à direita.
+- **Mostrar na tela de bloqueio**: quem vir a tela pode ler a app e o título.
+- **Apps**: desligue as notificações de uma app. Aparece aqui após a primeira notificação.
 
 ## Usuárioes e grupos
 <!-- pages: users -->

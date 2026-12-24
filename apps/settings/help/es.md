@@ -48,12 +48,6 @@ Una pantalla que conectas funciona al momento, junto a las otras y con un tamañ
 
 **Super+P**, o la tecla con una pantalla en un portátil, cambia entre pantallas una junto a otra, lo mismo en todas, solo la otra pantalla y solo la del ordenador. **Organizar automáticamente** empieza de nuevo.
 
-## Notificaciones
-<!-- pages: notifications -->
-- **No molestar**: sin avisos emergentes ni sonido. Los mensajes esperan en el panel rápido arriba a la derecha.
-- **Mostrar en la pantalla de bloqueo**: quien vea la pantalla puede leer la app y el título.
-- **Apps**: desactiva las notificaciones de una app. Aparece aquí tras su primera notificación.
-
 ## Accesibilidad
 <!-- pages: accessibility -->
 Hace el ordenador más fácil de ver, oír y escribir.
@@ -100,18 +94,24 @@ La red Wi-Fi se elige en el **panel rápido** arriba a la derecha. Esta página 
 
 - el **nombre** del ordenador y su **dirección**, con un código que puedes escanear con el móvil;
 - las redes Wi-Fi que conoce: se usa la primera de la lista que esté cerca; puedes olvidarlas o entrar en una **red oculta**;
-- el **cortafuegos**: impide que otros ordenadores se conecten a este. Lo que actives en **Acceso remoto** (SSH, VNC, carpetas compartidas) sigue accesible, igual que impresoras y altavoces. Un servidor que hayas instalado tú no es accesible con el cortafuegos activado. ¿Tienes un cortafuegos propio? Entonces se queda como está y el interruptor no funciona;
-- **VPN**: envía tu tráfico por el servidor de un proveedor de VPN o te lleva a la red de tu trabajo o casa. Ver abajo;
 - el **país del Wi-Fi**;
 - una **dirección fija**, para un ordenador que haga de servidor. Con una dirección errónea solo llegarás al ordenador con pantalla y teclado.
 
-**Una VPN.** Descarga el archivo de tu proveedor (WireGuard, `.conf`, u OpenVPN, `.ovpn`) y haz clic en **Elegir archivo…**. ¿Vienen certificados aparte? Ponlos en la misma carpeta. Después de añadirla, haz clic en **Conectar**; un escudo en la barra superior indica que está activa. Con WireGuard también puedes rellenar todo **A mano…**.
+## VPN
+<!-- pages: vpn -->
+Con una VPN el ordenador sale a internet por el servidor de un proveedor, o llega a la red de tu trabajo o casa desde fuera. Solo una a la vez.
+
+Descarga el archivo de tu proveedor (WireGuard, `.conf`, u OpenVPN, `.ovpn`) y haz clic en **Elegir archivo…**. ¿Vienen certificados aparte? Ponlos en la misma carpeta. Después de añadirla, haz clic en **Conectar**; un escudo en la barra superior indica que está activa. Con WireGuard también puedes rellenar todo **A mano…**.
 
 - Las órdenes del archivo nunca se ejecutan; Ajustes dice cuáles ha omitido.
 - Tus claves y contraseña se guardan de modo que solo el sistema puede leerlas. Después puedes borrar el archivo.
 - Cuando todo el tráfico va por la VPN, nada la esquiva mientras está conectada. Si se pierde la conexión, tu tráfico vuelve a ir por el camino normal.
 - Con OpenVPN eliges si todo el tráfico pasa por ella o solo el de la red de la VPN.
 - Lo activado en **Acceso remoto** también se alcanza por la VPN. El cortafuegos detiene el resto.
+
+## Cortafuegos
+<!-- pages: firewall -->
+El **cortafuegos** impide que otros ordenadores se conecten a este. Lo que actives en **Acceso remoto** (SSH, VNC, carpetas compartidas) sigue accesible, igual que impresoras y altavoces. Un servidor que hayas instalado tú no es accesible con el cortafuegos activado. ¿Tienes un cortafuegos propio? Entonces se queda como está y el interruptor no funciona.
 
 ## Acceso remoto
 <!-- pages: access -->
@@ -127,6 +127,12 @@ En un Mac el ordenador aparece en el Finder, en *Red*; en Windows escribe `\\` y
 Elige qué app abre páginas web, correo, música, vídeo, imágenes y texto. En **Un tipo de archivo** puedes elegir otra app para una clase de archivo.
 
 Debajo eliges qué pasa al conectar una unidad: una notificación, abrirla en Archivos o nada. Las propias unidades están en la app **Unidades**: abrir, expulsar, cambiar el nombre y formatear.
+
+## Notificaciones
+<!-- pages: notifications -->
+- **No molestar**: sin avisos emergentes ni sonido. Los mensajes esperan en el panel rápido arriba a la derecha.
+- **Mostrar en la pantalla de bloqueo**: quien vea la pantalla puede leer la app y el título.
+- **Apps**: desactiva las notificaciones de una app. Aparece aquí tras su primera notificación.
 
 ## Usuarios y grupos
 <!-- pages: users -->

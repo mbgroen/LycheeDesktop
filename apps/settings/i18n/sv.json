@@ -499,9 +499,7 @@
   "Magnifier on or off": "Förstoringsglas av eller på",
   "Screen reader on or off": "Skärmläsare av eller på",
   "On-screen keyboard on or off": "Skärmtangentbord av eller på",
-  "Appearance and screen": "Utseende och skärm",
   "Devices": "Enheter",
-  "Apps and storage": "Appar och lagring",
   "People and security": "Personer och säkerhet",
   "All settings": "Alla inställningar",
   "Search settings": "Sök i inställningar",
@@ -781,7 +779,6 @@
   "Fill in the password of the key.": "Fyll i nyckelns lösenord.",
   "There is a character in it that cannot be used.": "Ett tecken i det kan inte användas.",
   "OpenVPN could not be installed: %s": "OpenVPN kunde inte installeras: %s",
-  "wifi wi-fi internet ip address name hidden ethernet firewall security ports block vpn wireguard openvpn tunnel privacy": "wifi internet ip-adress namn dold ethernet brandvägg säkerhet portar blockera vpn wireguard openvpn tunnel integritet",
   "With a VPN this computer goes to the internet through the server of a VPN provider, or reaches the network of your work or home from elsewhere. One can be connected at a time.": "Med VPN går datorn ut på internet via en VPN-leverantörs server, eller når jobbets eller hemmets nätverk. En i taget.",
   "connecting…": "ansluter…",
   "Turned on, but the server does not answer.": "Påslaget, men servern svarar inte.",
@@ -816,5 +813,11 @@
   "browser mail music video pictures pdf open with file type plug in usb drive stick memory card": "webbläsare e-post musik video bilder pdf öppna med filtyp ansluta usb-disk usb-minne minneskort",
   "usb stick disk memory card eject format storage name rename partition health": "usb minne disk minneskort mata ut formatera lagring namn byta partition hälsa",
   "Backup": "Säkerhetskopia",
-  "copy restore home folder usb clone sd card ssd whole system": "kopiera återställa hemmapp usb klona sd-kort ssd hela systemet"
+  "copy restore home folder usb clone sd card ssd whole system": "kopiera återställa hemmapp usb klona sd-kort ssd hela systemet",
+  "Display": "Visning",
+  "What stays reachable": "Det här går fortfarande att nå",
+  "What you turn on in Remote access, printers and speakers. A server that you installed yourself cannot be reached while the firewall is on.": "Det du slår på i Fjärråtkomst, samt skrivare och högtalare. En server som du själv har installerat går inte att nå medan brandväggen är på.",
+  "wifi wi-fi internet ip address name hidden ethernet": "wifi internet ip-adress namn dold ethernet",
+  "wireguard openvpn tunnel privacy": "wireguard openvpn tunnel integritet",
+  "security ports block": "brandvägg säkerhet portar blockera"
 }

@@ -48,12 +48,6 @@ Uno schermo collegato funziona subito, accanto agli altri e con testo di dimensi
 
 **Super+P**, o il tasto con uno schermo su un portatile, passa tra schermi affiancati, lo stesso su tutti, solo l'altro e solo quello del computer. **Disponi automaticamente** ricomincia.
 
-## Notifiche
-<!-- pages: notifications -->
-- **Non disturbare**: niente popup né suono. I messaggi aspettano nel pannello rapido in alto a destra.
-- **Mostra nella schermata di blocco**: chi vede lo schermo può leggere app e titolo.
-- **App**: disattiva le notifiche di un'app. Compare qui dopo la prima notifica.
-
 ## Accessibilità
 <!-- pages: accessibility -->
 Rende il computer più facile da vedere, sentire e usare.
@@ -100,18 +94,24 @@ La rete Wi-Fi si sceglie nel **pannello rapido** in alto a destra. Questa pagina
 
 - il **nome** del computer e il suo **indirizzo**, con un codice da scansionare col telefono;
 - le reti Wi-Fi conosciute: si usa la prima dell'elenco vicina; puoi dimenticarle o entrare in una **rete nascosta**;
-- il **firewall**: impedisce agli altri computer di connettersi a questo. Ciò che attivi in **Accesso remoto** (SSH, VNC, cartelle condivise) resta raggiungibile, come stampanti e altoparlanti. Un server installato da te non è raggiungibile col firewall attivo. Hai un tuo firewall? Allora resta com'è e l'interruttore non funziona;
-- **VPN**: fa passare il traffico dal server di un provider VPN o ti porta nella rete del lavoro o di casa. Vedi sotto;
 - il **Paese del Wi-Fi**;
 - un **Indirizzo fisso**, per un computer che fa da server. Con un indirizzo errato lo raggiungi solo con schermo e tastiera.
 
-**Una VPN.** Scarica il file del provider (WireGuard, `.conf`, o OpenVPN, `.ovpn`) e clicca **Scegli un file…**. Ci sono certificati separati? Mettili nella stessa cartella. Dopo averla aggiunta, clicca **Connetti**; uno scudo nella barra in alto mostra che è attiva. Con WireGuard puoi anche compilare tutto **A mano…**.
+## VPN
+<!-- pages: vpn -->
+Con una VPN il computer va su Internet dal server di un provider, o raggiunge la rete del lavoro o di casa da fuori. Una alla volta.
+
+Scarica il file del provider (WireGuard, `.conf`, o OpenVPN, `.ovpn`) e clicca **Scegli un file…**. Ci sono certificati separati? Mettili nella stessa cartella. Dopo averla aggiunta, clicca **Connetti**; uno scudo nella barra in alto mostra che è attiva. Con WireGuard puoi anche compilare tutto **A mano…**.
 
 - I comandi nel file non vengono mai eseguiti; le Impostazioni dicono quali hanno omesso.
 - Chiavi e password sono salvate in modo che solo il sistema le legga. Poi puoi eliminare il file.
 - Quando tutto il traffico passa dalla VPN, nulla la aggira mentre è connessa. Se la connessione cade, il traffico torna alla via normale.
 - Con OpenVPN scegli se tutto il traffico vi passa o solo quello della rete della VPN.
 - Ciò che hai attivato in **Accesso remoto** si raggiunge anche dalla VPN. Il firewall ferma il resto.
+
+## Firewall
+<!-- pages: firewall -->
+Il **firewall** impedisce agli altri computer di connettersi a questo. Ciò che attivi in **Accesso remoto** (SSH, VNC, cartelle condivise) resta raggiungibile, come stampanti e altoparlanti. Un server installato da te non è raggiungibile col firewall attivo. Hai un tuo firewall? Allora resta com'è e l'interruttore non funziona.
 
 ## Accesso remoto
 <!-- pages: access -->
@@ -127,6 +127,12 @@ Su un Mac il computer compare nel Finder in *Rete*; su Windows scrivi `\\` e il 
 Scegli quale app apre pagine web, posta, musica, video, immagini e testo. In **Un tipo di file** puoi scegliere un'altra app per un genere di file.
 
 Sotto scegli cosa succede quando colleghi un'unità: una notifica, aprirla in File o niente. Le unità stesse sono nell'app **Unità**: aprire, espellere, rinominare e formattare.
+
+## Notifiche
+<!-- pages: notifications -->
+- **Non disturbare**: niente popup né suono. I messaggi aspettano nel pannello rapido in alto a destra.
+- **Mostra nella schermata di blocco**: chi vede lo schermo può leggere app e titolo.
+- **App**: disattiva le notifiche di un'app. Compare qui dopo la prima notifica.
 
 ## Utenti e gruppi
 <!-- pages: users -->

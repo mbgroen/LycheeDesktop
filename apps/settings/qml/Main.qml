@@ -32,16 +32,13 @@ Window {
         .map(c => Object.assign({}, c, { pages: c.pages.filter(p => !p.needs || computer.has[p.needs]) }))
         .filter(c => c.pages.length > 0)
     readonly property var allCategories: [
-        { label: qsTr("Appearance and screen"), tint: "#D9506A", pages: [
+        { label: qsTr("Display"), tint: "#D9506A", pages: [
             { key: "appearance", file: "Appearance.qml", label: qsTr("Appearance"),
               words: qsTr("theme colours dark light mode text size font wallpaper background dock wastebasket"),
               icon: "M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.4-4-7.8-9-7.8zM7.5 12a1 1 0 1 0 0-.1M10 8a1 1 0 1 0 0-.1M14.5 8a1 1 0 1 0 0-.1" },
             { key: "screens", file: "Screens.qml", label: qsTr("Screens"),
               words: qsTr("monitor display resolution scale rotation arrangement mirror hdmi"),
               icon: "M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9 21h6M12 17v4" },
-            { key: "notifications", file: "NotificationsPage.qml", label: qsTr("Notifications"),
-              words: qsTr("messages alerts do not disturb"),
-              icon: "M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0" },
             { key: "accessibility", file: "AccessibilityPage.qml", label: qsTr("Accessibility"),
               words: qsTr("contrast magnifier zoom screen reader orca on-screen keyboard sticky slow keys"),
               icon: "M12 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM4 8.5l8 1.5 8-1.5M12 10v5M12 14l-3.5 7M12 14l3.5 7" }
@@ -65,16 +62,25 @@ Window {
         ] },
         { label: qsTr("Network"), tint: "#2F8FB8", pages: [
             { key: "network", file: "NetworkPage.qml", label: qsTr("Network"),
-              words: qsTr("wifi wi-fi internet ip address name hidden ethernet firewall security ports block vpn wireguard openvpn tunnel privacy"),
+              words: qsTr("wifi wi-fi internet ip address name hidden ethernet"),
               icon: "M10 3h4v4h-4zM4 17h4v4H4zM16 17h4v4h-4zM12 7v5M6 17v-5h12v5" },
+            { key: "vpn", file: "VpnPage.qml", label: "VPN",
+              words: qsTr("wireguard openvpn tunnel privacy"),
+              icon: "M12 3l7.5 2.5V11c0 4.7-3.1 8.3-7.5 10-4.4-1.7-7.5-5.3-7.5-10V5.5zM12 10.5v3.5" },
+            { key: "firewall", file: "FirewallPage.qml", label: qsTr("Firewall"),
+              words: qsTr("security ports block"),
+              icon: "M4 5h16v14H4zM4 9.7h16M4 14.3h16M10 5v4.7M15 9.7v4.6M9 14.3V19" },
             { key: "access", file: "Access.qml", label: qsTr("Remote access"),
               words: qsTr("ssh vnc raspberry pi connect remote desktop share folder samba smb mac windows file sharing"),
               icon: "M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01M2 9a15 15 0 0 1 20 0" }
         ] },
-        { label: qsTr("Apps and storage"), tint: "#C9822B", pages: [
+        { label: qsTr("Apps"), tint: "#C9822B", pages: [
             { key: "defaults", file: "DefaultsPage.qml", label: qsTr("Default apps"),
               words: qsTr("browser mail music video pictures pdf open with file type plug in usb drive stick memory card"),
-              icon: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 17l2 2 4-4" }
+              icon: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 17l2 2 4-4" },
+            { key: "notifications", file: "NotificationsPage.qml", label: qsTr("Notifications"),
+              words: qsTr("messages alerts do not disturb"),
+              icon: "M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0" }
         ] },
         { label: qsTr("People and security"), tint: "#2F7D5B", pages: [
             { key: "users", file: "UsersPage.qml", label: qsTr("Users and groups"),

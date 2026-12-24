@@ -48,12 +48,6 @@ En skjerm du kobler til virker straks, ved siden av de andre og med passende tek
 
 **Super+P**, eller skjermtasten på en bærbar, bytter mellom skjermene side om side, det samme overalt, bare den andre skjermen og bare datamaskinens egen. **Ordne automatisk** starter på nytt.
 
-## Varsler
-<!-- pages: notifications -->
-- **Ikke forstyrr**: ingen sprettopp-vinduer eller lyd. Meldingene venter i hurtigpanelet øverst til høyre.
-- **Vis på låseskjermen**: alle som ser skjermen kan lese appen og tittelen.
-- **Apper**: slå av varsler for en app. En app vises her etter sitt første varsel.
-
 ## Tilgjengelighet
 <!-- pages: accessibility -->
 Gjør det lettere å se, høre og skrive.
@@ -100,18 +94,24 @@ Wi-Fi velger du i **hurtigpanelet** øverst til høyre. Denne siden viser resten
 
 - datamaskinens **navn** og **nettverksadresse**, med en kode du kan skanne med telefonen;
 - kjente Wi-Fi-nettverk: det første i listen som er i nærheten brukes; du kan glemme dem eller koble til et **skjult nettverk**;
-- **brannmuren**: hindrer andre datamaskiner i å koble til denne. Det du slår på i **Fjerntilgang** (SSH, VNC, delte mapper) kan fortsatt nås, det samme gjelder skrivere og høyttalere. En tjener du installerte selv nås ikke mens brannmuren er på. Har du en egen brannmur, blir den som den er, og bryteren virker ikke;
-- **VPN**: sender trafikken gjennom en VPN-leverandørs tjener, eller setter deg på nettverket hjemme eller på jobb. Se under;
 - **Wi-Fi-land**;
 - **Fast adresse**, for en datamaskin som er tjener. Med feil adresse trenger du skjerm og tastatur for å nå den igjen.
 
-**En VPN.** Last ned filen fra leverandøren (WireGuard, `.conf`, eller OpenVPN, `.ovpn`) og klikk på **Velg en fil…**. Kommer det med egne sertifikatfiler, legg dem i samme mappe. Etter at den er lagt til, klikk på **Koble til**; et skjold i topplinjen viser at den er på. Med WireGuard kan du også fylle inn alt **For hånd…**.
+## VPN
+<!-- pages: vpn -->
+Med VPN går datamaskinen på internett via en VPN-leverandørs tjener, eller når nettverket på jobben eller hjemme. Én om gangen.
+
+Last ned filen fra leverandøren (WireGuard, `.conf`, eller OpenVPN, `.ovpn`) og klikk på **Velg en fil…**. Kommer det med egne sertifikatfiler, legg dem i samme mappe. Etter at den er lagt til, klikk på **Koble til**; et skjold i topplinjen viser at den er på. Med WireGuard kan du også fylle inn alt **For hånd…**.
 
 - Kommandoer i filen kjøres aldri; Innstillinger sier hvilke som utelates.
 - Nøklene og passordet lagres slik at bare systemet kan lese dem. Du kan slette filen etterpå.
 - Når all trafikk går gjennom VPN-et, kommer ingenting forbi mens den er tilkoblet. Faller den ut, går trafikken den vanlige veien igjen.
 - Med OpenVPN velger du om all trafikk skal gjennom, eller bare trafikken til VPN-ets nettverk.
 - Det du slo på i **Fjerntilgang** kan fortsatt nås via VPN-et. Brannmuren holder resten ute.
+
+## Brannmur
+<!-- pages: firewall -->
+**Brannmuren** hindrer andre datamaskiner i å koble til denne. Det du slår på i **Fjerntilgang** (SSH, VNC, delte mapper) kan fortsatt nås, det samme gjelder skrivere og høyttalere. En tjener du installerte selv nås ikke mens brannmuren er på. Har du en egen brannmur, blir den som den er, og bryteren virker ikke.
 
 ## Fjerntilgang
 <!-- pages: access -->
@@ -127,6 +127,12 @@ På en Mac vises datamaskinen i Finder under *Nettverk*; i Windows skriver du `\
 Velg hvilken app som åpner nettsider, e-post, musikk, video, bilder og tekst. Under **Én filtype** velger du en annen app for én type.
 
 Nedenfor velger du hva som skjer når du kobler til en disk: et varsel, åpne den i Filer, eller ingenting. Selve diskene finner du i appen **Disker**: åpne, løse ut, gi nytt navn og formatere.
+
+## Varsler
+<!-- pages: notifications -->
+- **Ikke forstyrr**: ingen sprettopp-vinduer eller lyd. Meldingene venter i hurtigpanelet øverst til høyre.
+- **Vis på låseskjermen**: alle som ser skjermen kan lese appen og tittelen.
+- **Apper**: slå av varsler for en app. En app vises her etter sitt første varsel.
 
 ## Brukere og grupper
 <!-- pages: users -->

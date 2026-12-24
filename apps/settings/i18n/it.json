@@ -499,9 +499,7 @@
   "Magnifier on or off": "Lente attiva o no",
   "Screen reader on or off": "Lettore di schermo attivo o no",
   "On-screen keyboard on or off": "Tastiera su schermo attiva o no",
-  "Appearance and screen": "Aspetto e schermo",
   "Devices": "Dispositivi",
-  "Apps and storage": "App e archiviazione",
   "People and security": "Persone e sicurezza",
   "All settings": "Tutte le impostazioni",
   "Search settings": "Cerca nelle impostazioni",
@@ -781,7 +779,6 @@
   "Fill in the password of the key.": "Compila la password della chiave.",
   "There is a character in it that cannot be used.": "Contiene un carattere non utilizzabile.",
   "OpenVPN could not be installed: %s": "Impossibile installare OpenVPN: %s",
-  "wifi wi-fi internet ip address name hidden ethernet firewall security ports block vpn wireguard openvpn tunnel privacy": "wifi internet ip indirizzo nome nascosta ethernet firewall sicurezza porte blocco vpn wireguard openvpn tunnel privacy",
   "With a VPN this computer goes to the internet through the server of a VPN provider, or reaches the network of your work or home from elsewhere. One can be connected at a time.": "Con una VPN il computer va su Internet dal server di un provider, o raggiunge la rete del lavoro o di casa da fuori. Una alla volta.",
   "connecting…": "connessione…",
   "Turned on, but the server does not answer.": "Attivata, ma il server non risponde.",
@@ -816,5 +813,11 @@
   "browser mail music video pictures pdf open with file type plug in usb drive stick memory card": "browser posta musica video immagini pdf apri con tipo di file collegare unità usb chiavetta scheda memoria",
   "usb stick disk memory card eject format storage name rename partition health": "chiavetta usb disco scheda memoria espelli formatta archiviazione nome rinominare partizione salute",
   "Backup": "Backup",
-  "copy restore home folder usb clone sd card ssd whole system": "copia ripristina cartella personale usb clona scheda sd ssd sistema intero"
+  "copy restore home folder usb clone sd card ssd whole system": "copia ripristina cartella personale usb clona scheda sd ssd sistema intero",
+  "Display": "Visualizzazione",
+  "What stays reachable": "Cosa resta raggiungibile",
+  "What you turn on in Remote access, printers and speakers. A server that you installed yourself cannot be reached while the firewall is on.": "Ciò che attivi in Accesso remoto, le stampanti e gli altoparlanti. Un server installato da te non è raggiungibile mentre il firewall è attivo.",
+  "wifi wi-fi internet ip address name hidden ethernet": "wifi internet ip indirizzo nome nascosta ethernet",
+  "wireguard openvpn tunnel privacy": "wireguard openvpn tunnel privacy",
+  "security ports block": "firewall sicurezza porte blocco"
 }
