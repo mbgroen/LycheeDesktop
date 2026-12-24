@@ -1,0 +1,29 @@
+# Hulp bij Schijven
+
+## Wat je ziet
+<!-- pages: drives -->
+Links staan de schijven van deze computer. **Aangesloten schijven** zijn de USB-schijven, sticks en geheugenkaarten die je eruit kunt halen of kunt formatteren. **In deze computer** staan de schijven die zijn ingebouwd of die het systeem gebruikt: die kun je bekijken, maar je kunt er hier niets aan veranderen.
+
+Rechts zie je hoe de gekozen schijf is ingedeeld, en van elk deel de naam, de vrije ruimte en het soort bestandssysteem.
+
+- **Openen** laat de bestanden zien.
+- **Uitwerpen** schrijft de laatste bestanden weg, zodat je de schijf veilig kunt weghalen. Doe dit altijd eerst.
+- Een versleutelde schijf open je in Bestanden, met het wachtwoord.
+
+## De naam wijzigen
+**Naam wijzigen…** geeft een schijf een andere naam. De bestanden blijven staan. De schijf wordt even gesloten, dus sluit eerst bestanden die erop open staan.
+
+Een naam mag 11 tekens hebben bij FAT32 en exFAT, en 16 bij ext4; bij FAT32 is hij altijd in hoofdletters.
+
+## Formatteren
+**Formatteren…** maakt een schijf leeg en klaar voor gebruik. **Dit wist alles op de hele schijf** en kan niet ongedaan worden gemaakt. Kijk dus eerst goed naar het merk, de grootte en de namen die erop staan.
+
+- **exFAT** werkt op Windows, Mac en Linux: de beste keuze voor de meeste schijven.
+- **FAT32** werkt ook op oude apparaten, maar niet met bestanden groter dan 4 GB.
+- **ext4** is alleen voor Linux: het best voor een schijf die op deze computer aangesloten blijft.
+
+## De gezondheid van een schijf
+Veel schijven houden zichzelf in de gaten (SMART). Meldt een schijf iets, dan zie je dat bij **Gezondheid**. Staat er dat hij binnenkort kapot kan gaan, kopieer je bestanden dan meteen naar een andere schijf, bijvoorbeeld met de app Back-up. Sticks, geheugenkaarten en sommige USB-behuizingen melden niets; dan is die regel er niet.
+
+## Als je een schijf aansluit
+Een melding, meteen de map openen, of niets: dat kies je in Instellingen, op de pagina **Standaardapps**. De knop **Als je een schijf aansluit…** linksonder brengt je daar.

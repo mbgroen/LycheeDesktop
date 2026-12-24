@@ -126,11 +126,7 @@ Op een Mac zie je de computer in de Finder onder *Netwerk*; in Windows typ je `\
 <!-- pages: defaults -->
 Kies welke app webpagina's, e-mail, muziek, video, afbeeldingen en tekst opent. Onder **Eén bestandstype** kies je voor één soort bestand een andere app.
 
-## Schijven
-<!-- pages: drives -->
-Kies wat er gebeurt als je een USB-schijf, stick of geheugenkaart aansluit. Elke schijf kun je **Openen**, **Uitwerpen** (doe dit voordat je hem eruit haalt) of **Formatteren**.
-
-**Formatteren wist alles op de schijf** en kan niet ongedaan worden gemaakt. De schijven die de computer zelf gebruikt, worden alleen getoond.
+Daaronder kies je wat er gebeurt **als je een schijf aansluit**: een melding, openen in Bestanden, of niets. De schijven zelf vind je in de app **Schijven**: openen, uitwerpen, een andere naam geven en formatteren.
 
 ## Gebruikers en groepen
 <!-- pages: users -->

@@ -284,5 +284,6 @@
   "Only this screen": "Vain tämä näyttö",
   "Only the other screens": "Vain muut näytöt",
   "Backup": "Varmuuskopio",
-  "backup copy restore home folder usb clone sd card ssd whole system": "varmuuskopio kopio palauta kotikansio usb klooni sd-kortti ssd koko järjestelmä"
+  "backup copy restore home folder usb clone sd card ssd whole system": "varmuuskopio kopio palauta kotikansio usb klooni sd-kortti ssd koko järjestelmä",
+  "drives usb stick disk memory card eject format storage name rename partition health": "asemat usb tikku levy muistikortti poista alusta tallennustila nimi nimeä osio kunto"
 }

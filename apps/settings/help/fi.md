@@ -126,11 +126,7 @@ Macissa tietokone näkyy Finderin *Verkossa*; Windowsissa kirjoita Resurssienhal
 <!-- pages: defaults -->
 Valitse sovellus verkkosivuille, sähköpostille, musiikille, videoille, kuville ja tekstille. **Yksi tiedostotyyppi** -kohdassa valitset muun tietylle tyypille.
 
-## Asemat
-<!-- pages: drives -->
-Valitse, mitä tapahtuu, kun liität levyn, tikun tai kortin. Jokaisen voi **Avaa**, **Poista asema** (ennen irrottamista) tai **Alusta**.
-
-**Alustaminen tyhjentää kaiken** eikä sitä voi perua. Tietokoneen käyttämät asemat vain näytetään.
+Sen alla valitset, mitä tapahtuu, kun liität aseman: ilmoitus, avaaminen Tiedostoissa tai ei mitään. Itse asemat löydät **Asemat**-sovelluksesta: avaaminen, irrottaminen, nimeäminen ja alustaminen.
 
 ## Käyttäjät ja ryhmät
 <!-- pages: users -->

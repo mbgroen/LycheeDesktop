@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+"""Drives: every disk, USB drive, stick and memory card of this computer with what is on
+it; opening, ejecting, naming and formatting those that the system does not use itself.
+Part of Lychee Desktop.
+
+It shows what lsblk and UDisks tell, and UDisks does the work as the person who is logged
+in: no root helper and no sudo rule. apps/common/udisks.py decides which drives may be
+touched at all, and looks again right before it changes something.
+"""
+
+import subprocess
+import sys
+import threading
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "common"))
+
+from gi.repository import GLib   # noqa: E402
+from PySide6.QtCore import QLocale, QObject, QTimer, Property, Signal, Slot   # noqa: E402
+
+from disks import drive_problem, kind_name, model_name, parts_of, read_devices, size_text   # noqa: E402
+from lychee_app import Computer, Theme, _, load_window, make_app, run_app   # noqa: E402
+from udisks import NAMES, DriveError, UDisks, can_rename   # noqa: E402
+
+SETTINGS = HERE.parent / "settings" / "settings.py"
+
+
+def usage(size, free):
+    return _("%s free of %s") % (size_text(free), size_text(size))
+
+
+def ends(node):
+    """What is on a partition: itself, or what is in it (the system in an encrypted partition)."""
+    children = node.get("children") or []
+    return [end for child in children for end in ends(child)] if children else [node]
+
+
+def part_shown(node, whole, volume=None):
+    """One partition for the window. node: as lsblk tells it. volume: as udisks.py tells it,
+    only on a drive that may be touched."""
+    size, used, free = (int(node.get(k) or 0) for k in ("size", "fsused", "fsavail"))
+    known = node.get("fsavail") is not None
+    label, fstype, mount = node.get("label"), node.get("fstype") or "", node.get("mountpoint") or ""
+    if node.get("system"):
+        mount = "/"                          # also when an overlay lies over it
+    if volume:
+        label, fstype, mount = volume["label"], volume["fstype"], volume["mount"]
+        known = volume["free"] >= 0
+        if known:
+            size, free = volume["size"], volume["free"]
+            used = size - free
+    return {
+        "path": volume["path"] if volume else "", "label": label or "",
+        "name": label or (_("No name") if fstype else _("Not formatted")),
+        "fstype": fstype, "mount": mount, "swap": fstype == "swap",
+        "locked": bool(volume and volume["locked"]) or fstype == "crypto_LUKS",
+        "size": size_text(node.get("size")), "usage": usage(size, free) if known else "",
+        "fraction": used / max(1, used + free) if known else -1,
+        "share": int(node.get("size") or 0) / max(1, whole),
+        "canRename": bool(volume) and not volume["locked"] and can_rename(fstype),
+    }
+
+
+def health_text(told):
+    """What the disk says about itself, in words; "" when it says nothing."""
+    if not told:
+        return ""
+    facts = [_("The disk reports that it may fail soon. Copy your files to another disk now.") if told["bad"]
+             else _("Good: the disk reports no problems.")]
+    if told["celsius"] is not None:
+        facts.append(_("Temperature: %s °C") % told["celsius"])
+    if told["hours"]:
+        facts.append(_("Hours in use: %s") % QLocale().toString(told["hours"]))
+    return "  ·  ".join(facts)
+
+
+def disk_shown(dev, drive, told):
+    """One disk for the window. dev: from lsblk (or None); drive: from udisks.py, or None when
+    it may only be looked at."""
+    kind = dev["kind"] if dev else "sd" if drive["card"] else "usb"
+    size = int((dev or drive)["size"] or 0)
+    volumes = {v["device"]: v for v in drive["volumes"]} if drive else {}
+    if dev:
+        nodes = [end for part in parts_of(dev) for end in ends(part)]
+        # Not the little frame around the logical partitions of an old disk
+        nodes = [n for n in nodes if n.get("fstype") or int(n.get("size") or 0) > 1024 ** 2]
+    else:
+        nodes = [{"path": v["device"], "size": v["size"]} for v in drive["volumes"]]
+    device = (drive or {}).get("device") or dev["path"]
+    maker = (model_name(dev) if dev else "") or (drive or {}).get("model", "")
+    return {
+        "device": device, "id": drive["id"] if drive else "", "kind": kind,
+        "title": maker or kind_name(kind), "size": size_text(size),
+        "note": "  ·  ".join(([kind_name(kind)] if maker else []) + [size_text(size), device]),
+        "system": bool(dev and dev["system"]),
+        "readOnly": bool(drive["readOnly"] if drive else dev.get("ro")),
+        "parts": [part_shown(n, size, volumes.get(n.get("path"))) for n in nodes],
+        "health": health_text(told), "failing": bool(told and told["bad"]),
+    }
+
+
+class Drives(QObject):
+    changed = Signal()
+    failed = Signal(str)
+    done = Signal(str, str)                  # what was done, and the text to say
+    _signal = Signal()                       # UDisks said something
+    _read = Signal("QVariantList", "QVariantList")
+    _finished = Signal(str, str, str)        # what, error code ("" when it worked), text
+
+    def __init__(self):
+        super().__init__()
+        self._list, self._formats = [], []
+        self._ready = False
+        self._busy = {}                      # {"id": drive, "what": "open", "eject", "rename" or "format"}
+        self._disks = None
+        self._reading = self._again = False
+        self._timer = QTimer(self, interval=400, singleShot=True)
+        self._timer.timeout.connect(self.refresh)
+        self._signal.connect(self._timer.start)
+        self._read.connect(self._got)
+        self._finished.connect(self._on_finished)
+        try:
+            self._disks = UDisks()
+            self._disks.watch(self._signal.emit)
+        except GLib.Error:
+            pass                             # no UDisks: the disks can only be looked at
+
+    @Slot()
+    def refresh(self):
+        if self._reading:                    # once more when this one is ready
+            self._again = True
+            return
+        self._reading = True
+
+        def work():
+            shown, formats = [], self._formats
+            try:
+                shown, formats = self._look()
+            finally:                         # never leave the window waiting
+                self._read.emit(shown, formats)
+        threading.Thread(target=work, daemon=True).start()
+
+    def _look(self):
+        drives, health = [], {}
+        if self._disks:
+            try:
+                objects = self._disks.objects()
+                drives, health = self._disks.drives(objects), self._disks.health(objects)
+            except DriveError:
+                pass
+        devices = {d["path"]: d for d in read_devices()}
+        mine = [disk_shown(devices.pop(d["device"], None), d, health.get(d["device"])) for d in drives]
+        fixed = [disk_shown(d, None, health.get(path)) for path, d in devices.items()]
+        fixed.sort(key=lambda d: not d["system"])
+        return mine + fixed, self._formats or (self._disks.can_format() if self._disks else [])
+
+    def _got(self, disks, formats):
+        self._reading = False
+        # Only when something is different: the window would lose the place of the keyboard
+        if (disks, formats) != (self._list, self._formats) or not self._ready:
+            self._list, self._formats, self._ready = disks, formats, True
+            self.changed.emit()
+        if self._again:
+            self._again = False
+            self.refresh()
+
+    # -- doing something, in a thread -------------------------------------------
+    def _start(self, what, drive_id, job):
+        if self._busy or self._disks is None or not drive_id:
+            return
+        self._busy = {"id": drive_id, "what": what}
+        self.changed.emit()
+
+        def work():
+            try:
+                self._finished.emit(what, "", job() or "")
+            except DriveError as e:
+                self._finished.emit(what, e.code, e.text)
+            except Exception as e:           # never leave the window waiting
+                self._finished.emit(what, "other", str(e))
+        threading.Thread(target=work, daemon=True).start()
+
+    def _on_finished(self, what, code, text):
+        self._busy = {}
+        self.changed.emit()
+        if code:
+            self.failed.emit(drive_problem(code, text))
+        elif what == "open":
+            subprocess.Popen(["pcmanfm", text], start_new_session=True,
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        else:
+            self.done.emit(what, {"eject": _("You can take the drive out."),
+                                  "rename": _("The name is changed."),
+                                  "format": _("The drive is formatted and ready to use.")}[what])
+        self.refresh()
+
+    @Slot(str, str)
+    def openVolume(self, drive_id, volume):
+        self._start("open", drive_id, lambda: self._disks.mount(volume))
+
+    @Slot(str)
+    def eject(self, drive_id):
+        self._start("eject", drive_id, lambda: self._disks.eject(drive_id))
+
+    @Slot(str, str, str)
+    def rename(self, drive_id, volume, name):
+        self._start("rename", drive_id, lambda: self._disks.rename(drive_id, volume, name))
+
+    @Slot(str, str, str)
+    def format(self, drive_id, fstype, name):
+        self._start("format", drive_id, lambda: self._disks.format_drive(drive_id, fstype, name))
+
+    @Slot(str, result=int)
+    def longestName(self, fstype):
+        return NAMES[fstype][0] if fstype in NAMES else 11
+
+    @Slot()
+    def openSettings(self):
+        """What happens when a drive is plugged in: Settings → Default apps."""
+        subprocess.Popen([sys.executable, str(SETTINGS), "--defaults", "--plugged"], start_new_session=True,
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    disks = Property("QVariantList", lambda self: self._list, notify=changed)
+    formats = Property("QVariantList", lambda self: self._formats, notify=changed)
+    ready = Property(bool, lambda self: self._ready, notify=changed)
+    busy = Property("QVariantMap", lambda self: self._busy, notify=changed)
+
+
+def main():
+    app = make_app("Drives", "lychee-drives", HERE / "drives.svg")
+    drives = Drives()
+    drives.refresh()
+    engine = load_window(app, HERE / "qml" / "Main.qml", {"theme": Theme(), "computer": Computer(), "drives": drives})
+    return run_app(app, engine)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

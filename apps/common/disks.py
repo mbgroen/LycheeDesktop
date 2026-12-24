@@ -1,5 +1,5 @@
 """What Lychee tells about the disks of this computer: their kind, size and what is on
-them, in words. Used by Settings (Drives, Startup) and by Backup. Only reading, from
+them, in words. Used by Drives, Backup and Settings (Startup). Only reading, from
 lsblk, without root; the drives that can be ejected or formatted come from udisks.py.
 """
 

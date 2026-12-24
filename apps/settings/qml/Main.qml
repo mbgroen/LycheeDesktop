@@ -24,6 +24,7 @@ Window {
     readonly property color line: theme.line
 
     property string page: startPage     // the key of the open page; "" is the overview
+    property string part: startPart     // the part of that page to show first
 
     // The pages in their categories. words: what else a search finds a page by. needs: what the
     // computer must have (apps/common/hardware.py), or the page is not there.
@@ -72,11 +73,8 @@ Window {
         ] },
         { label: qsTr("Apps and storage"), tint: "#C9822B", pages: [
             { key: "defaults", file: "DefaultsPage.qml", label: qsTr("Default apps"),
-              words: qsTr("browser mail music video pictures pdf open with file type"),
-              icon: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 17l2 2 4-4" },
-            { key: "drives", file: "DrivesPage.qml", label: qsTr("Drives"),
-              words: qsTr("usb stick disk memory card eject format storage"),
-              icon: "M8 10V4h8v6M6 10h12v8a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3zM10.5 7h.01M13.5 7h.01" }
+              words: qsTr("browser mail music video pictures pdf open with file type plug in usb drive stick memory card"),
+              icon: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 17l2 2 4-4" }
         ] },
         { label: qsTr("People and security"), tint: "#2F7D5B", pages: [
             { key: "users", file: "UsersPage.qml", label: qsTr("Users and groups"),
@@ -105,6 +103,15 @@ Window {
               icon: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8h.01" }
         ] }
     ]
+    // What is not a setting but an app of its own: only a search finds it, and opens the app
+    readonly property var apps: [
+        { app: "drives", key: "app-drives", label: qsTr("Drives"), tint: "#2B8C8C",
+          words: qsTr("usb stick disk memory card eject format storage name rename partition health"),
+          icon: "M5 5h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 14h16M16 16.5h.01" },
+        { app: "backup", key: "app-backup", label: qsTr("Backup"), tint: "#C9822B",
+          words: qsTr("copy restore home folder usb clone sd card ssd whole system"),
+          icon: "M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" }
+    ]
     // The category and the page that are open; -1 and null in the overview
     readonly property int category: categories.findIndex(c => c.pages.some(p => p.key === page))
     readonly property var openPage: category < 0 ? null : categories[category].pages.find(p => p.key === page)
@@ -113,6 +120,8 @@ Window {
 
     // keys: chosen with the keyboard, so the keyboard goes along (a click shows no focus line)
     function openByKey(key, keys) {
+        const other = apps.find(a => a.key === key);
+        if (other) return defaults.openApp(other.app);
         overview.clear();
         page = key;
         sideScroll.contentY = 0;
@@ -139,7 +148,6 @@ Window {
     Connections { target: firewall; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: vpn; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: sharing; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
-    Connections { target: drives; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: accessibility; function onFailed(t) { win.say(t, true) } }
     Connections { target: defaults; function onFailed(t) { win.say(t, true) } }
     Connections { target: boot; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
@@ -155,6 +163,7 @@ Window {
             id: overview
             anchors.fill: parent
             categories: win.categories
+            apps: win.apps
             onPicked: (key, keys) => win.openByKey(key, keys)
         }
     }

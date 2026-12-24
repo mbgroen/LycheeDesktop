@@ -263,8 +263,7 @@ A page that exists already is reused (one QML component), not built a second tim
 | Network | The Pi's name and address, known and hidden Wi-Fi networks, the Wi-Fi country, a fixed address, the firewall, VPN connections | rc-gui, rasputin |
 | Users and groups | People (standard or administrator), passwords, groups | — |
 | About this computer | The model, the system and the versions | — |
-| Default apps | The app for web, mail, music, video, pictures, PDF and text, and for any single file type (`Gio.AppInfo`, kept in `~/.config/mimeapps.list`) | rc-gui (default browser) |
-| Drives | USB drives, sticks and memory cards: open, eject, format; what happens when one is plugged in; the drives the Pi itself uses, with their free space | — |
+| Default apps | The app for web, mail, music, video, pictures, PDF and text, and for any single file type (`Gio.AppInfo`, kept in `~/.config/mimeapps.list`); what happens when a drive is plugged in | rc-gui (default browser) |
 | Screens | Arrangement, mirroring, the main screen, resolution, scale, rotation; the size without a monitor (VNC) | raindrop, rc-gui |
 | Remote access | SSH, VNC, Raspberry Pi Connect; sharing folders with a Mac or PC (I²C, SPI, serial and 1-Wire are in Pi Lab) | rc-gui (our existing pages) |
 | Performance | Temperature, fan, USB current limit, forgetting changes at restart (overlay file system) | rc-gui |
@@ -311,7 +310,7 @@ In the order we build them:
 | 1 | **Pi health** | Warns in the quick panel about too little power, overheating or throttling. Overview with temperature, clock speed, fan and (Pi 5) power use. | `vcgencmd get_throttled`, `measure_clock`, `pmic_read_adc`; sysfs |
 | 2 | **Remote access** | SSH, VNC and Raspberry Pi Connect with one switch each; IP address with a QR code; the Pi's name; sharing a folder with a Mac or PC. | `raspi-config nonint`, `rpi-connect`, NetworkManager, Samba |
 | 3 | **Pi Lab** | Pin map with live on/off, input/output/PWM and gpiozero code; turning I²C, SPI, serial and 1-Wire on; I²C scan that recognises known sensors; HAT detection; starter projects; examples open in Geany or VS Code. | `gpiozero` + `lgpio`, `smbus2`, `raspi-config nonint`, `/proc/device-tree/hat` |
-| 4 | **Boot and storage** | Boot order (SD, USB, NVMe); copying an SD card to an SSD; updating firmware; config.txt made visual: screen rotation, overclock profiles with a cooling warning, overlays with explanations. **Done** (Settings → Startup and Drives, and the app Backup). | `rpi-eeprom-config`, `rpi-eeprom-update`, `rsync`, `/boot/firmware/config.txt` |
+| 4 | **Boot and storage** | Boot order (SD, USB, NVMe); copying an SD card to an SSD; updating firmware; config.txt made visual: screen rotation, overclock profiles with a cooling warning, overlays with explanations. **Done** (Settings → Startup, and the apps Backup and Drives). | `rpi-eeprom-config`, `rpi-eeprom-update`, `rsync`, `/boot/firmware/config.txt` |
 | 5 | **Camera Studio** | Live view, photo, video and timelapse. | `picamera2` |
 | 6 | **Smaller things** | Backing up your home folder to USB (**done**, the app Backup); one update button (apt, firmware, Lychee; **done**, Market → Updates). | `rsync`, PackageKit |
 
@@ -319,7 +318,16 @@ Pi health is `shell/pi/PiHealth.qml`, which `Health.qml` loads only on a Raspber
 
 Pi health and remote access live partly in the quick panel and partly in **Settings**; Pi Lab and Camera Studio are apps of their own.
 
-**Drives** (a page in Settings). `apps/common/udisks.py` asks UDisks2 over D-Bus as the logged-in user, so there is no root helper and no sudo rule; polkit allows it for the person at the desktop. A drive that is mounted outside `/media`, holds swap, is in `fstab`, is part of RAID or LVM or is marked as a system drive is never listed, and formatting looks the drive up again (the same one, still plugged in since) right before it erases it; when `lsblk` cannot tell, nothing is listed. Formatting makes one partition (MBR, or GPT above 2 TB) with exFAT, FAT32 or ext4. When a drive is plugged in, `session/lychee-drives` (started by `shell/Drives.qml`) does what `~/.config/lychee/drives.json` says: mount and notify with Open and Eject (the default), open it in Files, or nothing. `tools/drives-test.sh` tests the formatting on a file that acts as a drive.
+**Drives** (`apps/drives`; a page in Settings until 1.22.0, and `settings.py --drives` still opens the app). `apps/common/udisks.py` asks UDisks2 over D-Bus as the logged-in user, so there is no root helper and no sudo rule; polkit allows it for the person at the desktop.
+
+- *Two sources.* `lsblk` (`apps/common/disks.py`) gives every disk with its partitions; UDisks gives the drives that may be touched. Only those get an id and buttons, the others can only be looked at. The window changes only when something is really different, so the keyboard keeps its place while a drive is busy.
+- *What may be touched.* A drive that is mounted outside `/media`, holds swap, is in `fstab`, is part of RAID or LVM or is marked as a system drive is never listed as such, and every action looks the drive up again (the same one, still plugged in since) right before it changes something; when `lsblk` cannot tell, no drive may be touched.
+- *Formatting* makes one partition (MBR, or GPT above 2 TB) with exFAT, FAT32 or ext4. The form shows the maker, the size and the names on the drive.
+- *Renaming* (`SetLabel` of UDisks) keeps the files. The file system is unmounted for a moment, never by force, because its folder is called after its name. It works for exFAT, FAT32, NTFS, ext2/3/4, Btrfs and XFS, when the program UDisks needs for it is there. UDisks takes at most 11 characters for exFAT and FAT32; the name is checked before anything is changed or erased.
+- *Health*: what UDisks already read from the disk itself (`Drive.Ata`, `NVMe.Controller`), without extra packages or rights. Lychee never starts a self-test. A stick, a card and some USB cases tell nothing, and then there is no such line.
+- *Plugging in*: `session/lychee-drives` (started by `shell/Drives.qml`) does what `~/.config/lychee/drives.json` says: mount and notify with Open and Eject (the default), open it in Files, or nothing. That choice is a setting, so it is in Settings → Default apps, and a button in Drives opens it there (`settings.py --defaults --plugged`).
+- *Finding it*: a search in Settings also finds the apps that were pages there, Drives and Backup (`apps` in `qml/Main.qml`), and opens them; the overview does not show them.
+- *Tests*: `tools/drives-test.sh` (the real UDisks, on a file that acts as a drive; `… disk <model> <GB>` on a real, empty USB disk) and `tools/drives-pages-test.sh` (the app, with pretend disks).
 
 **Sharing folders** (Settings → Remote access; `apps/settings/sharing.py`). The root helper `lychee-share` installs Samba (without its recommended packages, which are for a Windows domain and change how people log in) and leaves it off until you turn it on. It keeps the shared folders in `/var/lib/lychee/shares.json`, which Settings reads, and makes `/etc/samba/lychee.conf` from it; `smb.conf` only gets a line that includes that file. While `smb.conf` is still Debian's own, its shares of every home folder and the printers are turned off. Samba makes itself known through Avahi, so the Pi shows in the Finder; on Windows you type its address. You choose a folder in the folder window that other apps use too (the file chooser portal, `xdg-desktop-portal-gtk`).
 
@@ -694,6 +702,7 @@ LycheeDesktop/
 │   ├── greeter/            the login screen
 │   ├── market/             Market (QML + Python)
 │   ├── backup/             Backup: the home folder, the whole system
+│   ├── drives/             Drives: disks, sticks and cards
 │   └── music/              Music: radio, your own music, media servers
 ├── boot/                   the look of a starting PC: start menu (GRUB), start picture (Plymouth), text console
 ├── installer/              the USB stick for PCs: Calamares, its look, the files that are only on the stick

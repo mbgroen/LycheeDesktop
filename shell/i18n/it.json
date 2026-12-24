@@ -284,5 +284,6 @@
   "Only this screen": "Solo questo schermo",
   "Only the other screens": "Solo gli altri schermi",
   "Backup": "Backup",
-  "backup copy restore home folder usb clone sd card ssd whole system": "backup copia ripristina cartella personale usb clona scheda sd ssd sistema intero"
+  "backup copy restore home folder usb clone sd card ssd whole system": "backup copia ripristina cartella personale usb clona scheda sd ssd sistema intero",
+  "drives usb stick disk memory card eject format storage name rename partition health": "unità chiavetta usb disco scheda memoria espelli formatta archiviazione nome rinominare partizione salute"
 }

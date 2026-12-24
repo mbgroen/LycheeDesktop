@@ -167,6 +167,15 @@ def walk(app, engine):
         check("and Enter opens nothing", page(), "")
         key(K.Key_Escape)
         check("Escape empties the field", len([k for k in keys if items("page-" + k)]), len(keys))
+        write("usb stick")
+        check("a search finds the app Drives, and the page with what happens when you plug one in",
+              ([k for k in keys if items("page-" + k)], len(items("page-app-drives"))), (["defaults"], 1))
+        opened = []
+        import defaults
+        defaults.subprocess = type("Pretend", (), {"Popen": lambda *a, **k: opened.append(a[0][-1].rsplit("/", 1)[-1]), "DEVNULL": None})
+        click("page-app-drives")
+        check("which opens the app, not a page", (opened, page()), (["drives.py"], ""))
+        key(K.Key_F, "", Qt.KeyboardModifier.ControlModifier)
         write("wifi")
         key(K.Key_Return)
         check("Enter in the field opens the first page found", (page(), focus()), ("network", "page-network"))

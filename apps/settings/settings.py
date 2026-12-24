@@ -40,7 +40,7 @@ from lychee_app import HELPERS, Computer, Theme, _, forgets_changes, on_stick, f
 from battery import Battery   # noqa: E402
 from boot import Boot   # noqa: E402
 from devices import BluetoothDevices, Sound   # noqa: E402
-from drives import DefaultApps, Drives   # noqa: E402
+from defaults import APPS, DefaultApps   # noqa: E402
 from filewindow import FileWindow   # noqa: E402
 from firewall import Firewall   # noqa: E402
 from sharing import Sharing   # noqa: E402
@@ -2082,7 +2082,7 @@ class About(QObject):
 PAGES = ("appearance", "screens", "notifications", "accessibility",
          "sound", "bluetooth", "input", "shortcuts", "printers",
          "network", "access",
-         "defaults", "drives",
+         "defaults",
          "users", "system", "power",
          "region", "boot", "performance", "about")
 
@@ -2093,8 +2093,9 @@ def start_page(argv):
 
 
 def main():
-    if "--backup" in sys.argv[1:]:       # a page of Settings until 1.20.0, now an app
-        os.execv(sys.executable, [sys.executable, str(HERE.parent / "backup" / "backup.py")])
+    for name, path in APPS.items():      # pages of Settings until 1.20.0 and 1.21.0
+        if "--" + name in sys.argv[1:]:
+            os.execv(sys.executable, [sys.executable, str(path)])
     app = make_app("Settings", "lychee-settings", HERE / "settings.svg")
     look = Look()
     start = start_page(sys.argv)
@@ -2103,8 +2104,8 @@ def main():
         "accessibility": Accessibility(), "input": Input(), "shortcuts": Shortcuts(), "printers": Printers(), "lock": Lock(), "notifications": Notifications(),
         "formats": Formats(), "performance": Performance(), "boot": Boot(), "about": About(), "network": Network(), "users": Users(),
         "sound": Sound(), "battery": Battery(), "bluetooth": BluetoothDevices(),
-        "defaults": DefaultApps(), "drives": Drives(), "sharing": Sharing(), "firewall": Firewall(), "vpn": Vpn(),
-        "computer": Computer(), "startPage": start,
+        "defaults": DefaultApps(), "sharing": Sharing(), "firewall": Firewall(), "vpn": Vpn(),
+        "computer": Computer(), "startPage": start, "startPart": "plugged" if "--plugged" in sys.argv[1:] else "",
     })
     return run_app(app, engine)
 

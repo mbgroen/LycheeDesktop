@@ -126,11 +126,7 @@ Sur Mac, l’ordinateur apparaît dans le Finder sous *Réseau* ; sous Windows,
 <!-- pages: defaults -->
 Choisissez quelle appli ouvre pages web, courriel, musique, vidéo, images et texte. Sous **Un type de fichier**, choisissez une autre appli pour un type donné.
 
-## Lecteurs
-<!-- pages: drives -->
-Choisissez ce qui se passe quand vous branchez un disque, une clé ou une carte. Chaque lecteur peut être **Ouvert**, **Éjecté** (avant de le retirer) ou **Formaté**.
-
-**Le formatage efface tout** et est irréversible. Les disques utilisés par l’ordinateur sont seulement affichés.
+En dessous, choisissez ce qui se passe quand vous branchez un lecteur : une notification, l'ouvrir dans Fichiers ou rien. Les lecteurs eux-mêmes sont dans l'appli **Lecteurs** : ouvrir, éjecter, renommer et formater.
 
 ## Utilisateurs et groupes
 <!-- pages: users -->

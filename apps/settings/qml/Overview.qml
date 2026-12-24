@@ -7,6 +7,7 @@ Item {
     id: root
 
     property var categories: []
+    property var apps: []         // apps of their own, which only a search shows
     property string current: categories[0].pages[0].key    // where the Tab key stops
     signal picked(string key, bool keys)
 
@@ -17,16 +18,18 @@ Item {
 
     // Upper and lower case and accents make no difference
     function plain(text) { return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
-    // The pages that have every word: first those with it in their name
+    // The pages and apps that have every word: first those with it in their name
     function find(text) {
         const words = plain(text).split(/\s+/).filter(w => w);
         const named = [], others = [];
+        const look = (p, note, tint) => {
+            const name = plain(p.label), all = name + " " + plain(note + " " + p.words);
+            if (words.every(w => name.includes(w))) named.push({ page: p, note: note, tint: tint });
+            else if (words.every(w => all.includes(w))) others.push({ page: p, note: note, tint: tint });
+        };
         for (const c of categories)
-            for (const p of c.pages) {
-                const name = plain(p.label), all = name + " " + plain(c.label + " " + p.words);
-                if (words.every(w => name.includes(w))) named.push({ page: p, note: c.label, tint: c.tint });
-                else if (words.every(w => all.includes(w))) others.push({ page: p, note: c.label, tint: c.tint });
-            }
+            for (const p of c.pages) look(p, c.label, c.tint);
+        for (const a of apps) look(a, qsTr("App"), a.tint);
         return named.concat(others);
     }
 

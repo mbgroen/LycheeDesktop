@@ -66,6 +66,14 @@ Internet radio, the music in your Music folder and the music on media servers in
 |---|---|
 | ![Backup: Home folder](docs/screenshots/backup.png) | ![Backup: Whole system](docs/screenshots/backup-system.png) |
 
+### Drives
+
+Every disk, USB drive, stick and memory card of the computer: how it is divided, what is on it and how much space is free. Open, eject, rename or format the drives you plug in; renaming keeps your files, and formatting first shows the maker, the size and what is on the drive. The disks the computer itself uses can only be looked at. Disks that keep an eye on themselves (SMART) also tell their health.
+
+| A drive | Formatting |
+|---|---|
+| ![Drives](docs/screenshots/drives.png) | ![Drives: formatting](docs/screenshots/drives-format.png) |
+
 ### Settings
 
 Lychee's own Control Centre. It starts with an overview of every page, in six categories, and a search field that also knows other words: "password" finds Login, "wifi" finds Network. An open page has the other pages of its category next to it, and **All settings** goes back.
@@ -77,7 +85,7 @@ Lychee's own Control Centre. It starts with an overview of every page, in six ca
 | Appearance and screen | Appearance, Screens, Notifications, Accessibility |
 | Devices | Sound, Bluetooth, Mouse and keyboard, Keyboard shortcuts, Printers |
 | Network | Network, Remote access |
-| Apps and storage | Default apps, Drives |
+| Apps and storage | Default apps |
 | People and security | Users and groups, Login, Power and lock |
 | System | Language and region, Startup, Performance, About this computer |
 
@@ -133,9 +141,9 @@ The keys for brightness, sound, media and flight mode work, and a short picture 
 |---|---|
 | ![Settings: Accessibility](docs/screenshots/settings-accessibility.png) | ![The desktop in high contrast](docs/screenshots/high-contrast.png) |
 
-**Drives** shows your USB drives, sticks and memory cards: open, eject or format them, and choose what happens when you plug one in. The drives the Pi itself uses are only shown there, never formatted.
+**Default apps** chooses which app opens web pages, mail, music and so on, or one kind of file, and what happens when you plug in a drive: a notification, opening it in Files, or nothing.
 
-![Settings: Drives](docs/screenshots/settings-drives.png)
+![Settings: Default apps](docs/screenshots/settings-defaults.png)
 
 **Language and region** has the language, keyboard and time zone, a 24 or 12-hour clock and the first day of the week.
 
@@ -191,6 +199,7 @@ Every app of its own has a help with pictures that also works without internet: 
 | Market | [Market help](apps/market/help/en.md) | [Hulp bij Markt](apps/market/help/nl.md) |
 | Music | [Music help](apps/music/help/en.md) | [Hulp bij Muziek](apps/music/help/nl.md) |
 | Backup | [Backup help](apps/backup/help/en.md) | [Hulp bij Back-up](apps/backup/help/nl.md) |
+| Drives | [Drives help](apps/drives/help/en.md) | [Hulp bij Schijven](apps/drives/help/nl.md) |
 | Pi Lab | [Pi Lab help](apps/pilab/help/en.md) | [Hulp bij Pi Lab](apps/pilab/help/nl.md) |
 
 ![The help of Settings, next to the app](docs/screenshots/help.png)

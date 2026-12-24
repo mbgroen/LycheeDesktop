@@ -126,11 +126,7 @@ On a Mac the computer shows in the Finder under *Network*; on Windows, type `\\`
 <!-- pages: defaults -->
 Choose which app opens web pages, mail, music, video, pictures and text. Under **One file type** you can choose another app for one kind of file.
 
-## Drives
-<!-- pages: drives -->
-Choose what happens when you plug in a USB drive, stick or memory card. For each drive you can **Open** it, **Eject** it (do this before you take it out) or **Format** it.
-
-**Formatting erases everything on the drive** and cannot be undone. The disks the computer itself uses are only shown.
+Below that you choose what happens **when you plug in a drive**: a notification, opening it in Files, or nothing. The drives themselves are in the app **Drives**: opening, ejecting, renaming and formatting.
 
 ## Users and groups
 <!-- pages: users -->

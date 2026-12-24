@@ -1,0 +1,29 @@
+# Hjelp til Disker
+
+## Hva du ser
+<!-- pages: drives -->
+Til venstre står diskene i denne datamaskinen. **Tilkoblede disker** er USB-disker, minnepinner og minnekort som du kan ta ut eller formatere. **I denne datamaskinen** står diskene som er innebygd eller som systemet bruker: Du kan se på dem, men ikke endre noe på dem her.
+
+Til høyre ser du hvordan den valgte disken er delt inn, og for hver del navnet, ledig plass og typen filsystem.
+
+- **Åpne** viser filene.
+- **Løs ut** skriver de siste filene, så du trygt kan ta ut disken. Gjør alltid dette først.
+- En kryptert disk åpnes i Filer, med passordet.
+
+## Endre navnet
+**Gi nytt navn…** gir en disk et annet navn. Filene blir værende. Disken lukkes et øyeblikk, så lukk først filer som er åpne på den.
+
+Et navn kan ha 11 tegn med FAT32 og exFAT, og 16 med ext4; med FAT32 er det alltid med store bokstaver.
+
+## Formatere
+**Formater…** gjør en disk tom og klar til bruk. **Dette sletter alt på hele disken** og kan ikke angres, så se først på merket, størrelsen og navnene.
+
+- **exFAT** virker på Windows, Mac og Linux: det beste valget for de fleste disker.
+- **FAT32** virker også på gamle enheter, men ikke med filer over 4 GB.
+- **ext4** er bare for Linux: best for en disk som blir stående i denne datamaskinen.
+
+## Helsen til en disk
+Mange disker holder øye med seg selv (SMART). Det de melder, står under **Helse**. Melder en disk at den snart kan svikte, kopier filene til en annen disk med en gang, for eksempel med appen Sikkerhetskopi. Minnepinner, minnekort og noen USB-kabinetter melder ingenting; da mangler linjen.
+
+## Når du kobler til en disk
+Et varsel, åpne mappen med en gang, eller ingenting: Det velger du i Innstillinger, på siden **Standardapper**. Knappen **Når du kobler til en disk…** nederst til venstre tar deg dit.

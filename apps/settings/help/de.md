@@ -126,11 +126,7 @@ Auf einem Mac erscheint der Computer im Finder unter *Netzwerk*; unter Windows g
 <!-- pages: defaults -->
 Wählen Sie, welche App Webseiten, Mail, Musik, Video, Bilder und Text öffnet. Unter **Ein Dateityp** wählen Sie für eine Dateiart eine andere App.
 
-## Laufwerke
-<!-- pages: drives -->
-Wählen Sie, was beim Anschließen eines USB-Laufwerks, Sticks oder einer Speicherkarte passiert. Jedes Laufwerk können Sie **öffnen**, **auswerfen** (vor dem Abziehen) oder **formatieren**.
-
-**Formatieren löscht alles auf dem Laufwerk** und lässt sich nicht rückgängig machen. Die Datenträger, die der Computer selbst benutzt, werden nur angezeigt.
+Darunter wählen Sie, was beim Anschließen eines Laufwerks passiert: eine Benachrichtigung, in „Dateien“ öffnen oder nichts. Die Laufwerke selbst finden Sie in der App **Laufwerke**: öffnen, auswerfen, umbenennen und formatieren.
 
 ## Benutzer und Gruppen
 <!-- pages: users -->

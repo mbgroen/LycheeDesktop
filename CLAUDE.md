@@ -2,7 +2,7 @@
 
 A desktop for Raspberry Pi OS Lite: a Quickshell shell (`shell/`, QML), labwc
 session files and root helpers (`session/`), and PySide6 + QML apps (`apps/`:
-settings, music, market, backup, pilab, setup, greeter; shared parts in `apps/common`).
+settings, music, market, backup, drives, pilab, setup, greeter; shared parts in `apps/common`).
 The design is in `docs/technical-design.md`; read only the section you need.
 "Backlog item N" (or "PC3") is in `docs/backlog.md`: three lists, Shared, Raspberry Pi and PC (AMD64, planned). When merged, move the item to Done there.
 
@@ -82,8 +82,8 @@ A feature is not finished until its documentation is, in the same pull request:
   the Dock and quick panel on pretend computers. `LYCHEE_COMPUTER=laptop` (pi5, pi4, pi3, pc) pretends, in the shell and apps.
 - `tools/settings-shot.sh <page>` screenshots a Settings page off-screen and
   prints only errors and the picture's path (in `shots/`, not committed).
-- `tools/drives-test.sh` tests ejecting and formatting on a file that acts as a drive
-  (asks for the sudo password: run it in a Terminal tab).
+- `tools/drives-test.sh` tests ejecting, renaming and formatting with the real UDisks on a file that acts as a drive, in a container on this
+  Mac (Docker must run; `… real` on the Pi, `… disk <model> <GB>` erases a real, empty USB disk there; sudo: Terminal tab); `tools/drives-pages-test.sh` uses the app Drives with pretend disks, off-screen.
 - `tools/copy-test.sh [pi|pc|start|refuse]` tests copying the system on files that act as disks, in containers on this Mac (Docker must run; `start`:
   in a virtual machine with Secure Boot); `… real` on the Pi, `… disk <model>` really copies the Pi to a USB disk and erases that (sudo: Terminal tab). `tools/boot-pages-test.sh` clicks through the app Backup
   and Settings → Startup with a pretend sudo; `tools/bootconfig-test.py` tests config.txt on this Mac.

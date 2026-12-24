@@ -3,7 +3,7 @@ import Quickshell
 import Quickshell.Io
 
 // Watches for USB drives, sticks and memory cards that are plugged in. The work
-// is done by session/lychee-drives, which does what Settings → Drives says; the
+// is done by session/lychee-drives, which does what Settings → Default apps says; the
 // texts of its notifications come from here, in your language.
 Item {
     // Not in a test window: that would act on the real drives a second time

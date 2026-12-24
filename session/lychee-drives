@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Does what Settings → Drives says when a USB drive, stick or memory card is
+"""Does what Settings → Default apps says when a USB drive, stick or memory card is
 plugged in: open it in Files, only make it ready and tell you, or nothing.
 
 The shell starts it (shell/Drives.qml) with the texts in your language as JSON
