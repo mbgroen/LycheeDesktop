@@ -18,7 +18,7 @@ What is still to do and what is done, for the Raspberry Pi and for PCs (AMD64). 
 - **The model column is a hint:** Sonnet for ordinary pages, Opus for root helpers, security and anything that writes to disks.
 - **An item keeps its number.** A new Shared or Raspberry Pi item gets the next free number (they share one series), a new PC item the next PC number. When it is merged, move it to [Done](#done) with its version.
 
-**Order:** the installer on a USB stick (PC12) is there, so now first PC15 (the hanging restart), then the laptop items of step 2, starting with PC5 (PC1 to PC4 and PC12 are done: Lychee installs and starts on Debian, its settings work there, it brings the firmware of common hardware, and it installs from a USB stick). Shared, Raspberry Pi and PC items can take turns.
+**Order:** the installer on a USB stick (PC12) is there, so now first PC15 (the hanging restart), then the laptop items of step 2, next PC6 (PC1 to PC5 and PC12 are done: Lychee installs and starts on Debian, its settings work there, it brings the firmware of common hardware, and it installs from a USB stick). Shared, Raspberry Pi and PC items can take turns.
 
 ## To do
 
@@ -50,7 +50,6 @@ Debian 13 (trixie) for amd64, on PCs and laptops (§2.1). This list replaces ite
 
 | # | Item | What | Where | Model | Step | State |
 |---|---|---|---|---|---|---|
-| PC5 | **Battery** | Charge and time left in the top bar and quick panel, warnings when it is low, power profiles (UPower, power-profiles-daemon). Shown wherever there is a battery | `shell/`, Settings → Power and lock | Sonnet | 2 | planned |
 | PC6 | **Sleep and the lid** | Sleep by the menu, the idle time and the power button; what closing the lid does, also with an external screen; locked before it sleeps | `shell/LockScreen.qml`, Settings → Power and lock | Opus | 2 | planned |
 | PC7 | **Laptop keys and touchpad** | Keys for brightness, sound, media and flight mode, with a picture on the screen; tapping, scrolling and gestures of the touchpad | `session/labwc`, `shell/`, Settings → Mouse and keyboard | Sonnet | 2 | planned |
 | PC8 | **External screens** | Plugging in and removing a screen or dock: a sensible arrangement at once, remembered per set of screens; sharp on high-resolution screens | Settings → Screens, kanshi | Opus | 2 | planned |
@@ -108,3 +107,4 @@ The numbered items (10 was split into 13 to 17):
 | PC3 | **Settings without `raspi-config`** | On a PC the name, language, keyboard, Wi-Fi country, automatic login, start to desktop or console, startup picture, SSH and VNC work the Debian way (`lychee-config`), and VNC goes on from the login screen to the desktop and back (`lychee-vnc`), as on a Pi, where `raspi-config` stays. `lychee-setup` can make the first person on Debian (§2.1) | 1.10.0 |
 | PC4 | **Common PC hardware** | `lychee-pc` brings the firmware for common graphics, Wi-Fi, Bluetooth and sound; where the graphics chip does not work the desktop starts without it (`lychee-graphics`); NVIDIA with the free driver (§2.1). Tried on the laptop with Intel; AMD, NVIDIA and other makers come with PC13 | 1.11.0 |
 | PC12 | **Installer on a USB stick** | An ISO that starts Lychee from a USB stick, to try it, and installs it with Calamares without a network, on the whole disk or next to another system; the first start continues in Setup. GitHub builds it for every release and first installs it in virtual machines, with Secure Boot and with a BIOS (§5.5). Not tried next to a real Windows; that comes with PC13 | 1.12.0 |
+| PC5 | **Battery** | Charge and time left in the top bar and quick panel, warnings at 20%, 10% and 5%, and power profiles in the quick panel and Settings → Power and lock (UPower, power-profiles-daemon), wherever there is a battery (§3.1) | 1.13.0 |
