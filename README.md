@@ -58,6 +58,14 @@ Internet radio, the music in your Music folder and the music on media servers in
 
 ![Music](docs/screenshots/music.png)
 
+### Backup
+
+**Home folder** copies your files to a USB drive and brings them back. **Whole system** copies everything to another disk that the computer can start from: to move to a larger or faster disk, for example from an SD card to an SSD, or to have a spare one. It works on a Raspberry Pi and on a PC that starts with UEFI, also with Secure Boot. You see the maker, the size and the contents of every disk, a disk that is too small or in use cannot be chosen, and nothing is erased without your password. What cannot be copied (yet) is in [its help](apps/backup/help/en.md).
+
+| Home folder | Whole system |
+|---|---|
+| ![Backup: Home folder](docs/screenshots/backup.png) | ![Backup: Whole system](docs/screenshots/backup-system.png) |
+
 ### Settings
 
 Lychee's own Control Centre. It starts with an overview of every page, in six categories, and a search field that also knows other words: "password" finds Login, "wifi" finds Network. An open page has the other pages of its category next to it, and **All settings** goes back.
@@ -69,7 +77,7 @@ Lychee's own Control Centre. It starts with an overview of every page, in six ca
 | Appearance and screen | Appearance, Screens, Notifications, Accessibility |
 | Devices | Sound, Bluetooth, Mouse and keyboard, Keyboard shortcuts, Printers |
 | Network | Network, Remote access |
-| Apps and storage | Default apps, Drives, Backup |
+| Apps and storage | Default apps, Drives |
 | People and security | Users and groups, Login, Power and lock |
 | System | Language and region, Startup, Performance, About this computer |
 
@@ -125,11 +133,9 @@ The keys for brightness, sound, media and flight mode work, and a short picture 
 |---|---|
 | ![Settings: Accessibility](docs/screenshots/settings-accessibility.png) | ![The desktop in high contrast](docs/screenshots/high-contrast.png) |
 
-**Drives** shows your USB drives, sticks and memory cards: open, eject or format them, and choose what happens when you plug one in. The drives the Pi itself uses are only shown there, never formatted. **Backup** copies your home folder to a USB drive, and brings files back from it. It can also copy the **whole system** to an SSD or USB drive that the Pi can start from, for example to move from an SD card to an SSD.
+**Drives** shows your USB drives, sticks and memory cards: open, eject or format them, and choose what happens when you plug one in. The drives the Pi itself uses are only shown there, never formatted.
 
-| Drives | Backup |
-|---|---|
-| ![Settings: Drives](docs/screenshots/settings-drives.png) | ![Settings: Backup](docs/screenshots/settings-backup.png) |
+![Settings: Drives](docs/screenshots/settings-drives.png)
 
 **Language and region** has the language, keyboard and time zone, a 24 or 12-hour clock and the first day of the week.
 
@@ -184,6 +190,7 @@ Every app of its own has a help with pictures that also works without internet: 
 | Settings | [Settings help](apps/settings/help/en.md) | [Hulp bij Instellingen](apps/settings/help/nl.md) |
 | Market | [Market help](apps/market/help/en.md) | [Hulp bij Markt](apps/market/help/nl.md) |
 | Music | [Music help](apps/music/help/en.md) | [Hulp bij Muziek](apps/music/help/nl.md) |
+| Backup | [Backup help](apps/backup/help/en.md) | [Hulp bij Back-up](apps/backup/help/nl.md) |
 | Pi Lab | [Pi Lab help](apps/pilab/help/en.md) | [Hulp bij Pi Lab](apps/pilab/help/nl.md) |
 
 ![The help of Settings, next to the app](docs/screenshots/help.png)

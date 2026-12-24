@@ -56,15 +56,8 @@ LSBLK = {"blockdevices": [
     disk("sda", "usb", "USB stick", [part("sda1", "HOLIDAY", "exfat", 32 * GB, 13 * GB, "/media/pi/HOLIDAY")]),
     disk("sdb", "usb", "Portable SSD", [part("sdb1", "Backup", "ext4", 500 * GB, 136 * GB, "/media/pi/Backup")])]}
 
-helper = os.environ["HOME"] + "/pretend-boot-helper"      # instead of the real root helper
-with open(helper, "w") as f:
-    f.write("#!/bin/sh\necho '%s'\n" % json.dumps({"free": 364 * GB, "size": 500 * GB, "last": "2026-12-20T20:00:00+01:00"}))
-os.chmod(helper, 0o755)
-os.environ["LYCHEE_BOOT_HELPER"] = helper
 settings_dir = os.environ["HOME"] + "/.config/lychee"
 os.makedirs(settings_dir, exist_ok=True)
-with open(settings_dir + "/backup.json", "w") as f:
-    json.dump({"drive": "sdb1", "label": "Backup"}, f)
 with open(settings_dir + "/notification-apps.json", "w") as f:
     json.dump(["Calendar", "Drives", "Geary", "Market"], f)
 with open(settings_dir + "/notifications.json", "w") as f:
@@ -78,13 +71,14 @@ themes.add({**themes.check({**themes.THEMES["Orange"], "name": "Mango"}), "accen
 
 import boot      # noqa: E402
 import devices   # noqa: E402
+import disks     # noqa: E402
 import drives    # noqa: E402
 real_run = boot.run
 extras = ("pcie-gen3", "infrared", "wifi-off", "bluetooth-off", "sound-dac", "sound-dacplus", "sound-iqaudio")
 CONFIG = {"family": "pi5", "overclock": "none", "profiles": {"fast": 2600, "faster": 2800}, "ownSpeed": False, "i2c": False,
           "overlays": {n: {"on": n == "pcie-gen3", "byHand": False} for n in extras}, "turns": {}}
 boot.Boot._connected = classmethod(lambda cls: ["HDMI-A-1"])
-boot.run = lambda *args, **more: (json.dumps(LSBLK) if args[0] == "lsblk" else "/dev/mmcblk0p2" if args[0] == "findmnt"
+disks.run = boot.run = lambda *args, **more: (json.dumps(LSBLK) if args[0] == "lsblk" else "/dev/mmcblk0p2" if args[0] == "findmnt"
                                   else json.dumps(CONFIG) if args[-1] == "show"
                                   else real_run(*args, **more))
 drives.UDisks = PretendUDisks

@@ -97,7 +97,7 @@ The second one asks for the sudo password, so run it in a Terminal tab. On a PC 
 | `tools/pc-package-test.sh` | On a bare Debian in Docker: what `install.sh` refuses, the package repository for each kind of computer, and a dry run of the install (about a minute). With `real` it installs everything in the container (long) |
 | `tools/pcconfig-test.py` | The system settings the Debian way and who VNC lets in, in a pretend system on this Mac |
 | `tools/netmove-test.py` | Moving the network to NetworkManager, in a pretend system on this Mac |
-| `tools/iso-test.py` | The installer on the USB stick, in a virtual machine: with Secure Boot, with a BIOS, next to another system, and with simple graphics. GitHub runs it for every release and for a pull request that changes the installer (Actions → Installer for PCs; its pictures of the screen are downloads of the run) |
+| `tools/iso-test.py` | The installer on the USB stick, in a virtual machine: with Secure Boot, with a BIOS, next to another system, copied to a second disk with the app Backup (the copy starts alone and next to the old disk), and with simple graphics. GitHub runs it for every release and for a pull request that changes the installer (Actions → Installer for PCs; its pictures of the screen are downloads of the run) |
 | `tools/restart-test.py` | Restarts the stick many times in a row in a virtual machine, after one installation, and looks what a slow restart waits for. Needs Linux with KVM (`docs/technical-design.md` §5.5) |
 | `tools/vm-screen.py` | Looks at the screen of a virtual machine through VNC, clicks and types: for trying the ISO by hand |
 

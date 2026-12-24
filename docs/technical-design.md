@@ -55,7 +55,7 @@ On a Raspberry Pi nothing changes: there the base stays Raspberry Pi OS Lite.
 | Package | For | Contents |
 |---|---|---|
 | `lychee-desktop` | both | The shell, themes, session and shared apps and helpers |
-| `lychee-pi` (1.6.0, §5.1) | Raspberry Pi | Pi Lab, Pi health, boot order and bootloader, `config.txt`, the interfaces, copying the whole system, and the packages of Raspberry Pi OS |
+| `lychee-pi` (1.6.0, §5.1) | Raspberry Pi | Pi Lab, Pi health, boot order and bootloader, `config.txt`, the interfaces, and the packages of Raspberry Pi OS |
 | `lychee-pc` (1.9.0, §5.1) | PC | The packages of Debian in place of those of Raspberry Pi OS, and moving the network to NetworkManager. Later hibernation and firmware updates |
 | `lychee-apps` | both | The basic apps, as now |
 
@@ -70,7 +70,7 @@ On a Raspberry Pi nothing changes: there the base stays Raspberry Pi OS Lite.
 
 It tells: the name, the kind (`pi`, `laptop`, `pc`), which Raspberry Pi and its generation, and whether there are GPIO pins, a bootloader chip, starting from NVMe, a battery, a lid, a backlight, a touchpad and a fan, whether it can sleep (`mem` in `/sys/power/state`, and not turned off in systemd), and whether it runs from the stick of the installer. A battery in a wireless mouse does not count.
 
-What that hides now: without GPIO pins Pi Lab (Dock and Compass) and the case fan; on a computer that is no Pi the page Performance, the warnings of Pi health, *Whole system* in Backup, and the boot order, bootloader and `config.txt` in Startup; on a Pi 3 the boot order and bootloader; without a touchpad *Tap to click*; without a fan or power meter those numbers in the quick panel; on the stick of the installer *Lock*, *Sleep* and *Log out*, since nobody knows the password there. The battery is shown from 1.13.0 (*Battery* below); the lid and *Sleep* from 1.14.0 (*Sleep and the lid* below).
+What that hides now: without GPIO pins Pi Lab (Dock and Compass) and the case fan; on a computer that is no Pi the page Performance, the warnings of Pi health, and the boot order, bootloader and `config.txt` in Startup; on a Pi 3 the boot order and bootloader; without a touchpad *Tap to click*; without a fan or power meter those numbers in the quick panel; on the stick of the installer *Lock*, *Sleep* and *Log out*, since nobody knows the password there. The battery is shown from 1.13.0 (*Battery* below); the lid and *Sleep* from 1.14.0 (*Sleep and the lid* below).
 
 `LYCHEE_COMPUTER=laptop` (or `pi5`, `pi4`, `pi3`, `pc`) pretends to be another computer, for tests. Root does not listen to it.
 
@@ -239,9 +239,9 @@ Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain
 | Theme | `lychee-theme` (the shell watches `~/.config/lychee/theme`) | Settings, Compass, Setup |
 | Name, login, start, splash, language, keyboard, Wi-Fi country, fan, USB current, forgetting changes at restart (overlay file system) | `lychee-system` | Settings, Setup (through `lychee-setup`) |
 | Boot order, bootloader updates | `lychee-boot` | Settings → Startup |
-| Backup of the home folder | `lychee-backup` | Settings → Backup |
+| Backup of the home folder | `lychee-backup` | Backup |
 | Speed profiles and extra hardware (`config.txt`), rotation at startup (`cmdline.txt`) | `lychee-bootconfig` | Settings → Startup |
-| Copying the system to another disk | `lychee-copy` (asks for your password) | Settings → Backup |
+| Copying the system to another disk | `lychee-copy` (asks for your password) | Backup |
 | Printers: adding, removing, default | `lychee-printers` | Settings → Printers |
 | People and groups | `lychee-users` | Settings → Users and groups |
 | Slow keys | `lychee-keys` | Settings → Accessibility |
@@ -269,7 +269,6 @@ A page that exists already is reused (one QML component), not built a second tim
 | Remote access | SSH, VNC, Raspberry Pi Connect; sharing folders with a Mac or PC (I²C, SPI, serial and 1-Wire are in Pi Lab) | rc-gui (our existing pages) |
 | Performance | Temperature, fan, USB current limit, forgetting changes at restart (overlay file system) | rc-gui |
 | Startup | Desktop or console, splash screen; what the Pi starts from and the boot order; the bootloader version and its updates; speed profiles, extra hardware and rotation while starting | rc-gui, raspi-config (Boot Order, Bootloader Version), `rpi-eeprom-update` |
-| Backup | The home folder to a USB drive, and back | — |
 | Language and region | Language, a 24 or 12-hour clock, the first day of the week, time zone, keyboard, Wi-Fi country | rc-gui, rasputin |
 | Appearance | Theme, your own themes (change colours, add, save, remove), light or dark, text size, background, the Dock, the Wastebasket | pipanel (our own themes) |
 | Mouse and keyboard | Speed, double-click, natural scrolling, left-handed, tap to click, pointer size, key repeat | rasputin |
@@ -312,9 +311,9 @@ In the order we build them:
 | 1 | **Pi health** | Warns in the quick panel about too little power, overheating or throttling. Overview with temperature, clock speed, fan and (Pi 5) power use. | `vcgencmd get_throttled`, `measure_clock`, `pmic_read_adc`; sysfs |
 | 2 | **Remote access** | SSH, VNC and Raspberry Pi Connect with one switch each; IP address with a QR code; the Pi's name; sharing a folder with a Mac or PC. | `raspi-config nonint`, `rpi-connect`, NetworkManager, Samba |
 | 3 | **Pi Lab** | Pin map with live on/off, input/output/PWM and gpiozero code; turning I²C, SPI, serial and 1-Wire on; I²C scan that recognises known sensors; HAT detection; starter projects; examples open in Geany or VS Code. | `gpiozero` + `lgpio`, `smbus2`, `raspi-config nonint`, `/proc/device-tree/hat` |
-| 4 | **Boot and storage** | Boot order (SD, USB, NVMe); copying an SD card to an SSD; updating firmware; config.txt made visual: screen rotation, overclock profiles with a cooling warning, overlays with explanations. **Done** (Settings → Startup, Backup and Drives). | `rpi-eeprom-config`, `rpi-eeprom-update`, `rsync`, `/boot/firmware/config.txt` |
+| 4 | **Boot and storage** | Boot order (SD, USB, NVMe); copying an SD card to an SSD; updating firmware; config.txt made visual: screen rotation, overclock profiles with a cooling warning, overlays with explanations. **Done** (Settings → Startup and Drives, and the app Backup). | `rpi-eeprom-config`, `rpi-eeprom-update`, `rsync`, `/boot/firmware/config.txt` |
 | 5 | **Camera Studio** | Live view, photo, video and timelapse. | `picamera2` |
-| 6 | **Smaller things** | Backing up your home folder to USB (**done**, Settings → Backup); one update button (apt, firmware, Lychee; **done**, Market → Updates). | `rsync`, PackageKit |
+| 6 | **Smaller things** | Backing up your home folder to USB (**done**, the app Backup); one update button (apt, firmware, Lychee; **done**, Market → Updates). | `rsync`, PackageKit |
 
 Pi health is `shell/pi/PiHealth.qml`, which `Health.qml` loads only on a Raspberry Pi (elsewhere the file is not installed); the clock and fan speed are for every computer and in `Health.qml` itself.
 
@@ -360,12 +359,19 @@ At the start `lychee-firewall.service` loads the rules before `network-pre.targe
 
 Not there: blocking all traffic when a VPN drops (a "kill switch"), connecting by itself at the start, changing a password (remove it and add it again), OpenVPN by hand, and one-time codes. `tools/vpn-test.sh` tests all of this in Docker with a WireGuard and an OpenVPN server of its own, which count what goes around the VPN.
 
-**Startup and Backup** (pages in Settings; one page, Boot and storage, until 0.8.30). Reading needs no root: `rpi-eeprom-config` and `rpi-eeprom-update` (the user is in the `video` group), `lsblk`, and what the Pi started from (`/proc/device-tree/chosen/bootloader/boot-mode`). Changes go through the root helpers `lychee-boot` (boot order and bootloader) and `lychee-backup` (one helper, `lychee-boot`, until 1.6.0):
+**Startup** (a page in Settings) and the app **Backup** (`apps/backup`; a page in Settings until 1.21.0, and `settings.py --backup` still opens the app). Reading needs no root: `rpi-eeprom-config` and `rpi-eeprom-update` (the user is in the `video` group), `lsblk`, and what the Pi started from (`/proc/device-tree/chosen/bootloader/boot-mode`). Changes go through the root helpers `lychee-boot` (boot order and bootloader) and `lychee-backup` (one helper, `lychee-boot`, until 1.6.0):
 
 - *Boot order*: two choices, as in raspi-config — SD card first (`0xf461`, or `0xf41` without NVMe) or SSD/USB first (`0xf146`, `0xf14`), through `raspi-config nonint do_boot_order B1|B2`. The other drives stay a fallback; it works from the next restart. A change to the bootloader waits in the boot partition (`pieeprom.upd`) until then; a new boot order and a bootloader update each keep what the other one is waiting with.
 - *Bootloader*: the version and whether a newer one is ready (`rpi-eeprom-update`); *Install at next restart* runs `rpi-eeprom-update -a`, *Cancel* `-r`. The settings in the EEPROM are kept.
 - *Backup*: `rsync` copies the home folder (without `.cache` and the Trash) to the folder `Lychee backup/<user>` on a USB drive, and `Lychee backup/<user>.json` notes when. Only to a USB drive that the system does not run from; the helper mounts it for a moment when it is not mounted. On ext4 and other Linux file systems it keeps owners and links; on FAT, exFAT and NTFS only files and times. *Restore* copies back without removing anything and keeps files that are newer on the Pi. The chosen drive (by its UUID) is kept in `~/.config/lychee/backup.json`.
-- *Whole system* (`lychee-copy`, like SD Card Copier or `rpi-clone`): makes two new partitions on a USB or NVMe disk (MBR, so at most 2 TB is used), copies `/` with `rsync -aHAXx` twice (the second round takes what changed meanwhile), then `/boot/firmware`, puts the new `PARTUUID`s in `fstab` and `cmdline.txt`, and checks both file systems. It leaves out temporary files, the swap file of `rpi-swap` and a bootloader update that is waiting. Because it erases a disk and the copy holds everybody's files, it has no sudo rule without a password. It refuses a disk that the system uses in any way (mounted outside `/media`, in `fstab`, swap, RAID, LVM), and one whose `DISK-SEQ` is not the one you chose: that number changes when a disk is taken out or another one takes its place. Nothing is erased before all of that is checked. It stops when its stdin closes (Stop, or Settings goes away), and a copy that is not finished loses its boot partition, so the Pi never starts from half a system. `tools/copy-test.sh` tests it on files that act as disks.
+- *Whole system* (`lychee-copy`, like SD Card Copier or `rpi-clone`): makes new partitions on another disk, copies `/` with `rsync -aHAXx` twice (the second round takes what changed meanwhile), then the boot partition, gives the copy its own numbers and checks both file systems. The old and the new disk can stay connected together. The app shows what `lychee-copy check` (without root) says: a reason why this system cannot be copied, or the space it needs.
+  - *Safety.* It erases a disk and the copy holds everybody's files, so it has no sudo rule without a password. It refuses a disk that the system uses in any way (mounted outside `/media`, in `fstab`, swap, RAID, LVM), one that is too small, and one whose `DISK-SEQ` is not the one you chose: that number changes when a disk is taken out or another one takes its place. Nothing is erased before all of that is checked. It stops when its stdin closes (Stop, or the app goes away), waits until every program it started has ended, and wipes the partitions of a copy that is not finished, so no computer starts from half a system. The computer does not go to sleep meanwhile.
+  - *On a Raspberry Pi*: to a USB or NVMe disk or a memory card, so also the built-in card reader when the Pi runs from another disk. MBR, so at most 2 TB is used; new `PARTUUID`s in `fstab` and `cmdline.txt`.
+  - *On a PC*: to every kind of disk. GPT, so also above 2 TB; an EFI partition of 512 MB and one ext4 partition; new `UUID`s in `fstab`. In a chroot of its own mount namespace, without the variables of the firmware, it installs GRUB with Debian's signed shim, also at the place every computer looks (`EFI/BOOT`), and makes the start menu and an initramfs with the drivers for every computer. So the copy also starts alone in another computer, with Secure Boot as far as Debian supports it, and the start order of this computer is never changed. A swap partition becomes `/swapfile`, nothing hibernates to the old disk, and other disks in `fstab` get `nofail`.
+  - *Refused on a PC*, before anything is erased: a start with BIOS, encryption (LUKS), LVM or RAID, a system on several partitions, and other partitions on the same disk (another system).
+  - *For this computer or a second one.* For the same computer everything stays as it is. For a second one the copy gets a new `machine-id`, new SSH host keys and a new secret of NetworkManager, and VPN connections no longer start by themselves (a WireGuard key works in one place at a time). The firewall is the same in both. While changes are forgotten (overlay) nothing can be copied.
+  - *Left out*: temporary files, the swap file, the random seed and a bootloader update that is waiting.
+  - *Tests*: `tools/copy-test.sh` (files that act as disks, and a virtual machine with Secure Boot), and the test `copy` of `tools/iso-test.py` (an installed Lychee, copied with the app).
 - *config.txt* (`lychee-bootconfig`): one block between two marks at the end of the file; the rest is never changed, and is kept once as `config.txt.before-lychee`. It only writes lines from its own list, so the sudo rule without a password cannot be used to load anything else. The speed profiles are for a Pi 5 (2.6 and 2.8 GHz) and a Pi 4 or 400 (2.0 GHz), stand under a `[pi5]` or `[pi4]` filter so they do nothing in another model, and never use `force_turbo`. Two extras that need the same GPIO pins are refused. Lines you wrote yourself are shown but left alone. `tools/bootconfig-test.py` tests it, without a Pi.
 - *Rotation while starting*: `config.txt` cannot do this with the KMS graphics driver, so it is `video=<screen>:panel_orientation=…` in `cmdline.txt`, which the text console and Plymouth both follow. labwc does not, so the login screen and the desktop keep the rotation of Screens.
 - `tools/boot-pages-test.sh` clicks through both pages with a pretend `sudo`.
@@ -512,7 +518,7 @@ Four packages (architecture `all`), all built by `packaging/build.sh` with the s
 |---|---|
 | `/usr/share/lychee` | Shell, session settings, themes, branding and apps |
 | `/usr/bin` | `lychee-session` (started by the login system) |
-| `/usr/libexec/lychee` | Helpers that run as root: `lychee-access`, `lychee-time`, `lychee-system`, `lychee-packages` (Market: install, remove, update, automatic updates; never removes Lychee Desktop, which Market marks as *Required*), `lychee-backup` (the home folder to a USB drive), `lychee-printers`, `lychee-users`, `lychee-share` (shared folders, Samba), `lychee-firewall` (the firewall, loaded at the start by `lychee-firewall.service`), `lychee-vpn` (the certificates of OpenVPN connections), `lychee-keys` (slow keys, run by `lychee-slowkeys.service`), `lychee-firstnet` (the network for Setup, run by its service), `lychee-setup` (only on the first start, for Setup) |
+| `/usr/libexec/lychee` | Helpers that run as root: `lychee-access`, `lychee-time`, `lychee-system`, `lychee-packages` (Market: install, remove, update, automatic updates; never removes Lychee Desktop, which Market marks as *Required*), `lychee-backup` (the home folder to a USB drive), `lychee-copy` (the system to another disk; no sudo rule, so it asks for a password; in `lychee-pi` until 1.21.0), `lychee-printers`, `lychee-users`, `lychee-share` (shared folders, Samba), `lychee-firewall` (the firewall, loaded at the start by `lychee-firewall.service`), `lychee-vpn` (the certificates of OpenVPN connections), `lychee-keys` (slow keys, run by `lychee-slowkeys.service`), `lychee-firstnet` (the network for Setup, run by its service), `lychee-setup` (only on the first start, for Setup) |
 | `/etc/apt/apt.conf.d/60lychee-app-icons` | Fetches the icons of the software catalogue, and the lists of software once a day |
 | `/etc/sudoers.d/lychee-desktop` | Lets the sudo group run exactly those helper commands without a password |
 | `/usr/share/wayland-sessions/lychee.desktop` | The session `lychee`, which the login system starts |
@@ -528,12 +534,14 @@ The package depends on Quickshell, labwc, the login system, wayvnc, PySide6 and 
 |---|---|
 | Pi Lab | `/usr/share/lychee/apps/pilab` |
 | Pi health (warnings about power and heat, power use) | `/usr/share/lychee/shell/pi` |
-| `lychee-boot` (boot order, bootloader updates), `lychee-bootconfig` (`config.txt`, rotation at startup), `lychee-interface` (I²C, SPI, serial, 1-Wire), `lychee-copy` (the system to another disk) | `/usr/libexec/lychee` |
+| `lychee-boot` (boot order, bootloader updates), `lychee-bootconfig` (`config.txt`, rotation at startup), `lychee-interface` (I²C, SPI, serial, 1-Wire) | `/usr/libexec/lychee` |
 | The sudo rules of those helpers | `/etc/sudoers.d/lychee-pi` |
 
 It depends on `raspi-config-core`, `raspi-utils-core`, `bluez-firmware` and `python3-lgpio`, and since 1.9.0 on the packages of Raspberry Pi OS that the desktop uses (`rpd-common`, the PiXtrix theme and icons, the wallpapers), and recommends Raspberry Pi Connect, `pi-bluetooth`, the camera tools and what Pi Lab's examples use. Three things of `lychee-system` that only a Pi has (the case fan, the current for USB, the overlay file system) are still in `lychee-desktop`; that helper refuses them elsewhere.
 
 `lychee-desktop` *depends* on `lychee-pi | lychee-pc` of exactly its own version and those two on `lychee-desktop` of that version, so the two never get out of step. Depends and not Recommends, because `apt-get upgrade` never installs a new package: with a recommendation it would take Pi Lab and the helpers away. Market never removes `lychee-pi` or `lychee-pc`.
+
+Since 1.21.0 `lychee-copy` is in `lychee-desktop`, because a PC has it too: `Breaks` and `Replaces` let it take the file over from an older `lychee-pi`.
 
 **`lychee-pc`** (1.9.0) holds what only a PC needs: the list `packaging/pc.files`, `lychee-netmove`, `lychee-config`, `lychee-graphics` and `lychee-vnc` with its service (§2.1), the look of the start menu and the start picture (§5.5), and as dependencies the packages of Debian that take the place of those of Raspberry Pi OS (table in §2.1). It recommends the firmware of common hardware. It cannot be installed next to `lychee-pi`. It has no sudo rules: `lychee-system` and `lychee-access` run `lychee-config`.
 
@@ -685,6 +693,7 @@ LycheeDesktop/
 │   ├── setup/              Setup, the first start of the image
 │   ├── greeter/            the login screen
 │   ├── market/             Market (QML + Python)
+│   ├── backup/             Backup: the home folder, the whole system
 │   └── music/              Music: radio, your own music, media servers
 ├── boot/                   the look of a starting PC: start menu (GRUB), start picture (Plymouth), text console
 ├── installer/              the USB stick for PCs: Calamares, its look, the files that are only on the stick

@@ -16,9 +16,9 @@
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 ALL="desktop desktop-icons compass shelf-search calendar quick-panel battery settings-battery settings-sleep settings-input keys themes dark high-contrast lock-screen login setup
-     market market-updates pi-lab pi-lab-projects music
+     market market-updates pi-lab pi-lab-projects music backup backup-system
      settings settings-appearance settings-screens settings-theme-editor settings-power settings-notifications settings-sound settings-bluetooth settings-accessibility
-     settings-region settings-drives settings-backup settings-boot settings-performance settings-network settings-vpn settings-access settings-printers settings-users
+     settings-region settings-drives settings-boot settings-performance settings-network settings-vpn settings-access settings-printers settings-users
      help help-pictures"
 HELP="help-settings-overview help-settings-appearance help-settings-theme-editor help-settings-sound help-settings-access
       help-market-recommended help-market-updates help-music-stations help-pilab-pins help-pilab-projects"
@@ -31,7 +31,7 @@ rsync -az -e "ssh ${SSH_OPTS[*]}" "$TOOLS_DIR/battery/" "$PI:$there/battery/"
 for dir in shell session branding themes apps; do
     rsync -az -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/$dir/" "$PI:$there/code/$dir/"
 done
-scp -q "${SSH_OPTS[@]}" "$TOOLS_DIR/docs-settings.py" "$TOOLS_DIR/docs-market.py" "$PI:$there/"
+scp -q "${SSH_OPTS[@]}" "$TOOLS_DIR/docs-settings.py" "$TOOLS_DIR/docs-market.py" "$TOOLS_DIR/docs-backup.py" "$PI:$there/"
 # Names from your own network never go in a picture: in this copy the quick panel
 # shows a made-up Wi-Fi network, and Music finds no media servers. Both stop the
 # script when the code they change has moved.
@@ -68,7 +68,7 @@ echo "Old" > "$desk/Old list.txt"; gio trash "$desk/Old list.txt"    # so the Wa
 # The autostart of the Lychee session starts the shell
 headless $code/session/labwc
 sleep 8
-for page in overview appearance screens theme-editor power notifications sound bluetooth accessibility region drives backup boot performance network access printers users; do
+for page in overview appearance screens theme-editor power notifications sound bluetooth accessibility region drives boot performance network access printers users; do
     name=settings-$page; [ $page = overview ] && name=settings
     app $name 6 python3 -B $there/docs-settings.py $code $page
 done
@@ -78,6 +78,8 @@ app market-updates 14 python3 -B $there/docs-market.py $code
 app pi-lab 6 python3 -B $code/apps/pilab/pilab.py
 app pi-lab-projects 6 python3 -B $code/apps/pilab/pilab.py --projects
 app music 14 python3 -B $code/apps/music/music.py
+app backup 6 python3 -B $there/docs-backup.py $code home
+app backup-system 6 python3 -B $there/docs-backup.py $code system
 app help 9 python3 -B $there/docs-settings.py $code help
 
 wanted desktop && grab desktop
