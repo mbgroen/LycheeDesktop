@@ -132,6 +132,10 @@ Wijzig je **wachtwoord** en kies of de computer erom vraagt bij het starten. Met
 <!-- pages: power -->
 Kies na hoeveel tijd het scherm uitgaat, wanneer om je wachtwoord wordt gevraagd en wat de **aan/uit-knop** doet. De knop een paar seconden ingedrukt houden zet de computer altijd uit. **Super+L** vergrendelt het scherm meteen.
 
+Op een computer die een **slaapstand** heeft kies je ook na hoeveel tijd hij gaat slapen als je hem niet gebruikt; zolang er muziek of een film speelt blijft hij wakker. *Slaapstand* staat ook in Compass, het snelpaneel en het venster van de aan/uit-knop. Hij vergrendelt altijd eerst. In de slaapstand gebruikt hij heel weinig stroom en blijven je apps open, maar andere computers kunnen hem niet bereiken.
+
+Op een laptop kies je wat er gebeurt als je **de klep sluit**: slapen, vergrendelen of niets. Is er een ander scherm aangesloten, dan gaat de computer daarop door en gaat het eigen scherm van de laptop uit, tenzij je *Hetzelfde als zonder* kiest.
+
 Met een **accu** begint de pagina met hoe vol die is en hoe lang je nog kunt, en de **energiestand**: met *Energie besparen* gaat de accu langer mee, *Prestaties* is sneller. Ook de bovenbalk toont de accu, en in het snelpaneel kun je de stand wijzigen. Je wordt gewaarschuwd bij 20%, 10% en 5%; de laatste twee komen ook als **Niet storen** aanstaat. Wil je geen waarschuwingen, zet dan *Accu* uit bij Meldingen.
 
 Bij een computer zonder beeldscherm, die je via VNC gebruikt, valt er niets uit te zetten: het scherm blijft aan en vergrendelt wel op het gekozen moment.

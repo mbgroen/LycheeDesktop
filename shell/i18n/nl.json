@@ -266,5 +266,8 @@
   "Plug in the charger soon.": "Sluit binnenkort de lader aan.",
   "Plug in the charger now, or save your work and turn the computer off.": "Sluit nu de lader aan, of bewaar je werk en zet de computer uit.",
   "Saver": "Zuinig",
-  "Fast": "Snel"
+  "Fast": "Snel",
+  "Sleep": "Slaapstand",
+  "Locks the screen and lets the computer sleep. Your apps stay open.": "Vergrendelt het scherm en zet de computer in de slaapstand. Je apps blijven open.",
+  "sleep suspend standby away": "slaapstand slapen sluimeren stand-by weg"
 }

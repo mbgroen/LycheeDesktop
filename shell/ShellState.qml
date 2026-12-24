@@ -43,6 +43,7 @@ Singleton {
 
     signal shelfStop()
     signal lockRequested()             // lock the screen (LockScreen.qml)
+    signal sleepRequested()            // lock and sleep (Sleep.qml)
     signal shelfType(string text)      // for tests: put text in the search field                 // empty the search field of the shelf
     function openPower() { compassOpen = false; quickOpen = false; calendarOpen = false; powerOpen = true; }
     function openCompassWith(text) { compassQuery = text; quickOpen = false; calendarOpen = false; compassOpen = true; }

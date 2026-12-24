@@ -48,7 +48,7 @@ It needs: Ubuntu with UEFI without Secure Boot, one disk with an EFI partition o
    sudo lychee-online finish
    ```
 
-Debian gets your user (with `sudo`, no root login), your key, the Wi-Fi network, and swap a little larger than the memory. It does not sleep when the lid is closed or nobody uses it, and Wi-Fi does not save power.
+Debian gets your user (with `sudo`, no root login), your key, the Wi-Fi network, and swap a little larger than the memory. It does not sleep when the lid is closed or nobody uses it, and Wi-Fi does not save power. That is for Debian without a desktop: in a Lychee session Settings → Power and lock decides, and there closing the lid lets it sleep. Choose *Do nothing* there when you want to keep reaching it over the network with the lid closed.
 
 ### What brings it back
 
@@ -99,6 +99,21 @@ The second one asks for the sudo password, so run it in a Terminal tab. On a PC 
 | `tools/netmove-test.py` | Moving the network to NetworkManager, in a pretend system on this Mac |
 | `tools/iso-test.py` | The installer on the USB stick, in a virtual machine: with Secure Boot, with a BIOS, next to another system, and with simple graphics. GitHub runs it for every release and for a pull request that changes the installer (Actions → Installer for PCs; its pictures of the screen are downloads of the run) |
 | `tools/vm-screen.py` | Looks at the screen of a virtual machine through VNC, clicks and types: for trying the ISO by hand |
+
+### Sleep and the lid, by hand
+
+`tools/sleep-test.sh` uses a pretend logind, so real sleep is tried by someone at the laptop: asleep it cannot be reached over the network.
+
+1. Open an app. Choose *Sleep* in the quick panel. The screen goes dark and the power light blinks or goes out.
+2. Press the power button briefly. The lock screen is the first thing you see, never the desktop, and nothing asks to shut down.
+3. Unlock, close the lid, wait ten seconds and open it: the same.
+4. Connect a monitor and close the lid: the monitor goes on with all windows. Open it: the laptop's screen is back.
+5. Close the lid again and unplug the monitor: it sleeps after about ten seconds.
+6. In Settings → Power and lock, set the power button to *Sleep* and press it. After waking, Wi-Fi and sound work.
+
+### The off-screen tests in Docker
+
+When the test computers are in use, the off-screen tests also run in a container on this Mac: `tools/docker.sh start`, then for example `ON=docker tools/sleep-test.sh` or `ON=docker tools/power-test.sh`. It has no systemd, sudo or graphics chip, so it does not replace a test on a real computer.
 
 ### The tools on a PC
 

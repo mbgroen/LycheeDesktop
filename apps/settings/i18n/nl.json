@@ -779,5 +779,20 @@
   "Power mode": "Energiestand",
   "Saving makes the battery last longer, at the cost of speed.": "Met energie besparen gaat de accu langer mee, maar is de computer trager.",
   "Power saver": "Energie besparen",
-  "battery charge power saver performance mode": "accu batterij opladen energie besparen prestaties stand"
+  "battery charge power saver performance mode": "accu batterij opladen energie besparen prestaties stand",
+  "Sleep and the lid": "Slaapstand en de klep",
+  "Sleep": "Slaapstand",
+  "Lid": "Klep",
+  "Sleep after": "Slaapstand na",
+  "When you have not used the computer for this long, and no music or film plays. It locks first, and your apps stay open. Not reachable from other computers while it sleeps.": "Als je de computer zo lang niet hebt gebruikt en er geen muziek of film speelt. Hij vergrendelt eerst en je apps blijven open. In de slaapstand is hij niet bereikbaar vanaf andere computers.",
+  "2 hours": "2 uur",
+  "When you close the lid": "Als je de klep sluit",
+  "The computer stays on and does not lock. Do not put it in a bag like this.": "De computer blijft aan en vergrendelt niet. Stop hem zo niet in een tas.",
+  "After opening it, your password unlocks the screen.": "Na het openen ontgrendelt je wachtwoord het scherm.",
+  "Lock and screen off": "Vergrendelen en scherm uit",
+  "With another screen connected": "Met een ander scherm aangesloten",
+  "Going on moves every window to the other screen when you close the lid.": "Bij doorgaan verhuizen alle vensters naar het andere scherm als je de klep sluit.",
+  "Go on with the other screen": "Doorgaan op het andere scherm",
+  "The same as without it": "Hetzelfde als zonder",
+  "sleep suspend lid close": "slaapstand slapen klep sluiten dicht"
 }

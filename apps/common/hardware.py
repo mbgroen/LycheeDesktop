@@ -15,6 +15,7 @@ root helpers ask here, and never look at the model or the processor themselves.
     backlight   a screen whose brightness can be set
     touchpad    a touchpad, built in or plugged in
     fan         a fan that tells how fast it turns
+    sleep       it can sleep: the kernel knows how, and nobody turned it off in systemd
     sensor      the file with the temperature of the processor, in thousandths of a degree;
                 "" when there is none (a virtual machine)
     stick       it runs from the USB stick or DVD of the installer, which forgets everything
@@ -39,7 +40,7 @@ ROOT = Path("/")
 
 NOTHING = {"name": "PC", "kind": "pc", "pi": "", "generation": 0, "pi5": False, "gpio": False, "bootloader": False,
            "nvmeBoot": False, "battery": False, "lid": False, "backlight": False, "touchpad": False, "fan": False,
-           "sensor": "", "stick": False}
+           "sleep": False, "sensor": "", "stick": False}
 LAPTOPS = {"8", "9", "10", "14", "30", "31", "32"}      # chassis_type: portable, laptop, notebook, tablet, 2-in-1…
 FILLERS = re.compile(r"^(|to be filled by o\.?e\.?m\.?|system (product name|manufacturer|version)|default string"
                      r"|not (specified|applicable)|none|unknown|o\.?e\.?m\.?|invalid|0+)$", re.I)
@@ -131,6 +132,14 @@ def _sensor(root):
     return ""
 
 
+def _can_sleep(root):
+    """What systemctl suspend needs. A unit that points to /dev/null is turned off."""
+    units = root / "etc/systemd/system"
+    return "mem" in _text(root / "sys/power/state").split() and not any(
+        os.path.islink(units / u) and os.readlink(units / u) == "/dev/null"
+        for u in ("sleep.target", "suspend.target", "systemd-suspend.service"))
+
+
 def _parts(root):
     inputs = _files(root / "sys/class/input", "input*")
     return {
@@ -141,6 +150,7 @@ def _parts(root):
         "backlight": bool(_files(root / "sys/class/backlight", "*/max_brightness")),
         "touchpad": any(_is_touchpad(i) for i in inputs),
         "fan": bool(_files(root / "sys/class/hwmon", "hwmon*/fan*_input")),
+        "sleep": _can_sleep(root),
         "sensor": _sensor(root),
         "stick": (root / "run/live/medium").is_dir(),
     }
@@ -163,8 +173,8 @@ PRETEND = {
     "pi4": {**NOTHING, "sensor": PI_SENSOR, **pi_facts("Raspberry Pi 4 Model B Rev 1.4")},
     "pi3": {**NOTHING, "sensor": PI_SENSOR, **pi_facts("Raspberry Pi 3 Model B Rev 1.2")},
     "laptop": {**NOTHING, "sensor": PI_SENSOR, "name": "Pretend Laptop", "kind": "laptop", "battery": True, "lid": True,
-               "backlight": True, "touchpad": True, "fan": True},
-    "pc": {**NOTHING, "name": "Pretend PC", "fan": True},
+               "backlight": True, "touchpad": True, "fan": True, "sleep": True},
+    "pc": {**NOTHING, "name": "Pretend PC", "fan": True, "sleep": True},
 }
 
 

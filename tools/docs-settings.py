@@ -8,6 +8,7 @@ import os
 import sys
 
 code, page = sys.argv[1:3]
+to_end = "end" in sys.argv[3:]     # scrolled to the end of the page
 show_help = page == "help"      # the Appearance page with its help open
 show_editor = page == "theme-editor"      # the Appearance page with the colours of a theme open
 page = "appearance" if show_help or show_editor else page
@@ -224,4 +225,18 @@ class PretendPerformance(settings.Performance):
 settings.Performance = PretendPerformance
 settings.Network, settings.Printers, settings.Users = PretendNetwork, PretendPrinters, PretendUsers
 settings.Sharing = PretendSharing
+if to_end:
+    from PySide6.QtCore import QTimer
+    from PySide6.QtQuick import QQuickItem
+
+    def load_window(*args, load=settings.load_window):
+        engine = load(*args)
+
+        def down():
+            for item in engine.rootObjects()[0].findChildren(QQuickItem):
+                if item.metaObject().className().startswith("PowerPage"):
+                    item.setProperty("contentY", item.property("contentHeight") - item.height())
+        QTimer.singleShot(2500, engine, down)
+        return engine
+    settings.load_window = load_window
 sys.exit(settings.main())

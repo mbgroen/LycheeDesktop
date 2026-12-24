@@ -30,7 +30,7 @@ The Dock holds your favourite apps and the apps that are open. Right-click an ap
 
 ### Calendar and the quick panel
 
-Click the clock for a calendar with week numbers and the time settings; a click on a day opens Calendar on that day. A 24 or 12-hour clock and the day your week starts on are in Settings → Language and region. The pill at the top right opens the **quick panel**: Wi-Fi, Do not disturb, Bluetooth, dark mode, sound (choose the speakers, AirPlay speakers too), brightness on a touch display, the battery and power mode on a laptop, remote access (SSH, VNC, Raspberry Pi Connect), how the Pi is doing, a row with Settings, lock, log out, restart and turn off, and your notifications. When updates are waiting, an icon appears in that pill.
+Click the clock for a calendar with week numbers and the time settings; a click on a day opens Calendar on that day. A 24 or 12-hour clock and the day your week starts on are in Settings → Language and region. The pill at the top right opens the **quick panel**: Wi-Fi, Do not disturb, Bluetooth, dark mode, sound (choose the speakers, AirPlay speakers too), brightness on a touch display, the battery and power mode on a laptop, remote access (SSH, VNC, Raspberry Pi Connect), how the Pi is doing, a row with Settings, lock, sleep (where the computer can), log out, restart and turn off, and your notifications. When updates are waiting, an icon appears in that pill.
 
 | Calendar | Quick panel |
 |---|---|
@@ -81,7 +81,7 @@ With the keyboard: type to search, the arrow keys choose a page, Enter opens it,
 
 ![Settings: changing the colours of a theme](docs/screenshots/settings-theme-editor.png)
 
-**Power and lock** sets when the screen turns off and locks, what the power button does, and on a computer with a battery the power mode (without a monitor, over VNC, the screen stays on; it still locks). **Notifications** has do not disturb, a switch per app and whether they show on the lock screen.
+**Power and lock** sets when the screen turns off and locks, what the power button does, on a computer with a battery the power mode, and on a computer that can sleep when it does and what closing the lid does (without a monitor, over VNC, the screen stays on; it still locks). **Notifications** has do not disturb, a switch per app and whether they show on the lock screen.
 
 | Power and lock | Notifications |
 |---|---|
@@ -92,6 +92,12 @@ On a laptop the top bar and quick panel show the **battery**, you are warned whe
 | Quick panel with a battery | Power and lock with a battery |
 |---|---|
 | ![Quick panel on a laptop](docs/screenshots/battery.png) | ![Settings: the battery](docs/screenshots/settings-battery.png) |
+
+The computer **sleeps** from Compass, the quick panel, the power button, after a time you choose, or when you **close the lid**. It locks first, so your password is always asked after waking. With another screen connected you can close the lid and go on there.
+
+| Sleep and the lid |
+|---|
+| ![Settings: sleep and the lid](docs/screenshots/settings-sleep.png) |
 
 **Sound** chooses the speaker and the microphone, with the volume per app, the balance and an alert sound. **Bluetooth** pairs new devices and shows the battery of those you have; you can rename or forget them.
 
