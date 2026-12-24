@@ -37,5 +37,10 @@ for part in "$@"; do
 done
 exit $bad
 REMOTE
+# What it looked like when something went wrong
+if [ $code != 0 ]; then
+    mkdir -p "$REPO_DIR/shots/sleep"
+    rsync -am -e "ssh ${SSH_OPTS[*]}" --include='*/' --include='*.png' --exclude='*' --exclude=code "$PI:$there/" "$REPO_DIR/shots/sleep/" && echo "pictures in shots/sleep"
+fi
 [ $code = 0 ] && echo "All good." || echo "Something is wrong."
 exit $code

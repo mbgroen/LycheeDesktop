@@ -41,7 +41,7 @@ finish() {   # finish: stop everything, and show what the shell complained about
     tail -n 5 $out/logind.log
     exit $bad
 }
-same() {     # same <picture> <picture>: how much they differ, 0 to 255, as "same" or "different"
+same() {     # same <picture> <picture>: under the clock, "same" or "different"
     QT_QPA_PLATFORM=offscreen python3 - "$1" "$2" <<'PY'
 import sys
 from PySide6.QtCore import Qt
@@ -49,7 +49,7 @@ from PySide6.QtGui import QImage
 a, b = (QImage(f).scaled(64, 36, Qt.IgnoreAspectRatio, Qt.SmoothTransformation) for f in sys.argv[1:])
 if a.isNull() or b.isNull():
     sys.exit(print("no picture"))
-worst = max(abs(x - y) for i in range(64) for j in range(36)
+worst = max(abs(x - y) for i in range(64) for j in range(11, 36)     # not the clock
             for x, y in zip(a.pixelColor(i, j).getRgb(), b.pixelColor(i, j).getRgb()))
 print("same" if worst < 24 else "different")
 PY

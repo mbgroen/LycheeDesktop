@@ -112,13 +112,23 @@ ShellRoot {
         onTriggered: { console.info("lychee-lock: unlocked"); Qt.quit(); }
     }
 
-    // The compositor covers every screen from "secure" on, first in one colour. A moment
-    // later the lock screen itself is drawn there, so that is what a screen keeps showing
-    // while the computer sleeps and what comes back first
+    // The compositor covers every screen from "secure" on, first in one colour. Then wait
+    // until the lock screen itself is drawn on each: that is what a screen keeps showing
+    // while the computer sleeps and what comes back first. A screen that is off draws
+    // nothing, so not longer than two seconds; it is covered anyway
+    property int drawn: 0
     Timer {
         id: shown
-        interval: 500
-        onTriggered: if (sessionLock.secure) console.info("lychee-lock: shown")
+        property int turns: 0
+        interval: 200
+        repeat: true
+        onTriggered: {
+            const ready = root.drawn >= Quickshell.screens.length;
+            if (!ready && ++turns < 10) return;
+            if (ready && turns < 100) { turns = 100; return; }     // one turn more, for the compositor
+            stop();
+            if (sessionLock.secure) console.info("lychee-lock: shown");
+        }
     }
 
     // ---- new notifications, if Settings → Notifications allows it --------------
@@ -145,6 +155,11 @@ ShellRoot {
             Item {
                 id: screen
                 anchors.fill: parent
+                property bool drawn: false
+                Connections {
+                    target: screen.Window.window
+                    function onFrameSwapped() { if (!screen.drawn) { screen.drawn = true; root.drawn++; } }
+                }
 
                 SystemClock { id: clock; precision: SystemClock.Minutes }
 
