@@ -27,6 +27,7 @@ sys.path.insert(0, str(HERE.parent / "common"))
 
 import lychee_app                                                   # noqa: E402
 from themes import THEMES, read_greeter                              # noqa: E402,F401  (Setup uses THEMES)
+import screens                                                               # noqa: E402
 from lychee_app import _, load_window, make_app, run_app                     # noqa: E402
 
 DEMO = "--demo" in sys.argv
@@ -298,6 +299,8 @@ class Greeter(QObject):
 def main():
     use_language(system_language())
     app = make_app("Lychee login", "lychee-greeter", HERE.parent / "settings" / "settings.svg")
+    if not DEMO:
+        screens.follow(app)
     # make_app installs the translator only when there are translations at the start
     app.installTranslator(app._translator)
     holder = {}

@@ -32,6 +32,7 @@ sys.path.insert(0, str(HERE.parent / "greeter"))
 sys.path.insert(0, str(HERE.parent / "settings"))
 
 import lychee_app                                       # noqa: E402
+import screens      # noqa: E402
 from lychee_app import _, load_window, make_app, run_app      # noqa: E402
 import greeter                                          # noqa: E402  the landscape and languages
 import settings                                         # noqa: E402  the lists of languages, keyboards…
@@ -517,6 +518,8 @@ def start_step():
 def main():
     greeter.use_language(start_language())
     app = make_app("Lychee Setup", "lychee-setup", HERE.parent / "settings" / "settings.svg")
+    if not DEMO:
+        screens.follow(app)
     app.installTranslator(app._translator)    # also when the Pi starts in English
     holder = {}
     palette = Palette()

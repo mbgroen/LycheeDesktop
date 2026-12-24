@@ -84,6 +84,10 @@
     <keybind key="XF86WLAN" allowWhenLocked="yes">
       <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call keys flight'"/>
     </keybind>
+    <!-- The key for screens (shell/Screens.qml); many laptops send Super+P instead (shortcuts.json) -->
+    <keybind key="XF86Display" allowWhenLocked="yes">
+      <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call screens next'"/>
+    </keybind>
     <keybind key="W-space">
       <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call compass toggle'"/>
     </keybind>

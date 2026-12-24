@@ -21,7 +21,7 @@ esac
 
 SSH_OPTS=(-o BatchMode=yes -o ConnectTimeout=10 -o IdentitiesOnly=yes -i "$PI_KEY")
 # The container is new each time, and only on this Mac
-[ "${ON:-pi}" != docker ] || SSH_OPTS+=(-o Port=2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR)
+[ "${ON:-pi}" != docker ] || SSH_OPTS+=(-o Port="${DOCKER_PORT:-2222}" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR)
 PI="$PI_USER@$PI_HOST"
 
 pi() { ssh "${SSH_OPTS[@]}" "$PI" "$@"; }

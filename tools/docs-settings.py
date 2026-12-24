@@ -121,6 +121,19 @@ class PretendBluetooth(devices.BluetoothDevices):
 
 
 devices.Sound, devices.BluetoothDevices = PretendSound, PretendBluetooth
+
+
+# A laptop with a 4K monitor
+def monitor(name, model, mm, x, scale, modes):
+    return {"name": name, "make": "", "model": model, "serial": "1", "physical_size": {"width": mm[0], "height": mm[1]},
+            "enabled": True, "position": {"x": x, "y": 0}, "transform": "normal", "scale": scale,
+            "modes": [{"width": w, "height": h, "refresh": 60.0, "preferred": i == 0, "current": i == 0} for i, (w, h) in enumerate(modes)]}
+
+
+import screens   # noqa: E402
+SCREENS = screens.understand([monitor("eDP-1", "Panel", (309, 174), 0, 1.0, [(1920, 1080)]),
+                              monitor("HDMI-A-1", "Monitor 27 inch 4K", (600, 340), 1920, 1.5, [(3840, 2160), (2560, 1440), (1920, 1080)])])
+screens.look = lambda: SCREENS
 import lychee_app  # noqa: E402
 
 if show_help:

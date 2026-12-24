@@ -44,6 +44,10 @@ Met het kruisje op het plaatje van je thema verwijder je het.
 <!-- pages: screens -->
 Kies voor elk scherm de **resolutie**, de **grootte van tekst en knoppen** en de **draaiing**. Heb je twee schermen, sleep ze dan naar waar ze op je bureau staan, kies het **hoofdscherm** (met de bovenbalk en het Dock), of **spiegel** ze zodat beide hetzelfde tonen, bijvoorbeeld voor een beamer.
 
+Een scherm dat je aansluit werkt meteen, naast de andere en met tekst van een passende grootte (★). Wat je wijzigt, wordt **onthouden voor deze schermen**: thuis, op het werk en met een beamer kan het anders zijn. Na een wijziging wordt gevraagd of het beeld goed is; zonder antwoord wordt het na 15 seconden weer zoals het was.
+
+**Super+P**, of de toets met een scherm op een laptop, wisselt tussen de schermen naast elkaar, hetzelfde op elk scherm, alleen het andere scherm en alleen het eigen scherm. **Automatisch indelen** begint opnieuw.
+
 ## Meldingen
 <!-- pages: notifications -->
 - **Niet storen**: geen pop-ups en geen geluid. Meldingen wachten in het snelpaneel rechtsboven.
