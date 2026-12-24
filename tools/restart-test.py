@@ -67,7 +67,7 @@ def main():
         subprocess.run(["bsdtar", "-xf", str(args.iso.resolve()), "-C", str(out), "live/vmlinuz*", "live/initrd*"], check=True)
         words = next(line for line in subprocess.run(["bsdtar", "-xOf", str(args.iso), "boot/grub/grub.cfg"], capture_output=True, text=True, check=True)
                      .stdout.splitlines() if "boot=live" in line).split()
-        words = " ".join(words[words.index("boot=live"):])
+        words = " ".join(words[words.index("boot=live"):]).replace("${iso_path}", "")
         say("the kernel gets: " + words)
         extra += ["-kernel", str(next((out / "live").glob("vmlinuz*"))), "-initrd", str(next((out / "live").glob("initrd*"))),
                   "-append", words + " console=ttyS1 console=tty0 plymouth.ignore-serial-consoles",
