@@ -14,6 +14,7 @@ pi "mkdir -p $there/code $there/out"
 for dir in shell session branding themes apps; do
     rsync -az -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/$dir/" "$PI:$there/code/$dir/"
 done
+rsync -az -e "ssh ${SSH_OPTS[*]}" "$TOOLS_DIR/battery/" "$PI:$there/code/battery/"
 # The laptop has no lychee-pi: a copy without its files (packaging/pi.files)
 gone="$(grep -v '^#' "$REPO_DIR/packaging/pi.files" | sed "s|^|$there/pc/|" | tr '\n' ' ')"
 pi "cp -r $there/code $there/pc && rm -r $gone"
@@ -26,6 +27,8 @@ one() (          # one <computer>: "real" is the Pi itself
     [ $1 = real ] || export LYCHEE_COMPUTER=$1
     [ $1 != laptop ] || export code=$there/pc LYCHEE_DIR=$there/pc
     export LYCHEE_BACKLIGHT_DIR=$there/none      # never dim the real screen of a laptop
+    # A pretend battery: shown on the laptop only, whatever the test computer has
+    export LYCHEE_BATTERY="64 discharging 7800"
     if [ $1 = pi4 ]; then      # with a pretend screen that can be dimmed
         export LYCHEE_BACKLIGHT_DIR=$there/backlight
         mkdir -p $there/backlight/screen; echo 100 > $there/backlight/screen/max_brightness; echo 90 > $there/backlight/screen/brightness
@@ -41,15 +44,25 @@ one() (          # one <computer>: "real" is the Pi itself
       ipc() { timeout 5 qs -p $code/shell ipc call "$@"; }
       echo "dock $(ipc dock list)" > $out/$part.txt
       echo "health $(ipc health status)" >> $out/$part.txt
+      echo "battery $(ipc battery status)" >> $out/$part.txt
       echo "bad power $(ipc health simulate 0x50005)" >> $out/$part.txt; ipc health real
       ipc quickpanel open; sleep 4; ipc bar brightness 40; sleep 1; grim $out/hardware-$part.png
+      if [ $part = laptop ]; then
+          ipc quickpanel close
+          echo "low $(ipc battery simulate "8 discharging 1200")" >> $out/$part.txt; sleep 3; grim $out/hardware-battery-low.png
+          cp $HOME/.config/lychee/notification-apps.json $out/$part.apps 2>/dev/null
+          echo "full $(ipc battery simulate "100 full")" >> $out/$part.txt
+          echo "picked $(ipc battery profile power-saver; sleep 1; ipc battery status)" >> $out/$part.txt
+      fi
       cp $HOME/.cache/lychee/shell.log $out/$part.log
       for p in $(pgrep -f "qs -p $code/shell|swayidle"); do
           grep -qz "^XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR$" /proc/$p/environ 2>/dev/null && kill $p
       done
       kill $labwc' >/dev/null 2>&1 </dev/null
 )
-for part in real pi4 laptop; do one $part & done; wait
+# Pretend power profiles (tools/battery/powerprofilesctl)
+export PATH=$there/code/battery:$PATH
+for part in real pi4 laptop pc; do one $part & done; wait
 bad=0
 check() { if [ "$2" = "$3" ]; then echo "ok   $1"; else echo "FAIL $1"; bad=1; fi; }
 has() { grep -q "^dock.* $2\( \|$\)" $out/$1.txt && echo yes || echo no; }
@@ -68,6 +81,13 @@ check "which has the other apps" "$(has laptop lychee-market)" yes
 check "not on a laptop without lychee-pi" "$(grep '^bad power' $out/laptop.txt)" "bad power All good"
 check "no fan speed on a Pi without a fan" "$(grep -c 'fan -1' $out/pi4.txt)" 1
 check "no power meter on a laptop" "$(grep -c -- '-1.00 W' $out/laptop.txt)" 1
+check "a laptop shows its battery and profiles" "$(grep '^battery' $out/laptop.txt)" \
+    "battery 64% discharging | 2 h 10 min left | power-saver balanced performance | balanced"
+check "a PC without a battery shows nothing" "$(grep '^battery' $out/pc.txt)" "battery no battery"
+check "and a Pi without one neither" "$(grep '^battery' $out/pi4.txt)" "battery no battery"
+check "an almost empty battery is told" "$(grep -c '"Battery"' $out/laptop.apps)" 1
+check "a full one says so" "$(grep -c '^full 100% full | Fully charged' $out/laptop.txt)" 1
+check "a power profile can be chosen" "$(grep -c '^picked .*| power-saver$' $out/laptop.txt)" 1
 check "a screen that can be dimmed gets its slider" "$(cat $there/backlight/screen/brightness)" 40
 grep -h '^health' $out/real.txt
 cat $out/*.log | grep -E "Computer|SystemInfo|Health|Apps|QuickPanel|hardware" | grep -iE "error|warn|qml:[0-9]+" | grep -v "File does not exist" | sort | uniq -c | head

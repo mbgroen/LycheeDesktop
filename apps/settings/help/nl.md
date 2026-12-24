@@ -132,6 +132,8 @@ Wijzig je **wachtwoord** en kies of de computer erom vraagt bij het starten. Met
 <!-- pages: power -->
 Kies na hoeveel tijd het scherm uitgaat, wanneer om je wachtwoord wordt gevraagd en wat de **aan/uit-knop** doet. De knop een paar seconden ingedrukt houden zet de computer altijd uit. **Super+L** vergrendelt het scherm meteen.
 
+Met een **accu** begint de pagina met hoe vol die is en hoe lang je nog kunt, en de **energiestand**: met *Energie besparen* gaat de accu langer mee, *Prestaties* is sneller. Ook de bovenbalk toont de accu, en in het snelpaneel kun je de stand wijzigen. Je wordt gewaarschuwd bij 20%, 10% en 5%; de laatste twee komen ook als **Niet storen** aanstaat. Wil je geen waarschuwingen, zet dan *Accu* uit bij Meldingen.
+
 Bij een computer zonder beeldscherm, die je via VNC gebruikt, valt er niets uit te zetten: het scherm blijft aan en vergrendelt wel op het gekozen moment.
 
 ## Taal en regio

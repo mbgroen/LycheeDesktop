@@ -52,6 +52,7 @@ Singleton {
     readonly property string swap: "M7 7h12l-3-3M17 17H5l3 3"
     readonly property string warning: "M12 4L21.5 20H2.5zM12 10v4.5M12 17.2v.3"
     readonly property string fan: "M12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4M12 10c-1-3 0-6 3-6s2.5 4-1 6.5M14 12c3-1 6 0 6 3s-4 2.5-6.5-1M12 14c1 3 0 6-3 6s-2.5-4 1-6.5M10 12c-3 1-6 0-6-3s4-2.5 6.5 1"
+    readonly property string battery: "M4 7.5h13a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 15V9A1.5 1.5 0 0 1 4 7.5zM21.5 10.5v3"
     readonly property string bolt: "M13 3L5 14h6l-1 7 8-11h-6z"
     readonly property string gauge: "M4 17a8 8 0 1 1 16 0M12 17l4-5"
     readonly property string check: "M5 12.5l4.5 4.5L19 7"

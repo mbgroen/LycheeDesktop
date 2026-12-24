@@ -3,9 +3,11 @@ import "../../common/qml"
 
 // When the screen turns off and locks, and what the power button does.
 SettingsPage {
+    BatteryBlock {}
+
     // ---- turning off and locking (the shell applies it: shell/LockScreen.qml) ----
     Text {
-        topPadding: 6
+        topPadding: battery.info.percent !== undefined ? 18 : 6
         bottomPadding: 2
         text: qsTr("Turning off and locking")
         font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
