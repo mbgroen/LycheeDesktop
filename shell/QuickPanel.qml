@@ -843,11 +843,15 @@ PanelWindow {
                                     }
                                 }
                                 Text {
-                                    anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom }
-                                    width: parent.width - 2
+                                    // a long name goes over two lines, or gets smaller
+                                    anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: 38 }
+                                    width: parent.width + 4; height: 22
                                     horizontalAlignment: Text.AlignHCenter
-                                    fontSizeMode: Text.HorizontalFit
-                                    minimumPixelSize: 9
+                                    wrapMode: Text.WordWrap
+                                    maximumLineCount: 2
+                                    lineHeight: 0.9
+                                    fontSizeMode: Text.Fit
+                                    minimumPixelSize: 8
                                     elide: Text.ElideRight
                                     text: action.modelData.label
                                     color: Theme.ink

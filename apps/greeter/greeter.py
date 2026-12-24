@@ -149,7 +149,7 @@ def clock_choice():
 def use_language(code):
     """Switches the texts of the greeter to this language."""
     os.environ["LANGUAGE"] = code.split(".")[0]
-    table = lychee_app.load_translations()
+    table, lychee_app.TRANSLATED_TO = lychee_app.load_translations()   # its language has its own plurals
     lychee_app.TRANSLATIONS.clear()
     lychee_app.TRANSLATIONS.update(table)
 

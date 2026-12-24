@@ -143,7 +143,7 @@ Rectangle {
         Rectangle {
             id: outputBtn
             anchors.verticalCenter: parent.verticalCenter
-            width: Math.min(outRow.implicitWidth + 24, 170)
+            width: Math.min(outRow.implicitWidth + 24, 200)
             height: 36
             radius: 18
             color: outArea.containsMouse || speakerMenu.open ? theme.soft : theme.field
@@ -154,7 +154,7 @@ Rectangle {
                 Icon { path: win.icons.speaker; size: 16; color: theme.dark; anchors.verticalCenter: parent.verticalCenter }
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
-                    width: Math.min(implicitWidth, 120)
+                    width: Math.min(implicitWidth, 150)
                     elide: Text.ElideRight
                     text: speakers.name || qsTr("Choose a speaker")
                     font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.Medium; color: win.ink
