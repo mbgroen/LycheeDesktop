@@ -149,7 +149,71 @@ def action_xml(action):
     return f"<action name={quoteattr(str(action.get('name', 'None')))}{attrs}/>"
 
 
-def keybinds():
+def older_labwc():
+    """Whether this labwc is older than 0.20, which our settings are for (Debian has 0.8.3).
+    What it does not know it skips, so it gets another way to do the same."""
+    try:
+        said = subprocess.run(["labwc", "--version"], capture_output=True, text=True, timeout=5).stdout
+    except (OSError, subprocess.SubprocessError):
+        return False
+    m = re.search(r"(\d+)\.(\d+)", said)
+    return bool(m) and (int(m[1]), int(m[2])) < (0, 20)
+
+
+# Quarters of the screen, for a labwc that cannot combine two edges
+REGIONS = """  <regions>
+    <region name="up-left" x="0%" y="0%" width="50%" height="50%"/>
+    <region name="up-right" x="50%" y="0%" width="50%" height="50%"/>
+    <region name="down-left" x="0%" y="50%" width="50%" height="50%"/>
+    <region name="down-right" x="50%" y="50%" width="50%" height="50%"/>
+  </regions>
+"""
+# And its list of Alt+Tab: the name of the app and the title, as the newer one shows them
+SWITCHER = """  <windowSwitcher>
+    <fields>
+      <field content="desktop_entry_name" width="30%"/>
+      <field content="title" width="70%"/>
+    </fields>
+  </windowSwitcher>
+"""
+
+
+def snap_xml(direction):
+    """SnapToEdge with combine, for an older labwc: from a half to the quarter in that
+    direction, and from a quarter back to the half on the other side of it. It does not
+    know a condition inside another, so they stand in a row, and in this order: what one
+    of them did must not be true for a later one."""
+    back = {"up": "down", "down": "up", "left": "right", "right": "left"}[direction]
+    upright = direction in ("up", "down")
+    sides = ("left", "right") if upright else ("up", "down")
+
+    def corner(d, side):
+        return f"{d}-{side}" if upright else f"{side}-{d}"
+
+    def when(queries, then="", otherwise=""):
+        return ('<action name="If">' + "".join(f'<query maximized="none" {q}/>' for q in queries)
+                + (f"<then>{then}</then>" if then else "") + (f"<else>{otherwise}</else>" if otherwise else "") + "</action>")
+
+    def edge(d):
+        return f'<action name="SnapToEdge" direction="{d}"/>'
+
+    return "".join(
+        [when([f'tiled="{s}"' for s in sides] + ['tiled_region="*-*"'], otherwise=edge(direction)),
+         when([f'tiled_region="{corner(direction, s)}"' for s in sides], edge(direction))]
+        + [when([f'tiled="{s}"'], f'<action name="SnapToRegion" region="{corner(direction, s)}"/>') for s in sides]
+        + [when([f'tiled_region="{corner(back, s)}"'], edge(s)) for s in sides])
+
+
+def older_action_xml(action):
+    if action.get("name") == "ToggleShowDesktop":      # shell/Windows.qml
+        return action_xml({"name": "Execute", "command":
+                           "sh -c 'qs -p \"$LYCHEE_DIR/shell\" ipc call windows showDesktop'"})
+    if action.get("name") == "SnapToEdge" and action.get("combine") == "yes":
+        return snap_xml(action["direction"])
+    return action_xml(action)
+
+
+def keybinds(older=False):
     """The keyboard shortcuts of shortcuts.json, with your changes and the
     shortcuts you added for apps, as labwc keybinds. A default key you moved
     elsewhere is switched off, so it no longer does the old thing."""
@@ -171,7 +235,7 @@ def keybinds():
         if isinstance(choice, str) and (choice == "" or KEY.match(choice)):
             dropped += [k for k in keys if k != choice]
             keys = [choice] if choice else []
-        actions = "".join(action_xml(a) for a in s["actions"] if isinstance(a, dict))
+        actions = "".join((older_action_xml if older else action_xml)(a) for a in s["actions"] if isinstance(a, dict))
         binds += [(k, actions) for k in keys]
     for a in saved.get("apps", []) if isinstance(saved.get("apps"), list) else []:
         if not isinstance(a, dict) or not KEY.match(str(a.get("key", ""))):
@@ -197,7 +261,8 @@ def main():
                     "<keyboard>\n    <default/>\n"
                     f"    <repeatRate>{c['repeatRate']}</repeatRate>\n"
                     f"    <repeatDelay>{c['repeatDelay']}</repeatDelay>", 1)
-    shortcuts = keybinds()
+    older = older_labwc()
+    shortcuts = keybinds(older)
     if shortcuts:   # the last keybind for a key wins, so these come after ours in rc.xml
         rc = rc.replace("  </keyboard>",
                         "    <!-- Your choices in Settings → Keyboard shortcuts -->\n"
@@ -227,6 +292,8 @@ def main():
                     "    </device>\n"
                     "  </libinput>\n"
                     "</labwc_config>", 1)
+    if older:
+        rc = rc.replace("</labwc_config>", REGIONS + SWITCHER + "</labwc_config>", 1)
     # The magnifier: a lens around the pointer, or the whole screen
     extra = accessibility()
     width, height = (-1, -1) if extra.get("magnifier") == "screen" else (640, 400)

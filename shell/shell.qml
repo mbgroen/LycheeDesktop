@@ -57,12 +57,6 @@ ShellRoot {
         function isOpen(): bool { return ShellState.compassOpen; }
     }
 
-    // For testing: which windows are open, by app id
-    IpcHandler {
-        target: "windows"
-        function list(): string { return ToplevelManager.toplevels.values.map(t => t.appId + " | " + t.title).join("\n"); }
-    }
-
     // Pi health. For testing without a bad power supply:
     //   qs -p <folder> ipc call health simulate 0x50005    (0x1 = too little power now, 0x10000 = earlier, 0x4 = throttled)
     //   qs -p <folder> ipc call health real
@@ -94,6 +88,7 @@ ShellRoot {
     Toasts { screen: ShellState.mainScreen }
     LockScreen {}
     Drives {}
+    Windows {}
     LaptopKeys { id: keys }
     Screens { keys: keys }
     PowerDialog { screen: ShellState.mainScreen }
