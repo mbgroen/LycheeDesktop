@@ -1,0 +1,186 @@
+# Ayuda de Ajustes
+
+## Cómo orientarte
+Ajustes empieza con una vista general de todas las páginas, en seis grupos.
+
+![La vista general de Ajustes](images/overview.png)
+
+- **Escribe lo que buscas** en *Buscar en los ajustes*, por ejemplo «wifi» o «contraseña». Intro abre el primer resultado.
+- Haz clic en una página para abrirla. Las otras de su grupo quedan a la izquierda.
+- **Todos los ajustes** te devuelve a la vista general.
+
+Con el teclado: las flechas eligen una página, Intro la abre, **Alt+Izquierda** vuelve, **Ctrl+F** busca y **F1** abre esta ayuda. El botón **?** abre la ayuda de la página en la que estás.
+
+## Apariencia
+<!-- pages: appearance -->
+- **Tema**: colorea la barra superior, el Dock, las ventanas y las apps, con un fondo a juego.
+- **Claro u oscuro**: *Automático* es oscuro de 20:00 a 7:00.
+- **Tamaño del texto** y **Fondo**: el paisaje del tema o tu propia imagen de la carpeta Imágenes.
+- **Dock**: *Recuperar las apps estándar* deshace tus cambios. Para añadir o quitar una app, haz clic derecho en ella en el Dock.
+- **Papelera**: elige si aparece en Archivos, en el Dock o en el escritorio.
+
+![La página Apariencia](images/appearance.png)
+
+## Tus propios temas
+**Cambiar colores…** (en la página Apariencia) crea un tema tuyo a partir del actual:
+
+1. Empieza por el **color del tema**: mueve *Color*, *Intensidad* y *Luminosidad*, o escribe un código como `#B8304F`. Los demás colores le siguen.
+2. ¿Aún no está bien? Haz clic en otro punto y cambia también ese color. Ya no seguirá. *Día* y *Noche* muestran los dos paisajes.
+3. Escribe un nombre y elige **Guardar como mi tema**. Aparece junto a los incluidos y se usa enseguida. Para cambiarlo luego, elige otra vez *Cambiar colores…* y mantén el nombre.
+
+![Cambiar los colores de un tema](images/theme-editor.png)
+
+Para qué sirven los colores:
+
+- **Color del tema**: botones y lo elegido. El texto blanco debe leerse sobre él.
+- **Tono oscuro** y **Tono claro**: texto de color y el fondo suave detrás.
+- **Cielo**, **Sol** y **Colinas**: el paisaje de día. De noche, en modo oscuro, tiene sus colores, con luna.
+
+La cruz de la imagen de tu tema lo elimina.
+
+**Compartir un tema**: *Guardar el tema en un archivo* crea un archivo que puedes dar a alguien. **Añadir un tema** añade uno. Solo contiene un nombre y colores, así que probarlo es seguro.
+
+## Pantallas
+<!-- pages: screens -->
+Elige la **resolución**, el **tamaño de texto y botones** y la **rotación** de cada pantalla. Con dos pantallas, arrástralas a donde están en tu mesa, elige la **pantalla principal** (con la barra superior y el Dock) o **duplica las pantallas** para que muestren lo mismo, por ejemplo con un proyector.
+
+Una pantalla que conectas funciona al momento, junto a las otras y con un tamaño de texto adecuado (★). Lo que cambias se **recuerda para estas pantallas**: en casa, en el trabajo y con proyector puede ser distinto. Tras un cambio se pregunta si se ve bien; sin respuesta vuelve atrás a los 15 segundos.
+
+**Super+P**, o la tecla con una pantalla en un portátil, cambia entre pantallas una junto a otra, lo mismo en todas, solo la otra pantalla y solo la del ordenador. **Organizar automáticamente** empieza de nuevo.
+
+## Notificaciones
+<!-- pages: notifications -->
+- **No molestar**: sin avisos emergentes ni sonido. Los mensajes esperan en el panel rápido arriba a la derecha.
+- **Mostrar en la pantalla de bloqueo**: quien vea la pantalla puede leer la app y el título.
+- **Apps**: desactiva las notificaciones de una app. Aparece aquí tras su primera notificación.
+
+## Accesibilidad
+<!-- pages: accessibility -->
+Hace el ordenador más fácil de ver, oír y escribir.
+
+- **Visión**: alto contraste, texto más grande, un puntero mayor y una lupa: mantén **Super** (la tecla Windows) y desplaza.
+- **Audición**: el lector de pantalla Orca lee en voz alta lo que alcanzas con Tab y las flechas. Se instala la primera vez que lo activas.
+- **Escritura**: un teclado en pantalla; las *teclas fijas* dejan pulsar Mayús, Ctrl o Alt antes de la otra tecla en vez de a la vez; las *teclas lentas* solo cuentan una tecla si la mantienes un momento.
+
+## Sonido
+<!-- pages: sound -->
+Elige por dónde sale el sonido y qué micrófono se usa, ajusta el volumen, el balance entre izquierda y derecha y el volumen de cada app mientras suena. El **sonido de aviso** suena al llegar una notificación.
+
+![La página Sonido](images/sound.png)
+
+## Bluetooth
+<!-- pages: bluetooth -->
+**Para añadir un dispositivo**, ponlo en modo de emparejamiento (mira su manual) y haz clic en **Emparejar** a su lado. Si pide un código, la pregunta aparece arriba a la derecha.
+
+Un dispositivo que ya tienes puedes conectarlo, desconectarlo, cambiarle el nombre o **Olvidar este dispositivo**. Para volver a usarlo, emparéjalo de nuevo.
+
+## Ratón y teclado
+<!-- pages: input -->
+Ajusta la velocidad del puntero y lo rápido que debe ser el doble clic, elige el desplazamiento natural (como en un móvil) e intercambia los botones para zurdos. Para el teclado: cuándo y a qué velocidad repite una tecla pulsada. La **distribución** está en *Idioma y región*.
+
+Si hay **touchpad**, tiene su propia velocidad y desplazamiento: tocar para hacer clic (dos dedos: clic derecho), tocar y arrastrar, cómo hacer clic derecho al pulsarlo, ignorarlo mientras escribes y apagarlo con un ratón conectado. Desplaza con dos dedos. Pellizcar para ampliar funciona en apps que lo admiten, como el navegador; cambiar de ventana deslizando tres o cuatro dedos no es posible.
+
+**Las teclas de brillo, sonido y multimedia** de un portátil o teclado funcionan solas y muestran brevemente lo que ha cambiado. Las multimedia controlan lo que suena, como Música o un vídeo del navegador. La tecla de modo avión apaga y enciende el Wi-Fi y el Bluetooth.
+
+## Atajos de teclado
+<!-- pages: shortcuts -->
+Haz clic en un atajo y pulsa las teclas nuevas. **Esc** cancela y **Retroceso** lo desactiva. Usa Super, Ctrl o Alt con otra tecla. En **Abrir una app** das a una app su propio atajo.
+
+Algunos útiles: **Super+Espacio** abre Brújula, **Super+D** muestra el escritorio, **Super+L** bloquea la pantalla.
+
+## Impresoras
+<!-- pages: printers -->
+Las impresoras de tu red o por USB se encuentran solas. Haz clic en **Añadir impresora…** y luego en **Añadir** junto a la tuya. Aquí también imprimes una **página de prueba**, la haces **Predeterminada**, ves su tinta y cancelas trabajos.
+
+¿No está en la lista? Comprueba que esté encendida y conectada por USB o a la misma red que el ordenador.
+
+## Red
+<!-- pages: network -->
+La red Wi-Fi se elige en el **panel rápido** arriba a la derecha. Esta página muestra lo demás:
+
+- el **nombre** del ordenador y su **dirección**, con un código que puedes escanear con el móvil;
+- las redes Wi-Fi que conoce: se usa la primera de la lista que esté cerca; puedes olvidarlas o entrar en una **red oculta**;
+- el **cortafuegos**: impide que otros ordenadores se conecten a este. Lo que actives en **Acceso remoto** (SSH, VNC, carpetas compartidas) sigue accesible, igual que impresoras y altavoces. Un servidor que hayas instalado tú no es accesible con el cortafuegos activado. ¿Tienes un cortafuegos propio? Entonces se queda como está y el interruptor no funciona;
+- **VPN**: envía tu tráfico por el servidor de un proveedor de VPN o te lleva a la red de tu trabajo o casa. Ver abajo;
+- el **país del Wi-Fi**;
+- una **dirección fija**, para un ordenador que haga de servidor. Con una dirección errónea solo llegarás al ordenador con pantalla y teclado.
+
+**Una VPN.** Descarga el archivo de tu proveedor (WireGuard, `.conf`, u OpenVPN, `.ovpn`) y haz clic en **Elegir archivo…**. ¿Vienen certificados aparte? Ponlos en la misma carpeta. Después de añadirla, haz clic en **Conectar**; un escudo en la barra superior indica que está activa. Con WireGuard también puedes rellenar todo **A mano…**.
+
+- Las órdenes del archivo nunca se ejecutan; Ajustes dice cuáles ha omitido.
+- Tus claves y contraseña se guardan de modo que solo el sistema puede leerlas. Después puedes borrar el archivo.
+- Cuando todo el tráfico va por la VPN, nada la esquiva mientras está conectada. Si se pierde la conexión, tu tráfico vuelve a ir por el camino normal.
+- Con OpenVPN eliges si todo el tráfico pasa por ella o solo el de la red de la VPN.
+- Lo activado en **Acceso remoto** también se alcanza por la VPN. El cortafuegos detiene el resto.
+
+## Acceso remoto
+<!-- pages: access -->
+- **SSH** y **VNC**: usar este ordenador desde otro, con terminal o con todo el escritorio.
+- **Compartir carpetas**: abrir una carpeta de este ordenador en un Mac o PC. Elige primero una **Contraseña para compartir** (distinta de la de inicio de sesión), luego **Elegir carpeta…** y si los demás solo pueden ver o también cambiar archivos.
+
+En un Mac el ordenador aparece en el Finder, en *Red*; en Windows escribe `\\` y el nombre del ordenador en la barra de direcciones del Explorador.
+
+![La página Acceso remoto](images/access.png)
+
+## Apps predeterminadas
+<!-- pages: defaults -->
+Elige qué app abre páginas web, correo, música, vídeo, imágenes y texto. En **Un tipo de archivo** puedes elegir otra app para una clase de archivo.
+
+## Unidades
+<!-- pages: drives -->
+Elige qué pasa al conectar una unidad USB, memoria o tarjeta. Cada unidad la puedes **Abrir**, **Expulsar** (antes de sacarla) o **Formatear**.
+
+**Formatear borra todo lo de la unidad** y no se puede deshacer. Los discos que usa el propio ordenador solo se muestran.
+
+## Copia de seguridad
+<!-- pages: backup -->
+- **Hacer copia ahora** copia tu carpeta personal a una unidad USB que elijas. Los archivos borrados también se quitan de la copia.
+- **Restaurar…** recupera archivos. Los más nuevos del ordenador se conservan.
+- **Sistema completo** copia todo a un SSD o USB del que se pueda arrancar, por ejemplo para dejar la tarjeta SD. Se borra todo lo de ese disco.
+
+## Usuarios y grupos
+<!-- pages: users -->
+Añade personas, elimínalas, cambia nombres y contraseñas y ponlas en **grupos** que les dan permisos extra. Para cambiar algo, un administrador hace clic primero en **Desbloquear para cambiar** con su contraseña. Un *administrador* puede cambiar todo el ordenador; un *usuario estándar* puede usarlo, pero no cambiar sus ajustes.
+
+## Inicio de sesión
+<!-- pages: system -->
+Cambia tu **contraseña** y elige si el ordenador la pide al arrancar. *Pedir la contraseña igualmente* arranca el ordenador solo, pero con la pantalla de bloqueo.
+
+## Energía y bloqueo
+<!-- pages: power -->
+Elige cuándo se apaga la pantalla, cuándo se pide la contraseña y qué hace el **botón de encendido**. Mantenerlo unos segundos siempre apaga el ordenador. **Super+L** bloquea al momento.
+
+En un ordenador que puede **suspenderse** eliges también cuándo lo hace si no lo usas; mientras suena música o una película sigue despierto. *Suspender* está también en Brújula, en el panel rápido y en la ventana del botón de encendido. Siempre bloquea antes. Suspendido gasta muy poco y tus apps siguen abiertas, pero otros ordenadores no lo alcanzan.
+
+En un portátil eliges qué hace **cerrar la tapa**: suspender, bloquear o nada. Con otra pantalla conectada el ordenador sigue en ella y la del portátil se apaga, salvo que elijas *Igual que sin ella*.
+
+Con **batería** la página empieza con su carga, cuánto dura y el **modo de energía**: *Ahorro de energía* alarga la batería, *Rendimiento* es más rápido. La barra superior también muestra la batería y en el panel rápido puedes cambiar el modo. Se avisa al 20 %, 10 % y 5 %; los dos últimos llegan también con **No molestar**. Para quitar los avisos, desactiva *Batería* en Notificaciones.
+
+Un ordenador sin monitor usado por VNC no tiene nada que apagar: su pantalla queda encendida y aun así se bloquea a la hora elegida.
+
+## Idioma y región
+<!-- pages: region -->
+Elige el **idioma** de menús, fechas y números, el **teclado**, la **zona horaria** y el país del Wi-Fi. La fecha y la hora se ajustan en el calendario bajo el reloj.
+
+El **Reloj** es de 24 horas (14:30) o de 12 horas (2:30 PM), y el **Primer día de la semana** es lunes, sábado o domingo. *Automático* hace lo que hace tu idioma. Ambos funcionan al momento: en la barra superior, el calendario y las pantallas de bloqueo e inicio. GNOME Calendar también sigue las 12 o 24 horas, pero empieza la semana según tu idioma.
+
+## Arranque
+<!-- pages: boot -->
+Para lo que pasa al arrancar el ordenador:
+
+- arrancar en el escritorio o en una pantalla de texto, con imagen o con texto;
+- **Arranca desde**: si el ordenador prueba primero la tarjeta SD, el SSD o una unidad USB;
+- actualizar el **cargador de arranque**, el programa de inicio del ordenador;
+- un procesador más rápido (solo con buena refrigeración) y hardware adicional como tarjeta de sonido, receptor infrarrojo o módulo de reloj.
+
+La mayoría de los cambios valen tras reiniciar.
+
+## Rendimiento
+<!-- pages: performance -->
+Mira la temperatura, da más corriente a los USB en una Pi 5 (solo con la fuente oficial de 27 W o una de 5 A) o configura un ventilador de caja.
+
+**Olvidar los cambios al reiniciar** deja el ordenador como estaba en cada reinicio, por ejemplo en un aula. Todo lo que guardes después de activarlo se pierde al reiniciar, también documentos y fotos de tu carpeta personal. Los archivos en un USB se quedan. Desactívalo en la misma página; también hay que reiniciar.
+
+## Acerca de este ordenador
+<!-- pages: about -->
+El modelo de tu ordenador, su memoria y las versiones del sistema y de Lychee Desktop.

@@ -14,7 +14,7 @@ from pathlib import Path
 
 code, name, out = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
 language = os.environ["LANGUAGE"]
-shown_in = language if language == "nl" else "en"      # anything else falls back to English
+shown_in = language if (code / "apps" / name / "help" / (language + ".md")).is_file() else "en"      # else English
 sys.path[:0] = [str(code / "apps" / name), str(code / "apps/common")]
 sys.argv = [str(code / "apps" / name / (name + ".py"))] + (["--projects"] if name == "pilab" else [])
 import lychee_app  # noqa: E402
@@ -61,13 +61,13 @@ def walk(app, engine):
         categories = win.property("categories")
         categories = categories.toVariant() if hasattr(categories, "toVariant") else categories
         pages = " ".join(p["key"] for c in categories for p in c["pages"])
-    helps = {lang: lychee_app.read_help(code / "apps" / name / "help", [lang]) for lang in ("en", "nl")}
+    helps = {lang: lychee_app.read_help(code / "apps" / name / "help", [lang]) for lang in dict.fromkeys(("en", shown_in))}
     title, topics = helps[shown_in]
     for lang, (_title, found) in helps.items():
         check(f"pages without a topic in {lang}.md", set(pages.split()) - {p for t in found for p in t["pages"]}, set())
-    check("same topics in both languages", [t["pages"] for t in helps["en"][1]], [t["pages"] for t in helps["nl"][1]])
-    check("pictures named in both languages", [sum(bool(b["picture"]) for b in t["blocks"]) for t in helps["en"][1]],
-          [sum(bool(b["picture"]) for b in t["blocks"]) for t in helps["nl"][1]])
+    check("same topics as in English", [t["pages"] for t in topics], [t["pages"] for t in helps["en"][1]])
+    check("same number of pictures as in English", [sum(bool(b["picture"]) for b in t["blocks"]) for t in topics],
+          [sum(bool(b["picture"]) for b in t["blocks"]) for t in helps["en"][1]])
     written = sum((code / "apps" / name / "help" / f"{shown_in}.md").read_text().count("\n![") for _ in (1,))
     check("every picture of the file is there", sum(bool(b["picture"]) for t in topics for b in t["blocks"]), written)
 

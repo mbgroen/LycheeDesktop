@@ -1,0 +1,186 @@
+# Hilfe zu den Einstellungen
+
+## Sich zurechtfinden
+Die Einstellungen beginnen mit einer Übersicht aller Seiten, in sechs Gruppen.
+
+![Die Übersicht der Einstellungen](images/overview.png)
+
+- **Tippen Sie, was Sie suchen**, in *Einstellungen suchen*, zum Beispiel „WLAN“ oder „Passwort“. Die Eingabetaste öffnet den ersten Treffer.
+- Klicken Sie auf eine Seite, um sie zu öffnen. Die anderen Seiten ihrer Gruppe bleiben links.
+- **Alle Einstellungen** führt zurück zur Übersicht.
+
+Mit der Tastatur: Die Pfeiltasten wählen eine Seite, die Eingabetaste öffnet sie, **Alt+Links** geht zurück, **Strg+F** sucht und **F1** öffnet diese Hilfe. Die Schaltfläche **?** öffnet die Hilfe zur aktuellen Seite.
+
+## Erscheinungsbild
+<!-- pages: appearance -->
+- **Design**: färbt die obere Leiste, das Dock, Fenster und Apps, mit passendem Hintergrundbild.
+- **Hell oder dunkel**: *Automatisch* ist von 20:00 bis 7:00 Uhr dunkel.
+- **Textgröße** und **Hintergrund**: die Landschaft des Designs oder ein eigenes Bild aus dem Ordner Bilder.
+- **Dock**: *Standard-Apps wiederherstellen* macht Ihre Änderungen am Dock rückgängig. Um eine App hinzuzufügen oder zu entfernen, klicken Sie sie im Dock mit der rechten Taste an.
+- **Papierkorb**: Wählen Sie, ob er in Dateien, im Dock oder auf dem Desktop erscheint.
+
+![Die Seite Erscheinungsbild](images/appearance.png)
+
+## Eigene Designs
+**Farben ändern…** (auf der Seite Erscheinungsbild) macht aus Ihrem jetzigen Design ein eigenes:
+
+1. Beginnen Sie mit der **Designfarbe**: Schieben Sie *Farbe*, *Stärke* und *Helligkeit* oder geben Sie einen Farbcode wie `#B8304F` ein. Alle anderen Farben ziehen mit.
+2. Noch nicht richtig? Klicken Sie auf einen anderen Punkt und ändern Sie auch diese Farbe. Sie zieht dann nicht mehr mit. *Tag* und *Nacht* zeigen beide Landschaften.
+3. Geben Sie einen Namen ein und wählen Sie **Als mein Design speichern**. Das Design erscheint neben den eingebauten und wird sofort verwendet. Um es später zu ändern, wählen Sie wieder *Farben ändern…* und behalten den Namen.
+
+![Die Farben eines Designs ändern](images/theme-editor.png)
+
+Wofür die Farben sind:
+
+- **Designfarbe**: Schaltflächen und das Gewählte. Weißer Text muss darauf lesbar sein.
+- **Dunkler Ton** und **Heller Ton**: farbiger Text und der ruhige Hintergrund dahinter.
+- **Himmel**, **Sonne** und **Hügel**: die Landschaft am Tag. Nachts, im dunklen Modus, hat sie eigene Farben, mit Mond.
+
+Das Kreuz auf dem Bild Ihres Designs entfernt es.
+
+**Ein Design teilen**: *Design in eine Datei speichern* erstellt eine Designdatei, die Sie weitergeben können. **Design hinzufügen** fügt eine solche Datei hinzu. Sie enthält nur Name und Farben, Ausprobieren ist also sicher.
+
+## Bildschirme
+<!-- pages: screens -->
+Wählen Sie für jeden Bildschirm die **Auflösung**, die **Größe von Text und Schaltflächen** und die **Drehung**. Bei zwei Bildschirmen ziehen Sie sie dorthin, wo sie auf dem Tisch stehen, wählen den **Hauptbildschirm** (mit oberer Leiste und Dock) oder **spiegeln** sie, sodass beide dasselbe zeigen, zum Beispiel für einen Beamer.
+
+Ein angeschlossener Bildschirm funktioniert sofort, neben den anderen und mit passender Textgröße (★). Was Sie ändern, wird **für diese Bildschirme gemerkt**: zu Hause, bei der Arbeit und mit Beamer kann es verschieden sein. Nach einer Änderung werden Sie gefragt, ob das Bild gut ist; ohne Antwort geht es nach 15 Sekunden zurück.
+
+**Super+P** oder die Taste mit dem Bildschirm an einem Laptop wechselt zwischen Bildschirme nebeneinander, auf allen Bildschirmen dasselbe, nur der andere Bildschirm und nur der eingebaute. **Automatisch anordnen** beginnt von vorn.
+
+## Mitteilungen
+<!-- pages: notifications -->
+- **Nicht stören**: keine Einblendungen und kein Ton. Meldungen warten in den Schnelleinstellungen oben rechts.
+- **Auf dem Sperrbildschirm zeigen**: Dann kann jeder, der den Bildschirm sieht, App und Titel lesen.
+- **Apps**: Die Mitteilungen einer App ausschalten. Eine App erscheint hier nach ihrer ersten Mitteilung.
+
+## Barrierefreiheit
+<!-- pages: accessibility -->
+Macht den Computer leichter zu sehen, zu hören und zu bedienen.
+
+- **Sehen**: hoher Kontrast, größerer Text, ein größerer Zeiger und eine Bildschirmlupe: **Super** (die Windows-Taste) halten und scrollen.
+- **Zuhören**: Der Bildschirmleser Orca liest vor, was Sie mit Tab und den Pfeiltasten erreichen. Er wird beim ersten Einschalten installiert.
+- **Tippen**: eine Bildschirmtastatur; mit *Einrastende Tasten* drücken Sie Umschalt, Strg oder Alt vor der anderen Taste statt gleichzeitig; die *Anschlagverzögerung* zählt eine Taste erst, wenn Sie sie kurz halten.
+
+## Audio
+<!-- pages: sound -->
+Wählen Sie, wo der Ton herauskommt und welches Mikrofon verwendet wird, stellen Sie Lautstärke und Balance zwischen links und rechts ein und die Lautstärke jeder App, während sie abspielt. Der **Hinweiston** ertönt bei neuen Mitteilungen.
+
+![Die Seite Audio](images/sound.png)
+
+## Bluetooth
+<!-- pages: bluetooth -->
+**Um ein Gerät hinzuzufügen**, versetzen Sie es in den Kopplungsmodus (siehe seine Anleitung) und klicken daneben auf **Koppeln**. Fragt es nach einem Code, erscheint die Frage oben rechts am Bildschirm.
+
+Ein vorhandenes Gerät können Sie verbinden, trennen, umbenennen oder **Dieses Gerät vergessen**. Um ein vergessenes Gerät wieder zu nutzen, koppeln Sie es erneut.
+
+## Maus und Tastatur
+<!-- pages: input -->
+Stellen Sie ein, wie schnell sich der Zeiger bewegt und wie schnell der Doppelklick sein muss, wählen Sie natürliches Scrollen (wie auf dem Smartphone) und vertauschen Sie die Tasten für Linkshänder. Für die Tastatur: wie bald und wie schnell eine gehaltene Taste wiederholt. Die **Tastaturbelegung** finden Sie unter *Sprache und Region*.
+
+Gibt es ein **Touchpad**, hat es eigenes Tempo und Scrollen: Tippen zum Klicken (zwei Finger: Rechtsklick), Tippen und ziehen, wie Sie beim Drücken rechtsklicken, es beim Tippen ignorieren und ausschalten, solange eine Maus angeschlossen ist. Scrollen mit zwei Fingern. Zoomen mit zwei Fingern geht in Apps, die das können, wie dem Browser; Fensterwechsel durch Wischen mit drei oder vier Fingern ist nicht möglich.
+
+**Tasten für Helligkeit, Ton und Medien** an Laptop oder Tastatur funktionieren von selbst und zeigen kurz, was sich geändert hat. Die Medientasten steuern, was gerade läuft, etwa Musik oder ein Video im Browser. Die Flugmodus-Taste schaltet WLAN und Bluetooth aus und wieder ein.
+
+## Tastenkürzel
+<!-- pages: shortcuts -->
+Klicken Sie auf ein Tastenkürzel und drücken Sie die neuen Tasten. **Esc** bricht ab und die **Rücktaste** schaltet das Kürzel aus. Verwenden Sie Super, Strg oder Alt zusammen mit einer anderen Taste. Unter **App starten** geben Sie einer App ein eigenes Kürzel.
+
+Praktisch: **Super+Leertaste** öffnet Kompass, **Super+D** zeigt den Desktop, **Super+L** sperrt den Bildschirm.
+
+## Drucker
+<!-- pages: printers -->
+Drucker im Netzwerk oder an USB werden von selbst gefunden. Klicken Sie auf **Drucker hinzufügen…** und dann neben Ihrem auf **Hinzufügen**. Hier drucken Sie auch eine **Testseite**, machen einen Drucker zum **Standard**, sehen seine Tinte und brechen Druckaufträge ab.
+
+Nicht in der Liste? Ist der Drucker eingeschaltet und per USB oder im selben Netzwerk wie der Computer verbunden?
+
+## Netzwerk
+<!-- pages: network -->
+Ein WLAN wählen Sie in den **Schnelleinstellungen** oben rechts. Diese Seite zeigt den Rest:
+
+- den **Namen** des Computers und seine **Adresse**, mit einem Code, den Sie mit dem Telefon scannen können;
+- die WLAN-Netzwerke, die der Computer kennt: Das erste der Liste, das in der Nähe ist, wird verwendet; Sie können sie vergessen oder sich mit einem **versteckten Netzwerk** verbinden;
+- die **Firewall**: verhindert, dass andere Computer sich mit diesem verbinden. Was Sie unter **Fernzugriff** einschalten (SSH, VNC, freigegebene Ordner), bleibt erreichbar, ebenso Drucker und Lautsprecher. Ein selbst installierter Server ist bei eingeschalteter Firewall nicht erreichbar. Haben Sie eine eigene Firewall eingerichtet? Dann bleibt sie, wie sie ist, und der Schalter funktioniert nicht;
+- **VPN**: schickt Ihren Verkehr über den Server eines VPN-Anbieters oder bringt Sie in das Netzwerk Ihrer Arbeit oder Ihres Zuhauses. Siehe unten;
+- das **WLAN-Land**;
+- eine **feste Adresse**, für einen Computer, der als Server läuft. Mit falscher Adresse erreichen Sie den Computer nur noch mit Bildschirm und Tastatur.
+
+**Ein VPN.** Laden Sie die Datei Ihres Anbieters herunter (WireGuard, `.conf`, oder OpenVPN, `.ovpn`) und klicken Sie auf **Datei wählen…**. Gehören separate Zertifikate dazu? Legen Sie sie in denselben Ordner. Nach dem Hinzufügen klicken Sie auf **Verbinden**; ein Schild in der oberen Leiste zeigt, dass es an ist. Bei WireGuard können Sie auch alles **Von Hand…** eingeben.
+
+- Befehle in der Datei werden nie ausgeführt; die Einstellungen sagen, welche weggelassen wurden.
+- Ihre Schlüssel und Ihr Passwort werden so gespeichert, dass nur das System sie lesen kann. Die Datei dürfen Sie danach löschen.
+- Geht der gesamte Verkehr durch das VPN, geht nichts daran vorbei, solange es verbunden ist. Bricht die Verbindung ab, geht Ihr Verkehr wieder den normalen Weg.
+- Bei OpenVPN wählen Sie, ob der gesamte Verkehr hindurchgeht oder nur der für das VPN-Netzwerk.
+- Was Sie unter **Fernzugriff** eingeschaltet haben, ist auch über das VPN erreichbar. Den Rest hält die Firewall an.
+
+## Fernzugriff
+<!-- pages: access -->
+- **SSH** und **VNC**: diesen Computer von einem anderen aus benutzen, mit Terminal oder dem ganzen Desktop.
+- **Ordner freigeben**: einen Ordner dieses Computers auf einem Mac oder PC öffnen. Wählen Sie zuerst ein **Freigabepasswort** (ein anderes als Ihr Anmeldepasswort), dann **Ordner wählen…** und ob andere nur ansehen oder auch Dateien ändern dürfen.
+
+Auf einem Mac erscheint der Computer im Finder unter *Netzwerk*; unter Windows geben Sie `\\` und den Namen des Computers in die Adressleiste des Explorers ein.
+
+![Die Seite Fernzugriff](images/access.png)
+
+## Standard-Apps
+<!-- pages: defaults -->
+Wählen Sie, welche App Webseiten, Mail, Musik, Video, Bilder und Text öffnet. Unter **Ein Dateityp** wählen Sie für eine Dateiart eine andere App.
+
+## Laufwerke
+<!-- pages: drives -->
+Wählen Sie, was beim Anschließen eines USB-Laufwerks, Sticks oder einer Speicherkarte passiert. Jedes Laufwerk können Sie **öffnen**, **auswerfen** (vor dem Abziehen) oder **formatieren**.
+
+**Formatieren löscht alles auf dem Laufwerk** und lässt sich nicht rückgängig machen. Die Datenträger, die der Computer selbst benutzt, werden nur angezeigt.
+
+## Sicherung
+<!-- pages: backup -->
+- **Jetzt sichern** kopiert Ihren persönlichen Ordner auf ein USB-Laufwerk Ihrer Wahl. Gelöschte Dateien werden auch aus der Sicherung entfernt.
+- **Zurückholen…** holt Dateien zurück. Neuere Dateien auf dem Computer bleiben erhalten.
+- **Ganzes System** kopiert alles auf eine SSD oder ein USB-Laufwerk, von dem der Computer starten kann, zum Beispiel, um von der SD-Karte wegzukommen. Alles auf diesem Datenträger wird gelöscht.
+
+## Benutzer und Gruppen
+<!-- pages: users -->
+Fügen Sie Personen hinzu, entfernen Sie sie, ändern Sie Namen und Passwörter und nehmen Sie Personen in **Gruppen** auf, die ihnen zusätzliche Rechte geben. Zum Ändern klickt ein Administrator zuerst mit seinem eigenen Passwort auf **Zum Ändern entsperren**. Ein *Administrator* kann den ganzen Computer ändern; ein *Standardbenutzer* kann ihn nutzen, aber nicht seine Einstellungen ändern.
+
+## Anmeldung
+<!-- pages: system -->
+Ändern Sie Ihr **Passwort** und wählen Sie, ob der Computer beim Start danach fragt. *Trotzdem nach dem Passwort fragen* startet den Computer von allein, aber mit dem Sperrbildschirm.
+
+## Energie und Sperren
+<!-- pages: power -->
+Wählen Sie, nach welcher Zeit der Bildschirm ausgeht, wann nach dem Passwort gefragt wird und was die **Ein-/Aus-Taste** tut. Mehrere Sekunden gedrückt halten schaltet den Computer immer aus. **Super+L** sperrt den Bildschirm sofort.
+
+Auf einem Computer mit **Ruhezustand** wählen Sie auch, nach welcher Zeit ohne Benutzung er dorthin geht; während Musik oder ein Film läuft, bleibt er wach. *Ruhezustand* finden Sie auch in Kompass, den Schnelleinstellungen und im Fenster der Ein-/Aus-Taste. Er sperrt immer zuerst. Im Ruhezustand verbraucht er sehr wenig Strom und Ihre Apps bleiben offen, aber andere Computer erreichen ihn nicht.
+
+Auf einem Laptop wählen Sie, was beim **Schließen des Deckels** passiert: Ruhezustand, Sperren oder nichts. Mit angeschlossenem zweiten Bildschirm arbeitet der Computer dort weiter und der Laptop-Bildschirm geht aus, außer Sie wählen *Wie ohne ihn*.
+
+Mit **Akku** beginnt die Seite mit dem Ladestand und der verbleibenden Zeit und dem **Energiemodus**: *Energie sparen* verlängert die Akkulaufzeit, *Leistung* ist schneller. Die obere Leiste zeigt den Akku ebenfalls, und in den Schnelleinstellungen ändern Sie den Modus. Sie werden bei 20 %, 10 % und 5 % gewarnt; die letzten beiden kommen auch bei **Nicht stören**. Um die Warnungen abzuschalten, schalten Sie *Akku* unter Mitteilungen aus.
+
+Ein Computer ohne Monitor, der über VNC genutzt wird, hat nichts auszuschalten: Sein Bildschirm bleibt an und sperrt trotzdem zur gewählten Zeit.
+
+## Sprache und Region
+<!-- pages: region -->
+Wählen Sie die **Sprache** für Menüs, Daten und Zahlen, die **Tastatur**, die **Zeitzone** und das WLAN-Land. Datum und Uhrzeit stellen Sie im Kalender unter der Uhr ein.
+
+Die **Uhr** zeigt 24 Stunden (14:30) oder 12 Stunden (2:30 PM), und der **Erste Tag der Woche** ist Montag, Samstag oder Sonntag. *Automatisch* macht, was Ihre Sprache tut. Beides wirkt sofort: in der oberen Leiste, im Kalender und auf Sperr- und Anmeldebildschirm. GNOME Kalender folgt auch den 12 oder 24 Stunden, beginnt die Woche aber wie Ihre Sprache.
+
+## Start
+<!-- pages: boot -->
+Für das, was beim Start des Computers passiert:
+
+- zum Desktop oder in eine Textanzeige starten, mit Bild oder mit Text;
+- **Startet von**: ob der Computer zuerst SD-Karte, SSD oder USB-Laufwerk versucht;
+- den **Bootloader** aktualisieren, das eigene Startprogramm des Computers;
+- ein schnellerer Prozessor (nur bei guter Kühlung) und zusätzliche Hardware wie Soundkarte, Infrarot-Empfänger oder Uhrenmodul.
+
+Die meisten Änderungen wirken nach einem Neustart.
+
+## Leistung
+<!-- pages: performance -->
+Sehen Sie die Temperatur, geben Sie USB-Geräten an einem Pi 5 mehr Strom (nur mit dem offiziellen 27-W-Netzteil oder einem mit 5 A) oder richten Sie einen Gehäuselüfter ein.
+
+**Änderungen beim Neustart vergessen** bringt den Computer bei jedem Neustart in den alten Zustand zurück, zum Beispiel für ein Klassenzimmer. Alles, was Sie nach dem Einschalten speichern, geht beim nächsten Neustart verloren, auch Dokumente und Fotos im persönlichen Ordner. Dateien auf einem USB-Laufwerk bleiben. Ausschalten auf derselben Seite; auch dafür ist ein Neustart nötig.
+
+## Über diesen Computer
+<!-- pages: about -->
+Das Modell Ihres Computers, sein Speicher und die Versionen des Systems und von Lychee Desktop.

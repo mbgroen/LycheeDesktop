@@ -1,0 +1,186 @@
+# Nápověda Nastavení
+
+## Orientace
+Nastavení se otevře s přehledem všech stránek v šesti skupinách.
+
+![Přehled Nastavení](images/overview.png)
+
+- **Napište, co hledáte**, do *Hledat v nastavení*, například „wifi“ nebo „heslo“. Enter otevře první výsledek.
+- Kliknutím stránku otevřete. Ostatní stránky skupiny zůstanou vlevo.
+- **Všechna nastavení** vrátí přehled.
+
+Klávesnicí: šipky vybírají stránku, Enter otevírá, **Alt+Vlevo** jde zpět, **Ctrl+F** hledá a **F1** otevře nápovědu. Tlačítko **?** otevře nápovědu k aktuální stránce.
+
+## Vzhled
+<!-- pages: appearance -->
+- **Motiv**: barví horní lištu, Dock, okna a aplikace s ladícím pozadím.
+- **Světlý nebo tmavý**: *Automaticky* je tmavý od 20:00 do 7:00.
+- **Velikost textu** a **Pozadí**: krajina motivu nebo vlastní obrázek ze složky Obrázky.
+- **Dock**: *Vrátit standardní aplikace* zruší úpravy. Aplikaci přidáte nebo odeberete pravým klikem v Docku.
+- **Koš**: zvolte, zda se ukazuje v Souborech, v Docku nebo na ploše.
+
+![Stránka Vzhled](images/appearance.png)
+
+## Vlastní motivy
+**Změnit barvy…** (stránka Vzhled) vytvoří motiv ze současného:
+
+1. Začněte s **Barva motivu**: nastavte *Barva*, *Sytost* a *Světlost*, nebo napište kód jako `#B8304F`. Ostatní barvy se přizpůsobí.
+2. Ještě to není ono? Klikněte na jiný bod a změňte i tu barvu. Pak se už nepřizpůsobí. *Den* a *Noc* ukazují obě krajiny.
+3. Napište název a zvolte **Uložit jako můj motiv**. Objeví se vedle vestavěných a hned se použije. Pro změnu zvolte znovu *Změnit barvy…* a název ponechte.
+
+![Změna barev motivu](images/theme-editor.png)
+
+K čemu barvy slouží:
+
+- **Barva motivu**: tlačítka a vybrané položky. Bílý text na ní musí být čitelný.
+- **Tmavý odstín** a **Světlý odstín**: barevný text a jemné pozadí.
+- **Obloha**, **Slunce** a **Kopce**: krajina ve dne. V noci, v tmavém režimu, má vlastní barvy a měsíc.
+
+Křížek na obrázku vlastního motivu ho odstraní.
+
+**Sdílení motivu**: *Uložit motiv do souboru* vytvoří soubor pro někoho. **Přidat motiv** takový přidá. Obsahuje jen název a barvy, takže je bezpečné ho vyzkoušet.
+
+## Obrazovky
+<!-- pages: screens -->
+Zvolte **rozlišení**, **velikost textu a tlačítek** a **otočení** každé obrazovky. Se dvěma obrazovkami je přetáhněte, jak stojí, zvolte **Hlavní obrazovka** (horní lišta a Dock) nebo **Zrcadlit obrazovky**, třeba pro projektor.
+
+Připojená obrazovka funguje hned, vedle ostatních a s vhodnou velikostí textu (★). Nastavení se pamatuje **pro tyto obrazovky**: doma, v práci a s projektorem se může lišit. Po změně se zeptá, zda je obraz v pořádku; bez odpovědi se po 15 sekundách vrátí.
+
+**Super+P** nebo klávesa obrazovky na notebooku přepíná: obrazovky vedle sebe, totéž všude, jen druhá, jen vlastní. **Uspořádat automaticky** začne znovu.
+
+## Oznámení
+<!-- pages: notifications -->
+- **Nerušit**: bez vyskakovacích oken a zvuku. Zprávy čekají v rychlém panelu vpravo nahoře.
+- **Zobrazovat na zamčené obrazovce**: kdo vidí obrazovku, přečte aplikaci a název.
+- **Aplikace**: vypněte oznámení aplikace. Aplikace se zde objeví po prvním oznámení.
+
+## Přístupnost
+<!-- pages: accessibility -->
+Usnadňuje vidění, slyšení a psaní.
+
+- **Zrak**: vysoký kontrast, větší text, větší ukazatel a lupa: držte **Super** (klávesa Windows) a rolujte.
+- **Sluch**: čtečka obrazovky Orca čte, na co se dostanete klávesou Tab a šipkami. Nainstaluje se při prvním zapnutí.
+- **Psaní**: klávesnice na obrazovce; *lepivé klávesy* umožní stisknout Shift, Ctrl nebo Alt před druhou klávesou; *pomalé klávesy* počítají klávesu až po chvíli držení.
+
+## Zvuk
+<!-- pages: sound -->
+Zvolte výstup zvuku a mikrofon, nastavte hlasitost, vyvážení vlevo–vpravo a hlasitost každé hrající aplikace. **Zvuk upozornění** zazní při oznámení.
+
+![Stránka Zvuk](images/sound.png)
+
+## Bluetooth
+<!-- pages: bluetooth -->
+**Přidání zařízení**: přepněte ho do režimu párování (viz návod) a klikněte vedle na **Spárovat**. Chce-li kód, dotaz se objeví vpravo nahoře.
+
+Přidané zařízení lze připojit, odpojit, přejmenovat nebo **Zapomenout zařízení**. Pro další použití ho znovu spárujte.
+
+## Myš a klávesnice
+<!-- pages: input -->
+Nastavte rychlost ukazatele a dvojkliku, přirozené posouvání (jako v telefonu) a prohození tlačítek pro leváky. U klávesnice: kdy a jak rychle se klávesa opakuje. **Rozložení klávesnice** je v *Jazyk a oblast*.
+
+Je-li **touchpad**, má vlastní rychlost a posouvání: klepnutím kliknout (dva prsty: pravý klik), klepnout a táhnout, jak kliknout pravým stiskem, ignorovat při psaní a vypnout s myší. Posouvejte dvěma prsty. Zvětšování sevřením funguje v aplikacích, které to umějí, například v prohlížeči; přepínání oken třemi nebo čtyřmi prsty nelze.
+
+**Klávesy jasu, zvuku a médií** na notebooku nebo klávesnici fungují samy a krátce ukážou změnu. Klávesy médií ovládají, co hraje, jako Hudbu nebo video v prohlížeči. Klávesa režimu letadlo vypíná a zapíná Wi-Fi a Bluetooth.
+
+## Klávesové zkratky
+<!-- pages: shortcuts -->
+Klikněte na zkratku a stiskněte nové klávesy. **Esc** ruší a **Backspace** vypíná. Použijte Super, Ctrl nebo Alt s jinou klávesou. V **Spustit aplikaci** dáte aplikaci vlastní zkratku.
+
+Užitečné: **Super+Mezerník** otevře Kompas, **Super+D** ukáže plochu, **Super+L** zamkne obrazovku.
+
+## Tiskárny
+<!-- pages: printers -->
+Tiskárny v síti nebo na USB se najdou samy. Klikněte na **Přidat tiskárnu…** a pak na **Přidat** u své. Zde také vytisknete **Zkušební stránku**, zvolíte **Nastavit jako výchozí**, uvidíte inkoust a zrušíte tisk.
+
+Není v seznamu? Zkontrolujte, zda je tiskárna zapnutá a připojená přes USB nebo do stejné sítě.
+
+## Síť
+<!-- pages: network -->
+Wi-Fi volíte v **rychlém panelu** vpravo nahoře. Tato stránka ukazuje zbytek:
+
+- **název** počítače a **síťovou adresu** s kódem k naskenování telefonem;
+- známé sítě Wi-Fi: používá se první dostupná ze seznamu; lze je zapomenout nebo se připojit ke **skryté síti**;
+- **firewall**: brání jiným počítačům v připojení. Co zapnete ve **Vzdáleném přístupu** (SSH, VNC, sdílené složky), zůstává dostupné, stejně jako tiskárny a reproduktory. Server nainstalovaný vámi dostupný není, dokud je firewall zapnutý. Máte vlastní firewall? Zůstane, jak je, a přepínač nefunguje;
+- **VPN**: posílá provoz přes server poskytovatele nebo vás připojí do sítě doma či v práci. Viz níže;
+- **Země Wi-Fi**;
+- **Pevná adresa** pro počítač-server. Se špatnou adresou se k němu dostanete jen s obrazovkou a klávesnicí.
+
+**VPN.** Stáhněte soubor od poskytovatele (WireGuard, `.conf`, nebo OpenVPN, `.ovpn`) a klikněte na **Vybrat soubor…**. Samostatné soubory certifikátů uložte do stejné složky. Po přidání klikněte na **Připojit**; štít v horní liště ukazuje, že je zapnutá. U WireGuard lze vše vyplnit i **Ručně…**.
+
+- Příkazy v souboru se nikdy nespouštějí; Nastavení ukáže, které se vynechávají.
+- Klíče a heslo se ukládají tak, že je čte jen systém. Soubor pak můžete smazat.
+- Když jde veškerý provoz přes VPN, nic ji neobejde, dokud je připojena. Po výpadku jde provoz zase běžnou cestou.
+- U OpenVPN volíte, zda jde přes ni vše, nebo jen provoz do sítě VPN.
+- Co je zapnuto ve **Vzdáleném přístupu**, je dostupné i přes VPN. Zbytek zastaví firewall.
+
+## Vzdálený přístup
+<!-- pages: access -->
+- **SSH** a **VNC**: používejte počítač z jiného, v terminálu nebo s celou plochou.
+- **Sdílet složky**: otevřete složku na Macu nebo PC. Nejprve zvolte **Heslo pro sdílení** (jiné než přihlašovací), pak **Vybrat složku…** a zda ostatní smějí jen číst, nebo i měnit.
+
+Na Macu je počítač ve Finderu v *Síti*; ve Windows napište `\\` a název počítače do adresního řádku Průzkumníka.
+
+![Stránka Vzdálený přístup](images/access.png)
+
+## Výchozí aplikace
+<!-- pages: defaults -->
+Zvolte aplikaci pro weby, poštu, hudbu, video, obrázky a text. V **Jeden typ souboru** vyberete jinou pro konkrétní typ.
+
+## Disky
+<!-- pages: drives -->
+Zvolte, co se stane po připojení disku, flash disku nebo karty. Každý lze **Otevřít**, **Vysunout** (před vyjmutím) nebo **Formátovat**.
+
+**Formátování smaže vše** a nelze ho vrátit. Disky používané počítačem se jen zobrazují.
+
+## Záloha
+<!-- pages: backup -->
+- **Zálohovat nyní** zkopíruje domovskou složku na vybraný USB disk. Smazané soubory zmizí i ze zálohy.
+- **Obnovit…** vrátí soubory. Novější zůstanou.
+- **Celý systém** zkopíruje vše na SSD nebo USB disk, ze kterého lze startovat, třeba pro přechod z karty SD na SSD. Celý disk se smaže.
+
+## Uživatelé a skupiny
+<!-- pages: users -->
+Přidávejte a odebírejte osoby, měňte jména a hesla a zařazujte je do **skupin**, které dávají další práva. Před změnami správce klikne na **Odemknout pro úpravy** a zadá heslo. *Správce* může měnit vše; *běžný uživatel* počítač používá bez změny nastavení.
+
+## Přihlášení
+<!-- pages: system -->
+Změňte své **heslo** a zvolte, zda se na něj počítač ptá při startu. *Přesto chtít heslo* nastartuje sám, ale na zamčené obrazovce.
+
+## Napájení a zamykání
+<!-- pages: power -->
+Zvolte, po jaké době se obrazovka vypne, kdy je třeba heslo a co dělá **Tlačítko napájení**. Podržením několik sekund počítač vždy vypnete. **Super+L** zamkne hned.
+
+Na počítači, který umí **spánek**, zvolte i dobu nečinnosti; při hudbě nebo filmu neusíná. *Spánek* je i v Kompasu, rychlém panelu a okně tlačítka. Vždy se nejprve zamkne. Ve spánku spotřebuje velmi málo a aplikace zůstávají otevřené, ale ostatní se k němu nedostanou.
+
+Na notebooku zvolte, co udělá **zavření víka**: spánek, zamčení nebo nic. S druhou obrazovkou počítač pokračuje na ní a obrazovka notebooku zhasne, pokud nezvolíte *Stejně jako bez ní*.
+
+S **baterií** stránka začíná nabitím, zbývajícím časem a **Režimem napájení**: *Úsporný režim* prodlouží výdrž, *Výkon* je rychlejší. Baterii ukazuje i horní lišta a režim přepnete v rychlém panelu. Upozornění přijdou při 20 %, 10 % a 5 %; poslední dvě i s **Nerušit**. Vypnout je lze volbou *Baterie* v Oznámeních.
+
+Počítač bez obrazovky používaný přes VNC nemá co vypínat: obrazovka zůstává zapnutá, ale v zvoleném čase se zamkne.
+
+## Jazyk a oblast
+<!-- pages: region -->
+Zvolte **jazyk** nabídek, dat a čísel, **rozložení klávesnice**, **časové pásmo** a zemi Wi-Fi. Datum a čas se nastavují v kalendáři pod hodinami.
+
+**Hodiny** jsou 24hodinové (14:30) nebo 12hodinové (2:30 PM) a **První den týdne** je pondělí, sobota nebo neděle. *Automaticky* se řídí jazykem. Obojí platí hned: horní lišta, kalendář, zamykací a přihlašovací obrazovka. GNOME Kalendář se řídí i 12 či 24 hodinami, týden ale začíná podle jazyka.
+
+## Spouštění
+<!-- pages: boot -->
+Pro to, co se děje při startu:
+
+- spustit na plochu nebo do textu, s obrázkem či textem;
+- **Spouští se z**: zda počítač nejprve zkouší kartu SD, SSD nebo USB disk;
+- aktualizovat **zavaděč**;
+- rychlejší procesor (jen s dobrým chlazením) a další hardware: zvuková karta, infračervený přijímač nebo modul hodin.
+
+Většina změn se projeví po restartu.
+
+## Výkon
+<!-- pages: performance -->
+Sledujte teplotu, na Pi 5 dejte zařízením USB víc proudu (jen s oficiálním zdrojem 27 W nebo 5 A) nebo nastavte ventilátor skříně.
+
+**Zapomínat změny po restartu** vrací počítač po každém restartu, například ve třídě. Vše uložené potom se ztratí, i dokumenty a fotky. Soubory na USB zůstanou. Vypnete to na stejné stránce; je nutný restart.
+
+## O tomto počítači
+<!-- pages: about -->
+Model počítače, paměť a verze systému a Lychee Desktop.

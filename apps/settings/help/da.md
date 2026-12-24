@@ -1,0 +1,186 @@
+# Hjælp til Indstillinger
+
+## Find rundt
+Indstillinger åbner med en oversigt over alle sider i seks grupper.
+
+![Oversigten i Indstillinger](images/overview.png)
+
+- **Skriv det, du leder efter**, i *Søg i indstillinger*, fx “wifi” eller “adgangskode”. Enter åbner det første resultat.
+- Klik på en side for at åbne den. De andre sider i gruppen bliver til venstre.
+- **Alle indstillinger** går tilbage til oversigten.
+
+Med tastaturet: pilene vælger side, Enter åbner, **Alt+Venstre** går tilbage, **Ctrl+F** søger, og **F1** åbner hjælpen. Knappen **?** åbner hjælp om den side, du er på.
+
+## Udseende
+<!-- pages: appearance -->
+- **Tema**: farver toplinjen, Dock, vinduer og programmer med en passende baggrund.
+- **Lys eller mørk**: *Automatisk* er mørk 20:00–7:00.
+- **Tekststørrelse** og **Baggrund**: temaets landskab eller et eget billede fra mappen Billeder.
+- **Dock**: *Sæt standardprogrammerne tilbage* fortryder ændringerne. Højreklik på et program i Dock for at tilføje eller fjerne det.
+- **Papirkurv**: vælg, om den vises i Filer, i Dock eller på skrivebordet.
+
+![Siden Udseende](images/appearance.png)
+
+## Egne temaer
+**Skift farverne…** (siden Udseende) laver et tema ud fra det nuværende:
+
+1. Start med **Temafarve**: indstil *Farve*, *Styrke* og *Lyshed*, eller skriv en kode som `#B8304F`. De andre farver følger med.
+2. Ikke helt rigtigt? Klik på et andet punkt, og skift også den farve. Den følger så ikke længere. *Dag* og *Nat* viser de to landskaber.
+3. Skriv et navn, og vælg **Gem som mit tema**. Det vises ved siden af de indbyggede og bruges straks. Vil du ændre det senere, så vælg *Skift farverne…* igen, og behold navnet.
+
+![Skift farverne i et tema](images/theme-editor.png)
+
+Hvad farverne bruges til:
+
+- **Temafarve**: knapper og valgte ting. Hvid tekst skal kunne læses på den.
+- **Mørk nuance** og **Lys nuance**: farvet tekst og blød baggrund.
+- **Himmel**, **Sol** og **Bakker**: landskabet om dagen. Om natten, i mørk tilstand, har det egne farver med en måne.
+
+Krydset på billedet af dit tema fjerner det.
+
+**Del et tema**: *Gem temaet i en fil* laver en fil, du kan give væk. **Tilføj et tema** tilføjer sådan en. Den har kun navn og farver, så det er ufarligt at prøve.
+
+## Skærme
+<!-- pages: screens -->
+Vælg **opløsning**, **størrelse på tekst og knapper** og **rotation** for hver skærm. Med to skærme trækker du dem derhen, hvor de står, vælger **Hovedskærm** (toplinje og Dock) eller **Spejl skærmene**, fx til en projektor.
+
+En tilsluttet skærm virker straks, ved siden af de andre og med passende tekststørrelse (★). Indstillingerne huskes **for de skærme**: hjemme, på arbejde og med projektor kan det være forskelligt. Efter en ændring spørger den, om billedet er godt; uden svar går den tilbage efter 15 sekunder.
+
+**Super+P**, eller skærmtasten på en bærbar, skifter mellem skærme side om side, det samme overalt, kun den anden og kun computerens egen. **Arranger automatisk** begynder forfra.
+
+## Meddelelser
+<!-- pages: notifications -->
+- **Forstyr ikke**: ingen pop op-vinduer eller lyd. Beskeder venter i hurtigpanelet øverst til højre.
+- **Vis på låseskærmen**: alle, der ser skærmen, kan læse program og titel.
+- **Programmer**: slå meddelelser fra for et program. Et program vises her efter sin første meddelelse.
+
+## Tilgængelighed
+<!-- pages: accessibility -->
+Gør det lettere at se, høre og skrive.
+
+- **Syn**: høj kontrast, større tekst, større markør og forstørrelsesglas: hold **Super** (Windows-tasten) nede, og rul.
+- **Hørelse**: skærmlæseren Orca læser højt det, du når med Tab og piletasterne. Den installeres, første gang du slår den til.
+- **Indtastning**: skærmtastatur; *klistrede taster* lader dig trykke Skift, Ctrl eller Alt før den anden tast; *langsomme taster* tæller først en tast, når du holder den lidt.
+
+## Lyd
+<!-- pages: sound -->
+Vælg, hvor lyden går, og hvilken mikrofon, indstil lydstyrke, balance venstre–højre og lydstyrke pr. program, mens det spiller. **Advarselslyd** afspilles, når en meddelelse kommer.
+
+![Siden Lyd](images/sound.png)
+
+## Bluetooth
+<!-- pages: bluetooth -->
+**Tilføj en enhed**: sæt den i parringstilstand (se vejledningen), og klik på **Par** ved siden af. Beder den om en kode, vises spørgsmålet øverst til højre.
+
+En tilføjet enhed kan forbindes, afbrydes, omdøbes eller **Glem enheden**. For at bruge den igen skal du parre på ny.
+
+## Mus og tastatur
+<!-- pages: input -->
+Indstil markørens og dobbeltklikkets hastighed, vælg naturlig rulning (som på telefonen), og byt knapper, hvis du er venstrehåndet. For tastaturet: hvornår og hvor hurtigt en tast gentages. **Tastaturlayout** findes under *Sprog og område*.
+
+Har computeren et **pegefelt**, har det egen hastighed og rulning: tryk for at klikke (to fingre for højreklik), tryk og træk, hvordan du højreklikker ved at trykke det ned, ignorer under indtastning og fra når en mus er tilsluttet. Rul med to fingre. Knibezoom virker i programmer, der understøtter det, som browseren; at skifte vindue med tre eller fire fingre kan man ikke.
+
+**Tasterne til lysstyrke, lyd og medier** på en bærbar eller et tastatur virker af sig selv og viser kort, hvad der ændres. Medietasterne styrer det, der spiller, som Musik eller en video i browseren. Flytilstandstasten slår wifi og Bluetooth fra og til.
+
+## Tastaturgenveje
+<!-- pages: shortcuts -->
+Klik på en genvej, og tryk de nye taster. **Esc** annullerer, og **Tilbagetasten** slår den fra. Brug Super, Ctrl eller Alt med en anden tast. Under **Start et program** giver du et program sin egen genvej.
+
+Nogle nyttige: **Super+Mellemrum** åbner Kompas, **Super+D** viser skrivebordet, **Super+L** låser skærmen.
+
+## Printere
+<!-- pages: printers -->
+Printere på netværket eller USB findes af sig selv. Klik på **Tilføj en printer…**, og så på **Tilføj** ved din. Her udskriver du også en **Testside**, vælger **Gør til standard**, ser blækket og annullerer udskrifter.
+
+Ikke på listen? Tjek at printeren er tændt og forbundet med USB eller på samme netværk som computeren.
+
+## Netværk
+<!-- pages: network -->
+Wifi vælger du i **hurtigpanelet** øverst til højre. Denne side viser resten:
+
+- computerens **navn** og **netværksadresse** med en kode, du kan scanne med telefonen;
+- kendte wifi-netværk: det første på listen i nærheden bruges; du kan glemme dem eller forbinde til et **skjult netværk**;
+- **firewallen**: forhindrer andre computere i at forbinde. Det, du slår til i **Fjernadgang** (SSH, VNC, delte mapper), kan stadig nås, ligesom printere og højttalere. En server, du selv har installeret, nås ikke, mens firewallen er slået til. Har du din egen firewall, bliver den, som den er, og kontakten virker ikke;
+- **VPN**: sender trafikken gennem en udbyders server eller sætter dig på hjemmets eller arbejdets netværk. Se nedenfor;
+- **Wifi-land**;
+- **Fast adresse** til en computer, der er server. Med forkert adresse kræves skærm og tastatur for at nå den.
+
+**Et VPN.** Hent udbyderens fil (WireGuard, `.conf`, eller OpenVPN, `.ovpn`), og klik på **Vælg en fil…**. Kommer der separate certifikatfiler med, så læg dem i samme mappe. Når det er tilføjet, klik på **Forbind**; et skjold i toplinjen viser, at det er slået til. Med WireGuard kan du også udfylde alt **Manuelt…**.
+
+- Kommandoer i filen køres aldrig; Indstillinger siger, hvilke der udelades.
+- Nøgler og adgangskode gemmes, så kun systemet kan læse dem. Du kan derefter slette filen.
+- Når al trafik går gennem VPN'et, kommer intet udenom, mens det er forbundet. Afbrydes det, går trafikken den normale vej igen.
+- Med OpenVPN vælger du, om al trafik skal gennem, eller kun trafikken til VPN'ets netværk.
+- Det, du har slået til i **Fjernadgang**, kan nås via VPN'et. Firewallen holder resten ude.
+
+## Fjernadgang
+<!-- pages: access -->
+- **SSH** og **VNC**: brug computeren fra en anden, i en terminal eller med hele skrivebordet.
+- **Del mapper**: åbn en mappe på en Mac eller PC. Vælg først en **Adgangskode til deling** (en anden end login), så **Vælg en mappe…** og om andre kun må se eller også ændre.
+
+På en Mac vises computeren i Finder under *Netværk*; i Windows skriver du `\\` og computerens navn i Stifinders adresselinje.
+
+![Siden Fjernadgang](images/access.png)
+
+## Standardprogrammer
+<!-- pages: defaults -->
+Vælg, hvilket program der åbner websider, mail, musik, video, billeder og tekst. Under **Én filtype** vælger du et andet program til en bestemt type.
+
+## Drev
+<!-- pages: drives -->
+Vælg, hvad der sker, når du tilslutter et drev, et stik eller kort. Hvert drev kan du **Åbn**, **Skub ud** (før du tager det ud) eller **Formater**.
+
+**Formatering sletter alt** og kan ikke fortrydes. Drev, computeren selv bruger, vises kun.
+
+## Sikkerhedskopi
+<!-- pages: backup -->
+- **Lav sikkerhedskopi nu** kopierer hjemmemappen til det valgte USB-drev. Fjernede filer fjernes også fra kopien.
+- **Gendan…** henter filer tilbage. Nyere filer beholdes.
+- **Hele systemet** kopierer alt til en SSD eller et USB-drev, computeren kan starte fra, fx for at gå fra SD-kort til SSD. Alt på drevet slettes.
+
+## Brugere og grupper
+<!-- pages: users -->
+Tilføj og fjern personer, skift navne og adgangskoder, og læg dem i **grupper**, der giver ekstra rettigheder. For at ændre noget klikker en administrator først på **Lås op for at ændre** med sin adgangskode. En *administrator* kan ændre alt; en *almindelig bruger* kan bruge computeren uden at ændre indstillingerne.
+
+## Login
+<!-- pages: system -->
+Skift din **adgangskode**, og vælg, om computeren beder om den ved start. *Bed alligevel om adgangskode* starter selv, men på låseskærmen.
+
+## Strøm og låsning
+<!-- pages: power -->
+Vælg, hvor længe skærmen er tændt, hvornår adgangskoden kræves, og hvad **Tænd/sluk-knappen** gør. Holder du den nede i nogle sekunder, slukker computeren altid. **Super+L** låser straks.
+
+På en computer med **dvale** vælger du også, efter hvor lang tid uden brug; mens musik eller film spiller, er den vågen. *Dvale* findes også i Kompas, hurtigpanelet og knappens vindue. Den låses altid først. I dvale bruger den meget lidt strøm, og programmerne forbliver åbne, men andre kan ikke nå den.
+
+På en bærbar vælger du, hvad **lukning af låget** gør: dvale, lås eller intet. Med en anden skærm fortsætter computeren dér, og den bærbares skærm slukker, medmindre du vælger *Som uden den*.
+
+Med **batteri** begynder siden med opladningen, tid tilbage og **Strømtilstand**: *Strømbesparelse* giver længere batteritid, *Ydeevne* er hurtigere. Toplinjen viser også batteriet, og hurtigpanelet kan skifte tilstand. Du får besked ved 20 %, 10 % og 5 %; de to sidste også med **Forstyr ikke**. Slå *Batteri* fra i Meddelelser, hvis du ikke vil have beskederne.
+
+En computer uden skærm, der bruges over VNC, har ingen skærm at slukke: skærmen bliver tændt og låses alligevel til det valgte tidspunkt.
+
+## Sprog og område
+<!-- pages: region -->
+Vælg **sprog** til menuer, datoer og tal, **tastaturlayout**, **tidszone** og wifi-land. Dato og klokkeslæt indstilles i kalenderen under uret.
+
+**Uret** er 24-timers (14:30) eller 12-timers (2:30 PM), og **Ugens første dag** er mandag, lørdag eller søndag. *Automatisk* følger sproget. Begge gælder straks: toplinje, kalender, lås- og loginskærm. GNOME Kalender følger også 12- eller 24-timers, men begynder ugen som sproget.
+
+## Start
+<!-- pages: boot -->
+Til det, der sker under start:
+
+- start til skrivebordet eller tekst, med billede eller tekst;
+- **Starter fra**: om computeren først prøver SD-kort, SSD eller USB-drev;
+- opdater **bootloaderen**;
+- hurtigere processor (kun med god køling) og ekstra hardware: lydkort, infrarød modtager eller urmodul.
+
+De fleste ændringer virker efter genstart.
+
+## Ydeevne
+<!-- pages: performance -->
+Se, hvor varm computeren er, giv USB-enheder mere strøm på en Pi 5 (kun med den officielle 27 W-forsyning eller en på 5 A), eller indstil en kabinetblæser.
+
+**Glem ændringer ved genstart** sætter computeren tilbage ved hver genstart, fx i et klasseværelse. Alt, du gemmer bagefter, går tabt, også dokumenter og billeder. Filer på USB bliver. Slå det fra på samme side; det kræver genstart.
+
+## Om denne computer
+<!-- pages: about -->
+Computerens model, hukommelse og versionerne af systemet og Lychee Desktop.

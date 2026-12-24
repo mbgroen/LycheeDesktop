@@ -13,6 +13,10 @@ The design is in `docs/technical-design.md`; read only the section you need.
   its list (`docs/workflow.md`, Raspberry Pi and PC). New code asks what the computer has (battery,
   GPIO pins), never which model or processor: `apps/common/hardware.py` (`computer()` in Python, `Computer` in the
   shell, `computer.has` in Settings, `needs` for a page). Design: `docs/technical-design.md` §2.1.
+- Every Lychee app, also one still to be made, supports all the languages of Lychee (the ones in
+  `shell/i18n`, and English): its interface texts (`apps/<app>/i18n`), its help (`apps/<app>/help/<language>.md`)
+  and its menu entry (`Name[..]`, `Comment[..]`, `Keywords[..]`). Add a new app to the folders in
+  `tools/i18n-check.py`, so it checks them. An app is not finished while a language is missing.
 - Interface text and help say *computer*, not *Pi*; *Pi* only for Raspberry Pi products, models and Pi Lab.
 - Everything in the repository is in English (code, docs, commits). Chat with
   the user in their language.
@@ -65,8 +69,9 @@ A feature is not finished until its documentation is, in the same pull request:
   `categories` in `qml/Main.qml`, and by name in `PAGES` in `settings.py`.
 - Themes: the built-in ones are only in `themes/themes.json`; `apps/common/themes.py` reads and checks
   them (also as a command, as root for the login screen). The theme file is described in `docs/themes.md`.
-- Translations: `<part>/i18n/nl.json`. Add new texts at the end, keep the order.
-  Check with `python3 tools/i18n-check.py nl` (must say 0 missing).
+- Translations: `<part>/i18n/<language>.json` (13 languages, `nl` is the example). Every new text goes into all of them:
+  add it at the end, keep the order, and translate the help of the app too (`apps/<app>/help/<language>.md`).
+  Check with `python3 tools/i18n-check.py` (must say 0 missing, unused and wrong).
 
 ## Testing on the Pi (pi5.lan, user michiel, key ~/.ssh/rsa_michiel)
 - `tools/to-pi.sh` copies the repo to `~/lychee` on the Pi; while that folder
@@ -99,7 +104,7 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/overlay-test.sh` tests the overlay file system (Performance) without a restart or password;
   `tools/overlay-restart-test.sh on` and then `off` does it for real (restarts the Pi, asks for the
   sudo password: ask the user first, run it in a Terminal tab).
-- `tools/docs-shots.sh` retakes every picture of the documentation, off-screen
+- `tools/docs-shots.sh` retakes every picture of the documentation (`DOCS_LANGUAGE=de_DE`: in that language, to check it, into `shots/de_DE/`), off-screen
   with pretend data (see Documentation above).
 - `tools/help-test.sh` tests the help of every app; a new page in an app needs a
   topic in `apps/<app>/help/*.md` (pictures: `tools/docs-shots.sh help-pictures`).

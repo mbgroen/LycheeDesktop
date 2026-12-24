@@ -3,8 +3,8 @@ import io.calamares.ui
 import io.calamares.core
 
 // The steps on the left, the way Settings draws its list: it lies on the window, and the
-// step you are at is a soft pill. The names are ours in English and Dutch ("Disk" instead
-// of "Partitions"); other languages have those of Calamares, made smaller when they are long.
+// step you are at is a soft pill. The names are ours in the languages of Lychee ("Disk"
+// instead of "Partitions"); other languages have those of Calamares, made smaller when long.
 Rectangle {
     id: root
     width: 200
@@ -13,8 +13,21 @@ Rectangle {
     SystemPalette { id: palette }
     readonly property bool narrow: width < 150      // Calamares makes it 100 wide on a small screen
 
-    readonly property var ours: ({ en: ["Welcome", "Disk", "Overview", "Install", "Ready"],
-                                   nl: ["Welkom", "Schijf", "Overzicht", "Installeren", "Klaar"] })
+    readonly property var ours: ({
+        en: ["Welcome", "Disk", "Overview", "Install", "Ready"],
+        nl: ["Welkom", "Schijf", "Overzicht", "Installeren", "Klaar"],
+        cs: ["Vítejte", "Disk", "Přehled", "Instalace", "Hotovo"],
+        da: ["Velkommen", "Drev", "Oversigt", "Installer", "Færdig"],
+        de: ["Willkommen", "Festplatte", "Übersicht", "Installieren", "Fertig"],
+        es: ["Bienvenida", "Disco", "Resumen", "Instalar", "Listo"],
+        fi: ["Tervetuloa", "Levy", "Yhteenveto", "Asennus", "Valmis"],
+        fr: ["Bienvenue", "Disque", "Aperçu", "Installer", "Terminé"],
+        it: ["Benvenuto", "Disco", "Riepilogo", "Installa", "Fine"],
+        nb: ["Velkommen", "Disk", "Oversikt", "Installer", "Ferdig"],
+        pl: ["Witamy", "Dysk", "Przegląd", "Instalacja", "Gotowe"],
+        pt: ["Boas-vindas", "Disco", "Resumo", "Instalar", "Pronto"],
+        sv: ["Välkommen", "Disk", "Översikt", "Installera", "Klart"]
+    })
     // The language chosen on the first page
     property string language: Qt.locale().name.substring(0, 2)
     Connections { target: ViewManager; function onCurrentStepChanged() { root.language = Qt.locale().name.substring(0, 2); } }

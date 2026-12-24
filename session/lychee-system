@@ -72,7 +72,8 @@ boot_option() {
 }
 # The languages Lychee is translated into, so the login screen can offer them.
 # raspi-config keeps only the chosen language; these are added next to it.
-LYCHEE_LOCALES="en_GB.UTF-8 nl_NL.UTF-8"
+LYCHEE_LOCALES="en_GB.UTF-8 nl_NL.UTF-8 cs_CZ.UTF-8 da_DK.UTF-8 de_DE.UTF-8 es_ES.UTF-8 fi_FI.UTF-8 fr_FR.UTF-8
+    it_IT.UTF-8 nb_NO.UTF-8 pl_PL.UTF-8 pt_BR.UTF-8 pt_PT.UTF-8 sv_SE.UTF-8"
 ensure_languages() {
     added=0
     for loc in $LYCHEE_LOCALES; do

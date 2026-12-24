@@ -76,7 +76,21 @@ def time_format():
     return "%I:%M %p" if clock == "12" or (clock == "auto" and locale_hour12()) else "%H:%M"
 
 
+def plural_index(language, n):
+    """Which of a translation's plural forms goes with n. Polish and Czech have
+    three (one, a few, many), the other languages two."""
+    if n == 1:
+        return 0
+    if language == "pl":
+        return 1 if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14 else 2
+    if language == "cs":
+        return 1 if 2 <= n <= 4 else 2
+    return 1
+
+
 def load_translations():
+    """The texts of the first language of the system that has any, and which
+    language that is."""
     for lang in system_languages():
         table = {}
         for folder in (COMMON / "i18n", APP_DIR / "i18n"):
@@ -85,11 +99,11 @@ def load_translations():
             except (OSError, ValueError):
                 continue
         if table:
-            return table
-    return {}
+            return table, lang.split("_")[0]
+    return {}, "en"
 
 
-TRANSLATIONS = load_translations()
+TRANSLATIONS, TRANSLATED_TO = load_translations()
 
 
 def _(text):
@@ -105,7 +119,7 @@ class Translator(QTranslator):
     def translate(self, context, source, disambiguation=None, n=-1):
         t = TRANSLATIONS.get(source)
         if isinstance(t, list) and len(t) >= 2:
-            return t[0] if n == 1 else t[1]
+            return t[min(plural_index(TRANSLATED_TO, n), len(t) - 1)]
         return t if isinstance(t, str) and t else None   # None: keep the English text
 
 
