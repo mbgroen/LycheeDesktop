@@ -11,5 +11,6 @@ Comment[it]=Lychee Desktop per Raspberry Pi OS
 Comment[fr]=Lychee Desktop pour Raspberry Pi OS
 Comment[nb]=Lychee Desktop for Raspberry Pi OS
 Comment[sv]=Lychee Desktop för Raspberry Pi OS
+Comment[da]=Lychee Desktop til Raspberry Pi OS
 Exec=/usr/bin/lychee-session
 DesktopNames=Lychee;labwc;wlroots
