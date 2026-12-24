@@ -49,12 +49,10 @@ Scope {
     }
 
     // ---------- brightness ----------
-    function brightness(direction) {
-        if (!Brightness.available) return;       // nothing to dim, so nothing to tell
-        // Smaller steps when it is dark, where each one shows more
-        const step = Brightness.value < 0.1 || (direction < 0 && Brightness.value <= 0.1) ? 0.02 : 0.05;
-        Brightness.set(Math.round((Brightness.value + direction * step) * 100) / 100);
-        show(Brightness.value < 0.4 ? Icons.sunDim : Icons.sun, I18n.tr("Brightness"), Brightness.value, "");
+    function brightness(direction) { Brightness.key(direction); }     // nothing to dim: nothing happens
+    Connections {
+        target: Brightness
+        function onStepped() { root.show(Brightness.value < 0.4 ? Icons.sunDim : Icons.sun, I18n.tr("Brightness"), Brightness.value, ""); }
     }
 
     // ---------- sound ----------
@@ -113,7 +111,8 @@ Scope {
     readonly property string pretend: Quickshell.env("LYCHEE_RFKILL_DIR") || ""
     Process {
         running: true
-        command: ["sh", "-c", "exec stdbuf -oL rfkill event 2>/dev/null || exec stdbuf -oL /usr/sbin/rfkill event"]
+        // rfkill is in /usr/sbin, which Debian does not give a person
+        command: ["sh", "-c", "PATH=\"$PATH:/usr/sbin\" exec stdbuf -oL rfkill event"]
         stdout: SplitParser { onRead: line => { if (/ op 2 /.test(line)) root.radioChanged = Date.now(); } }
     }
     Timer { id: flightLater; interval: 600; onTriggered: if (!radios.running) radios.running = true }

@@ -22,6 +22,7 @@ Singleton {
     property string device: ""     // folder of the backlight, "" when there is none
     property int maximum: 0
     property real value: 0         // 0 to 1
+    property int level: 0          // the last level read or written
     readonly property bool available: (Computer.backlight || Quickshell.env("LYCHEE_BACKLIGHT_DIR")) && device !== "" && maximum > 0
 
     // Find the first backlight we may write to, and read how bright it is.
@@ -39,7 +40,8 @@ Singleton {
                 }
                 root.device = m[1];
                 root.maximum = parseInt(m[2]);
-                root.value = root.maximum > 0 ? parseInt(m[3]) / root.maximum : 0;
+                root.level = parseInt(m[3]);
+                root.value = root.maximum > 0 ? root.level / root.maximum : 0;
             }
         }
     }
@@ -57,11 +59,43 @@ Singleton {
         pending.restart();
     }
 
+    // A brightness key (LaptopKeys.qml): one step up (1) or down (-1). On many laptops the
+    // computer itself has already changed the brightness when the key gets here (Linux does
+    // for an "acpi_video" backlight): then only tell, or one press would be two steps.
+    signal stepped()
+    property int direction: 0
+    function key(by) {
+        if (!available || keyReader.running) return;
+        direction = by;
+        keyReader.command = ["cat", device + "/brightness"];
+        keyReader.running = true;
+    }
+    Process {
+        id: keyReader
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const now = parseInt(text);
+                if (isNaN(now)) return;
+                if (now !== root.level && !pending.running && !writer.running) {
+                    root.level = now;
+                    root.value = now / root.maximum;
+                } else {
+                    // At least one level a press (some screens have only 16); smaller steps when dark
+                    const dark = root.level < root.maximum * 0.1 || (root.direction < 0 && root.level <= root.maximum * 0.1);
+                    const step = Math.max(1, Math.round(root.maximum * (dark ? 0.02 : 0.05)));
+                    root.set(Math.max(1, Math.min(root.maximum, root.level + root.direction * step)) / root.maximum);
+                    root.level = Math.max(1, Math.round(root.value * root.maximum));
+                }
+                root.stepped();
+            }
+        }
+    }
+
     // While the slider moves, write at most every 60 ms.
     Timer { id: pending; interval: 60; onTriggered: root.write() }
     function write() {
         if (writer.running) { pending.restart(); return; }
-        const level = Math.max(1, Math.round(value * maximum));
+        level = Math.max(1, Math.round(value * maximum));
         writer.command = ["sh", "-c", 'printf "%s" "$1" > "$2"', "sh", String(level), device + "/brightness"];
         writer.running = true;
     }

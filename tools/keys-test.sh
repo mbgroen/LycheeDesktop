@@ -46,6 +46,9 @@ timeout -k 5 70 dbus-run-session -- bash -c '
   note() { echo "$1 $(ipc keys status)" >> $out/result.txt; }
   press XF86MonBrightnessUp; note up; grim $out/keys-brightness.png
   press XF86MonBrightnessDown; note down
+  # A computer that dims the screen itself at the key: told, not stepped again
+  echo 30 > $there/backlight/screen/brightness
+  press XF86MonBrightnessDown; note itself
   press XF86AudioRaiseVolume; note volume
   press XF86AudioMute; note mute
   press XF86AudioMicMute; note mic
@@ -68,7 +71,8 @@ check() { if [ "$2" = "$3" ]; then echo "ok   $1"; else echo "FAIL $1: \"$2\", n
 said() { grep -m1 "^$1 " $out/result.txt | cut -d' ' -f2-; }
 check "brightness up" "$(said up)" "Brightness |  | 55"
 check "brightness down" "$(said down)" "Brightness |  | 50"
-check "the screen is dimmed" "$(cat $there/backlight/screen/brightness)" 50
+check "a computer that did it itself" "$(said itself)" "Brightness |  | 30"
+check "the screen is dimmed" "$(cat $there/backlight/screen/brightness)" 30
 check "volume without speakers" "$(said volume)" "No speakers |  | "
 check "mute without speakers" "$(said mute)" "No speakers |  | "
 check "no microphone" "$(said mic)" "No microphone |  | "
