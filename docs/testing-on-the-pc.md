@@ -111,6 +111,17 @@ The second one asks for the sudo password, so run it in a Terminal tab. On a PC 
 5. Close the lid again and unplug the monitor: it sleeps after about ten seconds.
 6. In Settings → Power and lock, set the power button to *Sleep* and press it. After waking, Wi-Fi and sound work.
 
+### Keys and touchpad, by hand
+
+`tools/keys-test.sh` uses a pretend keyboard, so the real keys and the touchpad are tried by someone at the laptop.
+
+1. Press the keys for brightness, louder, softer and mute. A small picture shows above the Dock and the screen or sound changes, one step per press.
+2. Play music in Music, then press play/pause, next and previous (where the keyboard has them).
+3. Press the flight mode key or move the wireless switch: Wi-Fi goes off, and on again the second time.
+4. Lock the screen: brightness and volume still work.
+5. Tap with one and two fingers, scroll with two fingers, tap and drag a window.
+6. In Settings → Mouse and keyboard, change the scrolling direction, right-click and tap to click; each works at once. With a mouse plugged in, *Off while a mouse is plugged in* stops the touchpad.
+
 ### The off-screen tests in Docker
 
 When the test computers are in use, the off-screen tests also run in a container on this Mac: `tools/docker.sh start`, then for example `ON=docker tools/sleep-test.sh` or `ON=docker tools/power-test.sh`. It has no systemd, sudo or graphics chip, so it does not replace a test on a real computer.

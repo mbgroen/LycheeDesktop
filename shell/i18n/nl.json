@@ -269,5 +269,12 @@
   "Fast": "Snel",
   "Sleep": "Slaapstand",
   "Locks the screen and lets the computer sleep. Your apps stay open.": "Vergrendelt het scherm en zet de computer in de slaapstand. Je apps blijven open.",
-  "sleep suspend standby away": "slaapstand slapen sluimeren stand-by weg"
+  "sleep suspend standby away": "slaapstand slapen sluimeren stand-by weg",
+  "No microphone": "Geen microfoon",
+  "Microphone off": "Microfoon uit",
+  "Microphone on": "Microfoon aan",
+  "Sound off": "Geluid uit",
+  "Nothing to play": "Niets om af te spelen",
+  "Flight mode on": "Vliegtuigstand aan",
+  "Flight mode off": "Vliegtuigstand uit"
 }
