@@ -367,7 +367,7 @@ def log_in(m):
 
 def second_disk(disk, bootindex):
     return ["-drive", f"file={disk},format=qcow2,if=none,id=second,cache=unsafe,discard=unmap",
-            "-device", f"ide-hd,drive=second,bootindex={bootindex},serial=LYCHEESECOND"]
+            "-device", f"ide-hd,drive=second,bus=ide.3,bootindex={bootindex},serial=LYCHEESECOND"]
 
 
 # The app Backup in the session of the person, that does what a click on "Erase and copy" does
