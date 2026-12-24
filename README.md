@@ -137,7 +137,7 @@ With the keyboard: type to search, the arrow keys choose a page, Enter opens it,
 
 ### Login, lock screen and themes
 
-A login screen of its own, in the colours of the last theme, with a choice of language, and a lock screen in the same style (**Super+L**). Choose a theme in Settings or Compass and the top bar, Dock, window frames, apps and wallpaper follow at once; every theme has a calm landscape in its own colours. Every theme also has a dark mode, with the landscape at night.
+A login screen of its own, in the colours of the last theme, with a choice of language and, when more people use the computer, a list of them (click, or the arrow keys; who logged in last is already chosen), and a lock screen in the same style (**Super+L**). Choose a theme in Settings or Compass and the top bar, Dock, window frames, apps and wallpaper follow at once; every theme has a calm landscape in its own colours. Every theme also has a dark mode, with the landscape at night.
 
 | Login screen | Lock screen |
 |---|---|

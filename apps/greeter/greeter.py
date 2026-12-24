@@ -8,6 +8,11 @@ person logging in, with a choice of language for the session.
 
     greeter.py           as LightDM's greeter
     greeter.py --demo    a window to try it in a normal session; the password is "demo"
+
+With --demo, LYCHEE_GREETER_PEOPLE="Anna,Bob" pretends there are these people.
+
+Who logged in last is kept in the cache of the user lightdm, and is chosen
+again the next time.
 """
 
 import os
@@ -101,6 +106,35 @@ def network_name():
     return name
 
 
+def last_user_file():
+    cache = os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache"
+    return Path(cache) / "lychee-greeter" / "last-user"
+
+
+def read_last_user():
+    try:
+        return last_user_file().read_text().strip()
+    except (OSError, UnicodeError):
+        return ""
+
+
+def write_last_user(name):
+    """Remembering is a convenience: logging in goes on when it cannot be written."""
+    try:
+        path = last_user_file()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(name + "\n")
+    except OSError as e:
+        print("last user not kept:", e, file=sys.stderr)
+
+
+def first_choice(users, hint, last):
+    """Who is chosen at the start: the one LightDM names, else who logged in
+    last, else the first person."""
+    names = [u["name"] for u in users]
+    return next((n for n in (hint, last) if n in names), names[0] if names else "")
+
+
 def clock_choice():
     """12 or 24 hours, as chosen last on the desktop, or "auto": as the
     language of the person logging in writes it."""
@@ -144,7 +178,8 @@ class Greeter(QObject):
         self._ld = None
         hint = ""
         if DEMO:
-            self._users = [{"name": os.environ.get("USER", "pi"), "label": os.environ.get("USER", "pi")}]
+            people = os.environ.get("LYCHEE_GREETER_PEOPLE") or os.environ.get("USER", "pi")
+            self._users = [{"name": p.strip(), "label": p.strip()} for p in people.split(",") if p.strip()]
         else:
             import gi
             gi.require_version("LightDM", "1")
@@ -159,13 +194,14 @@ class Greeter(QObject):
                 self._users.append({"name": u.get_name(), "label": u.get_display_name() or u.get_name(),
                                     "language": u.get_language() or ""})
             hint = self._ld.get_select_user_hint() or ""
-        first = hint or (self._users[0]["name"] if self._users else "")
         self._languages = available_languages()
-        self.chooseUser(first)
+        self.chooseUser(first_choice(self._users, hint, read_last_user()))
 
     # -- choosing ---------------------------------------------------------------
     @Slot(str)
     def chooseUser(self, name):
+        if self._busy:        # logging in: it stays this person
+            return
         self._user = name
         user = next((u for u in self._users if u["name"] == name), {})
         self.chooseLanguage(user.get("language") or system_language())
@@ -202,7 +238,8 @@ class Greeter(QObject):
         self._busy = False
         self.changed.emit()
         if ok:
-            print("would start session", SESSION, "in", self._language)
+            write_last_user(self._user)
+            print("would start session", SESSION, "for", self._user, "in", self._language)
             QTimer.singleShot(300, lambda: sys.exit(0))
         else:
             self.failed.emit(_("That password is not right. Try again."))
@@ -220,6 +257,7 @@ class Greeter(QObject):
         if self._ld.get_is_authenticated():
             if self._language:
                 self._ld.set_language(self._language)
+            write_last_user(self._user)     # first: LightDM stops us when the session starts
             try:
                 self._ld.start_session_sync(SESSION)
                 return

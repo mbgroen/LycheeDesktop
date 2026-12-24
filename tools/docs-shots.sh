@@ -161,7 +161,9 @@ for part in login setup; do
     sed -i 's|</openbox_config>|<windowRules><windowRule identifier="*" serverDecoration="no"><action name="ToggleFullscreen"/></windowRule></windowRules></openbox_config>|' $there/$part/rc.xml
     headless $there/$part
     if [ $part = login ]; then
-        python3 -B $code/apps/greeter/greeter.py --demo > $out/$part.log 2>&1 &
+        # English, whatever language the test Pi itself has
+        sed -i "s|/etc/default/locale|$there/no-locale|" $code/apps/greeter/greeter.py
+        LYCHEE_GREETER_PEOPLE="Anna,Bob,Carla" python3 -B $code/apps/greeter/greeter.py --demo > $out/$part.log 2>&1 &
     else
         python3 -B $code/apps/setup/setup.py --demo --step 3 > $out/$part.log 2>&1 &
     fi
