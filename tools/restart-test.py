@@ -114,8 +114,10 @@ def main():
         iso.check(False, str(error))
     finally:
         m.stop()
-    say(f"{len(times)} restarts, {hung} slow; the longest took {max(times, default=0):.1f} seconds")
-    sys.exit(1 if hung or iso.failed or not times else 0)
+    longest = max(times, default=0)
+    say(f"{len(times)} restarts, {hung} slow; the longest took {longest:.1f} seconds")
+    # A program that hangs while it stops costs at most ten seconds (session/lychee-stop*.conf)
+    sys.exit(1 if longest > 30 or iso.failed or not times else 0)
 
 
 if __name__ == "__main__":

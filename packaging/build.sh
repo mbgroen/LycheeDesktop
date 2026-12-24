@@ -84,7 +84,8 @@ rm -f "$share/session/lychee-keyring.conf"
 for unit in mpris-proxy xdg-document-portal; do
     install -D -m 644 "$src/session/lychee-stop.conf" "$root/usr/lib/systemd/user/$unit.service.d/lychee-stop.conf"
 done
-rm -f "$share/session/lychee-stop.conf"
+install -D -m 644 "$src/session/lychee-stop-printers.conf" "$root/usr/lib/systemd/system/cups-browsed.service.d/lychee-stop.conf"
+rm -f "$share/session/lychee-stop.conf" "$share/session/lychee-stop-printers.conf"
 
 # VNC on a PC (Settings → Remote access turns it on)
 install -D -m 644 "$src/session/lychee-vnc.service" "$pc/usr/lib/systemd/system/lychee-vnc.service"

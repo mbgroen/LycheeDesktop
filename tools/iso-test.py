@@ -357,8 +357,9 @@ def log_in(m):
     m.picture("desktop")
     calm(m, "desktop")
     check("nl_NL" in m.out_of("cat /etc/default/locale"), "in the chosen language")
-    stops = m.out_of("runuser -u tester -- env XDG_RUNTIME_DIR=/run/user/$(id -u tester) systemctl --user show -P TimeoutStopUSec mpris-proxy xdg-document-portal")
-    check(stops.split() == ["3s", "3s"], "a program that hangs does not hold up a restart (session/lychee-stop.conf)", stops)
+    stops = m.out_of("runuser -u tester -- env XDG_RUNTIME_DIR=/run/user/$(id -u tester) systemctl --user show -P TimeoutStopUSec mpris-proxy xdg-document-portal; "
+                     "systemctl show -P TimeoutStopUSec cups-browsed")
+    check(stops.split() == ["3s", "3s", "10s"], "a program that hangs does not hold up a restart (session/lychee-stop*.conf)", stops)
 
 
 # ---- the tests ----------------------------------------------------------------------

@@ -54,8 +54,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        nr: [1, 2, 3, 4, 5, 6]
-        console: ["--slow 10", "--slow 2.5"]
+        nr: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        console: ["--slow 9", "--slow 2.5"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -66,7 +66,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends qemu-system-x86 qemu-utils ovmf libarchive-tools
           sudo chmod 666 /dev/kvm
-      - run: python3 tools/restart-test.py iso/*.iso out --minutes 10 ${{ matrix.console }}
+      - run: python3 tools/restart-test.py iso/*.iso out --minutes 20 ${{ matrix.console }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
