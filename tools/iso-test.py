@@ -64,7 +64,7 @@ class Stop(Exception):
 class Machine:
     KEYS = {" ": "spc", "-": "minus", ".": "dot", "/": "slash", "\n": "ret"}
 
-    def __init__(self, out, disk, firmware, iso=None):
+    def __init__(self, out, disk, firmware, iso=None, extra=()):
         self.out, self.count = out, len(list(out.glob("*.png")))
         self.disk = disk
         for name in ("qmp", "serial"):
@@ -94,6 +94,7 @@ class Machine:
         if iso:     # as a USB stick, which is how it is meant
             command += ["-drive", f"file={iso},format=raw,if=none,id=stick,readonly=on",
                         "-device", "usb-storage,drive=stick,bootindex=1,removable=on"]
+        command += extra
         self.log = open(out / "qemu.log", "a")
         self.process = subprocess.Popen(command, stdout=self.log, stderr=self.log)
         self.qmp = self._connect("qmp").makefile("rw")

@@ -1,0 +1,41 @@
+name: Restart (temporary)
+on:
+  push:
+    branches: [fix/pc-stick-restart]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: restart
+  cancel-in-progress: true
+jobs:
+  restart:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        nr: [1, 2, 3, 4, 5, 6]
+        console: ["", "--console"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: iso
+          path: iso
+          run-id: 51452582337
+          github-token: ${{ github.token }}
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends qemu-system-x86 qemu-utils ovmf libarchive-tools
+          sudo chmod 666 /dev/kvm
+      - run: python3 tools/restart-test.py iso/*.iso out --minutes 20 ${{ matrix.console }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: restart-${{ matrix.nr }}${{ matrix.console }}
+          path: |
+            out/*.png
+            out/*.txt
+            out/*.log
+          retention-days: 7
