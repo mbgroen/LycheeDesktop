@@ -72,7 +72,11 @@ For a device you already have you can connect or disconnect it, give it another 
 
 ## Mouse and keyboard
 <!-- pages: input -->
-Set how fast the pointer moves and how quickly you must double-click, choose natural scrolling (as on a phone), swap the buttons for left-handed use, or, when there is a touchpad, turn on tap to click. For the keyboard: how soon and how fast a held key repeats. The keyboard **layout** is under *Language and region*.
+Set how fast the pointer moves and how quickly you must double-click, choose natural scrolling (as on a phone) and swap the buttons for left-handed use. For the keyboard: how soon and how fast a held key repeats. The keyboard **layout** is under *Language and region*.
+
+When there is a **touchpad**, it has its own speed and scrolling: tap to click (two fingers: right-click), tap and drag, how you right-click when you press it down, ignoring it while you type, and turning it off while a mouse is plugged in. Scroll with two fingers. Pinching to zoom works in apps that support it, such as the browser; swiping with three or four fingers to switch windows is not possible.
+
+**Keys for brightness, sound and media** on a laptop or keyboard work by themselves and show a short picture of what changed. The media keys control what is playing, such as Music or a video in the browser. The flight-mode key turns Wi-Fi and Bluetooth off and on again.
 
 ## Keyboard shortcuts
 <!-- pages: shortcuts -->

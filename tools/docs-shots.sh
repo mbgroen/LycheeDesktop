@@ -12,7 +12,7 @@
 # in English and in Dutch, into apps/<app>/help/images. "help-pictures" takes all of them.
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
-ALL="desktop desktop-icons compass shelf-search calendar quick-panel battery settings-battery settings-sleep themes dark high-contrast lock-screen login setup
+ALL="desktop desktop-icons compass shelf-search calendar quick-panel battery settings-battery settings-sleep settings-input keys themes dark high-contrast lock-screen login setup
      market market-updates pi-lab pi-lab-projects music
      settings settings-appearance settings-theme-editor settings-power settings-notifications settings-sound settings-bluetooth settings-accessibility
      settings-region settings-drives settings-backup settings-boot settings-performance settings-network settings-access settings-printers settings-users
@@ -138,6 +138,20 @@ if wanted battery || wanted settings-battery; then
         sleep 8
         app settings-battery 6 python3 -B $there/docs-settings.py $code power
         if wanted battery; then ipc quickpanel open; sleep 3; grab battery; ipc quickpanel close; fi
+        pkill_test "qs -p $code/shell"; pkill_test swayidle
+        kill $labwc; wait $labwc 2>/dev/null
+    )
+fi
+
+# The keys of a laptop, and the touchpad in Mouse and keyboard, on a pretend laptop
+if wanted settings-input || wanted keys; then
+    (
+        export LYCHEE_COMPUTER=laptop LYCHEE_BACKLIGHT_DIR=$there/backlight
+        mkdir -p $there/backlight/screen; echo 100 > $there/backlight/screen/max_brightness; echo 65 > $there/backlight/screen/brightness
+        headless $code/session/labwc
+        sleep 8
+        app settings-input 6 python3 -B $there/docs-settings.py $code input
+        if wanted keys; then ipc keys brightnessUp; sleep 0.6; grab keys; fi
         pkill_test "qs -p $code/shell"; pkill_test swayidle
         kill $labwc; wait $labwc 2>/dev/null
     )
