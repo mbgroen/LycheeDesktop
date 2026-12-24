@@ -111,7 +111,9 @@ A feature is not finished until its documentation is, in the same pull request:
   keys and clicks (two minutes; pictures in `shots/login/`).
 - `tools/sleep-test.sh [part…]` tests sleep and the lid off-screen with a pretend logind and UPower (a minute); real sleep by hand,
   followed by `ON=pc tools/sleep-real.sh start` and `show`; `… alarm` sleeps and wakes by itself (sudo: Terminal tab).
-- `ON=docker tools/<test>` runs an off-screen test in a container on this Mac (`tools/docker.sh start` first), when the Pi is in use.
+- `tools/screens-test.py` tests choosing and keeping the arrangement of screens (`apps/common/screens.py`) on this Mac; `ON=docker tools/screens-test.sh [part…]`
+  plugs pretend screens in and out of labwc. Docker's default 64 MB of shared memory crashes labwc with several screens; `tools/docker.sh` gives 1 GB.
+- `ON=docker tools/<test>` runs an off-screen test in a container on this Mac (`tools/docker.sh start` first), when the Pi is in use; `DOCKER_PORT=2223` before both: a container of your own.
 - `tools/power-test.sh` checks notifications, lock, idle and the power button
   off-screen; `tools/blank-test.sh` that a screen turned off comes back (never run
   `wlr-randr --output NOOP-1 --off` on the desktop: it ends the session).
@@ -134,6 +136,7 @@ A feature is not finished until its documentation is, in the same pull request:
 - The USB stick for PCs is in `installer/` (design: §5.5), built by `tools/build-iso.sh`. `.github/workflows/iso.yml` builds it and
   installs it in virtual machines (`tools/iso-test.py`) for a pull request that changes it and for a release; its screenshots are downloads of the run.
   A push cancels a run that is still busy. A new page or file of the stick only: `installer/live`, which `lychee-installed` removes again.
+- `tools/restart-test.py` restarts the stick many times in a virtual machine (Linux with KVM, so on GitHub) and looks what a slow restart waits for.
 - `tools/boot-look.sh` makes the pictures and fonts of the start menu and start picture of a PC (`boot/`, in Docker) after a change of the logo or landscape.
 
 ## Saving tokens

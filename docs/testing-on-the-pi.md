@@ -71,6 +71,8 @@ You see the test window on the Pi's screen, or over VNC.
 | The login screen with one, three and many people, light and dark: keys, clicks, who logged in last, what a screen reader gets, off-screen | `tools/login-test.sh` |
 | Notifications, lock screen, idle and power button, off-screen | `tools/power-test.sh` |
 | Sleep and the lid, with a pretend logind and UPower: every way to sleep, that the lock screen shows first, the lid with and without another screen, off-screen (a minute; or only the parts you name) | `tools/sleep-test.sh` |
+| External screens, off-screen: labwc plugs pretend screens in and out, with the windows, the lid, the lock screen, Super+P, Settings and the login screen (a minute and a half; or only the parts you name). Needs `wtype`: `ON=docker` has it, or take it along with `WTYPE=<file>` | `tools/screens-test.sh` |
+| Which arrangement and scale is chosen and kept, with pretend monitors, on this Mac | `tools/screens-test.py` |
 | A screen that was turned off always comes back; a virtual one (no monitor) stays on, off-screen | `tools/blank-test.sh` |
 | The Wastebasket on the desktop and in the Dock shows when it is full, off-screen | `tools/wastebasket-test.sh` |
 | Mail starts at someone's first login and later ones (the keyring is there), off-screen | `tools/keyring-test.sh` |

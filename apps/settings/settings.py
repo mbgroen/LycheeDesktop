@@ -5,7 +5,7 @@ The window is QML (qml/Main.qml). Settings that need root go through our
 helpers in /usr/libexec/lychee (lychee-system, lychee-access, lychee-time), which
 use raspi-config on a Pi, so Raspberry Pi OS stays in charge of how a setting is made, and
 lychee-config (the Debian way) on another computer.
-Screens are set with wlr-randr and kept with kanshi; mouse, keyboard and
+Screens are set with wlr-randr and kept with kanshi (apps/common/screens.py); mouse, keyboard and
 keyboard shortcuts go into the labwc settings through session/lychee-labwc;
 printers are CUPS, managed through the helper lychee-printers; shared folders are
 Samba, through lychee-share (sharing.py).
@@ -26,12 +26,13 @@ import threading
 import time
 from pathlib import Path
 
-from PySide6.QtCore import (QDateTime, QFileSystemWatcher, QLocale, QObject, QProcess, QProcessEnvironment, Property, Qt, QTimer,
+from PySide6.QtCore import (QCoreApplication, QDateTime, QFileSystemWatcher, QLocale, QObject, QProcess, QProcessEnvironment, Property, Qt, QTimer,
                             Signal, Slot)
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))   # shared with Pi Lab
 
+import screens   # noqa: E402
 import themes   # noqa: E402
 from accessibility import Accessibility   # noqa: E402
 from hardware import computer   # noqa: E402
@@ -630,58 +631,56 @@ class Look(QObject):
 
 
 class Screens(QObject):
-    """Screens through wlr-randr. A change is kept in the kanshi settings, one
-    profile per set of connected screens, so it comes back after a restart."""
+    """The screens, through apps/common/screens.py: what is set here is kept per set of
+    connected screens. What can leave you without a readable picture is first tried: without
+    "Keep" the old arrangement comes back."""
     changed = Signal()
     failed = Signal(str)
+    trialChanged = Signal()
+    TRIAL_SECONDS = 15
 
     def __init__(self):
         super().__init__()
         self._outputs = []
-        self._store = CONFIG / "screens.json"
+        self._left = 0           # seconds left to keep what is tried; 0: nothing is tried
+        self._before = []        # the arrangement to go back to
+        self._timer = QTimer(self, interval=1000)
+        self._timer.timeout.connect(self._tick)
+        QCoreApplication.instance().aboutToQuit.connect(self.undoTrial)
         self.refresh()
+
+    def _look(self):
+        """The screens now; one that is off only because the lid is closed is left out."""
+        now = screens.look()
+        off = screens.lid_off(now)
+        return [s for s in now if s["name"] not in off]
 
     @Slot()
     def refresh(self):
-        try:
-            data = json.loads(run("wlr-randr", "--json") or "[]")
-        except ValueError:
-            data = []
+        self._screens = self._look()
+        labels = {s["name"]: _("Built-in screen") if s["own"] else screens.label(s) for s in self._screens}
         outputs = []
-        for o in data:
-            if not o.get("enabled", True):
-                continue
-            virtual = o["name"].startswith(("NOOP", "HEADLESS"))
-            current = next((m for m in o.get("modes", []) if m.get("current")), None)
-            size = f"{current['width']}x{current['height']}" if current else ""
+        for s in self._screens:
+            twice = list(labels.values()).count(labels[s["name"]]) > 1
+            label = f"{labels[s['name']]} ({s['name']})" if twice else labels[s["name"]]
             modes, seen = [], set()
-            for m in o.get("modes", []):
-                label = f"{m['width']} × {m['height']}"
-                if label in seen:
-                    continue    # the same size at another refresh rate: keep the first (highest)
-                seen.add(label)
-                modes.append({"value": f"{m['width']}x{m['height']}@{m['refresh']:.3f}",
-                              "label": label + (" ★" if m.get("preferred") else "")})
-            if virtual:
-                modes = [{"value": s, "label": s.replace("x", " × ")} for s in VIRTUAL_SIZES]
-                current_value = size
-            else:
-                current_value = (f"{current['width']}x{current['height']}@{current['refresh']:.3f}"
-                                 if current else "")
-            name = " ".join(x for x in (o.get("make"), o.get("model")) if x and x != "Unknown")
-            # The size on the desktop: the resolution, turned and divided by the scale
-            w, h = (current["width"], current["height"]) if current else (1920, 1080)
-            if o.get("transform", "normal") in ("90", "270", "flipped-90", "flipped-270"):
-                w, h = h, w
-            scale = o.get("scale", 1.0) or 1.0
+            # The one in use comes first, so it is in the list also at a lower refresh rate
+            for mode in sorted(s["modes"], key=lambda m: m != s["mode"]):
+                width, height = screens.pixels(mode)
+                if (width, height) not in seen:     # else the same size at another refresh rate: keep the first (highest)
+                    seen.add((width, height))
+                    modes.append({"value": mode, "label": f"{width} × {height}" + (" ★" if mode == s["best"] and not s["free"] else "")})
+            modes.sort(key=lambda m: s["modes"].index(m["value"]))
+            value = s["mode"]
+            if s["virtual"]:
+                modes, value = [{"value": v, "label": v.replace("x", " × ")} for v in VIRTUAL_SIZES], value.split("@")[0]
+            width, height = screens.size(s)
+            fits = screens.fitting_scale(s, s["mode"])
             outputs.append({
-                "width": round(w / scale), "height": round(h / scale), "label": name or o["name"],
-                "name": o["name"], "virtual": virtual,
-                "title": _("No screen connected") if virtual else (name or o["name"]),
-                "mode": current_value, "modes": modes,
-                "scale": round(o.get("scale", 1.0), 2), "transform": o.get("transform", "normal"),
-                "x": o.get("position", {}).get("x", 0), "y": o.get("position", {}).get("y", 0),
-            })
+                "width": width, "height": height, "label": label, "name": s["name"], "virtual": s["virtual"], "on": s["on"],
+                "title": _("No screen connected") if s["virtual"] else label, "mode": value, "modes": modes,
+                "scale": round(s["scale"], 2), "transform": s["transform"], "x": s["x"], "y": s["y"],
+                "scales": [{"value": "%g" % v, "label": "%g %%" % (v * 100) + (" ★" if v == fits else "")} for v in screens.SCALES]})
         virtual = [o for o in outputs if o["virtual"]]
         if len(virtual) > 1:      # only in tests: several screens without a monitor
             for i, o in enumerate(virtual, 1):
@@ -689,119 +688,153 @@ class Screens(QObject):
         self._outputs = outputs
         self.changed.emit()
 
-    def _apply(self, name, *args):
-        result = subprocess.run(["wlr-randr", "--output", name, *args], capture_output=True, text=True)
-        if result.returncode != 0:
-            self.failed.emit(_("That did not work: %s") % (result.stderr.strip() or _("unknown error")))
+    # -- trying and keeping ----------------------------------------------------------
+    def _put(self, wanted, trial=True):
+        """Sets the screens. A trial is only kept after keepTrial()."""
+        before = self._look()
+        trial = trial and not all(s["virtual"] for s in before)     # over VNC there is always a picture
+        if trial and not self._left:
+            self._before = before
+        if trial:
+            # The shell must not put the old arrangement back in the meantime
+            try:
+                screens.TRIAL.write_text(json.dumps({"pid": os.getpid(), "key": screens.key_of(screens.look())}))
+            except OSError:
+                pass
+        problem = screens.put(wanted)
         self.refresh()
-        self._keep()
+        if problem:
+            self.failed.emit(_("That did not work: %s") % problem)
+        if trial and not self._left and (problem or all(screens.same(a, b) for a, b in zip(before, self._screens))):
+            self._end_trial()               # nothing changed, so nothing to ask
+        elif trial:
+            self._left = self.TRIAL_SECONDS
+            self._timer.start()
+            self.trialChanged.emit()
+        elif not self._left:
+            screens.keep(screens.look())
+            self.changed.emit()
+
+    def _tick(self):
+        self._left -= 1
+        if self._left <= 0:
+            self._left = 1
+            self.undoTrial()
+        else:
+            self.trialChanged.emit()
+
+    def _end_trial(self):
+        self._timer.stop()
+        self._left = 0
+        screens.TRIAL.unlink(missing_ok=True)
+        self.trialChanged.emit()
+
+    @Slot()
+    def keepTrial(self):
+        if self._left:
+            screens.keep(screens.look())
+            self._end_trial()
+            self.refresh()
+
+    @Slot()
+    def undoTrial(self):
+        if not self._left:
+            return
+        names = {s["name"] for s in self._look()}
+        if {s["name"] for s in self._before} == names:
+            screens.put(self._before)
+            self._end_trial()
+        else:                    # a screen came or went in the meantime
+            self._end_trial()
+            screens.settle()
+        self.refresh()
+
+    # -- one screen ------------------------------------------------------------------
+    def _change(self, name, trial=True, **change):
+        """One screen another way; the others stay against it."""
+        self.refresh()
+        old = next((s for s in self._screens if s["name"] == name), None)
+        if old is None:
+            return
+        new = {**old, **change}
+        (w, h), (w2, h2) = screens.size(old), screens.size(new)
+        wanted = []
+        for s in self._screens:
+            if s["name"] == name:
+                s = new
+            elif not screens.is_mirrored(self._screens):
+                # What stood to the right of it, or below, moves along
+                s = {**s, "x": s["x"] + w2 - w if s["x"] >= old["x"] + w else s["x"],
+                     "y": s["y"] + h2 - h if s["y"] >= old["y"] + h else s["y"]}
+            wanted.append(s)
+        self._put(wanted, trial)
 
     @Slot(str, str)
     def setMode(self, name, value):
         out = next((o for o in self._outputs if o["name"] == name), None)
-        if out is None:
-            return
-        if out["virtual"]:
-            if value in VIRTUAL_SIZES:
-                self._apply(name, "--custom-mode", value)
-        elif re.fullmatch(r"\d+x\d+@[\d.]+", value):
-            self._apply(name, "--mode", value + "Hz")
+        if out and any(m["value"] == value for m in out["modes"]):
+            self._change(name, mode=value + "@0.000" if out["virtual"] else value)
 
     @Slot(str, float)
     def setScale(self, name, scale):
         if 0.5 <= scale <= 3:
-            self._apply(name, "--scale", "%g" % scale)
+            self._change(name, scale=scale)
 
     @Slot(str, str)
     def setTransform(self, name, transform):
         if transform in ("normal", "90", "180", "270"):
-            self._apply(name, "--transform", transform)
+            self._change(name, transform=transform)
+
+    @Slot(str, bool)
+    def setOn(self, name, on):
+        """Use this screen or not. Never the last one that is on."""
+        self.refresh()
+        wanted = [{**s, "on": on} if s["name"] == name else s for s in self._screens]
+        if on:       # to the right of the others
+            right = max((s["x"] + screens.size(s)[0] for s in self._screens if s["on"] and s["name"] != name), default=0)
+            wanted = [{**s, "x": right, "y": 0} if s["name"] == name else s for s in wanted]
+        lit = [s for s in wanted if s["on"]]
+        if not lit:
+            self.changed.emit()
+            return
+        left, top = min(s["x"] for s in lit), min(s["y"] for s in lit)
+        self._put([{**s, "x": s["x"] - left, "y": s["y"] - top} if s["on"] else s for s in wanted])
 
     # -- several screens: where they are, mirroring, and the main screen ------------
     @Slot("QVariantList")
     def setPositions(self, places):
         """places: [{name, x, y}] in desktop pixels; all at once, so they never overlap halfway."""
-        names = {o["name"] for o in self._outputs}
-        args = []
-        for p in places:
-            if p.get("name") in names:
-                args += ["--output", p["name"], "--pos", "%d,%d" % (int(p["x"]), int(p["y"]))]
-        if not args:
-            return
-        wanted = {p["name"]: (int(p["x"]), int(p["y"])) for p in places if p.get("name") in names}
-        for _try in range(2):      # once more when labwc moved a screen while the others still moved
-            result = subprocess.run(["wlr-randr", *args], capture_output=True, text=True)
-            self.refresh()
-            if result.returncode != 0 or all(wanted[o["name"]] == (o["x"], o["y"]) for o in self._outputs
-                                             if o["name"] in wanted):
-                break
-        if result.returncode != 0:
-            self.failed.emit(_("That did not work: %s") % (result.stderr.strip() or _("unknown error")))
-        self._keep()
+        wanted = {p["name"]: {"x": int(p["x"]), "y": int(p["y"])} for p in places if p.get("name")}
+        self._put([{**s, **wanted.get(s["name"], {})} for s in self._look()], trial=False)
 
     @Slot(bool)
     def setMirror(self, on):
-        """Mirrored: every screen shows the same place. Not mirrored: side by side, left to right."""
-        if on:
-            self.setPositions([{"name": o["name"], "x": 0, "y": 0} for o in self._outputs])
-            return
-        x, places = 0, []
-        for o in sorted(self._outputs, key=lambda o: (o["name"] != self._main_name(), o["x"], o["name"])):
-            places.append({"name": o["name"], "x": x, "y": 0})
-            x += o["width"]
-        self.setPositions(places)
+        """Mirrored: every screen shows the same place. Not mirrored: side by side, as before."""
+        every, _now = screens.ways(self._look(), screens.read_store())
+        self._put(every["mirror" if on else "extend"])
 
-    def _mirrored(self):
-        return len(self._outputs) > 1 and len({(o["x"], o["y"]) for o in self._outputs}) == 1
+    @Slot()
+    def automatic(self):
+        """As for screens that were never connected before."""
+        main = next((s["name"] for s in self._look() if s["own"]), self._main_name())
+        self._put(screens.side_by_side([screens.fresh(s) for s in self._look()], main))
 
     def _main_name(self):
-        try:
-            name = (CONFIG / "main-screen").read_text().strip()
-        except OSError:
-            name = ""
-        names = [o["name"] for o in self._outputs]
-        if name in names:
-            return name
-        # none chosen: the screen at the top left, as the shell does
-        first = min(self._outputs, key=lambda o: (o["x"], o["y"]), default=None)
-        return first["name"] if first else ""
+        return screens.main_of(self._screens) if self._screens else ""
 
     @Slot(str)
     def setMain(self, name):
-        """The shell watches this file and moves the top bar, the Dock and the panels."""
-        if any(o["name"] == name for o in self._outputs):
-            CONFIG.mkdir(parents=True, exist_ok=True)
-            (CONFIG / "main-screen").write_text(name + "\n")
+        """The shell watches this choice and moves the top bar, the Dock and the panels."""
+        if any(s["name"] == name and s["on"] for s in self._screens):
+            screens.set_main(name)
+            if not self._left:
+                screens.keep(screens.look(), name)
             self.changed.emit()
 
-    def _keep(self):
-        """Writes the kanshi settings: every set of screens we have seen, as it was last set."""
-        try:
-            store = json.loads(self._store.read_text())
-        except (OSError, ValueError):
-            store = {}
-        key = ",".join(sorted(o["name"] for o in self._outputs))
-        store[key] = [{k: o[k] for k in ("name", "virtual", "mode", "scale", "transform", "x", "y")}
-                      for o in self._outputs]
-        CONFIG.mkdir(parents=True, exist_ok=True)
-        self._store.write_text(json.dumps(store, indent=2))
-        lines = ["# Written by Lychee Settings; changes here are overwritten.", ""]
-        for outputs in store.values():
-            lines.append("profile {")
-            for o in outputs:
-                mode = ("--custom " + o["mode"]) if o["virtual"] else (o["mode"] + "Hz")
-                lines.append(f'    output "{o["name"]}" enable mode {mode} position {o["x"]},{o["y"]}'
-                             f' scale {o["scale"]:g} transform {o["transform"]}')
-            lines += ["}", ""]
-        conf = Path.home() / ".config" / "kanshi" / "config"
-        conf.parent.mkdir(parents=True, exist_ok=True)
-        conf.write_text("\n".join(lines))
-        # kanshi reads its settings again, or starts when it was not running
-        QProcess.startDetached("sh", ["-c", "pkill -HUP -x kanshi || exec kanshi >/dev/null 2>&1"])
-
     outputs = Property("QVariantList", lambda self: self._outputs, notify=changed)
-    mirrored = Property(bool, _mirrored, notify=changed)
+    mirrored = Property(bool, lambda self: screens.is_mirrored(self._screens), notify=changed)
     main = Property(str, _main_name, notify=changed)
+    trial = Property(int, lambda self: self._left, notify=trialChanged)
 
 
 class Input(QObject):

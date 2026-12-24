@@ -99,6 +99,13 @@ The computer **sleeps** from Compass, the quick panel, the power button, after a
 |---|
 | ![Settings: sleep and the lid](docs/screenshots/settings-sleep.png) |
 
+### More screens
+
+Plug in a monitor, a projector or a dock and it works at once, next to your own screen and with text of a fitting size, also on a 4K screen. In **Settings → Screens** you drag the screens to where they stand, choose the main one, mirror them or turn one off. Your arrangement is remembered for each set of screens, so at home, at work and with a projector it can be different. A change you cannot read goes back by itself after 15 seconds. **Super+P**, or the screen key of a laptop, switches between side by side, the same on every screen, only the other screen and only your own. When you unplug a screen, its windows come to the one that is left.
+
+| ![Settings: two screens](docs/screenshots/settings-screens.png) |
+|---|
+
 ### Laptop keys and touchpad
 
 The keys for brightness, sound, media and flight mode work, and a short picture shows what changed. The media keys control whatever plays: Music, a video in the browser, VLC. **Mouse and keyboard** has settings of its own for a touchpad: tap to click and drag, right-click with two fingers or in the corner, scrolling direction and speed, ignoring it while you type, and off while a mouse is plugged in. Swiping with three or four fingers is not possible (labwc, the window manager, cannot do that); pinch to zoom works in apps that support it.

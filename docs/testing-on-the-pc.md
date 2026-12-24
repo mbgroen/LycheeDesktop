@@ -98,6 +98,7 @@ The second one asks for the sudo password, so run it in a Terminal tab. On a PC 
 | `tools/pcconfig-test.py` | The system settings the Debian way and who VNC lets in, in a pretend system on this Mac |
 | `tools/netmove-test.py` | Moving the network to NetworkManager, in a pretend system on this Mac |
 | `tools/iso-test.py` | The installer on the USB stick, in a virtual machine: with Secure Boot, with a BIOS, next to another system, and with simple graphics. GitHub runs it for every release and for a pull request that changes the installer (Actions → Installer for PCs; its pictures of the screen are downloads of the run) |
+| `tools/restart-test.py` | Restarts the stick many times in a row in a virtual machine, after one installation, and looks what a slow restart waits for. Needs Linux with KVM (`docs/technical-design.md` §5.5) |
 | `tools/vm-screen.py` | Looks at the screen of a virtual machine through VNC, clicks and types: for trying the ISO by hand |
 
 ### Sleep and the lid, by hand
@@ -122,6 +123,19 @@ The second one asks for the sudo password, so run it in a Terminal tab. On a PC 
 
 The kernel log says `xHC error in resume … Reinit` for the USB 3 chip: it starts that chip again by itself. USB devices after waking were not tried.
 
+### External screens, by hand
+
+`tools/screens-test.sh` uses pretend screens. They have no maker, size or list of resolutions, so real monitors are tried by someone at the laptop.
+
+1. Connect a monitor. Within two seconds the desktop goes on there, to the right of the laptop; the top bar and Dock stay on the laptop. Text has a normal size on both.
+2. In Settings → Screens, drag the monitor to the left, make it the main screen and unplug it. Everything is on the laptop, windows too. Plug it in again: it is as you arranged it. Also after logging out and in, and on another connector or through a dock.
+3. Connect another monitor or a television: it gets an arrangement of its own, and the first one still has yours.
+4. Choose another resolution and wait: after 15 seconds the old one is back. Choose it again and press *Keep*.
+5. Press **Super+P** (or the screen key) four times: mirrored, only the monitor, only the laptop, side by side. In *only the monitor*, unplug it: the laptop's screen comes on.
+6. With the monitor connected, close the lid and open it, and unplug the monitor with the lid closed (*Sleep and the lid*, steps 4 and 5).
+7. Lock the screen and plug the monitor in and out: both stay locked and the password works.
+8. Log out, close the lid with the monitor connected: the login screen comes on the monitor.
+
 ### Keys and touchpad, by hand
 
 `tools/keys-test.sh` uses a pretend keyboard, so the real keys and the touchpad are tried by someone at the laptop.
@@ -135,7 +149,7 @@ The kernel log says `xHC error in resume … Reinit` for the USB 3 chip: it star
 
 ### The off-screen tests in Docker
 
-When the test computers are in use, the off-screen tests also run in a container on this Mac: `tools/docker.sh start`, then for example `ON=docker tools/sleep-test.sh` or `ON=docker tools/power-test.sh`. It has no systemd, sudo or graphics chip, so it does not replace a test on a real computer.
+When the test computers are in use, the off-screen tests also run in a container on this Mac: `tools/docker.sh start`, then for example `ON=docker tools/sleep-test.sh` or `ON=docker tools/power-test.sh`. `DOCKER_PORT=2223` before both gives a container of your own when another session uses the first. It has no systemd, sudo or graphics chip, so it does not replace a test on a real computer.
 
 ### The tools on a PC
 
