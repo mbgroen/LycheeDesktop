@@ -9,6 +9,8 @@
 #   tools/sleep-test.sh lid docked  only these: ways idle lid docked never locks
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
+pi '[ $(command -v wtype grim wlr-randr | wc -l) = 3 ]' || {
+    echo "wtype, grim or wlr-randr is missing there (a fresh install?): sudo apt install wtype grim wlr-randr" >&2; exit 1; }
 there="$(pi 'mktemp -d /tmp/lychee-sleep.XXXXXX')"
 trap 'pi "rm -rf $there"' EXIT
 pi "mkdir -p $there/code"
