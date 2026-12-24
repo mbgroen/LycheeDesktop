@@ -9,6 +9,7 @@ setting), AirPlay speakers included. The window is QML (qml/Main.qml); the parts
     library.py   your own music, by album
     dlna.py      media servers on the network
     speakers.py  the speaker it plays on, and its volume
+    mpris.py     the media keys (MPRIS)
 """
 
 import sys
@@ -20,6 +21,7 @@ sys.path.insert(0, str(HERE.parent / "common"))
 from lychee_app import Theme, load_window, make_app, run_app   # noqa: E402
 from dlna import Network   # noqa: E402
 from library import Library   # noqa: E402
+from mpris import Mpris   # noqa: E402
 from player import Player   # noqa: E402
 from radio import Radio   # noqa: E402
 from speakers import Speakers   # noqa: E402
@@ -27,8 +29,10 @@ from speakers import Speakers   # noqa: E402
 
 def main():
     app = make_app("Music", "lychee-music", HERE / "music.svg")
+    player = Player()
+    app._mpris = Mpris(player)     # for the media keys
     engine = load_window(app, HERE / "qml" / "Main.qml", {
-        "theme": Theme(), "player": Player(), "radio": Radio(), "library": Library(),
+        "theme": Theme(), "player": player, "radio": Radio(), "library": Library(),
         "network": Network(), "speakers": Speakers(),
     })
     return run_app(app, engine)

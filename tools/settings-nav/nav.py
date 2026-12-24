@@ -204,7 +204,7 @@ def walk(app, engine):
             return found
         for key_, here, gone in (("boot", "Picture while starting", ("Try first", "Bootloader", "Extra hardware")),
                                  ("backup", "Backup drive", ("Whole system",)),
-                                 ("input", "Tap to click", ("Mouse",))):
+                                 ("input", "Tap to click", ("Mouse and touchpad",))):
             click("page-" + key_)
             pump(1)
             seen = texts()

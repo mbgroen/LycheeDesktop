@@ -41,6 +41,13 @@ DEFAULTS = {
     "naturalScroll": False,
     "leftHanded": False,
     "tap": True,                # tap the touchpad to click
+    "touchpadSpeed": 0.0,       # pointer speed and natural scrolling of a touchpad: its own
+    "touchpadNaturalScroll": False,
+    "tapAndDrag": True,         # tap, then hold and move to drag
+    "clickMethod": "clickfinger",   # right-click: two fingers, or "buttonAreas" (bottom right)
+    "scrollSpeed": 1.0,         # of a touchpad
+    "typingPause": True,        # the touchpad waits while you type
+    "offWithMouse": False,      # the touchpad is off while a mouse is plugged in
     "doubleClickTime": 500,     # milliseconds
     "repeatDelay": 600,         # milliseconds before a held key repeats
     "repeatRate": 25,           # repeats per second
@@ -54,14 +61,23 @@ def choices():
     except (OSError, ValueError):
         saved = {}
     out = dict(DEFAULTS)
+    # Before there were settings of their own for the touchpad, those of the mouse were its too
+    for mouse, pad in (("pointerSpeed", "touchpadSpeed"), ("naturalScroll", "touchpadNaturalScroll")):
+        if mouse in saved:
+            saved.setdefault(pad, saved[mouse])
     for key, default in DEFAULTS.items():
         value = saved.get(key)
-        if isinstance(default, bool):
+        if isinstance(default, str):
+            if value == "buttonAreas" or value == "clickfinger":
+                out[key] = value
+        elif isinstance(default, bool):
             if isinstance(value, bool):
                 out[key] = value
         elif isinstance(value, (int, float)) and not isinstance(value, bool):
             out[key] = type(default)(value)
     out["pointerSpeed"] = max(-1.0, min(1.0, out["pointerSpeed"]))
+    out["touchpadSpeed"] = max(-1.0, min(1.0, out["touchpadSpeed"]))
+    out["scrollSpeed"] = max(0.25, min(3.0, out["scrollSpeed"]))
     out["doubleClickTime"] = max(200, min(1000, out["doubleClickTime"]))
     out["repeatDelay"] = max(150, min(1500, out["repeatDelay"]))
     out["repeatRate"] = max(5, min(60, out["repeatRate"]))
@@ -196,7 +212,18 @@ def main():
                     f"      <naturalScroll>{yes(c['naturalScroll'])}</naturalScroll>\n"
                     f"      <leftHanded>{yes(c['leftHanded'])}</leftHanded>\n"
                     f"      <pointerSpeed>{c['pointerSpeed']:.2f}</pointerSpeed>\n"
+                    "    </device>\n"
+                    # A touchpad takes only this profile, not "default" too
+                    "    <device category=\"touchpad\">\n"
+                    f"      <naturalScroll>{yes(c['touchpadNaturalScroll'])}</naturalScroll>\n"
+                    f"      <leftHanded>{yes(c['leftHanded'])}</leftHanded>\n"
+                    f"      <pointerSpeed>{c['touchpadSpeed']:.2f}</pointerSpeed>\n"
                     f"      <tap>{yes(c['tap'])}</tap>\n"
+                    f"      <tapAndDrag>{yes(c['tapAndDrag'])}</tapAndDrag>\n"
+                    f"      <clickMethod>{c['clickMethod']}</clickMethod>\n"
+                    f"      <scrollFactor>{c['scrollSpeed']:.2f}</scrollFactor>\n"
+                    f"      <disableWhileTyping>{yes(c['typingPause'])}</disableWhileTyping>\n"
+                    f"      <sendEventsMode>{'disabledOnExternalMouse' if c['offWithMouse'] else 'yes'}</sendEventsMode>\n"
                     "    </device>\n"
                     "  </libinput>\n"
                     "</labwc_config>", 1)

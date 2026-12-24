@@ -20,10 +20,16 @@ Singleton {
     readonly property bool none: !sink || sink.name === "auto_null" || hidden
     readonly property string deviceName: none ? I18n.tr("No speakers") : (sink.description || sink.nickname || sink.name)
 
+    // The microphone that is listened to, for the key that turns it off (LaptopKeys.qml)
+    readonly property var source: Pipewire.defaultAudioSource
+    readonly property bool microphone: source !== null && source.audio !== null
+    readonly property bool micMuted: microphone ? source.audio.muted : false
+    function toggleMicMute() { if (microphone) source.audio.muted = !source.audio.muted; }
+
     // Every speaker is tracked: Pipewire only fills in volume and mute for tracked
     // objects, and a node's properties (where the AirPlay mark below lives) only
     // too. A node in both lists is fine; a tracker counts the objects it binds.
-    PwObjectTracker { objects: [root.sink].concat(root.sinks) }
+    PwObjectTracker { objects: [root.sink, root.source].concat(root.sinks) }
 
     function setVolume(v) {
         if (!ready) return;

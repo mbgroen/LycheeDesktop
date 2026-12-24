@@ -7,6 +7,7 @@
 #   tools/settings-shot.sh users         the page --users (any page key of Settings)
 #   tools/settings-shot.sh overview      the overview Settings starts with
 #   tools/settings-shot.sh printers 15   wait 15 seconds instead of 9 before the picture
+#   LYCHEE_COMPUTER=laptop tools/settings-shot.sh input   on a pretend computer
 #
 # Prints the path of the picture in shots/, and only the errors of Settings.
 set -euo pipefail
@@ -19,6 +20,8 @@ out="$REPO_DIR/shots/settings-$page-$(date +%Y%m%d-%H%M%S).png"
 
 pi "bash -s" <<EOF
 export HOME=\$(mktemp -d) XDG_RUNTIME_DIR=\$(mktemp -d)
+# A pretend computer (apps/common/hardware.py)
+export LYCHEE_COMPUTER=${LYCHEE_COMPUTER:-}
 unset DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY DISPLAY
 chmod 700 "\$XDG_RUNTIME_DIR"
 # The Sound page shows the real speakers: it only reads them
