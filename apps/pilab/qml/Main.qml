@@ -246,6 +246,7 @@ AppWindow {
                 anchors.right: parent.right
                 anchors.top: parent.top
                 anchors.margins: 18
+                anchors.topMargin: 8
                 spacing: 12
 
                 // Name, and what it measures right now
@@ -495,6 +496,7 @@ AppWindow {
                     visible: !codeCard.showCode
                     anchors.fill: parent
                     anchors.margins: 18
+                    anchors.topMargin: 8
                     verticalAlignment: Text.AlignVCenter
                     wrapMode: Text.WordWrap
                     lineHeight: 1.3
@@ -561,6 +563,7 @@ AppWindow {
     Interfaces {
         anchors.fill: parent
         anchors.margins: 18
+        anchors.topMargin: 8
         visible: win.page === "interfaces"
         page: win.page
         onPagePicked: v => win.page = v
@@ -570,6 +573,7 @@ AppWindow {
     Projects {
         anchors.fill: parent
         anchors.margins: 18
+        anchors.topMargin: 8
         visible: win.page === "projects"
         page: win.page
         onPagePicked: v => win.page = v
