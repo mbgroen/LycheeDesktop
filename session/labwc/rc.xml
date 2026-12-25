@@ -10,8 +10,9 @@
   <theme>
     <!-- Lychee window frames, made by lychee-theme in ~/.local/share/themes/Lychee -->
     <name>Lychee</name>
-    <!-- App icons in the title bars: the colourful Raspberry Pi ones -->
-    <icon>PiXtrix</icon>
+    <!-- App icons in the title bars: our own (session/labwc/icons) on top of the
+         colourful Raspberry Pi ones; lychee-labwc makes this icon theme -->
+    <icon>Lychee-apps</icon>
     <titlebar>
       <layout>icon:iconify,max,close</layout>
     </titlebar>

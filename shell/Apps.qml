@@ -25,6 +25,8 @@ Singleton {
         "lychee-market":     { name: I18n.tr("Market"),      icon: Icons.store,    tint: "#6A6FD8", words: words("apps install software market store packages updates") },
         "lychee-backup":     { name: I18n.tr("Backup"),      icon: Icons.disks,    tint: "#C9822B", words: words("backup copy restore home folder usb clone sd card ssd whole system") },
         "lychee-drives":     { name: I18n.tr("Drives"),      icon: Icons.drive,    tint: "#2B8C8C", words: words("drives usb stick disk memory card eject format storage name rename partition health") },
+        "org.gnome.FileRoller": { name: I18n.tr("Archive manager"), icon: Icons.archive, tint: "#A9744F", words: words("archive zip unzip pack unpack extract compress tar 7z rar file roller") },
+        "lxtask":            { name: I18n.tr("Task manager"), icon: Icons.pulse,    tint: "#3F8F5F", words: words("task manager processes running apps stop busy memory processor lxtask") },
         "lychee-settings":   { name: I18n.tr("Settings"),    icon: Icons.sliders,  tint: "#5B6072", words: words("settings preferences control centre screen resolution theme language keyboard name login") }
     })
 

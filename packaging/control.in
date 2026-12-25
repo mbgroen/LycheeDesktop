@@ -60,7 +60,7 @@ Depends: lychee-pi (= @VERSION@) | lychee-pc (= @VERSION@),
  nemo,
  nemo-fileroller,
  cinnamon-l10n
-Provides: gnome-disk-utility
+Provides: gnome-disk-utility, yelp, inxi
 Breaks: lychee-pi (<< 1.21.0~~)
 Replaces: lychee-pi (<< 1.21.0~~)
 Recommends: gstreamer1.0-libav,

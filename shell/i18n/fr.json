@@ -285,5 +285,9 @@
   "Only the other screens": "Les autres écrans seuls",
   "Backup": "Sauvegarde",
   "backup copy restore home folder usb clone sd card ssd whole system": "sauvegarde copie restaurer dossier personnel usb cloner carte sd ssd système complet",
-  "drives usb stick disk memory card eject format storage name rename partition health": "lecteurs clé usb disque carte mémoire éjecter formater stockage nom renommer partition santé"
+  "drives usb stick disk memory card eject format storage name rename partition health": "lecteurs clé usb disque carte mémoire éjecter formater stockage nom renommer partition santé",
+  "Archive manager": "Gestionnaire d’archives",
+  "archive zip unzip pack unpack extract compress tar 7z rar file roller": "archive zip compresser décompresser extraire",
+  "Task manager": "Gestionnaire des tâches",
+  "task manager processes running apps stop busy memory processor lxtask": "gestionnaire des tâches processus applications en cours arrêter mémoire processeur"
 }

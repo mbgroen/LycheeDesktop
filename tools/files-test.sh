@@ -23,8 +23,9 @@ export HOME=$there/home XDG_RUNTIME_DIR=$there/run XDG_CURRENT_DESKTOP=Lychee:la
 unset DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY DISPLAY XDG_CONFIG_HOME XDG_DATA_HOME AT_SPI_BUS_ADDRESS
 mkdir -p $there/out $HOME/.config/lychee; mkdir -m 700 $XDG_RUNTIME_DIR
 . $there/files-env.sh || exit 1
+python3 -B $LYCHEE_DIR/session/lychee-labwc    # as at login: also the icons of the title bars
 timeout -k 5 110 dbus-run-session -- bash -c '
-    WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER=pixman labwc -C $LYCHEE_DIR/session/labwc >/dev/null 2>&1 & labwc=$!
+    WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER=pixman labwc -C $HOME/.config/lychee/labwc >/dev/null 2>&1 & labwc=$!
     for i in $(seq 30); do d=$(ls $XDG_RUNTIME_DIR | grep -m1 "^wayland-[0-9]*$"); [ -n "$d" ] && break; sleep 0.2; done
     export WAYLAND_DISPLAY=$d QT_QPA_PLATFORM=wayland GDK_BACKEND=wayland
     dbus-update-activation-environment --all

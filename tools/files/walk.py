@@ -9,6 +9,7 @@ from pathlib import Path
 import gi
 gi.require_version("Atspi", "2.0")
 from gi.repository import Atspi, Gio, GLib
+from PySide6.QtGui import QImage
 
 there, home = Path(os.environ["there"]), Path.home()
 code = Path(os.environ["LYCHEE_DIR"])
@@ -77,6 +78,12 @@ def picture(name):
     subprocess.run(["grim", there / "out" / f"files-{name}.png"])
 
 
+def folder_tiles(name):
+    """Pixels in the colour of the folder in the Dock, in the upper half of a picture (so not the Dock)."""
+    image = QImage(str(there / "out" / f"files-{name}.png"))
+    return sum(image.pixelColor(x, y).name() == "#4f7bd9" for y in range(image.height() // 2) for x in range(image.width()))
+
+
 def theme(name, mode):
     """As Settings does: the shell sees the files and changes the theme."""
     before = shell("gsettings", "get", "org.gnome.desktop.interface", "gtk-theme")
@@ -129,6 +136,7 @@ check("Files is first in the standard Dock", wait(lambda: ipc("dock", "list").st
 start("nemo", str(home))
 check("a folder opens", bool(wait(windows)))
 picture("home")
+check("the title bar has the folder of the Dock", folder_tiles("home") > 40)
 window = windows()[0]
 check("the menu bar is hidden", len(items(window, ["menu bar"])), 0)
 start("nemo", "trash:///")

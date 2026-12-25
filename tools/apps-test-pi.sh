@@ -117,11 +117,12 @@ PY
 # state too, as after a real update
 bring() {
     new="$(sim apt-get -s install lychee-desktop lychee-pi | awk '$1 == "Inst" && $3 !~ /^\[/ && $2 !~ /^lychee-/ { print $2 }')"
+    : > "$S/marks"    # nothing to bring where Nemo is installed
     for p in $new; do
         sim apt-cache show --no-all-versions "$p" | sed '/^Package:/a Status: install ok installed'; echo
-        printf 'Package: %s\nArchitecture: arm64\nAuto-Installed: 1\n\n' "${p%%:*}" >> "$W/marks"
-    done > "$W/brought"
-    cat "$W/brought" >> "$S/status"; cat "$W/marks" >> "$S/extended"; rm -f "$W/marks"
+        printf 'Package: %s\nArchitecture: arm64\nAuto-Installed: 1\n\n' "${p%%:*}" >> "$S/marks"
+    done > "$S/brought"
+    cat "$S/brought" >> "$S/status"; cat "$S/marks" >> "$S/extended"
 }
 
 # Every way to update brings lychee-pi and removes nothing
@@ -199,6 +200,8 @@ fresh() {
         echo "$new" | grep -qx "$p" || missing="$missing $p"
     done
     echo "$new" | grep -qx gnome-disk-utility && no "a new install brings GNOME Disks along" || ok "a new install leaves out GNOME Disks"
+    echo "$new" | grep -qx yelp && no "a new install brings the help of GNOME along" || ok "a new install leaves out the help of GNOME"
+    echo "$new" | grep -qx inxi && no "a new install brings inxi along" || ok "a new install leaves out inxi"
     [ -z "$missing" ] && ok "a new install brings lychee-pi, Files, the basic apps and the Pi's packages" || no "a new install does not bring:$missing"
 }
 
