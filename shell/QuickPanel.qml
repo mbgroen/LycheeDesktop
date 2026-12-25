@@ -796,7 +796,7 @@ PanelWindow {
                 // ---------- Settings, lock, log out, restart, turn off ----------
                 Rectangle {
                     width: parent.width
-                    height: 76
+                    height: root.confirm !== null ? Math.max(76, ask.implicitHeight + 20) : 76
                     radius: 16
                     color: Theme.subtle
 
@@ -870,11 +870,15 @@ PanelWindow {
 
                     // "Are you sure?"
                     Column {
+                        id: ask
                         visible: root.confirm !== null
                         anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; margins: 14 }
                         spacing: 8
                         Text {
-                            width: parent.width; elide: Text.ElideRight
+                            // two lines in a long language: the box is high enough for them
+                            width: parent.width; wrapMode: Text.WordWrap
+                            maximumLineCount: 2; elide: Text.ElideRight
+                            fontSizeMode: Text.Fit; minimumPixelSize: 9
                             text: root.confirm ? root.confirm.question : ""
                             color: Theme.ink
                             font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold }

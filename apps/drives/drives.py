@@ -174,12 +174,14 @@ class Drives(QObject):
             return
         self._busy = {"id": drive_id, "what": what}
         self.changed.emit()
+        # Only a built-in disk asks for a password; refused then means: none was given
+        asked = any(d["id"] == drive_id and d["internal"] for d in self._list)
 
         def work():
             try:
                 self._finished.emit(what, "", job() or "")
             except DriveError as e:
-                self._finished.emit(what, e.code, e.text)
+                self._finished.emit(what, "cancelled" if asked and e.declined else e.code, e.text)
             except Exception as e:           # never leave the window waiting
                 self._finished.emit(what, "other", str(e))
         threading.Thread(target=work, daemon=True).start()
