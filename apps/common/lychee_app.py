@@ -268,9 +268,11 @@ class Design(QObject):
         self._text = 1.0          # Settings → Appearance → Text size
         self._still = False       # Settings → Accessibility → Less motion: the times are 0
         self._dark = False
+        self._high = False        # Settings → Accessibility → High contrast
         self._palette = themes.palette(THEMES["Lychee"])
 
     isDark = Property(bool, lambda self: self._dark, notify=changed)
+    highContrast = Property(bool, lambda self: self._high, notify=changed)
     textScale = Property(float, lambda self: self._text, notify=changed)
     for _key in themes.palette(THEMES["Lychee"]):
         vars()[_key] = Property(str, lambda self, k=_key: self._palette[k], notify=changed)
@@ -338,9 +340,9 @@ class Theme(Design):
 
     def _mix(self):
         c = self._colours
-        self._dark = c["mode"] == "dark"
+        self._dark, self._high = c["mode"] == "dark", c.get("contrast") == "high"
         self._palette = themes.palette({"accent": c["accent"], "dark": c["deep"], "soft": c["soft"]},
-                                       self._dark, c.get("contrast") == "high")
+                                       self._dark, self._high)
         self._palette.update({k: c[k] for k in ("dark", "soft", "deep")})    # as lychee-theme made them
 
 

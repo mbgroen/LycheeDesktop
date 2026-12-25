@@ -440,7 +440,7 @@ Apps get the theme through the system settings for the GTK and icon theme (`lych
 | What | Names |
 |---|---|
 | Letters | `textTiny` 12, `textSmall` 13, `textHint` 14, `textBody` 15, `textLarge` 17, `textTitle` 22, `textDisplay` 30, times the text size of Settings |
-| Corners | `radiusSmall` 10, `radiusControl` 14, `radiusCard` 18, `radiusPanel` 24; a button is round at its ends |
+| Corners | `radiusSmall` 10, `radiusControl` 14, `radiusCard` 18, `radiusPanel` 24, `radiusWindow` 18; a button is round at its ends |
 | Height | `heightCompact` 32 in a list, `heightControl` 40 for buttons, choices and fields, `heightField` 44 |
 | Movement | `fast` 120, `normal` 200, `slow` 320 milliseconds; all 0 with *Less motion* |
 | Colours | `ink`, `muted`, `faint` for text; `window`, `card`, `subtle`, `field`, `hover`, `line` for surfaces; `accent`, `deep`, `dark`, `soft` of the theme; `ok`, `warn`, `danger` (and `…Soft`) and `alarm` for what is good or wrong (in the shell `inkMuted`, `inkFaint`, `accentDeep`, `accentDark`, `accentSoft`) |
@@ -458,7 +458,17 @@ A neutral colour takes a little of the theme along: `["#FFFFFF", 0.4]` is white 
 
 The file windows are those of the system (the file chooser portal, `apps/settings/filewindow.py`). `tools/themes-test.sh` tests all of it.
 
-**Windows.** The title bar runs from the soft theme colour into the colour of the window (a gradient in the labwc theme). In Settings, Market and Music the list on the left lies on the window and only the page is a card. Settings gives every category a colour of its own, shown as small tiles (`IconTile.qml`, the `tint` in `categories`); Market gives an app without a picture a coloured tile with its first letter.
+**Windows** (2.0.0-rc.10). The title bar runs from the soft theme colour into the colour of the window (a gradient in the labwc theme), with the icon and the name on the left. That is the only place with the name of the app: a page starts with its own heading, and the help button is at its top right.
+
+A window of a Lychee app has four round corners. labwc rounds only the two of the title bar; the two at the bottom are drawn by the app. Every app and the help use `apps/common/qml/AppWindow.qml` for that: a see-through window that paints its own background, with `corner` as its radius. What covers a whole window, such as a dimmed background, uses `corner` too. The corners are square when the window fills the screen. Three things in labwc belong to it:
+
+- There is no line around a window (`border.width` 0 in `themerc`), since that would be square at the bottom. With high contrast there is one of 2, in the text colour, and the corners at the bottom are square.
+- labwc draws no shadow in the open corners at the bottom, so `AppWindow` adds a little, which fades towards the tip. A window in the background has a shadow as large as the active one, only lighter: with a small one labwc leaves gaps in the corners at the top.
+- A window on a half or a quarter of the screen keeps its round corners, because there is space around it. `notifyClient` is `never` in `rc.xml`; otherwise labwc makes the ones at the top square.
+
+Windows of other programs (Files, Terminal) have the same title bar and stay square at the bottom; Chromium draws its own frame.
+
+In Settings, Market and Music the list on the left lies on the window and only the page is a card. Settings gives every category a colour of its own, shown as small tiles (`IconTile.qml`, the `tint` in `categories`); Market gives an app without a picture a coloured tile with its first letter.
 
 A sixth theme is easy to add, because a theme is nothing more than a set of colours plus a wallpaper.
 

@@ -3,7 +3,7 @@ import "../../common/qml"
 import QtQuick.Window
 
 // Pi Lab: the 40-pin header on the left, the chosen pin and example code on the right.
-Window {
+AppWindow {
     id: win
 
     width: 960
@@ -12,10 +12,6 @@ Window {
     minimumHeight: 540
     visible: true
     title: "Pi Lab"
-    color: theme.window
-    // Colours for the standard controls (text fields, spin boxes, scroll bars), light or dark
-    palette { window: theme.window; windowText: theme.ink; base: theme.card; text: theme.ink; button: theme.field
-              buttonText: theme.ink; highlight: theme.accent; highlightedText: "white"; placeholderText: theme.faint; mid: theme.track }
 
     readonly property color ink: theme.ink
     readonly property color muted: theme.muted
@@ -86,7 +82,7 @@ Window {
     // ---- page ---------------------------------------------------------------
     HelpButton {
         x: 18 + 10 + caption.width + 8    // right of the tabs on each page
-        y: 18 + 10
+        y: 8 + 10
         z: 1
         page: win.page
     }
@@ -94,6 +90,7 @@ Window {
     Item {
         anchors.fill: parent
         anchors.margins: 18
+        anchors.topMargin: 8
 
         // ---- the header with 40 pins ---------------------------------------
         Rectangle {

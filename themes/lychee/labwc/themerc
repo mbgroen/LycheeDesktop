@@ -9,16 +9,18 @@ window.active.title.bg.colorTo: @WINDOW@
 window.inactive.title.bg.color: @UNFOCUS@
 window.active.label.text.color: @DARK@
 window.inactive.label.text.color: @FAINT@
-window.label.text.justify: center
-window.titlebar.padding.height: 4
-window.titlebar.padding.width: 6
+window.label.text.justify: left
+window.titlebar.padding.height: 8
+window.titlebar.padding.width: 12
 
-# Thin border with a soft shadow
-border.width: 1
-window.active.border.color: @SOFT@
-window.inactive.border.color: @LINE@
+# A soft shadow. No line around the window: it would be square at the bottom, where our apps have
+# round corners (apps/common/qml/AppWindow.qml). With high contrast there is one.
+border.width: @FRAME@
+window.active.border.color: @INK@
+window.inactive.border.color: @FAINT@
+# (labwc fills the round corners at the top only with a shadow this large, so both have it)
 window.active.shadow.size: 44
-window.inactive.shadow.size: 14
+window.inactive.shadow.size: 44
 window.active.shadow.color: #1C203348
 window.inactive.shadow.color: #1C203320
 

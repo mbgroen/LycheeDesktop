@@ -56,6 +56,11 @@ for path in sorted([*ROOT.glob("shell/*.qml"), *ROOT.glob("apps/**/*.qml")]):
             if rule.search(line) and not re.search(r"(//|/\*) own", line):
                 wrong.append(f"{short}:{number}: {what}: {line.strip()[:90]}")
 
+# ---- every app in the same window (round corners); the first start and the login screen fill the screen ----
+for path in sorted(ROOT.glob("apps/*/qml/Main.qml")):
+    if path.parts[-3] not in ("setup", "greeter") and not re.search(r"^AppWindow \{", path.read_text(encoding="utf-8"), re.M):
+        wrong.append(f"{path.relative_to(ROOT)}: is not an AppWindow (apps/common/qml)")
+
 print("\n".join(wrong) if len(wrong) < 40 else "\n".join(wrong[:40]) + f"\n… and {len(wrong) - 40} more")
 print("the design language: " + (f"{len(wrong)} wrong" if wrong else "all right"))
 sys.exit(1 if wrong else 0)

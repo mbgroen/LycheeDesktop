@@ -64,19 +64,10 @@ Item {
         scroll.contentY = Math.max(0, Math.min(Math.max(scroll.contentY, y + item.height + 10 - scroll.height), y - 50 * theme.textScale));
     }
 
-    Text {
-        id: title
-        x: 8; y: 20
-        text: qsTr("Settings")
-        font.family: "Inter"; font.pixelSize: theme.textTitle; font.weight: Font.Bold; color: theme.ink
-        Accessible.role: Accessible.Heading
-        Accessible.name: text
-    }
-
     Rectangle {
-        anchors { right: parent.right; rightMargin: 44; verticalCenter: title.verticalCenter }   // the help button is right of it
-        width: Math.min(Math.round(300 * Math.max(1, theme.textScale)), root.width - title.width - 110)
-        height: Math.round(38 * Math.max(1, theme.textScale))
+        id: searchBox
+        width: Math.min(Math.round(460 * Math.max(1, theme.textScale)), root.width - 54)     // the help button is right of it
+        height: Math.round(theme.heightControl * Math.max(1, theme.textScale))
         radius: theme.radiusControl
         color: theme.card
         border.color: field.activeFocus ? theme.accent : theme.line
@@ -110,7 +101,7 @@ Item {
 
     Flickable {
         id: scroll
-        anchors { top: title.bottom; topMargin: 20; left: parent.left; right: parent.right; bottom: parent.bottom; bottomMargin: 0 }
+        anchors { top: searchBox.bottom; topMargin: 16; left: parent.left; right: parent.right; bottom: parent.bottom; bottomMargin: 0 }
         contentHeight: root.searching ? list.height : grid.height
         clip: true
         boundsBehavior: Flickable.StopAtBounds

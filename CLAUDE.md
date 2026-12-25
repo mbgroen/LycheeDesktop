@@ -43,7 +43,8 @@ the design language only when the user asks, and then everywhere.
   gradients only, nothing dark or large in front.
 - Soft shadows (`shell/Shadow.qml`) and coloured icons (`IconTile.qml`, the
   coloured file icons on the desktop).
-- Calm windows: the title bar runs from the soft theme colour into the window;
+- Calm windows: always `AppWindow` (`apps/common/qml`), with four round corners; the name of the app only in the title bar, never
+  as a heading in the window; the title bar runs from the soft theme colour into the window;
   a list on the left lies on the window and only the page is a card.
 - Details: `docs/technical-design.md` §3.6 Themes. Reuse the shared parts there
   and in `apps/common/qml` before drawing a new one.

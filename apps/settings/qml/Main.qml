@@ -5,7 +5,7 @@ import "../../common/qml"
 // Settings: an overview of all pages in categories. An open page has the other pages of
 // its category on the left, and a button back to the overview.
 // Texts use qsTr(); the translations are in ../i18n and ../../common/i18n.
-Window {
+AppWindow {
     id: win
 
     width: 980
@@ -14,10 +14,6 @@ Window {
     minimumHeight: 560
     visible: true
     title: qsTr("Settings")
-    color: theme.window
-    // Colours for the standard controls (text fields, spin boxes, scroll bars), light or dark
-    palette { window: theme.window; windowText: theme.ink; base: theme.card; text: theme.ink; button: theme.field
-              buttonText: theme.ink; highlight: theme.accent; highlightedText: "white"; placeholderText: theme.faint; mid: theme.track }
 
     readonly property color ink: theme.ink
     readonly property color muted: theme.muted
@@ -164,6 +160,7 @@ Window {
     Item {
         anchors.fill: parent
         anchors.margins: 18
+        anchors.topMargin: 8
         visible: win.page === ""
         Overview {
             id: overview
@@ -182,6 +179,7 @@ Window {
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         anchors.margins: 18
+        anchors.topMargin: 8
         anchors.leftMargin: 10
         width: Math.round(240 * Math.max(1, theme.textScale))
         color: "transparent"      // the list lies on the window, only the page is a card
@@ -269,6 +267,7 @@ Window {
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         anchors.margins: 18
+        anchors.topMargin: 8
         radius: theme.radiusPanel
         color: theme.card
         border.color: win.line
@@ -326,7 +325,7 @@ Window {
     // At the top right of the overview and of every page
     HelpButton {
         anchors { right: parent.right; rightMargin: win.page === "" ? 20 : 40 }
-        y: 35
+        y: win.page === "" ? 13 : 25
         page: win.page
     }
 

@@ -30,7 +30,7 @@ Item {
         function onWarn(t) { root.checking = false; }
     }
 
-    Rectangle { anchors.fill: parent; color: "#000000"; opacity: 0.35 }
+    Rectangle { anchors.fill: parent; color: "#000000"; opacity: 0.35; bottomLeftRadius: win.corner; bottomRightRadius: win.corner }
     MouseArea { anchors.fill: parent }    // nothing behind it can be clicked
 
     Rectangle {
@@ -59,7 +59,7 @@ Item {
                 text: root.wrong ? qsTr("That password is not right. Try again.")
                                  : qsTr("This speaker asks for its AirPlay password. You only type it once: this computer keeps it.")
                 font.family: "Inter"; font.pixelSize: theme.textBody
-                color: root.wrong ? "#B4434F" : win.muted
+                color: root.wrong ? theme.danger : win.muted
             }
             Rectangle {
                 width: parent.width; height: 40; radius: theme.radiusControl
