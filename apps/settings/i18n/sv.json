@@ -505,7 +505,7 @@
   "theme colours dark light mode text size font wallpaper background dock wastebasket": "tema färger mörkt ljust läge textstorlek teckensnitt bakgrund docka papperskorg",
   "monitor display resolution scale rotation arrangement mirror hdmi": "monitor skärm upplösning skalning rotation placering spegling hdmi",
   "messages alerts do not disturb": "meddelanden notiser stör ej",
-  "contrast magnifier zoom screen reader orca on-screen keyboard sticky slow keys": "kontrast förstoringsglas zoom skärmläsare orca skärmtangentbord klistriga tröga tangenter",
+  "contrast magnifier zoom screen reader orca on-screen keyboard sticky slow keys motion animation": "kontrast förstoringsglas zoom skärmläsare orca skärmtangentbord klistriga tröga tangenter rörelse animation",
   "volume speaker microphone balance audio alert": "volym högtalare mikrofon balans ljud avisering",
   "wireless headphones pair connect battery": "trådlös hörlurar parkoppla ansluta batteri",
   "pointer speed scrolling double-click left-handed touchpad key repeat tap drag right-click typing": "pekare hastighet rullning dubbelklick vänsterhänt styrplatta upprepning tryck dra högerklick skrivning",
@@ -817,5 +817,7 @@
   "What you turn on in Remote access, printers and speakers. A server that you installed yourself cannot be reached while the firewall is on.": "Det du slår på i Fjärråtkomst, samt skrivare och högtalare. En server som du själv har installerat går inte att nå medan brandväggen är på.",
   "wifi wi-fi internet ip address name hidden ethernet": "wifi internet ip-adress namn dold ethernet",
   "wireguard openvpn tunnel privacy": "wireguard openvpn tunnel integritet",
-  "security ports block": "brandvägg säkerhet portar blockera"
+  "security ports block": "brandvägg säkerhet portar blockera",
+  "Less motion": "Mindre rörelse",
+  "Panels, switches and colours change at once, without moving or fading.": "Paneler, reglage och färger ändras direkt, utan rörelse eller toning."
 }

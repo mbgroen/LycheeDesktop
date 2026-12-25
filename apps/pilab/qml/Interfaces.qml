@@ -27,7 +27,7 @@ Item {
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         width: 470
-        radius: 18
+        radius: theme.radiusPanel
         color: theme.card
         border.color: root.line
 
@@ -57,7 +57,7 @@ Item {
         anchors.right: parent.right
         anchors.top: parent.top
         anchors.bottom: parent.bottom
-        radius: 18
+        radius: theme.radiusPanel
         color: theme.card
         border.color: root.line
 
@@ -68,7 +68,7 @@ Item {
             anchors.leftMargin: 18
             anchors.topMargin: 16
             text: qsTr("Connected")
-            font.family: "Inter"; font.pixelSize: Math.round(17 * theme.textScale); font.weight: Font.Bold; color: root.ink
+            font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: root.ink
         }
         Btn {
             anchors.right: parent.right
@@ -142,11 +142,11 @@ Item {
         width: parent ? parent.width : 0
         spacing: 6
 
-        Text { text: parent.title; font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.DemiBold; color: root.muted }
+        Text { text: parent.title; font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold; color: root.muted }
         Text {
             visible: parent.hint !== ""
             text: parent.hint
-            font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.faint
+            font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.faint
         }
         Repeater {
             model: parent.hint === "" ? parent.rows : []
@@ -154,7 +154,7 @@ Item {
                 required property var modelData
                 width: parent.width
                 height: 34
-                radius: 10
+                radius: theme.radiusControl
                 color: theme.subtle
                 Text {
                     anchors.left: parent.left
@@ -164,7 +164,7 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     elide: Text.ElideRight
                     text: modelData.main
-                    font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: root.ink
+                    font.family: "Inter"; font.pixelSize: theme.textBody; color: root.ink
                 }
                 Text {
                     id: side
@@ -172,7 +172,7 @@ Item {
                     anchors.rightMargin: 12
                     anchors.verticalCenter: parent.verticalCenter
                     text: modelData.side
-                    font.family: "DejaVu Sans Mono"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.DemiBold
+                    font.family: "DejaVu Sans Mono"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold
                     color: theme.dark
                 }
             }

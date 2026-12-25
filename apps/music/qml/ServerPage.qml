@@ -22,12 +22,12 @@ Item {
                 spacing: 4
                 Text {
                     text: crumb.modelData.title
-                    font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale)
+                    font.family: "Inter"; font.pixelSize: theme.textBody
                     font.weight: crumb.last ? Font.DemiBold : Font.Normal
                     color: crumb.last ? win.ink : (crumbArea.containsMouse ? theme.dark : win.muted)
                     MouseArea { id: crumbArea; anchors.fill: parent; enabled: !crumb.last; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: network.back(crumb.index) }
                 }
-                Text { visible: !crumb.last; text: "›"; font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: win.muted }
+                Text { visible: !crumb.last; text: "›"; font.family: "Inter"; font.pixelSize: theme.textBody; color: win.muted }
             }
         }
     }
@@ -51,7 +51,7 @@ Item {
                     required property var modelData
                     width: col.width
                     height: 52
-                    radius: 12
+                    radius: theme.radiusControl
                     color: area.containsMouse ? theme.subtle : "transparent"
                     Cover {
                         id: pic
@@ -64,13 +64,13 @@ Item {
                         anchors { left: pic.right; leftMargin: 14; right: count.left; rightMargin: 12; verticalCenter: parent.verticalCenter }
                         elide: Text.ElideRight
                         text: folder.modelData.title
-                        font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.Medium; color: win.ink
+                        font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.Medium; color: win.ink
                     }
                     Text {
                         id: count
                         anchors { right: parent.right; rightMargin: 14; verticalCenter: parent.verticalCenter }
                         text: (folder.modelData.count > 0 ? folder.modelData.count + "  " : "") + "›"
-                        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: win.muted
+                        font.family: "Inter"; font.pixelSize: theme.textBody; color: win.muted
                     }
                     MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: network.enter(folder.modelData.id, folder.modelData.title) }
                 }
@@ -100,6 +100,6 @@ Item {
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.WordWrap
         text: network.loading ? qsTr("Opening…") : qsTr("This folder is empty.")
-        font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); color: win.muted
+        font.family: "Inter"; font.pixelSize: theme.textBody; color: win.muted
     }
 }

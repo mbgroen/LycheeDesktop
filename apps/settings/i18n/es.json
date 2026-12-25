@@ -505,7 +505,7 @@
   "theme colours dark light mode text size font wallpaper background dock wastebasket": "tema colores oscuro claro modo tamaño texto letra fondo dock papelera",
   "monitor display resolution scale rotation arrangement mirror hdmi": "monitor pantalla resolución escala rotación disposición duplicar hdmi",
   "messages alerts do not disturb": "mensajes avisos no molestar notificaciones",
-  "contrast magnifier zoom screen reader orca on-screen keyboard sticky slow keys": "contraste lupa zoom lector de pantalla orca teclado en pantalla teclas fijas lentas",
+  "contrast magnifier zoom screen reader orca on-screen keyboard sticky slow keys motion animation": "contraste lupa zoom lector de pantalla orca teclado en pantalla teclas fijas lentas movimiento animación",
   "volume speaker microphone balance audio alert": "volumen altavoz micrófono balance audio aviso",
   "wireless headphones pair connect battery": "inalámbrico auriculares emparejar conectar batería",
   "pointer speed scrolling double-click left-handed touchpad key repeat tap drag right-click typing": "puntero velocidad desplazamiento doble clic zurdo touchpad repetición tocar arrastrar clic derecho escribir",
@@ -817,5 +817,7 @@
   "What you turn on in Remote access, printers and speakers. A server that you installed yourself cannot be reached while the firewall is on.": "Lo que actives en Acceso remoto, las impresoras y los altavoces. No se puede acceder a un servidor que hayas instalado tú mientras el cortafuegos esté activado.",
   "wifi wi-fi internet ip address name hidden ethernet": "wifi internet ip dirección nombre oculta ethernet",
   "wireguard openvpn tunnel privacy": "wireguard openvpn túnel privacidad",
-  "security ports block": "cortafuegos seguridad puertos bloquear"
+  "security ports block": "cortafuegos seguridad puertos bloquear",
+  "Less motion": "Menos movimiento",
+  "Panels, switches and colours change at once, without moving or fading.": "Los paneles, interruptores y colores cambian al instante, sin moverse ni difuminarse."
 }

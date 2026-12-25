@@ -52,7 +52,7 @@ Ein angeschlossener Bildschirm funktioniert sofort, neben den anderen und mit pa
 <!-- pages: accessibility -->
 Macht den Computer leichter zu sehen, zu hören und zu bedienen.
 
-- **Sehen**: hoher Kontrast, größerer Text, ein größerer Zeiger und eine Bildschirmlupe: **Super** (die Windows-Taste) halten und scrollen.
+- **Sehen**: hoher Kontrast, größerer Text, ein größerer Zeiger und eine Bildschirmlupe: **Super** (die Windows-Taste) halten und scrollen. **Weniger Bewegung** schaltet Animationen aus.
 - **Zuhören**: Der Bildschirmleser Orca liest vor, was Sie mit Tab und den Pfeiltasten erreichen. Er wird beim ersten Einschalten installiert.
 - **Tippen**: eine Bildschirmtastatur; mit *Einrastende Tasten* drücken Sie Umschalt, Strg oder Alt vor der anderen Taste statt gleichzeitig; die *Anschlagverzögerung* zählt eine Taste erst, wenn Sie sie kurz halten.
 

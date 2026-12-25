@@ -43,6 +43,20 @@ case $part in
         ipc lock lock; sleep 5; echo "spoken:"; sed 's/^/    /' $HOME/spoken
         ipc accessibility toggle screenReader; rm $HOME/bin/orca
         ipc accessibility toggle screenReader; sleep 6; echo "without orca: $(ipc accessibility status)" ;;
+    motion)     # Less motion: the shell, an open app and GNOME's setting follow at once
+        cat > $HOME/app.py <<'APP'
+import sys; sys.path.insert(0, sys.argv[1] + "/apps/common")
+from PySide6.QtCore import QTimer
+from PySide6.QtGui import QGuiApplication
+import lychee_app
+app = QGuiApplication([]); theme = lychee_app.Theme(); times = [theme.fast]
+theme.changed.connect(lambda: times.append(theme.fast))
+QTimer.singleShot(9000, app.quit); app.exec(); print("an open app:", " -> ".join(map(str, dict.fromkeys(times))), "ms,", "then", times[-1])
+APP
+        now() { echo "$(ipc accessibility status | grep -o 'lessMotion.*'), GNOME animations $(gsettings get org.gnome.desktop.interface enable-animations)"; }
+        python3 -B $HOME/app.py $code 2>$out/motion.log & app=$!; sleep 2; echo "at first: $(now)"
+        choose '{"lessMotion": true}'; sleep 2; echo "less motion: $(now)"
+        ipc accessibility toggle lessMotion >/dev/null; sleep 2; echo "back: $(now)"; wait $app ;;
     lock) ipc lock lock; sleep 6; grim $out/a11y-lock.png ;;
     login) python3 -B $code/apps/greeter/greeter.py --demo --keys > $out/login.log 2>&1 & sleep 6; grim $out/a11y-login.png ;;
 esac

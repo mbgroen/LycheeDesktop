@@ -505,7 +505,7 @@
   "theme colours dark light mode text size font wallpaper background dock wastebasket": "thème couleurs sombre clair mode taille texte police fond dock corbeille",
   "monitor display resolution scale rotation arrangement mirror hdmi": "moniteur écran résolution échelle rotation disposition dupliquer hdmi",
   "messages alerts do not disturb": "messages alertes ne pas déranger notifications",
-  "contrast magnifier zoom screen reader orca on-screen keyboard sticky slow keys": "contraste loupe zoom lecteur écran orca clavier visuel touches rémanentes lentes",
+  "contrast magnifier zoom screen reader orca on-screen keyboard sticky slow keys motion animation": "contraste loupe zoom lecteur écran orca clavier visuel touches rémanentes lentes mouvement animation",
   "volume speaker microphone balance audio alert": "volume haut-parleur micro balance audio alerte",
   "wireless headphones pair connect battery": "sans fil casque associer connecter batterie",
   "pointer speed scrolling double-click left-handed touchpad key repeat tap drag right-click typing": "pointeur vitesse défilement double-clic gaucher pavé tactile répétition toucher glisser clic droit saisie",
@@ -817,5 +817,7 @@
   "What you turn on in Remote access, printers and speakers. A server that you installed yourself cannot be reached while the firewall is on.": "Ce que vous activez dans Accès à distance, les imprimantes et les haut-parleurs. Un serveur que vous avez installé vous-même n’est pas accessible tant que le pare-feu est activé.",
   "wifi wi-fi internet ip address name hidden ethernet": "wifi internet ip adresse nom masqué ethernet",
   "wireguard openvpn tunnel privacy": "wireguard openvpn tunnel confidentialité",
-  "security ports block": "pare-feu sécurité ports bloquer"
+  "security ports block": "pare-feu sécurité ports bloquer",
+  "Less motion": "Moins de mouvement",
+  "Panels, switches and colours change at once, without moving or fading.": "Les panneaux, les interrupteurs et les couleurs changent aussitôt, sans mouvement ni fondu."
 }

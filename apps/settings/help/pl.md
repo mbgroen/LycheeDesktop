@@ -52,7 +52,7 @@ Podłączony ekran działa od razu, obok pozostałych i z pasującym rozmiarem t
 <!-- pages: accessibility -->
 Ułatwia widzenie, słyszenie i pisanie.
 
-- **Wzrok**: wysoki kontrast, większy tekst, większy wskaźnik i lupa: przytrzymaj **Super** (klawisz Windows) i przewijaj.
+- **Wzrok**: wysoki kontrast, większy tekst, większy wskaźnik i lupa: przytrzymaj **Super** (klawisz Windows) i przewijaj. **Mniej ruchu** wyłącza animacje.
 - **Słuch**: czytnik ekranu Orca czyta to, co osiągasz klawiszem Tab i strzałkami. Instaluje się przy pierwszym włączeniu.
 - **Pisanie**: klawiatura ekranowa; *klawisze trwałe* pozwalają nacisnąć Shift, Ctrl lub Alt przed drugim klawiszem; *klawisze powolne* liczą klawisz dopiero po chwili przytrzymania.
 

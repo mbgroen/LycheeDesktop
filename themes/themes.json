@@ -18,7 +18,7 @@
    "night": {"sky1": "#0B181E", "sky2": "#132E35", "sky3": "#22504D", "sun": "#F3F6E6",
              "hill1": "#2D6656", "hill2": "#1C483C", "hill3": "#0E2822"}},
   {"name": "Orange", "gnome": "orange",
-   "accent": "#C95A14", "dark": "#9A3F0A", "soft": "#FCE8D8",
+   "accent": "#C45410", "dark": "#9A3F0A", "soft": "#FCE8D8",
    "sky1": "#FDF1E2", "sky2": "#FADCC2", "sky3": "#F0C2A8", "sun": "#FFF8EC",
    "hill1": "#F4B27C", "hill2": "#DE7A3E", "hill3": "#97401A",
    "night": {"sky1": "#1A1210", "sky2": "#33201A", "sky3": "#5A3424", "sun": "#FBEFE3",

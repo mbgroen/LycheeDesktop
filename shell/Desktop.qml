@@ -390,7 +390,7 @@ PanelWindow {
         Rectangle {
             anchors { fill: parent; topMargin: root.topRoom - 12; bottomMargin: root.bottomRoom - 12; leftMargin: 12; rightMargin: 12 }
             visible: dropZone.containsDrag && root.dragging.length === 0
-            radius: 18
+            radius: Theme.radiusPanel
             color: "transparent"
             border.color: Theme.accent
             border.width: 2
@@ -408,10 +408,10 @@ PanelWindow {
             width: Math.max(180, root.menuItems.reduce((w, it) => Math.max(w, menuFont.advanceWidth(it.text)), 0) + 36)
             FontMetrics {
                 id: menuFont
-                font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.Medium }
+                font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.Medium }
             }
             height: menuColumn.implicitHeight + 12
-            radius: 14
+            radius: Theme.radiusCard
             color: Theme.glassHover
             border.color: Theme.glassBorder
 
@@ -426,14 +426,14 @@ PanelWindow {
                         width: menuColumn.width
                         implicitWidth: itemText.implicitWidth + 24
                         height: 32
-                        radius: 9
+                        radius: Theme.radiusSmall
                         color: itemMouse.containsMouse ? Theme.accentSoft : "transparent"
                         Text {
                             id: itemText
                             x: 12; anchors.verticalCenter: parent.verticalCenter
                             text: parent.modelData.text
                             color: itemMouse.containsMouse ? Theme.accentDark : Theme.ink
-                            font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.Medium }
+                            font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.Medium }
                         }
                         MouseArea {
                             id: itemMouse
@@ -539,12 +539,12 @@ PanelWindow {
                         Rectangle {
                             width: 88
                             height: 60
-                            radius: 12
+                            radius: Theme.radiusControl
                             color: item.isSelected || itemDrop.containsDrag ? Theme.accentSoft
                                  : (mouse.containsMouse ? Theme.glass : "transparent")
                             border.color: itemDrop.containsDrag ? Theme.accent : "transparent"
                             border.width: 2
-                            Behavior on color { ColorAnimation { duration: 120 } }
+                            Behavior on color { ColorAnimation { duration: Theme.fast } }
 
                             // An app launcher shows the app's own icon, like in the shelf
                             AppIcon {
@@ -571,7 +571,7 @@ PanelWindow {
                         Rectangle {
                             anchors.horizontalCenter: parent.horizontalCenter
                             y: 64
-                            width: item.isRenaming ? parent.width : Math.min(parent.width + 14, label.contentWidth + 12)
+                            width: item.isRenaming ? parent.width : Math.min(parent.width + 16, label.contentWidth + 12)
                             height: label.implicitHeight + 4
                             radius: 6
                             color: item.isRenaming ? Theme.card : (item.isSelected ? Theme.accentSoft : Theme.glass)
@@ -610,14 +610,14 @@ PanelWindow {
                                 id: label
                                 visible: !item.isRenaming
                                 anchors.centerIn: parent
-                                width: Math.min(implicitWidth, item.width + 2)
+                                width: Math.min(implicitWidth, item.width + 6)
                                 horizontalAlignment: Text.AlignHCenter
                                 // A long name gets a second line, when there is room for it
                                 wrapMode: Text.Wrap
                                 maximumLineCount: Theme.textScale > 1.15 ? 1 : 2
                                 elide: Text.ElideRight
                                 text: item.modelData.label
-                                font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale) }
+                                font { family: Theme.font; pixelSize: Theme.textHint }
                                 color: item.isSelected ? Theme.accentDark : Theme.ink
                             }
                         }

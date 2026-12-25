@@ -52,7 +52,7 @@ Uno schermo collegato funziona subito, accanto agli altri e con testo di dimensi
 <!-- pages: accessibility -->
 Rende il computer più facile da vedere, sentire e usare.
 
-- **Vista**: contrasto elevato, testo più grande, un puntatore più grande e una lente: tieni premuto **Super** (il tasto Windows) e scorri.
+- **Vista**: contrasto elevato, testo più grande, un puntatore più grande e una lente: tieni premuto **Super** (il tasto Windows) e scorri. **Meno movimento** disattiva le animazioni.
 - **Udito**: il lettore di schermo Orca legge ciò che raggiungi con Tab e frecce. Si installa la prima volta che lo attivi.
 - **Scrittura**: una tastiera su schermo; i *tasti permanenti* permettono di premere Maiusc, Ctrl o Alt prima dell'altro tasto invece che insieme; i *tasti lenti* contano un tasto solo se lo tieni un momento.
 

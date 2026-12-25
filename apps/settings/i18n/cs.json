@@ -505,7 +505,7 @@
   "theme colours dark light mode text size font wallpaper background dock wastebasket": "motiv barvy tmavý světlý režim velikost textu písmo pozadí tapeta dock koš",
   "monitor display resolution scale rotation arrangement mirror hdmi": "monitor obrazovka rozlišení měřítko otočení uspořádání zrcadlení hdmi",
   "messages alerts do not disturb": "zprávy oznámení nerušit",
-  "contrast magnifier zoom screen reader orca on-screen keyboard sticky slow keys": "kontrast lupa přiblížení čtečka obrazovky orca klávesnice lepivé pomalé klávesy",
+  "contrast magnifier zoom screen reader orca on-screen keyboard sticky slow keys motion animation": "kontrast lupa přiblížení čtečka obrazovky orca klávesnice lepivé pomalé klávesy pohyb animace",
   "volume speaker microphone balance audio alert": "hlasitost reproduktor mikrofon vyvážení zvuk upozornění",
   "wireless headphones pair connect battery": "bezdrátový sluchátka spárovat připojit baterie",
   "pointer speed scrolling double-click left-handed touchpad key repeat tap drag right-click typing": "ukazatel rychlost posouvání dvojklik levák touchpad opakování klepnutí tažení pravý klik psaní",
@@ -817,5 +817,7 @@
   "What you turn on in Remote access, printers and speakers. A server that you installed yourself cannot be reached while the firewall is on.": "To, co zapnete ve Vzdáleném přístupu, dále tiskárny a reproduktory. K serveru, který jste si sami nainstalovali, se při zapnuté bráně firewall nelze připojit.",
   "wifi wi-fi internet ip address name hidden ethernet": "wifi internet ip adresa název skrytá ethernet",
   "wireguard openvpn tunnel privacy": "wireguard openvpn tunel soukromí",
-  "security ports block": "firewall zabezpečení porty blokovat"
+  "security ports block": "firewall zabezpečení porty blokovat",
+  "Less motion": "Méně pohybu",
+  "Panels, switches and colours change at once, without moving or fading.": "Panely, přepínače a barvy se změní hned, bez pohybu a prolínání."
 }

@@ -18,13 +18,15 @@ Rectangle {
     Keys.onReturnPressed: root.clicked()
     FocusRing {}
 
-    implicitWidth: content.implicitWidth + 28
-    implicitHeight: 34
+    implicitWidth: content.implicitWidth + 32
+    implicitHeight: theme.heightControl
     radius: height / 2
+    scale: area.pressed && theme.fast > 0 ? 0.97 : 1       // it gives way a little under the finger
+    Behavior on scale { NumberAnimation { duration: theme.fast; easing.type: Easing.OutCubic } }
     color: primary ? (area.containsMouse ? theme.deep : theme.accent)
          : dark ? (area.containsMouse ? "#3A3F5A" : "#2C3048")
-         : (area.containsMouse ? theme.soft : theme.field)
-    Behavior on color { ColorAnimation { duration: 120 } }
+         : (area.containsMouse ? Qt.tint(theme.soft, Qt.alpha(theme.accent, 0.1)) : theme.soft)
+    Behavior on color { ColorAnimation { duration: theme.fast } }
 
     Row {
         id: content
@@ -41,7 +43,7 @@ Rectangle {
             id: label
             text: root.label
             font.family: "Inter"
-            font.pixelSize: Math.round(13 * theme.textScale)
+            font.pixelSize: theme.textBody
             font.weight: Font.DemiBold
             color: root.primary || root.dark ? "white" : theme.dark
             anchors.verticalCenter: parent.verticalCenter

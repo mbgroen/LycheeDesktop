@@ -46,7 +46,7 @@ SettingsPage {
             anchors.verticalCenter: parent.verticalCenter
             horizontalAlignment: Text.AlignRight
             text: Math.round((level.muted ? 0 : level.value) * 100) + "%"
-            font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.muted
+            font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.muted
         }
     }
 
@@ -79,14 +79,14 @@ SettingsPage {
         hint: qsTr("Left or right louder.")
         Row {
             spacing: 10
-            Text { text: qsTr("Left"); anchors.verticalCenter: parent.verticalCenter; font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted }
+            Text { text: qsTr("Left"); anchors.verticalCenter: parent.verticalCenter; font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted }
             Slider {
                 width: 220
                 anchors.verticalCenter: parent.verticalCenter
                 value: ((page.out.balance || 0) + 1) / 2
                 onMoved: v => sound.setBalance(v * 2 - 1)
             }
-            Text { text: qsTr("Right"); anchors.verticalCenter: parent.verticalCenter; font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted }
+            Text { text: qsTr("Right"); anchors.verticalCenter: parent.verticalCenter; font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted }
         }
     }
     Setting {
@@ -130,7 +130,7 @@ SettingsPage {
                     width: parent.width * Math.min(1, Math.sqrt(sound.level))
                     height: parent.height; radius: 3
                     color: theme.accent
-                    Behavior on width { NumberAnimation { duration: 80 } }
+                    Behavior on width { NumberAnimation { duration: theme.fast } }
                 }
             }
         }
@@ -166,7 +166,7 @@ SettingsPage {
             spacing: 8
             Btn {
                 visible: page.s.alert !== "off"
-                height: 36
+                height: theme.heightControl
                 label: qsTr("Play")
                 onClicked: sound.playAlert()
             }

@@ -25,7 +25,7 @@ Item {
             readonly property bool favourite: { radio.favourites; return radio.isFavourite(modelData.uuid) }
             width: list.width
             height: 60
-            radius: 12
+            radius: theme.radiusControl
             color: playing ? theme.soft : (area.containsMouse ? theme.subtle : "transparent")
 
             Cover {
@@ -43,7 +43,7 @@ Item {
                 Text {
                     width: parent.width; elide: Text.ElideRight
                     text: row.modelData.name
-                    font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale)
+                    font.family: "Inter"; font.pixelSize: theme.textBody
                     font.weight: row.playing ? Font.DemiBold : Font.Medium
                     color: row.playing ? theme.dark : win.ink
                 }
@@ -51,13 +51,13 @@ Item {
                     width: parent.width; elide: Text.ElideRight
                     text: [row.modelData.countrycode === radio.country ? "" : row.modelData.country, row.modelData.tags,
                            row.modelData.bitrate > 0 ? row.modelData.bitrate + " kbit/s" : ""].filter(t => t).join(" · ")
-                    font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: win.muted
+                    font.family: "Inter"; font.pixelSize: theme.textHint; color: win.muted
                 }
             }
             Rectangle {
                 id: heart
                 anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
-                width: 36; height: 36; radius: 18
+                width: 36; height: 36; radius: theme.radiusPanel
                 color: heartArea.containsMouse ? theme.field : "transparent"
                 Icon {
                     anchors.centerIn: parent
@@ -98,6 +98,6 @@ Item {
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.WordWrap
         text: root.loading ? qsTr("Loading stations…") : root.empty
-        font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); color: win.muted
+        font.family: "Inter"; font.pixelSize: theme.textBody; color: win.muted
     }
 }

@@ -16,7 +16,7 @@ Item {
                 : market.checking ? qsTr("Looking for updates…")
                 : market.updateCount === 0 ? qsTr("Everything is up to date.")
                 : qsTr("%n update(s) ready to install.", "", market.updateCount)
-            font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); color: win.ink
+            font.family: "Inter"; font.pixelSize: theme.textBody; color: win.ink
         }
         Btn { id: check; label: qsTr("Check again"); onClicked: market.refresh(); anchors.verticalCenter: parent.verticalCenter }
         Btn {
@@ -36,7 +36,7 @@ Item {
 
         Rectangle {
             visible: market.forgets
-            width: parent.width; height: forgets.implicitHeight + 20; radius: 12
+            width: parent.width; height: forgets.implicitHeight + 20; radius: theme.radiusControl
             color: theme.soft
             Text {
                 id: forgets
@@ -44,19 +44,19 @@ Item {
                 wrapMode: Text.WordWrap
                 text: market.stick ? qsTr("Lychee runs from the USB stick or DVD, so updates would be gone at the next restart. Install it first.")
                     : qsTr("This computer forgets all changes at every restart, so updates would be gone too. To install them, turn that off in Settings → Performance and restart.")
-                font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); font.weight: Font.DemiBold; color: theme.dark
+                font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.dark
             }
         }
         Rectangle {
             visible: market.restartNeeded && market.busy === ""
-            width: parent.width; height: restart.implicitHeight + 20; radius: 12
+            width: parent.width; height: restart.implicitHeight + 20; radius: theme.radiusControl
             color: theme.soft
             Text {
                 id: restart
                 x: 12; anchors.verticalCenter: parent.verticalCenter; width: parent.width - 24
                 wrapMode: Text.WordWrap
                 text: qsTr("Restart the computer to finish updating.")
-                font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); font.weight: Font.DemiBold; color: theme.dark
+                font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.dark
             }
         }
     }
@@ -82,7 +82,7 @@ Item {
                 text: entry.modelData.group === "apps" ? qsTr("Applications") : qsTr("System")
                 Accessible.role: Accessible.Heading
                 Accessible.name: text
-                font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.Bold; color: win.muted
+                font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.Bold; color: win.muted
             }
             Btn {
                 visible: entry.heads && market.busy === "" && !market.forgets
@@ -97,7 +97,7 @@ Item {
                 y: entry.heads ? entry.headHeight : 0
                 width: entry.width
                 height: boot ? Math.max(48, names.implicitHeight + 12) : 48
-                radius: 12
+                radius: theme.radiusControl
                 color: hover.containsMouse ? theme.subtle : "transparent"
                 // Short versions; the full ones while the pointer is on the row.
                 MouseArea { id: hover; anchors.fill: parent; hoverEnabled: true }
@@ -109,13 +109,13 @@ Item {
                     Text {
                         width: parent.width; elide: Text.ElideRight
                         text: row.boot ? qsTr("Bootloader") : entry.modelData.name
-                        font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold; color: win.ink
+                        font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: win.ink
                     }
                     Text {
                         visible: row.boot
                         width: parent.width; wrapMode: Text.WordWrap
                         text: qsTr("The computer's own firmware. It works from the next restart.")
-                        font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: win.muted
+                        font.family: "Inter"; font.pixelSize: theme.textSmall; color: win.muted
                     }
                 }
                 Text {
@@ -125,7 +125,7 @@ Item {
                                                  || entry.modelData.fromShort === entry.modelData.toShort
                     text: full ? (entry.modelData.from ? entry.modelData.from + "  →  " : "") + entry.modelData.to
                                : (entry.modelData.fromShort ? entry.modelData.fromShort + "  →  " : "") + entry.modelData.toShort
-                    font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: win.muted
+                    font.family: "Inter"; font.pixelSize: theme.textHint; color: win.muted
                 }
             }
         }
@@ -135,7 +135,7 @@ Item {
         id: auto
         anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
         height: autoText.implicitHeight + 20
-        radius: 12
+        radius: theme.radiusControl
         color: theme.subtle
         Column {
             id: autoText
@@ -144,12 +144,12 @@ Item {
             Text {
                 width: parent.width; wrapMode: Text.WordWrap
                 text: qsTr("Install updates automatically")
-                font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); font.weight: Font.DemiBold; color: win.ink
+                font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: win.ink
             }
             Text {
                 width: parent.width; wrapMode: Text.WordWrap
                 text: qsTr("Every day, in the background. The bootloader is only updated when you choose Update all or Update system.")
-                font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: win.muted
+                font.family: "Inter"; font.pixelSize: theme.textSmall; color: win.muted
             }
             Text {
                 readonly property var last: market.lastAuto
@@ -158,7 +158,7 @@ Item {
                 text: last.date === undefined ? ""
                     : !last.ok ? qsTr("The last time, %1, it did not work.").arg(last.date)
                     : qsTr("Last checked %1.").arg(last.date) + " " + qsTr("%n update(s) installed.", "", last.count)
-                font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: win.muted
+                font.family: "Inter"; font.pixelSize: theme.textSmall; color: win.muted
             }
         }
         Switch {

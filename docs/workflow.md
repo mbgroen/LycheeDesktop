@@ -72,7 +72,7 @@ Until 0.8.34 every change, new features too, raised only the last number. 0.9.0 
 
 The version in `packaging/VERSION`, plus the time and commit, is the package version, for example `0.6.3~202612171207.cf7435d`: version 0.6.3, built on 17 December 2026 at 12:07 from commit `cf7435d`. A package built from local changes ends in `.modified`. Market shows only `0.6.3` and the full version on hover.
 
-A release candidate is `1.0.0-rc.1` in `packaging/VERSION`, in the tag (`v1.0.0-rc.1`) and in the name of the image. The package is then called `1.0.0~~rc1~<time>.<commit>`: with two tildes apt sees it as newer than 0.17.0 and older than 1.0.0, so 1.0.0 arrives as an update. `packaging/build.sh` does this. Only fixes go in between a candidate and the full release; each new candidate raises the last number.
+A release candidate is `1.0.0-rc.1` in `packaging/VERSION`, in the tag (`v1.0.0-rc.1`) and in the name of the image. The package is then called `1.0.0~~rc1~<time>.<commit>`: with two tildes apt sees it as newer than 0.17.0 and older than 1.0.0, so 1.0.0 arrives as an update. `packaging/build.sh` does this. Only fixes go in between a candidate and the full release; each new candidate raises the last number. One exception, decided on 25 December 2026: the redesign Horizon ([backlog](backlog.md#the-redesign-horizon)) goes into 2.0.0, in new candidates from rc.9; 2.0.0 comes out when it is finished.
 
 The Pi and the PC have the same version number, also when a change is for one of them. The PC version is called beta, whatever the number, until item PC13 is finished.
 

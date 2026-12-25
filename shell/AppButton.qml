@@ -33,7 +33,7 @@ Item {
     signal dragMoved(real dx)
     signal dropped()
     transform: Translate { x: root.shift }
-    Behavior on shift { enabled: !root.dragging; NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
+    Behavior on shift { enabled: !root.dragging; NumberAnimation { duration: Theme.fast; easing.type: Easing.OutCubic } }
     z: dragging ? 10 : 0
 
     Item {
@@ -41,7 +41,7 @@ Item {
         width: 50; height: 50
         anchors.horizontalCenter: parent.horizontalCenter
         y: mouse.containsMouse || root.dragging ? 2 : 6
-        Behavior on y { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
+        Behavior on y { NumberAnimation { duration: Theme.fast; easing.type: Easing.OutCubic } }
 
         AppIcon {
             id: icon
@@ -55,7 +55,7 @@ Item {
 
     Rectangle {
         width: root.inFront ? 18 : 5; height: 5; radius: 2.5       // a wide one for the window in front
-        Behavior on width { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
+        Behavior on width { NumberAnimation { duration: Theme.normal; easing.type: Easing.OutCubic } }
         anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 2 }
         color: root.inFront ? Theme.accentDark : Theme.ink
         opacity: root.allMinimised ? 0.35 : 1
@@ -66,7 +66,7 @@ Item {
     Rectangle {
         visible: mouse.containsMouse && !root.dragging && !root.menuOpen
         anchors { horizontalCenter: tile.horizontalCenter; bottom: tile.top; bottomMargin: 8 }
-        width: label.implicitWidth + 16; height: 24; radius: 8
+        width: label.implicitWidth + 16; height: 24; radius: Theme.radiusSmall
         color: Theme.glassHover              // glass, like the top bar (see Theme.labelInk)
         border.color: Theme.glassBorder
         Text {
@@ -74,7 +74,7 @@ Item {
             anchors.centerIn: parent
             text: root.name
             color: Theme.labelInk
-            font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.Medium }
+            font { family: Theme.font; pixelSize: Theme.textHint; weight: Font.Medium }
         }
     }
 

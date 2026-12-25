@@ -11,7 +11,7 @@ Rectangle {
     property string openDevice: ""     // address of the paired device whose buttons show
 
     height: col.implicitHeight + 16
-    radius: 16
+    radius: Theme.radiusCard
     color: Theme.card
     border.color: Theme.accent
     border.width: 2
@@ -48,14 +48,14 @@ Rectangle {
                 Text {
                     text: "Bluetooth"
                     color: Theme.ink
-                    font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold }
+                    font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.DemiBold }
                 }
                 Text {
                     text: !Bluetooth.enabled ? I18n.tr("Is off")
                         : Bluetooth.adapter.discovering ? I18n.tr("Looking for devices…")
                         : I18n.tr("Choose a device")
                     color: Theme.inkMuted
-                    font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale) }
+                    font { family: Theme.font; pixelSize: Theme.textSmall }
                 }
             }
             Switch {
@@ -76,7 +76,7 @@ Rectangle {
             x: 8
             width: parent.width - 16
             height: askCol.implicitHeight + 20
-            radius: 10
+            radius: Theme.radiusControl
             color: Theme.accentSoft
 
             Column {
@@ -89,7 +89,7 @@ Rectangle {
                     width: parent.width
                     wrapMode: Text.WordWrap
                     color: Theme.ink
-                    font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale) }
+                    font { family: Theme.font; pixelSize: Theme.textHint }
                     text: {
                         const r = ask.req;
                         if (!r) return "";
@@ -105,19 +105,19 @@ Rectangle {
                     visible: !!ask.req && (ask.req.type === "confirm" || ask.req.type === "display")
                     text: ask.req && ask.req.passkey ? ask.req.passkey.replace(/(\d{3})(\d{3})/, "$1 $2") : ""
                     color: Theme.ink
-                    font { family: Theme.font; pixelSize: 26; weight: Font.Bold; letterSpacing: 2 }
+                    font { family: Theme.font; pixelSize: Theme.textDisplay; weight: Font.Bold; letterSpacing: 2 }
                 }
                 // A field for a PIN or passkey
                 Rectangle {
                     visible: ask.needsInput
-                    width: parent.width; height: 34; radius: 10
+                    width: parent.width; height: Theme.heightControl; radius: Theme.radiusControl
                     color: Theme.card
                     border.color: code.activeFocus ? Theme.accent : "transparent"
                     TextInput {
                         id: code
                         anchors { fill: parent; leftMargin: 10; rightMargin: 10 }
                         verticalAlignment: TextInput.AlignVCenter
-                        font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale) }
+                        font { family: Theme.font; pixelSize: Theme.textBody }
                         color: Theme.ink
                         clip: true
                         maximumLength: 16
@@ -130,41 +130,23 @@ Rectangle {
                 Row {
                     anchors.right: parent.right
                     spacing: 6
-                    Rectangle {
-                        width: 86; height: 26; radius: 8
-                        color: Theme.card
-                        Text {
-                            anchors.centerIn: parent
-                            text: ask.req && ask.req.type === "display" ? I18n.tr("Stop") : I18n.tr("No")
-                            color: Theme.ink; font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold }
-                        }
-                        MouseArea {
-                            anchors.fill: parent; cursorShape: Qt.PointingHandCursor
-                            onClicked: {
+                    Btn {
+                        small: true; quiet: true; label: ask.req && ask.req.type === "display" ? I18n.tr("Stop") : I18n.tr("No")
+                        onClicked: {
                                 const r = ask.req;
                                 const d = r ? Bluetooth.byPath(r.device) : null;
                                 Bluetooth.answer(false);
                                 if (r && r.type === "display") Bluetooth.cancel(d);
                             }
-                        }
                     }
-                    Rectangle {
+                    Btn {
                         visible: !!ask.req && ask.req.type !== "display"
-                        width: 86; height: 26; radius: 8
-                        color: Theme.accent
                         opacity: ask.needsInput && code.text === "" ? 0.5 : 1
-                        Text {
-                            anchors.centerIn: parent
-                            text: ask.req && ask.req.type === "authorize" ? I18n.tr("Allow") : ask.needsInput ? I18n.tr("Pair") : I18n.tr("Yes")
-                            color: "white"; font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold }
-                        }
-                        MouseArea {
-                            anchors.fill: parent; cursorShape: Qt.PointingHandCursor
-                            onClicked: {
+                        small: true; primary: true; label: ask.req && ask.req.type === "authorize" ? I18n.tr("Allow") : ask.needsInput ? I18n.tr("Pair") : I18n.tr("Yes")
+                        onClicked: {
                                 if (ask.needsInput && code.text === "") return;
                                 Bluetooth.answer(true, ask.needsInput ? code.text : "");
                             }
-                        }
                     }
                 }
             }
@@ -176,7 +158,7 @@ Rectangle {
             x: 8; topPadding: 6; bottomPadding: 2
             text: I18n.tr("My devices")
             color: Theme.inkMuted
-            font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale); weight: Font.DemiBold }
+            font { family: Theme.font; pixelSize: Theme.textSmall; weight: Font.DemiBold }
         }
         Repeater {
             model: Bluetooth.enabled ? Bluetooth.paired : []
@@ -187,7 +169,7 @@ Rectangle {
                 width: col.width
 
                 Rectangle {
-                    width: parent.width; height: 40; radius: 10
+                    width: parent.width; height: 40; radius: Theme.radiusControl
                     color: devMouse.containsMouse || dev.open ? Theme.subtle : "transparent"
                     Row {
                         x: 8; anchors.verticalCenter: parent.verticalCenter
@@ -197,15 +179,15 @@ Rectangle {
                             width: col.width - 150; elide: Text.ElideRight
                             text: dev.modelData.name
                             color: Theme.ink
-                            font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: dev.modelData.connected ? Font.Bold : Font.Medium }
+                            font { family: Theme.font; pixelSize: Theme.textBody; weight: dev.modelData.connected ? Font.Bold : Font.Medium }
                             anchors.verticalCenter: parent.verticalCenter
                         }
                     }
                     Text {
                         anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
                         text: root.status(dev.modelData)
-                        color: Bluetooth.failed === dev.modelData.address ? "#C93C3C" : Theme.accentDark
-                        font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale); weight: Font.DemiBold }
+                        color: Bluetooth.failed === dev.modelData.address ? Theme.danger : Theme.accentDark
+                        font { family: Theme.font; pixelSize: Theme.textSmall; weight: Font.DemiBold }
                     }
                     MouseArea {
                         id: devMouse
@@ -222,31 +204,17 @@ Rectangle {
                     x: 35
                     spacing: 6
                     topPadding: 2; bottomPadding: 8
-                    Rectangle {
-                        width: 110; height: 28; radius: 8
-                        color: Theme.accent
-                        Text {
-                            anchors.centerIn: parent
-                            text: dev.modelData.connected ? I18n.tr("Disconnect") : I18n.tr("Connect")
-                            color: "white"; font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold }
-                        }
-                        MouseArea {
-                            anchors.fill: parent; cursorShape: Qt.PointingHandCursor
-                            onClicked: {
+                    Btn {
+                        small: true; primary: true; label: dev.modelData.connected ? I18n.tr("Disconnect") : I18n.tr("Connect")
+                        onClicked: {
                                 if (dev.modelData.connected) dev.modelData.disconnect();
                                 else dev.modelData.connect();
                                 root.openDevice = "";
                             }
-                        }
                     }
-                    Rectangle {
-                        width: 90; height: 28; radius: 8
-                        color: Theme.subtle
-                        Text { anchors.centerIn: parent; text: I18n.tr("Forget"); color: Theme.ink; font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold } }
-                        MouseArea {
-                            anchors.fill: parent; cursorShape: Qt.PointingHandCursor
-                            onClicked: { root.openDevice = ""; dev.modelData.forget(); }
-                        }
+                    Btn {
+                        small: true; quiet: true; label: I18n.tr("Forget")
+                        onClicked: { root.openDevice = ""; dev.modelData.forget(); }
                     }
                 }
             }
@@ -260,14 +228,14 @@ Rectangle {
             width: col.width - 16
             wrapMode: Text.WordWrap
             color: Theme.inkMuted
-            font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale); weight: Bluetooth.nearby.length > 0 ? Font.DemiBold : Font.Normal }
+            font { family: Theme.font; pixelSize: Theme.textSmall; weight: Bluetooth.nearby.length > 0 ? Font.DemiBold : Font.Normal }
         }
         Repeater {
             model: Bluetooth.enabled ? Bluetooth.nearby.slice(0, 8) : []
             Rectangle {
                 id: near
                 required property var modelData
-                width: col.width; height: 40; radius: 10
+                width: col.width; height: 40; radius: Theme.radiusControl
                 color: nearMouse.containsMouse ? Theme.subtle : "transparent"
                 Row {
                     x: 8; anchors.verticalCenter: parent.verticalCenter
@@ -277,15 +245,15 @@ Rectangle {
                         width: col.width - 150; elide: Text.ElideRight
                         text: near.modelData.name
                         color: Theme.ink
-                        font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.Medium }
+                        font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.Medium }
                         anchors.verticalCenter: parent.verticalCenter
                     }
                 }
                 Text {
                     anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
                     text: root.status(near.modelData) || (nearMouse.containsMouse ? I18n.tr("pair") : "")
-                    color: Bluetooth.failed === near.modelData.address ? "#C93C3C" : Theme.accentDark
-                    font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale); weight: Font.DemiBold }
+                    color: Bluetooth.failed === near.modelData.address ? Theme.danger : Theme.accentDark
+                    font { family: Theme.font; pixelSize: Theme.textSmall; weight: Font.DemiBold }
                 }
                 MouseArea {
                     id: nearMouse

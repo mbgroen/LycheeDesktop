@@ -10,7 +10,7 @@ Rectangle {
     function forceActiveFocus() { input.forceActiveFocus(); }
 
     implicitHeight: 32
-    radius: 10
+    radius: Theme.radiusControl
     color: Theme.subtle
     border.color: input.activeFocus ? Theme.accent : "transparent"
     border.width: 1.5
@@ -22,7 +22,7 @@ Rectangle {
         Accessible.name: root.hint
         anchors { fill: parent; leftMargin: 10; rightMargin: 10 }
         verticalAlignment: TextInput.AlignVCenter
-        font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale) }
+        font { family: Theme.font; pixelSize: Theme.textBody }
         color: Theme.ink
         selectionColor: Theme.accent
         clip: true

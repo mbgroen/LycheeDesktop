@@ -67,7 +67,7 @@ PanelWindow {
         anchors { top: parent.top; right: parent.right; topMargin: 52; rightMargin: 12 }
         width: Math.round(380 * Math.max(1, Theme.textScale))
         height: Math.min(col.implicitHeight + 28, root.height - 52 - 12)
-        radius: 22
+        radius: Theme.radiusPanel
         color: Theme.panel
         border.color: Theme.glassBorder
         clip: true
@@ -116,7 +116,7 @@ PanelWindow {
                     visible: ShellState.wifiListOpen
                     width: parent.width
                     height: wifiCol.implicitHeight + 16
-                    radius: 16
+                    radius: Theme.radiusCard
                     color: Theme.card
                     border.color: Theme.accent
                     border.width: 2
@@ -135,12 +135,12 @@ PanelWindow {
                                 Text {
                                     text: "Wi-Fi"
                                     color: Theme.ink
-                                    font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold }
+                                    font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.DemiBold }
                                 }
                                 Text {
                                     text: !Wifi.enabled ? I18n.tr("Is off") : Wifi.sorted.length === 0 ? I18n.tr("Looking for networks…") : I18n.tr("Choose a network")
                                     color: Theme.inkMuted
-                                    font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale) }
+                                    font { family: Theme.font; pixelSize: Theme.textSmall }
                                 }
                             }
                             Switch {
@@ -159,34 +159,28 @@ PanelWindow {
                             visible: root.confirmWifiOff
                             x: 8
                             width: parent.width - 16
-                            height: 74
-                            radius: 10
+                            height: wifiQuestion.implicitHeight + Theme.heightCompact + 26
+                            radius: Theme.radiusControl
                             color: Theme.subtle
                             Text {
+                                id: wifiQuestion
                                 x: 10; y: 8
                                 width: parent.width - 20
                                 wrapMode: Text.WordWrap
                                 text: I18n.tr("Turn Wi-Fi off? If you are connected over Wi-Fi, for example with VNC, that connection is lost.")
                                 color: Theme.ink
-                                font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale) }
+                                font { family: Theme.font; pixelSize: Theme.textHint }
                             }
                             Row {
                                 anchors { right: parent.right; bottom: parent.bottom; margins: 8 }
                                 spacing: 6
-                                Rectangle {
-                                    width: 86; height: 26; radius: 8
-                                    color: Theme.card
-                                    Text { anchors.centerIn: parent; text: I18n.tr("Cancel"); color: Theme.ink; font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold } }
-                                    MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.confirmWifiOff = false }
+                                Btn {
+                                    small: true; quiet: true; label: I18n.tr("Cancel")
+                                    onClicked: root.confirmWifiOff = false
                                 }
-                                Rectangle {
-                                    width: 86; height: 26; radius: 8
-                                    color: Theme.accent
-                                    Text { anchors.centerIn: parent; text: I18n.tr("Turn off"); color: "white"; font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold } }
-                                    MouseArea {
-                                        anchors.fill: parent; cursorShape: Qt.PointingHandCursor
-                                        onClicked: { root.confirmWifiOff = false; Wifi.setEnabled(false); }
-                                    }
+                                Btn {
+                                    small: true; primary: true; label: I18n.tr("Turn off")
+                                    onClicked: { root.confirmWifiOff = false; Wifi.setEnabled(false); }
                                 }
                             }
                         }
@@ -201,7 +195,7 @@ PanelWindow {
                                 width: wifiCol.width
 
                                 Rectangle {
-                                    width: parent.width; height: 40; radius: 10
+                                    width: parent.width; height: 40; radius: Theme.radiusControl
                                     color: netMouse.containsMouse ? Theme.subtle : "transparent"
 
                                     Row {
@@ -225,7 +219,7 @@ PanelWindow {
                                             width: wifiCol.width - 120; elide: Text.ElideRight
                                             text: net.modelData.name
                                             color: Theme.ink
-                                            font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: net.modelData.connected ? Font.Bold : Font.Medium }
+                                            font { family: Theme.font; pixelSize: Theme.textBody; weight: net.modelData.connected ? Font.Bold : Font.Medium }
                                             anchors.verticalCenter: parent.verticalCenter
                                         }
                                     }
@@ -235,7 +229,7 @@ PanelWindow {
                                         Text {
                                             text: net.modelData.stateChanging ? I18n.tr("busy…") : net.modelData.connected ? I18n.tr("connected") : ""
                                             color: Theme.accentDark
-                                            font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale); weight: Font.DemiBold }
+                                            font { family: Theme.font; pixelSize: Theme.textSmall; weight: Font.DemiBold }
                                             anchors.verticalCenter: parent.verticalCenter
                                         }
                                         Icon { visible: !Wifi.isOpen(net.modelData); path: Icons.lock; size: 13; color: Theme.inkMuted }
@@ -261,7 +255,7 @@ PanelWindow {
                                     spacing: 8
                                     topPadding: 2; bottomPadding: 8
                                     Rectangle {
-                                        width: wifiCol.width - 16 - 90 - 8; height: 34; radius: 10
+                                        width: wifiCol.width - 16 - connectBtn.width - 8; height: Theme.heightControl; radius: Theme.radiusControl
                                         color: Theme.subtle
                                         border.color: pw.activeFocus ? Theme.accent : "transparent"
                                         TextInput {
@@ -269,7 +263,7 @@ PanelWindow {
                                             anchors { fill: parent; leftMargin: 10; rightMargin: 10 }
                                             verticalAlignment: TextInput.AlignVCenter
                                             echoMode: TextInput.Password
-                                            font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale) }
+                                            font { family: Theme.font; pixelSize: Theme.textBody }
                                             color: Theme.ink
                                             clip: true
                                             onVisibleChanged: if (visible) { text = ""; forceActiveFocus(); }
@@ -277,18 +271,16 @@ PanelWindow {
                                             Text { visible: pw.text === ""; text: I18n.tr("Password"); color: Theme.inkMuted; font: pw.font; anchors.verticalCenter: parent.verticalCenter }
                                         }
                                     }
-                                    Rectangle {
+                                    Btn {
                                         id: connectBtn
-                                        width: 90; height: 34; radius: 10
-                                        color: Theme.accent
+                                        primary: true; label: I18n.tr("Connect")
                                         function go() {
                                             if (pw.text.length < 8) return;
                                             net.modelData.connectWithPsk(pw.text);
                                             pw.text = "";
                                             root.askPassword = null;
                                         }
-                                        Text { anchors.centerIn: parent; text: I18n.tr("Connect"); color: "white"; font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold } }
-                                        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: connectBtn.go() }
+                                        onClicked: go()
                                     }
                                 }
                             }
@@ -343,7 +335,7 @@ PanelWindow {
                     visible: ShellState.remoteOpen
                     width: parent.width
                     height: remoteCol.implicitHeight + 20
-                    radius: 16
+                    radius: Theme.radiusCard
                     color: Theme.card
                     border.color: Theme.accent
                     border.width: 2
@@ -378,13 +370,13 @@ PanelWindow {
                                         Text {
                                             text: service.modelData.title
                                             color: Theme.ink
-                                            font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold }
+                                            font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.DemiBold }
                                         }
                                         Text {
                                             width: parent.width; elide: Text.ElideRight
                                             text: service.modelData.text
                                             color: Theme.inkMuted
-                                            font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale) }
+                                            font { family: Theme.font; pixelSize: Theme.textSmall }
                                         }
                                     }
                                     Switch {
@@ -405,34 +397,28 @@ PanelWindow {
                                 Rectangle {
                                     visible: root.confirmRemote === service.modelData.key
                                     width: parent.width
-                                    height: 74
-                                    radius: 10
+                                    height: remoteQuestion.implicitHeight + Theme.heightCompact + 26
+                                    radius: Theme.radiusControl
                                     color: Theme.subtle
                                     Text {
+                                        id: remoteQuestion
                                         x: 10; y: 8
                                         width: parent.width - 20
                                         wrapMode: Text.WordWrap
                                         text: I18n.tr("Turn %1 off? Whoever is connected over %1 now is disconnected.").arg(service.modelData.title)
                                         color: Theme.ink
-                                        font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale) }
+                                        font { family: Theme.font; pixelSize: Theme.textHint }
                                     }
                                     Row {
                                         anchors { right: parent.right; bottom: parent.bottom; margins: 8 }
                                         spacing: 6
-                                        Rectangle {
-                                            width: 86; height: 26; radius: 8
-                                            color: Theme.card
-                                            Text { anchors.centerIn: parent; text: I18n.tr("Cancel"); color: Theme.ink; font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold } }
-                                            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.confirmRemote = "" }
+                                        Btn {
+                                            small: true; quiet: true; label: I18n.tr("Cancel")
+                                            onClicked: root.confirmRemote = ""
                                         }
-                                        Rectangle {
-                                            width: 86; height: 26; radius: 8
-                                            color: Theme.accent
-                                            Text { anchors.centerIn: parent; text: I18n.tr("Turn off"); color: "white"; font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold } }
-                                            MouseArea {
-                                                anchors.fill: parent; cursorShape: Qt.PointingHandCursor
-                                                onClicked: { Remote.set(root.confirmRemote, false); root.confirmRemote = ""; }
-                                            }
+                                        Btn {
+                                            small: true; primary: true; label: I18n.tr("Turn off")
+                                            onClicked: { Remote.set(root.confirmRemote, false); root.confirmRemote = ""; }
                                         }
                                     }
                                 }
@@ -443,7 +429,7 @@ PanelWindow {
                                     bottomPadding: 6
                                     text: I18n.tr("Sign in in the browser…")
                                     color: signMouse.containsMouse ? Theme.accentDark : Theme.accent
-                                    font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold }
+                                    font { family: Theme.font; pixelSize: Theme.textHint; weight: Font.DemiBold }
                                     MouseArea { id: signMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Remote.signIn() }
                                 }
                             }
@@ -466,10 +452,10 @@ PanelWindow {
                                     ]
                                     Column {
                                         required property var modelData
-                                        Text { text: modelData[0]; color: Theme.inkMuted; font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale) } }
+                                        Text { text: modelData[0]; color: Theme.inkMuted; font { family: Theme.font; pixelSize: Theme.textSmall } }
                                         Text {
                                             text: modelData[1]; color: Theme.ink
-                                            font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold }
+                                            font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.DemiBold }
                                             MouseArea {   // click to copy
                                                 anchors.fill: parent; cursorShape: Qt.PointingHandCursor
                                                 onClicked: Quickshell.clipboardText = parent.text
@@ -495,7 +481,7 @@ PanelWindow {
                                     anchors.horizontalCenter: parent.horizontalCenter
                                     text: Remote.qrLabel
                                     color: Theme.inkMuted
-                                    font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale) }
+                                    font { family: Theme.font; pixelSize: Theme.textSmall }
                                 }
                             }
                         }
@@ -506,7 +492,7 @@ PanelWindow {
                 Rectangle {
                     width: parent.width
                     height: 74
-                    radius: 16
+                    radius: Theme.radiusCard
                     color: Theme.subtle
 
                     // "Sound · speaker ›": a click shows where sound can go
@@ -518,7 +504,7 @@ PanelWindow {
                             width: Math.min(implicitWidth, panel.width - 28 - 40); elide: Text.ElideRight
                             text: I18n.tr("Sound") + "  ·  " + Audio.deviceName
                             color: soundHeadMouse.containsMouse ? Theme.accentDark : Theme.inkMuted
-                            font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold }
+                            font { family: Theme.font; pixelSize: Theme.textHint; weight: Font.DemiBold }
                         }
                         Icon {
                             anchors.verticalCenter: parent.verticalCenter
@@ -541,7 +527,7 @@ PanelWindow {
                         x: 8; y: 32
                         spacing: 8
                         Rectangle {
-                            width: 32; height: 32; radius: 16
+                            width: 32; height: 32; radius: Theme.radiusCard
                             color: muteMouse.containsMouse ? Theme.card : "transparent"
                             Icon { anchors.centerIn: parent; path: Audio.muted ? Icons.volumeOff : Icons.volume; size: 18 }
                             MouseArea { id: muteMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Audio.toggleMute() }
@@ -560,7 +546,7 @@ PanelWindow {
                             anchors.verticalCenter: parent.verticalCenter
                             text: Audio.muted ? I18n.tr("off") : Math.round(Audio.volume * 100) + "%"
                             color: Theme.ink
-                            font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold }
+                            font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.DemiBold }
                         }
                     }
                 }
@@ -570,7 +556,7 @@ PanelWindow {
                     visible: ShellState.soundOpen
                     width: parent.width
                     height: soundCol.implicitHeight + 16
-                    radius: 16
+                    radius: Theme.radiusCard
                     color: Theme.card
                     border.color: Theme.accent
                     border.width: 2
@@ -588,7 +574,7 @@ PanelWindow {
                                 readonly property bool current: Audio.sink === modelData
                                 width: soundCol.width
                                 height: 36
-                                radius: 10
+                                radius: Theme.radiusControl
                                 color: outMouse.containsMouse ? Theme.hover : "transparent"
                                 Icon {
                                     x: 8; anchors.verticalCenter: parent.verticalCenter
@@ -602,7 +588,7 @@ PanelWindow {
                                     elide: Text.ElideRight
                                     text: Audio.nameOf(outRow.modelData)
                                     color: outRow.current ? Theme.accentDark : Theme.ink
-                                    font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: outRow.current ? Font.DemiBold : Font.Normal }
+                                    font { family: Theme.font; pixelSize: Theme.textBody; weight: outRow.current ? Font.DemiBold : Font.Normal }
                                 }
                                 MouseArea { id: outMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Audio.choose(outRow.modelData) }
                             }
@@ -613,7 +599,7 @@ PanelWindow {
                             verticalAlignment: Text.AlignVCenter
                             text: I18n.tr("No speakers")
                             color: Theme.inkMuted
-                            font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale) }
+                            font { family: Theme.font; pixelSize: Theme.textBody }
                         }
 
                         Rectangle { x: 8; width: parent.width - 16; height: 1; color: Theme.line }
@@ -628,13 +614,13 @@ PanelWindow {
                                 Text {
                                     text: I18n.tr("AirPlay speakers")
                                     color: Theme.ink
-                                    font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold }
+                                    font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.DemiBold }
                                 }
                                 Text {
                                     width: parent.width; wrapMode: Text.WordWrap
                                     text: Audio.airplay ? I18n.tr("AirPlay speakers on your network show up in this list.") : I18n.tr("Play on speakers such as a receiver or AirPort Express.")
                                     color: Theme.inkMuted
-                                    font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale) }
+                                    font { family: Theme.font; pixelSize: Theme.textSmall }
                                 }
                             }
                             Switch {
@@ -652,7 +638,7 @@ PanelWindow {
                     visible: Brightness.available
                     width: parent.width
                     height: 52
-                    radius: 16
+                    radius: Theme.radiusCard
                     color: Theme.subtle
 
                     Row {
@@ -674,7 +660,7 @@ PanelWindow {
                             anchors.verticalCenter: parent.verticalCenter
                             text: Math.round(Brightness.value * 100) + "%"
                             color: Theme.ink
-                            font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold }
+                            font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.DemiBold }
                         }
                     }
                 }
@@ -690,11 +676,11 @@ PanelWindow {
                     id: piCard
                     width: parent.width
                     height: piCol.implicitHeight + 24
-                    radius: 16
+                    radius: Theme.radiusCard
                     color: Theme.subtle
 
-                    readonly property color good: "#2F7D5B"
-                    function tint(level) { return level === 2 ? "#C93C3C" : "#B7791F"; }
+                    readonly property color good: Theme.ok
+                    function tint(level) { return level === 2 ? Theme.danger : Theme.warn; }
 
                     Column {
                         id: piCol
@@ -713,7 +699,7 @@ PanelWindow {
                                 Text {
                                     text: SystemInfo.model
                                     color: Theme.ink
-                                    font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold }
+                                    font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.DemiBold }
                                 }
                             }
                             Row {
@@ -724,7 +710,7 @@ PanelWindow {
                                 Text {
                                     text: I18n.tr("All good")
                                     color: piCard.good
-                                    font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold }
+                                    font { family: Theme.font; pixelSize: Theme.textHint; weight: Font.DemiBold }
                                 }
                             }
                         }
@@ -737,7 +723,7 @@ PanelWindow {
                                 required property var modelData
                                 width: piCol.width
                                 height: problemCol.implicitHeight + 20
-                                radius: 12
+                                radius: Theme.radiusControl
                                 color: modelData.level === 2 ? Theme.dangerSoft : Theme.warnSoft
                                 Icon {
                                     x: 10; y: 11
@@ -753,7 +739,7 @@ PanelWindow {
                                         width: parent.width
                                         text: problem.modelData.title
                                         color: piCard.tint(problem.modelData.level)
-                                        font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.Bold }
+                                        font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.Bold }
                                     }
                                     Text {
                                         width: parent.width
@@ -761,7 +747,7 @@ PanelWindow {
                                         text: problem.modelData.advice
                                         color: Theme.ink
                                         lineHeight: 1.15
-                                        font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale) }
+                                        font { family: Theme.font; pixelSize: Theme.textHint }
                                     }
                                 }
                             }
@@ -785,8 +771,8 @@ PanelWindow {
                                 Column {
                                     required property var modelData
                                     width: piCol.width / 3
-                                    Text { text: modelData[0]; color: Theme.ink; font { family: Theme.font; pixelSize: Math.round(18 * Theme.textScale); weight: Font.Bold } }
-                                    Text { width: parent.width - 4; elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 9; text: modelData[1]; color: Theme.inkMuted; font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale) } }
+                                    Text { width: parent.width - 8; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 11; text: modelData[0]; color: Theme.ink; font { family: Theme.font; pixelSize: Theme.textLarge; weight: Font.Bold } }
+                                    Text { width: parent.width - 4; elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 9; text: modelData[1]; color: Theme.inkMuted; font { family: Theme.font; pixelSize: Theme.textSmall } }
                                 }
                             }
                         }
@@ -797,7 +783,7 @@ PanelWindow {
                 Rectangle {
                     width: parent.width
                     height: root.confirm !== null ? Math.max(76, ask.implicitHeight + 20) : 76
-                    radius: 16
+                    radius: Theme.radiusCard
                     color: Theme.subtle
 
                     Row {
@@ -828,12 +814,12 @@ PanelWindow {
                                 Accessible.onPressAction: press()
                                 Keys.onSpacePressed: press()
                                 Keys.onReturnPressed: press()
-                                FocusRing { radius: 12 }
+                                FocusRing { radius: Theme.radiusControl }
                                 width: (panel.width - 40 - 4 * (root.powerActions.length - 1)) / root.powerActions.length
                                 height: 60
                                 Rectangle {
                                     anchors.horizontalCenter: parent.horizontalCenter
-                                    width: 36; height: 36; radius: 18
+                                    width: 36; height: 36; radius: Theme.radiusPanel
                                     color: actMouse.containsMouse || action.modelData.app ? Theme.accentSoft : Theme.card
                                     Icon {
                                         anchors.centerIn: parent
@@ -855,7 +841,7 @@ PanelWindow {
                                     elide: Text.ElideRight
                                     text: action.modelData.label
                                     color: Theme.ink
-                                    font { family: Theme.font; pixelSize: Math.round(10 * Theme.textScale); weight: Font.Medium }
+                                    font { family: Theme.font; pixelSize: Theme.textTiny; weight: Font.Medium }
                                 }
                                 MouseArea {
                                     id: actMouse
@@ -881,33 +867,23 @@ PanelWindow {
                             fontSizeMode: Text.Fit; minimumPixelSize: 9
                             text: root.confirm ? root.confirm.question : ""
                             color: Theme.ink
-                            font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold }
+                            font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.DemiBold }
                         }
                         Row {
                             anchors.right: parent.right
                             spacing: 8
-                            Rectangle {
-                                width: 100; height: 30; radius: 10
-                                color: noMouse.containsMouse ? Theme.hover : Theme.card
-                                Text { anchors.centerIn: parent; text: I18n.tr("Cancel"); color: Theme.ink; font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold } }
-                                MouseArea { id: noMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.confirm = null }
+                            Btn {
+                                small: true; quiet: true; label: I18n.tr("Cancel")
+                                onClicked: root.confirm = null
                             }
-                            Rectangle {
-                                width: 110; height: 30; radius: 10
-                                color: yesMouse.containsMouse ? Theme.accentDeep : Theme.accent
-                                Text { anchors.centerIn: parent; text: root.confirm ? root.confirm.yes : ""; color: "white"; font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold } }
-                                MouseArea {
-                                    id: yesMouse
-                                    anchors.fill: parent
-                                    hoverEnabled: true
-                                    cursorShape: Qt.PointingHandCursor
-                                    onClicked: {
+                            Btn {
+                                small: true; primary: true; label: root.confirm ? root.confirm.yes : ""
+                                onClicked: {
                                         const cmd = root.confirm.command;
                                         root.confirm = null;
                                         root.close();
                                         Quickshell.execDetached(cmd);
                                     }
-                                }
                             }
                         }
                     }
@@ -921,14 +897,14 @@ PanelWindow {
                         anchors { left: parent.left; leftMargin: 4; verticalCenter: parent.verticalCenter }
                         text: I18n.tr("Notifications")
                         color: Theme.ink
-                        font { family: Theme.font; pixelSize: Math.round(14 * Theme.textScale); weight: Font.Bold }
+                        font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.Bold }
                     }
                     Text {
                         visible: Notifs.list.length > 0
                         anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
                         text: I18n.tr("Clear all")
                         color: clearMouse.containsMouse || Theme.contrast ? Theme.accentDark : Theme.accent
-                        font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold }
+                        font { family: Theme.font; pixelSize: Theme.textHint; weight: Font.DemiBold }
                         MouseArea { id: clearMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Notifs.clearAll() }
                     }
                 }
@@ -940,7 +916,7 @@ PanelWindow {
                     topPadding: 6; bottomPadding: 10
                     text: I18n.tr("No notifications")
                     color: Theme.inkMuted
-                    font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale) }
+                    font { family: Theme.font; pixelSize: Theme.textBody }
                 }
 
                 Repeater {

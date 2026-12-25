@@ -18,7 +18,7 @@ SettingsPage {
     component Small: Text {
         width: parent.width
         wrapMode: Text.WordWrap
-        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.muted
+        font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.muted
         Accessible.role: Accessible.StaticText
         Accessible.name: text
     }
@@ -31,14 +31,14 @@ SettingsPage {
         visible: system.system.problem !== ""
         width: parent.width
         height: visible ? why.implicitHeight + 24 : 0
-        radius: 12
+        radius: theme.radiusControl
         color: theme.soft
         Text {
             id: why
             x: 14; width: parent.width - 28; anchors.verticalCenter: parent.verticalCenter
             wrapMode: Text.WordWrap
             text: system.system.problem
-            font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); font.weight: Font.DemiBold; color: theme.dark
+            font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.dark
             Accessible.role: Accessible.StaticText
             Accessible.name: text
         }
@@ -72,7 +72,7 @@ SettingsPage {
         Text {
             topPadding: 10; bottomPadding: 8
             text: qsTr("Copy to")
-            font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold; color: theme.ink
+            font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.ink
         }
         Small {
             visible: system.targets.length === 0
@@ -139,13 +139,13 @@ SettingsPage {
                 spacing: 8
                 TextField {
                     id: secret
-                    width: 260; height: 36
+                    width: 260; height: theme.heightControl
                     echoMode: TextInput.Password
                     placeholderText: qsTr("Your password")
                     Accessible.name: placeholderText
-                    font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.ink
+                    font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.ink
                     placeholderTextColor: theme.muted
-                    background: Rectangle { radius: 11; color: theme.field; border.width: secret.activeFocus ? 2 : 0; border.color: theme.accent }
+                    background: Rectangle { radius: theme.radiusControl; color: theme.field; border.width: secret.activeFocus ? 2 : 0; border.color: theme.accent }
                     onAccepted: sure.go()
                 }
                 Row {

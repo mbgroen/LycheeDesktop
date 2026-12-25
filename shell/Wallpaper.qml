@@ -19,7 +19,7 @@ PanelWindow {
         visible: photo.status !== Image.Ready || !photo.visible
         colors: Theme.landscape
         night: Theme.isDark
-        fade: 400
+        fade: Theme.slow
     }
 
     // A picture chosen in Settings covers the landscape

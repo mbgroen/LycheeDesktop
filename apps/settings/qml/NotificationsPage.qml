@@ -17,7 +17,7 @@ SettingsPage {
         topPadding: 18
         bottomPadding: 2
         text: qsTr("Apps")
-        font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+        font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
     }
     Text {
         visible: notifications.apps.length === 0
@@ -25,7 +25,7 @@ SettingsPage {
         wrapMode: Text.WordWrap
         topPadding: 8
         text: qsTr("Apps appear here after their first notification.")
-        font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
+        font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
     }
     Repeater {
         model: notifications.apps

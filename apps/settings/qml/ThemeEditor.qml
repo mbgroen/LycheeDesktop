@@ -25,15 +25,15 @@ Rectangle {
 
     width: parent ? parent.width : 600
     implicitHeight: body.implicitHeight + 32
-    radius: 16
+    radius: theme.radiusCard
     color: theme.window
     border.color: theme.line
 
-    component Label: Text { font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted }
+    component Label: Text { font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted }
     component Field: TextField {
-        height: 34; color: theme.ink
-        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale)
-        background: Rectangle { radius: 11; color: theme.card; border.color: parent.activeFocus ? theme.accent : theme.line }
+        height: theme.heightControl; color: theme.ink
+        font.family: "Inter"; font.pixelSize: theme.textBody
+        background: Rectangle { radius: theme.radiusControl; color: theme.card; border.color: parent.activeFocus ? theme.accent : theme.line }
     }
     component Line: Row {
         property string label
@@ -58,7 +58,7 @@ Rectangle {
                 width: 302; height: parent.height      // the shape of a screen: all of the sky and the hills
                 colors: root.night ? editor.colours.night : editor.colours
                 night: root.night
-                Corners { radius: 12; color: root.color }
+                Corners { radius: theme.radiusControl; color: root.color }
             }
             Column {
                 x: 326
@@ -71,12 +71,12 @@ Rectangle {
                     onPicked: v => root.night = v === "night"
                 }
                 Rectangle {
-                    width: sampleA.width + 28; height: 32; radius: 16; color: root.c.accent
-                    Text { id: sampleA; anchors.centerIn: parent; text: qsTr("Button"); color: "white"; font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); font.weight: Font.DemiBold }
+                    width: sampleA.width + 28; height: 32; radius: theme.radiusCard; color: root.c.accent
+                    Text { id: sampleA; anchors.centerIn: parent; text: qsTr("Button"); color: "white"; font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold }
                 }
                 Rectangle {
-                    width: sampleB.width + 28; height: 32; radius: 16; color: root.c.soft
-                    Text { id: sampleB; anchors.centerIn: parent; text: qsTr("Chosen"); color: root.c.dark; font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); font.weight: Font.DemiBold }
+                    width: sampleB.width + 28; height: 32; radius: theme.radiusCard; color: root.c.soft
+                    Text { id: sampleB; anchors.centerIn: parent; text: qsTr("Chosen"); color: root.c.dark; font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold }
                 }
             }
         }
@@ -103,7 +103,7 @@ Rectangle {
                                     readonly property string partKey: modelData.key
                                     readonly property bool chosen: editor.key === partKey
                                     function pick() { editor.pick(partKey); if (!["accent", "dark", "soft"].includes(partKey)) root.night = partKey.startsWith("night."); }
-                                    width: 28; height: 28; radius: 14
+                                    width: 28; height: 28; radius: theme.radiusCard
                                     color: root.c[partKey]
                                     border.width: chosen ? 3 : 1
                                     border.color: chosen ? theme.ink : theme.track
@@ -131,7 +131,7 @@ Rectangle {
                         width: Math.round(170 * theme.textScale); elide: Text.ElideRight
                         anchors.verticalCenter: parent.verticalCenter
                         text: root.chosenLabel
-                        font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold; color: theme.ink
+                        font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.ink
                     }
                     Field {
                         id: hex
@@ -173,7 +173,7 @@ Rectangle {
         Text {
             width: parent.width; wrapMode: Text.WordWrap
             text: editor.warning || qsTr("Start with the theme colour: the other colours move along, until you change them yourself.")
-            font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: editor.warning ? Font.DemiBold : Font.Normal
+            font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: editor.warning ? Font.DemiBold : Font.Normal
             color: editor.warning ? theme.dark : theme.muted
         }
         Flow {

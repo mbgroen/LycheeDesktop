@@ -52,7 +52,7 @@ En tilsluttet skærm virker straks, ved siden af de andre og med passende teksts
 <!-- pages: accessibility -->
 Gør det lettere at se, høre og skrive.
 
-- **Syn**: høj kontrast, større tekst, større markør og forstørrelsesglas: hold **Super** (Windows-tasten) nede, og rul.
+- **Syn**: høj kontrast, større tekst, større markør og forstørrelsesglas: hold **Super** (Windows-tasten) nede, og rul. **Mindre bevægelse** slår animationer fra.
 - **Hørelse**: skærmlæseren Orca læser højt det, du når med Tab og piletasterne. Den installeres, første gang du slår den til.
 - **Indtastning**: skærmtastatur; *klistrede taster* lader dig trykke Skift, Ctrl eller Alt før den anden tast; *langsomme taster* tæller først en tast, når du holder den lidt.
 

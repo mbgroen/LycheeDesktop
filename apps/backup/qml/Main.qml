@@ -44,7 +44,7 @@ Window {
             id: heading
             x: 20; y: 18
             text: qsTr("Backup")
-            font.family: "Inter"; font.pixelSize: Math.round(20 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+            font.family: "Inter"; font.pixelSize: theme.textTitle; font.weight: Font.Bold; color: theme.ink
             Accessible.role: Accessible.Heading
             Accessible.name: text
         }
@@ -60,9 +60,9 @@ Window {
                     objectName: "page-" + modelData.key
                     width: parent.width
                     height: Math.round(38 * Math.max(1, theme.textScale))
-                    radius: 11
+                    radius: theme.radiusControl
                     color: chosen ? theme.soft : (area.containsMouse ? theme.field : "transparent")
-                    Behavior on color { ColorAnimation { duration: 120 } }
+                    Behavior on color { ColorAnimation { duration: theme.fast } }
                     activeFocusOnTab: true
                     Accessible.role: Accessible.PageTab
                     Accessible.name: modelData.label
@@ -79,7 +79,7 @@ Window {
                         Text {
                             text: entry.modelData.label
                             anchors.verticalCenter: parent.verticalCenter
-                            font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale)
+                            font.family: "Inter"; font.pixelSize: theme.textBody
                             font.weight: entry.chosen ? Font.DemiBold : Font.Normal
                             color: entry.chosen ? theme.dark : theme.ink
                         }
@@ -93,7 +93,7 @@ Window {
     // ---- the open page -------------------------------------------------------
     Rectangle {
         anchors { left: side.right; leftMargin: 14; right: parent.right; top: parent.top; bottom: parent.bottom; margins: 18 }
-        radius: 18
+        radius: theme.radiusPanel
         color: theme.card
         border.color: theme.line
         clip: true
@@ -102,7 +102,7 @@ Window {
             id: title
             x: 26; y: 20
             text: win.pages.find(p => p.key === win.page).label
-            font.family: "Inter"; font.pixelSize: Math.round(20 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+            font.family: "Inter"; font.pixelSize: theme.textTitle; font.weight: Font.Bold; color: theme.ink
         }
         HelpButton {
             anchors { right: parent.right; rightMargin: 22; verticalCenter: title.verticalCenter }

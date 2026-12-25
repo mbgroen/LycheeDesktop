@@ -54,7 +54,7 @@ Window {
             id: heading
             x: 20; y: 18
             text: qsTr("Drives")
-            font.family: "Inter"; font.pixelSize: Math.round(20 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+            font.family: "Inter"; font.pixelSize: theme.textTitle; font.weight: Font.Bold; color: theme.ink
             Accessible.role: Accessible.Heading
             Accessible.name: text
         }
@@ -95,7 +95,7 @@ Window {
                             leftPadding: 10; topPadding: 12; bottomPadding: 6
                             wrapMode: Text.WordWrap
                             text: one.mine ? qsTr("Connected drives") : qsTr("In this computer")
-                            font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.DemiBold; color: theme.muted
+                            font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold; color: theme.muted
                         }
                         Rectangle {
                             id: entry
@@ -103,9 +103,9 @@ Window {
                             objectName: "disk-" + one.disk.device
                             width: parent.width
                             height: names.implicitHeight + 16
-                            radius: 11
+                            radius: theme.radiusControl
                             color: chosen ? theme.soft : (area.containsMouse ? theme.field : "transparent")
-                            Behavior on color { ColorAnimation { duration: 120 } }
+                            Behavior on color { ColorAnimation { duration: theme.fast } }
                             activeFocusOnTab: chosen
                             Accessible.role: Accessible.PageTab
                             Accessible.name: [one.disk.title, one.disk.note, one.mine ? qsTr("Connected drives") : qsTr("In this computer")].join(", ")
@@ -123,7 +123,7 @@ Window {
                                 Text {
                                     width: parent.width; elide: Text.ElideRight
                                     text: one.disk.title ?? ""
-                                    font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale)
+                                    font.family: "Inter"; font.pixelSize: theme.textBody
                                     font.weight: entry.chosen ? Font.DemiBold : Font.Normal
                                     color: entry.chosen ? theme.dark : theme.ink
                                 }
@@ -133,7 +133,7 @@ Window {
                                         const on = (one.disk.parts ?? []).map(p => p.label).filter(l => l);
                                         return [one.disk.size].concat(on.length ? [on.join(", ")] : []).join("  ·  ");
                                     }
-                                    font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
+                                    font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
                                 }
                             }
                             MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: win.device = one.disk.device }
@@ -146,7 +146,7 @@ Window {
                     x: 10; topPadding: 14
                     wrapMode: Text.WordWrap
                     text: qsTr("No USB drive, stick or memory card is connected.")
-                    font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
+                    font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
                 }
             }
         }
@@ -157,9 +157,9 @@ Window {
             objectName: "plugged"
             anchors { left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 10; rightMargin: 10 }
             height: pluggedText.implicitHeight + 20
-            radius: 11
+            radius: theme.radiusControl
             color: pluggedArea.containsMouse ? theme.field : "transparent"
-            Behavior on color { ColorAnimation { duration: 120 } }
+            Behavior on color { ColorAnimation { duration: theme.fast } }
             activeFocusOnTab: true
             Accessible.role: Accessible.Button
             Accessible.name: pluggedText.text + ", " + qsTr("Settings")
@@ -173,7 +173,7 @@ Window {
                 anchors { left: gear.right; leftMargin: 13; right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
                 wrapMode: Text.WordWrap
                 text: qsTr("When you plug in a drive…")
-                font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.ink
+                font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.ink
             }
             MouseArea { id: pluggedArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: drives.openSettings() }
         }
@@ -182,7 +182,7 @@ Window {
     // ---- the chosen disk ---------------------------------------------------------
     Rectangle {
         anchors { left: side.right; leftMargin: 14; right: parent.right; top: parent.top; bottom: parent.bottom; margins: 18 }
-        radius: 18
+        radius: theme.radiusPanel
         color: theme.card
         border.color: theme.line
         clip: true
@@ -199,7 +199,7 @@ Window {
                     width: Math.min(implicitWidth, parent.width - (chip.visible ? chip.width + 10 : 0))
                     elide: Text.ElideRight
                     text: win.disk ? win.disk.title : ""
-                    font.family: "Inter"; font.pixelSize: Math.round(20 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+                    font.family: "Inter"; font.pixelSize: theme.textTitle; font.weight: Font.Bold; color: theme.ink
                     Accessible.role: Accessible.Heading
                     Accessible.name: text
                 }
@@ -208,13 +208,13 @@ Window {
                     visible: win.disk !== undefined && (win.disk.system || win.disk.internal === true)
                     anchors.verticalCenter: title.verticalCenter
                     width: chipText.implicitWidth + 16; height: chipText.implicitHeight + 6; radius: height / 2; color: theme.soft
-                    Text { id: chipText; anchors.centerIn: parent; text: win.disk && win.disk.internal ? qsTr("Built in") : qsTr("System"); font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); font.weight: Font.DemiBold; color: theme.dark }
+                    Text { id: chipText; anchors.centerIn: parent; text: win.disk && win.disk.internal ? qsTr("Built in") : qsTr("System"); font.family: "Inter"; font.pixelSize: theme.textSmall; font.weight: Font.DemiBold; color: theme.dark }
                 }
             }
             Text {
                 width: parent.width; elide: Text.ElideRight
                 text: win.disk ? win.disk.note + (win.disk.readOnly ? "  ·  " + qsTr("read-only") : "") : ""
-                font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.muted
+                font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.muted
                 Accessible.role: Accessible.StaticText
                 Accessible.name: text
             }

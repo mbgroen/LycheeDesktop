@@ -505,7 +505,7 @@
   "theme colours dark light mode text size font wallpaper background dock wastebasket": "tema colori scuro chiaro modalità dimensione testo font sfondo dock cestino",
   "monitor display resolution scale rotation arrangement mirror hdmi": "monitor schermo risoluzione scala rotazione disposizione duplica hdmi",
   "messages alerts do not disturb": "messaggi avvisi non disturbare notifiche",
-  "contrast magnifier zoom screen reader orca on-screen keyboard sticky slow keys": "contrasto lente zoom lettore schermo orca tastiera su schermo tasti permanenti lenti",
+  "contrast magnifier zoom screen reader orca on-screen keyboard sticky slow keys motion animation": "contrasto lente zoom lettore schermo orca tastiera su schermo tasti permanenti lenti movimento animazione",
   "volume speaker microphone balance audio alert": "volume altoparlante microfono bilanciamento audio avviso",
   "wireless headphones pair connect battery": "wireless cuffie abbina connetti batteria",
   "pointer speed scrolling double-click left-handed touchpad key repeat tap drag right-click typing": "puntatore velocità scorrimento doppio clic mancino touchpad ripetizione tocco trascina clic destro digitazione",
@@ -817,5 +817,7 @@
   "What you turn on in Remote access, printers and speakers. A server that you installed yourself cannot be reached while the firewall is on.": "Ciò che attivi in Accesso remoto, le stampanti e gli altoparlanti. Un server installato da te non è raggiungibile mentre il firewall è attivo.",
   "wifi wi-fi internet ip address name hidden ethernet": "wifi internet ip indirizzo nome nascosta ethernet",
   "wireguard openvpn tunnel privacy": "wireguard openvpn tunnel privacy",
-  "security ports block": "firewall sicurezza porte blocco"
+  "security ports block": "firewall sicurezza porte blocco",
+  "Less motion": "Meno movimento",
+  "Panels, switches and colours change at once, without moving or fading.": "Pannelli, interruttori e colori cambiano subito, senza movimento né dissolvenza."
 }

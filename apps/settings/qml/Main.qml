@@ -40,7 +40,7 @@ Window {
               words: qsTr("monitor display resolution scale rotation arrangement mirror hdmi"),
               icon: "M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9 21h6M12 17v4" },
             { key: "accessibility", file: "AccessibilityPage.qml", label: qsTr("Accessibility"),
-              words: qsTr("contrast magnifier zoom screen reader orca on-screen keyboard sticky slow keys"),
+              words: qsTr("contrast magnifier zoom screen reader orca on-screen keyboard sticky slow keys motion animation"),
               icon: "M12 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM4 8.5l8 1.5 8-1.5M12 10v5M12 14l-3.5 7M12 14l3.5 7" }
         ] },
         { label: qsTr("Devices"), tint: "#4F7BD9", pages: [
@@ -192,7 +192,7 @@ Window {
             x: 10; y: 12
             width: parent.width - 20
             height: Math.round(38 * Math.max(1, theme.textScale))
-            radius: 11
+            radius: theme.radiusControl
             color: backArea.containsMouse ? theme.field : "transparent"
             activeFocusOnTab: true
             Accessible.role: Accessible.Button
@@ -208,7 +208,7 @@ Window {
                 anchors { left: arrow.right; leftMargin: 11; right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
                 elide: Text.ElideRight
                 text: qsTr("All settings")
-                font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold; color: theme.dark
+                font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.dark
             }
             MouseArea { id: backArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: win.back(false) }
         }
@@ -218,7 +218,7 @@ Window {
             anchors { left: parent.left; right: parent.right; top: backButton.bottom; leftMargin: 22; rightMargin: 16; topMargin: 12 }
             wrapMode: Text.WordWrap
             text: win.category < 0 ? "" : win.categories[win.category].label
-            font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: win.ink
+            font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: win.ink
         }
 
         Flickable {   // scrolls when the window is low or the text large
@@ -269,7 +269,7 @@ Window {
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         anchors.margins: 18
-        radius: 18
+        radius: theme.radiusPanel
         color: theme.card
         border.color: win.line
         clip: true
@@ -278,7 +278,7 @@ Window {
             id: title
             x: 26; y: 20
             text: win.openPage ? win.openPage.label : ""
-            font.family: "Inter"; font.pixelSize: Math.round(20 * theme.textScale); font.weight: Font.Bold; color: win.ink
+            font.family: "Inter"; font.pixelSize: theme.textTitle; font.weight: Font.Bold; color: win.ink
         }
 
         // While the overlay file system is on, on every page but the one that explains it
@@ -289,7 +289,7 @@ Window {
             visible: performance.state.forgets === true && win.page !== "performance"
             anchors { top: title.bottom; topMargin: visible ? 12 : 0; left: parent.left; right: parent.right; leftMargin: 26; rightMargin: 26 }
             height: visible ? forgetsText.implicitHeight + 18 : 0
-            radius: 12
+            radius: theme.radiusControl
             color: theme.soft
             activeFocusOnTab: visible && !stick
             Accessible.role: stick ? Accessible.StaticText : Accessible.Button
@@ -304,7 +304,7 @@ Window {
                 wrapMode: Text.WordWrap
                 text: forgets.stick ? qsTr("Lychee runs from the USB stick or DVD, so what you change here is gone at the next restart.")
                                     : qsTr("This computer forgets all changes at the next restart, also what you change here. Turn that off in Performance.")
-                font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.DemiBold; color: theme.dark
+                font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold; color: theme.dark
             }
             MouseArea { anchors.fill: parent; enabled: !forgets.stick; cursorShape: Qt.PointingHandCursor; onClicked: win.openByKey("performance", false) }
         }
@@ -339,19 +339,19 @@ Window {
         anchors.bottomMargin: 32
         width: Math.min(toastText.implicitWidth + 36, parent.width - 80)
         height: toastText.implicitHeight + 20
-        radius: 14
-        color: bad ? "#8E1F3B" : theme.toast
+        radius: theme.radiusCard
+        color: bad ? theme.alarm : theme.toast
         Accessible.role: Accessible.AlertMessage
         Accessible.name: toastText.text
         opacity: 0
         visible: opacity > 0
-        Behavior on opacity { NumberAnimation { duration: 200 } }
+        Behavior on opacity { NumberAnimation { duration: theme.normal } }
         Text {
             id: toastText
             anchors.centerIn: parent
             width: Math.min(implicitWidth, parent.parent.width - 116)
             wrapMode: Text.WordWrap
-            font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: "white"
+            font.family: "Inter"; font.pixelSize: theme.textBody; color: "white"
         }
         Timer { id: toastTimer; interval: 5000; onTriggered: toast.opacity = 0 }
     }

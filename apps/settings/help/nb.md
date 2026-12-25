@@ -52,7 +52,7 @@ En skjerm du kobler til virker straks, ved siden av de andre og med passende tek
 <!-- pages: accessibility -->
 Gjør det lettere å se, høre og skrive.
 
-- **Syn**: høy kontrast, større tekst, større peker og et forstørrelsesglass: hold **Super** (Windows-tasten) og rull.
+- **Syn**: høy kontrast, større tekst, større peker og et forstørrelsesglass: hold **Super** (Windows-tasten) og rull. **Mindre bevegelse** slår av animasjoner.
 - **Hørsel**: skjermleseren Orca leser høyt det du når med Tab og piltastene. Den installeres første gang du slår den på.
 - **Skriving**: skjermtastatur; *trege taster* lar deg trykke Shift, Ctrl eller Alt før den andre tasten; *forsinkede taster* teller en tast først når du holder den en stund.
 

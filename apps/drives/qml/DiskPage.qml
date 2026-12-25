@@ -31,7 +31,7 @@ SettingsPage {
     component Small: Text {
         width: parent ? parent.width : implicitWidth
         wrapMode: Text.WordWrap
-        font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
+        font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
         Accessible.role: Accessible.StaticText
         Accessible.name: text
     }
@@ -40,9 +40,9 @@ SettingsPage {
         height: Math.round(36 * Math.max(1, theme.textScale))
         placeholderText: qsTr("Name of the drive")
         Accessible.name: placeholderText
-        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.ink
+        font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.ink
         placeholderTextColor: theme.muted
-        background: Rectangle { radius: 11; color: theme.field; border.width: field.activeFocus ? 2 : 0; border.color: theme.accent }
+        background: Rectangle { radius: theme.radiusControl; color: theme.field; border.width: field.activeFocus ? 2 : 0; border.color: theme.accent }
     }
 
     // ---- what you can do with the whole drive ------------------------------------
@@ -92,7 +92,7 @@ SettingsPage {
         Rectangle {
             width: parent.width
             height: form.implicitHeight + 32
-            radius: 14
+            radius: theme.radiusCard
             color: theme.subtle
             border.color: theme.line
             Column {
@@ -126,7 +126,7 @@ SettingsPage {
                 Text {
                     width: parent.width; wrapMode: Text.WordWrap
                     text: qsTr("Erase %1?").arg(page.disk.title + " (" + page.disk.size + ")")
-                    font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold; color: theme.ink
+                    font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.ink
                     Accessible.role: Accessible.StaticText
                     Accessible.name: text
                 }
@@ -209,7 +209,7 @@ SettingsPage {
                 Text {
                     width: parent.width; elide: Text.ElideRight
                     text: row.part.name
-                    font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold; color: theme.ink
+                    font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.ink
                 }
                 ProgressBar { visible: row.part.fraction >= 0; width: Math.min(300, parent.width); value: row.part.fraction }
                 Text {
@@ -219,7 +219,7 @@ SettingsPage {
                         : [row.part.usage || row.part.size, row.part.fstype,
                            row.part.swap ? qsTr("Swap space of the system") : row.part.mount || (row.part.fstype && !page.mine ? qsTr("not in use") : "")]
                           .filter(t => t).join("  ·  ")
-                    font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
+                    font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
                 }
             }
             Row {
@@ -268,7 +268,7 @@ SettingsPage {
         visible: page.disk.health !== ""
         width: parent.width
         height: visible ? healthColumn.implicitHeight + 28 : 0
-        Rectangle { visible: page.disk.failing === true; anchors { fill: parent; topMargin: 10 } radius: 12; color: theme.soft }
+        Rectangle { visible: page.disk.failing === true; anchors { fill: parent; topMargin: 10 } radius: theme.radiusControl; color: theme.soft }
         Column {
             id: healthColumn
             x: page.disk.failing === true ? 14 : 0
@@ -277,11 +277,11 @@ SettingsPage {
             spacing: 3
             Accessible.role: Accessible.StaticText
             Accessible.name: qsTr("Health") + ". " + page.disk.health
-            Text { text: qsTr("Health"); font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold; color: page.disk.failing === true ? theme.dark : theme.ink }
+            Text { text: qsTr("Health"); font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: page.disk.failing === true ? theme.dark : theme.ink }
             Text {
                 width: parent.width; wrapMode: Text.WordWrap
                 text: page.disk.health
-                font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: page.disk.failing === true ? theme.dark : theme.muted
+                font.family: "Inter"; font.pixelSize: theme.textHint; color: page.disk.failing === true ? theme.dark : theme.muted
             }
         }
     }

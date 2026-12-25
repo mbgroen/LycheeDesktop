@@ -20,6 +20,7 @@ from PySide6.QtQml import QQmlApplicationEngine
 from PySide6.QtQuick import QQuickWindow   # noqa: F401  (so the windows of the engine are QQuickWindows here)
 from shiboken6 import delete
 
+import themes
 from hardware import computer
 
 COMMON = Path(__file__).resolve().parent
@@ -256,27 +257,35 @@ THEMES = {   # fallback when the shell has not written the colours yet
     "Lychee": {"mode": "light", "accent": "#B8304F", "dark": "#8E1F3B", "soft": "#FBE4EA", "deep": "#8E1F3B"},
 }
 
-# The colours that change with light or dark, the same in every theme (as in
-# shell/Theme.qml). The accent colours come from the colours file: in dark mode
-# "soft" is a deep tint and "dark" a light tint, so dark on soft reads well in both.
-NEUTRALS = {
-    "light": {"ink": "#1C2033", "muted": "#5B6072", "faint": "#8A8FA3", "window": "#F4F5F8", "card": "#FFFFFF",
-              "subtle": "#F6F7FA", "field": "#EEF0F4", "line": "#E4E6EC", "track": "#D5D8E0", "toast": "#1C2033"},
-    "dark": {"ink": "#E8E9F0", "muted": "#A6AABB", "faint": "#7C8196", "window": "#1B1D2E", "card": "#262940",
-             "subtle": "#2E3149", "field": "#30334B", "line": "#383B53", "track": "#4A4E68", "toast": "#454A6A"},
-}
-# With high contrast (Settings → Accessibility)
-HIGH_CONTRAST = {
-    "light": {"ink": "#000000", "muted": "#2B2E3B", "faint": "#454959", "window": "#FFFFFF", "card": "#FFFFFF",
-              "subtle": "#F1F1F5", "field": "#E6E8EE", "line": "#6A6E80", "track": "#6A6E80", "toast": "#000000"},
-    "dark": {"ink": "#FFFFFF", "muted": "#E3E5EE", "faint": "#C9CCDA", "window": "#000000", "card": "#0B0C14",
-             "subtle": "#1D1F2B", "field": "#2A2C3C", "line": "#8F94AC", "track": "#7C8196", "toast": "#2A2C3C"},
-}
-
-
-class Theme(QObject):
-    """The colours of the chosen Lychee theme, light or dark, kept up to date."""
+class Design(QObject):
+    """The design language for QML as `theme` (themes/design.json): every colour of a theme
+    (accent, ink, card …), letter sizes as textBody, corners as radiusCard, heights as
+    heightControl, and animation times as fast, normal and slow."""
     changed = Signal()
+
+    def __init__(self):
+        super().__init__()
+        self._text = 1.0          # Settings → Appearance → Text size
+        self._still = False       # Settings → Accessibility → Less motion: the times are 0
+        self._dark = False
+        self._palette = themes.palette(THEMES["Lychee"])
+
+    isDark = Property(bool, lambda self: self._dark, notify=changed)
+    textScale = Property(float, lambda self: self._text, notify=changed)
+    for _key in themes.palette(THEMES["Lychee"]):
+        vars()[_key] = Property(str, lambda self, k=_key: self._palette[k], notify=changed)
+    for _key, _n in themes.DESIGN["text"].items():
+        vars()["text" + _key.capitalize()] = Property(int, lambda self, n=_n: round(n * self._text), notify=changed)
+    for _part in ("radius", "height"):
+        for _key, _n in themes.DESIGN[_part].items():
+            vars()[_part + _key.capitalize()] = Property(int, lambda self, n=_n: n, constant=True)
+    for _key, _n in themes.DESIGN["motion"].items():
+        vars()[_key] = Property(int, lambda self, n=_n: 0 if self._still else n, notify=changed)
+    del _key, _n, _part
+
+
+class Theme(Design):
+    """The chosen theme, light or dark, kept up to date."""
 
     def __init__(self):
         super().__init__()
@@ -286,7 +295,8 @@ class Theme(QObject):
         self._dir.mkdir(parents=True, exist_ok=True)
         self._file = self._dir / "colors"
         self._text_file = self._dir / "text-size"     # Settings → Appearance → Text size
-        self._text = 1.0
+        self._access_file = self._dir / "accessibility.json"     # Settings → Accessibility → Less motion
+        self._mix()
         # Watch the folder (the file may not exist yet) and the file itself
         # (a change to it does not count as a change of the folder).
         self._watch.addPath(str(self._dir))
@@ -295,7 +305,7 @@ class Theme(QObject):
         self._load()
 
     def _load(self):
-        for f in (self._file, self._text_file):
+        for f in (self._file, self._text_file, self._access_file):
             if f.exists() and str(f) not in self._watch.files():
                 self._watch.addPath(str(f))
         try:
@@ -307,37 +317,31 @@ class Theme(QObject):
             self._text = text
             self.changed.emit()
         try:
+            still = json.loads(self._access_file.read_text()).get("lessMotion") is True
+        except (OSError, ValueError, AttributeError):
+            still = False
+        if still != self._still:
+            self._still = still
+            self.changed.emit()
+        try:
             c = json.loads(self._file.read_text())
             if all(re.fullmatch(r"#[0-9A-Fa-f]{6}", c.get(k, "")) for k in ("accent", "dark", "soft")):
                 c.setdefault("deep", c["dark"])          # older colours files
-                if c.get("mode") not in NEUTRALS:
+                if c.get("mode") not in ("light", "dark"):
                     c["mode"] = "light"
                 if c != self._colours:
                     self._colours = c
+                    self._mix()
                     self.changed.emit()
         except (OSError, ValueError):
             pass
 
-    def _n(self, key):
-        table = HIGH_CONTRAST if self._colours.get("contrast") == "high" else NEUTRALS
-        return table[self._colours.get("mode", "light")][key]
-
-    accent = Property(str, lambda self: self._colours["accent"], notify=changed)
-    dark = Property(str, lambda self: self._colours["dark"], notify=changed)      # accent text on soft
-    soft = Property(str, lambda self: self._colours["soft"], notify=changed)
-    deep = Property(str, lambda self: self._colours.get("deep", self._colours["dark"]), notify=changed)  # under white text
-    isDark = Property(bool, lambda self: self._colours.get("mode") == "dark", notify=changed)
-    textScale = Property(float, lambda self: self._text, notify=changed)   # every font size is multiplied by it
-    ink = Property(str, lambda self: self._n("ink"), notify=changed)          # text
-    muted = Property(str, lambda self: self._n("muted"), notify=changed)      # quieter text
-    faint = Property(str, lambda self: self._n("faint"), notify=changed)      # hints
-    window = Property(str, lambda self: self._n("window"), notify=changed)    # window background
-    card = Property(str, lambda self: self._n("card"), notify=changed)        # cards and side bars
-    subtle = Property(str, lambda self: self._n("subtle"), notify=changed)    # under the mouse, quiet blocks
-    field = Property(str, lambda self: self._n("field"), notify=changed)      # text fields, buttons
-    line = Property(str, lambda self: self._n("line"), notify=changed)        # borders and separators
-    track = Property(str, lambda self: self._n("track"), notify=changed)      # switches and sliders that are off
-    toast = Property(str, lambda self: self._n("toast"), notify=changed)      # messages with white text
+    def _mix(self):
+        c = self._colours
+        self._dark = c["mode"] == "dark"
+        self._palette = themes.palette({"accent": c["accent"], "dark": c["deep"], "soft": c["soft"]},
+                                       self._dark, c.get("contrast") == "high")
+        self._palette.update({k: c[k] for k in ("dark", "soft", "deep")})    # as lychee-theme made them
 
 
 # ---- starting an app ----------------------------------------------------------

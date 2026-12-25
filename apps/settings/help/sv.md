@@ -52,7 +52,7 @@ En ansluten skärm fungerar direkt, bredvid de andra och med passande textstorle
 <!-- pages: accessibility -->
 Gör det lättare att se, höra och skriva.
 
-- **Syn**: hög kontrast, större text, större pekare och förstoringsglas: håll **Super** (Windows-tangenten) och rulla.
+- **Syn**: hög kontrast, större text, större pekare och förstoringsglas: håll **Super** (Windows-tangenten) och rulla. **Mindre rörelse** stänger av animationer.
 - **Hörsel**: skärmläsaren Orca läser upp det du når med Tabb och piltangenterna. Den installeras första gången du slår på den.
 - **Skrivning**: skärmtangentbord; *klistriga tangenter* låter dig trycka Skift, Ctrl eller Alt före den andra tangenten; *tröga tangenter* räknar en tangent först när du håller den en stund.
 

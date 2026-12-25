@@ -6,7 +6,7 @@ import QtQuick.Shapes
 Shape {
     id: root
     property color color: theme.card
-    property real radius: 10
+    property real radius: theme.radiusControl
     anchors.fill: parent
     preferredRendererType: Shape.CurveRenderer
     ShapePath {

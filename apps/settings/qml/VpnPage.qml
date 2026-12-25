@@ -12,7 +12,7 @@ SettingsPage {
         width: parent.width; wrapMode: Text.WordWrap
         bottomPadding: 8
         text: qsTr("With a VPN this computer goes to the internet through the server of a VPN provider, or reaches the network of your work or home from elsewhere. One can be connected at a time.")
-        font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
+        font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
     }
     Repeater {
         model: vpn.connections
@@ -39,7 +39,7 @@ SettingsPage {
                         Text {
                             width: parent.width; elide: Text.ElideRight; textFormat: Text.PlainText
                             text: tunnel.modelData.name + (tunnel.now === "on" ? "  ·  " + qsTr("connected") : tunnel.now === "connecting" ? "  ·  " + qsTr("connecting…") : "")
-                            font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale)
+                            font.family: "Inter"; font.pixelSize: theme.textBody
                             font.weight: tunnel.now === "on" ? Font.DemiBold : Font.Normal
                             color: tunnel.now === "on" ? theme.dark : theme.ink
                         }
@@ -48,7 +48,7 @@ SettingsPage {
                             text: tunnel.now === "silent" ? qsTr("Turned on, but the server does not answer.")
                                   : tunnel.now === "on" && tunnel.modelData.all && !tunnel.modelData.dns ? qsTr("This VPN has no DNS server of its own: the names of the websites you visit are looked up outside the VPN.")
                                   : tunnel.modelData.kind + "  ·  " + (tunnel.modelData.all ? qsTr("all traffic") : qsTr("only its own network"))
-                            font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
+                            font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
                         }
                     }
                     Row {
@@ -85,7 +85,7 @@ SettingsPage {
                         anchors.verticalCenter: parent.verticalCenter
                         width: parent.width - 70; wrapMode: Text.WordWrap
                         text: qsTr("All traffic through the VPN. Off: only what is meant for the network of the VPN.")
-                        font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
+                        font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
                     }
                     Switch {
                         objectName: "vpnAll"
@@ -126,12 +126,12 @@ SettingsPage {
             property alias placeholder: lineField.placeholderText
             property bool secret: false
             function clear() { lineField.text = ""; }
-            width: hand.width; height: 36
+            width: hand.width; height: theme.heightControl
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 width: parent.width - lineField.width - 16; wrapMode: Text.WordWrap
                 text: parent.label
-                font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.ink
+                font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.ink
             }
             PageField {
                 id: lineField
@@ -173,11 +173,11 @@ SettingsPage {
         }
         visible: there
         width: parent.width; height: planCol.implicitHeight + 28
-        radius: 14
+        radius: theme.radiusCard
         color: theme.subtle
         component Note: Text {
             width: planCol.width; wrapMode: Text.WordWrap; textFormat: Text.PlainText
-            font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
+            font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
         }
         Column {
             id: planCol
@@ -186,11 +186,11 @@ SettingsPage {
             spacing: 10
             Text {
                 text: qsTr("Add a %1 connection").arg(plan.file.kind ?? "")
-                font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold; color: theme.ink
+                font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.ink
             }
             Note {
                 visible: !!plan.file.commands && plan.file.commands.length > 0
-                color: theme.isDark ? "#F08A9C" : "#8E1F3B"
+                color: theme.danger
                 text: visible ? qsTr("This file wants to run commands on your computer (%1). Lychee never does that: they are left out. The VPN usually works without them.").arg(plan.file.commands.join(", ")) : ""
             }
             Note {

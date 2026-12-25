@@ -10,7 +10,7 @@ Column {
         topPadding: 6
         bottomPadding: 2
         text: qsTr("Battery")
-        font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+        font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
     }
     Setting {
         title: qsTr("Charge")
@@ -18,7 +18,7 @@ Column {
         Text {
             text: visible ? battery.info.percent + "% · " + battery.info.status : ""
             visible: battery.info.percent !== undefined
-            font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); color: theme.ink
+            font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.ink
         }
     }
     Setting {

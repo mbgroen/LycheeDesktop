@@ -11,7 +11,7 @@ Rectangle {
     readonly property bool isRadio: now.kind === "radio"
 
     height: 88
-    radius: 18
+    radius: theme.radiusPanel
     color: theme.card
     border.color: win.line
 
@@ -61,14 +61,14 @@ Rectangle {
         Text {
             width: parent.width; elide: Text.ElideRight
             text: bar.idle ? qsTr("Nothing is playing") : bar.now.title
-            font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold
+            font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold
             color: bar.idle ? win.muted : win.ink
         }
         Text {
             width: parent.width; elide: Text.ElideRight
             visible: text !== ""
             text: bar.idle ? "" : (player.state === "loading" ? qsTr("Connecting…") : (bar.now.artist || ""))
-            font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: win.muted
+            font.family: "Inter"; font.pixelSize: theme.textHint; color: win.muted
         }
     }
 
@@ -105,7 +105,7 @@ Rectangle {
                 anchors { left: parent.left; verticalCenter: parent.verticalCenter }
                 width: 44
                 text: bar.isRadio ? "" : win.time(player.elapsed)
-                font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: win.muted
+                font.family: "Inter"; font.pixelSize: theme.textSmall; color: win.muted
             }
             Slider {
                 id: progress
@@ -119,9 +119,9 @@ Rectangle {
             Rectangle {   // radio: no time, but "Live"
                 visible: bar.isRadio && player.state === "playing"
                 anchors.centerIn: parent
-                width: liveText.implicitWidth + 16; height: 18; radius: 9
+                width: liveText.implicitWidth + 16; height: 18; radius: theme.radiusSmall
                 color: theme.soft
-                Text { id: liveText; anchors.centerIn: parent; text: qsTr("Live"); font.family: "Inter"; font.pixelSize: Math.round(10 * theme.textScale); font.weight: Font.Bold; font.letterSpacing: 0.5; color: theme.dark }
+                Text { id: liveText; anchors.centerIn: parent; text: qsTr("Live"); font.family: "Inter"; font.pixelSize: theme.textTiny; font.weight: Font.Bold; font.letterSpacing: 0.5; color: theme.dark }
             }
             Text {
                 id: to
@@ -129,7 +129,7 @@ Rectangle {
                 width: 44
                 horizontalAlignment: Text.AlignRight
                 text: bar.isRadio || player.duration <= 0 ? "" : win.time(player.duration)
-                font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: win.muted
+                font.family: "Inter"; font.pixelSize: theme.textSmall; color: win.muted
             }
         }
     }
@@ -145,7 +145,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             width: Math.min(outRow.implicitWidth + 24, 200)
             height: 36
-            radius: 18
+            radius: theme.radiusPanel
             color: outArea.containsMouse || speakerMenu.open ? theme.soft : theme.field
             Row {
                 id: outRow
@@ -157,7 +157,7 @@ Rectangle {
                     width: Math.min(implicitWidth, 150)
                     elide: Text.ElideRight
                     text: speakers.name || qsTr("Choose a speaker")
-                    font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.Medium; color: win.ink
+                    font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.Medium; color: win.ink
                 }
             }
             MouseArea { id: outArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: speakerMenu.open = !speakerMenu.open }

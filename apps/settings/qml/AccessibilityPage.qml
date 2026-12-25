@@ -6,7 +6,7 @@ SettingsPage {
     component Heading: Text {
         topPadding: 18
         bottomPadding: 2
-        font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+        font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
     }
     function keysOf(id) { return (shortcuts.shortcuts.find(s => s.id === id) || { keys: "" }).keys.split(" · ")[0]; }
 
@@ -46,6 +46,12 @@ SettingsPage {
             options: [{ value: "lens", label: qsTr("A lens at the pointer") }, { value: "screen", label: qsTr("The whole screen") }]
             onPicked: v => accessibility.setMagnifier(v)
         }
+    }
+
+    Setting {
+        title: qsTr("Less motion")
+        hint: qsTr("Panels, switches and colours change at once, without moving or fading.")
+        Switch { on: accessibility.values.lessMotion; onClicked: accessibility.set("lessMotion", !on) }
     }
 
     Heading { text: qsTr("Listening") }

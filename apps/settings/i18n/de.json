@@ -505,7 +505,7 @@
   "theme colours dark light mode text size font wallpaper background dock wastebasket": "design farben dunkel hell modus textgröße schrift hintergrundbild hintergrund dock papierkorb",
   "monitor display resolution scale rotation arrangement mirror hdmi": "monitor bildschirm anzeige auflösung skalierung drehung anordnung spiegeln hdmi",
   "messages alerts do not disturb": "meldungen hinweise nicht stören mitteilungen",
-  "contrast magnifier zoom screen reader orca on-screen keyboard sticky slow keys": "kontrast lupe zoom bildschirmleser orca bildschirmtastatur einrastende tasten anschlagverzögerung",
+  "contrast magnifier zoom screen reader orca on-screen keyboard sticky slow keys motion animation": "kontrast lupe zoom bildschirmleser orca bildschirmtastatur einrastende tasten anschlagverzögerung bewegung animation",
   "volume speaker microphone balance audio alert": "lautstärke lautsprecher mikrofon balance audio hinweiston ton",
   "wireless headphones pair connect battery": "drahtlos kopfhörer koppeln verbinden akku",
   "pointer speed scrolling double-click left-handed touchpad key repeat tap drag right-click typing": "zeiger tempo scrollen doppelklick linkshänder touchpad tastenwiederholung tippen ziehen rechtsklick schreiben",
@@ -817,5 +817,7 @@
   "What you turn on in Remote access, printers and speakers. A server that you installed yourself cannot be reached while the firewall is on.": "Was Sie unter Fernzugriff einschalten, außerdem Drucker und Lautsprecher. Ein selbst installierter Server ist bei eingeschalteter Firewall nicht erreichbar.",
   "wifi wi-fi internet ip address name hidden ethernet": "wlan wifi internet ip adresse name versteckt ethernet",
   "wireguard openvpn tunnel privacy": "wireguard openvpn tunnel privatsphäre",
-  "security ports block": "firewall sicherheit ports sperren"
+  "security ports block": "firewall sicherheit ports sperren",
+  "Less motion": "Weniger Bewegung",
+  "Panels, switches and colours change at once, without moving or fading.": "Bedienfelder, Schalter und Farben wechseln sofort, ohne Bewegung und Überblendung."
 }

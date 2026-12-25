@@ -115,7 +115,9 @@ Scope {
     // The colours of the theme, light or dark (at night the landscape of the night)
     readonly property var lockColors: Object.assign({}, Theme.current, Theme.isDark ? Theme.current.night : {}, {
         night: Theme.isDark, dark: "" + Theme.accentDark, soft: "" + Theme.accentSoft, deep: Theme.current.dark,
-        subtle: "" + Theme.subtle, ink: "" + Theme.ink, muted: "" + Theme.inkMuted, faint: "" + Theme.faint, card: "" + Theme.card, field: "" + Theme.hover
+        subtle: "" + Theme.subtle, ink: "" + Theme.ink, muted: "" + Theme.inkMuted, faint: "" + Theme.faint, card: "" + Theme.card, field: "" + Theme.field, danger: "" + Theme.danger, still: Theme.still,
+        textSmall: Theme.design.text.small, textBody: Theme.design.text.body, textLarge: Theme.design.text.large, textTitle: Theme.design.text.title, textDisplay: Theme.design.text.display,
+        radiusControl: Theme.radiusControl, radiusCard: Theme.radiusCard, radiusPanel: Theme.radiusPanel
     })
     property bool unlocked: false   // the lock screen said the password was right
     property bool covered: false    // the lock screen said it shows on every screen

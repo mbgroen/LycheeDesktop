@@ -14,9 +14,9 @@ Rectangle {
 
     objectName: "page-" + page.key
     height: Math.round(38 * Math.max(1, theme.textScale))
-    radius: 11
+    radius: theme.radiusControl
     color: chosen ? theme.soft : (area.containsMouse ? theme.field : "transparent")
-    Behavior on color { ColorAnimation { duration: 120 } }
+    Behavior on color { ColorAnimation { duration: theme.fast } }
 
     activeFocusOnTab: stop
     Accessible.role: Accessible.PageTab
@@ -41,7 +41,7 @@ Rectangle {
         width: Math.min(implicitWidth, entry.width - x - 10)
         elide: Text.ElideRight
         text: entry.page.label
-        font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale)
+        font.family: "Inter"; font.pixelSize: theme.textBody
         font.weight: entry.chosen ? Font.DemiBold : Font.Normal
         color: entry.chosen ? theme.dark : theme.ink
     }
@@ -51,7 +51,7 @@ Rectangle {
         horizontalAlignment: Text.AlignRight
         elide: Text.ElideRight
         text: entry.note
-        font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
+        font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
     }
     MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: entry.picked(false) }
 }

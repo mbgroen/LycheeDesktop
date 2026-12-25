@@ -94,7 +94,11 @@ if wanted files; then            # not the real drives of this computer
     export GIO_USE_VOLUME_MONITOR=unix GDK_BACKEND=wayland
     dbus-update-activation-environment WAYLAND_DISPLAY GDK_BACKEND GIO_USE_VOLUME_MONITOR XDG_CURRENT_DESKTOP
     gsettings set org.nemo.preferences start-with-dual-pane true
-    app files 6 nemo "$HOME/Documents"
+    # A drive in the test computer would show with its real name: Files gets a system without /media
+    see=(); for d in /*; do
+        if [ -L "$d" ]; then see+=(--symlink "$(readlink "$d")" "$d"); elif [ "$d" != /media ]; then see+=(--dev-bind "$d" "$d"); fi
+    done
+    app files 6 env GVFS_REMOTE_VOLUME_MONITOR_IGNORE=1 bwrap "${see[@]}" nemo "$HOME/Documents"
     unset GIO_USE_VOLUME_MONITOR GDK_BACKEND
 fi
 

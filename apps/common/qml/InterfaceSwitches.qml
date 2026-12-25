@@ -23,9 +23,9 @@ Item {
                 required property var modelData
                 width: parent.width
                 height: 74
-                radius: 14
+                radius: theme.radiusCard
                 color: modelData.on ? theme.soft : theme.subtle
-                Behavior on color { ColorAnimation { duration: 150 } }
+                Behavior on color { ColorAnimation { duration: theme.fast } }
 
                 Column {
                     anchors.left: parent.left
@@ -38,27 +38,27 @@ Item {
                         spacing: 8
                         Text {
                             text: item.modelData.name
-                            font.family: "Inter"; font.pixelSize: Math.round(15 * theme.textScale); font.weight: Font.Bold
+                            font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold
                             color: item.modelData.on ? theme.dark : root.ink
                         }
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             text: item.modelData.pins
-                            font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: root.muted
+                            font.family: "Inter"; font.pixelSize: theme.textSmall; color: root.muted
                         }
                         Rectangle {
                             visible: item.modelData.restart
                             anchors.verticalCenter: parent.verticalCenter
                             width: badge.implicitWidth + 12
                             height: 18
-                            radius: 9
+                            radius: theme.radiusSmall
                             color: "white"
                             border.color: theme.accent
                             Text {
                                 id: badge
                                 anchors.centerIn: parent
                                 text: qsTr("after restart")
-                                font.family: "Inter"; font.pixelSize: Math.round(10 * theme.textScale); font.weight: Font.DemiBold
+                                font.family: "Inter"; font.pixelSize: theme.textTiny; font.weight: Font.DemiBold
                                 color: theme.accent
                             }
                         }
@@ -67,7 +67,7 @@ Item {
                         width: parent.width
                         wrapMode: Text.WordWrap
                         text: item.modelData.about
-                        font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: root.muted
+                        font.family: "Inter"; font.pixelSize: theme.textHint; color: root.muted
                     }
                 }
 
@@ -90,7 +90,7 @@ Item {
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         height: 54
-        radius: 14
+        radius: theme.radiusCard
         color: interfaces.needsRestart ? root.ink : "transparent"
 
         property bool sure: false
@@ -103,7 +103,7 @@ Item {
             anchors.rightMargin: 12
             anchors.verticalCenter: parent.verticalCenter
             wrapMode: Text.WordWrap
-            font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale)
+            font.family: "Inter"; font.pixelSize: theme.textHint
             color: interfaces.needsRestart ? "white" : root.muted
             text: interfaces.needsRestart
                 ? qsTr("Restart the computer to make the change work.")

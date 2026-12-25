@@ -25,10 +25,10 @@ Item {
 
     Rectangle {
         id: tile
-        width: 50; height: 50; radius: 15
+        width: 50; height: 50; radius: Theme.radiusCard
         anchors.horizontalCenter: parent.horizontalCenter
         y: mouse.containsMouse || drop.containsDrag ? 2 : 6
-        Behavior on y { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
+        Behavior on y { NumberAnimation { duration: Theme.fast; easing.type: Easing.OutCubic } }
         color: drop.containsDrag ? Theme.accentSoft : Theme.faint
         border.color: drop.containsDrag ? Theme.accent : "transparent"
         border.width: 2
@@ -36,14 +36,14 @@ Item {
         Rectangle {   // something in it: a small badge
             visible: Trash.full
             anchors { right: parent.right; top: parent.top; margins: -3 }
-            width: Math.max(18, badge.implicitWidth + 8); height: 18; radius: 9
+            width: Math.max(18, badge.implicitWidth + 8); height: 18; radius: Theme.radiusSmall
             color: Theme.accent
             Text {
                 id: badge
                 anchors.centerIn: parent
                 text: Trash.count > 99 ? "99+" : Trash.count
                 color: "white"
-                font { family: Theme.font; pixelSize: 11; weight: Font.Bold }
+                font { family: Theme.font; pixelSize: Theme.textSmall; weight: Font.Bold }
             }
         }
     }
@@ -52,7 +52,7 @@ Item {
     Rectangle {
         visible: mouse.containsMouse && !root.menuOpen
         anchors { horizontalCenter: tile.horizontalCenter; bottom: tile.top; bottomMargin: 8 }
-        width: label.implicitWidth + 16; height: 24; radius: 8
+        width: label.implicitWidth + 16; height: 24; radius: Theme.radiusSmall
         color: Theme.glassHover
         border.color: Theme.glassBorder
         Text {
@@ -60,7 +60,7 @@ Item {
             anchors.centerIn: parent
             text: I18n.tr("Wastebasket")
             color: Theme.labelInk
-            font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.Medium }
+            font { family: Theme.font; pixelSize: Theme.textHint; weight: Font.Medium }
         }
     }
 

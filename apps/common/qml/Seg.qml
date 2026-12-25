@@ -33,10 +33,10 @@ Rectangle {
     implicitWidth: options.length * (widest + 20) + 6
     FontMetrics {
         id: bold
-        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); font.weight: Font.DemiBold
+        font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold
     }
-    implicitHeight: 38
-    radius: 12
+    implicitHeight: theme.heightControl
+    radius: theme.radiusControl
     color: theme.field
 
     Row {
@@ -51,7 +51,7 @@ Rectangle {
                 readonly property bool chosen: modelData.value === root.value
                 width: row.width / root.options.length
                 height: row.height
-                radius: 9
+                radius: theme.radiusSmall
                 color: chosen ? theme.card : (area.containsMouse ? theme.subtle : "transparent")
                 border.color: chosen ? theme.line : "transparent"
                 Accessible.role: Accessible.RadioButton
@@ -59,7 +59,7 @@ Rectangle {
                 Accessible.checkable: true
                 Accessible.checked: chosen
                 Accessible.onPressAction: if (!chosen) root.picked(modelData.value)
-                Behavior on color { ColorAnimation { duration: 120 } }
+                Behavior on color { ColorAnimation { duration: theme.fast } }
 
                 Text {
                     anchors.centerIn: parent
@@ -67,11 +67,11 @@ Rectangle {
                     width: parent.width - 6
                     horizontalAlignment: Text.AlignHCenter
                     fontSizeMode: Text.HorizontalFit
-                    minimumPixelSize: 9
+                    minimumPixelSize: 11
                     elide: Text.ElideRight
                     text: modelData.label
                     font.family: "Inter"
-                    font.pixelSize: Math.round(13 * theme.textScale)
+                    font.pixelSize: theme.textBody
                     font.weight: chosen ? Font.DemiBold : Font.Normal
                     color: chosen ? theme.dark : theme.muted
                 }

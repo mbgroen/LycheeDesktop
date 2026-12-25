@@ -52,7 +52,7 @@ Liitetty näyttö toimii heti, muiden vieressä ja sopivalla tekstikoolla (★).
 <!-- pages: accessibility -->
 Helpottaa näkemistä, kuulemista ja kirjoittamista.
 
-- **Näkeminen**: suuri kontrasti, suurempi teksti, suurempi osoitin ja suurennuslasi: pidä **Super** (Windows-näppäin) ja vieritä.
+- **Näkeminen**: suuri kontrasti, suurempi teksti, suurempi osoitin ja suurennuslasi: pidä **Super** (Windows-näppäin) ja vieritä. **Vähemmän liikettä** poistaa animaatiot käytöstä.
 - **Kuuleminen**: ruudunlukija Orca lukee sen, mihin siirryt Sarkain- ja nuolinäppäimillä. Se asennetaan ensimmäisellä käyttöönotolla.
 - **Kirjoittaminen**: näyttönäppäimistö; *alas jäävät näppäimet* antavat painaa Shift, Ctrl tai Alt ennen toista näppäintä; *hitaat näppäimet* laskevat näppäimen vasta hetken pidon jälkeen.
 

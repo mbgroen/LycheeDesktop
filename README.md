@@ -141,7 +141,7 @@ The keys for brightness, sound, media and flight mode work, and a short picture 
 |---|---|
 | ![Settings: Sound](docs/screenshots/settings-sound.png) | ![Settings: Bluetooth](docs/screenshots/settings-bluetooth.png) |
 
-**Accessibility** makes the Pi easier to see, hear and type on: high contrast, larger text, a magnifier (hold Super and scroll), a screen reader (Orca, installed when you turn it on), an on-screen keyboard that is also on the lock and login screens, and sticky and slow keys.
+**Accessibility** makes the Pi easier to see, hear and type on: high contrast, larger text, less motion, a magnifier (hold Super and scroll), a screen reader (Orca, installed when you turn it on), an on-screen keyboard that is also on the lock and login screens, and sticky and slow keys.
 
 | Accessibility | High contrast |
 |---|---|
@@ -214,7 +214,7 @@ Every app of its own has a help with pictures that also works without internet: 
 
 ## Installing
 
-You need a Raspberry Pi 4, 400, 5, 500, CM4 or CM5 with a fresh **Raspberry Pi OS Lite** (trixie, 64-bit). 4 GB of memory or more is recommended.
+You need a Raspberry Pi 4, 400, 5, 500, CM4 or CM5 with a fresh **Raspberry Pi OS Lite** (trixie, 64-bit). A Pi 5 with 8 GB is what Lychee is made and measured for; a Pi 4 with 4 GB works too, a little slower.
 
 1. Write Raspberry Pi OS Lite (64-bit) to an SD card or SSD with [Raspberry Pi Imager](https://www.raspberrypi.com/software/), and set a user, password and Wi-Fi in its settings.
 2. Start the Pi, log in (or connect over SSH) and run:

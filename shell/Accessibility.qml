@@ -6,7 +6,7 @@ import Quickshell.Io
 
 // Accessibility (Settings → Accessibility): the choices are kept in
 // ~/.config/lychee/accessibility.json, which Settings writes too:
-//   { "highContrast", "screenReader", "keyboard", "stickyKeys": true or false,
+//   { "highContrast", "screenReader", "keyboard", "stickyKeys", "lessMotion": true or false,
 //     "magnifier": "lens" or "screen" }
 // The shell applies high contrast (Theme.qml, lychee-theme) and runs the screen
 // reader (Orca) and the on-screen keyboard (wvkbd). Sticky keys and the magnifier
@@ -17,18 +17,19 @@ Singleton {
     property bool highContrast: false
     property bool screenReader: false
     property bool keyboard: false
+    property bool lessMotion: false       // Theme.qml: movements take no time
 
     // For the two shortcuts:  qs -p <folder> ipc call accessibility toggle keyboard
     IpcHandler {
         target: "accessibility"
         function toggle(what: string): string {
-            if (!["highContrast", "screenReader", "keyboard"].includes(what)) return "Choose from: highContrast, screenReader, keyboard";
+            if (!["highContrast", "screenReader", "keyboard", "lessMotion"].includes(what)) return "Choose from: highContrast, screenReader, keyboard, lessMotion";
             root.set(what, !root[what]);
             return what + ": " + root[what];
         }
         function status(): string {
             return "highContrast=" + root.highContrast + " screenReader=" + root.screenReader + (reader.running ? " (running)" : "")
-                + " keyboard=" + root.keyboard + (keys.running ? " (running)" : "");
+                + " keyboard=" + root.keyboard + (keys.running ? " (running)" : "") + " lessMotion=" + root.lessMotion + " (" + Theme.fast + " ms)";
         }
     }
 
@@ -51,6 +52,7 @@ Singleton {
         highContrast = c.highContrast === true;
         screenReader = c.screenReader === true;
         keyboard = c.keyboard === true;
+        lessMotion = c.lessMotion === true;
     }
     function set(what, on) {
         const c = parse(file.text());
@@ -66,6 +68,9 @@ Singleton {
         Quickshell.execDetached(["notify-send", "-a", I18n.tr("Accessibility"), I18n.tr("Not installed yet"),
                                  I18n.tr("Turn it on once in Settings → Accessibility, which installs it.")]);
     }
+
+    // Other apps, and Chromium for web pages, listen to GNOME's setting
+    onLessMotionChanged: Quickshell.execDetached(["gsettings", "set", "org.gnome.desktop.interface", "enable-animations", String(!lessMotion)])
 
     // ---- the screen reader -----------------------------------------------------
     // Apps only tell what is on the screen while the desktop says somebody listens

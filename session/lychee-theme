@@ -5,8 +5,8 @@
 # The shell calls this at start-up and whenever you pick another theme or mode:
 #   lychee-theme <name> <accent> <dark> <soft> [light|dark]
 #   e.g. lychee-theme Kiwi "#11806A" "#0B5E4E" "#DDEFEA" dark
-# The colours are always the day colours of the theme; for dark mode the soft
-# and dark accent are worked out here (as in shell/Theme.qml).
+# The colours are always the day colours of the theme; themes.py works out all the
+# others from them, light or dark.
 set -eu
 name="$1"; accent="$2"; dark="$3"; soft="$4"; mode="${5:-light}"
 for colour in "$accent" "$dark" "$soft"; do
@@ -29,41 +29,23 @@ mix() {   # mix <colour> <other colour> <percent of the other>
     echo "$out"
 }
 
-# The colours that change with light or dark. In dark mode the soft accent
-# becomes a deep tint (backgrounds) and the dark accent a light tint (text on
-# it), so everything that puts "dark on soft" reads well in both.
-deep="$dark"   # the dark accent of the day: under white text, and window buttons
-btnbg="#FFFFFF"
-if [ "$mode" = dark ]; then
-    soft="$(mix "$accent" "#1E2033" 70)"; dark="$(mix "$accent" "#FFFFFF" 55)"; btnbg="#E8E9F0"
-    ink="#E8E9F0"; muted="#A6AABB"; faint="#8A8FA5"; insens="#6E7389"
-    bg="#23263A"; base="#2A2D44"; bar="#262940"; unfocus="#1F2134"
-    line="#34374F"; border="#41455F"; slider="#5A5E78"; basetheme=PiXonyx
-    window="#1B1D2E"   # the window of our own apps (NEUTRALS in lychee_app.py)
-else
-    ink="#1C2033"; muted="#5B6072"; faint="#8A8EA0"; insens="#A0A3B1"
-    bg="#F6F6F9"; base="#FFFFFF"; bar="#FAFAFC"; unfocus="#F1F1F5"
-    line="#E4E5EB"; border="#D9DAE2"; slider="#B9BBC8"; basetheme=PiXtrix
-    window="#F4F5F8"
-fi
-
 # High contrast (Settings → Accessibility): black or white text, clear lines and
-# borders, and an accent dark or light enough to read (as in shell/Theme.qml).
-contrast=normal
-if grep -qs '"highContrast": *true' "$HOME/.config/lychee/accessibility.json"; then
-    contrast=high
-    if [ "$mode" = dark ]; then
-        dark="$(mix "$accent" "#FFFFFF" 75)"; soft="$(mix "$accent" "#000000" 65)"
-        ink="#FFFFFF"; muted="#E3E5EE"; faint="#C9CCDA"; insens="#9DA1B4"
-        bg="#0B0C14"; base="#000000"; bar="#000000"; unfocus="#14151F"
-        line="#8F94AC"; border="#C9CCDA"; slider="#C9CCDA"; btnbg="#FFFFFF"; window="$soft"
-    else
-        dark="$(mix "$dark" "#000000" 35)"
-        ink="#000000"; muted="#2B2E3B"; faint="#454959"; insens="#696D7E"
-        bg="#FFFFFF"; base="#FFFFFF"; bar="#FFFFFF"; unfocus="#F1F1F5"
-        line="#6A6E80"; border="#3A3D4B"; slider="#454959"; window="$soft"
-    fi
-fi
+# borders, and an accent dark or light enough to read
+contrast=normal; high=
+if grep -qs '"highContrast": *true' "$HOME/.config/lychee/accessibility.json"; then contrast=high; high=high; fi
+
+# Every colour, from themes/design.json: the shell and our apps use the same ones. In
+# dark mode the soft accent becomes a deep tint (backgrounds) and the dark accent a light
+# tint (text on it), so everything that puts "dark on soft" reads well in both.
+colours="$(python3 -B "$themes" palette "$accent" "$dark" "$soft" "$mode" $high)"
+get() { echo "$colours" | sed -n "s/^$1=//p"; }
+deep="$dark"   # the dark accent of the day: under white text, and window buttons
+soft="$(get soft)"; dark="$(get dark)"
+ink="$(get ink)"; faint="$(get faint)"; insens="$(get disabled)"
+window="$(get window)"; bg="$window"; bar="$window"; base="$(get card)"; unfocus="$(get subtle)"
+line="$(get line)"; border="$(get border)"; slider="$(get slider)"
+if [ "$mode" = dark ]; then btnbg="$ink"; basetheme=PiXonyx; else btnbg="#FFFFFF"; basetheme=PiXtrix; fi
+if [ "$contrast" = high ]; then window="$soft"; fi   # the title bar: one clear block
 [ "$contrast" = high ] && on=true || on=false
 gsettings set org.gnome.desktop.a11y.interface high-contrast "$on" 2>/dev/null || true
 
@@ -93,10 +75,11 @@ fi
 # Window Shadow Highlight HighlightedText Link LinkVisited AlternateBase NoRole
 # ToolTipBase ToolTipText PlaceholderText Accent.
 argb() { echo "#ff${1#\#}"; }
+midlight="$(get subtle)"; mid="$border"
 if [ "$mode" = dark ]; then
-    button="#30334B"; light="#3E4260"; midlight="#363A54"; darkc="#16182A"; mid="#2A2D44"; shadow="#0E0F1A"
+    button="$(get field)"; light="$(get hover)"; darkc="$window"; shadow="#0E0F1A"
 else
-    button="#FFFFFF"; light="#FFFFFF"; midlight="#F3F4F8"; darkc="#B9BBC8"; mid="#D9DAE2"; shadow="#8A8EA0"
+    button="$base"; light="$base"; darkc="$slider"; shadow="$faint"
 fi
 palette() {   # palette <text colour>
     t=$1
