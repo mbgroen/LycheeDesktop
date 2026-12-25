@@ -60,6 +60,9 @@ class DriveError(Exception):
     """code: busy, changed, system, name, denied, cancelled or other; text: what UDisks said."""
     def __init__(self, code, text=""):
         super().__init__(text or code)
+        # Not allowed after all. After a password window this is also what Cancel
+        # gives: the window of lxpolkit does not say "dismissed".
+        self.declined = False
         self.code, self.text = code, text
 
 
@@ -140,7 +143,9 @@ class UDisks:
             code = ("cancelled" if kind.endswith(".NotAuthorizedDismissed")   # no password given
                     else "busy" if kind.endswith(".DeviceBusy") or "target is busy" in text
                     else "denied" if ".NotAuthorized" in kind else "other")
-            raise DriveError(code, text) from None
+            error = DriveError(code, text)
+            error.declined = kind.endswith(".NotAuthorized")
+            raise error from None
 
     def watch(self, changed):
         """Calls changed() for every signal of UDisks (needs a GLib main loop, which Qt has)."""
@@ -350,7 +355,7 @@ class UDisks:
             try:
                 return self.call(made, FILESYSTEM, "Mount", GLib.Variant("(a{sv})", ({},)), FOREVER)[0]
             except DriveError as e:
-                if e.code != "cancelled":        # it is formatted; only not opened
+                if e.code != "cancelled" and not e.declined:   # it is formatted; only not opened
                     raise
                 return ""
         finally:
