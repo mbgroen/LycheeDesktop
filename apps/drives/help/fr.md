@@ -2,7 +2,7 @@
 
 ## Ce que vous voyez
 <!-- pages: drives -->
-À gauche se trouvent les disques de cet ordinateur. **Lecteurs branchés** : les disques USB, clés et cartes que vous pouvez retirer ou formater. **Dans cet ordinateur** : les disques internes ou utilisés par le système ; vous pouvez les consulter, mais rien ne peut y être modifié ici.
+À gauche se trouvent les disques de cet ordinateur. Les **Lecteurs branchés** sont les disques USB, clés et cartes mémoire que vous pouvez retirer ou formater. **Dans cet ordinateur** se trouvent les disques internes ou utilisés par le système. Un disque interne que le système n’utilise pas peut aussi être ouvert, renommé et formaté ; votre mot de passe peut être demandé et il ne peut pas être éjecté. Un disque utilisé par le système peut seulement être consulté.
 
 À droite, vous voyez comment le disque choisi est divisé et, pour chaque partie, son nom, l'espace libre et le type de système de fichiers.
 

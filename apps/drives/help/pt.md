@@ -2,7 +2,7 @@
 
 ## O que vê
 <!-- pages: drives -->
-À esquerda estão os discos deste computador. **Unidades ligadas** são as unidades USB, pens e cartões que pode retirar ou formatar. **Neste computador** estão os discos internos ou que o sistema usa: pode vê-los, mas aqui não se pode mudar nada neles.
+À esquerda estão os discos deste computador. **Unidades ligadas** são os discos USB, pens e cartões de memória que pode retirar ou formatar. **Neste computador** estão os discos internos ou que o sistema usa. Um disco interno que o sistema não usa também pode ser aberto, mudado de nome e formatado; pode ser pedida a sua palavra-passe e não se pode ejetar. Um disco que o sistema usa só pode ser visto.
 
 À direita vê como o disco escolhido está dividido e, de cada parte, o nome, o espaço livre e o tipo de sistema de ficheiros.
 

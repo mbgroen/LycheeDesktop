@@ -2,7 +2,7 @@
 
 ## Wat je ziet
 <!-- pages: drives -->
-Links staan de schijven van deze computer. **Aangesloten schijven** zijn de USB-schijven, sticks en geheugenkaarten die je eruit kunt halen of kunt formatteren. **In deze computer** staan de schijven die zijn ingebouwd of die het systeem gebruikt: die kun je bekijken, maar je kunt er hier niets aan veranderen.
+Links staan de schijven van deze computer. **Aangesloten schijven** zijn de USB-schijven, sticks en geheugenkaarten die je eruit kunt halen of formatteren. **In deze computer** staan de schijven die ingebouwd zijn of die het systeem gebruikt. Een ingebouwde schijf die het systeem niet gebruikt, kun je ook openen, een andere naam geven en formatteren; er kan om je wachtwoord worden gevraagd, en uitwerpen kan niet. Een schijf die het systeem gebruikt, kun je alleen bekijken.
 
 Rechts zie je hoe de gekozen schijf is ingedeeld, en van elk deel de naam, de vrije ruimte en het soort bestandssysteem.
 

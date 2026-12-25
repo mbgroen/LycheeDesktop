@@ -17,7 +17,6 @@
   "The copy did not work: %s": "Kopieringen misslyckades: %s",
   "On it now: %1.": "Finns där nu: %1.",
   "Backup drive": "Disk för säkerhetskopia",
-  "Connect a USB stick or disk. It is not the drive the computer starts from.": "Anslut ett USB-minne eller en disk. Inte den datorn startar från.",
   "%1 is not connected.": "%1 är inte ansluten.",
   "Your home folder goes into the folder “Lychee backup” on it.": "Din hemmapp hamnar i mappen ”Lychee backup” på den.",
   "Choose a drive": "Välj en disk",
@@ -64,5 +63,11 @@
   "To start from it, choose the SSD or USB drive under Try first in Settings → Startup and restart, or switch the computer off and take the SD card out.": "Starta från den genom att välja SSD eller USB-disk under Försök först i Inställningar → Start och starta om, eller stäng av datorn och ta ut SD-kortet.",
   "To start from it, restart and open the start menu of the computer itself, often with F12, F11, F8 or Esc, and choose the disk there. In another computer it starts by itself when it is the only disk.": "Starta från den genom att starta om, öppna datorns egen startmeny, ofta med F12, F11, F8 eller Esc, och välja disken där. I en annan dator startar den av sig själv om den är den enda disken.",
   "Too small: your system needs a disk of at least %1.": "För liten: ditt system behöver en disk på minst %1.",
-  "Use the copy in": "Använd kopian i"
+  "Use the copy in": "Använd kopian i",
+  "%s, built in": "%s, inbyggd",
+  "built in": "inbyggd",
+  "Your home folder is backed up.": "Din hemmapp är säkerhetskopierad.",
+  "Your files are back.": "Dina filer är tillbaka.",
+  "Connect a USB stick or disk, or use a second disk in the computer. The disk the computer starts from cannot be chosen.": "Anslut ett USB-minne eller en USB-disk, eller använd en andra disk i datorn. Disken som datorn startar från går inte att välja.",
+  "This disk is inside the computer: if the computer breaks or is stolen, the backup is lost too.": "Den här disken sitter i datorn: går datorn sönder eller blir stulen förloras även säkerhetskopian."
 }

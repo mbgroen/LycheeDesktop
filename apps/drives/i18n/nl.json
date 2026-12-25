@@ -44,5 +44,7 @@
   "Settings": "Instellingen",
   "When you plug in a drive…": "Als je een schijf aansluit…",
   "System": "Systeem",
-  "read-only": "alleen lezen"
+  "read-only": "alleen lezen",
+  "This disk is built into the computer. Formatting it erases everything on it, also another system such as Windows. You may be asked for your password.": "Deze schijf is in de computer ingebouwd. Formatteren wist alles wat erop staat, ook een ander systeem zoals Windows. Er kan om je wachtwoord worden gevraagd.",
+  "Built in": "Ingebouwd"
 }

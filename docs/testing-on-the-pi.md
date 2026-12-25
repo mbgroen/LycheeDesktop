@@ -84,6 +84,7 @@ You see the test window on the Pi's screen, or over VNC.
 | Slow keys, on a pretend keyboard (asks for the sudo password) | `tools/accessibility-test.sh slow` |
 | Every app really ends when its window is closed; how busy Music is | `tools/close-test.sh`, `tools/close-test.sh load` |
 | Ejecting, renaming and formatting with the real UDisks, on a file that acts as a drive: in a container on the Mac (Docker must run), or on the Pi itself (asks for the sudo password) | `tools/drives-test.sh`, `tools/drives-test.sh real` |
+| The helper of the home folder backup on a file that acts as a disk, in a container on the Mac (Docker must run) | `tools/backup-helper-test.sh` |
 | Formatting and renaming on a real USB disk, with ext4, FAT32 and exFAT. **It erases that disk**, and only starts when the model and size are right and there is no file on it (asks for the sudo password) | `tools/drives-test.sh disk <model> <GB>` |
 | The app Drives, used with a pretend mouse and keyboard and pretend disks, off-screen; also dark, with the largest text and in other languages | `tools/drives-pages-test.sh` |
 | Copying the system, on files that act as disks: the way of a Pi and of a PC, what is refused, and starting the copy with Secure Boot. In containers on the Mac (Docker must run), or the way of a Pi on the Pi itself (asks for the sudo password) | `tools/copy-test.sh`, `tools/copy-test.sh real` |

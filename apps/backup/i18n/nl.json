@@ -17,7 +17,6 @@
   "The copy did not work: %s": "Het kopiëren is niet gelukt: %s",
   "On it now: %1.": "Staat er nu op: %1.",
   "Backup drive": "Back-upschijf",
-  "Connect a USB stick or disk. It is not the drive the computer starts from.": "Sluit een USB-stick of -schijf aan. Niet de schijf waarvan de computer start.",
   "%1 is not connected.": "%1 is niet aangesloten.",
   "Your home folder goes into the folder “Lychee backup” on it.": "Je persoonlijke map komt erop in de map “Lychee backup”.",
   "Choose a drive": "Kies een schijf",
@@ -64,5 +63,11 @@
   "To start from it, choose the SSD or USB drive under Try first in Settings → Startup and restart, or switch the computer off and take the SD card out.": "Om ervan te starten kies je bij Instellingen → Opstarten, Eerst proberen, de SSD of USB-schijf en start je opnieuw op. Of zet de computer uit en haal de SD-kaart eruit.",
   "To start from it, restart and open the start menu of the computer itself, often with F12, F11, F8 or Esc, and choose the disk there. In another computer it starts by itself when it is the only disk.": "Om ervan te starten herstart je en open je het startmenu van de computer zelf, vaak met F12, F11, F8 of Esc, en kies je daar de schijf. In een andere computer start hij vanzelf als het de enige schijf is.",
   "Too small: your system needs a disk of at least %1.": "Te klein: je systeem heeft een schijf van minstens %1 nodig.",
-  "Use the copy in": "De kopie gebruiken in"
+  "Use the copy in": "De kopie gebruiken in",
+  "%s, built in": "%s, ingebouwd",
+  "built in": "ingebouwd",
+  "Your home folder is backed up.": "Je persoonlijke map is geback-upt.",
+  "Your files are back.": "Je bestanden zijn terug.",
+  "Connect a USB stick or disk, or use a second disk in the computer. The disk the computer starts from cannot be chosen.": "Sluit een USB-stick of -schijf aan, of gebruik een tweede schijf in de computer. De schijf waarvan de computer opstart, kun je niet kiezen.",
+  "This disk is inside the computer: if the computer breaks or is stolen, the backup is lost too.": "Deze schijf zit in de computer: gaat de computer stuk of wordt hij gestolen, dan ben je ook de back-up kwijt."
 }

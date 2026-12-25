@@ -7,6 +7,7 @@ Kotikansiossa ovat asiakirjasi, kuvasi, musiikkisi ja sovellustesi asetukset. Li
 - Poistamasi tiedostot poistuvat kopiostakin. Väliaikaiset tiedostot ja roskakori ohitetaan.
 - **Palauta…** palauttaa tiedostot. Tietokoneen uudemmat tiedostot säilyvät eikä mitään poisteta.
 - Valitse **Poista asema**, ennen kuin irrotat sen.
+- Voit valita myös toisen, sisäisen levyn. Huomaa: jos tietokone rikkoutuu tai varastetaan, myös tämä kopio menetetään.
 
 ## Koko järjestelmän kopiointi
 <!-- pages: system -->

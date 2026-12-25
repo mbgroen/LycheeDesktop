@@ -7,6 +7,7 @@ In je persoonlijke map staan je documenten, foto's, muziek en de instellingen va
 - Bestanden die je hebt verwijderd, gaan ook uit de back-up. Tijdelijke bestanden en de prullenbak worden overgeslagen.
 - **Terugzetten…** haalt bestanden terug. Nieuwere bestanden op de computer blijven staan, en er wordt niets verwijderd.
 - Kies **Uitwerpen** voordat je de schijf eruit haalt.
+- Je kunt ook een tweede, ingebouwde schijf kiezen. Let op: gaat de computer stuk of wordt hij gestolen, dan ben je die back-up ook kwijt.
 
 ## Het hele systeem kopiëren
 <!-- pages: system -->

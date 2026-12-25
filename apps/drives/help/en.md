@@ -2,7 +2,7 @@
 
 ## What you see
 <!-- pages: drives -->
-On the left are the disks of this computer. **Connected drives** are the USB drives, sticks and memory cards that you can take out or format. **In this computer** are the disks that are built in or that the system uses: you can look at them, but nothing on them can be changed here.
+On the left are the disks of this computer. **Connected drives** are the USB drives, sticks and memory cards that you can take out or format. **In this computer** are the disks that are built in or that the system uses. A built-in disk that the system does not use can be opened, renamed and formatted too; you may be asked for your password, and it cannot be ejected. A disk the system uses can only be looked at.
 
 On the right you see how the chosen disk is divided, and for each part its name, its free space and the kind of file system.
 

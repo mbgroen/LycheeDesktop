@@ -7,6 +7,7 @@ En tu carpeta personal están tus documentos, fotos, música y los ajustes de tu
 - Los archivos borrados también se quitan de la copia. Los temporales y la papelera se omiten.
 - **Restaurar…** recupera archivos. Los más nuevos del ordenador se conservan y no se borra nada.
 - Haz clic en **Expulsar** antes de sacar la unidad.
+- También puedes elegir un segundo disco integrado. Ojo: si el equipo se estropea o lo roban, esa copia también se pierde.
 
 ## Copiar el sistema completo
 <!-- pages: system -->

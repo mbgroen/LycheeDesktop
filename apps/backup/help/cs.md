@@ -7,6 +7,7 @@ V domovské složce jsou vaše dokumenty, obrázky, hudba a nastavení aplikací
 - Smazané soubory zmizí i ze zálohy. Dočasné soubory a koš se přeskočí.
 - **Obnovit…** vrátí soubory. Novější v počítači zůstanou a nic se nesmaže.
 - Než disk vyjmete, klikněte na **Vysunout**.
+- Lze vybrat i druhý, vestavěný disk. Pozor: když se počítač porouchá nebo ho někdo ukradne, přijdete i o tuto zálohu.
 
 ## Kopírování celého systému
 <!-- pages: system -->

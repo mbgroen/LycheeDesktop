@@ -1,12 +1,13 @@
 #!/usr/bin/python3
-"""Home folder backups on a USB drive for the app Backup of Lychee Desktop. Runs as
+"""Home folder backups on another drive for the app Backup of Lychee Desktop. Runs as
 root via sudo (see lychee-backup.sudoers) and checks every value.
 
-    lychee-backup drive /dev/sdb1       about a USB drive: size, free space, last backup (JSON)
+    lychee-backup drive /dev/sdb1       about a drive: size, free space, last backup (JSON)
     lychee-backup backup /dev/sdb1      copy your home folder to "Lychee backup" on the drive
     lychee-backup restore /dev/sdb1     bring files back from that backup (keeps newer files)
 
-Backups only go to a USB drive that is not the one the system runs from. While a
+Backups go to a USB drive, a memory card or another built-in disk, never to the disk
+the system runs from or to one that the system uses (fstab, swap, RAID, LVM). While a
 backup or restore works it prints "progress 42" lines; the last line is "done",
 or the error is on stderr with a non-zero exit code.
 
@@ -27,7 +28,11 @@ TEST = os.environ.get("LYCHEE_BACKUP_TEST") == "1"
 FOLDER = "Lychee backup"
 LINUX_FS = {"ext4", "ext3", "ext2", "btrfs", "xfs", "f2fs"}     # keep owners, links, rights
 OTHER_FS = {"vfat", "exfat", "ntfs", "ntfs3"}                   # only files and times
-DEVICE = re.compile(r"^/dev/(sd[a-z]{1,2}[0-9]{0,3}|loop[0-9]{1,3}(p[0-9]{1,3})?)$")
+DEVICE = re.compile(r"^/dev/(sd[a-z]{1,2}[0-9]{0,3}|vd[a-z]{1,2}[0-9]{0,3}|nvme[0-9]{1,2}n[0-9]{1,2}(p[0-9]{1,3})?"
+                    r"|mmcblk[0-9]{1,2}(p[0-9]{1,3})?|loop[0-9]{1,3}(p[0-9]{1,3})?)$")
+CONNECTED = {"usb", "nvme", "mmc", "sata", "ata", "sas", "scsi", "virtio"}
+# Where a drive that is not of the system may be mounted: by UDisks, or by us
+PLACES = ("/media/", "/run/media/", "/run/lychee-backup/")
 EXCLUDE = [".cache/", ".local/share/Trash/", ".thumbnails/"]
 
 
@@ -46,7 +51,7 @@ def forgets_changes():
 
 
 def lsblk(*args):
-    out = run(["lsblk", "-J", "-b", "-o", "NAME,PATH,PKNAME,TYPE,TRAN,FSTYPE,SIZE,LABEL", *args])
+    out = run(["lsblk", "-J", "-b", "-o", "NAME,PATH,PKNAME,TYPE,TRAN,FSTYPE,SIZE,LABEL,MOUNTPOINTS", *args])
     try:
         return json.loads(out.stdout)["blockdevices"]
     except (ValueError, KeyError):
@@ -61,18 +66,29 @@ def disk_of(path):
 
 def system_disks():
     disks = set()
-    for mount in ("/", "/boot/firmware", "/media/root-ro"):     # the last: the system under an overlay
+    for mount in ("/", "/boot/firmware", "/boot/efi", "/media/root-ro"):     # the last: the system under an overlay
         source = run(["findmnt", "-no", "SOURCE", mount]).stdout.strip()
         if source.startswith("/dev/"):
             disks.add(disk_of(source))
     return disks
 
 
+def used_by_system(node, fstab):
+    """A disk of lsblk with everything on it: is something of it in use by the system?"""
+    mounts = [m for m in node.get("mountpoints") or [] if m]
+    if (node.get("path") in fstab or node.get("type") not in ("disk", "part", "crypt", "loop")
+            or node.get("fstype") in ("LVM2_member", "linux_raid_member", "zfs_member", "bcache")
+            or not all(m.startswith(PLACES) for m in mounts)
+            or any(m.startswith("/media/root-r") for m in mounts)):     # the system, under an overlay
+        return True
+    return any(used_by_system(child, fstab) for child in node.get("children") or [])
+
+
 def check_drive(path):
-    """A partition (or a disk without partitions) of a USB drive with a file system
-    we can write to, and not on the disk the system runs from. Returns its fstype."""
+    """A partition (or a disk without partitions) with a file system we can write
+    to, on a disk the system does not use. Returns its fstype."""
     if not DEVICE.match(path) or (path.startswith("/dev/loop") and not TEST):
-        fail("Choose a USB drive.")
+        fail("Choose another drive.")
     found = lsblk(path)
     if not found:
         fail("This drive is not there any more.")
@@ -81,9 +97,15 @@ def check_drive(path):
     if disk in system_disks():
         fail("This is the drive the system runs from.")
     parent = lsblk("/dev/" + disk)
-    tran = parent[0].get("tran") if parent else None
-    if tran != "usb" and not (TEST and disk.startswith("loop")):
-        fail("Choose a USB drive.")
+    if not parent:
+        fail("This drive is not there any more.")
+    # lsblk does not tell the connection of every memory card and virtual disk
+    tran = parent[0].get("tran") or ("mmc" if disk.startswith("mmcblk") else "virtio" if disk.startswith("vd") else "")
+    if tran not in CONNECTED and not (TEST and disk.startswith("loop")):
+        fail("Choose another drive.")
+    fstab = set(run(["findmnt", "--fstab", "--evaluate", "-nr", "-o", "SOURCE"]).stdout.split())
+    if used_by_system(parent[0], fstab):
+        fail("This disk is in use by the system.")
     fstype = dev.get("fstype") or ""
     if fstype not in LINUX_FS | OTHER_FS:
         fail("This drive has no file system Lychee can use. Format it first, for example as exFAT or ext4.")
@@ -182,7 +204,7 @@ def main():
     command, value = args
 
     # Gone at the restart
-    if command == "restore" and forgets_changes():
+    if command == "restore" and forgets_changes() and not TEST:   # a container is an overlay
         fail("overlay")
 
     if command == "drive":

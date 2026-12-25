@@ -94,6 +94,7 @@ def disk_shown(dev, drive, told):
         "title": maker or kind_name(kind), "size": size_text(size),
         "note": "  ·  ".join(([kind_name(kind)] if maker else []) + [size_text(size), device]),
         "system": bool(dev and dev["system"]),
+        "internal": bool(drive and drive["internal"]),
         "readOnly": bool(drive["readOnly"] if drive else dev.get("ro")),
         "parts": [part_shown(n, size, volumes.get(n.get("path"))) for n in nodes],
         "health": health_text(told), "failing": bool(told and told["bad"]),
@@ -150,8 +151,10 @@ class Drives(QObject):
             except DriveError:
                 pass
         devices = {d["path"]: d for d in read_devices()}
-        mine = [disk_shown(devices.pop(d["device"], None), d, health.get(d["device"])) for d in drives]
-        fixed = [disk_shown(d, None, health.get(path)) for path, d in devices.items()]
+        listed = [disk_shown(devices.pop(d["device"], None), d, health.get(d["device"])) for d in drives]
+        mine = [d for d in listed if not d["internal"]]
+        fixed = [d for d in listed if d["internal"]]
+        fixed += [disk_shown(d, None, health.get(path)) for path, d in devices.items()]
         fixed.sort(key=lambda d: not d["system"])
         return mine + fixed, self._formats or (self._disks.can_format() if self._disks else [])
 
@@ -184,7 +187,9 @@ class Drives(QObject):
     def _on_finished(self, what, code, text):
         self._busy = {}
         self.changed.emit()
-        if code:
+        if code == "cancelled":              # no password given: nothing to tell
+            pass
+        elif code:
             self.failed.emit(drive_problem(code, text))
         elif what == "open":
             subprocess.Popen(["pcmanfm", text], start_new_session=True,

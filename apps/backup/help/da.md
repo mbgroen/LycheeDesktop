@@ -7,6 +7,7 @@ I hjemmemappen ligger dine dokumenter, billeder, musik og indstillingerne for di
 - Filer, du har fjernet, fjernes også fra kopien. Midlertidige filer og papirkurven springes over.
 - **Gendan…** henter filer tilbage. Nyere filer på computeren beholdes, og intet fjernes.
 - Klik på **Skub ud**, før du tager drevet ud.
+- Du kan også vælge et andet, indbygget drev. Bemærk: går computeren i stykker eller bliver stjålet, går den kopi også tabt.
 
 ## Kopiere hele systemet
 <!-- pages: system -->

@@ -7,6 +7,7 @@ W folderze domowym są Twoje dokumenty, zdjęcia, muzyka i ustawienia aplikacji.
 - Usunięte pliki znikają też z kopii. Pliki tymczasowe i kosz są pomijane.
 - **Przywróć…** odzyskuje pliki. Nowsze pliki na komputerze zostają i nic nie jest usuwane.
 - Kliknij **Wysuń**, zanim odłączysz dysk.
+- Można też wybrać drugi, wbudowany dysk. Uwaga: jeśli komputer się zepsuje lub zostanie skradziony, ta kopia również przepadnie.
 
 ## Kopiowanie całego systemu
 <!-- pages: system -->

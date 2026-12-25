@@ -17,7 +17,6 @@
   "The copy did not work: %s": "La copie a échoué : %s",
   "On it now: %1.": "Il contient : %1.",
   "Backup drive": "Disque de sauvegarde",
-  "Connect a USB stick or disk. It is not the drive the computer starts from.": "Branchez une clé ou un disque USB. Pas celui qui démarre l’ordinateur.",
   "%1 is not connected.": "%1 n’est pas branché.",
   "Your home folder goes into the folder “Lychee backup” on it.": "Votre dossier personnel va dans le dossier « Lychee backup » du disque.",
   "Choose a drive": "Choisir un lecteur",
@@ -64,5 +63,11 @@
   "To start from it, choose the SSD or USB drive under Try first in Settings → Startup and restart, or switch the computer off and take the SD card out.": "Pour démarrer dessus, choisissez le SSD ou disque USB dans « Essayer d’abord » sous Paramètres → Démarrage et redémarrez, ou éteignez l’ordinateur et retirez la carte SD.",
   "To start from it, restart and open the start menu of the computer itself, often with F12, F11, F8 or Esc, and choose the disk there. In another computer it starts by itself when it is the only disk.": "Pour démarrer dessus, redémarrez, ouvrez le menu de démarrage de l’ordinateur lui-même, souvent avec F12, F11, F8 ou Échap, et choisissez-y le disque. Dans un autre ordinateur, il démarre tout seul si c’est le seul disque.",
   "Too small: your system needs a disk of at least %1.": "Trop petit : votre système a besoin d’un disque d’au moins %1.",
-  "Use the copy in": "Utiliser la copie dans"
+  "Use the copy in": "Utiliser la copie dans",
+  "%s, built in": "%s, interne",
+  "built in": "interne",
+  "Your home folder is backed up.": "Votre dossier personnel est sauvegardé.",
+  "Your files are back.": "Vos fichiers sont revenus.",
+  "Connect a USB stick or disk, or use a second disk in the computer. The disk the computer starts from cannot be chosen.": "Connectez une clé ou un disque USB, ou utilisez un deuxième disque de l’ordinateur. Le disque sur lequel l’ordinateur démarre ne peut pas être choisi.",
+  "This disk is inside the computer: if the computer breaks or is stolen, the backup is lost too.": "Ce disque est dans l’ordinateur : si l’ordinateur tombe en panne ou est volé, la sauvegarde est perdue aussi."
 }

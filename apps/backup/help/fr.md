@@ -7,6 +7,7 @@ Votre dossier personnel contient vos documents, images, musique et les réglages
 - Les fichiers supprimés sont aussi retirés de la sauvegarde. Les fichiers temporaires et la corbeille sont ignorés.
 - **Restaurer…** récupère des fichiers. Les plus récents sur l’ordinateur sont gardés, et rien n’est supprimé.
 - Cliquez sur **Éjecter** avant de retirer le disque.
+- Vous pouvez aussi choisir un deuxième disque interne. Attention : si l’ordinateur tombe en panne ou est volé, cette sauvegarde est perdue aussi.
 
 ## Copier le système complet
 <!-- pages: system -->

@@ -7,6 +7,7 @@ I hemmappen finns dina dokument, bilder, musik och inställningarna för dina ap
 - Borttagna filer tas även bort ur kopian. Tillfälliga filer och papperskorgen hoppas över.
 - **Återställ…** hämtar tillbaka filer. Nyare filer på datorn behålls och inget tas bort.
 - **Mata ut** disken innan du tar ut den.
+- Du kan också välja en andra, inbyggd disk. Tänk på att går datorn sönder eller blir stulen förloras även den kopian.
 
 ## Kopiera hela systemet
 <!-- pages: system -->

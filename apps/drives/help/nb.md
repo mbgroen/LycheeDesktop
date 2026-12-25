@@ -2,7 +2,7 @@
 
 ## Hva du ser
 <!-- pages: drives -->
-Til venstre står diskene i denne datamaskinen. **Tilkoblede disker** er USB-disker, minnepinner og minnekort som du kan ta ut eller formatere. **I denne datamaskinen** står diskene som er innebygd eller som systemet bruker: Du kan se på dem, men ikke endre noe på dem her.
+Til venstre står diskene i denne datamaskinen. **Tilkoblede disker** er USB-disker, pinner og minnekort som du kan ta ut eller formatere. **I denne datamaskinen** står diskene som er innebygd eller brukes av systemet. En innebygd disk som systemet ikke bruker, kan også åpnes, få nytt navn og formateres; du kan bli bedt om passordet, og den kan ikke løses ut. En disk systemet bruker, kan du bare se på.
 
 Til høyre ser du hvordan den valgte disken er delt inn, og for hver del navnet, ledig plass og typen filsystem.
 

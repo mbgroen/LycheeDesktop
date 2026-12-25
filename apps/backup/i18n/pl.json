@@ -17,7 +17,6 @@
   "The copy did not work: %s": "Kopiowanie się nie udało: %s",
   "On it now: %1.": "Teraz są na nim: %1.",
   "Backup drive": "Dysk kopii zapasowej",
-  "Connect a USB stick or disk. It is not the drive the computer starts from.": "Podłącz pendrive lub dysk USB. Nie ten, z którego startuje komputer.",
   "%1 is not connected.": "%1 nie jest podłączony.",
   "Your home folder goes into the folder “Lychee backup” on it.": "Folder domowy trafi na niego do folderu „Lychee backup”.",
   "Choose a drive": "Wybierz dysk",
@@ -64,5 +63,11 @@
   "To start from it, choose the SSD or USB drive under Try first in Settings → Startup and restart, or switch the computer off and take the SD card out.": "Aby z niej startować, wybierz SSD lub dysk USB w „Najpierw próbuj” w Ustawienia → Uruchamianie i uruchom ponownie albo wyłącz komputer i wyjmij kartę SD.",
   "To start from it, restart and open the start menu of the computer itself, often with F12, F11, F8 or Esc, and choose the disk there. In another computer it starts by itself when it is the only disk.": "Aby z niej startować, uruchom ponownie, otwórz menu startowe samego komputera, często klawiszem F12, F11, F8 lub Esc, i wybierz tam dysk. W innym komputerze startuje sama, jeśli to jedyny dysk.",
   "Too small: your system needs a disk of at least %1.": "Za mały: Twój system potrzebuje dysku o pojemności co najmniej %1.",
-  "Use the copy in": "Użyj kopii w"
+  "Use the copy in": "Użyj kopii w",
+  "%s, built in": "%s, wbudowany",
+  "built in": "wbudowany",
+  "Your home folder is backed up.": "Kopia folderu domowego jest gotowa.",
+  "Your files are back.": "Twoje pliki wróciły.",
+  "Connect a USB stick or disk, or use a second disk in the computer. The disk the computer starts from cannot be chosen.": "Podłącz pendrive lub dysk USB albo użyj drugiego dysku w komputerze. Nie można wybrać dysku, z którego uruchamia się komputer.",
+  "This disk is inside the computer: if the computer breaks or is stolen, the backup is lost too.": "Ten dysk jest w komputerze: jeśli komputer się zepsuje lub zostanie skradziony, kopia też przepadnie."
 }

@@ -2,7 +2,7 @@
 
 ## Qué ves
 <!-- pages: drives -->
-A la izquierda están los discos de este equipo. **Unidades conectadas** son las unidades USB, memorias y tarjetas que puedes sacar o formatear. **En este equipo** están los discos internos o que usa el sistema: puedes verlos, pero aquí no se puede cambiar nada en ellos.
+A la izquierda están los discos de este equipo. **Unidades conectadas** son los discos USB, memorias y tarjetas que puedes sacar o formatear. **En este equipo** están los discos integrados o que usa el sistema. Un disco integrado que el sistema no usa también se puede abrir, renombrar y formatear; puede que se te pida la contraseña y no se puede expulsar. Un disco que usa el sistema solo se puede mirar.
 
 A la derecha ves cómo está dividido el disco elegido y, de cada parte, el nombre, el espacio libre y el tipo de sistema de archivos.
 

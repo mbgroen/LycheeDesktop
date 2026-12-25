@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Backup: a copy of your home folder on a USB drive and back, and a copy of the whole
+"""Backup: a copy of your home folder on another drive and back, and a copy of the whole
 system on another disk that the computer can start from. Part of Lychee Desktop.
 
     backup.py            the page Home folder
@@ -21,7 +21,7 @@ sys.path.insert(0, str(HERE.parent / "common"))
 from gi.repository import GLib   # noqa: E402
 from PySide6.QtCore import QDate, QLocale, QObject, QProcess, QTime, QTimer, Property, Signal, Slot   # noqa: E402
 
-from disks import drive_problem, disk_title, kind_name, model_name, parts_of, read_devices, run, size_text   # noqa: E402
+from disks import INTERNAL, drive_problem, disk_title, family, kind_name, model_name, parts_of, read_devices, run, size_text   # noqa: E402
 from lychee_app import HELPERS, Computer, Theme, _, helper_problem, load_window, make_app, run_app   # noqa: E402
 from udisks import DriveError, UDisks, belongs_to_system, formatting_flag   # noqa: E402
 
@@ -143,7 +143,7 @@ class Disks(QObject):
 
 
 class HomeFolder(QObject):
-    """Your home folder to a USB drive, and back (session/lychee-backup)."""
+    """Your home folder to another drive, and back (session/lychee-backup)."""
     changed = Signal()
 
     def __init__(self, tasks, disks):
@@ -164,10 +164,16 @@ class HomeFolder(QObject):
         SAVED.write_text(json.dumps(self._saved, indent=2))
 
     def _read(self):
+        # A disk in /etc/fstab belongs to the system, as for lychee-backup and lychee-copy
+        fstab = set(run("findmnt", "--fstab", "--evaluate", "-nr", "-o", "SOURCE").split())
         self._drives = [
             {"value": p.get("uuid") or p["path"], "path": p["path"], "disk": dev["path"],
-             "label": f"{p.get('label') or model_name(dev) or p.get('name')} ({size_text(p.get('size'))})"}
-            for dev in self._disks.devices if dev["kind"] == "usb" and not dev["system"]
+             "internal": dev["kind"] in INTERNAL,
+             "label": f"{p.get('label') or model_name(dev) or p.get('name')} ("
+                      + (_("%s, built in") % size_text(p.get('size')) if dev["kind"] in INTERNAL else size_text(p.get('size'))) + ")"}
+            for dev in self._disks.devices
+            if dev["kind"] in ("usb", "sd", *INTERNAL) and not dev["system"] and not belongs_to_system(dev)
+            and not any(d.get("path") in fstab for d in family(dev))
             for p in parts_of(dev) if p.get("fstype") in FILE_SYSTEMS]
         # The helper is asked about a drive once: asking opens it for a moment, which counts
         # as a change too, so asking each time would never stop
@@ -224,10 +230,12 @@ class HomeFolder(QObject):
 
     @Slot()
     def backUp(self):
+        drive_is_internal = bool((self._chosen() or {}).get("internal"))
         def finished(ok, _out, err):
             if ok:
                 self._save(last=datetime.now().astimezone().isoformat(timespec="seconds"))
-                self._tasks.done.emit(_("Your home folder is backed up. Eject the drive before you take it out."))
+                self._tasks.done.emit(_("Your home folder is backed up.") if drive_is_internal
+                                      else _("Your home folder is backed up. Eject the drive before you take it out."))
             else:
                 self._tasks.failed.emit(_("The backup did not work: %s") % err)
             self._asked = ""                 # its free space has changed
@@ -236,9 +244,11 @@ class HomeFolder(QObject):
 
     @Slot()
     def restore(self):
+        drive_is_internal = bool((self._chosen() or {}).get("internal"))
         def finished(ok, _out, err):
             if ok:
-                self._tasks.done.emit(_("Your files are back. Eject the drive before you take it out."))
+                self._tasks.done.emit(_("Your files are back.") if drive_is_internal
+                                      else _("Your files are back. Eject the drive before you take it out."))
             else:
                 self._tasks.failed.emit(_("Restoring did not work: %s") % err)
             self._disks.refresh()
@@ -255,6 +265,7 @@ class HomeFolder(QObject):
             "drive": self._saved.get("drive", ""),
             "label": self._saved.get("label", ""),
             "connected": self._chosen() is not None,
+            "internal": bool((self._chosen() or {}).get("internal")),
             "last": time_text(self._saved.get("last")),
             "free": (_("%s free of %s") % (size_text(info["free"]), size_text(info["size"]))) if "free" in info else "",
             "hasBackup": bool(info.get("last")),
@@ -313,7 +324,8 @@ class WholeSystem(QObject):
         self._targets = [
             {"value": f"{dev['path']} {dev.get('disk-seq')}", "kind": dev["kind"],
              "title": model_name(dev) or kind_name(dev["kind"]), "full": disk_title(dev),
-             "note": kind_name(dev["kind"]) + "  ·  " + size_text(dev.get("size")),
+             "note": "  ·  ".join([kind_name(dev["kind"]), size_text(dev.get("size"))]
+                                  + ([_("built in")] if dev["kind"] in INTERNAL else [])),
              "size": size_text(dev.get("size")),
              "holds": ", ".join(map(self._part_text, parts_of(dev))),
              "small": int(dev.get("size") or 0) < self._need}

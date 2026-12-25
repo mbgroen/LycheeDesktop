@@ -4,7 +4,9 @@ the watcher of the shell (session/lychee-drives).
 
 Everything is asked of UDisks as the person who is logged in, so there is no
 root helper and no sudo rule: polkit decides, as it does for Files. What we add
-ourselves is which drives may be touched at all. A drive that is part of the
+ourselves is which drives may be touched at all. A disk that is built in but
+not used by the system is listed too ("internal"): polkit then asks for the
+password of an administrator. A drive that is part of the
 running system is never listed, and format_drive() checks that again right
 before it erases something. When in doubt a drive counts as "system".
 
@@ -31,7 +33,8 @@ ATA, NVME = NAME + ".Drive.Ata", NAME + ".NVMe.Controller"
 PROPERTIES = "org.freedesktop.DBus.Properties"
 
 # Drives mounted here were plugged in; anything mounted elsewhere belongs to the system.
-REMOVABLE_PLACES = ("/media/", "/run/media/")
+# /run/lychee-backup: the backup helper mounts a drive there for a moment
+REMOVABLE_PLACES = ("/media/", "/run/media/", "/run/lychee-backup/")
 # But overlayroot (Settings → Performance: forget changes) puts the system itself there.
 SYSTEM_PLACES = ("/media/root-ro", "/media/root-rw")
 FOREVER = 2 ** 31 - 1                     # formatting and writing the last data can take long
@@ -54,7 +57,7 @@ NAMES = {
 
 
 class DriveError(Exception):
-    """code: busy, changed, system, name, denied or other; text: what UDisks said."""
+    """code: busy, changed, system, name, denied, cancelled or other; text: what UDisks said."""
     def __init__(self, code, text=""):
         super().__init__(text or code)
         self.code, self.text = code, text
@@ -134,7 +137,8 @@ class UDisks:
         except GLib.Error as e:
             kind = Gio.DBusError.get_remote_error(e) or ""
             text = e.message.split(": ", 1)[-1].strip()
-            code = ("busy" if kind.endswith(".DeviceBusy") or "target is busy" in text
+            code = ("cancelled" if kind.endswith(".NotAuthorizedDismissed")   # no password given
+                    else "busy" if kind.endswith(".DeviceBusy") or "target is busy" in text
                     else "denied" if ".NotAuthorized" in kind else "other")
             raise DriveError(code, text) from None
 
@@ -148,7 +152,8 @@ class UDisks:
 
     # -- reading -----------------------------------------------------------------
     def drives(self, objects=None):
-        """The drives that can be taken out and are not in use by the system."""
+        """The drives that are not in use by the system: the ones that can be taken
+        out, and the built-in ones ("internal")."""
         objects = objects or self.objects()
         free = free_disks()
         blocks = {p: i[BLOCK] for p, i in objects.items() if BLOCK in i}
@@ -172,10 +177,9 @@ class UDisks:
                                     key=lambda p: objects[p][PARTITION].get("Number", 0))
             opened = [p for p, b in blocks.items() if b.get("CryptoBackingDevice", "/") in mine]
             everything = mine + opened
-            if device not in free or info.get("Optical"):
+            if device not in free or info.get("Optical") or re.search(r"mmcblk\d+(boot\d+|rpmb)", device):
                 continue
-            if drive_path != whole and any(blocks[p].get("HintSystem") for p in everything):
-                continue
+            internal = drive_path != whole and any(blocks[p].get("HintSystem") for p in everything)
             if any(blocks[p].get("Configuration") for p in everything):   # in fstab or crypttab
                 continue
             mounts = [_text(m) for p in everything
@@ -186,7 +190,7 @@ class UDisks:
             found.append({
                 # changes when the drive is taken out and put back, or another one takes its place
                 "id": f"{drive_path}|{whole}|{block['Size']}|{info.get('TimeMediaDetected', 0)}",
-                "drive": drive_path, "block": whole, "device": device,
+                "drive": drive_path, "block": whole, "device": device, "internal": internal,
                 "model": " ".join(filter(None, (info.get("Vendor", "").strip(), info.get("Model", "").strip()))),
                 "card": media.startswith("flash") or device.startswith("/dev/mmcblk"),
                 "size": int(block["Size"]),
@@ -251,7 +255,7 @@ class UDisks:
         if not volume or volume["locked"]:
             raise DriveError("changed")
         return volume["mount"] or self.call(volume_path, FILESYSTEM, "Mount",
-                                            GLib.Variant("(a{sv})", ({},)), 60000)[0]
+                                            GLib.Variant("(a{sv})", ({},)), FOREVER)[0]     # a password may be asked
 
     def _release(self, drive):
         """Unmounts everything on a drive (never by force) and locks what was unlocked."""
@@ -269,6 +273,8 @@ class UDisks:
     def eject(self, drive_id):
         """Makes a drive safe to take out."""
         drive = self.find(drive_id)
+        if drive["internal"]:
+            raise DriveError("changed")      # a built-in disk cannot be taken out
         self._release(drive)
         # A card reader stays on: only the card goes out
         if drive["canPowerOff"] and not drive["card"]:
@@ -295,10 +301,10 @@ class UDisks:
             for _n in range(volume["mounts"]):
                 self.call(volume_path, FILESYSTEM, "Unmount", nothing, FOREVER)
             try:
-                self.call(volume_path, FILESYSTEM, "SetLabel", GLib.Variant("(sa{sv})", (name, {})), 60000)
+                self.call(volume_path, FILESYSTEM, "SetLabel", GLib.Variant("(sa{sv})", (name, {})), FOREVER)
             finally:
                 if volume["mounts"]:
-                    self.call(volume_path, FILESYSTEM, "Mount", nothing, 60000)
+                    self.call(volume_path, FILESYSTEM, "Mount", nothing, FOREVER)
         finally:
             flag.unlink(missing_ok=True)
 
@@ -341,7 +347,12 @@ class UDisks:
                              GLib.Variant("(ttssa{sv}sa{sv})", (0, 0, gpt if table == "gpt" else mbr, "", {},
                                                                 fstype, options)), FOREVER)[0]
             self._wait_for(made, FILESYSTEM)
-            return self.call(made, FILESYSTEM, "Mount", GLib.Variant("(a{sv})", ({},)), 60000)[0]
+            try:
+                return self.call(made, FILESYSTEM, "Mount", GLib.Variant("(a{sv})", ({},)), FOREVER)[0]
+            except DriveError as e:
+                if e.code != "cancelled":        # it is formatted; only not opened
+                    raise
+                return ""
         finally:
             flag.unlink(missing_ok=True)
 

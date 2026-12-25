@@ -7,6 +7,7 @@ In Ihrem persönlichen Ordner liegen Ihre Dokumente, Bilder, Musik und die Einst
 - Gelöschte Dateien werden auch aus der Sicherung entfernt. Temporäre Dateien und der Papierkorb werden ausgelassen.
 - **Zurückholen…** holt Dateien zurück. Neuere Dateien auf dem Computer bleiben erhalten, und nichts wird entfernt.
 - Wählen Sie **Auswerfen**, bevor Sie das Laufwerk abziehen.
+- Auch eine zweite, eingebaute Festplatte lässt sich wählen. Beachten Sie: Geht der Computer kaputt oder wird er gestohlen, ist auch diese Sicherung verloren.
 
 ## Das ganze System kopieren
 <!-- pages: system -->

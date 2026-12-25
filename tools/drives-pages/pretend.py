@@ -36,13 +36,14 @@ DISKS = [
     disk("sdb", "usb", "Example", "Portable SSD", 500 * GB, part("sdb1", "Backup", "ext4", 380 * GB, 136 * GB, "/media/pi/Backup"),
          part("sdb2", "Photos", "exfat", 120 * GB, 81 * GB, "/media/pi/Photos")),
     disk("nvme0n1", "nvme", None, "Example NVMe 1TB", 1000 * GB, part("nvme0n1p1", None, "vfat", GB // 4),
-         part("nvme0n1p2", "Data", "ext4", 980 * GB), part("nvme0n1p3", None, "swap", 19 * GB))]
+         part("nvme0n1p2", "Data", "ext4", 980 * GB), part("nvme0n1p3", None, "swap", 19 * GB)),
+    disk("sdc", "sata", "ATA", "Example SSD 250GB", 250 * GB, part("sdc1", "Archive", "ext4", 250 * GB))]
 
 
 class Pretend:
     slow = 0             # seconds that eject, rename and format take
     problem = ""         # the DriveError the next action gives
-    free = ["/dev/sda", "/dev/sdb"]
+    free = ["/dev/sda", "/dev/sdb", "/dev/sdc"]     # sdc is built in
     log = []
 
     def objects(self):
@@ -58,7 +59,7 @@ class Pretend:
         return {"/dev/sdb": {"bad": False, "celsius": 34, "hours": 1240}, "/dev/nvme0n1": {"bad": True, "celsius": 51, "hours": 40210}}
 
     def drives(self, _objects=None):
-        return [{"id": d["path"] + "|1", "device": d["path"], "model": d["model"], "card": False, "size": d["size"], "readOnly": False,
+        return [{"id": d["path"] + "|1", "device": d["path"], "model": d["model"], "card": False, "internal": d["name"] == "sdc", "size": d["size"], "readOnly": False,
                  "volumes": [{"path": "/" + p["name"], "device": p["path"], "label": p["label"] or "", "fstype": p["fstype"],
                               "size": p["size"], "free": p["fsavail"] if p["fsavail"] is not None else -1,
                               "mount": p["mountpoint"] or "", "mounts": 1, "locked": False} for p in d["children"]]}

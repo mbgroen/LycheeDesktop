@@ -7,6 +7,7 @@ La cartella personale contiene i tuoi documenti, le immagini, la musica e le imp
 - I file rimossi spariscono anche dal backup. I file temporanei e il cestino sono saltati.
 - **Ripristina…** recupera i file. Quelli più recenti sul computer restano e non viene rimosso niente.
 - **Espelli** l'unità prima di toglierla.
+- Puoi scegliere anche un secondo disco interno. Attenzione: se il computer si guasta o viene rubato, si perde anche quel backup.
 
 ## Copiare il sistema intero
 <!-- pages: system -->

@@ -7,6 +7,7 @@ Your home folder holds your documents, pictures, music and the settings of your 
 - Files you removed are also removed from the backup. Temporary files and the Wastebasket are skipped.
 - **Restore…** brings files back. Newer files on the computer are kept, and nothing is removed.
 - **Eject** the drive before you take it out.
+- A second disk that is built into the computer can be chosen too. Mind: if the computer breaks or is stolen, that backup is lost as well.
 
 ## Copying the whole system
 <!-- pages: system -->

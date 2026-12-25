@@ -84,8 +84,9 @@ Window {
                         id: one
                         required property int index
                         readonly property var disk: win.disks[index] ?? ({})
-                        readonly property bool mine: disk.id !== undefined && disk.id !== ""
-                        readonly property bool first: index === 0 || (win.disks[index - 1] ?? {}).id !== "" && !mine
+                        // Under Connected drives: what can be taken out
+                        readonly property bool mine: disk.id !== undefined && disk.id !== "" && !disk.internal
+                        readonly property bool first: index === 0 || !mine && (win.disks[index - 1] ?? {}).id !== "" && !(win.disks[index - 1] ?? {}).internal
                         readonly property alias entry: entry
                         width: list.width
                         Text {
@@ -140,7 +141,7 @@ Window {
                     }
                 }
                 Text {
-                    visible: drives.ready && !win.disks.some(d => d.id !== "")
+                    visible: drives.ready && !win.disks.some(d => d.id !== "" && !d.internal)
                     width: parent.width - 20
                     x: 10; topPadding: 14
                     wrapMode: Text.WordWrap
@@ -204,10 +205,10 @@ Window {
                 }
                 Rectangle {
                     id: chip
-                    visible: win.disk !== undefined && win.disk.system
+                    visible: win.disk !== undefined && (win.disk.system || win.disk.internal === true)
                     anchors.verticalCenter: title.verticalCenter
                     width: chipText.implicitWidth + 16; height: chipText.implicitHeight + 6; radius: height / 2; color: theme.soft
-                    Text { id: chipText; anchors.centerIn: parent; text: qsTr("System"); font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); font.weight: Font.DemiBold; color: theme.dark }
+                    Text { id: chipText; anchors.centerIn: parent; text: win.disk && win.disk.internal ? qsTr("Built in") : qsTr("System"); font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); font.weight: Font.DemiBold; color: theme.dark }
                 }
             }
             Text {

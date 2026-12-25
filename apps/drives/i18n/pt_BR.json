@@ -44,5 +44,7 @@
   "Settings": "Configurações",
   "When you plug in a drive…": "Ao conectar uma unidade…",
   "System": "Sistema",
-  "read-only": "só de leitura"
+  "read-only": "só de leitura",
+  "This disk is built into the computer. Formatting it erases everything on it, also another system such as Windows. You may be asked for your password.": "Este disco é interno. Formatá-lo apaga tudo o que há nele, também outro sistema como o Windows. Sua senha pode ser pedida.",
+  "Built in": "Interno"
 }
