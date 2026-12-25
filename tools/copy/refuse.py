@@ -46,7 +46,8 @@ def source(disks, fstab=FSTAB, crypttab="# <target name>\n", efi=True, root="/de
     c.used, c.total = lambda p: 10 * GB, lambda p: GB
     c.os.path.isdir = lambda p: efi if "firmware" in p else True
     c.os.path.realpath = lambda p: p
-    c.shutil.which = lambda p: p
+    # Found only where root looks, as on a real Debian: "check" runs as a person
+    c.shutil.which = lambda p, path="": p if "/usr/sbin" in path.split(":") else None
     return c.check()["problem"]
 
 
