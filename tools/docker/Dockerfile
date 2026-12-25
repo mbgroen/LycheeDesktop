@@ -8,7 +8,7 @@ RUN echo 'deb http://deb.debian.org/debian trixie-backports main' > /etc/apt/sou
     gir1.2-gstreamer-1.0 gstreamer1.0-plugins-base gstreamer1.0-plugins-good python3 python3-gi python3-yaml python3-mutagen python3-pyside6.qtquick python3-pyside6.qtqml python3-pyside6.qtgui \
     python3-pyside6.qtwidgets python3-pyside6.qtquickcontrols2 qml6-module-qtquick-controls qml6-module-qtquick-templates \
     qml6-module-qtquick-layouts qml6-module-qtquick-window qml6-module-qtquick-effects papirus-icon-theme hicolor-icon-theme \
-    udisks2 network-manager locales \
+    udisks2 network-manager locales nemo nemo-fileroller cinnamon-l10n gvfs-backends librsvg2-common file lxterminal gir1.2-atspi-2.0 at-spi2-core dconf-gsettings-backend \
  && sed -i 's/# \(en_GB\|nl_NL\|cs_CZ\|da_DK\|de_DE\|es_ES\|fi_FI\|fr_FR\|it_IT\|nb_NO\|pl_PL\|pt_BR\|pt_PT\|sv_SE\).UTF-8 UTF-8/\1.UTF-8 UTF-8/' /etc/locale.gen && locale-gen \
  && useradd -m -s /bin/bash michiel && mkdir -p /run/sshd
 CMD ["/usr/sbin/sshd", "-D"]

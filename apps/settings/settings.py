@@ -435,17 +435,7 @@ class Look(QObject):
             self.changed.emit()
 
     # -- the Dock: the shell keeps its apps in ~/.config/lychee/dock ------------------
-    # -- the Wastebasket: in Files (session/lychee-files-trash), in the Dock, on the desktop
-    def _trash_in_files(self):
-        helper = HERE.parent.parent / "session" / "lychee-files-trash"
-        return run("python3", str(helper), "status") != "off"
-
-    @Slot(bool)
-    def setTrashInFiles(self, on):
-        helper = HERE.parent.parent / "session" / "lychee-files-trash"
-        subprocess.run(["python3", str(helper), "on" if on else "off"], capture_output=True, timeout=20)
-        self.changed.emit()
-
+    # -- the Wastebasket: in the Dock, on the desktop (Files always shows it)
     def _trash_in_dock(self):
         try:
             return (CONFIG / "dock-trash").read_text().strip() == "on"
@@ -626,7 +616,6 @@ class Look(QObject):
     name = Property(str, lambda self: self._name, notify=changed)
     mode = Property(str, lambda self: self._mode, notify=changed)
     textSize = Property(str, _text_size, notify=changed)
-    trashInFiles = Property(bool, _trash_in_files, notify=changed)
     trashInDock = Property(bool, _trash_in_dock, notify=changed)
     trashOnDesktop = Property(bool, _trash_on_desktop, notify=changed)
     wallpaper = Property(str, _wallpaper, notify=changed)

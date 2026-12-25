@@ -192,7 +192,7 @@ class Drives(QObject):
         elif code:
             self.failed.emit(drive_problem(code, text))
         elif what == "open":
-            subprocess.Popen(["pcmanfm", text], start_new_session=True,
+            subprocess.Popen(["nemo", text], start_new_session=True,
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         else:
             self.done.emit(what, {"eject": _("You can take the drive out."),

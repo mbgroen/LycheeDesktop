@@ -17,7 +17,7 @@ Con el teclado: las flechas eligen una página, Intro la abre, **Alt+Izquierda**
 - **Claro u oscuro**: *Automático* es oscuro de 20:00 a 7:00.
 - **Tamaño del texto** y **Fondo**: el paisaje del tema o tu propia imagen de la carpeta Imágenes.
 - **Dock**: *Recuperar las apps estándar* deshace tus cambios. Para añadir o quitar una app, haz clic derecho en ella en el Dock.
-- **Papelera**: elige si aparece en Archivos, en el Dock o en el escritorio.
+- **Papelera**: elige si aparece en el Dock o en el escritorio. En Archivos aparece siempre.
 
 ![La página Apariencia](images/appearance.png)
 

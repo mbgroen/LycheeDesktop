@@ -17,7 +17,7 @@ With the keyboard: the arrow keys choose a page, Enter opens it, **Alt+Left** go
 - **Light or dark**: *Automatic* is dark from 20:00 to 7:00.
 - **Text size** and **Background**: the landscape of the theme, or your own picture from the Pictures folder.
 - **Dock**: *Put back the standard apps* undoes your changes to the Dock. To add or remove an app, right-click it in the Dock.
-- **Wastebasket**: choose whether it shows in Files, in the Dock or on the desktop.
+- **Wastebasket**: choose whether it shows in the Dock or on the desktop. Files always shows it.
 
 ![The Appearance page](images/appearance.png)
 

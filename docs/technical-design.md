@@ -84,7 +84,7 @@ What takes the place of the packages Debian does not have (the dependencies of `
 
 | Raspberry Pi OS | On Debian |
 |---|---|
-| `rpd-common` | The parts Lychee uses, by name: `pcmanfm`, `lxterminal`, `polkitd`, `pkexec`, `lxpolkit`, `gvfs`, `gnome-keyring`, `rfkill`, `brightnessctl` and a few more. Its `setup_env` is not needed |
+| `rpd-common` | The parts Lychee uses, by name: `lxterminal`, `polkitd`, `pkexec`, `lxpolkit`, `gvfs`, `gnome-keyring`, `rfkill`, `brightnessctl` and a few more. Its `setup_env` is not needed |
 | `pixtrix-icons` | `papirus-icon-theme` for the icons of apps, the pointer of `adwaita-icon-theme` (`lychee-session`, `lychee-labwc`) |
 | `pixtrix-theme` | Nothing: GTK's own Adwaita lies under our GTK theme (`lychee-theme`) |
 | `rpd-wallpaper`, `rpd-wallpaper-trixie` | Nothing: the landscape of the theme. Settings then offers no photos of its own, only those in Pictures |
@@ -204,7 +204,7 @@ Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain
 | Part | What it does | State |
 |---|---|---|
 | Top bar pills | Logo (opens Compass), date and time with a calendar (a click on a day opens Calendar on that day), status (updates when there are any, temperature, Wi-Fi, sound, the battery when there is one, notifications) | ✓ |
-| Dock | Your apps (`~/.config/lychee/dock`, one app per line; `default` or no file: the standard apps), then the other open apps after a line; a dot for open apps, faint when minimised and wide for the window in front; click brings a window back or minimises it, middle click opens a new one; right click: keep in the Dock or take out, new window, close; drag to reorder; Compass can add an app too, and Settings → Appearance resets it. The Wastebasket can be at the end (`~/.config/lychee/dock-trash`): click opens it in Files, right click empties it, files dropped on it go into it; its picture shows when something is in it, with a badge for how many; it is also in the list of Files (`session/lychee-files-trash`, on once per user at login). A search field: type and the best results appear above the Dock; the compass button, Tab or Enter on an empty field open Compass | ✓ |
+| Dock | Your apps (`~/.config/lychee/dock`, one app per line; `default` or no file: the standard apps), then the other open apps after a line; a dot for open apps, faint when minimised and wide for the window in front; click brings a window back or minimises it, middle click opens a new one; right click: keep in the Dock or take out, new window, close; drag to reorder; Compass can add an app too, and Settings → Appearance resets it. The Wastebasket can be at the end (`~/.config/lychee/dock-trash`): click opens it in Files, right click empties it, files dropped on it go into it; its picture shows when something is in it, with a badge for how many; the list on the left of Files always has it. A search field: type and the best results appear above the Dock; the compass button, Tab or Enter on an empty field open Compass | ✓ |
 | Compass | Search and launch, sums, actions; with nothing typed, category chips (the same groups as Market, from the apps' freedesktop.org categories, only those with apps). The Dock's search field reads "Search or browse apps" and has Compass as a coloured button the size of an app icon | ✓ |
 | Quick panel | Wi-Fi, Do not disturb, volume and the choice of output (`Pipewire.preferredDefaultAudioSink`; WirePlumber remembers it), AirPlay speakers (a switch in that list: while `~/.config/lychee/airplay` says `on`, the shell runs `session/lychee-airplay`, which runs a second, client-only `pipewire -c` with `session/pipewire-airplay.conf` (with `stream.rules` in which every speaker matches exactly one rule, since two would add it twice: Apple devices get `stream.props = { lychee.airplay = "2" }` and are left out of the list, as in Music (`shell/Audio.qml` tracks the sinks, since a node's properties are only filled in then), each speaker in `~/.config/lychee/airplay-passwords` gets its `raop.password`, and a rule for the rest; it starts again when that file changes) that loads `libpipewire-module-raop-discover` (in `libpipewire-0.3-modules`, found through avahi-daemon), so the user's PipeWire never restarts), Pi status, remote access, notifications, Settings, log out, power | ✓ |
 | Notifications | Pop-ups and a list (our own notification service) | ✓ |
@@ -396,7 +396,7 @@ We use the apps of Raspberry Pi OS and give them a friendly name and our own ico
 
 | Task | App |
 |---|---|
-| Files | PCManFM |
+| Files | Nemo (below) |
 | Browser | Chromium (Raspberry Pi build, with hardware-accelerated video) |
 | Terminal | LXTerminal |
 | Text editor | Mousepad |
@@ -404,6 +404,16 @@ We use the apps of Raspberry Pi OS and give them a friendly name and our own ico
 | Media | VLC |
 | Mail | Geary |
 | Calendar | GNOME Calendar |
+
+**Files is Nemo** (2.1.0; PCManFM before). It has two folders next to each other, tabs, a tree and actions of your own, and as a GTK 3 app it follows the whole theme, also in open windows. Nautilus was not chosen: it keeps its own title bar, takes only the accent and folder colours, and needs a file index.
+
+- *Defaults:* `session/lychee-files.gschema.override`, installed in `/usr/share/glib-2.0/schemas`: no menu bar (Alt shows it), a wider list on the left, *New folder* in the bar, the terminal of the system. The groups end in `:Lychee`, so they only count in a session with that name (`XDG_CURRENT_DESKTOP`), and what someone chooses in Files wins. Nothing is written in anyone's settings.
+- *Look:* the part *Files* of `themes/lychee/gtk-3.0/gtk.css`: the list on the left lies on the window, only the folder is a card, as in our own apps.
+- *Opening folders:* the shell, Drives and Music start `nemo`; other apps find it through `session/lychee-mimeapps.list` (installed as `/usr/share/applications/lychee-mimeapps.list`, for this session only) or D-Bus (`org.freedesktop.FileManager1`).
+- *PCManFM* stays on a Pi, because `rpd-common` needs it, but `Apps.qml` hides it, and shows Nemo in a Dock that has it.
+- *Packages:* `lychee-desktop` depends on `nemo`, `nemo-fileroller` (packing and unpacking) and `cinnamon-l10n` (the languages). Nemo recommends `gnome-disk-utility`, which has the same name as Drives in some languages; `Provides: gnome-disk-utility` keeps it out, and it can still be installed by name.
+- *The Wastebasket* is always in the list of Nemo, which has no setting for it, so the switch *In Files* in Settings → Appearance is gone.
+- `tools/files-test.sh` tests it off-screen.
 
 ### 3.6 Themes
 
@@ -497,7 +507,7 @@ The shell and all our own apps support the same languages as Raspberry Pi OS and
 
 A translation file is a flat list of `"English": "translation"`; for a plural the value is `["singular", "plural"]`, with three forms for Polish and Czech (one, a few, many; the rules are in `plural_index()` of `lychee_app.py` and `pluralIndex()` of `shell/I18n.qml`). The language comes from `LANGUAGE`, `LC_ALL`, `LC_MESSAGES` or `LANG`, as set in Raspberry Pi OS: for `nl_NL.UTF-8` Lychee tries `nl_NL.json`, then `nl.json`, and a text without a translation stays English. Dates, days, months and decimal commas follow the system language through Qt.
 
-**Clock and first day of the week.** Settings → Language and region keeps a 24 or 12-hour clock and the first day of the week (Monday, Saturday or Sunday) per person in `~/.config/lychee/formats.json`; *Automatic*, also without the file, does what the language does. The shell reads it in `shell/Formats.qml` and applies a change at once: the top bar, the calendar (the week's number is that of its Thursday, so it is right with any first day), setting the time by hand, notifications and the lock screen. It passes the clock on to GTK apps (`clock-format` of GNOME and the GTK file windows, so GNOME Calendar follows it) and, through `lychee-system greeter-clock`, to the login screen, which has one clock for everybody: the one chosen last. Python apps use `time_format()` in `apps/common/lychee_app.py` (Market's time of the last automatic update). Not covered: the first day of the week in GNOME Calendar and the dates in Files, which follow the language.
+**Clock and first day of the week.** Settings → Language and region keeps a 24 or 12-hour clock and the first day of the week (Monday, Saturday or Sunday) per person in `~/.config/lychee/formats.json`; *Automatic*, also without the file, does what the language does. The shell reads it in `shell/Formats.qml` and applies a change at once: the top bar, the calendar (the week's number is that of its Thursday, so it is right with any first day), setting the time by hand, notifications and the lock screen. It passes the clock on to GTK apps (`clock-format` of GNOME and the GTK file windows, so GNOME Calendar follows it; `clock-use-24h` of Cinnamon for Files) and, through `lychee-system greeter-clock`, to the login screen, which has one clock for everybody: the one chosen last. Python apps use `time_format()` in `apps/common/lychee_app.py` (Market's time of the last automatic update). Not covered: the first day of the week in GNOME Calendar and the dates in Files, which follow the language.
 
 **Languages so far:** Dutch (the first, and the example), German, Spanish, French, Italian, Portuguese of Portugal and of Brazil, Norwegian Bokmål, Swedish, Danish, Finnish, Polish and Czech. Each has the texts, the menu entries, the help of every app (`apps/<app>/help/<language>.md`, with the English pictures) and the texts of the installer (`main.py` and `branding/lychee/` in `installer/`). `lychee-system languages` makes their locales usable. It generates all of them when Lychee is installed, so each can be chosen on the login screen without internet; together they take about 21 MB (3 MB for English and Dutch alone), and each adds some time to the installation.
 
@@ -558,7 +568,7 @@ Since 1.21.0 `lychee-copy` is in `lychee-desktop`, because a PC has it too: `Bre
 
 **`lychee-pc`** (1.9.0) holds what only a PC needs: the list `packaging/pc.files`, `lychee-netmove`, `lychee-config`, `lychee-graphics` and `lychee-vnc` with its service (§2.1), the look of the start menu and the start picture (§5.5), and as dependencies the packages of Debian that take the place of those of Raspberry Pi OS (table in §2.1). It recommends the firmware of common hardware. It cannot be installed next to `lychee-pi`. It has no sudo rules: `lychee-system` and `lychee-access` run `lychee-config`.
 
-**`lychee-apps`** is a metapackage: it holds no files of its own and only *recommends* Chromium (with `rpi-chromium-mods`), Mousepad, VLC and Geany or VS Code. Recommends rather than depends, so removing one app does not remove `lychee-apps` and leave the others to `apt autoremove`. Files (PCManFM) and the terminal (LXTerminal) come with `rpd-common`, which the desktop depends on. Who does not want the apps installs `lychee-desktop` with `--no-install-recommends` (which leaves out the other recommendations too) or removes `lychee-apps`.
+**`lychee-apps`** is a metapackage: it holds no files of its own and only *recommends* Chromium (with `rpi-chromium-mods`), Mousepad, VLC and Geany or VS Code. Recommends rather than depends, so removing one app does not remove `lychee-apps` and leave the others to `apt autoremove`. Files (Nemo) is a dependency of `lychee-desktop`; the terminal (LXTerminal) comes with `rpd-common` on a Pi and with `lychee-pc` on a PC. Who does not want the apps installs `lychee-desktop` with `--no-install-recommends` (which leaves out the other recommendations too) or removes `lychee-apps`.
 
 **Upgrading** from a version that recommended the apps itself: `apt upgrade`, `apt full-upgrade` and Market install the new recommendation `lychee-apps`, which then holds the apps. The old `apt-get upgrade` and `dpkg -i` do not install it, so `lychee-desktop` also *suggests* the apps: `apt autoremove` keeps what is suggested, and no app disappears.
 

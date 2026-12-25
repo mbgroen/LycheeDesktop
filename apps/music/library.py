@@ -214,7 +214,7 @@ class Library(QObject):
     @Slot()
     def openFolder(self):
         Path(self._folder).mkdir(parents=True, exist_ok=True)
-        subprocess.Popen(["pcmanfm", self._folder], start_new_session=True,
+        subprocess.Popen(["nemo", self._folder], start_new_session=True,
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     albums = Property("QVariantList", lambda self: self._albums, notify=changed)

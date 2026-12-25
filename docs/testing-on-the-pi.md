@@ -75,6 +75,7 @@ You see the test window on the Pi's screen, or over VNC.
 | Which arrangement and scale is chosen and kept, with pretend monitors, on this Mac | `tools/screens-test.py` |
 | A screen that was turned off always comes back; a virtual one (no monitor) stays on, off-screen | `tools/blank-test.sh` |
 | The Wastebasket on the desktop and in the Dock shows when it is full, off-screen | `tools/wastebasket-test.sh` |
+| Files (Nemo): opening folders, our defaults, the Dock, the theme, the clock, the terminal, unpacking, off-screen; where Nemo is not installed it is unpacked for the test, without packing and Dutch | `tools/files-test.sh` |
 | Mail starts at someone's first login and later ones (the keyring is there), off-screen | `tools/keyring-test.sh` |
 | Dragging desktop icons to places of their own, with a pretend mouse, off-screen | `tools/desktop-icons-test.sh` |
 | The keys of a laptop (brightness, sound, media, flight mode) and the touchpad settings, off-screen with a pretend screen and player; the key bindings only with `wtype` (`ON=docker` has it). Real keys and touchpad by hand | `tools/keys-test.sh` |

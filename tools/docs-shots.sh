@@ -15,7 +15,7 @@
 # (not for the documentation):  DOCS_LANGUAGE=de_DE tools/docs-shots.sh settings setup
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
-ALL="desktop desktop-icons compass shelf-search calendar quick-panel battery settings-battery settings-sleep settings-input keys themes dark high-contrast lock-screen login setup
+ALL="desktop desktop-icons files compass shelf-search calendar quick-panel battery settings-battery settings-sleep settings-input keys themes dark high-contrast lock-screen login setup
      market market-updates pi-lab pi-lab-projects music backup backup-system drives drives-format
      settings settings-appearance settings-screens settings-theme-editor settings-power settings-notifications settings-sound settings-bluetooth settings-accessibility
      settings-region settings-defaults settings-boot settings-performance settings-network settings-vpn settings-firewall settings-access settings-printers settings-users
@@ -31,7 +31,7 @@ rsync -az -e "ssh ${SSH_OPTS[*]}" "$TOOLS_DIR/battery/" "$PI:$there/battery/"
 for dir in shell session branding themes apps; do
     rsync -az -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/$dir/" "$PI:$there/code/$dir/"
 done
-scp -q "${SSH_OPTS[@]}" "$TOOLS_DIR/docs-settings.py" "$TOOLS_DIR/docs-market.py" "$TOOLS_DIR/docs-backup.py" "$TOOLS_DIR/drives-pages/pretend.py" "$PI:$there/"
+scp -q "${SSH_OPTS[@]}" "$TOOLS_DIR/docs-settings.py" "$TOOLS_DIR/docs-market.py" "$TOOLS_DIR/docs-backup.py" "$TOOLS_DIR/drives-pages/pretend.py" "$TOOLS_DIR/files/files-env.sh" "$PI:$there/"
 # Names from your own network never go in a picture: in this copy the quick panel
 # shows a made-up Wi-Fi network, and Music finds no media servers. Both stop the
 # script when the code they change has moved.
@@ -86,6 +86,16 @@ app backup-system 6 python3 -B $there/docs-backup.py $code system
 app drives 6 python3 -B $there/pretend.py $code
 app drives-format 6 python3 -B $there/pretend.py $code /dev/sda format
 app help 9 python3 -B $there/docs-settings.py $code help
+
+if wanted files; then            # not the real drives of this computer
+    for folder in Documents/School Documents/Recipes Downloads Music Pictures/Holiday Pictures/Birthday Videos; do mkdir -p "$HOME/$folder"; done
+    echo "Dear all" > "$HOME/Documents/Letter.txt"; echo "Milk" > "$HOME/Shopping list.txt"
+    export GIO_USE_VOLUME_MONITOR=unix GDK_BACKEND=wayland
+    dbus-update-activation-environment WAYLAND_DISPLAY GDK_BACKEND GIO_USE_VOLUME_MONITOR XDG_CURRENT_DESKTOP
+    gsettings set org.nemo.preferences start-with-dual-pane true
+    app files 6 nemo "$HOME/Documents"
+    unset GIO_USE_VOLUME_MONITOR GDK_BACKEND
+fi
 
 wanted desktop && grab desktop
 if wanted desktop-icons; then    # the icons dragged to places of their own
@@ -219,9 +229,11 @@ INNER
 
 pi "bash -s" <<REMOTE
 export there=$there shots="$shots"
-export HOME=\$(mktemp -d) XDG_RUNTIME_DIR=\$(mktemp -d) LANG=${DOCS_LANGUAGE:-en_GB}.UTF-8 LANGUAGE=${DOCS_LANGUAGE:-en}
+mkdir $there/pi      # Files shows the name of the home folder
+export HOME=$there/pi XDG_RUNTIME_DIR=\$(mktemp -d) LANG=${DOCS_LANGUAGE:-en_GB}.UTF-8 LANGUAGE=${DOCS_LANGUAGE:-en}
 unset DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY DISPLAY
 chmod 700 "\$XDG_RUNTIME_DIR"
+case " $shots " in *" files "*) export LYCHEE_DIR=$there/code XDG_CURRENT_DESKTOP=Lychee:labwc:wlroots; . $there/files-env.sh ;; esac
 timeout 900 dbus-run-session -- bash $there/inner.sh < /dev/null > $there/run.log 2>/dev/null
 grep -hiE "traceback|^\w*error|\.qml:[0-9]+" $there/out/*.log 2>/dev/null | grep -v xdg-desktop-portal | sort | uniq -c | head
 rm -rf "\$HOME" "\$XDG_RUNTIME_DIR" 2>/dev/null || true

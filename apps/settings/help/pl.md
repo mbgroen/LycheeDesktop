@@ -17,7 +17,7 @@ Klawiaturą: strzałki wybierają stronę, Enter otwiera, **Alt+Lewo** wraca, **
 - **Jasny lub ciemny**: *Automatyczny* jest ciemny od 20:00 do 7:00.
 - **Rozmiar tekstu** i **Tło**: krajobraz motywu lub własny obraz z folderu Obrazy.
 - **Dock**: *Przywróć standardowe programy* cofa zmiany. Aby dodać lub usunąć program, kliknij go prawym przyciskiem w Docku.
-- **Kosz**: wybierz, czy widać go w Plikach, w Docku czy na pulpicie.
+- **Kosz**: wybierz, czy widać go w Docku czy na pulpicie. W Plikach widać go zawsze.
 
 ![Strona Wygląd](images/appearance.png)
 

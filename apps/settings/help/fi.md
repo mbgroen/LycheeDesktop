@@ -17,7 +17,7 @@ Näppäimistöllä: nuolet valitsevat sivun, Enter avaa, **Alt+Vasen** palaa, **
 - **Vaalea tai tumma**: *Automaattinen* on tumma klo 20.00–7.00.
 - **Tekstin koko** ja **Tausta**: teeman maisema tai oma kuva Kuvat-kansiosta.
 - **Dock**: *Palauta vakiosovellukset* kumoaa muutokset. Lisää tai poista sovellus napsauttamalla sitä Dockissa oikealla.
-- **Roskakori**: valitse, näkyykö se Tiedostoissa, Dockissa vai työpöydällä.
+- **Roskakori**: valitse, näkyykö se Dockissa vai työpöydällä. Tiedostoissa se näkyy aina.
 
 ![Ulkoasu-sivu](images/appearance.png)
 

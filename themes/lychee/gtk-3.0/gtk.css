@@ -102,3 +102,44 @@ headerbar, .titlebar {
     color: @INK@;
 }
 headerbar:backdrop, .titlebar:backdrop { background-color: @UNFOCUS@; color: @FAINT@; }
+
+/* ---- Files (Nemo) ----
+   As our own apps: the list on the left lies on the window, and only the folder is a card. */
+.nemo-window, .nemo-window .toolbar, .nemo-window toolbar, .nemo-window .primary-toolbar,
+.nemo-window .sidebar, .nemo-window .sidebar .view:not(:selected), .nemo-window .sidebar treeview.view:not(:selected),
+.nemo-window .nemo-places-sidebar {
+    background-image: none;
+    background-color: @WINDOW@;
+    border: none;
+    box-shadow: none;
+}
+.nemo-window, .nemo-window .sidebar .view { color: @INK@; }
+.nemo-window paned > separator { background-image: none; background-color: transparent; }
+.nemo-window .sidebar { padding: 4px 6px; }
+.nemo-window .sidebar .view {
+    -GtkTreeView-vertical-separator: 9;
+    -NemoPlacesTreeView-disk-full-bg-color: @LINE@;
+    -NemoPlacesTreeView-disk-full-fg-color: @ACCENT@;
+    -NemoPlacesTreeView-disk-full-bar-width: 3px;
+    -NemoPlacesTreeView-disk-full-bar-radius: 2px;
+}
+.nemo-window .sidebar .view:hover:not(:selected) { background-color: mix(@WINDOW@, @SOFT@, 0.5); }
+.nemo-window .nemo-window-pane notebook, .nemo-window .nemo-window-pane notebook > stack { background-color: transparent; border: none; }
+.nemo-window .nemo-window-pane notebook > header { background-image: none; background-color: @WINDOW@; border-color: @LINE@; }
+.nemo-window .nemo-window-pane scrolledwindow { background-color: @BASE@; border: 1px solid @LINE@; }
+.nemo-window .nemo-window-pane .view:not(:selected), .nemo-window .nemo-window-pane iconview:not(:selected) { background-color: @BASE@; color: @INK@; }
+.nemo-window .nemo-inactive-pane .view:not(:selected), .nemo-window .nemo-inactive-pane iconview:not(:selected) { background-color: @UNFOCUS@; }
+.nemo-window treeview.view header button { background-image: none; background-color: transparent; border-color: @LINE@; color: @FAINT@; }
+/* The bar at the top and the one at the bottom: quiet buttons, the chosen one in the soft colour */
+.nemo-window toolbar button, .nemo-window .toolbar button, .nemo-window .path-bar button {
+    background-image: none;
+    background-color: transparent;
+    border-color: transparent;
+    border-radius: 8px;
+    box-shadow: none;
+    text-shadow: none;
+    color: @INK@;
+}
+.nemo-window toolbar button:hover, .nemo-window .toolbar button:hover, .nemo-window .path-bar button:hover { background-color: mix(@WINDOW@, @SOFT@, 0.6); }
+.nemo-window toolbar button:checked, .nemo-window .toolbar button:checked, .nemo-window .path-bar button:checked { background-color: @SOFT@; color: @DARK@; }
+.nemo-window toolbar button:disabled, .nemo-window .toolbar button:disabled { color: @INSENS@; }
