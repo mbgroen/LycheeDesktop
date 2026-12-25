@@ -21,7 +21,7 @@ The first plan was a distribution of its own, based on Debian. On 16 December 20
 1. **A desktop, not an operating system.** Raspberry Pi OS stays underneath and stays Raspberry Pi's. We only build the layer you see: shell, apps and themes.
 2. **On Raspberry Pi OS Lite, as the only desktop.** Lychee Desktop is installed on Lite and asks for everything it needs as package dependencies, so we know it works on a clean system. There is no Raspberry Pi desktop next to it and no switching (decided 16 December 2026: two desktops made everything more complicated, like a shared app theme and two Control Centres).
 3. **Break nothing in Raspberry Pi OS.** We do not change their files when we can avoid it. Where we must (like the login settings in `lightdm.conf`), we keep it small.
-4. **Light enough for a Pi 4 with 4 GB.**
+4. **Fluid on a Raspberry Pi 5 with 8 GB.** That is the computer we design and measure for; a Pi 4 may be a little slower.
 5. **Everything in Debian packages.** Installing, updating and removing works with `apt`, like the rest of Raspberry Pi OS.
 
 ---
@@ -35,7 +35,7 @@ The first plan was a distribution of its own, based on Debian. On 16 December 20
 | Shell toolkit | **[Quickshell](https://quickshell.org/about)** 0.3 | From Debian **trixie-backports** (official Debian), so we do not build it ourselves. |
 | Login | **lightdm** with our own login screen (`apps/greeter`), the Raspberry Pi OS one as fallback | Works; LightDM stays, so raspi-config keeps handling automatic login. |
 | Package repository | **signed apt repository on GitHub Pages** | `https://mbgroen.github.io/LycheeDesktop/apt`, built and signed by GitHub Actions on every push to `main` (§5.2). |
-| Supported hardware | Pi 4, Pi 400, Pi 5, Pi 500, CM4, CM5 | What Raspberry Pi OS supports. **4 GB or more recommended.** |
+| Supported hardware | Pi 4, Pi 400, Pi 5, Pi 500, CM4, CM5 | What Raspberry Pi OS supports. **A Pi 5 with 8 GB is the measure**; a Pi 4 with 4 GB works, a little slower. |
 
 ### 2.1 PCs and laptops (beta)
 
@@ -199,7 +199,7 @@ A desktop session of its own (`session/`) that starts labwc with our settings an
 
 The fixed parts of the desktop, in **QML** on **Quickshell**. Quickshell does the plumbing (panels, system tray, notifications, links to network and sound); we write the design. Quickshell reloads QML files as soon as they change, so changes show at once.
 
-Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain, semi-transparent background. That is also better for the Pi 4. Depth comes from soft shadows (`shell/Shadow.qml`): rings that get fainter around a panel, since the Pi has no Qt module for effects; a window with a shadow is larger than what it shows and takes the mouse only on the panel itself. High contrast has no shadows.
+Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain, semi-transparent background. That is also lighter. Depth comes from soft shadows (`shell/Shadow.qml`): rings that get fainter around a panel, since the Pi has no Qt module for effects; a window with a shadow is larger than what it shows and takes the mouse only on the panel itself. High contrast has no shadows.
 
 | Part | What it does | State |
 |---|---|---|
@@ -424,7 +424,7 @@ Five colour themes, applied the same way everywhere:
 | **Lychee** (default) | `#B8304F` | `#8E1F3B` | `#FBE4EA` |
 | **Blueberry** | `#3559C7` | `#233C8C` | `#E1E8FA` |
 | **Kiwi** | `#11806A` | `#0B5E4E` | `#DDEFEA` |
-| **Orange** | `#C95A14` | `#9A3F0A` | `#FCE8D8` |
+| **Orange** | `#C45410` | `#9A3F0A` | `#FCE8D8` |
 | **Plum** | `#7B3FA0` | `#582A75` | `#EEE3F5` |
 
 Each theme consists of a **QML theme** for the shell and our own apps (`shell/Theme.qml`), a **GTK 3/4 theme** for Chromium and other GTK apps, a **Qt Widgets style**, a **labwc theme** for window frames, a **wallpaper** and **fonts** (Inter, Space Grotesk, JetBrains Mono).
@@ -434,6 +434,18 @@ Goal: in the Lychee session everything is one whole. Window frames, title bars a
 Apps get the theme through the system settings for the GTK and icon theme (`lychee-gtk`). The icon theme `Lychee` is Adwaita (which apps on Raspberry Pi OS Lite use) with its folders recoloured in soft shades of the accent colour by `lychee-theme`; window title bars have an icon theme of their own, `Lychee-apps`: the icons in `session/labwc/icons` (Files, Terminal, the text editor, Geany, VLC, the archive manager and the task manager: the same as in the Dock and Compass, so change them together with `shell/Apps.qml`) on top of the colourful Raspberry Pi app icons (PiXtrix; Papirus on a PC). `lychee-labwc` makes it. When you switch themes, open apps get the new colours at once.
 
 **The landscape** is one drawing, `shell/Landscape.qml`: a sky, a sun with a soft glow, thin clouds, four rows of hills that fade into the mist and three small trees in the colour of the hills. Kept simple on purpose: nothing dark or large stands in front. The background, the lock screen, the login screen, Setup and the small pictures of the themes in Settings all use it (the apps import it from `shell/`), so it uses only plain gradients: the lock screen is drawn in software. The colours come from the theme (see below).
+
+**One source for the design** (2.0.0-rc.9, the first part of [Horizon](backlog.md#the-redesign-horizon)). What is the same in every theme is in `themes/design.json`: the neutral colours for light, dark and both with high contrast, the sizes of letters, corners and controls, and the times of movements. `shell/Theme.qml` reads it for the shell, `apps/common/themes.py` (`palette()`) for the apps, the login screen, Setup and `lychee-theme`. A page never has a colour, letter size, corner or time of its own; it uses the names (`Theme.` in the shell, `theme.` in the apps):
+
+| What | Names |
+|---|---|
+| Letters | `textTiny` 12, `textSmall` 13, `textHint` 14, `textBody` 15, `textLarge` 17, `textTitle` 22, `textDisplay` 30, times the text size of Settings |
+| Corners | `radiusSmall` 10, `radiusControl` 14, `radiusCard` 18, `radiusPanel` 24; a button is round at its ends |
+| Height | `heightCompact` 32 in a list, `heightControl` 40 for buttons, choices and fields, `heightField` 44 |
+| Movement | `fast` 120, `normal` 200, `slow` 320 milliseconds; all 0 with *Less motion* |
+| Colours | `ink`, `muted`, `faint` for text; `window`, `card`, `subtle`, `field`, `hover`, `line` for surfaces; `accent`, `deep`, `dark`, `soft` of the theme; `ok`, `warn`, `danger` (and `…Soft`) and `alarm` for what is good or wrong (in the shell `inkMuted`, `inkFaint`, `accentDeep`, `accentDark`, `accentSoft`) |
+
+A neutral colour takes a little of the theme along: `["#FFFFFF", 0.4]` is white with 40 % of the soft accent (in dark mode: of the accent). `tools/design-test.py` checks that every text can be read (4.5 : 1) in each theme, light, dark and with high contrast, and that no page has sizes of its own; a line that really needs one ends with `// own`. Buttons, small buttons and switches are the shared parts `Btn.qml`, `SmallBtn.qml` and `Switch.qml` (in the shell `Btn.qml` with `small` and `quiet`).
 
 **One list of themes.** The built-in themes are in `themes/themes.json`. The shell (`shell/Theme.qml`), the apps, the login screen and Setup (`apps/common/themes.py`) and the scripts (`themes.py` as a command) all read that file, so a new built-in theme is one entry there.
 
@@ -477,6 +489,7 @@ Test: `tools/screens-test.py` (choosing and keeping, on this Mac) and `tools/scr
 **Accessibility** (a page in Settings). The choices are in `~/.config/lychee/accessibility.json`; `shell/Accessibility.qml` watches that file and runs what is on, so Settings, the shortcuts and the buttons on the lock and login screens all change the same thing.
 
 - *High contrast*: black on white, or white on black in dark mode, with a line around everything. It replaces the neutral colours of the theme in the shell, our apps, GTK, Qt and the window titles (`lychee-theme`), and tells other apps through GNOME's `high-contrast` setting.
+- *Less motion*: panels, switches and colours change at once. `Theme.fast`, `normal` and `slow` become 0 in the shell, our apps and the lock screen, and GNOME's `enable-animations` tells it to other apps and to web pages in Chromium. Windows have no movement: labwc cannot do that.
 - *Magnifier*: labwc's own, as a lens at the pointer or for the whole screen. labwc only switches it from a key or the scroll wheel, so there is no on/off switch: Super + scroll, Super + = and Super + -, and Super + 0.
 - *Screen reader*: Orca, installed through `lychee-packages` when it is first turned on. Our apps give every control a name and a role, can be used with Tab, Space and the arrow keys, and `tell_focus` in `lychee_app.py` reports the focus (Qt Quick does not do that for controls we made ourselves). Quickshell shows none of its windows to screen readers, so the shell speaks for itself with `spd-say` (`shell/Speech.qml`): the choice in Compass, the control that has the focus, notifications and the lock screen. The login screen does not speak yet; its list of people has names, roles and the chosen one for when it does.
 - *On-screen keyboard*: `wvkbd`, opened from the shortcut or the page. The lock and login screens cannot show another program, so they have a keyboard of their own (`shell/ScreenKeys.qml`).
@@ -485,7 +498,7 @@ Test: `tools/screens-test.py` (choosing and keeping, on this Mac) and `tools/scr
 
 **Light and dark.** Every theme has a light and a dark mode: *Light*, *Dark* or *Automatic* (dark from 20:00 to 7:00), chosen in Settings → Appearance, with the quick panel tile or in Compass, and kept in `~/.config/lychee/mode`. The shell decides which one applies now and passes it to `lychee-theme`. In dark mode:
 
-- the neutral colours (text, panels, cards, lines) turn dark, the same in every theme; the soft accent becomes a deep tint of the accent and the dark accent a light tint, so "dark accent on soft accent" reads well in both modes (`shell/Theme.qml`, `apps/common/lychee_app.py` and `lychee-theme` work these tints out the same way: soft = accent with 70 % of `#1E2033`, dark = accent with 55 % white);
+- the neutral colours (text, panels, cards, lines) turn dark, the same in every theme; the soft accent becomes a deep tint of the accent and the dark accent a light tint, so "dark accent on soft accent" reads well in both modes (from `themes/design.json`: soft = accent with 68 % of `#1C1B2B`, dark = accent with 58 % white);
 - the landscape becomes a night: a dark sky in the theme's colours with stars and a smaller moon, the same hills in darker shades;
 - GTK 3 apps get the dark version of our GTK theme (built on PiXonyx, the dark sister of PiXtrix), GTK 4 and libadwaita apps get `color-scheme` `prefer-dark`, Qt apps a dark colour scheme, and labwc dark window frames;
 - the login screen shows the night landscape and a dark card (`lychee-system greeter-theme <theme> dark`).
@@ -646,7 +659,7 @@ What the first start does with the settings (checked by `tools/imager-test.sh`, 
 7. ✓ The Qt theme, so Qt apps match too, and a dark mode for every theme
 8. More languages
 9. ✓ Image build: a first test image with `tools/build-image.sh` (0.6.0) starts and updates; a first start of its own (Setup) and faster packing (zstd, a shrunk image), GitHub builds the image for every release, and the list for Raspberry Pi Imager (1.20.0)
-10. Tests on a Pi 4 (4 GB) and a Pi 5, from a fresh card, with settings from Raspberry Pi Imager
+10. Tests on a Pi 5 (8 GB), and on a Pi 4 as the slowest one, from a fresh card, with settings from Raspberry Pi Imager
 
 ### 5.5 Installer on a USB stick
 
@@ -770,7 +783,7 @@ What is still to do and what is done is in the [backlog](backlog.md), in three l
 - [ ] Which laptop to test battery, lid and sleep on (from step 2 of the PC list)
 - [ ] A domain name for the package repository (optional)
 - [x] ~~Extend the themes to 5–6~~ → five built-in themes, and everyone can add their own — 22 December 2026
-- [ ] Minimum: **2 GB** or **4 GB** of memory?
+- [x] ~~Minimum: 2 GB or 4 GB of memory?~~ → the measure is a Pi 5 with 8 GB; less works, a Pi 4 with 4 GB a little slower — 25 December 2026
 
 ---
 

@@ -10,7 +10,7 @@ SettingsPage {
 
     component Heading: Text {
         topPadding: 22; bottomPadding: 4
-        font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+        font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
     }
 
     Component.onCompleted: network.refresh()
@@ -29,7 +29,7 @@ SettingsPage {
                 onAccepted: system.setHostname(text)
             }
             Btn {
-                height: 36
+                height: theme.heightControl
                 visible: nameField.text !== system.state.hostname && nameField.text !== ""
                 primary: true
                 label: qsTr("Save")
@@ -45,7 +45,7 @@ SettingsPage {
         width: parent.width; wrapMode: Text.WordWrap
         topPadding: 6; bottomPadding: 12
         text: qsTr("The computer is not connected to a network. Choose a Wi-Fi network in the quick panel at the top right, or plug in a network cable.")
-        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.muted
+        font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.muted
     }
     Item {
         visible: network.devices.length > 0
@@ -63,7 +63,7 @@ SettingsPage {
                     required property var modelData
                     width: devCol.width
                     height: devInfo.implicitHeight + 24
-                    radius: 14
+                    radius: theme.radiusCard
                     color: theme.subtle
                     Column {
                         id: devInfo
@@ -72,7 +72,7 @@ SettingsPage {
                         spacing: 6
                         Text {
                             text: dev.modelData.wifi ? qsTr("Wi-Fi · %1").arg(dev.modelData.connection) : qsTr("Network cable")
-                            font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold; color: theme.ink
+                            font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.ink
                         }
                         Repeater {
                             model: [
@@ -83,17 +83,19 @@ SettingsPage {
                             ].filter(r => r.value)
                             Item {
                                 required property var modelData
-                                width: devInfo.width; height: 28
+                                id: fact
+                                readonly property real labels: 150
+                                width: devInfo.width; height: Math.max(32, Math.round(24 * theme.textScale))
                                 Text {
-                                    width: 150; anchors.verticalCenter: parent.verticalCenter
+                                    width: fact.labels - 8; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 11; anchors.verticalCenter: parent.verticalCenter
                                     text: parent.modelData.label
-                                    font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
+                                    font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
                                 }
                                 Text {
-                                    x: 150; anchors.verticalCenter: parent.verticalCenter
-                                    width: parent.width - 150 - 70; elide: Text.ElideRight
+                                    x: fact.labels; anchors.verticalCenter: parent.verticalCenter
+                                    width: parent.width - fact.labels - (parent.modelData.copy ? 24 + 36 * theme.textScale : 0); fontSizeMode: Text.HorizontalFit; minimumPixelSize: 11; elide: Text.ElideRight
                                     text: parent.modelData.value
-                                    font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.ink
+                                    font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.ink
                                 }
                                 SmallBtn {
                                     visible: parent.modelData.copy
@@ -123,7 +125,7 @@ SettingsPage {
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: system.state.vnc ? qsTr("Scan for VNC") : qsTr("Scan for SSH")
-                font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: theme.muted
+                font.family: "Inter"; font.pixelSize: theme.textSmall; color: theme.muted
             }
         }
     }
@@ -135,7 +137,7 @@ SettingsPage {
         bottomPadding: 8
         text: network.wifi.length === 0 ? qsTr("The computer does not know any Wi-Fi network yet. Choose one in the quick panel at the top right.")
                                         : qsTr("The computer joins the first network in this list that is nearby.")
-        font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
+        font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
     }
     Repeater {
         model: network.wifi
@@ -150,7 +152,7 @@ SettingsPage {
                 anchors.verticalCenter: parent.verticalCenter
                 width: parent.width - buttons.width - 16; elide: Text.ElideRight
                 text: net.modelData.name + (net.modelData.connected ? "  ·  " + qsTr("connected") : "")
-                font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale)
+                font.family: "Inter"; font.pixelSize: theme.textBody
                 font.weight: net.modelData.connected ? Font.DemiBold : Font.Normal
                 color: net.modelData.connected ? theme.dark : theme.ink
             }
@@ -220,7 +222,7 @@ SettingsPage {
         width: parent.width; wrapMode: Text.WordWrap
         bottomPadding: 4
         text: qsTr("Normally the router gives the computer an address. Give it a fixed one when the computer works as a server, so others always find it at the same address.")
-        font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
+        font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
     }
     Item {
         id: fixed
@@ -300,7 +302,7 @@ SettingsPage {
                         visible: fixed.confirm
                         width: parent.width; wrapMode: Text.WordWrap
                         text: qsTr("The connection restarts with the new setting. If you are connected over VNC or SSH, you lose the connection for a moment; with a wrong address, the computer can only be reached again with a screen and keyboard.")
-                        font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.isDark ? "#F08A9C" : "#8E1F3B"
+                        font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.danger
                     }
                     Row {
                         spacing: 8

@@ -55,9 +55,9 @@ SettingsPage {
     }
 
     component PasswordField: TextField {
-        width: 240; height: 36
+        width: 240; height: theme.heightControl
         echoMode: TextInput.Password
-        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale)
-        background: Rectangle { radius: 11; color: theme.field; border.color: parent.activeFocus ? theme.accent : "transparent" }
+        font.family: "Inter"; font.pixelSize: theme.textBody
+        background: Rectangle { radius: theme.radiusControl; color: theme.field; border.color: parent.activeFocus ? theme.accent : "transparent" }
     }
 }

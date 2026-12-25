@@ -13,7 +13,7 @@ Item {
     signal picked(string value)
 
     implicitWidth: 280
-    implicitHeight: 36
+    implicitHeight: theme.heightControl
     opacity: busy ? 0.5 : 1
 
     readonly property string label: {
@@ -22,7 +22,7 @@ Item {
     }
 
     property string name: ""     // for the screen reader; else the title of the setting
-    readonly property real radius: 11
+    readonly property real radius: theme.radiusControl
     function open() {
         if (busy) return;
         search.text = "";
@@ -41,9 +41,9 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        radius: 11
-        color: area.containsMouse ? theme.soft : theme.field
-        Behavior on color { ColorAnimation { duration: 120 } }
+        radius: theme.radiusControl
+        color: area.containsMouse ? theme.hover : theme.field
+        Behavior on color { ColorAnimation { duration: theme.fast } }
         Text {
             anchors.left: parent.left
             anchors.right: arrow.left
@@ -52,7 +52,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             text: root.label
             elide: Text.ElideRight
-            font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.dark
+            font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.dark
         }
         Icon {
             id: arrow
@@ -78,16 +78,16 @@ Item {
         padding: 8
         focus: true
         onClosed: root.forceActiveFocus()
-        background: Rectangle { radius: 14; color: theme.card; border.color: theme.line }
+        background: Rectangle { radius: theme.radiusCard; color: theme.card; border.color: theme.line }
 
         TextField {
             id: search
             visible: root.options.length > 12
             width: parent.width
-            height: visible ? 34 : 0
+            height: visible ? theme.heightControl : 0
             placeholderText: qsTr("Search")
-            font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale)
-            background: Rectangle { radius: 9; color: theme.subtle }
+            font.family: "Inter"; font.pixelSize: theme.textBody
+            background: Rectangle { radius: theme.radiusSmall; color: theme.subtle }
             Accessible.name: placeholderText
             Keys.onDownPressed: list.forceActiveFocus()
             onAccepted: list.pick()
@@ -123,8 +123,8 @@ Item {
                 border.width: reached ? 2 : 0
                 border.color: theme.dark
                 width: list.width
-                height: 32
-                radius: 8
+                height: Math.max(36, Math.round(20 * theme.textScale) + 14)
+                radius: theme.radiusSmall
                 color: modelData.value === root.value ? theme.soft : (rowArea.containsMouse ? theme.subtle : "transparent")
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
@@ -132,7 +132,7 @@ Item {
                     width: parent.width - 20
                     elide: Text.ElideRight
                     text: modelData.label
-                    font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale)
+                    font.family: "Inter"; font.pixelSize: theme.textBody
                     color: modelData.value === root.value ? theme.dark : theme.ink
                 }
                 MouseArea {

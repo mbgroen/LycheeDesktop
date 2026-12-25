@@ -52,7 +52,7 @@ Uma tela que conecta funciona logo, ao lado dos outros e com um tamanho de texto
 <!-- pages: accessibility -->
 Torna o computador mais fácil de ver, ouvir e escrever.
 
-- **Visão**: alto contraste, texto maior, um ponteiro maior e uma lupa: pressione **Super** (a tecla Windows) e role.
+- **Visão**: alto contraste, texto maior, um ponteiro maior e uma lupa: pressione **Super** (a tecla Windows) e role. **Menos movimento** desativa as animações.
 - **Audição**: o leitor de tela Orca lê em voz alta o que alcança com Tab e as setas. É instalado na primeira vez que o liga.
 - **Escrita**: um teclado na tela; as *teclas presas* deixam pressionar Shift, Ctrl ou Alt antes da outra tecla em vez de juntas; as *teclas lentas* só contam uma tecla se a mantiver um momento.
 

@@ -52,7 +52,7 @@ Un écran branché fonctionne aussitôt, à côté des autres et avec une taille
 <!-- pages: accessibility -->
 Facilite la vue, l’écoute et la saisie.
 
-- **Vue** : contraste élevé, texte plus grand, pointeur plus grand et loupe : maintenez **Super** (la touche Windows) et faites défiler.
+- **Vue** : contraste élevé, texte plus grand, pointeur plus grand et loupe : maintenez **Super** (la touche Windows) et faites défiler. **Moins de mouvement** désactive les animations.
 - **Ouïe** : le lecteur d’écran Orca lit à voix haute ce que vous atteignez avec Tab et les flèches. Il est installé à la première activation.
 - **Saisie** : un clavier visuel ; les *touches rémanentes* permettent d’appuyer sur Maj, Ctrl ou Alt avant l’autre touche ; les *touches lentes* ne comptent une touche que maintenue un instant.
 

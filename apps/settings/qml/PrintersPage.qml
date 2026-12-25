@@ -36,7 +36,7 @@ SettingsPage {
         topPadding: 4; bottomPadding: 14
         wrapMode: Text.WordWrap
         text: qsTr("No printers yet. Add one: printers on your network and on USB are found by themselves.")
-        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.muted
+        font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.muted
     }
 
     Column {
@@ -52,7 +52,7 @@ SettingsPage {
                 readonly property var p: modelData
                 width: parent.width
                 height: cardColumn.implicitHeight + 28
-                radius: 14
+                radius: theme.radiusCard
                 color: theme.subtle
                 border.color: p.default ? theme.accent : theme.line
 
@@ -73,7 +73,7 @@ SettingsPage {
                             anchors.rightMargin: 12
                             anchors.verticalCenter: parent.verticalCenter
                             Rectangle {
-                                width: 40; height: 40; radius: 12
+                                width: 40; height: 40; radius: theme.radiusControl
                                 color: theme.soft
                                 anchors.verticalCenter: parent.verticalCenter
                                 Icon {
@@ -90,18 +90,18 @@ SettingsPage {
                                     spacing: 8
                                     Text {
                                         text: card.p.label
-                                        font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold; color: theme.ink
+                                        font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.ink
                                     }
                                     Rectangle {
                                         visible: card.p.default
-                                        width: defText.implicitWidth + 14; height: 20; radius: 10
+                                        width: defText.implicitWidth + 14; height: 20; radius: theme.radiusControl
                                         color: theme.soft
                                         anchors.verticalCenter: parent.verticalCenter
                                         Text {
                                             id: defText
                                             anchors.centerIn: parent
                                             text: qsTr("Default")
-                                            font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); font.weight: Font.DemiBold; color: theme.dark
+                                            font.family: "Inter"; font.pixelSize: theme.textSmall; font.weight: Font.DemiBold; color: theme.dark
                                         }
                                     }
                                 }
@@ -110,8 +110,8 @@ SettingsPage {
                                     elide: Text.ElideRight
                                     // what the printer reports (a paper jam, no paper) comes first
                                     text: (card.p.problem || page.statusText(card.p.status)) + (card.p.model ? " · " + card.p.model : "")
-                                    font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale)
-                                    color: card.p.problem || card.p.status === "stopped" || card.p.status === "offline" ? (theme.isDark ? "#F08A9C" : "#8E1F3B") : theme.muted
+                                    font.family: "Inter"; font.pixelSize: theme.textHint
+                                    color: card.p.problem || card.p.status === "stopped" || card.p.status === "offline" ? theme.danger : theme.muted
                                 }
                             }
                         }
@@ -164,13 +164,13 @@ SettingsPage {
                                         width: parent.width - pct.implicitWidth
                                         elide: Text.ElideRight
                                         text: modelData.label
-                                        font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: theme.muted
+                                        font.family: "Inter"; font.pixelSize: theme.textSmall; color: theme.muted
                                     }
                                     Text {
                                         id: pct
                                         text: modelData.text
-                                        font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); font.weight: Font.DemiBold
-                                        color: modelData.low ? (theme.isDark ? "#F08A9C" : "#8E1F3B") : theme.ink
+                                        font.family: "Inter"; font.pixelSize: theme.textSmall; font.weight: Font.DemiBold
+                                        color: modelData.low ? theme.danger : theme.ink
                                     }
                                 }
                                 Rectangle {
@@ -208,7 +208,7 @@ SettingsPage {
                         delegate: Item {
                             required property var modelData
                             width: cardColumn.width
-                            height: 34
+                            height: 40
                             Rectangle { width: parent.width; height: 1; color: theme.line }
                             Text {
                                 anchors.left: parent.left
@@ -219,13 +219,12 @@ SettingsPage {
                                 elide: Text.ElideRight
                                 text: [qsTr("Job %1").arg(modelData.id), modelData.state, modelData.progress,
                                        modelData.owner, modelData.size, modelData.time].filter(x => x).join(" · ")
-                                font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.ink
+                                font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.ink
                             }
-                            Btn {
+                            SmallBtn {
                                 id: cancelBtn
                                 anchors.right: parent.right
                                 anchors.verticalCenter: parent.verticalCenter
-                                height: 28
                                 label: qsTr("Cancel")
                                 onClicked: printers.cancel(modelData.id)
                             }
@@ -256,7 +255,7 @@ SettingsPage {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: qsTr("Add a printer")
-                font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+                font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
             }
             Row {
                 anchors.right: parent.right
@@ -270,7 +269,7 @@ SettingsPage {
             visible: printers.searching
             topPadding: 8; bottomPadding: 8
             text: qsTr("Looking for printers…")
-            font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.muted
+            font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.muted
         }
         Repeater {
             model: printers.found
@@ -282,7 +281,7 @@ SettingsPage {
                        : modelData.driver].filter(x => x).join(" · ")
                 Item {
                     width: addBtn.visible ? addBtn.width : addedText.implicitWidth
-                    height: 34
+                    height: theme.heightControl
                     Btn {
                         id: addBtn
                         visible: !modelData.added && modelData.model !== ""
@@ -295,7 +294,7 @@ SettingsPage {
                         visible: modelData.added
                         anchors.verticalCenter: parent.verticalCenter
                         text: qsTr("Added")
-                        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); font.weight: Font.DemiBold; color: theme.muted
+                        font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.muted
                     }
                 }
             }
@@ -308,7 +307,7 @@ SettingsPage {
             text: printers.found.length === 0
                   ? qsTr("No printers found. Check that the printer is on, and connected with USB or to the same network as this computer.")
                   : qsTr("Not in the list? Check that the printer is on, and connected with USB or to the same network as this computer.")
-            font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
+            font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
         }
     }
 }

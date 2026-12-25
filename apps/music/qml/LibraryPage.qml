@@ -28,7 +28,7 @@ Item {
             height: grid.cellHeight
             Rectangle {
                 anchors { fill: parent; margins: 6 }
-                radius: 14
+                radius: theme.radiusCard
                 color: area.containsMouse ? theme.subtle : "transparent"
                 Cover {
                     id: cover
@@ -42,12 +42,12 @@ Item {
                     Text {
                         width: parent.width; elide: Text.ElideRight
                         text: cell.modelData.name
-                        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); font.weight: Font.DemiBold; color: win.ink
+                        font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: win.ink
                     }
                     Text {
                         width: parent.width; elide: Text.ElideRight
                         text: cell.modelData.artist || qsTr("Various artists")
-                        font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: win.muted
+                        font.family: "Inter"; font.pixelSize: theme.textHint; color: win.muted
                     }
                 }
                 MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: win.album = cell.modelData }
@@ -72,11 +72,11 @@ Item {
             Text {
                 width: parent.width; elide: Text.ElideRight
                 text: win.album ? (win.album.artist || qsTr("Various artists")) : ""
-                font.family: "Inter"; font.pixelSize: Math.round(15 * theme.textScale); font.weight: Font.DemiBold; color: win.ink
+                font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.DemiBold; color: win.ink
             }
             Text {
                 text: win.album ? [win.album.year, qsTr("%n song(s)", "", win.album.songs.length)].filter(t => t).join(" · ") : ""
-                font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: win.muted
+                font.family: "Inter"; font.pixelSize: theme.textBody; color: win.muted
             }
             Row {
                 spacing: 8
@@ -113,7 +113,7 @@ Item {
             text: root.searching ? qsTr("No songs found for “%1”.").arg(win.query.trim())
                 : library.scanning ? qsTr("Looking for music…")
                 : qsTr("There is no music in your Music folder yet. Copy songs into it, from a USB stick for example, and they appear here.")
-            font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); color: win.muted
+            font.family: "Inter"; font.pixelSize: theme.textBody; color: win.muted
         }
         Btn {
             visible: !root.searching && !library.scanning

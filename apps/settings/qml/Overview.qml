@@ -68,7 +68,7 @@ Item {
         id: title
         x: 8; y: 20
         text: qsTr("Settings")
-        font.family: "Inter"; font.pixelSize: Math.round(20 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+        font.family: "Inter"; font.pixelSize: theme.textTitle; font.weight: Font.Bold; color: theme.ink
         Accessible.role: Accessible.Heading
         Accessible.name: text
     }
@@ -77,7 +77,7 @@ Item {
         anchors { right: parent.right; rightMargin: 44; verticalCenter: title.verticalCenter }   // the help button is right of it
         width: Math.min(Math.round(300 * Math.max(1, theme.textScale)), root.width - title.width - 110)
         height: Math.round(38 * Math.max(1, theme.textScale))
-        radius: 12
+        radius: theme.radiusControl
         color: theme.card
         border.color: field.activeFocus ? theme.accent : theme.line
         border.width: field.activeFocus ? 1.5 : 1
@@ -86,7 +86,7 @@ Item {
             id: field
             objectName: "search"
             anchors { left: parent.left; leftMargin: 36; right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
-            font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); color: theme.ink
+            font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.ink
             selectionColor: theme.soft; selectedTextColor: theme.ink
             clip: true
             focus: true
@@ -136,7 +136,7 @@ Item {
                     }
                     width: Math.floor((grid.width - (root.columns - 1) * root.gap) / root.columns)
                     height: name.y + name.height + 6 + most * Math.round(38 * Math.max(1, theme.textScale)) + 8
-                    radius: 14
+                    radius: theme.radiusCard
                     color: theme.card
                     border.color: theme.line
                     Accessible.role: Accessible.Grouping
@@ -147,7 +147,7 @@ Item {
                         width: parent.width - 30
                         elide: Text.ElideRight
                         text: card.modelData.label
-                        font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.Bold; color: theme.dark
+                        font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.Bold; color: theme.dark
                     }
                     Column {
                         anchors { top: name.bottom; topMargin: 6; left: parent.left; right: parent.right; leftMargin: 6; rightMargin: 6 }
@@ -202,7 +202,7 @@ Item {
                 width: parent.width - 24
                 wrapMode: Text.WordWrap
                 text: qsTr("Nothing found. Try another word.")
-                font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); color: theme.muted
+                font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.muted
                 onVisibleChanged: if (visible) Accessible.announce(text)
             }
         }

@@ -48,12 +48,12 @@ Window {
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
             text: Qt.formatTime(win.now, win.hour12 ? "h:mm AP" : "HH:mm")
-            font.family: "Inter"; font.pixelSize: 76; font.weight: Font.Bold; color: win.ink
+            font.family: "Inter"; font.pixelSize: 76 /* own: the clock */; font.weight: Font.Bold; color: win.ink
         }
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
             text: { const d = win.now.toLocaleDateString(win.loc, "dddd d MMMM"); return d.charAt(0).toUpperCase() + d.slice(1); }
-            font.family: "Inter"; font.pixelSize: 20; font.weight: Font.Medium; color: win.ink
+            font.family: "Inter"; font.pixelSize: colors.textTitle; font.weight: Font.Medium; color: win.ink
         }
     }
 
@@ -64,7 +64,7 @@ Window {
         anchors.verticalCenterOffset: keys.visible || win.many ? Math.min(40, win.height / 2 - win.below - height / 2) : 40   // above the keys and the bottom row
         width: 380
         height: cardCol.implicitHeight + 56
-        radius: 26
+        radius: colors.radiusPanel
         color: Qt.rgba(win.card.r, win.card.g, win.card.b, 0.92)
 
         Column {
@@ -81,7 +81,7 @@ Window {
                 Text {
                     anchors.centerIn: parent
                     text: greeter.user.charAt(0).toUpperCase()
-                    font.family: "Inter"; font.pixelSize: 32; font.weight: Font.Bold; color: colors.dark
+                    font.family: "Inter"; font.pixelSize: colors.textDisplay; font.weight: Font.Bold; color: colors.dark
                 }
             }
             Text {
@@ -91,7 +91,7 @@ Window {
                 elide: Text.ElideRight
                 textFormat: Text.PlainText
                 text: greeter.users.length === 1 ? greeter.users[0].label : ""
-                font.family: "Inter"; font.pixelSize: 18; font.weight: Font.DemiBold; color: win.ink
+                font.family: "Inter"; font.pixelSize: colors.textLarge; font.weight: Font.DemiBold; color: win.ink
             }
             // Everyone on the computer: click, or the arrow keys (also from the password)
             ListView {
@@ -124,7 +124,7 @@ Window {
                     required property var modelData
                     required property int index
                     readonly property bool chosen: modelData.name === greeter.user
-                    width: people.width - (people.count > win.rows ? 10 : 0); height: 46; radius: 14
+                    width: people.width - (people.count > win.rows ? 10 : 0); height: 46; radius: colors.radiusControl
                     color: chosen ? colors.soft : (over.containsMouse ? colors.field : "transparent")
                     border.width: 2
                     border.color: activeFocus ? colors.accent : "transparent"
@@ -145,12 +145,12 @@ Window {
                     Keys.onSpacePressed: pick()
                     Rectangle {
                         x: 8; anchors.verticalCenter: parent.verticalCenter
-                        width: 32; height: 32; radius: 16
+                        width: 32; height: 32; radius: colors.radiusCard
                         color: person.chosen ? win.card : colors.soft
                         Text {
                             anchors.centerIn: parent
                             text: person.modelData.label.charAt(0).toUpperCase()
-                            font.family: "Inter"; font.pixelSize: 14; font.weight: Font.Bold; color: colors.dark
+                            font.family: "Inter"; font.pixelSize: colors.textBody; font.weight: Font.Bold; color: colors.dark
                         }
                     }
                     Text {
@@ -158,7 +158,7 @@ Window {
                         text: person.modelData.label
                         textFormat: Text.PlainText
                         elide: Text.ElideRight
-                        font.family: "Inter"; font.pixelSize: 15; font.weight: person.chosen ? Font.DemiBold : Font.Medium; color: win.ink
+                        font.family: "Inter"; font.pixelSize: colors.textLarge; font.weight: person.chosen ? Font.DemiBold : Font.Medium; color: win.ink
                     }
                     MouseArea { id: over; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: person.pick() }
                 }
@@ -184,16 +184,16 @@ Window {
                     Accessible.name: placeholderText
                     color: win.ink
                     placeholderTextColor: win.muted
-                    font.family: "Inter"; font.pixelSize: 15
+                    font.family: "Inter"; font.pixelSize: colors.textLarge
                     leftPadding: 16
-                    background: Rectangle { radius: 14; color: colors.field; border.width: 2; border.color: password.activeFocus ? colors.accent : "transparent" }
+                    background: Rectangle { radius: colors.radiusControl; color: colors.field; border.width: 2; border.color: password.activeFocus ? colors.accent : "transparent" }
                     onAccepted: go()
                     onTextChanged: problem.text = ""
                     function go() { if (text !== "") greeter.logIn(text); }
                     Component.onCompleted: forceActiveFocus()
                 }
                 Rectangle {
-                    width: 44; height: 44; radius: 22
+                    width: 44; height: 44; radius: colors.radiusPanel
                     color: goArea.containsMouse ? colors.deep : colors.accent
                     opacity: greeter.busy ? 0.6 : 1
                     Icon { anchors.centerIn: parent; path: "M5 12h14M13 6l6 6-6 6"; color: "white"; size: 20; stroke: 2.2 }
@@ -206,14 +206,14 @@ Window {
                 visible: text !== ""
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WordWrap
-                font.family: "Inter"; font.pixelSize: 13; color: colors.dark
+                font.family: "Inter"; font.pixelSize: colors.textBody; color: colors.dark
             }
             Text {
                 visible: greeter.busy
                 width: parent.width
                 horizontalAlignment: Text.AlignHCenter
                 text: qsTr("One moment…")
-                font.family: "Inter"; font.pixelSize: 13; color: win.muted
+                font.family: "Inter"; font.pixelSize: colors.textBody; color: win.muted
             }
         }
         Connections {
@@ -222,9 +222,9 @@ Window {
         }
         SequentialAnimation {
             id: shake
-            NumberAnimation { target: card; property: "anchors.horizontalCenterOffset"; to: -10; duration: 50 }
-            NumberAnimation { target: card; property: "anchors.horizontalCenterOffset"; to: 10; duration: 80 }
-            NumberAnimation { target: card; property: "anchors.horizontalCenterOffset"; to: 0; duration: 50 }
+            NumberAnimation { target: card; property: "anchors.horizontalCenterOffset"; to: -10; duration: 50 }   // own: a shake of the head
+            NumberAnimation { target: card; property: "anchors.horizontalCenterOffset"; to: 10; duration: 80 }   // own
+            NumberAnimation { target: card; property: "anchors.horizontalCenterOffset"; to: 0; duration: 50 }   // own: a shake of the head
         }
     }
 
@@ -239,7 +239,7 @@ Window {
         Accessible.name: name
         Accessible.onPressAction: clicked()
         signal clicked()
-        height: 40; radius: 20
+        height: 40; radius: colors.radiusPanel
         width: pillRow.implicitWidth + 28
         color: warn ? colors.accent : (pillArea.containsMouse ? win.card : Qt.rgba(win.card.r, win.card.g, win.card.b, 0.8))
         Row {
@@ -248,7 +248,7 @@ Window {
             spacing: 8
             Icon { visible: pill.icon !== ""; path: pill.icon; size: 17; color: pill.warn ? "white" : win.ink; anchors.verticalCenter: parent.verticalCenter }
             Text { visible: pill.label !== ""; text: pill.label; anchors.verticalCenter: parent.verticalCenter
-                   font.family: "Inter"; font.pixelSize: 13; font.weight: Font.DemiBold; color: pill.warn ? "white" : win.ink }
+                   font.family: "Inter"; font.pixelSize: colors.textBody; font.weight: Font.DemiBold; color: pill.warn ? "white" : win.ink }
         }
         MouseArea { id: pillArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: pill.clicked() }
     }
@@ -288,7 +288,7 @@ Window {
         anchors { left: langPill.left; bottom: langPill.top; bottomMargin: 8 }
         width: 260
         height: langCol.implicitHeight + 12
-        radius: 16
+        radius: colors.radiusCard
         color: win.card
         Column {
             id: langCol
@@ -298,10 +298,10 @@ Window {
                 model: greeter.languages
                 delegate: Rectangle {
                     required property var modelData
-                    width: langCol.width; height: 36; radius: 10
+                    width: langCol.width; height: 36; radius: colors.radiusControl
                     color: modelData.value === greeter.language ? colors.soft : (la.containsMouse ? colors.field : "transparent")
                     Text { x: 12; anchors.verticalCenter: parent.verticalCenter; text: modelData.label
-                           font.family: "Inter"; font.pixelSize: 13; color: win.ink }
+                           font.family: "Inter"; font.pixelSize: colors.textBody; color: win.ink }
                     MouseArea { id: la; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                                 onClicked: { greeter.chooseLanguage(modelData.value); langMenu.visible = false; password.forceActiveFocus(); } }
                 }
@@ -310,7 +310,7 @@ Window {
     }
     Rectangle {   // the name of this Pi on the network
         anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 24 }
-        height: 40; radius: 20
+        height: 40; radius: colors.radiusPanel
         width: hostRow.implicitWidth + 32
         color: Qt.rgba(1, 1, 1, 0.16)
         border.color: Qt.rgba(1, 1, 1, 0.28)
@@ -328,7 +328,7 @@ Window {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: greeter.hostname
-                font.family: "Inter"; font.pixelSize: 13; font.weight: Font.DemiBold; color: "white"
+                font.family: "Inter"; font.pixelSize: colors.textBody; font.weight: Font.DemiBold; color: "white"
             }
         }
     }

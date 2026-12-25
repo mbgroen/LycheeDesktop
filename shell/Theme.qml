@@ -10,9 +10,10 @@ import Quickshell.Io
 // Every theme can be light or dark. The mode is "light", "dark" or "auto"
 // (dark from 20:00 to 7:00), kept in ~/.config/lychee/mode. In dark mode the
 // soft and dark accent colours turn around: the soft one becomes a deep tint
-// (backgrounds), the dark one a light tint (text on that background), so
-// "accentDark on accentSoft" reads well in both. lychee-theme works these
-// tints out the same way for window frames and apps.
+// (backgrounds), the dark one a light tint (text on that background). What is
+// the same in every theme (neutral colours, letter sizes, corners, movement) is
+// in themes/design.json; nothing in the shell has sizes or colours of its own
+// (tools/design-test.py checks that).
 Singleton {
     id: root
 
@@ -134,31 +135,70 @@ Singleton {
         return Qt.rgba(x.r * (1 - p) + y.r * p, x.g * (1 - p) + y.g * p, x.b * (1 - p) + y.b * p, 1);
     }
 
-    // Colours that change with the theme
+    // ---- the design language: themes/design.json, which the apps and lychee-theme read too ----
+    property var design: JSON.parse(designFile.text())
+    FileView { id: designFile; path: root.lycheeDir + "/themes/design.json"; blockLoading: true }
+    readonly property string way: (isDark ? "dark" : "light") + (contrast ? " high" : "")
+
+    // The accents. "accentDark on accentSoft" reads well in light and in dark.
+    function accentOf(key, day) { const m = design.accents[way][key]; return m ? mix(isDark ? current.accent : day, m[0], m[1]) : day; }
     readonly property color accent: current.accent
-    readonly property color accentDark: isDark ? mix(current.accent, "#FFFFFF", contrast ? 0.75 : 0.55) : contrast ? mix(current.dark, "#000000", 0.35) : current.dark
-    readonly property color accentSoft: isDark ? (contrast ? mix(current.accent, "#000000", 0.65) : mix(current.accent, "#1E2033", 0.70)) : current.soft
+    readonly property color accentDark: accentOf("dark", current.dark)
+    readonly property color accentSoft: accentOf("soft", current.soft)
     readonly property color accentDeep: current.dark      // under white text (a button under the mouse), in both modes
 
-    // Colours that change with light or dark (the same in every theme)
-    readonly property color ink: contrast ? (isDark ? "#FFFFFF" : "#000000") : isDark ? "#E8E9F0" : "#1C2033"            // text
-    readonly property color inkMuted: contrast ? (isDark ? "#E3E5EE" : "#2B2E3B") : isDark ? "#A6AABB" : "#5B6072"       // quieter text
-    // Labels (the shelf, the top bar) are glass with ink text for now; still to
-    // decide: glass, or the theme colour with white text (docs/technical-design.md).
+    // The neutral colours take a little of the theme along: [colour, part of the tint, how solid]
+    readonly property color tint: isDark ? current.accent : current.soft
+    function neutral(key) {
+        const c = design.colours[way][key], m = mix(c[0], tint, c[1] || 0);
+        return c.length > 2 ? Qt.rgba(m.r, m.g, m.b, c[2]) : m;
+    }
+    readonly property color ink: neutral("ink")           // text
+    readonly property color inkMuted: neutral("muted")    // quieter text
+    readonly property color faint: neutral("faint")       // hints, disabled
+    readonly property color window: neutral("window")     // behind cards
+    readonly property color card: neutral("card")         // a card on a panel
+    readonly property color subtle: neutral("subtle")     // quiet blocks
+    readonly property color field: neutral("field")       // fields and buttons
+    readonly property color hover: neutral("hover")       // under the mouse
+    readonly property color line: neutral("line")         // separators
+    readonly property color track: neutral("track")       // switches and sliders that are off
+    readonly property color panel: neutral("panel")       // the quick panel, Compass …
+    readonly property color glass: neutral("glass")       // the Dock and the top bar
+    readonly property color glassHover: neutral("glassHover")
+    readonly property color glassBorder: neutral("glassBorder")
+    readonly property color ok: neutral("ok")             // good news
+    readonly property color warn: neutral("warn")         // take care
+    readonly property color danger: neutral("danger")     // it goes wrong
+    readonly property color okSoft: neutral("okSoft")
+    readonly property color warnSoft: neutral("warnSoft")
+    readonly property color dangerSoft: neutral("dangerSoft")
+    // Labels (the shelf, the top bar) are glass with ink text
     readonly property color labelInk: ink
-    readonly property color faint: contrast ? (isDark ? "#C9CCDA" : "#454959") : isDark ? "#767B90" : "#A0A3B1"          // hints, disabled
-    readonly property color card: contrast ? (isDark ? "#000000" : "#FFFFFF") : isDark ? "#2A2D44" : "#FFFFFF"           // a card on a panel
-    readonly property color subtle: contrast ? (isDark ? "#14151F" : "#F1F1F5") : isDark ? "#30334B" : "#F3F4F8"         // fields, quiet blocks
-    readonly property color hover: contrast ? (isDark ? "#2A2C3C" : "#DFE1E8") : isDark ? "#393C56" : "#ECEEF3"          // under the mouse
-    readonly property color line: contrast ? (isDark ? "#8F94AC" : "#6A6E80") : isDark ? "#393C55" : "#E6E8EE"           // separators
-    readonly property color track: contrast ? (isDark ? "#7C8196" : "#6A6E80") : isDark ? "#4A4E68" : "#D5D8E0"          // switches and sliders that are off
-    readonly property color panel: contrast ? (isDark ? "#0B0C14" : "#FFFFFF") : isDark ? Qt.rgba(32 / 255, 34 / 255, 51 / 255, 0.97) : Qt.rgba(250 / 255, 250 / 255, 252 / 255, 0.97)
-    readonly property color glass: contrast ? (isDark ? "#0B0C14" : "#FFFFFF") : isDark ? Qt.rgba(30 / 255, 32 / 255, 48 / 255, 0.84) : Qt.rgba(250 / 255, 250 / 255, 252 / 255, 0.86)
-    readonly property color glassHover: contrast ? (isDark ? "#2A2C3C" : "#EDEEF3") : isDark ? Qt.rgba(44 / 255, 47 / 255, 68 / 255, 0.95) : Qt.rgba(1, 1, 1, 0.95)
-    readonly property color glassBorder: contrast ? (isDark ? "#C9CCDA" : "#3A3D4B") : isDark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(1, 1, 1, 0.7)
-    readonly property color warnSoft: isDark ? "#4A3A1E" : "#FBF0DA"
-    readonly property color dangerSoft: isDark ? "#4D2428" : "#FBE3E3"
     readonly property color leaf: "#4C8A5B"
+
+    // Letter sizes, in the text size of Settings; corners; heights
+    function letters(n) { return Math.round(n * textScale); }
+    readonly property int textTiny: letters(design.text.tiny)         // a number in a badge
+    readonly property int textSmall: letters(design.text.small)       // labels under things
+    readonly property int textHint: letters(design.text.hint)         // explanations
+    readonly property int textBody: letters(design.text.body)
+    readonly property int textLarge: letters(design.text.large)       // headings on a page
+    readonly property int textTitle: letters(design.text.title)
+    readonly property int textDisplay: letters(design.text.display)
+    readonly property int radiusSmall: design.radius.small            // rows and small things
+    readonly property int radiusControl: design.radius.control        // fields and buttons
+    readonly property int radiusCard: design.radius.card
+    readonly property int radiusPanel: design.radius.panel            // panels and dialogs
+    readonly property int heightCompact: design.height.compact
+    readonly property int heightControl: design.height.control
+    readonly property int heightField: design.height.field
+
+    // How long a movement takes, in milliseconds: 0 with Less motion (Settings → Accessibility)
+    readonly property bool still: Accessibility.lessMotion
+    readonly property int fast: still ? 0 : design.motion.fast        // a colour under the mouse
+    readonly property int normal: still ? 0 : design.motion.normal    // something moves or appears
+    readonly property int slow: still ? 0 : design.motion.slow        // a whole panel or screen
 
     readonly property string font: "Inter"
 

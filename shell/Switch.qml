@@ -21,22 +21,22 @@ Item {
     Keys.onReturnPressed: if (!root.busy) root.clicked()
     FocusRing {}
 
-    implicitWidth: 40
-    implicitHeight: 24
+    implicitWidth: 48
+    implicitHeight: 28
     opacity: busy ? 0.5 : 1
 
     Rectangle {
         anchors.fill: parent
         radius: height / 2
         color: root.on ? Theme.accent : Theme.track
-        Behavior on color { ColorAnimation { duration: 150 } }
+        Behavior on color { ColorAnimation { duration: Theme.fast } }
 
         Rectangle {
-            width: parent.height - 4; height: width; radius: width / 2
-            y: 2
-            x: root.on ? parent.width - width - 2 : 2
+            width: parent.height - 6; height: width; radius: width / 2
+            y: 3
+            x: root.on ? parent.width - width - 3 : 3
             color: "white"
-            Behavior on x { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
+            Behavior on x { NumberAnimation { duration: Theme.fast; easing.type: Easing.OutCubic } }
         }
     }
 

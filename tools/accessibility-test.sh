@@ -4,7 +4,7 @@
 # desktop you are using (and ~/lychee) is not touched. Pictures go to shots/.
 #
 #   tools/accessibility-test.sh          contrast, magnifier, on-screen keyboard, sticky keys,
-#                                        the lock and login screens, what a screen reader gets
+#                                        the lock and login screens, what a screen reader gets, less motion
 #   tools/accessibility-test.sh lock dark    only these parts (see tools/accessibility/session.sh)
 #   tools/accessibility-test.sh slow     slow keys, on a pretend keyboard (needs root on the
 #                                        Pi: asks for the sudo password, so run it in a Terminal tab)
@@ -24,7 +24,7 @@ fi
 
 rm -f "$REPO_DIR"/shots/a11y-*.png
 pi "bash -s" "$@" <<'REMOTE'
-[ $# -gt 0 ] || set -- page contrast dark largest reader drives speech lock login
+[ $# -gt 0 ] || set -- page contrast dark largest reader drives speech lock login motion
 cd /tmp/lychee-a11y && rm -f out/*
 # wvkbd and the AT-SPI bindings, unpacked here when the Pi does not have them
 if ! ls root/usr/lib/*/girepository-1.0/DBus-1.0.typelib >/dev/null 2>&1; then

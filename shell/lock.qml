@@ -30,7 +30,8 @@ ShellRoot {
         const fallback = { accent: "#B8304F", dark: "#8E1F3B", soft: "#FBE4EA",
                            sky1: "#FBEDE8", sky2: "#F2D4DA", sky3: "#DCC6D8", sun: "#FFF6F2",
                            hill1: "#E7A9B8", hill2: "#C86A85", hill3: "#7E2E4A", night: false, deep: "#8E1F3B",
-                           ink: "#1C2033", muted: "#5B6072", faint: "#A0A3B1", card: "#FFFFFF", field: "#EEF0F4", subtle: "#F3F4F8" };
+                           ink: "#221C2B", muted: "#5C5668", faint: "#6B6577", card: "#FFFFFF", field: "#F5ECF1", subtle: "#F8EFF4", still: false,
+                           textSmall: 13, textBody: 15, textLarge: 17, textTitle: 22, textDisplay: 30, radiusControl: 14, radiusCard: 18, radiusPanel: 24 };
         try { return Object.assign(fallback, JSON.parse(Quickshell.env("LYCHEE_LOCK_COLORS") || "{}")); }
         catch (e) { return fallback; }
     }
@@ -175,13 +176,13 @@ ShellRoot {
                     Text {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: Formats.time(clock.date)
-                        font { family: root.font; pixelSize: 76; weight: Font.Bold }
+                        font { family: root.font; pixelSize: 76; weight: Font.Bold }       // own: the clock
                         color: root.ink
                     }
                     Text {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: { const d = Qt.locale().toString(clock.date, "dddd d MMMM"); return d.charAt(0).toUpperCase() + d.slice(1); }
-                        font { family: root.font; pixelSize: 20; weight: Font.Medium }
+                        font { family: root.font; pixelSize: root.colors.textTitle; weight: Font.Medium }
                         color: root.ink
                     }
                 }
@@ -193,7 +194,7 @@ ShellRoot {
                     anchors.verticalCenterOffset: root.keysShown ? Math.min(40, screen.height / 2 - 80 - keys.height - 20 - height / 2) : 40   // above the keys
                     width: 380
                     height: cardCol.implicitHeight + 56
-                    radius: 26
+                    radius: root.colors.radiusPanel
                     color: Qt.rgba(root.card.r, root.card.g, root.card.b, 0.92)
 
                     Column {
@@ -209,14 +210,14 @@ ShellRoot {
                             Text {
                                 anchors.centerIn: parent
                                 text: root.shownName.charAt(0).toUpperCase()
-                                font { family: root.font; pixelSize: 32; weight: Font.Bold }
+                                font { family: root.font; pixelSize: root.colors.textDisplay; weight: Font.Bold }
                                 color: root.colors.dark
                             }
                         }
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: root.shownName
-                            font { family: root.font; pixelSize: 18; weight: Font.DemiBold }
+                            font { family: root.font; pixelSize: root.colors.textLarge; weight: Font.DemiBold }
                             color: root.ink
                         }
                         Row {
@@ -225,7 +226,7 @@ ShellRoot {
                             Rectangle {
                                 width: parent.width - 52
                                 height: 44
-                                radius: 14
+                                radius: root.colors.radiusControl
                                 color: root.colors.field
                                 border.width: 2
                                 border.color: input.activeFocus ? root.colors.accent : "transparent"
@@ -236,7 +237,7 @@ ShellRoot {
                                     verticalAlignment: TextInput.AlignVCenter
                                     echoMode: TextInput.Password
                                     passwordCharacter: "•"
-                                    font { family: root.font; pixelSize: 15 }
+                                    font { family: root.font; pixelSize: root.colors.textLarge }
                                     color: root.ink
                                     selectionColor: root.colors.accent
                                     clip: true
@@ -261,7 +262,7 @@ ShellRoot {
                                 MouseArea { anchors.fill: parent; cursorShape: Qt.IBeamCursor; onPressed: mouse => { input.forceActiveFocus(); mouse.accepted = false; } }
                             }
                             Rectangle {
-                                width: 44; height: 44; radius: 22
+                                width: 44; height: 44; radius: root.colors.radiusPanel
                                 color: goArea.containsMouse ? root.colors.deep : root.colors.accent
                                 opacity: root.checking ? 0.6 : 1
                                 Accessible.role: Accessible.Button
@@ -277,20 +278,20 @@ ShellRoot {
                             horizontalAlignment: Text.AlignHCenter
                             wrapMode: Text.WordWrap
                             text: root.checking ? I18n.tr("One moment…") : root.problem
-                            font { family: root.font; pixelSize: 13 }
+                            font { family: root.font; pixelSize: root.colors.textBody }
                             color: root.checking ? root.muted : root.colors.dark
                         }
                     }
 
                     Connections {
                         target: root
-                        function onFailed() { shake.restart(); input.forceActiveFocus(); }
+                        function onFailed() { if (!root.colors.still) shake.restart(); input.forceActiveFocus(); }
                     }
                     SequentialAnimation {
                         id: shake
-                        NumberAnimation { target: card; property: "anchors.horizontalCenterOffset"; to: -10; duration: 50 }
-                        NumberAnimation { target: card; property: "anchors.horizontalCenterOffset"; to: 10; duration: 80 }
-                        NumberAnimation { target: card; property: "anchors.horizontalCenterOffset"; to: 0; duration: 50 }
+                        NumberAnimation { target: card; property: "anchors.horizontalCenterOffset"; to: -10; duration: 50 }   // own: a shake of the head
+                        NumberAnimation { target: card; property: "anchors.horizontalCenterOffset"; to: 10; duration: 80 }   // own
+                        NumberAnimation { target: card; property: "anchors.horizontalCenterOffset"; to: 0; duration: 50 }   // own: a shake of the head
                     }
                 }
 
@@ -303,7 +304,7 @@ ShellRoot {
                         model: root.notes
                         Rectangle {
                             required property var modelData
-                            width: parent.width; height: 52; radius: 16
+                            width: parent.width; height: 52; radius: root.colors.radiusCard
                             color: Qt.rgba(root.card.r, root.card.g, root.card.b, 0.85)
                             Column {
                                 anchors { left: parent.left; right: parent.right; margins: 16; verticalCenter: parent.verticalCenter }
@@ -311,13 +312,13 @@ ShellRoot {
                                 Text {
                                     width: parent.width; elide: Text.ElideRight; textFormat: Text.PlainText
                                     text: modelData.app || I18n.tr("Notification")
-                                    font { family: root.font; pixelSize: 11 }
+                                    font { family: root.font; pixelSize: root.colors.textSmall }
                                     color: root.muted
                                 }
                                 Text {
                                     width: parent.width; elide: Text.ElideRight; maximumLineCount: 1; textFormat: Text.PlainText
                                     text: modelData.title
-                                    font { family: root.font; pixelSize: 13; weight: Font.DemiBold }
+                                    font { family: root.font; pixelSize: root.colors.textBody; weight: Font.DemiBold }
                                     color: root.ink
                                 }
                             }
@@ -341,7 +342,7 @@ ShellRoot {
                 }
                 Rectangle {
                     anchors { left: parent.left; bottom: parent.bottom; margins: 24 }
-                    width: 48; height: 40; radius: 20
+                    width: 48; height: 40; radius: root.colors.radiusPanel
                     color: root.keysShown ? root.colors.accent : Qt.rgba(root.card.r, root.card.g, root.card.b, 0.8)
                     Accessible.role: Accessible.Button
                     Accessible.name: I18n.tr("On-screen keyboard")
@@ -353,7 +354,7 @@ ShellRoot {
                 // A small lock at the bottom, so it is clear what this screen is
                 Rectangle {
                     anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 24 }
-                    height: 40; radius: 20
+                    height: 40; radius: root.colors.radiusPanel
                     width: lockRow.implicitWidth + 32
                     color: Qt.rgba(1, 1, 1, 0.16)
                     border.color: Qt.rgba(1, 1, 1, 0.28)
@@ -365,7 +366,7 @@ ShellRoot {
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             text: I18n.tr("Locked")
-                            font { family: root.font; pixelSize: 13; weight: Font.DemiBold }
+                            font { family: root.font; pixelSize: root.colors.textBody; weight: Font.DemiBold }
                             color: "white"
                         }
                     }

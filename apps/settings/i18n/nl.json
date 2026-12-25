@@ -505,7 +505,7 @@
   "theme colours dark light mode text size font wallpaper background dock wastebasket": "thema kleuren donker licht modus tekstgrootte lettertype achtergrond bureaubladachtergrond dock prullenbak",
   "monitor display resolution scale rotation arrangement mirror hdmi": "monitor beeldscherm resolutie schaal draaien indeling spiegelen hdmi",
   "messages alerts do not disturb": "berichten waarschuwingen niet storen",
-  "contrast magnifier zoom screen reader orca on-screen keyboard sticky slow keys": "contrast vergrootglas zoomen schermlezer orca schermtoetsenbord plaktoetsen trage toetsen",
+  "contrast magnifier zoom screen reader orca on-screen keyboard sticky slow keys motion animation": "contrast vergrootglas zoomen schermlezer orca schermtoetsenbord plaktoetsen trage toetsen beweging animatie",
   "volume speaker microphone balance audio alert": "volume luidspreker microfoon balans audio waarschuwingsgeluid",
   "wireless headphones pair connect battery": "draadloos koptelefoon koppelen verbinden batterij",
   "pointer speed scrolling double-click left-handed touchpad key repeat tap drag right-click typing": "aanwijzer snelheid scrollen dubbelklikken linkshandig touchpad toetsherhaling tikken slepen rechtsklikken typen",
@@ -817,5 +817,7 @@
   "What you turn on in Remote access, printers and speakers. A server that you installed yourself cannot be reached while the firewall is on.": "Wat je aanzet in Op afstand, en printers en speakers. Een server die je zelf hebt geïnstalleerd is niet bereikbaar zolang de firewall aanstaat.",
   "wifi wi-fi internet ip address name hidden ethernet": "wifi wi-fi internet ip-adres naam verborgen ethernet",
   "wireguard openvpn tunnel privacy": "wireguard openvpn tunnel privacy",
-  "security ports block": "firewall beveiliging poorten blokkeren"
+  "security ports block": "firewall beveiliging poorten blokkeren",
+  "Less motion": "Minder beweging",
+  "Panels, switches and colours change at once, without moving or fading.": "Panelen, schakelaars en kleuren veranderen meteen, zonder te bewegen of te vervagen."
 }

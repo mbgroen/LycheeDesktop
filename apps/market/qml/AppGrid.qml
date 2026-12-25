@@ -11,7 +11,7 @@ GridView {
     model: rows
     clip: true
     cellWidth: width / columns
-    cellHeight: 92
+    cellHeight: Math.max(92, Math.round(74 * theme.textScale) + 18)
     boundsBehavior: Flickable.StopAtBounds
 
     delegate: Item {
@@ -22,7 +22,7 @@ GridView {
 
         Rectangle {
             anchors { fill: parent; margins: 5 }
-            radius: 14
+            radius: theme.radiusCard
             color: area.containsMouse ? theme.subtle : theme.card
             border.color: win.line
             activeFocusOnTab: true
@@ -50,12 +50,12 @@ GridView {
                         width: Math.min(implicitWidth, parent.width - (tick.visible ? tick.width + 6 : 0))
                         elide: Text.ElideRight
                         text: cell.modelData.name
-                        font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold; color: win.ink
+                        font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: win.ink
                     }
                     Rectangle {
                         id: tick
                         visible: cell.modelData.installed
-                        width: 16; height: 16; radius: 8; color: theme.soft
+                        width: 16; height: 16; radius: theme.radiusSmall; color: theme.soft
                         anchors.verticalCenter: parent.verticalCenter
                         Icon { anchors.centerIn: parent; size: 11; stroke: 2.4; color: theme.dark; path: "M5 12.5l4.5 4.5L19 7" }
                     }
@@ -66,7 +66,7 @@ GridView {
                     wrapMode: Text.WordWrap
                     elide: Text.ElideRight
                     text: cell.modelData.summary
-                    font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: win.muted
+                    font.family: "Inter"; font.pixelSize: theme.textHint; color: win.muted
                     lineHeight: 1.1
                 }
             }
@@ -83,6 +83,6 @@ GridView {
         text: !market.ready ? qsTr("Reading the list of software…")
             : win.query.trim() !== "" ? qsTr("No apps found for “%1”. Turn on Advanced to search all packages.").arg(win.query.trim())
             : win.page === "installed" ? qsTr("No apps installed from Market yet.") : qsTr("Nothing here yet.")
-        font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); color: win.muted
+        font.family: "Inter"; font.pixelSize: theme.textBody; color: win.muted
     }
 }

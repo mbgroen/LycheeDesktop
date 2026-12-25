@@ -48,7 +48,7 @@ Window {
         id: side
         anchors { left: parent.left; top: parent.top; bottom: parent.bottom; margins: 14 }
         width: Math.round(200 * Math.max(1, theme.textScale))
-        radius: 18
+        radius: theme.radiusPanel
         color: theme.card
         border.color: theme.line
 
@@ -85,7 +85,7 @@ Window {
                         readonly property bool current: win.chosen === index
                         width: list.width
                         height: name.implicitHeight + 16
-                        radius: 11
+                        radius: theme.radiusControl
                         color: current ? theme.soft : (area.containsMouse ? theme.subtle : "transparent")
                         activeFocusOnTab: current
                         Accessible.role: Accessible.PageTab
@@ -102,7 +102,7 @@ Window {
                             anchors { left: parent.left; right: parent.right; leftMargin: 12; rightMargin: 8; verticalCenter: parent.verticalCenter }
                             wrapMode: Text.WordWrap
                             text: entry.modelData.title
-                            font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale)
+                            font.family: "Inter"; font.pixelSize: theme.textBody
                             font.weight: entry.current ? Font.DemiBold : Font.Normal
                             color: entry.current ? theme.dark : theme.ink
                         }
@@ -115,7 +115,7 @@ Window {
 
     Rectangle {
         anchors { left: side.right; leftMargin: 12; right: parent.right; top: parent.top; bottom: parent.bottom; margins: 14 }
-        radius: 18
+        radius: theme.radiusPanel
         color: theme.card
         border.color: theme.line
 
@@ -140,7 +140,7 @@ Window {
                     width: parent.width
                     wrapMode: Text.WordWrap
                     text: win.topics.length ? win.topics[win.chosen].title : ""
-                    font.family: "Inter"; font.pixelSize: Math.round(20 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+                    font.family: "Inter"; font.pixelSize: theme.textTitle; font.weight: Font.Bold; color: theme.ink
                     Accessible.role: Accessible.Heading
                     Accessible.name: text
                 }
@@ -157,7 +157,7 @@ Window {
                             textFormat: Text.MarkdownText
                             text: block.modelData.text
                             lineHeight: 1.15
-                            font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); color: theme.ink
+                            font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.ink
                             linkColor: theme.dark
                             onLinkActivated: link => { if (link.startsWith("https://")) Qt.openUrlExternally(link); }
                         }
@@ -174,6 +174,6 @@ Window {
                 }
             }
         }
-        FocusRing { control: reading; anchors.margins: -6; radius: 18 }
+        FocusRing { control: reading; anchors.margins: -6; radius: theme.radiusPanel }
     }
 }

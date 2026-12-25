@@ -43,7 +43,7 @@ SettingsPage {
             Text {
                 anchors.right: parent.right
                 text: page.state.last || qsTr("Never")
-                font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold; color: theme.ink
+                font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.ink
             }
             ProgressBar { visible: tasks.what === "backup"; width: 200; value: tasks.percent / 100 }
             Btn {

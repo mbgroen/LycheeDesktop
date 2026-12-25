@@ -7,7 +7,7 @@ import QtQuick
 Rectangle {
     id: root
 
-    property color ink: "#1C2033"
+    property color ink: "#221C2B"
     property color keyColor: "#FFFFFF"
     property color accent: "#B8304F"
     property var names: ({ shift: "Shift", back: "Backspace", space: "Space", enter: "Enter" })
@@ -25,7 +25,7 @@ Rectangle {
 
     width: 640
     height: 5 * 46 + 4 * 6 + 24
-    radius: 20
+    radius: 24                    // own: it knows nothing of the theme
 
     MouseArea { anchors.fill: parent }   // a click between the keys does nothing
 
@@ -37,7 +37,7 @@ Rectangle {
         signal pressed()
         height: 46
         width: 54
-        radius: 10
+        radius: 10                // own
         color: area.pressed || lit ? root.accent : root.keyColor
         Accessible.role: Accessible.Button
         Accessible.name: name
@@ -45,7 +45,7 @@ Rectangle {
         Text {
             anchors.centerIn: parent
             text: key.label
-            font { family: "Inter"; pixelSize: 17; weight: Font.Medium }
+            font { family: "Inter"; pixelSize: 17; weight: Font.Medium }   // own
             color: area.pressed || key.lit ? "white" : root.ink
         }
         MouseArea { id: area; anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: key.pressed() }

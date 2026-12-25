@@ -14,12 +14,12 @@ Rectangle {
 
     objectName: "disk-" + (disk.value ?? "")
     implicitHeight: texts.implicitHeight + 24
-    radius: 14
+    radius: theme.radiusCard
     color: chosen ? theme.soft : area.containsMouse && problem === "" ? theme.field : theme.subtle
     border.color: chosen ? theme.accent : theme.line
     border.width: chosen ? 1.5 : 1
     opacity: busy || problem !== "" ? 0.6 : 1
-    Behavior on color { ColorAnimation { duration: 120 } }
+    Behavior on color { ColorAnimation { duration: theme.fast } }
     activeFocusOnTab: true
     Accessible.role: Accessible.RadioButton
     Accessible.name: [disk.title, note.text, holds.text].join(". ")
@@ -46,20 +46,20 @@ Rectangle {
         Text {
             width: parent.width; elide: Text.ElideRight
             text: root.disk.title
-            font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold
+            font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold
             color: root.chosen ? theme.dark : theme.ink
         }
         Text {
             id: note
             width: parent.width; wrapMode: Text.WordWrap
             text: root.disk.note
-            font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
+            font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
         }
         Text {
             id: holds
             width: parent.width; wrapMode: Text.WordWrap
             text: root.problem || (root.disk.holds ? qsTr("On it now: %1.").arg(root.disk.holds) : qsTr("Nothing is on it now."))
-            font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
+            font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
         }
     }
     MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.pick() }

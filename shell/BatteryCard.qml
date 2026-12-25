@@ -4,13 +4,13 @@ import QtQuick
 Rectangle {
     id: root
 
-    readonly property color tint: Battery.level === 2 ? "#C93C3C" : Battery.level === 1 ? "#B7791F" : Theme.accentDark
+    readonly property color tint: Battery.level === 2 ? Theme.danger : Battery.level === 1 ? Theme.warn : Theme.accentDark
     function label(profile) {
         return profile === "power-saver" ? I18n.tr("Saver") : profile === "performance" ? I18n.tr("Fast") : I18n.tr("Balanced");
     }
 
     implicitHeight: col.implicitHeight + 24
-    radius: 16
+    radius: Theme.radiusCard
     color: Theme.subtle
 
     Column {
@@ -31,7 +31,7 @@ Rectangle {
                 Text {
                     text: Battery.percent + "%"
                     color: Theme.ink
-                    font { family: Theme.font; pixelSize: Math.round(14 * Theme.textScale); weight: Font.Bold }
+                    font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.Bold }
                     anchors.verticalCenter: parent.verticalCenter
                 }
             }
@@ -39,7 +39,7 @@ Rectangle {
                 anchors { right: parent.right; verticalCenter: parent.verticalCenter }
                 text: Battery.status
                 color: Theme.inkMuted
-                font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale) }
+                font { family: Theme.font; pixelSize: Theme.textHint }
             }
         }
 
@@ -56,7 +56,7 @@ Rectangle {
                     readonly property bool chosen: Battery.profile === modelData
                     width: (col.width - (Battery.profiles.length - 1) * 6) / Battery.profiles.length
                     height: 32
-                    radius: 10
+                    radius: Theme.radiusControl
                     color: chosen ? Theme.accent : mouse.containsMouse ? Theme.hover : Theme.card
                     activeFocusOnTab: true
                     Accessible.role: Accessible.RadioButton
@@ -73,7 +73,7 @@ Rectangle {
                         elide: Text.ElideRight
                         text: root.label(choice.modelData)
                         color: choice.chosen ? "white" : Theme.ink
-                        font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold }
+                        font { family: Theme.font; pixelSize: Theme.textHint; weight: Font.DemiBold }
                     }
                     MouseArea {
                         id: mouse

@@ -15,9 +15,9 @@ Window {
     title: qsTr("Setup")
     color: theme.sky3
 
-    readonly property color ink: "#1C2033"
-    readonly property color muted: "#5B6072"
-    readonly property color field: "#EEF0F4"
+    readonly property color ink: theme.ink
+    readonly property color muted: theme.muted
+    readonly property color field: theme.field
 
     property int step: startStep
     readonly property var steps: [qsTr("Language"), qsTr("Keyboard"), qsTr("Wi-Fi"), qsTr("Theme"), qsTr("You")]
@@ -33,25 +33,25 @@ Window {
     component Title: Text {
         width: parent ? parent.width : 400
         wrapMode: Text.WordWrap
-        font.family: "Inter"; font.pixelSize: 26; font.weight: Font.Bold; color: win.ink
+        font.family: "Inter"; font.pixelSize: theme.textDisplay; font.weight: Font.Bold; color: win.ink
     }
     component Hint: Text {
         width: parent ? parent.width : 400
         wrapMode: Text.WordWrap
-        font.family: "Inter"; font.pixelSize: 14; color: win.muted; lineHeight: 1.15
+        font.family: "Inter"; font.pixelSize: theme.textBody; color: win.muted; lineHeight: 1.15
     }
     component Field: TextField {
         width: parent ? parent.width : 300
         height: 44
-        font.family: "Inter"; font.pixelSize: 15
+        font.family: "Inter"; font.pixelSize: theme.textLarge
         leftPadding: 16
         color: win.ink
-        background: Rectangle { radius: 14; color: win.field; border.width: 2
+        background: Rectangle { radius: theme.radiusCard; color: win.field; border.width: 2
                                 border.color: parent.activeFocus ? theme.accent : "transparent" }
     }
     component FieldLabel: Text {
         topPadding: 6
-        font.family: "Inter"; font.pixelSize: 13; font.weight: Font.DemiBold; color: win.ink
+        font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: win.ink
     }
 
     // ---- the card -------------------------------------------------------------
@@ -60,7 +60,7 @@ Window {
         anchors.centerIn: parent
         width: Math.min(640, win.width - 48)
         height: Math.min(600, win.height - 140)
-        radius: 26
+        radius: theme.radiusPanel
         color: Qt.rgba(1, 1, 1, 0.94)
 
         // The steps, as dots with their names
@@ -82,14 +82,14 @@ Window {
                         width: index === win.step ? stepName.implicitWidth + 20 : 10
                         height: index === win.step ? 24 : 10
                         radius: height / 2
-                        color: index <= win.step ? theme.accent : "#DADDE5"
-                        Behavior on width { NumberAnimation { duration: 160 } }
+                        color: index <= win.step ? theme.accent : theme.track
+                        Behavior on width { NumberAnimation { duration: theme.normal } }
                         Text {
                             id: stepName
                             anchors.centerIn: parent
                             visible: index === win.step
                             text: modelData
-                            font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold; color: "white"
+                            font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold; color: "white"
                         }
                     }
                 }
@@ -107,7 +107,7 @@ Window {
                 width: parent.width
                 spacing: 14
                 Rectangle {
-                    width: 64; height: 64; radius: 20
+                    width: 64; height: 64; radius: theme.radiusPanel
                     color: theme.soft
                     Image { anchors.centerIn: parent; width: 40; height: 40; sourceSize.width: 80
                             source: Qt.resolvedUrl("../../../branding/lychee.svg") }
@@ -121,7 +121,7 @@ Window {
                     value: setup.language
                     onPicked: v => setup.choose("language", v)
                 }
-                Hint { text: qsTr("You can change everything later in Settings.") ; font.pixelSize: 12 }
+                Hint { text: qsTr("You can change everything later in Settings.") ; font.pixelSize: theme.textHint }
             }
 
             // 2. Keyboard and time zone
@@ -159,7 +159,7 @@ Window {
                     visible: setup.hotspot !== ""
                     width: parent.width
                     height: ownNet.implicitHeight + 24
-                    radius: 12
+                    radius: theme.radiusControl
                     color: theme.soft
                     Hint {
                         id: ownNet
@@ -179,8 +179,8 @@ Window {
                 Rectangle {
                     width: parent.width
                     height: Math.max(150, pages.height - y - 10)
-                    radius: 16
-                    color: "#F6F7FA"
+                    radius: theme.radiusCard
+                    color: theme.subtle
                     clip: true
                     ListView {
                         id: nets
@@ -196,7 +196,7 @@ Window {
                             readonly property bool opened: nets.open === modelData.ssid && !modelData.active
                             width: nets.width
                             height: opened ? 96 : 44
-                            radius: 11
+                            radius: theme.radiusControl
                             color: modelData.active || opened ? theme.soft : (netArea.containsMouse ? "white" : "transparent")
                             MouseArea {
                                 id: netArea
@@ -221,7 +221,7 @@ Window {
                                             required property int index
                                             anchors.bottom: parent.bottom
                                             width: 4; height: 5 + index * 4; radius: 2
-                                            color: net.modelData.signal > index * 25 ? theme.dark : "#CDD1DA"
+                                            color: net.modelData.signal > index * 25 ? theme.dark : theme.track
                                         }
                                     }
                                 }
@@ -230,7 +230,7 @@ Window {
                                     width: nets.width - 140
                                     elide: Text.ElideRight
                                     text: net.modelData.ssid
-                                    font.family: "Inter"; font.pixelSize: 14
+                                    font.family: "Inter"; font.pixelSize: theme.textBody
                                     font.weight: net.modelData.active ? Font.DemiBold : Font.Normal
                                     color: win.ink
                                 }
@@ -240,7 +240,7 @@ Window {
                                 y: 13
                                 text: net.modelData.active ? qsTr("Connected")
                                     : (setup.wifiState === "joining" && nets.open === net.modelData.ssid ? qsTr("Joining…") : "")
-                                font.family: "Inter"; font.pixelSize: 12; font.weight: Font.DemiBold; color: theme.dark
+                                font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold; color: theme.dark
                             }
                             Icon {   // a lock: this network needs a password
                                 visible: net.modelData.secure && !net.modelData.active
@@ -304,23 +304,23 @@ Window {
                             readonly property bool chosen: setup.themeName === modelData.name
                             width: (pages.width - 40) / 5
                             height: 118
-                            radius: 16
+                            radius: theme.radiusCard
                             color: "white"
                             border.width: chosen ? 3 : 1
-                            border.color: chosen ? modelData.accent : "#E4E6EC"
+                            border.color: chosen ? modelData.accent : theme.line
                             Shell.Landscape {
                                 x: 8; y: 8
                                 width: parent.width - 16; height: 66
                                 colors: modelData.scene
                                 detailed: false
-                                Corners { radius: 9; color: "white" }
+                                Corners { radius: theme.radiusSmall; color: "white" }
                             }
                             Row {
                                 x: 10
                                 anchors.bottom: parent.bottom; anchors.bottomMargin: 12
                                 spacing: 6
                                 Rectangle { width: 12; height: 12; radius: 6; color: modelData.accent; anchors.verticalCenter: parent.verticalCenter }
-                                Text { text: modelData.name; font.family: "Inter"; font.pixelSize: 13; font.weight: Font.DemiBold
+                                Text { text: modelData.name; font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold
                                        color: chosen ? modelData.accent : win.ink }
                             }
                             MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: setup.choose("theme", modelData.name) }
@@ -388,8 +388,8 @@ Window {
                                 running: win.done && setup.busy
                                 loops: Animation.Infinite
                                 PauseAnimation { duration: index * 180 }
-                                NumberAnimation { from: 1; to: 0.25; duration: 450 }
-                                NumberAnimation { from: 0.25; to: 1; duration: 450 }
+                                NumberAnimation { from: 1; to: 0.25; duration: 450 }   // own: busy
+                                NumberAnimation { from: 0.25; to: 1; duration: 450 }   // own: busy
                                 PauseAnimation { duration: (2 - index) * 180 }
                             }
                         }
@@ -447,7 +447,7 @@ Window {
         property string icon: ""
         property bool warn: false
         signal clicked()
-        height: 40; radius: 20
+        height: 40; radius: theme.radiusPanel
         width: pillRow.implicitWidth + 28
         color: warn ? theme.accent : (pillArea.containsMouse ? "white" : Qt.rgba(1, 1, 1, 0.8))
         Row {
@@ -456,7 +456,7 @@ Window {
             spacing: 8
             Icon { visible: pill.icon !== ""; path: pill.icon; size: 17; color: pill.warn ? "white" : win.ink; anchors.verticalCenter: parent.verticalCenter }
             Text { visible: pill.label !== ""; text: pill.label; anchors.verticalCenter: parent.verticalCenter
-                   font.family: "Inter"; font.pixelSize: 13; font.weight: Font.DemiBold; color: pill.warn ? "white" : win.ink }
+                   font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: pill.warn ? "white" : win.ink }
         }
         MouseArea { id: pillArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: pill.clicked() }
     }

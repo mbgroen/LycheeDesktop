@@ -505,7 +505,7 @@
   "theme colours dark light mode text size font wallpaper background dock wastebasket": "tema farver mørk lys tilstand tekststørrelse skrifttype baggrund dock papirkurv",
   "monitor display resolution scale rotation arrangement mirror hdmi": "monitor skærm opløsning skalering rotation placering spejling hdmi",
   "messages alerts do not disturb": "beskeder meddelelser forstyr ikke",
-  "contrast magnifier zoom screen reader orca on-screen keyboard sticky slow keys": "kontrast forstørrelsesglas zoom skærmlæser orca skærmtastatur klistrede langsomme taster",
+  "contrast magnifier zoom screen reader orca on-screen keyboard sticky slow keys motion animation": "kontrast forstørrelsesglas zoom skærmlæser orca skærmtastatur klistrede langsomme taster bevægelse animation",
   "volume speaker microphone balance audio alert": "lydstyrke højttaler mikrofon balance lyd advarsel",
   "wireless headphones pair connect battery": "trådløs hovedtelefoner parre forbinde batteri",
   "pointer speed scrolling double-click left-handed touchpad key repeat tap drag right-click typing": "markør hastighed rulning dobbeltklik venstrehåndet pegefelt tastgentagelse tryk træk højreklik indtastning",
@@ -817,5 +817,7 @@
   "What you turn on in Remote access, printers and speakers. A server that you installed yourself cannot be reached while the firewall is on.": "Det, du slår til under Fjernadgang, samt printere og højttalere. En server, du selv har installeret, kan ikke nås, mens firewallen er slået til.",
   "wifi wi-fi internet ip address name hidden ethernet": "wifi internet ip-adresse navn skjult ethernet",
   "wireguard openvpn tunnel privacy": "wireguard openvpn tunnel privatliv",
-  "security ports block": "firewall sikkerhed porte blokere"
+  "security ports block": "firewall sikkerhed porte blokere",
+  "Less motion": "Mindre bevægelse",
+  "Panels, switches and colours change at once, without moving or fading.": "Paneler, kontakter og farver skifter med det samme uden at bevæge sig eller tone."
 }

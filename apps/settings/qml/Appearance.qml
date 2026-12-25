@@ -13,7 +13,7 @@ SettingsPage {
         wrapMode: Text.WordWrap
         bottomPadding: 16
         text: qsTr("The theme colours the top bar, the Dock, window frames and apps, and picks a matching wallpaper.")
-        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.muted
+        font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.muted
     }
     Flow {
         width: parent.width
@@ -25,7 +25,7 @@ SettingsPage {
                 readonly property bool chosen: look.name === modelData.name
                 width: 190
                 height: 150
-                radius: 16
+                radius: theme.radiusCard
                 color: theme.card
                 border.width: chosen ? 2 : 1
                 border.color: chosen ? modelData.accent : theme.line
@@ -37,19 +37,19 @@ SettingsPage {
                     colors: theme.isDark ? modelData.scene.night : modelData.scene
                     night: theme.isDark
                     detailed: false
-                    Corners { radius: 10 }
+                    Corners { radius: theme.radiusControl }
                 }
                 Row {
                     x: 14
                     anchors.bottom: parent.bottom
                     anchors.bottomMargin: 14
                     spacing: 8
-                    Rectangle { width: 16; height: 16; radius: 8; color: modelData.accent; anchors.verticalCenter: parent.verticalCenter }
+                    Rectangle { width: 16; height: 16; radius: theme.radiusSmall; color: modelData.accent; anchors.verticalCenter: parent.verticalCenter }
                     Text {
                         width: 138; elide: Text.ElideRight
                         text: modelData.name
-                        font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold
-                        color: chosen ? modelData.accent : theme.ink
+                        font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold
+                        color: chosen ? theme.dark : theme.ink
                     }
                 }
                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: look.choose(modelData.name) }
@@ -60,7 +60,7 @@ SettingsPage {
                     readonly property string removeName: modelData.name
                     visible: modelData.own && !parent.asking
                     anchors { right: parent.right; top: parent.top; margins: 16 }
-                    width: 26; height: 26; radius: 13
+                    width: 26; height: 26; radius: theme.radiusCard
                     color: cross.containsMouse ? theme.soft : theme.card
                     activeFocusOnTab: true
                     Accessible.role: Accessible.Button
@@ -75,7 +75,7 @@ SettingsPage {
                 Rectangle {
                     visible: parent.asking
                     anchors.fill: parent; anchors.margins: 2
-                    radius: 14
+                    radius: theme.radiusCard
                     color: theme.card
                     MouseArea { anchors.fill: parent }      // not the theme behind it
                     Column {
@@ -86,7 +86,7 @@ SettingsPage {
                             horizontalAlignment: Text.AlignHCenter
                             wrapMode: Text.WordWrap; maximumLineCount: 2; elide: Text.ElideRight
                             text: qsTr("Remove “%1”?").arg(modelData.name)
-                            font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); font.weight: Font.DemiBold; color: theme.ink
+                            font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.ink
                         }
                         Btn { anchors.horizontalCenter: parent.horizontalCenter; primary: true; label: qsTr("Remove"); onClicked: { page.removing = ""; look.removeTheme(modelData.name); } }
                         Btn { anchors.horizontalCenter: parent.horizontalCenter; label: qsTr("Cancel"); onClicked: page.removing = "" }
@@ -121,12 +121,12 @@ SettingsPage {
             spacing: 8
             TextField {
                 id: saveName
-                width: 170; height: 34
+                width: 170; height: theme.heightControl
                 text: look.suggestedName
                 maximumLength: 30
                 color: theme.ink
-                font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale)
-                background: Rectangle { radius: 11; color: theme.field; border.color: saveName.activeFocus ? theme.accent : "transparent" }
+                font.family: "Inter"; font.pixelSize: theme.textBody
+                background: Rectangle { radius: theme.radiusControl; color: theme.field; border.color: saveName.activeFocus ? theme.accent : "transparent" }
                 Accessible.name: qsTr("Name of the theme")
                 onAccepted: look.saveTheme(text)
                 Connections { target: look; function onChanged() { if (!saveName.activeFocus) saveName.text = look.suggestedName } }
@@ -138,14 +138,14 @@ SettingsPage {
     Text {
         topPadding: 28; bottomPadding: 4
         text: qsTr("Light or dark")
-        font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+        font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
     }
     Text {
         width: parent.width
         wrapMode: Text.WordWrap
         bottomPadding: 14
         text: qsTr("Dark mode gives the desktop, window frames and apps dark colours, and the landscape a night sky. Automatic is dark from 20:00 to 7:00.")
-        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.muted
+        font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.muted
     }
     Seg {
         width: Math.min(parent.width, Math.max(420, implicitWidth))
@@ -157,14 +157,14 @@ SettingsPage {
     Text {
         topPadding: 28; bottomPadding: 4
         text: qsTr("Text size")
-        font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+        font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
     }
     Text {
         width: parent.width
         wrapMode: Text.WordWrap
         bottomPadding: 14
         text: qsTr("For the desktop, window titles and apps. To make everything larger, buttons too, change the size in Screens.")
-        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.muted
+        font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.muted
     }
     Seg {
         width: Math.min(parent.width, Math.max(600, implicitWidth))
@@ -176,20 +176,20 @@ SettingsPage {
     Text {   // a line to see the size at once
         topPadding: 12
         text: qsTr("This is how text looks.")
-        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.ink
+        font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.ink
     }
 
     Text {
         topPadding: 28; bottomPadding: 4
         text: qsTr("Background")
-        font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+        font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
     }
     Text {
         width: parent.width
         wrapMode: Text.WordWrap
         bottomPadding: 14
         text: qsTr("The landscape of the theme, or a picture. Put your own pictures in the Pictures folder.")
-        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.muted
+        font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.muted
     }
     Flow {
         width: parent.width
@@ -199,7 +199,7 @@ SettingsPage {
             delegate: Rectangle {
                 required property string modelData
                 readonly property bool chosen: look.wallpaper === modelData
-                width: 160; height: 100; radius: 12
+                width: 160; height: 100; radius: theme.radiusControl
                 color: theme.card
                 border.width: chosen ? 3 : 1
                 border.color: chosen ? theme.accent : theme.line
@@ -219,9 +219,9 @@ SettingsPage {
                     colors: theme.isDark ? scene.night : scene
                     night: theme.isDark
                     detailed: false
-                    Text { x: 10; y: 8; text: qsTr("Landscape"); font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.DemiBold; color: theme.ink }
+                    Text { x: 10; y: 8; text: qsTr("Landscape"); font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold; color: theme.ink }
                 }
-                Corners { anchors.margins: 3; radius: 9; color: parent.chosen ? theme.accent : theme.card }
+                Corners { anchors.margins: 3; radius: theme.radiusSmall; color: parent.chosen ? theme.accent : theme.card }
                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: look.setWallpaper(modelData) }
             }
         }
@@ -230,14 +230,14 @@ SettingsPage {
     Text {
         topPadding: 28; bottomPadding: 4
         text: qsTr("Dock")
-        font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+        font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
     }
     Text {
         width: parent.width
         wrapMode: Text.WordWrap
         bottomPadding: 12
         text: qsTr("Right-click an app in the Dock to keep it there or to take it out, and drag an app to give it another place. In Compass you can also put an app in the Dock.")
-        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.muted
+        font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.muted
     }
     Btn {
         label: qsTr("Put back the standard apps")
@@ -247,7 +247,7 @@ SettingsPage {
     Text {
         topPadding: 28; bottomPadding: 4
         text: qsTr("Wastebasket")
-        font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+        font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
     }
     Setting {
         title: qsTr("In the Dock")

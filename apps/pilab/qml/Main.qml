@@ -103,7 +103,7 @@ Window {
             anchors.top: parent.top
             anchors.bottom: parent.bottom
             width: 470
-            radius: 18
+            radius: theme.radiusPanel
             color: theme.card
             border.color: win.line
 
@@ -140,7 +140,7 @@ Window {
                     y: -6
                     width: 54
                     height: parent.height + 12
-                    radius: 10
+                    radius: theme.radiusControl
                     color: "#232740"
                 }
 
@@ -172,7 +172,7 @@ Window {
                 anchors.bottomMargin: 10
                 width: projectRow.implicitWidth + 24
                 height: 32
-                radius: 16
+                radius: theme.radiusCard
                 color: theme.soft
                 Row {
                     id: projectRow
@@ -181,12 +181,12 @@ Window {
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
                         text: qsTr("Connect for: %1").arg(win.highlightTitle)
-                        font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.DemiBold; color: theme.dark
+                        font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold; color: theme.dark
                     }
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
                         text: qsTr("Done")
-                        font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.Bold; color: theme.accent
+                        font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.Bold; color: theme.dark
                         MouseArea {
                             anchors.fill: parent
                             anchors.margins: -6
@@ -220,7 +220,7 @@ Window {
                             anchors.verticalCenter: parent.verticalCenter
                             color: modelData.fill; border.color: modelData.ring; border.width: 2
                         }
-                        Text { text: modelData.label; font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: win.muted }
+                        Text { text: modelData.label; font.family: "Inter"; font.pixelSize: theme.textSmall; color: win.muted }
                     }
                 }
             }
@@ -235,7 +235,7 @@ Window {
             anchors.left: board.right
             anchors.leftMargin: 14
             anchors.right: parent.right
-            radius: 18
+            radius: theme.radiusPanel
             color: theme.card
             border.color: win.line
 
@@ -257,13 +257,13 @@ Window {
                     height: 40
                     Rectangle {
                         id: bigDot
-                        width: 40; height: 40; radius: 20
+                        width: 40; height: 40; radius: theme.radiusPanel
                         color: win.fill(detail.p) === "transparent" ? theme.card : win.fill(detail.p)
                         border.color: win.ring(detail.p); border.width: 3
                         Text {
                             anchors.centerIn: parent
                             text: detail.p.pin
-                            font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); font.weight: Font.Bold
+                            font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.Bold
                             color: win.fill(detail.p) === "transparent" ? win.ink : "white"
                         }
                     }
@@ -272,10 +272,10 @@ Window {
                         anchors.leftMargin: 12
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: 1
-                        Text { text: win.name(detail.p); font.family: "Inter"; font.pixelSize: Math.round(19 * theme.textScale); font.weight: Font.Bold; color: win.ink }
+                        Text { text: win.name(detail.p); font.family: "Inter"; font.pixelSize: theme.textTitle; font.weight: Font.Bold; color: win.ink }
                         Text {
                             text: qsTr("Pin %1").arg(detail.p.pin) + (detail.p.role ? " · " + detail.p.role : "")
-                            font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: win.muted
+                            font.family: "Inter"; font.pixelSize: theme.textHint; color: win.muted
                         }
                     }
                     Rectangle {   // live reading of an input
@@ -284,7 +284,7 @@ Window {
                         anchors.verticalCenter: parent.verticalCenter
                         width: reading.implicitWidth + 30
                         height: 28
-                        radius: 14
+                        radius: theme.radiusCard
                         color: detail.p.level ? (theme.isDark ? "#1F4434" : "#DDF2E6") : theme.subtle
                         Row {
                             id: reading
@@ -298,7 +298,7 @@ Window {
                             }
                             Text {
                                 text: detail.p.level ? qsTr("High · 3.3 V") : qsTr("Low · 0 V")
-                                font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.DemiBold
+                                font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold
                                 color: detail.p.level ? win.green : win.muted
                             }
                         }
@@ -310,7 +310,7 @@ Window {
                     visible: win.highlight[detail.p.pin] !== undefined
                     width: parent.width
                     height: projectText.implicitHeight + 16
-                    radius: 10
+                    radius: theme.radiusControl
                     color: theme.soft
                     Text {
                         id: projectText
@@ -321,7 +321,7 @@ Window {
                         anchors.rightMargin: 12
                         wrapMode: Text.WordWrap
                         text: win.highlightTitle + ": " + (win.highlight[detail.p.pin] ?? "")
-                        font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.DemiBold; color: theme.dark
+                        font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold; color: theme.dark
                     }
                 }
 
@@ -331,7 +331,7 @@ Window {
                     width: parent.width
                     wrapMode: Text.WordWrap
                     lineHeight: 1.3
-                    font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: win.ink
+                    font.family: "Inter"; font.pixelSize: theme.textBody; color: win.ink
                     text: detail.p.kind === "3v3" ? qsTr("Gives 3.3 volts. This is where you connect sensors, buttons and small circuits.")
                         : detail.p.kind === "5v" ? qsTr("Comes straight from the power supply. Use it for an LED strip or a motor through a driver, for example, but never connect it to a GPIO pin.")
                         : detail.p.kind === "gnd" ? qsTr("Ground, 0 volts. Every circuit needs a connection to GND. All GND pins are connected to each other.")
@@ -344,7 +344,7 @@ Window {
                     visible: detail.free
                     width: parent.width
                     spacing: 6
-                    Text { text: qsTr("Use"); font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.DemiBold; color: win.muted }
+                    Text { text: qsTr("Use"); font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold; color: win.muted }
                     Seg {
                         width: parent.width
                         implicitHeight: 34
@@ -359,16 +359,16 @@ Window {
                     visible: detail.free && detail.p.mode === "out"
                     width: parent.width
                     height: 56
-                    radius: 14
+                    radius: theme.radiusCard
                     color: detail.p.level ? theme.soft : theme.subtle
-                    Behavior on color { ColorAnimation { duration: 150 } }
+                    Behavior on color { ColorAnimation { duration: theme.fast } }
                     Column {
                         anchors.left: parent.left
                         anchors.leftMargin: 16
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: 2
-                        Text { text: detail.p.level ? qsTr("On") : qsTr("Off"); font.family: "Inter"; font.pixelSize: Math.round(15 * theme.textScale); font.weight: Font.Bold; color: detail.p.level ? theme.dark : win.ink }
-                        Text { text: detail.p.level ? qsTr("The pin gives 3.3 volts") : qsTr("The pin gives 0 volts"); font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: win.muted }
+                        Text { text: detail.p.level ? qsTr("On") : qsTr("Off"); font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: detail.p.level ? theme.dark : win.ink }
+                        Text { text: detail.p.level ? qsTr("The pin gives 3.3 volts") : qsTr("The pin gives 0 volts"); font.family: "Inter"; font.pixelSize: theme.textHint; color: win.muted }
                     }
                     Switch {
                         anchors.right: parent.right
@@ -385,7 +385,7 @@ Window {
                     visible: detail.free && detail.p.mode === "pwm"
                     width: parent.width
                     height: pwmBody.implicitHeight + 24
-                    radius: 14
+                    radius: theme.radiusCard
                     color: theme.soft
                     Column {
                         id: pwmBody
@@ -399,11 +399,11 @@ Window {
                         Item {
                             width: parent.width
                             height: 20
-                            Text { text: qsTr("On time"); font.family: "Inter"; font.pixelSize: Math.round(15 * theme.textScale); font.weight: Font.Bold; color: theme.dark }
+                            Text { text: qsTr("On time"); font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.dark }
                             Text {
                                 anchors.right: parent.right
                                 text: detail.p.duty + "%"
-                                font.family: "Inter"; font.pixelSize: Math.round(15 * theme.textScale); font.weight: Font.Bold; color: theme.dark
+                                font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.dark
                             }
                         }
                         Slider {
@@ -415,7 +415,7 @@ Window {
                             width: parent.width
                             wrapMode: Text.WordWrap
                             text: qsTr("More on time: an LED shines brighter, a motor turns faster.")
-                            font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: win.muted
+                            font.family: "Inter"; font.pixelSize: theme.textSmall; color: win.muted
                         }
                         Item {
                             width: parent.width
@@ -423,7 +423,7 @@ Window {
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: qsTr("Frequency")
-                                font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.DemiBold; color: theme.dark
+                                font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold; color: theme.dark
                             }
                             Seg {
                                 anchors.right: parent.right
@@ -438,7 +438,7 @@ Window {
                             width: parent.width
                             wrapMode: Text.WordWrap
                             text: qsTr("Servo 50 Hz · LED 200 Hz · motor or fan 1000 Hz")
-                            font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: win.muted
+                            font.family: "Inter"; font.pixelSize: theme.textSmall; color: win.muted
                         }
                     }
                 }
@@ -448,7 +448,7 @@ Window {
                     visible: detail.free && detail.p.mode === "in"
                     width: parent.width
                     spacing: 6
-                    Text { text: qsTr("Internal resistor"); font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.DemiBold; color: win.muted }
+                    Text { text: qsTr("Internal resistor"); font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold; color: win.muted }
                     Seg {
                         width: parent.width
                         implicitHeight: 34
@@ -459,7 +459,7 @@ Window {
                     Text {
                         width: parent.width
                         wrapMode: Text.WordWrap
-                        font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: win.muted
+                        font.family: "Inter"; font.pixelSize: theme.textHint; color: win.muted
                         text: detail.p.pull === "pu" ? qsTr("With nothing connected the pin reads high. Connect a button between the pin and GND.")
                             : detail.p.pull === "pd" ? qsTr("With nothing connected the pin reads low. Connect a button between the pin and 3.3 V.")
                             : qsTr("The pin floats: with nothing connected it jumps randomly between high and low.")
@@ -472,7 +472,7 @@ Window {
                     width: parent.width
                     wrapMode: Text.WordWrap
                     lineHeight: 1.3
-                    font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: win.ink
+                    font.family: "Inter"; font.pixelSize: theme.textBody; color: win.ink
                     text: qsTr("This pin does nothing now. Choose Input to measure something, like a button, Output to control something, like an LED, or PWM to dim an LED.")
                 }
             }
@@ -486,7 +486,7 @@ Window {
                 anchors.bottom: parent.bottom
                 anchors.margins: 12
                 anchors.topMargin: 16
-                radius: 14
+                radius: theme.radiusCard
                 color: showCode ? "#1C2033" : theme.subtle
 
                 readonly property bool showCode: detail.free && detail.p.mode !== "off"
@@ -501,7 +501,7 @@ Window {
                     verticalAlignment: Text.AlignVCenter
                     wrapMode: Text.WordWrap
                     lineHeight: 1.3
-                    font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: win.muted
+                    font.family: "Inter"; font.pixelSize: theme.textBody; color: win.muted
                     text: detail.p.kind === "gpio" && !detail.p.locked && detail.p.mode !== "alt"
                         ? qsTr("Choose Input or Output and you see an example in Python here, which you can open in %1 straight away.").arg(gpio.editorName) + "\n\n" + qsTr("Careful: the pins work at 3.3 volts. Never connect 5 volts to a GPIO pin, and always put a resistor in front of an LED.")
                         : qsTr("Click a pin to see what it does. With the GPIO pins you can build things yourself.")
@@ -514,7 +514,7 @@ Window {
                     anchors.margins: 14
                     anchors.topMargin: 17
                     text: qsTr("Example")
-                    font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.DemiBold
+                    font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold
                     color: theme.faint
                 }
                 Text {
@@ -528,7 +528,7 @@ Window {
                     anchors.rightMargin: 14
                     text: win.example(detail.p)
                     font.family: "DejaVu Sans Mono"
-                    font.pixelSize: Math.round(12 * theme.textScale)
+                    font.pixelSize: theme.textHint
                     color: "#E8EAF2"
                     wrapMode: Text.WrapAnywhere
                 }
@@ -595,11 +595,11 @@ Window {
         anchors.bottomMargin: 30
         width: msg.implicitWidth + 36
         height: 40
-        radius: 20
+        radius: theme.radiusPanel
         color: theme.toast
         opacity: 0
-        Behavior on opacity { NumberAnimation { duration: 200 } }
-        Text { id: msg; anchors.centerIn: parent; color: "white"; font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale) }
+        Behavior on opacity { NumberAnimation { duration: theme.normal } }
+        Text { id: msg; anchors.centerIn: parent; color: "white"; font.family: "Inter"; font.pixelSize: theme.textBody }
         Timer { id: hide; interval: 4000; onTriggered: toast.opacity = 0 }
     }
     Connections {
@@ -626,16 +626,16 @@ Window {
         required property var p
         readonly property bool chosen: p.pin === win.selectedPin
         y: 1.5
-        width: 17; height: 17; radius: 8.5
+        width: 17; height: 17; radius: height / 2
         color: win.fill(p)
         border.color: win.ring(p)
         border.width: 2
-        Behavior on color { ColorAnimation { duration: 120 } }
+        Behavior on color { ColorAnimation { duration: theme.fast } }
 
         Rectangle {   // the ring around the chosen pin
             visible: parent.chosen
             anchors.centerIn: parent
-            width: 24; height: 24; radius: 12
+            width: 24; height: 24; radius: theme.radiusControl
             color: "transparent"
             border.color: "white"
             border.width: 2
@@ -643,7 +643,7 @@ Window {
         Text {
             anchors.centerIn: parent
             text: p.pin
-            font.family: "Inter"; font.pixelSize: Math.round(8 * theme.textScale); font.weight: Font.DemiBold
+            font.family: "Inter"; font.pixelSize: theme.textTiny; font.weight: Font.DemiBold
             color: win.fill(p) === "transparent" || p.kind === "gnd" ? "#9DA2B6" : "white"
         }
         MouseArea {
@@ -680,14 +680,14 @@ Window {
 
             Text {
                 text: win.name(lbl.p)
-                font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale)
+                font.family: "Inter"; font.pixelSize: theme.textHint
                 font.weight: lbl.p.kind === "gpio" ? Font.DemiBold : Font.Normal
                 color: lbl.p.kind === "gpio" ? (lbl.chosen ? theme.dark : win.ink) : win.muted
             }
             Text {
                 visible: text !== ""
                 text: win.state(lbl.p)
-                font.family: "Inter"; font.pixelSize: Math.round(10 * theme.textScale); font.weight: Font.DemiBold
+                font.family: "Inter"; font.pixelSize: theme.textTiny; font.weight: Font.DemiBold
                 color: win.ring(lbl.p)
             }
             Rectangle {
@@ -697,7 +697,7 @@ Window {
                 radius: 5
                 color: theme.field
                 anchors.verticalCenter: parent.verticalCenter
-                Text { id: tag; anchors.centerIn: parent; text: lbl.p.role; font.family: "Inter"; font.pixelSize: Math.round(9 * theme.textScale); color: win.muted }
+                Text { id: tag; anchors.centerIn: parent; text: lbl.p.role; font.family: "Inter"; font.pixelSize: theme.textTiny; color: win.muted }
             }
         }
         MouseArea {

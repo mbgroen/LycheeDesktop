@@ -65,7 +65,7 @@ PanelWindow {
         height: Math.min(500, parent.height - 150)
         anchors.horizontalCenter: parent.horizontalCenter
         y: Math.max(60, (parent.height - height) / 2 - 40)
-        radius: 22
+        radius: Theme.radiusPanel
         color: Theme.panel
         border.color: Theme.glassBorder
 
@@ -77,7 +77,7 @@ PanelWindow {
             anchors { right: parent.right; top: parent.top; margins: 14 }
             width: settingsRow.implicitWidth + 32
             height: 52
-            radius: 14
+            radius: Theme.radiusCard
             color: settingsMouse.containsMouse ? Theme.accentSoft : Theme.card
             border.color: Theme.line
             Accessible.role: Accessible.Button
@@ -92,7 +92,7 @@ PanelWindow {
                     anchors.verticalCenter: parent.verticalCenter
                     text: I18n.tr("Settings")
                     color: Theme.ink
-                    font { family: Theme.font; pixelSize: Math.round(14 * Theme.textScale); weight: Font.DemiBold }
+                    font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.DemiBold }
                 }
             }
             MouseArea {
@@ -109,7 +109,7 @@ PanelWindow {
             id: field
             anchors { left: parent.left; right: settingsButton.left; top: parent.top; margins: 14; rightMargin: 10 }
             height: 52
-            radius: 14
+            radius: Theme.radiusCard
             color: Theme.card
             border.color: Theme.accent
             border.width: 2
@@ -119,7 +119,7 @@ PanelWindow {
             TextInput {
                 id: input
                 anchors { left: parent.left; leftMargin: 48; right: esc.left; rightMargin: 12; verticalCenter: parent.verticalCenter }
-                font { family: Theme.font; pixelSize: Math.round(18 * Theme.textScale); weight: Font.Medium }
+                font { family: Theme.font; pixelSize: Theme.textTitle; weight: Font.Medium }
                 color: Theme.ink
                 selectionColor: Theme.accentSoft
                 selectedTextColor: Theme.ink
@@ -150,7 +150,7 @@ PanelWindow {
                 anchors { right: parent.right; rightMargin: 14; verticalCenter: parent.verticalCenter }
                 width: 38; height: 24; radius: 7
                 color: Theme.subtle
-                Text { anchors.centerIn: parent; text: "Esc"; color: Theme.inkMuted; font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold } }
+                Text { anchors.centerIn: parent; text: "Esc"; color: Theme.inkMuted; font { family: Theme.font; pixelSize: Theme.textHint; weight: Font.DemiBold } }
             }
         }
 
@@ -168,15 +168,15 @@ PanelWindow {
                     required property var modelData
                     readonly property bool chosen: root.group === modelData.key
                     width: chipText.implicitWidth + 24
-                    height: 28
-                    radius: 14
+                    height: Math.max(28, chipText.implicitHeight + 8)
+                    radius: height / 2
                     color: chosen ? Theme.accent : (chipMouse.containsMouse ? Theme.hover : Theme.subtle)
                     Text {
                         id: chipText
                         anchors.centerIn: parent
                         text: chip.modelData.label
                         color: chip.chosen ? "white" : Theme.inkMuted
-                        font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold }
+                        font { family: Theme.font; pixelSize: Theme.textHint; weight: Font.DemiBold }
                     }
                     MouseArea {
                         id: chipMouse
@@ -211,7 +211,7 @@ PanelWindow {
                 leftPadding: 12
                 text: section.toUpperCase()
                 color: Theme.inkMuted
-                font { family: Theme.font; pixelSize: Math.round(11 * Theme.textScale); weight: Font.DemiBold; letterSpacing: 0.8 }
+                font { family: Theme.font; pixelSize: Theme.textSmall; weight: Font.DemiBold; letterSpacing: 0.8 }
             }
 
             delegate: Rectangle {
@@ -225,8 +225,8 @@ PanelWindow {
                 Accessible.onPressAction: root.run(modelData)
 
                 width: ListView.view.width
-                height: 50
-                radius: 12
+                height: Math.max(50, Math.round(44 * Theme.textScale))
+                radius: Theme.radiusControl
                 color: isCurrent ? Theme.accentSoft : (hover.containsMouse ? Theme.subtle : "transparent")
 
                 AppIcon {
@@ -243,12 +243,12 @@ PanelWindow {
                     Text {
                         width: parent.width; elide: Text.ElideRight
                         text: row.modelData.name; color: Theme.ink
-                        font { family: Theme.font; pixelSize: Math.round(14 * Theme.textScale); weight: Font.DemiBold }
+                        font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.DemiBold }
                     }
                     Text {
                         width: parent.width; elide: Text.ElideRight
                         text: row.modelData.sub; color: Theme.inkMuted
-                        font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale) }
+                        font { family: Theme.font; pixelSize: Theme.textHint }
                     }
                 }
                 Text {
@@ -256,7 +256,7 @@ PanelWindow {
                     anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
                     text: "↵ " + (row.modelData.kind === "calc" ? I18n.tr("Copy") : row.modelData.kind === "action" ? I18n.tr("Run") : I18n.tr("Open"))
                     color: Theme.accentDark
-                    font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.DemiBold }
+                    font { family: Theme.font; pixelSize: Theme.textHint; weight: Font.DemiBold }
                 }
                 MouseArea {
                     id: hover
@@ -276,7 +276,7 @@ PanelWindow {
                 wrapMode: Text.WordWrap
                 text: I18n.tr("Nothing found for “%1”.").arg(root.query.trim())
                 color: Theme.inkMuted
-                font { family: Theme.font; pixelSize: Math.round(14 * Theme.textScale) }
+                font { family: Theme.font; pixelSize: Theme.textBody }
             }
         }
 
@@ -307,7 +307,7 @@ PanelWindow {
                     width: parent.width; wrapMode: Text.WordWrap
                     text: root.selected ? root.selected.name : ""
                     color: Theme.ink
-                    font { family: Theme.font; pixelSize: 22; weight: Font.Bold }
+                    font { family: Theme.font; pixelSize: Theme.textTitle; weight: Font.Bold }
                 }
                 Text {
                     width: parent.width; wrapMode: Text.WordWrap
@@ -315,7 +315,7 @@ PanelWindow {
                     text: root.selected ? root.selected.desc : ""
                     color: Theme.inkMuted
                     lineHeight: 1.25
-                    font { family: Theme.font; pixelSize: Math.round(14 * Theme.textScale) }
+                    font { family: Theme.font; pixelSize: Theme.textBody }
                 }
 
                 // For makers: the command behind the app
@@ -323,7 +323,7 @@ PanelWindow {
                     visible: root.selected !== null && root.selected.command !== ""
                     width: parent.width
                     height: cmd.implicitHeight + 16
-                    radius: 10
+                    radius: Theme.radiusControl
                     color: Theme.subtle
                     Text {
                         id: cmd
@@ -331,7 +331,7 @@ PanelWindow {
                         elide: Text.ElideRight
                         text: root.selected ? "$ " + root.selected.command.replace(/\s*%[fFuUick]/g, "") : ""
                         color: Theme.ink
-                        font { family: "JetBrains Mono, DejaVu Sans Mono, monospace"; pixelSize: Math.round(12 * Theme.textScale) }
+                        font { family: "JetBrains Mono, DejaVu Sans Mono, monospace"; pixelSize: Theme.textHint }
                     }
                 }
 
@@ -340,14 +340,14 @@ PanelWindow {
                     Rectangle {
                         width: openText.implicitWidth + 36
                         height: 38
-                        radius: 12
+                        radius: Theme.radiusControl
                         color: openMouse.containsMouse ? Theme.accentDeep : Theme.accent
                         Text {
                             id: openText
                             anchors.centerIn: parent
                             text: !root.selected ? "" : root.selected.kind === "calc" ? I18n.tr("Copy") : root.selected.kind === "action" ? I18n.tr("Run") : I18n.tr("Open")
                             color: "white"
-                            font { family: Theme.font; pixelSize: Math.round(14 * Theme.textScale); weight: Font.DemiBold }
+                            font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.DemiBold }
                         }
                         MouseArea {
                             id: openMouse
@@ -364,7 +364,7 @@ PanelWindow {
                         visible: isApp
                         width: dockText.implicitWidth + 32
                         height: 38
-                        radius: 12
+                        radius: Theme.radiusControl
                         color: dockMouse.containsMouse ? Theme.accentSoft : "transparent"
                         border.color: Theme.line
                         Text {
@@ -372,7 +372,7 @@ PanelWindow {
                             anchors.centerIn: parent
                             text: parent.docked ? I18n.tr("Remove from the Dock") : I18n.tr("Keep in the Dock")
                             color: Theme.accentDark
-                            font { family: Theme.font; pixelSize: Math.round(14 * Theme.textScale); weight: Font.DemiBold }
+                            font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.DemiBold }
                         }
                         MouseArea {
                             id: dockMouse
@@ -391,10 +391,11 @@ PanelWindow {
             id: footer
             anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
             height: 40
-            radius: 22
+            radius: Theme.radiusPanel
             color: "transparent"
             Rectangle { anchors { left: parent.left; right: parent.right; top: parent.top } height: 1; color: Theme.line }
             Row {
+                id: keyHints
                 anchors { left: parent.left; leftMargin: 22; verticalCenter: parent.verticalCenter }
                 spacing: 18
                 Repeater {
@@ -402,16 +403,17 @@ PanelWindow {
                     Row {
                         required property var modelData
                         spacing: 6
-                        Text { text: modelData[0]; color: Theme.ink; font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale); weight: Font.Bold } }
-                        Text { text: modelData[1]; color: Theme.inkMuted; font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale) } }
+                        Text { text: modelData[0]; color: Theme.ink; font { family: Theme.font; pixelSize: Theme.textHint; weight: Font.Bold } }
+                        Text { text: modelData[1]; color: Theme.inkMuted; font { family: Theme.font; pixelSize: Theme.textHint } }
                     }
                 }
             }
             Text {
+                visible: implicitWidth + keyHints.width + 60 < parent.width      // not over the keys, with large letters
                 anchors { right: parent.right; rightMargin: 22; verticalCenter: parent.verticalCenter }
                 text: I18n.tr("Also: sums (12*7) and actions (theme, screenshot)")
                 color: Theme.inkMuted
-                font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale) }
+                font { family: Theme.font; pixelSize: Theme.textHint }
             }
         }
     }

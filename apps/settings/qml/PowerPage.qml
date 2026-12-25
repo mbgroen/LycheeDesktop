@@ -12,7 +12,7 @@ SettingsPage {
         topPadding: battery.info.percent !== undefined ? 18 : 6
         bottomPadding: 2
         text: qsTr("Turning off and locking")
-        font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+        font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
     }
     Setting {
         title: qsTr("Turn the screen off after")
@@ -59,7 +59,7 @@ SettingsPage {
         topPadding: 18
         bottomPadding: 2
         text: qsTr("Power button")
-        font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+        font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
     }
     Setting {
         title: qsTr("When you press the power button")

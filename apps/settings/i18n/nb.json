@@ -505,7 +505,7 @@
   "theme colours dark light mode text size font wallpaper background dock wastebasket": "tema farger mørk lys modus tekststørrelse skrift bakgrunn dock papirkurv",
   "monitor display resolution scale rotation arrangement mirror hdmi": "monitor skjerm oppløsning skalering rotasjon plassering speiling hdmi",
   "messages alerts do not disturb": "meldinger varsler ikke forstyrr",
-  "contrast magnifier zoom screen reader orca on-screen keyboard sticky slow keys": "kontrast forstørrelsesglass zoom skjermleser orca skjermtastatur trege taster",
+  "contrast magnifier zoom screen reader orca on-screen keyboard sticky slow keys motion animation": "kontrast forstørrelsesglass zoom skjermleser orca skjermtastatur trege taster bevegelse animasjon",
   "volume speaker microphone balance audio alert": "volum høyttaler mikrofon balanse lyd varsel",
   "wireless headphones pair connect battery": "trådløs hodetelefoner pare koble batteri",
   "pointer speed scrolling double-click left-handed touchpad key repeat tap drag right-click typing": "peker hastighet rulling dobbeltklikk venstrehendt styreplate tastgjentakelse trykk dra høyreklikk skriving",
@@ -817,5 +817,7 @@
   "What you turn on in Remote access, printers and speakers. A server that you installed yourself cannot be reached while the firewall is on.": "Det du slår på i Fjerntilgang, samt skrivere og høyttalere. En tjener du har installert selv, kan ikke nås mens brannmuren er på.",
   "wifi wi-fi internet ip address name hidden ethernet": "wifi wi-fi internett ip-adresse navn skjult ethernet",
   "wireguard openvpn tunnel privacy": "wireguard openvpn tunnel personvern",
-  "security ports block": "brannmur sikkerhet porter blokkere"
+  "security ports block": "brannmur sikkerhet porter blokkere",
+  "Less motion": "Mindre bevegelse",
+  "Panels, switches and colours change at once, without moving or fading.": "Paneler, brytere og farger skifter med en gang, uten bevegelse eller toning."
 }

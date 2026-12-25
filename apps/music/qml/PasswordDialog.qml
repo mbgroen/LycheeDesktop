@@ -37,7 +37,7 @@ Item {
         anchors.centerIn: parent
         width: 420
         height: col.height + 44
-        radius: 20
+        radius: theme.radiusPanel
         color: theme.card
         border.color: win.line
 
@@ -51,18 +51,18 @@ Item {
                 width: parent.width
                 wrapMode: Text.WordWrap
                 text: qsTr("Password for %1").arg(root.speaker)
-                font.family: "Inter"; font.pixelSize: Math.round(17 * theme.textScale); font.weight: Font.Bold; color: win.ink
+                font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: win.ink
             }
             Text {
                 width: parent.width
                 wrapMode: Text.WordWrap
                 text: root.wrong ? qsTr("That password is not right. Try again.")
                                  : qsTr("This speaker asks for its AirPlay password. You only type it once: this computer keeps it.")
-                font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale)
+                font.family: "Inter"; font.pixelSize: theme.textBody
                 color: root.wrong ? "#B4434F" : win.muted
             }
             Rectangle {
-                width: parent.width; height: 40; radius: 12
+                width: parent.width; height: 40; radius: theme.radiusControl
                 color: theme.field
                 border.color: pw.activeFocus ? theme.accent : "transparent"
                 border.width: 1.5
@@ -70,7 +70,7 @@ Item {
                     id: pw
                     anchors { left: parent.left; leftMargin: 12; right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
                     echoMode: TextInput.Password
-                    font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); color: win.ink
+                    font.family: "Inter"; font.pixelSize: theme.textBody; color: win.ink
                     clip: true
                     onAccepted: root.send()
                     Keys.onEscapePressed: root.visible = false
@@ -80,7 +80,7 @@ Item {
                 width: parent.width
                 wrapMode: Text.WordWrap
                 text: qsTr("It is set in the speaker's own settings or app.")
-                font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: win.muted
+                font.family: "Inter"; font.pixelSize: theme.textSmall; color: win.muted
             }
             Row {
                 anchors.right: parent.right

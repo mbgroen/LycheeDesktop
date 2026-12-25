@@ -26,7 +26,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))
 
 import lychee_app                                                   # noqa: E402
-from themes import THEMES, read_greeter                              # noqa: E402,F401  (Setup uses THEMES)
+from themes import DESIGN, SCENE, THEMES, palette, read_greeter                              # noqa: E402,F401  (Setup uses THEMES)
 import screens                                                               # noqa: E402
 from lychee_app import _, load_window, make_app, run_app                     # noqa: E402
 
@@ -34,25 +34,14 @@ DEMO = "--demo" in sys.argv
 SESSION = "lychee"
 
 
-def mix(a, b, p):
-    """Colour a with p (0…1) of colour b, as in shell/Theme.qml."""
-    x, y = (int(a[i:i + 2], 16) for i in (1, 3, 5)), (int(b[i:i + 2], 16) for i in (1, 3, 5))
-    return "#" + "".join("%02X" % int(c * (1 - p) + d * p) for c, d in zip(x, y))
-
-
 def last_theme():
     """The theme chosen last, a built-in one or someone's own, with the colours to use."""
     theme, night = read_greeter()
-    t = dict(theme)
-    t["deep"] = t["dark"]      # under white text
-    t["night"] = night
-    if night:
-        t.update(theme["night"])
-        t.update(soft=mix(t["accent"], "#1E2033", 0.70), dark=mix(t["accent"], "#FFFFFF", 0.55),
-                 ink="#E8E9F0", muted="#A6AABB", card="#2A2D44", field="#363A54")
-    else:
-        t.update(ink="#1C2033", muted="#5B6072", card="#FFFFFF", field="#EEF0F4")
-    return t
+    scene = theme["night"] if night else {k: theme[k] for k in SCENE}
+    sizes = {"text" + k.capitalize(): n for k, n in DESIGN["text"].items()}
+    sizes.update({"radius" + k.capitalize(): n for k, n in DESIGN["radius"].items()})
+    sizes.update(DESIGN["motion"])
+    return {**scene, **palette(theme, night), **sizes, "night": night}
 
 
 def system_language():

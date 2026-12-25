@@ -13,6 +13,8 @@ since it also runs as root:
     themes.py builtin NAME              exit code 0 when this is a built-in theme
     themes.py own NAME                  prints one of your own themes, or nothing
     themes.py gnome NAME ACCENT         GNOME's own accent colour closest to it
+    themes.py palette ACCENT DARK SOFT light|dark [high]
+                                        every colour of a theme, as name=#RRGGBB for a script
     themes.py greeter NAME light|dark   root: the theme of the login screen;
                                         NAME - reads a theme of your own from stdin
 """
@@ -25,6 +27,7 @@ import unicodedata
 from pathlib import Path
 
 BUILTIN_FILE = Path(__file__).resolve().parent.parent.parent / "themes" / "themes.json"
+DESIGN_FILE = BUILTIN_FILE.with_name("design.json")
 GREETER_FILE = Path("/var/lib/lychee/greeter")
 
 FORMAT = 1                  # "lychee-theme": 1 in a theme file
@@ -54,6 +57,28 @@ def _builtin():
 
 
 THEMES = _builtin()         # name: colours, in the order they are shown
+DESIGN = json.loads(DESIGN_FILE.read_text(encoding="utf-8"))    # what is the same in every theme
+
+
+# ---- the colours to use ---------------------------------------------------------
+
+def mix(a, b, p):
+    """Colour a with p (0…1) of colour b, as in shell/Theme.qml."""
+    x, y = ([int(c[i:i + 2], 16) for i in (1, 3, 5)] for c in (a, b))
+    return "#" + "".join("%02X" % round(c * (1 - p) + d * p) for c, d in zip(x, y))
+
+
+def palette(theme, night=False, high=False):
+    """Every colour for a theme (its day colours), light or dark, as #RRGGBB: the accents
+    and the neutral colours, which take a little of the theme along (themes/design.json)."""
+    way = ("dark" if night else "light") + (" high" if high else "")
+    out = {"accent": theme["accent"], "deep": theme["dark"], "dark": theme["dark"], "soft": theme["soft"]}
+    for key, (other, part) in DESIGN["accents"][way].items():
+        out[key] = mix(theme["accent"] if night else theme[key], other, part)
+    tint = theme["accent"] if night else theme["soft"]
+    for key, (colour, *more) in DESIGN["colours"][way].items():
+        out[key] = mix(colour, tint, more[0]) if more else colour
+    return out
 
 
 # ---- checking -----------------------------------------------------------------
@@ -242,6 +267,11 @@ def main(args):
             return 0
         if len(args) == 3 and args[0] == "gnome" and re.fullmatch(r"#[0-9A-Fa-f]{6}", args[2]):
             print(gnome_accent(args[1], args[2]))
+            return 0
+        if len(args) in (5, 6) and args[0] == "palette" and all(re.fullmatch(r"#[0-9A-Fa-f]{6}", c) for c in args[1:4]):
+            theme = dict(zip(ACCENTS, args[1:4]))
+            for key, colour in palette(theme, args[4] == "dark", args[5:] == ["high"]).items():
+                print(f"{key}={colour}")
             return 0
         if len(args) == 3 and args[0] == "greeter":
             write_greeter(args[1], args[2], sys.stdin.buffer.read(MAX_SIZE + 1) if args[1] == "-" else b"")

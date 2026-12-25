@@ -94,7 +94,7 @@ Item {
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         width: 470
-        radius: 18
+        radius: theme.radiusPanel
         color: theme.card
         border.color: root.line
 
@@ -125,7 +125,7 @@ Item {
                     readonly property bool active: index === root.chosen
                     width: parent.width
                     height: 54
-                    radius: 12
+                    radius: theme.radiusControl
                     color: active ? theme.soft : (area.containsMouse ? theme.subtle : "transparent")
 
                     Rectangle {
@@ -133,12 +133,12 @@ Item {
                         anchors.left: parent.left
                         anchors.leftMargin: 10
                         anchors.verticalCenter: parent.verticalCenter
-                        width: 30; height: 30; radius: 15
+                        width: 30; height: 30; radius: theme.radiusCard
                         color: row.active ? theme.accent : theme.field
                         Text {
                             anchors.centerIn: parent
                             text: row.index + 1
-                            font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); font.weight: Font.Bold
+                            font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.Bold
                             color: row.active ? "white" : root.muted
                         }
                     }
@@ -151,14 +151,14 @@ Item {
                         spacing: 1
                         Text {
                             text: row.modelData.title
-                            font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold
+                            font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold
                             color: row.active ? theme.dark : root.ink
                         }
                         Text {
                             width: parent.width
                             elide: Text.ElideRight
                             text: row.modelData.short
-                            font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: root.muted
+                            font.family: "Inter"; font.pixelSize: theme.textHint; color: root.muted
                         }
                     }
                     MouseArea {
@@ -180,7 +180,7 @@ Item {
         anchors.right: parent.right
         anchors.top: parent.top
         anchors.bottom: parent.bottom
-        radius: 18
+        radius: theme.radiusPanel
         color: theme.card
         border.color: root.line
 
@@ -198,16 +198,16 @@ Item {
                 width: flick.width
                 spacing: 12
 
-                Text { text: root.p.title; font.family: "Inter"; font.pixelSize: Math.round(19 * theme.textScale); font.weight: Font.Bold; color: root.ink }
+                Text { text: root.p.title; font.family: "Inter"; font.pixelSize: theme.textTitle; font.weight: Font.Bold; color: root.ink }
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
                     lineHeight: 1.25
                     text: root.p.about
-                    font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: root.ink
+                    font.family: "Inter"; font.pixelSize: theme.textBody; color: root.ink
                 }
 
-                Text { text: qsTr("What you need"); font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.DemiBold; color: root.muted }
+                Text { text: qsTr("What you need"); font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold; color: root.muted }
                 Flow {
                     width: parent.width
                     spacing: 6
@@ -217,14 +217,14 @@ Item {
                             required property string modelData
                             width: partText.implicitWidth + 18
                             height: 26
-                            radius: 13
+                            radius: theme.radiusCard
                             color: theme.subtle
-                            Text { id: partText; anchors.centerIn: parent; text: modelData; font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: root.ink }
+                            Text { id: partText; anchors.centerIn: parent; text: modelData; font.family: "Inter"; font.pixelSize: theme.textHint; color: root.ink }
                         }
                     }
                 }
 
-                Text { text: qsTr("How to connect it"); font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.DemiBold; color: root.muted }
+                Text { text: qsTr("How to connect it"); font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold; color: root.muted }
                 Column {
                     width: parent.width
                     spacing: 6
@@ -234,21 +234,22 @@ Item {
                             required property var modelData
                             spacing: 10
                             Rectangle {
-                                width: 26; height: 26; radius: 13
+                                width: 26; height: 26; radius: theme.radiusCard
                                 color: "#232740"
-                                Text { anchors.centerIn: parent; text: modelData[0]; font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); font.weight: Font.Bold; color: "white" }
+                                Text { anchors.centerIn: parent; text: modelData[0]; font.family: "Inter"; font.pixelSize: theme.textSmall; font.weight: Font.Bold; color: "white" }
                             }
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: "<b>" + root.pinName(modelData[0]) + "</b>  ·  " + modelData[1]
                                 textFormat: Text.StyledText
-                                font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: root.ink
+                                font.family: "Inter"; font.pixelSize: theme.textBody; color: root.ink
                             }
                         }
                     }
                 }
 
-                Row {
+                Flow {        // under each other in a long language
+                    width: parent.width
                     spacing: 8
                     Btn {
                         icon: root.mapIcon
@@ -266,7 +267,7 @@ Item {
                 Rectangle {
                     width: parent.width
                     height: code.implicitHeight + 28
-                    radius: 14
+                    radius: theme.radiusCard
                     color: "#1C2033"
                     Text {
                         id: code
@@ -275,7 +276,7 @@ Item {
                         anchors.top: parent.top
                         anchors.margins: 14
                         text: root.p.code
-                        font.family: "DejaVu Sans Mono"; font.pixelSize: Math.round(12 * theme.textScale)
+                        font.family: "DejaVu Sans Mono"; font.pixelSize: theme.textHint
                         color: "#E8EAF2"
                         wrapMode: Text.WrapAnywhere
                     }
@@ -297,7 +298,7 @@ Item {
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
-                    font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: root.muted
+                    font.family: "Inter"; font.pixelSize: theme.textHint; color: root.muted
                     text: qsTr("Tip: connect everything before you start the code, and always put a resistor in front of an LED.")
                 }
             }

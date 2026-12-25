@@ -31,18 +31,18 @@ Rectangle {
     FocusRing {}
 
     implicitHeight: 64
-    radius: 16
+    radius: Theme.radiusCard
     color: mouse.containsMouse ? (on ? Qt.darker(Theme.accentSoft, 1.04) : Theme.hover)
                                : (on ? Theme.accentSoft : Theme.subtle)
     border.width: expanded ? 2 : 0
     border.color: Theme.accent
-    Behavior on color { ColorAnimation { duration: 150 } }
+    Behavior on color { ColorAnimation { duration: Theme.fast } }
 
     Rectangle {
         x: 12; anchors.verticalCenter: parent.verticalCenter
-        width: 36; height: 36; radius: 18
+        width: 36; height: 36; radius: Theme.radiusPanel
         color: root.on ? Theme.accent : Theme.card
-        Behavior on color { ColorAnimation { duration: 150 } }
+        Behavior on color { ColorAnimation { duration: Theme.fast } }
         Icon { anchors.centerIn: parent; path: root.icon; size: 18; color: root.on ? "white" : Theme.ink }
     }
 
@@ -55,13 +55,13 @@ Rectangle {
             fontSizeMode: Text.HorizontalFit; minimumPixelSize: 11
             text: root.title
             color: Theme.ink
-            font { family: Theme.font; pixelSize: Math.round(14 * Theme.textScale); weight: Font.DemiBold }
+            font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.DemiBold }
         }
         Text {
             width: parent.width; elide: Text.ElideRight
             text: root.subtitle
             color: root.on ? Theme.accentDark : Theme.inkMuted
-            font { family: Theme.font; pixelSize: Math.round(12 * Theme.textScale) }
+            font { family: Theme.font; pixelSize: Theme.textHint }
         }
     }
 
@@ -72,7 +72,7 @@ Rectangle {
         path: Icons.chevron; size: 16
         color: root.expanded ? Theme.accent : Theme.inkMuted
         rotation: root.expanded ? 90 : 0
-        Behavior on rotation { NumberAnimation { duration: 150 } }
+        Behavior on rotation { NumberAnimation { duration: Theme.fast } }
     }
 
     MouseArea {

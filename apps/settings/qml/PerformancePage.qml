@@ -15,7 +15,7 @@ SettingsPage {
     Setting {
         title: qsTr("Temperature")
         hint: qsTr("Pi Lab shows more: speed, fan, power and warnings.")
-        Text { text: s.temp + " °C"; font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.DemiBold; color: theme.ink }
+        Text { text: s.temp + " °C"; font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.DemiBold; color: theme.ink }
     }
     Setting {
         visible: computer.has.pi5
@@ -46,7 +46,7 @@ SettingsPage {
             SpinBox { id: fanGpio; from: 2; to: 27; value: s.fanGpio || 14; editable: true; width: 110 }
             SpinBox { id: fanTemp; from: 60; to: 120; stepSize: 5; value: s.fanTemp || 80; editable: true; width: 120
                       textFromValue: (v) => v + " °C"; valueFromText: (t) => parseInt(t) }
-            Btn { height: 36; primary: true; label: qsTr("Save")
+            Btn { height: theme.heightControl; primary: true; label: qsTr("Save")
                   visible: fanGpio.value !== s.fanGpio || fanTemp.value !== s.fanTemp
                   onClicked: performance.setFan(true, fanGpio.value, fanTemp.value) }
         }

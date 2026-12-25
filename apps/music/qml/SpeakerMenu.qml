@@ -19,7 +19,7 @@ Item {
         anchors { right: parent.right; rightMargin: 30; bottom: parent.bottom; bottomMargin: 112 }
         width: 320
         height: col.height + 20
-        radius: 18
+        radius: theme.radiusPanel
         color: theme.card
         border.color: win.line
 
@@ -34,7 +34,7 @@ Item {
             Text {
                 leftPadding: 10; topPadding: 4; bottomPadding: 6
                 text: qsTr("Play on")
-                font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); font.weight: Font.DemiBold; color: win.ink
+                font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: win.ink
             }
 
             Repeater {
@@ -45,7 +45,7 @@ Item {
                     readonly property bool chosen: speakers.current === modelData.id
                     width: col.width
                     height: modelData.refused || modelData.locked ? 50 : 40
-                    radius: 11
+                    radius: theme.radiusControl
                     color: chosen ? theme.soft : (area.containsMouse ? theme.subtle : "transparent")
                     Icon {
                         id: kind
@@ -61,7 +61,7 @@ Item {
                             width: parent.width
                             elide: Text.ElideRight
                             text: row.modelData.name
-                            font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale)
+                            font.family: "Inter"; font.pixelSize: theme.textBody
                             font.weight: row.chosen ? Font.DemiBold : Font.Normal
                             color: row.modelData.refused || row.modelData.locked ? win.muted : (row.chosen ? theme.dark : win.ink)
                         }
@@ -70,14 +70,14 @@ Item {
                             width: parent.width
                             elide: Text.ElideRight
                             text: qsTr("Asks for a password · click to type it")
-                            font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: win.muted
+                            font.family: "Inter"; font.pixelSize: theme.textSmall; color: win.muted
                         }
                         Text {   // a Mac or Apple TV that only allows its own Apple account
                             visible: !!row.modelData.refused
                             width: parent.width
                             elide: Text.ElideRight
                             text: qsTr("Does not allow this computer · click for help")
-                            font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: "#B4434F"
+                            font.family: "Inter"; font.pixelSize: theme.textSmall; color: "#B4434F"
                         }
                     }
                     Icon {
@@ -98,7 +98,7 @@ Item {
                 wrapMode: Text.WordWrap
                 text: speakers.showAirplay ? qsTr("No speakers. Connect a screen with speakers, headphones or a Bluetooth speaker, or turn on AirPlay speakers.")
                                            : qsTr("No speakers. Connect a screen with speakers, headphones or a Bluetooth speaker.")
-                font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: win.muted
+                font.family: "Inter"; font.pixelSize: theme.textHint; color: win.muted
             }
 
             Rectangle { visible: speakers.showAirplay; width: col.width; height: 1; color: win.line }
@@ -112,14 +112,14 @@ Item {
                     spacing: 2
                     Text {
                         text: qsTr("AirPlay speakers")
-                        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); font.weight: Font.DemiBold; color: win.ink
+                        font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: win.ink
                     }
                     Text {
                         width: parent.width
                         elide: Text.ElideRight
                         text: speakers.airplay && !speakers.speakers.some(s => s.airplay)
                               ? qsTr("Looking for AirPlay speakers…") : qsTr("Receivers and speakers")
-                        font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: win.muted
+                        font.family: "Inter"; font.pixelSize: theme.textSmall; color: win.muted
                     }
                 }
                 Switch {

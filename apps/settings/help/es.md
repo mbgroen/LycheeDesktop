@@ -52,7 +52,7 @@ Una pantalla que conectas funciona al momento, junto a las otras y con un tamañ
 <!-- pages: accessibility -->
 Hace el ordenador más fácil de ver, oír y escribir.
 
-- **Visión**: alto contraste, texto más grande, un puntero mayor y una lupa: mantén **Super** (la tecla Windows) y desplaza.
+- **Visión**: alto contraste, texto más grande, un puntero mayor y una lupa: mantén **Super** (la tecla Windows) y desplaza. **Menos movimiento** quita las animaciones.
 - **Audición**: el lector de pantalla Orca lee en voz alta lo que alcanzas con Tab y las flechas. Se instala la primera vez que lo activas.
 - **Escritura**: un teclado en pantalla; las *teclas fijas* dejan pulsar Mayús, Ctrl o Alt antes de la otra tecla en vez de a la vez; las *teclas lentas* solo cuentan una tecla si la mantienes un momento.
 

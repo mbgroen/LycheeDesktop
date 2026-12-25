@@ -39,7 +39,7 @@ SettingsPage {
         bottomPadding: 14
         wrapMode: Text.WordWrap
         text: qsTr("Only an administrator can add people, set passwords or change groups.")
-        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.muted
+        font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.muted
     }
     Setting {
         visible: users.admin && !users.unlocked
@@ -83,7 +83,7 @@ SettingsPage {
         visible: page.adding && users.unlocked
         width: parent.width
         height: addColumn.implicitHeight + 28
-        radius: 14
+        radius: theme.radiusCard
         color: theme.subtle
         border.color: theme.accent
         Column {
@@ -93,7 +93,7 @@ SettingsPage {
             spacing: 8
             Text {
                 text: qsTr("A new person")
-                font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold; color: theme.ink
+                font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.ink
             }
             Flow {
                 width: parent.width
@@ -124,7 +124,7 @@ SettingsPage {
                     anchors.verticalCenter: parent.verticalCenter
                     text: addAdmin.on ? qsTr("Administrator: can change the whole computer, and this page")
                                       : qsTr("Standard user: can use the computer, not change its settings")
-                    font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
+                    font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
                 }
             }
             Row {
@@ -154,7 +154,7 @@ SettingsPage {
                 onIsOpenChanged: { pwA.text = ""; pwB.text = ""; }   // a password never stays in a field
                 width: parent.width
                 height: cardColumn.implicitHeight + 28
-                radius: 14
+                radius: theme.radiusCard
                 color: theme.subtle
                 border.color: theme.line
 
@@ -175,13 +175,13 @@ SettingsPage {
                             anchors.rightMargin: 12
                             anchors.verticalCenter: parent.verticalCenter
                             Rectangle {   // the first letter, as on the login screen
-                                width: 40; height: 40; radius: 20
+                                width: 40; height: 40; radius: theme.radiusPanel
                                 color: theme.soft
                                 anchors.verticalCenter: parent.verticalCenter
                                 Text {
                                     anchors.centerIn: parent
                                     text: card.u.label.charAt(0).toUpperCase()
-                                    font.family: "Inter"; font.pixelSize: Math.round(17 * theme.textScale); font.weight: Font.Bold; color: theme.dark
+                                    font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.dark
                                 }
                             }
                             Column {
@@ -192,7 +192,7 @@ SettingsPage {
                                     spacing: 8
                                     Text {
                                         text: card.u.label
-                                        font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold; color: theme.ink
+                                        font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.ink
                                     }
                                     Badge { visible: card.u.me; text: qsTr("You") }
                                 }
@@ -200,7 +200,7 @@ SettingsPage {
                                     width: parent.width
                                     elide: Text.ElideRight
                                     text: card.u.name + " · " + (card.u.admin ? qsTr("Administrator") : qsTr("Standard user"))
-                                    font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
+                                    font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
                                 }
                             }
                         }
@@ -242,7 +242,7 @@ SettingsPage {
                         }
                         Text {
                             text: qsTr("Groups: what %1 may do").arg(card.u.label)
-                            font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.DemiBold; color: theme.ink
+                            font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold; color: theme.ink
                         }
                         Repeater {
                             model: users.groups
@@ -265,13 +265,13 @@ SettingsPage {
                                     anchors.verticalCenter: parent.verticalCenter
                                     Text {
                                         text: modelData.name
-                                        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.ink
+                                        font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.ink
                                     }
                                     Text {
                                         visible: modelData.about !== ""
                                         width: parent.width; wrapMode: Text.WordWrap
                                         text: modelData.about
-                                        font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: theme.muted
+                                        font.family: "Inter"; font.pixelSize: theme.textSmall; color: theme.muted
                                     }
                                 }
                             }
@@ -286,7 +286,7 @@ SettingsPage {
                         Text {
                             text: card.u.me ? qsTr("A new password for you. You need it to log in, for VNC and for sudo.")
                                             : qsTr("A new password for %1. Tell them, so they can log in.").arg(card.u.label)
-                            font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
+                            font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
                         }
                         Row {
                             spacing: 8
@@ -309,7 +309,7 @@ SettingsPage {
                         Text {
                             width: parent.width; wrapMode: Text.WordWrap
                             text: qsTr("Remove %1? They can no longer log in. Their files are in /home/%2.").arg(card.u.label).arg(card.u.name)
-                            font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.ink
+                            font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.ink
                         }
                         Row {
                             spacing: 8
@@ -357,24 +357,24 @@ SettingsPage {
         Text {
             id: headingText
             anchors.bottom: parent.bottom; anchors.bottomMargin: 10
-            font.family: "Inter"; font.pixelSize: Math.round(15 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+            font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
         }
         Item { id: holder; anchors.fill: parent; anchors.bottomMargin: 6 }
     }
     component Badge: Rectangle {
         property alias text: badgeText.text
-        width: badgeText.implicitWidth + 14; height: 20; radius: 10
+        width: badgeText.implicitWidth + 14; height: 20; radius: theme.radiusControl
         color: theme.soft
         anchors.verticalCenter: parent.verticalCenter
         Text {
             id: badgeText
             anchors.centerIn: parent
-            font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); font.weight: Font.DemiBold; color: theme.dark
+            font.family: "Inter"; font.pixelSize: theme.textSmall; font.weight: Font.DemiBold; color: theme.dark
         }
     }
     component Field: TextField {
-        width: 240; height: 36
-        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale)
-        background: Rectangle { radius: 11; color: theme.field; border.color: parent.activeFocus ? theme.accent : "transparent" }
+        width: 240; height: theme.heightControl
+        font.family: "Inter"; font.pixelSize: theme.textBody
+        background: Rectangle { radius: theme.radiusControl; color: theme.field; border.color: parent.activeFocus ? theme.accent : "transparent" }
     }
 }

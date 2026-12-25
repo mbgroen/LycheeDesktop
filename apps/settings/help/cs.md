@@ -52,7 +52,7 @@ Připojená obrazovka funguje hned, vedle ostatních a s vhodnou velikostí text
 <!-- pages: accessibility -->
 Usnadňuje vidění, slyšení a psaní.
 
-- **Zrak**: vysoký kontrast, větší text, větší ukazatel a lupa: držte **Super** (klávesa Windows) a rolujte.
+- **Zrak**: vysoký kontrast, větší text, větší ukazatel a lupa: držte **Super** (klávesa Windows) a rolujte. **Méně pohybu** vypne animace.
 - **Sluch**: čtečka obrazovky Orca čte, na co se dostanete klávesou Tab a šipkami. Nainstaluje se při prvním zapnutí.
 - **Psaní**: klávesnice na obrazovce; *lepivé klávesy* umožní stisknout Shift, Ctrl nebo Alt před druhou klávesou; *pomalé klávesy* počítají klávesu až po chvíli držení.
 

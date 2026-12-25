@@ -45,14 +45,14 @@ SettingsPage {
         wrapMode: Text.WordWrap
         text: !computer.has.pi ? qsTr("The computer's address with a QR code is in the quick panel, under Remote access.")
             : qsTr("Raspberry Pi Connect and the computer's address with a QR code are in the quick panel, under Remote access.")
-        font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
+        font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
     }
 
     // ---- sharing folders ---------------------------------------------------------
     Text {
         topPadding: 26; bottomPadding: 6
         text: qsTr("Share folders")
-        font.family: "Inter"; font.pixelSize: Math.round(15 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+        font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
         Accessible.role: Accessible.Heading
         Accessible.name: text
     }
@@ -150,9 +150,9 @@ SettingsPage {
     Item { width: 1; height: 20 }
 
     component Field: TextField {
-        width: 240; height: 36
+        width: 240; height: theme.heightControl
         echoMode: TextInput.Password
-        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale)
-        background: Rectangle { radius: 11; color: theme.field; border.color: parent.activeFocus ? theme.accent : "transparent" }
+        font.family: "Inter"; font.pixelSize: theme.textBody
+        background: Rectangle { radius: theme.radiusControl; color: theme.field; border.color: parent.activeFocus ? theme.accent : "transparent" }
     }
 }

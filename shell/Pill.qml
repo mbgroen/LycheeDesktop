@@ -24,7 +24,7 @@ Rectangle {
     border.color: Theme.glassBorder
     border.width: 1
 
-    Behavior on color { ColorAnimation { duration: 120 } }
+    Behavior on color { ColorAnimation { duration: Theme.fast } }
 
     Shadow { target: root; z: -1; spread: 7; strength: Theme.isDark ? 0.3 : 0.12 }
 

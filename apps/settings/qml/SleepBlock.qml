@@ -14,7 +14,7 @@ Column {
         topPadding: 18
         bottomPadding: 2
         text: sleep.can && sleep.lid ? qsTr("Sleep and the lid") : sleep.can ? qsTr("Sleep") : qsTr("Lid")
-        font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+        font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
     }
     Setting {
         visible: sleep.can

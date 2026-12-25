@@ -99,7 +99,7 @@ PanelWindow {
         anchors { bottom: parent.bottom; bottomMargin: root.below; horizontalCenter: parent.horizontalCenter }
         width: content.implicitWidth + 24
         height: 74
-        radius: 24
+        radius: Theme.radiusPanel
         color: Theme.glass
         border.color: Theme.glassBorder
 
@@ -112,7 +112,7 @@ PanelWindow {
             // the shelf), or open Compass with the button on the right.
             Rectangle {
                 id: field
-                width: 270; height: 50; radius: 15
+                width: 270; height: 50; radius: Theme.radiusCard
                 anchors.verticalCenter: parent.verticalCenter
                 color: Qt.rgba(Theme.card.r, Theme.card.g, Theme.card.b, input.activeFocus ? 1 : 0.85)
                 border.color: input.activeFocus ? Theme.accent : (fieldMouse.containsMouse ? Theme.accent : "transparent")
@@ -135,7 +135,7 @@ PanelWindow {
                 TextInput {
                     id: input
                     anchors { left: glass.right; leftMargin: 10; right: toCompass.left; rightMargin: 6; verticalCenter: parent.verticalCenter }
-                    font { family: Theme.font; pixelSize: Math.round(14 * Theme.textScale); weight: Font.Medium }
+                    font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.Medium }
                     color: Theme.ink
                     selectionColor: Theme.accentSoft
                     selectedTextColor: Theme.ink
@@ -172,7 +172,7 @@ PanelWindow {
                 Rectangle {
                     id: toCompass
                     anchors { right: parent.right; rightMargin: 7; verticalCenter: parent.verticalCenter }
-                    width: 36; height: 36; radius: 11
+                    width: 36; height: 36; radius: Theme.radiusControl
                     color: compassMouse.containsMouse ? Theme.accentDeep : Theme.accent
                     Icon { anchors.centerIn: parent; path: Icons.compass; size: 20; color: "white" }
                     MouseArea {
@@ -251,10 +251,10 @@ PanelWindow {
         width: Math.max(180, (b ? b.menuItems : []).reduce((w, it) => Math.max(w, menuFont.advanceWidth(it.text)), 0) + 36)
         FontMetrics {
             id: menuFont
-            font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.Medium }
+            font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.Medium }
         }
         height: items.implicitHeight + 12
-        radius: 14
+        radius: Theme.radiusCard
         color: Theme.glassHover
         border.color: Theme.glassBorder
 
@@ -271,14 +271,14 @@ PanelWindow {
                     width: items.width
                     implicitWidth: itemText.implicitWidth + 24
                     height: 32
-                    radius: 9
+                    radius: Theme.radiusSmall
                     color: itemMouse.containsMouse ? Theme.accentSoft : "transparent"
                     Text {
                         id: itemText
                         x: 12; anchors.verticalCenter: parent.verticalCenter
                         text: parent.modelData.text
                         color: itemMouse.containsMouse ? Theme.accentDark : Theme.ink
-                        font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.Medium }
+                        font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.Medium }
                     }
                     MouseArea {
                         id: itemMouse

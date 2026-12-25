@@ -505,7 +505,7 @@
   "theme colours dark light mode text size font wallpaper background dock wastebasket": "teema värit tumma vaalea tila tekstin koko fontti taustakuva tausta dock roskakori",
   "monitor display resolution scale rotation arrangement mirror hdmi": "monitori näyttö tarkkuus skaalaus kierto asettelu peilaus hdmi",
   "messages alerts do not disturb": "viestit hälytykset älä häiritse",
-  "contrast magnifier zoom screen reader orca on-screen keyboard sticky slow keys": "kontrasti suurennuslasi zoomaus ruudunlukija orca näyttönäppäimistö alas jäävät hitaat näppäimet",
+  "contrast magnifier zoom screen reader orca on-screen keyboard sticky slow keys motion animation": "kontrasti suurennuslasi zoomaus ruudunlukija orca näyttönäppäimistö alas jäävät hitaat näppäimet liike animaatio",
   "volume speaker microphone balance audio alert": "äänenvoimakkuus kaiutin mikrofoni tasapaino ääni merkkiääni",
   "wireless headphones pair connect battery": "langaton kuulokkeet pari yhdistä akku",
   "pointer speed scrolling double-click left-handed touchpad key repeat tap drag right-click typing": "osoitin nopeus vieritys kaksoisnapsautus vasenkätinen kosketuslevy näppäintoisto napautus veto oikea painallus kirjoittaminen",
@@ -817,5 +817,7 @@
   "What you turn on in Remote access, printers and speakers. A server that you installed yourself cannot be reached while the firewall is on.": "Se, minkä otat käyttöön kohdassa Etäkäyttö, sekä tulostimet ja kaiuttimet. Itse asentamaasi palvelimeen ei pääse, kun palomuuri on päällä.",
   "wifi wi-fi internet ip address name hidden ethernet": "wifi wi-fi internet ip osoite nimi piilotettu ethernet",
   "wireguard openvpn tunnel privacy": "wireguard openvpn tunneli yksityisyys",
-  "security ports block": "palomuuri turvallisuus portit esto"
+  "security ports block": "palomuuri turvallisuus portit esto",
+  "Less motion": "Vähemmän liikettä",
+  "Panels, switches and colours change at once, without moving or fading.": "Paneelit, kytkimet ja värit vaihtuvat heti ilman liikettä tai häivytystä."
 }

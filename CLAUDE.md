@@ -27,12 +27,18 @@ The design is in `docs/technical-design.md`; read only the section you need.
   A new first number (2.0.0) or a release candidate: only when the user says so (`docs/workflow.md`, Versions).
 
 ## Design language (the whole project)
-The look set in backlog item 12 (0.15.0) is the design language of Lychee
-Desktop. Use it for everything new or changed: shell, apps, themes, window
+The look set in backlog item 12 (0.15.0), renewed as Horizon (item 44, from 2.0.0-rc.9;
+its 12 parts are in `docs/backlog.md`), is the design language of Lychee
+Desktop. The measure is a Pi 5 with 8 GB: it stays fluid there. Use it for everything new or changed: shell, apps, themes, window
 frames, login, lock and Setup. Do not give one part a style of its own; change
 the design language only when the user asks, and then everywhere.
 - Soft and calm: one theme's colours everywhere, light and dark. Take colours
   from `shell/Theme.qml` and `apps/common/themes.py`, never fixed ones in a page.
+- One source: `themes/design.json` (neutral colours, letters, corners, heights, movement). A page uses
+  the names (`textBody`, `radiusCard`, `heightControl`, `fast`, `danger`…), never a number of its own;
+  `tools/design-test.py` checks that and the contrast (on this Mac, a second). Really needed: end the line with `// own`.
+- Buttons are `Btn` and `SmallBtn` (shell: `Btn` with `small`, `quiet`), 40 or 32 high. Movement only with
+  `fast`, `normal` and `slow`, which are 0 with *Less motion*.
 - One landscape, `shell/Landscape.qml`, wherever a background is needed; plain
   gradients only, nothing dark or large in front.
 - Soft shadows (`shell/Shadow.qml`) and coloured icons (`IconTile.qml`, the
@@ -87,7 +93,7 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/copy-test.sh [pi|pc|start|refuse]` tests copying the system on files that act as disks, in containers on this Mac (Docker must run; `start`:
   in a virtual machine with Secure Boot); `… real` on the Pi, `… disk <model>` really copies the Pi to a USB disk and erases that (sudo: Terminal tab). `tools/boot-pages-test.sh` clicks through the app Backup
   and Settings → Startup with a pretend sudo; `tools/bootconfig-test.py` tests config.txt on this Mac.
-- `tools/accessibility-test.sh [part…]` tests Accessibility off-screen; `… slow` tests slow keys
+- `tools/accessibility-test.sh [part…]` tests Accessibility off-screen (`motion`: *Less motion*); `… slow` tests slow keys
   (asks for the sudo password: run it in a Terminal tab).
 - `tools/update-test.sh` tests updates with pretend commands; `tools/auto-update-test.sh`
   runs a real automatic update (asks for the sudo password).

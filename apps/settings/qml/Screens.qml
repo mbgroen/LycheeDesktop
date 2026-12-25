@@ -24,7 +24,7 @@ SettingsPage {
         closePolicy: Popup.NoAutoClose
         visible: screens.trial > 0
         onOpened: back.forceActiveFocus()
-        background: Rectangle { radius: 18; color: theme.card; border.color: theme.line }
+        background: Rectangle { radius: theme.radiusPanel; color: theme.card; border.color: theme.line }
         contentItem: Column {
             spacing: 14
             Keys.onEscapePressed: screens.undoTrial()
@@ -32,13 +32,13 @@ SettingsPage {
                 width: parent.width
                 wrapMode: Text.WordWrap
                 text: qsTr("Is the picture good?")
-                font.family: "Inter"; font.pixelSize: Math.round(17 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+                font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
             }
             Text {
                 width: parent.width
                 wrapMode: Text.WordWrap
                 text: qsTr("Without an answer it goes back to how it was in %1 seconds.").arg(screens.trial)
-                font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.muted
+                font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.muted
             }
             Row {
                 anchors.right: parent.right
@@ -59,7 +59,7 @@ SettingsPage {
             visible: arena.visible
             topPadding: 6; bottomPadding: 2
             text: qsTr("Arrange")
-            font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+            font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
         }
         Text {
             visible: arena.visible
@@ -69,14 +69,14 @@ SettingsPage {
             text: screens.mirrored
                   ? qsTr("The screens show the same thing.")
                   : qsTr("Drag the screens to where they stand on your desk. The mouse moves from one to the other where they touch.")
-            font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
+            font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
         }
         Rectangle {
             id: arena
             visible: outs.length > 1
             width: parent.width
             height: 220
-            radius: 14
+            radius: theme.radiusCard
             color: theme.subtle
             border.color: theme.line
             clip: true
@@ -136,7 +136,7 @@ SettingsPage {
                     y: arena.oy + (modelData.y - arena.minY) * arena.k + (screens.mirrored ? index * 14 : 0)
                     width: modelData.width * arena.k
                     height: modelData.height * arena.k
-                    radius: 8
+                    radius: theme.radiusSmall
                     color: isMain ? theme.soft : theme.card
                     border.width: grab.drag.active ? 3 : 2
                     border.color: isMain ? theme.accent : theme.line
@@ -150,14 +150,14 @@ SettingsPage {
                             horizontalAlignment: Text.AlignHCenter
                             elide: Text.ElideRight
                             text: box.modelData.label
-                            font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.DemiBold; color: theme.ink
+                            font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold; color: theme.ink
                         }
                         Text {
                             width: parent.width
                             horizontalAlignment: Text.AlignHCenter
                             visible: box.isMain
                             text: qsTr("Main screen")
-                            font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); color: theme.dark
+                            font.family: "Inter"; font.pixelSize: theme.textSmall; color: theme.dark
                         }
                     }
                     MouseArea {
@@ -213,14 +213,14 @@ SettingsPage {
                 topPadding: 6
                 bottomPadding: 2
                 text: out.modelData.title
-                font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+                font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
             }
             Text {
                 visible: out.modelData.virtual
                 width: parent.width
                 wrapMode: Text.WordWrap
                 text: qsTr("The computer has no screen right now. This is the size of the desktop you see over VNC.")
-                font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
+                font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
             }
             Setting {
                 visible: screens.outputs.length > 1 && !out.modelData.virtual

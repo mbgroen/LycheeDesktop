@@ -29,12 +29,12 @@ SettingsPage {
     component Heading: Text {
         topPadding: 18
         bottomPadding: 2
-        font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); font.weight: Font.Bold
+        font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.Bold
         font.capitalization: Font.AllUppercase; font.letterSpacing: 0.6
         color: theme.muted
     }
     component Value: Text {
-        font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); font.weight: Font.DemiBold; color: theme.ink
+        font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.ink
         horizontalAlignment: Text.AlignRight
     }
 

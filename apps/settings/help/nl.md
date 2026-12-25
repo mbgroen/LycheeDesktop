@@ -52,7 +52,7 @@ Een scherm dat je aansluit werkt meteen, naast de andere en met tekst van een pa
 <!-- pages: accessibility -->
 Maakt de computer makkelijker om te zien, te horen en op te typen.
 
-- **Zien**: hoog contrast, grotere tekst, een grotere aanwijzer en een vergrootglas: houd **Super** (de Windows-toets) ingedrukt en scroll.
+- **Zien**: hoog contrast, grotere tekst, een grotere aanwijzer en een vergrootglas: houd **Super** (de Windows-toets) ingedrukt en scroll. **Minder beweging** zet animaties uit.
 - **Luisteren**: de schermlezer Orca leest voor waar je met Tab en de pijltjes komt. Hij wordt geïnstalleerd als je hem voor het eerst aanzet.
 - **Typen**: een schermtoetsenbord; met *plaktoetsen* druk je Shift, Ctrl of Alt vóór de andere toets in plaats van tegelijk; met *trage toetsen* telt een toets pas als je hem even ingedrukt houdt.
 

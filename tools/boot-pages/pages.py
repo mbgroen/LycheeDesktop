@@ -166,7 +166,8 @@ def walk(app, engine):
     asked = tools / "asked"
     if part == "home":
         home = context["home"]
-        check("the drives to choose from", [d["label"][:6] for d in home.property("drives")] == ["Photos", "Data (", "Old (4"])
+        # Not Data: the system uses it. Windows is a second disk in the computer.
+        check("the drives to choose from", [d["label"][:6] for d in home.property("drives")] == ["Photos", "Old (4", "Window"])
         check("no back up without a drive", not home.property("state")["connected"])
         picture("home-empty")
         find("placeholder", "Choose a drive").picked.emit("sda")

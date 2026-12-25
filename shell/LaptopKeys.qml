@@ -159,11 +159,11 @@ Scope {
             anchors.centerIn: parent
             width: Math.round(300 * Math.max(1, Theme.textScale))
             height: Math.round(68 * Math.max(1, Theme.textScale))
-            radius: 22
+            radius: Theme.radiusPanel
             color: Theme.panel
             border.color: Theme.glassBorder
             opacity: root.shown ? 1 : 0
-            Behavior on opacity { NumberAnimation { duration: 140 } }
+            Behavior on opacity { NumberAnimation { duration: Theme.fast } }
 
             Accessible.role: Accessible.Notification
             Accessible.name: root.title + (root.level < 0 ? " " + root.detail : " " + Math.round(root.level * 100) + "%")
@@ -171,7 +171,7 @@ Scope {
             Rectangle {
                 id: tile
                 anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
-                width: 44; height: 44; radius: 14
+                width: 44; height: 44; radius: Theme.radiusCard
                 color: Theme.accentSoft
                 Icon { anchors.centerIn: parent; path: root.icon; size: 22; color: Theme.accentDark }
             }
@@ -182,7 +182,7 @@ Scope {
                     width: parent.width
                     text: root.title
                     elide: Text.ElideRight
-                    font.family: "Inter"; font.pixelSize: Math.round(14 * Theme.textScale); font.weight: Font.DemiBold
+                    font.family: "Inter"; font.pixelSize: Theme.textBody; font.weight: Font.DemiBold
                     color: Theme.ink
                 }
                 Text {
@@ -190,7 +190,7 @@ Scope {
                     width: parent.width
                     text: root.detail
                     elide: Text.ElideRight
-                    font.family: "Inter"; font.pixelSize: Math.round(12 * Theme.textScale)
+                    font.family: "Inter"; font.pixelSize: Theme.textHint
                     color: Theme.inkMuted
                 }
                 Row {
@@ -214,7 +214,7 @@ Scope {
                         width: Math.round(38 * Theme.textScale)
                         horizontalAlignment: Text.AlignRight
                         text: Math.round(root.level * 100) + "%"
-                        font.family: "Inter"; font.pixelSize: Math.round(12 * Theme.textScale)
+                        font.family: "Inter"; font.pixelSize: Theme.textHint
                         color: Theme.inkMuted
                     }
                 }

@@ -34,6 +34,25 @@ What is still to do and what is done, for the Raspberry Pi and for PCs (AMD64). 
 | 24 | **More languages** | Lychee in every Raspberry Pi OS language, following the system language. Done for the shell, all apps, their help and the installer: English, Czech, Danish, Dutch, Finnish, French, German, Italian, Norwegian Bokmål, Polish, Portuguese (Portugal, Brazil), Spanish and Swedish (1.19.0); still to do: the other Raspberry Pi OS languages, and a check by native speakers | the `i18n` folders (§3.7) | Sonnet | in progress | | |
 | 28 | **AirPlay 2** | Playing on Macs, Apple TVs and HomePods. These only accept AirPlay 2 with a one-time pairing (they answer 403 to the AirPlay 1 that PipeWire's `module-raop-sink` speaks, whatever "Allow AirPlay for" says). To look into: [OwnTone](https://owntone.github.io/owntone-server/), which pairs with them, as the way the Pi's sound reaches them; its packaging for trixie; and showing them in Music and the quick panel again. For now Music and the quick panel hide them (§3.3, [AirPlay speakers](airplay.md)) | Music, the quick panel (§3.3) | Opus (research first) | planned | | |
 
+#### The redesign: Horizon
+
+Item 44. The look and use of everything renewed, before 2.0.0 (decided on 25 December 2026): one calm design with the landscape as the thread, the same through the shared parts. Measure: a Pi 5 with 8 GB stays fluid. Each part is a pull request with pictures from before and after; no function goes without asking.
+
+| Part | What | Model | State |
+|---|---|---|---|
+| 1 | **Shared base**: one source for colours, letters, corners and movement; the same buttons and switches everywhere; *Less motion* | Opus | 2.0.0-rc.9 |
+| 2 | **Windows**: round corners at the bottom too, the name of the app once | Opus | |
+| 3 | **Dock, top bar, quick panel**: with the landscape, and fitting a small screen | Opus | |
+| 4 | **Compass** over the whole screen, and it also finds settings and files | Opus | |
+| 5 | **Choosing Wi-Fi in Settings** | Opus | |
+| 6 | **Settings in nine groups**, fewer pages | Opus, Sonnet for texts and help | |
+| 7 | **Backup and Drives** | Sonnet | |
+| 8 | **Market**: app of the week, Install on the card, one update button, a faster start | Sonnet, Opus for the start | |
+| 9 | **Music, Calendar, Pi Lab, help** | Sonnet | |
+| 10 | **First start, login, lock screen** | Opus | |
+| 11 | **Files, Chromium, Terminal** | Sonnet | |
+| 12 | **Last round**: large text, small screens, German, the PC, all pictures, measuring again | Sonnet | |
+
 **Still to decide.** The labels above the Dock icons and under the top bar icons are glass with dark text (like the top bar pills) for now. The other candidate is the theme colour (`accentDeep`) with white text, which stands out more; the choice is in `Theme.labelInk` and the label backgrounds in `AppButton.qml` and `TopBar.qml`.
 
 ### Raspberry Pi

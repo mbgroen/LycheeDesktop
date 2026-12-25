@@ -30,7 +30,7 @@ PanelWindow {
         anchors.centerIn: parent
         width: row.implicitWidth + 40
         height: row.implicitHeight + 40
-        radius: 24
+        radius: Theme.radiusPanel
         color: Theme.panel
         border.color: Theme.glassBorder
         MouseArea { anchors.fill: parent }   // a click on the window itself does not close it
@@ -51,7 +51,7 @@ PanelWindow {
                     required property var modelData
                     width: Math.round(112 * Theme.textScale)
                     height: Math.round(96 * Theme.textScale)
-                    radius: 16
+                    radius: Theme.radiusCard
                     function press() { root.close(); modelData.run(); }
                     activeFocusOnTab: true
                     Accessible.role: Accessible.Button
@@ -70,7 +70,7 @@ PanelWindow {
                             width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
                             text: modelData.label
                             color: Theme.ink
-                            font { family: Theme.font; pixelSize: Math.round(13 * Theme.textScale); weight: Font.DemiBold }
+                            font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.DemiBold }
                         }
                     }
                     MouseArea {

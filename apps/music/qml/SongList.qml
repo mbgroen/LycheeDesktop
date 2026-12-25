@@ -22,7 +22,7 @@ ListView {
         readonly property bool playing: player.state !== "stopped" && player.now.uri === modelData.uri
         width: list.width
         height: 52
-        radius: 12
+        radius: theme.radiusControl
         color: playing ? theme.soft : (area.containsMouse ? theme.subtle : "transparent")
 
         Item {
@@ -32,7 +32,7 @@ ListView {
                 visible: list.numbered && !row.playing
                 anchors.centerIn: parent
                 text: row.modelData.track > 0 ? row.modelData.track : row.index + 1
-                font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: win.muted
+                font.family: "Inter"; font.pixelSize: theme.textBody; color: win.muted
             }
             Cover {
                 visible: !list.numbered && !row.playing
@@ -54,7 +54,7 @@ ListView {
             Text {
                 width: parent.width; elide: Text.ElideRight
                 text: row.modelData.title
-                font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale)
+                font.family: "Inter"; font.pixelSize: theme.textBody
                 font.weight: row.playing ? Font.DemiBold : Font.Medium
                 color: row.playing ? theme.dark : win.ink
             }
@@ -62,7 +62,7 @@ ListView {
                 visible: text !== ""
                 width: parent.width; elide: Text.ElideRight
                 text: row.modelData.artist || ""
-                font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: win.muted
+                font.family: "Inter"; font.pixelSize: theme.textHint; color: win.muted
             }
         }
         Text {
@@ -72,7 +72,7 @@ ListView {
             visible: list.showAlbum
             elide: Text.ElideRight
             text: row.modelData.album || ""
-            font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: win.muted
+            font.family: "Inter"; font.pixelSize: theme.textHint; color: win.muted
         }
         Text {
             id: dur
@@ -80,7 +80,7 @@ ListView {
             width: 48
             horizontalAlignment: Text.AlignRight
             text: row.modelData.length > 0 ? win.time(row.modelData.length) : ""
-            font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: win.muted
+            font.family: "Inter"; font.pixelSize: theme.textHint; color: win.muted
             font.features: { "tnum": 1 }
         }
         MouseArea {

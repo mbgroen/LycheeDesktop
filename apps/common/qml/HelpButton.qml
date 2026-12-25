@@ -13,7 +13,7 @@ Rectangle {
     visible: appHelp.topics.length > 0
     width: 30
     height: 30
-    radius: 15
+    radius: theme.radiusCard
     color: area.containsMouse ? theme.soft : theme.card
     border.color: theme.line
     activeFocusOnTab: true
@@ -28,7 +28,7 @@ Rectangle {
     Text {
         anchors.centerIn: parent
         text: "?"
-        font.family: "Inter"; font.pixelSize: 16; font.weight: Font.Bold; color: theme.dark
+        font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.dark
     }
     MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.open() }
     Shortcut { sequences: [StandardKey.HelpContents]; onActivated: root.open() }

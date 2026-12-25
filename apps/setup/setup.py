@@ -34,6 +34,7 @@ sys.path.insert(0, str(HERE.parent / "settings"))
 import lychee_app                                       # noqa: E402
 import screens      # noqa: E402
 from lychee_app import _, load_window, make_app, run_app      # noqa: E402
+from themes import SCENE, palette                        # noqa: E402
 import greeter                                          # noqa: E402  the landscape and languages
 import settings                                         # noqa: E402  the lists of languages, keyboards…
 
@@ -90,35 +91,22 @@ def suggest_user_name(full):
     return name
 
 
-class Palette(QObject):
-    """The colours of the chosen theme: the landscape and the accent, as the
-    login screen draws it. The controls of Settings read accent, dark and soft."""
-    changed = Signal()
+class Palette(lychee_app.Design):
+    """The colours of the chosen theme, always the light ones and the normal text size,
+    and those of the landscape, as the login screen draws it."""
 
     def __init__(self, name="Lychee"):
         super().__init__()
-        self._c = greeter.THEMES["Lychee"]
         self.use(name)
 
     def use(self, name):
-        c = dict(greeter.THEMES.get(name, greeter.THEMES["Lychee"]))
-        c.pop("night", None)
-        c["deep"] = c["dark"]                       # under white text
-        c.update(lychee_app.NEUTRALS["light"])      # ink, field, card, line… (Setup is light)
-        self._c = c
+        theme = greeter.THEMES.get(name, greeter.THEMES["Lychee"])
+        self._palette = {**{k: theme[k] for k in SCENE}, **palette(theme)}
         self.changed.emit()
 
-    def _get(key, notify=changed):
-        return Property(str, lambda self: self._c[key], notify=notify)
-
-    accent, dark, soft, deep = _get("accent"), _get("dark"), _get("soft"), _get("deep")
-    ink, muted, faint, window = _get("ink"), _get("muted"), _get("faint"), _get("window")
-    card, subtle, field, line = _get("card"), _get("subtle"), _get("field"), _get("line")
-    track, toast = _get("track"), _get("toast")
-    isDark = Property(bool, lambda self: False, constant=True)
-    textScale = Property(float, lambda self: 1.0, constant=True)   # Setup uses the normal text size
-    sky1, sky2, sky3, sun = _get("sky1"), _get("sky2"), _get("sky3"), _get("sun")
-    hill1, hill2, hill3 = _get("hill1"), _get("hill2"), _get("hill3")
+    for _key in SCENE:
+        vars()[_key] = Property(str, lambda self, k=_key: self._palette[k], notify=lychee_app.Design.changed)
+    del _key
 
 
 class Setup(QObject):
@@ -522,10 +510,10 @@ def main():
         screens.follow(app)
     app.installTranslator(app._translator)    # also when the Pi starts in English
     holder = {}
-    palette = Palette()
-    setup = Setup(lambda: holder.get("engine"), palette)
+    colours = Palette()
+    setup = Setup(lambda: holder.get("engine"), colours)
     engine = load_window(app, HERE / "qml" / "Main.qml", {
-        "setup": setup, "theme": palette, "demo": DEMO, "startStep": start_step(),
+        "setup": setup, "theme": colours, "demo": DEMO, "startStep": start_step(),
     })
     if engine is None:
         return 1

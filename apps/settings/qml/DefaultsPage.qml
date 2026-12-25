@@ -43,7 +43,7 @@ SettingsPage {
     Text {
         topPadding: 22; bottomPadding: 4
         text: qsTr("One file type")
-        font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+        font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
     }
     Setting {
         title: qsTr("File type")
@@ -81,7 +81,7 @@ SettingsPage {
     Text {
         topPadding: 22; bottomPadding: 4
         text: qsTr("When you plug in a drive")
-        font.family: "Inter"; font.pixelSize: Math.round(16 * theme.textScale); font.weight: Font.Bold; color: theme.ink
+        font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
     }
     Setting {
         title: qsTr("USB drive, stick or memory card")

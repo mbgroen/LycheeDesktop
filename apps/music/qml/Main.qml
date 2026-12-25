@@ -83,7 +83,7 @@ Window {
             id: heading
             x: 20; y: 18
             text: qsTr("Music")
-            font.family: "Inter"; font.pixelSize: Math.round(20 * theme.textScale); font.weight: Font.Bold; color: win.ink
+            font.family: "Inter"; font.pixelSize: theme.textTitle; font.weight: Font.Bold; color: win.ink
         }
         HelpButton {
             anchors { right: parent.right; rightMargin: 14; verticalCenter: heading.verticalCenter }
@@ -109,8 +109,8 @@ Window {
                     property bool busy: false
                     readonly property bool chosen: win.page === key
                     width: sideCol.width
-                    height: 36
-                    radius: 11
+                    height: theme.heightControl
+                    radius: theme.radiusControl
                     activeFocusOnTab: true
                     Accessible.role: Accessible.PageTab
                     Accessible.name: entry.label
@@ -129,7 +129,7 @@ Window {
                             width: sideCol.width - 60; elide: Text.ElideRight
                             text: entry.label
                             anchors.verticalCenter: parent.verticalCenter
-                            font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale)
+                            font.family: "Inter"; font.pixelSize: theme.textBody
                             font.weight: entry.chosen ? Font.DemiBold : Font.Normal
                             color: entry.chosen ? theme.dark : win.ink
                         }
@@ -139,7 +139,7 @@ Window {
                 component Group: Text {
                     width: sideCol.width
                     leftPadding: 12; topPadding: 16; bottomPadding: 6
-                    font.family: "Inter"; font.pixelSize: Math.round(11 * theme.textScale); font.weight: Font.DemiBold
+                    font.family: "Inter"; font.pixelSize: theme.textSmall; font.weight: Font.DemiBold
                     font.letterSpacing: 0.6
                     color: win.muted
                 }
@@ -172,7 +172,7 @@ Window {
                     leftPadding: 12; rightPadding: 12; topPadding: 2
                     wrapMode: Text.WordWrap
                     text: network.searching ? qsTr("Looking for media servers…") : qsTr("No media servers found (DLNA).")
-                    font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: win.muted
+                    font.family: "Inter"; font.pixelSize: theme.textHint; color: win.muted
                 }
             }
         }
@@ -182,7 +182,7 @@ Window {
     Rectangle {
         id: main
         anchors { left: side.right; leftMargin: 14; right: parent.right; top: parent.top; bottom: bar.top; margins: 18; bottomMargin: 12 }
-        radius: 18
+        radius: theme.radiusPanel
         color: theme.card
         border.color: win.line
         clip: true
@@ -196,14 +196,14 @@ Window {
                 : win.page === "radio" ? (win.query.trim().length > 1 ? qsTr("Stations") : qsTr("Popular stations"))
                 : win.page === "library" ? (win.album ? win.album.name : qsTr("My music"))
                 : (network.path.length ? network.path[network.path.length - 1].title : "")
-            font.family: "Inter"; font.pixelSize: Math.round(20 * theme.textScale); font.weight: Font.Bold; color: win.ink
+            font.family: "Inter"; font.pixelSize: theme.textTitle; font.weight: Font.Bold; color: win.ink
         }
 
         Rectangle {
             id: search
             visible: win.page === "radio" || win.page === "library"
             anchors { right: parent.right; rightMargin: 22; verticalCenter: title.verticalCenter }
-            width: 300; height: 38; radius: 12
+            width: 300; height: 38; radius: theme.radiusControl
             color: theme.field
             border.color: field.activeFocus ? theme.accent : "transparent"
             border.width: 1.5
@@ -211,7 +211,7 @@ Window {
             TextInput {
                 id: field
                 anchors { left: parent.left; leftMargin: 36; right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
-                font.family: "Inter"; font.pixelSize: Math.round(14 * theme.textScale); color: win.ink
+                font.family: "Inter"; font.pixelSize: theme.textBody; color: win.ink
                 selectionColor: theme.soft; selectedTextColor: win.ink
                 clip: true
                 onTextChanged: { win.query = text; if (win.page === "radio") searchTimer.restart(); else win.album = null; }
@@ -256,17 +256,17 @@ Window {
         anchors { horizontalCenter: parent.horizontalCenter; bottom: bar.top; bottomMargin: 24 }
         width: Math.min(toastText.implicitWidth + 36, parent.width - 80)
         height: toastText.implicitHeight + 20
-        radius: 14
-        color: bad ? "#8E1F3B" : theme.toast
+        radius: theme.radiusCard
+        color: bad ? theme.alarm : theme.toast
         opacity: 0
         visible: opacity > 0
-        Behavior on opacity { NumberAnimation { duration: 200 } }
+        Behavior on opacity { NumberAnimation { duration: theme.normal } }
         Text {
             id: toastText
             anchors.centerIn: parent
             width: Math.min(implicitWidth, win.width - 116)
             wrapMode: Text.WordWrap
-            font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: "white"
+            font.family: "Inter"; font.pixelSize: theme.textBody; color: "white"
         }
         // Long messages (how to allow AirPlay) stay longer; a click closes it
         Timer { id: toastTimer; interval: Math.max(6000, toast.text.length * 70); onTriggered: toast.opacity = 0 }

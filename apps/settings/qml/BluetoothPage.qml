@@ -71,13 +71,13 @@ SettingsPage {
                     spacing: 8
                     TextField {
                         id: nameField
-                        width: 220; height: 36
-                        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale)
-                        background: Rectangle { radius: 11; color: theme.field }
+                        width: 220; height: theme.heightControl
+                        font.family: "Inter"; font.pixelSize: theme.textBody
+                        background: Rectangle { radius: theme.radiusControl; color: theme.field }
                         onVisibleChanged: if (visible) text = entry.d.name || ""
                         onAccepted: bluetooth.rename(entry.d.path, text)
                     }
-                    Btn { height: 36; primary: true; label: qsTr("Save"); onClicked: bluetooth.rename(entry.d.path, nameField.text) }
+                    Btn { height: theme.heightControl; primary: true; label: qsTr("Save"); onClicked: bluetooth.rename(entry.d.path, nameField.text) }
                 }
             }
             Setting {
@@ -131,6 +131,6 @@ SettingsPage {
         width: parent.width
         topPadding: 10
         text: qsTr("Looking for devices…")
-        font.family: "Inter"; font.pixelSize: Math.round(12 * theme.textScale); color: theme.muted
+        font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
     }
 }

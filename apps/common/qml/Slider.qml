@@ -21,7 +21,7 @@ Item {
     Keys.onUpPressed: step(0.05)
     Keys.onLeftPressed: step(-0.05)
     Keys.onDownPressed: step(-0.05)
-    FocusRing { radius: 10 }
+    FocusRing { radius: theme.radiusControl }
 
     implicitHeight: 28
 
@@ -45,7 +45,7 @@ Item {
     Rectangle {
         x: (root.width - width) * Math.max(0, Math.min(1, root.value))
         anchors.verticalCenter: parent.verticalCenter
-        width: 20; height: 20; radius: 10
+        width: 20; height: 20; radius: theme.radiusControl
         color: "white"
         border.color: theme.track
     }

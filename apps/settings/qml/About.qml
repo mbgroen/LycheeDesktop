@@ -11,7 +11,7 @@ SettingsPage {
             Text {
                 text: modelData.value
                 horizontalAlignment: Text.AlignRight
-                font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); color: theme.muted
+                font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.muted
             }
         }
     }

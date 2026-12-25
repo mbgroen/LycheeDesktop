@@ -52,7 +52,7 @@ A screen you plug in works at once, next to the others and with text of a fittin
 <!-- pages: accessibility -->
 Makes the computer easier to see, hear and type on.
 
-- **Seeing**: high contrast, larger text, a larger pointer, and a magnifier: hold **Super** (the Windows key) and scroll.
+- **Seeing**: high contrast, larger text, a larger pointer, and a magnifier: hold **Super** (the Windows key) and scroll. **Less motion** turns animations off.
 - **Listening**: the screen reader Orca reads aloud what you reach with Tab and the arrow keys. It is installed the first time you turn it on.
 - **Typing**: an on-screen keyboard; *sticky keys* let you press Shift, Ctrl or Alt before the other key instead of together; *slow keys* count a key only when you hold it a moment.
 

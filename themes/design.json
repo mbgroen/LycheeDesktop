@@ -1,0 +1,43 @@
+{
+  "about": "The design language of Lychee Desktop: every colour, letter size, corner and movement that is the same in all themes. Read by shell/Theme.qml, the apps and the login screen (apps/common/themes.py) and session/lychee-theme. A colour is [colour, part of the tint, how solid]: the tint is the soft accent in light mode and the accent in dark mode. See docs/technical-design.md, 3.6.",
+  "text": { "tiny": 12, "small": 13, "hint": 14, "body": 15, "large": 17, "title": 22, "display": 30 },
+  "radius": { "small": 10, "control": 14, "card": 18, "panel": 24 },
+  "height": { "compact": 32, "control": 40, "field": 44 },
+  "motion": { "fast": 120, "normal": 200, "slow": 320 },
+  "accents": {
+    "light": {},
+    "dark": { "soft": ["#1C1B2B", 0.68], "dark": ["#FFFFFF", 0.58] },
+    "light high": { "dark": ["#000000", 0.35] },
+    "dark high": { "soft": ["#000000", 0.65], "dark": ["#FFFFFF", 0.75] }
+  },
+  "colours": {
+    "light": {
+      "ink": ["#221C2B"], "muted": ["#5C5668"], "faint": ["#6B6577"], "disabled": ["#A5A0AF"],
+      "window": ["#FFFFFF", 0.42], "card": ["#FFFFFF"], "subtle": ["#F7F5F9", 0.35], "field": ["#F2F0F5", 0.35], "hover": ["#ECE9F0", 0.40],
+      "line": ["#E9E7EE", 0.40], "border": ["#DAD6E0", 0.25], "track": ["#CFCAD7", 0.15], "slider": ["#B7B2C2"],
+      "panel": ["#FFFFFF", 0.30, 0.97], "glass": ["#FFFFFF", 0.30, 0.88], "glassHover": ["#FFFFFF", 0, 0.96], "glassBorder": ["#FFFFFF", 0, 0.7],
+      "toast": ["#2A2235"], "alarm": ["#A32A2A"], "ok": ["#2A7553"], "warn": ["#8F5C0F"], "danger": ["#BF3333"], "okSoft": ["#DDF2E6"], "warnSoft": ["#FBF0DA"], "dangerSoft": ["#FBE3E3"]
+    },
+    "dark": {
+      "ink": ["#F1F0F5"], "muted": ["#BDBACA"], "faint": ["#A8A4B8"], "disabled": ["#76728A"],
+      "window": ["#1B1C2C", 0.06], "card": ["#282A3F", 0.06], "subtle": ["#2F3148", 0.06], "field": ["#34364E", 0.06], "hover": ["#3C3E58", 0.06],
+      "line": ["#3E405A", 0.04], "border": ["#4A4C68", 0.04], "track": ["#565874", 0.04], "slider": ["#66688A"],
+      "panel": ["#1F2032", 0.07, 0.97], "glass": ["#1F2032", 0.07, 0.86], "glassHover": ["#2F3148", 0.06, 0.95], "glassBorder": ["#FFFFFF", 0, 0.10],
+      "toast": ["#494B68"], "alarm": ["#A83333"], "ok": ["#7CCBA2"], "warn": ["#E5B566"], "danger": ["#F39A9A"], "okSoft": ["#1F4434"], "warnSoft": ["#4A3A1E"], "dangerSoft": ["#4D2428"]
+    },
+    "light high": {
+      "ink": ["#000000"], "muted": ["#2B2E3B"], "faint": ["#454959"], "disabled": ["#696D7E"],
+      "window": ["#FFFFFF"], "card": ["#FFFFFF"], "subtle": ["#F1F1F5"], "field": ["#E6E8EE"], "hover": ["#DFE1E8"],
+      "line": ["#6A6E80"], "border": ["#3A3D4B"], "track": ["#6A6E80"], "slider": ["#454959"],
+      "panel": ["#FFFFFF"], "glass": ["#FFFFFF"], "glassHover": ["#EDEEF3"], "glassBorder": ["#3A3D4B"],
+      "toast": ["#000000"], "alarm": ["#8E1F1F"], "ok": ["#14533A"], "warn": ["#6B4300"], "danger": ["#8E1F1F"], "okSoft": ["#DDF2E6"], "warnSoft": ["#FBF0DA"], "dangerSoft": ["#FBE3E3"]
+    },
+    "dark high": {
+      "ink": ["#FFFFFF"], "muted": ["#E3E5EE"], "faint": ["#C9CCDA"], "disabled": ["#9DA1B4"],
+      "window": ["#000000"], "card": ["#0B0C14"], "subtle": ["#14151F"], "field": ["#2A2C3C"], "hover": ["#2A2C3C"],
+      "line": ["#8F94AC"], "border": ["#C9CCDA"], "track": ["#7C8196"], "slider": ["#C9CCDA"],
+      "panel": ["#0B0C14"], "glass": ["#0B0C14"], "glassHover": ["#2A2C3C"], "glassBorder": ["#C9CCDA"],
+      "toast": ["#2A2C3C"], "alarm": ["#A32A2A"], "ok": ["#A6E3C3"], "warn": ["#FFD58A"], "danger": ["#FFB9B9"], "okSoft": ["#1F4434"], "warnSoft": ["#4A3A1E"], "dangerSoft": ["#4D2428"]
+    }
+  }
+}
