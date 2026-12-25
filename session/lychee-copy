@@ -244,7 +244,9 @@ def check_pc():
         if not (part["path"] == chain[1]["path"] or part.get("fstype") == "swap"
                 or (part.get("parttype") or "").lower() in (ESP, BIOS_BOOT)):
             raise Problem("others")       # perhaps another system
-    if not (os.path.isdir(GRUB) and all(map(shutil.which, ("grub-install", "update-grub", "update-initramfs", "unshare")))):
+    # "check" runs as the person, whose PATH has no /usr/sbin: look where the copy itself looks
+    tools = ("grub-install", "update-grub", "update-initramfs", "unshare")
+    if not (os.path.isdir(GRUB) and all(shutil.which(t, path=ENV["PATH"]) for t in tools)):
         raise Problem("layout")
 
 
