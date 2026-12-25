@@ -80,6 +80,8 @@ def look():
         del done[gone]
     wanted = choice()
     for drive in drives:
+        if drive["internal"]:            # not plugged in
+            continue
         if time.time() - drive["detected"] / 1e6 > FRESH:
             continue
         handled = done.setdefault(drive["id"], set())

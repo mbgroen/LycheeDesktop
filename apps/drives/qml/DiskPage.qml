@@ -3,7 +3,8 @@ import QtQuick.Controls.Basic
 import "../../common/qml"
 
 // One disk: how it is divided, what is on each partition, and what you can do with it.
-// Only a drive that the system does not use has an id, and buttons.
+// Only a drive that the system does not use has an id, and buttons. A built-in one
+// cannot be ejected.
 SettingsPage {
     id: page
 
@@ -54,6 +55,7 @@ SettingsPage {
             width: undefined
             text: page.doing === "format" ? qsTr("Formatting…")
                 : page.doing === "eject" ? qsTr("Writing the last files…")
+                : page.disk.internal ? qsTr("This disk is built into the computer. Formatting it erases everything on it, also another system such as Windows. You may be asked for your password.")
                 : page.mine ? qsTr("Eject a drive before you take it out, so everything is written to it.")
                 : page.disk.system ? qsTr("The computer runs from this disk, so here you can only look at it.")
                 : qsTr("This disk is built in or in use by the system, so here you can only look at it.")
@@ -78,7 +80,7 @@ SettingsPage {
                     kinds.forceActiveFocus();
                 }
             }
-            Btn { objectName: "eject"; label: qsTr("Eject"); onClicked: if (!page.working) drives.eject(page.disk.id) }
+            Btn { objectName: "eject"; visible: page.disk.internal !== true; label: qsTr("Eject"); onClicked: if (!page.working) drives.eject(page.disk.id) }
         }
     }
 

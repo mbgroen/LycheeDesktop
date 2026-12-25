@@ -2,7 +2,7 @@
 
 ## Hvad du ser
 <!-- pages: drives -->
-Til venstre står drevene i denne computer. **Tilsluttede drev** er USB-drev, USB-nøgler og hukommelseskort, som du kan tage ud eller formatere. **I denne computer** står de drev, der er indbygget, eller som systemet bruger: Du kan se på dem, men ikke ændre noget på dem her.
+Til venstre står computerens drev. **Tilsluttede drev** er de USB-drev, stik og hukommelseskort, du kan tage ud eller formatere. **I denne computer** står de drev, der er indbygget eller bruges af systemet. Et indbygget drev, som systemet ikke bruger, kan også åbnes, omdøbes og formateres; du kan blive bedt om adgangskoden, og det kan ikke skubbes ud. Et drev, systemet bruger, kan du kun se på.
 
 Til højre ser du, hvordan det valgte drev er inddelt, og for hver del navnet, den ledige plads og typen af filsystem.
 

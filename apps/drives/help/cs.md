@@ -2,7 +2,7 @@
 
 ## Co vidíte
 <!-- pages: drives -->
-Vlevo jsou disky tohoto počítače. **Připojené disky** jsou USB disky, flash disky a paměťové karty, které můžete vyjmout nebo naformátovat. **V tomto počítači** jsou disky vestavěné nebo používané systémem: můžete si je prohlédnout, ale nic na nich zde nezměníte.
+Vlevo jsou disky tohoto počítače. **Připojené disky** jsou USB disky, klíčenky a paměťové karty, které můžete vyjmout nebo formátovat. **V tomto počítači** jsou disky vestavěné nebo používané systémem. Vestavěný disk, který systém nepoužívá, lze také otevřít, přejmenovat a formátovat; můžete být požádáni o heslo a nelze ho vysunout. Disk, který systém používá, si můžete jen prohlížet.
 
 Vpravo vidíte, jak je vybraný disk rozdělen, a u každé části její název, volné místo a druh systému souborů.
 

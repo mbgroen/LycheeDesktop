@@ -17,7 +17,6 @@
   "The copy did not work: %s": "Kopírování se nezdařilo: %s",
   "On it now: %1.": "Nyní na něm: %1.",
   "Backup drive": "Disk pro zálohy",
-  "Connect a USB stick or disk. It is not the drive the computer starts from.": "Připojte flash disk nebo disk. Ne ten, ze kterého počítač startuje.",
   "%1 is not connected.": "%1 není připojeno.",
   "Your home folder goes into the folder “Lychee backup” on it.": "Domovská složka se uloží do složky „Lychee backup“.",
   "Choose a drive": "Vyberte disk",
@@ -64,5 +63,11 @@
   "To start from it, choose the SSD or USB drive under Try first in Settings → Startup and restart, or switch the computer off and take the SD card out.": "Ke startu z ní zvolte SSD nebo USB disk v „Zkusit nejdřív“ v Nastavení → Spouštění a restartujte, nebo počítač vypněte a vyjměte kartu SD.",
   "To start from it, restart and open the start menu of the computer itself, often with F12, F11, F8 or Esc, and choose the disk there. In another computer it starts by itself when it is the only disk.": "Ke startu z ní restartujte, otevřete startovací nabídku samotného počítače, často klávesou F12, F11, F8 nebo Esc, a vyberte tam disk. V jiném počítači se spustí sama, pokud je to jediný disk.",
   "Too small: your system needs a disk of at least %1.": "Příliš malý: váš systém potřebuje disk o velikosti alespoň %1.",
-  "Use the copy in": "Použít kopii v"
+  "Use the copy in": "Použít kopii v",
+  "%s, built in": "%s, vestavěný",
+  "built in": "vestavěný",
+  "Your home folder is backed up.": "Domovská složka je zálohovaná.",
+  "Your files are back.": "Vaše soubory jsou zpět.",
+  "Connect a USB stick or disk, or use a second disk in the computer. The disk the computer starts from cannot be chosen.": "Připojte USB klíčenku nebo disk, nebo použijte druhý disk v počítači. Disk, ze kterého počítač startuje, vybrat nelze.",
+  "This disk is inside the computer: if the computer breaks or is stolen, the backup is lost too.": "Tento disk je uvnitř počítače: když se počítač porouchá nebo ho někdo ukradne, přijdete i o zálohu."
 }

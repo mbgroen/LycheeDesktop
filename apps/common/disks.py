@@ -48,6 +48,9 @@ def disk_kind(dev):
     return "other"
 
 
+INTERNAL = ("nvme", "ssd", "hdd", "disk")      # kinds of disk that are built into the computer
+
+
 def family(dev):
     """A disk or a partition with everything on it: an encrypted disk has its system one deeper."""
     return [dev] + [d for child in dev.get("children") or [] for d in family(child)]

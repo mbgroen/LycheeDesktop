@@ -44,5 +44,7 @@
   "Settings": "Nastavení",
   "When you plug in a drive…": "Po připojení disku…",
   "System": "Systém",
-  "read-only": "jen pro čtení"
+  "read-only": "jen pro čtení",
+  "This disk is built into the computer. Formatting it erases everything on it, also another system such as Windows. You may be asked for your password.": "Tento disk je vestavěný v počítači. Formátování na něm smaže vše, i jiný systém, například Windows. Můžete být požádáni o heslo.",
+  "Built in": "Vestavěný"
 }

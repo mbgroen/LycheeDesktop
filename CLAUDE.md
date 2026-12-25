@@ -93,6 +93,7 @@ A feature is not finished until its documentation is, in the same pull request:
   runs a real automatic update (asks for the sudo password).
 - `tools/apps-test.sh` checks with apt dry runs that `lychee-desktop`, `lychee-pi` and `lychee-apps` install
   and upgrade with every way to update, without losing anything (under a minute); `… real` updates the Pi for real (sudo: Terminal tab).
+- `tools/backup-helper-test.sh` tests the helper of the home folder backup on a file that acts as a disk, in a container on this Mac (Docker must run; no password).
 - `tools/share-test.sh` tests sharing folders with the real Samba and a test person
   (asks for the sudo password: run it in a Terminal tab).
 - `tools/firewall-test.sh [basic|switches|outside|others]` tests the firewall in containers of its own on this Mac (Docker must run; half a minute, no password).

@@ -44,5 +44,7 @@
   "Settings": "Asetukset",
   "When you plug in a drive…": "Kun liität aseman…",
   "System": "Järjestelmä",
-  "read-only": "vain luku"
+  "read-only": "vain luku",
+  "This disk is built into the computer. Formatting it erases everything on it, also another system such as Windows. You may be asked for your password.": "Tämä levy on asennettu tietokoneeseen. Alustaminen poistaa siltä kaiken, myös toisen järjestelmän, kuten Windowsin. Sinulta voidaan kysyä salasanaa.",
+  "Built in": "Sisäinen"
 }

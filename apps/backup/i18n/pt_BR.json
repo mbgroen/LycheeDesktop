@@ -17,7 +17,6 @@
   "The copy did not work: %s": "A cópia falhou: %s",
   "On it now: %1.": "Contém agora: %1.",
   "Backup drive": "Unidade de cópia",
-  "Connect a USB stick or disk. It is not the drive the computer starts from.": "Conecte um pen drive ou disco USB. Não pode ser a unidade de onde o computador inicia.",
   "%1 is not connected.": "%1 não está conectado.",
   "Your home folder goes into the folder “Lychee backup” on it.": "A sua pasta pessoal vai para a pasta “Lychee backup” na unidade.",
   "Choose a drive": "Escolher uma unidade",
@@ -64,5 +63,11 @@
   "To start from it, choose the SSD or USB drive under Try first in Settings → Startup and restart, or switch the computer off and take the SD card out.": "Para iniciar dela, escolha o SSD ou USB em “Experimentar primeiro” em Configurações → Inicialização e reinicie, ou desligue o computador e retire o cartão SD.",
   "To start from it, restart and open the start menu of the computer itself, often with F12, F11, F8 or Esc, and choose the disk there. In another computer it starts by itself when it is the only disk.": "Para iniciar dela, reinicie, abra o menu de inicialização do próprio computador, muitas vezes com F12, F11, F8 ou Esc, e escolha o disco ali. Em outro computador ela inicia sozinha se for o único disco.",
   "Too small: your system needs a disk of at least %1.": "Pequeno demais: seu sistema precisa de um disco de pelo menos %1.",
-  "Use the copy in": "Usar a cópia em"
+  "Use the copy in": "Usar a cópia em",
+  "%s, built in": "%s, interno",
+  "built in": "interno",
+  "Your home folder is backed up.": "Sua pasta pessoal foi copiada.",
+  "Your files are back.": "Seus arquivos voltaram.",
+  "Connect a USB stick or disk, or use a second disk in the computer. The disk the computer starts from cannot be chosen.": "Conecte um pendrive ou disco USB, ou use um segundo disco do computador. Não é possível escolher o disco de onde o computador inicia.",
+  "This disk is inside the computer: if the computer breaks or is stolen, the backup is lost too.": "Este disco fica dentro do computador: se o computador quebrar ou for roubado, a cópia também se perde."
 }

@@ -2,7 +2,7 @@
 
 ## Co widać
 <!-- pages: drives -->
-Po lewej są dyski tego komputera. **Podłączone dyski** to dyski USB, pendrive’y i karty pamięci, które można wyjąć lub sformatować. **W tym komputerze** są dyski wbudowane lub używane przez system: można je obejrzeć, ale nic na nich tutaj nie zmienisz.
+Po lewej są dyski tego komputera. **Podłączone dyski** to dyski USB, pendrive'y i karty pamięci, które można wyjąć lub sformatować. **W tym komputerze** są dyski wbudowane lub używane przez system. Wbudowany dysk, którego system nie używa, też można otworzyć, zmienić mu nazwę i sformatować; może pojawić się prośba o hasło, a dysku nie da się wysunąć. Dysk używany przez system można tylko oglądać.
 
 Po prawej widać, jak podzielony jest wybrany dysk, a dla każdej części jej nazwę, wolne miejsce i rodzaj systemu plików.
 

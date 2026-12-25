@@ -2,7 +2,7 @@
 
 ## Cosa vedi
 <!-- pages: drives -->
-A sinistra ci sono i dischi di questo computer. **Unità collegate** sono le unità USB, chiavette e schede che puoi togliere o formattare. **In questo computer** ci sono i dischi interni o usati dal sistema: puoi guardarli, ma qui non si può cambiare nulla.
+A sinistra ci sono i dischi di questo computer. **Unità collegate** sono i dischi USB, le chiavette e le schede di memoria che puoi estrarre o formattare. **In questo computer** ci sono i dischi interni o usati dal sistema. Anche un disco interno che il sistema non usa si può aprire, rinominare e formattare; potrebbe essere chiesta la password e non si può espellere. Un disco usato dal sistema si può solo guardare.
 
 A destra vedi com'è diviso il disco scelto e, per ogni parte, il nome, lo spazio libero e il tipo di file system.
 

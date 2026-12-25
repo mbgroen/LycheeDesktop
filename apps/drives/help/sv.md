@@ -2,7 +2,7 @@
 
 ## Vad du ser
 <!-- pages: drives -->
-Till vänster finns diskarna i den här datorn. **Anslutna diskar** är USB-diskar, USB-minnen och minneskort som du kan ta ut eller formatera. **I den här datorn** finns diskarna som är inbyggda eller som systemet använder: du kan titta på dem, men inte ändra något på dem här.
+Till vänster finns datorns diskar. **Anslutna diskar** är USB-diskar, minnen och minneskort som du kan ta ut eller formatera. **I den här datorn** finns diskar som är inbyggda eller används av systemet. En inbyggd disk som systemet inte använder kan också öppnas, byta namn och formateras; du kan bli ombedd att ange lösenordet, och den kan inte matas ut. En disk som systemet använder går bara att titta på.
 
 Till höger ser du hur den valda disken är indelad, och för varje del namnet, ledigt utrymme och typen av filsystem.
 

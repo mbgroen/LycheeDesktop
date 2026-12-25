@@ -2,7 +2,7 @@
 
 ## Was Sie sehen
 <!-- pages: drives -->
-Links stehen die Datenträger dieses Computers. **Angeschlossene Laufwerke** sind USB-Laufwerke, Sticks und Speicherkarten, die Sie abziehen oder formatieren können. **In diesem Computer** sind die Datenträger, die eingebaut sind oder die das System verwendet: Sie können sie ansehen, aber hier nichts daran ändern.
+Links stehen die Datenträger dieses Computers. **Angeschlossene Laufwerke** sind die USB-Festplatten, Sticks und Speicherkarten, die Sie entfernen oder formatieren können. **In diesem Computer** stehen die Datenträger, die eingebaut sind oder die das System verwendet. Eine eingebaute Festplatte, die das System nicht verwendet, lässt sich ebenfalls öffnen, umbenennen und formatieren; eventuell wird nach Ihrem Passwort gefragt, und auswerfen lässt sie sich nicht. Einen Datenträger, den das System verwendet, können Sie nur ansehen.
 
 Rechts sehen Sie, wie der gewählte Datenträger aufgeteilt ist, und für jeden Teil den Namen, den freien Platz und die Art des Dateisystems.
 

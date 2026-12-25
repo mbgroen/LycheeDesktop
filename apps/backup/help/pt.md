@@ -7,6 +7,7 @@ Na pasta pessoal estão os seus documentos, imagens, música e as definições d
 - Os ficheiros removidos saem também da cópia. Os temporários e o lixo são ignorados.
 - **Restaurar…** recupera ficheiros. Os mais recentes no computador mantêm-se e nada é removido.
 - Clique em **Ejetar** antes de retirar a unidade.
+- Também pode escolher um segundo disco interno. Atenção: se o computador avariar ou for roubado, essa cópia também se perde.
 
 ## Copiar o sistema completo
 <!-- pages: system -->

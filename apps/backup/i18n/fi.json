@@ -17,7 +17,6 @@
   "The copy did not work: %s": "Kopiointi ei onnistunut: %s",
   "On it now: %1.": "Nyt siinä: %1.",
   "Backup drive": "Varmuuskopioasema",
-  "Connect a USB stick or disk. It is not the drive the computer starts from.": "Liitä USB-tikku tai levy. Se ei saa olla asema, jolta tietokone käynnistyy.",
   "%1 is not connected.": "%1 ei ole yhdistetty.",
   "Your home folder goes into the folder “Lychee backup” on it.": "Kotikansiosi menee sen kansioon ”Lychee backup”.",
   "Choose a drive": "Valitse asema",
@@ -64,5 +63,11 @@
   "To start from it, choose the SSD or USB drive under Try first in Settings → Startup and restart, or switch the computer off and take the SD card out.": "Käynnistä siitä valitsemalla SSD- tai USB-asema kohdassa Asetukset → Käynnistys → Kokeile ensin ja käynnistä uudelleen, tai sammuta tietokone ja ota SD-kortti pois.",
   "To start from it, restart and open the start menu of the computer itself, often with F12, F11, F8 or Esc, and choose the disk there. In another computer it starts by itself when it is the only disk.": "Käynnistä siitä käynnistämällä uudelleen, avaamalla tietokoneen oma käynnistysvalikko, usein F12, F11, F8 tai Esc, ja valitsemalla levy siellä. Toisessa tietokoneessa se käynnistyy itsestään, jos se on ainoa levy.",
   "Too small: your system needs a disk of at least %1.": "Liian pieni: järjestelmäsi tarvitsee vähintään %1:n levyn.",
-  "Use the copy in": "Käytä kopiota"
+  "Use the copy in": "Käytä kopiota",
+  "%s, built in": "%s, sisäinen",
+  "built in": "sisäinen",
+  "Your home folder is backed up.": "Kotikansiosi on varmuuskopioitu.",
+  "Your files are back.": "Tiedostosi ovat palanneet.",
+  "Connect a USB stick or disk, or use a second disk in the computer. The disk the computer starts from cannot be chosen.": "Liitä USB-tikku tai -levy, tai käytä tietokoneen toista levyä. Levyä, jolta tietokone käynnistyy, ei voi valita.",
+  "This disk is inside the computer: if the computer breaks or is stolen, the backup is lost too.": "Tämä levy on tietokoneen sisällä: jos tietokone rikkoutuu tai varastetaan, myös varmuuskopio menetetään."
 }

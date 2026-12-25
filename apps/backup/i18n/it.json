@@ -17,7 +17,6 @@
   "The copy did not work: %s": "Copia non riuscita: %s",
   "On it now: %1.": "Ora contiene: %1.",
   "Backup drive": "Unità di backup",
-  "Connect a USB stick or disk. It is not the drive the computer starts from.": "Collega una chiavetta o un disco USB. Non quello da cui si avvia il computer.",
   "%1 is not connected.": "%1 non è collegato.",
   "Your home folder goes into the folder “Lychee backup” on it.": "La cartella personale va nella cartella «Lychee backup» sull'unità.",
   "Choose a drive": "Scegli un'unità",
@@ -64,5 +63,11 @@
   "To start from it, choose the SSD or USB drive under Try first in Settings → Startup and restart, or switch the computer off and take the SD card out.": "Per avviarla, scegli l'SSD o USB in «Prova prima» in Impostazioni → Avvio e riavvia, o spegni il computer e togli la scheda SD.",
   "To start from it, restart and open the start menu of the computer itself, often with F12, F11, F8 or Esc, and choose the disk there. In another computer it starts by itself when it is the only disk.": "Per avviarla, riavvia, apri il menu di avvio del computer stesso, spesso con F12, F11, F8 o Esc, e scegli lì il disco. In un altro computer parte da solo se è l'unico disco.",
   "Too small: your system needs a disk of at least %1.": "Troppo piccolo: il tuo sistema ha bisogno di un disco di almeno %1.",
-  "Use the copy in": "Usa la copia in"
+  "Use the copy in": "Usa la copia in",
+  "%s, built in": "%s, interno",
+  "built in": "interno",
+  "Your home folder is backed up.": "La cartella personale è stata salvata.",
+  "Your files are back.": "I tuoi file sono tornati.",
+  "Connect a USB stick or disk, or use a second disk in the computer. The disk the computer starts from cannot be chosen.": "Collega una chiavetta o un disco USB, oppure usa un secondo disco del computer. Il disco da cui si avvia il computer non si può scegliere.",
+  "This disk is inside the computer: if the computer breaks or is stolen, the backup is lost too.": "Questo disco è dentro il computer: se il computer si guasta o viene rubato, si perde anche il backup."
 }

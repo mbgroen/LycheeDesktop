@@ -81,12 +81,17 @@ def walk(app, engine):
 
     def mouse():
         check("the drives you can take out come first, then the system",
-              [d["device"] for d in model.property("disks")], ["/dev/sda", "/dev/sdb", "/dev/mmcblk0", "/dev/nvme0n1"])
+              [d["device"] for d in model.property("disks")], ["/dev/sda", "/dev/sdb", "/dev/mmcblk0", "/dev/sdc", "/dev/nvme0n1"])
         for device, buttons in (("/dev/mmcblk0", 0), ("/dev/nvme0n1", 0), ("/dev/sdb", 1)):
             click("disk-" + device)
             check(f"{device}: buttons only on a drive the system does not use",
                   [len(items(n)) for n in ("eject", "format")] + [len(items("open")) > 0, len(items("rename")) > 0], [buttons] * 2 + [bool(buttons)] * 2)
             picture(device[5:])
+        click("disk-/dev/sdc")
+        check("/dev/sdc: a built-in disk can be formatted and renamed, not ejected",
+              [len(items(n)) for n in ("eject", "format", "rename", "open")], [0, 1, 1, 1])
+        picture("sdc")
+        click("disk-/dev/sdb")
         click("open", 1)
         idle()
         check("Open is for the second partition", started[-1][0], "pcmanfm")

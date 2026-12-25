@@ -44,5 +44,7 @@
   "Settings": "Inställningar",
   "When you plug in a drive…": "När du ansluter en disk…",
   "System": "System",
-  "read-only": "skrivskyddad"
+  "read-only": "skrivskyddad",
+  "This disk is built into the computer. Formatting it erases everything on it, also another system such as Windows. You may be asked for your password.": "Den här disken är inbyggd i datorn. Formatering raderar allt på den, även ett annat system som Windows. Du kan bli ombedd att ange ditt lösenord.",
+  "Built in": "Inbyggd"
 }

@@ -17,7 +17,6 @@
   "The copy did not work: %s": "La copia ha fallado: %s",
   "On it now: %1.": "Ahora contiene: %1.",
   "Backup drive": "Unidad de copia",
-  "Connect a USB stick or disk. It is not the drive the computer starts from.": "Conecta un USB o un disco. No puede ser la unidad desde la que arranca el ordenador.",
   "%1 is not connected.": "%1 no está conectado.",
   "Your home folder goes into the folder “Lychee backup” on it.": "Tu carpeta personal va a la carpeta «Lychee backup» de la unidad.",
   "Choose a drive": "Elige una unidad",
@@ -64,5 +63,11 @@
   "To start from it, choose the SSD or USB drive under Try first in Settings → Startup and restart, or switch the computer off and take the SD card out.": "Para arrancar de ella, elige el SSD o USB en «Probar primero» en Ajustes → Arranque y reinicia, o apaga el ordenador y saca la tarjeta SD.",
   "To start from it, restart and open the start menu of the computer itself, often with F12, F11, F8 or Esc, and choose the disk there. In another computer it starts by itself when it is the only disk.": "Para arrancar de ella, reinicia, abre el menú de arranque del propio ordenador, a menudo con F12, F11, F8 o Esc, y elige allí el disco. En otro ordenador arranca solo si es el único disco.",
   "Too small: your system needs a disk of at least %1.": "Demasiado pequeño: tu sistema necesita un disco de al menos %1.",
-  "Use the copy in": "Usar la copia en"
+  "Use the copy in": "Usar la copia en",
+  "%s, built in": "%s, integrado",
+  "built in": "integrado",
+  "Your home folder is backed up.": "Se ha hecho la copia de tu carpeta personal.",
+  "Your files are back.": "Tus archivos han vuelto.",
+  "Connect a USB stick or disk, or use a second disk in the computer. The disk the computer starts from cannot be chosen.": "Conecta una memoria o disco USB, o usa un segundo disco del equipo. No se puede elegir el disco desde el que arranca el equipo.",
+  "This disk is inside the computer: if the computer breaks or is stolen, the backup is lost too.": "Este disco está dentro del equipo: si el equipo se estropea o lo roban, también se pierde la copia."
 }

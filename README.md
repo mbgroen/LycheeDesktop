@@ -60,7 +60,7 @@ Internet radio, the music in your Music folder and the music on media servers in
 
 ### Backup
 
-**Home folder** copies your files to a USB drive and brings them back. **Whole system** copies everything to another disk that the computer can start from: to move to a larger or faster disk, for example from an SD card to an SSD, or to have a spare one. It works on a Raspberry Pi and on a PC that starts with UEFI, also with Secure Boot. You see the maker, the size and the contents of every disk, a disk that is too small or in use cannot be chosen, and nothing is erased without your password. What cannot be copied (yet) is in [its help](apps/backup/help/en.md).
+**Home folder** copies your files to a USB drive or a second disk in the computer and brings them back. **Whole system** copies everything to another disk that the computer can start from: to move to a larger or faster disk, for example from an SD card to an SSD, or to have a spare one. It works on a Raspberry Pi and on a PC that starts with UEFI, also with Secure Boot. You see the maker, the size and the contents of every disk, a disk that is too small or in use cannot be chosen, and nothing is erased without your password. What cannot be copied (yet) is in [its help](apps/backup/help/en.md).
 
 | Home folder | Whole system |
 |---|---|
@@ -68,7 +68,7 @@ Internet radio, the music in your Music folder and the music on media servers in
 
 ### Drives
 
-Every disk, USB drive, stick and memory card of the computer: how it is divided, what is on it and how much space is free. Open, eject, rename or format the drives you plug in; renaming keeps your files, and formatting first shows the maker, the size and what is on the drive. The disks the computer itself uses can only be looked at. Disks that keep an eye on themselves (SMART) also tell their health.
+Every disk, USB drive, stick and memory card of the computer: how it is divided, what is on it and how much space is free. Open, eject, rename or format the drives you plug in; renaming keeps your files, and formatting first shows the maker, the size and what is on the drive. A second disk built into the computer can be opened, renamed and formatted too, after your password. The disks the computer itself uses can only be looked at. Disks that keep an eye on themselves (SMART) also tell their health.
 
 | A drive | Formatting |
 |---|---|

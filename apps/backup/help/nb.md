@@ -7,6 +7,7 @@ I hjemmemappen ligger dokumentene, bildene, musikken og innstillingene for appen
 - Filer du har fjernet, fjernes også fra kopien. Midlertidige filer og papirkurven hoppes over.
 - **Gjenopprett…** henter filer tilbake. Nyere filer på datamaskinen beholdes, og ingenting fjernes.
 - **Løs ut** disken før du tar den ut.
+- Du kan også velge en annen, innebygd disk. Merk: blir datamaskinen ødelagt eller stjålet, går også den kopien tapt.
 
 ## Kopiere hele systemet
 <!-- pages: system -->

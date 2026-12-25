@@ -17,7 +17,6 @@
   "The copy did not work: %s": "Kopieringen gikk ikke: %s",
   "On it now: %1.": "På den nå: %1.",
   "Backup drive": "Disk for sikkerhetskopi",
-  "Connect a USB stick or disk. It is not the drive the computer starts from.": "Koble til en USB-pinne eller disk. Ikke den datamaskinen starter fra.",
   "%1 is not connected.": "%1 er ikke tilkoblet.",
   "Your home folder goes into the folder “Lychee backup” on it.": "Hjemmemappen din havner i mappen «Lychee backup» på den.",
   "Choose a drive": "Velg en disk",
@@ -64,5 +63,11 @@
   "To start from it, choose the SSD or USB drive under Try first in Settings → Startup and restart, or switch the computer off and take the SD card out.": "For å starte fra den, velg SSD eller USB-disk under Prøv først i Innstillinger → Oppstart og start på nytt, eller slå av datamaskinen og ta ut SD-kortet.",
   "To start from it, restart and open the start menu of the computer itself, often with F12, F11, F8 or Esc, and choose the disk there. In another computer it starts by itself when it is the only disk.": "For å starte fra den, start på nytt, åpne startmenyen til selve datamaskinen, ofte med F12, F11, F8 eller Esc, og velg disken der. I en annen datamaskin starter den av seg selv når den er den eneste disken.",
   "Too small: your system needs a disk of at least %1.": "For liten: systemet ditt trenger en disk på minst %1.",
-  "Use the copy in": "Bruk kopien i"
+  "Use the copy in": "Bruk kopien i",
+  "%s, built in": "%s, innebygd",
+  "built in": "innebygd",
+  "Your home folder is backed up.": "Hjemmemappen din er sikkerhetskopiert.",
+  "Your files are back.": "Filene dine er tilbake.",
+  "Connect a USB stick or disk, or use a second disk in the computer. The disk the computer starts from cannot be chosen.": "Koble til en USB-pinne eller -disk, eller bruk en annen disk i datamaskinen. Disken datamaskinen starter fra, kan ikke velges.",
+  "This disk is inside the computer: if the computer breaks or is stolen, the backup is lost too.": "Denne disken står i datamaskinen: blir maskinen ødelagt eller stjålet, går også sikkerhetskopien tapt."
 }
