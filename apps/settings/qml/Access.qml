@@ -119,7 +119,7 @@ SettingsPage {
                 spacing: 8
                 Seg {
                     anchors.verticalCenter: parent.verticalCenter
-                    width: Math.round(230 * Math.max(1, theme.textScale))
+                    width: Math.max(Math.round(230 * Math.max(1, theme.textScale)), implicitWidth)
                     options: [{ value: "read", label: qsTr("Look only") }, { value: "write", label: qsTr("Change files") }]
                     value: modelData.write ? "write" : "read"
                     onPicked: v => { if (v !== value) sharing.setWrite(modelData.name, v === "write"); }

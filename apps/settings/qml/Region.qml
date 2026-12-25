@@ -26,7 +26,7 @@ SettingsPage {
         title: qsTr("Clock")
         hint: qsTr("Your language writes the time as %1.").arg(formats.localeHour12 ? "2:30 PM" : "14:30")
         Seg {
-            width: 330
+            width: Math.max(330, implicitWidth)
             options: [{ value: "auto", label: qsTr("Automatic") }, { value: "24", label: qsTr("24-hour") },
                       { value: "12", label: qsTr("12-hour") }]
             value: formats.values.clock

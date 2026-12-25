@@ -29,7 +29,7 @@ SettingsPage {
         title: qsTr("Double-click speed")
         hint: qsTr("How quickly two clicks must follow each other.")
         Seg {
-            width: 280
+            width: Math.max(280, implicitWidth)
             value: String(val("doubleClickTime", 500))
             options: [{ value: "700", label: qsTr("Slow") }, { value: "500", label: qsTr("Normal") }, { value: "350", label: qsTr("Fast") }]
             onPicked: x => input.set("doubleClickTime", parseInt(x))
@@ -49,7 +49,7 @@ SettingsPage {
         title: qsTr("Pointer size")
         hint: qsTr("Fully used after logging out and in again.")
         Seg {
-            width: 280
+            width: Math.max(280, implicitWidth)
             value: String(val("cursorSize", 24))
             options: [{ value: "24", label: qsTr("Normal") }, { value: "32", label: qsTr("Large") }, { value: "48", label: qsTr("Larger") }]
             onPicked: x => input.set("cursorSize", parseInt(x))
@@ -94,7 +94,7 @@ SettingsPage {
         title: qsTr("Right-click")
         hint: qsTr("How you right-click by pressing the touchpad down.")
         Seg {
-            width: 280
+            width: Math.max(280, implicitWidth)
             value: val("clickMethod", "clickfinger")
             options: [{ value: "clickfinger", label: qsTr("Two fingers") }, { value: "buttonAreas", label: qsTr("Bottom right") }]
             onPicked: x => input.set("clickMethod", x)
@@ -110,7 +110,7 @@ SettingsPage {
         visible: computer.has.touchpad
         title: qsTr("Scrolling speed")
         Seg {
-            width: 280
+            width: Math.max(280, implicitWidth)
             value: String(val("scrollSpeed", 1))
             options: [{ value: "0.5", label: qsTr("Slow") }, { value: "1", label: qsTr("Normal") }, { value: "2", label: qsTr("Fast") }]
             onPicked: x => input.set("scrollSpeed", parseFloat(x))
@@ -138,7 +138,7 @@ SettingsPage {
         title: qsTr("Repeat delay")
         hint: qsTr("How long you hold a key before it repeats.")
         Seg {
-            width: 280
+            width: Math.max(280, implicitWidth)
             value: String(val("repeatDelay", 600))
             options: [{ value: "300", label: qsTr("Short") }, { value: "600", label: qsTr("Normal") }, { value: "900", label: qsTr("Long") }]
             onPicked: x => input.set("repeatDelay", parseInt(x))
@@ -148,7 +148,7 @@ SettingsPage {
         title: qsTr("Repeat speed")
         hint: qsTr("How fast a held key repeats.")
         Seg {
-            width: 280
+            width: Math.max(280, implicitWidth)
             value: String(val("repeatRate", 25))
             options: [{ value: "15", label: qsTr("Slow") }, { value: "25", label: qsTr("Normal") }, { value: "40", label: qsTr("Fast") }]
             onPicked: x => input.set("repeatRate", parseInt(x))

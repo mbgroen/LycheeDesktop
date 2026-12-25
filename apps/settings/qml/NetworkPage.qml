@@ -263,7 +263,7 @@ SettingsPage {
             Setting {
                 title: qsTr("Address")
                 Seg {
-                    width: 260
+                    width: Math.max(260, implicitWidth)
                     options: [{ value: "auto", label: qsTr("Automatic") }, { value: "manual", label: qsTr("Manual") }]
                     value: fixed.manual ? "manual" : "auto"
                     onPicked: v => { fixed.manual = v === "manual"; fixed.confirm = false; }
