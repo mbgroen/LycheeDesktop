@@ -37,8 +37,10 @@ Singleton {
     // - Zutty (a terminal that needs a screen with OpenGL), Run (gui-runcmd: Compass
     //   runs commands), the settings of Mousepad (they are in its own menu),
     //   ImageMagick's viewer (opens with a file, not on its own)
+    // - GNOME Disks (not installed by us): the app Drives does this, and both are
+    //   called the same in several languages ("Schijven" in Dutch)
     readonly property var hidden: ["qt5ct", "qt6ct", "obconf", "lxsession-default-apps", "lxsession-edit",
-        "lxrandr", "pishutdown", "zutty", "gui-runcmd", "org.xfce.mousepad-settings",
+        "lxrandr", "pishutdown", "zutty", "gui-runcmd", "org.xfce.mousepad-settings", "org.gnome.DiskUtility",
         "display-im7.q16", "display-im6.q16", "lxappearance", "lxinput"]
     function isHidden(id) { return hidden.includes(id) || missing.includes(id) || useless.includes(id); }
 
