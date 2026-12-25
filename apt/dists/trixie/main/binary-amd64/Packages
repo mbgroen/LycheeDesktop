@@ -1,32 +1,5 @@
 Package: lychee-apps
 Architecture: all
-Version: 1.12.0~202612240948.eb62732
-Priority: optional
-Section: metapackages
-Maintainer: Lychee Desktop <46729648+mbgroen@users.noreply.github.com>
-Installed-Size: 24
-Recommends: chromium,
- rpi-chromium-mods,
- mousepad,
- vlc,
- geany | code
-Filename: pool/main/l/lychee-desktop/lychee-apps_1.12.0~202612240948.eb62732_all.deb
-Size: 1628
-MD5sum: 9aa45f956432f1331ebc7aa9f7fe5067
-SHA1: 111406616ad1118dcdee1ac7e2a174b393d9b458
-SHA256: 31df9ca1595afff216751f38d949730a79a673abe3e7c668c7a348770a1a5347
-SHA512: f039739f43d58f5eff91139286308114be0393d222a9cef1cf75c6aea63d6503cf785567aaaf936b6b1fc8725a092acc3aa199231f7db424697f1510ec866dc8
-Homepage: https://github.com/mbgroen/LycheeDesktop
-Description: basic apps for Lychee Desktop
- The web browser (Chromium), text editor (Mousepad), media player (VLC) and
- code editor (Geany, or Visual Studio Code) that Lychee Desktop comes with.
- Files and the terminal come with the desktop itself.
- .
- This package holds nothing itself. The apps are recommendations, so each one
- can be removed without taking the others away.
-
-Package: lychee-apps
-Architecture: all
 Version: 1.14.0~202612241044.6946ce6
 Priority: optional
 Section: metapackages
@@ -133,96 +106,32 @@ Description: basic apps for Lychee Desktop
  This package holds nothing itself. The apps are recommendations, so each one
  can be removed without taking the others away.
 
-Package: lychee-desktop
+Package: lychee-apps
 Architecture: all
-Version: 1.12.0~202612240948.eb62732
+Version: 2.0.0~~rc8~202612252233.713b2ca
 Priority: optional
-Section: x11
+Section: metapackages
 Maintainer: Lychee Desktop <46729648+mbgroen@users.noreply.github.com>
-Installed-Size: 3992
-Depends: lychee-pi (= 1.12.0~202612240948.eb62732) | lychee-pc (= 1.12.0~202612240948.eb62732),
- quickshell (>= 0.3),
- labwc,
- xwayland,
- x11-xserver-utils,
- kanshi,
- wlr-randr,
- swayidle,
- wlopm,
- lxsession,
- qt5ct,
- qt6ct,
- wayvnc,
- lightdm,
- sudo,
- rsync,
- libglib2.0-bin,
- libnotify-bin,
- xdg-user-dirs,
- xdg-utils,
- xdg-desktop-portal-gtk,
- shared-mime-info,
- udisks2,
- dosfstools,
- e2fsprogs,
- fdisk,
- exfatprogs,
- network-manager,
- bluez,
- brightness-udev,
- wireplumber,
- pipewire-pulse,
- pulseaudio-utils,
- sound-theme-freedesktop,
- qrencode,
- grim,
- fonts-inter,
- fonts-dejavu-core,
- python3,
- python3-pyside6.qtquick,
- python3-pyside6.qtqml,
- python3-pyside6.qtgui,
- python3-gi,
- gir1.2-gstreamer-1.0,
- gstreamer1.0-plugins-base,
- gstreamer1.0-plugins-good,
- gstreamer1.0-pipewire,
- python3-mutagen,
- gir1.2-lightdm-1,
- appstream,
- python3-yaml
-Recommends: gstreamer1.0-libav,
- gstreamer1.0-plugins-bad,
- cups,
- cups-client,
- cups-ipp-utils,
- avahi-daemon,
- ipp-usb,
- geary,
- gnome-calendar,
- wvkbd,
- lychee-apps
-Suggests: chromium,
+Installed-Size: 24
+Recommends: chromium,
  rpi-chromium-mods,
  mousepad,
  vlc,
  geany | code
-Filename: pool/main/l/lychee-desktop/lychee-desktop_1.12.0~202612240948.eb62732_all.deb
-Size: 1958300
-MD5sum: a447556aa68d172bcd8e94027cd49890
-SHA1: a0dd85cfa9c8cb98bd331c836e929397ecf58799
-SHA256: 48830776e379064ec4b4076dda86eba1427cce5b752216238a8a7613f509feee
-SHA512: dc10acaa87dcd6fa8116e70cf915347d821f4f25690ae8150718b7bd4f3e4f5ef0a6c7b08702afe9f1dc55534a9bd0b0f7f6fbc355f17e77cc666bfc84390925
+Filename: pool/main/l/lychee-desktop/lychee-apps_2.0.0~~rc8~202612252233.713b2ca_all.deb
+Size: 1632
+MD5sum: 5afa6587a935f057bc6981361ab16ed0
+SHA1: 1682fbeba558ea4b45f19cd96001bffdf1e85cb9
+SHA256: eb84589b244bbe040bad36254090ec12b43387b6a742157c04ce73ff151a9bb6
+SHA512: 51f70b61d362f08439105cba4c7fdcdf27b0e24f328b95d46fd709f5d32824cf1d64a2563ba1efbafcd28928ca9f0fba0d6c01bd737b3b0f834483598673a4b0
 Homepage: https://github.com/mbgroen/LycheeDesktop
-Description: Lychee Desktop, a playful desktop for Raspberry Pi OS Lite and Debian
- A desktop for the Raspberry Pi 4 and newer, and for PCs (beta): the labwc window manager with
- Lychee Shell (top bar, Dock, Compass, quick panel and notifications),
- five colour themes for the shell, window frames and apps, and apps of its
- own: Settings, Market and Music. The package lychee-pi adds what only a
- Raspberry Pi has, lychee-pc what a PC needs.
+Description: basic apps for Lychee Desktop
+ The web browser (Chromium), text editor (Mousepad), media player (VLC) and
+ code editor (Geany, or Visual Studio Code) that Lychee Desktop comes with.
+ Files and the terminal come with the desktop itself.
  .
- Made for Raspberry Pi OS Lite and for Debian 13 without a desktop: it brings
- what it needs, becomes the desktop of the computer and starts after the next restart.
+ This package holds nothing itself. The apps are recommendations, so each one
+ can be removed without taking the others away.
 
 Package: lychee-desktop
 Architecture: all
@@ -600,76 +509,105 @@ Description: Lychee Desktop, a playful desktop for Raspberry Pi OS Lite and Debi
  Made for Raspberry Pi OS Lite and for Debian 13 without a desktop: it brings
  what it needs, becomes the desktop of the computer and starts after the next restart.
 
-Package: lychee-pc
+Package: lychee-desktop
 Architecture: all
-Version: 1.12.0~202612240948.eb62732
+Version: 2.0.0~~rc8~202612252233.713b2ca
 Priority: optional
 Section: x11
 Maintainer: Lychee Desktop <46729648+mbgroen@users.noreply.github.com>
-Installed-Size: 576
-Depends: lychee-desktop (= 1.12.0~202612240948.eb62732),
- pcmanfm,
- lxterminal,
- polkitd,
- pkexec,
- lxpolkit,
- gvfs,
- gvfs-backends,
- gvfs-fuse,
- gnome-keyring,
- libpam-gnome-keyring,
- desktop-file-utils,
- accountsservice,
- locales,
- rfkill,
- console-setup,
- keyboard-configuration,
- plymouth,
- iw,
- wireless-regdb,
- openssh-client,
- openssl,
- wpasupplicant,
- libspa-0.2-bluetooth,
- brightnessctl,
- fonts-noto-mono,
- qt6-image-formats-plugins,
- papirus-icon-theme,
- adwaita-icon-theme,
- lightdm-gtk-greeter,
- alsa-ucm-conf
-Recommends: firmware-iwlwifi,
- firmware-realtek,
- firmware-atheros,
- firmware-mediatek,
- firmware-brcm80211,
- firmware-libertas,
- firmware-misc-nonfree,
- firmware-intel-graphics,
- firmware-amd-graphics,
- firmware-nvidia-graphics,
- firmware-intel-sound,
- firmware-sof-signed,
- firmware-cirrus,
- intel-microcode,
- amd64-microcode
-Conflicts: lychee-pi
-Filename: pool/main/l/lychee-desktop/lychee-pc_1.12.0~202612240948.eb62732_all.deb
-Size: 86464
-MD5sum: a9766bf2626e436c26bf27c92ec62e28
-SHA1: a3abf115e73bb5df7286106e40b52697482b5680
-SHA256: d4f169d2bf7d629ccb9eb41499442d19496efddd910ae885993bf94ab9f3a19f
-SHA512: 24fb3d7f994a50f987551d40041cd5ba60ca38769ffa63008be7ea24977b858fa0f8e40848d07009dbfffa7c55d8e382c03ebf30ed8199377fceef514114814f
+Installed-Size: 6460
+Provides: gnome-disk-utility, yelp, inxi
+Depends: lychee-pi (= 2.0.0~~rc8~202612252233.713b2ca) | lychee-pc (= 2.0.0~~rc8~202612252233.713b2ca),
+ quickshell (>= 0.3),
+ labwc,
+ xwayland,
+ x11-xserver-utils,
+ kanshi,
+ wlr-randr,
+ swayidle,
+ wlopm,
+ lxsession,
+ qt5ct,
+ qt6ct,
+ wayvnc,
+ lightdm,
+ sudo,
+ rsync,
+ libglib2.0-bin,
+ libnotify-bin,
+ xdg-user-dirs,
+ xdg-utils,
+ xdg-desktop-portal-gtk,
+ shared-mime-info,
+ upower,
+ udisks2,
+ dosfstools,
+ e2fsprogs,
+ fdisk,
+ exfatprogs,
+ network-manager,
+ bluez,
+ brightness-udev,
+ wireplumber,
+ pipewire-pulse,
+ pulseaudio-utils,
+ sound-theme-freedesktop,
+ qrencode,
+ grim,
+ fonts-inter,
+ fonts-dejavu-core,
+ python3,
+ python3-pyside6.qtquick,
+ python3-pyside6.qtqml,
+ python3-pyside6.qtgui,
+ python3-gi,
+ gir1.2-gstreamer-1.0,
+ gstreamer1.0-plugins-base,
+ gstreamer1.0-plugins-good,
+ gstreamer1.0-pipewire,
+ python3-mutagen,
+ gir1.2-lightdm-1,
+ appstream,
+ python3-yaml,
+ nemo,
+ nemo-fileroller,
+ cinnamon-l10n
+Recommends: gstreamer1.0-libav,
+ gstreamer1.0-plugins-bad,
+ cups,
+ cups-client,
+ cups-ipp-utils,
+ avahi-daemon,
+ nftables,
+ ipp-usb,
+ geary,
+ gnome-calendar,
+ wvkbd,
+ lychee-apps
+Suggests: network-manager-openvpn,
+ chromium,
+ rpi-chromium-mods,
+ mousepad,
+ vlc,
+ geany | code
+Breaks: lychee-pi (<< 1.21.0~~)
+Replaces: lychee-pi (<< 1.21.0~~)
+Filename: pool/main/l/lychee-desktop/lychee-desktop_2.0.0~~rc8~202612252233.713b2ca_all.deb
+Size: 2276220
+MD5sum: 0caa668c744b88e9c86bd91eb12aca2c
+SHA1: 84b34a44fdf7e922c53e697dfa201af06b41d446
+SHA256: b0406a7ebd0e85b59e3f9ab2904345ece21338fe797bc0bd0f0866941fdab721
+SHA512: e46e84d03cc49cf5a25ed893e99280c10aa54f0f75554c86fe2d866f25bac638588e2d8964d3e5e245930ae3c4e4a0127e55549bf28336a1a14204c706c50b3c
 Homepage: https://github.com/mbgroen/LycheeDesktop
-Description: Lychee Desktop on a PC or laptop with Debian
- What only a PC needs of Lychee Desktop: the packages of Debian that take the
- place of those of Raspberry Pi OS (files, terminal, icons, passwords, a login
- screen to fall back on), and moving the network of the Debian installer to
- NetworkManager. Also the settings of the system the Debian way, VNC, and the
- look of the start menu and of the picture while the computer starts.
- It recommends the firmware for common graphics, Wi-Fi, Bluetooth and sound.
+Description: Lychee Desktop, a playful desktop for Raspberry Pi OS Lite and Debian
+ A desktop for the Raspberry Pi 4 and newer, and for PCs (beta): the labwc window manager with
+ Lychee Shell (top bar, Dock, Compass, quick panel and notifications),
+ five colour themes for the shell, window frames and apps, and apps of its
+ own: Settings, Market, Music, Backup and Drives. The package lychee-pi adds what only a
+ Raspberry Pi has, lychee-pc what a PC needs.
  .
- Made for Debian 13 without a desktop. This is a beta.
+ Made for Raspberry Pi OS Lite and for Debian 13 without a desktop: it brings
+ what it needs, becomes the desktop of the computer and starts after the next restart.
 
 Package: lychee-pc
 Architecture: all
@@ -948,6 +886,77 @@ MD5sum: 06e12600de94669edabf6f72c38a5ad4
 SHA1: b347d73e17b2eb05038f246d760a7cb1babb16b7
 SHA256: 0df59088fda10a7dcb41f38f79d79916c74224f3f0bcd27da09be1da1fcc48d8
 SHA512: 29cbf8e6e951865b43d927ec62e0699cf84f067d15ba466b6258d9253a2214ee637309ea56335c329d0f6349db077afec1c1655bffc8afb823b5a1dcb10f5327
+Homepage: https://github.com/mbgroen/LycheeDesktop
+Description: Lychee Desktop on a PC or laptop with Debian
+ What only a PC needs of Lychee Desktop: the packages of Debian that take the
+ place of those of Raspberry Pi OS (files, terminal, icons, passwords, a login
+ screen to fall back on), and moving the network of the Debian installer to
+ NetworkManager. Also the settings of the system the Debian way, VNC, and the
+ look of the start menu and of the picture while the computer starts.
+ It recommends the firmware for common graphics, Wi-Fi, Bluetooth and sound.
+ .
+ Made for Debian 13 without a desktop. This is a beta.
+
+Package: lychee-pc
+Architecture: all
+Version: 2.0.0~~rc8~202612252233.713b2ca
+Priority: optional
+Section: x11
+Maintainer: Lychee Desktop <46729648+mbgroen@users.noreply.github.com>
+Installed-Size: 576
+Depends: lychee-desktop (= 2.0.0~~rc8~202612252233.713b2ca),
+ lxterminal,
+ polkitd,
+ pkexec,
+ lxpolkit,
+ gvfs,
+ gvfs-backends,
+ gvfs-fuse,
+ gnome-keyring,
+ libpam-gnome-keyring,
+ desktop-file-utils,
+ accountsservice,
+ locales,
+ rfkill,
+ console-setup,
+ keyboard-configuration,
+ plymouth,
+ iw,
+ wireless-regdb,
+ openssh-client,
+ openssl,
+ wpasupplicant,
+ libspa-0.2-bluetooth,
+ brightnessctl,
+ power-profiles-daemon | tlp,
+ fonts-noto-mono,
+ qt6-image-formats-plugins,
+ papirus-icon-theme,
+ adwaita-icon-theme,
+ lightdm-gtk-greeter,
+ alsa-ucm-conf
+Recommends: firmware-iwlwifi,
+ firmware-realtek,
+ firmware-atheros,
+ firmware-mediatek,
+ firmware-brcm80211,
+ firmware-libertas,
+ firmware-misc-nonfree,
+ firmware-intel-graphics,
+ firmware-amd-graphics,
+ firmware-nvidia-graphics,
+ firmware-intel-sound,
+ firmware-sof-signed,
+ firmware-cirrus,
+ intel-microcode,
+ amd64-microcode
+Conflicts: lychee-pi
+Filename: pool/main/l/lychee-desktop/lychee-pc_2.0.0~~rc8~202612252233.713b2ca_all.deb
+Size: 86868
+MD5sum: 6ef6c71f7b324a3724ce87a6df708efc
+SHA1: 07b455dc74df528dcb0f50494ab291811727d405
+SHA256: a0d6ef24f4189c065ffdf39c016f8cdf3a9623411d03ac487fe3ef195c8a6779
+SHA512: afee513aa9dd7ab3541c853f96352b96f36afe76da38814b4a7ed53e2fd9d9d075b7193de6c87b22189e263a4a6bb9ab58b70494050e129f6dd9ab6e12c40cc2
 Homepage: https://github.com/mbgroen/LycheeDesktop
 Description: Lychee Desktop on a PC or laptop with Debian
  What only a PC needs of Lychee Desktop: the packages of Debian that take the
