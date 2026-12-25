@@ -62,6 +62,16 @@ for before, after in ((
 s = system({"etc/hosts": "x\n"})
 s.run("do_hostname", "a b;c")
 check("refuses a wrong name", s.code == 2 and s.text("etc/hosts") == "x\n")
+FULL = "::1\tlocalhost ip6-localhost ip6-loopback\nff02::1\tip6-allnodes\nff02::2\tip6-allrouters\n"
+for what, before, after in (
+        ("no hosts file", None, "127.0.0.1\tlocalhost\n127.0.1.1\tlychee\n" + FULL),
+        ("an empty one", "", "127.0.0.1\tlocalhost\n127.0.1.1\tlychee\n" + FULL),
+        ("only localhost", "127.0.0.1\tlocalhost\n::1 localhost\n", "127.0.1.1\tlychee\n127.0.0.1\tlocalhost\n::1 localhost\n"),
+        ("another name", "127.0.0.1 localhost\n127.0.1.1 debian # x\n", "127.0.0.1 localhost\n127.0.1.1 debian lychee # x\n"),
+        ("the name is there", "127.0.0.1 localhost\n192.168.1.2 Lychee.lan Lychee\n", None)):
+    s = system({"etc/hostname": "lychee\n", **({} if before is None else {"etc/hosts": before})})
+    s.run("fix_hosts")
+    check(f"missing name: {what}", s.code == 0 and s.text("etc/hosts") == (before if after is None else after), s.text("etc/hosts") + s.said)
 
 # ---- login and start
 CONF = "[LightDM]\n#user=x\n\n[Seat:*]\n#autologin-guest=false\n#autologin-user=\n#autologin-user-timeout=0\nuser-session=lychee\n\n[XDMCPServer]\n"
