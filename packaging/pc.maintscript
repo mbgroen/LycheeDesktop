@@ -16,6 +16,8 @@ case "$(basename "$0" | sed 's/.*\.//') $1" in
   "preinst install"|"preinst upgrade")
     dpkg-divert --package lychee-pc --divert "$defaults.debian" --rename --add "$defaults" ;;
   "postinst configure")
+    # A computer from a USB stick before 2.0.0-rc.5 does not find its own name: sudo warns
+    /usr/libexec/lychee/lychee-config fix_hosts || true
     # Only when something has changed: it takes a while
     look="$(cat /usr/share/plymouth/themes/lychee/* "$defaults" /usr/share/grub/themes/lychee/* \
         /etc/default/grub.d/lychee.cfg /etc/grub.d/06_lychee 2>/dev/null | sha256sum | cut -d' ' -f1)"

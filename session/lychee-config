@@ -15,6 +15,7 @@ between the two.
   do_boot_splash 0|1      do_change_locale nl_NL.UTF-8
   do_configure_keyboard LAYOUT    do_wifi_country NL
   do_ssh 0|1              do_vnc 0|1
+  fix_hosts               the computer's own name and localhost in /etc/hosts, when they are missing
 
 Reading needs no root. Changing does, and has no sudo rule of its own: it goes through the
 helpers above.
@@ -136,6 +137,29 @@ def do_hostname(name):
         lines.insert(1 if lines else 0, "127.0.1.1\t" + name)
     write(hosts, "\n".join(lines) + "\n")
     run("hostnamectl", "hostname", name)
+
+
+def fix_hosts():
+    """sudo warns at every command when the computer cannot find its own name. Before
+    2.0.0-rc.5 the USB stick left it out of /etc/hosts; a file that has it stays as it is."""
+    hosts = ROOT / "etc/hosts"
+    name = get_hostname()
+    lines = read(hosts).splitlines()
+    entries = [(i, w) for i, w in enumerate(l.split("#")[0].split() for l in lines) if len(w) > 1]
+    known = {word.lower() for _, words in entries for word in words[1:]}
+    if name and name.lower() not in known:
+        own = next((i for i, words in entries if words[0] == "127.0.1.1"), None)
+        if own is None:
+            lines.insert(0, "127.0.1.1\t" + name)
+        else:
+            entry, mark, comment = lines[own].partition("#")
+            lines[own] = entry.rstrip() + " " + name + (" #" + comment if mark else "")
+    if "localhost" not in known:
+        lines.insert(0, "127.0.0.1\tlocalhost")
+    if not entries:
+        lines += ["::1\tlocalhost ip6-localhost ip6-loopback", "ff02::1\tip6-allnodes", "ff02::2\tip6-allrouters"]
+    if lines != read(hosts).splitlines():
+        write(hosts, "\n".join(lines) + "\n")
 
 
 # ---- desktop or console, and logging in by itself ---------------------------------
@@ -363,6 +387,10 @@ SWITCHES = ("do_boot_splash", "do_ssh", "do_vnc")
 def main(args):
     if len(args) == 1 and args[0] in GET:
         print(GET[args[0]]())
+    elif args == ["fix_hosts"]:
+        if REAL and os.geteuid() != 0:
+            no("Run this with sudo.")
+        fix_hosts()
     elif len(args) == 2 and args[0] in DO and (args[0] not in SWITCHES or args[1] in ("0", "1")):
         if REAL and os.geteuid() != 0:
             no("Run this with sudo.")

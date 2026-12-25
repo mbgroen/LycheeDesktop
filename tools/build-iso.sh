@@ -64,6 +64,11 @@ find "$files" \( -name __pycache__ -o -name .DS_Store \) -prune -exec rm -rf {} 
 chmod -R go-w,a+rX "$files"
 (cd "$files" && find usr etc -type f ! -path 'usr/share/lychee-installer/*') > "$work/list"
 mv "$work/list" "$files/usr/share/lychee-installer/files"
+# The name of the computer, after the list since these files stay. Not from the hook below:
+# live-build has files of its own there while it builds, and puts back these (or the old ones)
+echo lychee > "$files/etc/hostname"
+printf '127.0.0.1\tlocalhost\n127.0.1.1\tlychee\n\n::1\tlocalhost ip6-localhost ip6-loopback\nff02::1\tip6-allnodes\nff02::2\tip6-allrouters\n' > "$files/etc/hosts"
+chmod 644 "$files/etc/hostname" "$files/etc/hosts"
 mkdir -p "$files/tmp/lychee/repaint"
 cp -R look/repaint/. "$files/tmp/lychee/repaint/"
 cp "$deb" "$(beside lychee-pc)" "$(beside lychee-apps)" "$src/packaging/install.sh" "$files/tmp/lychee/"
@@ -84,8 +89,6 @@ rm -f /etc/ssh/ssh_host_*
 rm -f /usr/share/applications/kdesystemsettings.desktop /usr/share/applications/systemsettings.desktop
 # The menu entry of Calamares itself: ours takes its place
 rm -f /usr/share/applications/calamares.desktop
-echo lychee > /etc/hostname
-printf '127.0.0.1\tlocalhost\n127.0.1.1\tlychee\n\n::1\tlocalhost ip6-localhost ip6-loopback\nff02::1\tip6-allnodes\nff02::2\tip6-allrouters\n' > /etc/hosts
 # The boot loader of the installed computer: BIOS and UEFI cannot be installed together, so
 # both wait as packages (the parts they need are installed)
 mkdir -p /usr/share/lychee-installer/debs
