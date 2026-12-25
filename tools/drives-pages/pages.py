@@ -94,7 +94,7 @@ def walk(app, engine):
         click("disk-/dev/sdb")
         click("open", 1)
         idle()
-        check("Open is for the second partition", started[-1][0], "pcmanfm")
+        check("Open is for the second partition", started[-1][0], "nemo")
         # a new name
         click("rename")
         check("the name is in the field, ready to be replaced", (focus(), items("nameField")[0].property("text")), ("nameField", "Backup"))

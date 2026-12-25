@@ -81,7 +81,7 @@ else
 fi
 echo "      ($(echo "$new" | wc -l) packages)"
 missing=""
-for p in lychee-desktop lychee-pc lychee-apps quickshell labwc lightdm lightdm-gtk-greeter pcmanfm lxterminal papirus-icon-theme \
+for p in lychee-desktop lychee-pc lychee-apps quickshell labwc lightdm lightdm-gtk-greeter nemo nemo-fileroller cinnamon-l10n lxterminal papirus-icon-theme \
          appstream network-manager chromium mousepad vlc geany geary; do
     echo "$new" | grep -qx "$p" || missing="$missing $p"
 done
@@ -94,4 +94,7 @@ fi
 [ -z "$missing" ] && ok "brings lychee-pc, what it needs, the firmware and the basic apps" || no "does not bring:$missing"
 wrong="$(echo "$new" | grep -E '^(lychee-pi|raspi-.*|rpd-.*|rpi-.*|pixtrix-.*|pi-.*|gnome-shell|plasma-desktop|xfce4-session|gdm3|sddm)$' || true)"
 [ -z "$wrong" ] && ok "brings nothing of Raspberry Pi, and no other desktop" || no "brings: $wrong"
+echo "$new" | grep -qx gnome-disk-utility && no "brings GNOME Disks along with Files" || ok "leaves out GNOME Disks"
+echo "$new" | grep -qx yelp && no "brings the help of GNOME along with the archive manager" || ok "leaves out the help of GNOME"
+echo "$new" | grep -qx inxi && no "brings inxi along with Files" || ok "leaves out inxi"
 exit "$failed"

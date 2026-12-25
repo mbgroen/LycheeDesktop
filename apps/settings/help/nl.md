@@ -17,7 +17,7 @@ Met het toetsenbord: de pijltjes kiezen een pagina, Enter opent haar, **Alt+Link
 - **Licht of donker**: *Automatisch* is donker van 20:00 tot 7:00.
 - **Tekstgrootte** en **Achtergrond**: het landschap van het thema, of een eigen afbeelding uit de map Afbeeldingen.
 - **Dock**: *Standaardapps terugzetten* maakt je wijzigingen aan het Dock ongedaan. Een app toevoegen of weghalen doe je met de rechtermuisknop in het Dock.
-- **Prullenmand**: kies of hij in Bestanden, in het Dock of op het bureaublad staat.
+- **Prullenmand**: kies of hij in het Dock of op het bureaublad staat. In Bestanden staat hij altijd.
 
 ![De pagina Uiterlijk](images/appearance-nl.png)
 

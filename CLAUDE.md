@@ -116,7 +116,7 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/keyring-test.sh` checks off-screen that Mail starts at a first and a later login (half a minute).
 - `tools/desktop-icons-test.sh` tests placing the desktop icons: the places on this Mac
   (`desktop-layout-test.js`), then dragging with a pretend mouse off-screen on the Pi.
-- Testing keys in Files (pcmanfm) off-screen with `wtype` is unreliable: let the user try it.
+- `tools/files-test.sh` tests Files (Nemo) off-screen (half a minute); where Nemo is not installed it is unpacked for the test. Keys in it with `wtype` are untested: let the user try them.
 - `tools/keys-test.sh` tests the laptop keys and touchpad settings off-screen (`ON=docker`: also the key bindings, with `wtype`).
 - `tools/windows-test.sh [snap|desktop]` tests the shortcuts for windows (halves, quarters, Show the desktop) off-screen, the same on labwc 0.8.3 (`ON=pc` or
   `ON=docker`) and 0.20 (the Pi, which borrows `wtype` from the container: Docker must run).

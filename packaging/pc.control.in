@@ -6,7 +6,6 @@ Section: x11
 Priority: optional
 Installed-Size: @SIZE@
 Depends: lychee-desktop (= @VERSION@),
- pcmanfm,
  lxterminal,
  polkitd,
  pkexec,

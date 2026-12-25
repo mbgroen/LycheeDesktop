@@ -11,7 +11,7 @@ Singleton {
     id: root
 
     readonly property var known: ({
-        "pcmanfm":           { name: I18n.tr("Files"),       icon: Icons.folder,   tint: "#4F7BD9", words: words("files folders file manager explorer") },
+        "nemo":              { name: I18n.tr("Files"),       icon: Icons.folder,   tint: "#4F7BD9", words: words("files folders file manager explorer") },
         "chromium":          { name: I18n.tr("Web"),         icon: Icons.globe,    tint: "accent",  words: words("web internet browser chromium") },
         "org.xfce.mousepad": { name: I18n.tr("Text editor"), icon: Icons.note,     tint: "#D9A23A", words: words("text editor notepad notes mousepad") },
         "lxterminal":        { name: I18n.tr("Terminal"),    icon: Icons.terminal, tint: "#2B3050", words: words("terminal console command shell command line") },
@@ -25,6 +25,8 @@ Singleton {
         "lychee-market":     { name: I18n.tr("Market"),      icon: Icons.store,    tint: "#6A6FD8", words: words("apps install software market store packages updates") },
         "lychee-backup":     { name: I18n.tr("Backup"),      icon: Icons.disks,    tint: "#C9822B", words: words("backup copy restore home folder usb clone sd card ssd whole system") },
         "lychee-drives":     { name: I18n.tr("Drives"),      icon: Icons.drive,    tint: "#2B8C8C", words: words("drives usb stick disk memory card eject format storage name rename partition health") },
+        "org.gnome.FileRoller": { name: I18n.tr("Archive manager"), icon: Icons.archive, tint: "#A9744F", words: words("archive zip unzip pack unpack extract compress tar 7z rar file roller") },
+        "lxtask":            { name: I18n.tr("Task manager"), icon: Icons.pulse,    tint: "#3F8F5F", words: words("task manager processes running apps stop busy memory processor lxtask") },
         "lychee-settings":   { name: I18n.tr("Settings"),    icon: Icons.sliders,  tint: "#5B6072", words: words("settings preferences control centre screen resolution theme language keyboard name login") }
     })
 
@@ -37,9 +39,10 @@ Singleton {
     // - Zutty (a terminal that needs a screen with OpenGL), Run (gui-runcmd: Compass
     //   runs commands), the settings of Mousepad (they are in its own menu),
     //   ImageMagick's viewer (opens with a file, not on its own)
+    // - PCManFM, which comes along with rpd-common: Files is Nemo (since 2.0.0)
     readonly property var hidden: ["qt5ct", "qt6ct", "obconf", "lxsession-default-apps", "lxsession-edit",
         "lxrandr", "pishutdown", "zutty", "gui-runcmd", "org.xfce.mousepad-settings",
-        "display-im7.q16", "display-im6.q16", "lxappearance", "lxinput"]
+        "display-im7.q16", "display-im6.q16", "lxappearance", "lxinput", "pcmanfm"]
     function isHidden(id) { return hidden.includes(id) || missing.includes(id) || useless.includes(id); }
 
     // Apps for something this computer does not have
@@ -64,7 +67,7 @@ Singleton {
     // The standard apps in the Dock, in this order.
     // For code: Visual Studio Code when it is installed, otherwise Geany (lighter, always there).
     readonly property string codeEditor: DesktopEntries.byId("code") ? "code" : "geany"
-    readonly property var standard: ["pcmanfm", "chromium", "org.xfce.mousepad", "lxterminal", codeEditor, "lychee-pilab", "lychee-music", "vlc", "org.gnome.Geary", "org.gnome.Calendar", "lychee-market"]
+    readonly property var standard: ["nemo", "chromium", "org.xfce.mousepad", "lxterminal", codeEditor, "lychee-pilab", "lychee-music", "vlc", "org.gnome.Geary", "org.gnome.Calendar", "lychee-market"]
 
     // The Dock of this user: ~/.config/lychee/dock, one app (desktop id) per line.
     // No file, or "default" in it (Settings > Appearance > Reset the Dock): the standard apps.
@@ -82,7 +85,9 @@ Singleton {
         onFileChanged: reload()
         onLoaded: {
             const t = text().trim();
-            root.saved = t === "default" ? null : t.split("\n").map(l => l.trim()).filter(l => l !== "");
+            // Files was PCManFM before 2.0.0: Nemo takes its place in the Dock
+            root.saved = t === "default" ? null : t.split("\n").map(l => l.trim()).map(l => l === "pcmanfm" ? "nemo" : l)
+                .filter((l, i, all) => l !== "" && all.indexOf(l) === i);
         }
         onLoadFailed: root.saved = null
     }

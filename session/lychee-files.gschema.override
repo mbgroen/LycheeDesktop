@@ -1,0 +1,24 @@
+# Files (Nemo) in Lychee Desktop. These are only defaults, and only in a session called
+# Lychee: what someone chooses in Files itself wins, and Cinnamon keeps its own.
+# Installed in /usr/share/glib-2.0/schemas by packaging/build.sh.
+
+# Calm: no menu bar (the Alt key shows it), a wider list on the left
+[org.nemo.window-state:Lychee]
+start-with-menu-bar=false
+sidebar-width=220
+geometry='1000x640'
+
+[org.nemo.preferences:Lychee]
+disable-menu-warning=true
+show-edit-icon-toolbar=false
+show-new-folder-icon-toolbar=true
+date-font-choice='no-mono'
+
+# "Open in Terminal"
+[org.cinnamon.desktop.default-applications.terminal:Lychee]
+exec='x-terminal-emulator'
+exec-arg='-e'
+
+# Its lists take the font from here, not from the theme (the same one as there)
+[org.gnome.desktop.interface:Lychee]
+font-name='Inter 11'

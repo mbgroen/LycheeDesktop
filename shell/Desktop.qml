@@ -8,7 +8,7 @@ import "desktop-layout.js" as Layout
 // in columns from the top-left; when they do not fit, the desktop scrolls sideways.
 // An icon can be dragged to any place; from then on every icon stays where it is,
 // until "Put the icons back in columns" in the right-click menu.
-// A folder opens in Files (pcmanfm), an app launcher (.desktop) starts its app,
+// A folder opens in Files (Nemo), an app launcher (.desktop) starts its app,
 // another file opens with its default app (xdg-open).
 // A single click selects, a double click or Enter opens, Escape deselects,
 // F2 renames, Delete moves to the Wastebasket. A right click opens a menu
@@ -191,8 +191,8 @@ PanelWindow {
 
     function open(entry) {
         const path = root.desktopDir + "/" + entry.name;
-        if (entry.kind === "trash") Quickshell.execDetached(["pcmanfm", "trash:///"]);
-        else if (entry.kind === "folder") Quickshell.execDetached(["pcmanfm", path]);
+        if (entry.kind === "trash") Quickshell.execDetached(["nemo", "trash:///"]);
+        else if (entry.kind === "folder") Quickshell.execDetached(["nemo", path]);
         else if (entry.kind === "app") Quickshell.execDetached(["gio", "launch", path]);
         else Quickshell.execDetached(["xdg-open", path]);
     }
@@ -306,7 +306,7 @@ PanelWindow {
     readonly property var desktopItems: [
         { text: I18n.tr("New folder"), run: () => { root.want(root.menuAt.x, root.menuAt.y); root.create(true); } },
         { text: I18n.tr("New text file"), run: () => { root.want(root.menuAt.x, root.menuAt.y); root.create(false); } },
-        { text: I18n.tr("Open the desktop folder"), run: () => Quickshell.execDetached(["pcmanfm", root.desktopDir]) },
+        { text: I18n.tr("Open the desktop folder"), run: () => Quickshell.execDetached(["nemo", root.desktopDir]) },
         { text: I18n.tr("Put the icons back in columns"), run: () => root.keep({}), show: root.placed }
     ].filter(x => x.show !== false)
 

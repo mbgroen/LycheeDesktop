@@ -57,7 +57,7 @@ def notify(title, body, actions=()):
 
 
 def show(folder):
-    subprocess.Popen(["pcmanfm", folder], start_new_session=True,
+    subprocess.Popen(["nemo", folder], start_new_session=True,
                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 

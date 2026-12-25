@@ -50,8 +50,10 @@ Singleton {
         Quickshell.execDetached(["sh", "-c",
             'gsettings set org.gnome.desktop.interface clock-format "$1"; '
             + 'for s in org.gtk.Settings.FileChooser org.gtk.gtk4.Settings.FileChooser; do gsettings set $s clock-format "$1"; done; '
+            // Files (Nemo) looks at the setting of Cinnamon
+            + 'gsettings set org.cinnamon.desktop.interface clock-use-24h "$3"; '
             // not from a test: the login screen is the real one
             + 'if [ -z "$LYCHEE_TEST" ]; then sudo -n /usr/libexec/lychee/lychee-system greeter-clock "$2"; fi',
-            "formats", hours, clock]);
+            "formats", hours, clock, hour12 ? "false" : "true"]);
     }
 }

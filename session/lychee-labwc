@@ -34,6 +34,8 @@ APP_DIRS = [HOME / ".local" / "share" / "applications", Path("/usr/local/share/a
 
 # The icons and pointer of Raspberry Pi OS; Debian does not have them
 PIXTRIX = Path("/usr/share/icons/PiXtrix")
+# The icon theme of the title bars: our own icons, and below them those of the system
+FRAME_ICONS = Path(os.environ.get("XDG_DATA_HOME") or HOME / ".local" / "share") / "icons" / "Lychee-apps"
 
 # The choices and the values labwc understands, with the default first.
 DEFAULTS = {
@@ -53,6 +55,18 @@ DEFAULTS = {
     "repeatRate": 25,           # repeats per second
     "cursorSize": 24,
 }
+
+
+def frame_icons():
+    """Makes the icon theme of the title bars, so an app has the icon there that it has in the Dock."""
+    apps = FRAME_ICONS / "scalable" / "apps"
+    apps.mkdir(parents=True, exist_ok=True)
+    for svg in (SOURCE / "icons").glob("*.svg"):
+        (apps / svg.name).write_bytes(svg.read_bytes())
+    (FRAME_ICONS / "index.theme").write_text(
+        "[Icon Theme]\nName=Lychee-apps\nComment=App icons in the title bars of Lychee Desktop\nHidden=true\n"
+        f"Inherits={'PiXtrix' if PIXTRIX.is_dir() else 'Papirus'}\nDirectories=scalable/apps\n\n"
+        "[scalable/apps]\nContext=Applications\nSize=48\nMinSize=8\nMaxSize=512\nType=Scalable\n")
 
 
 def choices():
@@ -312,12 +326,12 @@ def main():
                 lambda m: f"{m.group(1)}{round(int(m.group(2)) * text)}{m.group(3)}", rc)
     env = (SOURCE / "environment").read_text()
     if not PIXTRIX.is_dir():
-        rc = rc.replace("<icon>PiXtrix</icon>", "<icon>Papirus</icon>")
         env = env.replace("XCURSOR_THEME=PiXtrix", "XCURSOR_THEME=Adwaita")
     env = "\n".join(l for l in env.splitlines() if not l.startswith("XCURSOR_SIZE="))
     env += f"\nXCURSOR_SIZE={c['cursorSize']}\n"
     env += sticky_environment(extra.get("stickyKeys") is True)
 
+    frame_icons()
     TARGET.mkdir(parents=True, exist_ok=True)
     header = "<!-- Written by lychee-labwc at login and by Settings; changes here are overwritten. -->\n"
     (TARGET / "rc.xml").write_text(rc.replace("<labwc_config>", header + "<labwc_config>", 1))

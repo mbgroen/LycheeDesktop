@@ -17,7 +17,7 @@ Med tastaturet: pilene velger side, Enter åpner den, **Alt+Venstre** går tilba
 - **Lys eller mørk**: *Automatisk* er mørk fra 20:00 til 7:00.
 - **Tekststørrelse** og **Bakgrunn**: temaets landskap eller ditt eget bilde fra Bilder-mappen.
 - **Dock**: *Sett tilbake standardappene* angrer endringene. For å legge til eller fjerne en app, høyreklikk på den i Dock.
-- **Papirkurv**: velg om den vises i Filer, i Dock eller på skrivebordet.
+- **Papirkurv**: velg om den vises i Dock eller på skrivebordet. I Filer vises den alltid.
 
 ![Siden Utseende](images/appearance.png)
 

@@ -17,7 +17,7 @@ Com o teclado: as setas escolhem uma página, Enter abre-a, **Alt+Esquerda** vol
 - **Claro ou escuro**: *Automático* é escuro das 20:00 às 7:00.
 - **Tamanho do texto** e **Fundo**: a paisagem do tema ou uma imagem sua da pasta Imagens.
 - **Dock**: *Repor as apps padrão* cancela as suas alterações. Para adicionar ou remover uma app, clique nela na Dock com o botão direito.
-- **Lixeira**: escolha se aparece em Arquivos, na Dock ou na área de trabalho.
+- **Lixeira**: escolha se aparece na Dock ou na área de trabalho. Em Arquivos, ela sempre aparece.
 
 ![A página Aparência](images/appearance.png)
 

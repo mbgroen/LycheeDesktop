@@ -17,7 +17,7 @@ Klávesnicí: šipky vybírají stránku, Enter otevírá, **Alt+Vlevo** jde zp�
 - **Světlý nebo tmavý**: *Automaticky* je tmavý od 20:00 do 7:00.
 - **Velikost textu** a **Pozadí**: krajina motivu nebo vlastní obrázek ze složky Obrázky.
 - **Dock**: *Vrátit standardní aplikace* zruší úpravy. Aplikaci přidáte nebo odeberete pravým klikem v Docku.
-- **Koš**: zvolte, zda se ukazuje v Souborech, v Docku nebo na ploše.
+- **Koš**: zvolte, zda se ukazuje v Docku nebo na ploše. V Souborech je vždy.
 
 ![Stránka Vzhled](images/appearance.png)
 

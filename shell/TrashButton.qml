@@ -13,7 +13,7 @@ Item {
     implicitWidth: 50
     implicitHeight: 64
 
-    function open() { Quickshell.execDetached(["pcmanfm", "trash:///"]); }
+    function open() { Quickshell.execDetached(["nemo", "trash:///"]); }
     Accessible.role: Accessible.Button
     Accessible.name: I18n.tr("Wastebasket")
     Accessible.onPressAction: open()

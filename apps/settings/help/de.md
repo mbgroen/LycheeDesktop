@@ -17,7 +17,7 @@ Mit der Tastatur: Die Pfeiltasten wählen eine Seite, die Eingabetaste öffnet s
 - **Hell oder dunkel**: *Automatisch* ist von 20:00 bis 7:00 Uhr dunkel.
 - **Textgröße** und **Hintergrund**: die Landschaft des Designs oder ein eigenes Bild aus dem Ordner Bilder.
 - **Dock**: *Standard-Apps wiederherstellen* macht Ihre Änderungen am Dock rückgängig. Um eine App hinzuzufügen oder zu entfernen, klicken Sie sie im Dock mit der rechten Taste an.
-- **Papierkorb**: Wählen Sie, ob er in Dateien, im Dock oder auf dem Desktop erscheint.
+- **Papierkorb**: Wählen Sie, ob er im Dock oder auf dem Desktop erscheint. In Dateien ist er immer zu sehen.
 
 ![Die Seite Erscheinungsbild](images/appearance.png)
 

@@ -56,7 +56,11 @@ Depends: lychee-pi (= @VERSION@) | lychee-pc (= @VERSION@),
  python3-mutagen,
  gir1.2-lightdm-1,
  appstream,
- python3-yaml
+ python3-yaml,
+ nemo,
+ nemo-fileroller,
+ cinnamon-l10n
+Provides: gnome-disk-utility, yelp, inxi
 Breaks: lychee-pi (<< 1.21.0~~)
 Replaces: lychee-pi (<< 1.21.0~~)
 Recommends: gstreamer1.0-libav,

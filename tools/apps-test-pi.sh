@@ -113,14 +113,28 @@ open(state + "/extended", "w").write("\n\n".join(marks) + "\n\n")
 PY
 }
 
+# What a new Lychee Desktop needs and is not there yet (Nemo, before 2.0.0-rc.8) comes into the
+# state too, as after a real update
+bring() {
+    new="$(sim apt-get -s install lychee-desktop lychee-pi | awk '$1 == "Inst" && $3 !~ /^\[/ && $2 !~ /^lychee-/ { print $2 }')"
+    : > "$S/marks"    # nothing to bring where Nemo is installed
+    for p in $new; do
+        sim apt-cache show --no-all-versions "$p" | sed '/^Package:/a Status: install ok installed'; echo
+        printf 'Package: %s\nArchitecture: arm64\nAuto-Installed: 1\n\n' "${p%%:*}" >> "$S/marks"
+    done > "$S/brought"
+    cat "$S/brought" >> "$S/status"; cat "$S/marks" >> "$S/extended"
+}
+
 # Every way to update brings lychee-pi and removes nothing
 way() {   # way <from> <what> <apt command…>
     from="$1"; what="$2"; shift 2
     plan="$(sim "$@")" || { no "$from, $what: apt fails"; return; }
     if ! echo "$plan" | grep -q "^Inst lychee-desktop "; then no "$from, $what: does not update Lychee Desktop"
     elif ! echo "$plan" | grep -q "^Inst lychee-pi "; then no "$from, $what: does not bring lychee-pi"
+    elif ! dpkg-query -W nemo >/dev/null 2>&1 && ! echo "$plan" | grep -q "^Inst nemo "; then no "$from, $what: does not bring Files (Nemo)"
+    elif ! dpkg-query -W gnome-disk-utility >/dev/null 2>&1 && echo "$plan" | grep -q "^Inst gnome-disk-utility "; then no "$from, $what: brings GNOME Disks along"
     elif echo "$plan" | grep -q "^Remv "; then no "$from, $what: removes $(echo "$plan" | sed -n 's/^Remv \([^ ]*\).*/\1/p' | tr '\n' ' ')"
-    else ok "$from, $what: brings lychee-pi, removes nothing"; fi
+    else ok "$from, $what: brings lychee-pi and Files, removes nothing"; fi
 }
 updates() {   # updates <from>
     way "$1" "apt upgrade" apt -s upgrade
@@ -149,25 +163,27 @@ removed() {
 }
 after() {
     for how in with without; do
-        state "after-$how"
+        state "after-$how"; bring
         if [ $how = with ]; then packages "$desktop" "$pi" "$apps"; else packages "$desktop" "$pi"; fi
         gone="$(removed)"
         lost=""
-        for p in apt-failed lychee-pi $BASIC $PI; do echo "$gone" | grep -qx "$p" && lost="$lost $p"; done
+        for p in apt-failed lychee-pi nemo nemo-fileroller cinnamon-l10n $BASIC $PI; do echo "$gone" | grep -qx "$p" && lost="$lost $p"; done
         [ -z "$lost" ] && ok "autoremove keeps the basic apps and the Pi's packages, $how lychee-apps" \
             || no "autoremove $how lychee-apps removes:$lost"
     done
-    state after-remove
+    state after-remove; bring
     packages "$desktop" "$pi" "$apps"
     takes() { plan="$(sim apt-get -s remove "$1")" && echo "$plan" | grep -q "^Remv $1 " && echo "$plan" | grep -q "^Remv $2"; }
     keeps() { plan="$(sim apt-get -s remove "$1")" && echo "$plan" | grep -q "^Remv $1 " && ! echo "$plan" | grep -q "^Remv $2"; }
     keeps vlc lychee- && ok "removing VLC keeps Lychee" || no "removing VLC takes Lychee along, or fails"
     keeps rpi-connect lychee- && ok "removing Raspberry Pi Connect keeps Lychee" || no "removing Raspberry Pi Connect takes Lychee along, or fails"
+    plan="$(sim apt-get -s install gnome-disk-utility)" && echo "$plan" | grep -q "^Inst gnome-disk-utility " && ! echo "$plan" | grep -q "^Remv" \
+        && ok "GNOME Disks can still be installed by name" || no "GNOME Disks cannot be installed by name"
     # Market refuses what would take lychee-desktop along
     takes lychee-pi "lychee-desktop " && ok "Lychee Desktop does not stay behind without lychee-pi" || no "lychee-pi can go alone"
 }
 checks_can_fail() {
-    state none
+    state none; bring
     NOSUGGESTS=1 packages "$desktop" "$pi"
     gone="$(removed)"
     echo "$gone" | grep -qx mousepad && ok "(the check can fail: without Suggests, Mousepad would go)" \
@@ -180,10 +196,13 @@ fresh() {
     : > "$S/status"; : > "$S/extended"
     new="$(sim apt-get -s install lychee-desktop | sed -n 's/^Inst \([^ ]*\).*/\1/p')"
     missing=""
-    for p in lychee-pi lychee-apps $BASIC $PI pcmanfm-pi lxterminal; do
+    for p in lychee-pi lychee-apps $BASIC $PI nemo nemo-fileroller cinnamon-l10n lxterminal; do
         echo "$new" | grep -qx "$p" || missing="$missing $p"
     done
-    [ -z "$missing" ] && ok "a new install brings lychee-pi, the basic apps and the Pi's packages" || no "a new install does not bring:$missing"
+    echo "$new" | grep -qx gnome-disk-utility && no "a new install brings GNOME Disks along" || ok "a new install leaves out GNOME Disks"
+    echo "$new" | grep -qx yelp && no "a new install brings the help of GNOME along" || ok "a new install leaves out the help of GNOME"
+    echo "$new" | grep -qx inxi && no "a new install brings inxi along" || ok "a new install leaves out inxi"
+    [ -z "$missing" ] && ok "a new install brings lychee-pi, Files, the basic apps and the Pi's packages" || no "a new install does not bring:$missing"
 }
 
 # The files really move from the one package to the other: dpkg itself, in a folder of

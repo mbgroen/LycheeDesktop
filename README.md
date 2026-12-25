@@ -28,6 +28,12 @@ The Dock holds your favourite apps and the apps that are open. Right-click an ap
 |---|---|
 | ![Compass](docs/screenshots/compass.png) | ![Search results above the Dock](docs/screenshots/shelf-search.png) |
 
+### Files
+
+Your folders, drives and network, in the colours of your theme. Press **F3** for two folders next to each other and drag files from one to the other, **Ctrl+T** for a tab, and choose icons, a list or a compact view at the top right. Right-click to pack or unpack files, to open a folder in the Terminal, or for more. The **Alt** key shows the menu, with the preferences. Files is [Nemo](https://github.com/linuxmint/nemo), the file manager of Linux Mint.
+
+![Files with two folders next to each other](docs/screenshots/files.png)
+
 ### Calendar and the quick panel
 
 Click the clock for a calendar with week numbers and the time settings; a click on a day opens Calendar on that day. A 24 or 12-hour clock and the day your week starts on are in Settings → Language and region. The pill at the top right opens the **quick panel**: Wi-Fi, Do not disturb, Bluetooth, dark mode, sound (choose the speakers, AirPlay speakers too), brightness on a touch display, the battery and power mode on a laptop, remote access (SSH, VNC, Raspberry Pi Connect), how the Pi is doing, a row with Settings, lock, sleep (where the computer can), log out, restart and turn off, and your notifications. When updates are waiting, an icon appears in that pill.

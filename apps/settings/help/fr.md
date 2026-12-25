@@ -17,7 +17,7 @@ Au clavier : les flèches choisissent une page, Entrée l’ouvre, **Alt+Gauche
 - **Clair ou sombre** : *Automatique* est sombre de 20:00 à 7:00.
 - **Taille du texte** et **Fond d’écran** : le paysage du thème ou votre image du dossier Images.
 - **Dock** : *Remettre les applis standard* annule vos changements. Pour ajouter ou retirer une appli, faites un clic droit dessus dans le Dock.
-- **Corbeille** : choisissez si elle apparaît dans Fichiers, le Dock ou sur le bureau.
+- **Corbeille** : choisissez si elle apparaît dans le Dock ou sur le bureau. Dans Fichiers, elle est toujours visible.
 
 ![La page Apparence](images/appearance.png)
 
