@@ -188,7 +188,6 @@ Item {
             id: flick
             anchors.fill: parent
             anchors.margins: 18
-            anchors.topMargin: 8
             clip: true
             contentHeight: body.implicitHeight
             boundsBehavior: Flickable.StopAtBounds
