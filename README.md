@@ -250,7 +250,7 @@ The installer refuses a Debian that already has a desktop, such as GNOME or KDE.
 
 Each [release](https://github.com/mbgroen/LycheeDesktop/releases) has an image with Lychee Desktop installed.
 
-**With your settings from Raspberry Pi Imager** (from Lychee Desktop 1.20.0, Imager 2.0 or newer): add our list once. In Imager choose **App Options → Content Repository → Edit → Use custom URL**, fill in
+**With your settings from Raspberry Pi Imager** (from Lychee Desktop 2.0.0, Imager 2.0 or newer): add our list once. In Imager choose **App Options → Content Repository → Edit → Use custom URL**, fill in
 
 ```text
 https://mbgroen.github.io/LycheeDesktop/imager.json
