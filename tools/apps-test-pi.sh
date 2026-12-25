@@ -113,7 +113,7 @@ open(state + "/extended", "w").write("\n\n".join(marks) + "\n\n")
 PY
 }
 
-# What a new Lychee Desktop needs and is not there yet (Nemo, before 2.1.0) comes into the
+# What a new Lychee Desktop needs and is not there yet (Nemo, before 2.0.0-rc.8) comes into the
 # state too, as after a real update
 bring() {
     new="$(sim apt-get -s install lychee-desktop lychee-pi | awk '$1 == "Inst" && $3 !~ /^\[/ && $2 !~ /^lychee-/ { print $2 }')"

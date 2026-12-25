@@ -39,7 +39,7 @@ Singleton {
     // - Zutty (a terminal that needs a screen with OpenGL), Run (gui-runcmd: Compass
     //   runs commands), the settings of Mousepad (they are in its own menu),
     //   ImageMagick's viewer (opens with a file, not on its own)
-    // - PCManFM, which comes along with rpd-common: Files is Nemo (since 2.1.0)
+    // - PCManFM, which comes along with rpd-common: Files is Nemo (since 2.0.0)
     readonly property var hidden: ["qt5ct", "qt6ct", "obconf", "lxsession-default-apps", "lxsession-edit",
         "lxrandr", "pishutdown", "zutty", "gui-runcmd", "org.xfce.mousepad-settings",
         "display-im7.q16", "display-im6.q16", "lxappearance", "lxinput", "pcmanfm"]
@@ -85,7 +85,7 @@ Singleton {
         onFileChanged: reload()
         onLoaded: {
             const t = text().trim();
-            // Files was PCManFM before 2.1.0: Nemo takes its place in the Dock
+            // Files was PCManFM before 2.0.0: Nemo takes its place in the Dock
             root.saved = t === "default" ? null : t.split("\n").map(l => l.trim()).map(l => l === "pcmanfm" ? "nemo" : l)
                 .filter((l, i, all) => l !== "" && all.indexOf(l) === i);
         }

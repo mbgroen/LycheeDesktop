@@ -405,7 +405,7 @@ We use the apps of Raspberry Pi OS and give them a friendly name and our own ico
 | Mail | Geary |
 | Calendar | GNOME Calendar |
 
-**Files is Nemo** (2.1.0; PCManFM before). It has two folders next to each other, tabs, a tree and actions of your own, and as a GTK 3 app it follows the whole theme, also in open windows. Nautilus was not chosen: it keeps its own title bar, takes only the accent and folder colours, and needs a file index.
+**Files is Nemo** (2.0.0; PCManFM before). It has two folders next to each other, tabs, a tree and actions of your own, and as a GTK 3 app it follows the whole theme, also in open windows. Nautilus was not chosen: it keeps its own title bar, takes only the accent and folder colours, and needs a file index.
 
 - *Defaults:* `session/lychee-files.gschema.override`, installed in `/usr/share/glib-2.0/schemas`: no menu bar (Alt shows it), a wider list on the left, *New folder* in the bar, the terminal of the system. The groups end in `:Lychee`, so they only count in a session with that name (`XDG_CURRENT_DESKTOP`), and what someone chooses in Files wins. Nothing is written in anyone's settings.
 - *Look:* the part *Files* of `themes/lychee/gtk-3.0/gtk.css`: the list on the left lies on the window, only the folder is a card, as in our own apps.
