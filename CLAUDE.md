@@ -89,6 +89,8 @@ A feature is not finished until its documentation is, in the same pull request:
   the Dock and quick panel on pretend computers. `LYCHEE_COMPUTER=laptop` (pi5, pi4, pi3, pc) pretends, in the shell and apps.
 - `tools/settings-shot.sh <page>` screenshots a Settings page off-screen and
   prints only errors and the picture's path (in `shots/`, not committed).
+- `tools/look.sh [part…]` pictures almost every screen at once off-screen (light, dark, large letters, German, small screen; `shots/look/sheet.png`)
+  and prints the QML warnings; `tools/measure.sh [commit]` compares fluidity, rest and memory with `develop` on the graphics chip of the Pi.
 - `tools/drives-test.sh` tests ejecting, renaming and formatting with the real UDisks on a file that acts as a drive, in a container on this
   Mac (Docker must run; `… real` on the Pi, `… disk <model> <GB>` erases a real, empty USB disk there; sudo: Terminal tab); `tools/drives-pages-test.sh` uses the app Drives with pretend disks, off-screen.
 - `tools/copy-test.sh [pi|pc|start|refuse]` tests copying the system on files that act as disks, in containers on this Mac (Docker must run; `start`:
