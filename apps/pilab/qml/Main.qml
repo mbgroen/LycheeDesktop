@@ -85,7 +85,7 @@ Window {
 
     // ---- page ---------------------------------------------------------------
     HelpButton {
-        x: 18 + 10 + 290 + 8    // right of the tabs on each page
+        x: 18 + 10 + caption.width + 8    // right of the tabs on each page
         y: 18 + 10
         z: 1
         page: win.page

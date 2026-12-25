@@ -478,6 +478,7 @@ Test: `tools/screens-test.py` (choosing and keeping, on this Mac) and `tools/scr
 - GTK 3 apps get the dark version of our GTK theme (built on PiXonyx, the dark sister of PiXtrix), GTK 4 and libadwaita apps get `color-scheme` `prefer-dark`, Qt apps a dark colour scheme, and labwc dark window frames;
 - the login screen shows the night landscape and a dark card (`lychee-system greeter-theme <theme> dark`).
 
+**Controls that fit their texts** (2.0.0-rc.2). A choice (`apps/common/qml/Seg.qml`) is as wide as its longest text needs. A setting (`Setting.qml`) whose control leaves too little room for the explanation puts the control underneath. Where a choice still cannot get its width, its text gets smaller instead of running into the next one. A page does not give a choice a fixed width: it uses `Math.max(…, implicitWidth)`.
 
 ### 3.7 Languages
 

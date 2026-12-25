@@ -63,6 +63,12 @@ Rectangle {
 
                 Text {
                     anchors.centerIn: parent
+                    // Where there is no room for the whole control: smaller, never into the next choice
+                    width: parent.width - 6
+                    horizontalAlignment: Text.AlignHCenter
+                    fontSizeMode: Text.HorizontalFit
+                    minimumPixelSize: 9
+                    elide: Text.ElideRight
                     text: modelData.label
                     font.family: "Inter"
                     font.pixelSize: Math.round(13 * theme.textScale)
