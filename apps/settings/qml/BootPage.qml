@@ -65,7 +65,7 @@ SettingsPage {
             title: cfg.screens.length > 1 ? qsTr("Rotation while starting (%1)").arg(modelData) : qsTr("Rotation while starting")
             hint: qsTr("Turns the picture and the text while the computer starts, for a screen that hangs on its side or upside down. The desktop has its own rotation, in Screens.")
             Seg {
-                width: 260
+                width: Math.max(260, implicitWidth)
                 opacity: page.changing ? 0.5 : 1
                 options: [{ value: "0", label: "0°" }, { value: "90", label: "90°" }, { value: "180", label: "180°" }, { value: "270", label: "270°" }]
                 value: (cfg.turns && cfg.turns[modelData]) || "0"
@@ -89,7 +89,7 @@ SettingsPage {
                ? qsTr("From the next restart: %1.").arg(fw.pendingList.join(" → ")) + " " : "")
               + qsTr("Works from the next restart. When the first one has no system on it, the computer starts from the next one, so the other drive stays a fallback.")
         Seg {
-            width: 300
+            width: Math.max(300, implicitWidth)
             opacity: boot.busy === "order" || fw.loading ? 0.5 : 1
             options: [{ value: "sd", label: qsTr("SD card") },
                       { value: "usb", label: computer.has.nvmeBoot ? qsTr("SSD or USB drive") : qsTr("USB drive") }]
@@ -134,7 +134,7 @@ SettingsPage {
         hint: qsTr("Faster than normal makes the computer warmer and use more power. Not every computer can do it.")
               + (cfg.ownSpeed ? " " + qsTr("There are also speed settings in config.txt itself; a faster choice here goes first.") : "")
         Seg {
-            width: 340
+            width: Math.max(340, implicitWidth)
             opacity: page.changing ? 0.5 : 1
             options: [{ value: "none", label: qsTr("Normal") }].concat(
                 Object.keys(speed.profiles).map(p => ({ value: p, label: qsTr("%1 GHz").arg((speed.profiles[p] / 1000).toLocaleString(Qt.locale(), "f", 1)) })))

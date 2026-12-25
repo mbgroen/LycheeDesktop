@@ -85,7 +85,7 @@ Window {
 
     // ---- page ---------------------------------------------------------------
     HelpButton {
-        x: 18 + 10 + 290 + 8    // right of the tabs on each page
+        x: 18 + 10 + caption.width + 8    // right of the tabs on each page
         y: 18 + 10
         z: 1
         page: win.page
@@ -427,7 +427,7 @@ Window {
                             }
                             Seg {
                                 anchors.right: parent.right
-                                width: 240
+                                width: Math.max(240, implicitWidth)
                                 implicitHeight: 30
                                 value: String(detail.p.freq)
                                 options: [{ value: "50", label: "50 Hz" }, { value: "200", label: "200 Hz" }, { value: "1000", label: "1000 Hz" }]

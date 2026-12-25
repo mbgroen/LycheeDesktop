@@ -248,7 +248,7 @@ SettingsPage {
                 title: qsTr("Size of text and buttons")
                 hint: qsTr("Bigger is easier to read on a small or far-away screen. ★ fits this screen.")
                 Seg {
-                    width: 280
+                    width: Math.max(280, implicitWidth)
                     value: String(out.modelData.scale)
                     options: out.modelData.scales
                     onPicked: v => screens.setScale(out.modelData.name, parseFloat(v))
@@ -258,7 +258,7 @@ SettingsPage {
                 visible: !out.modelData.virtual && out.modelData.on
                 title: qsTr("Rotation")
                 Seg {
-                    width: 280
+                    width: Math.max(280, implicitWidth)
                     value: out.modelData.transform
                     options: [{ value: "normal", label: "0°" }, { value: "90", label: "90°" },
                               { value: "180", label: "180°" }, { value: "270", label: "270°" }]

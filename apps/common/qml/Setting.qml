@@ -10,14 +10,16 @@ Item {
     default property alias control: slot.data
 
     width: parent ? parent.width : 400
-    implicitHeight: Math.max(texts.implicitHeight, slot.childrenRect.height) + 26
+    // A wide control (large text, a long language) goes under the texts instead of squeezing them
+    readonly property bool stacked: slot.childrenRect.width > 0
+                                    && width - slot.childrenRect.width - 20 < 200 * theme.textScale
+    implicitHeight: stacked ? texts.implicitHeight + slot.childrenRect.height + 36
+                            : Math.max(texts.implicitHeight, slot.childrenRect.height) + 26
 
     Column {
         id: texts
-        anchors.left: parent.left
-        anchors.right: slot.left
-        anchors.rightMargin: 20
-        anchors.verticalCenter: parent.verticalCenter
+        width: root.stacked ? root.width : root.width - slot.width - 20
+        y: root.stacked ? 13 : Math.round((root.height - height) / 2)
         spacing: 3
         Accessible.role: Accessible.StaticText
         Accessible.name: root.title + (root.hint ? ". " + root.hint : "")
@@ -37,8 +39,8 @@ Item {
     }
     Item {
         id: slot
-        anchors.right: parent.right
-        anchors.verticalCenter: parent.verticalCenter
+        x: root.stacked ? 0 : root.width - width
+        y: root.stacked ? texts.y + texts.height + 10 : Math.round((root.height - height) / 2)
         width: childrenRect.width
         height: childrenRect.height
     }

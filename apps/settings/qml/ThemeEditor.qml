@@ -65,7 +65,7 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 12
                 Seg {
-                    width: 210; name: qsTr("Preview")
+                    width: Math.max(210, implicitWidth); name: qsTr("Preview")
                     options: [{ value: "day", label: qsTr("Day") }, { value: "night", label: qsTr("Night") }]
                     value: root.night ? "night" : "day"
                     onPicked: v => root.night = v === "night"

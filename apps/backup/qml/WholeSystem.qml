@@ -104,7 +104,7 @@ SettingsPage {
                 ? qsTr("The copy takes the place of this system, or is a spare one. Do not use both on the same network at the same time.")
                 : qsTr("The copy gets an identity of its own on the network, and VPN connections do not start by themselves. Give the second computer another name in Settings → Network.")
             Seg {
-                width: 300
+                width: Math.max(300, implicitWidth)
                 options: [{ value: "same", label: qsTr("This computer") }, { value: "second", label: qsTr("A second one") }]
                 value: page.use
                 onPicked: (v) => { if (!page.working) page.use = v }

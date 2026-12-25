@@ -25,6 +25,16 @@ Rectangle {
     Keys.onRightPressed: step(1)
     FocusRing {}
 
+    // Every choice is as wide as the widest text needs, also where it is the chosen, bold one
+    readonly property real widest: {
+        bold.font.pixelSize;   // measure again when the text size changes
+        return Math.ceil(Math.max(0, ...options.map(o => bold.advanceWidth(o.label))));
+    }
+    implicitWidth: options.length * (widest + 20) + 6
+    FontMetrics {
+        id: bold
+        font.family: "Inter"; font.pixelSize: Math.round(13 * theme.textScale); font.weight: Font.DemiBold
+    }
     implicitHeight: 38
     radius: 12
     color: theme.field
@@ -53,6 +63,12 @@ Rectangle {
 
                 Text {
                     anchors.centerIn: parent
+                    // Where there is no room for the whole control: smaller, never into the next choice
+                    width: parent.width - 6
+                    horizontalAlignment: Text.AlignHCenter
+                    fontSizeMode: Text.HorizontalFit
+                    minimumPixelSize: 9
+                    elide: Text.ElideRight
                     text: modelData.label
                     font.family: "Inter"
                     font.pixelSize: Math.round(13 * theme.textScale)
