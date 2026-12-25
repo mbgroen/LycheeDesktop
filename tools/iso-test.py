@@ -317,6 +317,8 @@ def installed(m, firmware):
                     "/usr/lib/systemd/system/*.timer.d/lychee-live.conf 2>/dev/null")
     check(not gone, "nothing of the stick is left", gone)
     check(m.run("dpkg --audit | grep -q . && exit 1; apt-get check")[0] == 0, "the packages are in order")
+    check(m.run('getent hosts "$(hostname)" && getent hosts localhost')[0] == 0, "the computer finds its own name",
+          m.out_of("hostname; cat /etc/hosts"))
     wanted = "grub-pc" if firmware == "bios" else "grub-efi-amd64"
     check(m.run(f"dpkg -s {wanted} | grep -q 'ok installed'")[0] == 0, f"{wanted} is installed, for updates of the boot loader")
     if firmware != "bios":
