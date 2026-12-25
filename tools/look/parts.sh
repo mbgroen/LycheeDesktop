@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# One part of tools/look.sh, on the computer itself, in a D-Bus session of its own ($part, $there; $size is the screen).
+export PATH=$there/bin:$PATH
+code=$there/code; out=$there/out; export LYCHEE_DIR=$code LYCHEE_TEST=1 USER=pi
+headless() { rm -f $XDG_RUNTIME_DIR/wayland-*; WAYLAND_DISPLAY= WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER=pixman labwc -C "$1" >/dev/null 2>&1 & labwc=$!
+  for i in $(seq 30); do d=$(ls $XDG_RUNTIME_DIR | grep -m1 "^wayland-[0-9]*$"); [ -n "$d" ] && break; sleep 0.2; done; export WAYLAND_DISPLAY=$d QT_QPA_PLATFORM=wayland; wlr-randr --output HEADLESS-1 --custom-mode ${2:-1600x900}; }
+ipc() { timeout 5 qs -p $code/shell ipc call "$@" >/dev/null; }
+grab() { grim "$out/$1.png"; }
+app() { n=$1; w=$2; shift 2; "$@" > $out/$n.log 2>&1 & p=$!; sleep $w; grab $n; kill $p; wait $p 2>/dev/null; }
+stop() { for p in $(pgrep -f "qs -p $code/shell") $(pgrep swayidle); do grep -qz "^XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR$" /proc/$p/environ 2>/dev/null && kill $p; done; kill $labwc; wait $labwc 2>/dev/null; }
+set_() { app $1-$2 6 python3 -B $there/docs-settings.py $code $2; }
+mkdir -p "$HOME/Desktop/Holiday photos" $HOME/.config/lychee; echo x > "$HOME/Desktop/Shopping list.txt"
+menu=$HOME/.local/share/applications; mkdir -p "$menu"
+for e in $code/apps/*/lychee-*.desktop; do a=${e%/*}; sed "/^Icon/s|@DIR@|$a|; s|@DIR@|/usr/share/lychee/apps/${a##*/}|" "$e" > "$menu/${e##*/}"; done
+python3 -B $code/session/lychee-labwc
+A=$code/apps; W=${size:-1600x900}
+start() { headless $code/session/labwc $W; sleep 8; }
+quick() { ipc quickpanel open; sleep 3; grab $1; ipc quickpanel close; sleep 1; }
+comp() { ipc compass open; sleep 2; grab $1; ipc compass close; sleep 1; }
+dark() { start; ipc theme mode dark; sleep 4; }
+key() { for k in "$@"; do timeout 2 wtype -k $k; done; }
+case $part in
+dark1) dark; for p in overview appearance network users sound; do set_ dark $p; done; ipc theme set Kiwi; sleep 4; set_ kiwidark overview; stop ;;
+dark2) dark; app dark-market 14 python3 -B $A/market/market.py; app dark-music 12 python3 -B $A/music/music.py; app dark-pilab 6 python3 -B $A/pilab/pilab.py; stop ;;
+dark3) dark; app dark-drives 6 python3 -B $there/pretend.py $code; app dark-backup 6 python3 -B $there/docs-backup.py $code home
+  mkdir -p $HOME/Documents/School $HOME/Music $HOME/Pictures; GDK_BACKEND=wayland app dark-files 7 nemo $HOME; comp dark-compass; quick dark-quick; ipc calendar toggle; sleep 2; grab dark-calendar; stop ;;
+st1) start; for p in shortcuts system about; do set_ st $p; done; ipc power button; sleep 2; grab st-power; key Escape; sleep 1
+  notify-send -a Market "Updates are ready" "5 apps can be updated."; notify-send -u critical -a Drives "Take the drive out safely" "HOLIDAY is still busy."; sleep 2; grab st-notify; quick st-notiflist; stop ;;
+st2) start; ipc quickpanel open; sleep 2; for w in remote sound bluetooth; do ipc quickpanel $w; sleep 2; grab st-quick-$w; ipc quickpanel $w; sleep 1; done; ipc quickpanel close; sleep 1
+  for t in zzzz wifi; do ipc shelf type $t; sleep 2; grab st-shelf-$t; done; ipc shelf type ""; sleep 1; ipc compass open; sleep 1; timeout 3 wtype printer; sleep 2; grab st-compass-printer; ipc compass close; app st-backup-none 6 python3 -B $A/backup/backup.py; stop ;;
+st3) start; python3 -B $A/market/market.py >/dev/null 2>&1 & p=$!; sleep 22; timeout 3 wtype qwxyz; sleep 3; grab st-market-none; key BackSpace BackSpace BackSpace BackSpace BackSpace; timeout 3 wtype audacity; sleep 3; grab st-market-search; key Tab Return; sleep 3; grab st-market-details; kill $p; sleep 1; app st-music-lib 9 python3 -B $A/music/music.py --library; stop ;;
+st4) start; app st-pilab-if 6 python3 -B $A/pilab/pilab.py --interfaces; app st-chromium 16 chromium --ozone-platform=wayland --no-first-run --disable-gpu --user-data-dir=$HOME/chr about:blank; app st-terminal 5 lxterminal; stop ;;
+big) echo 1.5 > $HOME/.config/lychee/text-size; start; for p in overview network appearance; do set_ big $p; done; app big-market 14 python3 -B $A/market/market.py; quick big-quick; comp big-compass; stop ;;
+hc) echo '{"highContrast": true}' > $HOME/.config/lychee/accessibility.json; start; for p in overview network; do set_ hc $p; done; ipc theme mode dark; sleep 4; set_ hcdark network; quick hcdark-quick; stop ;;
+de1) start; for p in overview network appearance boot power input access; do set_ de $p; done; stop ;;
+de2) start; app de-market 14 python3 -B $there/docs-market.py $code; app de-backup 6 python3 -B $there/docs-backup.py $code home; quick de-quick; comp de-compass; stop ;;
+small) start; grab small-desktop; for p in overview network; do set_ small $p; done; app small-market 14 python3 -B $A/market/market.py; quick small-quick; comp small-compass; stop ;;
+l1) start; for p in overview appearance screens power notifications sound bluetooth; do set_ l $p; done; stop ;;
+l2) start; for p in accessibility region defaults boot performance network vpn; do set_ l $p; done; stop ;;
+l3) start; for p in firewall access printers users theme-editor input; do set_ l $p; done; stop ;;
+l4) start; app l-market 14 python3 -B $there/docs-market.py $code; app l-music 11 python3 -B $A/music/music.py; app l-pilab 6 python3 -B $A/pilab/pilab.py; app l-pilab-projects 6 python3 -B $A/pilab/pilab.py --projects; stop ;;
+l5) start; grab l-desktop; quick l-quick; comp l-compass; ipc calendar toggle; sleep 2; grab l-calendar; ipc calendar toggle; app l-backup 6 python3 -B $there/docs-backup.py $code home; app l-backup-system 6 python3 -B $there/docs-backup.py $code system; app l-drives 6 python3 -B $there/pretend.py $code; stop ;;
+w1) start; app w-chromium 14 chromium --ozone-platform=wayland --no-first-run --disable-gpu --user-data-dir=$HOME/chr about:blank; mkdir -p $HOME/Documents/School $HOME/Music $HOME/Pictures; GDK_BACKEND=wayland app w-files 7 nemo $HOME; app w-terminal 5 lxterminal; app w-help 6 python3 -B $A/drives/drives.py --help; stop ;;
+w3) start; python3 -B $A/drives/drives.py >/dev/null 2>&1 & a=$!; sleep 6; key F1; sleep 4; grab w-help; key Escape; kill $a; stop ;;
+w2) start; python3 -B $A/pilab/pilab.py >/dev/null 2>&1 & a=$!; sleep 5; python3 -B $there/docs-settings.py $code overview >/dev/null 2>&1 & b=$!; sleep 6; grab w-two; timeout 3 wtype -M logo -k Left -m logo; sleep 2; grab w-half; timeout 3 wtype -M logo -k Down -m logo; sleep 2; grab w-quarter; timeout 3 wtype -M logo -k Up -m logo; timeout 3 wtype -M logo -k Up -m logo; sleep 2; grab w-max; timeout 3 wtype -M logo -k f -m logo; sleep 1; kill $a $b; stop ;;
+setup) mkdir -p $HOME/s; cp $code/session/setup/* $HOME/s/; rm -f $HOME/s/autostart; sed -i 's|</openbox_config>|<windowRules><windowRule identifier="*" serverDecoration="no"><action name="ToggleFullscreen"/></windowRule></windowRules></openbox_config>|' $HOME/s/rc.xml
+  headless $HOME/s; for i in 0 1 2 4; do app setup-$i 7 python3 -B $A/setup/setup.py --demo --step $i; done; kill $labwc ;;
+esac

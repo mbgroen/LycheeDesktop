@@ -17,12 +17,17 @@
       <layout>icon:iconify,max,close</layout>
     </titlebar>
     <dropShadows>yes</dropShadows>
-    <cornerRadius>12</cornerRadius>
-    <font place="ActiveWindow" name="Inter" size="10" weight="bold"/>
-    <font place="InactiveWindow" name="Inter" size="10" weight="bold"/>
+    <cornerRadius>18</cornerRadius>
+    <font place="ActiveWindow" name="Inter" size="11" weight="bold"/>
+    <font place="InactiveWindow" name="Inter" size="11" weight="bold"/>
     <!-- The list of Alt+Tab -->
     <font place="OnScreenDisplay" name="Inter" size="10"/>
   </theme>
+  <!-- A window that fills a half or a quarter keeps its round corners, as there is space around it.
+       Told that it is snapped, labwc and the app would make them square -->
+  <snapping>
+    <notifyClient>never</notifyClient>
+  </snapping>
   <keyboard>
     <default/>
     <!-- Compass: tap the Super (Windows/Command) key, or press Super+Space or Alt+Space -->

@@ -5,7 +5,7 @@ import "../../common/qml"
 // Music: radio, your own music and media servers on the left; the chosen one on
 // the right; what plays at the bottom. Texts use qsTr(); the translations are
 // in ../i18n and ../../common/i18n.
-Window {
+AppWindow {
     id: win
 
     width: 1100
@@ -14,9 +14,6 @@ Window {
     minimumHeight: 580
     visible: true
     title: qsTr("Music")
-    color: theme.window
-    palette { window: theme.window; windowText: theme.ink; base: theme.card; text: theme.ink; button: theme.field
-              buttonText: theme.ink; highlight: theme.accent; highlightedText: "white"; placeholderText: theme.faint; mid: theme.track }
 
     readonly property color ink: theme.ink
     readonly property color muted: theme.muted
@@ -75,23 +72,12 @@ Window {
     // ---- the list on the left -------------------------------------------------------
     Rectangle {
         id: side
-        anchors { left: parent.left; top: parent.top; bottom: bar.top; margins: 18; leftMargin: 10; bottomMargin: 12 }
+        anchors { left: parent.left; top: parent.top; bottom: bar.top; margins: 18; topMargin: 8; leftMargin: 10; bottomMargin: 12 }
         width: Math.round(240 * Math.max(1, theme.textScale))
         color: "transparent"      // the list lies on the window, only the page is a card
 
-        Text {
-            id: heading
-            x: 20; y: 18
-            text: qsTr("Music")
-            font.family: "Inter"; font.pixelSize: theme.textTitle; font.weight: Font.Bold; color: win.ink
-        }
-        HelpButton {
-            anchors { right: parent.right; rightMargin: 14; verticalCenter: heading.verticalCenter }
-            page: win.page
-        }
-
         Flickable {
-            anchors { top: heading.bottom; topMargin: 14; left: parent.left; right: parent.right; bottom: parent.bottom; margins: 10 }
+            anchors { top: parent.top; left: parent.left; right: parent.right; bottom: parent.bottom; margins: 10 }
             contentHeight: sideCol.height
             clip: true
             boundsBehavior: Flickable.StopAtBounds
@@ -181,7 +167,7 @@ Window {
     // ---- the chosen page --------------------------------------------------------------
     Rectangle {
         id: main
-        anchors { left: side.right; leftMargin: 14; right: parent.right; top: parent.top; bottom: bar.top; margins: 18; bottomMargin: 12 }
+        anchors { left: side.right; leftMargin: 14; right: parent.right; top: parent.top; bottom: bar.top; margins: 18; topMargin: 8; bottomMargin: 12 }
         radius: theme.radiusPanel
         color: theme.card
         border.color: win.line
@@ -190,7 +176,7 @@ Window {
         Text {
             id: title
             x: 26; y: 20
-            width: parent.width - 26 - search.width - 40
+            width: parent.width - 26 - search.width - help.width - 52
             elide: Text.ElideRight
             text: win.page === "favourites" ? qsTr("Favourite stations")
                 : win.page === "radio" ? (win.query.trim().length > 1 ? qsTr("Stations") : qsTr("Popular stations"))
@@ -199,11 +185,17 @@ Window {
             font.family: "Inter"; font.pixelSize: theme.textTitle; font.weight: Font.Bold; color: win.ink
         }
 
+        HelpButton {
+            id: help
+            anchors { right: parent.right; rightMargin: 22; verticalCenter: title.verticalCenter }
+            page: win.page
+        }
+
         Rectangle {
             id: search
             visible: win.page === "radio" || win.page === "library"
-            anchors { right: parent.right; rightMargin: 22; verticalCenter: title.verticalCenter }
-            width: 300; height: 38; radius: theme.radiusControl
+            anchors { right: help.left; rightMargin: 12; verticalCenter: title.verticalCenter }
+            width: 300; height: theme.heightControl; radius: theme.radiusControl
             color: theme.field
             border.color: field.activeFocus ? theme.accent : "transparent"
             border.width: 1.5

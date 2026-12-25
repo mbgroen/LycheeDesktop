@@ -45,7 +45,8 @@ ink="$(get ink)"; faint="$(get faint)"; insens="$(get disabled)"
 window="$(get window)"; bg="$window"; bar="$window"; base="$(get card)"; unfocus="$(get subtle)"
 line="$(get line)"; border="$(get border)"; slider="$(get slider)"
 if [ "$mode" = dark ]; then btnbg="$ink"; basetheme=PiXonyx; else btnbg="#FFFFFF"; basetheme=PiXtrix; fi
-if [ "$contrast" = high ]; then window="$soft"; fi   # the title bar: one clear block
+frame=0
+if [ "$contrast" = high ]; then window="$soft"; frame=2; fi   # the title bar: one clear block, and a line around the window
 [ "$contrast" = high ] && on=true || on=false
 gsettings set org.gnome.desktop.a11y.interface high-contrast "$on" 2>/dev/null || true
 
@@ -59,7 +60,7 @@ cp -R "$source/." "$new/"
 find "$new" -type f \( -name '*.svg' -o -name '*.css' -o -name 'themerc' \) -exec \
     sed -i "s/@ACCENT@/$accent/g; s/@DARK@/$dark/g; s/@SOFT@/$soft/g; s/@DEEP@/$deep/g; s/@BTNBG@/$btnbg/g; s/@INK@/$ink/g; s/@FAINT@/$faint/g
             s/@INSENS@/$insens/g; s/@BG@/$bg/g; s/@WINDOW@/$window/g; s/@BASE@/$base/g; s/@BAR@/$bar/g; s/@UNFOCUS@/$unfocus/g
-            s/@LINE@/$line/g; s/@BORDER@/$border/g; s/@SLIDER@/$slider/g; s/@BASETHEME@/$basetheme/g" {} +
+            s/@LINE@/$line/g; s/@BORDER@/$border/g; s/@SLIDER@/$slider/g; s/@BASETHEME@/$basetheme/g; s/@FRAME@/$frame/g" {} +
 
 # Without the theme of Raspberry Pi OS (on Debian) GTK's own Adwaita is underneath
 if [ ! -f /usr/share/themes/PiXtrix/gtk-3.0/gtk-contained.css ]; then

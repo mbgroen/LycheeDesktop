@@ -4,7 +4,7 @@ import "../../common/qml"
 
 // Market: groups of apps on the left, the apps (or one app) on the right.
 // Texts use qsTr(); the translations are in ../i18n and ../../common/i18n.
-Window {
+AppWindow {
     id: win
 
     width: 1060
@@ -13,10 +13,6 @@ Window {
     minimumHeight: 580
     visible: true
     title: qsTr("Market")
-    color: theme.window
-    // Colours for the standard controls (text fields, spin boxes, scroll bars), light or dark
-    palette { window: theme.window; windowText: theme.ink; base: theme.card; text: theme.ink; button: theme.field
-              buttonText: theme.ink; highlight: theme.accent; highlightedText: "white"; placeholderText: theme.faint; mid: theme.track }
 
     readonly property color ink: theme.ink
     readonly property color muted: theme.muted
@@ -57,23 +53,12 @@ Window {
     // ---- the groups on the left ---------------------------------------------
     Rectangle {
         id: side
-        anchors { left: parent.left; top: parent.top; bottom: parent.bottom; margins: 18; leftMargin: 10 }
+        anchors { left: parent.left; top: parent.top; bottom: parent.bottom; margins: 18; topMargin: 8; leftMargin: 10 }
         width: Math.round(240 * Math.max(1, theme.textScale))
         color: "transparent"      // the list lies on the window, only the page is a card
 
-        Text {
-            id: heading
-            x: 20; y: 18
-            text: qsTr("Market")
-            font.family: "Inter"; font.pixelSize: theme.textTitle; font.weight: Font.Bold; color: win.ink
-        }
-        HelpButton {
-            anchors { right: parent.right; rightMargin: 14; verticalCenter: heading.verticalCenter }
-            page: win.page
-        }
-
         Column {
-            anchors { top: heading.bottom; topMargin: 14; left: parent.left; right: parent.right; margins: 10 }
+            anchors { top: parent.top; left: parent.left; right: parent.right; margins: 10 }
             spacing: 2
 
             Repeater {
@@ -142,7 +127,7 @@ Window {
     // ---- the chosen group ---------------------------------------------------
     Rectangle {
         id: main
-        anchors { left: side.right; leftMargin: 14; right: parent.right; top: parent.top; bottom: parent.bottom; margins: 18 }
+        anchors { left: side.right; leftMargin: 14; right: parent.right; top: parent.top; bottom: parent.bottom; margins: 18; topMargin: 8 }
         radius: theme.radiusPanel
         color: theme.card
         border.color: win.line
@@ -161,12 +146,18 @@ Window {
             font.family: "Inter"; font.pixelSize: theme.textHint; color: win.muted
         }
 
+        HelpButton {
+            id: help
+            anchors { right: parent.right; rightMargin: 22; verticalCenter: title.verticalCenter }
+            page: win.page
+        }
+
         // Search field
         Rectangle {
             id: search
             visible: win.page !== "updates"
-            anchors { right: parent.right; rightMargin: 22; verticalCenter: title.verticalCenter }
-            width: 300; height: 38; radius: theme.radiusControl
+            anchors { right: help.left; rightMargin: 12; verticalCenter: title.verticalCenter }
+            width: 300; height: theme.heightControl; radius: theme.radiusControl
             color: theme.field
             border.color: field.activeFocus ? theme.accent : "transparent"
             border.width: 1.5

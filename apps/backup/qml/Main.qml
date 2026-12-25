@@ -4,7 +4,7 @@ import "../../common/qml"
 
 // Backup: two pages on the left, the open one on the right.
 // Texts use qsTr(); the translations are in ../i18n and ../../common/i18n.
-Window {
+AppWindow {
     id: win
 
     width: 940
@@ -13,10 +13,6 @@ Window {
     minimumHeight: 520
     visible: true
     title: qsTr("Backup")
-    color: theme.window
-    // Colours for the standard controls (text fields, scroll bars), light or dark
-    palette { window: theme.window; windowText: theme.ink; base: theme.card; text: theme.ink; button: theme.field
-              buttonText: theme.ink; highlight: theme.accent; highlightedText: "white"; placeholderText: theme.faint; mid: theme.track }
 
     property string page: startPage
     readonly property var pages: [
@@ -37,19 +33,11 @@ Window {
     // ---- the pages on the left -----------------------------------------------
     Item {
         id: side
-        anchors { left: parent.left; top: parent.top; bottom: parent.bottom; margins: 18; leftMargin: 10 }
+        anchors { left: parent.left; top: parent.top; bottom: parent.bottom; margins: 18; topMargin: 8; leftMargin: 10 }
         width: Math.round(220 * Math.max(1, theme.textScale))      // the list lies on the window, only the page is a card
 
-        Text {
-            id: heading
-            x: 20; y: 18
-            text: qsTr("Backup")
-            font.family: "Inter"; font.pixelSize: theme.textTitle; font.weight: Font.Bold; color: theme.ink
-            Accessible.role: Accessible.Heading
-            Accessible.name: text
-        }
         Column {
-            anchors { top: heading.bottom; topMargin: 14; left: parent.left; right: parent.right; margins: 10 }
+            anchors { top: parent.top; left: parent.left; right: parent.right; margins: 10 }
             spacing: 2
             Repeater {
                 model: win.pages
@@ -92,7 +80,7 @@ Window {
 
     // ---- the open page -------------------------------------------------------
     Rectangle {
-        anchors { left: side.right; leftMargin: 14; right: parent.right; top: parent.top; bottom: parent.bottom; margins: 18 }
+        anchors { left: side.right; leftMargin: 14; right: parent.right; top: parent.top; bottom: parent.bottom; margins: 18; topMargin: 8 }
         radius: theme.radiusPanel
         color: theme.card
         border.color: theme.line

@@ -41,7 +41,7 @@ Item 44. The look and use of everything renewed, before 2.0.0 (decided on 25 Dec
 | Part | What | Model | State |
 |---|---|---|---|
 | 1 | **Shared base**: one source for colours, letters, corners and movement; the same buttons and switches everywhere; *Less motion* | Opus | 2.0.0-rc.9 |
-| 2 | **Windows**: round corners at the bottom too, the name of the app once | Opus | |
+| 2 | **Windows**: round corners at the bottom too, the name of the app once | Opus | 2.0.0-rc.10 |
 | 3 | **Dock, top bar, quick panel**: with the landscape, and fitting a small screen | Opus | |
 | 4 | **Compass** over the whole screen, and it also finds settings and files | Opus | |
 | 5 | **Choosing Wi-Fi in Settings** | Opus | |

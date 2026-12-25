@@ -4,7 +4,7 @@ import QtQuick.Window
 
 // The help in a window of its own, so it can stay next to the app: the topics on the
 // left, the chosen one on the right. Opened by HelpButton.qml.
-Window {
+AppWindow {
     id: win
 
     property int chosen: 0
@@ -34,9 +34,6 @@ Window {
     minimumWidth: 640
     minimumHeight: 420
     title: appHelp.title
-    color: theme.window
-    palette { window: theme.window; windowText: theme.ink; base: theme.card; text: theme.ink; button: theme.field
-              buttonText: theme.ink; highlight: theme.accent; highlightedText: "white"; mid: theme.track }
     Component.onCompleted: appHelp.watch(win)
 
     Shortcut { sequences: [StandardKey.Cancel, StandardKey.Close]; onActivated: win.close() }
@@ -46,7 +43,7 @@ Window {
 
     Rectangle {
         id: side
-        anchors { left: parent.left; top: parent.top; bottom: parent.bottom; margins: 14 }
+        anchors { left: parent.left; top: parent.top; bottom: parent.bottom; margins: 14; topMargin: 6 }
         width: Math.round(200 * Math.max(1, theme.textScale))
         radius: theme.radiusPanel
         color: theme.card
@@ -114,7 +111,7 @@ Window {
     }
 
     Rectangle {
-        anchors { left: side.right; leftMargin: 12; right: parent.right; top: parent.top; bottom: parent.bottom; margins: 14 }
+        anchors { left: side.right; leftMargin: 12; right: parent.right; top: parent.top; bottom: parent.bottom; margins: 14; topMargin: 6 }
         radius: theme.radiusPanel
         color: theme.card
         border.color: theme.line

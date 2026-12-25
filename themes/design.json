@@ -1,7 +1,7 @@
 {
   "about": "The design language of Lychee Desktop: every colour, letter size, corner and movement that is the same in all themes. Read by shell/Theme.qml, the apps and the login screen (apps/common/themes.py) and session/lychee-theme. A colour is [colour, part of the tint, how solid]: the tint is the soft accent in light mode and the accent in dark mode. See docs/technical-design.md, 3.6.",
   "text": { "tiny": 12, "small": 13, "hint": 14, "body": 15, "large": 17, "title": 22, "display": 30 },
-  "radius": { "small": 10, "control": 14, "card": 18, "panel": 24 },
+  "radius": { "small": 10, "control": 14, "card": 18, "panel": 24, "window": 18 },
   "height": { "compact": 32, "control": 40, "field": 44 },
   "motion": { "fast": 120, "normal": 200, "slow": 320 },
   "accents": {

@@ -4,7 +4,7 @@ import "../../common/qml"
 
 // Drives: every disk on the left, the chosen one with its partitions on the right.
 // Texts use qsTr(); the translations are in ../i18n and ../../common/i18n.
-Window {
+AppWindow {
     id: win
 
     width: 960
@@ -13,10 +13,6 @@ Window {
     minimumHeight: 540
     visible: true
     title: qsTr("Drives")
-    color: theme.window
-    // Colours for the standard controls (text fields, scroll bars), light or dark
-    palette { window: theme.window; windowText: theme.ink; base: theme.card; text: theme.ink; button: theme.field
-              buttonText: theme.ink; highlight: theme.accent; highlightedText: "white"; placeholderText: theme.faint; mid: theme.track }
 
     readonly property string page: "drives"     // the topic of the help
     property string device: ""        // the chosen disk, such as /dev/sda
@@ -47,20 +43,12 @@ Window {
     // ---- the disks on the left -------------------------------------------------
     Item {
         id: side
-        anchors { left: parent.left; top: parent.top; bottom: parent.bottom; margins: 18; leftMargin: 10 }
+        anchors { left: parent.left; top: parent.top; bottom: parent.bottom; margins: 18; topMargin: 8; leftMargin: 10 }
         width: Math.min(Math.round(260 * Math.max(1, theme.textScale)), Math.round(win.width * 0.36))      // the list lies on the window, only the page is a card
 
-        Text {
-            id: heading
-            x: 20; y: 18
-            text: qsTr("Drives")
-            font.family: "Inter"; font.pixelSize: theme.textTitle; font.weight: Font.Bold; color: theme.ink
-            Accessible.role: Accessible.Heading
-            Accessible.name: text
-        }
         Flickable {
             id: scroll
-            anchors { top: heading.bottom; topMargin: 6; left: parent.left; right: parent.right; bottom: plugged.top; bottomMargin: 8; leftMargin: 10; rightMargin: 10 }
+            anchors { top: parent.top; left: parent.left; right: parent.right; bottom: plugged.top; bottomMargin: 8; leftMargin: 10; rightMargin: 10 }
             contentHeight: list.height
             clip: true
             boundsBehavior: Flickable.StopAtBounds
@@ -181,7 +169,7 @@ Window {
 
     // ---- the chosen disk ---------------------------------------------------------
     Rectangle {
-        anchors { left: side.right; leftMargin: 14; right: parent.right; top: parent.top; bottom: parent.bottom; margins: 18 }
+        anchors { left: side.right; leftMargin: 14; right: parent.right; top: parent.top; bottom: parent.bottom; margins: 18; topMargin: 8 }
         radius: theme.radiusPanel
         color: theme.card
         border.color: theme.line
