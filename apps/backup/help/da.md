@@ -1,15 +1,15 @@
 # Hjælp til Sikkerhedskopi
 
-## Sikkerhedskopi af hjemmemappen
+## Mine filer
 <!-- pages: home -->
-I hjemmemappen ligger dine dokumenter, billeder, musik og indstillingerne for dine programmer. Tilslut et USB-stik eller -drev, vælg det under **Drev til sikkerhedskopi**, og klik på **Lav sikkerhedskopi nu**. Kopien kommer i mappen *Lychee backup*; resten af drevet røres ikke.
+Det er dine dokumenter, billeder, musik og dine apps' indstillinger (din hjemmemappe). Tilslut et USB-stik eller -drev, klik på det under **Trin 1: vælg et drev**, og klik på **Lav sikkerhedskopi nu**. Kopien havner i mappen *Lychee backup*; resten på drevet bliver. Med **Vælg et andet drev…** vælger du et andet drev.
 
 - Filer, du har fjernet, fjernes også fra kopien. Midlertidige filer og papirkurven springes over.
 - **Gendan…** henter filer tilbage. Nyere filer på computeren beholdes, og intet fjernes.
 - Klik på **Skub ud**, før du tager drevet ud.
 - Du kan også vælge et andet, indbygget drev. Bemærk: går computeren i stykker eller bliver stjålet, går den kopi også tabt.
 
-## Kopiere hele systemet
+## Hele computeren
 <!-- pages: system -->
 Kopierer alt til en anden disk, som computeren kan starte fra: systemet, dine programmer og alles filer. Brug det til at skifte til en større eller hurtigere disk eller for at have en i reserve.
 

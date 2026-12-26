@@ -1,15 +1,15 @@
 # Hilfe zur Sicherung
 
-## Ihren persönlichen Ordner sichern
+## Meine Dateien
 <!-- pages: home -->
-In Ihrem persönlichen Ordner liegen Ihre Dokumente, Bilder, Musik und die Einstellungen Ihrer Apps. Schließen Sie einen USB-Stick oder eine Festplatte an, wählen Sie das Laufwerk bei **Sicherungslaufwerk** und klicken Sie auf **Jetzt sichern**. Die Sicherung kommt in den Ordner *Lychee backup*; was sonst auf dem Laufwerk ist, bleibt.
+Das sind Ihre Dokumente, Bilder, Musik und die Einstellungen Ihrer Apps (Ihr persönlicher Ordner). Schließen Sie einen USB-Stick oder eine Festplatte an, klicken Sie das Laufwerk unter **Schritt 1: Laufwerk wählen** an und dann auf **Jetzt sichern**. Die Sicherung kommt in den Ordner *Lychee backup*; was sonst auf dem Laufwerk ist, bleibt. Mit **Anderes Laufwerk wählen…** wählen Sie ein anderes Laufwerk.
 
 - Gelöschte Dateien werden auch aus der Sicherung entfernt. Temporäre Dateien und der Papierkorb werden ausgelassen.
 - **Zurückholen…** holt Dateien zurück. Neuere Dateien auf dem Computer bleiben erhalten, und nichts wird entfernt.
 - Wählen Sie **Auswerfen**, bevor Sie das Laufwerk abziehen.
 - Auch eine zweite, eingebaute Festplatte lässt sich wählen. Beachten Sie: Geht der Computer kaputt oder wird er gestohlen, ist auch diese Sicherung verloren.
 
-## Das ganze System kopieren
+## Der ganze Computer
 <!-- pages: system -->
 Kopiert alles auf eine andere Festplatte, von der der Computer starten kann: das System, Ihre Apps und die Dateien aller Benutzer. Zum Beispiel für den Umzug auf eine größere oder schnellere Festplatte oder als Reserve.
 

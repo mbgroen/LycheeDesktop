@@ -4,7 +4,7 @@
 <!-- pages: drives -->
 Til venstre står computerens drev. **Tilsluttede drev** er de USB-drev, stik og hukommelseskort, du kan tage ud eller formatere. **I denne computer** står de drev, der er indbygget eller bruges af systemet. Et indbygget drev, som systemet ikke bruger, kan også åbnes, omdøbes og formateres; du kan blive bedt om adgangskoden, og det kan ikke skubbes ud. Et drev, systemet bruger, kan du kun se på.
 
-Til højre ser du, hvordan det valgte drev er inddelt, og for hver del navnet, den ledige plads og typen af filsystem.
+Til højre, øverst, ser du den ledige plads med knapperne **Åbn**, **Omdøb…**, **Skub ud** og **Formater…**. Har et drev mere end én del, har hver del sin egen linje. **Detaljer** viser det tekniske: model, enhed, filsystem, mappe og hvordan disken er delt.
 
 - **Åbn** viser filerne.
 - **Skub ud** skriver de sidste filer, så du trygt kan tage drevet ud. Gør altid det først.
@@ -23,7 +23,7 @@ Et navn kan have 11 tegn med FAT32 og exFAT, og 16 med ext4; med FAT32 står det
 - **ext4** er kun til Linux: bedst til et drev, der bliver siddende i denne computer.
 
 ## Et drevs tilstand
-Mange drev holder øje med sig selv (SMART). Det, de melder, står under **Tilstand**. Melder et drev, at det snart kan gå i stykker, så kopiér straks dine filer til et andet, for eksempel med appen Sikkerhedskopi. USB-nøgler, hukommelseskort og nogle USB-kabinetter melder intet; så er linjen der ikke.
+Mange diske holder øje med sig selv (SMART). Når en disk melder noget, ser du det under **Detaljer** ved **Tilstand**. Melder den, at den snart kan svigte, står det øverst: kopiér straks dine filer til en anden disk, for eksempel med appen Sikkerhedskopi. USB-stik, hukommelseskort og nogle USB-kabinetter melder intet; så er linjen der ikke.
 
 ## Når du tilslutter et drev
 En meddelelse, åbn mappen med det samme eller ingenting: Det vælger du i Indstillinger på siden **Standardprogrammer**. Knappen **Når du tilslutter et drev…** nederst til venstre fører dig dertil.

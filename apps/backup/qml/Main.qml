@@ -16,8 +16,8 @@ AppWindow {
 
     property string page: startPage
     readonly property var pages: [
-        { key: "home", file: "HomeFolder.qml", label: qsTr("Home folder"), icon: "M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" },
-        { key: "system", file: "WholeSystem.qml", label: qsTr("Whole system"), icon: "M5 5h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 14h16M16 16.5h.01" }
+        { key: "home", file: "HomeFolder.qml", label: qsTr("My files"), icon: "M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" },
+        { key: "system", file: "WholeSystem.qml", label: qsTr("The whole computer"), icon: "M5 5h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 14h16M16 16.5h.01" }
     ]
 
     Connections { target: tasks; function onDone(t) { toast.say(t, false) } function onFailed(t) { toast.say(t, true) } }
@@ -47,7 +47,7 @@ AppWindow {
                     readonly property bool chosen: win.page === modelData.key
                     objectName: "page-" + modelData.key
                     width: parent.width
-                    height: Math.round(38 * Math.max(1, theme.textScale))
+                    height: Math.max(Math.round(38 * Math.max(1, theme.textScale)), name.implicitHeight + 14)
                     radius: theme.radiusControl
                     color: chosen ? theme.soft : (area.containsMouse ? theme.field : "transparent")
                     Behavior on color { ColorAnimation { duration: theme.fast } }
@@ -65,6 +65,9 @@ AppWindow {
                         spacing: 11
                         Icon { path: entry.modelData.icon; size: 17; color: entry.chosen ? theme.dark : theme.muted; anchors.verticalCenter: parent.verticalCenter }
                         Text {
+                            id: name
+                            width: entry.width - 52
+                            wrapMode: Text.WordWrap
                             text: entry.modelData.label
                             anchors.verticalCenter: parent.verticalCenter
                             font.family: "Inter"; font.pixelSize: theme.textBody

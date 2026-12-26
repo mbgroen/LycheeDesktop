@@ -1,15 +1,15 @@
 # Nápověda k Záloze
 
-## Záloha domovské složky
+## Moje soubory
 <!-- pages: home -->
-V domovské složce jsou vaše dokumenty, obrázky, hudba a nastavení aplikací. Připojte USB klíčenku nebo disk, vyberte ho v **Disk pro zálohy** a klikněte na **Zálohovat nyní**. Záloha je ve složce *Lychee backup*; ostatní věci na disku zůstanou.
+Jsou to vaše dokumenty, obrázky, hudba a nastavení aplikací (domovská složka). Připojte USB flash disk nebo disk, klikněte na něj v části **Krok 1: vyberte disk** a pak na **Zálohovat nyní**. Záloha se uloží do složky *Lychee backup*; ostatní na disku zůstane. **Vybrat jiný disk…** vybere jiný disk.
 
 - Smazané soubory zmizí i ze zálohy. Dočasné soubory a koš se přeskočí.
 - **Obnovit…** vrátí soubory. Novější v počítači zůstanou a nic se nesmaže.
 - Než disk vyjmete, klikněte na **Vysunout**.
 - Lze vybrat i druhý, vestavěný disk. Pozor: když se počítač porouchá nebo ho někdo ukradne, přijdete i o tuto zálohu.
 
-## Kopírování celého systému
+## Celý počítač
 <!-- pages: system -->
 Zkopíruje vše na jiný disk, ze kterého lze počítač spustit: systém, vaše aplikace a soubory všech lidí. Hodí se pro přechod na větší nebo rychlejší disk nebo jako rezerva.
 

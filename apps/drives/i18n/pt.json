@@ -46,5 +46,8 @@
   "System": "Sistema",
   "read-only": "só de leitura",
   "This disk is built into the computer. Formatting it erases everything on it, also another system such as Windows. You may be asked for your password.": "Este disco está integrado no computador. Formatá-lo apaga tudo o que contém, também outro sistema como o Windows. Pode ser pedida a sua palavra-passe.",
-  "Built in": "Interno"
+  "Built in": "Interno",
+  "Details": "Detalhes",
+  "Model: %1": "Modelo: %1",
+  "Device: %1": "Dispositivo: %1"
 }

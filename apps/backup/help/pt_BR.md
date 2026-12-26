@@ -1,15 +1,15 @@
 # Ajuda do Backup
 
-## Cópia da sua pasta pessoal
+## Meus arquivos
 <!-- pages: home -->
-Na pasta pessoal estão os seus documentos, imagens, música e as configurações dos aplicativos. Conecte um pendrive ou disco USB, escolha-o em **Unidade de cópia** e clique em **Fazer cópia agora**. A cópia vai para a pasta *Lychee backup*; o resto da unidade é mantido.
+São seus documentos, imagens, músicas e as configurações dos aplicativos (sua pasta pessoal). Conecte um pendrive ou disco USB, clique nele em **Passo 1: escolha um disco** e depois em **Fazer cópia agora**. O backup vai para a pasta *Lychee backup*; o resto da unidade fica. **Escolher outro disco…** escolhe outro disco.
 
 - Os arquivos removidos saem também da cópia. Os temporários e a lixeira são ignorados.
 - **Restaurar…** recupera arquivos. Os mais recentes no computador são mantidos e nada é removido.
 - Clique em **Ejetar** antes de retirar a unidade.
 - Também dá para escolher um segundo disco interno. Atenção: se o computador quebrar ou for roubado, essa cópia também se perde.
 
-## Copiar o sistema completo
+## O computador inteiro
 <!-- pages: system -->
 Copia tudo para outro disco de onde o computador pode iniciar: o sistema, seus aplicativos e os arquivos de todos. Use-o para passar para um disco maior ou mais rápido, ou para ter um de reserva.
 

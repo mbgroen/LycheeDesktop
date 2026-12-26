@@ -4,7 +4,7 @@ config.txt is a file in a temporary folder.
 
     python3 pages.py <lychee folder> <folder for the pictures> home|system|pc|refused|boot
 
-home: the home folder; system: the whole system, on a Pi; pc: the same on a PC, for a
+home: My files; none: no disk to back up to; system: the whole system, on a Pi; pc: the same on a PC, for a
 second computer; refused: a system that cannot be copied; boot: Settings → Startup and speed.
 """
 import json
@@ -56,7 +56,7 @@ print("done")
 (tools / "sudo").chmod(0o755)
 name = "settings" if part == "boot" else "backup"
 sys.path[:0] = [str(code / "apps" / name), str(code / "apps/common")]
-sys.argv = [str(code / "apps" / name / (name + ".py")), "--" + (part if part in ("boot", "home") else "system")]
+sys.argv = [str(code / "apps" / name / (name + ".py")), "--" + ("home" if part == "none" else part if part in ("boot", "home") else "system")]
 import disks     # noqa: E402
 if part == "boot":
     import boot              # noqa: E402
@@ -77,7 +77,7 @@ def disk(name, tran, model, seq, mount, label, size=500):
 LSBLK = json.dumps({"blockdevices": [
     disk("mmcblk0", "mmc", None, 1, "/", "rootfs"), disk("sda", "usb", "Portable SSD", 7, None, "Photos"),
     disk("sdb", "usb", "Server disk", 8, "/srv/data", "Data"), disk("sdc", "usb", "Little stick", 9, None, "Old", 4),
-    disk("sdd", "sata", "Built-in SSD", 10, None, "Windows")]})
+    disk("sdd", "sata", "Built-in SSD", 10, None, "Windows")][:1 if part == "none" else None]})
 real_run = disks.run
 
 
@@ -170,7 +170,8 @@ def walk(app, engine):
         check("the drives to choose from", [d["label"][:6] for d in home.property("drives")] == ["Photos", "Old (4", "Window"])
         check("no back up without a drive", not home.property("state")["connected"])
         picture("home-empty")
-        find("placeholder", "Choose a drive").picked.emit("sda")
+        check("the first step is to choose one", find("text", "Step 1: choose a disk") is not None and button("Back up now") is None)
+        click(find("objectName", "disk-sda"))
         idle()
         check("the drive is asked about", asked.read_text() == "/usr/libexec/lychee/lychee-backup drive /dev/sda1\n"
               and home.property("state")["hasBackup"])
@@ -181,9 +182,24 @@ def walk(app, engine):
         pump()
         check("the window stays while it is busy", win.isVisible())
         idle()
-        check("backed up", said[-1].startswith("Your home folder is backed up.") and "lychee-backup backup /dev/sda1\n" in asked.read_text())
+        check("backed up", said[-1].startswith("Your files are backed up.") and "lychee-backup backup /dev/sda1\n" in asked.read_text())
         idle()
         picture("home")
+        click(button("Choose another disk…"))
+        check("another disk can be chosen, and nothing changes until then",
+              find("objectName", "disk-sdc") is not None and button("Back up now") is None and home.property("state")["connected"])
+        click(button("Cancel"))
+        check("Cancel goes back", button("Back up now") is not None)
+    elif part == "none":
+        home = context["home"]
+        check("without a disk it says to connect one, and why", home.property("drives") == [] and find("objectName", "connect") is not None
+              and find("title", "Connect a USB disk") is not None and "keeps your files safe" in find("objectName", "connect").property("text")
+              and button("Back up now") is None)
+        picture("none")
+        win.setProperty("page", "system")
+        pump(seconds=1)
+        check("the whole computer asks for a disk too", find("title", "Connect a disk") is not None and button("Copy…") is None)
+        picture("none-system")
     elif part == "refused":
         system = context["system"]
         check("it says why not", system.property("system")["problem"].startswith("The disk of this system is encrypted."))

@@ -4,7 +4,7 @@
 <!-- pages: drives -->
 Po lewej są dyski tego komputera. **Podłączone dyski** to dyski USB, pendrive'y i karty pamięci, które można wyjąć lub sformatować. **W tym komputerze** są dyski wbudowane lub używane przez system. Wbudowany dysk, którego system nie używa, też można otworzyć, zmienić mu nazwę i sformatować; może pojawić się prośba o hasło, a dysku nie da się wysunąć. Dysk używany przez system można tylko oglądać.
 
-Po prawej widać, jak podzielony jest wybrany dysk, a dla każdej części jej nazwę, wolne miejsce i rodzaj systemu plików.
+Po prawej, u góry, widać wolne miejsce oraz przyciski **Otwórz**, **Zmień nazwę…**, **Wysuń** i **Formatuj…**. Gdy na dysku jest więcej niż jedna część, każda ma własny wiersz. **Szczegóły** pokazuje sprawy techniczne: model, urządzenie, system plików, folder i podział dysku.
 
 - **Otwórz** pokazuje pliki.
 - **Wysuń** zapisuje ostatnie pliki, aby można było bezpiecznie wyjąć dysk. Zawsze rób to najpierw.
@@ -23,7 +23,7 @@ Nazwa może mieć 11 znaków w FAT32 i exFAT, a 16 w ext4; w FAT32 jest zawsze p
 - **ext4** jest tylko dla Linuksa: najlepszy dla dysku, który zostaje podłączony do tego komputera.
 
 ## Stan dysku
-Wiele dysków samo się kontroluje (SMART). To, co zgłaszają, widać pod **Stan dysku**. Jeśli dysk zgłasza, że wkrótce może ulec awarii, od razu skopiuj pliki na inny, na przykład programem Kopia zapasowa. Pendrive’y, karty i niektóre obudowy USB nic nie zgłaszają; wtedy tego wiersza nie ma.
+Wiele dysków samo się pilnuje (SMART). Gdy dysk coś zgłasza, widać to w **Szczegóły**, przy **Stan dysku**. Jeśli zgłasza, że może się wkrótce zepsuć, widać to u góry: od razu skopiuj pliki na inny dysk, na przykład aplikacją Kopia zapasowa. Pendrive'y, karty pamięci i niektóre obudowy USB nic nie zgłaszają; wtedy tego wiersza nie ma.
 
 ## Po podłączeniu dysku
 Powiadomienie, od razu otwarty folder albo nic: wybierasz to w Ustawieniach, na stronie **Domyślne programy**. Przycisk **Po podłączeniu dysku…** na dole po lewej prowadzi tam.

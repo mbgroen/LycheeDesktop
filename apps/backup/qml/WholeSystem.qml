@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls.Basic
 import "../../common/qml"
 
-// The whole system on another disk that the computer can start from.
+// The whole computer (system, apps and files) on another disk that it can start from.
 SettingsPage {
     id: page
     readonly property bool working: tasks.what !== "" && tasks.what !== "drive"
@@ -69,15 +69,11 @@ SettingsPage {
         }
 
         // ---- to which disk -----------------------------------------------------
-        Text {
-            topPadding: 10; bottomPadding: 8
-            text: qsTr("Copy to")
-            font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.ink
-        }
-        Small {
+        Step { visible: system.targets.length > 0; text: qsTr("Step 1: choose a disk") }
+        ConnectCard {
             visible: system.targets.length === 0
-            bottomPadding: 10
-            text: qsTr("Connect an SSD, a USB drive or a memory card of at least %1.").arg(system.system.need)
+            title: qsTr("Connect a disk")
+            text: qsTr("Connect an SSD, a USB drive or a memory card of at least %1.").arg(system.system.need) + "\n\n" + qsTr("The disk appears here by itself.")
         }
         Column {
             width: parent.width
@@ -99,7 +95,7 @@ SettingsPage {
         // ---- for which computer ------------------------------------------------
         Setting {
             visible: page.disk !== undefined && !page.copying
-            title: qsTr("Use the copy in")
+            title: qsTr("Step 2: where do you use the copy?")
             hint: page.use === "same"
                 ? qsTr("The copy takes the place of this system, or is a spare one. Do not use both on the same network at the same time.")
                 : qsTr("The copy gets an identity of its own on the network, and VPN connections do not start by themselves. Give the second computer another name in Settings → Wi-Fi and network.")

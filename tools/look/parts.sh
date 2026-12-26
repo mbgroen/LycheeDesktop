@@ -38,6 +38,11 @@ de2) start; app de-market 14 python3 -B $there/docs-market.py $code; app de-back
 small) start; grab small-desktop; for p in overview network wifi; do set_ small $p; done; app small-market 14 python3 -B $A/market/market.py; quick small-quick; comp small-compass; stop ;;
 set|de-set|small-set|small-set-big|set-hc|set-dark) case $part in *big) echo 1.5 > $HOME/.config/lychee/text-size ;; *hc) echo '{"highContrast": true}' > $HOME/.config/lychee/accessibility.json ;; esac      # Settings: the joined pages
   start; case $part in *hc|*dark) ipc theme mode dark; sleep 4 ;; esac; for p in overview about shortcuts access firewall users boot performance; do set_ $part $p; done; for t in firewall startup; do ipc compass search $t; sleep 2; grab $part-compass-$t; ipc compass close; sleep 1; done; stop ;;
+bd|bd-dark|bd-hc|bd-big|de-bd|bd-small|bd-small-big) case $part in *big) echo 1.5 > $HOME/.config/lychee/text-size ;; *hc) echo '{"highContrast": true}' > $HOME/.config/lychee/accessibility.json ;; esac      # Backup and Drives
+  start; case $part in *dark) ipc theme mode dark; sleep 4 ;; esac
+  for p in home choose none system; do rm -f $HOME/.config/lychee/backup.json; app $part-backup-$p 6 python3 -B $there/docs-backup.py $code $p; done
+  app $part-drives 6 python3 -B $there/pretend.py $code /dev/sdb; app $part-drives-one 6 python3 -B $there/pretend.py $code /dev/sda
+  app $part-drives-details 6 python3 -B $there/pretend.py $code /dev/nvme0n1 details; app $part-drives-format 6 python3 -B $there/pretend.py $code /dev/sda format; stop ;;
 comp) mkdir -p $HOME/Documents/School $HOME/Pictures; touch "$HOME/Documents/Printer guide.pdf" $HOME/Pictures/Printed.png; start
   for t in Kiwi Blueberry Orange; do ipc theme set $t; sleep 3; comp c-$t; done; ipc theme set Lychee; for t in print theme "12*7" zzzz; do ipc compass search "$t"; sleep 2; grab "c-${t%%[*]*}"; ipc compass close; sleep 1; done
   ipc compass open; sleep 2; key Right; sleep 1; key Right; sleep 1; key Menu; sleep 1; grab c-more; ipc compass close; ipc theme mode dark; sleep 4; ipc compass search print; sleep 2; grab c-dark-print; ipc compass close; for t in Kiwi Blueberry; do ipc theme set $t; sleep 3; comp c-dark-$t; done; stop ;;

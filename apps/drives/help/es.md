@@ -4,7 +4,7 @@
 <!-- pages: drives -->
 A la izquierda están los discos de este equipo. **Unidades conectadas** son los discos USB, memorias y tarjetas que puedes sacar o formatear. **En este equipo** están los discos integrados o que usa el sistema. Un disco integrado que el sistema no usa también se puede abrir, renombrar y formatear; puede que se te pida la contraseña y no se puede expulsar. Un disco que usa el sistema solo se puede mirar.
 
-A la derecha ves cómo está dividido el disco elegido y, de cada parte, el nombre, el espacio libre y el tipo de sistema de archivos.
+A la derecha, arriba, ves el espacio libre, con los botones **Abrir**, **Cambiar nombre…**, **Expulsar** y **Formatear…**. Si la unidad tiene varias partes, cada una tiene su propia línea. **Detalles** muestra lo técnico: el modelo, el dispositivo, el sistema de archivos, la carpeta y cómo está dividido el disco.
 
 - **Abrir** muestra los archivos.
 - **Expulsar** escribe los últimos archivos para que puedas sacar la unidad sin peligro. Hazlo siempre antes.
@@ -23,7 +23,7 @@ Un nombre puede tener 11 caracteres con FAT32 y exFAT, y 16 con ext4; con FAT32 
 - **ext4** es solo para Linux: lo mejor para una unidad que se queda conectada a este equipo.
 
 ## La salud de un disco
-Muchos discos se vigilan a sí mismos (SMART). Lo que dicen aparece en **Estado de salud**. Si un disco avisa de que puede fallar pronto, copia enseguida tus archivos a otro, por ejemplo con la app Copia de seguridad. Las memorias, las tarjetas y algunas cajas USB no dicen nada; entonces no aparece esa línea.
+Muchos discos se vigilan a sí mismos (SMART). Cuando un disco informa de algo, lo ves en **Detalles**, en **Estado de salud**. Si avisa de que puede fallar pronto, aparece arriba: copia enseguida tus archivos a otro disco, por ejemplo con la aplicación Copia de seguridad. Las memorias, las tarjetas y algunas cajas USB no informan de nada; entonces no hay esa línea.
 
 ## Al conectar una unidad
 Una notificación, abrir la carpeta enseguida o nada: lo eliges en Ajustes, en la página **Apps predeterminadas**. El botón **Al conectar una unidad…**, abajo a la izquierda, te lleva allí.

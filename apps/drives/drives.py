@@ -58,6 +58,9 @@ def part_shown(node, whole, volume=None):
         "size": size_text(node.get("size")), "usage": usage(size, free) if known else "",
         "fraction": used / max(1, used + free) if known else -1,
         "share": int(node.get("size") or 0) / max(1, whole),
+        "bytes": [size, used, free] if known else [0, 0, 0],
+        # In the list of the disk itself; the rest (swap, an empty frame) only under Details
+        "main": fstype != "swap" and bool(volume or fstype),
         "canRename": bool(volume) and not volume["locked"] and can_rename(fstype),
     }
 
@@ -89,14 +92,23 @@ def disk_shown(dev, drive, told):
         nodes = [{"path": v["device"], "size": v["size"]} for v in drive["volumes"]]
     device = (drive or {}).get("device") or dev["path"]
     maker = (model_name(dev) if dev else "") or (drive or {}).get("model", "")
+    model = maker or kind_name(kind)
+    system = bool(dev and dev["system"])
+    parts = [part_shown(n, size, volumes.get(n.get("path"))) for n in nodes]
+    # The name you gave says most; the disk of the system keeps the name of its maker
+    title = (not system and ", ".join(p["label"] for p in parts if p["label"])) or model
+    total, used, free = (sum(column) for column in zip(*(p.pop("bytes") for p in parts))) if parts else (0, 0, 0)
+    free_text = usage(total, free) if total else ""
     return {
         "device": device, "id": drive["id"] if drive else "", "kind": kind,
-        "title": maker or kind_name(kind), "size": size_text(size),
-        "note": "  ·  ".join(([kind_name(kind)] if maker else []) + [size_text(size), device]),
-        "system": bool(dev and dev["system"]),
+        "title": title, "model": model, "size": size_text(size),
+        "full": title if title == model else title + ", " + model,
+        "free": free_text, "fraction": used / max(1, used + free) if total else -1,
+        "note": "  ·  ".join([free_text or size_text(size)] + ([kind_name(kind)] if title != kind_name(kind) else [])),
+        "system": system,
         "internal": bool(drive and drive["internal"]),
         "readOnly": bool(drive["readOnly"] if drive else dev.get("ro")),
-        "parts": [part_shown(n, size, volumes.get(n.get("path"))) for n in nodes],
+        "parts": parts,
         "health": health_text(told), "failing": bool(told and told["bad"]),
     }
 

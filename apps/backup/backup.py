@@ -2,8 +2,8 @@
 """Backup: a copy of your home folder on another drive and back, and a copy of the whole
 system on another disk that the computer can start from. Part of Lychee Desktop.
 
-    backup.py            the page Home folder
-    backup.py --system   the page Whole system
+    backup.py            the page My files
+    backup.py --system   the page The whole computer
 
 It shows what lsblk and UDisks tell; the work is done by the root helpers lychee-backup
 and lychee-copy (in session/), which check everything themselves.
@@ -169,6 +169,9 @@ class HomeFolder(QObject):
         self._drives = [
             {"value": p.get("uuid") or p["path"], "path": p["path"], "disk": dev["path"],
              "internal": dev["kind"] in INTERNAL,
+             "title": p.get("label") or model_name(dev) or p.get("name"),
+             "kind": dev["kind"],
+             "note": "  ·  ".join([kind_name(dev["kind"]), size_text(p.get("size"))] + ([_("built in")] if dev["kind"] in INTERNAL else [])),
              "label": f"{p.get('label') or model_name(dev) or p.get('name')} ("
                       + (_("%s, built in") % size_text(p.get('size')) if dev["kind"] in INTERNAL else size_text(p.get('size'))) + ")"}
             for dev in self._disks.devices
@@ -234,8 +237,8 @@ class HomeFolder(QObject):
         def finished(ok, _out, err):
             if ok:
                 self._save(last=datetime.now().astimezone().isoformat(timespec="seconds"))
-                self._tasks.done.emit(_("Your home folder is backed up.") if drive_is_internal
-                                      else _("Your home folder is backed up. Eject the drive before you take it out."))
+                self._tasks.done.emit(_("Your files are backed up.") if drive_is_internal
+                                      else _("Your files are backed up. Eject the drive before you take it out."))
             else:
                 self._tasks.failed.emit(_("The backup did not work: %s") % err)
             self._asked = ""                 # its free space has changed
@@ -268,6 +271,7 @@ class HomeFolder(QObject):
             "internal": bool((self._chosen() or {}).get("internal")),
             "last": time_text(self._saved.get("last")),
             "free": (_("%s free of %s") % (size_text(info["free"]), size_text(info["size"]))) if "free" in info else "",
+            "fraction": 1 - info["free"] / info["size"] if info.get("size") and "free" in info else -1,
             "hasBackup": bool(info.get("last")),
         }
 

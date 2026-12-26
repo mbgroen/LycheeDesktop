@@ -91,7 +91,7 @@ You see the test window on the Pi's screen, or over VNC.
 | Formatting and renaming on a real USB disk, with ext4, FAT32 and exFAT. **It erases that disk**, and only starts when the model and size are right and there is no file on it (asks for the sudo password) | `tools/drives-test.sh disk <model> <GB>` |
 | The app Drives, used with a pretend mouse and keyboard and pretend disks, off-screen; also dark, with the largest text and in other languages | `tools/drives-pages-test.sh` |
 | Copying the system, on files that act as disks: the way of a Pi and of a PC, what is refused, and starting the copy with Secure Boot. In containers on the Mac (Docker must run), or the way of a Pi on the Pi itself (asks for the sudo password) | `tools/copy-test.sh`, `tools/copy-test.sh real` |
-| The app Backup and the page Startup and speed, clicked through with a pretend `sudo` | `tools/boot-pages-test.sh` |
+| The app Backup (also without a disk) and the page Startup and speed, clicked through with a pretend `sudo` | `tools/boot-pages-test.sh` |
 | Forgetting changes at restart (overlay file system), with the real `raspi-config` on pretend files, and its page; no restart | `tools/overlay-test.sh` |
 | The same for real: restarts the Pi twice, which forgets what is saved in between (asks for the sudo password) | `tools/overlay-restart-test.sh on`, then `off` |
 | What is found out about the computer (runs on any computer, no Pi needed) | `tools/hardware-test.py` |

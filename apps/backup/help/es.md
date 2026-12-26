@@ -1,15 +1,15 @@
 # Ayuda de Copia de seguridad
 
-## Copia de tu carpeta personal
+## Mis archivos
 <!-- pages: home -->
-En tu carpeta personal están tus documentos, fotos, música y los ajustes de tus aplicaciones. Conecta una memoria o disco USB, elígelo en **Unidad de copia** y haz clic en **Hacer copia ahora**. La copia va a la carpeta *Lychee backup*; lo demás de la unidad se conserva.
+Son tus documentos, fotos, música y los ajustes de las aplicaciones (tu carpeta personal). Conecta una memoria o un disco USB, haz clic en él en **Paso 1: elige una unidad** y luego en **Hacer copia ahora**. La copia va a la carpeta *Lychee backup*; lo demás de la unidad se conserva. Con **Elegir otra unidad…** eliges otra unidad.
 
 - Los archivos borrados también se quitan de la copia. Los temporales y la papelera se omiten.
 - **Restaurar…** recupera archivos. Los más nuevos del ordenador se conservan y no se borra nada.
 - Haz clic en **Expulsar** antes de sacar la unidad.
 - También puedes elegir un segundo disco integrado. Ojo: si el equipo se estropea o lo roban, esa copia también se pierde.
 
-## Copiar el sistema completo
+## El ordenador completo
 <!-- pages: system -->
 Copia todo a otro disco del que el ordenador puede arrancar: el sistema, tus aplicaciones y los archivos de todos. Úsalo para pasar a un disco más grande o rápido, o para tener uno de reserva.
 
