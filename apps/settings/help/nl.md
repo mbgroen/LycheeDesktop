@@ -6,6 +6,7 @@ Instellingen begint met een overzicht van alle pagina's, in zes groepen.
 ![Het overzicht van Instellingen](images/overview-nl.png)
 
 - **Typ wat je zoekt** in het zoekveld, bijvoorbeeld "wifi" of "wachtwoord". Enter opent het eerste resultaat.
+- Ook Compass (**Super+Spatie**) vindt deze pagina's: typ het woord daar en open de pagina meteen.
 - Klik op een pagina om haar te openen. De andere pagina's van de groep blijven links staan.
 - Met **Alle instellingen** ga je terug naar het overzicht.
 

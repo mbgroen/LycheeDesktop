@@ -116,7 +116,10 @@ JSON
     sleep 3; grab desktop-icons; rm "$places"; sleep 3
 fi
 if wanted compass; then ipc compass open; sleep 2; grab compass; ipc compass close; sleep 1; fi
-if wanted compass-search; then ipc compass search term; sleep 2; grab compass-search; ipc compass close; sleep 1; fi
+if wanted compass-search; then      # an app, pages of Settings and pretend files with one word
+    mkdir -p "$HOME/Documents/Backpacking"; echo "Tent" > "$HOME/Documents/Backpack list.txt"
+    ipc compass search back; sleep 3; grab compass-search; ipc compass close; sleep 1; rm -r "$HOME/Documents/Backpack list.txt" "$HOME/Documents/Backpacking"
+fi
 if wanted calendar; then ipc calendar toggle; sleep 2; grab calendar; ipc calendar toggle; sleep 1; fi
 if wanted quick-panel; then
     notify-send -a Market -i $code/apps/market/market.svg "Updates are ready" "5 apps can be updated."

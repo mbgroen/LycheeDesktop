@@ -108,7 +108,9 @@ A Pi you can no longer reach because Wi-Fi is off: put its SD card in the Mac an
 
 The round search button of the Dock opens Compass, and you can type at once. Compass also opens with a click on the Lychee logo, or with **Super+Space** or **Alt+Space**. Pressing and releasing only the Super key (Windows or Command key) also works, but in the test window only if the normal desktop does not use that key itself. Over VNC from a Mac it depends on the VNC app whether the Command key gets through.
 
-The **Settings** button next to the search field opens Settings (so does Settings in the bottom row of the quick panel). With nothing typed, Compass lists all apps, with category chips under the search field (only the categories that have apps); a chip shows only that category, and typing searches all apps again. Type to search, choose with the arrow keys and open with Enter. Compass works out a sum like `12*7`; Enter copies the result.
+The **Settings** button next to the search field opens Settings (so does Settings in the bottom row of the quick panel). With nothing typed, Compass shows all apps over the whole screen, with category chips under the search field (only the categories that have apps); a chip shows only that category, and typing searches everything again. A click opens an app; its button with three dots, a right-click or the Menu key shows what it is and keeps it in the Dock. Type to search, choose with the arrow keys and open with Enter; Tab goes to Settings and the categories. A click beside the apps or Escape goes back.
+
+Try a page of Settings (`printer`, `wallpaper`) and the name of a file or folder in your home folder; files come a moment later, at the end of the list. Hidden files are not found. Compass works out a sum like `12*7`; Enter copies the result.
 
 ## Desktop icons
 

@@ -64,7 +64,6 @@ Singleton {
                 name: name,
                 sub: k && k.name !== e.name ? e.name : (e.genericName || I18n.tr("App")),
                 desc: e.comment || e.genericName || "",
-                command: e.execString,
                 desktopId: e.id, icon: e.icon, glyph: "", categories: e.categories || [],
                 run: () => Apps.launch(e)
             });
@@ -89,7 +88,7 @@ Singleton {
             kind: "calc", section: I18n.tr("Calculate"), score: 1000,
             name: "= " + text, sub: q.trim(),
             desc: I18n.tr("Press Enter to copy the result."),
-            command: "", desktopId: "", icon: "", glyph: Icons.calculator,
+            desktopId: "", icon: "", glyph: Icons.calculator,
             run: () => { Quickshell.clipboardText = text; }
         }];
     }
@@ -139,7 +138,7 @@ Singleton {
             .map(x => ({
                 kind: "action", section: I18n.tr("Actions"), score: x.s,
                 name: x.a.name, sub: I18n.tr("Action"), desc: x.a.desc,
-                command: "", desktopId: "", icon: "", glyph: x.a.glyph, run: x.a.run
+                desktopId: "", icon: "", glyph: x.a.glyph, run: x.a.run
             }));
     }
 
@@ -181,7 +180,7 @@ Singleton {
             if (s > 0) out.push({
                 kind: "setting", section: I18n.tr("Settings"), score: s,
                 name: name, sub: I18n.tr("Settings") + " · " + said(p.category), desc: "",
-                command: "", desktopId: "", icon: "", glyph: p.icon, tint: p.tint,
+                desktopId: "", icon: "", glyph: p.icon, tint: p.tint,
                 run: () => Quickshell.execDetached(["python3", Theme.lycheeDir + "/apps/settings/settings.py", "--" + p.key])
             });
         }
@@ -227,7 +226,7 @@ Singleton {
         return asked === "" ? [] : files.map(f => ({
             kind: f.kind, section: I18n.tr("Files and folders"), score: 0,
             name: f.name, sub: f.folder ? f.folder.replace(/\//g, " › ") : I18n.tr("Home folder"), desc: "",
-            command: "", desktopId: "", icon: "", glyph: Icons.forFile(f.name, f.kind === "folder"),
+            desktopId: "", icon: "", glyph: Icons.forFile(f.name, f.kind === "folder"),
             run: () => Quickshell.execDetached([f.kind === "folder" ? "nemo" : "xdg-open", f.path])
         }));
     }

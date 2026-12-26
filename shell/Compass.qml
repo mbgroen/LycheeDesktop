@@ -14,7 +14,9 @@ PanelWindow {
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
     exclusionMode: ExclusionMode.Ignore
     anchors { top: true; bottom: true; left: true; right: true }
-    color: Theme.contrast ? Theme.window : Theme.landscape.sky2
+    // Never an opaque window: labwc would tell the desktop, the bar and the Dock below that they are not seen,
+    // and each of them then keeps the whole shell waiting for a tenth of a second (tools/measure.sh shows it)
+    color: "transparent"
 
     property string query: ""
     property int current: 0
@@ -140,6 +142,7 @@ PanelWindow {
 
     // ---------- The landscape ----------
 
+    Rectangle { anchors.fill: parent; visible: Theme.contrast; color: Theme.window }
     Landscape {
         anchors.fill: parent
         visible: !Theme.contrast
@@ -588,23 +591,6 @@ PanelWindow {
                     text: root.more ? root.more.desc : ""
                     color: Theme.ink
                     font { family: Theme.font; pixelSize: Theme.textBody }
-                }
-
-                // For makers: the command behind the app
-                Rectangle {
-                    visible: root.more !== null && root.more.command !== ""
-                    width: parent.width
-                    height: cmd.implicitHeight + 16
-                    radius: Theme.radiusControl
-                    color: Theme.subtle
-                    Text {
-                        id: cmd
-                        anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; margins: 10 }
-                        elide: Text.ElideRight
-                        text: root.more ? "$ " + root.more.command.replace(/\s*%[fFuUick]/g, "") : ""
-                        color: Theme.ink
-                        font { family: "JetBrains Mono, DejaVu Sans Mono, monospace"; pixelSize: Theme.textHint }
-                    }
                 }
 
                 Flow {

@@ -72,8 +72,8 @@ A feature is not finished until its documentation is, in the same pull request:
   that lets someone become root or an administrator (see `lychee-users`).
 - Apps run a helper through `run_helper` in `apps/common/lychee_app.py`.
 - Settings: one class per page in `apps/settings/settings.py`, registered in
-  `main()`; the page is `apps/settings/qml/<Page>.qml`, listed with its category and search words in
-  `categories` in `qml/Main.qml`, and by name in `PAGES` in `settings.py`.
+  `main()`; the page is `apps/settings/qml/<Page>.qml`, listed with its category, icon and search words in
+  `apps/settings/pages.json`, which Compass reads too (texts: `apps/settings/i18n`).
 - Themes: the built-in ones are only in `themes/themes.json`; `apps/common/themes.py` reads and checks
   them (also as a command, as root for the login screen). The theme file is described in `docs/themes.md`.
 - Translations: `<part>/i18n/<language>.json` (13 languages, `nl` is the example). Every new text goes into all of them:

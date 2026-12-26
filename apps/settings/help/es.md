@@ -6,6 +6,7 @@ Ajustes empieza con una vista general de todas las páginas, en seis grupos.
 ![La vista general de Ajustes](images/overview.png)
 
 - **Escribe lo que buscas** en *Buscar en los ajustes*, por ejemplo «wifi» o «contraseña». Intro abre el primer resultado.
+- Compass (**Super+Espacio**) también encuentra estas páginas: escribe allí la palabra y abre la página al momento.
 - Haz clic en una página para abrirla. Las otras de su grupo quedan a la izquierda.
 - **Todos los ajustes** te devuelve a la vista general.
 

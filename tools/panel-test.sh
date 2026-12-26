@@ -25,6 +25,17 @@ export HOME=$there/home-$2 XDG_RUNTIME_DIR=$there/run-$2 LYCHEE_COMPUTER=pi5 PAT
 mkdir -p $HOME/.config/lychee $out $there/bin-$2; mkdir -m 700 $XDG_RUNTIME_DIR
 printf '#!/bin/sh\necho "$@" >> $HOME/spoken\n' > $there/bin-$2/spd-say; printf '#!/bin/sh\nexec sleep 100\n' > $there/bin-$2/orca; for app in xdg-open nemo; do printf '#!/bin/sh\necho "%s $@" >> $HOME/opened\n' $app > $there/bin-$2/$app; done; chmod +x $there/bin-$2/*
 mkdir -p "$HOME/Documents/Zebra trip" $HOME/.zebra; touch "$HOME/Documents/Zebra (1) & café.txt" $HOME/.zebra/zebra-hidden.txt
+mkdir -p $HOME/.local/share/applications      # a bare computer or container has no apps of its own
+while read -r id cat name; do printf '[Desktop Entry]\nType=Application\nName=%s\nComment=Pretend app\nCategories=%s;\nExec=true\n' "$name" $cat > $HOME/.local/share/applications/lychee-test-$id.desktop; done <<'APPS'
+draw Graphics Drawing board
+paint Graphics Paint box
+maps Education World maps
+chess Game Chess club
+notes Office Note book
+radio AudioVideo Radio stations
+code Development Code garden
+mail Network Letter box
+APPS
 echo '{"screenReader": true}' > $HOME/.config/lychee/accessibility.json
 timeout -k 5 130 dbus-run-session -- bash -c '
   WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER=pixman labwc -C $code/session/labwc >/dev/null 2>&1 & labwc=$!

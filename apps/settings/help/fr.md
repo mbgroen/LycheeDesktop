@@ -6,6 +6,7 @@ Les Paramètres s’ouvrent sur une vue d’ensemble de toutes les pages, en six
 ![La vue d’ensemble des Paramètres](images/overview.png)
 
 - **Tapez ce que vous cherchez** dans *Chercher un paramètre*, par exemple « wifi » ou « mot de passe ». Entrée ouvre le premier résultat.
+- Compass (**Super+Espace**) trouve aussi ces pages : tapez-y le mot et ouvrez la page aussitôt.
 - Cliquez sur une page pour l’ouvrir. Les autres pages du groupe restent à gauche.
 - **Tous les paramètres** ramène à la vue d’ensemble.
 
