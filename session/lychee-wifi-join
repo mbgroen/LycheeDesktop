@@ -1,0 +1,167 @@
+#!/usr/bin/python3 -IB
+"""Joins a Wi-Fi network for the first start (lychee-setup wifi-connect), over D-Bus: the password comes on stdin
+and goes to NetworkManager, never on a command line. As root the connection belongs to the computer, so the
+person who is made afterwards has it too.
+
+    lychee-wifi-join NAME       the password on stdin (empty: an open network, or one that is known)
+
+When it fails it takes the new connection away again and says why in one word on stderr:
+password, length, enterprise, address, reach or trouble (setup.py makes a sentence of it).
+"""
+import os
+import sys
+import time
+
+here = os.path.dirname(os.path.realpath(__file__))
+for folder in (here + "/../../share/lychee/apps/common", here + "/../apps/common"):
+    if os.path.isfile(folder + "/nmwifi.py"):
+        sys.path.insert(0, folder)
+        break
+
+from gi.repository import Gio, GLib                                  # noqa: E402
+import nmwifi as nm                                                   # noqa: E402
+
+LOOK = 20           # seconds to find the network: just after the computer's own network closed there is no list yet
+PATIENCE = 45       # seconds to join it
+
+
+def no(why):
+    print(why, file=sys.stderr)
+    sys.exit(1)
+
+
+class Join:
+    def __init__(self, ssid):
+        self.ssid = ssid
+        self.bus = Gio.bus_get_sync(Gio.BusType.SYSTEM)
+        self.loop = GLib.MainLoop()
+        self.device = self.active = self.new = ""
+        self.reason = 0             # why the device failed, as NetworkManager says it
+        self.state = 0              # of the active connection
+
+    def call(self, path, interface, method, params=None):
+        return self.bus.call_sync(nm.NAME, path, interface, method, params, None, Gio.DBusCallFlags.NONE, 10000, None)
+
+    def quietly(self, *what):
+        try:
+            self.call(*what)
+        except GLib.Error:
+            pass
+
+    def find(self):
+        """The strongest access point with this name: (path, properties), or None."""
+        objects = self.call("/org/freedesktop", "org.freedesktop.DBus.ObjectManager", "GetManagedObjects").unpack()[0]
+        found = None
+        for path, faces in sorted(objects.items()):
+            if nm.WIRELESS not in faces or faces.get(nm.DEVICE, {}).get("State", 0) <= nm.UNMANAGED:
+                continue
+            self.device = path
+            for at in faces[nm.WIRELESS].get("AccessPoints", []):
+                point = objects.get(at, {}).get(nm.POINT)
+                if point and bytes(point["Ssid"]) == self.ssid and (not found or point["Strength"] > found[1]["Strength"]):
+                    found = (at, point)
+            break
+        return found
+
+    def look(self):
+        end, turn = time.monotonic() + LOOK, 0
+        while True:
+            found = self.find()
+            if found or time.monotonic() > end:
+                return found
+            if self.device and turn % 5 == 0:
+                self.quietly(self.device, nm.WIRELESS, "RequestScan", GLib.Variant("(a{sv})", ({},)))
+            turn += 1
+            time.sleep(1)
+
+    def known(self):
+        """The connections the computer has for this network already."""
+        paths = []
+        for path in self.call(nm.ROOT + "/Settings", nm.SETTINGS, "ListConnections").unpack()[0]:
+            try:
+                wireless = self.call(path, nm.CONNECTION, "GetSettings").unpack()[0].get("802-11-wireless", {})
+            except GLib.Error:
+                continue
+            if bytes(wireless.get("ssid", [])) == self.ssid and wireless.get("mode", "infrastructure") == "infrastructure":
+                paths.append(path)
+        return paths
+
+    # -- what NetworkManager tells
+    def device_changed(self, _bus, _sender, _path, _face, _signal, params):
+        state, _old, reason = params.unpack()
+        if state == nm.FAILED:
+            self.reason = reason
+
+    def active_changed(self, _bus, _sender, path, _face, _signal, params):
+        if path == self.active:
+            self.now(*params.unpack())
+
+    def now(self, state, reason=0):
+        if state == nm.ACTIVATED:
+            self.state = state
+            self.loop.quit()
+        elif state == nm.DEACTIVATED and self.state != state:
+            self.state = state
+            if reason == 9 and not self.reason:
+                self.reason = 7
+            GLib.timeout_add(300, self.loop.quit)       # the device tells more exactly why, a moment later
+
+    def join(self, password):
+        found = self.look()
+        if not found:
+            return "reach"
+        path, point = found
+        asks, known = nm.kind(point), self.known()
+        if asks == "enterprise":
+            return "enterprise"
+        if asks in ("psk", "wep") and not password and not known:
+            return "password"
+        if asks == "psk" and password and not 8 <= len(password.encode()) <= 64:
+            return "length"
+        self.bus.signal_subscribe(nm.NAME, nm.DEVICE, "StateChanged", self.device, None, Gio.DBusSignalFlags.NONE, self.device_changed)
+        self.bus.signal_subscribe(nm.NAME, nm.ACTIVE, "StateChanged", None, None, Gio.DBusSignalFlags.NONE, self.active_changed)
+        if known and not password:
+            self.active = self.call(nm.ROOT, nm.NAME, "ActivateConnection",
+                                    GLib.Variant("(ooo)", (known[0], self.device, "/"))).unpack()[0]
+        else:
+            settings = {"802-11-wireless": {"ssid": GLib.Variant("ay", self.ssid)}}
+            secret = nm.security(point, password)
+            if secret:
+                settings["802-11-wireless-security"] = secret
+            self.new, self.active = self.call(nm.ROOT, nm.NAME, "AddAndActivateConnection",
+                                              GLib.Variant("(a{sa{sv}}oo)", (settings, self.device, path))).unpack()
+        try:                        # it can be over before the answer comes
+            self.now(self.call(self.active, nm.PROPERTIES, "Get", GLib.Variant("(ss)", (nm.ACTIVE, "State"))).unpack()[0])
+        except GLib.Error:
+            self.now(nm.DEACTIVATED)
+        if self.state != nm.ACTIVATED:
+            GLib.timeout_add_seconds(PATIENCE, self.loop.quit)
+            self.loop.run()
+        if self.state == nm.ACTIVATED:
+            for old in known if self.new else []:       # the new password takes the place of the old one
+                self.quietly(old, nm.CONNECTION, "Delete")
+            return ""
+        if self.state != nm.DEACTIVATED:
+            self.quietly(nm.ROOT, nm.NAME, "DeactivateConnection", GLib.Variant("(o)", (self.active,)))
+        return {7: "password", 8: "password", 9: "password", 10: "password", 11: "password",
+                5: "address", 6: "address", 15: "address", 16: "address", 17: "address", 53: "reach"}.get(self.reason, "trouble")
+
+
+def main():
+    if len(sys.argv) != 2 or not 1 <= len(os.fsencode(sys.argv[1])) <= 32:
+        no("Usage: lychee-wifi-join NAME, with the password on stdin")
+    password = sys.stdin.readline().rstrip("\n")
+    this = None
+    try:
+        this = Join(os.fsencode(sys.argv[1]))
+        why = this.join(password)
+    except GLib.Error as e:
+        print(e.message, file=sys.stderr)
+        why = "trouble"
+    if why:
+        if this and this.new:
+            this.quietly(this.new, nm.CONNECTION, "Delete")     # no wrong password stays behind
+        no(why)
+
+
+main()

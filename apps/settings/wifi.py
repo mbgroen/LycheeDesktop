@@ -9,33 +9,11 @@ from gi.repository import Gio, GLib
 from PySide6.QtCore import QObject, Property, QTimer, Signal, Slot
 
 from lychee_app import _
+from nmwifi import (ACTIVATED, ACTIVE, CONNECTION, DEACTIVATED, DEVICE, FAILED, NAME, ON, POINT, PROPERTIES,
+                    ROOT, SETTINGS, UNMANAGED, WIRELESS, kind, security)
 
-NAME = "org.freedesktop.NetworkManager"
-ROOT = "/org/freedesktop/NetworkManager"
-SETTINGS, CONNECTION, ACTIVE = NAME + ".Settings", NAME + ".Settings.Connection", NAME + ".Connection.Active"
-DEVICE, WIRELESS, POINT = NAME + ".Device", NAME + ".Device.Wireless", NAME + ".AccessPoint"
-PROPERTIES = "org.freedesktop.DBus.Properties"
-WIFI = 2                                # the kind of a device
-UNMANAGED, ON, FAILED = 10, 100, 120    # states of a device
-ACTIVATED, DEACTIVATED = 2, 4           # states of an active connection
-PSK, ENTERPRISE, SAE, OWE = 0x100, 0x200 | 0x2000, 0x400, 0x800 | 0x1000      # ways to log in, of an access point
 AGAIN = 15 * 1000                       # look for networks this often while the page is open
 PATIENCE = 60 * 1000                    # joining takes no longer than this
-
-
-def kind(point):
-    """What a network asks for: "open", "wep", "psk" (a password) or "enterprise" (also a user name)."""
-    ways = point.get("WpaFlags", 0) | point.get("RsnFlags", 0)
-    if ways & (PSK | SAE):
-        return "psk"
-    if ways & ENTERPRISE:
-        return "enterprise"
-    return "wep" if point.get("Flags", 0) & 1 and not ways else "open"
-
-
-def key_management(point):
-    ways = point.get("WpaFlags", 0) | point.get("RsnFlags", 0)
-    return "sae" if ways & SAE and not ways & PSK else "wpa-psk"
 
 
 def readable(ssid):
@@ -232,16 +210,11 @@ class Wifi(QObject):
             return self._ended(-2)
         self._end.start()
         self.changed.emit()
-        security = {}
-        if password and asks == "psk":
-            security = {"key-mgmt": GLib.Variant("s", key_management(point)), "psk": GLib.Variant("s", password)}
-        elif password and asks == "wep":
-            security = {"key-mgmt": GLib.Variant("s", "none"), "wep-key0": GLib.Variant("s", password),
-                        "wep-key-type": GLib.Variant("u", 1)}
+        secret = security(point, password)
         try:
             if known:
-                if security:
-                    self._new_password(known, security)
+                if secret:
+                    self._new_password(known, secret)
                 method, params = "ActivateConnection", GLib.Variant("(ooo)", (known, self._device, "/"))
             else:
                 # NetworkManager fills in the rest, from the access point
@@ -249,14 +222,14 @@ class Wifi(QObject):
                 if hidden:
                     wireless["hidden"] = GLib.Variant("b", True)
                 settings = {"802-11-wireless": wireless}
-                if security:
-                    settings["802-11-wireless-security"] = security
+                if secret:
+                    settings["802-11-wireless-security"] = secret
                 method, params = "AddAndActivateConnection", GLib.Variant("(a{sa{sv}}oo)", (settings, self._device, path))
         except GLib.Error as e:
             return self._ended(0, e)
         self._bus.call(NAME, ROOT, NAME, method, params, None, Gio.DBusCallFlags.NONE, -1, None, self._started)
 
-    def _new_password(self, path, security):
+    def _new_password(self, path, secret):
         """Gives a known network its new password; the rest of its settings stays as it is."""
         old = self._call(path, CONNECTION, "GetSettings").get_child_value(0)
         settings = {}
@@ -266,7 +239,7 @@ class Wifi(QObject):
             pairs = [values.get_child_value(n) for n in range(values.n_children())]
             settings[group.get_child_value(0).get_string()] = {
                 p.get_child_value(0).get_string(): p.get_child_value(1).get_variant() for p in pairs}
-        settings["802-11-wireless-security"] = security
+        settings["802-11-wireless-security"] = secret
         self._call(path, CONNECTION, "Update", GLib.Variant("(a{sa{sv}})", (settings,)))
 
     def _started(self, bus, result):

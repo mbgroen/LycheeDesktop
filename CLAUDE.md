@@ -109,7 +109,7 @@ A feature is not finished until its documentation is, in the same pull request:
   (asks for the sudo password: run it in a Terminal tab).
 - `tools/firewall-test.sh [basic|switches|outside|others]` tests the firewall in containers of its own on this Mac (Docker must run; half a minute, no password).
 - `tools/firewall-real.sh` tests the installed firewall on the Pi (`ON=pc`: the PC) from this Mac, with SSH and VNC connected, and leaves it as it was; `… look` only looks (after a restart).
-- `tools/wifi-test.sh` tests choosing a Wi-Fi network in Settings off-screen with a pretend NetworkManager (`tools/wifi/nm.py`), so the Pi stays connected (half a minute).
+- `tools/wifi-test.sh` tests choosing a Wi-Fi network in Settings off-screen with a pretend NetworkManager (`tools/wifi/nm.py`), so the Pi stays connected, and `session/lychee-wifi-join` of the first start (a minute).
 - `tools/vpn-test.sh [files|keys|wireguard|openvpn|page|install]` tests VPN connections in containers of its own on this Mac, with a WireGuard
   and an OpenVPN server (Docker must run; a minute, no password). `LYCHEE_VPN=Name` pretends one in the top bar.
 - `tools/imager-list.py` makes and checks the list for Raspberry Pi Imager; `tools/imager-test.sh <image.img.zst>` starts an image in Docker with
@@ -136,8 +136,8 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/windows-test.sh [snap|desktop]` tests the shortcuts for windows (halves, quarters, Show the desktop) off-screen, the same on labwc 0.8.3 (`ON=pc` or
   `ON=docker`) and 0.20 (the Pi, which borrows `wtype` from the container: Docker must run).
 - `tools/formats-test.sh` pictures the clock (24/12 hours) and first day of the week everywhere, off-screen.
-- `tools/login-test.sh` uses the login screen off-screen with one, three and many people, light and dark, with pretend
-  keys and clicks (two minutes; pictures in `shots/login/`).
+- `tools/login-test.sh` uses the login screen (one, three and many people, light and dark) and Setup off-screen, with pretend
+  keys and clicks (a minute; pictures in `shots/login/`). Both and the lock screen in `tools/look.sh`: `setup-small`, `de-login-small-big`, `lock-hc`…
 - `tools/sleep-test.sh [part…]` tests sleep and the lid off-screen with a pretend logind and UPower (a minute); real sleep by hand,
   followed by `ON=pc tools/sleep-real.sh start` and `show`; `… alarm` sleeps and wakes by itself (sudo: Terminal tab).
 - `tools/screens-test.py` tests choosing and keeping the arrangement of screens (`apps/common/screens.py`) on this Mac; `ON=docker tools/screens-test.sh [part…]`

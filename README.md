@@ -150,7 +150,7 @@ The keys for brightness, sound, media and flight mode work, and a short picture 
 |---|---|
 | ![Settings: Sound](docs/screenshots/settings-sound.png) | ![Settings: Bluetooth](docs/screenshots/settings-bluetooth.png) |
 
-**Accessibility** makes the Pi easier to see, hear and type on: high contrast, larger text, less motion, a magnifier (hold Super and scroll), a screen reader (Orca, installed when you turn it on), an on-screen keyboard that is also on the lock and login screens, and sticky and slow keys.
+**Accessibility** makes the Pi easier to see, hear and type on: high contrast, larger text, less motion, a magnifier (hold Super and scroll), a screen reader (Orca, installed when you turn it on), an on-screen keyboard that is also on the lock and login screens, and sticky and slow keys. Larger letters and high contrast are also there on the first start and the login screen, under **Readability**.
 
 | Accessibility | High contrast |
 |---|---|
@@ -194,7 +194,7 @@ The same page shows the temperature, and lets USB devices use more power on a Pi
 
 ### Login, lock screen and themes
 
-A login screen of its own, in the colours of the last theme, with a choice of language and, when more people use the computer, a list of them (click, or the arrow keys; who logged in last is already chosen), and a lock screen in the same style (**Super+L**). Choose a theme in Settings or Compass and the top bar, Dock, window frames, apps and wallpaper follow at once; every theme has a calm landscape in its own colours. Every theme also has a dark mode, with the landscape at night.
+A login screen of its own, in the colours of the last theme, with a choice of language and, when more people use the computer, a list of them (click, or the arrow keys; who logged in last is already chosen), and a lock screen in the same style (**Super+L**). **Readability** at the bottom of the login screen makes the letters larger and the contrast higher, and the eye shows the password you type. Choose a theme in Settings or Compass and the top bar, Dock, window frames, apps and wallpaper follow at once; every theme has a calm landscape in its own colours. Every theme also has a dark mode, with the landscape at night.
 
 | Login screen | Lock screen |
 |---|---|

@@ -11,10 +11,11 @@
 #   lychee-setup wifi-country NL         the country for Wi-Fi rules; turns Wi-Fi on
 #   lychee-setup wifi-list               the Wi-Fi networks nearby: SIGNAL:SECURITY:IN-USE:SSID
 #   lychee-setup wifi-connect SSID       join a network; the password on stdin (empty: open network)
-#   lychee-setup user NAME "Full name" THEME
+#   lychee-setup user NAME "Full name" THEME [TEXT [high|normal]]
 #                                        make the first person. On a Pi as Raspberry Pi's userconf does:
 #                                        the image's placeholder user gets this name, a login shell
-#                                        and the password on stdin; then the theme.
+#                                        and the password on stdin; then the theme, the text size
+#                                        (1, 1.15 or 1.5) and the contrast.
 #                                        On another computer a new user, as Debian's installer makes
 #
 #   lychee-setup screen-size 1600x900    the size of the virtual screen of a Pi without a monitor
@@ -89,20 +90,19 @@ case "$cmd" in
         rm -f /run/lychee-hotspot
         sleep 2
     fi
-    # A connection of the system (made by root), so the new person has it too
-    if [ -n "$password" ]; then
-        nmcli --wait 45 device wifi connect "$ssid" password "$password" >/dev/null
-    else
-        nmcli --wait 45 device wifi connect "$ssid" >/dev/null
-    fi ;;
+    # A connection of the system (made by root), so the new person has it too. The password goes on
+    # over stdin and D-Bus: on a command line every program could read it
+    printf '%s\n' "$password" | "$here/lychee-wifi-join" "$ssid" ;;
   user)
-    name="${1:-}"; full="${2:-}"; theme="${3:-Lychee}"
+    name="${1:-}"; full="${2:-}"; theme="${3:-Lychee}"; text="${4:-1}"; contrast="${5:-normal}"
     # The same rules as Raspberry Pi's userconf
     echo "$name" | grep -Eq '^[a-z][a-z0-9-]{0,31}$' \
         || no "Use lower-case letters, digits and hyphens, starting with a letter, at most 32."
     case "$name" in root|lightdm|nobody) no "Choose another user name." ;; esac
     printf '%s' "$full" | grep -q '[:,=]' && no "The name cannot hold : , or =."
     python3 -I -B "$themes" builtin "$theme" || no "Unknown theme."
+    case "$text" in 1|1.15|1.5) ;; *) no "Unknown text size." ;; esac
+    case "$contrast" in high|normal) ;; *) no "Unknown contrast." ;; esac
     IFS= read -r password || true
     [ -n "$password" ] || no "The password cannot be empty."
 
@@ -147,12 +147,14 @@ case "$cmd" in
     home="$(getent passwd "$name" | cut -d: -f6)"
     [ "$dry" = 1 ] && home="/home/$name"
     run install -d -o "$name" -g "$(id -gn "$name" 2>/dev/null || echo "$name")" -m 755 "$home/.config" "$home/.config/lychee"
-    if [ "$dry" = 1 ]; then
-        echo "would write $theme to $home/.config/lychee/theme"
-    else
-        echo "$theme" > "$home/.config/lychee/theme"
-        chown "$name:$(id -gn "$name")" "$home/.config/lychee/theme"
-    fi ;;
+    keep() {   # keep FILE TEXT: a setting of this person
+        if [ "$dry" = 1 ]; then echo "would write $2 to $home/.config/lychee/$1"; return; fi
+        printf '%s\n' "$2" > "$home/.config/lychee/$1"
+        chown "$name:$(id -gn "$name")" "$home/.config/lychee/$1"
+    }
+    keep theme "$theme"
+    [ "$text" = 1 ] || keep text-size "$text"
+    [ "$contrast" = normal ] || keep accessibility.json '{"highContrast": true}' ;;
   screen-size)
     case "${1:-}" in 1280x720|1600x900|1920x1080|2560x1440) ;; *) no "Unknown screen size." ;; esac
     if [ "$dry" = 1 ]; then
@@ -162,6 +164,6 @@ case "$cmd" in
     fi ;;
   *)
     echo "Usage: lychee-setup [--dry-run] needed | language CODE | keyboard LAYOUT | timezone ZONE" >&2
-    echo "       | wifi-country XX | wifi-list | wifi-connect SSID | user NAME FULLNAME THEME | screen-size WxH" >&2
+    echo "       | wifi-country XX | wifi-list | wifi-connect SSID | user NAME FULLNAME THEME [TEXT [high|normal]] | screen-size WxH" >&2
     exit 2 ;;
 esac

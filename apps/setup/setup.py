@@ -34,7 +34,6 @@ sys.path.insert(0, str(HERE.parent / "settings"))
 import lychee_app                                       # noqa: E402
 import screens      # noqa: E402
 from lychee_app import _, load_window, make_app, run_app      # noqa: E402
-from themes import SCENE, palette                        # noqa: E402
 import greeter                                          # noqa: E402  the landscape and languages
 import settings                                         # noqa: E402  the lists of languages, keyboards…
 
@@ -91,33 +90,16 @@ def suggest_user_name(full):
     return name
 
 
-class Palette(lychee_app.Design):
-    """The colours of the chosen theme, always the light ones and the normal text size,
-    and those of the landscape, as the login screen draws it."""
-
-    def __init__(self, name="Lychee"):
-        super().__init__()
-        self.use(name)
-
-    def use(self, name):
-        theme = greeter.THEMES.get(name, greeter.THEMES["Lychee"])
-        self._palette = {**{k: theme[k] for k in SCENE}, **palette(theme)}
-        self.changed.emit()
-
-    for _key in SCENE:
-        vars()[_key] = Property(str, lambda self, k=_key: self._palette[k], notify=lychee_app.Design.changed)
-    del _key
-
-
 class Setup(QObject):
     changed = Signal()
     wifiChanged = Signal()
+    networksChanged = Signal()
     failed = Signal(str)
 
-    def __init__(self, engine_ref, palette):
+    def __init__(self, engine_ref, look):
         super().__init__()
         self._engine = engine_ref
-        self._palette = palette
+        self._look = look
         self._lists = settings.System()        # the same lists Settings offers
         keyboard = re.search(r'^XKBLAYOUT="?([^"\n]*)', read("/etc/default/keyboard"), re.M)
         zone = read("/etc/timezone").strip() or "Europe/London"
@@ -135,6 +117,7 @@ class Setup(QObject):
         self._wifi = ""                 # "", "scanning", "joining"
         self._joined = ""
         self._wifi_error = ""
+        self._hold = False              # a password is being typed: the list stands still
         self._cable = False
         self._hotspot = ""
         self._busy = False
@@ -142,7 +125,7 @@ class Setup(QObject):
         self._password = ""
         self._user = ""
         self._procs = set()
-        self._scan_timer = QTimer(self, interval=15000, timeout=self.scanWifi)
+        self._scan_timer = QTimer(self, interval=15000, timeout=self._scan_again)
         self._virtual = self._virtual_screens()      # no monitor: the screen you see over VNC
         self._screen = self._screen_now()
         self._ld = None
@@ -240,7 +223,7 @@ class Setup(QObject):
         elif key == "keyboard":
             self._use_keyboard(value)
         elif key == "theme":
-            self._palette.use(value)
+            self._look.use(greeter.THEMES.get(value, greeter.THEMES["Lychee"]))
         elif key == "country":
             self._country_done = ""
             self.startWifi()
@@ -302,6 +285,14 @@ class Setup(QObject):
     def stopWifi(self):
         self._scan_timer.stop()
 
+    @Slot(bool)
+    def holdWifi(self, on):
+        self._hold = on
+
+    def _scan_again(self):
+        if not self._hold:
+            self.scanWifi()
+
     @Slot()
     def scanWifi(self):
         if self._wifi == "joining":
@@ -330,11 +321,17 @@ class Setup(QObject):
                        "secure": parts[1] not in ("", "--"), "active": parts[2].strip() == "*"}
                 if ssid not in seen or net["signal"] > seen[ssid]["signal"] or net["active"]:
                     seen[ssid] = net
-            nets = sorted(seen.values(), key=lambda n: (not n["active"], -n["signal"]))
+            nets = list(seen.values())
             active = next((n["ssid"] for n in nets if n["active"]), "")
             if active:
                 self._joined = active
-        self._networks = nets[:30]
+        # By bars, not by the exact strength: otherwise the list never stands still
+        for net in nets:
+            net["bars"] = min(4, net.pop("signal") // 25 + 1)
+        nets.sort(key=lambda n: (not n["active"], -n["bars"], n["ssid"].lower()))
+        if nets[:30] != self._networks:
+            self._networks = nets[:30]
+            self.networksChanged.emit()
         self.wifiChanged.emit()
 
     @staticmethod
@@ -366,15 +363,23 @@ class Setup(QObject):
             if ok:
                 self._joined = ssid
             else:
-                self._wifi_error = (_("That password is not right.") if "Secrets were required" in err
-                                    or "802-1x" in err or "password" in err.lower()
-                                    else _("Could not join this network: %s") % err)
+                self._wifi_error = self._why(err)
             self.scanWifi()
         if DEMO:
             QTimer.singleShot(1200, lambda: done(password == "demo" or not password, "",
-                                                  "Secrets were required"))
+                                                  "password"))
             return
         self._helper(["wifi-connect", ssid], done, stdin=password + "\n")
+
+    @staticmethod
+    def _why(err):
+        """What went wrong, from the last word lychee-wifi-join said."""
+        why = {"password": _("That password is not right."),
+               "length": _("A Wi-Fi password has 8 to 63 characters."),
+               "enterprise": _("This network also asks for a user name, as at a school or a company. Choose another one."),
+               "address": _("The network gives this computer no address. Try again, or restart the router."),
+               "reach": _("This network is out of reach now. Move closer and try again.")}
+        return why.get(err.split()[-1] if err else "", _("Joining this network did not work. Try again."))
 
     # -- you ------------------------------------------------------------------------
     @Slot(str, result=str)
@@ -409,7 +414,8 @@ class Setup(QObject):
         ]
         if c["country"] and c["country"] != self._country_done:
             steps.append((_("Setting the Wi-Fi country…"), ["wifi-country", c["country"]], None))
-        steps.append((_("Making your account…"), ["user", user, full.strip(), c["theme"]], password + "\n"))
+        steps.append((_("Making your account…"), ["user", user, full.strip(), c["theme"], self._look.textChoice,
+                                                 "high" if self._look.highContrast else "normal"], password + "\n"))
         self._run_steps(steps)
 
     def _run_steps(self, steps):
@@ -482,7 +488,7 @@ class Setup(QObject):
     themes = Property("QVariantList", lambda self: settings.THEMES, constant=True)
     busy = Property(bool, lambda self: self._busy, notify=changed)
     progress = Property(str, lambda self: self._progress, notify=changed)
-    networks = Property("QVariantList", lambda self: self._networks, notify=wifiChanged)
+    networks = Property("QVariantList", lambda self: self._networks, notify=networksChanged)
     wifiState = Property(str, lambda self: self._wifi, notify=wifiChanged)
     wifiError = Property(str, lambda self: self._wifi_error, notify=wifiChanged)
     joined = Property(str, lambda self: self._joined, notify=wifiChanged)
@@ -510,10 +516,10 @@ def main():
         screens.follow(app)
     app.installTranslator(app._translator)    # also when the Pi starts in English
     holder = {}
-    colours = Palette()
-    setup = Setup(lambda: holder.get("engine"), colours)
+    look = greeter.Look(greeter.THEMES["Lychee"])       # always light
+    setup = Setup(lambda: holder.get("engine"), look)
     engine = load_window(app, HERE / "qml" / "Main.qml", {
-        "setup": setup, "theme": colours, "demo": DEMO, "startStep": start_step(),
+        "setup": setup, "theme": look, "demo": DEMO, "startStep": start_step(),
     })
     if engine is None:
         return 1

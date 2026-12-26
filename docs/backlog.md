@@ -49,7 +49,7 @@ Item 44. The look and use of everything renewed, before 2.0.0 (decided on 25 Dec
 | 7 | **Backup and Drives**: My files and The whole computer, one step at a time; a drive by its name and free space, the technical things under Details | Sonnet | 2.0.0-rc.15 |
 | 8 | **Market**: app of the week, Install on the card, one update button, a faster start | Sonnet | 2.0.0-rc.16 |
 | 9 | **Music, Calendar, Pi Lab, help**: stations two next to each other, the time and the player on the landscape, the pin map fits a small screen, all of it with the keyboard | Sonnet | 2.0.0-rc.17 |
-| 10 | **First start, login, lock screen** | Opus | |
+| 10 | **First start, login, lock screen**: they fit every screen, with the keyboard only too; *Readability* (larger letters, high contrast) and an eye for the password; the Wi-Fi password no longer on a command line | Opus | 2.0.0-rc.18 |
 | 11 | **Files, Chromium, Terminal** | Sonnet | |
 | 12 | **Last round**: large text, small screens, German, the PC, all pictures, measuring again | Sonnet | |
 

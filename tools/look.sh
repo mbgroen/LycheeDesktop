@@ -4,6 +4,7 @@
 #
 #   tools/look.sh l1 l4 dark2       these parts, at most six at the same time (a minute); see tools/look/parts.sh
 #   tools/look.sh                   what the parts are
+#   SMALL=800x480 tools/look.sh login-small      another small screen
 #
 # Pictures and one sheet with all of them (when Python has PIL): shots/look. Prints the warnings of QML.
 # The Pi has no wtype (typing): it is borrowed from the container of tools/docker.sh, if that runs.
@@ -22,7 +23,7 @@ fi
 pi "sed -i 's/subtitle: Wifi.summary/subtitle: \"Home\"/' $there/code/shell/QuickPanel.qml; sed -i '/^def discover(wait=3.0):/a\    return []' $there/code/apps/music/dlna.py"
 one() {
     local size=1600x900 lang=en_GB.UTF-8
-    case $1 in de*) lang=de_DE.UTF-8 ;; *small*) size=1024x600 ;; esac
+    case $1 in de*) lang=de_DE.UTF-8 ;; esac; case $1 in *small*) size=${SMALL:-1024x600} ;; esac
     pi "export there=$there part=$1 size=$size LANG=$lang LANGUAGE=${lang%%_*} HOME=$there/home-$1/pi XDG_RUNTIME_DIR=$there/rt-$1
         mkdir -p \$HOME \$XDG_RUNTIME_DIR; chmod 700 \$XDG_RUNTIME_DIR; unset DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY DISPLAY
         timeout 200 dbus-run-session -- bash $there/parts.sh </dev/null >$there/run-$1.log 2>&1" || true

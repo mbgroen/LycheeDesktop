@@ -4,7 +4,6 @@
   "Keyboard": "Klávesnice",
   "Wi-Fi": "Wi-Fi",
   "Theme": "Motiv",
-  "You": "Vy",
   "Welcome to Lychee Desktop": "Vítejte v Lychee Desktop",
   "Let's get your computer ready. It takes a minute. First choose your language.": "Připravíme počítač. Trvá to minutu. Nejprve zvolte jazyk.",
   "You can change everything later in Settings.": "Vše lze později změnit v Nastavení.",
@@ -37,11 +36,8 @@
   "Start": "Začít",
   "Skip": "Přeskočit",
   "Next": "Další",
-  "Restart?": "Restartovat?",
-  "Turn off?": "Vypnout?",
   "That did not work: %s": "Nepodařilo se: %s",
   "That password is not right.": "Nesprávné heslo.",
-  "Could not join this network: %s": "K síti se nelze připojit: %s",
   "Choose a user name.": "Zvolte uživatelské jméno.",
   "A user name has lower-case letters, digits and hyphens, and starts with a letter.": "Uživatelské jméno má malá písmena, číslice a pomlčky a začíná písmenem.",
   "Choose a password.": "Zvolte heslo.",
@@ -57,5 +53,12 @@
   "How big is the window you use?": "Jak velké je vaše okno?",
   "No monitor is connected, so you see Lychee over VNC. Choose a size that fits your VNC window; it changes at once. You can change it later in Settings → Screens.": "Není připojen monitor, takže vidíte Lychee přes VNC. Zvolte velikost podle okna VNC; projeví se hned. Později v Nastavení → Obrazovky.",
   "You log in to your computer with this name and password. Over VNC the connection closes once when you start: connect again and log in with this name and password.": "Přihlašujete se tímto jménem a heslem. Přes VNC se spojení na začátku jednou ukončí: připojte se znovu a přihlaste se.",
-  "You are connected through the computer's own network, %1. Once the computer joins your network, that one closes and VNC disconnects: put your computer back on your own network and connect VNC to %2.local.": "Jste připojeni přes vlastní síť počítače, %1. Až se počítač připojí k vaší síti, tato zanikne a VNC se odpojí: přejděte do své sítě a připojte VNC k %2.local."
+  "You are connected through the computer's own network, %1. Once the computer joins your network, that one closes and VNC disconnects: put your computer back on your own network and connect VNC to %2.local.": "Jste připojeni přes vlastní síť počítače, %1. Až se počítač připojí k vaší síti, tato zanikne a VNC se odpojí: přejděte do své sítě a připojte VNC k %2.local.",
+  "A Wi-Fi password has 8 to 63 characters.": "Heslo Wi-Fi má 8 až 63 znaků.",
+  "The network gives this computer no address. Try again, or restart the router.": "Síť nedala tomuto počítači adresu. Zkuste to znovu nebo restartujte router.",
+  "This network is out of reach now. Move closer and try again.": "Tato síť je teď mimo dosah. Přibližte se a zkuste to znovu.",
+  "Joining this network did not work. Try again.": "Připojení k této síti se nepodařilo. Zkuste to znovu.",
+  "Step %1 of %2": "Krok %1 z %2",
+  "asks for a password": "vyžaduje heslo",
+  "This network also asks for a user name, as at a school or a company. Choose another one.": "Tato síť vyžaduje také uživatelské jméno, jako ve škole nebo ve firmě. Vyberte jinou."
 }

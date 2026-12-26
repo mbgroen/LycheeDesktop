@@ -4,7 +4,6 @@
   "Keyboard": "Toetsenbord",
   "Wi-Fi": "Wi-Fi",
   "Theme": "Thema",
-  "You": "Jij",
   "Welcome to Lychee Desktop": "Welkom bij Lychee Desktop",
   "Let's get your computer ready. It takes a minute. First choose your language.": "We maken je computer klaar. Dat duurt maar even. Kies eerst je taal.",
   "You can change everything later in Settings.": "Je kunt alles later veranderen in Instellingen.",
@@ -37,11 +36,8 @@
   "Start": "Beginnen",
   "Skip": "Overslaan",
   "Next": "Volgende",
-  "Restart?": "Herstarten?",
-  "Turn off?": "Uitzetten?",
   "That did not work: %s": "Dat lukte niet: %s",
   "That password is not right.": "Dat wachtwoord klopt niet.",
-  "Could not join this network: %s": "Kon niet met dit netwerk verbinden: %s",
   "Choose a user name.": "Kies een gebruikersnaam.",
   "A user name has lower-case letters, digits and hyphens, and starts with a letter.": "Een gebruikersnaam heeft kleine letters, cijfers en streepjes, en begint met een letter.",
   "Choose a password.": "Kies een wachtwoord.",
@@ -57,5 +53,12 @@
   "How big is the window you use?": "Hoe groot is het venster dat je gebruikt?",
   "No monitor is connected, so you see Lychee over VNC. Choose a size that fits your VNC window; it changes at once. You can change it later in Settings → Screens.": "Er is geen monitor aangesloten, dus je ziet Lychee via VNC. Kies een grootte die in je VNC-venster past; die verandert meteen. Later kun je hem aanpassen in Instellingen → Schermen.",
   "You log in to your computer with this name and password. Over VNC the connection closes once when you start: connect again and log in with this name and password.": "Met deze naam en dit wachtwoord log je in op je computer. Via VNC wordt de verbinding één keer verbroken als je begint: maak opnieuw verbinding en log in met deze naam en dit wachtwoord.",
-  "You are connected through the computer's own network, %1. Once the computer joins your network, that one closes and VNC disconnects: put your computer back on your own network and connect VNC to %2.local.": "Je bent verbonden via het eigen netwerk van de computer, %1. Zodra de computer je netwerk kiest, sluit dat netwerk en valt VNC weg: zet je computer weer op je eigen netwerk en maak via VNC verbinding met %2.local."
+  "You are connected through the computer's own network, %1. Once the computer joins your network, that one closes and VNC disconnects: put your computer back on your own network and connect VNC to %2.local.": "Je bent verbonden via het eigen netwerk van de computer, %1. Zodra de computer je netwerk kiest, sluit dat netwerk en valt VNC weg: zet je computer weer op je eigen netwerk en maak via VNC verbinding met %2.local.",
+  "A Wi-Fi password has 8 to 63 characters.": "Een wifi-wachtwoord heeft 8 tot 63 tekens.",
+  "The network gives this computer no address. Try again, or restart the router.": "Het netwerk geeft deze computer geen adres. Probeer het opnieuw, of herstart de router.",
+  "This network is out of reach now. Move closer and try again.": "Dit netwerk is nu buiten bereik. Ga dichterbij en probeer het opnieuw.",
+  "Joining this network did not work. Try again.": "Verbinden met dit netwerk is niet gelukt. Probeer het opnieuw.",
+  "Step %1 of %2": "Stap %1 van %2",
+  "asks for a password": "vraagt een wachtwoord",
+  "This network also asks for a user name, as at a school or a company. Choose another one.": "Dit netwerk vraagt ook een gebruikersnaam, zoals op een school of bij een bedrijf. Kies een ander."
 }

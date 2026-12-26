@@ -116,8 +116,9 @@ Scope {
     readonly property var lockColors: Object.assign({}, Theme.current, Theme.isDark ? Theme.current.night : {}, {
         night: Theme.isDark, dark: "" + Theme.accentDark, soft: "" + Theme.accentSoft, deep: Theme.current.dark,
         subtle: "" + Theme.subtle, ink: "" + Theme.ink, muted: "" + Theme.inkMuted, faint: "" + Theme.faint, card: "" + Theme.card, field: "" + Theme.field, danger: "" + Theme.danger, still: Theme.still,
-        textSmall: Theme.design.text.small, textBody: Theme.design.text.body, textLarge: Theme.design.text.large, textTitle: Theme.design.text.title, textDisplay: Theme.design.text.display,
-        radiusControl: Theme.radiusControl, radiusCard: Theme.radiusCard, radiusPanel: Theme.radiusPanel
+        high: Theme.contrast, border: "" + Theme.line, hover: "" + Theme.hover, textScale: Theme.textScale,
+        textSmall: Theme.textSmall, textBody: Theme.textBody, textLarge: Theme.textLarge, textTitle: Theme.textTitle, textDisplay: Theme.textDisplay,
+        heightControl: Theme.heightControl, heightField: Theme.heightField, radiusControl: Theme.radiusControl, radiusCard: Theme.radiusCard, radiusPanel: Theme.radiusPanel
     })
     property bool unlocked: false   // the lock screen said the password was right
     property bool covered: false    // the lock screen said it shows on every screen

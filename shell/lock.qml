@@ -30,8 +30,8 @@ ShellRoot {
         const fallback = { accent: "#B8304F", dark: "#8E1F3B", soft: "#FBE4EA",
                            sky1: "#FBEDE8", sky2: "#F2D4DA", sky3: "#DCC6D8", sun: "#FFF6F2",
                            hill1: "#E7A9B8", hill2: "#C86A85", hill3: "#7E2E4A", night: false, deep: "#8E1F3B",
-                           ink: "#221C2B", muted: "#5C5668", faint: "#6B6577", card: "#FFFFFF", field: "#F5ECF1", subtle: "#F8EFF4", still: false,
-                           textSmall: 13, textBody: 15, textLarge: 17, textTitle: 22, textDisplay: 30, radiusControl: 14, radiusCard: 18, radiusPanel: 24 };
+                           ink: "#221C2B", muted: "#5C5668", faint: "#6B6577", card: "#FFFFFF", field: "#F5ECF1", subtle: "#F8EFF4", danger: "#BF3333", border: "#E9E7EE", hover: "#ECE9F0", high: false, still: false, textScale: 1,
+                           textSmall: 13, textBody: 15, textLarge: 17, textTitle: 22, textDisplay: 30, heightControl: 40, heightField: 44, radiusControl: 14, radiusCard: 18, radiusPanel: 24 };
         try { return Object.assign(fallback, JSON.parse(Quickshell.env("LYCHEE_LOCK_COLORS") || "{}")); }
         catch (e) { return fallback; }
     }
@@ -54,6 +54,8 @@ ShellRoot {
     // ---- the password, shared by the lock screens of all screens ---------------
     property string password: ""
     property string problem: ""
+    property bool seen: false       // the eye: show what was typed
+    onPasswordChanged: if (password === "") seen = false
     readonly property bool checking: pam.active
     signal failed()
     readonly property bool reader: Quickshell.env("LYCHEE_LOCK_READER") === "1"
@@ -167,20 +169,41 @@ ShellRoot {
                 // The landscape, as the desktop and the login screen draw it
                 Landscape { anchors.fill: parent; colors: root.colors; night: root.colors.night === true }
 
+                // Where the time and the card go (as on the login screen)
+                readonly property real edge: height < 700 ? 16 : 24
+                readonly property real foot: Math.max(root.colors.heightControl, root.colors.textBody + 24)     // the bottom row
+                readonly property real noteHeight: Math.max(52, root.colors.textSmall * 1.25 + root.colors.textBody * 1.25 + 16)
+                LoginLayout {
+                    id: place
+                    width: screen.width; height: screen.height
+                    bottom: root.keysShown ? keys.y - 8 : screen.height - screen.foot - 1.5 * screen.edge
+                    clock: 76 * 1.22 + 2 + root.colors.textTitle * 1.25
+                    need: 56 + 76 + 14 + root.colors.textLarge * 1.25 + 14 + field.height
+                    extra: root.notes.length ? 6 + root.notes.length * (screen.noteHeight + 8) : 0
+                }
+
                 // The time and the date
                 Column {
-                    visible: !root.keysShown || y + height < card.y    // no room on a low screen
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    y: screen.height * 0.1
+                    id: time
+                    visible: place.clockShown
+                    width: place.side ? place.half : screen.width
+                    x: place.side ? place.gap : 0
+                    y: place.side ? Math.max(4, (place.bottom - height - (notes.visible ? notes.height + 14 : 0)) / 2) : place.top
                     spacing: 2
                     Text {
-                        anchors.horizontalCenter: parent.horizontalCenter
+                        width: parent.width
+                        horizontalAlignment: Text.AlignHCenter
                         text: Formats.time(clock.date)
-                        font { family: root.font; pixelSize: 76; weight: Font.Bold }       // own: the clock
+                        font { family: root.font; weight: Font.Bold
+                               pixelSize: place.side ? Math.round(Math.min(76, screen.width * 0.095, place.bottom * 0.42)) : 76 }       // own: the clock
                         color: root.ink
                     }
                     Text {
-                        anchors.horizontalCenter: parent.horizontalCenter
+                        width: parent.width
+                        horizontalAlignment: Text.AlignHCenter
+                        wrapMode: Text.WordWrap
+                        maximumLineCount: place.compact ? 1 : 2
+                        fontSizeMode: Text.HorizontalFit; minimumPixelSize: 13
                         text: { const d = Qt.locale().toString(clock.date, "dddd d MMMM"); return d.charAt(0).toUpperCase() + d.slice(1); }
                         font { family: root.font; pixelSize: root.colors.textTitle; weight: Font.Medium }
                         color: root.ink
@@ -190,20 +213,24 @@ ShellRoot {
                 // Who is logged in, and the password
                 Rectangle {
                     id: card
-                    anchors.centerIn: parent
-                    anchors.verticalCenterOffset: root.keysShown ? Math.min(40, screen.height / 2 - 80 - keys.height - 20 - height / 2) : 40   // above the keys
-                    width: 380
-                    height: cardCol.implicitHeight + 56
+                    property real nudge: 0
+                    x: place.cardX(width) + nudge
+                    y: place.cardY(height)
+                    width: Math.min(380 * root.colors.textScale, place.side ? place.half : screen.width - 32)
+                    height: cardCol.implicitHeight + (place.compact ? 24 : 56)
                     radius: root.colors.radiusPanel
-                    color: Qt.rgba(root.card.r, root.card.g, root.card.b, 0.92)
+                    color: Qt.alpha(root.card, root.colors.high ? 1 : 0.94)
+                    border.width: root.colors.high ? 1 : 0
+                    border.color: root.colors.border
 
                     Column {
                         id: cardCol
                         anchors.centerIn: parent
-                        width: parent.width - 56
-                        spacing: 14
+                        width: parent.width - (place.compact ? 32 : 56)
+                        spacing: place.compact ? 8 : 14
 
                         Rectangle {   // the first letter of the name
+                            visible: !place.compact
                             anchors.horizontalCenter: parent.horizontalCenter
                             width: 76; height: 76; radius: 38
                             color: root.colors.soft
@@ -215,7 +242,12 @@ ShellRoot {
                             }
                         }
                         Text {
-                            anchors.horizontalCenter: parent.horizontalCenter
+                            // With the keys on a low screen what went wrong takes its place
+                            visible: !place.compact || (root.problem === "" && !root.checking)
+                            width: parent.width
+                            horizontalAlignment: Text.AlignHCenter
+                            elide: Text.ElideRight
+                            textFormat: Text.PlainText
                             text: root.shownName
                             font { family: root.font; pixelSize: root.colors.textLarge; weight: Font.DemiBold }
                             color: root.ink
@@ -224,8 +256,9 @@ ShellRoot {
                             width: parent.width
                             spacing: 8
                             Rectangle {
-                                width: parent.width - 52
-                                height: 44
+                                id: field
+                                width: parent.width - goBtn.width - 8
+                                height: Math.max(root.colors.heightField, root.colors.textLarge + 24)
                                 radius: root.colors.radiusControl
                                 color: root.colors.field
                                 border.width: 2
@@ -233,9 +266,9 @@ ShellRoot {
                                 opacity: root.checking ? 0.6 : 1
                                 TextInput {
                                     id: input
-                                    anchors { fill: parent; leftMargin: 16; rightMargin: 12 }
+                                    anchors { fill: parent; leftMargin: 16; rightMargin: 46 }
                                     verticalAlignment: TextInput.AlignVCenter
-                                    echoMode: TextInput.Password
+                                    echoMode: root.seen ? TextInput.Normal : TextInput.Password
                                     passwordCharacter: "•"
                                     font { family: root.font; pixelSize: root.colors.textLarge }
                                     color: root.ink
@@ -260,9 +293,32 @@ ShellRoot {
                                     }
                                 }
                                 MouseArea { anchors.fill: parent; cursorShape: Qt.IBeamCursor; onPressed: mouse => { input.forceActiveFocus(); mouse.accepted = false; } }
+                                Rectangle {     // the eye
+                                    anchors { right: parent.right; rightMargin: 6; verticalCenter: parent.verticalCenter }
+                                    width: 34; height: 34; radius: height / 2
+                                    color: eyeArea.containsMouse ? root.colors.hover : "transparent"
+                                    activeFocusOnTab: true
+                                    Accessible.role: Accessible.CheckBox
+                                    Accessible.name: I18n.tr("Show the password")
+                                    Accessible.checkable: true
+                                    Accessible.checked: root.seen
+                                    Accessible.onPressAction: root.seen = !root.seen
+                                    Keys.onSpacePressed: root.seen = !root.seen
+                                    Keys.onReturnPressed: root.seen = !root.seen
+                                    Ring { name: I18n.tr("Show the password") }
+                                    LineIcon { anchors.centerIn: parent; size: 20; color: root.seen ? root.colors.dark : root.muted
+                                               path: "M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z" + (root.seen ? "" : "M4 20L20 4") }
+                                    MouseArea { id: eyeArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { root.seen = !root.seen; input.forceActiveFocus(); } }
+                                }
                             }
                             Rectangle {
-                                width: 44; height: 44; radius: root.colors.radiusPanel
+                                id: goBtn
+                                anchors.verticalCenter: parent.verticalCenter
+                                width: root.colors.heightField; height: width; radius: width / 2
+                                activeFocusOnTab: true
+                                Keys.onSpacePressed: root.tryUnlock()
+                                Keys.onReturnPressed: root.tryUnlock()
+                                Ring { name: I18n.tr("Unlock") }
                                 color: goArea.containsMouse ? root.colors.deep : root.colors.accent
                                 opacity: root.checking ? 0.6 : 1
                                 Accessible.role: Accessible.Button
@@ -279,7 +335,7 @@ ShellRoot {
                             wrapMode: Text.WordWrap
                             text: root.checking ? I18n.tr("One moment…") : root.problem
                             font { family: root.font; pixelSize: root.colors.textBody }
-                            color: root.checking ? root.muted : root.colors.dark
+                            color: root.checking ? root.muted : root.colors.danger
                         }
                     }
 
@@ -289,23 +345,28 @@ ShellRoot {
                     }
                     SequentialAnimation {
                         id: shake
-                        NumberAnimation { target: card; property: "anchors.horizontalCenterOffset"; to: -10; duration: 50 }   // own: a shake of the head
-                        NumberAnimation { target: card; property: "anchors.horizontalCenterOffset"; to: 10; duration: 80 }   // own
-                        NumberAnimation { target: card; property: "anchors.horizontalCenterOffset"; to: 0; duration: 50 }   // own: a shake of the head
+                        NumberAnimation { target: card; property: "nudge"; to: -10; duration: 50 }   // own: a shake of the head
+                        NumberAnimation { target: card; property: "nudge"; to: 10; duration: 80 }   // own
+                        NumberAnimation { target: card; property: "nudge"; to: 0; duration: 50 }   // own: a shake of the head
                     }
                 }
 
-                // New notifications, under the password
+                // New notifications, under the password, or under the time when that is next to it
                 Column {
-                    anchors { horizontalCenter: parent.horizontalCenter; top: card.bottom; topMargin: 14 }
+                    id: notes
+                    readonly property real room: place.side ? place.bottom - time.height - 30 : place.bottom - card.y - card.height - 14
+                    readonly property int fit: Math.max(0, Math.floor((room + 8) / (screen.noteHeight + 8)))
+                    visible: !place.compact && root.notes.length > 0
                     width: card.width
+                    x: place.side ? time.x + (time.width - width) / 2 : card.x - card.nudge
+                    y: place.side ? time.y + time.height + 14 : card.y + card.height + 14
                     spacing: 8
                     Repeater {
-                        model: root.notes
+                        model: root.notes.slice(0, notes.fit)
                         Rectangle {
                             required property var modelData
-                            width: parent.width; height: 52; radius: root.colors.radiusCard
-                            color: Qt.rgba(root.card.r, root.card.g, root.card.b, 0.85)
+                            width: parent.width; height: screen.noteHeight; radius: root.colors.radiusCard
+                            color: Qt.alpha(root.card, root.colors.high ? 1 : 0.88)
                             Column {
                                 anchors { left: parent.left; right: parent.right; margins: 16; verticalCenter: parent.verticalCenter }
                                 spacing: 1
@@ -330,7 +391,8 @@ ShellRoot {
                 ScreenKeys {
                     id: keys
                     visible: root.keysShown
-                    anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 80 }
+                    x: (screen.width - width) / 2
+                    y: screen.height - screen.foot - 1.5 * screen.edge - height
                     color: Qt.rgba(root.subtle.r, root.subtle.g, root.subtle.b, 0.94)
                     ink: root.ink
                     keyColor: root.card
@@ -341,9 +403,13 @@ ShellRoot {
                     onEntered: root.tryUnlock()
                 }
                 Rectangle {
-                    anchors { left: parent.left; bottom: parent.bottom; margins: 24 }
-                    width: 48; height: 40; radius: root.colors.radiusPanel
-                    color: root.keysShown ? root.colors.accent : Qt.rgba(root.card.r, root.card.g, root.card.b, 0.8)
+                    anchors { left: parent.left; bottom: parent.bottom; margins: screen.edge }
+                    width: 48; height: screen.foot; radius: height / 2
+                    activeFocusOnTab: true
+                    Keys.onSpacePressed: root.keysShown = !root.keysShown
+                    Keys.onReturnPressed: root.keysShown = !root.keysShown
+                    Ring { name: I18n.tr("On-screen keyboard") }
+                    color: root.keysShown ? root.colors.accent : Qt.alpha(root.card, root.colors.high ? 1 : 0.86)
                     Accessible.role: Accessible.Button
                     Accessible.name: I18n.tr("On-screen keyboard")
                     Accessible.onPressAction: root.keysShown = !root.keysShown
@@ -353,21 +419,22 @@ ShellRoot {
 
                 // A small lock at the bottom, so it is clear what this screen is
                 Rectangle {
-                    anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 24 }
-                    height: 40; radius: root.colors.radiusPanel
+                    anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: screen.edge }
+                    height: screen.foot; radius: height / 2
                     width: lockRow.implicitWidth + 32
-                    color: Qt.rgba(1, 1, 1, 0.16)
-                    border.color: Qt.rgba(1, 1, 1, 0.28)
+                    color: root.colors.high ? root.card : Qt.rgba(1, 1, 1, 0.16)
+                    border.color: root.colors.high ? root.colors.border : Qt.rgba(1, 1, 1, 0.28)
                     Row {
                         id: lockRow
                         anchors.centerIn: parent
                         spacing: 9
-                        LineIcon { anchors.verticalCenter: parent.verticalCenter; path: "M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z"; size: 16; stroke: 2; color: "white" }
+                        LineIcon { anchors.verticalCenter: parent.verticalCenter; path: "M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z"; size: 16; stroke: 2; color: locked.color }
                         Text {
+                            id: locked
                             anchors.verticalCenter: parent.verticalCenter
                             text: I18n.tr("Locked")
                             font { family: root.font; pixelSize: root.colors.textBody; weight: Font.DemiBold }
-                            color: "white"
+                            color: root.colors.high ? root.ink : "white"
                         }
                     }
                 }
@@ -375,6 +442,17 @@ ShellRoot {
                 Component.onCompleted: input.forceActiveFocus()
             }
         }
+    }
+
+    // The line around what the Tab key reached (like FocusRing.qml, which uses the shell's theme)
+    component Ring: Rectangle {
+        property string name: ""
+        anchors { fill: parent; margins: -3 }
+        radius: height / 2
+        visible: parent.activeFocus
+        onVisibleChanged: if (visible && root.reader) Speech.say(name)
+        color: "transparent"
+        border { width: 2; color: root.ink }
     }
 
     // A line icon (like Icon.qml, which uses the shell's theme)

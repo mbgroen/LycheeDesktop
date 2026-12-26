@@ -58,5 +58,16 @@
   "This name cannot be used on the drive. Use a shorter one, without special characters.": "Navnet kan ikke brukes på disken. Bruk et kortere, uten spesialtegn.",
   "This drive cannot be written to. Some memory cards have a lock switch.": "Kan ikke skrive til disken. Noen minnekort har en låsebryter.",
   "You have no permission to do this.": "Du har ikke tillatelse til dette.",
-  "Search": "Søk"
+  "Search": "Søk",
+  "Restart?": "Starte på nytt?",
+  "Turn off?": "Slå av?",
+  "Restart": "Start på nytt",
+  "Turn off": "Slå av",
+  "Text size": "Tekststørrelse",
+  "High contrast": "Høy kontrast",
+  "Normal": "Normal",
+  "Large": "Stor",
+  "Largest": "Størst",
+  "Readability": "Lesbarhet",
+  "Show the password": "Vis passordet"
 }
