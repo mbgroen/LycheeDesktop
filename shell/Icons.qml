@@ -5,6 +5,8 @@ import Quickshell
 
 // Line icons as SVG paths on a 24×24 grid.
 Singleton {
+    id: root
+
     readonly property string trash: "M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"
     // The Wastebasket with something in it: no lid, crumpled paper sticking out
     readonly property string trashFull: "M4 11h16M5 11l1 8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-8M10 14.5v3M14 14.5v3M7 11L5.5 7l4.5-3 2.5 3.5L16 4.5l3 3.5-2 3M9.5 11l3-3.5"
@@ -86,4 +88,23 @@ Singleton {
     readonly property string micOff: "M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M4 4l16 16"
     readonly property string plane: "M12 2.5c.8 0 1.5.9 1.5 2.2V9l7.5 4.5v2l-7.5-2.2v4.2l2.2 1.8V21L12 20l-3.7 1v-1.7l2.2-1.8v-4.2L3 15.5v-2L10.5 9V4.7c0-1.3.7-2.2 1.5-2.2z"
     readonly property string thermometer: "M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"
+
+    readonly property string more: "M5 12h.01M12 12h.01M19 12h.01"
+
+    // The icon that fits the kind of file, by its extension
+    readonly property var fileIcons: ({
+        camera: ["png", "jpg", "jpeg", "gif", "webp", "bmp", "svg", "tif", "tiff", "heic"],
+        play: ["mp4", "mkv", "webm", "avi", "mov", "m4v", "mpg", "mpeg"],
+        headphones: ["mp3", "ogg", "oga", "flac", "wav", "m4a", "aac", "opus"],
+        code: ["py", "sh", "js", "ts", "c", "h", "cpp", "hpp", "rs", "go", "java", "qml", "html", "css", "json", "xml", "yaml", "yml", "toml", "ino"],
+        download: ["zip", "tar", "gz", "tgz", "xz", "bz2", "7z", "rar", "deb", "img", "iso"]
+    })
+    function forFile(name, isFolder) {
+        if (isFolder) return folder;
+        const dot = name.lastIndexOf(".");
+        const ext = dot > 0 ? name.slice(dot + 1).toLowerCase() : "";
+        for (const icon in fileIcons)
+            if (fileIcons[icon].includes(ext)) return root[icon];
+        return note;
+    }
 }

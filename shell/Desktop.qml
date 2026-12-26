@@ -310,23 +310,8 @@ PanelWindow {
         { text: I18n.tr("Put the icons back in columns"), run: () => root.keep({}), show: root.placed }
     ].filter(x => x.show !== false)
 
-    // An Icons.* path that fits the kind of file, by its extension
-    readonly property var fileIcons: ({
-        camera: ["png", "jpg", "jpeg", "gif", "webp", "bmp", "svg", "tif", "tiff", "heic"],
-        play: ["mp4", "mkv", "webm", "avi", "mov", "m4v", "mpg", "mpeg"],
-        headphones: ["mp3", "ogg", "oga", "flac", "wav", "m4a", "aac", "opus"],
-        code: ["py", "sh", "js", "ts", "c", "h", "cpp", "hpp", "rs", "go", "java", "qml", "html", "css", "json", "xml", "yaml", "yml", "toml", "ino"],
-        download: ["zip", "tar", "gz", "tgz", "xz", "bz2", "7z", "rar", "deb", "img", "iso"]
-    })
-    function iconFor(entry) {
-        if (entry.kind === "trash") return Icons.trash;
-        if (entry.kind === "folder") return Icons.folder;
-        const dot = entry.name.lastIndexOf(".");
-        const ext = dot > 0 ? entry.name.slice(dot + 1).toLowerCase() : "";
-        for (const icon in fileIcons)
-            if (fileIcons[icon].includes(ext)) return Icons[icon];
-        return Icons.note;
-    }
+    // An Icons.* path that fits the kind of file
+    function iconFor(entry) { return entry.kind === "trash" ? Icons.trash : Icons.forFile(entry.name, entry.kind === "folder"); }
 
     // Keys only reach an item that has focus, not the window itself
     Item {

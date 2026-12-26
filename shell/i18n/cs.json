@@ -15,7 +15,6 @@
   "A device": "Zařízení",
   "Action": "Akce",
   "Actions": "Akce",
-  "All apps": "Všechny aplikace",
   "All good": "Vše v pořádku",
   "Allow": "Povolit",
   "Also: sums (12*7) and actions (theme, screenshot)": "Také: výpočty (12*7) a akce (motiv, snímek obrazovky)",
@@ -27,7 +26,6 @@
   "Calculate": "Výpočet",
   "Cancel": "Zrušit",
   "Change the colours of Lychee Desktop to %1.": "Změnit barvy Lychee Desktop na %1.",
-  "Choose": "Vybrat",
   "Choose a device": "Vyberte zařízení",
   "Choose a network": "Vyberte síť",
   "Clear all": "Smazat vše",
@@ -95,7 +93,6 @@
   "Scan for VNC": "Naskenujte pro VNC",
   "Screenshot": "Snímek obrazovky",
   "Search for a city or country…": "Hledat město nebo zemi…",
-  "Search for an app, work out a sum or choose an action…": "Hledejte aplikaci, spočítejte příklad nebo vyberte akci…",
   "See the desktop from another computer": "Zobrazit plochu z jiného počítače",
   "Set": "Nastavit",
   "Set the time automatically": "Nastavovat čas automaticky",
@@ -298,5 +295,10 @@
   "Everything works well": "Vše funguje dobře",
   "Back": "Zpět",
   "This computer is fine": "Tento počítač je v pořádku",
-  "Turn off…": "Vypnout…"
+  "Turn off…": "Vypnout…",
+  "Search for an app, file or setting": "Hledat aplikaci, soubor nebo nastavení",
+  "Click beside an app, or press Esc, to go back": "Zpět se vrátíte kliknutím vedle aplikace nebo klávesou Esc",
+  "More about %1": "Více o %1",
+  "Files and folders": "Soubory a složky",
+  "Home folder": "Domovská složka"
 }

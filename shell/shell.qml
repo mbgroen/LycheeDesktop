@@ -53,6 +53,10 @@ ShellRoot {
         function search(text: string): void { ShellState.openCompassWith(text); }   // for tests: as if you typed it
         function isOpen(): bool { return ShellState.compassOpen; }
         function text(): string { return compass.query; }
+        // For tests: what is chosen (its kind and name), all that is shown, one per line, and whether it fits (0)
+        function chosen(): string { return compass.status(); }
+        function results(): string { return compass.resultList(); }
+        function outside(): int { return compass.outside(); }
     }
 
     // Pi health. For testing without a bad power supply:

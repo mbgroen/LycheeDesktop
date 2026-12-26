@@ -12,6 +12,7 @@ Item {
     property string label
     property real size: 34
     property string glyph: ""    // an Icons.* path, for actions without an app
+    property string tint: ""     // the colour of the tile with that glyph; "": the soft theme colour
 
     readonly property var known: Apps.info(desktopId)
     readonly property string systemPath: (!known && !glyph && systemIcon) ? Quickshell.iconPath(systemIcon, true) : ""
@@ -25,8 +26,8 @@ Item {
         visible: root.known !== null || root.glyph !== "" || root.systemPath === ""
         radius: root.size * 0.3
         // Our own tiles go from a little lighter to a little darker, as if light falls on them
-        readonly property color tint: root.known ? Apps.tintFor(root.desktopId) : (root.glyph ? Theme.accentSoft : Theme.faint)
-        readonly property bool shaded: root.known !== null && !Theme.contrast
+        readonly property color tint: root.known ? Apps.tintFor(root.desktopId) : (root.tint || (root.glyph ? Theme.accentSoft : Theme.faint))
+        readonly property bool shaded: (root.known !== null || root.tint !== "") && !Theme.contrast
         gradient: Gradient {
             GradientStop { position: 0; color: tile.shaded ? Theme.mix(tile.tint, "#FFFFFF", 0.20) : tile.tint }
             GradientStop { position: 1; color: tile.shaded ? Theme.mix(tile.tint, "#000000", 0.10) : tile.tint }
@@ -36,7 +37,7 @@ Item {
             anchors.centerIn: parent
             visible: root.known !== null || root.glyph !== ""
             path: root.known ? root.known.icon : root.glyph
-            color: root.known ? "white" : Theme.accentDark
+            color: root.known || root.tint ? "white" : Theme.accentDark
             size: root.size * 0.52
         }
         Text {

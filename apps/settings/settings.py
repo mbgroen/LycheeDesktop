@@ -2067,13 +2067,9 @@ class About(QObject):
     rows = Property("QVariantList", lambda self: self._rows, constant=True)
 
 
-# The pages, by the names in qml/Main.qml (tools/settings-nav-test.sh compares the two)
-PAGES = ("appearance", "screens", "accessibility",
-         "sound", "bluetooth", "input", "shortcuts", "printers",
-         "network", "vpn", "firewall", "access",
-         "defaults", "notifications",
-         "users", "system", "power",
-         "region", "boot", "performance", "about")
+# The pages in their categories, and their names. Compass reads the same file.
+PAGE_LIST = json.loads((HERE / "pages.json").read_text(encoding="utf-8"))
+PAGES = tuple(p["key"] for c in PAGE_LIST["categories"] for p in c["pages"])
 
 
 def start_page(argv):
@@ -2094,7 +2090,7 @@ def main():
         "formats": Formats(), "performance": Performance(), "boot": Boot(), "about": About(), "network": Network(), "users": Users(),
         "sound": Sound(), "battery": Battery(), "bluetooth": BluetoothDevices(),
         "defaults": DefaultApps(), "sharing": Sharing(), "firewall": Firewall(), "vpn": Vpn(),
-        "computer": Computer(), "startPage": start, "startPart": "plugged" if "--plugged" in sys.argv[1:] else "",
+        "computer": Computer(), "pageList": PAGE_LIST, "startPage": start, "startPart": "plugged" if "--plugged" in sys.argv[1:] else "",
     })
     return run_app(app, engine)
 

@@ -13,7 +13,6 @@
   "A device": "En enhet",
   "Action": "Åtgärd",
   "Actions": "Åtgärder",
-  "All apps": "Alla appar",
   "All good": "Allt bra",
   "Allow": "Tillåt",
   "Also: sums (12*7) and actions (theme, screenshot)": "Även: uträkningar (12*7) och åtgärder (tema, skärmbild)",
@@ -25,7 +24,6 @@
   "Calculate": "Räkna ut",
   "Cancel": "Avbryt",
   "Change the colours of Lychee Desktop to %1.": "Byta färgerna i Lychee Desktop till %1.",
-  "Choose": "Välj",
   "Choose a device": "Välj en enhet",
   "Choose a network": "Välj ett nätverk",
   "Clear all": "Rensa alla",
@@ -93,7 +91,6 @@
   "Scan for VNC": "Skanna för VNC",
   "Screenshot": "Skärmbild",
   "Search for a city or country…": "Sök stad eller land…",
-  "Search for an app, work out a sum or choose an action…": "Sök en app, räkna något eller välj en åtgärd…",
   "See the desktop from another computer": "Se skrivbordet från en annan dator",
   "Set": "Ställ in",
   "Set the time automatically": "Ställ klockan automatiskt",
@@ -295,5 +292,10 @@
   "Everything works well": "Allt fungerar bra",
   "Back": "Tillbaka",
   "This computer is fine": "Den här datorn mår bra",
-  "Turn off…": "Stäng av…"
+  "Turn off…": "Stäng av…",
+  "Search for an app, file or setting": "Sök efter en app, fil eller inställning",
+  "Click beside an app, or press Esc, to go back": "Klicka bredvid en app eller tryck på Esc för att gå tillbaka",
+  "More about %1": "Mer om %1",
+  "Files and folders": "Filer och mappar",
+  "Home folder": "Hemmapp"
 }

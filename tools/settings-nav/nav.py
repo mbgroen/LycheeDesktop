@@ -3,7 +3,6 @@
     python3 nav.py <lychee folder> <folder for the pictures> mouse|keys|search|largest|laptop
 """
 import os
-import re
 import subprocess
 import sys
 import time
@@ -223,9 +222,10 @@ def walk(app, engine):
     # A screen without a keyboard never makes a window active: do that here
     QCoreApplication.sendEvent(win, QFocusEvent(QEvent.Type.FocusIn))
     pump(1)
-    keys = re.findall(r'\{ key: "(\w+)"', (code / "apps/settings/qml/Main.qml").read_text())
+    keys = list(settings.PAGES)
     if part == "mouse":
-        check("the names in settings.py are those in Main.qml", tuple(keys), settings.PAGES)
+        files = [p["file"] for c in settings.PAGE_LIST["categories"] for p in c["pages"]]
+        check("every page in pages.json is there", [f for f in files if not (code / "apps/settings/qml" / f).is_file()], [])
     if part != "laptop":     # on a real PC the pages for a Pi are not there either
         keys = [k for k in keys if k != "performance" or settings.computer()["pi"]]
     if part == "mouse":
