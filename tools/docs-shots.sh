@@ -15,7 +15,7 @@
 # (not for the documentation):  DOCS_LANGUAGE=de_DE tools/docs-shots.sh settings setup
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
-ALL="desktop desktop-icons files compass compass-search calendar quick-panel quick-computer quick-power battery settings-battery settings-sleep settings-input keys themes dark high-contrast lock-screen login setup
+ALL="desktop desktop-icons files terminal compass compass-search calendar quick-panel quick-computer quick-power battery settings-battery settings-sleep settings-input keys themes dark high-contrast lock-screen login setup
      market market-updates pi-lab pi-lab-projects music backup backup-system drives drives-format
      settings settings-appearance settings-screens settings-theme-editor settings-power settings-notifications settings-sound settings-bluetooth settings-accessibility
      settings-region settings-defaults settings-boot settings-performance settings-network settings-wifi settings-vpn settings-firewall settings-access settings-printers settings-users
@@ -102,7 +102,19 @@ if wanted files; then            # not the real drives of this computer
         if [ -L "$d" ]; then see+=(--symlink "$(readlink "$d")" "$d"); elif [ "$d" != /media ]; then see+=(--dev-bind "$d" "$d"); fi
     done
     app files 6 env GVFS_REMOTE_VOLUME_MONITOR_IGNORE=1 bwrap "${see[@]}" nemo "$HOME/Documents"
+    nemo -q 2>/dev/null; sleep 1    # Nemo stays running otherwise, in the next pictures too
     unset GIO_USE_VOLUME_MONITOR GDK_BACKEND
+fi
+
+if wanted terminal; then          # a made-up name and folder, never those of this computer
+    cat > $there/terminal-show.sh <<'SHOW'
+g='\033[1;32m'; b='\033[1;34m'; n='\033[0m'
+prompt() { printf "${g}anna@computer${n}:${b}~/Documents${n}\$ "; }
+prompt; echo ls; printf "${b}Recipes${n}  ${b}School${n}  Letter.txt  \033[32mbackup.sh${n}\n"
+prompt; echo "df -h ~"; printf "Filesystem      Size  Used Avail Use%% Mounted on\n/dev/mmcblk0p2   59G   12G   45G  21%% /\n"
+prompt; sleep 30
+SHOW
+    GDK_BACKEND=wayland app terminal 5 lxterminal --no-remote -e bash $there/terminal-show.sh
 fi
 
 wanted desktop && grab desktop

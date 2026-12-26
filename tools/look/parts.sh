@@ -56,6 +56,12 @@ mm|mm-dark|mm-hc|mm-big|de-mm|mm-small|mm-small-big) case $part in *big) echo 1.
   app $part-music 12 python3 -B $A/music/music.py; app $part-music-lib 9 python3 -B $A/music/music.py --library; app $part-pilab 6 python3 -B $A/pilab/pilab.py
   app $part-pilab-projects 6 python3 -B $A/pilab/pilab.py --projects; app $part-pilab-if 6 python3 -B $A/pilab/pilab.py --interfaces
  stop ;;
+fc|fc-dark|fc-hc|fc-big|de-fc|fc-small|fc-small-big) case $part in *big) echo 1.5 > $HOME/.config/lychee/text-size ;; *hc) echo '{"highContrast": true}' > $HOME/.config/lychee/accessibility.json ;; esac      # Files, Chromium, Terminal
+  export XDG_CURRENT_DESKTOP=Lychee:labwc:wlroots; . $there/files-env.sh
+  mkdir -p $HOME/Documents/School $HOME/Music $HOME/Pictures $HOME/Downloads; echo x > "$HOME/Documents/Letter.txt"
+  start; dbus-update-activation-environment --all; case $part in *dark) ipc theme mode dark; sleep 4 ;; esac
+  GDK_BACKEND=wayland app $part-files 7 nemo $HOME/Documents; app $part-terminal 5 lxterminal --working-directory=$HOME/Documents
+  app $part-chromium 16 chromium --ozone-platform=wayland --password-store=basic --disable-gpu chrome://newtab; stop ;;
 comp) mkdir -p $HOME/Documents/School $HOME/Pictures; touch "$HOME/Documents/Printer guide.pdf" $HOME/Pictures/Printed.png; start
   for t in Kiwi Blueberry Orange; do ipc theme set $t; sleep 3; comp c-$t; done; ipc theme set Lychee; for t in print theme "12*7" zzzz; do ipc compass search "$t"; sleep 2; grab "c-${t%%[*]*}"; ipc compass close; sleep 1; done
   ipc compass open; sleep 2; key Right; sleep 1; key Right; sleep 1; key Menu; sleep 1; grab c-more; ipc compass close; ipc theme mode dark; sleep 4; ipc compass search print; sleep 2; grab c-dark-print; ipc compass close; for t in Kiwi Blueberry; do ipc theme set $t; sleep 3; comp c-dark-$t; done; stop ;;

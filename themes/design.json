@@ -4,6 +4,17 @@
   "radius": { "small": 10, "control": 14, "card": 18, "panel": 24, "window": 18 },
   "height": { "compact": 32, "control": 40, "field": 44 },
   "motion": { "fast": 120, "normal": 200, "slow": 320 },
+  "mono": "DejaVu Sans Mono",
+  "terminal": {
+    "light": ["#221C2B", "#B32B2B", "#22694A", "#855409", "#3152B8", "#7B3FA0", "#0E6876", "#B4AFBF",
+              "#5C5668", "#A32A2A", "#1C5E42", "#72480A", "#2A49A8", "#69358A", "#0B5662", "#E9E7EE"],
+    "dark": ["#565874", "#F39A9A", "#7CCBA2", "#E5B566", "#9DB4F5", "#D2A8E8", "#86D2DC", "#D8D6E0",
+             "#A8A4B8", "#FFB9B9", "#A6E3C3", "#FFD58A", "#BFCDFA", "#E4C8F3", "#B0E4EB", "#F1F0F5"],
+    "light high": ["#000000", "#8E1F1F", "#14533A", "#6B4300", "#1F3A93", "#5A2378", "#064C57", "#A9A9B4",
+                   "#3A3D4B", "#8E1F1F", "#14533A", "#6B4300", "#1F3A93", "#5A2378", "#064C57", "#EDEEF3"],
+    "dark high": ["#3A3D4B", "#FFB9B9", "#A6E3C3", "#FFD58A", "#C9D6FF", "#EBD0FA", "#B9ECF3", "#E3E5EE",
+                  "#C9CCDA", "#FFCFCF", "#C2F0D8", "#FFE3AD", "#DCE4FF", "#F3E2FC", "#D3F4F8", "#FFFFFF"]
+  },
   "accents": {
     "light": {},
     "dark": { "soft": ["#1C1B2B", 0.68], "dark": ["#FFFFFF", 0.58] },

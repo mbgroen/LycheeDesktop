@@ -139,10 +139,13 @@ Singleton {
     // field codes (%f, %U ...) left out, as nothing is opened with them.
     function launch(entry) {
         if (!entry) return;
+        // Each terminal window on its own: LXTerminal reads its colours when it starts,
+        // and a new window of a running one would keep the colours of before (lychee-terminal)
+        if (entry.id === "lxterminal") { Quickshell.execDetached(["lxterminal", "--no-remote"]); return; }
         if (!entry.runInTerminal) { entry.execute(); return; }
         const cmd = entry.execString.replace(/\s+%[a-zA-Z]/g, "").replace(/%%/g, "%").trim();
         Quickshell.execDetached(["sh", "-c",
-            'if command -v lxterminal >/dev/null; then exec lxterminal --command="$0"; else exec x-terminal-emulator -e sh -c "$0"; fi',
+            'if command -v lxterminal >/dev/null; then exec lxterminal --no-remote --command="$0"; else exec x-terminal-emulator -e sh -c "$0"; fi',
             cmd]);
     }
 

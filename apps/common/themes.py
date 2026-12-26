@@ -14,7 +14,8 @@ since it also runs as root:
     themes.py own NAME                  prints one of your own themes, or nothing
     themes.py gnome NAME ACCENT         GNOME's own accent colour closest to it
     themes.py palette ACCENT DARK SOFT light|dark [high]
-                                        every colour of a theme, as name=#RRGGBB for a script
+                                        every colour of a theme, as name=#RRGGBB for a script,
+                                        and the corners, as radiusSmall=10
     themes.py greeter NAME light|dark   root: the theme of the login screen;
                                         NAME - reads a theme of your own from stdin
 """
@@ -272,6 +273,8 @@ def main(args):
             theme = dict(zip(ACCENTS, args[1:4]))
             for key, colour in palette(theme, args[4] == "dark", args[5:] == ["high"]).items():
                 print(f"{key}={colour}")
+            for key, pixels in DESIGN["radius"].items():    # for the GTK theme (lychee-theme)
+                print(f"radius{key.capitalize()}={pixels}")
             return 0
         if len(args) == 3 and args[0] == "greeter":
             write_greeter(args[1], args[2], sys.stdin.buffer.read(MAX_SIZE + 1) if args[1] == "-" else b"")

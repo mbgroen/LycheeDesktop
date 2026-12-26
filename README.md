@@ -36,6 +36,12 @@ Your folders, drives and network, in the colours of your theme. Press **F3** for
 
 ![Files with two folders next to each other](docs/screenshots/files.png)
 
+### Terminal and browser
+
+The Terminal takes the colours of your theme, light or dark, with a clear letter that grows with the text size. Colours or a letter you chose yourself in its preferences stay. A window that is already open keeps its colours; a new one has the new ones. Chromium uses the Lychee theme and title bar.
+
+![The Terminal in the colours of the theme](docs/screenshots/terminal.png)
+
 ### Calendar and the quick panel
 
 Click the clock for a calendar, with the time on the landscape of your theme, week numbers and the time settings; a click on a day opens Calendar on that day. With the keyboard, the arrow keys go through the days and Page Up and Page Down through the months. A 24 or 12-hour clock and the day your week starts on are in Settings → Language and time. The pill at the top right opens the **quick panel**, with the landscape of your theme at the top: Wi-Fi, Bluetooth, Do not disturb and dark mode, the volume (and brightness on a touch display), your notifications, and Settings, Lock and Turn off. What has an arrow opens one step deeper in the same panel: the Wi-Fi networks, the Bluetooth devices, the speakers (AirPlay speakers too), and sleep (where the computer can), log out and restart behind **Turn off…**. **This computer is fine** opens the temperature, memory, clock speed, fan and power use, the power mode on a laptop, and remote access (SSH, VNC, Raspberry Pi Connect). When updates are waiting, an icon appears in that pill.
