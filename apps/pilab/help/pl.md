@@ -14,6 +14,8 @@ Dla pinu GPIO wybierasz:
 
 Przy Wejściu lub Wyjściu widzisz przykład w Pythonie, który możesz **skopiować** lub otworzyć w edytorze. **Cofnij** przywraca wszystkie piny zmienione przez Pi Lab.
 
+Na klawiaturze **Tab** przechodzi do pinów, a **strzałki** wybierają jeden z nich.
+
 ## Bezpieczeństwo
 Piny działają na **3,3 volta**. Nigdy nie podłączaj 5 woltów do pinu GPIO i zawsze wstaw rezystor przed diodą. W razie wątpliwości wyłącz Pi, zanim przełożysz przewody.
 

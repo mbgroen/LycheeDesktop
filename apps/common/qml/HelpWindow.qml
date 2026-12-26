@@ -3,7 +3,8 @@ import QtQuick.Controls.Basic
 import QtQuick.Window
 
 // The help in a window of its own, so it can stay next to the app: the topics on the
-// left, the chosen one on the right. Opened by HelpButton.qml.
+// left, on the window, and the chosen one on the right, a card with its title on the
+// landscape. Opened by HelpButton.qml.
 AppWindow {
     id: win
 
@@ -45,13 +46,11 @@ AppWindow {
         id: side
         anchors { left: parent.left; top: parent.top; bottom: parent.bottom; margins: 14; topMargin: 6 }
         width: Math.round(200 * Math.max(1, theme.textScale))
-        radius: theme.radiusPanel
-        color: theme.card
-        border.color: theme.line
+        color: "transparent"      // the list lies on the window, only the page is a card
 
         Flickable {
             id: sideScroll
-            anchors { fill: parent; margins: 8 }
+            anchors { fill: parent; margins: 6 }
             contentHeight: list.height
             clip: true
             boundsBehavior: Flickable.StopAtBounds
@@ -116,9 +115,26 @@ AppWindow {
         color: theme.card
         border.color: theme.line
 
+        // The title, on the landscape of the theme
+        Item {
+            id: head
+            anchors { left: parent.left; right: parent.right; top: parent.top; margins: 8 }
+            height: Math.max(72, heading.implicitHeight + 28)
+            Backdrop { anchors.fill: parent; from: 320; veil: 0.15 }
+            Text {
+                id: heading
+                anchors { left: parent.left; right: parent.right; leftMargin: 16; rightMargin: 16; verticalCenter: parent.verticalCenter }
+                wrapMode: Text.WordWrap
+                text: win.topics.length ? win.topics[win.chosen].title : ""
+                font.family: "Inter"; font.pixelSize: theme.textTitle; font.weight: Font.Bold; color: theme.ink
+                Accessible.role: Accessible.Heading
+                Accessible.name: text
+            }
+        }
+
         Flickable {
             id: reading
-            anchors { fill: parent; margins: 6 }
+            anchors { left: parent.left; right: parent.right; top: head.bottom; bottom: parent.bottom; margins: 6 }
             contentHeight: page.height + 32
             clip: true
             boundsBehavior: Flickable.StopAtBounds
@@ -129,18 +145,10 @@ AppWindow {
 
             Column {
                 id: page
-                x: 18; y: 16
+                x: 18; y: 10
                 width: reading.width - 40
                 spacing: 14
 
-                Text {
-                    width: parent.width
-                    wrapMode: Text.WordWrap
-                    text: win.topics.length ? win.topics[win.chosen].title : ""
-                    font.family: "Inter"; font.pixelSize: theme.textTitle; font.weight: Font.Bold; color: theme.ink
-                    Accessible.role: Accessible.Heading
-                    Accessible.name: text
-                }
                 Repeater {
                     model: win.topics.length ? win.topics[win.chosen].blocks : []
                     delegate: Column {

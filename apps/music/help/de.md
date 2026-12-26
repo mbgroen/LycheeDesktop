@@ -19,6 +19,8 @@ Die Leiste unten zeigt, was läuft: **Pause**, **Zurück**, **Weiter** und **Wie
 
 Mit **Lautsprecher wählen** bestimmen Sie, wohin der Ton geht; es ist dieselbe Wahl wie in den Schnelleinstellungen. Der Schieberegler stellt die Lautstärke dieses Lautsprechers ein. Verschwindet der Lautsprecher, hört die Musik auf: Sie springt nie von selbst auf einen anderen.
 
+Mit der Tastatur führt **Tab** zur Liste, die **Pfeiltasten** wählen einen Sender, ein Album oder einen Titel, und die **Eingabetaste** spielt ihn ab.
+
 ## AirPlay-Lautsprecher
 Viele AirPlay-Receiver und -Lautsprecher funktionieren, etwa von Yamaha oder Denon, oder ein AirPort Express. Schalten Sie in der Lautsprecherliste **AirPlay-Lautsprecher** ein. Ein Lautsprecher mit Passwort fragt nur einmal danach. Macs, Apple TVs und HomePods funktionieren noch nicht.
 

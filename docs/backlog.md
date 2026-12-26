@@ -48,7 +48,7 @@ Item 44. The look and use of everything renewed, before 2.0.0 (decided on 25 Dec
 | 6 | **Settings in nine groups**, 17 pages instead of 21, each piece of a joined page found by its old name | Opus | 2.0.0-rc.14 |
 | 7 | **Backup and Drives**: My files and The whole computer, one step at a time; a drive by its name and free space, the technical things under Details | Sonnet | 2.0.0-rc.15 |
 | 8 | **Market**: app of the week, Install on the card, one update button, a faster start | Sonnet | 2.0.0-rc.16 |
-| 9 | **Music, Calendar, Pi Lab, help** | Sonnet | |
+| 9 | **Music, Calendar, Pi Lab, help**: stations two next to each other, the time and the player on the landscape, the pin map fits a small screen, all of it with the keyboard | Sonnet | 2.0.0-rc.17 |
 | 10 | **First start, login, lock screen** | Opus | |
 | 11 | **Files, Chromium, Terminal** | Sonnet | |
 | 12 | **Last round**: large text, small screens, German, the PC, all pictures, measuring again | Sonnet | |

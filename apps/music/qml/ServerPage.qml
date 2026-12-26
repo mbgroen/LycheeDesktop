@@ -1,10 +1,17 @@
 import QtQuick
 import "../../common/qml"
+import "Roving.js" as Roving
 
 // A media server on the network: its folders, then the songs in a folder.
 // The path at the top goes back up.
 Item {
     id: root
+
+    property int current: 0      // the folder the arrow keys are on
+    function goFolder(i) {
+        const item = folders.itemAt(Math.max(0, Math.min(folders.count - 1, i)));
+        if (item) item.forceActiveFocus(Qt.TabFocusReason);
+    }
 
     // Where you are: Server › Music › Albums
     Flow {
@@ -25,6 +32,13 @@ Item {
                     font.family: "Inter"; font.pixelSize: theme.textBody
                     font.weight: crumb.last ? Font.DemiBold : Font.Normal
                     color: crumb.last ? win.ink : (crumbArea.containsMouse ? theme.dark : win.muted)
+                    activeFocusOnTab: !crumb.last
+                    Accessible.role: crumb.last ? Accessible.StaticText : Accessible.Button
+                    Accessible.name: text
+                    Accessible.onPressAction: if (!crumb.last) network.back(crumb.index)
+                    Keys.onSpacePressed: network.back(crumb.index)
+                    Keys.onReturnPressed: network.back(crumb.index)
+                    FocusRing { radius: theme.radiusSmall }
                     MouseArea { id: crumbArea; anchors.fill: parent; enabled: !crumb.last; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: network.back(crumb.index) }
                 }
                 Text { visible: !crumb.last; text: "›"; font.family: "Inter"; font.pixelSize: theme.textBody; color: win.muted }
@@ -45,10 +59,24 @@ Item {
             spacing: 2
 
             Repeater {
+                id: folders
                 model: network.folders
                 Rectangle {
                     id: folder
                     required property var modelData
+                    required property int index
+                    function press() { network.enter(modelData.id, modelData.title); }
+                    activeFocusOnTab: index === Math.min(root.current, folders.count - 1)
+                    onActiveFocusChanged: if (activeFocus) { root.current = index; Roving.reveal(folder, flick) }
+                    Accessible.role: Accessible.Button
+                    Accessible.name: modelData.title
+                    Accessible.onPressAction: press()
+                    Keys.onSpacePressed: press()
+                    Keys.onReturnPressed: press()
+                    Keys.onEnterPressed: press()
+                    Keys.onUpPressed: root.goFolder(index - 1)
+                    Keys.onDownPressed: root.goFolder(index + 1)
+                    FocusRing { anchors.margins: 0 }
                     width: col.width
                     height: 52
                     radius: theme.radiusControl
@@ -72,7 +100,7 @@ Item {
                         text: (folder.modelData.count > 0 ? folder.modelData.count + "  " : "") + "›"
                         font.family: "Inter"; font.pixelSize: theme.textBody; color: win.muted
                     }
-                    MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: network.enter(folder.modelData.id, folder.modelData.title) }
+                    MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: folder.press() }
                 }
             }
 
@@ -88,6 +116,7 @@ Item {
                 width: col.width
                 height: contentHeight
                 interactive: false
+                scroller: flick
                 songs: network.songs
             }
         }

@@ -19,6 +19,8 @@ Linjen nederst viser, hvad der spiller: **pause**, **forrige**, **næste** og **
 
 Med **Vælg en højttaler** bestemmer du, hvor lyden går; det er samme valg som i hurtigpanelet. Skyderen er højttalerens lydstyrke. Forsvinder den, stopper musikken: den springer aldrig selv til en anden.
 
+Med tastaturet går du med **Tab** til listen, vælger en station, et album eller en sang med **piletasterne** og afspiller den med **Enter**.
+
 ## AirPlay-højttalere
 Mange forstærkere og højttalere med AirPlay virker, fx fra Yamaha eller Denon eller en AirPort Express. Slå **AirPlay-højttalere** til i listen. En højttaler med adgangskode spørger én gang. Mac, Apple TV og HomePod virker ikke endnu.
 

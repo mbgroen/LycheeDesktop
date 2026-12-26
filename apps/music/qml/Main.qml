@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Window
 import "../../common/qml"
+import "Roving.js" as Roving
 
 // Music: radio, your own music and media servers on the left; the chosen one on
 // the right; what plays at the bottom. Texts use qsTr(); the translations are
@@ -64,8 +65,8 @@ AppWindow {
     // The player plays on the chosen speaker, and moves along when you choose another
     Binding { target: player; property: "target"; value: speakers.node }
 
-    // Space plays and pauses, unless you are typing in the search field
-    Shortcut { sequence: "Space"; enabled: !field.activeFocus; onActivated: player.toggle() }
+    // Space plays and pauses, unless the keyboard is on something: then Space presses that
+    Shortcut { sequence: "Space"; enabled: !(win.activeFocusItem && win.activeFocusItem.activeFocusOnTab); onActivated: player.toggle() }
     Shortcut { sequence: "Ctrl+F"; onActivated: field.forceActiveFocus() }
     Shortcut { sequence: "Escape"; enabled: speakerMenu.open; onActivated: speakerMenu.open = false }
 
@@ -77,6 +78,7 @@ AppWindow {
         color: "transparent"      // the list lies on the window, only the page is a card
 
         Flickable {
+            id: sideScroll
             anchors { top: parent.top; left: parent.left; right: parent.right; bottom: parent.bottom; margins: 10 }
             contentHeight: sideCol.height
             clip: true
@@ -98,6 +100,7 @@ AppWindow {
                     height: theme.heightControl
                     radius: theme.radiusControl
                     activeFocusOnTab: true
+                    onActiveFocusChanged: if (activeFocus) Roving.reveal(entry, sideScroll)
                     Accessible.role: Accessible.PageTab
                     Accessible.name: entry.label
                     Accessible.selected: chosen
@@ -143,8 +146,15 @@ AppWindow {
                     Icon {
                         anchors { right: parent.right; rightMargin: 12; bottom: parent.bottom; bottomMargin: 6 }
                         path: win.icons.refresh; size: 14
-                        color: refreshArea.containsMouse ? theme.dark : win.muted
+                        color: refreshArea.containsMouse || activeFocus ? theme.dark : win.muted
                         opacity: network.searching ? 0.4 : 1
+                        activeFocusOnTab: true
+                        Accessible.role: Accessible.Button
+                        Accessible.name: qsTr("Search again")
+                        Accessible.onPressAction: network.search()
+                        Keys.onSpacePressed: network.search()
+                        Keys.onReturnPressed: network.search()
+                        FocusRing { radius: theme.radiusSmall }
                         MouseArea { id: refreshArea; anchors.fill: parent; anchors.margins: -6; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: network.search() }
                     }
                 }
@@ -195,10 +205,13 @@ AppWindow {
             id: search
             visible: win.page === "radio" || win.page === "library"
             anchors { right: help.left; rightMargin: 12; verticalCenter: title.verticalCenter }
-            width: 300; height: theme.heightControl; radius: theme.radiusControl
+            // Narrower where the title needs the room
+            width: Math.max(160, Math.min(300, parent.width - title.implicitWidth - help.width - 90))
+            height: theme.heightControl; radius: theme.radiusControl
             color: theme.field
             border.color: field.activeFocus ? theme.accent : "transparent"
             border.width: 1.5
+            FocusRing { control: field; anchors.fill: parent; radius: parent.radius + 3 }
             Icon { x: 12; anchors.verticalCenter: parent.verticalCenter; size: 16; color: win.muted; path: win.icons.search }
             TextInput {
                 id: field
@@ -206,11 +219,15 @@ AppWindow {
                 font.family: "Inter"; font.pixelSize: theme.textBody; color: win.ink
                 selectionColor: theme.soft; selectedTextColor: win.ink
                 clip: true
+                activeFocusOnTab: true
+                Accessible.role: Accessible.EditableText
+                Accessible.name: win.page === "radio" ? qsTr("Search all stations…") : qsTr("Search your music…")
                 onTextChanged: { win.query = text; if (win.page === "radio") searchTimer.restart(); else win.album = null; }
                 Keys.onEscapePressed: text = ""
                 Text {
                     visible: field.text === ""
                     text: win.page === "radio" ? qsTr("Search all stations…") : qsTr("Search your music…")
+                    width: field.width; elide: Text.ElideRight
                     color: win.muted
                     font: field.font
                 }
@@ -238,7 +255,7 @@ AppWindow {
     // ---- what plays -------------------------------------------------------------------
     PlayerBar { id: bar; anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 18; topMargin: 0 } }
 
-    SpeakerMenu { id: speakerMenu; anchors.fill: parent }
+    SpeakerMenu { id: speakerMenu; anchors.fill: parent; above: bar.height + 24 }
     PasswordDialog { anchors.fill: parent }
 
     Rectangle {

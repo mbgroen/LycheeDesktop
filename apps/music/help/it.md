@@ -19,6 +19,8 @@ La barra in basso mostra cosa suona: **pausa**, **precedente**, **successivo** e
 
 Con **Scegli altoparlante** decidi dove va l'audio; è la stessa scelta del pannello rapido. Il cursore regola il volume di quell'altoparlante. Se l'altoparlante sparisce, la musica si ferma: non passa mai da sola a un altro.
 
+Con la tastiera, **Tab** porta all’elenco, le **frecce** scelgono una stazione, un album o un brano e **Invio** lo riproduce.
+
 ## Altoparlanti AirPlay
 Funzionano molti ricevitori e altoparlanti AirPlay, per esempio Yamaha o Denon, o un AirPort Express. Attiva **Altoparlanti AirPlay** nell'elenco. Un altoparlante con password la chiede una volta. Mac, Apple TV e HomePod non funzionano ancora.
 

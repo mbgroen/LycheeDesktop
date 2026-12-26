@@ -19,6 +19,8 @@ A barra em baixo mostra o que toca: **pausa**, **anterior**, **seguinte** e **re
 
 Com **Escolher caixa de som** decide para onde vai o som; é a mesma escolha do painel rápido. O cursor regula o volume dessa caixa de som. Se a caixa de som desaparecer, a música para: nunca salta sozinha para outra.
 
+Com o teclado, **Tab** leva à lista, as **setas** escolhem uma estação, um álbum ou uma música e **Enter** toca.
+
 ## Caixas de som AirPlay
 Funcionam muitos recetores e caixas de som AirPlay, por exemplo da Yamaha ou Denon, ou um AirPort Express. Ative **Caixas de som AirPlay** na lista de caixas de som. Uma caixa de som com senha pede-a uma vez. Macs, Apple TV e HomePods ainda não funcionam.
 

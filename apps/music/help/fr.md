@@ -19,6 +19,8 @@ La barre du bas montre ce qui joue : **pause**, **précédent**, **suivant** et
 
 Avec **Choisir un haut-parleur**, vous choisissez où va le son ; c’est le même choix que dans le panneau rapide. Le curseur règle le volume de ce haut-parleur. S’il disparaît, la musique s’arrête : elle ne passe jamais seule à un autre.
 
+Au clavier, **Tab** mène à la liste, les **flèches** choisissent une station, un album ou un morceau, et **Entrée** le lit.
+
 ## Haut-parleurs AirPlay
 Beaucoup d’amplis et enceintes AirPlay fonctionnent, par exemple Yamaha ou Denon, ou un AirPort Express. Activez **Haut-parleurs AirPlay** dans la liste. Une enceinte protégée demande son mot de passe une fois. Les Mac, Apple TV et HomePod ne fonctionnent pas encore.
 

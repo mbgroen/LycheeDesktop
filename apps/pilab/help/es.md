@@ -14,6 +14,8 @@ Para un pin GPIO eliges:
 
 Con Entrada o Salida ves un ejemplo en Python que puedes **copiar** o abrir en tu editor de código. **Deshacer** devuelve a su estado cada pin que Pi Lab ha cambiado.
 
+Con el teclado, **Tab** lleva a los pines y las **flechas** eligen uno.
+
 ## Con seguridad
 Los pines funcionan a **3,3 voltios**. No conectes nunca 5 voltios a un pin GPIO y pon siempre una resistencia delante de un LED. Si dudas, apaga la Pi antes de mover cables.
 

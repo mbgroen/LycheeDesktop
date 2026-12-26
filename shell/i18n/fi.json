@@ -297,5 +297,7 @@
   "Click beside an app, or press Esc, to go back": "Palaa napsauttamalla sovelluksen vierestä tai painamalla Esc",
   "More about %1": "Lisätietoja: %1",
   "Files and folders": "Tiedostot ja kansiot",
-  "Home folder": "Kotikansio"
+  "Home folder": "Kotikansio",
+  "Previous month": "Edellinen kuukausi",
+  "Next month": "Seuraava kuukausi"
 }

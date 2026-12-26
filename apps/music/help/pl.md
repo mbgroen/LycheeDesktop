@@ -19,6 +19,8 @@ Pasek na dole pokazuje, co gra: **wstrzymaj**, **poprzedni**, **następny** i **
 
 Przez **Wybierz głośnik** decydujesz, dokąd idzie dźwięk; to ten sam wybór co w panelu szybkim. Suwak to głośność tego głośnika. Gdy głośnik zniknie, muzyka się zatrzyma: nigdy sama nie przeskoczy na inny.
 
+Na klawiaturze **Tab** przechodzi do listy, **strzałki** wybierają stację, album lub utwór, a **Enter** je odtwarza.
+
 ## Głośniki AirPlay
 Działa wiele amplitunerów i głośników AirPlay, np. Yamaha czy Denon, albo AirPort Express. Włącz **Głośniki AirPlay** na liście. Głośnik z hasłem zapyta o nie raz. Mac, Apple TV i HomePod jeszcze nie działają.
 

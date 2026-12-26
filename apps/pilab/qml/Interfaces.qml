@@ -7,9 +7,6 @@ import "../../common/qml"
 Item {
     id: root
 
-    property string page: "interfaces"
-    signal pagePicked(string value)
-
     readonly property color ink: theme.ink
     readonly property color muted: theme.muted
     readonly property color line: theme.line
@@ -31,21 +28,8 @@ Item {
         color: theme.card
         border.color: root.line
 
-        Tabs {
-            id: tabs
-            anchors.left: parent.left
-            anchors.top: parent.top
-            anchors.margins: 10
-            value: root.page
-            onPicked: v => root.pagePicked(v)
-        }
-
         InterfaceSwitches {
-            anchors.top: tabs.bottom
-            anchors.topMargin: 14
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.bottom: parent.bottom
+            anchors.fill: parent
             anchors.margins: 14
         }
     }

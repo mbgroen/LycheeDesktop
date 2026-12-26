@@ -297,5 +297,7 @@
   "Click beside an app, or press Esc, to go back": "Fai clic accanto a un’app o premi Esc per tornare indietro",
   "More about %1": "Altro su %1",
   "Files and folders": "File e cartelle",
-  "Home folder": "Cartella personale"
+  "Home folder": "Cartella personale",
+  "Previous month": "Mese precedente",
+  "Next month": "Mese successivo"
 }

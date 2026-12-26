@@ -14,6 +14,8 @@ Für einen GPIO-Pin wählen Sie:
 
 Bei Eingang oder Ausgang sehen Sie ein Beispiel in Python, das Sie **kopieren** oder im Code-Editor öffnen können. **Rückgängig** setzt jeden Pin zurück, den Pi Lab geändert hat.
 
+Mit der Tastatur führt **Tab** zu den Pins, und die **Pfeiltasten** wählen einen aus.
+
 ## Sicher arbeiten
 Die Pins arbeiten mit **3,3 Volt**. Schließen Sie nie 5 Volt an einen GPIO-Pin an, und setzen Sie immer einen Widerstand vor eine LED. Schalten Sie im Zweifel den Pi aus, bevor Sie Leitungen umstecken.
 

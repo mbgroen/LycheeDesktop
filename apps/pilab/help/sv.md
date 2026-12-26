@@ -14,6 +14,8 @@ För ett GPIO-stift väljer du:
 
 Med Ingång eller Utgång ser du ett Python-exempel som du kan **kopiera** eller öppna i redigeraren. **Ångra** återställer alla stift som Pi Lab ändrat.
 
+Med tangentbordet går du med **Tab** till stiften och väljer ett med **piltangenterna**.
+
 ## Säkerhet
 Stiften arbetar med **3,3 volt**. Koppla aldrig 5 volt till ett GPIO-stift och sätt alltid ett motstånd före en lysdiod. Stäng av Pi:n innan du flyttar sladdar om du är osäker.
 

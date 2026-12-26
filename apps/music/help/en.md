@@ -19,6 +19,8 @@ The bar at the bottom shows what plays: **pause**, **previous**, **next** and **
 
 With **Choose a speaker** you pick where the sound goes; it is the same choice as in the quick panel. The slider sets the volume of that speaker. When the speaker goes away, the music stops: it never jumps to another speaker by itself.
 
+With the keyboard, **Tab** goes to the list, the **arrow keys** choose a station, album or song, and **Enter** plays it.
+
 ## AirPlay speakers
 Many AirPlay receivers and speakers work, for example from Yamaha or Denon, or an AirPort Express. Turn on **AirPlay speakers** in the speaker list. A speaker with a password asks for it once. Macs, Apple TVs and HomePods do not work yet.
 

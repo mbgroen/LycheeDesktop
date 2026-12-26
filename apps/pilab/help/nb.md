@@ -14,6 +14,8 @@ For en GPIO-pinne velger du:
 
 Med Inngang eller Utgang ser du et eksempel i Python som du kan **kopiere** eller åpne i editoren. **Angre** setter tilbake alle pinner Pi Lab har endret.
 
+Med tastaturet går du med **Tab** til pinnene og velger en med **piltastene**.
+
 ## Sikkerhet
 Pinnene virker på **3,3 volt**. Koble aldri 5 volt til en GPIO-pinne, og sett alltid en motstand foran en LED. Er du i tvil, slå av Pi-en før du flytter ledninger.
 

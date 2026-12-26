@@ -19,6 +19,8 @@ La barra de abajo muestra lo que suena: **pausa**, **anterior**, **siguiente** y
 
 Con **Elegir altavoz** decides adónde va el sonido; es la misma elección que en el panel rápido. El control deslizante ajusta el volumen de ese altavoz. Si el altavoz desaparece, la música se para: nunca salta sola a otro.
 
+Con el teclado, **Tab** lleva a la lista, las **flechas** eligen una emisora, un álbum o una canción, e **Intro** la reproduce.
+
 ## Altavoces AirPlay
 Funcionan muchos receptores y altavoces AirPlay, por ejemplo de Yamaha o Denon, o un AirPort Express. Activa **Altavoces AirPlay** en la lista de altavoces. Un altavoz con contraseña la pide una vez. Los Mac, Apple TV y HomePod aún no funcionan.
 

@@ -46,6 +46,11 @@ bd|bd-dark|bd-hc|bd-big|de-bd|bd-small|bd-small-big) case $part in *big) echo 1.
 mk|mk-dark|mk-hc|mk-big|de-mk|mk-small|mk-small-big) case $part in *big) echo 1.5 > $HOME/.config/lychee/text-size ;; *hc) echo '{"highContrast": true}' > $HOME/.config/lychee/accessibility.json ;; esac      # Market
   start; case $part in *dark) ipc theme mode dark; sleep 4 ;; esac
   for p in picks installed; do app $part-market-$p 16 python3 -B $A/market/market.py --$p; done; app $part-market-updates 9 python3 -B $there/docs-market.py $code; stop ;;
+mm|mm-dark|mm-hc|mm-big|de-mm|mm-small|mm-small-big) case $part in *big) echo 1.5 > $HOME/.config/lychee/text-size ;; *hc) echo '{"highContrast": true}' > $HOME/.config/lychee/accessibility.json ;; esac      # Music, Calendar, Pi Lab, help
+  start; case $part in *dark) ipc theme mode dark; sleep 4 ;; esac; ipc calendar toggle; sleep 2; grab $part-calendar; ipc calendar toggle; sleep 1
+  app $part-music 12 python3 -B $A/music/music.py; app $part-music-lib 9 python3 -B $A/music/music.py --library; app $part-pilab 6 python3 -B $A/pilab/pilab.py
+  app $part-pilab-projects 6 python3 -B $A/pilab/pilab.py --projects; app $part-pilab-if 6 python3 -B $A/pilab/pilab.py --interfaces
+ stop ;;
 comp) mkdir -p $HOME/Documents/School $HOME/Pictures; touch "$HOME/Documents/Printer guide.pdf" $HOME/Pictures/Printed.png; start
   for t in Kiwi Blueberry Orange; do ipc theme set $t; sleep 3; comp c-$t; done; ipc theme set Lychee; for t in print theme "12*7" zzzz; do ipc compass search "$t"; sleep 2; grab "c-${t%%[*]*}"; ipc compass close; sleep 1; done
   ipc compass open; sleep 2; key Right; sleep 1; key Right; sleep 1; key Menu; sleep 1; grab c-more; ipc compass close; ipc theme mode dark; sleep 4; ipc compass search print; sleep 2; grab c-dark-print; ipc compass close; for t in Kiwi Blueberry; do ipc theme set $t; sleep 3; comp c-dark-$t; done; stop ;;

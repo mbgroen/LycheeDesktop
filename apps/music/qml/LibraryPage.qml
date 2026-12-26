@@ -1,5 +1,6 @@
 import QtQuick
 import "../../common/qml"
+import "Roving.js" as Roving
 
 // My music: the albums in your Music folder as covers; a click shows its songs.
 // While you search: the songs that match.
@@ -17,19 +18,37 @@ Item {
         model: library.albums
         clip: true
         boundsBehavior: Flickable.StopAtBounds
-        readonly property int columns: Math.max(2, Math.floor(width / 190))
+        keyNavigationEnabled: false
+        readonly property int columns: Math.max(2, Math.floor(width / (190 * Math.max(1, theme.textScale))))
         cellWidth: width / columns
         cellHeight: cellWidth + 52
 
         delegate: Item {
             id: cell
             required property var modelData
+            required property int index
+            property alias row: tile
             width: grid.cellWidth
             height: grid.cellHeight
             Rectangle {
+                id: tile
                 anchors { fill: parent; margins: 6 }
                 radius: theme.radiusCard
                 color: area.containsMouse ? theme.subtle : "transparent"
+                function press() { grid.currentIndex = cell.index; win.album = cell.modelData; albumPlay.forceActiveFocus(); }
+                activeFocusOnTab: cell.GridView.isCurrentItem
+                Accessible.role: Accessible.Button
+                Accessible.name: cell.modelData.name
+                Accessible.description: cell.modelData.artist || qsTr("Various artists")
+                Accessible.onPressAction: press()
+                Keys.onSpacePressed: press()
+                Keys.onReturnPressed: press()
+                Keys.onEnterPressed: press()
+                Keys.onLeftPressed: Roving.go(grid, cell.index - 1)
+                Keys.onRightPressed: Roving.go(grid, cell.index + 1)
+                Keys.onUpPressed: Roving.go(grid, cell.index - grid.columns)
+                Keys.onDownPressed: Roving.go(grid, cell.index + grid.columns)
+                FocusRing { anchors.margins: 0 }
                 Cover {
                     id: cover
                     x: 8; y: 8
@@ -50,7 +69,7 @@ Item {
                         font.family: "Inter"; font.pixelSize: theme.textHint; color: win.muted
                     }
                 }
-                MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: win.album = cell.modelData }
+                MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { grid.currentIndex = cell.index; win.album = cell.modelData; } }
             }
         }
     }
@@ -81,8 +100,8 @@ Item {
             Row {
                 spacing: 8
                 topPadding: 8
-                Btn { primary: true; icon: win.icons.play; label: qsTr("Play"); onClicked: player.playList(win.album.songs, 0) }
-                Btn { icon: "M15 18l-6-6 6-6"; label: qsTr("All albums"); onClicked: win.album = null }
+                Btn { id: albumPlay; primary: true; icon: win.icons.play; label: qsTr("Play"); onClicked: player.playList(win.album.songs, 0) }
+                Btn { icon: "M15 18l-6-6 6-6"; label: qsTr("All albums"); onClicked: { win.album = null; Roving.go(grid, grid.currentIndex); } }
             }
         }
         SongList {

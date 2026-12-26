@@ -19,6 +19,8 @@ A barra em baixo mostra o que toca: **pausa**, **anterior**, **seguinte** e **re
 
 Com **Escolher coluna** decide para onde vai o som; é a mesma escolha do painel rápido. O cursor regula o volume dessa coluna. Se a coluna desaparecer, a música para: nunca salta sozinha para outra.
 
+Com o teclado, **Tab** leva à lista, as **setas** escolhem uma estação, um álbum ou uma música e **Enter** reproduz.
+
 ## Colunas AirPlay
 Funcionam muitos recetores e colunas AirPlay, por exemplo da Yamaha ou Denon, ou um AirPort Express. Ative **Colunas AirPlay** na lista de colunas. Uma coluna com palavra-passe pede-a uma vez. Macs, Apple TV e HomePods ainda não funcionam.
 

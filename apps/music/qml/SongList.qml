@@ -1,5 +1,6 @@
 import QtQuick
 import "../../common/qml"
+import "Roving.js" as Roving
 
 // Songs as rows: number, title and artist, album, length. A click plays the
 // list from that song on.
@@ -9,11 +10,13 @@ ListView {
     property var songs: []
     property bool showAlbum: true
     property bool numbered: false    // track numbers instead of covers (one album)
+    property Flickable scroller: null   // what scrolls around it, when the list itself does not
 
     model: songs
     clip: true
     boundsBehavior: Flickable.StopAtBounds
     spacing: 2
+    keyNavigationEnabled: false
 
     delegate: Rectangle {
         id: row
@@ -24,6 +27,19 @@ ListView {
         height: 52
         radius: theme.radiusControl
         color: playing ? theme.soft : (area.containsMouse ? theme.subtle : "transparent")
+        function press() { list.currentIndex = index; if (playing) player.toggle(); else player.playList(list.songs, index); }
+        activeFocusOnTab: ListView.isCurrentItem
+        onActiveFocusChanged: if (activeFocus && list.scroller) Roving.reveal(row, list.scroller)
+        Accessible.role: Accessible.Button
+        Accessible.name: modelData.title
+        Accessible.description: [modelData.artist, modelData.album].filter(t => t).join(" · ")
+        Accessible.onPressAction: press()
+        Keys.onSpacePressed: press()
+        Keys.onReturnPressed: press()
+        Keys.onEnterPressed: press()
+        Keys.onUpPressed: Roving.go(list, index - 1)
+        Keys.onDownPressed: Roving.go(list, index + 1)
+        FocusRing { anchors.margins: 0 }
 
         Item {
             id: lead
@@ -88,7 +104,7 @@ ListView {
             anchors.fill: parent
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
-            onClicked: row.playing ? player.toggle() : player.playList(list.songs, row.index)
+            onClicked: row.press()
         }
     }
 }
