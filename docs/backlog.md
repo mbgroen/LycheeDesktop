@@ -50,7 +50,7 @@ Item 44. The look and use of everything renewed, before 2.0.0 (decided on 25 Dec
 | 8 | **Market**: app of the week, Install on the card, one update button, a faster start | Sonnet | 2.0.0-rc.16 |
 | 9 | **Music, Calendar, Pi Lab, help**: stations two next to each other, the time and the player on the landscape, the pin map fits a small screen, all of it with the keyboard | Sonnet | 2.0.0-rc.17 |
 | 10 | **First start, login, lock screen**: they fit every screen, with the keyboard only too; *Readability* (larger letters, high contrast) and an eye for the password; the Wi-Fi password no longer on a command line | Opus | 2.0.0-rc.18 |
-| 11 | **Files, Chromium, Terminal** | Sonnet | |
+| 11 | **Files, Chromium, Terminal**: the Terminal in the colours of the theme, Chromium in the Lychee look also outside Raspberry Pi OS, Files with the corners of the design | Sonnet | 2.0.0-rc.19 |
 | 12 | **Last round**: large text, small screens, German, the PC, all pictures, measuring again | Sonnet | |
 
 **Still to decide.** The labels above the Dock icons and under the top bar icons are glass with dark text (like the top bar pills) for now. The other candidate is the theme colour (`accentDeep`) with white text, which stands out more; the choice is in `Theme.labelInk` and the label backgrounds in `AppButton.qml` and `TopBar.qml`.

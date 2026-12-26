@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Gives the terminal (LXTerminal) the colours of the Lychee theme, light or dark, and a
+clear letter. Run by lychee-theme.
+
+    lychee-terminal ACCENT DARK SOFT light|dark [high]
+
+LXTerminal keeps everything in one file of the user, lxterminal.conf. Only colours that are
+still the standard ones (or ones put there by us before) are replaced, and the letter only
+when it is still the standard one: what someone chose in the terminal's own preferences
+stays. What we wrote is remembered in ~/.config/lychee/terminal.json. LXTerminal reads the
+file when it starts, so open windows keep their colours (shell/Apps.qml starts each window
+on its own, so a new one has the new colours).
+"""
+import json
+import os
+import re
+import shutil
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "apps" / "common"))
+import themes   # noqa: E402
+
+SYSTEM = Path("/usr/share/lxterminal/lxterminal.conf")
+# The colours and letter LXTerminal starts with ("VGA")
+STANDARD = ["#000000", "#AAAAAA",   # background, text
+            "#000000", "#AA0000", "#00AA00", "#AA5500", "#0000AA", "#AA00AA", "#00AAAA", "#AAAAAA",
+            "#555555", "#FF5555", "#55FF55", "#FFFF55", "#5555FF", "#FF55FF", "#55FFFF", "#FFFFFF"]
+STANDARD_FONT = "Monospace 10"
+KEYS = ["bgcolor", "fgcolor"] + [f"palette_color_{i}" for i in range(16)]
+REMEMBERED = 40
+
+
+def colour(text):
+    """#RRGGBB from "rgb(r,g,b)" (how LXTerminal writes it) or "#rrggbb"; else the text itself."""
+    text = text.strip()
+    found = re.fullmatch(r"rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*1(?:\.0*)?\s*)?\)", text)
+    if found:
+        return "#" + "".join("%02X" % min(int(v), 255) for v in found.groups())
+    return text.upper()
+
+
+def rgb(value):
+    return "rgb(%d,%d,%d)" % tuple(int(value[i:i + 2], 16) for i in (1, 3, 5))
+
+
+def wanted(accent, dark, soft, night, high):
+    """Our colours, in the order of KEYS, and our letter."""
+    theme = {"accent": accent, "dark": dark, "soft": soft}
+    p = themes.palette(theme, night, high)
+    way = ("dark" if night else "light") + (" high" if high else "")
+    size = round(themes.DESIGN["text"]["body"] * 0.75)   # pixels to points
+    return [p["card"], p["ink"]] + themes.DESIGN["terminal"][way], f"{themes.DESIGN['mono']} {size}"
+
+
+def read(lines):
+    """key: (line number, value) of the part [general]."""
+    found, part = {}, None
+    for number, line in enumerate(lines):
+        if line.startswith("["):
+            part = line.strip()
+        elif part == "[general]" and "=" in line:
+            key, value = line.split("=", 1)
+            found[key.strip()] = (number, value.strip())
+    return found
+
+
+def change(lines, values):
+    """The lines with these keys of [general] set."""
+    if "[general]" not in (line.strip() for line in lines):
+        lines = ["[general]"] + lines
+    found = read(lines)
+    for key, value in values.items():
+        if key in found:
+            lines[found[key][0]] = f"{key}={value}"
+    start = next(i for i, line in enumerate(lines) if line.strip() == "[general]") + 1
+    lines[start:start] = [f"{key}={value}" for key, value in values.items() if key not in found]
+    return lines
+
+
+def update(lines, remembered, colours, font):
+    """The new lines and what to remember."""
+    now = read(lines)
+    colours = [c.upper() for c in colours]
+    have = {key: colour(now[key][1]) for key in KEYS if key in now}
+    preset = now.get("color_preset", (0, ""))[1]
+    standard = preset in ("", "VGA") and all(have[key] == STANDARD[i] for i, key in enumerate(KEYS) if key in have)
+    ours = any(all(have.get(key) == old[i] for i, key in enumerate(KEYS)) for old in remembered.get("colours", []))
+    values = {}
+    if standard or ours:
+        values.update({key: rgb(c) for key, c in zip(KEYS, colours)})
+        values["color_preset"] = "Custom"
+        remembered["colours"] = ([c for c in remembered.get("colours", []) if c != colours] + [colours])[-REMEMBERED:]
+    if now.get("fontname", (0, STANDARD_FONT))[1] in [STANDARD_FONT] + remembered.get("fonts", []):
+        values["fontname"] = font
+        remembered["fonts"] = ([f for f in remembered.get("fonts", []) if f != font] + [font])[-REMEMBERED:]
+    return (change(lines, values) if values else lines), remembered
+
+
+def write(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    new = path.with_name(path.name + ".new")
+    new.write_text(text, encoding="utf-8")
+    os.replace(new, path)
+
+
+def main(argv):
+    if len(argv) not in (4, 5) or argv[3] not in ("light", "dark"):
+        sys.exit("lychee-terminal ACCENT DARK SOFT light|dark [high]")
+    if not shutil.which("lxterminal"):
+        return
+    config = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+    conf = config / "lxterminal" / "lxterminal.conf"
+    state = Path.home() / ".config" / "lychee" / "terminal.json"
+    # Without a file of its own the terminal starts with the one of the system
+    source = conf if conf.exists() else SYSTEM
+    lines = source.read_text(encoding="utf-8", errors="replace").splitlines() if source.exists() else []
+    try:
+        remembered = json.loads(state.read_text(encoding="utf-8"))
+        assert isinstance(remembered, dict)
+    except (OSError, ValueError, AssertionError):
+        remembered = {}
+    colours, font = wanted(*argv[:3], argv[3] == "dark", argv[4:] == ["high"])
+    lines, remembered = update(lines, remembered, colours, font)
+    write(state, json.dumps(remembered) + "\n")    # first, so a change is always known as ours
+    text = "\n".join(lines) + "\n"
+    if not conf.exists() or conf.read_text(encoding="utf-8", errors="replace") != text:
+        write(conf, text)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

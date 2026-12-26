@@ -42,8 +42,8 @@
 /* ---- Fonts and shapes ---- */
 * { font-family: "Inter", "Nunito Sans", sans-serif; }
 
-button { border-radius: 8px; }
-entry, spinbutton { border-radius: 8px; }
+button { border-radius: @RADIUSSMALL@px; }
+entry, spinbutton { border-radius: @RADIUSSMALL@px; }
 entry:focus, spinbutton:focus { border-color: @accent; box-shadow: inset 0 0 0 1px @accent; }
 
 button.suggested-action, button.default:focus {
@@ -87,7 +87,7 @@ placessidebar row:selected image, .sidebar row:selected image { color: @accent_d
 notebook > header tab:checked { box-shadow: inset 0 -2px @accent; }
 
 /* Menus: rounded, hover in the soft accent */
-menu, .menu, .context-menu { border-radius: 8px; }
+menu, .menu, .context-menu { border-radius: @RADIUSSMALL@px; }
 menu menuitem:hover, .menu menuitem:hover { background-color: @accent_soft; color: @accent_dark; }
 menu menuitem:hover label, .menu menuitem:hover label { color: @accent_dark; }
 
@@ -135,7 +135,7 @@ headerbar:backdrop, .titlebar:backdrop { background-color: @UNFOCUS@; color: @FA
     background-image: none;
     background-color: transparent;
     border-color: transparent;
-    border-radius: 8px;
+    border-radius: @RADIUSSMALL@px;
     box-shadow: none;
     text-shadow: none;
     color: @INK@;

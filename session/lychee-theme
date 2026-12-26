@@ -60,7 +60,7 @@ cp -R "$source/." "$new/"
 find "$new" -type f \( -name '*.svg' -o -name '*.css' -o -name 'themerc' \) -exec \
     sed -i "s/@ACCENT@/$accent/g; s/@DARK@/$dark/g; s/@SOFT@/$soft/g; s/@DEEP@/$deep/g; s/@BTNBG@/$btnbg/g; s/@INK@/$ink/g; s/@FAINT@/$faint/g
             s/@INSENS@/$insens/g; s/@BG@/$bg/g; s/@WINDOW@/$window/g; s/@BASE@/$base/g; s/@BAR@/$bar/g; s/@UNFOCUS@/$unfocus/g
-            s/@LINE@/$line/g; s/@BORDER@/$border/g; s/@SLIDER@/$slider/g; s/@BASETHEME@/$basetheme/g; s/@FRAME@/$frame/g" {} +
+            s/@RADIUSSMALL@/$(get radiusSmall)/g; s/@LINE@/$line/g; s/@BORDER@/$border/g; s/@SLIDER@/$slider/g; s/@BASETHEME@/$basetheme/g; s/@FRAME@/$frame/g" {} +
 
 # Without the theme of Raspberry Pi OS (on Debian) GTK's own Adwaita is underneath
 if [ ! -f /usr/share/themes/PiXtrix/gtk-3.0/gtk-contained.css ]; then
@@ -168,6 +168,9 @@ if [ ! -s "$gtk4/gtk.css" ] || head -1 "$gtk4/gtk.css" | grep -q "Lychee Desktop
 EOF
 fi
 sh "$(dirname "$0")/lychee-gtk"
+# Programs of others that do not follow the theme by themselves
+python3 -B "$(dirname "$0")/lychee-terminal" "$accent" "$deep" "$4" "$mode" $high || echo "The terminal did not get the theme" >&2
+sh "$(dirname "$0")/lychee-chromium"
 
 # Qt apps: qt5ct and qt6ct get our colours, style and font, unless you chose a
 # colour scheme of your own in them. Open apps reload when the file changes.

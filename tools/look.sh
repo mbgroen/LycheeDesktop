@@ -15,7 +15,7 @@ out="$REPO_DIR/shots/look"; rm -rf "$out"; mkdir -p "$out"
 there="$(pi 'mktemp -d /tmp/lychee-look.XXXXXX')"; trap 'pi "rm -rf $there"' EXIT
 pi "mkdir -p $there/code $there/out $there/bin"
 for d in shell session branding themes apps; do rsync -az --exclude __pycache__ -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/$d/" "$PI:$there/code/$d/" & done; wait
-scp -q "${SSH_OPTS[@]}" "$TOOLS_DIR"/docs-{settings,market,backup}.py "$TOOLS_DIR/drives-pages/pretend.py" "$TOOLS_DIR/look/parts.sh" "$PI:$there/"
+scp -q "${SSH_OPTS[@]}" "$TOOLS_DIR"/docs-{settings,market,backup}.py "$TOOLS_DIR/drives-pages/pretend.py" "$TOOLS_DIR/look/parts.sh" "$TOOLS_DIR/files/files-env.sh" "$PI:$there/"
 if ! pi 'command -v wtype >/dev/null'; then
     docker exec "lychee-test${DOCKER_PORT:+-$DOCKER_PORT}" cat /usr/bin/wtype 2>/dev/null | pi "cat > $there/bin/wtype; chmod +x $there/bin/wtype; [ -s $there/bin/wtype ] || rm $there/bin/wtype"
 fi

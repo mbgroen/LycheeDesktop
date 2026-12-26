@@ -37,6 +37,20 @@ for name, theme in themes.THEMES.items():
                 lowest[text, back] = min(lowest.get((text, back), (99, "")), (c, where))
                 if c < need:
                     wrong.append(f"{where}: {text} on {back} is {c:.2f}, should be {need}")
+# The terminal: every colour that is meant for letters, on the card (0, 7, 8 and 15 are also backgrounds)
+for name, theme in themes.THEMES.items():
+    for night in (False, True):
+        for high in (False, True):
+            p = themes.palette(theme, night, high)
+            way = ("dark" if night else "light") + (" high" if high else "")
+            colours = themes.DESIGN["terminal"][way]
+            if len(colours) != 16:
+                wrong.append(f"themes/design.json: terminal {way} has {len(colours)} colours, should be 16")
+                continue
+            for number in (1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14):
+                c = themes.contrast(colours[number], p["card"])
+                if c < 4.5:
+                    wrong.append(f"{name} {way}: terminal colour {number} on card is {c:.2f}, should be 4.5")
 if "colours" in sys.argv:
     for (text, back), (c, where) in sorted(lowest.items(), key=lambda x: x[1][0]):
         print(f"{c:5.2f}  {text} on {back}  ({where})")

@@ -407,7 +407,7 @@ We use the apps of Raspberry Pi OS and give them a friendly name and our own ico
 |---|---|
 | Files | Nemo (below) |
 | Browser | Chromium (Raspberry Pi build, with hardware-accelerated video) |
-| Terminal | LXTerminal |
+| Terminal | LXTerminal, in the colours of the theme (§3.6) |
 | Text editor | Mousepad |
 | Code | Geany; Visual Studio Code when it is installed |
 | Media | VLC |
@@ -475,7 +475,15 @@ A window of a Lychee app has four round corners. labwc rounds only the two of th
 - labwc draws no shadow in the open corners at the bottom, so `AppWindow` adds a little, which fades towards the tip. A window in the background has a shadow as large as the active one, only lighter: with a small one labwc leaves gaps in the corners at the top.
 - A window on a half or a quarter of the screen keeps its round corners, because there is space around it. `notifyClient` is `never` in `rc.xml`; otherwise labwc makes the ones at the top square.
 
-Windows of other programs (Files, Terminal) have the same title bar and stay square at the bottom; Chromium draws its own frame.
+Windows of other programs (Files, Terminal, Chromium) have the same title bar and stay square at the bottom.
+
+**Programs of others** (2.0.0-rc.19, part 11 of Horizon):
+
+- *Files* follows the GTK theme (`themes/lychee/gtk-3.0`); its corners are those of `themes/design.json`. With high contrast GTK takes its own `HighContrast` theme for GTK 3 apps.
+- *The Terminal* (LXTerminal) cannot take colours from the GTK theme: they are in `~/.config/lxterminal/lxterminal.conf`. `session/lychee-terminal`, run by `lychee-theme`, puts there the background and text of a card and the text of the theme, the 16 terminal colours and the letter (`terminal` and `mono` in `design.json`; `tools/design-test.py` checks the contrast). It only replaces colours that are still the standard ones or ones it wrote before (remembered in `~/.config/lychee/terminal.json`), and the letter only when it is the standard one. LXTerminal reads that file when it starts, and a new window of a running LXTerminal is made by that same process, so the shell starts every terminal with `--no-remote`. Open windows keep their colours; so does one opened from a window that was started another way, such as with *Open in Terminal* in Files.
+- *Chromium* on a Raspberry Pi already uses the GTK theme and the system title bar, set by Raspberry Pi OS for new profiles. Elsewhere `session/lychee-chromium` sets the same, only when the user has no Chromium profile yet. Chromium writes its own first settings over a profile without the file `First Run`, so the helper makes that file too and puts the settings of `/etc/chromium/master_preferences` in the profile itself; the bookmarks Debian would import are left out. A profile that exists is not touched: *Settings → Appearance → Use GTK* and *Use system title bar and borders* do it by hand.
+
+Test: `tools/terminal-test.py` (on any computer).
 
 **The Dock, the top bar and the quick panel** (2.0.0-rc.11). The Dock (`shell/Shelf.qml`) has round ends, like the pills of the top bar (`Pill.qml`), and starts with one round button: search, which opens Compass. It never takes the keyboard, so the window you work in keeps it.
 

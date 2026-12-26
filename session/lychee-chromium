@@ -1,0 +1,27 @@
+#!/bin/sh
+# Lets Chromium use the Lychee theme and title bar (its "GTK" look) from the first time it
+# is opened. Run by lychee-theme. Only for a user without a Chromium profile yet: what is
+# already set, stays. Where the system gives new profiles this look itself (Raspberry Pi
+# OS), nothing is done, so its other defaults are not skipped.
+config="${XDG_CONFIG_HOME:-$HOME/.config}/chromium"
+[ -e "$config" ] && exit 0
+command -v chromium >/dev/null 2>&1 || exit 0
+grep -qs '"system_theme"' /etc/chromium/initial_preferences /etc/chromium/master_preferences && exit 0
+umask 077
+mkdir -p "$config/Default" || exit 0
+# Chromium writes its own first settings over ours unless the profile counts as started
+# (the file "First Run"), so what the system gives a new profile goes in here too
+python3 - "$config/Default/Preferences" <<'PY' || { rm -rf "$config"; exit 0; }
+import json, sys
+try:
+    with open("/etc/chromium/master_preferences", encoding="utf-8") as f:
+        preferences = json.load(f)
+except (OSError, ValueError):
+    preferences = {}
+preferences.pop("distribution", None)   # about installing, not a setting
+preferences.setdefault("browser", {})["custom_chrome_frame"] = False
+preferences.setdefault("extensions", {})["theme"] = {"system_theme": 1}
+with open(sys.argv[1], "w", encoding="utf-8") as f:
+    json.dump(preferences, f)
+PY
+: > "$config/First Run"
