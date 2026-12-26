@@ -43,6 +43,9 @@ bd|bd-dark|bd-hc|bd-big|de-bd|bd-small|bd-small-big) case $part in *big) echo 1.
   for p in home choose none system; do rm -f $HOME/.config/lychee/backup.json; app $part-backup-$p 6 python3 -B $there/docs-backup.py $code $p; done
   app $part-drives 6 python3 -B $there/pretend.py $code /dev/sdb; app $part-drives-one 6 python3 -B $there/pretend.py $code /dev/sda
   app $part-drives-details 6 python3 -B $there/pretend.py $code /dev/nvme0n1 details; app $part-drives-format 6 python3 -B $there/pretend.py $code /dev/sda format; stop ;;
+mk|mk-dark|mk-hc|mk-big|de-mk|mk-small|mk-small-big) case $part in *big) echo 1.5 > $HOME/.config/lychee/text-size ;; *hc) echo '{"highContrast": true}' > $HOME/.config/lychee/accessibility.json ;; esac      # Market
+  start; case $part in *dark) ipc theme mode dark; sleep 4 ;; esac
+  for p in picks installed; do app $part-market-$p 16 python3 -B $A/market/market.py --$p; done; app $part-market-updates 9 python3 -B $there/docs-market.py $code; stop ;;
 comp) mkdir -p $HOME/Documents/School $HOME/Pictures; touch "$HOME/Documents/Printer guide.pdf" $HOME/Pictures/Printed.png; start
   for t in Kiwi Blueberry Orange; do ipc theme set $t; sleep 3; comp c-$t; done; ipc theme set Lychee; for t in print theme "12*7" zzzz; do ipc compass search "$t"; sleep 2; grab "c-${t%%[*]*}"; ipc compass close; sleep 1; done
   ipc compass open; sleep 2; key Right; sleep 1; key Right; sleep 1; key Menu; sleep 1; grab c-more; ipc compass close; ipc theme mode dark; sleep 4; ipc compass search print; sleep 2; grab c-dark-print; ipc compass close; for t in Kiwi Blueberry; do ipc theme set $t; sleep 3; comp c-dark-$t; done; stop ;;

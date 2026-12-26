@@ -8,6 +8,8 @@ In Markt bekommen Sie Software für Ihren Computer. **Empfohlen** ist eine kurze
 
 Klicken Sie auf eine App, um mehr über sie zu lesen, und dann auf **Installieren**. **Öffnen** startet eine installierte App. Zum Installieren braucht es eine Internetverbindung.
 
+Oben bei **Empfohlen** steht die **App der Woche**: jede Woche eine andere. Mit der Taste auf einer Karte installieren oder öffnen Sie eine App direkt.
+
 ## Eine App entfernen
 <!-- pages: installed -->
 Unter **Installiert** stehen die Apps, die Sie mit Markt hinzugefügt haben. Öffnen Sie eine und klicken Sie auf **Entfernen**, dann zur Bestätigung auf **Wirklich entfernen?**
@@ -18,8 +20,8 @@ Alles, was aktualisiert werden kann, steht hier an einem Ort: Ihre Apps, das Sys
 
 ![Die Seite Updates](images/updates.png)
 
-- **Alle aktualisieren** installiert alles. **Apps aktualisieren** und **System aktualisieren** tun nur eines von beiden.
-- **Updates automatisch installieren** erledigt das jeden Tag im Hintergrund. Der Bootloader wird nur aktualisiert, wenn Sie *Alle aktualisieren* oder *System aktualisieren* wählen.
+- **Alle aktualisieren** installiert alles.
+- **Updates automatisch installieren** erledigt das jeden Tag im Hintergrund. Der Bootloader wird nur aktualisiert, wenn Sie *Alle aktualisieren* wählen.
 - Manchmal bittet Markt Sie, **den Computer neu zu starten**, um abzuschließen.
 - Wenn der Computer bei jedem Neustart Änderungen vergisst (Einstellungen → Start und Tempo), warten Updates, bis Sie das ausschalten.
 

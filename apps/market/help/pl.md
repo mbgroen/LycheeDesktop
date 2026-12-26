@@ -8,6 +8,8 @@ Sklep służy do pobierania oprogramowania. **Polecane** to krótka lista dobryc
 
 Kliknij program, aby dowiedzieć się więcej, a potem **Zainstaluj**. **Otwórz** uruchamia zainstalowany program. Do instalacji potrzebny jest internet.
 
+Na górze **Polecanych** jest **Aplikacja tygodnia**: co tydzień inna. Przyciskiem na karcie od razu zainstalujesz lub otworzysz program.
+
 ## Usuwanie programu
 <!-- pages: installed -->
 W **Zainstalowane** są programy dodane przez Sklep. Otwórz jeden, kliknij **Usuń**, a potem **Na pewno usunąć?**, aby potwierdzić.
@@ -18,8 +20,8 @@ Tu jest wszystko, co można zaktualizować: Twoje aplikacje, system, Lychee Desk
 
 ![Strona Aktualizacje](images/updates.png)
 
-- **Aktualizuj wszystko** instaluje wszystko. **Aktualizuj aplikacje** i **Aktualizuj system** robią tylko jedną część.
-- **Instaluj aktualizacje automatycznie** robi to codziennie w tle. Program rozruchowy aktualizuje się tylko przez *Aktualizuj wszystko* lub *Aktualizuj system*.
+- **Aktualizuj wszystko** instaluje wszystko.
+- **Instaluj aktualizacje automatycznie** robi to codziennie w tle. Program rozruchowy aktualizuje się tylko przez *Aktualizuj wszystko*.
 - Czasem Sklep prosi, aby **uruchomić komputer ponownie** i dokończyć.
 - Jeśli komputer zapomina zmiany przy każdym uruchomieniu (Ustawienia → Start i szybkość), aktualizacje czekają, aż to wyłączysz.
 

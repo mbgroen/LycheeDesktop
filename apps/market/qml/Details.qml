@@ -7,7 +7,7 @@ Flickable {
 
     readonly property var app: { win.tick; return win.open ? market.details(win.open) : ({}) }
     readonly property bool mine: market.busy === win.open && win.open !== ""
-    readonly property bool canOpen: { win.tick; return app.installed ? market.canOpen(win.open) : false }
+    readonly property bool canOpen: { win.tick; return win.open !== "" && market.state(win.open) === "open" }
 
     contentHeight: body.implicitHeight + 20
     clip: true

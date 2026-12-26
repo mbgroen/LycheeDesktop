@@ -214,6 +214,8 @@ apt-get -s remove <package>       # a dry run: shows what would be removed
 
 `tools/apps-test.sh` builds the packages and checks with apt dry runs (nothing changes, no password; under a minute) that a new install brings everything, that every way to update brings `lychee-pi` and removes nothing (from what the Pi has now and from the newest published version), that `autoremove` keeps the apps and the Pi's packages, and that the files really move from the one package to the other; `tools/apps-test.sh real` updates the Pi the way Market does and checks the result (asks for the sudo password).
 
+`tools/market-test.sh` uses Market off-screen with the keyboard and reads it as a screen reader does: the app of the week, **Install** on the cards, one **Update all** button. Installing is only noted, never done (half a minute). `tools/market-start.sh` measures how long Market takes to show its window and its apps, off-screen, without and with the kept list (half a minute; `… <commit>`: also that commit, to compare).
+
 The top bar shows the updates icon when `apt` has updates; Market's **Check again** fetches the lists of software at once.
 
 ## An image for an SD card

@@ -18,7 +18,7 @@ Item {
                 : qsTr("%n update(s) ready to install.", "", market.updateCount)
             font.family: "Inter"; font.pixelSize: theme.textBody; color: win.ink
         }
-        Btn { id: check; label: qsTr("Check again"); onClicked: market.refresh(); anchors.verticalCenter: parent.verticalCenter }
+        SmallBtn { id: check; label: qsTr("Check again"); onClicked: market.refresh(); anchors.verticalCenter: parent.verticalCenter }
         Btn {
             id: all
             visible: market.updateCount > 0 && market.busy === ""
@@ -74,7 +74,7 @@ Item {
             required property int index
             readonly property bool heads: index === 0 || market.updates[index - 1]?.group !== modelData.group
             width: ListView.view.width
-            readonly property int headHeight: Math.round(42 * Math.max(1, theme.textScale))
+            readonly property int headHeight: Math.round(36 * Math.max(1, theme.textScale))
             height: row.height + (heads ? headHeight : 0)
             Text {
                 visible: entry.heads
@@ -83,13 +83,6 @@ Item {
                 Accessible.role: Accessible.Heading
                 Accessible.name: text
                 font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.Bold; color: win.muted
-            }
-            Btn {
-                visible: entry.heads && market.busy === "" && !market.forgets
-                anchors.right: parent.right
-                y: entry.headHeight - height - 3
-                label: entry.modelData.group === "apps" ? qsTr("Update applications") : qsTr("Update system")
-                onClicked: market.upgradeGroup(entry.modelData.group)
             }
             Rectangle {
                 id: row
@@ -148,7 +141,7 @@ Item {
             }
             Text {
                 width: parent.width; wrapMode: Text.WordWrap
-                text: qsTr("Every day, in the background. The bootloader is only updated when you choose Update all or Update system.")
+                text: qsTr("Every day, in the background. The bootloader is only updated when you choose Update all.")
                 font.family: "Inter"; font.pixelSize: theme.textSmall; color: win.muted
             }
             Text {

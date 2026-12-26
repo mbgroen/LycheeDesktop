@@ -8,6 +8,8 @@ La Boutique est là pour obtenir des logiciels. **Conseillées** est une courte 
 
 Cliquez sur une appli pour en savoir plus, puis sur **Installer**. **Ouvrir** lance une appli installée. L’installation demande une connexion Internet.
 
+En haut des **Recommandées** se trouve l’**Application de la semaine** : une autre chaque semaine. Le bouton d’une carte installe ou ouvre une appli directement.
+
 ## Supprimer une appli
 <!-- pages: installed -->
 Sous **Installées** se trouvent les applis ajoutées avec la Boutique. Ouvrez-en une, cliquez sur **Supprimer**, puis sur **Vraiment supprimer ?** pour confirmer.
@@ -18,8 +20,8 @@ Tout ce qui peut être mis à jour est ici : vos applis, le système, Lychee De
 
 ![La page Mises à jour](images/updates.png)
 
-- **Tout mettre à jour** installe tout. **Mettre à jour les applications** et **Mettre à jour le système** n’en font qu’un.
-- **Installer les mises à jour automatiquement** le fait chaque jour en arrière-plan. Le chargeur d’amorçage n’est mis à jour qu’avec *Tout mettre à jour* ou *Mettre à jour le système*.
+- **Tout mettre à jour** installe tout.
+- **Installer les mises à jour automatiquement** le fait chaque jour en arrière-plan. Le chargeur d’amorçage n’est mis à jour qu’avec *Tout mettre à jour*.
 - La Boutique demande parfois de **redémarrer l’ordinateur** pour terminer.
 - Si l’ordinateur oublie les changements à chaque redémarrage (Paramètres → Démarrage et vitesse), les mises à jour attendent que vous le désactiviez.
 

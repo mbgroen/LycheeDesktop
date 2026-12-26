@@ -17,7 +17,7 @@ import subprocess
 import sys
 import threading
 import time
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -194,17 +194,29 @@ def automatic_updates():
     return {"on": out.stdout.strip() == "enabled", "last": last}
 
 
-def read_catalogue(langs):
-    """The apps of the software catalogue, one per package, cached per language."""
-    files = sorted(CATALOGUE.glob("*.yml.gz"))
-    key = [langs, [(str(f), f.stat().st_mtime) for f in files], 2]
-    cache = CACHE / "market-catalogue.json"
+def catalogue_key(langs):
+    """What the kept list was made from. Lists, not tuples: it has to be equal after JSON."""
+    return [langs, [[str(f), f.stat().st_mtime] for f in sorted(CATALOGUE.glob("*.yml.gz"))], 2]
+
+
+def kept_catalogue(langs):
+    """The list of the last time in this language: (apps, still right), or (None, False)."""
     try:
-        stored = json.loads(cache.read_text())
-        if stored["key"] == key:
-            return stored["apps"]
-    except (OSError, ValueError, KeyError):
+        stored = json.loads((CACHE / "market-catalogue.json").read_text())
+        key = catalogue_key(langs)
+        if stored["key"][0] == langs and stored["key"][2] == key[2]:
+            return stored["apps"], stored["key"] == key
+    except (OSError, ValueError, KeyError, IndexError, TypeError):
         pass
+    return None, False
+
+
+def read_catalogue(langs):
+    """The apps of the software catalogue, one per package. Reading takes seconds, so the
+    result is kept (kept_catalogue)."""
+    files = sorted(CATALOGUE.glob("*.yml.gz"))
+    key = catalogue_key(langs)
+    cache = CACHE / "market-catalogue.json"
 
     import yaml
     loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
@@ -255,8 +267,37 @@ def read_catalogue(langs):
     return result
 
 
+def desktop_file(package):
+    """The menu entry of an installed package that starts it, or "". Read from dpkg's own
+    lists: asking dpkg for every card would be slow."""
+    info = Path("/var/lib/dpkg/info")
+    for listing in [info / f"{package}.list", *info.glob(f"{package}:*.list")]:
+        try:
+            files = listing.read_text(errors="replace").splitlines()
+        except OSError:
+            continue
+        for f in files:
+            if f.startswith("/usr/share/applications/") and f.endswith(".desktop"):
+                try:
+                    if "NoDisplay=true" not in Path(f).read_text(errors="replace"):
+                        return f
+                except OSError:
+                    continue
+    return ""
+
+
+def week_pick(picks, installed, kept, week):
+    """The app of the week: one of our picks that is not installed yet, the next one every
+    week. The one chosen this week stays, also after you have installed it."""
+    if kept.get("week") == week and kept.get("package") in picks:
+        return kept["package"]
+    free = [p for p in picks if p not in installed] or picks
+    return free[week % len(free)] if free else ""
+
+
 class Market(QObject):
     changed = Signal()          # the catalogue or what is installed changed
+    catalogueChanged = Signal()     # only the catalogue: the lists of apps are made again
     stateChanged = Signal()     # busy, progress
     packagesFound = Signal("QVariantList")
     done = Signal(str)
@@ -272,6 +313,10 @@ class Market(QObject):
         self._by_pkg = {}
         self._installed = {}
         self._ready = False
+        self._picks = []
+        self._listed = None     # what the lists were made of
+        self._version = 0
+        self._starts = {}       # package: its menu entry (desktop_file), asked once
         self._busy = ""         # the package being installed or removed ("" = none)
         self._action = ""
         self._progress = 0
@@ -291,14 +336,24 @@ class Market(QObject):
 
     def load(self):
         def work():
-            apps = read_catalogue(self._langs)
             names = apt_names()
             try:
                 picks = json.loads((HERE / "picks.json").read_text())
             except (OSError, ValueError):
                 picks = []
+            picks = [p for p in picks if p["package"] in names]
             self._installed = installed_packages()
-            self._loaded.emit([a for a in apps if a["package"] in names], [p for p in picks if p["package"] in names])
+
+            def show(apps):
+                self._loaded.emit([a for a in apps if a["package"] in names], picks)
+
+            # The kept list first, so the apps are there at once; then a newer one if the
+            # lists of software have changed since.
+            apps, fresh = kept_catalogue(self._langs)
+            if apps is not None:
+                show(apps)
+            if not fresh:
+                show(read_catalogue(self._langs))
         threading.Thread(target=work, daemon=True).start()
 
     def _take(self, apps, picks):
@@ -319,7 +374,13 @@ class Market(QObject):
         self._apps = apps
         self._by_pkg = by_pkg
         self._picks = [p["package"] for p in picks if p["package"] in by_pkg]
-        self._ready = True
+        self._starts = {}
+        listed = [(a["package"], a["name"], a["summary"], a["icon"]) for a in apps]
+        if listed != self._listed:      # the same again: keep your place in the list
+            self._listed = listed
+            self._version += 1
+            self._ready = True
+            self.catalogueChanged.emit()
         self.changed.emit()
         self.checkUpdates()
 
@@ -334,7 +395,8 @@ class Market(QObject):
         return {"package": a["package"], "name": a["name"], "summary": a["summary"],
                 "icon": a["icon"], "installed": a["package"] in self._installed}
 
-    ready = Property(bool, lambda self: self._ready, notify=changed)
+    ready = Property(bool, lambda self: self._ready, notify=catalogueChanged)
+    version = Property(int, lambda self: self._version, notify=catalogueChanged)
     count = Property(int, lambda self: len(self._apps), notify=changed)
 
     @Slot(str, str, result="QVariantList")
@@ -366,6 +428,40 @@ class Market(QObject):
                 found.append((0 if a.get("pick") else 1, a["name"].lower(), a))
         found.sort(key=lambda x: (x[0], x[1]))
         return [self._row(a) for *_k, a in found[:300]]
+
+    @Slot(str, result=str)
+    def state(self, package):
+        """"install", "open" (installed and it can be started) or "installed"."""
+        if package not in self._installed:
+            return "install"
+        return "open" if self._start_of(package) else "installed"
+
+    def _start_of(self, package):
+        if package not in self._starts:
+            self._starts[package] = desktop_file(package)
+        return self._starts[package]
+
+    @Slot(result="QVariant")
+    def week(self):
+        """The app of the week, or {} while there is none."""
+        week = (date.today().toordinal() - 1) // 7      # from Monday to Sunday
+        cache = CACHE / "market-week.json"
+        try:
+            kept = json.loads(cache.read_text())
+            kept = kept if isinstance(kept, dict) else {}
+        except (OSError, ValueError):
+            kept = {}
+        package = week_pick(self._picks, self._installed, kept, week)
+        if not package:
+            return {}
+        if kept != {"week": week, "package": package}:
+            try:
+                CACHE.mkdir(parents=True, exist_ok=True)
+                cache.write_text(json.dumps({"week": week, "package": package}))
+            except OSError:
+                pass
+        a = self._by_pkg[package]
+        return {**self._row(a), "screenshot": a.get("screenshot", "")}
 
     @Slot(str, result="QVariant")
     def details(self, package):
@@ -494,14 +590,6 @@ class Market(QObject):
 
     @Slot()
     def upgradeAll(self):
-        self._upgrade("")
-
-    @Slot(str)
-    def upgradeGroup(self, group):
-        """Only the applications ("apps") or only the system ("system", with the bootloader)."""
-        self._upgrade(group)
-
-    def _upgrade(self, group):
         if self._busy or self._refreshing:
             self.failed.emit(_("Wait until the other change is finished."))
             return
@@ -510,20 +598,19 @@ class Market(QObject):
 
         def finished(ok, err):
             self._busy, self._action, self._progress, self._step = "", "", 0, ""
-            self._installed = installed_packages()
+            self._installed, self._starts = installed_packages(), {}
             self.stateChanged.emit()
             self.changed.emit()
             self.checkUpdates()
             if ok:
-                text = {"apps": _("Your applications are up to date."),
-                        "system": _("The system is up to date.")}.get(group, _("Everything is up to date."))
+                text = _("Everything is up to date.")
                 self.done.emit(text + " " + _("Restart the computer to finish.") if restart_needed() else text)
             else:
                 self.failed.emit(_("Updating did not work: %1").replace("%1", err.splitlines()[-1] if err else "?"))
 
         def then_bootloader(ok, err):
             # Asked again here: the apt updates can bring a newer bootloader.
-            boot = bootloader() if ok and group != "apps" else {}
+            boot = bootloader() if ok else {}
             if not boot or boot["waiting"]:
                 finished(ok, err)
                 return
@@ -531,10 +618,7 @@ class Market(QObject):
             self.stateChanged.emit()
             run_helper(self, ["lychee-boot", "firmware", "update"], finished)
 
-        names = [r["package"] for r in self._updates if r["group"] == group]
-        if names:
-            self._helper(["update", *names], then_bootloader)
-        elif not group and self._updates:
+        if self._updates:
             self._helper(["upgrade"], then_bootloader)
         else:
             then_bootloader(True, "")
@@ -598,7 +682,7 @@ class Market(QObject):
 
         def finished(ok, err):
             self._busy, self._action, self._progress, self._step = "", "", 0, ""
-            self._installed = installed_packages()
+            self._installed, self._starts = installed_packages(), {}
             self.stateChanged.emit()
             self.changed.emit()
             self.checkUpdates()
@@ -621,24 +705,9 @@ class Market(QObject):
     def remove(self, package):
         self._change("remove", package)
 
-    @Slot(str, result=bool)
-    def canOpen(self, package):
-        return bool(self._desktop_file(package))
-
-    def _desktop_file(self, package):
-        out = subprocess.run(["dpkg", "-L", package], capture_output=True, text=True)
-        for f in out.stdout.splitlines():
-            if f.startswith("/usr/share/applications/") and f.endswith(".desktop"):
-                try:
-                    if "NoDisplay=true" not in Path(f).read_text(errors="replace"):
-                        return f
-                except OSError:
-                    continue
-        return ""
-
     @Slot(str)
     def open(self, package):
-        f = self._desktop_file(package)
+        f = desktop_file(package)
         if f:
             subprocess.Popen(["gio", "launch", f], start_new_session=True,
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

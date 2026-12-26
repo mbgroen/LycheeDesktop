@@ -8,6 +8,8 @@ Market is where you get software for your computer. **Recommended** is a short l
 
 Click an app to read about it, then **Install**. **Open** starts an app you have installed. Installing needs an internet connection.
 
+At the top of **Recommended** is the **App of the week**: a different one every week. The button on a card installs or opens an app straight away.
+
 ## Removing an app
 <!-- pages: installed -->
 Under **Installed** are the apps you added with Market. Open one and click **Remove**, then **Really remove?** to confirm.
@@ -18,8 +20,8 @@ Everything that can be updated is here in one place: your apps, the system, Lych
 
 ![The Updates page](images/updates.png)
 
-- **Update all** installs everything. **Update applications** and **Update system** do only one of the two.
-- **Install updates automatically** does it every day in the background. The bootloader is only updated when you choose *Update all* or *Update system*.
+- **Update all** installs everything.
+- **Install updates automatically** does it every day in the background. The bootloader is only updated when you choose *Update all*.
 - Sometimes Market asks you to **restart the computer** to finish.
 - When the computer forgets changes at every restart (Settings → Startup and speed), updates wait until you turn that off.
 

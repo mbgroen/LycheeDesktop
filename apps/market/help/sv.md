@@ -8,6 +8,8 @@ Butik är platsen för nya program. **Rekommenderat** är en kort lista med bra 
 
 Klicka på en app för att läsa mer och sedan på **Installera**. **Öppna** startar en installerad app. Installation kräver internet.
 
+Överst bland **Rekommenderade** finns **Veckans app**: en ny varje vecka. Med knappen på ett kort installerar eller öppnar du en app direkt.
+
 ## Ta bort en app
 <!-- pages: installed -->
 Under **Installerade** finns apparna du lagt till med Butik. Öppna en, klicka på **Ta bort** och sedan **Ta verkligen bort?** för att bekräfta.
@@ -18,8 +20,8 @@ Allt som kan uppdateras finns här: dina program, systemet, Lychee Desktop och *
 
 ![Sidan Uppdateringar](images/updates.png)
 
-- **Uppdatera allt** installerar allt. **Uppdatera programmen** och **Uppdatera systemet** tar bara en del.
-- **Installera uppdateringar automatiskt** gör det varje dag i bakgrunden. Starthanteraren uppdateras bara med *Uppdatera allt* eller *Uppdatera systemet*.
+- **Uppdatera allt** installerar allt.
+- **Installera uppdateringar automatiskt** gör det varje dag i bakgrunden. Starthanteraren uppdateras bara med *Uppdatera allt*.
 - Ibland ber Butik dig att **starta om datorn** för att slutföra.
 - Om datorn glömmer ändringar vid varje omstart (Inställningar → Start och hastighet) väntar uppdateringarna tills du stänger av det.
 
