@@ -73,10 +73,10 @@ Singleton {
 
     function refresh() { reader.running = true; }
 
-    // Refresh now and then while the panel part is open.
+    // Refresh now and then while its page is open.
     Timer {
         interval: 5000; repeat: true; triggeredOnStart: true
-        running: ShellState.quickOpen && ShellState.remoteOpen
+        running: ShellState.quickOpen && ["computer", "remote"].includes(ShellState.quickPage)
         onTriggered: root.refresh()
     }
     Component.onCompleted: refresh()

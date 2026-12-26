@@ -83,7 +83,6 @@
   "Press Enter to copy the result.": "Druk op Enter om de uitkomst te kopiëren.",
   "Processor": "Processor",
   "Quiet": "Stil",
-  "Remote": "Op afstand",
   "Remote access": "Op afstand",
   "Restart": "Herstarten",
   "Restart the computer?": "De computer opnieuw opstarten?",
@@ -174,7 +173,6 @@
   "weak signal": "zwak signaal",
   "web internet browser chromium": "web internet browser surfen",
   "wk": "wk",
-  "Open in Compass": "Openen in Kompas",
   "Market": "Markt",
   "apps install software market store packages updates": "apps installeren software markt winkel pakketten updates bijwerken",
   "Mail": "Mail",
@@ -289,5 +287,13 @@
   "Archive manager": "Archiefbeheer",
   "archive zip unzip pack unpack extract compress tar 7z rar file roller": "archief zip inpakken uitpakken comprimeren",
   "Task manager": "Taakbeheer",
-  "task manager processes running apps stop busy memory processor lxtask": "taakbeheer taakbeheerder processen draaiende apps stoppen geheugen processor"
+  "task manager processes running apps stop busy memory processor lxtask": "taakbeheer taakbeheerder processen draaiende apps stoppen geheugen processor",
+  "This computer": "Deze computer",
+  "Good morning": "Goedemorgen",
+  "Good afternoon": "Goedemiddag",
+  "Good evening": "Goedenavond",
+  "Everything works well": "Alles werkt goed",
+  "Back": "Terug",
+  "This computer is fine": "Deze computer is in orde",
+  "Turn off…": "Uitzetten…"
 }

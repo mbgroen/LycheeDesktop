@@ -62,21 +62,7 @@ Item {
         visible: root.running
     }
 
-    // Label above the tile on hover
-    Rectangle {
-        visible: mouse.containsMouse && !root.dragging && !root.menuOpen
-        anchors { horizontalCenter: tile.horizontalCenter; bottom: tile.top; bottomMargin: 8 }
-        width: label.implicitWidth + 16; height: 24; radius: Theme.radiusSmall
-        color: Theme.glassHover              // glass, like the top bar (see Theme.labelInk)
-        border.color: Theme.glassBorder
-        Text {
-            id: label
-            anchors.centerIn: parent
-            text: root.name
-            color: Theme.labelInk
-            font { family: Theme.font; pixelSize: Theme.textHint; weight: Font.Medium }
-        }
-    }
+    DockLabel { shown: mouse.containsMouse && !root.dragging && !root.menuOpen; above: tile; text: root.name }
 
     function launch() {
         const entry = DesktopEntries.byId(root.desktopId) ?? DesktopEntries.heuristicLookup(root.desktopId);

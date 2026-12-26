@@ -85,7 +85,6 @@
   "Press Enter to copy the result.": "Stisknutím Enter zkopírujete výsledek.",
   "Processor": "Procesor",
   "Quiet": "Ticho",
-  "Remote": "Vzdálený",
   "Remote access": "Vzdálený přístup",
   "Restart": "Restartovat",
   "Restart the computer?": "Restartovat počítač?",
@@ -176,7 +175,6 @@
   "weak signal": "slabý signál",
   "web internet browser chromium": "web internet prohlížeč chromium",
   "wk": "týd.",
-  "Open in Compass": "Otevřít v Kompasu",
   "Market": "Obchod",
   "apps install software market store packages updates": "aplikace instalace programy obchod balíčky aktualizace",
   "Mail": "Pošta",
@@ -292,5 +290,13 @@
   "Archive manager": "Správa archivů",
   "archive zip unzip pack unpack extract compress tar 7z rar file roller": "archiv zip zabalit rozbalit komprimovat",
   "Task manager": "Správce úloh",
-  "task manager processes running apps stop busy memory processor lxtask": "správce úloh procesy spuštěné aplikace ukončit paměť procesor"
+  "task manager processes running apps stop busy memory processor lxtask": "správce úloh procesy spuštěné aplikace ukončit paměť procesor",
+  "This computer": "Tento počítač",
+  "Good morning": "Dobré ráno",
+  "Good afternoon": "Dobré odpoledne",
+  "Good evening": "Dobrý večer",
+  "Everything works well": "Vše funguje dobře",
+  "Back": "Zpět",
+  "This computer is fine": "Tento počítač je v pořádku",
+  "Turn off…": "Vypnout…"
 }

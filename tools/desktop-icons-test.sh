@@ -25,7 +25,7 @@ for i in $(seq 30); do d=$(ls $XDG_RUNTIME_DIR | grep -m1 "^wayland-[0-9]*$"); [
 export WAYLAND_DISPLAY=$d QT_QPA_PLATFORM=wayland
 wlr-randr --output HEADLESS-1 --custom-mode 1600x900
 sleep 9
-python3 -B $code/desktop-icons/drag.py $code $out; echo $? > $out/status
+python3 -B $code/desktop-icons/drag.py $code $out 2>$out/drag.log; echo $? > $out/status
 for p in $(pgrep -f "qs -p $code/shell|swayidle"); do
     grep -qz "^XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR$" /proc/$p/environ 2>/dev/null && kill $p
 done
@@ -45,7 +45,7 @@ REMOTE
 
 rm -f "$REPO_DIR"/shots/icons-*.png
 scp -q "${SSH_OPTS[@]}" "$PI:$there/out/icons-*.png" "$REPO_DIR/shots/"
-status="$(pi "cat $there/out/status")"
+status="$(pi "cat $there/out/status")"; pi "tail -4 $there/out/drag.log" || true
 pi "rm -rf $there"
 ls "$REPO_DIR"/shots/icons-*.png
 exit "$status"

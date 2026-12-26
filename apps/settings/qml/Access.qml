@@ -43,8 +43,8 @@ SettingsPage {
         topPadding: 14
         width: parent.width
         wrapMode: Text.WordWrap
-        text: !computer.has.pi ? qsTr("The computer's address with a QR code is in the quick panel, under Remote access.")
-            : qsTr("Raspberry Pi Connect and the computer's address with a QR code are in the quick panel, under Remote access.")
+        text: !computer.has.pi ? qsTr("The computer's address with a QR code is in the quick panel, under This computer, Remote access.")
+            : qsTr("Raspberry Pi Connect and the computer's address with a QR code are in the quick panel, under This computer, Remote access.")
         font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
     }
 

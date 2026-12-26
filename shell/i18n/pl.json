@@ -85,7 +85,6 @@
   "Press Enter to copy the result.": "Naciśnij Enter, aby skopiować wynik.",
   "Processor": "Procesor",
   "Quiet": "Cicho",
-  "Remote": "Zdalny",
   "Remote access": "Dostęp zdalny",
   "Restart": "Uruchom ponownie",
   "Restart the computer?": "Uruchomić komputer ponownie?",
@@ -176,7 +175,6 @@
   "weak signal": "słaby sygnał",
   "web internet browser chromium": "www internet przeglądarka chromium",
   "wk": "tydz.",
-  "Open in Compass": "Otwórz w Kompasie",
   "Market": "Sklep",
   "apps install software market store packages updates": "programy instalacja oprogramowanie sklep pakiety aktualizacje",
   "Mail": "Poczta",
@@ -292,5 +290,13 @@
   "Archive manager": "Menedżer archiwów",
   "archive zip unzip pack unpack extract compress tar 7z rar file roller": "archiwum zip spakować rozpakować kompresja",
   "Task manager": "Menedżer zadań",
-  "task manager processes running apps stop busy memory processor lxtask": "menedżer zadań procesy uruchomione aplikacje zatrzymać pamięć procesor"
+  "task manager processes running apps stop busy memory processor lxtask": "menedżer zadań procesy uruchomione aplikacje zatrzymać pamięć procesor",
+  "This computer": "Ten komputer",
+  "Good morning": "Dzień dobry",
+  "Good afternoon": "Dzień dobry",
+  "Good evening": "Dobry wieczór",
+  "Everything works well": "Wszystko działa dobrze",
+  "Back": "Wstecz",
+  "This computer is fine": "Ten komputer jest w porządku",
+  "Turn off…": "Wyłącz…"
 }

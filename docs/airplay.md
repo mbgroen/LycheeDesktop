@@ -6,7 +6,7 @@ Lychee Desktop can play its sound on AirPlay speakers in your network: AV receiv
 
 ## Turning it on
 
-1. Click the speaker button in Music's player bar, or open the quick panel (the icons at the top right) and click **Sound · …**.
+1. Click the speaker button in Music's player bar, or open the quick panel (the icons at the top right) and click the arrow next to the volume.
 2. Turn on **AirPlay speakers**. After a few seconds the AirPlay speakers in your network appear in the list.
 3. Click the speaker you want. The sound goes there about 2 seconds later; AirPlay always waits a little before it plays. A receiver may switch itself on and change to its AirPlay input.
 

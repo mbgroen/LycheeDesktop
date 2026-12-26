@@ -15,7 +15,7 @@
 # (not for the documentation):  DOCS_LANGUAGE=de_DE tools/docs-shots.sh settings setup
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
-ALL="desktop desktop-icons files compass shelf-search calendar quick-panel battery settings-battery settings-sleep settings-input keys themes dark high-contrast lock-screen login setup
+ALL="desktop desktop-icons files compass compass-search calendar quick-panel quick-computer quick-power battery settings-battery settings-sleep settings-input keys themes dark high-contrast lock-screen login setup
      market market-updates pi-lab pi-lab-projects music backup backup-system drives drives-format
      settings settings-appearance settings-screens settings-theme-editor settings-power settings-notifications settings-sound settings-bluetooth settings-accessibility
      settings-region settings-defaults settings-boot settings-performance settings-network settings-vpn settings-firewall settings-access settings-printers settings-users
@@ -33,10 +33,13 @@ for dir in shell session branding themes apps; do
 done
 scp -q "${SSH_OPTS[@]}" "$TOOLS_DIR/docs-settings.py" "$TOOLS_DIR/docs-market.py" "$TOOLS_DIR/docs-backup.py" "$TOOLS_DIR/drives-pages/pretend.py" "$TOOLS_DIR/files/files-env.sh" "$PI:$there/"
 # Names from your own network never go in a picture: in this copy the quick panel
-# shows a made-up Wi-Fi network, and Music finds no media servers. Both stop the
-# script when the code they change has moved.
+# shows a made-up Wi-Fi network, name and volume, and Music finds no media servers.
+# It stops when the code this changes has moved.
 pi "grep -q 'subtitle: Wifi.summary' $there/code/shell/QuickPanel.qml &&
     sed -i 's/subtitle: Wifi.summary/subtitle: \"Home\"/' $there/code/shell/QuickPanel.qml &&
+    grep -q 'property string firstName: \"\"' $there/code/shell/QuickPanel.qml &&
+    sed -i 's/property string firstName: \"\"/property string firstName: \"Anna\"/' $there/code/shell/QuickPanel.qml &&
+    sed -i -E 's/(property bool ready:).*/\1 true/; s/(property real volume:).*/\1 0.55/; s/(property bool muted:).*/\1 false/' $there/code/shell/Audio.qml &&
     grep -q '^def discover(wait=3.0):' $there/code/apps/music/dlna.py &&
     sed -i '/^def discover(wait=3.0):/a\    return []' $there/code/apps/music/dlna.py"
 
@@ -113,9 +116,15 @@ JSON
     sleep 3; grab desktop-icons; rm "$places"; sleep 3
 fi
 if wanted compass; then ipc compass open; sleep 2; grab compass; ipc compass close; sleep 1; fi
-if wanted shelf-search; then ipc shelf type term; sleep 2; grab shelf-search; ipc shelf type ""; ipc compass close; sleep 1; fi
+if wanted compass-search; then ipc compass search term; sleep 2; grab compass-search; ipc compass close; sleep 1; fi
 if wanted calendar; then ipc calendar toggle; sleep 2; grab calendar; ipc calendar toggle; sleep 1; fi
-if wanted quick-panel; then ipc quickpanel open; sleep 3; grab quick-panel; ipc quickpanel close; sleep 1; fi
+if wanted quick-panel; then
+    notify-send -a Market -i $code/apps/market/market.svg "Updates are ready" "5 apps can be updated."
+    ipc quickpanel open; sleep 3; grab quick-panel; ipc quickpanel close; sleep 1
+fi
+for page in computer power; do
+    if wanted quick-$page; then ipc quickpanel open; ipc quickpanel page $page; sleep 3; grab quick-$page; ipc quickpanel close; sleep 1; fi
+done
 if wanted themes; then
     for theme in Lychee Blueberry Kiwi; do ipc theme set $theme; sleep 4; grab theme-$theme; done
     ipc theme set Lychee; sleep 3

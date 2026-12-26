@@ -138,11 +138,8 @@ Singleton {
                     msg.name = d ? d.name : I18n.tr("A device");
                     root.request = msg;
                     // Someone else started this (a phone, say): show the question.
-                    if (!ShellState.quickOpen || !ShellState.bluetoothOpen) {
-                        ShellState.wifiListOpen = false;
-                        ShellState.remoteOpen = false;
-                        ShellState.soundOpen = false;
-                        ShellState.bluetoothOpen = true;
+                    if (!ShellState.quickOpen || ShellState.quickPage !== "bluetooth") {
+                        ShellState.quickPage = "bluetooth";
                         ShellState.compassOpen = false;
                         ShellState.calendarOpen = false;
                         ShellState.quickOpen = true;

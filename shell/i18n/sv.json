@@ -83,7 +83,6 @@
   "Press Enter to copy the result.": "Tryck Enter för att kopiera resultatet.",
   "Processor": "Processor",
   "Quiet": "Tyst",
-  "Remote": "Fjärr",
   "Remote access": "Fjärråtkomst",
   "Restart": "Starta om",
   "Restart the computer?": "Starta om datorn?",
@@ -174,7 +173,6 @@
   "weak signal": "svag signal",
   "web internet browser chromium": "webb internet webbläsare chromium",
   "wk": "v.",
-  "Open in Compass": "Öppna i Kompass",
   "Market": "Butik",
   "apps install software market store packages updates": "appar installera program butik paket uppdateringar",
   "Mail": "E-post",
@@ -289,5 +287,13 @@
   "Archive manager": "Arkivhanterare",
   "archive zip unzip pack unpack extract compress tar 7z rar file roller": "arkiv zip packa packa upp komprimera",
   "Task manager": "Aktivitetshanterare",
-  "task manager processes running apps stop busy memory processor lxtask": "aktivitetshanterare processer program som körs stoppa minne processor"
+  "task manager processes running apps stop busy memory processor lxtask": "aktivitetshanterare processer program som körs stoppa minne processor",
+  "This computer": "Den här datorn",
+  "Good morning": "God morgon",
+  "Good afternoon": "God eftermiddag",
+  "Good evening": "God kväll",
+  "Everything works well": "Allt fungerar bra",
+  "Back": "Tillbaka",
+  "This computer is fine": "Den här datorn mår bra",
+  "Turn off…": "Stäng av…"
 }
