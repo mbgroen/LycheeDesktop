@@ -1,0 +1,8 @@
+#!/bin/sh
+# A pretend nmcli for tools/wifi-test.sh: a cable, and two networks the computer knows. Nothing really changes.
+echo "$*" >> "$HOME/nmcli.log"
+case "$*" in
+    *"DEVICE,TYPE,STATE,CONNECTION device") echo "eth0:ethernet:connected:Cable" ;;
+    *"device show eth0") printf 'IP4.ADDRESS[1]:192.168.1.20/24\nIP4.GATEWAY:192.168.1.1\nIP4.DNS[1]:192.168.1.1\n' ;;
+    *"connection show") printf 'Library:u1:802-11-wireless:2\nHoliday park:u2:802-11-wireless:1\nCable:u3:802-3-ethernet:0\n' ;;
+esac

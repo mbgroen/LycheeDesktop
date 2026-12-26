@@ -2,8 +2,8 @@ import QtQuick
 import QtQuick.Controls.Basic
 import "../../common/qml"
 
-// Network: the Pi's name, where it is on the network, the Wi-Fi networks it
-// knows (order, forget, a hidden network), the Wi-Fi country and a fixed address. The firewall
+// Network: the Pi's name, where it is on the network, the Wi-Fi networks nearby (WifiNearby.qml) and
+// those it knows (order, forget, a hidden network), the Wi-Fi country and a fixed address. The firewall
 // and VPN connections have pages of their own (FirewallPage.qml, VpnPage.qml).
 SettingsPage {
     id: page
@@ -44,7 +44,7 @@ SettingsPage {
         visible: network.devices.length === 0
         width: parent.width; wrapMode: Text.WordWrap
         topPadding: 6; bottomPadding: 12
-        text: qsTr("The computer is not connected to a network. Choose a Wi-Fi network in the quick panel at the top right, or plug in a network cable.")
+        text: qsTr("The computer is not connected to a network. Choose a Wi-Fi network below, or plug in a network cable.")
         font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.muted
     }
     Item {
@@ -130,12 +130,16 @@ SettingsPage {
         }
     }
 
-    // ---- 3. Wi-Fi networks the Pi knows ------------------------------------
-    Heading { text: qsTr("Wi-Fi networks") }
+    // ---- 3. Wi-Fi networks nearby --------------------------------------------
+    Heading { visible: wifi.available; text: qsTr("Wi-Fi networks nearby") }
+    WifiNearby { visible: wifi.available; onOpened: entry => page.reveal(entry) }
+
+    // ---- 4. Wi-Fi networks the Pi knows ------------------------------------
+    Heading { text: qsTr("Known Wi-Fi networks") }
     Text {
         width: parent.width; wrapMode: Text.WordWrap
         bottomPadding: 8
-        text: network.wifi.length === 0 ? qsTr("The computer does not know any Wi-Fi network yet. Choose one in the quick panel at the top right.")
+        text: network.wifi.length === 0 ? qsTr("The computer does not know any Wi-Fi network yet.")
                                         : qsTr("The computer joins the first network in this list that is nearby.")
         font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
     }
@@ -178,6 +182,8 @@ SettingsPage {
     Setting {
         id: hidden
         property bool open: false
+        property bool sent: false       // this one is being joined, not one of the list
+        visible: wifi.available
         title: qsTr("Hidden network")
         hint: open ? qsTr("Type the name exactly, with the same capitals. Leave the password empty for an open network.")
                    : qsTr("A network that does not show its name in the list.")
@@ -193,18 +199,19 @@ SettingsPage {
                 Btn {
                     id: joinBtn
                     primary: true
-                    label: network.busy === "hidden" ? qsTr("Joining…") : qsTr("Join")
-                    onClicked: if (network.busy === "") network.joinHidden(hiddenName.text, hiddenPw.text)
+                    label: hidden.sent ? qsTr("Joining…") : qsTr("Join")
+                    onClicked: if (!wifi.busy) { hidden.sent = true; wifi.joinHidden(hiddenName.text, hiddenPw.text); }
                 }
             }
         }
         Connections {
-            target: network
-            function onDone(t) { if (hidden.open) { hiddenName.text = ""; hiddenPw.text = ""; hidden.open = false; } }
+            target: wifi
+            function onFailed(t) { hidden.sent = false; }
+            function onDone(t) { if (hidden.sent) { hiddenName.text = ""; hiddenPw.text = ""; hidden.open = hidden.sent = false; } }
         }
     }
 
-    // ---- 4. Wi-Fi country ----------------------------------------------------
+    // ---- 5. Wi-Fi country ----------------------------------------------------
     Setting {
         title: qsTr("Wi-Fi country")
         hint: qsTr("Wi-Fi follows the rules of this country: which channels it may use.")
@@ -216,7 +223,7 @@ SettingsPage {
         }
     }
 
-    // ---- 5. Fixed address (advanced) ----------------------------------------
+    // ---- 6. Fixed address (advanced) ----------------------------------------
     Heading { text: qsTr("Fixed address") }
     Text {
         width: parent.width; wrapMode: Text.WordWrap

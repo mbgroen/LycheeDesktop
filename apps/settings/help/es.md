@@ -91,7 +91,7 @@ Las impresoras de tu red o por USB se encuentran solas. Haz clic en **Añadir im
 
 ## Red
 <!-- pages: network -->
-La red Wi-Fi se elige en el **panel rápido** arriba a la derecha. Esta página muestra lo demás:
+En **Redes Wi-Fi cercanas** eliges una red: haz clic en ella y escribe su contraseña. Un candado significa que hace falta una contraseña; la de una red *conocida* la tiene ya el ordenador. El **panel rápido** arriba a la derecha muestra las mismas redes. Aquí encuentras también:
 
 - el **nombre** del ordenador y su **dirección**, con un código que puedes escanear con el móvil;
 - las redes Wi-Fi que conoce: se usa la primera de la lista que esté cerca; puedes olvidarlas o entrar en una **red oculta**;

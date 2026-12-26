@@ -91,7 +91,7 @@ Non è in elenco? Controlla che sia accesa e collegata via USB o alla stessa ret
 
 ## Rete
 <!-- pages: network -->
-La rete Wi-Fi si sceglie nel **pannello rapido** in alto a destra. Questa pagina mostra il resto:
+In **Reti Wi-Fi nelle vicinanze** scegli una rete: fai clic e scrivi la password. Un lucchetto indica che serve una password; quella di una rete *conosciuta* il computer ce l'ha già. Il **pannello rapido** in alto a destra mostra le stesse reti. Qui trovi anche:
 
 - il **nome** del computer e il suo **indirizzo**, con un codice da scansionare col telefono;
 - le reti Wi-Fi conosciute: si usa la prima dell'elenco vicina; puoi dimenticarle o entrare in una **rete nascosta**;

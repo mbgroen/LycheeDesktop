@@ -44,7 +44,7 @@ Item 44. The look and use of everything renewed, before 2.0.0 (decided on 25 Dec
 | 2 | **Windows**: round corners at the bottom too, the name of the app once | Opus | 2.0.0-rc.10 |
 | 3 | **Dock, top bar, quick panel**: with the landscape, and fitting a small screen | Opus | 2.0.0-rc.11 |
 | 4 | **Compass** over the whole screen, and it also finds settings and files | Opus | 2.0.0-rc.12 |
-| 5 | **Choosing Wi-Fi in Settings** | Opus | |
+| 5 | **Choosing Wi-Fi in Settings** | Opus | 2.0.0-rc.13 |
 | 6 | **Settings in nine groups**, fewer pages | Opus, Sonnet for texts and help | |
 | 7 | **Backup and Drives** | Sonnet | |
 | 8 | **Market**: app of the week, Install on the card, one update button, a faster start | Sonnet, Opus for the start | |

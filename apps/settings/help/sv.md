@@ -91,7 +91,7 @@ Inte i listan? Kontrollera att skrivaren är på och ansluten via USB eller till
 
 ## Nätverk
 <!-- pages: network -->
-Wifi väljer du i **snabbpanelen** uppe till höger. Den här sidan visar resten:
+Under **Wifi-nätverk i närheten** väljer du ett nätverk: klicka på det och skriv lösenordet. Ett lås betyder att det behövs ett lösenord; till ett nätverk som är *känt* har datorn det redan. **Snabbpanelen** uppe till höger visar samma nätverk. Här finns också:
 
 - datorns **namn** och **nätverksadress**, med en kod att skanna med telefonen;
 - kända wifi-nätverk: det första i listan i närheten används; du kan glömma dem eller ansluta till ett **dolt nätverk**;

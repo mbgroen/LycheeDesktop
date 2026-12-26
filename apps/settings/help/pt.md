@@ -91,7 +91,7 @@ Não está na lista? Confirme que está ligada, por USB ou na mesma rede do comp
 
 ## Rede
 <!-- pages: network -->
-A rede Wi-Fi escolhe-se no **painel rápido** em cima à direita. Esta página mostra o resto:
+Em **Redes Wi-Fi próximas** escolhe uma rede: clique nela e escreva a palavra-passe. Um cadeado significa que é precisa uma palavra-passe; a de uma rede *conhecida* o computador já tem. O **painel rápido** em cima à direita mostra as mesmas redes. Aqui encontra também:
 
 - o **nome** do computador e o seu **endereço**, com um código que pode ler com o telemóvel;
 - as redes Wi-Fi que o computador conhece: usa-se a primeira da lista que esteja perto; pode esquecê-las ou entrar numa **rede oculta**;

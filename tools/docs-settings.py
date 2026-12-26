@@ -1,7 +1,8 @@
 """Starts Settings with pretend speakers, Bluetooth devices, networks, printers, people and apps, for the
 pictures in the documentation, so nobody's own things are in them. Used on the Pi by tools/docs-shots.sh:
 
-    python3 docs-settings.py <lychee folder> <page>      page "overview": the overview Settings starts with
+    python3 docs-settings.py <lychee folder> <page>      page "overview": the overview Settings starts with;
+                                                         "wifi": the Network page, joining a network nearby
 """
 import json
 import os
@@ -11,7 +12,8 @@ code, page = sys.argv[1:3]
 to_end = "end" in sys.argv[3:]     # scrolled to the end of the page
 show_help = page == "help"      # the Appearance page with its help open
 show_editor = page == "theme-editor"      # the Appearance page with the colours of a theme open
-page = "appearance" if show_help or show_editor else page
+show_wifi = page == "wifi"      # the Network page, with the password of a network nearby
+page = "appearance" if show_help or show_editor else "network" if show_wifi else page
 sys.path[:0] = [code + "/apps/settings", code + "/apps/common"]
 sys.argv = [code + "/apps/settings/settings.py", "--" + page] + (["--plugged"] if page == "defaults" else [])     # the end of Default apps
 GB = 1024 ** 3
@@ -142,6 +144,31 @@ if show_editor:
 
     lychee_app.load_window = load_and_edit
 
+if show_wifi:
+    from PySide6.QtCore import QObject, QPointF, QTimer
+    load = lychee_app.load_window
+
+    def load_and_ask(*args):
+        engine = load(*args)
+
+        def ask():
+            item = engine.rootObjects()[0].findChild(QObject, "wifiNearby")
+            item.setProperty("asking", "Living room")
+            todo = [item]            # the rows of a Repeater are only found as items
+            while todo:
+                some = todo.pop()
+                todo += some.childItems()
+                if some.objectName() == "wifi-password" and some.isVisible():
+                    some.setProperty("text", "pretend password")
+            page = item
+            while page.property("contentY") is None:
+                page = page.parentItem()
+            page.setProperty("contentY", item.mapToItem(page, QPointF(0, 0)).y() + page.property("contentY") - 60)
+        QTimer.singleShot(2500, ask)
+        return engine
+
+    lychee_app.load_window = load_and_ask
+
 import settings  # noqa: E402
 
 
@@ -153,6 +180,19 @@ class PretendNetwork(settings.Network):
                       {"name": "Library", "uuid": "2", "priority": 1, "connected": False}]
         self._wired = []
         self._make_qr()
+        self.changed.emit()
+
+
+class PretendWifi(settings.Wifi):
+    def watch(self, on):
+        self.refresh()
+
+    def refresh(self):
+        def one(name, bars, kind="psk", known=False, connected=False):
+            return {"key": name, "name": name, "bars": bars, "kind": kind, "known": known, "connected": connected}
+        self._state = {"available": True, "on": True, "nearby": [
+            one("Home", 3, known=True, connected=True), one("Kitchen", 3), one("Living room", 3), one("Library", 2, known=True),
+            one("Library guests", 2, "open"), one("Garden house", 1), one("Holiday park", 1)]}
         self.changed.emit()
 
 
@@ -221,7 +261,7 @@ class PretendPerformance(settings.Performance):
 
 
 settings.Performance = PretendPerformance
-settings.Network, settings.Printers, settings.Users = PretendNetwork, PretendPrinters, PretendUsers
+settings.Network, settings.Wifi, settings.Printers, settings.Users = PretendNetwork, PretendWifi, PretendPrinters, PretendUsers
 settings.Sharing, settings.Firewall, settings.Vpn = PretendSharing, PretendFirewall, PretendVpn
 if to_end:
     from PySide6.QtCore import QTimer

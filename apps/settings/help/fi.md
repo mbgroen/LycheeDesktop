@@ -91,7 +91,7 @@ Ei luettelossa? Tarkista, että tulostin on päällä ja liitetty USB:llä tai s
 
 ## Verkko
 <!-- pages: network -->
-Wi-Fi valitaan oikean yläkulman **pikapaneelista**. Tämä sivu näyttää muun:
+Kohdassa **Lähellä olevat Wi-Fi-verkot** valitset verkon: napsauta sitä ja kirjoita salasana. Lukko tarkoittaa, että salasana tarvitaan; *tunnetun* verkon salasana on tietokoneella jo. Oikean yläkulman **pikapaneeli** näyttää samat verkot. Lisäksi täällä ovat:
 
 - tietokoneen **nimi** ja **verkko-osoite** sekä puhelimella skannattava koodi;
 - tunnetut Wi-Fi-verkot: ensimmäistä lähellä olevaa käytetään; voit unohtaa verkkoja tai liittyä **piilotettuun verkkoon**;

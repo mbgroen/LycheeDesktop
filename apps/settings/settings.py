@@ -46,6 +46,7 @@ from firewall import Firewall   # noqa: E402
 from sharing import Sharing   # noqa: E402
 from themeeditor import ThemeEditor   # noqa: E402
 from vpn import Vpn   # noqa: E402
+from wifi import Wifi   # noqa: E402
 
 CONFIG = Path.home() / ".config" / "lychee"
 
@@ -1620,7 +1621,7 @@ def nm_fields(line):
 
 class Network(QObject):
     """This Pi on the network: its addresses, the Wi-Fi networks it knows
-    (order, forget, hidden networks) and a fixed address per connection.
+    (order, forget) and a fixed address per connection. The networks nearby are in wifi.py.
 
     Everything goes through NetworkManager's nmcli as you: a person logged in
     at the Pi may change the network (polkit), as the quick panel does too.
@@ -1694,7 +1695,7 @@ class Network(QObject):
         self._qr += 1
 
     # -- changing: nmcli commands one after the other ----------------------------
-    def _nm(self, key, commands, message="", stdin=None):
+    def _nm(self, key, commands, message=""):
         """Runs nmcli commands in turn; stops at the first one that fails."""
         if self._busy:
             return
@@ -1726,9 +1727,6 @@ class Network(QObject):
             proc.finished.connect(finished)
             args = todo.pop(0)
             proc.start(args[0], args[1:])
-            if stdin is not None:
-                proc.write(stdin.encode())
-                proc.closeWriteChannel()
         next_one()
 
     @Slot(str)
@@ -1747,19 +1745,6 @@ class Network(QObject):
         # The first gets the highest priority; NetworkManager tries that one first
         self._nm("order", [["nmcli", "connection", "modify", u, "connection.autoconnect-priority",
                             str(len(order) - n)] for n, u in enumerate(order)])
-
-    @Slot(str, str)
-    def joinHidden(self, ssid, password):
-        ssid = ssid.strip()
-        if not ssid or len(ssid.encode()) > 32:
-            self.failed.emit(_("Type the name of the network (at most 32 characters)."))
-            return
-        if password and not 8 <= len(password) <= 63:
-            self.failed.emit(_("A Wi-Fi password has 8 to 63 characters."))
-            return
-        # The password goes through stdin, so it is not on a command line for long
-        script = 'IFS= read -r p; if [ -n "$p" ]; then exec nmcli --wait 45 device wifi connect "$0" password "$p" hidden yes; else exec nmcli --wait 45 device wifi connect "$0" hidden yes; fi'
-        self._nm("hidden", [["sh", "-c", script, ssid]], _("Connected to %s.") % ssid, stdin=password + "\n")
 
     @Slot(str, result="QVariantMap")
     def ipv4(self, uuid):
@@ -2084,10 +2069,12 @@ def main():
     app = make_app("Settings", "lychee-settings", HERE / "settings.svg")
     look = Look()
     start = start_page(sys.argv)
+    network, wifi = Network(), Wifi()
+    wifi.joined.connect(network.refresh)
     engine = load_window(app, HERE / "qml" / "Main.qml", {
         "theme": Theme(), "look": look, "editor": ThemeEditor(look), "system": System(), "screens": Screens(),
         "accessibility": Accessibility(), "input": Input(), "shortcuts": Shortcuts(), "printers": Printers(), "lock": Lock(), "notifications": Notifications(),
-        "formats": Formats(), "performance": Performance(), "boot": Boot(), "about": About(), "network": Network(), "users": Users(),
+        "formats": Formats(), "performance": Performance(), "boot": Boot(), "about": About(), "network": network, "wifi": wifi, "users": Users(),
         "sound": Sound(), "battery": Battery(), "bluetooth": BluetoothDevices(),
         "defaults": DefaultApps(), "sharing": Sharing(), "firewall": Firewall(), "vpn": Vpn(),
         "computer": Computer(), "pageList": PAGE_LIST, "startPage": start, "startPart": "plugged" if "--plugged" in sys.argv[1:] else "",

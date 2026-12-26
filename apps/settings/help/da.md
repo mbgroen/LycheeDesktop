@@ -91,7 +91,7 @@ Ikke på listen? Tjek at printeren er tændt og forbundet med USB eller på samm
 
 ## Netværk
 <!-- pages: network -->
-Wifi vælger du i **hurtigpanelet** øverst til højre. Denne side viser resten:
+Under **Wifi-netværk i nærheden** vælger du et netværk: klik på det, og skriv adgangskoden. En hængelås betyder, at der kræves en adgangskode; til et netværk, der er *kendt*, har computeren den allerede. **Hurtigpanelet** øverst til højre viser de samme netværk. Her finder du også:
 
 - computerens **navn** og **netværksadresse** med en kode, du kan scanne med telefonen;
 - kendte wifi-netværk: det første på listen i nærheden bruges; du kan glemme dem eller forbinde til et **skjult netværk**;
