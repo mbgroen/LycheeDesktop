@@ -1,0 +1,143 @@
+"""Uses Market with the keyboard and reads it as a screen reader does, with installing and
+opening only noted, never done. Used on the Pi by tools/market-test.sh:
+
+    python3 market-test.py <lychee folder>
+"""
+import subprocess
+import sys
+import types
+
+code = sys.argv[1]
+sys.path[:0] = [code + "/apps/market", code + "/apps/common"]
+sys.argv = [code + "/apps/market/market.py"]
+
+import market  # noqa: E402
+from PySide6.QtCore import QEvent, QTimer, Qt  # noqa: E402
+from PySide6.QtGui import QAccessible, QGuiApplication, QKeyEvent  # noqa: E402
+
+done, failed = [], []
+market.Market._lists_old = lambda self: False
+market.Market._change = lambda self, action, package: done.append((action, package))
+# Only Market's "open" is noted; subprocess.run goes on working
+market.subprocess = types.SimpleNamespace(run=subprocess.run, DEVNULL=subprocess.DEVNULL,
+                                          Popen=lambda args, **k: done.append(("open", args[-1])))
+
+
+def check(what, got, want=True):
+    print("ok  " if got == want else "FAIL", what, "" if got == want else f"(got {got!r})", flush=True)
+    if got != want:
+        failed.append(what)
+
+
+def items(root):
+    """Everything that is on the screen, in the order it was made."""
+    for child in root.childItems():
+        if child.isVisible():
+            yield child
+            yield from items(child)
+
+
+def spoken(item):
+    face = QAccessible.queryAccessibleInterface(item)
+    return face.text(QAccessible.Text.Name) if face else ""
+
+
+def press(window, key):
+    for kind in (QEvent.Type.KeyPress, QEvent.Type.KeyRelease):
+        QGuiApplication.sendEvent(window, QKeyEvent(kind, key, Qt.KeyboardModifier.NoModifier))
+
+
+def steps(shop, window):
+    look = lambda: list(items(window.contentItem()))
+    named = lambda text: next((i for i in look() if spoken(i) == text and i.activeFocusOnTab()), None)
+    grid = next(i for i in look() if i.property("cellWidth") is not None)
+
+    week = shop.week()
+    check("there is an app of the week", bool(week))
+    hero = named("App of the week: " + week["name"])
+    check("its card is read and reached with Tab", hero is not None)
+
+    name = next(a["name"] for a in shop.apps("picks", "") if not a["installed"] and a["name"] != week["name"])
+    package = next(a["package"] for a in shop.apps("picks", "") if a["name"] == name)
+    card, button = named(name), named("Install " + name)
+    check("a card has an Install button, read with the name", button is not None)
+    after = card.nextItemInFocusChain(True)
+    check("Tab goes from a card to its button", spoken(after), "Install " + name)
+    button.forceActiveFocus()
+    press(window, Qt.Key.Key_Return)
+    check("Return on the button installs", done[-1:], [("install", package)])
+    check("and does not open the card", window.property("open"), "")
+
+    grid.setProperty("contentY", grid.property("contentY") + 200)
+    at = grid.property("contentY")
+    shop._installed[package] = "1.0"
+    shop.changed.emit()
+    QGuiApplication.processEvents()
+    check("after installing you keep your place", grid.property("contentY"), at)
+    check("the button is gone or says Open", named("Install " + name), None)
+    del shop._installed[package]
+    shop.changed.emit()
+
+    shop._busy, shop._action, shop._progress = package, "install", 40
+    shop.stateChanged.emit()
+    QGuiApplication.processEvents()
+    check("while installing the card shows how far", any(i.property("text") == "40%" for i in look()))
+    shop._busy, shop._action = "", ""
+    shop.stateChanged.emit()
+
+    card = named(name)
+    card.forceActiveFocus()
+    press(window, Qt.Key.Key_Return)
+    check("Return on a card shows the app", window.property("open"), package)
+
+    window.setProperty("open", "")
+    window.setProperty("page", "updates")
+    shop._updates = [{"package": "vlc", "name": "VLC", "icon": "", "group": "apps", "from": "1", "to": "2",
+                      "fromShort": "1", "toShort": "2"}]
+    shop.updatesChanged.emit()
+    QGuiApplication.processEvents()
+    buttons = [spoken(i) for i in look() if i.activeFocusOnTab() and spoken(i).startswith("Update")]
+    check("one update button", [b for b in buttons if b != "Updates"], ["Update all"])
+
+    window.setProperty("page", "installed")
+    QGuiApplication.processEvents()
+    tabs = [i for i in look() if spoken(i) == "Updates" and i.activeFocusOnTab()]
+    window.setProperty("height", 580)
+    QTimer.singleShot(300, lambda: finish(tabs[0]))
+
+
+def finish(tab):
+    tab.forceActiveFocus()
+    QGuiApplication.processEvents()
+    top = tab.mapToScene(tab.boundingRect().topLeft()).y()
+    check("the group with the keyboard is in view", 0 < top < 580 - tab.height())
+    QGuiApplication.quit()
+
+
+load_window = market.load_window
+
+
+def testing(app, qml, context):
+    engine = load_window(app, qml, context)
+    shop, window = context["market"], engine.rootObjects()[0]
+
+    def when_ready():
+        if not shop.ready or shop.checking:
+            return QTimer.singleShot(200, when_ready)
+
+        def go():
+            try:
+                steps(shop, window)
+            except Exception as e:      # say so and stop
+                check(f"the test runs to the end: {e!r}", False)
+                app.quit()
+        QTimer.singleShot(1500, go)
+
+    QTimer.singleShot(200, when_ready)
+    return engine
+
+
+market.load_window = testing
+QTimer.singleShot(60000, lambda: (print("FAIL timed out"), sys.exit(1)))
+market.main()
+sys.exit(1 if failed else 0)

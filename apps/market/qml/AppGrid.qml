@@ -5,14 +5,32 @@ import "../../common/qml"
 GridView {
     id: grid
 
-    readonly property var rows: { win.tick; return market.ready ? market.apps(win.page, win.query) : [] }
+    // Made again when the catalogue changes, not after installing: you keep your place.
+    // Only "Installed" follows what is installed.
+    readonly property var rows: {
+        market.version;
+        if (win.page === "installed") win.tick;
+        return market.ready ? market.apps(win.page, win.query) : [];
+    }
     readonly property int columns: Math.max(2, Math.floor(width / 250))
 
     model: rows
     clip: true
     cellWidth: width / columns
-    cellHeight: Math.max(92, Math.round(74 * theme.textScale) + 18)
+    cellHeight: Math.max(126, Math.round(74 * theme.textScale) + theme.heightCompact + 24)
     boundsBehavior: Flickable.StopAtBounds
+
+    header: Item {
+        width: grid.width
+        height: week.active && week.item ? week.item.height : 0
+        Loader {
+            id: week
+            width: parent.width
+            active: win.page === "picks" && win.query.trim() === ""
+            sourceComponent: WeekCard { width: week.width }
+        }
+    }
+    onRowsChanged: Qt.callLater(positionViewAtBeginning)
 
     delegate: Item {
         id: cell
@@ -40,25 +58,15 @@ GridView {
                 source: cell.modelData.icon
                 name: cell.modelData.name
             }
+            MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: win.open = cell.modelData.package }
             Column {
-                anchors { left: logo.right; leftMargin: 12; right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
+                anchors { left: logo.right; leftMargin: 12; right: parent.right; rightMargin: 12; top: parent.top; topMargin: 10 }
                 spacing: 3
-                Row {
+                Text {
                     width: parent.width
-                    spacing: 6
-                    Text {
-                        width: Math.min(implicitWidth, parent.width - (tick.visible ? tick.width + 6 : 0))
-                        elide: Text.ElideRight
-                        text: cell.modelData.name
-                        font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: win.ink
-                    }
-                    Rectangle {
-                        id: tick
-                        visible: cell.modelData.installed
-                        width: 16; height: 16; radius: theme.radiusSmall; color: theme.soft
-                        anchors.verticalCenter: parent.verticalCenter
-                        Icon { anchors.centerIn: parent; size: 11; stroke: 2.4; color: theme.dark; path: "M5 12.5l4.5 4.5L19 7" }
-                    }
+                    elide: Text.ElideRight
+                    text: cell.modelData.name
+                    font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: win.ink
                 }
                 Text {
                     width: parent.width
@@ -70,7 +78,12 @@ GridView {
                     lineHeight: 1.1
                 }
             }
-            MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: win.open = cell.modelData.package }
+            InstallButton {
+                anchors { right: parent.right; rightMargin: 10; bottom: parent.bottom; bottomMargin: 8 }
+                width: implicitWidth; height: implicitHeight
+                pkg: cell.modelData.package
+                name: cell.modelData.name
+            }
         }
     }
 

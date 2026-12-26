@@ -270,7 +270,10 @@ class Design(QObject):
         self._dark = False
         self._high = False        # Settings → Accessibility → High contrast
         self._palette = themes.palette(THEMES["Lychee"])
+        self._scene = {k: themes.THEMES["Lychee"][k] for k in themes.SCENE}
 
+    # The colours of the landscape of this theme (shell/Landscape.qml)
+    scene = Property("QVariant", lambda self: self._scene, notify=changed)
     isDark = Property(bool, lambda self: self._dark, notify=changed)
     highContrast = Property(bool, lambda self: self._high, notify=changed)
     textScale = Property(float, lambda self: self._text, notify=changed)
@@ -344,6 +347,10 @@ class Theme(Design):
         self._palette = themes.palette({"accent": c["accent"], "dark": c["deep"], "soft": c["soft"]},
                                        self._dark, self._high)
         self._palette.update({k: c[k] for k in ("dark", "soft", "deep")})    # as lychee-theme made them
+        name = c.get("name")
+        look = themes.THEMES.get(name) or themes.load_own().get(name) or themes.THEMES["Lychee"]
+        look = look["night"] if self._dark else look
+        self._scene = {k: look[k] for k in themes.SCENE}
 
 
 # ---- starting an app ----------------------------------------------------------

@@ -8,6 +8,8 @@ Kaupasta saat ohjelmistoja. **Suositellut** on lyhyt lista hyviä sovelluksia; v
 
 Napsauta sovellusta saadaksesi lisätietoja ja sitten **Asenna**. **Avaa** käynnistää asennetun sovelluksen. Asentamiseen tarvitaan internet.
 
+**Suositeltujen** yläosassa on **Viikon sovellus**: joka viikko eri. Kortin painikkeella asennat tai avaat sovelluksen heti.
+
 ## Sovelluksen poistaminen
 <!-- pages: installed -->
 **Asennetut**-kohdassa ovat Kaupan kautta lisätyt sovellukset. Avaa yksi, napsauta **Poista** ja vahvista **Poistetaanko varmasti?**.
@@ -18,8 +20,8 @@ Tässä on kaikki päivitettävä: sovelluksesi, järjestelmä, Lychee Desktop j
 
 ![Päivitykset-sivu](images/updates.png)
 
-- **Päivitä kaikki** asentaa kaiken. **Päivitä sovellukset** ja **Päivitä järjestelmä** tekevät vain toisen osan.
-- **Asenna päivitykset automaattisesti** tekee sen päivittäin taustalla. Käynnistyslatain päivittyy vain valinnalla *Päivitä kaikki* tai *Päivitä järjestelmä*.
+- **Päivitä kaikki** asentaa kaiken.
+- **Asenna päivitykset automaattisesti** tekee sen päivittäin taustalla. Käynnistyslatain päivittyy vain valinnalla *Päivitä kaikki*.
 - Joskus Kauppa pyytää **käynnistämään tietokoneen uudelleen** viimeistelyä varten.
 - Jos tietokone unohtaa muutokset joka käynnistyksessä (Asetukset → Käynnistys ja nopeus), päivitykset odottavat, kunnes poistat sen käytöstä.
 

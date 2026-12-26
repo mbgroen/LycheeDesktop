@@ -2,6 +2,7 @@
 import importlib.machinery
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -105,5 +106,23 @@ except SystemExit:
 check("notes that it failed", json.loads(Path(helper.LAST).read_text())["ok"], False)
 market.subprocess.run = real_run
 check("Market reads the note", market.automatic_updates()["last"]["ok"], False)
+
+# The app of the week: not installed yet, another one every week, and it stays when installed
+picks = ["a", "b", "c"]
+check("app of the week is not installed yet", market.week_pick(picks, {"a": "1"}, {}, 0), "b")
+check("another one the next week", market.week_pick(picks, {"a": "1"}, {}, 1), "c")
+check("stays after installing it", market.week_pick(picks, {"a": "1", "b": "1"}, {"week": 0, "package": "b"}, 0), "b")
+check("all installed: still one", market.week_pick(picks, {"a": 1, "b": 1, "c": 1}, {}, 4), "b")
+check("no picks: none", market.week_pick([], {}, {}, 4), "")
+
+# The kept list of apps is found again (it was not: tuples became lists)
+market.CACHE, market.CATALOGUE = tmp / "cache", tmp / "catalogue"
+market.CACHE.mkdir(), market.CATALOGUE.mkdir()
+(market.CATALOGUE / "x.yml.gz").touch()
+(market.CACHE / "market-catalogue.json").write_text(json.dumps({"key": market.catalogue_key(["en"]), "apps": []}))
+check("kept list is still right", market.kept_catalogue(["en"]), ([], True))
+os.utime(market.CATALOGUE / "x.yml.gz", (1, 1))
+check("kept list is shown while it is read again", market.kept_catalogue(["en"]), ([], False))
+check("not another language", market.kept_catalogue(["nl"]), (None, False))
 
 sys.exit(1 if failed else 0)

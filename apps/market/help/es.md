@@ -8,6 +8,8 @@ En Tienda consigues programas para tu ordenador. **Recomendadas** es una lista c
 
 Haz clic en una app para leer sobre ella y luego en **Instalar**. **Abrir** inicia una app instalada. Para instalar hace falta conexión a internet.
 
+Arriba en **Recomendadas** está la **Aplicación de la semana**: cada semana una distinta. Con el botón de una tarjeta instalas o abres una app directamente.
+
 ## Quitar una app
 <!-- pages: installed -->
 En **Instaladas** están las apps que has añadido con Tienda. Abre una y haz clic en **Quitar**, y luego en **¿Seguro que quitar?** para confirmar.
@@ -18,8 +20,8 @@ Todo lo que se puede actualizar está aquí: tus apps, el sistema, Lychee Deskto
 
 ![La página de actualizaciones](images/updates.png)
 
-- **Actualizar todo** lo instala todo. **Actualizar aplicaciones** y **Actualizar sistema** hacen solo una de las dos.
-- **Instalar actualizaciones automáticamente** lo hace cada día en segundo plano. El cargador de arranque solo se actualiza con *Actualizar todo* o *Actualizar sistema*.
+- **Actualizar todo** lo instala todo.
+- **Instalar actualizaciones automáticamente** lo hace cada día en segundo plano. El cargador de arranque solo se actualiza con *Actualizar todo*.
 - A veces Tienda te pide **reiniciar el ordenador** para terminar.
 - Si el ordenador olvida los cambios en cada reinicio (Ajustes → Arranque y velocidad), las actualizaciones esperan hasta que lo desactives.
 

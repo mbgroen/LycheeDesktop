@@ -8,6 +8,8 @@ Nel Negozio trovi il software per il computer. **Consigliate** è un breve elenc
 
 Clicca un'app per leggerne, poi **Installa**. **Apri** avvia un'app installata. Per installare serve Internet.
 
+In cima ai **Consigliati** c’è l’**App della settimana**: ogni settimana una diversa. Con il pulsante su una scheda installi o apri subito un’app.
+
 ## Rimuovere un'app
 <!-- pages: installed -->
 In **Installate** ci sono le app aggiunte con il Negozio. Aprine una, clicca **Rimuovi**, poi **Rimuovere davvero?** per confermare.
@@ -18,8 +20,8 @@ Tutto ciò che si può aggiornare è qui: le app, il sistema, Lychee Desktop e i
 
 ![La pagina Aggiornamenti](images/updates.png)
 
-- **Aggiorna tutto** installa tutto. **Aggiorna applicazioni** e **Aggiorna sistema** fanno solo una delle due.
-- **Installa aggiornamenti automaticamente** lo fa ogni giorno in background. Il bootloader si aggiorna solo con *Aggiorna tutto* o *Aggiorna sistema*.
+- **Aggiorna tutto** installa tutto.
+- **Installa aggiornamenti automaticamente** lo fa ogni giorno in background. Il bootloader si aggiorna solo con *Aggiorna tutto*.
 - A volte il Negozio chiede di **riavviare il computer** per completare.
 - Se il computer dimentica le modifiche a ogni riavvio (Impostazioni → Avvio e velocità), gli aggiornamenti aspettano finché non lo disattivi.
 

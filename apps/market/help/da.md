@@ -8,6 +8,8 @@ Butik er stedet for ny software. **Anbefalet** er en kort liste med gode program
 
 Klik på et program for at læse mere, og så på **Installer**. **Åbn** starter et installeret program. Installation kræver internet.
 
+Øverst i **Anbefalede** står **Ugens app**: en ny hver uge. Med knappen på et kort installerer eller åbner du en app med det samme.
+
 ## Fjern et program
 <!-- pages: installed -->
 Under **Installeret** står de programmer, du har tilføjet med Butik. Åbn et, klik på **Fjern** og så på **Virkelig fjerne?** for at bekræfte.
@@ -18,8 +20,8 @@ Alt, der kan opdateres, står her: dine programmer, systemet, Lychee Desktop og 
 
 ![Siden Opdateringer](images/updates.png)
 
-- **Opdater alt** installerer alt. **Opdater programmer** og **Opdater systemet** tager kun den ene del.
-- **Installer opdateringer automatisk** gør det hver dag i baggrunden. Bootloaderen opdateres kun med *Opdater alt* eller *Opdater systemet*.
+- **Opdater alt** installerer alt.
+- **Installer opdateringer automatisk** gør det hver dag i baggrunden. Bootloaderen opdateres kun med *Opdater alt*.
 - Somme tider beder Butik dig **genstarte computeren** for at afslutte.
 - Glemmer computeren ændringer ved hver genstart (Indstillinger → Start og hastighed), venter opdateringerne, til du slår det fra.
 

@@ -57,8 +57,21 @@ AppWindow {
         width: Math.round(240 * Math.max(1, theme.textScale))
         color: "transparent"      // the list lies on the window, only the page is a card
 
+        // It scrolls when the groups do not all fit (a small screen, large letters)
+        Flickable {
+            id: groups
+            anchors { top: parent.top; left: parent.left; right: parent.right; bottom: advancedBox.top; margins: 10 }
+            contentHeight: list.height
+            clip: true
+            boundsBehavior: Flickable.StopAtBounds
+            function show(item) {       // the one with the keyboard stays in view
+                if (item.y < contentY) contentY = item.y;
+                else if (item.y + item.height > contentY + height) contentY = item.y + item.height - height;
+            }
+
         Column {
-            anchors { top: parent.top; left: parent.left; right: parent.right; margins: 10 }
+            id: list
+            width: groups.width
             spacing: 2
 
             Repeater {
@@ -70,6 +83,7 @@ AppWindow {
                     height: theme.heightControl
                     radius: theme.radiusControl
                     activeFocusOnTab: true
+                    onActiveFocusChanged: if (activeFocus) groups.show(this)
                     Accessible.role: Accessible.PageTab
                     Accessible.name: modelData.label
                     Accessible.selected: chosen
@@ -103,15 +117,18 @@ AppWindow {
                 }
             }
         }
+        }
 
         // Advanced: every package, also the ones that are not apps
         Rectangle {
+            id: advancedBox
             anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 10 }
-            height: 52
+            height: Math.max(52, advancedWords.implicitHeight + 12)
             radius: theme.radiusControl
             color: theme.card
             border.color: win.line
             Column {
+                id: advancedWords
                 anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
                 Text { text: qsTr("Advanced"); font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: win.ink }
                 Text { text: qsTr("Show all packages"); font.family: "Inter"; font.pixelSize: theme.textSmall; color: win.muted }
@@ -157,7 +174,8 @@ AppWindow {
             id: search
             visible: win.page !== "updates"
             anchors { right: help.left; rightMargin: 12; verticalCenter: title.verticalCenter }
-            width: 300; height: theme.heightControl; radius: theme.radiusControl
+            width: Math.min(300, main.width - title.x - title.implicitWidth - help.width - 56)
+            height: theme.heightControl; radius: theme.radiusControl
             color: theme.field
             border.color: field.activeFocus ? theme.accent : "transparent"
             border.width: 1.5
