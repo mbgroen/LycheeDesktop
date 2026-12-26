@@ -12,6 +12,8 @@ Rectangle {
     implicitHeight: col.implicitHeight + 24
     radius: Theme.radiusCard
     color: Theme.subtle
+    border.width: Theme.contrast ? 1 : 0
+    border.color: Theme.line
 
     Column {
         id: col

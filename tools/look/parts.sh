@@ -26,8 +26,8 @@ dark3) dark; app dark-drives 6 python3 -B $there/pretend.py $code; app dark-back
   mkdir -p $HOME/Documents/School $HOME/Music $HOME/Pictures; GDK_BACKEND=wayland app dark-files 7 nemo $HOME; comp dark-compass; quick dark-quick; ipc calendar toggle; sleep 2; grab dark-calendar; stop ;;
 st1) start; for p in shortcuts system about; do set_ st $p; done; ipc power button; sleep 2; grab st-power; key Escape; sleep 1
   notify-send -a Market "Updates are ready" "5 apps can be updated."; notify-send -u critical -a Drives "Take the drive out safely" "HOLIDAY is still busy."; sleep 2; grab st-notify; quick st-notiflist; stop ;;
-st2) start; ipc quickpanel open; sleep 2; for w in remote sound bluetooth; do ipc quickpanel $w; sleep 2; grab st-quick-$w; ipc quickpanel $w; sleep 1; done; ipc quickpanel close; sleep 1
-  for t in zzzz wifi; do ipc shelf type $t; sleep 2; grab st-shelf-$t; done; ipc shelf type ""; sleep 1; ipc compass open; sleep 1; timeout 3 wtype printer; sleep 2; grab st-compass-printer; ipc compass close; app st-backup-none 6 python3 -B $A/backup/backup.py; stop ;;
+st2) start; ipc quickpanel open; sleep 2; for w in wifi bluetooth sound computer remote power; do ipc quickpanel page $w; sleep 2; grab st-quick-$w; done; ipc quickpanel close; sleep 1
+  for t in zzzz printer; do ipc compass search $t; sleep 2; grab st-compass-$t; ipc compass close; sleep 1; done; app st-backup-none 6 python3 -B $A/backup/backup.py; stop ;;
 st3) start; python3 -B $A/market/market.py >/dev/null 2>&1 & p=$!; sleep 22; timeout 3 wtype qwxyz; sleep 3; grab st-market-none; key BackSpace BackSpace BackSpace BackSpace BackSpace; timeout 3 wtype audacity; sleep 3; grab st-market-search; key Tab Return; sleep 3; grab st-market-details; kill $p; sleep 1; app st-music-lib 9 python3 -B $A/music/music.py --library; stop ;;
 st4) start; app st-pilab-if 6 python3 -B $A/pilab/pilab.py --interfaces; app st-chromium 16 chromium --ozone-platform=wayland --no-first-run --disable-gpu --user-data-dir=$HOME/chr about:blank; app st-terminal 5 lxterminal; stop ;;
 big) echo 1.5 > $HOME/.config/lychee/text-size; start; for p in overview network appearance; do set_ big $p; done; app big-market 14 python3 -B $A/market/market.py; quick big-quick; comp big-compass; stop ;;
@@ -35,6 +35,8 @@ hc) echo '{"highContrast": true}' > $HOME/.config/lychee/accessibility.json; sta
 de1) start; for p in overview network appearance boot power input access; do set_ de $p; done; stop ;;
 de2) start; app de-market 14 python3 -B $there/docs-market.py $code; app de-backup 6 python3 -B $there/docs-backup.py $code home; quick de-quick; comp de-compass; stop ;;
 small) start; grab small-desktop; for p in overview network; do set_ small $p; done; app small-market 14 python3 -B $A/market/market.py; quick small-quick; comp small-compass; stop ;;
+q1) start; for t in Kiwi Blueberry; do ipc theme set $t; sleep 3; quick q-$t; done; ipc theme mode dark; sleep 3; quick q-Blueberry-dark; ipc theme set Orange; sleep 3; quick q-Orange-dark; stop ;;
+q2) echo '{"highContrast": true}' > $HOME/.config/lychee/accessibility.json; echo 1.5 > $HOME/.config/lychee/text-size; start; quick q-hc-big; for w in computer remote power; do ipc quickpanel open; ipc quickpanel page $w; sleep 2; grab q-hc-big-$w; ipc quickpanel close; done; stop ;;
 l1) start; for p in overview appearance screens power notifications sound bluetooth; do set_ l $p; done; stop ;;
 l2) start; for p in accessibility region defaults boot performance network vpn; do set_ l $p; done; stop ;;
 l3) start; for p in firewall access printers users theme-editor input; do set_ l $p; done; stop ;;

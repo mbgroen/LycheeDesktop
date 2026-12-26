@@ -4,11 +4,10 @@ import QtQuick
 //
 // - "on": the feature is on. Shown calmly: a soft tint and a coloured icon,
 //   so a whole panel of things that are on does not look like a warning.
-// - "expandable": a click opens more below the tile (a list with its own
-//   switches) instead of switching it directly. That way you cannot turn
+// - "expandable": a click opens a page of its own (a list, with the switch
+//   at its top) instead of switching it directly. That way you cannot turn
 //   Wi-Fi off by accident while you are connected over it.
-// - "expanded": that list is open. The tile gets a coloured border and the
-//   arrow points down, so you can see which part you are working in.
+// - "low": less high, for a small screen.
 Rectangle {
     id: root
 
@@ -17,7 +16,7 @@ Rectangle {
     property string subtitle
     property bool on: false
     property bool expandable: false
-    property bool expanded: false
+    property bool low: false
     signal toggled()
     signal expand()
     function press() { if (expandable) expand(); else toggled(); }
@@ -30,25 +29,26 @@ Rectangle {
     Keys.onReturnPressed: root.press()
     FocusRing {}
 
-    implicitHeight: 64
+    implicitHeight: Math.max(low ? 56 : 68, words.implicitHeight + 18)
     radius: Theme.radiusCard
     color: mouse.containsMouse ? (on ? Qt.darker(Theme.accentSoft, 1.04) : Theme.hover)
                                : (on ? Theme.accentSoft : Theme.subtle)
-    border.width: expanded ? 2 : 0
-    border.color: Theme.accent
+    border.width: Theme.contrast ? 1 : 0
+    border.color: Theme.line
     Behavior on color { ColorAnimation { duration: Theme.fast } }
 
     Rectangle {
         x: 12; anchors.verticalCenter: parent.verticalCenter
-        width: 36; height: 36; radius: Theme.radiusPanel
+        width: root.low ? 36 : 40; height: width; radius: height / 2
         color: root.on ? Theme.accent : Theme.card
         Behavior on color { ColorAnimation { duration: Theme.fast } }
-        Icon { anchors.centerIn: parent; path: root.icon; size: 18; color: root.on ? "white" : Theme.ink }
+        Icon { anchors.centerIn: parent; path: root.icon; size: 20; color: root.on ? "white" : Theme.ink }
     }
 
     Column {
-        x: 58; anchors.verticalCenter: parent.verticalCenter
-        width: parent.width - x - (root.expandable ? 30 : 12)
+        id: words
+        x: root.low ? 58 : 62; anchors.verticalCenter: parent.verticalCenter
+        width: parent.width - x - (root.expandable ? 28 : 10)
         Text {
             // a long name in some languages gets a bit smaller before it is cut off
             width: parent.width; elide: Text.ElideRight
@@ -65,14 +65,11 @@ Rectangle {
         }
     }
 
-    // Arrow: points right when closed, down when open.
     Icon {
         visible: root.expandable
-        anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
+        anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
         path: Icons.chevron; size: 16
-        color: root.expanded ? Theme.accent : Theme.inkMuted
-        rotation: root.expanded ? 90 : 0
-        Behavior on rotation { NumberAnimation { duration: Theme.fast } }
+        color: root.on ? Theme.accentDark : Theme.inkMuted
     }
 
     MouseArea {

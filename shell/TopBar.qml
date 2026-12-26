@@ -3,7 +3,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 
-// The top of the screen: three floating pills instead of a full menu bar.
+// The top of the screen: three calm floating pills instead of a full menu bar.
 // Left: the Lychee Desktop button. Middle: date and time. Right: status.
 PanelWindow {
     id: root
@@ -19,7 +19,6 @@ PanelWindow {
     // Left: logo. A click opens Compass (search and launch).
     Pill {
         anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
-        padding: 12
         clickable: true
         name: "Compass"
         onClicked: ShellState.toggleCompass()
@@ -45,7 +44,6 @@ PanelWindow {
             color: Theme.ink
             anchors.verticalCenter: parent.verticalCenter
         }
-        Rectangle { width: 4; height: 4; radius: 2; color: Theme.inkMuted; anchors.verticalCenter: parent.verticalCenter }
         Text {
             text: Formats.time(clock.date)
             font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.DemiBold }
@@ -60,7 +58,6 @@ PanelWindow {
     Pill {   // shows or hides the on-screen keyboard, while that is on (Settings → Accessibility)
         visible: Accessibility.keyboard
         anchors { right: status.left; rightMargin: 8; verticalCenter: parent.verticalCenter }
-        padding: 12
         clickable: true
         name: I18n.tr("On-screen keyboard")
         onClicked: Accessibility.toggleKeyboard()
@@ -70,7 +67,6 @@ PanelWindow {
         id: status
         name: ["temp", "wifi"].concat(Vpn.connected ? ["vpn"] : [], ["sound"], Battery.available ? ["battery"] : [], ["notifications"]).map(k => root.hintText(k)).join(", ")
         anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
-        padding: 12
         clickable: true
         color: ShellState.quickOpen ? Theme.card : (hovered ? Theme.glassHover : Theme.glass)
         onClicked: {
@@ -85,9 +81,9 @@ PanelWindow {
         Row {   // updates are waiting (only then): a click here opens Market
             id: updates
             visible: SoftwareUpdates.count > 0
-            spacing: 3
+            spacing: 4
             anchors.verticalCenter: parent.verticalCenter
-            Icon { path: Icons.download; color: Theme.accentDark; size: 16; stroke: 2 }
+            Icon { path: Icons.download; color: Theme.accentDark; size: 17; stroke: 2 }
             Text {
                 text: SoftwareUpdates.count
                 font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.DemiBold }
@@ -98,10 +94,10 @@ PanelWindow {
         Row {
             id: temp
             visible: Computer.sensor !== "" || Health.level > 0
-            spacing: 3
+            spacing: 4
             anchors.verticalCenter: parent.verticalCenter
-            readonly property color tint: Health.level === 2 ? Theme.danger : Health.level === 1 ? Theme.warn : Theme.accentDark
-            Icon { path: Health.level > 0 ? Icons.warning : Icons.thermometer; color: parent.tint; size: 16 }
+            readonly property color tint: Health.level === 2 ? Theme.danger : Health.level === 1 ? Theme.warn : Theme.ink
+            Icon { path: Health.level > 0 ? Icons.warning : Icons.thermometer; color: parent.tint; size: 17 }
             Text {
                 visible: Computer.sensor !== ""
                 text: SystemInfo.temperature + "°"
@@ -150,7 +146,7 @@ PanelWindow {
         Row {   // only with a battery
             id: battery
             visible: Battery.available
-            spacing: 3
+            spacing: 4
             anchors.verticalCenter: parent.verticalCenter
             readonly property color tint: Battery.level === 2 ? Theme.danger : Battery.level === 1 ? Theme.warn : Theme.ink
             BatteryIcon { color: parent.tint }

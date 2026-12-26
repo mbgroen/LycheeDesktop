@@ -83,7 +83,6 @@
   "Press Enter to copy the result.": "Trykk Enter for å kopiere resultatet.",
   "Processor": "Prosessor",
   "Quiet": "Stille",
-  "Remote": "Ekstern",
   "Remote access": "Fjerntilgang",
   "Restart": "Start på nytt",
   "Restart the computer?": "Starte datamaskinen på nytt?",
@@ -174,7 +173,6 @@
   "weak signal": "svakt signal",
   "web internet browser chromium": "nett internett nettleser chromium",
   "wk": "uke",
-  "Open in Compass": "Åpne i Kompass",
   "Market": "Butikk",
   "apps install software market store packages updates": "apper installere programvare butikk pakker oppdateringer",
   "Mail": "E-post",
@@ -289,5 +287,13 @@
   "Archive manager": "Arkivbehandler",
   "archive zip unzip pack unpack extract compress tar 7z rar file roller": "arkiv zip pakke pakke ut komprimere",
   "Task manager": "Oppgavebehandler",
-  "task manager processes running apps stop busy memory processor lxtask": "oppgavebehandler prosesser kjørende apper stoppe minne prosessor"
+  "task manager processes running apps stop busy memory processor lxtask": "oppgavebehandler prosesser kjørende apper stoppe minne prosessor",
+  "This computer": "Denne datamaskinen",
+  "Good morning": "God morgen",
+  "Good afternoon": "God ettermiddag",
+  "Good evening": "God kveld",
+  "Everything works well": "Alt fungerer bra",
+  "Back": "Tilbake",
+  "This computer is fine": "Denne datamaskinen er i orden",
+  "Turn off…": "Slå av…"
 }

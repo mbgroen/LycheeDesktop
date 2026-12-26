@@ -83,7 +83,6 @@
   "Press Enter to copy the result.": "Kopioi tulos painamalla Enter.",
   "Processor": "Suoritin",
   "Quiet": "Hiljainen",
-  "Remote": "Etä",
   "Remote access": "Etäkäyttö",
   "Restart": "Käynnistä uudelleen",
   "Restart the computer?": "Käynnistetäänkö tietokone uudelleen?",
@@ -174,7 +173,6 @@
   "weak signal": "heikko signaali",
   "web internet browser chromium": "verkko internet selain chromium",
   "wk": "vk",
-  "Open in Compass": "Avaa Kompassissa",
   "Market": "Kauppa",
   "apps install software market store packages updates": "sovellukset asennus ohjelmisto kauppa paketit päivitykset",
   "Mail": "Sähköposti",
@@ -289,5 +287,13 @@
   "Archive manager": "Pakettien käsittely",
   "archive zip unzip pack unpack extract compress tar 7z rar file roller": "paketti zip pakkaa pura arkisto",
   "Task manager": "Tehtävienhallinta",
-  "task manager processes running apps stop busy memory processor lxtask": "tehtävienhallinta prosessit käynnissä sovellukset lopeta muisti suoritin"
+  "task manager processes running apps stop busy memory processor lxtask": "tehtävienhallinta prosessit käynnissä sovellukset lopeta muisti suoritin",
+  "This computer": "Tämä tietokone",
+  "Good morning": "Hyvää huomenta",
+  "Good afternoon": "Hyvää iltapäivää",
+  "Good evening": "Hyvää iltaa",
+  "Everything works well": "Kaikki toimii hyvin",
+  "Back": "Takaisin",
+  "This computer is fine": "Tämä tietokone on kunnossa",
+  "Turn off…": "Sammuta…"
 }

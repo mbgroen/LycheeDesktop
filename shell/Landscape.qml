@@ -13,6 +13,7 @@ Item {
     property var colors: ({ sky1: "#FBEDE8", sky2: "#F2D4DA", sky3: "#DCC6D8", sun: "#FFF6F2",
                             hill1: "#E7A9B8", hill2: "#C86A85", hill3: "#7E2E4A" })
     property bool night: false
+    property bool hills: true          // the quick panel shows only the sky
     property bool detailed: true       // small pictures leave the stars and clouds out
     property int fade: 0               // milliseconds to change to other colours
     clip: true
@@ -154,25 +155,29 @@ Item {
         }
 
         Hill {   // far away, almost the colour of the sky
+            visible: root.hills
             ridge: 415; depth: 150; haze: 0.6
             tint: root.mix(root.hill1, root.sky2, root.night ? 0.55 : 0.58)
             path: "M0 470 C120 430 210 400 330 440 S520 520 660 470 S860 400 980 440 S1220 500 1440 410 V900 H0 Z"
         }
         Hill {
+            visible: root.hills
             ridge: 445; depth: 210; haze: 0.45
             tint: root.hill1
             path: "M0 560 C240 470 420 520 640 480 S1080 400 1440 470 V900 H0 Z"
         }
         Hill {
+            visible: root.hills
             ridge: 565; depth: 210; haze: 0.30
             tint: root.hill2; light: root.hill1; mist: root.hill1
             path: "M0 650 C300 580 520 640 760 600 S1200 540 1440 600 V900 H0 Z"
         }
         // Three small trees on the ridge of the middle hill, a little darker than the hill
-        Tree { x: 196; y: 624; scale: 0.42; tint: root.mix(root.hill2, root.hill3, 0.38) }
-        Tree { x: 226; y: 624; scale: 0.30; tint: root.mix(root.hill2, root.hill3, 0.30) }
-        Tree { x: 884; y: 587; scale: 0.34; tint: root.mix(root.hill2, root.hill3, 0.32) }
+        Tree { visible: root.hills; x: 196; y: 624; scale: 0.42; tint: root.mix(root.hill2, root.hill3, 0.38) }
+        Tree { visible: root.hills; x: 226; y: 624; scale: 0.30; tint: root.mix(root.hill2, root.hill3, 0.30) }
+        Tree { visible: root.hills; x: 884; y: 587; scale: 0.34; tint: root.mix(root.hill2, root.hill3, 0.32) }
         Hill {
+            visible: root.hills
             ridge: 690; depth: 210; haze: 0.45
             tint: root.hill3; light: root.hill2; mist: root.mix(root.hill3, Qt.rgba(0, 0, 0, 1), 0.35)
             path: "M0 760 C260 700 560 760 860 720 S1240 680 1440 720 V900 H0 Z"

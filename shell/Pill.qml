@@ -5,7 +5,7 @@ Rectangle {
     id: root
 
     default property alias content: row.data
-    property int padding: 14
+    property int padding: 16
     signal clicked()
     signal wheeled(real steps, real x, real y)   // mouse wheel; x/y in the pill
     readonly property real mouseX: mouse.mouseX
@@ -17,7 +17,7 @@ Rectangle {
     Accessible.onPressAction: if (clickable) root.clicked()
     readonly property bool hovered: mouse.containsMouse
 
-    implicitHeight: 34
+    implicitHeight: 36
     implicitWidth: row.implicitWidth + padding * 2
     radius: height / 2
     color: mouse.containsMouse && clickable ? Theme.glassHover : Theme.glass
@@ -31,7 +31,7 @@ Rectangle {
     Row {
         id: row
         anchors.centerIn: parent
-        spacing: 10
+        spacing: 12
     }
 
     MouseArea {

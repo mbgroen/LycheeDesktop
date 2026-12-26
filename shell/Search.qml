@@ -3,7 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 
-// Searching for Compass and the search field in the shelf: apps, sums and
+// Searching for Compass: apps, sums and
 // actions. search(text) gives a list of results; each has run().
 Singleton {
     id: root

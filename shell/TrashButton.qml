@@ -48,21 +48,7 @@ Item {
         }
     }
 
-    // Label above the tile on hover
-    Rectangle {
-        visible: mouse.containsMouse && !root.menuOpen
-        anchors { horizontalCenter: tile.horizontalCenter; bottom: tile.top; bottomMargin: 8 }
-        width: label.implicitWidth + 16; height: 24; radius: Theme.radiusSmall
-        color: Theme.glassHover
-        border.color: Theme.glassBorder
-        Text {
-            id: label
-            anchors.centerIn: parent
-            text: I18n.tr("Wastebasket")
-            color: Theme.labelInk
-            font { family: Theme.font; pixelSize: Theme.textHint; weight: Font.Medium }
-        }
-    }
+    DockLabel { shown: mouse.containsMouse && !root.menuOpen; above: tile; text: I18n.tr("Wastebasket") }
 
     MouseArea {
         id: mouse

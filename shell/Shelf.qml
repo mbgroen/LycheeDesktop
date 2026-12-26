@@ -2,7 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 
-// The Dock at the bottom: a search field, the apps you keep there and the other open apps.
+// The Dock at the bottom: the search button (Compass), the apps you keep there and the other open apps.
 // Right click an app for its menu; drag an app to give it another place.
 PanelWindow {
     id: root
@@ -19,10 +19,7 @@ PanelWindow {
 
     // Only the shelf itself catches the mouse, not the empty space above it.
     mask: Region { item: shelf; regions: [ Region { item: menu.visible ? menu : null } ] }
-    // The search field takes the keyboard when you click it
-    WlrLayershell.keyboardFocus: letGo ? WlrKeyboardFocus.None : WlrKeyboardFocus.OnDemand
-    property bool letGo: false
-    Timer { id: regain; interval: 150; onTriggered: root.letGo = false }
+    WlrLayershell.keyboardFocus: WlrKeyboardFocus.None      // the keyboard stays in your window
 
     // The app ids of open windows that no pinned app matches, one per app
     readonly property var pinnedIds: {
@@ -74,32 +71,13 @@ PanelWindow {
 
     Component.onCompleted: { ShellState.shelfWidth = Qt.binding(() => shelf.width); ShellState.shelfHeight = Qt.binding(() => shelf.height); }
 
-    // Empty the field and give the keyboard back to the windows
-    function stop() {
-        input.text = "";
-        ShellState.shelfQuery = "";
-        letGo = true;
-        regain.restart();
-    }
-    function start(item) {
-        if (!item) return;
-        stop();
-        item.run();
-    }
-    function typeForTest(text) { input.text = text; }   // see the "shelf" IPC in shell.qml
-    function toCompass() {
-        const text = input.text;
-        stop();
-        ShellState.openCompassWith(text);
-    }
-
     Shadow { target: shelf }
     Rectangle {
         id: shelf
         anchors { bottom: parent.bottom; bottomMargin: root.below; horizontalCenter: parent.horizontalCenter }
-        width: content.implicitWidth + 24
+        width: content.implicitWidth + 30
         height: 74
-        radius: Theme.radiusPanel
+        radius: height / 2
         color: Theme.glass
         border.color: Theme.glassBorder
 
@@ -108,82 +86,24 @@ PanelWindow {
             anchors.centerIn: parent
             spacing: 10
 
-            // Search field: type to search right here (the results appear above
-            // the shelf), or open Compass with the button on the right.
-            Rectangle {
-                id: field
-                width: 270; height: 50; radius: Theme.radiusCard
-                anchors.verticalCenter: parent.verticalCenter
-                color: Qt.rgba(Theme.card.r, Theme.card.g, Theme.card.b, input.activeFocus ? 1 : 0.85)
-                border.color: input.activeFocus ? Theme.accent : (fieldMouse.containsMouse ? Theme.accent : "transparent")
-                border.width: input.activeFocus ? 2 : 1.5
-
-                MouseArea {
-                    id: fieldMouse
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    cursorShape: Qt.IBeamCursor
-                    onClicked: input.forceActiveFocus()
-                }
-                // The magnifying glass only shows that this is a search field
-                Icon {
-                    id: glass
-                    x: 14; anchors.verticalCenter: parent.verticalCenter
-                    path: Icons.search; size: 18
-                    color: input.activeFocus ? Theme.accent : Theme.inkMuted
-                }
-                TextInput {
-                    id: input
-                    anchors { left: glass.right; leftMargin: 10; right: toCompass.left; rightMargin: 6; verticalCenter: parent.verticalCenter }
-                    font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.Medium }
-                    color: Theme.ink
-                    selectionColor: Theme.accentSoft
-                    selectedTextColor: Theme.ink
-                    clip: true
-                    onTextChanged: { ShellState.shelfQuery = text; ShellState.shelfCurrent = 0; }
-                    onActiveFocusChanged: if (!activeFocus) forget.restart()
-                    Connections {   // after a result was started from the list above the shelf
-                        target: ShellState
-                        function onShelfStop() { root.stop(); }
-                        function onShelfType(text) { root.typeForTest(text); }
-                    }
-                    Text {
-                        visible: input.text === ""
-                        text: I18n.tr("Search or browse apps")
-                        color: Theme.inkMuted
-                        font: input.font
-                        anchors.verticalCenter: parent.verticalCenter
-                    }
-                    Keys.onPressed: event => {
-                        const n = Math.min(ShellState.shelfResults.length, 6);
-                        if (event.key === Qt.Key_Escape) { root.stop(); event.accepted = true; }
-                        else if (event.key === Qt.Key_Down) { if (n) ShellState.shelfCurrent = (ShellState.shelfCurrent + 1) % n; event.accepted = true; }
-                        else if (event.key === Qt.Key_Up) { if (n) ShellState.shelfCurrent = (ShellState.shelfCurrent - 1 + n) % n; event.accepted = true; }
-                        else if (event.key === Qt.Key_Tab) { root.toCompass(); event.accepted = true; }
-                        else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
-                            if (input.text.trim() === "") root.toCompass();
-                            else root.start(ShellState.shelfResults[ShellState.shelfCurrent]);
-                            event.accepted = true;
-                        }
-                    }
-                }
-                // Opens Compass, with what you typed: a coloured button like the
-                // app icons, so it is easy to see where all the apps are
+            // Opens Compass, where you can type at once
+            Item {
+                id: search
+                width: 54; height: 64
+                Accessible.role: Accessible.Button
+                Accessible.name: I18n.tr("Search or browse apps")
+                Accessible.onPressAction: ShellState.toggleCompass()
                 Rectangle {
-                    id: toCompass
-                    anchors { right: parent.right; rightMargin: 7; verticalCenter: parent.verticalCenter }
-                    width: 36; height: 36; radius: Theme.radiusControl
-                    color: compassMouse.containsMouse ? Theme.accentDeep : Theme.accent
-                    Icon { anchors.centerIn: parent; path: Icons.compass; size: 20; color: "white" }
-                    MouseArea {
-                        id: compassMouse
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: root.toCompass()
-                    }
+                    id: round
+                    width: 54; height: 54; radius: height / 2
+                    y: searchMouse.containsMouse ? 1 : 5
+                    Behavior on y { NumberAnimation { duration: Theme.fast; easing.type: Easing.OutCubic } }
+                    color: searchMouse.containsMouse ? Theme.accentDeep : Theme.accent
+                    Behavior on color { ColorAnimation { duration: Theme.fast } }
+                    Icon { anchors.horizontalCenter: parent.horizontalCenter; path: Icons.search; size: 24; stroke: 2; color: "white" }
                 }
-                Timer { id: forget; interval: 250; onTriggered: if (!input.activeFocus) root.stop() }
+                DockLabel { shown: searchMouse.containsMouse; above: round; text: I18n.tr("Search or browse apps") }
+                MouseArea { id: searchMouse; anchors.fill: round; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: ShellState.toggleCompass() }
             }
 
             Rectangle { width: 1; height: 40; color: Qt.rgba(Theme.ink.r, Theme.ink.g, Theme.ink.b, 0.15); anchors.verticalCenter: parent.verticalCenter }

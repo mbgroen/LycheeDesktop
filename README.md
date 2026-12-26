@@ -22,11 +22,11 @@ A top bar with the date and the state of the Pi, and the Dock at the bottom. The
 
 ### Compass and the Dock
 
-The Dock holds your favourite apps and the apps that are open. Right-click an app to keep it in the Dock or take it out, and drag apps to change their order; Settings → Appearance puts back the standard apps. Type in the Dock's search field and the best results appear right above it; **Compass** opens with the coloured compass button in that field, the Lychee logo or **Super+Space**. Compass shows all apps and has a **Settings** button next to its search field. Chips show one category (Internet, Office, Games…), and it finds apps, works out sums like `12*7` and runs actions such as changing the theme or taking a screenshot.
+The Dock holds your favourite apps and the apps that are open. Right-click an app to keep it in the Dock or take it out, and drag apps to change their order; Settings → Appearance puts back the standard apps. The round search button at the start of the Dock opens **Compass**, and so do the Lychee logo and **Super+Space**; you can type at once. Compass shows all apps and has a **Settings** button next to its search field. Chips show one category (Internet, Office, Games…), and it finds apps, works out sums like `12*7` and runs actions such as changing the theme or taking a screenshot.
 
-| Compass | Searching from the Dock |
+| Compass | Searching |
 |---|---|
-| ![Compass](docs/screenshots/compass.png) | ![Search results above the Dock](docs/screenshots/shelf-search.png) |
+| ![Compass](docs/screenshots/compass.png) | ![Searching in Compass](docs/screenshots/compass-search.png) |
 
 ### Files
 
@@ -36,11 +36,15 @@ Your folders, drives and network, in the colours of your theme. Press **F3** for
 
 ### Calendar and the quick panel
 
-Click the clock for a calendar with week numbers and the time settings; a click on a day opens Calendar on that day. A 24 or 12-hour clock and the day your week starts on are in Settings → Language and region. The pill at the top right opens the **quick panel**: Wi-Fi, Do not disturb, Bluetooth, dark mode, sound (choose the speakers, AirPlay speakers too), brightness on a touch display, the battery and power mode on a laptop, remote access (SSH, VNC, Raspberry Pi Connect), how the Pi is doing, a row with Settings, lock, sleep (where the computer can), log out, restart and turn off, and your notifications. When updates are waiting, an icon appears in that pill.
+Click the clock for a calendar with week numbers and the time settings; a click on a day opens Calendar on that day. A 24 or 12-hour clock and the day your week starts on are in Settings → Language and region. The pill at the top right opens the **quick panel**, with the landscape of your theme at the top: Wi-Fi, Bluetooth, Do not disturb and dark mode, the volume (and brightness on a touch display), your notifications, and Settings, Lock and Turn off. What has an arrow opens one step deeper in the same panel: the Wi-Fi networks, the Bluetooth devices, the speakers (AirPlay speakers too), and sleep (where the computer can), log out and restart behind **Turn off…**. **This computer is fine** opens the temperature, memory, clock speed, fan and power use, the power mode on a laptop, and remote access (SSH, VNC, Raspberry Pi Connect). When updates are waiting, an icon appears in that pill.
 
 | Calendar | Quick panel |
 |---|---|
 | ![Calendar under the clock](docs/screenshots/calendar.png) | ![Quick panel](docs/screenshots/quick-panel.png) |
+
+| How the computer is doing | Turn off, restart, log out |
+|---|---|
+| ![The computer in the quick panel](docs/screenshots/quick-computer.png) | ![Turn off in the quick panel](docs/screenshots/quick-power.png) |
 
 ### Pi Lab
 
@@ -109,7 +113,7 @@ With the keyboard: type to search, the arrow keys choose a page, Enter opens it,
 |---|---|
 | ![Settings: Power and lock](docs/screenshots/settings-power.png) | ![Settings: Notifications](docs/screenshots/settings-notifications.png) |
 
-On a laptop the top bar and quick panel show the **battery**, you are warned when it runs low, and you choose between saving power and speed.
+On a laptop the top bar and quick panel show the **battery**, you are warned when it runs low, and you choose between saving power and speed (click the battery in the quick panel).
 
 | Quick panel with a battery | Power and lock with a battery |
 |---|---|

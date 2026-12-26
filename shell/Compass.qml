@@ -3,8 +3,8 @@ import Quickshell
 import Quickshell.Wayland
 
 // Compass: type to find and start apps, do a quick sum, or run an action.
-// Open it from the search field in the shelf, the Lychee Desktop logo, or Super.
-// The searching itself is in Search.qml, shared with the search field in the shelf.
+// Open it from the search button in the Dock, the Lychee Desktop logo, or Super.
+// The searching itself is in Search.qml.
 PanelWindow {
     id: root
 
@@ -28,7 +28,7 @@ PanelWindow {
 
     onVisibleChanged: {
         if (visible) {
-            input.text = ShellState.compassQuery;   // what was typed in the shelf, if anything
+            input.text = ShellState.compassQuery;   // text to start with, if any
             ShellState.compassQuery = "";
             current = 0;
             group = "";

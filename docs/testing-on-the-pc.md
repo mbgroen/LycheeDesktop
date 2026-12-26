@@ -105,7 +105,7 @@ The second one asks for the sudo password, so run it in a Terminal tab. On a PC 
 
 `tools/sleep-test.sh` uses a pretend logind, so real sleep is tried by someone at the laptop: asleep it cannot be reached over the network.
 
-1. Open an app. Choose *Sleep* in the quick panel. The screen goes dark and the power light blinks or goes out.
+1. Open an app. Choose *Turn off…* → *Sleep* in the quick panel. The screen goes dark and the power light blinks or goes out.
 2. Press the power button briefly. The lock screen is the first thing you see, never the desktop, and nothing asks to shut down.
 3. Unlock, close the lid, wait ten seconds and open it: the same.
 4. Connect a monitor and close the lid: the monitor goes on with all windows. Open it: the laptop's screen is back.

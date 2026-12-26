@@ -20,7 +20,8 @@ Rectangle {
         const n = notification;
         if (!n) return "";
         if (n.image) return n.image;
-        if (n.appIcon) return n.appIcon.startsWith("/") || n.appIcon.startsWith("file:") ? n.appIcon : Quickshell.iconPath(n.appIcon, true);
+        if (n.appIcon.startsWith("/")) return "file://" + n.appIcon;      // a path alone is looked for in the shell itself
+        if (n.appIcon) return n.appIcon.startsWith("file:") ? n.appIcon : Quickshell.iconPath(n.appIcon, true);
         return "";
     }
 

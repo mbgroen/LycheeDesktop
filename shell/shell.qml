@@ -34,11 +34,6 @@ ShellRoot {
         }
     }
 
-    // For testing the search field of the shelf:  qs -p <folder> ipc call shelf type term
-    IpcHandler {
-        target: "shelf"
-        function type(text: string): void { ShellState.shelfType(text); }
-    }
     IpcHandler {
         target: "dock"
         function list(): string { return Apps.docked.join(" "); }
@@ -46,6 +41,7 @@ ShellRoot {
         function remove(id: string): string { Apps.undock(id); return Apps.docked.join(" "); }
         function move(id: string, to: int): string { Apps.moveTo(id, to); return Apps.docked.join(" "); }
         function reset(): string { Apps.reset(); return Apps.docked.join(" "); }
+        function width(): int { return ShellState.shelfWidth; }
     }
 
     // Open or close Compass from a key binding:  qs -p <folder> ipc call compass toggle
@@ -54,7 +50,9 @@ ShellRoot {
         function toggle(): void { ShellState.toggleCompass(); }
         function open(): void { ShellState.compassOpen = true; }
         function close(): void { ShellState.compassOpen = false; }
+        function search(text: string): void { ShellState.openCompassWith(text); }   // for tests: as if you typed it
         function isOpen(): bool { return ShellState.compassOpen; }
+        function text(): string { return compass.query; }
     }
 
     // Pi health. For testing without a bad power supply:
@@ -82,8 +80,8 @@ ShellRoot {
         function profile(name: string): void { Battery.setProfile(name); }
     }
 
-    Compass { screen: ShellState.mainScreen }
-    QuickPanel { screen: ShellState.mainScreen }
+    Compass { id: compass; screen: ShellState.mainScreen }
+    QuickPanel { id: quick; screen: ShellState.mainScreen }
     CalendarPanel { screen: ShellState.mainScreen }
     Toasts { screen: ShellState.mainScreen }
     LockScreen {}
@@ -123,10 +121,15 @@ ShellRoot {
         function toggle(): void { ShellState.toggleQuick(); }
         function open(): void { ShellState.compassOpen = false; ShellState.quickOpen = true; }
         function close(): void { ShellState.quickOpen = false; }
-        function wifi(): void { ShellState.remoteOpen = false; ShellState.wifiListOpen = !ShellState.wifiListOpen; }
-        function remote(): void { ShellState.wifiListOpen = false; ShellState.remoteOpen = !ShellState.remoteOpen; }
-        function bluetooth(): void { ShellState.wifiListOpen = false; ShellState.remoteOpen = false; ShellState.bluetoothOpen = !ShellState.bluetoothOpen; }
-        function sound(): void { ShellState.wifiListOpen = false; ShellState.remoteOpen = false; ShellState.bluetoothOpen = false; ShellState.soundOpen = !ShellState.soundOpen; }
+        // wifi, bluetooth, sound, computer, remote or power; "" goes back to the panel itself
+        function page(name: string): void { ShellState.quickPage = name; }
+        // For tests: "closed", or "open" and the page; how many tiles, and how many of
+        // them do not fit in it; where it ends; the kind of computer
+        function status(): string { return !ShellState.quickOpen ? "closed" : ("open " + ShellState.quickPage).trim(); }
+        function bottom(): int { return quick.fromTop + quick.panelHeight; }
+        function tiles(): int { return Bluetooth.available ? 4 : 3; }
+        function outside(): int { return quick.tilesOutside(); }
+        function kind(): string { return Computer.surelyPi ? "pi" : "other"; }
     }
 
     Variants {
@@ -142,7 +145,6 @@ ShellRoot {
             Desktop { screen: perScreen.modelData; visible: perScreen.bars }
             TopBar { screen: perScreen.modelData; visible: perScreen.bars }
             Shelf { screen: perScreen.modelData; visible: perScreen.bars }
-            ShelfResults { screen: perScreen.modelData; visible: perScreen.bars && ShellState.shelfQuery.trim() !== "" }
         }
     }
 }
