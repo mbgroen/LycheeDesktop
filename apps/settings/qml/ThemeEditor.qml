@@ -53,16 +53,20 @@ Rectangle {
 
         // What it looks like
         Item {
-            width: parent.width; height: 170
+            id: preview
+            // Large letters or a small window: the samples go under the picture
+            readonly property bool narrow: width - 326 < choices.implicitWidth
+            width: parent.width; height: narrow ? 180 + choices.implicitHeight : 170
             Shell.Landscape {
-                width: 302; height: parent.height      // the shape of a screen: all of the sky and the hills
+                width: 302; height: 170      // the shape of a screen: all of the sky and the hills
                 colors: root.night ? editor.colours.night : editor.colours
                 night: root.night
                 Corners { radius: theme.radiusControl; color: root.color }
             }
             Column {
-                x: 326
-                anchors.verticalCenter: parent.verticalCenter
+                id: choices
+                x: preview.narrow ? 0 : 326
+                y: preview.narrow ? 180 : Math.round((preview.height - height) / 2)
                 spacing: 12
                 Seg {
                     width: Math.max(210, implicitWidth); name: qsTr("Preview")
@@ -81,7 +85,7 @@ Rectangle {
             }
         }
 
-        Row {
+        Flow {          // next to each other where there is room
             width: parent.width
             spacing: 24
             Column {        // a dot for every colour

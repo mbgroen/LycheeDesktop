@@ -1405,9 +1405,11 @@ class Printers(QObject):
                 default = False
             printers.append({
                 "name": name,
-                "label": r.get("printer-info") or name.replace("_", " "),
-                # CUPS calls a driverless queue "<make> - IPP Everywhere", often with no make
-                "model": (_("Prints without a driver") if "IPP Everywhere" in r.get("printer-make-and-model", "")
+                # a queue that cups-browsed made has its name, with underscores, as its description
+                "label": (r.get("printer-info") if r.get("printer-info") not in (None, "", name) else name.replace("_", " ")),
+                # CUPS calls a driverless queue "<make> - IPP Everywhere", often with no make,
+                # cups-browsed "<make>, driverless, cups-filters …"
+                "model": (_("Prints without a driver") if any(x in r.get("printer-make-and-model", "") for x in ("IPP Everywhere", ", driverless"))
                           else r.get("printer-make-and-model", "")),
                 "uri": r.get("device-uri", ""),
                 "default": default,
@@ -1428,13 +1430,32 @@ class Printers(QObject):
     def _ask_printer(self, uri):
         """CUPS only learns the ink and toner levels while it prints, so a printer
         that has not printed yet has none there: then the printer itself is asked
-        (IPP, as CUPS does), at most once a minute, without waiting."""
-        if not uri.startswith(("ipp://", "ipps://")):
+        (IPP, as CUPS does), at most once a minute, without waiting. A queue
+        that cups-browsed made by itself (implicitclass://, on Debian) does not
+        say where the printer is; CUPS finds it on the network by its name."""
+        if not uri.startswith(("ipp://", "ipps://", "implicitclass://")):
             return
         when, _row = self._direct.get(uri, (0, {}))
         if time.monotonic() - when < self.ASK_AGAIN and when:
             return
         self._direct[uri] = (time.monotonic(), _row)
+        if not uri.startswith("implicitclass://"):
+            self._ask_at(uri, uri)
+            return
+        look = QProcess(self)
+
+        def found(_code, _status):
+            out = bytes(look.readAllStandardOutput()).decode(errors="replace")
+            look.deleteLater()
+            address = re.search(r"(?:^| )device-uri=(ipps?://\S+)", out)
+            if address:
+                self._ask_at(address[1], uri)
+        look.finished.connect(found)
+        look.setProcessEnvironment(self._env())
+        look.start("lpoptions", ["-p", uri.split("//", 1)[1].strip("/")])
+
+    def _ask_at(self, address, uri):
+        """Asks the printer at address for the levels of the queue with this device URI."""
         proc = QProcess(self)
 
         def finished(code, _status):
@@ -1446,7 +1467,7 @@ class Printers(QObject):
                 self.refresh()
         proc.finished.connect(finished)
         proc.setProcessEnvironment(self._env())
-        proc.start("ipptool", ["-c", "-T", "5", uri, str(self.IPP / "supplies.test")])
+        proc.start("ipptool", ["-c", "-T", "5", address, str(self.IPP / "supplies.test")])
 
     def _apply(self, installed, printers):
         if (installed, printers) != (self._installed, self._printers):

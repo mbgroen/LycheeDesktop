@@ -63,15 +63,16 @@ SettingsPage {
                     spacing: 10
 
                     Item {
+                        id: head
                         width: parent.width
-                        height: Math.max(info.implicitHeight, buttons.height)
+                        // Large letters or a small window: the buttons go under the name instead of over it
+                        readonly property bool stacked: width - buttons.implicitRow - 12 < 52 + 220 * theme.textScale
+                        height: stacked ? info.implicitHeight + 10 + buttons.height : Math.max(info.implicitHeight, buttons.height)
                         Row {
                             id: info
                             spacing: 12
-                            anchors.left: parent.left
-                            anchors.right: buttons.left
-                            anchors.rightMargin: 12
-                            anchors.verticalCenter: parent.verticalCenter
+                            width: head.stacked ? head.width : head.width - buttons.width - 12
+                            y: head.stacked ? 0 : Math.round((head.height - height) / 2)
                             Rectangle {
                                 width: 40; height: 40; radius: theme.radiusControl
                                 color: theme.soft
@@ -115,10 +116,13 @@ SettingsPage {
                                 }
                             }
                         }
-                        Row {
+                        Flow {
                             id: buttons
-                            anchors.right: parent.right
-                            anchors.verticalCenter: parent.verticalCenter
+                            x: head.stacked ? 52 : head.width - width
+                            y: head.stacked ? info.implicitHeight + 10 : Math.round((head.height - height) / 2)
+                            // as wide as its buttons in one row; under the name they may take two
+                            width: head.stacked ? head.width - 52 : implicitRow
+                            readonly property real implicitRow: children.reduce((w, c) => c.visible ? w + c.width + (w ? spacing : 0) : w, 0)
                             spacing: 8
                             Btn {
                                 visible: card.p.status === "stopped"
@@ -151,17 +155,20 @@ SettingsPage {
                         visible: card.p.supplies.length > 0
                         x: 52
                         width: cardColumn.width - 52
-                        spacing: 16
+                        spacing: 12
                         Repeater {
                             model: card.p.supplies
                             delegate: Column {
                                 required property var modelData
-                                width: Math.max(96, Math.min(140, (parent.width - 48) / 4))   // four in a row when they fit
+                                // four in a row when the names fit, else two or one
+                                readonly property int across: parent.width >= 4 * 118 * theme.textScale + 36 ? 4 : parent.width >= 2 * 110 * theme.textScale + 12 ? 2 : 1
+                                width: Math.min(180 * theme.textScale, Math.floor((parent.width - (across - 1) * 12) / across))
                                 spacing: 4
                                 Row {
                                     width: parent.width
                                     Text {
                                         width: parent.width - pct.implicitWidth
+                                        rightPadding: 6
                                         elide: Text.ElideRight
                                         text: modelData.label
                                         font.family: "Inter"; font.pixelSize: theme.textSmall; color: theme.muted

@@ -246,6 +246,7 @@ Item {
                         model: root.p.wiring
                         delegate: Row {
                             required property var modelData
+                            width: parent.width
                             spacing: 10
                             Rectangle {
                                 width: 26; height: 26; radius: theme.radiusCard
@@ -254,6 +255,8 @@ Item {
                             }
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
+                                width: parent.width - 36
+                                wrapMode: Text.WordWrap     // large letters or a long language
                                 text: "<b>" + root.pinName(modelData[0]) + "</b>  ·  " + modelData[1]
                                 textFormat: Text.StyledText
                                 font.family: "Inter"; font.pixelSize: theme.textBody; color: root.ink

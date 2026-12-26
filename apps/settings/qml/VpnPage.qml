@@ -30,14 +30,18 @@ SettingsPage {
                 width: parent.width
                 spacing: 6
                 Item {
-                    width: parent.width; height: Math.max(vpnTexts.implicitHeight, 28)
+                    id: vpnHead
+                    // Large letters or a small window: the buttons go under the name
+                    readonly property bool stacked: width - vpnButtons.width - 16 < 200 * theme.textScale
+                    width: parent.width
+                    height: stacked ? vpnTexts.implicitHeight + 8 + vpnButtons.height : Math.max(vpnTexts.implicitHeight, 28)
                     Column {
                         id: vpnTexts
-                        width: parent.width - vpnButtons.width - 16
-                        anchors.verticalCenter: parent.verticalCenter
+                        width: vpnHead.stacked ? vpnHead.width : vpnHead.width - vpnButtons.width - 16
+                        y: vpnHead.stacked ? 0 : Math.round((vpnHead.height - height) / 2)
                         spacing: 3
                         Text {
-                            width: parent.width; elide: Text.ElideRight; textFormat: Text.PlainText
+                            width: parent.width; wrapMode: Text.WordWrap; textFormat: Text.PlainText
                             text: tunnel.modelData.name + (tunnel.now === "on" ? "  ·  " + qsTr("connected") : tunnel.now === "connecting" ? "  ·  " + qsTr("connecting…") : "")
                             font.family: "Inter"; font.pixelSize: theme.textBody
                             font.weight: tunnel.now === "on" ? Font.DemiBold : Font.Normal
@@ -53,7 +57,8 @@ SettingsPage {
                     }
                     Row {
                         id: vpnButtons
-                        anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
+                        x: vpnHead.stacked ? 0 : vpnHead.width - width
+                        y: vpnHead.stacked ? vpnTexts.implicitHeight + 8 : Math.round((vpnHead.height - height) / 2)
                         spacing: 6
                         opacity: tunnel.wait ? 0.5 : 1
                         SmallBtn {
@@ -80,8 +85,9 @@ SettingsPage {
                 }
                 Item {      // only OpenVPN: a WireGuard file says itself what goes through it
                     visible: tunnel.modelData.choice
-                    width: parent.width; height: 28
+                    width: parent.width; height: Math.max(28, choiceText.implicitHeight)
                     Text {
+                        id: choiceText
                         anchors.verticalCenter: parent.verticalCenter
                         width: parent.width - 70; wrapMode: Text.WordWrap
                         text: qsTr("All traffic through the VPN. Off: only what is meant for the network of the VPN.")

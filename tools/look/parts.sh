@@ -85,4 +85,12 @@ login|login-small|login-big|login-hc|de-login|de-login-small|de-login-small-big)
 lock|lock-dark|lock-small|lock-big|lock-hc|de-lock|de-lock-small|de-lock-small-big) reading; echo '{"blank":0}' > $HOME/.config/lychee/lock.json; echo '{"lockScreen":true}' > $HOME/.config/lychee/notifications.json
   case $part in *dark) echo dark > $HOME/.config/lychee/mode ;; esac; start; ipc lock lock; sleep 5; grab $part; notify-send -a Market "Updates are ready" x; notify-send -a Drives "HOLIDAY is full" x; sleep 2; grab $part-notes
   ipc accessibility toggle keyboard; for p in $(pgrep -f "qs -p $code/shell/lock.qml"); do grep -qz "^XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR$" /proc/$p/environ && kill $p; done; sleep 6; grab $part-keys; stop ;;
+all|all-dark|all-hc|all-big|all-small|all-small-big|de-all|de-all-small-big)      # every page of Settings; all2 is the second half
+  case $part in *big) echo 1.5 > $HOME/.config/lychee/text-size ;; *hc) echo '{"highContrast": true}' > $HOME/.config/lychee/accessibility.json ;; esac
+  start; case $part in *dark) ipc theme mode dark; sleep 4 ;; esac
+  for p in overview appearance screens network vpn access firewall sound bluetooth printers users notifications; do set_ $part $p; done; stop ;;
+all2|all2-dark|all2-hc|all2-big|all2-small|all2-small-big|de-all2|de-all2-small-big)
+  case $part in *big) echo 1.5 > $HOME/.config/lychee/text-size ;; *hc) echo '{"highContrast": true}' > $HOME/.config/lychee/accessibility.json ;; esac
+  start; case $part in *dark) ipc theme mode dark; sleep 4 ;; esac
+  for p in input shortcuts accessibility region defaults power boot performance system about theme-editor; do set_ $part $p; done; stop ;;
 esac
