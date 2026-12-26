@@ -102,6 +102,7 @@ if wanted files; then            # not the real drives of this computer
         if [ -L "$d" ]; then see+=(--symlink "$(readlink "$d")" "$d"); elif [ "$d" != /media ]; then see+=(--dev-bind "$d" "$d"); fi
     done
     app files 6 env GVFS_REMOTE_VOLUME_MONITOR_IGNORE=1 bwrap "${see[@]}" nemo "$HOME/Documents"
+    nemo -q 2>/dev/null; sleep 1    # Nemo stays running otherwise, in the next pictures too
     unset GIO_USE_VOLUME_MONITOR GDK_BACKEND
 fi
 
