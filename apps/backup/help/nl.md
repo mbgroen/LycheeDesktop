@@ -1,15 +1,15 @@
 # Hulp bij Back-up
 
-## Een back-up van je persoonlijke map
+## Mijn bestanden
 <!-- pages: home -->
-In je persoonlijke map staan je documenten, foto's, muziek en de instellingen van je apps. Sluit een USB-stick of -schijf aan, kies die bij **Back-upschijf** en klik op **Nu back-up maken**. De back-up komt in de map *Lychee backup*; wat er verder op de schijf staat, blijft staan.
+Dit zijn je documenten, foto's, muziek en de instellingen van je apps (je persoonlijke map). Sluit een USB-stick of -schijf aan, klik die aan onder **Stap 1: kies een schijf** en klik op **Nu back-up maken**. De back-up komt in de map *Lychee backup*; wat er verder op de schijf staat, blijft staan. Met **Kies een andere schijf…** kies je een andere schijf.
 
 - Bestanden die je hebt verwijderd, gaan ook uit de back-up. Tijdelijke bestanden en de prullenbak worden overgeslagen.
 - **Terugzetten…** haalt bestanden terug. Nieuwere bestanden op de computer blijven staan, en er wordt niets verwijderd.
 - Kies **Uitwerpen** voordat je de schijf eruit haalt.
 - Je kunt ook een tweede, ingebouwde schijf kiezen. Let op: gaat de computer stuk of wordt hij gestolen, dan ben je die back-up ook kwijt.
 
-## Het hele systeem kopiëren
+## De hele computer
 <!-- pages: system -->
 Hiermee kopieer je alles naar een andere schijf waarvan de computer kan starten: het systeem, je apps en de bestanden van iedereen. Gebruik het om over te stappen op een grotere of snellere schijf, of om een reserve te hebben.
 

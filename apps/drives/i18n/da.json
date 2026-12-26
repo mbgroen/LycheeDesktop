@@ -46,5 +46,8 @@
   "System": "System",
   "read-only": "skrivebeskyttet",
   "This disk is built into the computer. Formatting it erases everything on it, also another system such as Windows. You may be asked for your password.": "Dette drev er indbygget i computeren. Formatering sletter alt på det, også et andet system som Windows. Du kan blive bedt om din adgangskode.",
-  "Built in": "Indbygget"
+  "Built in": "Indbygget",
+  "Details": "Detaljer",
+  "Model: %1": "Model: %1",
+  "Device: %1": "Enhed: %1"
 }

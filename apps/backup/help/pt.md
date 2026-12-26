@@ -1,15 +1,15 @@
 # Ajuda da Cópia de segurança
 
-## Cópia da sua pasta pessoal
+## Os meus ficheiros
 <!-- pages: home -->
-Na pasta pessoal estão os seus documentos, imagens, música e as definições das aplicações. Ligue uma pen ou disco USB, escolha-o em **Unidade de cópia** e clique em **Fazer cópia agora**. A cópia vai para a pasta *Lychee backup*; o resto da unidade mantém-se.
+São os seus documentos, imagens, música e as definições das aplicações (a sua pasta pessoal). Ligue uma pen ou um disco USB, clique nele em **Passo 1: escolha um disco** e depois em **Fazer cópia agora**. A cópia vai para a pasta *Lychee backup*; o resto da unidade mantém-se. **Escolher outro disco…** escolhe outro disco.
 
 - Os ficheiros removidos saem também da cópia. Os temporários e o lixo são ignorados.
 - **Restaurar…** recupera ficheiros. Os mais recentes no computador mantêm-se e nada é removido.
 - Clique em **Ejetar** antes de retirar a unidade.
 - Também pode escolher um segundo disco interno. Atenção: se o computador avariar ou for roubado, essa cópia também se perde.
 
-## Copiar o sistema completo
+## O computador inteiro
 <!-- pages: system -->
 Copia tudo para outro disco de onde o computador pode arrancar: o sistema, as suas aplicações e os ficheiros de todos. Use-o para passar para um disco maior ou mais rápido, ou para ter um de reserva.
 

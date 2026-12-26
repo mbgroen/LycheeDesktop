@@ -1,15 +1,15 @@
 # Pomoc: Kopia zapasowa
 
-## Kopia folderu domowego
+## Moje pliki
 <!-- pages: home -->
-W folderze domowym są Twoje dokumenty, zdjęcia, muzyka i ustawienia aplikacji. Podłącz pendrive lub dysk USB, wybierz go w **Dysk kopii zapasowej** i kliknij **Utwórz kopię teraz**. Kopia trafia do folderu *Lychee backup*; reszta dysku zostaje bez zmian.
+To Twoje dokumenty, zdjęcia, muzyka i ustawienia aplikacji (folder domowy). Podłącz pendrive lub dysk USB, kliknij go w **Krok 1: wybierz dysk**, a potem **Utwórz kopię teraz**. Kopia trafi do folderu *Lychee backup*; reszta na dysku zostaje. **Wybierz inny dysk…** pozwala wybrać inny dysk.
 
 - Usunięte pliki znikają też z kopii. Pliki tymczasowe i kosz są pomijane.
 - **Przywróć…** odzyskuje pliki. Nowsze pliki na komputerze zostają i nic nie jest usuwane.
 - Kliknij **Wysuń**, zanim odłączysz dysk.
 - Można też wybrać drugi, wbudowany dysk. Uwaga: jeśli komputer się zepsuje lub zostanie skradziony, ta kopia również przepadnie.
 
-## Kopiowanie całego systemu
+## Cały komputer
 <!-- pages: system -->
 Kopiuje wszystko na inny dysk, z którego komputer może startować: system, Twoje aplikacje i pliki wszystkich osób. Przydaje się przy przejściu na większy lub szybszy dysk albo żeby mieć zapasowy.
 

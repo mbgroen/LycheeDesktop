@@ -1,15 +1,15 @@
 # Backup help
 
-## Backing up your home folder
+## My files
 <!-- pages: home -->
-Your home folder holds your documents, pictures, music and the settings of your apps. Connect a USB stick or disk, choose it under **Backup drive** and click **Back up now**. The backup goes into the folder *Lychee backup*; what else is on the drive stays.
+These are your documents, pictures, music and the settings of your apps (your home folder). Connect a USB stick or disk, click it under **Step 1: choose a disk** and click **Back up now**. The backup goes into the folder *Lychee backup*; what else is on the drive stays. **Choose another disk…** picks another disk.
 
 - Files you removed are also removed from the backup. Temporary files and the Wastebasket are skipped.
 - **Restore…** brings files back. Newer files on the computer are kept, and nothing is removed.
 - **Eject** the drive before you take it out.
 - A second disk that is built into the computer can be chosen too. Mind: if the computer breaks or is stolen, that backup is lost as well.
 
-## Copying the whole system
+## The whole computer
 <!-- pages: system -->
 This copies everything to another disk that the computer can start from: the system, your apps and the files of everybody. Use it to move to a larger or faster disk, or to have a spare one.
 

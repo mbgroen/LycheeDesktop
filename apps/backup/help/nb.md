@@ -1,15 +1,15 @@
 # Hjelp til Sikkerhetskopi
 
-## Sikkerhetskopi av hjemmemappen
+## Mine filer
 <!-- pages: home -->
-I hjemmemappen ligger dokumentene, bildene, musikken og innstillingene for appene dine. Koble til en USB-pinne eller -disk, velg den under **Disk for sikkerhetskopi** og klikk **Ta sikkerhetskopi nå**. Kopien havner i mappen *Lychee backup*; det andre på disken blir værende.
+Dette er dokumentene, bildene, musikken og appinnstillingene dine (hjemmemappen din). Koble til en USB-pinne eller -disk, klikk på den under **Trinn 1: velg en disk** og så på **Ta sikkerhetskopi nå**. Kopien havner i mappen *Lychee backup*; resten på disken blir stående. Med **Velg en annen disk…** velger du en annen disk.
 
 - Filer du har fjernet, fjernes også fra kopien. Midlertidige filer og papirkurven hoppes over.
 - **Gjenopprett…** henter filer tilbake. Nyere filer på datamaskinen beholdes, og ingenting fjernes.
 - **Løs ut** disken før du tar den ut.
 - Du kan også velge en annen, innebygd disk. Merk: blir datamaskinen ødelagt eller stjålet, går også den kopien tapt.
 
-## Kopiere hele systemet
+## Hele datamaskinen
 <!-- pages: system -->
 Kopierer alt til en annen disk som datamaskinen kan starte fra: systemet, appene dine og alles filer. Bruk det for å gå over til en større eller raskere disk, eller for å ha en i reserve.
 

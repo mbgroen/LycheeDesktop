@@ -1,15 +1,15 @@
 # Varmuuskopion ohje
 
-## Kotikansion varmuuskopio
+## Omat tiedostot
 <!-- pages: home -->
-Kotikansiossa ovat asiakirjasi, kuvasi, musiikkisi ja sovellustesi asetukset. Liitä USB-tikku tai -levy, valitse se kohdassa **Varmuuskopioasema** ja napsauta **Varmuuskopioi nyt**. Kopio menee kansioon *Lychee backup*; muu aseman sisältö säilyy.
+Nämä ovat asiakirjasi, kuvasi, musiikkisi ja sovellusten asetukset (kotikansiosi). Liitä USB-tikku tai -levy, napsauta sitä kohdassa **Vaihe 1: valitse asema** ja sitten **Varmuuskopioi nyt**. Kopio menee kansioon *Lychee backup*; muu asemalla säilyy. **Valitse toinen asema…** valitsee toisen aseman.
 
 - Poistamasi tiedostot poistuvat kopiostakin. Väliaikaiset tiedostot ja roskakori ohitetaan.
 - **Palauta…** palauttaa tiedostot. Tietokoneen uudemmat tiedostot säilyvät eikä mitään poisteta.
 - Valitse **Poista asema**, ennen kuin irrotat sen.
 - Voit valita myös toisen, sisäisen levyn. Huomaa: jos tietokone rikkoutuu tai varastetaan, myös tämä kopio menetetään.
 
-## Koko järjestelmän kopiointi
+## Koko tietokone
 <!-- pages: system -->
 Kopioi kaiken toiselle levylle, jolta tietokone voi käynnistyä: järjestelmän, sovelluksesi ja kaikkien tiedostot. Käytä sitä suurempaan tai nopeampaan levyyn siirtymiseen tai varalevyn tekemiseen.
 

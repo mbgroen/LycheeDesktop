@@ -1,7 +1,7 @@
 """Starts the app Drives with pretend disks: for the pictures in the documentation
 (tools/docs-shots.sh) and for tools/drives-pages-test.sh. Nothing real is touched.
 
-    python3 pretend.py <lychee folder> [device to show, such as /dev/sda [format]]
+    python3 pretend.py <lychee folder> [device to show, such as /dev/sda [format|details]]
 """
 import json
 import sys
@@ -11,6 +11,7 @@ code = sys.argv[1]
 sys.path[:0] = [code + "/apps/drives", code + "/apps/common"]
 show = sys.argv[2] if len(sys.argv) > 2 else "/dev/sdb"
 form = "format" in sys.argv[3:]      # with the form to format it open
+details = "details" in sys.argv[3:]
 sys.argv = [code + "/apps/drives/drives.py"]     # its help is next to it
 import disks      # noqa: E402
 import drives     # noqa: E402
@@ -102,9 +103,9 @@ if __name__ == "__main__":
     def load_and_choose(*args):
         engine = load(*args)
         engine.rootObjects()[0].setProperty("device", show)
-        if form:
-            page = engine.rootObjects()[0].findChild(QObject, "page")
-            QTimer.singleShot(1500, lambda: page.setProperty("formatting", True))
+        for name, asked in (("formatting", form), ("details", details)):
+            if asked:
+                QTimer.singleShot(1500, lambda n=name: engine.rootObjects()[0].findChild(QObject, "page").setProperty(n, True))
         return engine
 
     drives.load_window = load_and_choose

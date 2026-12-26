@@ -1,15 +1,15 @@
 # Hjälp för Säkerhetskopia
 
-## Säkerhetskopiera hemmappen
+## Mina filer
 <!-- pages: home -->
-I hemmappen finns dina dokument, bilder, musik och inställningarna för dina appar. Anslut ett USB-minne eller en USB-disk, välj den under **Disk för säkerhetskopia** och klicka på **Säkerhetskopiera nu**. Kopian hamnar i mappen *Lychee backup*; resten av disken lämnas i fred.
+Det är dina dokument, bilder, musik och apparnas inställningar (din hemmapp). Anslut ett USB-minne eller en USB-disk, klicka på den under **Steg 1: välj en disk** och sedan på **Säkerhetskopiera nu**. Kopian hamnar i mappen *Lychee backup*; det övriga på disken finns kvar. Med **Välj en annan disk…** väljer du en annan disk.
 
 - Borttagna filer tas även bort ur kopian. Tillfälliga filer och papperskorgen hoppas över.
 - **Återställ…** hämtar tillbaka filer. Nyare filer på datorn behålls och inget tas bort.
 - **Mata ut** disken innan du tar ut den.
 - Du kan också välja en andra, inbyggd disk. Tänk på att går datorn sönder eller blir stulen förloras även den kopian.
 
-## Kopiera hela systemet
+## Hela datorn
 <!-- pages: system -->
 Kopierar allt till en annan disk som datorn kan starta från: systemet, dina appar och allas filer. Använd det för att byta till en större eller snabbare disk, eller för att ha en i reserv.
 

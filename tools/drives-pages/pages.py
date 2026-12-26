@@ -91,6 +91,29 @@ def walk(app, engine):
         check("/dev/sdc: a built-in disk can be formatted and renamed, not ejected",
               [len(items(n)) for n in ("eject", "format", "rename", "open")], [0, 1, 1, 1])
         picture("sdc")
+        # the technical things are tucked away
+        def texts():
+            found, todo = [], [win.contentItem()]
+            while todo:
+                item = todo.pop()
+                if item.isVisible():
+                    found.append(str(item.property("text")))
+                    todo += item.childItems()
+            return " | ".join(found)
+        click("disk-/dev/sdb")
+        check("no device, file system or folder until you ask", [t in texts() for t in ("/dev/sdb", "ext4", "/media/")], [False] * 3)
+        check("the name and the room come first", ("Backup, Photos" in texts(), "283.0 GB free of 500.0 GB" in texts()), (True, True))
+        click("details")
+        check("Details shows them", [t in texts() for t in ("/dev/sdb", "ext4", "/media/", "Example Portable SSD", "Temperature: 34")], [True] * 5)
+        picture("details")
+        click("disk-/dev/nvme0n1")
+        check("a disk that may fail says so without Details", ("may fail soon" in texts(), "Temperature" in texts()), (True, False))
+        click("disk-/dev/sda")
+        check("one thing on it: Open and Rename at the top, once", [len(items(n)) for n in ("open", "rename", "eject", "format")], [1] * 4)
+        click("rename")
+        check("renaming it opens the field", (focus(), items("nameField")[0].property("text")), ("nameField", "HOLIDAY"))
+        key(K.Key_Escape)
+        check("and Escape goes back to the button", (focus(), len(items("nameField"))), ("rename", 0))
         click("disk-/dev/sdb")
         click("open", 1)
         idle()
@@ -126,7 +149,7 @@ def walk(app, engine):
                 texts.append(str(item.property("text")))
                 todo += item.childItems()
         check("it names the maker, the size and what is on it",
-              ("Erase Example USB stick (32.0 GB)?" in texts, any(t.startswith("On it now: HOLIDAY (32.0 GB).") for t in texts)), (True, True))
+              ("Erase HOLIDAY, Example USB stick (32.0 GB)?" in texts, any(t.startswith("On it now: HOLIDAY (32.0 GB).") for t in texts)), (True, True))
         picture("format")
         click("newName")
         write("NEW")
@@ -162,10 +185,10 @@ def walk(app, engine):
         key(K.Key_Down)
         check("Down chooses the next one", (focus(), win.property("device")), ("disk-/dev/sdb", "/dev/sdb"))
         seen = []
-        for _ in range(8):
+        for _ in range(9):
             key(K.Key_Tab)
             seen.append(focus())
-        check("Tab goes along the buttons", [s for s in seen if s], ["plugged", "helpButton", "format", "eject", "rename", "open", "rename", "open"])
+        check("Tab goes along the buttons", [s for s in seen if s], ["plugged", "helpButton", "eject", "format", "rename", "open", "rename", "open", "details"])
         for _ in range(20):
             if focus() == "rename":
                 break

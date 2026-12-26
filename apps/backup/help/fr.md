@@ -1,15 +1,15 @@
 # Aide de Sauvegarde
 
-## Sauvegarder votre dossier personnel
+## Mes fichiers
 <!-- pages: home -->
-Votre dossier personnel contient vos documents, images, musique et les réglages de vos applis. Connectez une clé ou un disque USB, choisissez-le sous **Disque de sauvegarde** et cliquez sur **Sauvegarder maintenant**. La sauvegarde va dans le dossier *Lychee backup* ; le reste du disque est conservé.
+Ce sont vos documents, images, musiques et les réglages de vos applications (votre dossier personnel). Connectez une clé ou un disque USB, cliquez dessus sous **Étape 1 : choisissez un disque** puis sur **Sauvegarder maintenant**. La sauvegarde va dans le dossier *Lychee backup* ; le reste du disque est conservé. **Choisir un autre disque…** permet d’en prendre un autre.
 
 - Les fichiers supprimés sont aussi retirés de la sauvegarde. Les fichiers temporaires et la corbeille sont ignorés.
 - **Restaurer…** récupère des fichiers. Les plus récents sur l’ordinateur sont gardés, et rien n’est supprimé.
 - Cliquez sur **Éjecter** avant de retirer le disque.
 - Vous pouvez aussi choisir un deuxième disque interne. Attention : si l’ordinateur tombe en panne ou est volé, cette sauvegarde est perdue aussi.
 
-## Copier le système complet
+## L’ordinateur entier
 <!-- pages: system -->
 Copie tout sur un autre disque sur lequel l’ordinateur peut démarrer : le système, vos applis et les fichiers de tout le monde. Pour passer à un disque plus grand ou plus rapide, ou en avoir un de secours.
 

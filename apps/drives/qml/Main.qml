@@ -96,7 +96,7 @@ AppWindow {
                             Behavior on color { ColorAnimation { duration: theme.fast } }
                             activeFocusOnTab: chosen
                             Accessible.role: Accessible.PageTab
-                            Accessible.name: [one.disk.title, one.disk.note, one.mine ? qsTr("Connected drives") : qsTr("In this computer")].join(", ")
+                            Accessible.name: [one.disk.title, one.disk.note, one.disk.model, one.mine ? qsTr("Connected drives") : qsTr("In this computer")].join(", ")
                             Accessible.selected: chosen
                             Accessible.onPressAction: win.device = one.disk.device
                             Keys.onSpacePressed: win.device = one.disk.device
@@ -117,10 +117,7 @@ AppWindow {
                                 }
                                 Text {
                                     width: parent.width; elide: Text.ElideRight
-                                    text: {      // the names of what is on it say most
-                                        const on = (one.disk.parts ?? []).map(p => p.label).filter(l => l);
-                                        return [one.disk.size].concat(on.length ? [on.join(", ")] : []).join("  ·  ");
-                                    }
+                                    text: one.disk.free || one.disk.size || ""
                                     font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
                                 }
                             }
@@ -216,7 +213,7 @@ AppWindow {
             objectName: "page"
             visible: win.disk !== undefined
             anchors { top: bigTile.bottom; topMargin: 18; left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 26; rightMargin: 26; bottomMargin: 20 }
-            disk: win.disk ?? ({ id: "", device: "", title: "", size: "", parts: [], health: "" })
+            disk: win.disk ?? ({ id: "", device: "", title: "", size: "", full: "", model: "", fraction: -1, parts: [], health: "" })
         }
     }
 

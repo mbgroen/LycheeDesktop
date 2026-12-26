@@ -1,13 +1,14 @@
 import QtQuick
 import "../../common/qml"
 
-// A disk to choose: its maker and model, its size and what is on it now.
+// A disk to choose: its name, its size and, for a disk that is erased, what is on it now.
 Rectangle {
     id: root
     property var disk: ({})
     property bool chosen: false
     property string problem: ""          // why it cannot be chosen
     property bool busy: false
+    property bool contents: true         // also say what is on it now
     signal picked()
 
     function pick() { if (!busy && problem === "") picked(); }
@@ -22,7 +23,7 @@ Rectangle {
     Behavior on color { ColorAnimation { duration: theme.fast } }
     activeFocusOnTab: true
     Accessible.role: Accessible.RadioButton
-    Accessible.name: [disk.title, note.text, holds.text].join(". ")
+    Accessible.name: [disk.title, note.text].concat(holds.visible ? [holds.text] : []).join(". ")
     Accessible.checkable: true
     Accessible.checked: chosen
     Accessible.onPressAction: pick()
@@ -57,6 +58,7 @@ Rectangle {
         }
         Text {
             id: holds
+            visible: root.contents || root.problem !== ""
             width: parent.width; wrapMode: Text.WordWrap
             text: root.problem || (root.disk.holds ? qsTr("On it now: %1.").arg(root.disk.holds) : qsTr("Nothing is on it now."))
             font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted

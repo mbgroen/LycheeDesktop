@@ -1,15 +1,15 @@
 # Aiuto di Backup
 
-## Backup della cartella personale
+## I miei file
 <!-- pages: home -->
-La cartella personale contiene i tuoi documenti, le immagini, la musica e le impostazioni delle app. Collega una chiavetta o un disco USB, sceglilo in **Unità di backup** e fai clic su **Esegui backup ora**. Il backup va nella cartella *Lychee backup*; il resto dell'unità rimane.
+Sono i tuoi documenti, immagini, musica e le impostazioni delle app (la cartella personale). Collega una chiavetta o un disco USB, fai clic su di esso in **Passo 1: scegli un disco** e poi su **Esegui backup ora**. Il backup va nella cartella *Lychee backup*; il resto dell'unità resta. Con **Scegli un altro disco…** scegli un altro disco.
 
 - I file rimossi spariscono anche dal backup. I file temporanei e il cestino sono saltati.
 - **Ripristina…** recupera i file. Quelli più recenti sul computer restano e non viene rimosso niente.
 - **Espelli** l'unità prima di toglierla.
 - Puoi scegliere anche un secondo disco interno. Attenzione: se il computer si guasta o viene rubato, si perde anche quel backup.
 
-## Copiare il sistema intero
+## L’intero computer
 <!-- pages: system -->
 Copia tutto su un altro disco da cui il computer può avviarsi: il sistema, le tue app e i file di tutti. Usalo per passare a un disco più grande o più veloce, o per averne uno di riserva.
 

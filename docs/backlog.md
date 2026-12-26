@@ -46,7 +46,7 @@ Item 44. The look and use of everything renewed, before 2.0.0 (decided on 25 Dec
 | 4 | **Compass** over the whole screen, and it also finds settings and files | Opus | 2.0.0-rc.12 |
 | 5 | **Choosing Wi-Fi in Settings** | Opus | 2.0.0-rc.13 |
 | 6 | **Settings in nine groups**, 17 pages instead of 21, each piece of a joined page found by its old name | Opus | 2.0.0-rc.14 |
-| 7 | **Backup and Drives** | Sonnet | |
+| 7 | **Backup and Drives**: My files and The whole computer, one step at a time; a drive by its name and free space, the technical things under Details | Sonnet | 2.0.0-rc.15 |
 | 8 | **Market**: app of the week, Install on the card, one update button, a faster start | Sonnet, Opus for the start | |
 | 9 | **Music, Calendar, Pi Lab, help** | Sonnet | |
 | 10 | **First start, login, lock screen** | Opus | |

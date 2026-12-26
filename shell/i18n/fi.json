@@ -279,7 +279,7 @@
   "Only this screen": "Vain tämä näyttö",
   "Only the other screens": "Vain muut näytöt",
   "Backup": "Varmuuskopio",
-  "backup copy restore home folder usb clone sd card ssd whole system": "varmuuskopio kopio palauta kotikansio usb klooni sd-kortti ssd koko järjestelmä",
+  "backup copy restore home folder usb clone sd card ssd whole system my files whole computer": "varmuuskopio kopio palauta kotikansio usb klooni sd-kortti ssd koko järjestelmä omat tiedostot koko tietokone",
   "drives usb stick disk memory card eject format storage name rename partition health": "asemat usb tikku levy muistikortti poista alusta tallennustila nimi nimeä osio kunto",
   "Archive manager": "Pakettien käsittely",
   "archive zip unzip pack unpack extract compress tar 7z rar file roller": "paketti zip pakkaa pura arkisto",

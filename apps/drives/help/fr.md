@@ -4,7 +4,7 @@
 <!-- pages: drives -->
 À gauche se trouvent les disques de cet ordinateur. Les **Lecteurs branchés** sont les disques USB, clés et cartes mémoire que vous pouvez retirer ou formater. **Dans cet ordinateur** se trouvent les disques internes ou utilisés par le système. Un disque interne que le système n’utilise pas peut aussi être ouvert, renommé et formaté ; votre mot de passe peut être demandé et il ne peut pas être éjecté. Un disque utilisé par le système peut seulement être consulté.
 
-À droite, vous voyez comment le disque choisi est divisé et, pour chaque partie, son nom, l'espace libre et le type de système de fichiers.
+À droite, en haut, vous voyez la place libre, avec les boutons **Ouvrir**, **Renommer…**, **Éjecter** et **Formater…**. Quand un disque contient plusieurs parties, chacune a sa propre ligne. **Détails** montre les informations techniques : le modèle, le périphérique, le système de fichiers, le dossier et la division du disque.
 
 - **Ouvrir** montre les fichiers.
 - **Éjecter** écrit les derniers fichiers, pour retirer le lecteur sans risque. Faites-le toujours d'abord.
@@ -23,7 +23,7 @@ Un nom peut avoir 11 caractères en FAT32 et exFAT, et 16 en ext4 ; en FAT32, il
 - **ext4** est réservé à Linux : idéal pour un lecteur qui reste branché à cet ordinateur.
 
 ## La santé d'un disque
-Beaucoup de disques se surveillent eux-mêmes (SMART). Ce qu'ils disent apparaît sous **État de santé**. Si un disque signale qu'il risque de tomber bientôt en panne, copiez tout de suite vos fichiers sur un autre, par exemple avec l'appli Sauvegarde. Les clés, les cartes et certains boîtiers USB ne disent rien ; cette ligne n'apparaît alors pas.
+Beaucoup de disques se surveillent eux-mêmes (SMART). Quand un disque signale quelque chose, vous le voyez sous **Détails**, à **État de santé**. S’il annonce une panne proche, c’est affiché en haut : copiez aussitôt vos fichiers sur un autre disque, par exemple avec l’application Sauvegarde. Les clés, les cartes mémoire et certains boîtiers USB ne signalent rien ; la ligne n’apparaît alors pas.
 
 ## Quand vous branchez un lecteur
 Une notification, l'ouverture immédiate du dossier ou rien : vous le choisissez dans Paramètres, à la page **Applis par défaut**. Le bouton **Quand vous branchez un lecteur…**, en bas à gauche, vous y mène.

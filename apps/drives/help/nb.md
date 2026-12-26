@@ -4,7 +4,7 @@
 <!-- pages: drives -->
 Til venstre står diskene i denne datamaskinen. **Tilkoblede disker** er USB-disker, pinner og minnekort som du kan ta ut eller formatere. **I denne datamaskinen** står diskene som er innebygd eller brukes av systemet. En innebygd disk som systemet ikke bruker, kan også åpnes, få nytt navn og formateres; du kan bli bedt om passordet, og den kan ikke løses ut. En disk systemet bruker, kan du bare se på.
 
-Til høyre ser du hvordan den valgte disken er delt inn, og for hver del navnet, ledig plass og typen filsystem.
+Til høyre, øverst, ser du ledig plass, med knappene **Åpne**, **Gi nytt navn…**, **Løs ut** og **Formater…**. Har disken mer enn én del, får hver del sin egen linje. **Detaljer** viser det tekniske: modell, enhet, filsystem, mappe og hvordan disken er delt.
 
 - **Åpne** viser filene.
 - **Løs ut** skriver de siste filene, så du trygt kan ta ut disken. Gjør alltid dette først.
@@ -23,7 +23,7 @@ Et navn kan ha 11 tegn med FAT32 og exFAT, og 16 med ext4; med FAT32 er det allt
 - **ext4** er bare for Linux: best for en disk som blir stående i denne datamaskinen.
 
 ## Helsen til en disk
-Mange disker holder øye med seg selv (SMART). Det de melder, står under **Helse**. Melder en disk at den snart kan svikte, kopier filene til en annen disk med en gang, for eksempel med appen Sikkerhetskopi. Minnepinner, minnekort og noen USB-kabinetter melder ingenting; da mangler linjen.
+Mange disker passer på seg selv (SMART). Når en disk melder noe, ser du det under **Detaljer** ved **Helse**. Melder den at den snart kan svikte, står det øverst: kopier filene til en annen disk med en gang, for eksempel med appen Sikkerhetskopi. Minnepinner, minnekort og noen USB-kabinetter melder ingenting; da finnes ikke linjen.
 
 ## Når du kobler til en disk
 Et varsel, åpne mappen med en gang, eller ingenting: Det velger du i Innstillinger, på siden **Standardapper**. Knappen **Når du kobler til en disk…** nederst til venstre tar deg dit.

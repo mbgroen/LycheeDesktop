@@ -4,7 +4,7 @@
 <!-- pages: drives -->
 Vasemmalla ovat tämän tietokoneen levyt. **Liitetyt asemat** ovat USB-levyjä, tikkuja ja muistikortteja, jotka voit irrottaa tai alustaa. **Tässä tietokoneessa** ovat levyt, jotka ovat sisäisiä tai järjestelmän käytössä. Myös sisäisen levyn, jota järjestelmä ei käytä, voi avata, nimetä uudelleen ja alustaa; sinulta voidaan kysyä salasanaa, eikä levyä voi poistaa käytöstä. Järjestelmän käyttämää levyä voi vain katsella.
 
-Oikealla näet, miten valittu levy on jaettu, ja jokaisesta osasta nimen, vapaan tilan ja tiedostojärjestelmän tyypin.
+Oikealla ylhäällä näet vapaan tilan ja painikkeet **Avaa**, **Nimeä uudelleen…**, **Poista asema** ja **Alusta…**. Jos asemalla on useampi osa, jokaisella on oma rivinsä. **Tiedot** näyttää tekniset asiat: mallin, laitteen, tiedostojärjestelmän, kansion ja levyn osituksen.
 
 - **Avaa** näyttää tiedostot.
 - **Poista asema** kirjoittaa viimeiset tiedostot, jotta aseman voi irrottaa turvallisesti. Tee se aina ensin.
@@ -23,7 +23,7 @@ Nimessä voi olla 11 merkkiä FAT32:ssa ja exFATissa ja 16 ext4:ssä; FAT32:ssa 
 - **ext4** on vain Linuxille: paras asemalle, joka pysyy tässä tietokoneessa.
 
 ## Levyn kunto
-Monet levyt valvovat itseään (SMART). Niiden ilmoitukset näkyvät kohdassa **Kunto**. Jos levy ilmoittaa, että se voi pian rikkoutua, kopioi tiedostosi heti toiselle levylle, esimerkiksi Varmuuskopio-sovelluksella. Muistitikut, muistikortit ja jotkin USB-kotelot eivät ilmoita mitään; silloin riviä ei ole.
+Monet levyt tarkkailevat itseään (SMART). Kun levy kertoo jotain, näet sen kohdassa **Tiedot**, rivillä **Kunto**. Jos se ilmoittaa voivansa pian hajota, se näkyy ylhäällä: kopioi tiedostosi heti toiselle levylle, esimerkiksi Varmuuskopio-sovelluksella. USB-tikut, muistikortit ja jotkin USB-kotelot eivät kerro mitään; silloin riviä ei ole.
 
 ## Kun liität aseman
 Ilmoitus, kansion avaaminen heti tai ei mitään: valitset sen asetuksissa sivulla **Oletussovellukset**. Painike **Kun liität aseman…** alhaalla vasemmalla vie sinne.
