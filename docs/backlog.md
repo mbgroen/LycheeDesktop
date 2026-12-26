@@ -34,27 +34,6 @@ What is still to do and what is done, for the Raspberry Pi and for PCs (AMD64). 
 | 24 | **More languages** | Lychee in every Raspberry Pi OS language, following the system language. Done for the shell, all apps, their help and the installer: English, Czech, Danish, Dutch, Finnish, French, German, Italian, Norwegian Bokmål, Polish, Portuguese (Portugal, Brazil), Spanish and Swedish (1.19.0); still to do: the other Raspberry Pi OS languages, and a check by native speakers | the `i18n` folders (§3.7) | Sonnet | in progress | | |
 | 28 | **AirPlay 2** | Playing on Macs, Apple TVs and HomePods. These only accept AirPlay 2 with a one-time pairing (they answer 403 to the AirPlay 1 that PipeWire's `module-raop-sink` speaks, whatever "Allow AirPlay for" says). To look into: [OwnTone](https://owntone.github.io/owntone-server/), which pairs with them, as the way the Pi's sound reaches them; its packaging for trixie; and showing them in Music and the quick panel again. For now Music and the quick panel hide them (§3.3, [AirPlay speakers](airplay.md)) | Music, the quick panel (§3.3) | Opus (research first) | planned | | |
 
-#### The redesign: Horizon
-
-Item 44. The look and use of everything renewed, before 2.0.0 (decided on 25 December 2026): one calm design with the landscape as the thread, the same through the shared parts. Measure: a Pi 5 with 8 GB stays fluid. Each part is a pull request with pictures from before and after; no function goes without asking.
-
-| Part | What | Model | State |
-|---|---|---|---|
-| 1 | **Shared base**: one source for colours, letters, corners and movement; the same buttons and switches everywhere; *Less motion* | Opus | 2.0.0-rc.9 |
-| 2 | **Windows**: round corners at the bottom too, the name of the app once | Opus | 2.0.0-rc.10 |
-| 3 | **Dock, top bar, quick panel**: with the landscape, and fitting a small screen | Opus | 2.0.0-rc.11 |
-| 4 | **Compass** over the whole screen, and it also finds settings and files | Opus | 2.0.0-rc.12 |
-| 5 | **Choosing Wi-Fi in Settings** | Opus | 2.0.0-rc.13 |
-| 6 | **Settings in nine groups**, 17 pages instead of 21, each piece of a joined page found by its old name | Opus | 2.0.0-rc.14 |
-| 7 | **Backup and Drives**: My files and The whole computer, one step at a time; a drive by its name and free space, the technical things under Details | Sonnet | 2.0.0-rc.15 |
-| 8 | **Market**: app of the week, Install on the card, one update button, a faster start | Sonnet | 2.0.0-rc.16 |
-| 9 | **Music, Calendar, Pi Lab, help**: stations two next to each other, the time and the player on the landscape, the pin map fits a small screen, all of it with the keyboard | Sonnet | 2.0.0-rc.17 |
-| 10 | **First start, login, lock screen**: they fit every screen, with the keyboard only too; *Readability* (larger letters, high contrast) and an eye for the password; the Wi-Fi password no longer on a command line | Opus | 2.0.0-rc.18 |
-| 11 | **Files, Chromium, Terminal**: the Terminal in the colours of the theme, Chromium in the Lychee look also outside Raspberry Pi OS, Files with the corners of the design | Sonnet | 2.0.0-rc.19 |
-| 12 | **Last round**: large text, small screens, German, the PC, all pictures, measuring again | Sonnet | |
-
-**Still to decide.** The labels above the Dock icons and under the top bar icons are glass with dark text (like the top bar pills) for now. The other candidate is the theme colour (`accentDeep`) with white text, which stands out more; the choice is in `Theme.labelInk` and the label backgrounds in `AppButton.qml` and `TopBar.qml`.
-
 ### Raspberry Pi
 
 | # | Item | What | Where | Model | State |
@@ -135,3 +114,25 @@ The numbered items (10 was split into 13 to 17):
 | 41 | **Built-in disks in Drives and Backup** | A second disk in the computer that the system does not use can be opened, renamed and formatted in Drives (with the password of an administrator, no eject), and the home folder can be backed up to it, with a warning that this backup is lost with the computer; the copy of the system already could. Disks are marked *built in*. Tested with pretend disks and in containers, and on a PC in a virtual machine with a real second disk: opening with the password window, a home folder backup, and a copy of the system that starts up to the login screen (the copy was refused on every PC until 2.0.0-rc.6) | 2.0.0-rc.3 |
 | 42 | **Fix: `sudo` cannot resolve the computer's name** | A PC installed from the USB stick had no line for its name in `/etc/hosts`: `live-build` dropped what the build wrote there. The stick now has the file among its own files, and installed computers get the line with the update (`lychee-config fix_hosts`). Tested in a pretend system and a container; the installed stick is checked by the GitHub run of the pull request | 2.0.0-rc.5 |
 | 43 | **Nemo as Files** | Nemo in the place of PCManFM: two folders next to each other, tabs, a tree, packing and unpacking, in the look of our own apps, light and dark (design: §3.5). Folders, the Wastebasket, drives and other apps open in it; a Dock with PCManFM shows Nemo. The switch *Wastebasket in Files* is gone, since Nemo always shows it. GNOME Disks stays out. Every way to update brings Nemo (dry runs on the Pi), except `apt-get upgrade`, which waits as before. Tried on the real screen of a Pi 5, with a USB stick and dragging between two folders. Still to do by hand: a Pi 3 or 4, and the PC | 2.0.0 |
+| 44 | **Horizon** | The look and use of everything renewed, in twelve parts ([below](#the-redesign-horizon)) | 2.0.0 |
+
+#### The redesign: Horizon
+
+Item 44. The look and use of everything renewed for 2.0.0 (decided on 25 December 2026): one calm design with the landscape as the thread, the same through the shared parts. Measure: a Pi 5 with 8 GB stays fluid. Each part is a pull request with pictures from before and after; no function goes without asking.
+
+| Part | What | Model | State |
+|---|---|---|---|
+| 1 | **Shared base**: one source for colours, letters, corners and movement; the same buttons and switches everywhere; *Less motion* | Opus | 2.0.0-rc.9 |
+| 2 | **Windows**: round corners at the bottom too, the name of the app once | Opus | 2.0.0-rc.10 |
+| 3 | **Dock, top bar, quick panel**: with the landscape, and fitting a small screen | Opus | 2.0.0-rc.11 |
+| 4 | **Compass** over the whole screen, and it also finds settings and files | Opus | 2.0.0-rc.12 |
+| 5 | **Choosing Wi-Fi in Settings** | Opus | 2.0.0-rc.13 |
+| 6 | **Settings in nine groups**, 17 pages instead of 21, each piece of a joined page found by its old name | Opus | 2.0.0-rc.14 |
+| 7 | **Backup and Drives**: My files and The whole computer, one step at a time; a drive by its name and free space, the technical things under Details | Sonnet | 2.0.0-rc.15 |
+| 8 | **Market**: app of the week, Install on the card, one update button, a faster start | Sonnet | 2.0.0-rc.16 |
+| 9 | **Music, Calendar, Pi Lab, help**: stations two next to each other, the time and the player on the landscape, the pin map fits a small screen, all of it with the keyboard | Sonnet | 2.0.0-rc.17 |
+| 10 | **First start, login, lock screen**: they fit every screen, with the keyboard only too; *Readability* (larger letters, high contrast) and an eye for the password; the Wi-Fi password no longer on a command line | Opus | 2.0.0-rc.18 |
+| 11 | **Files, Chromium, Terminal**: the Terminal in the colours of the theme, Chromium in the Lychee look also outside Raspberry Pi OS, Files with the corners of the design | Sonnet | 2.0.0-rc.19 |
+| 12 | **Last round**: large text, small screens, German, the PC, all pictures, measuring again | Sonnet | 2.0.0 |
+
+**Still to decide.** The labels above the Dock icons and under the top bar icons are glass with dark text (like the top bar pills) for now. The other candidate is the theme colour (`accentDeep`) with white text, which stands out more; the choice is in `Theme.labelInk` and the label backgrounds in `AppButton.qml` and `TopBar.qml`.
