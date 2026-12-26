@@ -1,21 +1,21 @@
 # Asetusten ohje
 
 ## Liikkuminen
-Asetukset avautuu yleiskuvaan, jossa sivut ovat kuudessa ryhmässä.
+Asetukset avautuu yleiskuvaan, jossa sivut ovat yhdeksässä ryhmässä.
 
 ![Asetusten yleiskuva](images/overview.png)
 
 - **Kirjoita mitä etsit** kohtaan *Etsi asetuksista*, esimerkiksi ”wifi” tai ”salasana”. Enter avaa ensimmäisen tuloksen.
 - Myös Compass (**Super+Väli**) löytää nämä sivut: kirjoita sana siihen ja avaa sivu heti.
-- Avaa sivu napsauttamalla. Ryhmän muut sivut jäävät vasemmalle.
+- Avaa sivu napsauttamalla. Kaikki ryhmät jäävät vasemmalle, ja avoin ryhmä näyttää sivunsa.
 - **Kaikki asetukset** palaa yleiskuvaan.
 
 Näppäimistöllä: nuolet valitsevat sivun, Enter avaa, **Alt+Vasen** palaa, **Ctrl+F** hakee ja **F1** avaa tämän ohjeen. **?**-painike avaa nykyisen sivun ohjeen.
 
 ## Ulkoasu
 <!-- pages: appearance -->
-- **Teema**: värittää yläpalkin, Dockin, ikkunat ja sovellukset sopivalla taustalla.
 - **Vaalea tai tumma**: *Automaattinen* on tumma klo 20.00–7.00.
+- **Teema**: värittää yläpalkin, Dockin, ikkunat ja sovellukset sopivalla taustalla.
 - **Tekstin koko** ja **Tausta**: teeman maisema tai oma kuva Kuvat-kansiosta.
 - **Dock**: *Palauta vakiosovellukset* kumoaa muutokset. Lisää tai poista sovellus napsauttamalla sitä Dockissa oikealla.
 - **Roskakori**: valitse, näkyykö se Dockissa vai työpöydällä. Tiedostoissa se näkyy aina.
@@ -49,47 +49,7 @@ Liitetty näyttö toimii heti, muiden vieressä ja sopivalla tekstikoolla (★).
 
 **Super+P** tai kannettavan näyttönäppäin vaihtaa: näytöt vierekkäin, sama kaikkialla, vain toinen näyttö, vain oma. **Järjestä automaattisesti** aloittaa alusta.
 
-## Esteettömyys
-<!-- pages: accessibility -->
-Helpottaa näkemistä, kuulemista ja kirjoittamista.
-
-- **Näkeminen**: suuri kontrasti, suurempi teksti, suurempi osoitin ja suurennuslasi: pidä **Super** (Windows-näppäin) ja vieritä. **Vähemmän liikettä** poistaa animaatiot käytöstä.
-- **Kuuleminen**: ruudunlukija Orca lukee sen, mihin siirryt Sarkain- ja nuolinäppäimillä. Se asennetaan ensimmäisellä käyttöönotolla.
-- **Kirjoittaminen**: näyttönäppäimistö; *alas jäävät näppäimet* antavat painaa Shift, Ctrl tai Alt ennen toista näppäintä; *hitaat näppäimet* laskevat näppäimen vasta hetken pidon jälkeen.
-
-## Ääni
-<!-- pages: sound -->
-Valitse äänilähtö ja mikrofoni, säädä voimakkuus, vasen–oikea-tasapaino ja jokaisen soittavan sovelluksen voimakkuus. **Merkkiääni** soi ilmoituksen saapuessa.
-
-![Ääni-sivu](images/sound.png)
-
-## Bluetooth
-<!-- pages: bluetooth -->
-**Laitteen lisääminen**: aseta se paritustilaan (katso ohje) ja napsauta vieressä **Muodosta pari**. Jos se pyytää koodia, kysymys näkyy oikeassa yläkulmassa.
-
-Lisätyn laitteen voi yhdistää, katkaista, nimetä uudelleen tai **Unohda laite**. Käytä uudelleen muodostamalla pari uudestaan.
-
-## Hiiri ja näppäimistö
-<!-- pages: input -->
-Säädä osoittimen ja kaksoisnapsautuksen nopeus, luonnollinen vieritys (kuin puhelimessa) ja painikkeiden vaihto vasenkätisille. Näppäimistössä: milloin ja miten nopeasti näppäin toistuu. **Näppäimistöasettelu** on kohdassa *Kieli ja alue*.
-
-**Kosketuslevyllä** on oma nopeus ja vieritys: napauta napsauttaaksesi (kaksi sormea: oikea), napauta ja vedä, oikean napsautuksen tapa painettaessa, ohita kirjoittaessa ja pois hiiren ollessa liitetty. Vieritä kahdella sormella. Nipistyszoomaus toimii sitä tukevissa sovelluksissa, kuten selaimessa; ikkunoiden vaihtaminen kolmella tai neljällä sormella ei onnistu.
-
-Kannettavan tai näppäimistön **kirkkaus-, ääni- ja medianäppäimet** toimivat itsestään ja näyttävät hetken muutoksen. Medianäppäimet ohjaavat soivaa, kuten Musiikkia tai selaimen videota. Lentotilanäppäin kytkee Wi-Fin ja Bluetoothin pois ja päälle.
-
-## Pikanäppäimet
-<!-- pages: shortcuts -->
-Napsauta pikanäppäintä ja paina uudet näppäimet. **Esc** peruuttaa ja **Askelpalautin** poistaa käytöstä. Käytä Superia, Ctrliä tai Altia toisen näppäimen kanssa. **Käynnistä sovellus** -kohdassa annat sovellukselle oman.
-
-Hyödyllisiä: **Super+Väli** avaa Kompassin, **Super+D** näyttää työpöydän, **Super+L** lukitsee näytön.
-
-## Tulostimet
-<!-- pages: printers -->
-Verkon ja USB:n tulostimet löytyvät itsestään. Napsauta **Lisää tulostin…** ja sitten **Lisää** omasi kohdalla. Täällä voit tulostaa **Testisivun**, valita **Aseta oletukseksi**, nähdä musteen ja peruuttaa töitä.
-
-Ei luettelossa? Tarkista, että tulostin on päällä ja liitetty USB:llä tai samaan verkkoon.
-
-## Verkko
+## Wi-Fi ja verkko
 <!-- pages: network -->
 Kohdassa **Lähellä olevat Wi-Fi-verkot** valitset verkon: napsauta sitä ja kirjoita salasana. Lukko tarkoittaa, että salasana tarvitaan; *tunnetun* verkon salasana on tietokoneella jo. Oikean yläkulman **pikapaneeli** näyttää samat verkot. Lisäksi täällä ovat:
 
@@ -110,11 +70,7 @@ Lataa tiedosto palveluntarjoajalta (WireGuard, `.conf`, tai OpenVPN, `.ovpn`) ja
 - OpenVPN:ssä valitset, kulkeeko kaikki vai vain VPN:n verkkoon menevä.
 - **Etäkäytössä** käyttöön otettu tavoitetaan VPN:n kautta. Muun palomuuri estää.
 
-## Palomuuri
-<!-- pages: firewall -->
-**Palomuuri** estää muita tietokoneita yhdistämästä. **Etäkäytössä** käyttöön otettu (SSH, VNC, jaetut kansiot) pysyy tavoitettavana, samoin tulostimet ja kaiuttimet. Itse asentamaasi palvelinta ei tavoiteta, kun muuri on päällä. Onko sinulla oma palomuuri? Se jää ennalleen, eikä kytkin toimi.
-
-## Etäkäyttö
+## Pääsy ulkoa
 <!-- pages: access -->
 - **SSH** ja **VNC**: käytä tietokonetta toiselta, päätteessä tai koko työpöydällä.
 - **Jaa kansioita**: avaa kansio Macilla tai PC:llä. Valitse ensin **Jakosalasana** (muu kuin kirjautumissalasana), sitten **Valitse kansio…** ja saavatko muut vain lukea vai myös muuttaa.
@@ -122,6 +78,46 @@ Lataa tiedosto palveluntarjoajalta (WireGuard, `.conf`, tai OpenVPN, `.ovpn`) ja
 Macissa tietokone näkyy Finderin *Verkossa*; Windowsissa kirjoita Resurssienhallinnan osoiteriville `\\` ja tietokoneen nimi.
 
 ![Etäkäyttö-sivu](images/access.png)
+
+## Palomuuri
+<!-- pages: firewall -->
+Sivulla *Pääsy ulkoa*.
+
+**Palomuuri** estää muita tietokoneita yhdistämästä. **Etäkäytössä** käyttöön otettu (SSH, VNC, jaetut kansiot) pysyy tavoitettavana, samoin tulostimet ja kaiuttimet. Itse asentamaasi palvelinta ei tavoiteta, kun muuri on päällä. Onko sinulla oma palomuuri? Se jää ennalleen, eikä kytkin toimi.
+
+## Ääni
+<!-- pages: sound -->
+Valitse äänilähtö ja mikrofoni, säädä voimakkuus, vasen–oikea-tasapaino ja jokaisen soittavan sovelluksen voimakkuus. **Merkkiääni** soi ilmoituksen saapuessa.
+
+![Ääni-sivu](images/sound.png)
+
+## Bluetooth
+<!-- pages: bluetooth -->
+**Laitteen lisääminen**: aseta se paritustilaan (katso ohje) ja napsauta vieressä **Muodosta pari**. Jos se pyytää koodia, kysymys näkyy oikeassa yläkulmassa.
+
+Lisätyn laitteen voi yhdistää, katkaista, nimetä uudelleen tai **Unohda laite**. Käytä uudelleen muodostamalla pari uudestaan.
+
+## Hiiri ja näppäimistö
+<!-- pages: input -->
+Säädä osoittimen ja kaksoisnapsautuksen nopeus, luonnollinen vieritys (kuin puhelimessa) ja painikkeiden vaihto vasenkätisille. Näppäimistössä: milloin ja miten nopeasti näppäin toistuu. **Näppäimistöasettelu** on kohdassa *Kieli ja aika*.
+
+**Kosketuslevyllä** on oma nopeus ja vieritys: napauta napsauttaaksesi (kaksi sormea: oikea), napauta ja vedä, oikean napsautuksen tapa painettaessa, ohita kirjoittaessa ja pois hiiren ollessa liitetty. Vieritä kahdella sormella. Nipistyszoomaus toimii sitä tukevissa sovelluksissa, kuten selaimessa; ikkunoiden vaihtaminen kolmella tai neljällä sormella ei onnistu.
+
+Kannettavan tai näppäimistön **kirkkaus-, ääni- ja medianäppäimet** toimivat itsestään ja näyttävät hetken muutoksen. Medianäppäimet ohjaavat soivaa, kuten Musiikkia tai selaimen videota. Lentotilanäppäin kytkee Wi-Fin ja Bluetoothin pois ja päälle.
+
+## Pikanäppäimet
+<!-- pages: shortcuts -->
+Sivulla *Hiiri ja näppäimistö*.
+
+Napsauta pikanäppäintä ja paina uudet näppäimet. **Esc** peruuttaa ja **Askelpalautin** poistaa käytöstä. Käytä Superia, Ctrliä tai Altia toisen näppäimen kanssa. **Käynnistä sovellus** -kohdassa annat sovellukselle oman.
+
+Hyödyllisiä: **Super+Väli** avaa Kompassin, **Super+D** näyttää työpöydän, **Super+L** lukitsee näytön.
+
+## Tulostimet
+<!-- pages: printers -->
+Verkon ja USB:n tulostimet löytyvät itsestään. Napsauta **Lisää tulostin…** ja sitten **Lisää** omasi kohdalla. Täällä voit tulostaa **Testisivun**, valita **Aseta oletukseksi**, nähdä musteen ja peruuttaa töitä.
+
+Ei luettelossa? Tarkista, että tulostin on päällä ja liitetty USB:llä tai samaan verkkoon.
 
 ## Oletussovellukset
 <!-- pages: defaults -->
@@ -135,12 +131,14 @@ Sen alla valitset, mitä tapahtuu, kun liität aseman: ilmoitus, avaaminen Tiedo
 - **Näytä lukitusnäytöllä**: näytön näkevä lukee sovelluksen ja otsikon.
 - **Sovellukset**: poista sovelluksen ilmoitukset käytöstä. Sovellus näkyy täällä ensimmäisen ilmoituksensa jälkeen.
 
-## Käyttäjät ja ryhmät
+## Henkilöt
 <!-- pages: users -->
 Lisää ja poista henkilöitä, muuta nimiä ja salasanoja ja liitä heidät **ryhmiin**, jotka antavat lisäoikeuksia. Ennen muutoksia ylläpitäjä napsauttaa **Avaa muutoksia varten** ja antaa salasanansa. *Ylläpitäjä* voi muuttaa kaiken; *peruskäyttäjä* käyttää tietokonetta muuttamatta asetuksia.
 
 ## Kirjautuminen
 <!-- pages: system -->
+Sivulla *Henkilöt*.
+
 Vaihda **salasanasi** ja valitse, kysyykö tietokone sitä käynnistyessä. *Pyydä salasanaa silti* käynnistää itse, mutta lukitusnäytölle.
 
 ## Virta ja lukitus
@@ -155,13 +153,25 @@ Kannettavalla valitse, mitä **kannen sulkeminen** tekee: lepotila, lukitus tai 
 
 Näytöttömällä, VNC:llä käytettävällä koneella ei ole sammutettavaa: näyttö pysyy päällä, mutta lukittuu valittuna aikana.
 
-## Kieli ja alue
+## Esteettömyys
+<!-- pages: accessibility -->
+Helpottaa näkemistä, kuulemista ja kirjoittamista.
+
+- **Näkeminen**: suuri kontrasti, suurempi teksti, suurempi osoitin ja suurennuslasi: pidä **Super** (Windows-näppäin) ja vieritä. **Vähemmän liikettä** poistaa animaatiot käytöstä.
+- **Kuuleminen**: ruudunlukija Orca lukee sen, mihin siirryt Sarkain- ja nuolinäppäimillä. Se asennetaan ensimmäisellä käyttöönotolla.
+- **Kirjoittaminen**: näyttönäppäimistö; *alas jäävät näppäimet* antavat painaa Shift, Ctrl tai Alt ennen toista näppäintä; *hitaat näppäimet* laskevat näppäimen vasta hetken pidon jälkeen.
+
+## Tietoja tietokoneesta
+<!-- pages: about -->
+Tietokoneen malli, muisti sekä järjestelmän ja Lychee Desktopin versiot. **Avaa Market** vie järjestelmän ja sovellusten päivityksiin.
+
+## Kieli ja aika
 <!-- pages: region -->
 Valitse valikoiden, päivämäärien ja lukujen **kieli**, **näppäimistöasettelu**, **aikavyöhyke** ja Wi-Fi-maa. Päivä ja aika asetetaan kalenterissa kellon alla.
 
 **Kello** on 24 tunnin (14:30) tai 12 tunnin (2:30 PM) ja **Viikon ensimmäinen päivä** maanantai, lauantai tai sunnuntai. *Automaattinen* noudattaa kieltä. Molemmat toimivat heti: yläpalkki, kalenteri, lukitus- ja kirjautumisnäyttö. GNOME Kalenteri noudattaa myös 12/24 tuntia, mutta viikko alkaa kielen mukaan.
 
-## Käynnistys
+## Käynnistys ja nopeus
 <!-- pages: boot -->
 Käynnistyksen aikaiset asiat:
 
@@ -174,10 +184,8 @@ Useimmat muutokset toimivat uudelleenkäynnistyksen jälkeen.
 
 ## Suorituskyky
 <!-- pages: performance -->
+Sivulla *Käynnistys ja nopeus*.
+
 Näe lämpötila, anna Pi 5:llä USB-laitteille enemmän virtaa (vain virallisella 27 W:n tai 5 A:n virtalähteellä) tai aseta kotelotuuletin.
 
 **Unohda muutokset käynnistyksessä** palauttaa tietokoneen joka käynnistyksessä, esimerkiksi luokassa. Kaikki sen jälkeen tallennettu häviää, myös asiakirjat ja valokuvat. USB:n tiedostot säilyvät. Poista käytöstä samalla sivulla; vaatii uudelleenkäynnistyksen.
-
-## Tietoja tietokoneesta
-<!-- pages: about -->
-Tietokoneen malli, muisti sekä järjestelmän ja Lychee Desktopin versiot.

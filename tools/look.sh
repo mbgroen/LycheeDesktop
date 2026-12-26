@@ -9,7 +9,7 @@
 # The Pi has no wtype (typing): it is borrowed from the container of tools/docker.sh, if that runs.
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
-[ $# -gt 0 ] || { grep -oE '^[a-z0-9-]+\) .{0,150}' "$TOOLS_DIR/look/parts.sh"; exit 0; }
+[ $# -gt 0 ] || { grep -oE '^[a-z0-9|-]+\) .{0,150}' "$TOOLS_DIR/look/parts.sh"; exit 0; }
 out="$REPO_DIR/shots/look"; rm -rf "$out"; mkdir -p "$out"
 there="$(pi 'mktemp -d /tmp/lychee-look.XXXXXX')"; trap 'pi "rm -rf $there"' EXIT
 pi "mkdir -p $there/code $there/out $there/bin"

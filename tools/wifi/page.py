@@ -1,4 +1,4 @@
-"""Uses Settings → Network with a pretend NetworkManager, mouse and keyboard; run by tools/wifi-test.sh.
+"""Uses Settings → Wi-Fi and network with a pretend NetworkManager, mouse and keyboard; run by tools/wifi-test.sh.
 
     python3 page.py <lychee folder> <folder for the pictures>
 """

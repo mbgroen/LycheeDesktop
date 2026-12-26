@@ -75,7 +75,7 @@
   "Update system": "Uppdatera systemet",
   "Every day, in the background. The bootloader is only updated when you choose Update all or Update system.": "Varje dag i bakgrunden. Starthanteraren uppdateras bara med Uppdatera allt eller Uppdatera systemet.",
   "Updates wait until this computer keeps changes again.": "Uppdateringar väntar tills datorn sparar ändringar igen.",
-  "This computer forgets all changes at every restart, so updates would be gone too. To install them, turn that off in Settings → Performance and restart.": "Datorn glömmer alla ändringar vid varje omstart, så uppdateringar skulle försvinna. Stäng av det i Inställningar → Prestanda och starta om.",
+  "This computer forgets all changes at every restart, so updates would be gone too. To install them, turn that off in Settings → Startup and speed and restart.": "Datorn glömmer alla ändringar vid varje omstart, så uppdateringar skulle försvinna. Stäng av det i Inställningar → Start och hastighet och starta om.",
   "This computer forgets that at the next restart.": "Datorn glömmer det vid nästa omstart.",
   "Lychee runs from the USB stick or DVD, so updates would be gone at the next restart. Install it first.": "Lychee körs från USB-minnet eller DVD:n, så uppdateringar försvinner vid nästa omstart. Installera först."
 }

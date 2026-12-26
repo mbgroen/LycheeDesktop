@@ -74,6 +74,7 @@ A feature is not finished until its documentation is, in the same pull request:
 - Settings: one class per page in `apps/settings/settings.py`, registered in
   `main()`; the page is `apps/settings/qml/<Page>.qml`, listed with its category, icon and search words in
   `apps/settings/pages.json`, which Compass reads too (texts: `apps/settings/i18n`).
+  A piece of a page with a name of its own (Firewall) is under `parts` there, with a `PartHeading { part: "…" }` in the page; `--firewall` and searches go to it.
 - Themes: the built-in ones are only in `themes/themes.json`; `apps/common/themes.py` reads and checks
   them (also as a command, as root for the login screen). The theme file is described in `docs/themes.md`.
 - Translations: `<part>/i18n/<language>.json` (13 languages, `nl` is the example). Every new text goes into all of them:
@@ -83,7 +84,7 @@ A feature is not finished until its documentation is, in the same pull request:
 ## Testing on the Pi (pi5.lan, user michiel, key ~/.ssh/rsa_michiel)
 - `tools/to-pi.sh` copies the repo to `~/lychee` on the Pi; while that folder
   exists the Pi runs it instead of the installed package.
-- `tools/settings-nav-test.sh` checks that every Settings page can be reached by mouse,
+- `tools/settings-nav-test.sh` checks that every Settings page and piece can be reached by mouse,
   keyboard, name and search (15 seconds).
 - `tools/hardware-test.py` tests what is found out about the computer (on this Mac); `tools/hardware-shell-test.sh`
   the Dock and quick panel on pretend computers. `LYCHEE_COMPUTER=laptop` (pi5, pi4, pi3, pc) pretends, in the shell and apps.
@@ -95,7 +96,7 @@ A feature is not finished until its documentation is, in the same pull request:
   Mac (Docker must run; `… real` on the Pi, `… disk <model> <GB>` erases a real, empty USB disk there; sudo: Terminal tab); `tools/drives-pages-test.sh` uses the app Drives with pretend disks, off-screen.
 - `tools/copy-test.sh [pi|pc|start|refuse]` tests copying the system on files that act as disks, in containers on this Mac (Docker must run; `start`:
   in a virtual machine with Secure Boot); `… real` on the Pi, `… disk <model>` really copies the Pi to a USB disk and erases that (sudo: Terminal tab). `tools/boot-pages-test.sh` clicks through the app Backup
-  and Settings → Startup with a pretend sudo; `tools/bootconfig-test.py` tests config.txt on this Mac.
+  and Settings → Startup and speed with a pretend sudo; `tools/bootconfig-test.py` tests config.txt on this Mac.
 - `tools/panel-test.sh` uses the Dock and the quick panel with a pretend mouse and keyboard, off-screen, on a normal and a small screen (under a minute).
 - `tools/accessibility-test.sh [part…]` tests Accessibility off-screen (`motion`: *Less motion*); `… slow` tests slow keys
   (asks for the sudo password: run it in a Terminal tab).

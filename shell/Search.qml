@@ -152,7 +152,11 @@ Singleton {
             try {
                 const all = [];
                 for (const c of JSON.parse(text()).categories)
-                    for (const p of c.pages) all.push(Object.assign({}, p, { category: c.label, tint: c.tint }));
+                    for (const p of c.pages) {
+                        all.push(Object.assign({}, p, { category: c.label, tint: c.tint }));
+                        // A piece of a page is found by its own name and says on which page it is
+                        for (const part of p.parts || []) all.push(Object.assign({}, part, { category: p.label, tint: c.tint }));
+                    }
                 root.pages = all;
             } catch (e) { console.warn("pages of Settings: " + e); }
         }
@@ -174,12 +178,13 @@ Singleton {
         const out = [];
         for (const p of pages) {
             if (p.needs && !Computer.has[p.needs]) continue;
-            const name = p.name || said(p.label);
+            const label = p.lacking && !Computer.has[p.lacking.needs] ? p.lacking.label : p.label;
+            const name = p.name || said(label);
             const words = [p].concat((p.more || []).filter(m => m.needs.some(n => Computer.has[n]))).map(x => x.words + " " + said(x.words)).join(" ");
-            const s = Math.max(score(q, name, 85), score(q, p.label, 80), scoreWords(q, words, 45));
+            const s = Math.max(score(q, name, 85), score(q, label, 80), scoreWords(q, words, 45));
             if (s > 0) out.push({
                 kind: "setting", section: I18n.tr("Settings"), score: s,
-                name: name, sub: I18n.tr("Settings") + " · " + said(p.category), desc: "",
+                name: name, sub: I18n.tr("Settings") + (p.category === label ? "" : " · " + said(p.category)), desc: "",
                 desktopId: "", icon: "", glyph: p.icon, tint: p.tint,
                 run: () => Quickshell.execDetached(["python3", Theme.lycheeDir + "/apps/settings/settings.py", "--" + p.key])
             });

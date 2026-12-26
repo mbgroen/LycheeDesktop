@@ -10,7 +10,7 @@ import Quickshell.Io
 import Quickshell.Wayland
 
 ShellRoot {
-    // The clock of Settings → Language and region, also for GTK apps and the login screen
+    // The clock of Settings → Language and time, also for GTK apps and the login screen
     Component.onCompleted: Formats.apply()
     Connections {
         target: Formats

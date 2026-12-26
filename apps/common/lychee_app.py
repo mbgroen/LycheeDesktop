@@ -54,7 +54,7 @@ def system_languages():
 
 def formats():
     """The clock ("auto", "24", "12") and the first day of the week ("auto",
-    "monday", "saturday", "sunday") of Settings → Language and region."""
+    "monday", "saturday", "sunday") of Settings → Language and time."""
     try:
         saved = json.loads((Path.home() / ".config/lychee/formats.json").read_text())
     except (OSError, ValueError):
@@ -214,7 +214,7 @@ class Computer(QObject):
 
 
 def forgets_changes():
-    """The overlay file system is on (Settings → Performance): what is written to
+    """The overlay file system is on (Settings → Startup and speed): what is written to
     the system is gone at the next restart."""
     try:
         mounts = Path("/proc/mounts").read_text().splitlines()
@@ -232,8 +232,8 @@ def helper_problem(err):
     """What a root helper answered, in words: some answers are a code."""
     return {
         "overlay": _("This does not work while Lychee runs from the USB stick or DVD. Install it first.") if on_stick()
-        else _("This computer forgets changes at every restart. Turn that off first, in Settings → Performance."),
-        "read-only": _("The boot partition can only be read. Settings → Performance can turn that off."),
+        else _("This computer forgets changes at every restart. Turn that off first, in Settings → Startup and speed."),
+        "read-only": _("The boot partition can only be read. Settings → Startup and speed can turn that off."),
     }.get(err, err)
 
 

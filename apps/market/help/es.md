@@ -21,7 +21,7 @@ Todo lo que se puede actualizar está aquí: tus apps, el sistema, Lychee Deskto
 - **Actualizar todo** lo instala todo. **Actualizar aplicaciones** y **Actualizar sistema** hacen solo una de las dos.
 - **Instalar actualizaciones automáticamente** lo hace cada día en segundo plano. El cargador de arranque solo se actualiza con *Actualizar todo* o *Actualizar sistema*.
 - A veces Tienda te pide **reiniciar el ordenador** para terminar.
-- Si el ordenador olvida los cambios en cada reinicio (Ajustes → Rendimiento), las actualizaciones esperan hasta que lo desactives.
+- Si el ordenador olvida los cambios en cada reinicio (Ajustes → Arranque y velocidad), las actualizaciones esperan hasta que lo desactives.
 
 ## Todos los paquetes
 <!-- pages: packages -->

@@ -77,7 +77,7 @@ def read_devices():
                                  "MOUNTPOINTS,VENDOR,MODEL,DISK-SEQ,RO,ROTA"))["blockdevices"]
     except (ValueError, KeyError):
         return []
-    # Under an overlay (Settings → Performance) the real system is at /media/root-ro
+    # Under an overlay (Settings → Startup and speed) the real system is at /media/root-ro
     root = os.path.realpath(run("findmnt", "-no", "SOURCE", "/media/root-ro" if forgets_changes() else "/").strip() or "/")
     found = []
     for dev in devices:

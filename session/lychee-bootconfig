@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 """config.txt and the screen rotation at startup, for the Settings app of
-Lychee Desktop (Settings → Startup). Changes run as root via sudo (see
+Lychee Desktop (Settings → Startup and speed). Changes run as root via sudo (see
 lychee-bootconfig.sudoers); only the choices listed here can be written, so no
 program can put something of its own in config.txt with it.
 

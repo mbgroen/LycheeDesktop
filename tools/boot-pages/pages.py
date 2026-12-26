@@ -1,11 +1,11 @@
-"""Clicks through the app Backup and config.txt on the page Startup of Settings; run
+"""Clicks through the app Backup and config.txt on the page Startup and speed of Settings; run
 by tools/boot-pages-test.sh. `sudo` is a pretend one that copies nothing, and
 config.txt is a file in a temporary folder.
 
     python3 pages.py <lychee folder> <folder for the pictures> home|system|pc|refused|boot
 
 home: the home folder; system: the whole system, on a Pi; pc: the same on a PC, for a
-second computer; refused: a system that cannot be copied; boot: Settings → Startup.
+second computer; refused: a system that cannot be copied; boot: Settings → Startup and speed.
 """
 import json
 import os

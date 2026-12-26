@@ -21,7 +21,7 @@ Alt som kan oppdateres står her: programmene dine, systemet, Lychee Desktop og 
 - **Oppdater alt** installerer alt. **Oppdater programmer** og **Oppdater systemet** tar bare én del.
 - **Installer oppdateringer automatisk** gjør det hver dag i bakgrunnen. Oppstartslasteren oppdateres bare med *Oppdater alt* eller *Oppdater systemet*.
 - Noen ganger ber Butikk deg om å **starte datamaskinen på nytt** for å fullføre.
-- Glemmer datamaskinen endringer ved hver omstart (Innstillinger → Ytelse), venter oppdateringene til du slår det av.
+- Glemmer datamaskinen endringer ved hver omstart (Innstillinger → Oppstart og hastighet), venter oppdateringene til du slår det av.
 
 ## Alle pakker
 <!-- pages: packages -->

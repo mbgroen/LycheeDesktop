@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests choosing a Wi-Fi network in Settings → Network, off-screen, with a pretend NetworkManager (tools/wifi/nm.py)
+# Tests choosing a Wi-Fi network in Settings → Wi-Fi and network, off-screen, with a pretend NetworkManager (tools/wifi/nm.py)
 # on a D-Bus of its own and a pretend nmcli: the list, joining with a wrong and a right password, known, open and hidden
 # networks, trouble, the keyboard, what a screen reader hears. The network of the computer itself is never touched.
 # Pictures: shots/wifi-*.png. Half a minute.

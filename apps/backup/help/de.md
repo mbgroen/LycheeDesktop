@@ -16,15 +16,15 @@ Kopiert alles auf eine andere Festplatte, von der der Computer starten kann: das
 - Wählen Sie die Festplatte. Hersteller, Größe und jetziger Inhalt helfen bei der Wahl. **Alles darauf wird gelöscht**, deshalb wird Ihr Passwort verlangt.
 - Eine zu kleine Festplatte oder eine, die das System benutzt, lässt sich nicht wählen.
 - Sie können währenddessen weiterarbeiten. Wenn Sie abbrechen, kann von dieser Festplatte nicht gestartet werden.
-- *Raspberry Pi*: Die Kopie kann auf eine SSD, ein USB-Laufwerk oder eine Speicherkarte. Unter Einstellungen → Start wählen Sie, was er zuerst versucht.
+- *Raspberry Pi*: Die Kopie kann auf eine SSD, ein USB-Laufwerk oder eine Speicherkarte. Unter Einstellungen → Start und Tempo wählen Sie, was er zuerst versucht.
 - *PC oder Laptop*: Wählen Sie die Festplatte im Startmenü des Computers selbst, oft mit F12, F11, F8 oder Esc. Die Kopie ändert nichts an der Startreihenfolge des Computers.
 - Die alte und die neue Festplatte können zusammen angeschlossen bleiben.
 
 ## Ein Computer oder zwei
 - **Dieser Computer**: Die Kopie ist genau gleich, auch der Name, die SSH-Schlüssel und die VPN-Verbindungen. Das passt für den Umzug und als Reserve. Benutzen Sie nicht beide gleichzeitig.
-- **Ein zweiter**: Die Kopie bekommt eine neue Identität im Netzwerk und neue SSH-Schlüssel. VPN-Verbindungen bleiben, starten aber nicht von selbst, denn ein Schlüssel gilt oft nur für einen Computer zugleich. Geben Sie dem zweiten Computer unter Einstellungen → Netzwerk einen anderen Namen.
+- **Ein zweiter**: Die Kopie bekommt eine neue Identität im Netzwerk und neue SSH-Schlüssel. VPN-Verbindungen bleiben, starten aber nicht von selbst, denn ein Schlüssel gilt oft nur für einen Computer zugleich. Geben Sie dem zweiten Computer unter Einstellungen → WLAN und Netzwerk einen anderen Namen.
 
-Die Firewall ist in beiden gleich. Vergisst der Computer Änderungen bei jedem Neustart (Einstellungen → Leistung), schalten Sie das vor dem Kopieren aus.
+Die Firewall ist in beiden gleich. Vergisst der Computer Änderungen bei jedem Neustart (Einstellungen → Start und Tempo), schalten Sie das vor dem Kopieren aus.
 
 ## Was nicht kopiert werden kann
 Das wird geprüft, bevor etwas gelöscht wird. Auf einem PC kann ein System nicht kopiert werden,

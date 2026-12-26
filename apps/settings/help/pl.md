@@ -1,21 +1,21 @@
 # Pomoc Ustawień
 
 ## Poruszanie się
-Ustawienia otwierają się na przeglądzie wszystkich stron w sześciu grupach.
+Ustawienia otwierają się na przeglądzie wszystkich stron w dziewięciu grupach.
 
 ![Przegląd Ustawień](images/overview.png)
 
 - **Wpisz, czego szukasz** w *Szukaj w ustawieniach*, np. „wifi” lub „hasło”. Enter otwiera pierwszy wynik.
 - Compass (**Super+Spacja**) też znajduje te strony: wpisz tam słowo i od razu otwórz stronę.
-- Kliknij stronę, aby ją otworzyć. Inne strony z grupy zostają po lewej.
+- Kliknij stronę, aby ją otworzyć. Wszystkie grupy zostają po lewej, a otwarta pokazuje swoje strony.
 - **Wszystkie ustawienia** wraca do przeglądu.
 
 Klawiaturą: strzałki wybierają stronę, Enter otwiera, **Alt+Lewo** wraca, **Ctrl+F** szuka, a **F1** otwiera tę pomoc. Przycisk **?** otwiera pomoc o bieżącej stronie.
 
 ## Wygląd
 <!-- pages: appearance -->
-- **Motyw**: barwi górny pasek, Dock, okna i programy, z pasującym tłem.
 - **Jasny lub ciemny**: *Automatyczny* jest ciemny od 20:00 do 7:00.
+- **Motyw**: barwi górny pasek, Dock, okna i programy, z pasującym tłem.
 - **Rozmiar tekstu** i **Tło**: krajobraz motywu lub własny obraz z folderu Obrazy.
 - **Dock**: *Przywróć standardowe programy* cofa zmiany. Aby dodać lub usunąć program, kliknij go prawym przyciskiem w Docku.
 - **Kosz**: wybierz, czy widać go w Docku czy na pulpicie. W Plikach widać go zawsze.
@@ -49,47 +49,7 @@ Podłączony ekran działa od razu, obok pozostałych i z pasującym rozmiarem t
 
 **Super+P** lub klawisz ekranu w laptopie przełącza: ekrany obok siebie, to samo wszędzie, tylko drugi ekran, tylko własny. **Ułóż automatycznie** zaczyna od nowa.
 
-## Dostępność
-<!-- pages: accessibility -->
-Ułatwia widzenie, słyszenie i pisanie.
-
-- **Wzrok**: wysoki kontrast, większy tekst, większy wskaźnik i lupa: przytrzymaj **Super** (klawisz Windows) i przewijaj. **Mniej ruchu** wyłącza animacje.
-- **Słuch**: czytnik ekranu Orca czyta to, co osiągasz klawiszem Tab i strzałkami. Instaluje się przy pierwszym włączeniu.
-- **Pisanie**: klawiatura ekranowa; *klawisze trwałe* pozwalają nacisnąć Shift, Ctrl lub Alt przed drugim klawiszem; *klawisze powolne* liczą klawisz dopiero po chwili przytrzymania.
-
-## Dźwięk
-<!-- pages: sound -->
-Wybierz wyjście dźwięku i mikrofon, ustaw głośność, balans lewo–prawo i głośność każdego grającego programu. **Dźwięk alertu** gra, gdy przychodzi powiadomienie.
-
-![Strona Dźwięk](images/sound.png)
-
-## Bluetooth
-<!-- pages: bluetooth -->
-**Aby dodać urządzenie**, włącz w nim tryb parowania (zobacz instrukcję) i kliknij obok **Sparuj**. Jeśli prosi o kod, pytanie pojawi się u góry po prawej.
-
-Dodane urządzenie możesz połączyć, rozłączyć, zmienić nazwę albo **Zapomnij to urządzenie**. Aby użyć ponownie, sparuj od nowa.
-
-## Mysz i klawiatura
-<!-- pages: input -->
-Ustaw szybkość wskaźnika i dwukliku, naturalne przewijanie (jak w telefonie) i zamianę przycisków dla leworęcznych. Dla klawiatury: kiedy i jak szybko powtarza się klawisz. **Układ klawiatury** jest w *Język i region*.
-
-Jeśli jest **gładzik**, ma własną szybkość i przewijanie: stuknięcie jako kliknięcie (dwa palce: prawy przycisk), stuknij i przeciągnij, sposób kliknięcia prawym przez wciśnięcie, ignorowanie podczas pisania i wyłączanie przy podłączonej myszy. Przewijaj dwoma palcami. Powiększanie szczypnięciem działa w programach, które to obsługują, np. w przeglądarce; przełączanie okien trzema lub czterema palcami nie jest możliwe.
-
-**Klawisze jasności, dźwięku i multimediów** w laptopie lub klawiaturze działają same i na chwilę pokazują zmianę. Klawisze multimediów sterują tym, co gra, np. Muzyką lub filmem w przeglądarce. Klawisz trybu samolotowego wyłącza i włącza Wi-Fi oraz Bluetooth.
-
-## Skróty klawiszowe
-<!-- pages: shortcuts -->
-Kliknij skrót i naciśnij nowe klawisze. **Esc** anuluje, **Backspace** wyłącza. Użyj Super, Ctrl lub Alt z innym klawiszem. W **Uruchom program** nadasz programowi własny skrót.
-
-Przydatne: **Super+Spacja** otwiera Kompas, **Super+D** pokazuje pulpit, **Super+L** blokuje ekran.
-
-## Drukarki
-<!-- pages: printers -->
-Drukarki w sieci lub na USB są znajdowane same. Kliknij **Dodaj drukarkę…**, a potem **Dodaj** przy swojej. Tu też wydrukujesz **Stronę testową**, klikniesz **Ustaw domyślną**, zobaczysz tusz i anulujesz wydruki.
-
-Nie ma na liście? Sprawdź, czy drukarka jest włączona i podłączona przez USB lub do tej samej sieci.
-
-## Sieć
+## Wi-Fi i sieć
 <!-- pages: network -->
 W części **Sieci Wi-Fi w pobliżu** wybierasz sieć: kliknij ją i wpisz hasło. Kłódka oznacza, że potrzebne jest hasło; hasło sieci *znanej* komputer już ma. **Panel szybki** u góry po prawej pokazuje te same sieci. Poza tym znajdziesz tu:
 
@@ -110,11 +70,7 @@ Pobierz plik od dostawcy (WireGuard, `.conf`, lub OpenVPN, `.ovpn`) i kliknij **
 - W OpenVPN wybierasz, czy idzie przez niego cały ruch, czy tylko do sieci VPN.
 - To, co włączono w **Dostępie zdalnym**, jest dostępne przez VPN. Resztę zatrzymuje zapora.
 
-## Zapora
-<!-- pages: firewall -->
-**Zapora** blokuje połączenia z innych komputerów. To, co włączysz w **Dostępie zdalnym** (SSH, VNC, udostępnione foldery), pozostaje dostępne, podobnie drukarki i głośniki. Serwer zainstalowany samodzielnie nie jest dostępny, gdy zapora działa. Masz własną zaporę? Zostaje bez zmian, a przełącznik nie działa.
-
-## Dostęp zdalny
+## Dostęp z zewnątrz
 <!-- pages: access -->
 - **SSH** i **VNC**: używaj tego komputera z innego, w terminalu lub z całym pulpitem.
 - **Udostępniaj foldery**: otwórz folder na Macu lub PC. Najpierw wybierz **Hasło udostępniania** (inne niż logowania), potem **Wybierz folder…** i czy inni mogą tylko czytać, czy też zmieniać.
@@ -122,6 +78,46 @@ Pobierz plik od dostawcy (WireGuard, `.conf`, lub OpenVPN, `.ovpn`) i kliknij **
 Na Macu komputer widać w Finderze w *Sieci*; w Windows wpisz `\\` i nazwę komputera w pasku adresu Eksploratora.
 
 ![Strona Dostęp zdalny](images/access.png)
+
+## Zapora
+<!-- pages: firewall -->
+Na stronie *Dostęp z zewnątrz*.
+
+**Zapora** blokuje połączenia z innych komputerów. To, co włączysz w **Dostępie zdalnym** (SSH, VNC, udostępnione foldery), pozostaje dostępne, podobnie drukarki i głośniki. Serwer zainstalowany samodzielnie nie jest dostępny, gdy zapora działa. Masz własną zaporę? Zostaje bez zmian, a przełącznik nie działa.
+
+## Dźwięk
+<!-- pages: sound -->
+Wybierz wyjście dźwięku i mikrofon, ustaw głośność, balans lewo–prawo i głośność każdego grającego programu. **Dźwięk alertu** gra, gdy przychodzi powiadomienie.
+
+![Strona Dźwięk](images/sound.png)
+
+## Bluetooth
+<!-- pages: bluetooth -->
+**Aby dodać urządzenie**, włącz w nim tryb parowania (zobacz instrukcję) i kliknij obok **Sparuj**. Jeśli prosi o kod, pytanie pojawi się u góry po prawej.
+
+Dodane urządzenie możesz połączyć, rozłączyć, zmienić nazwę albo **Zapomnij to urządzenie**. Aby użyć ponownie, sparuj od nowa.
+
+## Mysz i klawiatura
+<!-- pages: input -->
+Ustaw szybkość wskaźnika i dwukliku, naturalne przewijanie (jak w telefonie) i zamianę przycisków dla leworęcznych. Dla klawiatury: kiedy i jak szybko powtarza się klawisz. **Układ klawiatury** jest w *Język i czas*.
+
+Jeśli jest **gładzik**, ma własną szybkość i przewijanie: stuknięcie jako kliknięcie (dwa palce: prawy przycisk), stuknij i przeciągnij, sposób kliknięcia prawym przez wciśnięcie, ignorowanie podczas pisania i wyłączanie przy podłączonej myszy. Przewijaj dwoma palcami. Powiększanie szczypnięciem działa w programach, które to obsługują, np. w przeglądarce; przełączanie okien trzema lub czterema palcami nie jest możliwe.
+
+**Klawisze jasności, dźwięku i multimediów** w laptopie lub klawiaturze działają same i na chwilę pokazują zmianę. Klawisze multimediów sterują tym, co gra, np. Muzyką lub filmem w przeglądarce. Klawisz trybu samolotowego wyłącza i włącza Wi-Fi oraz Bluetooth.
+
+## Skróty klawiszowe
+<!-- pages: shortcuts -->
+Na stronie *Mysz i klawiatura*.
+
+Kliknij skrót i naciśnij nowe klawisze. **Esc** anuluje, **Backspace** wyłącza. Użyj Super, Ctrl lub Alt z innym klawiszem. W **Uruchom program** nadasz programowi własny skrót.
+
+Przydatne: **Super+Spacja** otwiera Kompas, **Super+D** pokazuje pulpit, **Super+L** blokuje ekran.
+
+## Drukarki
+<!-- pages: printers -->
+Drukarki w sieci lub na USB są znajdowane same. Kliknij **Dodaj drukarkę…**, a potem **Dodaj** przy swojej. Tu też wydrukujesz **Stronę testową**, klikniesz **Ustaw domyślną**, zobaczysz tusz i anulujesz wydruki.
+
+Nie ma na liście? Sprawdź, czy drukarka jest włączona i podłączona przez USB lub do tej samej sieci.
 
 ## Domyślne programy
 <!-- pages: defaults -->
@@ -135,12 +131,14 @@ Poniżej wybierasz, co ma się stać po podłączeniu dysku: powiadomienie, otwa
 - **Pokazuj na ekranie blokady**: każdy, kto widzi ekran, przeczyta program i tytuł.
 - **Programy**: wyłącz powiadomienia programu. Program pojawia się tu po pierwszym powiadomieniu.
 
-## Użytkownicy i grupy
+## Osoby
 <!-- pages: users -->
 Dodawaj i usuwaj osoby, zmieniaj imiona i hasła i przypisuj je do **grup** dających dodatkowe prawa. Aby coś zmienić, administrator najpierw klika **Odblokuj, aby zmieniać** i podaje hasło. *Administrator* może zmienić wszystko; *zwykły użytkownik* może używać komputera bez zmiany ustawień.
 
 ## Logowanie
 <!-- pages: system -->
+Na stronie *Osoby*.
+
 Zmień swoje **hasło** i wybierz, czy komputer pyta o nie przy starcie. *Mimo to pytaj o hasło* uruchamia komputer sam, ale na ekranie blokady.
 
 ## Zasilanie i blokada
@@ -155,13 +153,25 @@ Z **baterią** strona zaczyna się od naładowania, pozostałego czasu i **Trybu
 
 Komputer bez ekranu używany przez VNC nie ma czego wyłączać: ekran zostaje włączony, ale i tak blokuje się o wybranym czasie.
 
-## Język i region
+## Dostępność
+<!-- pages: accessibility -->
+Ułatwia widzenie, słyszenie i pisanie.
+
+- **Wzrok**: wysoki kontrast, większy tekst, większy wskaźnik i lupa: przytrzymaj **Super** (klawisz Windows) i przewijaj. **Mniej ruchu** wyłącza animacje.
+- **Słuch**: czytnik ekranu Orca czyta to, co osiągasz klawiszem Tab i strzałkami. Instaluje się przy pierwszym włączeniu.
+- **Pisanie**: klawiatura ekranowa; *klawisze trwałe* pozwalają nacisnąć Shift, Ctrl lub Alt przed drugim klawiszem; *klawisze powolne* liczą klawisz dopiero po chwili przytrzymania.
+
+## O tym komputerze
+<!-- pages: about -->
+Model komputera, pamięć oraz wersje systemu i Lychee Desktop. **Otwórz Market** prowadzi do aktualizacji systemu i programów.
+
+## Język i czas
 <!-- pages: region -->
 Wybierz **język** menu, dat i liczb, **układ klawiatury**, **strefę czasową** i kraj Wi-Fi. Datę i godzinę ustawia się w kalendarzu pod zegarem.
 
 **Zegar** jest 24-godzinny (14:30) lub 12-godzinny (2:30 PM), a **Pierwszy dzień tygodnia** to poniedziałek, sobota lub niedziela. *Automatycznie* stosuje zasady języka. Oba działają od razu: górny pasek, kalendarz, ekran blokady i logowania. GNOME Kalendarz stosuje też format 12 lub 24 godzin, ale tydzień zaczyna według języka.
 
-## Uruchamianie
+## Start i szybkość
 <!-- pages: boot -->
 Dotyczy tego, co dzieje się podczas startu:
 
@@ -174,10 +184,8 @@ Większość zmian działa po ponownym uruchomieniu.
 
 ## Wydajność
 <!-- pages: performance -->
+Na stronie *Start i szybkość*.
+
 Zobacz temperaturę, daj urządzeniom USB więcej prądu na Pi 5 (tylko z oficjalnym zasilaczem 27 W lub 5 A) albo ustaw wentylator obudowy.
 
 **Zapominaj zmiany po uruchomieniu** przywraca komputer przy każdym starcie, np. w klasie. Wszystko zapisane potem przepada, także dokumenty i zdjęcia. Pliki na USB zostają. Wyłączysz to na tej samej stronie; wymaga ponownego uruchomienia.
-
-## O tym komputerze
-<!-- pages: about -->
-Model komputera, pamięć oraz wersje systemu i Lychee Desktop.

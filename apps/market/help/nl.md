@@ -21,7 +21,7 @@ Alles wat bijgewerkt kan worden staat hier bij elkaar: je apps, het systeem, Lyc
 - **Alles bijwerken** installeert alles. **Apps bijwerken** en **Systeem bijwerken** doen maar een van de twee.
 - **Updates automatisch installeren** doet het elke dag op de achtergrond. De bootloader wordt alleen bijgewerkt als je *Alles bijwerken* of *Systeem bijwerken* kiest.
 - Soms vraagt Markt je de computer te **herstarten** om het af te maken.
-- Vergeet de computer wijzigingen bij elke herstart (Instellingen → Prestaties), dan wachten updates tot je dat uitzet.
+- Vergeet de computer wijzigingen bij elke herstart (Instellingen → Starten en snelheid), dan wachten updates tot je dat uitzet.
 
 ## Alle pakketten
 <!-- pages: packages -->

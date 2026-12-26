@@ -76,7 +76,7 @@ def apt_names():
 
 
 # Packages Market never offers to remove: the desktop itself.
-FORGETS = forgets_changes()     # Settings → Performance; only a restart changes it
+FORGETS = forgets_changes()     # Settings → Startup and speed; only a restart changes it
 KEEP = {"lychee-desktop", "lychee-pi", "lychee-pc"}
 
 

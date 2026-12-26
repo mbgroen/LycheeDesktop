@@ -65,7 +65,7 @@ SettingsPage {
             title: qsTr("The copy is ready.")
             hint: (!page.pi ? qsTr("To start from it, restart and open the start menu of the computer itself, often with F12, F11, F8 or Esc, and choose the disk there. In another computer it starts by itself when it is the only disk.")
                  : system.ready === "sd" ? qsTr("A computer that looks at the SD card first starts from the copy at the next restart. Take the card out if you do not want that.")
-                 : qsTr("To start from it, choose the SSD or USB drive under Try first in Settings → Startup and restart, or switch the computer off and take the SD card out."))
+                 : qsTr("To start from it, choose the SSD or USB drive under Try first in Settings → Startup and speed and restart, or switch the computer off and take the SD card out."))
         }
 
         // ---- to which disk -----------------------------------------------------
@@ -102,7 +102,7 @@ SettingsPage {
             title: qsTr("Use the copy in")
             hint: page.use === "same"
                 ? qsTr("The copy takes the place of this system, or is a spare one. Do not use both on the same network at the same time.")
-                : qsTr("The copy gets an identity of its own on the network, and VPN connections do not start by themselves. Give the second computer another name in Settings → Network.")
+                : qsTr("The copy gets an identity of its own on the network, and VPN connections do not start by themselves. Give the second computer another name in Settings → Wi-Fi and network.")
             Seg {
                 width: Math.max(300, implicitWidth)
                 options: [{ value: "same", label: qsTr("This computer") }, { value: "second", label: qsTr("A second one") }]

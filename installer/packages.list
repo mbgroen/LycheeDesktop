@@ -16,7 +16,7 @@ sudo
 curl
 rsync
 ca-certificates
-# For the switch in Settings → Remote access, also without internet. Off, and without keys (build-iso.sh)
+# For the switch in Settings → Access from outside, also without internet. Off, and without keys (build-iso.sh)
 openssh-server
 # Other systems on the same disk, and making room next to them
 os-prober

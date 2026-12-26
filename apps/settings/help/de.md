@@ -1,21 +1,21 @@
 # Hilfe zu den Einstellungen
 
 ## Sich zurechtfinden
-Die Einstellungen beginnen mit einer Übersicht aller Seiten, in sechs Gruppen.
+Die Einstellungen beginnen mit einer Übersicht aller Seiten, in neun Gruppen.
 
 ![Die Übersicht der Einstellungen](images/overview.png)
 
 - **Tippen Sie, was Sie suchen**, in *Einstellungen suchen*, zum Beispiel „WLAN“ oder „Passwort“. Die Eingabetaste öffnet den ersten Treffer.
 - Auch Compass (**Super+Leertaste**) findet diese Seiten: Tippen Sie das Wort dort ein und öffnen Sie die Seite sofort.
-- Klicken Sie auf eine Seite, um sie zu öffnen. Die anderen Seiten ihrer Gruppe bleiben links.
+- Klicken Sie auf eine Seite, um sie zu öffnen. Alle Gruppen bleiben links, und die offene zeigt ihre Seiten.
 - **Alle Einstellungen** führt zurück zur Übersicht.
 
 Mit der Tastatur: Die Pfeiltasten wählen eine Seite, die Eingabetaste öffnet sie, **Alt+Links** geht zurück, **Strg+F** sucht und **F1** öffnet diese Hilfe. Die Schaltfläche **?** öffnet die Hilfe zur aktuellen Seite.
 
 ## Erscheinungsbild
 <!-- pages: appearance -->
-- **Design**: färbt die obere Leiste, das Dock, Fenster und Apps, mit passendem Hintergrundbild.
 - **Hell oder dunkel**: *Automatisch* ist von 20:00 bis 7:00 Uhr dunkel.
+- **Design**: färbt die obere Leiste, das Dock, Fenster und Apps, mit passendem Hintergrundbild.
 - **Textgröße** und **Hintergrund**: die Landschaft des Designs oder ein eigenes Bild aus dem Ordner Bilder.
 - **Dock**: *Standard-Apps wiederherstellen* macht Ihre Änderungen am Dock rückgängig. Um eine App hinzuzufügen oder zu entfernen, klicken Sie sie im Dock mit der rechten Taste an.
 - **Papierkorb**: Wählen Sie, ob er im Dock oder auf dem Desktop erscheint. In Dateien ist er immer zu sehen.
@@ -49,47 +49,7 @@ Ein angeschlossener Bildschirm funktioniert sofort, neben den anderen und mit pa
 
 **Super+P** oder die Taste mit dem Bildschirm an einem Laptop wechselt zwischen Bildschirme nebeneinander, auf allen Bildschirmen dasselbe, nur der andere Bildschirm und nur der eingebaute. **Automatisch anordnen** beginnt von vorn.
 
-## Barrierefreiheit
-<!-- pages: accessibility -->
-Macht den Computer leichter zu sehen, zu hören und zu bedienen.
-
-- **Sehen**: hoher Kontrast, größerer Text, ein größerer Zeiger und eine Bildschirmlupe: **Super** (die Windows-Taste) halten und scrollen. **Weniger Bewegung** schaltet Animationen aus.
-- **Zuhören**: Der Bildschirmleser Orca liest vor, was Sie mit Tab und den Pfeiltasten erreichen. Er wird beim ersten Einschalten installiert.
-- **Tippen**: eine Bildschirmtastatur; mit *Einrastende Tasten* drücken Sie Umschalt, Strg oder Alt vor der anderen Taste statt gleichzeitig; die *Anschlagverzögerung* zählt eine Taste erst, wenn Sie sie kurz halten.
-
-## Audio
-<!-- pages: sound -->
-Wählen Sie, wo der Ton herauskommt und welches Mikrofon verwendet wird, stellen Sie Lautstärke und Balance zwischen links und rechts ein und die Lautstärke jeder App, während sie abspielt. Der **Hinweiston** ertönt bei neuen Mitteilungen.
-
-![Die Seite Audio](images/sound.png)
-
-## Bluetooth
-<!-- pages: bluetooth -->
-**Um ein Gerät hinzuzufügen**, versetzen Sie es in den Kopplungsmodus (siehe seine Anleitung) und klicken daneben auf **Koppeln**. Fragt es nach einem Code, erscheint die Frage oben rechts am Bildschirm.
-
-Ein vorhandenes Gerät können Sie verbinden, trennen, umbenennen oder **Dieses Gerät vergessen**. Um ein vergessenes Gerät wieder zu nutzen, koppeln Sie es erneut.
-
-## Maus und Tastatur
-<!-- pages: input -->
-Stellen Sie ein, wie schnell sich der Zeiger bewegt und wie schnell der Doppelklick sein muss, wählen Sie natürliches Scrollen (wie auf dem Smartphone) und vertauschen Sie die Tasten für Linkshänder. Für die Tastatur: wie bald und wie schnell eine gehaltene Taste wiederholt. Die **Tastaturbelegung** finden Sie unter *Sprache und Region*.
-
-Gibt es ein **Touchpad**, hat es eigenes Tempo und Scrollen: Tippen zum Klicken (zwei Finger: Rechtsklick), Tippen und ziehen, wie Sie beim Drücken rechtsklicken, es beim Tippen ignorieren und ausschalten, solange eine Maus angeschlossen ist. Scrollen mit zwei Fingern. Zoomen mit zwei Fingern geht in Apps, die das können, wie dem Browser; Fensterwechsel durch Wischen mit drei oder vier Fingern ist nicht möglich.
-
-**Tasten für Helligkeit, Ton und Medien** an Laptop oder Tastatur funktionieren von selbst und zeigen kurz, was sich geändert hat. Die Medientasten steuern, was gerade läuft, etwa Musik oder ein Video im Browser. Die Flugmodus-Taste schaltet WLAN und Bluetooth aus und wieder ein.
-
-## Tastenkürzel
-<!-- pages: shortcuts -->
-Klicken Sie auf ein Tastenkürzel und drücken Sie die neuen Tasten. **Esc** bricht ab und die **Rücktaste** schaltet das Kürzel aus. Verwenden Sie Super, Strg oder Alt zusammen mit einer anderen Taste. Unter **App starten** geben Sie einer App ein eigenes Kürzel.
-
-Praktisch: **Super+Leertaste** öffnet Kompass, **Super+D** zeigt den Desktop, **Super+L** sperrt den Bildschirm.
-
-## Drucker
-<!-- pages: printers -->
-Drucker im Netzwerk oder an USB werden von selbst gefunden. Klicken Sie auf **Drucker hinzufügen…** und dann neben Ihrem auf **Hinzufügen**. Hier drucken Sie auch eine **Testseite**, machen einen Drucker zum **Standard**, sehen seine Tinte und brechen Druckaufträge ab.
-
-Nicht in der Liste? Ist der Drucker eingeschaltet und per USB oder im selben Netzwerk wie der Computer verbunden?
-
-## Netzwerk
+## WLAN und Netzwerk
 <!-- pages: network -->
 Unter **WLANs in der Nähe** wählen Sie ein Netzwerk: Klicken Sie darauf und geben Sie das Passwort ein. Ein Schloss bedeutet, dass ein Passwort nötig ist; bei einem Netzwerk, das *bekannt* ist, hat der Computer es noch. Die **Schnelleinstellungen** oben rechts zeigen dieselben Netzwerke. Außerdem finden Sie hier:
 
@@ -110,11 +70,7 @@ Laden Sie die Datei Ihres Anbieters herunter (WireGuard, `.conf`, oder OpenVPN, 
 - Bei OpenVPN wählen Sie, ob der gesamte Verkehr hindurchgeht oder nur der für das VPN-Netzwerk.
 - Was Sie unter **Fernzugriff** eingeschaltet haben, ist auch über das VPN erreichbar. Den Rest hält die Firewall an.
 
-## Firewall
-<!-- pages: firewall -->
-Die **Firewall** verhindert, dass andere Computer sich mit diesem verbinden. Was Sie unter **Fernzugriff** einschalten (SSH, VNC, freigegebene Ordner), bleibt erreichbar, ebenso Drucker und Lautsprecher. Ein selbst installierter Server ist bei eingeschalteter Firewall nicht erreichbar. Haben Sie eine eigene Firewall eingerichtet? Dann bleibt sie, wie sie ist, und der Schalter funktioniert nicht.
-
-## Fernzugriff
+## Zugriff von außen
 <!-- pages: access -->
 - **SSH** und **VNC**: diesen Computer von einem anderen aus benutzen, mit Terminal oder dem ganzen Desktop.
 - **Ordner freigeben**: einen Ordner dieses Computers auf einem Mac oder PC öffnen. Wählen Sie zuerst ein **Freigabepasswort** (ein anderes als Ihr Anmeldepasswort), dann **Ordner wählen…** und ob andere nur ansehen oder auch Dateien ändern dürfen.
@@ -122,6 +78,46 @@ Die **Firewall** verhindert, dass andere Computer sich mit diesem verbinden. Was
 Auf einem Mac erscheint der Computer im Finder unter *Netzwerk*; unter Windows geben Sie `\\` und den Namen des Computers in die Adressleiste des Explorers ein.
 
 ![Die Seite Fernzugriff](images/access.png)
+
+## Firewall
+<!-- pages: firewall -->
+Auf der Seite *Zugriff von außen*.
+
+Die **Firewall** verhindert, dass andere Computer sich mit diesem verbinden. Was Sie unter **Fernzugriff** einschalten (SSH, VNC, freigegebene Ordner), bleibt erreichbar, ebenso Drucker und Lautsprecher. Ein selbst installierter Server ist bei eingeschalteter Firewall nicht erreichbar. Haben Sie eine eigene Firewall eingerichtet? Dann bleibt sie, wie sie ist, und der Schalter funktioniert nicht.
+
+## Audio
+<!-- pages: sound -->
+Wählen Sie, wo der Ton herauskommt und welches Mikrofon verwendet wird, stellen Sie Lautstärke und Balance zwischen links und rechts ein und die Lautstärke jeder App, während sie abspielt. Der **Hinweiston** ertönt bei neuen Mitteilungen.
+
+![Die Seite Audio](images/sound.png)
+
+## Bluetooth
+<!-- pages: bluetooth -->
+**Um ein Gerät hinzuzufügen**, versetzen Sie es in den Kopplungsmodus (siehe seine Anleitung) und klicken daneben auf **Koppeln**. Fragt es nach einem Code, erscheint die Frage oben rechts am Bildschirm.
+
+Ein vorhandenes Gerät können Sie verbinden, trennen, umbenennen oder **Dieses Gerät vergessen**. Um ein vergessenes Gerät wieder zu nutzen, koppeln Sie es erneut.
+
+## Maus und Tastatur
+<!-- pages: input -->
+Stellen Sie ein, wie schnell sich der Zeiger bewegt und wie schnell der Doppelklick sein muss, wählen Sie natürliches Scrollen (wie auf dem Smartphone) und vertauschen Sie die Tasten für Linkshänder. Für die Tastatur: wie bald und wie schnell eine gehaltene Taste wiederholt. Die **Tastaturbelegung** finden Sie unter *Sprache und Zeit*.
+
+Gibt es ein **Touchpad**, hat es eigenes Tempo und Scrollen: Tippen zum Klicken (zwei Finger: Rechtsklick), Tippen und ziehen, wie Sie beim Drücken rechtsklicken, es beim Tippen ignorieren und ausschalten, solange eine Maus angeschlossen ist. Scrollen mit zwei Fingern. Zoomen mit zwei Fingern geht in Apps, die das können, wie dem Browser; Fensterwechsel durch Wischen mit drei oder vier Fingern ist nicht möglich.
+
+**Tasten für Helligkeit, Ton und Medien** an Laptop oder Tastatur funktionieren von selbst und zeigen kurz, was sich geändert hat. Die Medientasten steuern, was gerade läuft, etwa Musik oder ein Video im Browser. Die Flugmodus-Taste schaltet WLAN und Bluetooth aus und wieder ein.
+
+## Tastenkürzel
+<!-- pages: shortcuts -->
+Auf der Seite *Maus und Tastatur*.
+
+Klicken Sie auf ein Tastenkürzel und drücken Sie die neuen Tasten. **Esc** bricht ab und die **Rücktaste** schaltet das Kürzel aus. Verwenden Sie Super, Strg oder Alt zusammen mit einer anderen Taste. Unter **App starten** geben Sie einer App ein eigenes Kürzel.
+
+Praktisch: **Super+Leertaste** öffnet Kompass, **Super+D** zeigt den Desktop, **Super+L** sperrt den Bildschirm.
+
+## Drucker
+<!-- pages: printers -->
+Drucker im Netzwerk oder an USB werden von selbst gefunden. Klicken Sie auf **Drucker hinzufügen…** und dann neben Ihrem auf **Hinzufügen**. Hier drucken Sie auch eine **Testseite**, machen einen Drucker zum **Standard**, sehen seine Tinte und brechen Druckaufträge ab.
+
+Nicht in der Liste? Ist der Drucker eingeschaltet und per USB oder im selben Netzwerk wie der Computer verbunden?
 
 ## Standard-Apps
 <!-- pages: defaults -->
@@ -135,12 +131,14 @@ Darunter wählen Sie, was beim Anschließen eines Laufwerks passiert: eine Benac
 - **Auf dem Sperrbildschirm zeigen**: Dann kann jeder, der den Bildschirm sieht, App und Titel lesen.
 - **Apps**: Die Mitteilungen einer App ausschalten. Eine App erscheint hier nach ihrer ersten Mitteilung.
 
-## Benutzer und Gruppen
+## Personen
 <!-- pages: users -->
 Fügen Sie Personen hinzu, entfernen Sie sie, ändern Sie Namen und Passwörter und nehmen Sie Personen in **Gruppen** auf, die ihnen zusätzliche Rechte geben. Zum Ändern klickt ein Administrator zuerst mit seinem eigenen Passwort auf **Zum Ändern entsperren**. Ein *Administrator* kann den ganzen Computer ändern; ein *Standardbenutzer* kann ihn nutzen, aber nicht seine Einstellungen ändern.
 
 ## Anmeldung
 <!-- pages: system -->
+Auf der Seite *Personen*.
+
 Ändern Sie Ihr **Passwort** und wählen Sie, ob der Computer beim Start danach fragt. *Trotzdem nach dem Passwort fragen* startet den Computer von allein, aber mit dem Sperrbildschirm.
 
 ## Energie und Sperren
@@ -155,13 +153,25 @@ Mit **Akku** beginnt die Seite mit dem Ladestand und der verbleibenden Zeit und 
 
 Ein Computer ohne Monitor, der über VNC genutzt wird, hat nichts auszuschalten: Sein Bildschirm bleibt an und sperrt trotzdem zur gewählten Zeit.
 
-## Sprache und Region
+## Barrierefreiheit
+<!-- pages: accessibility -->
+Macht den Computer leichter zu sehen, zu hören und zu bedienen.
+
+- **Sehen**: hoher Kontrast, größerer Text, ein größerer Zeiger und eine Bildschirmlupe: **Super** (die Windows-Taste) halten und scrollen. **Weniger Bewegung** schaltet Animationen aus.
+- **Zuhören**: Der Bildschirmleser Orca liest vor, was Sie mit Tab und den Pfeiltasten erreichen. Er wird beim ersten Einschalten installiert.
+- **Tippen**: eine Bildschirmtastatur; mit *Einrastende Tasten* drücken Sie Umschalt, Strg oder Alt vor der anderen Taste statt gleichzeitig; die *Anschlagverzögerung* zählt eine Taste erst, wenn Sie sie kurz halten.
+
+## Über diesen Computer
+<!-- pages: about -->
+Das Modell Ihres Computers, sein Speicher und die Versionen des Systems und von Lychee Desktop. **Market öffnen** führt zu den Aktualisierungen für das System und die Apps.
+
+## Sprache und Zeit
 <!-- pages: region -->
 Wählen Sie die **Sprache** für Menüs, Daten und Zahlen, die **Tastatur**, die **Zeitzone** und das WLAN-Land. Datum und Uhrzeit stellen Sie im Kalender unter der Uhr ein.
 
 Die **Uhr** zeigt 24 Stunden (14:30) oder 12 Stunden (2:30 PM), und der **Erste Tag der Woche** ist Montag, Samstag oder Sonntag. *Automatisch* macht, was Ihre Sprache tut. Beides wirkt sofort: in der oberen Leiste, im Kalender und auf Sperr- und Anmeldebildschirm. GNOME Kalender folgt auch den 12 oder 24 Stunden, beginnt die Woche aber wie Ihre Sprache.
 
-## Start
+## Start und Tempo
 <!-- pages: boot -->
 Für das, was beim Start des Computers passiert:
 
@@ -174,10 +184,8 @@ Die meisten Änderungen wirken nach einem Neustart.
 
 ## Leistung
 <!-- pages: performance -->
+Auf der Seite *Start und Tempo*.
+
 Sehen Sie die Temperatur, geben Sie USB-Geräten an einem Pi 5 mehr Strom (nur mit dem offiziellen 27-W-Netzteil oder einem mit 5 A) oder richten Sie einen Gehäuselüfter ein.
 
 **Änderungen beim Neustart vergessen** bringt den Computer bei jedem Neustart in den alten Zustand zurück, zum Beispiel für ein Klassenzimmer. Alles, was Sie nach dem Einschalten speichern, geht beim nächsten Neustart verloren, auch Dokumente und Fotos im persönlichen Ordner. Dateien auf einem USB-Laufwerk bleiben. Ausschalten auf derselben Seite; auch dafür ist ein Neustart nötig.
-
-## Über diesen Computer
-<!-- pages: about -->
-Das Modell Ihres Computers, sein Speicher und die Versionen des Systems und von Lychee Desktop.

@@ -36,6 +36,8 @@ hc) echo '{"highContrast": true}' > $HOME/.config/lychee/accessibility.json; sta
 de1) start; for p in overview network wifi appearance boot power input access; do set_ de $p; done; stop ;;
 de2) start; app de-market 14 python3 -B $there/docs-market.py $code; app de-backup 6 python3 -B $there/docs-backup.py $code home; quick de-quick; comp de-compass; stop ;;
 small) start; grab small-desktop; for p in overview network wifi; do set_ small $p; done; app small-market 14 python3 -B $A/market/market.py; quick small-quick; comp small-compass; stop ;;
+set|de-set|small-set|small-set-big|set-hc|set-dark) case $part in *big) echo 1.5 > $HOME/.config/lychee/text-size ;; *hc) echo '{"highContrast": true}' > $HOME/.config/lychee/accessibility.json ;; esac      # Settings: the joined pages
+  start; case $part in *hc|*dark) ipc theme mode dark; sleep 4 ;; esac; for p in overview about shortcuts access firewall users boot performance; do set_ $part $p; done; for t in firewall startup; do ipc compass search $t; sleep 2; grab $part-compass-$t; ipc compass close; sleep 1; done; stop ;;
 comp) mkdir -p $HOME/Documents/School $HOME/Pictures; touch "$HOME/Documents/Printer guide.pdf" $HOME/Pictures/Printed.png; start
   for t in Kiwi Blueberry Orange; do ipc theme set $t; sleep 3; comp c-$t; done; ipc theme set Lychee; for t in print theme "12*7" zzzz; do ipc compass search "$t"; sleep 2; grab "c-${t%%[*]*}"; ipc compass close; sleep 1; done
   ipc compass open; sleep 2; key Right; sleep 1; key Right; sleep 1; key Menu; sleep 1; grab c-more; ipc compass close; ipc theme mode dark; sleep 4; ipc compass search print; sleep 2; grab c-dark-print; ipc compass close; for t in Kiwi Blueberry; do ipc theme set $t; sleep 3; comp c-dark-$t; done; stop ;;

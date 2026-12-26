@@ -1,7 +1,8 @@
 import QtQuick
 import "../../common/qml"
 
-// Startup: what the Pi starts to and from, the bootloader, and config.txt: speed and extras.
+// What the computer starts to and from, the bootloader, how fast it is and what it forgets, and extra
+// hardware (config.txt).
 SettingsPage {
     id: page
     readonly property var s: boot.state
@@ -26,18 +27,12 @@ SettingsPage {
     }
     Component.onCompleted: boot.refresh()
 
-    component Heading: Text {
-        topPadding: 18
-        bottomPadding: 2
-        font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.Bold
-        font.capitalization: Font.AllUppercase; font.letterSpacing: 0.6
-        color: theme.muted
-    }
     component Value: Text {
         font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.ink
         horizontalAlignment: Text.AlignRight
     }
 
+    PartHeading { visible: computer.has.pi; text: qsTr("Startup"); topPadding: 6 }
     // ---- what it starts to ----------------------------------------------------
     Setting {
         title: qsTr("Start to the desktop")
@@ -99,7 +94,7 @@ SettingsPage {
     }
 
     // ---- the bootloader -------------------------------------------------------
-    Heading { visible: computer.has.bootloader; text: qsTr("Bootloader") }
+    PartHeading { visible: computer.has.bootloader; text: qsTr("Bootloader") }
     Setting {
         visible: computer.has.bootloader
         title: qsTr("Bootloader (EEPROM)")
@@ -125,7 +120,7 @@ SettingsPage {
     }
 
     // ---- speed ----------------------------------------------------------------
-    Heading { visible: speed.visible; text: qsTr("Speed") }
+    PartHeading { visible: speed.visible || computer.has.pi; part: "performance"; text: qsTr("Performance") }
     Setting {
         id: speed
         readonly property var profiles: cfg.profiles || ({})
@@ -163,8 +158,10 @@ SettingsPage {
         }
     }
 
+    PerformanceBlock { visible: computer.has.pi }
+
     // ---- extras: overlays with an explanation -----------------------------------
-    Heading { visible: cfg.overlays !== undefined; text: qsTr("Extra hardware") }
+    PartHeading { visible: cfg.overlays !== undefined; text: qsTr("Extra hardware") }
     Extra {
         key: "pcie-gen3"
         title: qsTr("Faster SSD connection (PCIe Gen 3)")

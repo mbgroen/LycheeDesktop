@@ -15,6 +15,7 @@ from lychee_app import _
 CONFIG = Path.home() / ".config" / "lychee"
 # Pages of Settings that became apps: a search still finds them, and settings.py --drives opens them
 APPS = {name: Path(__file__).resolve().parents[1] / name / f"{name}.py" for name in ("backup", "drives")}
+MARKET = Path(__file__).resolve().parents[1] / "market" / "market.py"
 
 # Each kind: the file types it stands for. The first one that has an app decides
 # what the page shows; a choice is set for every type the app can open.
@@ -154,6 +155,11 @@ class DefaultApps(QObject):
         if name in APPS:
             subprocess.Popen([sys.executable, str(APPS[name])], start_new_session=True,
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    @Slot()
+    def openUpdates(self):
+        subprocess.Popen([sys.executable, str(MARKET), "--updates"], start_new_session=True,
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     plugged = Property(str, _plugged, notify=changed)
     kinds = Property("QVariantMap", lambda self: {k: self._kind(k) for k in KINDS}, notify=changed)

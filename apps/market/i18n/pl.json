@@ -77,7 +77,7 @@
   "Update system": "Aktualizuj system",
   "Every day, in the background. The bootloader is only updated when you choose Update all or Update system.": "Codziennie, w tle. Program rozruchowy aktualizuje się tylko przez „Aktualizuj wszystko” lub „Aktualizuj system”.",
   "Updates wait until this computer keeps changes again.": "Aktualizacje czekają, aż komputer znów będzie zachowywał zmiany.",
-  "This computer forgets all changes at every restart, so updates would be gone too. To install them, turn that off in Settings → Performance and restart.": "Ten komputer zapomina wszystkie zmiany przy każdym uruchomieniu, więc aktualizacje też by zniknęły. Wyłącz to w Ustawieniach → Wydajność i uruchom ponownie.",
+  "This computer forgets all changes at every restart, so updates would be gone too. To install them, turn that off in Settings → Startup and speed and restart.": "Ten komputer zapomina wszystkie zmiany przy każdym uruchomieniu, więc aktualizacje też by zniknęły. Wyłącz to w Ustawieniach → Start i szybkość i uruchom ponownie.",
   "This computer forgets that at the next restart.": "Ten komputer zapomni to przy następnym uruchomieniu.",
   "Lychee runs from the USB stick or DVD, so updates would be gone at the next restart. Install it first.": "Lychee działa z pendrive’a lub DVD, więc aktualizacje zniknęłyby po ponownym uruchomieniu. Najpierw zainstaluj system."
 }

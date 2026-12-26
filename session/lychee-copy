@@ -210,7 +210,7 @@ def check_source():
     if TEST and SOURCE != "/":
         return
     if run("findmnt", "-no", "FSTYPE", "/").split()[-1:] == ["overlay"]:
-        raise Problem("overlay")          # Settings → Performance: forget changes; or the USB stick
+        raise Problem("overlay")          # Settings → Startup and speed: forget changes; or the USB stick
     if PC:
         check_pc()
     if run("findmnt", "-no", "FSTYPE", "/") != "ext4" or run("findmnt", "-no", "FSTYPE", BOOT, ok=(0, 1)) != "vfat":

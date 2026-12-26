@@ -1,48 +1,49 @@
-{ "about": "The pages of Settings in their categories, and the apps a search there finds. Read by Settings (qml/Main.qml, settings.py) and by Compass (shell/Search.qml). label and words are translated in i18n, a name is the same in every language. needs: what the computer must have (apps/common/hardware.py), or the page is not there; more: search words only for a computer with one of these.",
+{ "about": "The pages of Settings in their groups, and the apps a search there finds. Read by Settings (qml/Main.qml, settings.py) and by Compass (shell/Search.qml). label, says and words are translated in i18n, a name is the same in every language. says: what a group with one page is about. needs: what the computer must have (apps/common/hardware.py), or it is not there; lacking: the label on a computer without that; more: search words only for a computer with one of these. parts: pieces of a page that a search finds and that open by their own name (they were pages until 2.0.0-rc.13); in the page the piece starts with PartHeading { part: key }.",
   "categories": [
-    {"label": "Display", "tint": "#D9506A", "pages": [
+    {"label": "Display and appearance", "tint": "#D9506A", "icon": "M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.4-4-7.8-9-7.8zM7.5 12a1 1 0 1 0 0-.1M10 8a1 1 0 1 0 0-.1M14.5 8a1 1 0 1 0 0-.1", "pages": [
       {"key": "appearance", "file": "Appearance.qml", "label": "Appearance",
         "words": "theme colours dark light mode text size font wallpaper background dock wastebasket",
         "icon": "M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.4-4-7.8-9-7.8zM7.5 12a1 1 0 1 0 0-.1M10 8a1 1 0 1 0 0-.1M14.5 8a1 1 0 1 0 0-.1"},
       {"key": "screens", "file": "Screens.qml", "label": "Screens",
         "words": "monitor display resolution scale rotation arrangement mirror hdmi",
-        "icon": "M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9 21h6M12 17v4"},
-      {"key": "accessibility", "file": "AccessibilityPage.qml", "label": "Accessibility",
-        "words": "contrast magnifier zoom screen reader orca on-screen keyboard sticky slow keys motion animation",
-        "icon": "M12 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM4 8.5l8 1.5 8-1.5M12 10v5M12 14l-3.5 7M12 14l3.5 7"}
+        "icon": "M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9 21h6M12 17v4"}
     ]},
-    {"label": "Devices", "tint": "#4F7BD9", "pages": [
+    {"label": "Network and internet", "tint": "#2F8FB8", "icon": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.5 9h17M3.5 15h17M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z", "pages": [
+      {"key": "network", "file": "NetworkPage.qml", "label": "Wi-Fi and network",
+        "words": "wifi wi-fi internet ip address name hidden ethernet",
+        "icon": "M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01M2 9a15 15 0 0 1 20 0"},
+      {"key": "vpn", "file": "VpnPage.qml", "name": "VPN",
+        "words": "wireguard openvpn tunnel privacy",
+        "icon": "M12 3l7.5 2.5V11c0 4.7-3.1 8.3-7.5 10-4.4-1.7-7.5-5.3-7.5-10V5.5zM12 10.5v3.5"},
+      {"key": "access", "file": "Access.qml", "label": "Access from outside",
+        "words": "ssh vnc raspberry pi connect remote desktop share folder samba smb mac windows file sharing",
+        "parts": [
+          {"key": "firewall", "label": "Firewall",
+            "words": "security ports block",
+            "icon": "M4 5h16v14H4zM4 9.7h16M4 14.3h16M10 5v4.7M15 9.7v4.6M9 14.3V19"}],
+        "icon": "M9 21H5V4h9v5M20 14H10M14 10l-4 4 4 4"}
+    ]},
+    {"label": "Sound", "tint": "#A557B5", "says": "Speakers, microphone, volume and the alert sound", "pages": [
       {"key": "sound", "file": "SoundPage.qml", "label": "Sound",
         "words": "volume speaker microphone balance audio alert",
-        "icon": "M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"},
+        "icon": "M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"}
+    ]},
+    {"label": "Devices", "tint": "#4F7BD9", "icon": "M3 4h11v16H3zM18.5 9a2.5 2.5 0 0 0-2.5 2.5v5a2.5 2.5 0 0 0 5 0v-5A2.5 2.5 0 0 0 18.5 9zM18.5 9V5M6 8h5", "pages": [
       {"key": "bluetooth", "file": "BluetoothPage.qml", "name": "Bluetooth",
         "words": "wireless headphones pair connect battery",
         "icon": "M7 7l10 10-5 4V3l5 4L7 17"},
       {"key": "input", "file": "InputPage.qml", "label": "Mouse and keyboard",
         "words": "pointer speed scrolling double-click left-handed touchpad key repeat tap drag right-click typing",
+        "parts": [
+          {"key": "shortcuts", "label": "Keyboard shortcuts",
+            "words": "keys hotkeys combination",
+            "icon": "M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM7 10h.01M11 10h.01M15 10h.01M8 14h8"}],
         "icon": "M12 3a5 5 0 0 0-5 5v8a5 5 0 0 0 10 0V8a5 5 0 0 0-5-5zM12 7v3"},
-      {"key": "shortcuts", "file": "ShortcutsPage.qml", "label": "Keyboard shortcuts",
-        "words": "keys hotkeys combination",
-        "icon": "M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM7 10h.01M11 10h.01M15 10h.01M8 14h8"},
       {"key": "printers", "file": "PrintersPage.qml", "label": "Printers",
         "words": "printing ink queue",
         "icon": "M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2M7 14h10v6H7z"}
     ]},
-    {"label": "Network", "tint": "#2F8FB8", "pages": [
-      {"key": "network", "file": "NetworkPage.qml", "label": "Network",
-        "words": "wifi wi-fi internet ip address name hidden ethernet",
-        "icon": "M10 3h4v4h-4zM4 17h4v4H4zM16 17h4v4h-4zM12 7v5M6 17v-5h12v5"},
-      {"key": "vpn", "file": "VpnPage.qml", "name": "VPN",
-        "words": "wireguard openvpn tunnel privacy",
-        "icon": "M12 3l7.5 2.5V11c0 4.7-3.1 8.3-7.5 10-4.4-1.7-7.5-5.3-7.5-10V5.5zM12 10.5v3.5"},
-      {"key": "firewall", "file": "FirewallPage.qml", "label": "Firewall",
-        "words": "security ports block",
-        "icon": "M4 5h16v14H4zM4 9.7h16M4 14.3h16M10 5v4.7M15 9.7v4.6M9 14.3V19"},
-      {"key": "access", "file": "Access.qml", "label": "Remote access",
-        "words": "ssh vnc raspberry pi connect remote desktop share folder samba smb mac windows file sharing",
-        "icon": "M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01M2 9a15 15 0 0 1 20 0"}
-    ]},
-    {"label": "Apps", "tint": "#C9822B", "pages": [
+    {"label": "Apps and notifications", "tint": "#C9822B", "icon": "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 17l2 2 4-4", "pages": [
       {"key": "defaults", "file": "DefaultsPage.qml", "label": "Default apps",
         "words": "browser mail music video pictures pdf open with file type plug in usb drive stick memory card",
         "icon": "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 17l2 2 4-4"},
@@ -50,32 +51,41 @@
         "words": "messages alerts do not disturb",
         "icon": "M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"}
     ]},
-    {"label": "People and security", "tint": "#2F7D5B", "pages": [
-      {"key": "users", "file": "UsersPage.qml", "label": "Users and groups",
-        "words": "people accounts administrator password",
-        "icon": "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 3.1a4 4 0 0 1 0 7.8M22 21v-1a6 6 0 0 0-4-5.6"},
-      {"key": "system", "file": "SystemPage.qml", "label": "Login",
-        "words": "password automatic login log in",
-        "icon": "M14 4h5v16h-5M4 12h10M10 8l4 4-4 4"},
+    {"label": "People and login", "tint": "#2F7D5B", "says": "Your password, logging in, and who uses this computer", "pages": [
+      {"key": "users", "file": "UsersPage.qml", "label": "People",
+        "words": "people users groups accounts administrator password",
+        "parts": [
+          {"key": "system", "label": "Login",
+            "words": "password automatic login log in",
+            "icon": "M14 4h5v16h-5M4 12h10M10 8l4 4-4 4"}],
+        "icon": "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 3.1a4 4 0 0 1 0 7.8M22 21v-1a6 6 0 0 0-4-5.6"}
+    ]},
+    {"label": "Power and lock", "tint": "#B5553C", "says": "When the screen turns off and locks, and the power button", "pages": [
       {"key": "power", "file": "PowerPage.qml", "label": "Power and lock",
         "words": "screen off blank lock power button password switch off",
         "more": [{"needs": ["battery"], "words": "battery charge power saver performance mode"},
                  {"needs": ["sleep", "lid"], "words": "sleep suspend lid close"}],
         "icon": "M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z"}
     ]},
-    {"label": "System", "tint": "#6A6FD8", "pages": [
-      {"key": "region", "file": "Region.qml", "label": "Language and region",
-        "words": "time zone clock date keyboard layout wi-fi country 24-hour 12-hour am pm week monday sunday calendar",
-        "icon": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.5 9h17M3.5 15h17M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z"},
-      {"key": "boot", "file": "BootPage.qml", "label": "Startup",
-        "words": "boot order bootloader ssd splash desktop console config.txt overclock rotation overlay infrared clock sound card",
-        "icon": "M12 3v8M7.5 6.5a7 7 0 1 0 9 0"},
-      {"key": "performance", "needs": "pi", "file": "PerformancePage.qml", "label": "Performance",
-        "words": "fan temperature speed led usb current overlay file system read-only forget changes restart classroom",
-        "icon": "M4 15a8 8 0 1 1 16 0M12 15l4-5M3 19h18"},
+    {"label": "Accessibility", "tint": "#2B8C8C", "says": "Easier to see, hear and type", "pages": [
+      {"key": "accessibility", "file": "AccessibilityPage.qml", "label": "Accessibility",
+        "words": "contrast magnifier zoom screen reader orca on-screen keyboard sticky slow keys motion animation",
+        "icon": "M12 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM4 8.5l8 1.5 8-1.5M12 10v5M12 14l-3.5 7M12 14l3.5 7"}
+    ]},
+    {"label": "This computer", "tint": "#6A6FD8", "icon": "M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9 21h6M12 17v4", "pages": [
       {"key": "about", "file": "About.qml", "label": "About this computer",
-        "words": "version model memory system information",
-        "icon": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8h.01"}
+        "words": "version model memory system information updates",
+        "icon": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8h.01"},
+      {"key": "region", "file": "Region.qml", "label": "Language and time",
+        "words": "language region time zone clock date keyboard layout wi-fi country 24-hour 12-hour am pm week monday sunday calendar",
+        "icon": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.5 9h17M3.5 15h17M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z"},
+      {"key": "boot", "file": "BootPage.qml", "label": "Startup and speed", "lacking": {"needs": "pi", "label": "Startup"},
+        "words": "boot order bootloader ssd splash desktop console config.txt overclock rotation overlay infrared clock sound card",
+        "parts": [
+          {"key": "performance", "needs": "pi", "label": "Performance",
+            "words": "fan temperature speed led usb current overlay file system read-only forget changes restart classroom",
+            "icon": "M4 15a8 8 0 1 1 16 0M12 15l4-5M3 19h18"}],
+        "icon": "M12 3v8M7.5 6.5a7 7 0 1 0 9 0"}
     ]}
   ],
   "apps": [

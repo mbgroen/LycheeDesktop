@@ -28,10 +28,10 @@ This needs Raspberry Pi Imager **2.0 or newer** (older versions seem to accept t
    - **User:** choose a user name **and a password**. You need the password to log in on the screen and over VNC; with only an SSH key you cannot log in there.
    - **Wi-Fi:** your network and country.
    - **Time zone, keyboard and computer name** as you like.
-   - **SSH:** SSH and VNC are on in the Lychee image whether you choose this or not. You can turn them off later in Settings → Remote access.
+   - **SSH:** SSH and VNC are on in the Lychee image whether you choose this or not. You can turn them off later in Settings → Access from outside.
 4. Write the card, put it in the Pi and start it (step 3 below). Setup does not appear: the login screen does, with your account. Over the network, connect VNC to the computer name you chose (`<name>.local`).
 
-Imager does not ask for a language: the Pi starts in English. Choose yours in **Settings → Language and region**, and a theme in **Settings → Appearance**. Without a user in Imager's settings, Setup starts as described below.
+Imager does not ask for a language: the Pi starts in English. Choose yours in **Settings → Language and time**, and a theme in **Settings → Appearance**. Without a user in Imager's settings, Setup starts as described below.
 
 ### With Use custom
 
@@ -99,7 +99,7 @@ Good to know:
 - `ssid` works as another word for `name`.
 - The Pi joins networks with a normal home password (WPA2 or WPA3 Personal). Networks where you log in with a user name as well (at work or school, eduroam) and hidden networks are not supported by the file: use a cable or the Pi's own network instead.
 - Once the Pi has read the file, it **removes it**, also when joining did not work, because it holds your password. The network stays saved on the Pi.
-- The file is only read on a Pi that still needs Setup. After Setup, change Wi-Fi in the quick panel at the top right, or in Settings → Network.
+- The file is only read on a Pi that still needs Setup. After Setup, change Wi-Fi in the quick panel at the top right, or in Settings → Wi-Fi and network.
 - Did joining not work (a typo, the network out of reach)? Then the Pi opens its own network after a minute (step 4B), and you choose your network in Setup.
 
 ## 3. Start the Pi
@@ -169,14 +169,14 @@ When you click **Start**, the Pi makes your account and logs you in.
 
 - **Updates:** Open **Market → Updates** (or click the updates icon in the top bar) and choose **Update all**, or update only your applications or only the system with the button above that list. Together they cover Raspberry Pi OS, your apps, Lychee Desktop and the Pi's bootloader. Turn on **Install updates automatically** to have them installed every day; the bootloader still waits for **Update all**. When the page asks for it, restart the Pi. You can also run `sudo apt update && sudo apt full-upgrade` in the Terminal.
 - **Text and screen size:** change them in Settings → Appearance and Settings → Screens (over VNC, Screens also sets the size of the VNC window).
-- **Wi-Fi:** in the quick panel, the pill at the top right; known and hidden networks are in Settings → Network.
-- **More people:** add them in Settings → Users and groups.
+- **Wi-Fi:** in the quick panel, the pill at the top right; known and hidden networks are in Settings → Wi-Fi and network.
+- **More people:** add them in Settings → People and login.
 - **Backup:** plug in a USB drive and choose it in the app Backup to copy your home folder to it. Eject the drive before you take it out.
-- **From an SD card to an SSD:** connect the SSD and choose it in the app Backup, under **Whole system**. Everything on the SSD is erased, so it asks for your password. When the copy is ready, choose the SSD under **Try first** in Settings → Startup and restart. The SD card stays as it was. The page Startup says what the Pi started from.
-- **A Pi that forgets everything at restart:** set the Pi up the way you want it, install the updates, and turn on **Forget changes at restart** in Settings → Performance. From the next restart nothing that is saved on the Pi stays, also not in your home folder; use a USB drive for what you want to keep. To install updates or change something for good: turn it off on the same page, restart, make the change, and turn it on again.
-- **config.txt:** Settings → Startup has speed profiles and extra hardware. If the Pi no longer starts after a change there, put its SD card or SSD in another computer, open `config.txt` and remove the lines between the two `Lychee Desktop` marks; `config.txt.before-lychee` is the file as it was before the first change.
-- **Remote access:** VNC and SSH stay on. You can turn them off in Settings → Remote access. There you can also share folders with a Mac or PC.
-- **Firewall:** off at first. Settings → Firewall turns it on; what you turned on in Remote access stays reachable.
+- **From an SD card to an SSD:** connect the SSD and choose it in the app Backup, under **Whole system**. Everything on the SSD is erased, so it asks for your password. When the copy is ready, choose the SSD under **Try first** in Settings → Startup and speed and restart. The SD card stays as it was. The page Startup and speed says what the Pi started from.
+- **A Pi that forgets everything at restart:** set the Pi up the way you want it, install the updates, and turn on **Forget changes at restart** in Settings → Startup and speed. From the next restart nothing that is saved on the Pi stays, also not in your home folder; use a USB drive for what you want to keep. To install updates or change something for good: turn it off on the same page, restart, make the change, and turn it on again.
+- **config.txt:** Settings → Startup and speed has speed profiles and extra hardware. If the Pi no longer starts after a change there, put its SD card or SSD in another computer, open `config.txt` and remove the lines between the two `Lychee Desktop` marks; `config.txt.before-lychee` is the file as it was before the first change.
+- **Remote access:** VNC and SSH stay on. You can turn them off in Settings → Access from outside. There you can also share folders with a Mac or PC.
+- **Firewall:** off at first. Settings → Access from outside turns it on; what you turned on in Remote access stays reachable.
 - **VPN:** download the WireGuard file (`.conf`) or OpenVPN file (`.ovpn`) from your provider and choose it in Settings → VPN. A shield in the top bar shows that it is connected.
 - **The Pi's own network:** `Lychee-Setup` was only there for Setup. It does not come back.
 

@@ -21,7 +21,7 @@ Alles, was aktualisiert werden kann, steht hier an einem Ort: Ihre Apps, das Sys
 - **Alle aktualisieren** installiert alles. **Apps aktualisieren** und **System aktualisieren** tun nur eines von beiden.
 - **Updates automatisch installieren** erledigt das jeden Tag im Hintergrund. Der Bootloader wird nur aktualisiert, wenn Sie *Alle aktualisieren* oder *System aktualisieren* wählen.
 - Manchmal bittet Markt Sie, **den Computer neu zu starten**, um abzuschließen.
-- Wenn der Computer bei jedem Neustart Änderungen vergisst (Einstellungen → Leistung), warten Updates, bis Sie das ausschalten.
+- Wenn der Computer bei jedem Neustart Änderungen vergisst (Einstellungen → Start und Tempo), warten Updates, bis Sie das ausschalten.
 
 ## Alle Pakete
 <!-- pages: packages -->

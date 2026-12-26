@@ -43,7 +43,7 @@ Item {
                 x: 12; anchors.verticalCenter: parent.verticalCenter; width: parent.width - 24
                 wrapMode: Text.WordWrap
                 text: market.stick ? qsTr("Lychee runs from the USB stick or DVD, so updates would be gone at the next restart. Install it first.")
-                    : qsTr("This computer forgets all changes at every restart, so updates would be gone too. To install them, turn that off in Settings → Performance and restart.")
+                    : qsTr("This computer forgets all changes at every restart, so updates would be gone too. To install them, turn that off in Settings → Startup and speed and restart.")
                 font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.dark
             }
         }

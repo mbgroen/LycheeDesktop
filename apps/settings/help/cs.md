@@ -1,21 +1,21 @@
 # Nápověda Nastavení
 
 ## Orientace
-Nastavení se otevře s přehledem všech stránek v šesti skupinách.
+Nastavení se otevře s přehledem všech stránek v devíti skupinách.
 
 ![Přehled Nastavení](images/overview.png)
 
 - **Napište, co hledáte**, do *Hledat v nastavení*, například „wifi“ nebo „heslo“. Enter otevře první výsledek.
 - Tyto stránky najde i Compass (**Super+Mezerník**): napište slovo tam a stránku hned otevřete.
-- Kliknutím stránku otevřete. Ostatní stránky skupiny zůstanou vlevo.
+- Kliknutím stránku otevřete. Všechny skupiny zůstanou vlevo a otevřená ukazuje své stránky.
 - **Všechna nastavení** vrátí přehled.
 
 Klávesnicí: šipky vybírají stránku, Enter otevírá, **Alt+Vlevo** jde zpět, **Ctrl+F** hledá a **F1** otevře nápovědu. Tlačítko **?** otevře nápovědu k aktuální stránce.
 
 ## Vzhled
 <!-- pages: appearance -->
-- **Motiv**: barví horní lištu, Dock, okna a aplikace s ladícím pozadím.
 - **Světlý nebo tmavý**: *Automaticky* je tmavý od 20:00 do 7:00.
+- **Motiv**: barví horní lištu, Dock, okna a aplikace s ladícím pozadím.
 - **Velikost textu** a **Pozadí**: krajina motivu nebo vlastní obrázek ze složky Obrázky.
 - **Dock**: *Vrátit standardní aplikace* zruší úpravy. Aplikaci přidáte nebo odeberete pravým klikem v Docku.
 - **Koš**: zvolte, zda se ukazuje v Docku nebo na ploše. V Souborech je vždy.
@@ -49,47 +49,7 @@ Připojená obrazovka funguje hned, vedle ostatních a s vhodnou velikostí text
 
 **Super+P** nebo klávesa obrazovky na notebooku přepíná: obrazovky vedle sebe, totéž všude, jen druhá, jen vlastní. **Uspořádat automaticky** začne znovu.
 
-## Přístupnost
-<!-- pages: accessibility -->
-Usnadňuje vidění, slyšení a psaní.
-
-- **Zrak**: vysoký kontrast, větší text, větší ukazatel a lupa: držte **Super** (klávesa Windows) a rolujte. **Méně pohybu** vypne animace.
-- **Sluch**: čtečka obrazovky Orca čte, na co se dostanete klávesou Tab a šipkami. Nainstaluje se při prvním zapnutí.
-- **Psaní**: klávesnice na obrazovce; *lepivé klávesy* umožní stisknout Shift, Ctrl nebo Alt před druhou klávesou; *pomalé klávesy* počítají klávesu až po chvíli držení.
-
-## Zvuk
-<!-- pages: sound -->
-Zvolte výstup zvuku a mikrofon, nastavte hlasitost, vyvážení vlevo–vpravo a hlasitost každé hrající aplikace. **Zvuk upozornění** zazní při oznámení.
-
-![Stránka Zvuk](images/sound.png)
-
-## Bluetooth
-<!-- pages: bluetooth -->
-**Přidání zařízení**: přepněte ho do režimu párování (viz návod) a klikněte vedle na **Spárovat**. Chce-li kód, dotaz se objeví vpravo nahoře.
-
-Přidané zařízení lze připojit, odpojit, přejmenovat nebo **Zapomenout zařízení**. Pro další použití ho znovu spárujte.
-
-## Myš a klávesnice
-<!-- pages: input -->
-Nastavte rychlost ukazatele a dvojkliku, přirozené posouvání (jako v telefonu) a prohození tlačítek pro leváky. U klávesnice: kdy a jak rychle se klávesa opakuje. **Rozložení klávesnice** je v *Jazyk a oblast*.
-
-Je-li **touchpad**, má vlastní rychlost a posouvání: klepnutím kliknout (dva prsty: pravý klik), klepnout a táhnout, jak kliknout pravým stiskem, ignorovat při psaní a vypnout s myší. Posouvejte dvěma prsty. Zvětšování sevřením funguje v aplikacích, které to umějí, například v prohlížeči; přepínání oken třemi nebo čtyřmi prsty nelze.
-
-**Klávesy jasu, zvuku a médií** na notebooku nebo klávesnici fungují samy a krátce ukážou změnu. Klávesy médií ovládají, co hraje, jako Hudbu nebo video v prohlížeči. Klávesa režimu letadlo vypíná a zapíná Wi-Fi a Bluetooth.
-
-## Klávesové zkratky
-<!-- pages: shortcuts -->
-Klikněte na zkratku a stiskněte nové klávesy. **Esc** ruší a **Backspace** vypíná. Použijte Super, Ctrl nebo Alt s jinou klávesou. V **Spustit aplikaci** dáte aplikaci vlastní zkratku.
-
-Užitečné: **Super+Mezerník** otevře Kompas, **Super+D** ukáže plochu, **Super+L** zamkne obrazovku.
-
-## Tiskárny
-<!-- pages: printers -->
-Tiskárny v síti nebo na USB se najdou samy. Klikněte na **Přidat tiskárnu…** a pak na **Přidat** u své. Zde také vytisknete **Zkušební stránku**, zvolíte **Nastavit jako výchozí**, uvidíte inkoust a zrušíte tisk.
-
-Není v seznamu? Zkontrolujte, zda je tiskárna zapnutá a připojená přes USB nebo do stejné sítě.
-
-## Síť
+## Wi-Fi a síť
 <!-- pages: network -->
 V části **Sítě Wi-Fi v okolí** vyberete síť: klikněte na ni a napište heslo. Zámek znamená, že je potřeba heslo; heslo *známé* sítě počítač už má. **Rychlý panel** vpravo nahoře ukazuje stejné sítě. Dále tu najdete:
 
@@ -110,11 +70,7 @@ Stáhněte soubor od poskytovatele (WireGuard, `.conf`, nebo OpenVPN, `.ovpn`) a
 - U OpenVPN volíte, zda jde přes ni vše, nebo jen provoz do sítě VPN.
 - Co je zapnuto ve **Vzdáleném přístupu**, je dostupné i přes VPN. Zbytek zastaví firewall.
 
-## Brána firewall
-<!-- pages: firewall -->
-**Firewall** brání jiným počítačům v připojení. Co zapnete ve **Vzdáleném přístupu** (SSH, VNC, sdílené složky), zůstává dostupné, stejně jako tiskárny a reproduktory. Server nainstalovaný vámi dostupný není, dokud je firewall zapnutý. Máte vlastní firewall? Zůstane, jak je, a přepínač nefunguje.
-
-## Vzdálený přístup
+## Přístup zvenčí
 <!-- pages: access -->
 - **SSH** a **VNC**: používejte počítač z jiného, v terminálu nebo s celou plochou.
 - **Sdílet složky**: otevřete složku na Macu nebo PC. Nejprve zvolte **Heslo pro sdílení** (jiné než přihlašovací), pak **Vybrat složku…** a zda ostatní smějí jen číst, nebo i měnit.
@@ -122,6 +78,46 @@ Stáhněte soubor od poskytovatele (WireGuard, `.conf`, nebo OpenVPN, `.ovpn`) a
 Na Macu je počítač ve Finderu v *Síti*; ve Windows napište `\\` a název počítače do adresního řádku Průzkumníka.
 
 ![Stránka Vzdálený přístup](images/access.png)
+
+## Brána firewall
+<!-- pages: firewall -->
+Na stránce *Přístup zvenčí*.
+
+**Firewall** brání jiným počítačům v připojení. Co zapnete ve **Vzdáleném přístupu** (SSH, VNC, sdílené složky), zůstává dostupné, stejně jako tiskárny a reproduktory. Server nainstalovaný vámi dostupný není, dokud je firewall zapnutý. Máte vlastní firewall? Zůstane, jak je, a přepínač nefunguje.
+
+## Zvuk
+<!-- pages: sound -->
+Zvolte výstup zvuku a mikrofon, nastavte hlasitost, vyvážení vlevo–vpravo a hlasitost každé hrající aplikace. **Zvuk upozornění** zazní při oznámení.
+
+![Stránka Zvuk](images/sound.png)
+
+## Bluetooth
+<!-- pages: bluetooth -->
+**Přidání zařízení**: přepněte ho do režimu párování (viz návod) a klikněte vedle na **Spárovat**. Chce-li kód, dotaz se objeví vpravo nahoře.
+
+Přidané zařízení lze připojit, odpojit, přejmenovat nebo **Zapomenout zařízení**. Pro další použití ho znovu spárujte.
+
+## Myš a klávesnice
+<!-- pages: input -->
+Nastavte rychlost ukazatele a dvojkliku, přirozené posouvání (jako v telefonu) a prohození tlačítek pro leváky. U klávesnice: kdy a jak rychle se klávesa opakuje. **Rozložení klávesnice** je v *Jazyk a čas*.
+
+Je-li **touchpad**, má vlastní rychlost a posouvání: klepnutím kliknout (dva prsty: pravý klik), klepnout a táhnout, jak kliknout pravým stiskem, ignorovat při psaní a vypnout s myší. Posouvejte dvěma prsty. Zvětšování sevřením funguje v aplikacích, které to umějí, například v prohlížeči; přepínání oken třemi nebo čtyřmi prsty nelze.
+
+**Klávesy jasu, zvuku a médií** na notebooku nebo klávesnici fungují samy a krátce ukážou změnu. Klávesy médií ovládají, co hraje, jako Hudbu nebo video v prohlížeči. Klávesa režimu letadlo vypíná a zapíná Wi-Fi a Bluetooth.
+
+## Klávesové zkratky
+<!-- pages: shortcuts -->
+Na stránce *Myš a klávesnice*.
+
+Klikněte na zkratku a stiskněte nové klávesy. **Esc** ruší a **Backspace** vypíná. Použijte Super, Ctrl nebo Alt s jinou klávesou. V **Spustit aplikaci** dáte aplikaci vlastní zkratku.
+
+Užitečné: **Super+Mezerník** otevře Kompas, **Super+D** ukáže plochu, **Super+L** zamkne obrazovku.
+
+## Tiskárny
+<!-- pages: printers -->
+Tiskárny v síti nebo na USB se najdou samy. Klikněte na **Přidat tiskárnu…** a pak na **Přidat** u své. Zde také vytisknete **Zkušební stránku**, zvolíte **Nastavit jako výchozí**, uvidíte inkoust a zrušíte tisk.
+
+Není v seznamu? Zkontrolujte, zda je tiskárna zapnutá a připojená přes USB nebo do stejné sítě.
 
 ## Výchozí aplikace
 <!-- pages: defaults -->
@@ -135,12 +131,14 @@ Níže zvolíte, co se stane po připojení disku: oznámení, otevření v Soub
 - **Zobrazovat na zamčené obrazovce**: kdo vidí obrazovku, přečte aplikaci a název.
 - **Aplikace**: vypněte oznámení aplikace. Aplikace se zde objeví po prvním oznámení.
 
-## Uživatelé a skupiny
+## Osoby
 <!-- pages: users -->
 Přidávejte a odebírejte osoby, měňte jména a hesla a zařazujte je do **skupin**, které dávají další práva. Před změnami správce klikne na **Odemknout pro úpravy** a zadá heslo. *Správce* může měnit vše; *běžný uživatel* počítač používá bez změny nastavení.
 
 ## Přihlášení
 <!-- pages: system -->
+Na stránce *Osoby*.
+
 Změňte své **heslo** a zvolte, zda se na něj počítač ptá při startu. *Přesto chtít heslo* nastartuje sám, ale na zamčené obrazovce.
 
 ## Napájení a zamykání
@@ -155,13 +153,25 @@ S **baterií** stránka začíná nabitím, zbývajícím časem a **Režimem na
 
 Počítač bez obrazovky používaný přes VNC nemá co vypínat: obrazovka zůstává zapnutá, ale v zvoleném čase se zamkne.
 
-## Jazyk a oblast
+## Přístupnost
+<!-- pages: accessibility -->
+Usnadňuje vidění, slyšení a psaní.
+
+- **Zrak**: vysoký kontrast, větší text, větší ukazatel a lupa: držte **Super** (klávesa Windows) a rolujte. **Méně pohybu** vypne animace.
+- **Sluch**: čtečka obrazovky Orca čte, na co se dostanete klávesou Tab a šipkami. Nainstaluje se při prvním zapnutí.
+- **Psaní**: klávesnice na obrazovce; *lepivé klávesy* umožní stisknout Shift, Ctrl nebo Alt před druhou klávesou; *pomalé klávesy* počítají klávesu až po chvíli držení.
+
+## O tomto počítači
+<!-- pages: about -->
+Model počítače, paměť a verze systému a Lychee Desktop. **Otevřít Market** vede k aktualizacím systému a aplikací.
+
+## Jazyk a čas
 <!-- pages: region -->
 Zvolte **jazyk** nabídek, dat a čísel, **rozložení klávesnice**, **časové pásmo** a zemi Wi-Fi. Datum a čas se nastavují v kalendáři pod hodinami.
 
 **Hodiny** jsou 24hodinové (14:30) nebo 12hodinové (2:30 PM) a **První den týdne** je pondělí, sobota nebo neděle. *Automaticky* se řídí jazykem. Obojí platí hned: horní lišta, kalendář, zamykací a přihlašovací obrazovka. GNOME Kalendář se řídí i 12 či 24 hodinami, týden ale začíná podle jazyka.
 
-## Spouštění
+## Spouštění a rychlost
 <!-- pages: boot -->
 Pro to, co se děje při startu:
 
@@ -174,10 +184,8 @@ Většina změn se projeví po restartu.
 
 ## Výkon
 <!-- pages: performance -->
+Na stránce *Spouštění a rychlost*.
+
 Sledujte teplotu, na Pi 5 dejte zařízením USB víc proudu (jen s oficiálním zdrojem 27 W nebo 5 A) nebo nastavte ventilátor skříně.
 
 **Zapomínat změny po restartu** vrací počítač po každém restartu, například ve třídě. Vše uložené potom se ztratí, i dokumenty a fotky. Soubory na USB zůstanou. Vypnete to na stejné stránce; je nutný restart.
-
-## O tomto počítači
-<!-- pages: about -->
-Model počítače, paměť a verze systému a Lychee Desktop.

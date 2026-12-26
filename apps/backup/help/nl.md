@@ -16,15 +16,15 @@ Hiermee kopieer je alles naar een andere schijf waarvan de computer kan starten:
 - Kies de schijf. Het merk, de grootte en wat er nu op staat helpen je de goede te kiezen. **Alles wat erop staat wordt gewist**, dus er wordt om je wachtwoord gevraagd.
 - Een schijf die te klein is of die het systeem gebruikt, kun je niet kiezen.
 - Je kunt doorwerken tijdens het kopiëren. Als je het stopt, kan van die schijf niet gestart worden.
-- *Raspberry Pi*: de kopie kan op een SSD, een USB-schijf of een geheugenkaart. Bij Instellingen → Opstarten kies je wat hij eerst probeert.
+- *Raspberry Pi*: de kopie kan op een SSD, een USB-schijf of een geheugenkaart. Bij Instellingen → Starten en snelheid kies je wat hij eerst probeert.
 - *PC of laptop*: kies de schijf in het startmenu van de computer zelf, vaak met F12, F11, F8 of Esc. De kopie verandert niets aan de startvolgorde van de computer.
 - De oude en de nieuwe schijf mogen tegelijk aangesloten blijven.
 
 ## Eén computer of twee
 - **Deze computer**: de kopie is precies hetzelfde, ook de naam, de SSH-sleutels en de VPN-verbindingen. Dat is goed voor overstappen en voor een reserveschijf. Gebruik ze niet allebei tegelijk.
-- **Een tweede**: de kopie krijgt een nieuwe identiteit op het netwerk en nieuwe SSH-sleutels. VPN-verbindingen blijven bewaard maar starten niet vanzelf, want een sleutel werkt vaak voor één computer tegelijk. Geef de tweede computer een andere naam bij Instellingen → Netwerk.
+- **Een tweede**: de kopie krijgt een nieuwe identiteit op het netwerk en nieuwe SSH-sleutels. VPN-verbindingen blijven bewaard maar starten niet vanzelf, want een sleutel werkt vaak voor één computer tegelijk. Geef de tweede computer een andere naam bij Instellingen → Wifi en netwerk.
 
-De firewall is in beide gelijk. Vergeet de computer wijzigingen bij elke herstart (Instellingen → Prestaties)? Zet dat dan uit voordat je kopieert.
+De firewall is in beide gelijk. Vergeet de computer wijzigingen bij elke herstart (Instellingen → Starten en snelheid)? Zet dat dan uit voordat je kopieert.
 
 ## Wat niet gekopieerd kan worden
 Back-up kijkt hiernaar voordat er iets wordt gewist. Op een PC kan een systeem niet gekopieerd worden

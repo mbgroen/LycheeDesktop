@@ -35,7 +35,7 @@ PROPERTIES = "org.freedesktop.DBus.Properties"
 # Drives mounted here were plugged in; anything mounted elsewhere belongs to the system.
 # /run/lychee-backup: the backup helper mounts a drive there for a moment
 REMOVABLE_PLACES = ("/media/", "/run/media/", "/run/lychee-backup/")
-# But overlayroot (Settings → Performance: forget changes) puts the system itself there.
+# But overlayroot (Settings → Startup and speed: forget changes) puts the system itself there.
 SYSTEM_PLACES = ("/media/root-ro", "/media/root-rw")
 FOREVER = 2 ** 31 - 1                     # formatting and writing the last data can take long
 MBR_LIMIT = 2 * 1000 ** 4                 # a bigger drive needs GPT

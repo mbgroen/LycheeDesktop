@@ -21,7 +21,7 @@ Tady je vše, co lze aktualizovat: vaše aplikace, systém, Lychee Desktop a **z
 - **Aktualizovat vše** nainstaluje všechno. **Aktualizovat aplikace** a **Aktualizovat systém** jen jednu část.
 - **Instalovat aktualizace automaticky** to dělá denně na pozadí. Zavaděč se aktualizuje jen volbou *Aktualizovat vše* nebo *Aktualizovat systém*.
 - Někdy Obchod požádá o **restartování počítače** pro dokončení.
-- Pokud počítač při každém restartu zapomíná změny (Nastavení → Výkon), aktualizace čekají, až to vypnete.
+- Pokud počítač při každém restartu zapomíná změny (Nastavení → Spouštění a rychlost), aktualizace čekají, až to vypnete.
 
 ## Všechny balíčky
 <!-- pages: packages -->

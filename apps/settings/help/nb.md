@@ -1,21 +1,21 @@
 # Hjelp for Innstillinger
 
 ## Finne fram
-Innstillinger åpner med en oversikt over alle sidene, i seks grupper.
+Innstillinger åpner med en oversikt over alle sidene, i ni grupper.
 
 ![Oversikten i Innstillinger](images/overview.png)
 
 - **Skriv det du leter etter** i *Søk i innstillinger*, for eksempel «wifi» eller «passord». Enter åpner første treff.
 - Compass (**Super+Mellomrom**) finner også disse sidene: skriv ordet der og åpne siden med en gang.
-- Klikk på en side for å åpne den. De andre sidene i gruppen blir til venstre.
+- Klikk på en side for å åpne den. Alle gruppene blir stående til venstre, og den åpne viser sidene sine.
 - **Alle innstillinger** går tilbake til oversikten.
 
 Med tastaturet: pilene velger side, Enter åpner den, **Alt+Venstre** går tilbake, **Ctrl+F** søker og **F1** åpner denne hjelpen. Knappen **?** åpner hjelp om siden du er på.
 
 ## Utseende
 <!-- pages: appearance -->
-- **Tema**: farger topplinjen, Dock, vinduer og apper, med passende bakgrunn.
 - **Lys eller mørk**: *Automatisk* er mørk fra 20:00 til 7:00.
+- **Tema**: farger topplinjen, Dock, vinduer og apper, med passende bakgrunn.
 - **Tekststørrelse** og **Bakgrunn**: temaets landskap eller ditt eget bilde fra Bilder-mappen.
 - **Dock**: *Sett tilbake standardappene* angrer endringene. For å legge til eller fjerne en app, høyreklikk på den i Dock.
 - **Papirkurv**: velg om den vises i Dock eller på skrivebordet. I Filer vises den alltid.
@@ -49,47 +49,7 @@ En skjerm du kobler til virker straks, ved siden av de andre og med passende tek
 
 **Super+P**, eller skjermtasten på en bærbar, bytter mellom skjermene side om side, det samme overalt, bare den andre skjermen og bare datamaskinens egen. **Ordne automatisk** starter på nytt.
 
-## Tilgjengelighet
-<!-- pages: accessibility -->
-Gjør det lettere å se, høre og skrive.
-
-- **Syn**: høy kontrast, større tekst, større peker og et forstørrelsesglass: hold **Super** (Windows-tasten) og rull. **Mindre bevegelse** slår av animasjoner.
-- **Hørsel**: skjermleseren Orca leser høyt det du når med Tab og piltastene. Den installeres første gang du slår den på.
-- **Skriving**: skjermtastatur; *trege taster* lar deg trykke Shift, Ctrl eller Alt før den andre tasten; *forsinkede taster* teller en tast først når du holder den en stund.
-
-## Lyd
-<!-- pages: sound -->
-Velg hvor lyden går og hvilken mikrofon, still volum, balanse venstre–høyre og volum per app mens den spiller. **Varsellyd** spilles når et varsel kommer.
-
-![Siden Lyd](images/sound.png)
-
-## Bluetooth
-<!-- pages: bluetooth -->
-**Legge til en enhet**: sett den i paringsmodus (se bruksanvisningen) og klikk på **Par** ved siden av. Ber den om en kode, vises spørsmålet øverst til høyre.
-
-En enhet du allerede har lagt til kan kobles til, fra, gis nytt navn, eller **Glem denne enheten**. For å bruke den igjen må du pare den på nytt.
-
-## Mus og tastatur
-<!-- pages: input -->
-Still pekerens hastighet og dobbeltklikket, velg naturlig rulling (som på telefon) og bytt om knappene hvis du er venstrehendt. For tastaturet: når og hvor fort en tast gjentas. **Tastaturoppsettet** finnes under *Språk og region*.
-
-Finnes det en **styreplate**, har den egen hastighet og rulling: trykk for å klikke (to fingre for høyreklikk), trykk og dra, hvordan du høyreklikker ved å trykke den ned, ignorer mens du skriver og av når en mus er koblet til. Rull med to fingre. Zooming med klypebevegelse virker i apper som støtter det, som nettleseren; å bytte vindu med tre eller fire fingre går ikke.
-
-**Tastene for lysstyrke, lyd og media** på en bærbar eller et tastatur virker av seg selv og viser kort hva som endres. Medietastene styrer det som spilles, som Musikk eller en video i nettleseren. Flymodustasten slår Wi-Fi og Bluetooth av og på.
-
-## Hurtigtaster
-<!-- pages: shortcuts -->
-Klikk på en snarvei og trykk de nye tastene. **Esc** avbryter og **Tilbaketast** slår den av. Bruk Super, Ctrl eller Alt med en annen tast. Under **Start en app** gir du en app sin egen snarvei.
-
-Noen nyttige: **Super+Mellomrom** åpner Kompass, **Super+D** viser skrivebordet, **Super+L** låser skjermen.
-
-## Skrivere
-<!-- pages: printers -->
-Skrivere på nettverket eller USB blir funnet av seg selv. Klikk på **Legg til en skriver…** og så **Legg til** ved din. Her skriver du også ut en **Testside**, setter den som standard (**Sett som standard**), ser blekket og avbryter utskrifter.
-
-Ikke i listen? Sjekk at skriveren er på og koblet med USB eller i samme nettverk som datamaskinen.
-
-## Nettverk
+## Wi-Fi og nettverk
 <!-- pages: network -->
 Under **Wi-Fi-nettverk i nærheten** velger du et nettverk: klikk på det og skriv passordet. En hengelås betyr at det trengs et passord; til et nettverk som er *kjent*, har datamaskinen det allerede. **Hurtigpanelet** øverst til høyre viser de samme nettverkene. Her finner du også:
 
@@ -110,11 +70,7 @@ Last ned filen fra leverandøren (WireGuard, `.conf`, eller OpenVPN, `.ovpn`) og
 - Med OpenVPN velger du om all trafikk skal gjennom, eller bare trafikken til VPN-ets nettverk.
 - Det du slo på i **Fjerntilgang** kan fortsatt nås via VPN-et. Brannmuren holder resten ute.
 
-## Brannmur
-<!-- pages: firewall -->
-**Brannmuren** hindrer andre datamaskiner i å koble til denne. Det du slår på i **Fjerntilgang** (SSH, VNC, delte mapper) kan fortsatt nås, det samme gjelder skrivere og høyttalere. En tjener du installerte selv nås ikke mens brannmuren er på. Har du en egen brannmur, blir den som den er, og bryteren virker ikke.
-
-## Fjerntilgang
+## Tilgang utenfra
 <!-- pages: access -->
 - **SSH** og **VNC**: bruk datamaskinen fra en annen, i en terminal eller med hele skrivebordet.
 - **Del mapper**: åpne en mappe på en Mac eller PC. Velg først et **Passord for deling** (et annet enn innloggingen), så **Velg en mappe…** og om de andre bare kan se eller også endre.
@@ -122,6 +78,46 @@ Last ned filen fra leverandøren (WireGuard, `.conf`, eller OpenVPN, `.ovpn`) og
 På en Mac vises datamaskinen i Finder under *Nettverk*; i Windows skriver du `\\` og datamaskinens navn i adressefeltet i Utforsker.
 
 ![Siden Fjerntilgang](images/access.png)
+
+## Brannmur
+<!-- pages: firewall -->
+På siden *Tilgang utenfra*.
+
+**Brannmuren** hindrer andre datamaskiner i å koble til denne. Det du slår på i **Fjerntilgang** (SSH, VNC, delte mapper) kan fortsatt nås, det samme gjelder skrivere og høyttalere. En tjener du installerte selv nås ikke mens brannmuren er på. Har du en egen brannmur, blir den som den er, og bryteren virker ikke.
+
+## Lyd
+<!-- pages: sound -->
+Velg hvor lyden går og hvilken mikrofon, still volum, balanse venstre–høyre og volum per app mens den spiller. **Varsellyd** spilles når et varsel kommer.
+
+![Siden Lyd](images/sound.png)
+
+## Bluetooth
+<!-- pages: bluetooth -->
+**Legge til en enhet**: sett den i paringsmodus (se bruksanvisningen) og klikk på **Par** ved siden av. Ber den om en kode, vises spørsmålet øverst til høyre.
+
+En enhet du allerede har lagt til kan kobles til, fra, gis nytt navn, eller **Glem denne enheten**. For å bruke den igjen må du pare den på nytt.
+
+## Mus og tastatur
+<!-- pages: input -->
+Still pekerens hastighet og dobbeltklikket, velg naturlig rulling (som på telefon) og bytt om knappene hvis du er venstrehendt. For tastaturet: når og hvor fort en tast gjentas. **Tastaturoppsettet** finnes under *Språk og tid*.
+
+Finnes det en **styreplate**, har den egen hastighet og rulling: trykk for å klikke (to fingre for høyreklikk), trykk og dra, hvordan du høyreklikker ved å trykke den ned, ignorer mens du skriver og av når en mus er koblet til. Rull med to fingre. Zooming med klypebevegelse virker i apper som støtter det, som nettleseren; å bytte vindu med tre eller fire fingre går ikke.
+
+**Tastene for lysstyrke, lyd og media** på en bærbar eller et tastatur virker av seg selv og viser kort hva som endres. Medietastene styrer det som spilles, som Musikk eller en video i nettleseren. Flymodustasten slår Wi-Fi og Bluetooth av og på.
+
+## Hurtigtaster
+<!-- pages: shortcuts -->
+På siden *Mus og tastatur*.
+
+Klikk på en snarvei og trykk de nye tastene. **Esc** avbryter og **Tilbaketast** slår den av. Bruk Super, Ctrl eller Alt med en annen tast. Under **Start en app** gir du en app sin egen snarvei.
+
+Noen nyttige: **Super+Mellomrom** åpner Kompass, **Super+D** viser skrivebordet, **Super+L** låser skjermen.
+
+## Skrivere
+<!-- pages: printers -->
+Skrivere på nettverket eller USB blir funnet av seg selv. Klikk på **Legg til en skriver…** og så **Legg til** ved din. Her skriver du også ut en **Testside**, setter den som standard (**Sett som standard**), ser blekket og avbryter utskrifter.
+
+Ikke i listen? Sjekk at skriveren er på og koblet med USB eller i samme nettverk som datamaskinen.
 
 ## Standardapper
 <!-- pages: defaults -->
@@ -135,12 +131,14 @@ Nedenfor velger du hva som skjer når du kobler til en disk: et varsel, åpne de
 - **Vis på låseskjermen**: alle som ser skjermen kan lese appen og tittelen.
 - **Apper**: slå av varsler for en app. En app vises her etter sitt første varsel.
 
-## Brukere og grupper
+## Personer
 <!-- pages: users -->
 Legg til personer, fjern dem, endre navn og passord og sett dem i **grupper** som gir ekstra rettigheter. For å endre noe klikker en administrator først på **Lås opp for å endre** med sitt passord. En *administrator* kan endre alt; en *vanlig bruker* kan bruke datamaskinen uten å endre innstillingene.
 
 ## Innlogging
 <!-- pages: system -->
+På siden *Personer*.
+
 Endre **passordet** ditt og velg om datamaskinen spør etter det ved oppstart. *Be om passord likevel* starter av seg selv, men på låseskjermen.
 
 ## Strøm og lås
@@ -155,13 +153,25 @@ Med **batteri** begynner siden med ladingen, tiden igjen og **Strømmodus**: *St
 
 En datamaskin uten skjerm som brukes over VNC har ingen skjerm å slå av: skjermen blir på og låses likevel til valgt tid.
 
-## Språk og region
+## Tilgjengelighet
+<!-- pages: accessibility -->
+Gjør det lettere å se, høre og skrive.
+
+- **Syn**: høy kontrast, større tekst, større peker og et forstørrelsesglass: hold **Super** (Windows-tasten) og rull. **Mindre bevegelse** slår av animasjoner.
+- **Hørsel**: skjermleseren Orca leser høyt det du når med Tab og piltastene. Den installeres første gang du slår den på.
+- **Skriving**: skjermtastatur; *trege taster* lar deg trykke Shift, Ctrl eller Alt før den andre tasten; *forsinkede taster* teller en tast først når du holder den en stund.
+
+## Om denne datamaskinen
+<!-- pages: about -->
+Datamaskinens modell, minne og versjonene av systemet og Lychee Desktop. **Åpne Market** går til oppdateringene for systemet og appene.
+
+## Språk og tid
 <!-- pages: region -->
 Velg **språk** for menyer, datoer og tall, **tastaturoppsett**, **tidssone** og Wi-Fi-land. Dato og klokkeslett stilles i kalenderen under klokken.
 
 **Klokke** er 24-timers (14:30) eller 12-timers (2:30 PM), og **Første dag i uken** er mandag, lørdag eller søndag. *Automatisk* følger språket. Begge virker straks: topplinje, kalender, lås- og innloggingsskjerm. GNOME Kalender følger også 12- eller 24-timers, men starter uken som språket.
 
-## Oppstart
+## Oppstart og hastighet
 <!-- pages: boot -->
 For det som skjer under oppstart:
 
@@ -174,10 +184,8 @@ De fleste endringer virker etter omstart.
 
 ## Ytelse
 <!-- pages: performance -->
+På siden *Oppstart og hastighet*.
+
 Se hvor varm datamaskinen er, gi USB-enheter mer strøm på en Pi 5 (bare med den offisielle 27 W-strømforsyningen eller en på 5 A) eller sett opp en kabinettvifte.
 
 **Glem endringer ved omstart** setter datamaskinen tilbake ved hver omstart, for eksempel i et klasserom. Alt du lagrer etterpå går tapt, også dokumenter og bilder. Filer på USB blir. Slå det av på samme side; det krever omstart.
-
-## Om denne datamaskinen
-<!-- pages: about -->
-Datamaskinens modell, minne og versjonene av systemet og Lychee Desktop.

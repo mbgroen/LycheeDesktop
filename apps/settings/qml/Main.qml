@@ -2,8 +2,8 @@ import QtQuick
 import QtQuick.Window
 import "../../common/qml"
 
-// Settings: an overview of all pages in categories. An open page has the other pages of
-// its category on the left, and a button back to the overview.
+// Settings: an overview of all pages in groups. An open page has all the groups on the left, its own
+// with the pages in it, and a button back to the overview.
 // Texts use qsTr(); the translations are in ../i18n and ../../common/i18n.
 AppWindow {
     id: win
@@ -20,34 +20,57 @@ AppWindow {
     readonly property color line: theme.line
 
     property string page: startPage     // the key of the open page; "" is the overview
-    property string part: startPart     // the part of that page to show first
+    property string part: startPart     // the piece of that page to show first: a key of its parts, "forgets" or "plugged"
 
-    // The pages in their categories, and what is not a setting but an app of its own (only a search
+    // The pages in their groups, and what is not a setting but an app of its own (only a search
     // finds it, and opens the app). They are in ../pages.json, where Compass finds them too.
     // A page this computer has no use for is not there.
     readonly property var categories: pageList.categories
-        .map(c => Object.assign({}, c, { label: qsTr(c.label), pages: c.pages.filter(p => !p.needs || computer.has[p.needs]).map(inWords) }))
+        .map(c => Object.assign({}, c, { label: qsTr(c.label), says: c.says ? qsTr(c.says) : "", pages: c.pages.filter(p => !p.needs || computer.has[p.needs]).map(inWords) }))
         .filter(c => c.pages.length > 0)
     readonly property var apps: pageList.apps.map(inWords)
     // A page in the language of the system, with the search words for what this computer has
     function inWords(p) {
         const more = (p.more || []).filter(m => m.needs.some(n => computer.has[n]));
-        return Object.assign({}, p, { label: p.name || qsTr(p.label), words: [p].concat(more).map(x => qsTr(x.words)).join(" ") });
+        const label = p.lacking && !computer.has[p.lacking.needs] ? p.lacking.label : p.label;
+        return Object.assign({}, p, { label: p.name || qsTr(label), words: [p].concat(more).map(x => qsTr(x.words)).join(" "),
+                                      parts: (p.parts || []).filter(x => !x.needs || computer.has[x.needs]).map(inWords) });
     }
-    // The category and the page that are open; -1 and null in the overview
+    // The group and the page that are open; -1 and null in the overview
     readonly property int category: categories.findIndex(c => c.pages.some(p => p.key === page))
     readonly property var openPage: category < 0 ? null : categories[category].pages.find(p => p.key === page)
 
-    Component.onCompleted: if (page !== "" && !openPage) page = ""     // asked for by name, but not for this computer
+    Component.onCompleted: {
+        if (page !== "" && !openPage) page = "";     // asked for by name, but not for this computer
+        list.show(false);
+        if (part !== "" && part !== "plugged") showPart(part, false);
+    }
 
     // keys: chosen with the keyboard, so the keyboard goes along (a click shows no focus line)
     function openByKey(key, keys) {
         const other = apps.find(a => a.key === key);
         if (other) return defaults.openApp(other.app);
         overview.clear();
-        page = key;
-        sideScroll.contentY = 0;
-        if (keys) list.go(categories[category].pages.findIndex(p => p.key === key));
+        const owner = pageWith(key);
+        page = owner.key;
+        list.show(keys);
+        if (owner.key !== key) showPart(key, keys);
+    }
+    // The page with this key, or with this piece in it
+    function pageWith(key) {
+        for (const c of categories)
+            for (const p of c.pages) if (p.key === key || p.parts.some(x => x.key === key)) return p;
+    }
+    // Scrolls the open page to a piece of it. With the keyboard, Tab goes on from there.
+    function showPart(key, keys) {
+        const todo = [loader.item];
+        while (todo.length) {
+            const item = todo.pop();
+            if (!item) continue;
+            if (item.objectName === "part-" + key) return loader.item.aimAt(item, keys);
+            todo.push(...item.children);
+            if (item.contentItem) todo.push(item.contentItem);
+        }
     }
     function back(keys) {
         const from = page;
@@ -92,7 +115,7 @@ AppWindow {
         }
     }
 
-    // ---- the pages of this category, on the left ------------------------------
+    // ---- the groups, and the pages of the open one, on the left ------------------------------
     Rectangle {
         id: side
         visible: win.page !== ""
@@ -102,7 +125,7 @@ AppWindow {
         anchors.margins: 18
         anchors.topMargin: 8
         anchors.leftMargin: 10
-        width: Math.round(240 * Math.max(1, theme.textScale))
+        width: Math.round(272 * Math.max(1, theme.textScale))
         color: "transparent"      // the list lies on the window, only the page is a card
 
         Rectangle {
@@ -120,7 +143,7 @@ AppWindow {
             Keys.onSpacePressed: win.back(true)
             Keys.onReturnPressed: win.back(true)
             Keys.onEnterPressed: win.back(true)
-            Keys.onDownPressed: list.go(0)
+            Keys.onDownPressed: list.go(0, 0)
             FocusRing { anchors.margins: 0 }
             Icon { id: arrow; x: 12; anchors.verticalCenter: parent.verticalCenter; size: 18; color: theme.dark; path: "M15 5l-7 7 7 7" }
             Text {
@@ -132,18 +155,13 @@ AppWindow {
             MouseArea { id: backArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: win.back(false) }
         }
 
-        Text {
-            id: heading
-            anchors { left: parent.left; right: parent.right; top: backButton.bottom; leftMargin: 22; rightMargin: 16; topMargin: 12 }
-            wrapMode: Text.WordWrap
-            text: win.category < 0 ? "" : win.categories[win.category].label
-            font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: win.ink
-        }
-
         Flickable {   // scrolls when the window is low or the text large
             id: sideScroll
-            anchors { top: heading.bottom; topMargin: 10; left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 10; rightMargin: 10; bottomMargin: 10 }
+            anchors { top: backButton.bottom; topMargin: 8; left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 10; rightMargin: 10; bottomMargin: 10 }
             contentHeight: list.height
+            // The open page stays in view when a group opens or the window gets another size
+            onContentHeightChanged: list.show(false)
+            onHeightChanged: list.show(false)
             clip: true
             boundsBehavior: Flickable.StopAtBounds
             Column {
@@ -151,28 +169,88 @@ AppWindow {
                 width: parent.width
                 spacing: 2
 
-                // One stop for the Tab key: the chosen page. The arrow keys choose another.
-                function go(index) {
-                    const item = entries.itemAt(index);
+                // One stop for the Tab key: the chosen page. The arrow keys choose another, also in the next group.
+                property int unfold: -1     // a group that opens before its page is chosen
+                function entry(c, i) {
+                    const group = groups.itemAt(c);
+                    return !group ? null : group.single ? group.head : group.pages.itemAt(i);
+                }
+                function go(c, i) {
+                    unfold = c;
+                    const item = entry(c, i);
+                    if (item) {
+                        item.forceActiveFocus();   // first: Qt keeps the old entry a Tab stop while it has the focus
+                        win.page = item.page.key;
+                        reveal(item);
+                    }
+                    unfold = -1;
+                }
+                function step(c, i, by) {
+                    const count = n => win.categories[n].pages.length;
+                    if (i + by >= 0 && i + by < count(c)) go(c, i + by);
+                    else if (by > 0) { if (c + 1 < win.categories.length) go(c + 1, 0); }
+                    else if (c > 0) go(c - 1, count(c - 1) - 1);
+                    else backButton.forceActiveFocus();
+                }
+                // The open page in view, and with the keyboard on it
+                function show(keys) {
+                    if (win.category < 0) return;
+                    const i = win.categories[win.category].pages.findIndex(p => p.key === win.page);
+                    if (keys) go(win.category, i); else reveal(entry(win.category, i));
+                }
+                function reveal(item) {
                     if (!item) return;
-                    item.forceActiveFocus();   // first: Qt keeps the old entry a Tab stop while it has the focus
-                    win.page = item.page.key;
-                    sideScroll.contentY = Math.max(0, Math.min(Math.max(sideScroll.contentY, item.y + item.height - sideScroll.height), item.y));
+                    for (let c = 0; c < groups.count; c++) groups.itemAt(c).forceLayout();
+                    forceLayout();
+                    const y = item.mapToItem(list, 0, 0).y;
+                    sideScroll.contentY = Math.max(0, Math.min(Math.max(sideScroll.contentY, y + item.height - sideScroll.height), y));
                 }
                 Repeater {
-                    id: entries
-                    model: win.category < 0 ? [] : win.categories[win.category].pages
-                    delegate: PageEntry {
+                    id: groups
+                    model: win.categories
+                    delegate: Column {
+                        id: group
                         required property var modelData
                         required property int index
+                        readonly property bool single: modelData.pages.length === 1
+                        readonly property bool open: win.category === index || list.unfold === index
+                        readonly property alias head: head
+                        readonly property alias pages: pages
                         width: parent.width
-                        page: modelData
-                        tint: win.categories[win.category].tint
-                        chosen: win.page === modelData.key
-                        stop: chosen
-                        onPicked: keys => { if (keys) list.go(index); else win.page = modelData.key; }
-                        Keys.onDownPressed: list.go(index + 1)
-                        Keys.onUpPressed: index > 0 ? list.go(index - 1) : backButton.forceActiveFocus()
+                        spacing: 2
+                        PageEntry {
+                            id: head
+                            objectName: group.single ? "page-" + page.key : "group-" + group.index
+                            width: parent.width
+                            page: group.single ? group.modelData.pages[0] : group.modelData
+                            label: group.modelData.label
+                            heading: !group.single
+                            strong: win.category === group.index
+                            tint: group.modelData.tint
+                            chosen: group.single && win.page === page.key
+                            stop: chosen
+                            onPicked: keys => { if (keys) list.go(group.index, 0); else win.page = group.modelData.pages[0].key; }
+                            Keys.onDownPressed: list.step(group.index, 0, 1)
+                            Keys.onUpPressed: list.step(group.index, 0, -1)
+                        }
+                        Repeater {
+                            id: pages
+                            model: group.single ? [] : group.modelData.pages
+                            delegate: PageEntry {
+                                required property var modelData
+                                required property int index
+                                visible: group.open
+                                under: true
+                                width: parent.width
+                                page: modelData
+                                tint: group.modelData.tint
+                                chosen: win.page === modelData.key
+                                stop: chosen
+                                onPicked: keys => { if (keys) list.go(group.index, index); else win.page = modelData.key; }
+                                Keys.onDownPressed: list.step(group.index, index, 1)
+                                Keys.onUpPressed: list.step(group.index, index, -1)
+                            }
+                        }
                     }
                 }
             }
@@ -206,7 +284,7 @@ AppWindow {
             id: forgets
             objectName: "forgets"
             readonly property bool stick: performance.state.stick === true   // nothing to turn off there
-            visible: performance.state.forgets === true && win.page !== "performance"
+            visible: performance.state.forgets === true && win.page !== "boot"
             anchors { top: title.bottom; topMargin: visible ? 12 : 0; left: parent.left; right: parent.right; leftMargin: 26; rightMargin: 26 }
             height: visible ? forgetsText.implicitHeight + 18 : 0
             radius: theme.radiusControl
@@ -214,9 +292,9 @@ AppWindow {
             activeFocusOnTab: visible && !stick
             Accessible.role: stick ? Accessible.StaticText : Accessible.Button
             Accessible.name: forgetsText.text
-            Accessible.onPressAction: if (!stick) win.openByKey("performance", true)
-            Keys.onSpacePressed: if (!stick) win.openByKey("performance", true)
-            Keys.onReturnPressed: if (!stick) win.openByKey("performance", true)
+            Accessible.onPressAction: if (!stick) { win.openByKey("performance", true); win.showPart("forgets", true); }
+            Keys.onSpacePressed: if (!stick) { win.openByKey("performance", true); win.showPart("forgets", true); }
+            Keys.onReturnPressed: if (!stick) { win.openByKey("performance", true); win.showPart("forgets", true); }
             FocusRing {}
             Text {
                 id: forgetsText
@@ -226,10 +304,11 @@ AppWindow {
                                     : qsTr("This computer forgets all changes at the next restart, also what you change here. Turn that off in Performance.")
                 font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold; color: theme.dark
             }
-            MouseArea { anchors.fill: parent; enabled: !forgets.stick; cursorShape: Qt.PointingHandCursor; onClicked: win.openByKey("performance", false) }
+            MouseArea { anchors.fill: parent; enabled: !forgets.stick; cursorShape: Qt.PointingHandCursor; onClicked: { win.openByKey("performance", false); win.showPart("forgets", false); } }
         }
 
         Loader {
+            id: loader
             objectName: "loader"
             anchors.top: forgets.bottom
             anchors.topMargin: 16

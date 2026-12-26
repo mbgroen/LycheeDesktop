@@ -21,7 +21,7 @@ Tässä on kaikki päivitettävä: sovelluksesi, järjestelmä, Lychee Desktop j
 - **Päivitä kaikki** asentaa kaiken. **Päivitä sovellukset** ja **Päivitä järjestelmä** tekevät vain toisen osan.
 - **Asenna päivitykset automaattisesti** tekee sen päivittäin taustalla. Käynnistyslatain päivittyy vain valinnalla *Päivitä kaikki* tai *Päivitä järjestelmä*.
 - Joskus Kauppa pyytää **käynnistämään tietokoneen uudelleen** viimeistelyä varten.
-- Jos tietokone unohtaa muutokset joka käynnistyksessä (Asetukset → Suorituskyky), päivitykset odottavat, kunnes poistat sen käytöstä.
+- Jos tietokone unohtaa muutokset joka käynnistyksessä (Asetukset → Käynnistys ja nopeus), päivitykset odottavat, kunnes poistat sen käytöstä.
 
 ## Kaikki paketit
 <!-- pages: packages -->

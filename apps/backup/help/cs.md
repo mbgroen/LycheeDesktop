@@ -16,15 +16,15 @@ Zkopíruje vše na jiný disk, ze kterého lze počítač spustit: systém, vaš
 - Vyberte disk. Výrobce, velikost a současný obsah pomohou vybrat ten správný. **Vše na něm se smaže**, proto je třeba zadat heslo.
 - Disk, který je příliš malý nebo který systém používá, nelze vybrat.
 - Během kopírování můžete pracovat. Pokud ho zastavíte, z disku nepůjde startovat.
-- *Raspberry Pi*: kopie může být na SSD, USB disku nebo paměťové kartě. V Nastavení → Spouštění zvolíte, co zkusí nejdřív.
+- *Raspberry Pi*: kopie může být na SSD, USB disku nebo paměťové kartě. V Nastavení → Spouštění a rychlost zvolíte, co zkusí nejdřív.
 - *PC nebo notebook*: vyberte disk ve startovací nabídce samotného počítače, často klávesou F12, F11, F8 nebo Esc. Kopie nemění pořadí spouštění počítače.
 - Starý i nový disk mohou zůstat připojené současně.
 
 ## Jeden počítač, nebo dva
 - **Tento počítač**: kopie je úplně stejná, i název, klíče SSH a připojení VPN. To je správné při výměně disku nebo jako rezerva. Nepoužívejte obě najednou.
-- **Druhý počítač**: kopie dostane novou identitu v síti a nové klíče SSH. Připojení VPN zůstanou, ale nespouštějí se sama, protože klíč často funguje jen pro jeden počítač najednou. Druhému počítači dejte jiný název v Nastavení → Síť.
+- **Druhý počítač**: kopie dostane novou identitu v síti a nové klíče SSH. Připojení VPN zůstanou, ale nespouštějí se sama, protože klíč často funguje jen pro jeden počítač najednou. Druhému počítači dejte jiný název v Nastavení → Wi-Fi a síť.
 
-Firewall je v obou stejný. Pokud počítač při každém restartu zapomíná změny (Nastavení → Výkon), před kopírováním to vypněte.
+Firewall je v obou stejný. Pokud počítač při každém restartu zapomíná změny (Nastavení → Spouštění a rychlost), před kopírováním to vypněte.
 
 ## Co nelze zkopírovat
 Kontroluje se to dřív, než se cokoli smaže. Na PC nelze zkopírovat systém, který

@@ -21,7 +21,7 @@ Tu jest wszystko, co można zaktualizować: Twoje aplikacje, system, Lychee Desk
 - **Aktualizuj wszystko** instaluje wszystko. **Aktualizuj aplikacje** i **Aktualizuj system** robią tylko jedną część.
 - **Instaluj aktualizacje automatycznie** robi to codziennie w tle. Program rozruchowy aktualizuje się tylko przez *Aktualizuj wszystko* lub *Aktualizuj system*.
 - Czasem Sklep prosi, aby **uruchomić komputer ponownie** i dokończyć.
-- Jeśli komputer zapomina zmiany przy każdym uruchomieniu (Ustawienia → Wydajność), aktualizacje czekają, aż to wyłączysz.
+- Jeśli komputer zapomina zmiany przy każdym uruchomieniu (Ustawienia → Start i szybkość), aktualizacje czekają, aż to wyłączysz.
 
 ## Wszystkie pakiety
 <!-- pages: packages -->

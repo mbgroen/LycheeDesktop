@@ -19,6 +19,19 @@ Flickable {
             return;
         }
     }
+    // Opens the page at this item, also while things above it still appear; until you scroll yourself
+    property Item aim: null
+    function aimAt(item, keys) {
+        aim = item;
+        follow();
+        settled.restart();
+        if (keys) item.nextItemInFocusChain().forceActiveFocus();
+    }
+    function follow() { if (aim) contentY = Math.max(0, Math.min(aim.mapToItem(column, 0, 0).y, contentHeight - height)); }
+    onContentHeightChanged: follow()
+    onHeightChanged: follow()
+    onMovementStarted: aim = null
+    Timer { id: settled; interval: 2500; onTriggered: page.aim = null }
     // The Tab key can reach a control that is scrolled out of sight
     Connections {
         target: page.Window.window

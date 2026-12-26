@@ -21,7 +21,7 @@ Everything that can be updated is here in one place: your apps, the system, Lych
 - **Update all** installs everything. **Update applications** and **Update system** do only one of the two.
 - **Install updates automatically** does it every day in the background. The bootloader is only updated when you choose *Update all* or *Update system*.
 - Sometimes Market asks you to **restart the computer** to finish.
-- When the computer forgets changes at every restart (Settings → Performance), updates wait until you turn that off.
+- When the computer forgets changes at every restart (Settings → Startup and speed), updates wait until you turn that off.
 
 ## All packages
 <!-- pages: packages -->

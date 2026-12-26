@@ -1,4 +1,4 @@
-"""Clicks through "Forget changes at restart" on the page Performance; run by
+"""Clicks through "Forget changes at restart" on the page Startup and speed; run by
 tools/overlay-test.sh. `sudo` and raspi-config are pretend ones, with their state in files.
 
     python3 page.py <lychee folder> <folder for the pictures>
@@ -149,7 +149,7 @@ def walk(app, engine):
     picture("banner")
     click(banner[0])
     pump(seconds=0.5)
-    check("and lead here", win.property("page") == "performance" and not items(lambda i: i.objectName() == "forgets"))
+    check("and lead here, with the switch in view", win.property("page") == "boot" and 0 <= switch().mapToScene(QPointF(0, 0)).y() < win.height() - 40 and not items(lambda i: i.objectName() == "forgets"))
     click(switch())
     idle()
     check("off from the next restart", not switch().property("on") and hint().startswith("Off from the next restart")

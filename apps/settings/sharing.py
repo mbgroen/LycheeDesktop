@@ -1,4 +1,4 @@
-"""Settings → Remote access → Share folders: your folders on a Mac or PC (Samba).
+"""Settings → Access from outside → Share folders: your folders on a Mac or PC (Samba).
 Reading works as you; changes go through the root helper lychee-share, which
 checks them again and only shares folders of your own."""
 
