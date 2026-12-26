@@ -1,21 +1,21 @@
 # Aiuto delle Impostazioni
 
 ## Orientarsi
-Le Impostazioni iniziano con una panoramica di tutte le pagine, in sei gruppi.
+Le Impostazioni iniziano con una panoramica di tutte le pagine, in nove gruppi.
 
 ![La panoramica delle Impostazioni](images/overview.png)
 
 - **Scrivi ciò che cerchi** in *Cerca nelle impostazioni*, per esempio «wifi» o «password». Invio apre il primo risultato.
 - Anche Compass (**Super+Spazio**) trova queste pagine: scrivi lì la parola e apri subito la pagina.
-- Clicca una pagina per aprirla. Le altre del gruppo restano a sinistra.
+- Clicca una pagina per aprirla. Tutti i gruppi restano a sinistra, e quello aperto mostra le sue pagine.
 - **Tutte le impostazioni** riporta alla panoramica.
 
 Con la tastiera: le frecce scelgono una pagina, Invio la apre, **Alt+Sinistra** torna indietro, **Ctrl+F** cerca e **F1** apre questo aiuto. Il pulsante **?** apre l'aiuto sulla pagina attuale.
 
 ## Aspetto
 <!-- pages: appearance -->
-- **Tema**: colora barra in alto, Dock, finestre e app, con uno sfondo adatto.
 - **Chiaro o scuro**: *Automatico* è scuro dalle 20:00 alle 7:00.
+- **Tema**: colora barra in alto, Dock, finestre e app, con uno sfondo adatto.
 - **Dimensione del testo** e **Sfondo**: il paesaggio del tema o una tua immagine dalla cartella Immagini.
 - **Dock**: *Ripristina le app standard* annulla le tue modifiche. Per aggiungere o rimuovere un'app, fai clic destro su di essa nel Dock.
 - **Cestino**: scegli se compare nel Dock o sul desktop. In File compare sempre.
@@ -49,47 +49,7 @@ Uno schermo collegato funziona subito, accanto agli altri e con testo di dimensi
 
 **Super+P**, o il tasto con uno schermo su un portatile, passa tra schermi affiancati, lo stesso su tutti, solo l'altro e solo quello del computer. **Disponi automaticamente** ricomincia.
 
-## Accessibilità
-<!-- pages: accessibility -->
-Rende il computer più facile da vedere, sentire e usare.
-
-- **Vista**: contrasto elevato, testo più grande, un puntatore più grande e una lente: tieni premuto **Super** (il tasto Windows) e scorri. **Meno movimento** disattiva le animazioni.
-- **Udito**: il lettore di schermo Orca legge ciò che raggiungi con Tab e frecce. Si installa la prima volta che lo attivi.
-- **Scrittura**: una tastiera su schermo; i *tasti permanenti* permettono di premere Maiusc, Ctrl o Alt prima dell'altro tasto invece che insieme; i *tasti lenti* contano un tasto solo se lo tieni un momento.
-
-## Audio
-<!-- pages: sound -->
-Scegli da dove esce l'audio e quale microfono usare, regola volume, bilanciamento tra sinistra e destra e il volume di ogni app mentre suona. Il **Suono di avviso** suona all'arrivo di una notifica.
-
-![La pagina Audio](images/sound.png)
-
-## Bluetooth
-<!-- pages: bluetooth -->
-**Per aggiungere un dispositivo**, mettilo in modalità di abbinamento (vedi il manuale) e clicca **Abbina** accanto. Se chiede un codice, la domanda compare in alto a destra.
-
-Un dispositivo che hai puoi connetterlo, disconnetterlo, rinominarlo o usare **Dimentica questo dispositivo**. Per riusarlo, abbinalo di nuovo.
-
-## Mouse e tastiera
-<!-- pages: input -->
-Regola la velocità del puntatore e del doppio clic, scegli lo scorrimento naturale (come sul telefono) e scambia i pulsanti per i mancini. Per la tastiera: quando e quanto velocemente un tasto premuto si ripete. Il **layout** è in *Lingua e regione*.
-
-Se c'è un **touchpad**, ha velocità e scorrimento propri: tocca per cliccare (due dita: clic destro), tocca e trascina, come fare clic destro premendolo, ignorarlo mentre scrivi e spegnerlo con un mouse collegato. Scorri con due dita. Lo zoom a due dita funziona nelle app che lo supportano, come il browser; cambiare finestra scorrendo con tre o quattro dita non è possibile.
-
-**I tasti di luminosità, audio e media** di un portatile o tastiera funzionano da soli e mostrano cosa è cambiato. I tasti media controllano ciò che suona, come Musica o un video nel browser. Il tasto modalità aereo spegne e riaccende Wi-Fi e Bluetooth.
-
-## Scorciatoie da tastiera
-<!-- pages: shortcuts -->
-Clicca una scorciatoia e premi i nuovi tasti. **Esc** annulla e **Backspace** la disattiva. Usa Super, Ctrl o Alt con un altro tasto. In **Avvia un'app** dai a un'app la sua scorciatoia.
-
-Alcune utili: **Super+Spazio** apre Bussola, **Super+D** mostra il desktop, **Super+L** blocca lo schermo.
-
-## Stampanti
-<!-- pages: printers -->
-Le stampanti di rete o USB si trovano da sole. Clicca **Aggiungi stampante…**, poi **Aggiungi** accanto alla tua. Qui stampi anche una **Pagina di prova**, la rendi **Predefinita**, vedi l'inchiostro e annulli i lavori.
-
-Non è in elenco? Controlla che sia accesa e collegata via USB o alla stessa rete del computer.
-
-## Rete
+## Wi-Fi e rete
 <!-- pages: network -->
 In **Reti Wi-Fi nelle vicinanze** scegli una rete: fai clic e scrivi la password. Un lucchetto indica che serve una password; quella di una rete *conosciuta* il computer ce l'ha già. Il **pannello rapido** in alto a destra mostra le stesse reti. Qui trovi anche:
 
@@ -110,11 +70,7 @@ Scarica il file del provider (WireGuard, `.conf`, o OpenVPN, `.ovpn`) e clicca *
 - Con OpenVPN scegli se tutto il traffico vi passa o solo quello della rete della VPN.
 - Ciò che hai attivato in **Accesso remoto** si raggiunge anche dalla VPN. Il firewall ferma il resto.
 
-## Firewall
-<!-- pages: firewall -->
-Il **firewall** impedisce agli altri computer di connettersi a questo. Ciò che attivi in **Accesso remoto** (SSH, VNC, cartelle condivise) resta raggiungibile, come stampanti e altoparlanti. Un server installato da te non è raggiungibile col firewall attivo. Hai un tuo firewall? Allora resta com'è e l'interruttore non funziona.
-
-## Accesso remoto
+## Accesso dall’esterno
 <!-- pages: access -->
 - **SSH** e **VNC**: usare questo computer da un altro, con terminale o con tutto il desktop.
 - **Condividi cartelle**: aprire una cartella di questo computer da un Mac o PC. Scegli prima una **Password di condivisione** (diversa da quella di accesso), poi **Scegli una cartella…** e se gli altri possono solo vedere o anche modificare i file.
@@ -122,6 +78,46 @@ Il **firewall** impedisce agli altri computer di connettersi a questo. Ciò che 
 Su un Mac il computer compare nel Finder in *Rete*; su Windows scrivi `\\` e il nome del computer nella barra degli indirizzi di Esplora.
 
 ![La pagina Accesso remoto](images/access.png)
+
+## Firewall
+<!-- pages: firewall -->
+Nella pagina *Accesso dall’esterno*.
+
+Il **firewall** impedisce agli altri computer di connettersi a questo. Ciò che attivi in **Accesso remoto** (SSH, VNC, cartelle condivise) resta raggiungibile, come stampanti e altoparlanti. Un server installato da te non è raggiungibile col firewall attivo. Hai un tuo firewall? Allora resta com'è e l'interruttore non funziona.
+
+## Audio
+<!-- pages: sound -->
+Scegli da dove esce l'audio e quale microfono usare, regola volume, bilanciamento tra sinistra e destra e il volume di ogni app mentre suona. Il **Suono di avviso** suona all'arrivo di una notifica.
+
+![La pagina Audio](images/sound.png)
+
+## Bluetooth
+<!-- pages: bluetooth -->
+**Per aggiungere un dispositivo**, mettilo in modalità di abbinamento (vedi il manuale) e clicca **Abbina** accanto. Se chiede un codice, la domanda compare in alto a destra.
+
+Un dispositivo che hai puoi connetterlo, disconnetterlo, rinominarlo o usare **Dimentica questo dispositivo**. Per riusarlo, abbinalo di nuovo.
+
+## Mouse e tastiera
+<!-- pages: input -->
+Regola la velocità del puntatore e del doppio clic, scegli lo scorrimento naturale (come sul telefono) e scambia i pulsanti per i mancini. Per la tastiera: quando e quanto velocemente un tasto premuto si ripete. Il **layout** è in *Lingua e ora*.
+
+Se c'è un **touchpad**, ha velocità e scorrimento propri: tocca per cliccare (due dita: clic destro), tocca e trascina, come fare clic destro premendolo, ignorarlo mentre scrivi e spegnerlo con un mouse collegato. Scorri con due dita. Lo zoom a due dita funziona nelle app che lo supportano, come il browser; cambiare finestra scorrendo con tre o quattro dita non è possibile.
+
+**I tasti di luminosità, audio e media** di un portatile o tastiera funzionano da soli e mostrano cosa è cambiato. I tasti media controllano ciò che suona, come Musica o un video nel browser. Il tasto modalità aereo spegne e riaccende Wi-Fi e Bluetooth.
+
+## Scorciatoie da tastiera
+<!-- pages: shortcuts -->
+Nella pagina *Mouse e tastiera*.
+
+Clicca una scorciatoia e premi i nuovi tasti. **Esc** annulla e **Backspace** la disattiva. Usa Super, Ctrl o Alt con un altro tasto. In **Avvia un'app** dai a un'app la sua scorciatoia.
+
+Alcune utili: **Super+Spazio** apre Bussola, **Super+D** mostra il desktop, **Super+L** blocca lo schermo.
+
+## Stampanti
+<!-- pages: printers -->
+Le stampanti di rete o USB si trovano da sole. Clicca **Aggiungi stampante…**, poi **Aggiungi** accanto alla tua. Qui stampi anche una **Pagina di prova**, la rendi **Predefinita**, vedi l'inchiostro e annulli i lavori.
+
+Non è in elenco? Controlla che sia accesa e collegata via USB o alla stessa rete del computer.
 
 ## App predefinite
 <!-- pages: defaults -->
@@ -135,12 +131,14 @@ Sotto scegli cosa succede quando colleghi un'unità: una notifica, aprirla in Fi
 - **Mostra nella schermata di blocco**: chi vede lo schermo può leggere app e titolo.
 - **App**: disattiva le notifiche di un'app. Compare qui dopo la prima notifica.
 
-## Utenti e gruppi
+## Persone
 <!-- pages: users -->
 Aggiungi persone, rimuovile, cambia nomi e password e mettile in **gruppi** che danno diritti extra. Per modificare, un amministratore clicca prima **Sblocca per modificare** con la sua password. Un *amministratore* può cambiare tutto il computer; un *utente standard* può usarlo ma non cambiarne le impostazioni.
 
 ## Accesso
 <!-- pages: system -->
+Nella pagina *Persone*.
+
 Cambia la **password** e scegli se il computer la chiede all'avvio. *Chiedi comunque la password* avvia il computer da solo, ma con la schermata di blocco.
 
 ## Energia e blocco
@@ -155,13 +153,25 @@ Con la **batteria** la pagina inizia con la carica, la durata e la **Modalità e
 
 Un computer senza monitor usato via VNC non ha nulla da spegnere: lo schermo resta acceso e si blocca comunque all'ora scelta.
 
-## Lingua e regione
+## Accessibilità
+<!-- pages: accessibility -->
+Rende il computer più facile da vedere, sentire e usare.
+
+- **Vista**: contrasto elevato, testo più grande, un puntatore più grande e una lente: tieni premuto **Super** (il tasto Windows) e scorri. **Meno movimento** disattiva le animazioni.
+- **Udito**: il lettore di schermo Orca legge ciò che raggiungi con Tab e frecce. Si installa la prima volta che lo attivi.
+- **Scrittura**: una tastiera su schermo; i *tasti permanenti* permettono di premere Maiusc, Ctrl o Alt prima dell'altro tasto invece che insieme; i *tasti lenti* contano un tasto solo se lo tieni un momento.
+
+## Informazioni sul computer
+<!-- pages: about -->
+Il modello del computer, la memoria e le versioni del sistema e di Lychee Desktop. **Apri Market** porta agli aggiornamenti del sistema e delle app.
+
+## Lingua e ora
 <!-- pages: region -->
 Scegli la **lingua** di menu, date e numeri, la **tastiera**, il **fuso orario** e il paese del Wi-Fi. Data e ora si impostano nel calendario sotto l'orologio.
 
 L'**Orologio** è a 24 ore (14:30) o 12 ore (2:30 PM), e il **Primo giorno della settimana** è lunedì, sabato o domenica. *Automatico* fa come la lingua. Entrambi valgono subito: barra in alto, calendario e schermate di blocco e accesso. GNOME Calendar segue anche le 12 o 24 ore, ma inizia la settimana come la lingua.
 
-## Avvio
+## Avvio e velocità
 <!-- pages: boot -->
 Per ciò che succede all'avvio:
 
@@ -174,10 +184,8 @@ La maggior parte delle modifiche vale dopo un riavvio.
 
 ## Prestazioni
 <!-- pages: performance -->
+Nella pagina *Avvio e velocità*.
+
 Guarda la temperatura, dai più corrente ai dispositivi USB su un Pi 5 (solo con l'alimentatore ufficiale da 27 W o uno da 5 A) o imposta una ventola del case.
 
 **Dimentica le modifiche al riavvio** riporta il computer com'era a ogni riavvio, per esempio in un'aula. Tutto ciò che salvi dopo averlo attivato si perde al riavvio, anche documenti e foto. I file su USB restano. Disattivalo nella stessa pagina; serve un riavvio.
-
-## Informazioni sul computer
-<!-- pages: about -->
-Il modello del computer, la memoria e le versioni del sistema e di Lychee Desktop.

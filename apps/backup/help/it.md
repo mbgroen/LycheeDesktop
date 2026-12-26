@@ -16,15 +16,15 @@ Copia tutto su un altro disco da cui il computer può avviarsi: il sistema, le t
 - Scegli il disco. La marca, la dimensione e il contenuto attuale aiutano a scegliere quello giusto. **Tutto ciò che contiene viene cancellato**, perciò viene chiesta la tua password.
 - Un disco troppo piccolo o usato dal sistema non si può scegliere.
 - Puoi lavorare durante la copia. Se la fermi, da quel disco non ci si può avviare.
-- *Raspberry Pi*: la copia può stare su un SSD, un'unità USB o una scheda di memoria. In Impostazioni → Avvio scegli cosa prova prima.
+- *Raspberry Pi*: la copia può stare su un SSD, un'unità USB o una scheda di memoria. In Impostazioni → Avvio e velocità scegli cosa prova prima.
 - *PC o portatile*: scegli il disco nel menu di avvio del computer stesso, spesso con F12, F11, F8 o Esc. La copia non cambia l'ordine di avvio del computer.
 - Il disco vecchio e quello nuovo possono restare collegati insieme.
 
 ## Un computer o due
 - **Questo computer**: la copia è identica, anche il nome, le chiavi SSH e le connessioni VPN. Va bene per cambiare disco e come riserva. Non usarli entrambi insieme.
-- **Un secondo**: la copia riceve una nuova identità in rete e nuove chiavi SSH. Le connessioni VPN restano ma non partono da sole, perché una chiave spesso vale per un computer alla volta. Dai un altro nome al secondo computer in Impostazioni → Rete.
+- **Un secondo**: la copia riceve una nuova identità in rete e nuove chiavi SSH. Le connessioni VPN restano ma non partono da sole, perché una chiave spesso vale per un computer alla volta. Dai un altro nome al secondo computer in Impostazioni → Wi-Fi e rete.
 
-Il firewall è uguale in entrambi. Se il computer dimentica le modifiche a ogni riavvio (Impostazioni → Prestazioni), disattivalo prima di copiare.
+Il firewall è uguale in entrambi. Se il computer dimentica le modifiche a ogni riavvio (Impostazioni → Avvio e velocità), disattivalo prima di copiare.
 
 ## Che cosa non si può copiare
 Backup lo controlla prima di cancellare qualcosa. Su un PC non si può copiare un sistema

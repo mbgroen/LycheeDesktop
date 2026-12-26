@@ -21,7 +21,7 @@ Tout ce qui peut être mis à jour est ici : vos applis, le système, Lychee De
 - **Tout mettre à jour** installe tout. **Mettre à jour les applications** et **Mettre à jour le système** n’en font qu’un.
 - **Installer les mises à jour automatiquement** le fait chaque jour en arrière-plan. Le chargeur d’amorçage n’est mis à jour qu’avec *Tout mettre à jour* ou *Mettre à jour le système*.
 - La Boutique demande parfois de **redémarrer l’ordinateur** pour terminer.
-- Si l’ordinateur oublie les changements à chaque redémarrage (Paramètres → Performances), les mises à jour attendent que vous le désactiviez.
+- Si l’ordinateur oublie les changements à chaque redémarrage (Paramètres → Démarrage et vitesse), les mises à jour attendent que vous le désactiviez.
 
 ## Tous les paquets
 <!-- pages: packages -->

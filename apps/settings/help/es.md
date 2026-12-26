@@ -1,21 +1,21 @@
 # Ayuda de Ajustes
 
 ## Cómo orientarte
-Ajustes empieza con una vista general de todas las páginas, en seis grupos.
+Ajustes empieza con una vista general de todas las páginas, en nueve grupos.
 
 ![La vista general de Ajustes](images/overview.png)
 
 - **Escribe lo que buscas** en *Buscar en los ajustes*, por ejemplo «wifi» o «contraseña». Intro abre el primer resultado.
 - Compass (**Super+Espacio**) también encuentra estas páginas: escribe allí la palabra y abre la página al momento.
-- Haz clic en una página para abrirla. Las otras de su grupo quedan a la izquierda.
+- Haz clic en una página para abrirla. Todos los grupos quedan a la izquierda, y el que está abierto muestra sus páginas.
 - **Todos los ajustes** te devuelve a la vista general.
 
 Con el teclado: las flechas eligen una página, Intro la abre, **Alt+Izquierda** vuelve, **Ctrl+F** busca y **F1** abre esta ayuda. El botón **?** abre la ayuda de la página en la que estás.
 
 ## Apariencia
 <!-- pages: appearance -->
-- **Tema**: colorea la barra superior, el Dock, las ventanas y las apps, con un fondo a juego.
 - **Claro u oscuro**: *Automático* es oscuro de 20:00 a 7:00.
+- **Tema**: colorea la barra superior, el Dock, las ventanas y las apps, con un fondo a juego.
 - **Tamaño del texto** y **Fondo**: el paisaje del tema o tu propia imagen de la carpeta Imágenes.
 - **Dock**: *Recuperar las apps estándar* deshace tus cambios. Para añadir o quitar una app, haz clic derecho en ella en el Dock.
 - **Papelera**: elige si aparece en el Dock o en el escritorio. En Archivos aparece siempre.
@@ -49,47 +49,7 @@ Una pantalla que conectas funciona al momento, junto a las otras y con un tamañ
 
 **Super+P**, o la tecla con una pantalla en un portátil, cambia entre pantallas una junto a otra, lo mismo en todas, solo la otra pantalla y solo la del ordenador. **Organizar automáticamente** empieza de nuevo.
 
-## Accesibilidad
-<!-- pages: accessibility -->
-Hace el ordenador más fácil de ver, oír y escribir.
-
-- **Visión**: alto contraste, texto más grande, un puntero mayor y una lupa: mantén **Super** (la tecla Windows) y desplaza. **Menos movimiento** quita las animaciones.
-- **Audición**: el lector de pantalla Orca lee en voz alta lo que alcanzas con Tab y las flechas. Se instala la primera vez que lo activas.
-- **Escritura**: un teclado en pantalla; las *teclas fijas* dejan pulsar Mayús, Ctrl o Alt antes de la otra tecla en vez de a la vez; las *teclas lentas* solo cuentan una tecla si la mantienes un momento.
-
-## Sonido
-<!-- pages: sound -->
-Elige por dónde sale el sonido y qué micrófono se usa, ajusta el volumen, el balance entre izquierda y derecha y el volumen de cada app mientras suena. El **sonido de aviso** suena al llegar una notificación.
-
-![La página Sonido](images/sound.png)
-
-## Bluetooth
-<!-- pages: bluetooth -->
-**Para añadir un dispositivo**, ponlo en modo de emparejamiento (mira su manual) y haz clic en **Emparejar** a su lado. Si pide un código, la pregunta aparece arriba a la derecha.
-
-Un dispositivo que ya tienes puedes conectarlo, desconectarlo, cambiarle el nombre o **Olvidar este dispositivo**. Para volver a usarlo, emparéjalo de nuevo.
-
-## Ratón y teclado
-<!-- pages: input -->
-Ajusta la velocidad del puntero y lo rápido que debe ser el doble clic, elige el desplazamiento natural (como en un móvil) e intercambia los botones para zurdos. Para el teclado: cuándo y a qué velocidad repite una tecla pulsada. La **distribución** está en *Idioma y región*.
-
-Si hay **touchpad**, tiene su propia velocidad y desplazamiento: tocar para hacer clic (dos dedos: clic derecho), tocar y arrastrar, cómo hacer clic derecho al pulsarlo, ignorarlo mientras escribes y apagarlo con un ratón conectado. Desplaza con dos dedos. Pellizcar para ampliar funciona en apps que lo admiten, como el navegador; cambiar de ventana deslizando tres o cuatro dedos no es posible.
-
-**Las teclas de brillo, sonido y multimedia** de un portátil o teclado funcionan solas y muestran brevemente lo que ha cambiado. Las multimedia controlan lo que suena, como Música o un vídeo del navegador. La tecla de modo avión apaga y enciende el Wi-Fi y el Bluetooth.
-
-## Atajos de teclado
-<!-- pages: shortcuts -->
-Haz clic en un atajo y pulsa las teclas nuevas. **Esc** cancela y **Retroceso** lo desactiva. Usa Super, Ctrl o Alt con otra tecla. En **Abrir una app** das a una app su propio atajo.
-
-Algunos útiles: **Super+Espacio** abre Brújula, **Super+D** muestra el escritorio, **Super+L** bloquea la pantalla.
-
-## Impresoras
-<!-- pages: printers -->
-Las impresoras de tu red o por USB se encuentran solas. Haz clic en **Añadir impresora…** y luego en **Añadir** junto a la tuya. Aquí también imprimes una **página de prueba**, la haces **Predeterminada**, ves su tinta y cancelas trabajos.
-
-¿No está en la lista? Comprueba que esté encendida y conectada por USB o a la misma red que el ordenador.
-
-## Red
+## Wi-Fi y red
 <!-- pages: network -->
 En **Redes Wi-Fi cercanas** eliges una red: haz clic en ella y escribe su contraseña. Un candado significa que hace falta una contraseña; la de una red *conocida* la tiene ya el ordenador. El **panel rápido** arriba a la derecha muestra las mismas redes. Aquí encuentras también:
 
@@ -110,11 +70,7 @@ Descarga el archivo de tu proveedor (WireGuard, `.conf`, u OpenVPN, `.ovpn`) y h
 - Con OpenVPN eliges si todo el tráfico pasa por ella o solo el de la red de la VPN.
 - Lo activado en **Acceso remoto** también se alcanza por la VPN. El cortafuegos detiene el resto.
 
-## Cortafuegos
-<!-- pages: firewall -->
-El **cortafuegos** impide que otros ordenadores se conecten a este. Lo que actives en **Acceso remoto** (SSH, VNC, carpetas compartidas) sigue accesible, igual que impresoras y altavoces. Un servidor que hayas instalado tú no es accesible con el cortafuegos activado. ¿Tienes un cortafuegos propio? Entonces se queda como está y el interruptor no funciona.
-
-## Acceso remoto
+## Acceso desde fuera
 <!-- pages: access -->
 - **SSH** y **VNC**: usar este ordenador desde otro, con terminal o con todo el escritorio.
 - **Compartir carpetas**: abrir una carpeta de este ordenador en un Mac o PC. Elige primero una **Contraseña para compartir** (distinta de la de inicio de sesión), luego **Elegir carpeta…** y si los demás solo pueden ver o también cambiar archivos.
@@ -122,6 +78,46 @@ El **cortafuegos** impide que otros ordenadores se conecten a este. Lo que activ
 En un Mac el ordenador aparece en el Finder, en *Red*; en Windows escribe `\\` y el nombre del ordenador en la barra de direcciones del Explorador.
 
 ![La página Acceso remoto](images/access.png)
+
+## Cortafuegos
+<!-- pages: firewall -->
+En la página *Acceso desde fuera*.
+
+El **cortafuegos** impide que otros ordenadores se conecten a este. Lo que actives en **Acceso remoto** (SSH, VNC, carpetas compartidas) sigue accesible, igual que impresoras y altavoces. Un servidor que hayas instalado tú no es accesible con el cortafuegos activado. ¿Tienes un cortafuegos propio? Entonces se queda como está y el interruptor no funciona.
+
+## Sonido
+<!-- pages: sound -->
+Elige por dónde sale el sonido y qué micrófono se usa, ajusta el volumen, el balance entre izquierda y derecha y el volumen de cada app mientras suena. El **sonido de aviso** suena al llegar una notificación.
+
+![La página Sonido](images/sound.png)
+
+## Bluetooth
+<!-- pages: bluetooth -->
+**Para añadir un dispositivo**, ponlo en modo de emparejamiento (mira su manual) y haz clic en **Emparejar** a su lado. Si pide un código, la pregunta aparece arriba a la derecha.
+
+Un dispositivo que ya tienes puedes conectarlo, desconectarlo, cambiarle el nombre o **Olvidar este dispositivo**. Para volver a usarlo, emparéjalo de nuevo.
+
+## Ratón y teclado
+<!-- pages: input -->
+Ajusta la velocidad del puntero y lo rápido que debe ser el doble clic, elige el desplazamiento natural (como en un móvil) e intercambia los botones para zurdos. Para el teclado: cuándo y a qué velocidad repite una tecla pulsada. La **distribución** está en *Idioma y hora*.
+
+Si hay **touchpad**, tiene su propia velocidad y desplazamiento: tocar para hacer clic (dos dedos: clic derecho), tocar y arrastrar, cómo hacer clic derecho al pulsarlo, ignorarlo mientras escribes y apagarlo con un ratón conectado. Desplaza con dos dedos. Pellizcar para ampliar funciona en apps que lo admiten, como el navegador; cambiar de ventana deslizando tres o cuatro dedos no es posible.
+
+**Las teclas de brillo, sonido y multimedia** de un portátil o teclado funcionan solas y muestran brevemente lo que ha cambiado. Las multimedia controlan lo que suena, como Música o un vídeo del navegador. La tecla de modo avión apaga y enciende el Wi-Fi y el Bluetooth.
+
+## Atajos de teclado
+<!-- pages: shortcuts -->
+En la página *Ratón y teclado*.
+
+Haz clic en un atajo y pulsa las teclas nuevas. **Esc** cancela y **Retroceso** lo desactiva. Usa Super, Ctrl o Alt con otra tecla. En **Abrir una app** das a una app su propio atajo.
+
+Algunos útiles: **Super+Espacio** abre Brújula, **Super+D** muestra el escritorio, **Super+L** bloquea la pantalla.
+
+## Impresoras
+<!-- pages: printers -->
+Las impresoras de tu red o por USB se encuentran solas. Haz clic en **Añadir impresora…** y luego en **Añadir** junto a la tuya. Aquí también imprimes una **página de prueba**, la haces **Predeterminada**, ves su tinta y cancelas trabajos.
+
+¿No está en la lista? Comprueba que esté encendida y conectada por USB o a la misma red que el ordenador.
 
 ## Apps predeterminadas
 <!-- pages: defaults -->
@@ -135,12 +131,14 @@ Debajo eliges qué pasa al conectar una unidad: una notificación, abrirla en Ar
 - **Mostrar en la pantalla de bloqueo**: quien vea la pantalla puede leer la app y el título.
 - **Apps**: desactiva las notificaciones de una app. Aparece aquí tras su primera notificación.
 
-## Usuarios y grupos
+## Personas
 <!-- pages: users -->
 Añade personas, elimínalas, cambia nombres y contraseñas y ponlas en **grupos** que les dan permisos extra. Para cambiar algo, un administrador hace clic primero en **Desbloquear para cambiar** con su contraseña. Un *administrador* puede cambiar todo el ordenador; un *usuario estándar* puede usarlo, pero no cambiar sus ajustes.
 
 ## Inicio de sesión
 <!-- pages: system -->
+En la página *Personas*.
+
 Cambia tu **contraseña** y elige si el ordenador la pide al arrancar. *Pedir la contraseña igualmente* arranca el ordenador solo, pero con la pantalla de bloqueo.
 
 ## Energía y bloqueo
@@ -155,13 +153,25 @@ Con **batería** la página empieza con su carga, cuánto dura y el **modo de en
 
 Un ordenador sin monitor usado por VNC no tiene nada que apagar: su pantalla queda encendida y aun así se bloquea a la hora elegida.
 
-## Idioma y región
+## Accesibilidad
+<!-- pages: accessibility -->
+Hace el ordenador más fácil de ver, oír y escribir.
+
+- **Visión**: alto contraste, texto más grande, un puntero mayor y una lupa: mantén **Super** (la tecla Windows) y desplaza. **Menos movimiento** quita las animaciones.
+- **Audición**: el lector de pantalla Orca lee en voz alta lo que alcanzas con Tab y las flechas. Se instala la primera vez que lo activas.
+- **Escritura**: un teclado en pantalla; las *teclas fijas* dejan pulsar Mayús, Ctrl o Alt antes de la otra tecla en vez de a la vez; las *teclas lentas* solo cuentan una tecla si la mantienes un momento.
+
+## Acerca de este ordenador
+<!-- pages: about -->
+El modelo de tu ordenador, su memoria y las versiones del sistema y de Lychee Desktop. **Abrir Market** te lleva a las actualizaciones del sistema y de las apps.
+
+## Idioma y hora
 <!-- pages: region -->
 Elige el **idioma** de menús, fechas y números, el **teclado**, la **zona horaria** y el país del Wi-Fi. La fecha y la hora se ajustan en el calendario bajo el reloj.
 
 El **Reloj** es de 24 horas (14:30) o de 12 horas (2:30 PM), y el **Primer día de la semana** es lunes, sábado o domingo. *Automático* hace lo que hace tu idioma. Ambos funcionan al momento: en la barra superior, el calendario y las pantallas de bloqueo e inicio. GNOME Calendar también sigue las 12 o 24 horas, pero empieza la semana según tu idioma.
 
-## Arranque
+## Arranque y velocidad
 <!-- pages: boot -->
 Para lo que pasa al arrancar el ordenador:
 
@@ -174,10 +184,8 @@ La mayoría de los cambios valen tras reiniciar.
 
 ## Rendimiento
 <!-- pages: performance -->
+En la página *Arranque y velocidad*.
+
 Mira la temperatura, da más corriente a los USB en una Pi 5 (solo con la fuente oficial de 27 W o una de 5 A) o configura un ventilador de caja.
 
 **Olvidar los cambios al reiniciar** deja el ordenador como estaba en cada reinicio, por ejemplo en un aula. Todo lo que guardes después de activarlo se pierde al reiniciar, también documentos y fotos de tu carpeta personal. Los archivos en un USB se quedan. Desactívalo en la misma página; también hay que reiniciar.
-
-## Acerca de este ordenador
-<!-- pages: about -->
-El modelo de tu ordenador, su memoria y las versiones del sistema y de Lychee Desktop.

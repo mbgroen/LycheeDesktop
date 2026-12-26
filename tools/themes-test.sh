@@ -28,6 +28,11 @@ case "$*" in *"greeter-theme - "*) cat > "$HOME/sudo-stdin" ;; esac
 echo "$*" > "$HOME/sudo-args"
 SUDO
 chmod +x $there/bin/sudo
+# The AT-SPI bindings, which press the buttons of the file window, unpacked here when the computer does not have them
+if ! ls /usr/lib/*/girepository-1.0/Atspi-2.0.typelib >/dev/null 2>&1; then
+    mkdir $there/debs && (cd $there/debs && apt-get download gir1.2-atspi-2.0 gir1.2-freedesktop >/dev/null 2>&1; for d in *.deb; do dpkg -x "$d" $there/root; done)
+    export GI_TYPELIB_PATH=$(echo $there/root/usr/lib/*/girepository-1.0)
+fi
 one() (          # one <part>: a screen, a HOME and a D-Bus of its own
     export part=$1 HOME=$there/home-$1 XDG_RUNTIME_DIR=$there/run-$1
     mkdir -p $HOME/.config/lychee; mkdir -m 700 $XDG_RUNTIME_DIR

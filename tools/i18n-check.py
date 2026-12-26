@@ -39,7 +39,7 @@ CALLS = [re.compile(r'\b(?:qsTr|I18n\.tr|_|words)\(\s*' + STRING),   # words(): 
 PLACEHOLDER = re.compile(r"%(?:\([a-z_]+\)[sd]|[0-9]|[sdn])?")
 TAG = re.compile(r"</?[a-zA-Z][^<>]*>")
 DESKTOP = ["apps/*/*.desktop", "session/lychee.desktop", "installer/live/usr/share/applications/*.desktop"]
-LABEL = re.compile(r'"(?:label|words)"\s*:\s*' + STRING)   # data files: the labels and search words Settings translates
+LABEL = re.compile(r'"(?:label|words|says)"\s*:\s*' + STRING)   # data files: what Settings translates of them
 
 
 def unescape(s):

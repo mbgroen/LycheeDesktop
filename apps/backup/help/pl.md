@@ -16,15 +16,15 @@ Kopiuje wszystko na inny dysk, z którego komputer może startować: system, Two
 - Wybierz dysk. Producent, rozmiar i obecna zawartość pomagają wybrać właściwy. **Wszystko na nim zostanie skasowane**, dlatego trzeba podać hasło.
 - Nie można wybrać dysku, który jest za mały lub którego używa system.
 - Podczas kopiowania możesz pracować. Jeśli je zatrzymasz, z tego dysku nie da się startować.
-- *Raspberry Pi*: kopia może być na SSD, dysku USB lub karcie pamięci. W Ustawienia → Uruchamianie wybierasz, co próbuje najpierw.
+- *Raspberry Pi*: kopia może być na SSD, dysku USB lub karcie pamięci. W Ustawienia → Start i szybkość wybierasz, co próbuje najpierw.
 - *PC lub laptop*: wybierz dysk w menu startowym samego komputera, często klawiszem F12, F11, F8 lub Esc. Kopia nie zmienia kolejności startu komputera.
 - Stary i nowy dysk mogą być podłączone jednocześnie.
 
 ## Jeden komputer czy dwa
 - **Ten komputer**: kopia jest identyczna, także nazwa, klucze SSH i połączenia VPN. Tak jest dobrze przy zmianie dysku i jako zapas. Nie używaj obu jednocześnie.
-- **Drugi komputer**: kopia dostaje nową tożsamość w sieci i nowe klucze SSH. Połączenia VPN zostają, ale nie uruchamiają się same, bo klucz często działa tylko na jednym komputerze naraz. Nadaj drugiemu komputerowi inną nazwę w Ustawienia → Sieć.
+- **Drugi komputer**: kopia dostaje nową tożsamość w sieci i nowe klucze SSH. Połączenia VPN zostają, ale nie uruchamiają się same, bo klucz często działa tylko na jednym komputerze naraz. Nadaj drugiemu komputerowi inną nazwę w Ustawienia → Wi-Fi i sieć.
 
-Zapora jest w obu taka sama. Jeśli komputer zapomina zmiany przy każdym uruchomieniu (Ustawienia → Wydajność), wyłącz to przed kopiowaniem.
+Zapora jest w obu taka sama. Jeśli komputer zapomina zmiany przy każdym uruchomieniu (Ustawienia → Start i szybkość), wyłącz to przed kopiowaniem.
 
 ## Czego nie można skopiować
 Jest to sprawdzane, zanim cokolwiek zostanie skasowane. Na PC nie można skopiować systemu, który

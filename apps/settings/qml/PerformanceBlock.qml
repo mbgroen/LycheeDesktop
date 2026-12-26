@@ -2,9 +2,10 @@ import QtQuick
 import QtQuick.Controls.Basic
 import "../../common/qml"
 
-// What raspi-config offers under Performance Options for this Pi.
-SettingsPage {
+// What raspi-config offers under Performance Options for this Pi. On the page Startup and speed.
+Column {
     id: page
+    width: parent ? parent.width : 400
     readonly property var s: performance.state
     readonly property bool working: performance.busy === "install" || performance.busy === "overlay"
     property bool asking: false        // turning "forget changes" on waits for your yes
@@ -54,6 +55,7 @@ SettingsPage {
 
     // ---- the overlay file system ------------------------------------------------
     Setting {
+        objectName: "part-forgets"
         title: qsTr("Forget changes at restart")
         hint: performance.busy === "install" ? qsTr("Installing what this needs… This can take a few minutes.")
             : s.forgets ? (s.forgetsNext

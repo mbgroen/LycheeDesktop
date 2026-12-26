@@ -2,14 +2,16 @@ import QtQuick
 import "../../common/qml"
 
 // Keyboard shortcuts: Lychee's own (session/labwc/shortcuts.json) and your own
-// for starting apps. Changes work at once (labwc reads them again).
-SettingsPage {
-    id: page
+// for starting apps. Changes work at once (labwc reads them again). On the page Mouse and keyboard.
+Column {
+    width: parent ? parent.width : 400
 
+    PartHeading { part: "shortcuts"; text: qsTr("Keyboard shortcuts") }
     Text {
         width: parent.width
         bottomPadding: 6
         wrapMode: Text.WordWrap
+        topPadding: 4
         text: qsTr("Click a shortcut and press the new keys. Esc cancels, Backspace turns the shortcut off.")
         font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.muted
     }
@@ -72,9 +74,11 @@ SettingsPage {
         }
     }
 
-    component Heading: Text {
-        topPadding: 6; bottomPadding: 2
-        font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
+    component Heading: Text {      // smaller than the name of this whole piece
+        topPadding: 14; bottomPadding: 2
+        font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.Bold; color: theme.dark
+        Accessible.role: Accessible.Heading
+        Accessible.name: text
     }
 
     component ShortcutRow: Setting {

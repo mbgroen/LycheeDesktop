@@ -21,7 +21,7 @@ Tutto ciò che si può aggiornare è qui: le app, il sistema, Lychee Desktop e i
 - **Aggiorna tutto** installa tutto. **Aggiorna applicazioni** e **Aggiorna sistema** fanno solo una delle due.
 - **Installa aggiornamenti automaticamente** lo fa ogni giorno in background. Il bootloader si aggiorna solo con *Aggiorna tutto* o *Aggiorna sistema*.
 - A volte il Negozio chiede di **riavviare il computer** per completare.
-- Se il computer dimentica le modifiche a ogni riavvio (Impostazioni → Prestazioni), gli aggiornamenti aspettano finché non lo disattivi.
+- Se il computer dimentica le modifiche a ogni riavvio (Impostazioni → Avvio e velocità), gli aggiornamenti aspettano finché non lo disattivi.
 
 ## Tutti i pacchetti
 <!-- pages: packages -->

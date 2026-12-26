@@ -1,7 +1,8 @@
 import QtQuick
 import "../../common/qml"
 
-// Where Settings starts: every page at a glance, in its category, and a search field.
+// Where Settings starts: every page at a glance, in its group, and a search field. A group with one
+// page is that page, with a line about it.
 // The pages are one stop for the Tab key; the arrow keys move between them.
 Item {
     id: root
@@ -18,17 +19,21 @@ Item {
 
     // Upper and lower case and accents make no difference
     function plain(text) { return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
-    // The pages and apps that have every word: first those with it in their name
+    // The pages, the pieces of a page and the apps that have every word: first those with it in their name
     function find(text) {
         const words = plain(text).split(/\s+/).filter(w => w);
         const named = [], others = [];
-        const look = (p, note, tint) => {
-            const name = plain(p.label), all = name + " " + plain(note + " " + p.words);
+        const look = (p, about, tint) => {
+            const note = about === p.label ? "" : about;
+            const name = plain(p.label), all = name + " " + plain(about + " " + p.words);
             if (words.every(w => name.includes(w))) named.push({ page: p, note: note, tint: tint });
             else if (words.every(w => all.includes(w))) others.push({ page: p, note: note, tint: tint });
         };
         for (const c of categories)
-            for (const p of c.pages) look(p, c.label, c.tint);
+            for (const p of c.pages) {
+                look(p, c.label, c.tint);
+                for (const part of p.parts) look(part, p.label, c.tint);
+            }
         for (const a of apps) look(a, qsTr("App"), a.tint);
         return named.concat(others);
     }
@@ -120,10 +125,11 @@ Item {
                     required property var modelData
                     required property int index
                     readonly property alias entries: entries
-                    // As high as the longest category in the same row
+                    readonly property bool single: modelData.pages.length === 1
+                    // As high as the longest group in the same row; the line about a single page takes the room of one
                     readonly property int most: {
                         const first = index - index % root.columns;
-                        return Math.max(...root.categories.slice(first, first + root.columns).map(c => c.pages.length));
+                        return Math.max(...root.categories.slice(first, first + root.columns).map(c => Math.max(2, c.pages.length)));
                     }
                     width: Math.floor((grid.width - (root.columns - 1) * root.gap) / root.columns)
                     height: name.y + name.height + 6 + most * Math.round(38 * Math.max(1, theme.textScale)) + 8
@@ -134,6 +140,7 @@ Item {
                     Accessible.name: modelData.label
                     Text {
                         id: name
+                        visible: !card.single
                         x: 18; y: 12
                         width: parent.width - 30
                         elide: Text.ElideRight
@@ -141,7 +148,7 @@ Item {
                         font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.Bold; color: theme.dark
                     }
                     Column {
-                        anchors { top: name.bottom; topMargin: 6; left: parent.left; right: parent.right; leftMargin: 6; rightMargin: 6 }
+                        anchors { top: card.single ? parent.top : name.bottom; topMargin: 6; left: parent.left; right: parent.right; leftMargin: 6; rightMargin: 6 }
                         Repeater {
                             id: entries
                             model: card.modelData.pages
@@ -150,6 +157,8 @@ Item {
                                 required property int index
                                 width: parent.width
                                 page: modelData
+                                label: card.single ? card.modelData.label : modelData.label
+                                strong: card.single
                                 tint: card.modelData.tint
                                 stop: root.current === modelData.key
                                 onPicked: keys => root.picked(modelData.key, keys)
@@ -159,6 +168,15 @@ Item {
                                 Keys.onLeftPressed: root.go(card.index - 1, index)
                                 Keys.onRightPressed: root.go(card.index + 1, index)
                             }
+                        }
+                        Text {
+                            visible: card.single
+                            x: 46                // under the name of the page, right of its icon
+                            width: parent.width - x - 10
+                            wrapMode: Text.WordWrap
+                            maximumLineCount: 3; elide: Text.ElideRight
+                            text: card.modelData.says ?? ""
+                            font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
                         }
                     }
                 }

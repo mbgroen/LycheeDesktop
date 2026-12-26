@@ -1,21 +1,21 @@
 # Settings help
 
 ## Finding your way
-Settings starts with an overview of every page, in six groups.
+Settings starts with an overview of every page, in nine groups.
 
 ![The overview of Settings](images/overview.png)
 
 - **Type what you are looking for** in *Search settings*, for example "wifi" or "password". Enter opens the first result.
 - Compass (**Super+Space**) finds these pages too: type the word there and open the page at once.
-- Click a page to open it. The other pages of its group stay on the left.
+- Click a page to open it. All the groups stay on the left, and the open one shows its pages.
 - **All settings** takes you back to the overview.
 
 With the keyboard: the arrow keys choose a page, Enter opens it, **Alt+Left** goes back, **Ctrl+F** searches and **F1** opens this help. The **?** button opens the help about the page you are on.
 
 ## Appearance
 <!-- pages: appearance -->
-- **Theme**: colours the top bar, the Dock, windows and apps, with a wallpaper to match.
 - **Light or dark**: *Automatic* is dark from 20:00 to 7:00.
+- **Theme**: colours the top bar, the Dock, windows and apps, with a wallpaper to match.
 - **Text size** and **Background**: the landscape of the theme, or your own picture from the Pictures folder.
 - **Dock**: *Put back the standard apps* undoes your changes to the Dock. To add or remove an app, right-click it in the Dock.
 - **Wastebasket**: choose whether it shows in the Dock or on the desktop. Files always shows it.
@@ -49,47 +49,7 @@ A screen you plug in works at once, next to the others and with text of a fittin
 
 **Super+P**, or the key with a screen on a laptop, switches between the screens side by side, the same on every screen, only the other screen and only the computer's own. **Arrange automatically** starts afresh.
 
-## Accessibility
-<!-- pages: accessibility -->
-Makes the computer easier to see, hear and type on.
-
-- **Seeing**: high contrast, larger text, a larger pointer, and a magnifier: hold **Super** (the Windows key) and scroll. **Less motion** turns animations off.
-- **Listening**: the screen reader Orca reads aloud what you reach with Tab and the arrow keys. It is installed the first time you turn it on.
-- **Typing**: an on-screen keyboard; *sticky keys* let you press Shift, Ctrl or Alt before the other key instead of together; *slow keys* count a key only when you hold it a moment.
-
-## Sound
-<!-- pages: sound -->
-Choose where sound comes out and which microphone is used, set the volume, the balance between left and right, and the volume of each app while it plays. **Alert sound** plays when a notification arrives.
-
-![The Sound page](images/sound.png)
-
-## Bluetooth
-<!-- pages: bluetooth -->
-**To add a device**, put it in pairing mode (see its manual) and click **Pair** next to it. If it asks for a code, the question shows at the top right of the screen.
-
-For a device you already have you can connect or disconnect it, give it another name, or **Forget** it. To use a forgotten device again, pair it again.
-
-## Mouse and keyboard
-<!-- pages: input -->
-Set how fast the pointer moves and how quickly you must double-click, choose natural scrolling (as on a phone) and swap the buttons for left-handed use. For the keyboard: how soon and how fast a held key repeats. The keyboard **layout** is under *Language and region*.
-
-When there is a **touchpad**, it has its own speed and scrolling: tap to click (two fingers: right-click), tap and drag, how you right-click when you press it down, ignoring it while you type, and turning it off while a mouse is plugged in. Scroll with two fingers. Pinching to zoom works in apps that support it, such as the browser; swiping with three or four fingers to switch windows is not possible.
-
-**Keys for brightness, sound and media** on a laptop or keyboard work by themselves and show a short picture of what changed. The media keys control what is playing, such as Music or a video in the browser. The flight-mode key turns Wi-Fi and Bluetooth off and on again.
-
-## Keyboard shortcuts
-<!-- pages: shortcuts -->
-Click a shortcut and press the new keys. **Esc** cancels and **Backspace** turns the shortcut off. Use Super, Ctrl or Alt together with another key. Under **Start an app** you give an app its own shortcut.
-
-Some handy ones: **Super+Space** opens Compass, **Super+D** shows the desktop, **Super+L** locks the screen.
-
-## Printers
-<!-- pages: printers -->
-Printers on your network or on USB are found by themselves. Click **Add a printer…**, then **Add** next to yours. Here you also print a **test page**, make a printer the **default**, see its ink and cancel print jobs.
-
-Not in the list? Check that the printer is on, and connected with USB or to the same network as the computer.
-
-## Network
+## Wi-Fi and network
 <!-- pages: network -->
 Under **Wi-Fi networks nearby** you choose a network: click it and type its password. A lock means that it needs a password; for a network that is *known*, the computer still has it. The **quick panel** at the top right of the screen shows the same networks. Below them are:
 
@@ -110,11 +70,7 @@ Download the file of your provider (WireGuard, `.conf`, or OpenVPN, `.ovpn`) and
 - With OpenVPN you choose whether all traffic goes through it, or only that for the network of the VPN.
 - What you turned on in **Remote access** can also be reached through the VPN. The firewall stops the rest.
 
-## Firewall
-<!-- pages: firewall -->
-The **firewall** stops other computers from connecting to this one. What you turn on in **Remote access** (SSH, VNC, shared folders) stays reachable, and so do printers and speakers. A server that you installed yourself cannot be reached while the firewall is on. Did you set up a firewall of your own? Then it stays as it is, and the switch does not work.
-
-## Remote access
+## Access from outside
 <!-- pages: access -->
 - **SSH** and **VNC**: use this computer from another computer, with a terminal or with the whole desktop.
 - **Share folders**: open a folder of this computer on a Mac or PC. First choose a **password for sharing** (another one than your login password), then **Choose a folder…** and whether others may only look or also change files.
@@ -122,6 +78,46 @@ The **firewall** stops other computers from connecting to this one. What you tur
 On a Mac the computer shows in the Finder under *Network*; on Windows, type `\\` and the name of the computer in the address bar of Explorer.
 
 ![The Remote access page](images/access.png)
+
+## Firewall
+<!-- pages: firewall -->
+On the page *Access from outside*.
+
+The **firewall** stops other computers from connecting to this one. What you turn on in **Remote access** (SSH, VNC, shared folders) stays reachable, and so do printers and speakers. A server that you installed yourself cannot be reached while the firewall is on. Did you set up a firewall of your own? Then it stays as it is, and the switch does not work.
+
+## Sound
+<!-- pages: sound -->
+Choose where sound comes out and which microphone is used, set the volume, the balance between left and right, and the volume of each app while it plays. **Alert sound** plays when a notification arrives.
+
+![The Sound page](images/sound.png)
+
+## Bluetooth
+<!-- pages: bluetooth -->
+**To add a device**, put it in pairing mode (see its manual) and click **Pair** next to it. If it asks for a code, the question shows at the top right of the screen.
+
+For a device you already have you can connect or disconnect it, give it another name, or **Forget** it. To use a forgotten device again, pair it again.
+
+## Mouse and keyboard
+<!-- pages: input -->
+Set how fast the pointer moves and how quickly you must double-click, choose natural scrolling (as on a phone) and swap the buttons for left-handed use. For the keyboard: how soon and how fast a held key repeats. The keyboard **layout** is under *Language and time*.
+
+When there is a **touchpad**, it has its own speed and scrolling: tap to click (two fingers: right-click), tap and drag, how you right-click when you press it down, ignoring it while you type, and turning it off while a mouse is plugged in. Scroll with two fingers. Pinching to zoom works in apps that support it, such as the browser; swiping with three or four fingers to switch windows is not possible.
+
+**Keys for brightness, sound and media** on a laptop or keyboard work by themselves and show a short picture of what changed. The media keys control what is playing, such as Music or a video in the browser. The flight-mode key turns Wi-Fi and Bluetooth off and on again.
+
+## Keyboard shortcuts
+<!-- pages: shortcuts -->
+On the page *Mouse and keyboard*.
+
+Click a shortcut and press the new keys. **Esc** cancels and **Backspace** turns the shortcut off. Use Super, Ctrl or Alt together with another key. Under **Start an app** you give an app its own shortcut.
+
+Some handy ones: **Super+Space** opens Compass, **Super+D** shows the desktop, **Super+L** locks the screen.
+
+## Printers
+<!-- pages: printers -->
+Printers on your network or on USB are found by themselves. Click **Add a printer…**, then **Add** next to yours. Here you also print a **test page**, make a printer the **default**, see its ink and cancel print jobs.
+
+Not in the list? Check that the printer is on, and connected with USB or to the same network as the computer.
 
 ## Default apps
 <!-- pages: defaults -->
@@ -135,12 +131,14 @@ Below that you choose what happens **when you plug in a drive**: a notification,
 - **Show on the lock screen**: anyone who sees the screen can then read the app and title.
 - **Apps**: turn off the notifications of one app. An app appears here after its first notification.
 
-## Users and groups
+## People
 <!-- pages: users -->
 Add people, remove them, change names and passwords, and put people in **groups** that give them extra rights. To change anything, an administrator first clicks **Unlock** with their own password. An *administrator* can change the whole computer; a *standard user* can use it, but not change its settings.
 
 ## Login
 <!-- pages: system -->
+On the page *People*.
+
 Change your **password**, and choose whether the computer asks for it when it starts. *Ask for the password anyway* starts the computer by itself, but with the lock screen.
 
 ## Power and lock
@@ -155,13 +153,25 @@ With a **battery** the page starts with how full it is and how long it lasts, an
 
 A computer without a monitor, used over VNC, has nothing to turn off: its screen stays on and still locks at the chosen time.
 
-## Language and region
+## Accessibility
+<!-- pages: accessibility -->
+Makes the computer easier to see, hear and type on.
+
+- **Seeing**: high contrast, larger text, a larger pointer, and a magnifier: hold **Super** (the Windows key) and scroll. **Less motion** turns animations off.
+- **Listening**: the screen reader Orca reads aloud what you reach with Tab and the arrow keys. It is installed the first time you turn it on.
+- **Typing**: an on-screen keyboard; *sticky keys* let you press Shift, Ctrl or Alt before the other key instead of together; *slow keys* count a key only when you hold it a moment.
+
+## About this computer
+<!-- pages: about -->
+The model of your computer, its memory and the versions of the system and Lychee Desktop. **Open Market** takes you to the updates, for the system and the apps.
+
+## Language and time
 <!-- pages: region -->
 Choose the **language** for menus, dates and numbers, the **keyboard**, the **time zone** and the Wi-Fi country. The date and time are set in the calendar under the clock.
 
 **Clock** is 24-hour (14:30) or 12-hour (2:30 PM), and **First day of the week** is Monday, Saturday or Sunday. *Automatic* does what your language does. Both work at once: in the top bar, the calendar and on the lock and login screen. GNOME Calendar follows the 12 or 24 hours too, but starts its week as your language does.
 
-## Startup
+## Startup and speed
 <!-- pages: boot -->
 For what happens when the computer starts:
 
@@ -174,10 +184,8 @@ Most changes work after a restart.
 
 ## Performance
 <!-- pages: performance -->
+On the page *Startup and speed*.
+
 See the temperature, give USB devices more power on a Pi 5 (only with the official 27 W power supply or one of 5 A), or set up a case fan.
 
 **Forget changes at restart** brings the computer back to how it was at every restart, for example in a classroom. Everything you save after turning it on is lost at the next restart, also documents and photos in your home folder. Files on a USB drive stay. Turn it off on the same page; that takes a restart too.
-
-## About this computer
-<!-- pages: about -->
-The model of your computer, its memory and the versions of the system and Lychee Desktop.

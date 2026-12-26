@@ -16,15 +16,15 @@ Kopierar allt till en annan disk som datorn kan starta från: systemet, dina app
 - Välj disken. Märke, storlek och innehåll hjälper dig att välja rätt. **Allt på den raderas**, så du får frågan om ditt lösenord.
 - En disk som är för liten, eller som systemet använder, kan inte väljas.
 - Du kan arbeta vidare medan den kopierar. Om du stoppar går det inte att starta från disken.
-- *Raspberry Pi*: kopian kan ligga på en SSD, en USB-disk eller ett minneskort. I Inställningar → Start väljer du vad den försöker med först.
+- *Raspberry Pi*: kopian kan ligga på en SSD, en USB-disk eller ett minneskort. I Inställningar → Start och hastighet väljer du vad den försöker med först.
 - *PC eller bärbar dator*: välj disken i datorns egen startmeny, ofta med F12, F11, F8 eller Esc. Kopian ändrar inget i datorns startordning.
 - Den gamla och den nya disken kan vara anslutna samtidigt.
 
 ## En dator eller två
 - **Den här datorn**: kopian är exakt likadan, även namnet, SSH-nycklarna och VPN-anslutningarna. Det är rätt när du byter disk eller vill ha en i reserv. Använd inte båda samtidigt.
-- **En andra**: kopian får en ny identitet i nätverket och nya SSH-nycklar. VPN-anslutningar finns kvar men startar inte av sig själva, eftersom en nyckel ofta bara fungerar för en dator i taget. Ge den andra datorn ett annat namn i Inställningar → Nätverk.
+- **En andra**: kopian får en ny identitet i nätverket och nya SSH-nycklar. VPN-anslutningar finns kvar men startar inte av sig själva, eftersom en nyckel ofta bara fungerar för en dator i taget. Ge den andra datorn ett annat namn i Inställningar → Wi-Fi och nätverk.
 
-Brandväggen är likadan i båda. Glömmer datorn ändringar vid varje omstart (Inställningar → Prestanda), stäng av det innan du kopierar.
+Brandväggen är likadan i båda. Glömmer datorn ändringar vid varje omstart (Inställningar → Start och hastighet), stäng av det innan du kopierar.
 
 ## Vad som inte kan kopieras
 Detta kontrolleras innan något raderas. På en PC kan ett system inte kopieras om det

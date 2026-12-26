@@ -279,7 +279,7 @@ def main():
     shortcuts = keybinds(older)
     if shortcuts:   # the last keybind for a key wins, so these come after ours in rc.xml
         rc = rc.replace("  </keyboard>",
-                        "    <!-- Your choices in Settings → Keyboard shortcuts -->\n"
+                        "    <!-- Your choices in Settings → Mouse and keyboard -->\n"
                         + shortcuts + "\n  </keyboard>", 1)
     rc = rc.replace("<mouse>\n    <default/>",
                     "<mouse>\n    <default/>\n"

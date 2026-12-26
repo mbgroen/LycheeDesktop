@@ -67,7 +67,7 @@ You see the test window on the Pi's screen, or over VNC.
 | What | Command |
 |---|---|
 | One Settings page as a picture, off-screen, with the errors it gives | `tools/settings-shot.sh <page>` |
-| Settings: every page by mouse, keyboard, name and search, with pictures of the overview | `tools/settings-nav-test.sh` |
+| Settings: every page, and every piece of a page with a name of its own (`--firewall`), by mouse, keyboard, name and search, with pictures of the overview | `tools/settings-nav-test.sh` |
 | The login screen with one, three and many people, light and dark: keys, clicks, who logged in last, what a screen reader gets, off-screen | `tools/login-test.sh` |
 | Notifications, lock screen, idle and power button, off-screen | `tools/power-test.sh` |
 | Sleep and the lid, with a pretend logind and UPower: every way to sleep, that the lock screen shows first, the lid with and without another screen, off-screen (a minute; or only the parts you name) | `tools/sleep-test.sh` |
@@ -91,7 +91,7 @@ You see the test window on the Pi's screen, or over VNC.
 | Formatting and renaming on a real USB disk, with ext4, FAT32 and exFAT. **It erases that disk**, and only starts when the model and size are right and there is no file on it (asks for the sudo password) | `tools/drives-test.sh disk <model> <GB>` |
 | The app Drives, used with a pretend mouse and keyboard and pretend disks, off-screen; also dark, with the largest text and in other languages | `tools/drives-pages-test.sh` |
 | Copying the system, on files that act as disks: the way of a Pi and of a PC, what is refused, and starting the copy with Secure Boot. In containers on the Mac (Docker must run), or the way of a Pi on the Pi itself (asks for the sudo password) | `tools/copy-test.sh`, `tools/copy-test.sh real` |
-| The app Backup and the page Startup, clicked through with a pretend `sudo` | `tools/boot-pages-test.sh` |
+| The app Backup and the page Startup and speed, clicked through with a pretend `sudo` | `tools/boot-pages-test.sh` |
 | Forgetting changes at restart (overlay file system), with the real `raspi-config` on pretend files, and its page; no restart | `tools/overlay-test.sh` |
 | The same for real: restarts the Pi twice, which forgets what is saved in between (asks for the sudo password) | `tools/overlay-restart-test.sh on`, then `off` |
 | What is found out about the computer (runs on any computer, no Pi needed) | `tools/hardware-test.py` |
@@ -193,11 +193,11 @@ qs -p "$(cat ~/.cache/lychee/dir)/shell" ipc call health real               # ba
 
 In the quick panel, click the line about the computer and then **Remote access** for a short list of switches for SSH, VNC and Raspberry Pi Connect. Below them are the Pi's name, its IP address and your user name (click to copy), with a QR code to connect from your phone or tablet.
 
-- Sharing folders is in Settings → Remote access, through the helper `lychee-share`. `tools/share-test.sh` tests it with the real Samba and a person made for the test; it asks for the sudo password, so run it in a terminal.
+- Sharing folders is in Settings → Access from outside, through the helper `lychee-share`. `tools/share-test.sh` tests it with the real Samba and a person made for the test; it asks for the sudo password, so run it in a terminal.
 - SSH and VNC are turned on and off with `raspi-config`, through the helper `lychee-access` (sudo without a password, only for these four choices).
 - Turning one off asks first: whoever is connected over SSH or VNC at that moment is disconnected. **Careful:** do not turn VNC off while you test over VNC.
-- The firewall is in Settings → Firewall, through the helper `lychee-firewall`. `tools/firewall-test.sh` tests it in Docker on the Mac (half a minute, no password, nothing on the Pi changes). `tools/firewall-real.sh` tests the installed package on the Pi from the Mac, with SSH and VNC connected (half a minute, no password); after a restart, `tools/firewall-real.sh look`. By hand: open a shared folder, play on an AirPlay speaker and look for a printer. See the rules with `sudo nft list table inet lychee`; locked out? `sudo /usr/libexec/lychee/lychee-firewall off` on the Pi itself.
-- Wi-Fi networks nearby are in Settings → Network. By hand, at the screen of a Pi or PC (not over SSH or VNC, since you lose the connection): join a network with a wrong password first, then with the right one, and look that the network is not under *Known Wi-Fi networks* after the wrong one.
+- The firewall is in Settings → Access from outside, through the helper `lychee-firewall`. `tools/firewall-test.sh` tests it in Docker on the Mac (half a minute, no password, nothing on the Pi changes). `tools/firewall-real.sh` tests the installed package on the Pi from the Mac, with SSH and VNC connected (half a minute, no password); after a restart, `tools/firewall-real.sh look`. By hand: open a shared folder, play on an AirPlay speaker and look for a printer. See the rules with `sudo nft list table inet lychee`; locked out? `sudo /usr/libexec/lychee/lychee-firewall off` on the Pi itself.
+- Wi-Fi networks nearby are in Settings → Wi-Fi and network. By hand, at the screen of a Pi or PC (not over SSH or VNC, since you lose the connection): join a network with a wrong password first, then with the right one, and look that the network is not under *Known Wi-Fi networks* after the wrong one.
 - VPN connections are in Settings → VPN, through NetworkManager and the helper `lychee-vpn`. `tools/vpn-test.sh` tests them in Docker on the Mac with a WireGuard and an OpenVPN server of its own (a minute, no password, nothing on the Pi changes). By hand on the Pi or PC: add the file of a real provider, connect, look at a website that shows your address and one that tests for DNS leaks, let the computer sleep or change Wi-Fi with the VPN on, and disconnect. **Careful:** over SSH or VNC from outside your own network, a VPN that takes all traffic ends your connection.
 - Raspberry Pi Connect is turned on with `rpi-connect on`. If you are not signed in yet, "Sign in in the browser…" opens the sign-in page.
 - The QR code is made with `qrencode`.

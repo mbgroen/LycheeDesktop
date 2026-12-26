@@ -21,7 +21,7 @@ Allt som kan uppdateras finns här: dina program, systemet, Lychee Desktop och *
 - **Uppdatera allt** installerar allt. **Uppdatera programmen** och **Uppdatera systemet** tar bara en del.
 - **Installera uppdateringar automatiskt** gör det varje dag i bakgrunden. Starthanteraren uppdateras bara med *Uppdatera allt* eller *Uppdatera systemet*.
 - Ibland ber Butik dig att **starta om datorn** för att slutföra.
-- Om datorn glömmer ändringar vid varje omstart (Inställningar → Prestanda) väntar uppdateringarna tills du stänger av det.
+- Om datorn glömmer ändringar vid varje omstart (Inställningar → Start och hastighet) väntar uppdateringarna tills du stänger av det.
 
 ## Alla paket
 <!-- pages: packages -->

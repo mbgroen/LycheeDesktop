@@ -5,7 +5,7 @@ import Quickshell
 import Quickshell.Io
 
 // How times and calendars are written: a 24-hour or 12-hour clock, and the day
-// a week starts on. Chosen in Settings → Language and region and kept in
+// a week starts on. Chosen in Settings → Language and time and kept in
 // ~/.config/lychee/formats.json; "auto" (also without that file) follows the
 // language. The apps read the same file (apps/common/lychee_app.py).
 Singleton {

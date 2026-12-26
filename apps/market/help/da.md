@@ -21,7 +21,7 @@ Alt, der kan opdateres, står her: dine programmer, systemet, Lychee Desktop og 
 - **Opdater alt** installerer alt. **Opdater programmer** og **Opdater systemet** tager kun den ene del.
 - **Installer opdateringer automatisk** gør det hver dag i baggrunden. Bootloaderen opdateres kun med *Opdater alt* eller *Opdater systemet*.
 - Somme tider beder Butik dig **genstarte computeren** for at afslutte.
-- Glemmer computeren ændringer ved hver genstart (Indstillinger → Ydeevne), venter opdateringerne, til du slår det fra.
+- Glemmer computeren ændringer ved hver genstart (Indstillinger → Start og hastighed), venter opdateringerne, til du slår det fra.
 
 ## Alle pakker
 <!-- pages: packages -->

@@ -102,7 +102,7 @@ def main_conf():
 
 
 def config(state, own_homes):
-    out = ["# Made by Lychee Desktop (Settings → Remote access). Changes here are overwritten.",
+    out = ["# Made by Lychee Desktop (Settings → Access from outside). Changes here are overwritten.",
            "[global]",
            "   map to guest = never",
            "   unix password sync = no",

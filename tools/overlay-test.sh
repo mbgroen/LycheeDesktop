@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Tests "Forget changes at restart" (the overlay file system, Settings →
-# Performance) on the test Pi without a restart and without a password: the
+# Startup and speed) on the test Pi without a restart and without a password: the
 # helper lychee-system and the Pi's own raspi-config run in a namespace of their
 # own, with a pretend boot partition, /etc and overlay. Nothing real is changed.
 # Then it clicks through the page, off-screen. Pictures go to shots/overlay-*.png.

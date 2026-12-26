@@ -16,15 +16,15 @@ Copie tout sur un autre disque sur lequel l’ordinateur peut démarrer : le sys
 - Choisissez le disque. Sa marque, sa taille et son contenu actuel vous aident à prendre le bon. **Tout ce qu’il contient est effacé**, donc votre mot de passe est demandé.
 - Un disque trop petit, ou que le système utilise, ne peut pas être choisi.
 - Vous pouvez travailler pendant la copie. Si vous l’arrêtez, on ne peut pas démarrer sur ce disque.
-- *Raspberry Pi* : la copie peut aller sur un SSD, un disque USB ou une carte mémoire. Choisissez ce qu’il essaie d’abord dans Paramètres → Démarrage.
+- *Raspberry Pi* : la copie peut aller sur un SSD, un disque USB ou une carte mémoire. Choisissez ce qu’il essaie d’abord dans Paramètres → Démarrage et vitesse.
 - *PC ou portable* : choisissez le disque dans le menu de démarrage de l’ordinateur lui-même, souvent avec F12, F11, F8 ou Échap. La copie ne change rien à l’ordre de démarrage.
 - L’ancien et le nouveau disque peuvent rester connectés ensemble.
 
 ## Un ordinateur ou deux
 - **Cet ordinateur** : la copie est identique, y compris le nom, les clés SSH et les connexions VPN. C’est ce qu’il faut pour changer de disque ou en avoir un de secours. N’utilisez pas les deux en même temps.
-- **Un deuxième** : la copie reçoit une nouvelle identité sur le réseau et de nouvelles clés SSH. Les connexions VPN sont gardées mais ne démarrent pas toutes seules, car une clé ne sert souvent qu’à un ordinateur à la fois. Donnez un autre nom au deuxième ordinateur dans Paramètres → Réseau.
+- **Un deuxième** : la copie reçoit une nouvelle identité sur le réseau et de nouvelles clés SSH. Les connexions VPN sont gardées mais ne démarrent pas toutes seules, car une clé ne sert souvent qu’à un ordinateur à la fois. Donnez un autre nom au deuxième ordinateur dans Paramètres → Wi-Fi et réseau.
 
-Le pare-feu est le même dans les deux. Si l’ordinateur oublie les changements à chaque redémarrage (Paramètres → Performances), désactivez cela avant de copier.
+Le pare-feu est le même dans les deux. Si l’ordinateur oublie les changements à chaque redémarrage (Paramètres → Démarrage et vitesse), désactivez cela avant de copier.
 
 ## Ce qui ne peut pas être copié
 Sauvegarde le vérifie avant d’effacer quoi que ce soit. Sur un PC, on ne peut pas copier un système

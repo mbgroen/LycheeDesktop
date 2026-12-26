@@ -43,7 +43,7 @@ def fail(text, code=2):
 
 
 def forgets_changes():
-    """The overlay file system is on (Settings → Performance): what is written to
+    """The overlay file system is on (Settings → Startup and speed): what is written to
     the system is gone at the next restart. The apps have a text for "overlay"."""
     out = subprocess.run(["findmnt", "-no", "FSTYPE", "/"], capture_output=True, text=True)
     return out.stdout.split()[-1:] == ["overlay"]

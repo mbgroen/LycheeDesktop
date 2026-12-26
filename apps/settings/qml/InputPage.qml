@@ -1,7 +1,7 @@
 import QtQuick
 import "../../common/qml"
 
-// Mouse, touchpad and keyboard. Changes work at once (labwc reads them again).
+// Mouse, touchpad, keyboard and its shortcuts. Changes work at once (labwc reads them again).
 SettingsPage {
     readonly property var v: input.values
     Component.onCompleted: computer.refresh()
@@ -156,7 +156,9 @@ SettingsPage {
     }
     Setting {
         title: qsTr("Keyboard layout")
-        hint: qsTr("Under Language and region.")
+        hint: qsTr("Under Language and time.")
         Btn { label: qsTr("Open"); onClicked: win.page = "region" }
     }
+
+    ShortcutsBlock {}
 }

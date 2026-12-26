@@ -2,7 +2,7 @@
 pictures in the documentation, so nobody's own things are in them. Used on the Pi by tools/docs-shots.sh:
 
     python3 docs-settings.py <lychee folder> <page>      page "overview": the overview Settings starts with;
-                                                         "wifi": the Network page, joining a network nearby
+                                                         "wifi": the page Wi-Fi and network, joining a network nearby
 """
 import json
 import os
@@ -12,7 +12,7 @@ code, page = sys.argv[1:3]
 to_end = "end" in sys.argv[3:]     # scrolled to the end of the page
 show_help = page == "help"      # the Appearance page with its help open
 show_editor = page == "theme-editor"      # the Appearance page with the colours of a theme open
-show_wifi = page == "wifi"      # the Network page, with the password of a network nearby
+show_wifi = page == "wifi"      # the page Wi-Fi and network, with the password of a network nearby
 page = "appearance" if show_help or show_editor else "network" if show_wifi else page
 sys.path[:0] = [code + "/apps/settings", code + "/apps/common"]
 sys.argv = [code + "/apps/settings/settings.py", "--" + page] + (["--plugged"] if page == "defaults" else [])     # the end of Default apps

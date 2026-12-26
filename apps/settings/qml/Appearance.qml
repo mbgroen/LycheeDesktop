@@ -8,6 +8,22 @@ SettingsPage {
     id: page
     property string removing: ""      // the theme you are asked about
 
+    PartHeading { text: qsTr("Light or dark"); topPadding: 4; bottomPadding: 4 }
+    Text {
+        width: parent.width
+        wrapMode: Text.WordWrap
+        bottomPadding: 14
+        text: qsTr("Dark mode gives the desktop, window frames and apps dark colours, and the landscape a night sky. Automatic is dark from 20:00 to 7:00.")
+        font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.muted
+    }
+    Seg {
+        width: Math.min(parent.width, Math.max(420, implicitWidth))
+        options: [{ value: "light", label: qsTr("Light") }, { value: "dark", label: qsTr("Dark") }, { value: "auto", label: qsTr("Automatic") }]
+        value: look.mode
+        onPicked: (value) => look.setMode(value)
+    }
+
+    PartHeading { text: qsTr("Theme"); topPadding: 28; bottomPadding: 4 }
     Text {
         width: parent.width
         wrapMode: Text.WordWrap
@@ -95,70 +111,8 @@ SettingsPage {
             }
         }
     }
-    Item { width: 1; height: 8 }
-    Setting {
-        visible: !editor.isOpen
-        title: qsTr("Make your own theme")
-        hint: qsTr("Change the colours of the theme you have now, and keep the result as a theme of your own.")
-        Btn { label: qsTr("Change the colours…"); onClicked: editor.start() }
-    }
-    Loader {        // made when you open it
-        objectName: "themeEditor"
-        width: parent.width
-        active: editor.isOpen
-        visible: active
-        source: "ThemeEditor.qml"
-    }
-    Setting {
-        title: qsTr("Add a theme")
-        hint: qsTr("From a theme file, made by you or by someone else. A theme only holds a name and colours.")
-        Btn { label: qsTr("Choose a file…"); onClicked: look.chooseThemeFile() }
-    }
-    Setting {
-        title: qsTr("Save the theme to a file")
-        hint: qsTr("The colours you have now, to keep them or to share them with someone.")
-        Row {
-            spacing: 8
-            TextField {
-                id: saveName
-                width: 170; height: theme.heightControl
-                text: look.suggestedName
-                maximumLength: 30
-                color: theme.ink
-                font.family: "Inter"; font.pixelSize: theme.textBody
-                background: Rectangle { radius: theme.radiusControl; color: theme.field; border.color: saveName.activeFocus ? theme.accent : "transparent" }
-                Accessible.name: qsTr("Name of the theme")
-                onAccepted: look.saveTheme(text)
-                Connections { target: look; function onChanged() { if (!saveName.activeFocus) saveName.text = look.suggestedName } }
-            }
-            Btn { label: qsTr("Save…"); onClicked: look.saveTheme(saveName.text) }
-        }
-    }
 
-    Text {
-        topPadding: 28; bottomPadding: 4
-        text: qsTr("Light or dark")
-        font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
-    }
-    Text {
-        width: parent.width
-        wrapMode: Text.WordWrap
-        bottomPadding: 14
-        text: qsTr("Dark mode gives the desktop, window frames and apps dark colours, and the landscape a night sky. Automatic is dark from 20:00 to 7:00.")
-        font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.muted
-    }
-    Seg {
-        width: Math.min(parent.width, Math.max(420, implicitWidth))
-        options: [{ value: "light", label: qsTr("Light") }, { value: "dark", label: qsTr("Dark") }, { value: "auto", label: qsTr("Automatic") }]
-        value: look.mode
-        onPicked: (value) => look.setMode(value)
-    }
-
-    Text {
-        topPadding: 28; bottomPadding: 4
-        text: qsTr("Text size")
-        font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
-    }
+    PartHeading { text: qsTr("Text size"); topPadding: 28; bottomPadding: 4 }
     Text {
         width: parent.width
         wrapMode: Text.WordWrap
@@ -179,11 +133,7 @@ SettingsPage {
         font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.ink
     }
 
-    Text {
-        topPadding: 28; bottomPadding: 4
-        text: qsTr("Background")
-        font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
-    }
+    PartHeading { text: qsTr("Background"); topPadding: 28; bottomPadding: 4 }
     Text {
         width: parent.width
         wrapMode: Text.WordWrap
@@ -227,11 +177,48 @@ SettingsPage {
         }
     }
 
-    Text {
-        topPadding: 28; bottomPadding: 4
-        text: qsTr("Dock")
-        font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
+    PartHeading { text: qsTr("Your own themes"); topPadding: 28 }
+    Setting {
+        visible: !editor.isOpen
+        title: qsTr("Make your own theme")
+        hint: qsTr("Change the colours of the theme you have now, and keep the result as a theme of your own.")
+        Btn { label: qsTr("Change the colours…"); onClicked: editor.start() }
     }
+    Loader {        // made when you open it
+        objectName: "themeEditor"
+        width: parent.width
+        active: editor.isOpen
+        visible: active
+        source: "ThemeEditor.qml"
+    }
+    Setting {
+        title: qsTr("Add a theme")
+        hint: qsTr("From a theme file, made by you or by someone else. A theme only holds a name and colours.")
+        Btn { label: qsTr("Choose a file…"); onClicked: look.chooseThemeFile() }
+    }
+    Setting {
+        title: qsTr("Save the theme to a file")
+        hint: qsTr("The colours you have now, to keep them or to share them with someone.")
+        Row {
+            spacing: 8
+            TextField {
+                id: saveName
+                width: 170; height: theme.heightControl
+                text: look.suggestedName
+                maximumLength: 30
+                color: theme.ink
+                font.family: "Inter"; font.pixelSize: theme.textBody
+                background: Rectangle { radius: theme.radiusControl; color: theme.field; border.color: saveName.activeFocus ? theme.accent : "transparent" }
+                Accessible.name: qsTr("Name of the theme")
+                onAccepted: look.saveTheme(text)
+                Connections { target: look; function onChanged() { if (!saveName.activeFocus) saveName.text = look.suggestedName } }
+            }
+            Btn { label: qsTr("Save…"); onClicked: look.saveTheme(saveName.text) }
+        }
+    }
+
+
+    PartHeading { text: qsTr("Dock"); topPadding: 28; bottomPadding: 4 }
     Text {
         width: parent.width
         wrapMode: Text.WordWrap
@@ -244,11 +231,7 @@ SettingsPage {
         onClicked: look.resetDock()
     }
 
-    Text {
-        topPadding: 28; bottomPadding: 4
-        text: qsTr("Wastebasket")
-        font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
-    }
+    PartHeading { text: qsTr("Wastebasket"); topPadding: 28; bottomPadding: 4 }
     Setting {
         title: qsTr("In the Dock")
         hint: qsTr("At the end of the Dock: click to open it, right-click to empty it, or drop files on it.")

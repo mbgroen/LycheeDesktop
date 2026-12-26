@@ -1,21 +1,21 @@
 # Ajuda das Definições
 
 ## Orientar-se
-As Definições começam com uma vista geral de todas as páginas, em seis grupos.
+As Definições começam com uma vista geral de todas as páginas, em nove grupos.
 
 ![A vista geral das Definições](images/overview.png)
 
 - **Escreva o que procura** em *Procurar nas definições*, por exemplo “wifi” ou “palavra-passe”. Enter abre o primeiro resultado.
 - O Compass (**Super+Espaço**) também encontra estas páginas: escreva lá a palavra e abra logo a página.
-- Clique numa página para a abrir. As outras do grupo ficam à esquerda.
+- Clique numa página para a abrir. Todos os grupos ficam à esquerda, e o que está aberto mostra as suas páginas.
 - **Todas as definições** leva-o de volta à vista geral.
 
 Com o teclado: as setas escolhem uma página, Enter abre-a, **Alt+Esquerda** volta atrás, **Ctrl+F** procura e **F1** abre esta ajuda. O botão **?** abre a ajuda da página onde está.
 
 ## Aspeto
 <!-- pages: appearance -->
-- **Tema**: colore a barra superior, a Dock, as janelas e as apps, com um fundo a condizer.
 - **Claro ou escuro**: *Automático* é escuro das 20:00 às 7:00.
+- **Tema**: colore a barra superior, a Dock, as janelas e as apps, com um fundo a condizer.
 - **Tamanho do texto** e **Fundo**: a paisagem do tema ou uma imagem sua da pasta Imagens.
 - **Dock**: *Repor as apps padrão* anula as suas alterações. Para adicionar ou remover uma app, clique nela na Dock com o botão direito.
 - **Lixo**: escolha se aparece na Dock ou no ambiente de trabalho. Em Ficheiros aparece sempre.
@@ -49,47 +49,7 @@ Um ecrã que liga funciona logo, ao lado dos outros e com um tamanho de texto ad
 
 **Super+P**, ou a tecla com um ecrã num portátil, alterna entre ecrãs lado a lado, o mesmo em todos, só o outro ecrã e só o do computador. **Dispor automaticamente** recomeça.
 
-## Acessibilidade
-<!-- pages: accessibility -->
-Torna o computador mais fácil de ver, ouvir e escrever.
-
-- **Visão**: alto contraste, texto maior, um ponteiro maior e uma lupa: prima **Super** (a tecla Windows) e rode. **Menos movimento** desliga as animações.
-- **Audição**: o leitor de ecrã Orca lê em voz alta o que alcança com Tab e as setas. É instalado na primeira vez que o liga.
-- **Escrita**: um teclado no ecrã; as *teclas presas* deixam premir Shift, Ctrl ou Alt antes da outra tecla em vez de juntas; as *teclas lentas* só contam uma tecla se a mantiver um momento.
-
-## Som
-<!-- pages: sound -->
-Escolha por onde sai o som e que microfone se usa, regule o volume, o balanço entre esquerda e direita e o volume de cada app enquanto toca. O **Som de alerta** toca ao chegar uma notificação.
-
-![A página Som](images/sound.png)
-
-## Bluetooth
-<!-- pages: bluetooth -->
-**Para adicionar um dispositivo**, ponha-o em modo de emparelhamento (ver o manual) e clique em **Emparelhar** ao lado. Se pedir um código, a pergunta aparece em cima à direita.
-
-Um dispositivo que já tem pode ligar, desligar, renomear ou usar **Esquecer este dispositivo**. Para o voltar a usar, emparelhe-o de novo.
-
-## Rato e teclado
-<!-- pages: input -->
-Defina a velocidade do ponteiro e a rapidez do duplo clique, escolha a deslocação natural (como num telemóvel) e troque os botões para canhotos. No teclado: quando e a que velocidade uma tecla premida repete. A **disposição** está em *Idioma e região*.
-
-Se houver **touchpad**, tem velocidade e deslocação próprias: tocar para clicar (dois dedos: clique direito), tocar e arrastar, como fazer clique direito ao premi-lo, ignorá-lo enquanto escreve e desligá-lo com um rato ligado. Desloque com dois dedos. Aproximar com dois dedos funciona em apps que o permitem, como o navegador; mudar de janela deslizando três ou quatro dedos não é possível.
-
-**As teclas de brilho, som e multimédia** de um portátil ou teclado funcionam sozinhas e mostram o que mudou. As multimédia controlam o que toca, como a Música ou um vídeo no navegador. A tecla de modo de voo desliga e liga o Wi-Fi e o Bluetooth.
-
-## Atalhos de teclado
-<!-- pages: shortcuts -->
-Clique num atalho e prima as novas teclas. **Esc** cancela e **Retrocesso** desativa o atalho. Use Super, Ctrl ou Alt com outra tecla. Em **Abrir uma app** dá a uma app o seu atalho.
-
-Alguns úteis: **Super+Espaço** abre a Bússola, **Super+D** mostra o ambiente de trabalho, **Super+L** bloqueia o ecrã.
-
-## Impressoras
-<!-- pages: printers -->
-As impressoras na rede ou por USB são encontradas sozinhas. Clique em **Adicionar impressora…** e depois em **Adicionar** junto da sua. Aqui também imprime uma **Página de teste**, torna-a **Predefinida**, vê a tinta e cancela tarefas.
-
-Não está na lista? Confirme que está ligada, por USB ou na mesma rede do computador.
-
-## Rede
+## Wi-Fi e rede
 <!-- pages: network -->
 Em **Redes Wi-Fi próximas** escolhe uma rede: clique nela e escreva a palavra-passe. Um cadeado significa que é precisa uma palavra-passe; a de uma rede *conhecida* o computador já tem. O **painel rápido** em cima à direita mostra as mesmas redes. Aqui encontra também:
 
@@ -110,11 +70,7 @@ Transfira o ficheiro do fornecedor (WireGuard, `.conf`, ou OpenVPN, `.ovpn`) e c
 - Com OpenVPN escolhe se todo o tráfego passa por ela ou só o da rede da VPN.
 - O que ligou em **Acesso remoto** também é acessível pela VPN. A firewall bloqueia o resto.
 
-## Firewall
-<!-- pages: firewall -->
-A **firewall** impede outros computadores de se ligarem a este. O que ligar em **Acesso remoto** (SSH, VNC, pastas partilhadas) continua acessível, tal como impressoras e colunas. Um servidor instalado por si não fica acessível com a firewall ligada. Configurou a sua própria firewall? Então fica como está e o botão não funciona.
-
-## Acesso remoto
+## Acesso do exterior
 <!-- pages: access -->
 - **SSH** e **VNC**: usar este computador a partir de outro, com terminal ou com todo o ambiente de trabalho.
 - **Partilhar pastas**: abrir uma pasta deste computador num Mac ou PC. Escolha primeiro uma **Palavra-passe de partilha** (diferente da de sessão), depois **Escolher uma pasta…** e se os outros só podem ver ou também alterar ficheiros.
@@ -122,6 +78,46 @@ A **firewall** impede outros computadores de se ligarem a este. O que ligar em *
 Num Mac o computador aparece no Finder em *Rede*; no Windows escreva `\\` e o nome do computador na barra de endereços do Explorador.
 
 ![A página Acesso remoto](images/access.png)
+
+## Firewall
+<!-- pages: firewall -->
+Na página *Acesso do exterior*.
+
+A **firewall** impede outros computadores de se ligarem a este. O que ligar em **Acesso remoto** (SSH, VNC, pastas partilhadas) continua acessível, tal como impressoras e colunas. Um servidor instalado por si não fica acessível com a firewall ligada. Configurou a sua própria firewall? Então fica como está e o botão não funciona.
+
+## Som
+<!-- pages: sound -->
+Escolha por onde sai o som e que microfone se usa, regule o volume, o balanço entre esquerda e direita e o volume de cada app enquanto toca. O **Som de alerta** toca ao chegar uma notificação.
+
+![A página Som](images/sound.png)
+
+## Bluetooth
+<!-- pages: bluetooth -->
+**Para adicionar um dispositivo**, ponha-o em modo de emparelhamento (ver o manual) e clique em **Emparelhar** ao lado. Se pedir um código, a pergunta aparece em cima à direita.
+
+Um dispositivo que já tem pode ligar, desligar, renomear ou usar **Esquecer este dispositivo**. Para o voltar a usar, emparelhe-o de novo.
+
+## Rato e teclado
+<!-- pages: input -->
+Defina a velocidade do ponteiro e a rapidez do duplo clique, escolha a deslocação natural (como num telemóvel) e troque os botões para canhotos. No teclado: quando e a que velocidade uma tecla premida repete. A **disposição** está em *Idioma e hora*.
+
+Se houver **touchpad**, tem velocidade e deslocação próprias: tocar para clicar (dois dedos: clique direito), tocar e arrastar, como fazer clique direito ao premi-lo, ignorá-lo enquanto escreve e desligá-lo com um rato ligado. Desloque com dois dedos. Aproximar com dois dedos funciona em apps que o permitem, como o navegador; mudar de janela deslizando três ou quatro dedos não é possível.
+
+**As teclas de brilho, som e multimédia** de um portátil ou teclado funcionam sozinhas e mostram o que mudou. As multimédia controlam o que toca, como a Música ou um vídeo no navegador. A tecla de modo de voo desliga e liga o Wi-Fi e o Bluetooth.
+
+## Atalhos de teclado
+<!-- pages: shortcuts -->
+Na página *Rato e teclado*.
+
+Clique num atalho e prima as novas teclas. **Esc** cancela e **Retrocesso** desativa o atalho. Use Super, Ctrl ou Alt com outra tecla. Em **Abrir uma app** dá a uma app o seu atalho.
+
+Alguns úteis: **Super+Espaço** abre a Bússola, **Super+D** mostra o ambiente de trabalho, **Super+L** bloqueia o ecrã.
+
+## Impressoras
+<!-- pages: printers -->
+As impressoras na rede ou por USB são encontradas sozinhas. Clique em **Adicionar impressora…** e depois em **Adicionar** junto da sua. Aqui também imprime uma **Página de teste**, torna-a **Predefinida**, vê a tinta e cancela tarefas.
+
+Não está na lista? Confirme que está ligada, por USB ou na mesma rede do computador.
 
 ## Apps predefinidas
 <!-- pages: defaults -->
@@ -135,12 +131,14 @@ Por baixo escolhe o que acontece ao ligar uma unidade: uma notificação, abri-l
 - **Mostrar no ecrã de bloqueio**: quem vir o ecrã pode ler a app e o título.
 - **Apps**: desligue as notificações de uma app. Aparece aqui após a primeira notificação.
 
-## Utilizadores e grupos
+## Pessoas
 <!-- pages: users -->
 Adicione pessoas, remova-as, mude nomes e palavras-passe e ponha-as em **grupos** que lhes dão direitos extra. Para alterar algo, um administrador clica primeiro em **Desbloquear para alterar** com a sua palavra-passe. Um *administrador* pode alterar todo o computador; um *utilizador normal* pode usá-lo, mas não mudar as definições.
 
 ## Início de sessão
 <!-- pages: system -->
+Na página *Pessoas*.
+
 Mude a **palavra-passe** e escolha se o computador a pede no arranque. *Pedir a palavra-passe na mesma* arranca sozinho, mas com o ecrã de bloqueio.
 
 ## Energia e bloqueio
@@ -155,13 +153,25 @@ Com **bateria** a página começa com a carga, quanto dura e o **Modo de energia
 
 Um computador sem monitor usado por VNC não tem nada a desligar: o ecrã fica ligado e mesmo assim bloqueia à hora escolhida.
 
-## Idioma e região
+## Acessibilidade
+<!-- pages: accessibility -->
+Torna o computador mais fácil de ver, ouvir e escrever.
+
+- **Visão**: alto contraste, texto maior, um ponteiro maior e uma lupa: prima **Super** (a tecla Windows) e rode. **Menos movimento** desliga as animações.
+- **Audição**: o leitor de ecrã Orca lê em voz alta o que alcança com Tab e as setas. É instalado na primeira vez que o liga.
+- **Escrita**: um teclado no ecrã; as *teclas presas* deixam premir Shift, Ctrl ou Alt antes da outra tecla em vez de juntas; as *teclas lentas* só contam uma tecla se a mantiver um momento.
+
+## Acerca deste computador
+<!-- pages: about -->
+O modelo do computador, a memória e as versões do sistema e do Lychee Desktop. **Abrir o Market** leva-o às atualizações do sistema e das apps.
+
+## Idioma e hora
 <!-- pages: region -->
 Escolha o **idioma** de menus, datas e números, o **teclado**, o **fuso horário** e o país do Wi-Fi. A data e a hora acertam-se no calendário sob o relógio.
 
 O **Relógio** é de 24 horas (14:30) ou 12 horas (2:30 PM), e o **Primeiro dia da semana** é segunda-feira, sábado ou domingo. *Automático* faz como o idioma. Ambos funcionam logo: na barra superior, no calendário e nos ecrãs de bloqueio e de sessão. O GNOME Calendar também segue as 12 ou 24 horas, mas começa a semana como o idioma.
 
-## Arranque
+## Arranque e velocidade
 <!-- pages: boot -->
 Para o que acontece no arranque do computador:
 
@@ -174,10 +184,8 @@ A maioria das alterações vale após reiniciar.
 
 ## Desempenho
 <!-- pages: performance -->
+Na página *Arranque e velocidade*.
+
 Veja a temperatura, dê mais corrente aos USB num Pi 5 (só com a fonte oficial de 27 W ou uma de 5 A) ou configure uma ventoinha de caixa.
 
 **Esquecer as alterações ao reiniciar** repõe o computador como estava a cada reinício, por exemplo numa sala de aula. Tudo o que guardar depois de ativar perde-se no próximo reinício, também documentos e fotografias da pasta pessoal. Ficheiros numa unidade USB ficam. Desative na mesma página; também exige reiniciar.
-
-## Acerca deste computador
-<!-- pages: about -->
-O modelo do computador, a memória e as versões do sistema e do Lychee Desktop.

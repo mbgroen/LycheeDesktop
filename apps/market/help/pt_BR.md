@@ -21,7 +21,7 @@ Tudo o que pode ser atualizado está aqui: as suas apps, o sistema, o Lychee Des
 - **Atualizar tudo** instala tudo. **Atualizar aplicações** e **Atualizar sistema** fazem só uma das duas.
 - **Instalar atualizações automaticamente** faz isso todos os dias em segundo plano. O bootloader só é atualizado com *Atualizar tudo* ou *Atualizar sistema*.
 - Por vezes a Loja pede para **reiniciar o computador** para terminar.
-- Se o computador esquecer as alterações a cada reinício (Configurações → Desempenho), as atualizações esperam até desativar isso.
+- Se o computador esquecer as alterações a cada reinício (Configurações → Início e velocidade), as atualizações esperam até desativar isso.
 
 ## Todos os pacotes
 <!-- pages: packages -->

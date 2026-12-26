@@ -1,17 +1,18 @@
 import QtQuick
 import "../../common/qml"
 
-// Firewall: one switch (firewall.py), and what stays reachable while it is on.
-SettingsPage {
-    id: page
+// Firewall: one switch (firewall.py), and what stays reachable while it is on. On the page Access from outside.
+Column {
+    width: parent ? parent.width : 400
 
     Component.onCompleted: firewall.refresh()
 
+    PartHeading { part: "firewall"; text: qsTr("Firewall") }
     Setting {
         id: wall
         readonly property var now: firewall.state
         readonly property bool blocked: now.other !== "" && !now.on && !now.failed   // somebody's own firewall
-        title: qsTr("Firewall")
+        title: qsTr("Use the firewall")
         hint: blocked ? qsTr("This computer already has a firewall that was set up outside Settings (%1). It stays as it is. To use this switch, turn that firewall off first.").arg(now.other)
               : now.failed ? qsTr("The firewall is turned on, but it did not start. Turn it off and on again.")
               : now.on && now.other !== "" ? qsTr("On. There is also a firewall that was set up outside Settings (%1): other computers only get in when both allow it.").arg(now.other)
@@ -29,10 +30,5 @@ SettingsPage {
     Setting {
         title: qsTr("What stays reachable")
         hint: qsTr("What you turn on in Remote access, printers and speakers. A server that you installed yourself cannot be reached while the firewall is on.")
-        Btn {
-            objectName: "toAccess"
-            label: qsTr("Remote access")
-            onClicked: win.openByKey("access", activeFocus)   // reached with the Tab key: the keyboard goes along
-        }
     }
 }

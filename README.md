@@ -38,7 +38,7 @@ Your folders, drives and network, in the colours of your theme. Press **F3** for
 
 ### Calendar and the quick panel
 
-Click the clock for a calendar with week numbers and the time settings; a click on a day opens Calendar on that day. A 24 or 12-hour clock and the day your week starts on are in Settings → Language and region. The pill at the top right opens the **quick panel**, with the landscape of your theme at the top: Wi-Fi, Bluetooth, Do not disturb and dark mode, the volume (and brightness on a touch display), your notifications, and Settings, Lock and Turn off. What has an arrow opens one step deeper in the same panel: the Wi-Fi networks, the Bluetooth devices, the speakers (AirPlay speakers too), and sleep (where the computer can), log out and restart behind **Turn off…**. **This computer is fine** opens the temperature, memory, clock speed, fan and power use, the power mode on a laptop, and remote access (SSH, VNC, Raspberry Pi Connect). When updates are waiting, an icon appears in that pill.
+Click the clock for a calendar with week numbers and the time settings; a click on a day opens Calendar on that day. A 24 or 12-hour clock and the day your week starts on are in Settings → Language and time. The pill at the top right opens the **quick panel**, with the landscape of your theme at the top: Wi-Fi, Bluetooth, Do not disturb and dark mode, the volume (and brightness on a touch display), your notifications, and Settings, Lock and Turn off. What has an arrow opens one step deeper in the same panel: the Wi-Fi networks, the Bluetooth devices, the speakers (AirPlay speakers too), and sleep (where the computer can), log out and restart behind **Turn off…**. **This computer is fine** opens the temperature, memory, clock speed, fan and power use, the power mode on a laptop, and remote access (SSH, VNC, Raspberry Pi Connect). When updates are waiting, an icon appears in that pill.
 
 | Calendar | Quick panel |
 |---|---|
@@ -88,18 +88,21 @@ Every disk, USB drive, stick and memory card of the computer: how it is divided,
 
 ### Settings
 
-Lychee's own Control Centre. It starts with an overview of every page, in six categories, and a search field that also knows other words: "password" finds Login, "wifi" finds Network. An open page has the other pages of its category next to it, and **All settings** goes back.
+Lychee's own Control Centre. It starts with an overview in nine groups and a search field that also knows other words: "password" finds Login, "firewall" opens Access from outside at the firewall. Next to an open page all nine groups stay in sight, the open one with its pages; **All settings** goes back.
 
 ![Settings](docs/screenshots/settings.png)
 
-| Category | Pages |
+| Group | What is in it |
 |---|---|
-| Display | Appearance, Screens, Accessibility |
-| Devices | Sound, Bluetooth, Mouse and keyboard, Keyboard shortcuts, Printers |
-| Network | Network, VPN, Firewall, Remote access |
-| Apps | Default apps, Notifications |
-| People and security | Users and groups, Login, Power and lock |
-| System | Language and region, Startup, Performance, About this computer |
+| Display and appearance | Appearance, Screens |
+| Network and internet | Wi-Fi and network, VPN, Access from outside (remote access, sharing folders, the firewall) |
+| Sound | Speakers, microphone, volume, the alert sound |
+| Devices | Bluetooth, Mouse and keyboard (with the keyboard shortcuts), Printers |
+| Apps and notifications | Default apps, Notifications |
+| People and login | Your password, logging in, everyone who uses the computer |
+| Power and lock | The battery, when the screen turns off and locks, sleep, the power button |
+| Accessibility | Easier to see, hear and type |
+| This computer | About this computer, Language and time, Startup and speed |
 
 With the keyboard: type to search, the arrow keys choose a page, Enter opens it, **Alt+Left** goes back and **Ctrl+F** searches again.
 
@@ -157,41 +160,37 @@ The keys for brightness, sound, media and flight mode work, and a short picture 
 
 ![Settings: Default apps](docs/screenshots/settings-defaults.png)
 
-**Language and region** has the language, keyboard and time zone, a 24 or 12-hour clock and the first day of the week.
+**Language and time** has the language, keyboard and time zone, a 24 or 12-hour clock and the first day of the week.
 
-| Language and region |
+| Language and time |
 |---|
-| ![Settings: Language and region](docs/screenshots/settings-region.png) |
+| ![Settings: Language and time](docs/screenshots/settings-region.png) |
 
-**Startup** shows what the Pi starts from and in which order, and does what you would otherwise change in `config.txt` by hand: a faster processor (with a warning about cooling), rotation while starting, a faster SSD connection, and extra hardware such as a sound card, an infrared receiver or a clock module, each with an explanation.
+**Startup and speed** shows what the Pi starts from and in which order, and does what you would otherwise change in `config.txt` by hand: a faster processor (with a warning about cooling), rotation while starting, a faster SSD connection, and extra hardware such as a sound card, an infrared receiver or a clock module, each with an explanation.
 
-| Startup |
-|---|
-| ![Settings: Startup](docs/screenshots/settings-boot.png) |
+The same page shows the temperature, and lets USB devices use more power on a Pi 5 or switches a case fan on a Pi 4. It can also make the Pi **forget changes at every restart**, for a classroom, an exhibition or a Pi that loses its power often: whatever somebody does, a restart brings the Pi back to how you left it. Everything saved on the Pi is then lost at a restart, also in your home folder, and updates wait until you turn it off again there.
 
-**Performance** shows the temperature, and lets USB devices use more power on a Pi 5 or switches a case fan on a Pi 4. It can also make the Pi **forget changes at every restart**, for a classroom, an exhibition or a Pi that loses its power often: whatever somebody does, a restart brings the Pi back to how you left it. Everything saved on the Pi is then lost at a restart, also in your home folder, and updates wait until you turn it off again on the same page.
-
-| Performance |
-|---|
-| ![Settings: Performance](docs/screenshots/settings-performance.png) |
-
-**Remote access** turns on SSH and VNC, and shares folders with a Mac or PC: choose any folder in your home folder or on a drive, whether others may only look or also change files, and a password that is only for sharing. The Pi then shows in the Finder under Network; on Windows, type `\\` and the name of the Pi in the address bar of Explorer.
-
-![Settings: Remote access](docs/screenshots/settings-access.png)
-
-**Network** shows the Pi's address with a QR code and the Wi-Fi networks nearby: click one and type its password. Below them are the networks it knows, in the order it tries them. **VPN** connects WireGuard or OpenVPN, with the file of your provider or by hand; while one is connected, the top bar shows a shield. **Firewall** is one switch that keeps other computers out, except for what you turned on in Remote access. **Printers** adds a printer it finds on the network or on USB, and shows its ink. **Users and groups** adds and removes people; an administrator unlocks it with their own password.
-
-| Network | Printers |
+| Starting | Speed and extra hardware |
 |---|---|
-| ![Settings: Network](docs/screenshots/settings-network.png) | ![Settings: Printers](docs/screenshots/settings-printers.png) |
+| ![Settings: Startup and speed](docs/screenshots/settings-boot.png) | ![Settings: performance and extra hardware](docs/screenshots/settings-performance.png) |
+
+**Access from outside** turns on SSH and VNC, and shares folders with a Mac or PC: choose any folder in your home folder or on a drive, whether others may only look or also change files, and a password that is only for sharing. The Pi then shows in the Finder under Network; on Windows, type `\\` and the name of the Pi in the address bar of Explorer. At the bottom, the **firewall** is one switch that keeps other computers out, except for what you turned on above it.
+
+| Remote access and shared folders | Firewall |
+|---|---|
+| ![Settings: Access from outside](docs/screenshots/settings-access.png) | ![Settings: the firewall](docs/screenshots/settings-firewall.png) |
+
+**Wi-Fi and network** shows the Pi's address with a QR code and the Wi-Fi networks nearby: click one and type its password. Below them are the networks it knows, in the order it tries them. **VPN** connects WireGuard or OpenVPN, with the file of your provider or by hand; while one is connected, the top bar shows a shield. **Printers** adds a printer it finds on the network or on USB, and shows its ink. **People and login** has your password and logging in, and adds and removes people; an administrator unlocks it with their own password.
+
+| Wi-Fi and network | Printers |
+|---|---|
+| ![Settings: Wi-Fi and network](docs/screenshots/settings-network.png) | ![Settings: Printers](docs/screenshots/settings-printers.png) |
 
 ![Settings: joining a Wi-Fi network](docs/screenshots/settings-wifi.png)
 
-| VPN | Firewall |
+| VPN | People and login |
 |---|---|
-| ![Settings: VPN](docs/screenshots/settings-vpn.png) | ![Settings: Firewall](docs/screenshots/settings-firewall.png) |
-
-![Settings: Users and groups](docs/screenshots/settings-users.png)
+| ![Settings: VPN](docs/screenshots/settings-vpn.png) | ![Settings: People and login](docs/screenshots/settings-users.png) |
 
 ### Login, lock screen and themes
 

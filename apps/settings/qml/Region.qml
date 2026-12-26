@@ -1,7 +1,7 @@
 import QtQuick
 import "../../common/qml"
 
-// Language, keyboard and time zone. (The Wi-Fi country is on the Network page.)
+// Language, keyboard and time zone. (The Wi-Fi country is on the page Wi-Fi and network.)
 SettingsPage {
     Setting {
         title: qsTr("Language")

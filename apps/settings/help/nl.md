@@ -1,21 +1,21 @@
 # Hulp bij Instellingen
 
 ## De weg vinden
-Instellingen begint met een overzicht van alle pagina's, in zes groepen.
+Instellingen begint met een overzicht van alle pagina's, in negen groepen.
 
 ![Het overzicht van Instellingen](images/overview-nl.png)
 
 - **Typ wat je zoekt** in het zoekveld, bijvoorbeeld "wifi" of "wachtwoord". Enter opent het eerste resultaat.
 - Ook Compass (**Super+Spatie**) vindt deze pagina's: typ het woord daar en open de pagina meteen.
-- Klik op een pagina om haar te openen. De andere pagina's van de groep blijven links staan.
+- Klik op een pagina om haar te openen. Alle groepen blijven links staan, en de open groep laat haar pagina's zien.
 - Met **Alle instellingen** ga je terug naar het overzicht.
 
 Met het toetsenbord: de pijltjes kiezen een pagina, Enter opent haar, **Alt+Links** gaat terug, **Ctrl+F** zoekt en **F1** opent deze hulp. De knop **?** opent de hulp over de pagina waarop je bent.
 
 ## Uiterlijk
 <!-- pages: appearance -->
-- **Thema**: kleurt de bovenbalk, het Dock, vensters en apps, met een passende achtergrond.
 - **Licht of donker**: *Automatisch* is donker van 20:00 tot 7:00.
+- **Thema**: kleurt de bovenbalk, het Dock, vensters en apps, met een passende achtergrond.
 - **Tekstgrootte** en **Achtergrond**: het landschap van het thema, of een eigen afbeelding uit de map Afbeeldingen.
 - **Dock**: *Standaardapps terugzetten* maakt je wijzigingen aan het Dock ongedaan. Een app toevoegen of weghalen doe je met de rechtermuisknop in het Dock.
 - **Prullenmand**: kies of hij in het Dock of op het bureaublad staat. In Bestanden staat hij altijd.
@@ -49,47 +49,7 @@ Een scherm dat je aansluit werkt meteen, naast de andere en met tekst van een pa
 
 **Super+P**, of de toets met een scherm op een laptop, wisselt tussen de schermen naast elkaar, hetzelfde op elk scherm, alleen het andere scherm en alleen het eigen scherm. **Automatisch indelen** begint opnieuw.
 
-## Toegankelijkheid
-<!-- pages: accessibility -->
-Maakt de computer makkelijker om te zien, te horen en op te typen.
-
-- **Zien**: hoog contrast, grotere tekst, een grotere aanwijzer en een vergrootglas: houd **Super** (de Windows-toets) ingedrukt en scroll. **Minder beweging** zet animaties uit.
-- **Luisteren**: de schermlezer Orca leest voor waar je met Tab en de pijltjes komt. Hij wordt geïnstalleerd als je hem voor het eerst aanzet.
-- **Typen**: een schermtoetsenbord; met *plaktoetsen* druk je Shift, Ctrl of Alt vóór de andere toets in plaats van tegelijk; met *trage toetsen* telt een toets pas als je hem even ingedrukt houdt.
-
-## Geluid
-<!-- pages: sound -->
-Kies waar het geluid uitkomt en welke microfoon wordt gebruikt, stel het volume en de balans tussen links en rechts in, en het volume per app zolang die speelt. Het **waarschuwingsgeluid** klinkt als er een melding binnenkomt.
-
-![De pagina Geluid](images/sound-nl.png)
-
-## Bluetooth
-<!-- pages: bluetooth -->
-**Een apparaat toevoegen:** zet het in de koppelstand (zie de handleiding ervan) en klik op **Koppel** ernaast. Vraagt het om een code, dan verschijnt de vraag rechtsboven in beeld.
-
-Een apparaat dat je al hebt, kun je verbinden of verbreken, een andere naam geven of **Vergeten**. Wil je een vergeten apparaat weer gebruiken, koppel het dan opnieuw.
-
-## Muis en toetsenbord
-<!-- pages: input -->
-Stel in hoe snel de aanwijzer beweegt en hoe snel je moet dubbelklikken, kies natuurlijk scrollen (zoals op een telefoon) en wissel de knoppen voor linkshandig gebruik. Voor het toetsenbord: hoe snel een ingedrukte toets gaat herhalen. De toetsenbord**indeling** vind je bij *Taal en regio*.
-
-Is er een **touchpad**, dan heeft die een eigen snelheid en scrolrichting: tikken om te klikken (twee vingers: rechtsklikken), tikken en slepen, hoe je rechtsklikt door hem in te drukken, negeren tijdens het typen, en uitzetten zolang er een muis is aangesloten. Scrollen doe je met twee vingers. Knijpen om te zoomen werkt in apps die dat kunnen, zoals de browser; vegen met drie of vier vingers om van venster te wisselen kan niet.
-
-**Toetsen voor helderheid, geluid en media** op een laptop of toetsenbord werken vanzelf en laten even zien wat er veranderde. De mediatoetsen bedienen wat er speelt, zoals Muziek of een video in de browser. De toets voor de vliegtuigstand zet wifi en Bluetooth uit en weer aan.
-
-## Sneltoetsen
-<!-- pages: shortcuts -->
-Klik op een sneltoets en druk de nieuwe toetsen in. **Esc** annuleert en **Backspace** zet de sneltoets uit. Gebruik Super, Ctrl of Alt samen met een andere toets. Onder **Een app starten** geef je een app een eigen sneltoets.
-
-Handige sneltoetsen: **Super+Spatie** opent Compass, **Super+D** toont het bureaublad, **Super+L** vergrendelt het scherm.
-
-## Printers
-<!-- pages: printers -->
-Printers op je netwerk of via USB worden vanzelf gevonden. Klik op **Printer toevoegen…** en dan op **Toevoegen** naast die van jou. Hier print je ook een **testpagina**, maak je een printer **standaard**, zie je de inkt en annuleer je printopdrachten.
-
-Staat hij er niet bij? Kijk of de printer aan staat, en met USB of op hetzelfde netwerk als de computer is aangesloten.
-
-## Netwerk
+## Wifi en netwerk
 <!-- pages: network -->
 Onder **Wifi-netwerken in de buurt** kies je een netwerk: klik erop en typ het wachtwoord. Een slotje betekent dat er een wachtwoord nodig is; van een netwerk dat *bekend* is, heeft de computer dat nog. Het **snelpaneel** rechtsboven in beeld toont dezelfde netwerken. Verder vind je hier:
 
@@ -110,11 +70,7 @@ Download het bestand van je aanbieder (WireGuard, `.conf`, of OpenVPN, `.ovpn`) 
 - Bij OpenVPN kies je of al het verkeer erdoor gaat, of alleen dat voor het netwerk van het VPN.
 - Wat je bij **Op afstand** hebt aangezet, is ook via het VPN bereikbaar. De firewall houdt de rest tegen.
 
-## Firewall
-<!-- pages: firewall -->
-De **firewall** houdt verbindingen van andere computers tegen. Wat je bij **Op afstand** aanzet (SSH, VNC, gedeelde mappen) blijft bereikbaar, en printers en luidsprekers blijven werken. Een server die je zelf hebt geïnstalleerd, is niet bereikbaar zolang de firewall aan staat. Heb je zelf al een firewall ingesteld? Dan blijft die zoals hij is, en werkt de schakelaar niet.
-
-## Op afstand
+## Toegang van buiten
 <!-- pages: access -->
 - **SSH** en **VNC**: gebruik deze computer vanaf een andere computer, met een terminal of met het hele bureaublad.
 - **Mappen delen**: open een map van deze computer op een Mac of pc. Kies eerst een **wachtwoord voor delen** (een ander dan je inlogwachtwoord), dan **Kies een map…** en of anderen alleen mogen bekijken of ook bestanden mogen wijzigen.
@@ -122,6 +78,46 @@ De **firewall** houdt verbindingen van andere computers tegen. Wat je bij **Op a
 Op een Mac zie je de computer in de Finder onder *Netwerk*; in Windows typ je `\\` en de naam van de computer in de adresbalk van Verkenner.
 
 ![De pagina Op afstand](images/access-nl.png)
+
+## Firewall
+<!-- pages: firewall -->
+Op de pagina *Toegang van buiten*.
+
+De **firewall** houdt verbindingen van andere computers tegen. Wat je bij **Op afstand** aanzet (SSH, VNC, gedeelde mappen) blijft bereikbaar, en printers en luidsprekers blijven werken. Een server die je zelf hebt geïnstalleerd, is niet bereikbaar zolang de firewall aan staat. Heb je zelf al een firewall ingesteld? Dan blijft die zoals hij is, en werkt de schakelaar niet.
+
+## Geluid
+<!-- pages: sound -->
+Kies waar het geluid uitkomt en welke microfoon wordt gebruikt, stel het volume en de balans tussen links en rechts in, en het volume per app zolang die speelt. Het **waarschuwingsgeluid** klinkt als er een melding binnenkomt.
+
+![De pagina Geluid](images/sound-nl.png)
+
+## Bluetooth
+<!-- pages: bluetooth -->
+**Een apparaat toevoegen:** zet het in de koppelstand (zie de handleiding ervan) en klik op **Koppel** ernaast. Vraagt het om een code, dan verschijnt de vraag rechtsboven in beeld.
+
+Een apparaat dat je al hebt, kun je verbinden of verbreken, een andere naam geven of **Vergeten**. Wil je een vergeten apparaat weer gebruiken, koppel het dan opnieuw.
+
+## Muis en toetsenbord
+<!-- pages: input -->
+Stel in hoe snel de aanwijzer beweegt en hoe snel je moet dubbelklikken, kies natuurlijk scrollen (zoals op een telefoon) en wissel de knoppen voor linkshandig gebruik. Voor het toetsenbord: hoe snel een ingedrukte toets gaat herhalen. De toetsenbord**indeling** vind je bij *Taal en tijd*.
+
+Is er een **touchpad**, dan heeft die een eigen snelheid en scrolrichting: tikken om te klikken (twee vingers: rechtsklikken), tikken en slepen, hoe je rechtsklikt door hem in te drukken, negeren tijdens het typen, en uitzetten zolang er een muis is aangesloten. Scrollen doe je met twee vingers. Knijpen om te zoomen werkt in apps die dat kunnen, zoals de browser; vegen met drie of vier vingers om van venster te wisselen kan niet.
+
+**Toetsen voor helderheid, geluid en media** op een laptop of toetsenbord werken vanzelf en laten even zien wat er veranderde. De mediatoetsen bedienen wat er speelt, zoals Muziek of een video in de browser. De toets voor de vliegtuigstand zet wifi en Bluetooth uit en weer aan.
+
+## Sneltoetsen
+<!-- pages: shortcuts -->
+Op de pagina *Muis en toetsenbord*.
+
+Klik op een sneltoets en druk de nieuwe toetsen in. **Esc** annuleert en **Backspace** zet de sneltoets uit. Gebruik Super, Ctrl of Alt samen met een andere toets. Onder **Een app starten** geef je een app een eigen sneltoets.
+
+Handige sneltoetsen: **Super+Spatie** opent Compass, **Super+D** toont het bureaublad, **Super+L** vergrendelt het scherm.
+
+## Printers
+<!-- pages: printers -->
+Printers op je netwerk of via USB worden vanzelf gevonden. Klik op **Printer toevoegen…** en dan op **Toevoegen** naast die van jou. Hier print je ook een **testpagina**, maak je een printer **standaard**, zie je de inkt en annuleer je printopdrachten.
+
+Staat hij er niet bij? Kijk of de printer aan staat, en met USB of op hetzelfde netwerk als de computer is aangesloten.
 
 ## Standaardapps
 <!-- pages: defaults -->
@@ -135,12 +131,14 @@ Daaronder kies je wat er gebeurt **als je een schijf aansluit**: een melding, op
 - **Op het vergrendelscherm tonen**: iedereen die het scherm ziet, kan dan de app en de titel lezen.
 - **Apps**: zet de meldingen van één app uit. Een app verschijnt hier na zijn eerste melding.
 
-## Gebruikers en groepen
+## Mensen
 <!-- pages: users -->
 Voeg mensen toe, verwijder ze, wijzig namen en wachtwoorden, en zet mensen in **groepen** die extra rechten geven. Om iets te wijzigen klikt een beheerder eerst op **Ontgrendel** met het eigen wachtwoord. Een *beheerder* kan de hele computer aanpassen; een *standaardgebruiker* kan de computer gebruiken, maar niet de instellingen wijzigen.
 
 ## Inloggen
 <!-- pages: system -->
+Op de pagina *Mensen*.
+
 Wijzig je **wachtwoord** en kies of de computer erom vraagt bij het starten. Met *Toch om het wachtwoord vragen* start de computer vanzelf, maar met het vergrendelscherm.
 
 ## Aan/uit en vergrendelen
@@ -155,13 +153,25 @@ Met een **accu** begint de pagina met hoe vol die is en hoe lang je nog kunt, en
 
 Bij een computer zonder beeldscherm, die je via VNC gebruikt, valt er niets uit te zetten: het scherm blijft aan en vergrendelt wel op het gekozen moment.
 
-## Taal en regio
+## Toegankelijkheid
+<!-- pages: accessibility -->
+Maakt de computer makkelijker om te zien, te horen en op te typen.
+
+- **Zien**: hoog contrast, grotere tekst, een grotere aanwijzer en een vergrootglas: houd **Super** (de Windows-toets) ingedrukt en scroll. **Minder beweging** zet animaties uit.
+- **Luisteren**: de schermlezer Orca leest voor waar je met Tab en de pijltjes komt. Hij wordt geïnstalleerd als je hem voor het eerst aanzet.
+- **Typen**: een schermtoetsenbord; met *plaktoetsen* druk je Shift, Ctrl of Alt vóór de andere toets in plaats van tegelijk; met *trage toetsen* telt een toets pas als je hem even ingedrukt houdt.
+
+## Over deze computer
+<!-- pages: about -->
+Het model van je computer, het geheugen en de versies van het systeem en Lychee Desktop. **Market openen** brengt je naar de updates, van het systeem en de apps.
+
+## Taal en tijd
 <!-- pages: region -->
 Kies de **taal** voor menu's, datums en getallen, het **toetsenbord**, de **tijdzone** en het wifi-land. De datum en tijd zet je in de kalender onder de klok.
 
 De **Klok** is 24-uurs (14:30) of 12-uurs (2:30 PM), en de **Eerste dag van de week** is maandag, zaterdag of zondag. *Automatisch* doet wat je taal doet. Beide werken meteen: in de bovenbalk, de kalender en op het vergrendel- en inlogscherm. GNOME Agenda volgt ook de 12 of 24 uur, maar begint de week zoals je taal dat doet.
 
-## Opstarten
+## Starten en snelheid
 <!-- pages: boot -->
 Voor wat er gebeurt als de computer start:
 
@@ -174,10 +184,8 @@ De meeste wijzigingen werken na een herstart.
 
 ## Prestaties
 <!-- pages: performance -->
+Op de pagina *Starten en snelheid*.
+
 Bekijk de temperatuur, geef USB-apparaten op een Pi 5 meer stroom (alleen met de officiële voeding van 27 W of een van 5 A), of stel een behuizingsventilator in.
 
 **Wijzigingen vergeten bij herstart** brengt de computer bij elke herstart terug naar hoe hij was, bijvoorbeeld in een klaslokaal. Alles wat je daarna bewaart, is bij de volgende herstart weg, ook documenten en foto's in je persoonlijke map. Bestanden op een USB-schijf blijven. Je zet het op dezelfde pagina weer uit; ook dat vraagt een herstart.
-
-## Over deze computer
-<!-- pages: about -->
-Het model van je computer, het geheugen en de versies van het systeem en Lychee Desktop.

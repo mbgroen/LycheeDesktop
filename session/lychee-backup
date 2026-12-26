@@ -46,7 +46,7 @@ def run(args, **kw):
 
 
 def forgets_changes():
-    """The overlay file system is on (Settings → Performance). The apps have a text for "overlay"."""
+    """The overlay file system is on (Settings → Startup and speed). The apps have a text for "overlay"."""
     return run(["findmnt", "-no", "FSTYPE", "/"]).stdout.split()[-1:] == ["overlay"]
 
 

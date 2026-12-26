@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls.Basic
 import "../../common/qml"
 
-// The people who can log in to the Pi and the groups they are in. An
+// How you log in yourself, the people who can log in and the groups they are in. An
 // administrator unlocks the page with their own password, like on a Mac;
 // everyone else sees who is here.
 SettingsPage {
@@ -31,6 +31,9 @@ SettingsPage {
             if (page.mode === "password" || page.mode === "remove") { page.open = ""; page.mode = ""; }
         }
     }
+
+    LoginBlock {}
+    PartHeading { text: qsTr("Everyone on this computer") }
 
     // ---- who may change it -----------------------------------------------------
     Text {

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Clicks through the app Backup (the home folder; the whole system on a Pi and on a PC)
-# and Settings → Startup (config.txt), off-screen, with a pretend sudo and a config.txt
+# and Settings → Startup and speed (config.txt), off-screen, with a pretend sudo and a config.txt
 # of its own: nothing real is copied or changed. All at the same time, under a minute.
 # Pictures go to shots/boot-pages-*.png.
 #

@@ -1,6 +1,6 @@
 """Walks through Settings with mouse and keyboard events; run by tools/settings-nav-test.sh.
 
-    python3 nav.py <lychee folder> <folder for the pictures> mouse|keys|search|largest|laptop
+    python3 nav.py <lychee folder> <folder for the pictures> mouse|pieces|keys|search|largest|laptop
 """
 import os
 import subprocess
@@ -12,14 +12,15 @@ from pathlib import Path
 code, out, part = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
 sys.path[:0] = [str(code / "apps/settings"), str(code / "apps/common")]
 sys.argv = ["settings.py"]
-if part == "laptop":      # a pretend one, asked for a page that only a Pi has
+if part == "laptop":      # a pretend one, asked for a piece of a page that only a Pi has
     os.environ["LYCHEE_COMPUTER"] = "laptop"
     sys.argv.append("--performance")
 import settings  # noqa: E402
-from PySide6.QtCore import QCoreApplication, QEvent, QPointF, Qt  # noqa: E402
+from PySide6.QtCore import Q_ARG, QCoreApplication, QEvent, QMetaObject, QPointF, Qt  # noqa: E402
 from PySide6.QtGui import QFocusEvent, QKeyEvent, QMouseEvent  # noqa: E402
 
 K = Qt.Key
+OLD = {"firewall": "access", "shortcuts": "input", "system": "users", "performance": "boot"}     # pages until 2.0.0-rc.13
 failed = 0
 
 
@@ -83,6 +84,8 @@ def walk(app, engine):
 
     def mouse(keys):
         check("each page opens by its name", [settings.start_page(["settings.py", "--" + k]) for k in keys], keys)
+        check("a piece of a page opens by its own name, as when it was a page",
+              [(settings.start_page(["x", "--" + k]), settings.start_part(["x", "--" + k])) for k in OLD], [(p, k) for k, p in OLD.items()])
         check("no name or an unknown one gives the overview", [settings.start_page(["x"]), settings.start_page(["x", "--no"])], ["", ""])
         check("starts in the overview, in the search field", (page(), focus()), ("", "search"))
         check("the overview has every page once", [len(items("page-" + k)) for k in keys], [1] * len(keys))
@@ -99,6 +102,33 @@ def walk(app, engine):
                 bad.append("back from " + k)
         check("every page opens with a click, and so does the way back", bad, [])
 
+        # The groups next to a page
+        click("page-sound")
+        check("all groups are next to a page, and only the open one shows its pages",
+              (len(items("group-0")), [k for k in keys if items("page-" + k)]), (1, ["sound", "users", "power", "accessibility"]))
+        click("group-3")
+        check("a click on a group opens its first page", (page(), [len(items("page-" + k)) for k in ("bluetooth", "input", "printers")]), ("bluetooth", [1, 1, 1]))
+        click("page-power")
+        check("a group with one page is that page", (page(), items("page-input")), ("power", []))
+        click("back")
+
+    def pieces():
+        # Pages of their own until 2.0.0-rc.13
+        bad = []
+        for k, owner in OLD.items():
+            if k == "performance" and not settings.computer()["pi"]:
+                continue
+            QMetaObject.invokeMethod(win, "openByKey", Q_ARG("QVariant", k), Q_ARG("QVariant", False))
+            pump(1.5)
+            loader = items("loader")[0]
+            place = items("part-" + k)
+            y = place[0].mapToItem(loader, QPointF(0, 0)).y() if place else -1
+            if page() != owner or not 0 <= y < loader.height() - 60:
+                bad.append((k, page(), y))
+            picture("part-" + k)
+            click("back")
+        check("each piece is in view when it is opened", bad, [])
+
     def arrows(keys):
         # The keyboard: Tab to the pages, then the arrow keys
         key(K.Key_Tab)
@@ -107,12 +137,12 @@ def walk(app, engine):
         check("Shift+Tab goes back", focus(), "search")
         key(K.Key_Down)
         check("Down goes from the search field to the first page", focus(), "page-" + keys[0])
-        columns = [settings.PAGES.index(k) for k in ("sound", "network")]
+        columns = [settings.PAGES.index(k) for k in ("network", "sound")]
         key(K.Key_Right)
         seen = [focus()]
         key(K.Key_Right)
         seen.append(focus())
-        check("Right goes to the next category", seen, ["page-" + keys[i] for i in columns])
+        check("Right goes to the next group", seen, ["page-" + keys[i] for i in columns])
         key(K.Key_Left)
         key(K.Key_Left)
         reached = {focus()}
@@ -137,28 +167,37 @@ def walk(app, engine):
         check("Ctrl+F goes to the search field", focus(), "search")
         write("password")
         found = [k for k in keys if items("page-" + k)]
-        check("a search for password finds these pages", found, ["users", "system", "power"])
+        check("a search for password finds these pages", found, ["users", "power"])
+        check("and the piece about logging in", len(items("page-system")), 1)
         picture("search")
         key(K.Key_Down)
         key(K.Key_Down)
         check("Down goes through what was found", focus(), "page-system")
         key(K.Key_Return)
-        check("Enter opens the page and the keyboard goes along", (page(), focus()), ("system", "page-system"))
+        pump(0.5)
+        check("Enter opens the page with that piece, and the keyboard is in it", (page(), focus() in ("page-users", "back", "search")), ("users", False))
+        key(K.Key_Left, "", Qt.KeyboardModifier.AltModifier)
+        key(K.Key_F, "", Qt.KeyboardModifier.ControlModifier)
+        write("printing")
         key(K.Key_Down)
-        check("Down opens the next page of the category", (page(), focus()), ("power", "page-power"))
+        key(K.Key_Return)
+        check("Enter opens the page and the keyboard goes along", (page(), focus()), ("printers", "page-printers"))
+        key(K.Key_Down)
+        check("Down opens the first page of the next group", (page(), focus()), ("defaults", "page-defaults"))
         picture("page")
         key(K.Key_Up)
+        check("Up goes back to the group before it", (page(), focus()), ("printers", "page-printers"))
         key(K.Key_Tab)
         check("the list is one stop for the Tab key", focus() not in ["page-" + k for k in keys] + ["back"])
         key(K.Key_Backtab)
-        check("Shift+Tab goes back to the open page", focus(), "page-system")
+        check("Shift+Tab goes back to the open page", focus(), "page-printers")
         key(K.Key_Backtab)
         check("before it is the button to all settings", focus(), "back")
         key(K.Key_Return)
-        check("which goes back to the page you came from", (page(), focus()), ("", "page-system"))
+        check("which goes back to the page you came from", (page(), focus()), ("", "page-printers"))
         key(K.Key_Return)
         key(K.Key_Left, "", Qt.KeyboardModifier.AltModifier)
-        check("Alt+Left goes back too", (page(), focus()), ("", "page-system"))
+        check("Alt+Left goes back too", (page(), focus()), ("", "page-printers"))
         key(K.Key_F, "", Qt.KeyboardModifier.ControlModifier)
         write("xyzxyz")
         check("a search without a result finds no page", [k for k in keys if items("page-" + k)], [])
@@ -196,10 +235,16 @@ def walk(app, engine):
         check("with the largest text the overview scrolls along", 0 < y and y + item.height() < win.height())
         key(K.Key_Return)
         picture("largest-page")
+        QMetaObject.invokeMethod(win, "openByKey", Q_ARG("QVariant", "boot"), Q_ARG("QVariant", False))
+        pump(1)
+        item = items("page-boot")[0]
+        y = item.mapToScene(QPointF(0, 0)).y()
+        check("and the list next to a page shows the open one", 0 < y and y + item.height() < win.height())
 
     def laptop(keys):
-        check("a page this computer does not need gives the overview", page(), "")
-        check("only that page is left out", [k for k in keys if not items("page-" + k)], ["performance"])
+        check("a piece this computer does not need opens the page it would be on", page(), "boot")
+        click("back")
+        check("every page is there", [k for k in keys if not items("page-" + k)], [])
         picture("laptop")
 
         def texts():
@@ -210,7 +255,7 @@ def walk(app, engine):
                     found.add(item.property("text"))
                     todo += item.childItems()
             return found
-        for key_, here, gone in (("boot", "Picture while starting", ("Try first", "Bootloader", "Extra hardware")),
+        for key_, here, gone in (("boot", "Picture while starting", ("Try first", "Bootloader", "Extra hardware", "Performance", "Startup and speed", "Forget changes at restart")),
                                  ("input", "Tap to click", ("Mouse and touchpad",))):
             click("page-" + key_)
             pump(1)
@@ -226,10 +271,10 @@ def walk(app, engine):
     if part == "mouse":
         files = [p["file"] for c in settings.PAGE_LIST["categories"] for p in c["pages"]]
         check("every page in pages.json is there", [f for f in files if not (code / "apps/settings/qml" / f).is_file()], [])
-    if part != "laptop":     # on a real PC the pages for a Pi are not there either
-        keys = [k for k in keys if k != "performance" or settings.computer()["pi"]]
     if part == "mouse":
         mouse(keys)
+    elif part == "pieces":
+        pieces()
     elif part == "keys":
         arrows(keys)
     elif part == "search":

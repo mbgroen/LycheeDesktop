@@ -22,7 +22,7 @@ Singleton {
 
     Process {
         id: counter
-        // With the overlay file system on (Settings → Performance) updates have to wait
+        // With the overlay file system on (Settings → Startup and speed) updates have to wait
         command: ["sh", "-c", "[ \"$(findmnt -no FSTYPE / | tail -n 1)\" = overlay ] && { echo 0; exit; }; "
                               + "n=$(LC_ALL=C apt-get -s -q -o Debug::NoLocking=1 upgrade --with-new-pkgs 2>/dev/null | grep -c '^Inst '); "
                               + "if [ \"$0\" = true ] && [ ! -e /run/rpi-eeprom-update-pending ] && command -v rpi-eeprom-update >/dev/null; then "

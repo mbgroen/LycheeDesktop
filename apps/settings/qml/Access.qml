@@ -2,8 +2,8 @@ import QtQuick
 import QtQuick.Controls.Basic
 import "../../common/qml"
 
-// SSH and VNC, the same switches as in the quick panel, and sharing folders with
-// a Mac or PC (sharing.py).
+// What other computers can reach: SSH and VNC, the same switches as in the quick panel, sharing
+// folders with a Mac or PC (sharing.py), and the firewall.
 SettingsPage {
     id: page
 
@@ -21,6 +21,7 @@ SettingsPage {
         function onDone(t) { page.endPassword(); }
     }
 
+    PartHeading { text: qsTr("Remote access"); topPadding: 6 }
     Setting {
         title: "SSH"
         hint: qsTr("Log in to a terminal on this computer from another computer.")
@@ -49,13 +50,7 @@ SettingsPage {
     }
 
     // ---- sharing folders ---------------------------------------------------------
-    Text {
-        topPadding: 26; bottomPadding: 6
-        text: qsTr("Share folders")
-        font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
-        Accessible.role: Accessible.Heading
-        Accessible.name: text
-    }
+    PartHeading { text: qsTr("Share folders") }
     Setting {
         visible: !page.share.installed
         title: qsTr("Sharing is not installed")
@@ -147,6 +142,8 @@ SettingsPage {
             onClicked: sharing.choose()
         }
     }
+
+    FirewallBlock {}
     Item { width: 1; height: 20 }
 
     component Field: TextField {

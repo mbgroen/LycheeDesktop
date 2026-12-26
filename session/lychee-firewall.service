@@ -1,4 +1,4 @@
-# The firewall (Settings → Firewall turns it on): there before the network is.
+# The firewall (Settings → Access from outside turns it on): there before the network is.
 [Unit]
 Description=Lychee Desktop: the firewall
 Documentation=https://github.com/mbgroen/LycheeDesktop

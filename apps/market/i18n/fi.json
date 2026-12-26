@@ -75,7 +75,7 @@
   "Update system": "Päivitä järjestelmä",
   "Every day, in the background. The bootloader is only updated when you choose Update all or Update system.": "Joka päivä taustalla. Käynnistyslatain päivitetään vain valinnalla Päivitä kaikki tai Päivitä järjestelmä.",
   "Updates wait until this computer keeps changes again.": "Päivitykset odottavat, kunnes tämä tietokone säilyttää muutokset taas.",
-  "This computer forgets all changes at every restart, so updates would be gone too. To install them, turn that off in Settings → Performance and restart.": "Tämä tietokone unohtaa kaikki muutokset joka käynnistyksessä, joten päivityksetkin katoaisivat. Poista se käytöstä kohdassa Asetukset → Suorituskyky ja käynnistä uudelleen.",
+  "This computer forgets all changes at every restart, so updates would be gone too. To install them, turn that off in Settings → Startup and speed and restart.": "Tämä tietokone unohtaa kaikki muutokset joka käynnistyksessä, joten päivityksetkin katoaisivat. Poista se käytöstä kohdassa Asetukset → Käynnistys ja nopeus ja käynnistä uudelleen.",
   "This computer forgets that at the next restart.": "Tämä tietokone unohtaa sen seuraavassa käynnistyksessä.",
   "Lychee runs from the USB stick or DVD, so updates would be gone at the next restart. Install it first.": "Lychee on käynnissä USB-tikulta tai DVD:ltä, joten päivitykset katoaisivat seuraavassa käynnistyksessä. Asenna se ensin."
 }

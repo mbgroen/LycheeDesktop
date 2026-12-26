@@ -1,4 +1,4 @@
-"""The Wi-Fi networks nearby for Settings → Network: see them and join one, through NetworkManager
+"""The Wi-Fi networks nearby for Settings → Wi-Fi and network: see them and join one, through NetworkManager
 as the person who is logged in, as the quick panel does.
 
 A password goes to NetworkManager over D-Bus, never on a command line. It is not kept here, and a

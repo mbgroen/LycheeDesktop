@@ -2,8 +2,11 @@ import QtQuick
 import QtQuick.Controls.Basic
 import "../../common/qml"
 
-// How you log in. (What the Pi starts to is on the Startup page, its name on the Network page.)
-SettingsPage {
+// How you log in, on the page People. (What the computer starts to is on the page Startup and speed, its name on Wi-Fi and network.)
+Column {
+    width: parent ? parent.width : 400
+
+    PartHeading { part: "system"; text: qsTr("Login"); topPadding: 6 }
     Setting {
         id: pw
         property bool open: false

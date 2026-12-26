@@ -16,15 +16,15 @@ Kopierer alt til en annen disk som datamaskinen kan starte fra: systemet, appene
 - Velg disken. Merke, størrelse og innhold hjelper deg å velge riktig. **Alt på den slettes**, så du blir spurt om passordet ditt.
 - En disk som er for liten, eller som systemet bruker, kan ikke velges.
 - Du kan jobbe videre mens den kopierer. Stopper du, kan disken ikke brukes til å starte fra.
-- *Raspberry Pi*: kopien kan ligge på en SSD, en USB-disk eller et minnekort. I Innstillinger → Oppstart velger du hva den prøver først.
+- *Raspberry Pi*: kopien kan ligge på en SSD, en USB-disk eller et minnekort. I Innstillinger → Oppstart og hastighet velger du hva den prøver først.
 - *PC eller bærbar*: velg disken i startmenyen til selve datamaskinen, ofte med F12, F11, F8 eller Esc. Kopien endrer ikke oppstartsrekkefølgen til datamaskinen.
 - Den gamle og den nye disken kan være tilkoblet samtidig.
 
 ## Én datamaskin eller to
 - **Denne datamaskinen**: kopien er helt lik, også navnet, SSH-nøklene og VPN-tilkoblingene. Det er riktig når du bytter disk eller vil ha en i reserve. Ikke bruk begge samtidig.
-- **En til**: kopien får en ny identitet på nettverket og nye SSH-nøkler. VPN-tilkoblinger beholdes, men starter ikke av seg selv, for en nøkkel virker ofte bare for én datamaskin om gangen. Gi den andre datamaskinen et annet navn i Innstillinger → Nettverk.
+- **En til**: kopien får en ny identitet på nettverket og nye SSH-nøkler. VPN-tilkoblinger beholdes, men starter ikke av seg selv, for en nøkkel virker ofte bare for én datamaskin om gangen. Gi den andre datamaskinen et annet navn i Innstillinger → Wi-Fi og nettverk.
 
-Brannmuren er lik i begge. Glemmer datamaskinen endringer ved hver omstart (Innstillinger → Ytelse), slå det av før du kopierer.
+Brannmuren er lik i begge. Glemmer datamaskinen endringer ved hver omstart (Innstillinger → Oppstart og hastighet), slå det av før du kopierer.
 
 ## Hva som ikke kan kopieres
 Dette sjekkes før noe slettes. På en PC kan et system ikke kopieres når det
