@@ -19,6 +19,8 @@ De balk onderaan toont wat er speelt: **pauze**, **vorige**, **volgende** en **h
 
 Met **Kies een speaker** bepaal je waar het geluid uitkomt; het is dezelfde keuze als in het snelpaneel. De schuif regelt het volume van die speaker. Valt de speaker weg, dan stopt de muziek: ze springt nooit vanzelf naar een andere speaker.
 
+Met het toetsenbord ga je met **Tab** naar de lijst, kies je met de **pijltjestoetsen** een zender, album of nummer en speel je het af met **Enter**.
+
 ## AirPlay-speakers
 Veel AirPlay-receivers en -speakers werken, bijvoorbeeld van Yamaha of Denon, of een AirPort Express. Zet in de lijst met speakers **AirPlay-speakers** aan. Een speaker met een wachtwoord vraagt er één keer om. Macs, Apple TV's en HomePods werken nog niet.
 

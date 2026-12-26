@@ -19,6 +19,8 @@ Lišta dole ukazuje, co hraje: **pozastavit**, **předchozí**, **další** a **
 
 Volbou **Vyberte reproduktor** určíte, kam zvuk jde; je to stejná volba jako v rychlém panelu. Posuvník je hlasitost tohoto reproduktoru. Pokud zmizí, hudba se zastaví: sama nikdy nepřeskočí jinam.
 
+Na klávesnici přejdete klávesou **Tab** na seznam, **šipkami** vyberete stanici, album nebo skladbu a klávesou **Enter** ji přehrajete.
+
 ## Reproduktory AirPlay
 Funguje mnoho receiverů a reproduktorů s AirPlay, například Yamaha nebo Denon, či AirPort Express. Zapněte v seznamu **Reproduktory AirPlay**. Reproduktor s heslem se zeptá jednou. Mac, Apple TV a HomePod zatím nefungují.
 

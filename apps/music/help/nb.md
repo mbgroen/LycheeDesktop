@@ -19,6 +19,8 @@ Linjen nederst viser hva som spilles: **pause**, **forrige**, **neste** og **gje
 
 Med **Velg en høyttaler** velger du hvor lyden går; det er samme valg som i hurtigpanelet. Glidebryteren er volumet på den høyttaleren. Forsvinner den, stopper musikken: den hopper aldri til en annen av seg selv.
 
+Med tastaturet går du med **Tab** til listen, velger en stasjon, et album eller en sang med **piltastene** og spiller den av med **Enter**.
+
 ## AirPlay-høyttalere
 Mange forsterkere og høyttalere med AirPlay virker, for eksempel fra Yamaha eller Denon, eller en AirPort Express. Slå på **AirPlay-høyttalere** i listen. En høyttaler med passord spør én gang. Mac, Apple TV og HomePod virker ikke ennå.
 

@@ -80,17 +80,34 @@ AppWindow {
     }
 
     // ---- page ---------------------------------------------------------------
-    HelpButton {
-        x: 18 + 10 + caption.width + 8    // right of the tabs on each page
-        y: 8 + 10
-        z: 1
-        page: win.page
+    // Which page: on the window, above the cards
+    Item {
+        id: top
+        anchors { left: parent.left; right: parent.right; top: parent.top; leftMargin: 18; rightMargin: 18; topMargin: 4 }
+        height: theme.heightControl
+        Tabs {
+            id: tabs
+            anchors.verticalCenter: parent.verticalCenter
+            value: win.page
+            onPicked: v => win.page = v
+        }
+        HelpButton {
+            id: help
+            anchors { left: tabs.right; leftMargin: 8; verticalCenter: parent.verticalCenter }
+            page: win.page
+        }
+        Btn {
+            anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+            height: theme.heightCompact
+            visible: win.page === "pins" && gpio.changedPins > 0
+            icon: win.undoIcon
+            label: qsTr("Undo")   // puts back every pin Pi Lab changed
+            onClicked: gpio.restore()
+        }
     }
 
     Item {
-        anchors.fill: parent
-        anchors.margins: 18
-        anchors.topMargin: 8
+        anchors { left: parent.left; right: parent.right; top: top.bottom; bottom: parent.bottom; margins: 18; topMargin: 8 }
 
         // ---- the header with 40 pins ---------------------------------------
         Rectangle {
@@ -104,33 +121,46 @@ AppWindow {
             color: theme.card
             border.color: win.line
 
-            Tabs {
-                id: caption
-                anchors.left: parent.left
-                anchors.top: parent.top
-                anchors.margins: 10
-                value: win.page
-                onPicked: v => win.page = v
-            }
+            // The rows shrink with the window; a very small one scrolls
+            readonly property real foot: (win.highlightTitle === "" ? legend.height : 32) + 20
+            readonly property real avail: height - 20 - foot
+            readonly property int rowHeight: Math.max(theme.textSmall + 2, Math.min(Math.round(20 * Math.max(1, theme.textScale)), Math.floor(avail / 20)))
+            readonly property bool tight: rowHeight < theme.textHint + 4
 
-            Btn {
-                anchors.right: parent.right
-                anchors.top: parent.top
-                anchors.margins: 10
-                height: 30
-                visible: gpio.changedPins > 0
-                icon: win.undoIcon
-                label: qsTr("Undo")   // puts back every pin Pi Lab changed
-                onClicked: gpio.restore()
-            }
+            Flickable {
+                id: pinflick
+                anchors { left: parent.left; right: parent.right; top: parent.top; topMargin: 12; bottom: parent.bottom; bottomMargin: board.foot }
+                contentHeight: pinmap.height + 8
+                clip: true
+                boundsBehavior: Flickable.StopAtBounds
+                function reveal() {
+                    const y = Math.floor((win.selectedPin - 1) / 2) * board.rowHeight;
+                    if (y < contentY) contentY = y;
+                    else if (y + board.rowHeight > contentY + height) contentY = y + board.rowHeight - height + 8;
+                }
+                Connections { target: win; function onSelectedPinChanged() { pinflick.reveal() } }
 
             Item {
                 id: pinmap
-                anchors.top: caption.bottom
-                anchors.topMargin: 14
+                y: 6
                 anchors.horizontalCenter: parent.horizontalCenter
                 width: 432
-                height: 20 * 20
+                height: 20 * board.rowHeight
+                // One stop for the Tab key: the arrows go through the pins
+                activeFocusOnTab: true
+                Accessible.role: Accessible.List
+                Accessible.name: win.say(win.sel)
+                function move(by) {
+                    const n = win.selectedPin + by;
+                    if (n < 1 || n > 40) return;
+                    win.selectedPin = n;
+                    Accessible.announce(win.say(win.sel));
+                }
+                Keys.onUpPressed: move(-2)
+                Keys.onDownPressed: move(2)
+                Keys.onLeftPressed: if (win.selectedPin % 2 === 0) move(-1)
+                Keys.onRightPressed: if (win.selectedPin % 2 === 1) move(1)
+                FocusRing { radius: theme.radiusControl }
 
                 Rectangle {   // the black connector
                     x: (pinmap.width - width) / 2
@@ -150,7 +180,7 @@ AppWindow {
                             readonly property var pinA: gpio.pins[index * 2]
                             readonly property var pinB: gpio.pins[index * 2 + 1]
                             width: pinmap.width
-                            height: 20
+                            height: board.rowHeight
 
                             PinLabel { p: rowItem.pinA; mirrored: true; anchors.right: parent.horizontalCenter; anchors.rightMargin: 31 }
                             PinDot { p: rowItem.pinA; x: pinmap.width / 2 - 21 }
@@ -159,6 +189,7 @@ AppWindow {
                         }
                     }
                 }
+            }
             }
 
             // The project whose wiring is shown
@@ -180,26 +211,24 @@ AppWindow {
                         text: qsTr("Connect for: %1").arg(win.highlightTitle)
                         font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold; color: theme.dark
                     }
-                    Text {
+                    SmallBtn {
                         anchors.verticalCenter: parent.verticalCenter
-                        text: qsTr("Done")
-                        font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.Bold; color: theme.dark
-                        MouseArea {
-                            anchors.fill: parent
-                            anchors.margins: -6
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: { win.highlight = ({}); win.highlightTitle = ""; }
-                        }
+                        label: qsTr("Done")
+                        onClicked: { win.highlight = ({}); win.highlightTitle = ""; pinmap.forceActiveFocus(); }
                     }
                 }
             }
 
             // Legend (power and GND are named next to their pins)
-            Row {
+            Flow {
+                id: legend
                 visible: win.highlightTitle === ""
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.bottom: parent.bottom
-                anchors.bottomMargin: 14
+                anchors.bottomMargin: 12
+                // One line, or two where the words are long
+                readonly property real line: { let w = -spacing; for (const c of children) if (c.width > 0) w += c.width + spacing; return w; }
+                width: Math.min(line, parent.width - 24)
                 spacing: 14
                 Repeater {
                     model: [
@@ -239,13 +268,19 @@ AppWindow {
             readonly property var p: win.sel
             readonly property bool free: p.kind === "gpio" && !p.locked && p.mode !== "alt"
 
-            // Left: what the pin is and what it does
+            // What the pin is and what it does, and the code; scrolls on a small screen
+            Flickable {
+                id: detailFlick
+                anchors.fill: parent
+                clip: true
+                boundsBehavior: Flickable.StopAtBounds
+                contentHeight: Math.max(height, codeCard.y + codeCard.need + 12)
+                Connections { target: win; function onSelectedPinChanged() { detailFlick.contentY = 0 } }
+
             Column {
                 id: settings
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.top: parent.top
-                anchors.margins: 18
+                x: 18; y: 18
+                width: parent.width - 36
                 spacing: 12
 
                 // Name, and what it measures right now
@@ -477,12 +512,10 @@ AppWindow {
             // Right: example code, or a word of advice
             Rectangle {
                 id: codeCard
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.top: settings.bottom
-                anchors.bottom: parent.bottom
-                anchors.margins: 12
-                anchors.topMargin: 16
+                x: 12; y: settings.y + settings.height + 16
+                width: parent.width - 24
+                height: Math.max(need, detailFlick.contentHeight - y - 12)
+                readonly property real need: showCode ? codeText.implicitHeight + 64 : advice.implicitHeight + 36
                 radius: theme.radiusCard
                 color: showCode ? "#1C2033" : theme.subtle
 
@@ -492,6 +525,7 @@ AppWindow {
                 Timer { id: copiedTimer; interval: 1800; onTriggered: codeCard.copied = false }
 
                 Text {
+                    id: advice
                     visible: !codeCard.showCode
                     anchors.fill: parent
                     anchors.margins: 18
@@ -554,27 +588,20 @@ AppWindow {
                     }
                 }
             }
+            }
         }
     }
 
     // ---- page 2: what is switched on and what is connected ----------------
     Interfaces {
-        anchors.fill: parent
-        anchors.margins: 18
-        anchors.topMargin: 8
+        anchors { left: parent.left; right: parent.right; top: top.bottom; bottom: parent.bottom; margins: 18; topMargin: 8 }
         visible: win.page === "interfaces"
-        page: win.page
-        onPagePicked: v => win.page = v
     }
 
     // ---- page 3: starter projects -------------------------------------------
     Projects {
-        anchors.fill: parent
-        anchors.margins: 18
-        anchors.topMargin: 8
+        anchors { left: parent.left; right: parent.right; top: top.bottom; bottom: parent.bottom; margins: 18; topMargin: 8 }
         visible: win.page === "projects"
-        page: win.page
-        onPagePicked: v => win.page = v
         onShowPins: (wiring, title) => {
             const h = {};
             for (const w of wiring) h[w[0]] = w[1];
@@ -621,11 +648,16 @@ AppWindow {
         return "";
     }
 
+    // What a screen reader says of a pin
+    function say(p) {
+        return [qsTr("Pin %1").arg(p.pin), name(p), p.role || "", state(p)].filter(t => t).join(", ");
+    }
+
     component PinDot: Rectangle {
         required property var p
         readonly property bool chosen: p.pin === win.selectedPin
-        y: 1.5
-        width: 17; height: 17; radius: height / 2
+        y: (board.rowHeight - height) / 2
+        width: Math.min(17, board.rowHeight - 1); height: width; radius: height / 2
         color: win.fill(p)
         border.color: win.ring(p)
         border.width: 2
@@ -634,7 +666,7 @@ AppWindow {
         Rectangle {   // the ring around the chosen pin
             visible: parent.chosen
             anchors.centerIn: parent
-            width: 24; height: 24; radius: theme.radiusControl
+            width: parent.width + 7; height: width; radius: theme.radiusControl
             color: "transparent"
             border.color: "white"
             border.width: 2
@@ -661,7 +693,7 @@ AppWindow {
         readonly property bool chosen: p.pin === win.selectedPin
         y: 0.5
         width: 170
-        height: 19
+        height: board.rowHeight - 1
         radius: 6
         readonly property bool inProject: win.highlight[p.pin] !== undefined
         color: chosen ? theme.soft : (area.containsMouse ? theme.subtle : "transparent")
@@ -679,7 +711,7 @@ AppWindow {
 
             Text {
                 text: win.name(lbl.p)
-                font.family: "Inter"; font.pixelSize: theme.textHint
+                font.family: "Inter"; font.pixelSize: board.tight ? theme.textSmall : theme.textHint
                 font.weight: lbl.p.kind === "gpio" ? Font.DemiBold : Font.Normal
                 color: lbl.p.kind === "gpio" ? (lbl.chosen ? theme.dark : win.ink) : win.muted
             }
@@ -692,7 +724,7 @@ AppWindow {
             Rectangle {
                 visible: lbl.p.role !== "" && lbl.p.mode !== "alt" && !lbl.p.locked
                 width: tag.implicitWidth + 10
-                height: 15
+                height: Math.min(15, board.rowHeight - 1)
                 radius: 5
                 color: theme.field
                 anchors.verticalCenter: parent.verticalCenter

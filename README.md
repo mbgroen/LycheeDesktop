@@ -38,7 +38,7 @@ Your folders, drives and network, in the colours of your theme. Press **F3** for
 
 ### Calendar and the quick panel
 
-Click the clock for a calendar with week numbers and the time settings; a click on a day opens Calendar on that day. A 24 or 12-hour clock and the day your week starts on are in Settings → Language and time. The pill at the top right opens the **quick panel**, with the landscape of your theme at the top: Wi-Fi, Bluetooth, Do not disturb and dark mode, the volume (and brightness on a touch display), your notifications, and Settings, Lock and Turn off. What has an arrow opens one step deeper in the same panel: the Wi-Fi networks, the Bluetooth devices, the speakers (AirPlay speakers too), and sleep (where the computer can), log out and restart behind **Turn off…**. **This computer is fine** opens the temperature, memory, clock speed, fan and power use, the power mode on a laptop, and remote access (SSH, VNC, Raspberry Pi Connect). When updates are waiting, an icon appears in that pill.
+Click the clock for a calendar, with the time on the landscape of your theme, week numbers and the time settings; a click on a day opens Calendar on that day. With the keyboard, the arrow keys go through the days and Page Up and Page Down through the months. A 24 or 12-hour clock and the day your week starts on are in Settings → Language and time. The pill at the top right opens the **quick panel**, with the landscape of your theme at the top: Wi-Fi, Bluetooth, Do not disturb and dark mode, the volume (and brightness on a touch display), your notifications, and Settings, Lock and Turn off. What has an arrow opens one step deeper in the same panel: the Wi-Fi networks, the Bluetooth devices, the speakers (AirPlay speakers too), and sleep (where the computer can), log out and restart behind **Turn off…**. **This computer is fine** opens the temperature, memory, clock speed, fan and power use, the power mode on a laptop, and remote access (SSH, VNC, Raspberry Pi Connect). When updates are waiting, an icon appears in that pill.
 
 | Calendar | Quick panel |
 |---|---|
@@ -50,7 +50,7 @@ Click the clock for a calendar with week numbers and the time settings; a click 
 
 ### Pi Lab
 
-A pin map of the GPIO header that shows what each pin does and lets you use it as input, output or PWM, with the matching `gpiozero` code. It turns I²C, SPI, serial and 1-Wire on, scans for sensors, and has starter projects from a blinking LED to a temperature sensor, ready to open in Geany or Visual Studio Code.
+A pin map of the GPIO header that shows what each pin does and lets you use it as input, output or PWM, with the matching `gpiozero` code. The pin map fits a small screen too, and the pins and projects can be chosen with the keyboard. It turns I²C, SPI, serial and 1-Wire on, scans for sensors, and has starter projects from a blinking LED to a temperature sensor, ready to open in Geany or Visual Studio Code.
 
 | Pins | Starter projects |
 |---|---|
@@ -66,7 +66,7 @@ Find, install and remove software: the apps from Debian's catalogue, Raspberry P
 
 ### Music
 
-Internet radio, the music in your Music folder and the music on media servers in your network, in the colours of your theme. Radio comes from [radio-browser.info](https://www.radio-browser.info), a free list of some 50,000 stations: the popular stations of your country, a search of all of them, and your favourites. **My music** shows your albums with their covers. Media servers (DLNA/UPnP: a NAS, Plex, Jellyfin) appear on their own in the side bar. Choose the speaker in the player bar or in the quick panel (they are the same setting), AirPlay speakers included; the volume slider sets the speaker's own volume, and the music never jumps to another speaker on its own. AirPlay receivers and speakers work (Yamaha, Denon, AirPort Express and many more); Macs, Apple TVs and HomePods need AirPlay 2, which is planned: see [AirPlay speakers](docs/airplay.md). Apple Music and Spotify play in the web browser, to the same speakers.
+Internet radio, the music in your Music folder and the music on media servers in your network, in the colours of your theme. Radio comes from [radio-browser.info](https://www.radio-browser.info), a free list of some 50,000 stations: the popular stations of your country, a search of all of them, and your favourites, two stations next to each other where there is room. Everything in Music works with the keyboard too. **My music** shows your albums with their covers. Media servers (DLNA/UPnP: a NAS, Plex, Jellyfin) appear on their own in the side bar. Choose the speaker in the player bar or in the quick panel (they are the same setting), AirPlay speakers included; the volume slider sets the speaker's own volume, and the music never jumps to another speaker on its own. AirPlay receivers and speakers work (Yamaha, Denon, AirPort Express and many more); Macs, Apple TVs and HomePods need AirPlay 2, which is planned: see [AirPlay speakers](docs/airplay.md). Apple Music and Spotify play in the web browser, to the same speakers.
 
 ![Music](docs/screenshots/music.png)
 
@@ -206,7 +206,7 @@ A login screen of its own, in the colours of the last theme, with a choice of la
 
 ### Help
 
-Every app of its own has a help with pictures that also works without internet: click the **?** button or press **F1**. It opens at the page you are on, in the language of the system. You can read it here too:
+Every app of its own has a help with pictures that also works without internet: click the **?** button or press **F1**. It opens at the page you are on, in the language of the system: the topics on the left, the title of the page on the landscape. You can read it here too:
 
 | App | English | Nederlands |
 |---|---|---|

@@ -10,10 +10,13 @@ Rectangle {
     readonly property bool idle: player.index < 0
     readonly property bool isRadio: now.kind === "radio"
 
-    height: 88
+    readonly property bool low: win.height < 520      // a small screen: more room for the list
+    height: low ? 72 : Math.max(88, theme.textBody + theme.textHint + 52)
     radius: theme.radiusPanel
     color: theme.card
-    border.color: win.line
+
+    Backdrop { anchors.fill: parent; from: 430; radius: bar.radius; around: theme.window; veil: 0.55 }
+    Rectangle { anchors.fill: parent; radius: bar.radius; color: "transparent"; border.color: win.line }
 
     component Round: Rectangle {
         id: btn
@@ -30,7 +33,7 @@ Rectangle {
         Keys.onSpacePressed: if (enabledHere) clicked()
         Keys.onReturnPressed: if (enabledHere) clicked()
         FocusRing {}
-        width: big ? 46 : 36
+        width: big ? (bar.low ? 40 : 46) : 36
         height: width
         radius: width / 2
         opacity: enabledHere ? 1 : 0.35
@@ -50,10 +53,10 @@ Rectangle {
     Cover {
         id: art
         x: 16; anchors.verticalCenter: parent.verticalCenter
-        size: 56
+        size: bar.low ? 44 : 56
         source: bar.now.art || ""
         icon: bar.isRadio ? win.icons.radio : win.icons.library
-        color: bar.isRadio ? theme.field : theme.soft
+        color: bar.idle ? theme.card : bar.isRadio ? theme.field : theme.soft
     }
     Column {
         anchors { left: art.right; leftMargin: 14; right: controls.left; rightMargin: 20; verticalCenter: parent.verticalCenter }
@@ -78,7 +81,7 @@ Rectangle {
         anchors.centerIn: parent
         // As wide as fits between the title and the speaker on the right
         width: Math.max(220, Math.min(440, bar.width - 2 * right.width - 60))
-        spacing: 6
+        spacing: bar.low ? 0 : 6
 
         Row {
             anchors.horizontalCenter: parent.horizontalCenter
@@ -147,6 +150,13 @@ Rectangle {
             height: 36
             radius: theme.radiusPanel
             color: outArea.containsMouse || speakerMenu.open ? theme.soft : theme.field
+            activeFocusOnTab: true
+            Accessible.role: Accessible.Button
+            Accessible.name: speakers.name || qsTr("Choose a speaker")
+            Accessible.onPressAction: speakerMenu.open = !speakerMenu.open
+            Keys.onSpacePressed: speakerMenu.open = !speakerMenu.open
+            Keys.onReturnPressed: speakerMenu.open = !speakerMenu.open
+            FocusRing {}
             Row {
                 id: outRow
                 anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }

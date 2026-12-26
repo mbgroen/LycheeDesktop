@@ -14,6 +14,8 @@ Pour une broche GPIO, vous choisissez :
 
 Avec Entrée ou Sortie, vous voyez un exemple en Python à **copier** ou ouvrir dans l’éditeur. **Annuler les changements** remet chaque broche modifiée par Pi Lab.
 
+Au clavier, **Tab** mène aux broches et les **flèches** en choisissent une.
+
 ## En sécurité
 Les broches fonctionnent en **3,3 volts**. Ne branchez jamais 5 volts sur une broche GPIO et mettez toujours une résistance avant une LED. En cas de doute, éteignez le Pi avant de déplacer des fils.
 

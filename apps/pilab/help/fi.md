@@ -14,6 +14,8 @@ GPIO-nastalle valitset:
 
 Tulossa tai Lähdössä näet Python-esimerkin, jonka voit **kopioida** tai avata editorissa. **Kumoa** palauttaa kaikki Pi Labin muuttamat nastat.
 
+Näppäimistöllä **Tab** vie nastoihin ja **nuolinäppäimillä** valitaan yksi.
+
 ## Turvallisuus
 Nastat toimivat **3,3 voltilla**. Älä koskaan kytke 5 volttia GPIO-nastaan ja laita aina vastus LEDin eteen. Jos olet epävarma, sammuta Pi ennen johtojen siirtämistä.
 

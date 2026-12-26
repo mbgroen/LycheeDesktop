@@ -14,6 +14,8 @@ U pinu GPIO volíte:
 
 U Vstupu nebo Výstupu uvidíte příklad v Pythonu, který můžete **zkopírovat** nebo otevřít v editoru. **Vrátit** obnoví všechny piny změněné Pi Labem.
 
+Na klávesnici přejdete klávesou **Tab** na piny a **šipkami** jeden vyberete.
+
 ## Bezpečnost
 Piny pracují na **3,3 voltu**. Nikdy nepřipojujte 5 voltů na pin GPIO a před LED vždy dejte rezistor. Při pochybnostech Pi před přepojováním vypněte.
 

@@ -19,6 +19,8 @@ Alapalkki näyttää, mitä soi: **tauko**, **edellinen**, **seuraava** ja **ker
 
 **Valitse kaiutin** -painikkeella päätät, mihin ääni menee; sama valinta kuin pikapaneelissa. Liukusäädin on tämän kaiuttimen äänenvoimakkuus. Jos kaiutin katoaa, musiikki pysähtyy: se ei koskaan hyppää itsestään toiselle.
 
+Näppäimistöllä **Tab** vie luetteloon, **nuolinäppäimillä** valitaan asema, albumi tai kappale ja **Enter** soittaa sen.
+
 ## AirPlay-kaiuttimet
 Monet AirPlay-vahvistimet ja -kaiuttimet toimivat, kuten Yamaha tai Denon, tai AirPort Express. Ota luettelosta käyttöön **AirPlay-kaiuttimet**. Salasanallinen kaiutin kysyy sen kerran. Mac, Apple TV ja HomePod eivät vielä toimi.
 

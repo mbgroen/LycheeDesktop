@@ -116,6 +116,7 @@ A feature is not finished until its documentation is, in the same pull request:
   Imager's settings and checks the first start (this Mac, five minutes, 20 GB free; `docker rmi lychee-imager-root` for a new image).
 - `tools/market-test.sh` uses Market with the keyboard and a screen reader, off-screen; installing is only noted (half a minute).
 - `tools/market-start.sh [commit]` measures the start of Market (window and apps) off-screen on the Pi, also of that commit.
+- `tools/keyboard-test.sh` uses Music, Pi Lab and the calendar with the keyboard only, off-screen.
 - `tools/close-test.sh` checks that every app really ends when its window closes;
   `… load` measures how busy Music is. New apps end with `run_app` (`lychee_app.py`).
 - `tools/overlay-test.sh` tests the overlay file system (Performance) without a restart or password;

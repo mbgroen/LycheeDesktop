@@ -1,16 +1,18 @@
 import QtQuick
+import Quickshell.Widgets
 import Quickshell
 import Quickshell.Wayland
 
 // The calendar: opens from the date and time in the middle of the top bar.
-// The time large, a month with week numbers, and date and time settings.
+// The time large on the landscape, a month with week numbers, and date and time settings.
+// With the keyboard: the arrows go through the days, PageUp and PageDown through the months.
 PanelWindow {
     id: root
 
     visible: ShellState.calendarOpen
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.namespace: "lychee-calendar"
-    WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
+    WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
     exclusionMode: ExclusionMode.Ignore
     anchors { top: true; bottom: true; left: true; right: true }
     color: "transparent"
@@ -22,10 +24,26 @@ PanelWindow {
     property int viewYear: clock.date.getFullYear()
     property int viewMonth: clock.date.getMonth()
     readonly property bool showingToday: viewYear === clock.date.getFullYear() && viewMonth === clock.date.getMonth()
-    function showToday() { viewYear = clock.date.getFullYear(); viewMonth = clock.date.getMonth(); }
+    // The day the keyboard is on
+    property date cursor: new Date()
+    function goDay(date) {
+        cursor = date; viewYear = date.getFullYear(); viewMonth = date.getMonth();
+        sayDay();
+    }
+    function sayDay() { if (Accessibility.screenReader) Speech.say(locale.toString(cursor, "dddd d MMMM yyyy")); }
+    function addDays(n) { const d = new Date(cursor); d.setDate(d.getDate() + n); goDay(d); }
+    function addMonths(n) {
+        const d = new Date(cursor.getFullYear(), cursor.getMonth() + n + 1, 0);      // the last day of that month
+        d.setDate(Math.min(cursor.getDate(), d.getDate()));
+        goDay(d);
+    }
+    // A small screen: everything a little closer, so nothing falls off
+    readonly property bool low: height < 700
+    function showToday() { cursor = clock.date; viewYear = clock.date.getFullYear(); viewMonth = clock.date.getMonth(); }
     function step(n) {
         const d = new Date(viewYear, viewMonth + n, 1);
         viewYear = d.getFullYear(); viewMonth = d.getMonth();
+        cursor = new Date(viewYear, viewMonth, Math.min(cursor.getDate(), new Date(viewYear, viewMonth + 1, 0).getDate()));
     }
 
     // A calendar app, if one is installed: GNOME Calendar (it can open on a day), or another
@@ -47,11 +65,12 @@ PanelWindow {
     }
 
     onVisibleChanged: {
-        if (visible) { showToday(); TimeSettings.refresh(); }
+        if (visible) { showToday(); TimeSettings.refresh(); focusDays.restart(); }
         else { ShellState.calendarZonesOpen = false; zoneSearch.text = ""; }
     }
 
     function close() { ShellState.calendarOpen = false; }
+    Timer { id: focusDays; interval: 0; onTriggered: if (!ShellState.calendarZonesOpen) days.forceActiveFocus(Qt.TabFocusReason) }
 
     MouseArea { anchors.fill: parent; onClicked: root.close() }
 
@@ -60,7 +79,7 @@ PanelWindow {
         id: panel
         anchors { top: parent.top; horizontalCenter: parent.horizontalCenter; topMargin: 52 }
         width: Math.round(344 * Math.max(1, Theme.textScale))
-        height: Math.min(col.implicitHeight + 32, root.height - 52 - 12)
+        height: Math.min(col.implicitHeight + (root.low ? 24 : 32), root.height - 52 - 12)
         radius: Theme.radiusPanel
         color: Theme.panel
         border.color: Theme.glassBorder
@@ -69,22 +88,60 @@ PanelWindow {
         MouseArea { anchors.fill: parent }   // clicks inside do not close the panel
         Keys.onEscapePressed: root.close()
 
+        // What the keyboard is on stays in sight
+        readonly property Item focused: Window.activeFocusItem
+        onFocusedChanged: {
+            let inside = focused;
+            while (inside && inside !== col) inside = inside.parent;
+            if (!inside) return;
+            if (focused === days) { flick.contentY = 0; return; }    // near the top: nothing to move
+            const y = focused.mapToItem(col, 0, 0).y;
+            if (y < flick.contentY) flick.contentY = y;
+            else if (y + focused.height > flick.contentY + flick.height) flick.contentY = y + focused.height - flick.height;
+        }
+
         Flickable {
-            anchors { fill: parent; margins: 16 }
+            id: flick
+            anchors { fill: parent; margins: root.low ? 12 : 16 }
             contentHeight: col.implicitHeight
             boundsBehavior: Flickable.StopAtBounds
 
             Column {
                 id: col
                 width: parent.width
-                spacing: 12
+                spacing: root.low ? 8 : 12
 
                 // ---------- Now ----------
                 Item {
+                    id: now
                     width: parent.width
-                    height: 64
+                    height: Math.max(root.low ? 68 : 84, nowText.implicitHeight + 16)
+
+                    ClippingRectangle {
+                        anchors.fill: parent
+                        visible: !Theme.contrast
+                        radius: Theme.radiusCard
+                        color: "transparent"
+                        Landscape {     // drawn wider than high; from the sun down to the hills
+                            width: parent.width
+                            height: width * 0.625
+                            y: -220 * width / 1440
+                            colors: Theme.landscape
+                            night: Theme.isDark
+                            detailed: false
+                        }
+                        Rectangle {     // quiet behind the text
+                            anchors.fill: parent
+                            gradient: Gradient {
+                                orientation: Gradient.Horizontal
+                                GradientStop { position: 0; color: Qt.alpha(Theme.panel, 0.65) }
+                                GradientStop { position: 0.8; color: Qt.alpha(Theme.panel, 0.15) }
+                            }
+                        }
+                    }
                     Column {
-                        x: 4
+                        id: nowText
+                        x: 12
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: 2
                         Row {
@@ -116,7 +173,7 @@ PanelWindow {
                         }
                     }
                     Rectangle {   // week number, as a little badge
-                        anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
+                        anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
                         width: weekLabel.implicitWidth + 20; height: 28; radius: Theme.radiusCard
                         color: Theme.accentSoft
                         Text {
@@ -133,21 +190,22 @@ PanelWindow {
                 Rectangle {
                     visible: !ShellState.calendarZonesOpen
                     width: parent.width
-                    height: monthCol.implicitHeight + 24
+                    height: monthCol.implicitHeight + (root.low ? 16 : 24)
                     radius: Theme.radiusCard
                     color: Theme.card
 
                     Column {
                         id: monthCol
-                        x: 12; y: 12
+                        x: 12; y: root.low ? 8 : 12
                         width: parent.width - 24
-                        spacing: 6
+                        spacing: root.low ? 2 : 6
 
                         // Month name and arrows
                         Item {
                             width: parent.width
-                            height: 30
+                            height: Math.max(Theme.heightCompact, month.implicitHeight)
                             Text {
+                                id: month
                                 x: 4
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: root.locale.standaloneMonthName(root.viewMonth, Locale.LongFormat) + " " + root.viewYear
@@ -157,26 +215,27 @@ PanelWindow {
                             Row {
                                 anchors { right: parent.right; verticalCenter: parent.verticalCenter }
                                 spacing: 4
-                                Rectangle {   // back to this month
+                                Btn {   // back to this month
                                     visible: !root.showingToday
-                                    width: todayLabel.implicitWidth + 18; height: 28; radius: Theme.radiusCard
-                                    color: todayMouse.containsMouse ? Theme.accent : Theme.accentSoft
+                                    small: true
                                     anchors.verticalCenter: parent.verticalCenter
-                                    Text {
-                                        id: todayLabel
-                                        anchors.centerIn: parent
-                                        text: I18n.tr("Today")
-                                        color: todayMouse.containsMouse ? "white" : Theme.accentDark
-                                        font { family: Theme.font; pixelSize: Theme.textHint; weight: Font.DemiBold }
-                                    }
-                                    MouseArea { id: todayMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.showToday() }
+                                    label: I18n.tr("Today")
+                                    onClicked: { root.showToday(); days.forceActiveFocus(Qt.TabFocusReason); }
                                 }
                                 Repeater {
                                     model: [-1, 1]
                                     Rectangle {
                                         required property int modelData
-                                        width: 28; height: 28; radius: Theme.radiusCard
+                                        width: Theme.heightCompact; height: width; radius: Theme.radiusCard
                                         color: arrowMouse.containsMouse ? Theme.accentSoft : "transparent"
+                                        activeFocusOnTab: true
+                                        Accessible.role: Accessible.Button
+                                        Accessible.name: modelData < 0 ? I18n.tr("Previous month") : I18n.tr("Next month")
+                                        Accessible.onPressAction: root.step(modelData)
+                                        Keys.onSpacePressed: root.step(modelData)
+                                        Keys.onReturnPressed: root.step(modelData)
+                                        Keys.onEnterPressed: root.step(modelData)
+                                        FocusRing {}
                                         Icon {
                                             anchors.centerIn: parent
                                             path: Icons.chevron; size: 16
@@ -212,7 +271,31 @@ PanelWindow {
                             }
                         }
 
-                        // The weeks
+                        // The weeks: one stop for the Tab key, the arrows go through the days
+                        Column {
+                            id: days
+                            width: parent.width
+                            spacing: monthCol.spacing
+                            readonly property int cellHeight: Math.max(root.low ? 27 : 34, Theme.textBody + 8)
+                            activeFocusOnTab: true
+                            onActiveFocusChanged: if (activeFocus) root.sayDay()
+                            Accessible.role: Accessible.Table
+                            Accessible.name: root.locale.toString(root.cursor, "dddd d MMMM yyyy")
+                            Accessible.onPressAction: root.openDay(root.cursor)
+                            Keys.onLeftPressed: root.addDays(-1)
+                            Keys.onRightPressed: root.addDays(1)
+                            Keys.onUpPressed: root.addDays(-7)
+                            Keys.onDownPressed: root.addDays(7)
+                            Keys.onSpacePressed: root.openDay(root.cursor)
+                            Keys.onReturnPressed: root.openDay(root.cursor)
+                            Keys.onEnterPressed: root.openDay(root.cursor)
+                            Keys.onPressed: event => {
+                                if (event.key === Qt.Key_PageUp) root.addMonths(-1);
+                                else if (event.key === Qt.Key_PageDown) root.addMonths(1);
+                                else if (event.key === Qt.Key_Home) root.goDay(clock.date);
+                                else return;
+                                event.accepted = true;
+                            }
                         Repeater {
                             model: TimeSettings.monthGrid(root.viewYear, root.viewMonth, Formats.firstDay)
                             Row {
@@ -220,7 +303,7 @@ PanelWindow {
                                 required property var modelData
                                 readonly property real cell: (monthCol.width - 28) / 7
                                 Text {
-                                    width: 28; height: 34
+                                    width: 28; height: days.cellHeight
                                     text: weekRow.modelData.week
                                     horizontalAlignment: Text.AlignHCenter
                                     verticalAlignment: Text.AlignVCenter
@@ -232,12 +315,14 @@ PanelWindow {
                                     Item {
                                         id: day
                                         required property var modelData
-                                        width: weekRow.cell; height: 34
+                                        width: weekRow.cell; height: days.cellHeight
                                         readonly property bool inMonth: modelData.getMonth() === root.viewMonth
                                         readonly property bool isToday: modelData.toDateString() === clock.date.toDateString()
                                         Rectangle {
                                             anchors.centerIn: parent
-                                            width: 30; height: 30; radius: Theme.radiusCard
+                                            width: Math.min(30, parent.height); height: width; radius: Theme.radiusCard
+                                            border.width: days.activeFocus && day.modelData.toDateString() === root.cursor.toDateString() ? 2 : 0
+                                            border.color: Theme.accentDark
                                             color: day.isToday ? Theme.accent : dayMouse.containsMouse && day.inMonth ? Theme.accentSoft : "transparent"
                                         }
                                         Text {
@@ -250,11 +335,12 @@ PanelWindow {
                                         MouseArea {
                                             id: dayMouse; anchors.fill: parent; hoverEnabled: true
                                             cursorShape: root.calendarApp ? Qt.PointingHandCursor : Qt.ArrowCursor
-                                            onClicked: root.openDay(day.modelData)
+                                            onClicked: { root.cursor = day.modelData; root.openDay(day.modelData) }
                                         }
                                     }
                                 }
                             }
+                        }
                         }
                     }
                 }
@@ -274,11 +360,13 @@ PanelWindow {
                         // Automatic time
                         Item {
                             width: parent.width
-                            height: 50
+                            height: Math.max(root.low ? 44 : 50, autoText.implicitHeight + 6)
                             Icon { id: clockIcon; path: Icons.clock; size: 18; color: Theme.accentDark; anchors.verticalCenter: parent.verticalCenter }
                             Column {
-                                anchors { left: clockIcon.right; leftMargin: 10; verticalCenter: parent.verticalCenter }
+                                id: autoText
+                                anchors { left: clockIcon.right; leftMargin: 10; right: autoSwitch.left; rightMargin: 8; verticalCenter: parent.verticalCenter }
                                 Text {
+                                    width: parent.width; wrapMode: Text.WordWrap
                                     text: I18n.tr("Set the time automatically")
                                     color: Theme.ink
                                     font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.DemiBold }
@@ -286,11 +374,13 @@ PanelWindow {
                                 Text {
                                     text: !TimeSettings.automatic ? I18n.tr("You set the time yourself")
                                         : TimeSettings.synced ? I18n.tr("From the internet · correct") : I18n.tr("From the internet · not synchronised yet")
+                                    width: parent.width; wrapMode: Text.WordWrap
                                     color: Theme.inkMuted
                                     font { family: Theme.font; pixelSize: Theme.textSmall }
                                 }
                             }
                             Switch {
+                                id: autoSwitch
                                 anchors { right: parent.right; verticalCenter: parent.verticalCenter }
                                 name: I18n.tr("Set the time automatically")
                                 on: TimeSettings.automatic
@@ -323,15 +413,14 @@ PanelWindow {
                             }
                             Row {
                                 anchors.verticalCenter: parent.verticalCenter
-                                x: 28
                                 spacing: 8
-                                Field { id: dateField; width: Formats.hour12 ? 100 : 112; hint: I18n.tr("dd-mm-yyyy"); onAccepted: manual.apply() }
+                                Field { id: dateField; width: 112; hint: I18n.tr("dd-mm-yyyy"); onAccepted: manual.apply() }
                                 Field { id: timeField; width: Formats.hour12 ? 84 : 66; hint: Formats.hour12 ? I18n.tr("h:mm AM or PM") : I18n.tr("hh:mm"); onAccepted: manual.apply() }
-                                Rectangle {
-                                    width: setLabel.implicitWidth + 24; height: 32; radius: Theme.radiusCard
-                                    color: setMouse.containsMouse ? Theme.accentDeep : Theme.accent
-                                    Text { id: setLabel; anchors.centerIn: parent; text: I18n.tr("Set"); color: "white"; font { family: Theme.font; pixelSize: Theme.textHint; weight: Font.DemiBold } }
-                                    MouseArea { id: setMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: manual.apply() }
+                                Btn {
+                                    small: true
+                                    primary: true
+                                    label: I18n.tr("Set")
+                                    onClicked: manual.apply()
                                 }
                             }
                         }
@@ -347,10 +436,21 @@ PanelWindow {
 
                         // Time zone
                         Item {
+                            id: zoneRow
                             width: parent.width
-                            height: 50
+                            height: Math.max(root.low ? 44 : 50, zoneText.implicitHeight + 6)
+                            function toggle() { ShellState.calendarZonesOpen = !ShellState.calendarZonesOpen; if (ShellState.calendarZonesOpen) TimeSettings.loadZones(); }
+                            activeFocusOnTab: true
+                            Accessible.role: Accessible.Button
+                            Accessible.name: I18n.tr("Time zone") + ": " + TimeSettings.zone.replace(/_/g, " ")
+                            Accessible.onPressAction: toggle()
+                            Keys.onSpacePressed: toggle()
+                            Keys.onReturnPressed: toggle()
+                            Keys.onEnterPressed: toggle()
+                            FocusRing { anchors.margins: 0; radius: Theme.radiusSmall }
                             Icon { id: globeIcon; path: Icons.globe; size: 18; color: Theme.accentDark; anchors.verticalCenter: parent.verticalCenter }
                             Column {
+                                id: zoneText
                                 anchors { left: globeIcon.right; leftMargin: 10; verticalCenter: parent.verticalCenter }
                                 Text {
                                     text: I18n.tr("Time zone")
@@ -373,7 +473,7 @@ PanelWindow {
                             MouseArea {
                                 anchors.fill: parent
                                 cursorShape: Qt.PointingHandCursor
-                                onClicked: { ShellState.calendarZonesOpen = !ShellState.calendarZonesOpen; if (ShellState.calendarZonesOpen) TimeSettings.loadZones(); }
+                                onClicked: zoneRow.toggle()
                             }
                         }
 
@@ -384,12 +484,21 @@ PanelWindow {
                             spacing: 6
                             bottomPadding: 6
                             onVisibleChanged: if (visible) { TimeSettings.loadZones(); zoneSearch.forceActiveFocus(); }
-                            Field { id: zoneSearch; width: parent.width; hint: I18n.tr("Search for a city or country…") }
+                            // Down goes from the search field into the list
+                            Field { id: zoneSearch; width: parent.width; hint: I18n.tr("Search for a city or country…"); Keys.onDownPressed: zoneList.go(zoneList.currentIndex) }
                             ListView {
                                 id: zoneList
                                 width: parent.width
-                                height: 260
+                                height: Math.min(260, root.height - 340)
                                 clip: true
+                                keyNavigationEnabled: false
+                                function go(i) {
+                                    if (!count) return;
+                                    currentIndex = Math.max(0, Math.min(count - 1, i));
+                                    positionViewAtIndex(currentIndex, ListView.Contain);
+                                    forceLayout();
+                                    if (currentItem) currentItem.forceActiveFocus(Qt.TabFocusReason);
+                                }
                                 boundsBehavior: Flickable.StopAtBounds
                                 model: {
                                     const q = zoneSearch.text.trim().toLowerCase().replace(/ /g, "_");
@@ -399,8 +508,20 @@ PanelWindow {
                                 onCountChanged: if (zoneSearch.text === "") positionViewAtIndex(Math.max(0, TimeSettings.zones.indexOf(TimeSettings.zone)), ListView.Center)
                                 onVisibleChanged: if (visible && zoneSearch.text === "") positionViewAtIndex(Math.max(0, TimeSettings.zones.indexOf(TimeSettings.zone)), ListView.Center)
                                 delegate: Rectangle {
+                                    id: zone
                                     required property string modelData
-                                    width: zoneList.width; height: 32; radius: Theme.radiusSmall
+                                    required property int index
+                                    function choose() { TimeSettings.setZone(modelData); ShellState.calendarZonesOpen = false; zoneSearch.text = ""; zoneRow.forceActiveFocus(); }
+                                    activeFocusOnTab: ListView.isCurrentItem
+                                    Accessible.role: Accessible.ListItem
+                                    Accessible.name: modelData.replace(/_/g, " ")
+                                    Accessible.onPressAction: choose()
+                                    Keys.onSpacePressed: choose()
+                                    Keys.onReturnPressed: choose()
+                                    Keys.onUpPressed: zoneList.go(index - 1)
+                                    Keys.onDownPressed: zoneList.go(index + 1)
+                                    FocusRing { anchors.margins: 0 }
+                                    width: zoneList.width; height: Theme.heightCompact; radius: Theme.radiusSmall
                                     readonly property bool current: modelData === TimeSettings.zone
                                     color: current ? Theme.accentSoft : zoneMouse.containsMouse ? Theme.subtle : "transparent"
                                     Text {
@@ -411,7 +532,7 @@ PanelWindow {
                                     }
                                     MouseArea {
                                         id: zoneMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-                                        onClicked: { TimeSettings.setZone(parent.modelData); ShellState.calendarZonesOpen = false; zoneSearch.text = ""; }
+                                        onClicked: zone.choose()
                                     }
                                 }
                             }
@@ -420,25 +541,12 @@ PanelWindow {
                 }
 
                 // ---------- Calendar app ----------
-                Rectangle {
+                Btn {
                     visible: root.calendarApp !== null
-                    width: parent.width; height: 40; radius: Theme.radiusPanel
-                    color: appMouse.containsMouse ? Theme.accent : Theme.accentSoft
-                    Row {
-                        anchors.centerIn: parent
-                        spacing: 8
-                        Icon { path: Icons.calendar; size: 16; color: appMouse.containsMouse ? "white" : Theme.accentDark }
-                        Text {
-                            text: I18n.tr("Open calendar")
-                            color: appMouse.containsMouse ? "white" : Theme.accentDark
-                            font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.DemiBold }
-                            anchors.verticalCenter: parent.verticalCenter
-                        }
-                    }
-                    MouseArea {
-                        id: appMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-                        onClicked: root.openDay(clock.date)
-                    }
+                    width: parent.width
+                    height: root.low ? Theme.heightCompact + 4 : Theme.heightControl
+                    label: I18n.tr("Open calendar")
+                    onClicked: root.openDay(clock.date)
                 }
             }
         }

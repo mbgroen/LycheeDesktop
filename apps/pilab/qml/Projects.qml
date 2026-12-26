@@ -7,8 +7,6 @@ import "../../common/qml"
 Item {
     id: root
 
-    property string page: "projects"
-    signal pagePicked(string value)
     signal showPins(var wiring, string title)   // show the wiring on the pin map
 
     readonly property color ink: theme.ink
@@ -98,25 +96,30 @@ Item {
         color: theme.card
         border.color: root.line
 
-        Tabs {
-            id: tabs
-            anchors.left: parent.left
-            anchors.top: parent.top
-            anchors.margins: 10
-            value: root.page
-            onPicked: v => root.pagePicked(v)
-        }
+        // One stop for the Tab key: the arrows choose a project
+        Flickable {
+            id: listFlick
+            anchors.fill: parent
+            anchors.margins: 12
+            clip: true
+            contentHeight: listCol.height
+            boundsBehavior: Flickable.StopAtBounds
 
         Column {
-            anchors.top: tabs.bottom
-            anchors.topMargin: 12
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.leftMargin: 12
-            anchors.rightMargin: 12
+            id: listCol
+            width: parent.width
             spacing: 4
+            function go(i) {
+                const item = entries.itemAt(Math.max(0, Math.min(entries.count - 1, i)));
+                if (!item) return;
+                root.chosen = item.index;
+                item.forceActiveFocus(Qt.TabFocusReason);
+                if (item.y < listFlick.contentY) listFlick.contentY = item.y;
+                else if (item.y + item.height > listFlick.contentY + listFlick.height) listFlick.contentY = item.y + item.height - listFlick.height;
+            }
 
             Repeater {
+                id: entries
                 model: root.projects
                 delegate: Rectangle {
                     id: row
@@ -124,9 +127,18 @@ Item {
                     required property int index
                     readonly property bool active: index === root.chosen
                     width: parent.width
-                    height: 54
+                    height: Math.max(54, names.implicitHeight + 14)
                     radius: theme.radiusControl
                     color: active ? theme.soft : (area.containsMouse ? theme.subtle : "transparent")
+                    activeFocusOnTab: active
+                    Accessible.role: Accessible.ListItem
+                    Accessible.name: modelData.title
+                    Accessible.description: modelData.short
+                    Accessible.selected: active
+                    Accessible.onPressAction: root.chosen = index
+                    Keys.onUpPressed: listCol.go(index - 1)
+                    Keys.onDownPressed: listCol.go(index + 1)
+                    FocusRing { anchors.margins: 0 }
 
                     Rectangle {
                         id: number
@@ -143,6 +155,7 @@ Item {
                         }
                     }
                     Column {
+                        id: names
                         anchors.left: number.right
                         anchors.leftMargin: 12
                         anchors.right: parent.right
@@ -170,6 +183,7 @@ Item {
                     }
                 }
             }
+        }
         }
     }
 

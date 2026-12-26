@@ -7,16 +7,19 @@ Item {
     id: root
 
     property bool open: false
+    property real above: 112      // from the bottom of the window to the bottom of the card
     visible: open
     // Ask the AirPlay speakers again each time: a setting may have changed meanwhile
-    onOpenChanged: if (open) speakers.recheck()
+    onOpenChanged: if (open) { speakers.recheck(); first.restart(); }
+    // The keyboard goes to the first speaker (else it stays where it was)
+    Timer { id: first; interval: 0; onTriggered: { const item = choices.itemAt(0); if (item) item.forceActiveFocus(Qt.TabFocusReason); } }
 
     // A click outside closes it
     MouseArea { anchors.fill: parent; onClicked: root.open = false }
 
     Rectangle {
         id: card
-        anchors { right: parent.right; rightMargin: 30; bottom: parent.bottom; bottomMargin: 112 }
+        anchors { right: parent.right; rightMargin: 30; bottom: parent.bottom; bottomMargin: root.above }
         width: 320
         height: col.height + 20
         radius: theme.radiusPanel
@@ -38,6 +41,7 @@ Item {
             }
 
             Repeater {
+                id: choices
                 model: speakers.speakers
                 Rectangle {
                     id: row
@@ -47,6 +51,15 @@ Item {
                     height: modelData.refused || modelData.locked ? 50 : 40
                     radius: theme.radiusControl
                     color: chosen ? theme.soft : (area.containsMouse ? theme.subtle : "transparent")
+                    activeFocusOnTab: true
+                    Accessible.role: Accessible.RadioButton
+                    Accessible.name: modelData.name
+                    Accessible.checkable: true
+                    Accessible.checked: chosen
+                    Accessible.onPressAction: speakers.choose(modelData.id)
+                    Keys.onSpacePressed: speakers.choose(modelData.id)
+                    Keys.onReturnPressed: speakers.choose(modelData.id)
+                    FocusRing { anchors.margins: 0 }
                     Icon {
                         id: kind
                         x: 10; anchors.verticalCenter: parent.verticalCenter

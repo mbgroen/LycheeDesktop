@@ -14,6 +14,8 @@ For et GPIO-ben vælger du:
 
 Med Indgang eller Udgang ser du et Python-eksempel, som du kan **kopiere** eller åbne i editoren. **Fortryd** sætter alle ben, Pi Lab har ændret, tilbage.
 
+Med tastaturet går du med **Tab** til benene og vælger et med **piletasterne**.
+
 ## Sikkerhed
 Benene arbejder på **3,3 volt**. Forbind aldrig 5 volt til et GPIO-ben, og sæt altid en modstand foran en lysdiode. Er du i tvivl, så sluk Pi'en, før du flytter ledninger.
 

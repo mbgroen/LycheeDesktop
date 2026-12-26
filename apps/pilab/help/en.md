@@ -14,6 +14,8 @@ For a GPIO pin you choose:
 
 With Input or Output you see an example in Python, which you can **copy** or open in your code editor. **Undo** puts back every pin Pi Lab changed.
 
+With the keyboard, **Tab** goes to the pins and the **arrow keys** choose one.
+
 ## Stay safe
 The pins work at **3.3 volts**. Never connect 5 volts to a GPIO pin, and always put a resistor in front of an LED. Switch the Pi off before you move wires if you are not sure.
 
