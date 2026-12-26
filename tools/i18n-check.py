@@ -24,7 +24,7 @@ PARTS = {   # translation folder: the code that uses it
     "apps/common/i18n": ["apps/common/*.py", "apps/common/qml/*.qml"],
     "apps/pilab/i18n": ["apps/pilab/*.py", "apps/pilab/qml/*.qml"],
     "apps/settings/i18n": ["apps/settings/*.py", "apps/settings/qml/*.qml",
-                           "session/labwc/shortcuts.json"],
+                           "session/labwc/shortcuts.json", "apps/settings/pages.json"],
     "apps/market/i18n": ["apps/market/*.py", "apps/market/qml/*.qml"],
     "apps/backup/i18n": ["apps/backup/*.py", "apps/backup/qml/*.qml"],
     "apps/drives/i18n": ["apps/drives/*.py", "apps/drives/qml/*.qml"],
@@ -39,7 +39,7 @@ CALLS = [re.compile(r'\b(?:qsTr|I18n\.tr|_|words)\(\s*' + STRING),   # words(): 
 PLACEHOLDER = re.compile(r"%(?:\([a-z_]+\)[sd]|[0-9]|[sdn])?")
 TAG = re.compile(r"</?[a-zA-Z][^<>]*>")
 DESKTOP = ["apps/*/*.desktop", "session/lychee.desktop", "installer/live/usr/share/applications/*.desktop"]
-LABEL = re.compile(r'"label"\s*:\s*' + STRING)   # data files: the labels Settings translates
+LABEL = re.compile(r'"(?:label|words)"\s*:\s*' + STRING)   # data files: the labels and search words Settings translates
 
 
 def unescape(s):

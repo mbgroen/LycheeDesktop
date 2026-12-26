@@ -2,9 +2,11 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
+import Quickshell.Io
 
-// Searching for Compass: apps, sums and
-// actions. search(text) gives a list of results; each has run().
+// Searching for Compass: apps, sums, pages of Settings, actions and files.
+// search(text) gives a list of results; each has run(). Files come a moment later:
+// Compass tells with look(text) what is typed, and search() has them once they are found.
 Singleton {
     id: root
 
@@ -22,6 +24,12 @@ Singleton {
     function inGroup(item, key) {
         const g = groups.find(x => x.key === key);
         return !g || (item.categories || []).some(c => g.cats.includes(c));
+    }
+
+    // Every word that is typed is the start of one of these words
+    function scoreWords(q, text, base) {
+        const words = (text || "").toLowerCase().split(/\s+/);
+        return q.length > 1 && q.split(/\s+/).every(w => words.some(x => x.startsWith(w))) ? base : 0;
     }
 
     function score(q, text, base) {
@@ -56,7 +64,6 @@ Singleton {
                 name: name,
                 sub: k && k.name !== e.name ? e.name : (e.genericName || I18n.tr("App")),
                 desc: e.comment || e.genericName || "",
-                command: e.execString,
                 desktopId: e.id, icon: e.icon, glyph: "", categories: e.categories || [],
                 run: () => Apps.launch(e)
             });
@@ -81,7 +88,7 @@ Singleton {
             kind: "calc", section: I18n.tr("Calculate"), score: 1000,
             name: "= " + text, sub: q.trim(),
             desc: I18n.tr("Press Enter to copy the result."),
-            command: "", desktopId: "", icon: "", glyph: Icons.calculator,
+            desktopId: "", icon: "", glyph: Icons.calculator,
             run: () => { Quickshell.clipboardText = text; }
         }];
     }
@@ -131,25 +138,110 @@ Singleton {
             .map(x => ({
                 kind: "action", section: I18n.tr("Actions"), score: x.s,
                 name: x.a.name, sub: I18n.tr("Action"), desc: x.a.desc,
-                command: "", desktopId: "", icon: "", glyph: x.a.glyph, run: x.a.run
+                desktopId: "", icon: "", glyph: x.a.glyph, run: x.a.run
             }));
+    }
+
+    // ---- the pages of Settings: apps/settings/pages.json, which Settings itself reads too ----
+    property var pages: []
+    property var pageWords: ({})        // their names and search words in the language of the system
+    function said(text) { const t = pageWords[text]; return typeof t === "string" && t !== "" ? t : text; }
+    FileView {
+        path: Theme.lycheeDir + "/apps/settings/pages.json"
+        onLoaded: {
+            try {
+                const all = [];
+                for (const c of JSON.parse(text()).categories)
+                    for (const p of c.pages) all.push(Object.assign({}, p, { category: c.label, tint: c.tint }));
+                root.pages = all;
+            } catch (e) { console.warn("pages of Settings: " + e); }
+        }
+    }
+    Process {      // the shared words of the apps first, then those of Settings
+        running: I18n.languages.length > 0
+        command: ["sh", "-c", 'cd "$0" && for d in common settings; do for l in "$@"; do [ -f $d/i18n/$l.json ] && cat $d/i18n/$l.json && break; done; printf "\\036"; done',
+            Theme.lycheeDir + "/apps"].concat(I18n.languages)
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try { root.pageWords = Object.assign({}, ...text.split("\x1e").filter(t => t.trim()).map(t => JSON.parse(t))); }
+                catch (e) { console.warn("words of Settings: " + e); }
+            }
+        }
+    }
+
+    function pageItems(q) {
+        if (q.length < 2) return [];
+        const out = [];
+        for (const p of pages) {
+            if (p.needs && !Computer.has[p.needs]) continue;
+            const name = p.name || said(p.label);
+            const words = [p].concat((p.more || []).filter(m => m.needs.some(n => Computer.has[n]))).map(x => x.words + " " + said(x.words)).join(" ");
+            const s = Math.max(score(q, name, 85), score(q, p.label, 80), scoreWords(q, words, 45));
+            if (s > 0) out.push({
+                kind: "setting", section: I18n.tr("Settings"), score: s,
+                name: name, sub: I18n.tr("Settings") + " · " + said(p.category), desc: "",
+                desktopId: "", icon: "", glyph: p.icon, tint: p.tint,
+                run: () => Quickshell.execDetached(["python3", Theme.lycheeDir + "/apps/settings/settings.py", "--" + p.key])
+            });
+        }
+        return out.sort((a, b) => b.score - a.score).slice(0, 6);
+    }
+
+    // ---- files and folders in your home folder: session/lychee-find-files ----
+    // It runs while something is searched for and ends with Compass, and its memory with it.
+    property string asked: ""           // the last search it was given
+    property var found: ({ q: "", files: [] })
+    readonly property bool looking: asked !== "" && found.q !== asked
+    readonly property bool open: ShellState.compassOpen
+    onOpenChanged: if (!open) { ask.stop(); finder.running = false; asked = ""; found = { q: "", files: [] }; }
+    Process {
+        id: finder
+        command: ["python3", "-B", Theme.lycheeDir + "/session/lychee-find-files"]
+        stdinEnabled: true
+        onStarted: if (root.asked) write(root.asked + "\n")
+        stdout: SplitParser {
+            onRead: line => {
+                try { const answer = JSON.parse(line); if (root.open && answer.q === root.asked) root.found = answer; }
+                catch (e) { console.warn("lychee-find-files: " + e); }
+            }
+        }
+        onExited: if (root.open && root.asked) root.found = { q: root.asked, files: [] };      // it stopped by itself
+    }
+    Timer {
+        id: ask
+        interval: 120            // not for every letter while you type on
+        onTriggered: if (finder.running) finder.write(root.asked + "\n"); else finder.running = true
+    }
+    function look(text) {
+        const q = text.trim();
+        const want = q.length > 1 && calcItems(q).length === 0 ? q : "";
+        if (want === asked) return;
+        asked = want;
+        if (want) ask.restart(); else ask.stop();
+    }
+
+    function fileItems(q) {
+        // Until the answer is there: what was found before and still fits
+        const files = found.q === asked ? found.files : found.files.filter(f => f.name.toLowerCase().includes(q));
+        return asked === "" ? [] : files.map(f => ({
+            kind: f.kind, section: I18n.tr("Files and folders"), score: 0,
+            name: f.name, sub: f.folder ? f.folder.replace(/\//g, " › ") : I18n.tr("Home folder"), desc: "",
+            desktopId: "", icon: "", glyph: Icons.forFile(f.name, f.kind === "folder"),
+            run: () => Quickshell.execDetached([f.kind === "folder" ? "nemo" : "xdg-open", f.path])
+        }));
     }
 
     function search(text) {
         const q = text.trim().toLowerCase();
-        const calc = calcItems(text);
-        const apps = appItems(q);
-        const actions = actionItems(q);
-        if (!q) return apps.map(a => Object.assign({}, a, { section: I18n.tr("All apps") }));
+        if (!q) return appItems(q);
 
-        // The best match gets its own section at the top.
-        const all = calc.concat(apps, actions).sort((a, b) => b.score - a.score);
-        if (all.length === 0) return [];
-        const best = Object.assign({}, all[0], { section: I18n.tr("Best match") });
+        // The best match gets its own section at the top. Files are always last, because they come
+        // later: what you are about to choose never changes under your hands.
+        const all = calcItems(text).concat(appItems(q), pageItems(q), actionItems(q)).sort((a, b) => b.score - a.score);
+        const best = all.slice(0, 1).map(r => Object.assign({}, r, { section: I18n.tr("Best match") }));
         const rest = all.slice(1);
-        const order = [I18n.tr("Calculate"), I18n.tr("Apps"), I18n.tr("Actions")];
+        const order = [I18n.tr("Calculate"), I18n.tr("Apps"), I18n.tr("Settings"), I18n.tr("Actions")];
         rest.sort((a, b) => order.indexOf(a.section) - order.indexOf(b.section) || b.score - a.score);
-        return [best].concat(rest);
+        return best.concat(rest, fileItems(q));
     }
-
 }

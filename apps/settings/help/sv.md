@@ -6,6 +6,7 @@ Inställningar öppnas med en översikt över alla sidor, i sex grupper.
 ![Översikten i Inställningar](images/overview.png)
 
 - **Skriv det du söker** i *Sök i inställningar*, till exempel ”wifi” eller ”lösenord”. Enter öppnar första träffen.
+- Även Compass (**Super+Blanksteg**) hittar de här sidorna: skriv ordet där och öppna sidan direkt.
 - Klicka på en sida för att öppna den. De andra sidorna i gruppen står kvar till vänster.
 - **Alla inställningar** går tillbaka till översikten.
 

@@ -1,0 +1,98 @@
+#!/usr/bin/python3
+"""Finds files and folders by name in the home folder of the person, for Compass (shell/Search.qml).
+
+Reads what is searched for from the standard input, one search per line, and answers each with one line of JSON:
+{"q": "what was asked", "files": [{"name", "folder", "path", "kind": "folder" or "file"}, …]}, best first.
+
+The folders are gone through once, at the first search, and the names stay in memory until Compass closes, so
+every next letter costs almost nothing. Only names, never what is in a file. Not in it: hidden files, other disks
+that are mounted in the home folder, what programs keep for themselves (SKIP), and links are not followed.
+Folders near the top come first, and it stops at LIMIT names or after SECONDS, so it stays light everywhere.
+
+    echo letter | session/lychee-find-files
+"""
+import json
+import os
+import re
+import select
+import sys
+import time
+import unicodedata
+
+LIMIT, SECONDS, SHOW = 60000, 4, 8
+SKIP = {"node_modules", "__pycache__", "lost+found"}
+
+
+def plain(text):
+    """Small letters without accents, so cafe finds Café."""
+    return "".join(c for c in unicodedata.normalize("NFKD", text.casefold()) if not unicodedata.combining(c))
+
+
+def walk(home):
+    """(plain name, name, folder, is a folder, how deep) of everything, the top of the home folder first."""
+    found, end, todo = [], time.monotonic() + SECONDS, [("", 0)]
+    try:
+        disk = os.stat(home).st_dev
+    except OSError:
+        return found
+    for folder, depth in todo:       # grows while it goes
+        try:
+            here = os.path.join(home, folder)
+            if os.stat(here).st_dev != disk:
+                continue
+            with os.scandir(here) as entries:
+                for e in entries:
+                    name = e.name
+                    if name[0] == "." or name in SKIP or name.endswith((".desktop", "~")) or not name.isprintable():
+                        continue     # an app is found as an app
+                    if e.is_dir(follow_symlinks=False):
+                        todo.append((os.path.join(folder, name), depth + 1))
+                        found.append((plain(name), name, folder, True, depth))
+                    else:
+                        found.append((plain(name), name, folder, e.is_symlink() and e.is_dir(), depth))
+        except OSError:
+            continue
+        if len(found) > LIMIT or time.monotonic() > end:
+            break
+    return found
+
+
+def best(found, query):
+    """The names with every word of the query in them; best is how the name starts, then what is near the top."""
+    words = plain(query).split()
+    if not words:
+        return []
+    first, start = " ".join(words), re.compile(r"(?:^|[\W_])" + re.escape(words[0]))
+    hits = []
+    for item in found:
+        name = item[0]
+        if all(w in name for w in words):
+            hits.append((0 if name.startswith(first) else 1 if start.search(name) else 2, item[4], len(name), item))
+    hits.sort(key=lambda h: h[:3] + (h[3][0],))
+    return [h[3] for h in hits[:SHOW]]
+
+
+def main():
+    home, found, rest = os.path.expanduser("~"), None, b""
+    os.nice(5)       # the shell itself goes first
+    while True:
+        data = os.read(0, 65536)
+        rest += data
+        while data and select.select([0], [], [], 0)[0]:     # typed on in the meantime: only the last counts
+            data = os.read(0, 65536)
+            rest += data
+        lines = rest.split(b"\n")
+        rest = lines.pop()
+        if lines:
+            query = lines[-1].decode("utf-8", "replace")
+            if found is None:
+                found = walk(home)
+            print(json.dumps({"q": query, "files": [
+                {"name": name, "folder": folder, "path": os.path.join(home, folder, name), "kind": "folder" if is_dir else "file"}
+                for _, name, folder, is_dir, _ in best(found, query)]}), flush=True)
+        if not data:
+            return
+
+
+if __name__ == "__main__":
+    main()

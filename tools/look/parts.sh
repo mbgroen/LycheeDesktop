@@ -35,6 +35,13 @@ hc) echo '{"highContrast": true}' > $HOME/.config/lychee/accessibility.json; sta
 de1) start; for p in overview network appearance boot power input access; do set_ de $p; done; stop ;;
 de2) start; app de-market 14 python3 -B $there/docs-market.py $code; app de-backup 6 python3 -B $there/docs-backup.py $code home; quick de-quick; comp de-compass; stop ;;
 small) start; grab small-desktop; for p in overview network; do set_ small $p; done; app small-market 14 python3 -B $A/market/market.py; quick small-quick; comp small-compass; stop ;;
+comp) mkdir -p $HOME/Documents/School $HOME/Pictures; touch "$HOME/Documents/Printer guide.pdf" $HOME/Pictures/Printed.png; start
+  for t in Kiwi Blueberry Orange; do ipc theme set $t; sleep 3; comp c-$t; done; ipc theme set Lychee; for t in print theme "12*7" zzzz; do ipc compass search "$t"; sleep 2; grab "c-${t%%[*]*}"; ipc compass close; sleep 1; done
+  ipc compass open; sleep 2; key Right; sleep 1; key Right; sleep 1; key Menu; sleep 1; grab c-more; ipc compass close; ipc theme mode dark; sleep 4; ipc compass search print; sleep 2; grab c-dark-print; ipc compass close; for t in Kiwi Blueberry; do ipc theme set $t; sleep 3; comp c-dark-$t; done; stop ;;
+comp-big) echo 1.5 > $HOME/.config/lychee/text-size; start; key Shift_L; comp cb; ipc compass search set; sleep 2; grab cb-search; ipc compass close; sleep 1; ipc compass open; sleep 2; key Right; sleep 1; key Right; sleep 1; key Menu; sleep 1; grab cb-more; stop ;;
+comp-small-big) echo 1.5 > $HOME/.config/lychee/text-size; start; key Shift_L; comp csb; ipc compass search set; sleep 2; grab csb-search; ipc compass close; sleep 1; ipc compass open; sleep 2; key Right; sleep 1; key Right; sleep 1; key Menu; sleep 1; grab csb-more; stop ;;
+comp-hc) echo '{"highContrast": true}' > $HOME/.config/lychee/accessibility.json; start; comp chc; ipc compass search set; sleep 2; grab chc-search; ipc compass close; ipc theme mode dark; sleep 4; comp chc-dark; stop ;;
+de-comp) start; comp cde; ipc compass search ein; sleep 2; grab cde-search; stop ;;
 q1) start; for t in Kiwi Blueberry; do ipc theme set $t; sleep 3; quick q-$t; done; ipc theme mode dark; sleep 3; quick q-Blueberry-dark; ipc theme set Orange; sleep 3; quick q-Orange-dark; stop ;;
 q2) echo '{"highContrast": true}' > $HOME/.config/lychee/accessibility.json; echo 1.5 > $HOME/.config/lychee/text-size; start; quick q-hc-big; for w in computer remote power; do ipc quickpanel open; ipc quickpanel page $w; sleep 2; grab q-hc-big-$w; ipc quickpanel close; done; stop ;;
 l1) start; for p in overview appearance screens power notifications sound bluetooth; do set_ l $p; done; stop ;;

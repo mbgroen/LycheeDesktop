@@ -6,6 +6,7 @@ Le Impostazioni iniziano con una panoramica di tutte le pagine, in sei gruppi.
 ![La panoramica delle Impostazioni](images/overview.png)
 
 - **Scrivi ciò che cerchi** in *Cerca nelle impostazioni*, per esempio «wifi» o «password». Invio apre il primo risultato.
+- Anche Compass (**Super+Spazio**) trova queste pagine: scrivi lì la parola e apri subito la pagina.
 - Clicca una pagina per aprirla. Le altre del gruppo restano a sinistra.
 - **Tutte le impostazioni** riporta alla panoramica.
 

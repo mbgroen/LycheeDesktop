@@ -6,6 +6,7 @@ Settings starts with an overview of every page, in six groups.
 ![The overview of Settings](images/overview.png)
 
 - **Type what you are looking for** in *Search settings*, for example "wifi" or "password". Enter opens the first result.
+- Compass (**Super+Space**) finds these pages too: type the word there and open the page at once.
 - Click a page to open it. The other pages of its group stay on the left.
 - **All settings** takes you back to the overview.
 

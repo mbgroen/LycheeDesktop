@@ -6,6 +6,7 @@ As Configurações começam com uma vista geral de todas as páginas, em seis gr
 ![A vista geral das Configurações](images/overview.png)
 
 - **Escreva o que procura** em *Procurar nas configurações*, por exemplo “wifi” ou “senha”. Enter abre o primeiro resultado.
+- O Compass (**Super+Espaço**) também encontra estas páginas: digite a palavra lá e abra a página na hora.
 - Clique numa página para a abrir. As outras do grupo ficam à esquerda.
 - **Todas as configurações** leva-o de volta à vista geral.
 

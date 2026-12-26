@@ -6,6 +6,7 @@ Die Einstellungen beginnen mit einer Übersicht aller Seiten, in sechs Gruppen.
 ![Die Übersicht der Einstellungen](images/overview.png)
 
 - **Tippen Sie, was Sie suchen**, in *Einstellungen suchen*, zum Beispiel „WLAN“ oder „Passwort“. Die Eingabetaste öffnet den ersten Treffer.
+- Auch Compass (**Super+Leertaste**) findet diese Seiten: Tippen Sie das Wort dort ein und öffnen Sie die Seite sofort.
 - Klicken Sie auf eine Seite, um sie zu öffnen. Die anderen Seiten ihrer Gruppe bleiben links.
 - **Alle Einstellungen** führt zurück zur Übersicht.
 

@@ -13,7 +13,6 @@
   "A device": "Laite",
   "Action": "Toiminto",
   "Actions": "Toiminnot",
-  "All apps": "Kaikki sovellukset",
   "All good": "Kaikki kunnossa",
   "Allow": "Salli",
   "Also: sums (12*7) and actions (theme, screenshot)": "Myös: laskut (12*7) ja toiminnot (teema, kuvakaappaus)",
@@ -25,7 +24,6 @@
   "Calculate": "Laske",
   "Cancel": "Peruuta",
   "Change the colours of Lychee Desktop to %1.": "Vaihdetaanko Lychee Desktopin värit teemaan %1.",
-  "Choose": "Valitse",
   "Choose a device": "Valitse laite",
   "Choose a network": "Valitse verkko",
   "Clear all": "Tyhjennä kaikki",
@@ -93,7 +91,6 @@
   "Scan for VNC": "Skannaa VNC:tä varten",
   "Screenshot": "Kuvakaappaus",
   "Search for a city or country…": "Etsi kaupunkia tai maata…",
-  "Search for an app, work out a sum or choose an action…": "Etsi sovellus, laske lasku tai valitse toiminto…",
   "See the desktop from another computer": "Näe työpöytä toiselta tietokoneelta",
   "Set": "Aseta",
   "Set the time automatically": "Aseta aika automaattisesti",
@@ -295,5 +292,10 @@
   "Everything works well": "Kaikki toimii hyvin",
   "Back": "Takaisin",
   "This computer is fine": "Tämä tietokone on kunnossa",
-  "Turn off…": "Sammuta…"
+  "Turn off…": "Sammuta…",
+  "Search for an app, file or setting": "Etsi sovellusta, tiedostoa tai asetusta",
+  "Click beside an app, or press Esc, to go back": "Palaa napsauttamalla sovelluksen vierestä tai painamalla Esc",
+  "More about %1": "Lisätietoja: %1",
+  "Files and folders": "Tiedostot ja kansiot",
+  "Home folder": "Kotikansio"
 }

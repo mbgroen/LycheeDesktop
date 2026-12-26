@@ -22,7 +22,9 @@ A top bar with the date and the state of the Pi, and the Dock at the bottom. The
 
 ### Compass and the Dock
 
-The Dock holds your favourite apps and the apps that are open. Right-click an app to keep it in the Dock or take it out, and drag apps to change their order; Settings → Appearance puts back the standard apps. The round search button at the start of the Dock opens **Compass**, and so do the Lychee logo and **Super+Space**; you can type at once. Compass shows all apps and has a **Settings** button next to its search field. Chips show one category (Internet, Office, Games…), and it finds apps, works out sums like `12*7` and runs actions such as changing the theme or taking a screenshot.
+The Dock holds your favourite apps and the apps that are open. Right-click an app to keep it in the Dock or take it out, and drag apps to change their order; Settings → Appearance puts back the standard apps. The round search button at the start of the Dock opens **Compass**, and so do the Lychee logo and **Super+Space**; you can type at once. Compass fills the whole screen with your apps, on the landscape of your theme. A click opens an app; the button with three dots on it (or a right-click) tells what the app is and keeps it in the Dock. The buttons above the apps show one category (Internet, Office, Games…), and **Settings** is next to the search field.
+
+Type, and Compass finds apps, the pages of Settings (*printer*, *wallpaper*) and the files and folders in your home folder, by name. It also works out sums like `12*7` and runs actions such as changing the theme or taking a screenshot.
 
 | Compass | Searching |
 |---|---|

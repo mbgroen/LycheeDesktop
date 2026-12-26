@@ -13,7 +13,6 @@
   "A device": "Un dispositivo",
   "Action": "Azione",
   "Actions": "Azioni",
-  "All apps": "Tutte le app",
   "All good": "Tutto bene",
   "Allow": "Consenti",
   "Also: sums (12*7) and actions (theme, screenshot)": "Anche: calcoli (12*7) e azioni (tema, schermata)",
@@ -25,7 +24,6 @@
   "Calculate": "Calcolo",
   "Cancel": "Annulla",
   "Change the colours of Lychee Desktop to %1.": "Cambia i colori di Lychee Desktop in %1.",
-  "Choose": "Scegli",
   "Choose a device": "Scegli un dispositivo",
   "Choose a network": "Scegli una rete",
   "Clear all": "Cancella tutto",
@@ -93,7 +91,6 @@
   "Scan for VNC": "Scansiona per VNC",
   "Screenshot": "Schermata",
   "Search for a city or country…": "Cerca una città o un paese…",
-  "Search for an app, work out a sum or choose an action…": "Cerca un'app, fai un calcolo o scegli un'azione…",
   "See the desktop from another computer": "Vedi il desktop da un altro computer",
   "Set": "Imposta",
   "Set the time automatically": "Imposta l'ora automaticamente",
@@ -295,5 +292,10 @@
   "Everything works well": "Tutto funziona bene",
   "Back": "Indietro",
   "This computer is fine": "Questo computer è a posto",
-  "Turn off…": "Spegni…"
+  "Turn off…": "Spegni…",
+  "Search for an app, file or setting": "Cerca un’app, un file o un’impostazione",
+  "Click beside an app, or press Esc, to go back": "Fai clic accanto a un’app o premi Esc per tornare indietro",
+  "More about %1": "Altro su %1",
+  "Files and folders": "File e cartelle",
+  "Home folder": "Cartella personale"
 }

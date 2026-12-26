@@ -28,6 +28,8 @@ Rectangle {
     color: primary ? (area.containsMouse ? Theme.accentDeep : Theme.accent)
          : quiet ? (area.containsMouse ? Theme.hover : Theme.card)
          : area.containsMouse ? Qt.tint(Theme.accentSoft, Qt.alpha(Theme.accent, 0.1)) : Theme.accentSoft
+    border.width: quiet && Theme.contrast ? 1 : 0
+    border.color: Theme.line
     Behavior on color { ColorAnimation { duration: Theme.fast } }
 
     Text {

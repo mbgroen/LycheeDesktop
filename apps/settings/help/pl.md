@@ -6,6 +6,7 @@ Ustawienia otwierają się na przeglądzie wszystkich stron w sześciu grupach.
 ![Przegląd Ustawień](images/overview.png)
 
 - **Wpisz, czego szukasz** w *Szukaj w ustawieniach*, np. „wifi” lub „hasło”. Enter otwiera pierwszy wynik.
+- Compass (**Super+Spacja**) też znajduje te strony: wpisz tam słowo i od razu otwórz stronę.
 - Kliknij stronę, aby ją otworzyć. Inne strony z grupy zostają po lewej.
 - **Wszystkie ustawienia** wraca do przeglądu.
 

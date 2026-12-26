@@ -6,6 +6,7 @@ As Definições começam com uma vista geral de todas as páginas, em seis grupo
 ![A vista geral das Definições](images/overview.png)
 
 - **Escreva o que procura** em *Procurar nas definições*, por exemplo “wifi” ou “palavra-passe”. Enter abre o primeiro resultado.
+- O Compass (**Super+Espaço**) também encontra estas páginas: escreva lá a palavra e abra logo a página.
 - Clique numa página para a abrir. As outras do grupo ficam à esquerda.
 - **Todas as definições** leva-o de volta à vista geral.
 

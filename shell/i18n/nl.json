@@ -13,7 +13,6 @@
   "A device": "Een apparaat",
   "Action": "Actie",
   "Actions": "Acties",
-  "All apps": "Alle apps",
   "All good": "Alles in orde",
   "Allow": "Toestaan",
   "Also: sums (12*7) and actions (theme, screenshot)": "Ook: rekenen (12*7) en acties (thema, schermfoto)",
@@ -25,7 +24,6 @@
   "Calculate": "Rekenen",
   "Cancel": "Annuleren",
   "Change the colours of Lychee Desktop to %1.": "Kleuren van Lychee Desktop wijzigen naar %1.",
-  "Choose": "Kiezen",
   "Choose a device": "Kies een apparaat",
   "Choose a network": "Kies een netwerk",
   "Clear all": "Wis alles",
@@ -93,7 +91,6 @@
   "Scan for VNC": "Scan voor VNC",
   "Screenshot": "Schermfoto",
   "Search for a city or country…": "Zoek een stad of land…",
-  "Search for an app, work out a sum or choose an action…": "Zoek een app, reken iets uit of kies een actie…",
   "See the desktop from another computer": "Het bureaublad zien vanaf een andere computer",
   "Set": "Instellen",
   "Set the time automatically": "Tijd automatisch instellen",
@@ -295,5 +292,10 @@
   "Everything works well": "Alles werkt goed",
   "Back": "Terug",
   "This computer is fine": "Deze computer is in orde",
-  "Turn off…": "Uitzetten…"
+  "Turn off…": "Uitzetten…",
+  "Search for an app, file or setting": "Zoek een app, bestand of instelling",
+  "Click beside an app, or press Esc, to go back": "Klik naast een app, of druk op Esc, om terug te gaan",
+  "More about %1": "Meer over %1",
+  "Files and folders": "Bestanden en mappen",
+  "Home folder": "Persoonlijke map"
 }

@@ -6,6 +6,7 @@ Asetukset avautuu yleiskuvaan, jossa sivut ovat kuudessa ryhmässä.
 ![Asetusten yleiskuva](images/overview.png)
 
 - **Kirjoita mitä etsit** kohtaan *Etsi asetuksista*, esimerkiksi ”wifi” tai ”salasana”. Enter avaa ensimmäisen tuloksen.
+- Myös Compass (**Super+Väli**) löytää nämä sivut: kirjoita sana siihen ja avaa sivu heti.
 - Avaa sivu napsauttamalla. Ryhmän muut sivut jäävät vasemmalle.
 - **Kaikki asetukset** palaa yleiskuvaan.
 

@@ -6,6 +6,7 @@ Indstillinger åbner med en oversigt over alle sider i seks grupper.
 ![Oversigten i Indstillinger](images/overview.png)
 
 - **Skriv det, du leder efter**, i *Søg i indstillinger*, fx “wifi” eller “adgangskode”. Enter åbner det første resultat.
+- Compass (**Super+Mellemrum**) finder også disse sider: skriv ordet der, og åbn siden med det samme.
 - Klik på en side for at åbne den. De andre sider i gruppen bliver til venstre.
 - **Alle indstillinger** går tilbage til oversigten.
 

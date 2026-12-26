@@ -13,7 +13,6 @@
   "A device": "En enhet",
   "Action": "Handling",
   "Actions": "Handlinger",
-  "All apps": "Alle apper",
   "All good": "Alt i orden",
   "Allow": "Tillat",
   "Also: sums (12*7) and actions (theme, screenshot)": "Også: regnestykker (12*7) og handlinger (tema, skjermbilde)",
@@ -25,7 +24,6 @@
   "Calculate": "Beregn",
   "Cancel": "Avbryt",
   "Change the colours of Lychee Desktop to %1.": "Bytte fargene i Lychee Desktop til %1.",
-  "Choose": "Velg",
   "Choose a device": "Velg en enhet",
   "Choose a network": "Velg et nettverk",
   "Clear all": "Fjern alle",
@@ -93,7 +91,6 @@
   "Scan for VNC": "Skann for VNC",
   "Screenshot": "Skjermbilde",
   "Search for a city or country…": "Søk etter by eller land…",
-  "Search for an app, work out a sum or choose an action…": "Søk etter en app, regn ut noe eller velg en handling…",
   "See the desktop from another computer": "Se skrivebordet fra en annen datamaskin",
   "Set": "Still inn",
   "Set the time automatically": "Still klokken automatisk",
@@ -295,5 +292,10 @@
   "Everything works well": "Alt fungerer bra",
   "Back": "Tilbake",
   "This computer is fine": "Denne datamaskinen er i orden",
-  "Turn off…": "Slå av…"
+  "Turn off…": "Slå av…",
+  "Search for an app, file or setting": "Søk etter en app, fil eller innstilling",
+  "Click beside an app, or press Esc, to go back": "Klikk ved siden av en app, eller trykk på Esc, for å gå tilbake",
+  "More about %1": "Mer om %1",
+  "Files and folders": "Filer og mapper",
+  "Home folder": "Hjemmemappe"
 }

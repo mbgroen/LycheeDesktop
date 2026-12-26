@@ -6,6 +6,7 @@ Nastavení se otevře s přehledem všech stránek v šesti skupinách.
 ![Přehled Nastavení](images/overview.png)
 
 - **Napište, co hledáte**, do *Hledat v nastavení*, například „wifi“ nebo „heslo“. Enter otevře první výsledek.
+- Tyto stránky najde i Compass (**Super+Mezerník**): napište slovo tam a stránku hned otevřete.
 - Kliknutím stránku otevřete. Ostatní stránky skupiny zůstanou vlevo.
 - **Všechna nastavení** vrátí přehled.
 
