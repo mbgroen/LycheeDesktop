@@ -85,8 +85,9 @@ SettingsPage {
                 }
                 Item {      // only OpenVPN: a WireGuard file says itself what goes through it
                     visible: tunnel.modelData.choice
-                    width: parent.width; height: 28
+                    width: parent.width; height: Math.max(28, choiceText.implicitHeight)
                     Text {
+                        id: choiceText
                         anchors.verticalCenter: parent.verticalCenter
                         width: parent.width - 70; wrapMode: Text.WordWrap
                         text: qsTr("All traffic through the VPN. Off: only what is meant for the network of the VPN.")

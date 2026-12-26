@@ -160,7 +160,9 @@ SettingsPage {
                             model: card.p.supplies
                             delegate: Column {
                                 required property var modelData
-                                width: Math.max(96 * theme.textScale, Math.min(140 * theme.textScale, (parent.width - 36) / 4))   // four in a row when they fit
+                                // four in a row when the names fit, else two or one
+                                readonly property int across: parent.width >= 4 * 118 * theme.textScale + 36 ? 4 : parent.width >= 2 * 110 * theme.textScale + 12 ? 2 : 1
+                                width: Math.min(180 * theme.textScale, Math.floor((parent.width - (across - 1) * 12) / across))
                                 spacing: 4
                                 Row {
                                     width: parent.width
