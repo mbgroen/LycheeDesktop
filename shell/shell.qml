@@ -123,10 +123,12 @@ ShellRoot {
         function close(): void { ShellState.quickOpen = false; }
         // wifi, bluetooth, sound, computer, remote or power; "" goes back to the panel itself
         function page(name: string): void { ShellState.quickPage = name; }
-        // For tests: "closed", or "open" and the page; how many tiles; where it ends; the kind of computer
+        // For tests: "closed", or "open" and the page; how many tiles, and how many of
+        // them do not fit in it; where it ends; the kind of computer
         function status(): string { return !ShellState.quickOpen ? "closed" : ("open " + ShellState.quickPage).trim(); }
         function bottom(): int { return quick.fromTop + quick.panelHeight; }
         function tiles(): int { return Bluetooth.available ? 4 : 3; }
+        function outside(): int { return quick.tilesOutside(); }
         function kind(): string { return Computer.surelyPi ? "pi" : "other"; }
     }
 

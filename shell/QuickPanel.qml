@@ -56,6 +56,8 @@ PanelWindow {
     }
 
     function close() { ShellState.quickOpen = false; }
+    // For tests: how many tiles do not lie in the panel
+    function tilesOutside() { return tiles.children.filter(t => t.visible && (t.x < 0 || t.x + t.width > main.width)).length; }
     function open(name) {
         cameFrom = cameFrom.concat([panel.Window.activeFocusItem]);
         ShellState.quickPage = name;
@@ -240,10 +242,11 @@ PanelWindow {
                 width: parent.width - 8
                 spacing: root.gap
 
-                Grid {
-                    columns: 2
+                Flow {      // two in a row; an odd last one fills its row
+                    id: tiles
+                    width: parent.width
                     spacing: root.gap
-                    readonly property real half: (main.width - spacing) / 2
+                    readonly property real half: Math.floor((width - spacing) / 2)
                     Tile {
                         width: parent.half; low: root.low
                         icon: Wifi.none ? (Wifi.wiredConnected ? Icons.cable : Icons.wifiOff)

@@ -67,6 +67,7 @@ if WIDTH == 1600:
 mouse.click(WIDTH - 60, 25)
 time.sleep(1)
 check("the pill opens the panel", state() == "open", state())
+check("every tile lies in the panel", ipc("quickpanel", "outside") == "0", ipc("quickpanel", "outside"))
 said = []
 for _ in range(14):
     said += press("Tab")
