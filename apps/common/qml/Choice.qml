@@ -76,6 +76,7 @@ Item {
         width: Math.max(root.width, 300)
         height: 320
         padding: 8
+        margins: 8              // stays in the window, also low on a small screen
         focus: true
         onClosed: root.forceActiveFocus()
         background: Rectangle { radius: theme.radiusCard; color: theme.card; border.color: theme.line }

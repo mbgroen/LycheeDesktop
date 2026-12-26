@@ -11,10 +11,11 @@ person logging in, with a choice of language for the session.
 
 With --demo, LYCHEE_GREETER_PEOPLE="Anna,Bob" pretends there are these people.
 
-Who logged in last is kept in the cache of the user lightdm, and is chosen
-again the next time.
+Who logged in last, and the text size and contrast chosen here, are kept in the cache of the
+user lightdm.
 """
 
+import json
 import os
 import subprocess
 import sys
@@ -26,22 +27,42 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))
 
 import lychee_app                                                   # noqa: E402
-from themes import DESIGN, SCENE, THEMES, palette, read_greeter                              # noqa: E402,F401  (Setup uses THEMES)
+from themes import SCENE, THEMES, palette, read_greeter          # noqa: E402,F401  (Setup uses THEMES)
 import screens                                                               # noqa: E402
 from lychee_app import _, load_window, make_app, run_app                     # noqa: E402
 
 DEMO = "--demo" in sys.argv
 SESSION = "lychee"
+TEXT_SIZES = ("1", "1.15", "1.5")       # of Readability.qml; the same names as in Settings
 
 
-def last_theme():
-    """The theme chosen last, a built-in one or someone's own, with the colours to use."""
-    theme, night = read_greeter()
-    scene = theme["night"] if night else {k: theme[k] for k in SCENE}
-    sizes = {"text" + k.capitalize(): n for k, n in DESIGN["text"].items()}
-    sizes.update({"radius" + k.capitalize(): n for k, n in DESIGN["radius"].items()})
-    sizes.update(DESIGN["motion"])
-    return {**scene, **palette(theme, night), **sizes, "night": night}
+class Look(lychee_app.Design):
+    """The design language on the login screen and in Setup: the colours of a theme, and the text size and
+    contrast chosen there (Readability.qml), kept in the cache of the user lightdm."""
+    chosen = Signal()
+
+    def __init__(self, theme, night=False):
+        super().__init__()
+        self._choice, self._high = read_reading()
+        self._text = float(self._choice)
+        self.use(theme, night)
+
+    def use(self, theme, night=False):
+        self._colours, self._dark = theme, night
+        self._scene = theme["night"] if night else {k: theme[k] for k in SCENE}
+        self._palette = palette(theme, night, self._high)
+        self.changed.emit()
+
+    @Slot(str, bool)
+    def read(self, size, high):
+        if size not in TEXT_SIZES:
+            return
+        self._choice, self._text, self._high = size, float(size), high
+        keep("reading", json.dumps({"text": size, "contrast": high}))
+        self.use(self._colours, self._dark)
+        self.chosen.emit()
+
+    textChoice = Property(str, lambda self: self._choice, notify=chosen)
 
 
 def system_language():
@@ -96,9 +117,23 @@ def network_name():
     return name
 
 
+def cache(name):
+    folder = os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache"
+    return Path(folder) / "lychee-greeter" / name
+
+
+def keep(name, text):
+    """Remembering is a convenience: logging in goes on when it cannot be written."""
+    try:
+        path = cache(name)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text + "\n")
+    except OSError as e:
+        print(name, "not kept:", e, file=sys.stderr)
+
+
 def last_user_file():
-    cache = os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache"
-    return Path(cache) / "lychee-greeter" / "last-user"
+    return cache("last-user")
 
 
 def read_last_user():
@@ -109,13 +144,17 @@ def read_last_user():
 
 
 def write_last_user(name):
-    """Remembering is a convenience: logging in goes on when it cannot be written."""
+    keep("last-user", name)
+
+
+def read_reading():
+    """The text size and whether the contrast is high, as chosen last on the login screen or in Setup."""
     try:
-        path = last_user_file()
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(name + "\n")
-    except OSError as e:
-        print("last user not kept:", e, file=sys.stderr)
+        saved = json.loads(cache("reading").read_text())
+        size = saved.get("text")
+        return size if size in TEXT_SIZES else "1", saved.get("contrast") is True
+    except (OSError, ValueError, AttributeError):
+        return "1", False
 
 
 def first_choice(users, hint, last):
@@ -295,7 +334,7 @@ def main():
     holder = {}
     greeter = Greeter(lambda: holder.get("engine"))
     engine = load_window(app, HERE / "qml" / "Main.qml", {
-        "greeter": greeter, "colors": last_theme(), "demo": DEMO, "clockChoice": clock_choice(),
+        "greeter": greeter, "theme": Look(*read_greeter()), "demo": DEMO, "clockChoice": clock_choice(),
     })
     if engine is None:
         return 1

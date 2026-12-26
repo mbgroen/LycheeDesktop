@@ -58,5 +58,16 @@
   "This name cannot be used on the drive. Use a shorter one, without special characters.": "Ce nom ne convient pas au lecteur. Plus court, sans caractères spéciaux.",
   "This drive cannot be written to. Some memory cards have a lock switch.": "Impossible d’écrire sur ce lecteur. Certaines cartes ont un verrou.",
   "You have no permission to do this.": "Vous n’avez pas le droit de faire cela.",
-  "Search": "Chercher"
+  "Search": "Chercher",
+  "Restart?": "Redémarrer ?",
+  "Turn off?": "Éteindre ?",
+  "Restart": "Redémarrer",
+  "Turn off": "Éteindre",
+  "Text size": "Taille du texte",
+  "High contrast": "Contraste élevé",
+  "Normal": "Normal",
+  "Large": "Grand",
+  "Largest": "Maximum",
+  "Readability": "Lisibilité",
+  "Show the password": "Afficher le mot de passe"
 }

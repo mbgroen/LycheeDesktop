@@ -58,5 +58,16 @@
   "This name cannot be used on the drive. Use a shorter one, without special characters.": "Dieser Name ist auf dem Laufwerk nicht möglich. Nehmen Sie einen kürzeren ohne Sonderzeichen.",
   "This drive cannot be written to. Some memory cards have a lock switch.": "Auf dieses Laufwerk kann nicht geschrieben werden. Manche Speicherkarten haben einen Sperrschalter.",
   "You have no permission to do this.": "Dafür fehlt Ihnen die Berechtigung.",
-  "Search": "Suchen"
+  "Search": "Suchen",
+  "Restart?": "Neu starten?",
+  "Turn off?": "Ausschalten?",
+  "Restart": "Neu starten",
+  "Turn off": "Ausschalten",
+  "Text size": "Textgröße",
+  "High contrast": "Hoher Kontrast",
+  "Normal": "Normal",
+  "Large": "Groß",
+  "Largest": "Am größten",
+  "Readability": "Lesbarkeit",
+  "Show the password": "Passwort anzeigen"
 }

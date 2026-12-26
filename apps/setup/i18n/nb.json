@@ -4,7 +4,6 @@
   "Keyboard": "Tastatur",
   "Wi-Fi": "Wi-Fi",
   "Theme": "Tema",
-  "You": "Du",
   "Welcome to Lychee Desktop": "Velkommen til Lychee Desktop",
   "Let's get your computer ready. It takes a minute. First choose your language.": "La oss gjøre datamaskinen klar. Det tar et minutt. Velg først språk.",
   "You can change everything later in Settings.": "Alt kan endres senere i Innstillinger.",
@@ -37,11 +36,8 @@
   "Start": "Start",
   "Skip": "Hopp over",
   "Next": "Neste",
-  "Restart?": "Starte på nytt?",
-  "Turn off?": "Slå av?",
   "That did not work: %s": "Det gikk ikke: %s",
   "That password is not right.": "Feil passord.",
-  "Could not join this network: %s": "Kunne ikke koble til nettverket: %s",
   "Choose a user name.": "Velg et brukernavn.",
   "A user name has lower-case letters, digits and hyphens, and starts with a letter.": "Et brukernavn har små bokstaver, tall og bindestreker, og begynner med en bokstav.",
   "Choose a password.": "Velg et passord.",
@@ -57,5 +53,12 @@
   "How big is the window you use?": "Hvor stort er vinduet du bruker?",
   "No monitor is connected, so you see Lychee over VNC. Choose a size that fits your VNC window; it changes at once. You can change it later in Settings → Screens.": "Ingen skjerm er tilkoblet, så du ser Lychee over VNC. Velg en størrelse som passer VNC-vinduet; den endres straks. Kan endres senere i Innstillinger → Skjermer.",
   "You log in to your computer with this name and password. Over VNC the connection closes once when you start: connect again and log in with this name and password.": "Du logger inn med dette navnet og passordet. Over VNC lukkes forbindelsen én gang ved start: koble til igjen og logg inn.",
-  "You are connected through the computer's own network, %1. Once the computer joins your network, that one closes and VNC disconnects: put your computer back on your own network and connect VNC to %2.local.": "Du er koblet via datamaskinens eget nettverk, %1. Når datamaskinen kobler til ditt nettverk, lukkes det og VNC kobles fra: koble din egen maskin til ditt nettverk og VNC til %2.local."
+  "You are connected through the computer's own network, %1. Once the computer joins your network, that one closes and VNC disconnects: put your computer back on your own network and connect VNC to %2.local.": "Du er koblet via datamaskinens eget nettverk, %1. Når datamaskinen kobler til ditt nettverk, lukkes det og VNC kobles fra: koble din egen maskin til ditt nettverk og VNC til %2.local.",
+  "A Wi-Fi password has 8 to 63 characters.": "Et Wi-Fi-passord har 8 til 63 tegn.",
+  "The network gives this computer no address. Try again, or restart the router.": "Nettverket gir ikke denne datamaskinen en adresse. Prøv igjen, eller start ruteren på nytt.",
+  "This network is out of reach now. Move closer and try again.": "Dette nettverket er utenfor rekkevidde nå. Gå nærmere og prøv igjen.",
+  "Joining this network did not work. Try again.": "Det gikk ikke å koble til dette nettverket. Prøv igjen.",
+  "Step %1 of %2": "Trinn %1 av %2",
+  "asks for a password": "ber om et passord",
+  "This network also asks for a user name, as at a school or a company. Choose another one.": "Dette nettverket ber også om et brukernavn, som på en skole eller i en bedrift. Velg et annet."
 }

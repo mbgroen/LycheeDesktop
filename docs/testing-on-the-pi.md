@@ -68,7 +68,7 @@ You see the test window on the Pi's screen, or over VNC.
 |---|---|
 | One Settings page as a picture, off-screen, with the errors it gives | `tools/settings-shot.sh <page>` |
 | Settings: every page, and every piece of a page with a name of its own (`--firewall`), by mouse, keyboard, name and search, with pictures of the overview | `tools/settings-nav-test.sh` |
-| The login screen with one, three and many people, light and dark: keys, clicks, who logged in last, what a screen reader gets, off-screen | `tools/login-test.sh` |
+| The login screen with one, three and many people, light and dark: keys, clicks, who logged in last, what a screen reader gets; and Setup from the first to the last step with the keyboard, on normal and small screens with large letters, off-screen (a minute) | `tools/login-test.sh` |
 | Notifications, lock screen, idle and power button, off-screen | `tools/power-test.sh` |
 | Sleep and the lid, with a pretend logind and UPower: every way to sleep, that the lock screen shows first, the lid with and without another screen, off-screen (a minute; or only the parts you name) | `tools/sleep-test.sh` |
 | External screens, off-screen: labwc plugs pretend screens in and out, with the windows, the lid, the lock screen, Super+P, Settings and the login screen (a minute and a half; or only the parts you name). Needs `wtype`: `ON=docker` has it, or take it along with `WTYPE=<file>` | `tools/screens-test.sh` |
@@ -80,7 +80,7 @@ You see the test window on the Pi's screen, or over VNC.
 | Dragging desktop icons to places of their own, with a pretend mouse, off-screen | `tools/desktop-icons-test.sh` |
 | The keys of a laptop (brightness, sound, media, flight mode) and the touchpad settings, off-screen with a pretend screen and player; the key bindings only with `wtype` (`ON=docker` has it). Real keys and touchpad by hand | `tools/keys-test.sh` |
 | The shortcuts for windows (halves, quarters, *Show the desktop*) and pictures of the title bars and the list of Alt+Tab, off-screen; the same answers are wanted from labwc 0.20 and 0.8.3 (`ON=pc` or `ON=docker`). On the Pi it needs Docker on the Mac, for `wtype` (a minute) | `tools/windows-test.sh` |
-| Almost every screen at once, off-screen, to look at a change of the look: light, dark, large letters, German, a small screen; `tools/look.sh` alone names the parts | `tools/look.sh l1 dark1` |
+| Almost every screen at once, off-screen, to look at a change of the look: light, dark, large letters, German, a small screen (`SMALL=800x480`: a smaller one); Setup, login and lock also in high contrast (`setup-hc`, `lock-small-big`…); `tools/look.sh` alone names the parts | `tools/look.sh l1 dark1` |
 | Music, Pi Lab and the calendar with the keyboard only, off-screen; pictures of My music in `shots/`. The calendar needs `wtype` (borrowed from the container of `tools/docker.sh`) | `tools/keyboard-test.sh` |
 | Whether this code is as fluid and light as `develop` (or another commit): frames, rest and memory, on the graphics chip | `tools/measure.sh` |
 | The 24 or 12-hour clock and the first day of the week, off-screen (top bar, calendar, Settings, lock and login screen, GTK) | `tools/formats-test.sh` |
@@ -241,7 +241,7 @@ python3 ~/lychee/apps/setup/setup.py --demo             # from the first step
 python3 ~/lychee/apps/setup/setup.py --demo --step 2    # from the Wi-Fi step (0-4)
 ```
 
-The helper on its own: `lychee-setup needed` says whether a Pi still needs Setup (exit code 0); `lychee-setup --dry-run user anna "Anna" Kiwi` shows what it would do. It refuses everything else on a Pi where someone can log in.
+The helper on its own: `lychee-setup needed` says whether a Pi still needs Setup (exit code 0); `lychee-setup --dry-run user anna "Anna" Kiwi` shows what it would do (`… Kiwi 1.5 high`: with the largest letters and high contrast). It refuses everything else on a Pi where someone can log in.
 
 ## Screenshots for the documentation
 

@@ -19,6 +19,11 @@ quick() { ipc quickpanel open; sleep 3; grab $1; ipc quickpanel close; sleep 1; 
 comp() { ipc compass open; sleep 2; grab $1; ipc compass close; sleep 1; }
 dark() { start; ipc theme mode dark; sleep 4; }
 key() { for k in "$@"; do timeout 2 wtype -k $k; done; }
+reading() {   # large letters or high contrast, for the desktop and for the login screen and the first start
+  case $part in *big) echo 1.5 > $HOME/.config/lychee/text-size; t=1.5 ;; *) t=1 ;; esac; case $part in *hc) echo '{"highContrast": true}' > $HOME/.config/lychee/accessibility.json; h=true ;; *) h=false ;; esac
+  mkdir -p $HOME/.cache/lychee-greeter; echo "{\"text\": \"$t\", \"contrast\": $h}" > $HOME/.cache/lychee-greeter/reading; }
+own() { mkdir -p $HOME/s; cp $code/session/$1/* $HOME/s/; rm -f $HOME/s/autostart   # the login screen or Setup, over the whole screen
+  sed -i 's|</openbox_config>|<windowRules><windowRule identifier="*" serverDecoration="no"><action name="ToggleFullscreen"/></windowRule></windowRules></openbox_config>|' $HOME/s/rc.xml; headless $HOME/s $W; }
 case $part in
 dark1) dark; for p in overview appearance network wifi users sound; do set_ dark $p; done; ipc theme set Kiwi; sleep 4; set_ kiwidark overview; stop ;;
 dark2) dark; app dark-market 14 python3 -B $A/market/market.py; app dark-music 12 python3 -B $A/music/music.py; app dark-pilab 6 python3 -B $A/pilab/pilab.py; stop ;;
@@ -68,6 +73,10 @@ l5) start; grab l-desktop; quick l-quick; comp l-compass; ipc calendar toggle; s
 w1) start; app w-chromium 14 chromium --ozone-platform=wayland --no-first-run --disable-gpu --user-data-dir=$HOME/chr about:blank; mkdir -p $HOME/Documents/School $HOME/Music $HOME/Pictures; GDK_BACKEND=wayland app w-files 7 nemo $HOME; app w-terminal 5 lxterminal; app w-help 6 python3 -B $A/drives/drives.py --help; stop ;;
 w3) start; python3 -B $A/drives/drives.py >/dev/null 2>&1 & a=$!; sleep 6; key F1; sleep 4; grab w-help; key Escape; kill $a; stop ;;
 w2) start; python3 -B $A/pilab/pilab.py >/dev/null 2>&1 & a=$!; sleep 5; python3 -B $there/docs-settings.py $code overview >/dev/null 2>&1 & b=$!; sleep 6; grab w-two; timeout 3 wtype -M logo -k Left -m logo; sleep 2; grab w-half; timeout 3 wtype -M logo -k Down -m logo; sleep 2; grab w-quarter; timeout 3 wtype -M logo -k Up -m logo; timeout 3 wtype -M logo -k Up -m logo; sleep 2; grab w-max; timeout 3 wtype -M logo -k f -m logo; sleep 1; kill $a $b; stop ;;
-setup) mkdir -p $HOME/s; cp $code/session/setup/* $HOME/s/; rm -f $HOME/s/autostart; sed -i 's|</openbox_config>|<windowRules><windowRule identifier="*" serverDecoration="no"><action name="ToggleFullscreen"/></windowRule></windowRules></openbox_config>|' $HOME/s/rc.xml
-  headless $HOME/s; for i in 0 1 2 4; do app setup-$i 7 python3 -B $A/setup/setup.py --demo --step $i; done; kill $labwc ;;
+setup|setup-small|setup-big|setup-hc|de-setup|de-setup-small|de-setup-small-big) reading; own setup; for i in 0 1 2 3 4; do app $part-$i 5 python3 -B $A/setup/setup.py --demo --step $i; done; kill $labwc ;;
+login|login-small|login-big|login-hc|de-login|de-login-small|de-login-small-big) reading; own greeter; export LYCHEE_GREETER_PEOPLE="Anna"; app $part-one 5 python3 -B $A/greeter/greeter.py --demo; app $part-one-keys 5 python3 -B $A/greeter/greeter.py --demo --keys
+  LYCHEE_GREETER_PEOPLE="Anna,Bob Jansen,Carla" app $part-three 5 python3 -B $A/greeter/greeter.py --demo; LYCHEE_GREETER_PEOPLE="Anna,Bob,Carla,Daan,Eva,Fatima,Gijs" app $part-many 5 python3 -B $A/greeter/greeter.py --demo; kill $labwc ;;
+lock|lock-dark|lock-small|lock-big|lock-hc|de-lock|de-lock-small|de-lock-small-big) reading; echo '{"blank":0}' > $HOME/.config/lychee/lock.json; echo '{"lockScreen":true}' > $HOME/.config/lychee/notifications.json
+  case $part in *dark) echo dark > $HOME/.config/lychee/mode ;; esac; start; ipc lock lock; sleep 5; grab $part; notify-send -a Market "Updates are ready" x; notify-send -a Drives "HOLIDAY is full" x; sleep 2; grab $part-notes
+  ipc accessibility toggle keyboard; for p in $(pgrep -f "qs -p $code/shell/lock.qml"); do grep -qz "^XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR$" /proc/$p/environ && kill $p; done; sleep 6; grab $part-keys; stop ;;
 esac

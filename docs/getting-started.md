@@ -152,6 +152,8 @@ If the Pi could not join your network (a wrong password, for example), `Lychee-S
 
 ## 5. Setup
 
+Are the letters too small? **Readability**, at the bottom left, makes them larger and the contrast higher. The choice goes along to your account.
+
 Setup has five steps:
 
 1. **Language:** the language of the whole Pi.

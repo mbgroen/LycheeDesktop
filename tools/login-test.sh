@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Tests the login screen with one, three and many people, light and dark: pretend
-# keys and clicks, who logged in last, and what a screen reader gets. On the test
+# Tests the login screen with one, three and many people, light and dark, and the first
+# start (Setup): pretend keys and clicks, small screens, large letters, who logged in
+# last, and what a screen reader gets. On the test
 # Pi, off-screen: its own copy of the code, headless labwc, D-Bus session, HOME
 # and runtime folder; nobody logs in. Pictures go to shots/; look at them.
 #
@@ -23,17 +24,34 @@ labwc=$!
 for i in $(seq 30); do d=$(ls $XDG_RUNTIME_DIR | grep -m1 "^wayland-[0-9]*$"); [ -n "$d" ] && break; sleep 0.2; done
 export WAYLAND_DISPLAY=$d QT_QPA_PLATFORM=wayland
 wlr-randr --output HEADLESS-1 --custom-mode 1600x900
+echo "LANG=en_GB.UTF-8" > $there/locale; sed -i "s|/etc/default/locale|$there/locale|" $code/apps/greeter/greeter.py
 sed -i "s|/var/lib/lychee/greeter\"|$there/theme\"|" $code/apps/common/themes.py
 many="Anna,Bob Jansen,Carla,Daan,Alexandra Wilhelmina van den Broek-Verhoeven,Eva,Fatima,Gijs,Hanna,Iris,Joris,Kim"
+# A labwc of its own for every one, so they do not take the keyboard from each other
+own() {   # own NAME COMMAND…
+    export XDG_RUNTIME_DIR=$(mktemp -d) HOME=$HOME/$1; name=$1; shift; mkdir -p $HOME
+    WAYLAND_DISPLAY= WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER=pixman labwc -C $code/session/labwc >/dev/null 2>&1 & local mine=$!
+    for i in $(seq 50); do WAYLAND_DISPLAY=$(ls $XDG_RUNTIME_DIR | grep -m1 "^wayland-[0-9]*$"); [ -n "$WAYLAND_DISPLAY" ] && break; sleep 0.2; done
+    export WAYLAND_DISPLAY; wlr-randr --output HEADLESS-1 --custom-mode 1600x900
+    timeout 110 python3 -X faulthandler -uB "$@" 2>$out/$name.log || echo "FAIL stopped with code $?"
+    kill $mine; rm -rf "$XDG_RUNTIME_DIR"
+}
+# All at the same time; each reads the theme of its own copy of the code
 for case in "one:Anna" "three:Anna,Bob Jansen,Carla" "many:$many"; do
     name=${case%%:*}
     for mode in light dark; do
-        echo "Lychee $mode" > $there/theme
-        mkdir -p $out/$name-$mode; rm -rf $HOME/.cache/lychee-greeter
-        echo "-- $name, $mode"
-        LYCHEE_GREETER_PEOPLE="${case#*:}" timeout 90 python3 -X faulthandler -uB $code/login/drive.py $code $out/$name-$mode 2>$out/$name-$mode.log || { echo "stopped with code $?"; status=1; }
+        mkdir -p $out/$name-$mode $there/$name-$mode; cp -r $code/apps $there/$name-$mode/
+        for d in shell themes branding session; do ln -s $code/$d $there/$name-$mode/$d; done
+        echo "Lychee $mode" > $there/$name-$mode/theme
+        sed -i "s|$there/theme\"|$there/$name-$mode/theme\"|" $there/$name-$mode/apps/common/themes.py
+        (export LYCHEE_GREETER_PEOPLE="${case#*:}"; own $name-$mode $code/login/drive.py $there/$name-$mode $out/$name-$mode) > $out/$name-$mode.txt 2>&1 &
+        jobs_="${jobs_:-} $!"
     done
 done
+mkdir -p $out/setup
+(own setup $code/login/setup.py $code $out/setup) > $out/setup.txt 2>&1 &
+wait $jobs_ $!
+for name in one-light one-dark three-light three-dark many-light many-dark setup; do echo "-- $name"; cat $out/$name.txt; ! grep -q ^FAIL $out/$name.txt || status=1; done
 echo "-- again: who logged in last is chosen"
 mkdir -p $out/again $HOME/.cache/lychee-greeter; echo Carla > $HOME/.cache/lychee-greeter/last-user
 LYCHEE_GREETER_PEOPLE="Anna,Bob Jansen,Carla" timeout 90 python3 -X faulthandler -uB $code/login/drive.py $code $out/again 2>$out/again.log || status=1

@@ -10,71 +10,20 @@ from pathlib import Path
 
 code, out = Path(sys.argv[1]), Path(sys.argv[2])
 sys.argv = [str(code / "apps/greeter/greeter.py"), "--demo"]
-sys.path.insert(0, str(code / "apps/greeter"))
+sys.path[:0] = [str(code / "apps/greeter"), str(Path(__file__).parent)]
 
 import greeter as screen                                         # noqa: E402
-from PySide6.QtCore import QCoreApplication, QEvent, QEventLoop, QPoint, QPointF, Qt, QTimer   # noqa: E402
-from PySide6.QtGui import QKeyEvent, QMouseEvent               # noqa: E402
-from PySide6.QtQml import QQmlExpression                        # noqa: E402
+from PySide6.QtCore import QPoint, Qt                             # noqa: E402
+from keys import QTest, asker, check, failed                      # noqa: E402
 
 PEOPLE = [p.strip() for p in os.environ["LYCHEE_GREETER_PEOPLE"].split(",")]
-failed = []
-
-
-def check(what, got, wanted):
-    ok = got == wanted
-    print(f"{'ok  ' if ok else 'FAIL'} {what}" + ("" if ok else f": {got!r}, wanted {wanted!r}"))
-    if not ok:
-        failed.append(what)
-
-
-def walk(item):
-    yield item
-    for child in item.childItems():
-        yield from walk(child)
-
-
-class QTest:
-    """The few parts of Qt's QTest that are needed (Raspberry Pi OS has no QtTest)."""
-
-    @staticmethod
-    def qWait(ms):
-        loop = QEventLoop()
-        QTimer.singleShot(ms, loop.quit)
-        loop.exec()
-
-    @staticmethod
-    def keyClick(win, k, modifiers=Qt.NoModifier, text=""):
-        text = text or {Qt.Key_Return: "\r", Qt.Key_Space: " "}.get(k, "")
-        for kind in (QEvent.KeyPress, QEvent.KeyRelease):
-            QCoreApplication.sendEvent(win, QKeyEvent(kind, k, modifiers, text))
-
-    @classmethod
-    def keyClicks(cls, win, text):
-        for c in text:
-            cls.keyClick(win, Qt.Key(ord(c.upper())), text=c)
-
-    @staticmethod
-    def mouseClick(win, button, modifiers, at):
-        local, far = QPointF(at), QPointF(win.mapToGlobal(at))
-        for kind, held in ((QEvent.MouseButtonPress, button), (QEvent.MouseButtonRelease, Qt.NoButton)):
-            QCoreApplication.sendEvent(win, QMouseEvent(kind, local, local, far, button, held, modifiers))
-
 
 def test(app, engine):
     win = engine.rootObjects()[0]
     greeter = engine.rootContext().contextProperty("greeter")
     wait = QTest.qWait
 
-    # Questions to the screen go in QML, with its own ids: walking the items from
-    # Python crashes PySide
-    def ask(js):
-        expression = QQmlExpression(engine.contextForObject(win), win, js)
-        value = expression.evaluate()
-        value = value[0] if isinstance(value, tuple) else value
-        if expression.hasError():
-            raise RuntimeError(f"{js}: {expression.error().toString()}")
-        return value.toVariant() if hasattr(value, "toVariant") else value
+    ask = asker(engine, win)
 
     def box(js):
         return ask(f"(() => {{ const i = {js}; const p = i.mapToItem(null, 0, 0); return [p.x, p.y, i.width, i.height]; }})()")
@@ -137,19 +86,43 @@ def test(app, engine):
         check("Enter goes on to the password", focused(), "password")
 
     grab("chosen")
-    # the card stays clear of the bottom row, also on a small screen and with keys
-    for width, height, keys in ((1280, 800, False), (800, 480, False), (800, 480, True), (1280, 800, True)):
+    # the eye and the bottom row, with the keyboard
+    ask("password.text = 'abc'")
+    ask("password.forceActiveFocus()")
+    names = []
+    for _ in range(9):
+        key(Qt.Key_Tab)
+        names.append(ask("activeFocusItem ? activeFocusItem.Accessible.name : ''"))
+        if names[-1] == "Show the password" and names.count(names[-1]) == 1:
+            key(Qt.Key_Space)
+            check("the eye shows the password", ask("password.echoMode === 0"), True)
+    check("Tab reaches the eye and the whole bottom row",
+          [n for n in ("Show the password", "Log in", "Readability", "On-screen keyboard", "Restart", "Turn off") if n not in names], [])
+    ask("password.text = ''")
+    check("an empty field hides it again", ask("password.echoMode === 2"), True)
+    ask("password.forceActiveFocus()")
+
+    # everything stays clear of each other, also on a small screen, with keys and with large letters
+    theme = engine.rootContext().contextProperty("theme")
+    for width, height, keys, size in ((1280, 800, False, "1"), (800, 480, False, "1"), (800, 480, True, "1"), (1280, 800, True, "1"),
+                                      (1024, 600, False, "1.5"), (800, 480, True, "1.5"), (800, 480, False, "1.5")):
+        theme.read(size, False)
         win.setWidth(width)
         win.setHeight(height)
         ask(f"keys.visible = {'true' if keys else 'false'}")
         wait(400)
         x, y, w, h = box("card")
-        limit = box("keys")[1] if keys else height - 64
-        name = f"{width}x{height}" + ("-keys" if keys else "")
-        if not (keys and height < 600):          # keys and card do not both fit on 480 lines
-            check(f"{name}: the card is on the screen, above the bottom", y >= 0 and y + h <= limit + 1, True)
+        limit = box("keys")[1] if keys else box("powerRow")[1]
+        name = f"{width}x{height}" + ("-keys" if keys else "") + ("-large" if size != "1" else "")
+        check(f"{name}: the card is on the screen, above the bottom", y >= 0 and y + h <= limit + 1, True)
+        cx, cy, cw, ch = box("clock")
+        apart = not ask("clock.visible") or cy + ch <= y or cx + cw <= x
+        check(f"{name}: the time is clear of the card", (apart, cy >= 0), (True, True))
+        check(f"{name}: the name of the computer is clear of the buttons",
+              ask("host.x >= left.x + left.width && host.x + host.width <= powerRow.x"), True)
         grab(name)
         ask("keys.visible = false")
+    theme.read("1", False)
     win.setWidth(1280)
     win.setHeight(800)
     wait(300)

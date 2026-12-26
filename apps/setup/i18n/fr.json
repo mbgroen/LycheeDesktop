@@ -4,7 +4,6 @@
   "Keyboard": "Clavier",
   "Wi-Fi": "Wi-Fi",
   "Theme": "Thème",
-  "You": "Vous",
   "Welcome to Lychee Desktop": "Bienvenue dans Lychee Desktop",
   "Let's get your computer ready. It takes a minute. First choose your language.": "Préparons votre ordinateur. Une minute suffit. Choisissez d’abord la langue.",
   "You can change everything later in Settings.": "Tout reste modifiable dans les Paramètres.",
@@ -37,11 +36,8 @@
   "Start": "Commencer",
   "Skip": "Passer",
   "Next": "Suivant",
-  "Restart?": "Redémarrer ?",
-  "Turn off?": "Éteindre ?",
   "That did not work: %s": "Cela n’a pas marché : %s",
   "That password is not right.": "Mot de passe incorrect.",
-  "Could not join this network: %s": "Impossible de rejoindre ce réseau : %s",
   "Choose a user name.": "Choisissez un nom d’utilisateur.",
   "A user name has lower-case letters, digits and hyphens, and starts with a letter.": "Un nom d’utilisateur a des minuscules, chiffres et traits d’union, et commence par une lettre.",
   "Choose a password.": "Choisissez un mot de passe.",
@@ -57,5 +53,12 @@
   "How big is the window you use?": "Quelle est la taille de votre fenêtre ?",
   "No monitor is connected, so you see Lychee over VNC. Choose a size that fits your VNC window; it changes at once. You can change it later in Settings → Screens.": "Aucun écran : vous voyez Lychee par VNC. Choisissez une taille adaptée à votre fenêtre VNC ; effet immédiat. Modifiable dans Paramètres → Écrans.",
   "You log in to your computer with this name and password. Over VNC the connection closes once when you start: connect again and log in with this name and password.": "Vous vous connectez avec ce nom et ce mot de passe. Par VNC, la connexion se ferme une fois au début : reconnectez-vous.",
-  "You are connected through the computer's own network, %1. Once the computer joins your network, that one closes and VNC disconnects: put your computer back on your own network and connect VNC to %2.local.": "Vous êtes relié par le réseau propre de l’ordinateur, %1. Quand il rejoint votre réseau, celui-ci se ferme et VNC se coupe : revenez à votre réseau et connectez VNC à %2.local."
+  "You are connected through the computer's own network, %1. Once the computer joins your network, that one closes and VNC disconnects: put your computer back on your own network and connect VNC to %2.local.": "Vous êtes relié par le réseau propre de l’ordinateur, %1. Quand il rejoint votre réseau, celui-ci se ferme et VNC se coupe : revenez à votre réseau et connectez VNC à %2.local.",
+  "A Wi-Fi password has 8 to 63 characters.": "Un mot de passe Wi-Fi a 8 à 63 caractères.",
+  "The network gives this computer no address. Try again, or restart the router.": "Le réseau ne donne pas d’adresse à cet ordinateur. Réessayez, ou redémarrez le routeur.",
+  "This network is out of reach now. Move closer and try again.": "Ce réseau est hors de portée pour le moment. Rapprochez-vous et réessayez.",
+  "Joining this network did not work. Try again.": "La connexion à ce réseau n’a pas réussi. Réessayez.",
+  "Step %1 of %2": "Étape %1 sur %2",
+  "asks for a password": "demande un mot de passe",
+  "This network also asks for a user name, as at a school or a company. Choose another one.": "Ce réseau demande aussi un nom d’utilisateur, comme dans une école ou une entreprise. Choisissez-en un autre."
 }

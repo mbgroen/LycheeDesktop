@@ -58,5 +58,16 @@
   "This name cannot be used on the drive. Use a shorter one, without special characters.": "Tätä nimeä ei voi käyttää asemalla. Käytä lyhyempää ilman erikoismerkkejä.",
   "This drive cannot be written to. Some memory cards have a lock switch.": "Asemalle ei voi kirjoittaa. Joissakin muistikorteissa on lukituskytkin.",
   "You have no permission to do this.": "Sinulla ei ole lupaa tehdä tätä.",
-  "Search": "Haku"
+  "Search": "Haku",
+  "Restart?": "Käynnistetäänkö uudelleen?",
+  "Turn off?": "Sammutetaanko?",
+  "Restart": "Käynnistä uudelleen",
+  "Turn off": "Sammuta",
+  "Text size": "Tekstin koko",
+  "High contrast": "Suuri kontrasti",
+  "Normal": "Normaali",
+  "Large": "Suuri",
+  "Largest": "Suurin",
+  "Readability": "Luettavuus",
+  "Show the password": "Näytä salasana"
 }
