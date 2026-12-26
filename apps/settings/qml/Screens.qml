@@ -157,6 +157,7 @@ SettingsPage {
                             horizontalAlignment: Text.AlignHCenter
                             visible: box.isMain
                             text: qsTr("Main screen")
+                            fontSizeMode: Text.HorizontalFit; minimumPixelSize: 9; elide: Text.ElideRight   // the box is as small as the screen is
                             font.family: "Inter"; font.pixelSize: theme.textSmall; color: theme.dark
                         }
                     }

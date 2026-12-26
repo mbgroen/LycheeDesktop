@@ -84,22 +84,29 @@ SettingsPage {
                             Item {
                                 required property var modelData
                                 id: fact
-                                readonly property real labels: 150
-                                width: devInfo.width; height: Math.max(32, Math.round(24 * theme.textScale))
+                                // Large letters or a small window: the label above its value
+                                readonly property bool stacked: devInfo.width < 150 + 180 * theme.textScale + 36 * theme.textScale
+                                readonly property real labels: stacked ? 0 : 150
+                                width: devInfo.width
+                                height: stacked ? name.implicitHeight + Math.max(32, Math.round(24 * theme.textScale)) : Math.max(32, Math.round(24 * theme.textScale))
                                 Text {
-                                    width: fact.labels - 8; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 11; anchors.verticalCenter: parent.verticalCenter
+                                    id: name
+                                    width: fact.stacked ? fact.width : fact.labels - 8; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 11
+                                    y: fact.stacked ? 2 : Math.round((fact.height - height) / 2)
                                     text: parent.modelData.label
                                     font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
                                 }
                                 Text {
-                                    x: fact.labels; anchors.verticalCenter: parent.verticalCenter
+                                    x: fact.labels; anchors.bottom: fact.stacked ? parent.bottom : undefined
+                                    anchors.bottomMargin: 4; anchors.verticalCenter: fact.stacked ? undefined : parent.verticalCenter
                                     width: parent.width - fact.labels - (parent.modelData.copy ? 24 + 36 * theme.textScale : 0); fontSizeMode: Text.HorizontalFit; minimumPixelSize: 11; elide: Text.ElideRight
                                     text: parent.modelData.value
                                     font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.ink
                                 }
                                 SmallBtn {
                                     visible: parent.modelData.copy
-                                    anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
+                                    anchors.right: parent.right; anchors.bottom: fact.stacked ? parent.bottom : undefined
+                                    anchors.verticalCenter: fact.stacked ? undefined : parent.verticalCenter
                                     label: qsTr("Copy")
                                     onClicked: network.copy(parent.modelData.value)
                                 }
