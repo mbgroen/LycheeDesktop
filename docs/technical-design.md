@@ -262,7 +262,7 @@ A page that exists already is reused (one QML component), not built a second tim
 | Notifications | Do not disturb, off per app, on the lock screen or not | — |
 | Sound | Speaker and microphone, volume per app, balance, alert sound, AirPlay speakers | — |
 | Bluetooth | Pairing, connecting, renaming, forgetting, battery level | — |
-| Network | The Pi's name and address, known and hidden Wi-Fi networks, the Wi-Fi country, a fixed address | rc-gui, rasputin |
+| Network | The Pi's name and address, joining a Wi-Fi network nearby, known and hidden networks, the Wi-Fi country, a fixed address | rc-gui, rasputin |
 | VPN | WireGuard and OpenVPN connections: adding from a file or by hand, connecting, removing | — |
 | Firewall | One switch, and what stays reachable | — |
 | Users and groups | People (standard or administrator), passwords, groups | — |
@@ -359,6 +359,15 @@ The rules follow the switches in three ways. `lychee-access` and `lychee-share` 
 
 At the start `lychee-firewall.service` loads the rules before `network-pre.target`, so before NetworkManager. An update renews them, and removing Lychee Desktop takes them away. The sudo rule only allows `on`, `off` and `status`; the helper takes no other values. Not covered: servers people install themselves (there is no list of extra ports yet), and sharing the internet connection with NetworkManager, whose DHCP and DNS are closed off. `tools/firewall-test.sh` tests all of this in Docker, with a second container that tries the ports over IPv4 and IPv6.
 
+**Wi-Fi in Settings** (Settings → Network, 2.0.0-rc.13; `apps/settings/wifi.py` and `qml/WifiNearby.qml`). The networks nearby, with their strength and a lock, and joining one, over D-Bus with NetworkManager as the logged-in user. It is the same list as in the quick panel, which uses Quickshell for it.
+
+- *Looking* happens only while the page is open: at once, and then every 15 seconds. NetworkManager says when there is something new. A network with several access points is in the list once. The order is by the three steps of the icon, not by the exact strength, so the list stands still; while the keyboard is in it or a password is being typed, nothing changes its place. Six show at first, the others after *More networks*.
+- *The password* goes to NetworkManager over D-Bus, never on a command line, also for a hidden network. It fills in the rest of the settings itself, from the access point. When joining does not work, the new network is removed again, so no wrong password stays behind. A network that is known joins without a question; when its password was changed, the page asks for the new one and keeps the other settings (a fixed address, the order).
+- *What went wrong* comes from the reason of the device: a wrong password, not let in, no address, out of reach. A network that also asks for a user name (802.1X) is in the list, but Settings cannot join it.
+- A computer without a Wi-Fi card has no list and no hidden network. When Wi-Fi is off, there is a button to turn it on.
+
+The known networks, their order and the fixed address are in the class `Network` of `settings.py`, with `nmcli`. `tools/wifi-test.sh` tests it all with a pretend NetworkManager.
+
 **VPN** (Settings → VPN, 1.18.0; a page of its own since 1.23.0; `apps/settings/vpn.py` and `vpnfile.py`). Adds, connects, disconnects and removes WireGuard and OpenVPN connections, from the provider's file or, for WireGuard, by hand. NetworkManager does the work, asked over D-Bus as the logged-in user (polkit allows an administrator at the screen to add one, and everybody at the screen to connect). WireGuard is part of the kernel and NetworkManager; OpenVPN needs `network-manager-openvpn`, which Settings installs with the first OpenVPN file. We only *suggest* it: most people do not need it, and for a new recommendation a plain `apt-get upgrade` would hold Lychee Desktop back.
 
 - *The file is not trusted.* `vpnfile.py` reads it as the user and never gives it to a VPN program. Only options it knows are taken over, each value checked; a value that starts with `-` is refused, since NetworkManager passes values to `openvpn` as arguments. Commands (`PostUp`, `up`, `plugin`, `script-security`…) are left out and named on the page. An option without which the connection would be less safe or not work (`verify-hash`, a proxy, `dev tap`, a code for every login) refuses the file. Certificates it mentions are only looked for in its own folder, and a file with a password that it names is never read.
@@ -366,7 +375,7 @@ At the start `lychee-firewall.service` loads the rules before `network-pre.targe
 - *All traffic means all.* DNS priority -50: only the DNS servers of the VPN are asked. A VPN without IPv6 makes IPv6 to the internet unreachable instead of letting it go around: for WireGuard with two routing rules (which leave the own network and the VPN's own packets alone), for OpenVPN with a route that only counts when the server gives no IPv6. A list like `0.0.0.0/1, 128.0.0.0/1` becomes `0.0.0.0/0`, because only then NetworkManager keeps the VPN's own packets out of the tunnel. If the VPN has no DNS server, the page says that names are looked up outside it.
 - *Only a part:* for WireGuard the file decides (`AllowedIPs`). With OpenVPN NetworkManager sends everything through the VPN whatever the server says, so there is a switch for each connection.
 - *Connected* means that the server answered. NetworkManager calls WireGuard connected as soon as it is set up; we send an empty packet and wait 15 seconds for the first bytes back, and otherwise turn it off again. One VPN at a time.
-- *The top bar* shows a shield while NetworkManager has a VPN on (`shell/Vpn.qml`, which listens to `nmcli monitor`).
+- *The top bar* shows a shield while NetworkManager has a VPN on (`shell/Vpn.qml`, which listens to `nmcli monitor`; `setpriv --pdeathsig` ends that with the shell, also when the shell is killed).
 - *The firewall* treats the VPN as any other network: nobody comes in through it, except to SSH, VNC and shared folders when those are on.
 
 Not there: blocking all traffic when a VPN drops (a "kill switch"), connecting by itself at the start, changing a password (remove it and add it again), OpenVPN by hand, and one-time codes. `tools/vpn-test.sh` tests all of this in Docker with a WireGuard and an OpenVPN server of its own, which count what goes around the VPN.

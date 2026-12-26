@@ -91,7 +91,7 @@ Ikke i listen? Sjekk at skriveren er på og koblet med USB eller i samme nettver
 
 ## Nettverk
 <!-- pages: network -->
-Wi-Fi velger du i **hurtigpanelet** øverst til høyre. Denne siden viser resten:
+Under **Wi-Fi-nettverk i nærheten** velger du et nettverk: klikk på det og skriv passordet. En hengelås betyr at det trengs et passord; til et nettverk som er *kjent*, har datamaskinen det allerede. **Hurtigpanelet** øverst til høyre viser de samme nettverkene. Her finner du også:
 
 - datamaskinens **navn** og **nettverksadresse**, med en kode du kan skanne med telefonen;
 - kjente Wi-Fi-nettverk: det første i listen som er i nærheten brukes; du kan glemme dem eller koble til et **skjult nettverk**;

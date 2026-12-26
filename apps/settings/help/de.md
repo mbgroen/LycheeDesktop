@@ -91,7 +91,7 @@ Nicht in der Liste? Ist der Drucker eingeschaltet und per USB oder im selben Net
 
 ## Netzwerk
 <!-- pages: network -->
-Ein WLAN wählen Sie in den **Schnelleinstellungen** oben rechts. Diese Seite zeigt den Rest:
+Unter **WLANs in der Nähe** wählen Sie ein Netzwerk: Klicken Sie darauf und geben Sie das Passwort ein. Ein Schloss bedeutet, dass ein Passwort nötig ist; bei einem Netzwerk, das *bekannt* ist, hat der Computer es noch. Die **Schnelleinstellungen** oben rechts zeigen dieselben Netzwerke. Außerdem finden Sie hier:
 
 - den **Namen** des Computers und seine **Adresse**, mit einem Code, den Sie mit dem Telefon scannen können;
 - die WLAN-Netzwerke, die der Computer kennt: Das erste der Liste, das in der Nähe ist, wird verwendet; Sie können sie vergessen oder sich mit einem **versteckten Netzwerk** verbinden;

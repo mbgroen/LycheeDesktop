@@ -91,7 +91,7 @@ Not in the list? Check that the printer is on, and connected with USB or to the 
 
 ## Network
 <!-- pages: network -->
-You choose a Wi-Fi network in the **quick panel** at the top right of the screen. This page shows the rest:
+Under **Wi-Fi networks nearby** you choose a network: click it and type its password. A lock means that it needs a password; for a network that is *known*, the computer still has it. The **quick panel** at the top right of the screen shows the same networks. Below them are:
 
 - the **name** of the computer, and its **address**, with a code you can scan with your phone;
 - the Wi-Fi networks the computer knows: the first one in the list that is nearby is used; you can forget them, or join a **hidden network**;

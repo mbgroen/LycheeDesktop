@@ -91,7 +91,7 @@ Pas dans la liste ? Vérifiez qu’elle est allumée, en USB ou sur le même r�
 
 ## Réseau
 <!-- pages: network -->
-Le Wi-Fi se choisit dans le **panneau rapide** en haut à droite. Cette page montre le reste :
+Sous **Réseaux Wi-Fi à proximité**, choisissez un réseau : cliquez dessus et tapez son mot de passe. Un cadenas indique qu’il faut un mot de passe ; pour un réseau *connu*, l’ordinateur l’a encore. Le **panneau rapide** en haut à droite montre les mêmes réseaux. Vous trouvez aussi ici :
 
 - le **nom** de l’ordinateur et son **adresse**, avec un code à scanner avec le téléphone ;
 - les réseaux Wi-Fi connus : le premier de la liste à proximité est utilisé ; vous pouvez les oublier ou rejoindre un **réseau masqué** ;

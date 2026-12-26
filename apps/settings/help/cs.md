@@ -91,7 +91,7 @@ Není v seznamu? Zkontrolujte, zda je tiskárna zapnutá a připojená přes USB
 
 ## Síť
 <!-- pages: network -->
-Wi-Fi volíte v **rychlém panelu** vpravo nahoře. Tato stránka ukazuje zbytek:
+V části **Sítě Wi-Fi v okolí** vyberete síť: klikněte na ni a napište heslo. Zámek znamená, že je potřeba heslo; heslo *známé* sítě počítač už má. **Rychlý panel** vpravo nahoře ukazuje stejné sítě. Dále tu najdete:
 
 - **název** počítače a **síťovou adresu** s kódem k naskenování telefonem;
 - známé sítě Wi-Fi: používá se první dostupná ze seznamu; lze je zapomenout nebo se připojit ke **skryté síti**;

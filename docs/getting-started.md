@@ -99,7 +99,7 @@ Good to know:
 - `ssid` works as another word for `name`.
 - The Pi joins networks with a normal home password (WPA2 or WPA3 Personal). Networks where you log in with a user name as well (at work or school, eduroam) and hidden networks are not supported by the file: use a cable or the Pi's own network instead.
 - Once the Pi has read the file, it **removes it**, also when joining did not work, because it holds your password. The network stays saved on the Pi.
-- The file is only read on a Pi that still needs Setup. After Setup, change Wi-Fi in the quick panel at the top right.
+- The file is only read on a Pi that still needs Setup. After Setup, change Wi-Fi in the quick panel at the top right, or in Settings → Network.
 - Did joining not work (a typo, the network out of reach)? Then the Pi opens its own network after a minute (step 4B), and you choose your network in Setup.
 
 ## 3. Start the Pi

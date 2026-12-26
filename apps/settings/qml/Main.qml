@@ -67,6 +67,7 @@ AppWindow {
     Connections { target: performance; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: printers; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: network; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
+    Connections { target: wifi; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: firewall; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: vpn; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: sharing; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
@@ -267,6 +268,7 @@ AppWindow {
         Behavior on opacity { NumberAnimation { duration: theme.normal } }
         Text {
             id: toastText
+            textFormat: Text.PlainText      // it can hold the name of a network or a file
             anchors.centerIn: parent
             width: Math.min(implicitWidth, parent.parent.width - 116)
             wrapMode: Text.WordWrap

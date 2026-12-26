@@ -91,7 +91,7 @@ Nie ma na liście? Sprawdź, czy drukarka jest włączona i podłączona przez U
 
 ## Sieć
 <!-- pages: network -->
-Wi-Fi wybierasz w **panelu szybkim** u góry po prawej. Ta strona pokazuje resztę:
+W części **Sieci Wi-Fi w pobliżu** wybierasz sieć: kliknij ją i wpisz hasło. Kłódka oznacza, że potrzebne jest hasło; hasło sieci *znanej* komputer już ma. **Panel szybki** u góry po prawej pokazuje te same sieci. Poza tym znajdziesz tu:
 
 - **nazwę** komputera i **adres sieciowy**, z kodem do zeskanowania telefonem;
 - znane sieci Wi-Fi: używana jest pierwsza dostępna z listy; możesz je zapomnieć lub dołączyć do **ukrytej sieci**;

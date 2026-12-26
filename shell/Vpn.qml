@@ -19,7 +19,7 @@ Singleton {
     Process {
         id: watch
         running: root.simulated === ""
-        command: ["nmcli", "monitor"]
+        command: ["setpriv", "--pdeathsig", "TERM", "nmcli", "monitor"]      // it ends with the shell, also when that is killed
         stdout: SplitParser { onRead: soon.restart() }
         onExited: again.start()
     }

@@ -91,7 +91,7 @@ Staat hij er niet bij? Kijk of de printer aan staat, en met USB of op hetzelfde 
 
 ## Netwerk
 <!-- pages: network -->
-Een wifi-netwerk kies je in het **snelpaneel** rechtsboven in beeld. Deze pagina toont de rest:
+Onder **Wifi-netwerken in de buurt** kies je een netwerk: klik erop en typ het wachtwoord. Een slotje betekent dat er een wachtwoord nodig is; van een netwerk dat *bekend* is, heeft de computer dat nog. Het **snelpaneel** rechtsboven in beeld toont dezelfde netwerken. Verder vind je hier:
 
 - de **naam** van de computer en zijn **adres**, met een code die je met je telefoon kunt scannen;
 - de wifi-netwerken die de computer kent: het eerste uit de lijst dat in de buurt is, wordt gebruikt; je kunt ze vergeten, of verbinden met een **verborgen netwerk**;

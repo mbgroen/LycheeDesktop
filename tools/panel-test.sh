@@ -48,6 +48,9 @@ timeout -k 5 130 dbus-run-session -- bash -c '
   for p in $(pgrep -f "[q]s -p $code/shell|[s]wayidle|bin-$SIZE/[o]rca"); do
       grep -qz "^XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR$" /proc/$p/environ 2>/dev/null && kill $p
   done
+  sleep 1; left=0
+  for p in $(pgrep -x nmcli); do grep -qz "^XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR$" /proc/$p/environ 2>/dev/null && { left=$((left + 1)); kill $p; }; done
+  if [ $left = 0 ]; then echo "ok   nothing of the shell keeps running"; else echo "FAIL nothing of the shell keeps running: $left nmcli"; echo 1 > $out/status; fi >> $out/result.txt
   kill $labwc' >/dev/null 2>&1 </dev/null
 sed "s/^/$SIZE  /" $out/result.txt
 sed "s/\x1b\[[0-9;]*m//g" $out/shell.log 2>/dev/null | grep -E "\.qml:[0-9]+" | grep -vE "portal|pipewire" | sort | uniq -c | head
