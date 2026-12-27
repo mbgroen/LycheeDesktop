@@ -27,7 +27,7 @@ step() { echo; echo "==> $* ($(date +%H:%M:%S))"; }
 step "Tools"
 apt-get update -qq
 DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends live-build debootstrap ca-certificates \
-    squashfs-tools xorriso isolinux syslinux-common mtools dosfstools grub-common librsvg2-bin python3 file cpio rsync >/dev/null
+    squashfs-tools qt6-l10n-tools xorriso isolinux syslinux-common mtools dosfstools grub-common librsvg2-bin python3 file cpio rsync >/dev/null
 
 version="$(dpkg-deb -f "$deb" Version | sed -E 's/~~rc([0-9]+)/-rc.\1/' | cut -d~ -f1)"   # 1.12.0, or 1.12.0-rc.1
 # Not in the output folder: that can be on a disk of the Mac, without devices and owners
@@ -60,6 +60,11 @@ cp -R "$src/installer/live/." "$files/"
 mkdir -p "$files/etc/calamares/branding" "$files/tmp/lychee"
 cp -R "$src/installer/calamares/settings.conf" "$src/installer/calamares/modules" "$files/etc/calamares/"
 cp -R look/branding/lychee "$files/etc/calamares/branding/"
+# The sentences that Calamares has no translation for (it looks here after its own)
+mkdir -p "$files/etc/calamares/branding/lychee/lang"
+for ts in "$src"/installer/i18n/*.ts; do
+    /usr/lib/qt6/bin/lrelease -silent "$ts" -qm "$files/etc/calamares/branding/lychee/lang/$(basename "$ts" .ts).qm"
+done
 find "$files" \( -name __pycache__ -o -name .DS_Store \) -prune -exec rm -rf {} +
 chmod -R go-w,a+rX "$files"
 (cd "$files" && find usr etc -type f ! -path 'usr/share/lychee-installer/*') > "$work/list"

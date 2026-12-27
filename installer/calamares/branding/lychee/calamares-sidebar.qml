@@ -31,6 +31,11 @@ Rectangle {
     // The language chosen on the first page
     property string language: Qt.locale().name.substring(0, 2)
     Connections { target: ViewManager; function onCurrentStepChanged() { root.language = Qt.locale().name.substring(0, 2); } }
+    // Nothing tells that another language is chosen on the first page: look while it shows
+    Timer {
+        interval: 300; repeat: true; running: ViewManager.currentStepIndex === 0
+        onTriggered: root.language = Qt.locale().name.substring(0, 2)
+    }
 
     Image {
         id: logo

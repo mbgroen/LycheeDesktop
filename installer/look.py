@@ -19,6 +19,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 INK = "#1C2033"      # the text of Theme.qml in a light theme
+TERMINAL = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="@INK@" stroke-width="1.8" '
+            'stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M7 9l3 3-3 3M13 15h4"/></svg>')
 
 
 def mix(a, b, p):
@@ -93,6 +95,8 @@ def main():
             file.write_text(text)
     logo = (REPO / "branding/lychee.svg").read_text()
     png(logo, out / "branding/lychee/logo.png", "-w", "256", "-h", "256")
+    # The button that shows the log: with an icon, Calamares leaves out its English words
+    png(TERMINAL.replace("@INK@", INK), out / "branding/lychee/utilities-log-viewer", "-w", "32", "-h", "32")
     png(landscape(theme, 1000, 420, 28), out / "branding/lychee/welcome.png")
     # The start menu of the stick looks like that of the disk, and tells its version
     shutil.copytree(REPO / "boot/grub", out / "boot/live-theme", ignore=shutil.ignore_patterns("*.cfg", "06_lychee"))
