@@ -76,5 +76,17 @@
   "App of the week": "Application de la semaine",
   "Open %1": "Ouvrir %1",
   "Install %1": "Installer %1",
-  "Every day, in the background. The bootloader is only updated when you choose Update all.": "Chaque jour, en arrière-plan. Le chargeur d’amorçage n’est mis à jour qu’avec Tout mettre à jour."
+  "Every day, in the background. The bootloader is only updated when you choose Update all.": "Chaque jour, en arrière-plan. Le chargeur d’amorçage n’est mis à jour qu’avec Tout mettre à jour.",
+  "Code editor for programming, from Microsoft": "Éditeur de code pour programmer, de Microsoft",
+  "A powerful editor for programming in Python, C, JavaScript and many other languages, with extensions, a terminal and Git built in.": "Un éditeur puissant pour programmer en Python, C, JavaScript et bien d’autres langages, avec des extensions, un terminal et Git intégrés.",
+  "Put an operating system on an SD card or USB drive": "Installer un système d’exploitation sur une carte SD ou une clé USB",
+  "Choose an operating system, choose the card or drive, and Imager writes it for you. It can also set the user, Wi-Fi and SSH beforehand.": "Choisissez un système d’exploitation, puis la carte ou le disque, et Imager l’écrit pour vous. Il peut aussi configurer à l’avance l’utilisateur, le Wi-Fi et SSH.",
+  "Programming with blocks, for children and beginners": "Programmer avec des blocs, pour les enfants et les débutants",
+  "Make stories, games and animations by snapping blocks together. On the Raspberry Pi, Scratch can also use the GPIO pins.": "Créez des histoires, des jeux et des animations en assemblant des blocs. Sur le Raspberry Pi, Scratch peut aussi utiliser les broches GPIO.",
+  "Connect to other computers, over VNC, RDP, SSH and more": "Se connecter à d’autres ordinateurs, par VNC, RDP, SSH et plus",
+  "One list of all your computers: their screen over VNC, RDP or SPICE, a terminal and files over SSH, and serial consoles. Phosphor finds the computers on your network.": "Une seule liste de tous vos ordinateurs : leur écran par VNC, RDP ou SPICE, un terminal et les fichiers par SSH, et les consoles série. Phosphor trouve les ordinateurs de votre réseau.",
+  "See and control another computer": "Voir et contrôler un autre ordinateur",
+  "RealVNC Viewer shows the screen of another computer and lets you use it with your own mouse and keyboard.": "RealVNC Viewer affiche l’écran d’un autre ordinateur et vous permet de l’utiliser avec votre souris et votre clavier.",
+  "Web browser from Mozilla": "Navigateur web de Mozilla",
+  "The Firefox web browser, built by Raspberry Pi.": "Le navigateur web Firefox, compilé par Raspberry Pi."
 }

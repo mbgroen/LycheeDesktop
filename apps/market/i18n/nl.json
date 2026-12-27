@@ -76,5 +76,17 @@
   "App of the week": "App van de week",
   "Open %1": "%1 openen",
   "Install %1": "%1 installeren",
-  "Every day, in the background. The bootloader is only updated when you choose Update all.": "Elke dag, op de achtergrond. De bootloader wordt alleen bijgewerkt als je Alles bijwerken kiest."
+  "Every day, in the background. The bootloader is only updated when you choose Update all.": "Elke dag, op de achtergrond. De bootloader wordt alleen bijgewerkt als je Alles bijwerken kiest.",
+  "Code editor for programming, from Microsoft": "Code-editor om te programmeren, van Microsoft",
+  "A powerful editor for programming in Python, C, JavaScript and many other languages, with extensions, a terminal and Git built in.": "Een krachtige editor om te programmeren in Python, C, JavaScript en veel andere talen, met extensies, een terminal en Git ingebouwd.",
+  "Put an operating system on an SD card or USB drive": "Een besturingssysteem op een SD-kaart of USB-schijf zetten",
+  "Choose an operating system, choose the card or drive, and Imager writes it for you. It can also set the user, Wi-Fi and SSH beforehand.": "Kies een besturingssysteem, kies de kaart of schijf, en Imager schrijft het voor je. Het kan ook vooraf de gebruiker, wifi en SSH instellen.",
+  "Programming with blocks, for children and beginners": "Programmeren met blokken, voor kinderen en beginners",
+  "Make stories, games and animations by snapping blocks together. On the Raspberry Pi, Scratch can also use the GPIO pins.": "Maak verhalen, spellen en animaties door blokken aan elkaar te klikken. Op de Raspberry Pi kan Scratch ook de GPIO-pinnen gebruiken.",
+  "Connect to other computers, over VNC, RDP, SSH and more": "Verbind met andere computers, via VNC, RDP, SSH en meer",
+  "One list of all your computers: their screen over VNC, RDP or SPICE, a terminal and files over SSH, and serial consoles. Phosphor finds the computers on your network.": "Eén lijst met al je computers: hun scherm via VNC, RDP of SPICE, een terminal en bestanden via SSH, en seriële consoles. Phosphor vindt de computers in je netwerk.",
+  "See and control another computer": "Een andere computer zien en bedienen",
+  "RealVNC Viewer shows the screen of another computer and lets you use it with your own mouse and keyboard.": "RealVNC Viewer toont het scherm van een andere computer en laat je die gebruiken met je eigen muis en toetsenbord.",
+  "Web browser from Mozilla": "Webbrowser van Mozilla",
+  "The Firefox web browser, built by Raspberry Pi.": "De webbrowser Firefox, gebouwd door Raspberry Pi."
 }

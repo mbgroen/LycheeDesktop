@@ -1,0 +1,61 @@
+# Looks every day whether Phosphor has a new release, and puts its packages in
+# the package source, so computers get it with their updates. Lychee itself is
+# not built again: that is package-repository.yml, on a push to main.
+name: Phosphor in the package repository
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: package-repository
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main          # a schedule runs from develop
+          fetch-depth: 1
+
+      - name: Fetch the current package repository
+        run: |
+          git fetch --depth 1 origin gh-pages
+          git worktree add site origin/gh-pages
+
+      - name: Get Phosphor
+        id: phosphor
+        run: |
+          result="$(sh packaging/phosphor.sh site)"
+          echo "state=$(echo "$result" | tail -1)" >> "$GITHUB_OUTPUT"
+
+      - name: Sign and build the package repository
+        if: steps.phosphor.outputs.state == 'new'
+        env:
+          LYCHEE_APT_KEY: ${{ secrets.LYCHEE_APT_KEY }}
+        run: |
+          command -v apt-ftparchive >/dev/null || sudo apt-get install -y -qq apt-utils
+          export GNUPGHOME="$(mktemp -d)"
+          printf '%s\n' "$LYCHEE_APT_KEY" | gpg --batch --import
+          sh packaging/repository.sh site
+          rm -rf "$GNUPGHOME"
+
+      - name: Publish
+        if: steps.phosphor.outputs.state == 'new'
+        run: |
+          cd site
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Package repository: $(ls apt/pool/main/p/phosphor | sort -V | tail -1)"
+          for attempt in 1 2 3 4 5; do
+            git push origin HEAD:gh-pages && exit 0
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              pull -q --rebase origin gh-pages
+          done
+          exit 1

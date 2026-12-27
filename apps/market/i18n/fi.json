@@ -76,5 +76,17 @@
   "App of the week": "Viikon sovellus",
   "Open %1": "Avaa %1",
   "Install %1": "Asenna %1",
-  "Every day, in the background. The bootloader is only updated when you choose Update all.": "Joka päivä taustalla. Käynnistyslatain päivitetään vain valinnalla Päivitä kaikki."
+  "Every day, in the background. The bootloader is only updated when you choose Update all.": "Joka päivä taustalla. Käynnistyslatain päivitetään vain valinnalla Päivitä kaikki.",
+  "Code editor for programming, from Microsoft": "Microsoftin koodieditori ohjelmointiin",
+  "A powerful editor for programming in Python, C, JavaScript and many other languages, with extensions, a terminal and Git built in.": "Tehokas editori ohjelmointiin Pythonilla, C:llä, JavaScriptillä ja monilla muilla kielillä. Mukana laajennukset, pääte ja Git.",
+  "Put an operating system on an SD card or USB drive": "Kirjoita käyttöjärjestelmä SD-kortille tai USB-asemalle",
+  "Choose an operating system, choose the card or drive, and Imager writes it for you. It can also set the user, Wi-Fi and SSH beforehand.": "Valitse käyttöjärjestelmä ja kortti tai asema, niin Imager kirjoittaa sen puolestasi. Se voi myös määrittää käyttäjän, Wi-Fin ja SSH:n etukäteen.",
+  "Programming with blocks, for children and beginners": "Ohjelmointia palikoilla lapsille ja aloittelijoille",
+  "Make stories, games and animations by snapping blocks together. On the Raspberry Pi, Scratch can also use the GPIO pins.": "Tee tarinoita, pelejä ja animaatioita liittämällä palikoita yhteen. Raspberry Pi -tietokoneella Scratch voi käyttää myös GPIO-nastoja.",
+  "Connect to other computers, over VNC, RDP, SSH and more": "Yhdistä muihin tietokoneisiin: VNC, RDP, SSH ja muut",
+  "One list of all your computers: their screen over VNC, RDP or SPICE, a terminal and files over SSH, and serial consoles. Phosphor finds the computers on your network.": "Yksi luettelo kaikista tietokoneistasi: niiden näyttö VNC:llä, RDP:llä tai SPICEllä, pääte ja tiedostot SSH:lla sekä sarjakonsolit. Phosphor löytää verkkosi tietokoneet.",
+  "See and control another computer": "Näe ja hallitse toista tietokonetta",
+  "RealVNC Viewer shows the screen of another computer and lets you use it with your own mouse and keyboard.": "RealVNC Viewer näyttää toisen tietokoneen näytön, ja voit käyttää sitä omalla hiirelläsi ja näppäimistölläsi.",
+  "Web browser from Mozilla": "Mozillan verkkoselain",
+  "The Firefox web browser, built by Raspberry Pi.": "Firefox-verkkoselain, Raspberry Pin kääntämä."
 }

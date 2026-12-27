@@ -115,6 +115,7 @@ The numbered items (10 was split into 13 to 17):
 | 42 | **Fix: `sudo` cannot resolve the computer's name** | A PC installed from the USB stick had no line for its name in `/etc/hosts`: `live-build` dropped what the build wrote there. The stick now has the file among its own files, and installed computers get the line with the update (`lychee-config fix_hosts`). Tested in a pretend system and a container; the installed stick is checked by the GitHub run of the pull request | 2.0.0-rc.5 |
 | 43 | **Nemo as Files** | Nemo in the place of PCManFM: two folders next to each other, tabs, a tree, packing and unpacking, in the look of our own apps, light and dark (design: §3.5). Folders, the Wastebasket, drives and other apps open in it; a Dock with PCManFM shows Nemo. The switch *Wastebasket in Files* is gone, since Nemo always shows it. GNOME Disks stays out. Every way to update brings Nemo (dry runs on the Pi), except `apt-get upgrade`, which waits as before. Tried on the real screen of a Pi 5, with a USB stick and dragging between two folders. Still to do by hand: a Pi 3 or 4, and the PC | 2.0.0 |
 | 44 | **Horizon** | The look and use of everything renewed, in twelve parts ([below](#the-redesign-horizon)) | 2.0.0 |
+| 45 | **Phosphor in Market** | Phosphor, our own app for connecting to other computers (VNC, RDP, SPICE, SSH, serial), is recommended in Market; our package repository passes on the packages of its releases, checked against its signature | 2.1.0 |
 
 #### The redesign: Horizon
 
