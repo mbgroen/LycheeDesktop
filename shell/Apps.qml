@@ -61,8 +61,23 @@ Singleton {
         target: DesktopEntries.applications
         function onValuesChanged() { missingSoon.restart(); }
     }
-    Timer { id: missingSoon; interval: 500; onTriggered: missingCheck.running = true }
-    Component.onCompleted: missingCheck.running = true
+    Timer { id: missingSoon; interval: 500; onTriggered: { missingCheck.running = true; iconCheck.running = true; } }
+    Component.onCompleted: { missingCheck.running = true; iconCheck.running = true; }
+
+    // The icon files of apps, by icon name, for apps installed after the shell
+    // started: Qt does not see their icons until the next login (AppIcon)
+    property var iconFiles: ({})
+    Process {
+        id: iconCheck
+        command: ["python3", Theme.lycheeDir + "/session/lychee-app-icons"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const found = {};    // QML has no Object.fromEntries
+                for (const line of text.split("\n")) if (line !== "") found[line.split("\t")[0]] = line.split("\t")[1];
+                root.iconFiles = found;
+            }
+        }
+    }
 
     // The standard apps in the Dock, in this order.
     // For code: Visual Studio Code when it is installed, otherwise Geany (lighter, always there).
@@ -153,6 +168,14 @@ Singleton {
     // matches a window of "mousepad"; appId is the window's own id, if known.
     function idsFor(desktopId, appId) {
         return [appId, desktopId, desktopId.split(".").pop()].filter(x => x).map(x => x.toLowerCase());
+    }
+
+    // A colour for an app without an icon of its own: always the same one for the same app
+    readonly property var spare: ["#4F7BD9", "#C9822B", "#2B8C8C", "#6A6FD8", "#A9744F", "#3F8F5F", "#C9506E", "#2F8FB8"]
+    function spareTint(key) {
+        let sum = 0;
+        for (let i = 0; i < key.length; i++) sum = (sum * 31 + key.charCodeAt(i)) % 100003;
+        return spare[sum % spare.length];
     }
 
     function tintFor(id) {

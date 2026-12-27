@@ -1,0 +1,51 @@
+#!/usr/bin/python3
+"""Print every app icon on this computer as "name<tab>file", one per name.
+
+The shell asks Qt for an app's icon, but Qt remembers the icon folders as they
+were when the shell started: an app installed after that has no icon until the
+next login. For those, the shell takes the file from this list (Apps.qml).
+"""
+import os
+import re
+from pathlib import Path
+
+
+def data_dirs():
+    home = os.environ.get("XDG_DATA_HOME") or str(Path.home() / ".local/share")
+    dirs = [home] + (os.environ.get("XDG_DATA_DIRS") or "/usr/local/share:/usr/share").split(":")
+    return list(dict.fromkeys(os.path.expanduser(d) for d in dirs + ["/usr/share"] if d))
+
+
+def size(folder):
+    """How good the pictures in a size folder of hicolor are: drawings first, then the largest."""
+    if folder == "scalable":
+        return 100000
+    found = re.match(r"(\d+)x\d+", folder)
+    return int(found.group(1)) if found else 0
+
+
+def icons():
+    found = {}
+    dirs = data_dirs()
+    for d in dirs:
+        theme = Path(d) / "icons/hicolor"
+        if not theme.is_dir():
+            continue
+        for folder in sorted(os.listdir(theme), key=size, reverse=True):
+            apps = theme / folder / "apps"
+            if apps.is_dir():
+                for path in sorted(apps.iterdir()):
+                    if path.suffix in (".svg", ".png"):
+                        found.setdefault(path.stem, path)
+    for d in dirs:
+        pixmaps = Path(d) / "pixmaps"
+        if pixmaps.is_dir():
+            for path in sorted(pixmaps.iterdir()):
+                if path.suffix in (".svg", ".png", ".xpm"):
+                    found.setdefault(path.stem, path)
+    return found
+
+
+if __name__ == "__main__":
+    for name, path in icons().items():
+        print(f"{name}\t{path}")
