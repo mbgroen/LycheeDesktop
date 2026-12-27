@@ -25,15 +25,15 @@
   },
   "os_list": [
     {
-      "name": "Lychee Desktop 2.0.0",
+      "name": "Lychee Desktop 2.0.1",
       "description": "A cheerful, simple desktop on Raspberry Pi OS Lite (64-bit), for the Pi 4 and newer",
       "icon": "https://mbgroen.github.io/LycheeDesktop/imager.svg",
       "website": "https://github.com/mbgroen/LycheeDesktop",
-      "url": "https://github.com/mbgroen/LycheeDesktop/releases/download/v2.0.0/lychee-desktop-2.0.0-20261226-arm64.img.zst",
-      "release_date": "2026-12-26",
-      "extract_size": 7827644416,
-      "extract_sha256": "071d26d911f54968785cb8a2fe87821bce246aa17e4b0b32ab7f488ba25f4167",
-      "image_download_size": 1538875169,
+      "url": "https://github.com/mbgroen/LycheeDesktop/releases/download/v2.0.1/lychee-desktop-2.0.1-20261227-arm64.img.zst",
+      "release_date": "2026-12-27",
+      "extract_size": 7827648512,
+      "extract_sha256": "3521cee6132882b940e7e0545b5bbc7d5f50b9fd097c75693da5004ec6f22494",
+      "image_download_size": 1539262334,
       "init_format": "cloudinit-rpi",
       "devices": [
         "pi5-64bit",
