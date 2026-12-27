@@ -5,7 +5,7 @@ import "file:///usr/share/lychee/shell" as Lychee
 // after another, what comes next. Calamares calls onActivate and onLeave.
 Item {
     id: root
-    function onActivate() { change.running = true; }
+    function onActivate() { code = Qt.locale().name; page = 0; change.running = true; }
     function onLeave() { change.running = false; }
 
     // per language; English when there is none
@@ -81,7 +81,9 @@ Item {
             ["Inställningen hjälper dig igång", "Du väljer språk, tangentbord, wifi och tema och skapar ditt eget konto."]
         ]
     })
-    readonly property var texts: all[Qt.locale().name] ?? all[Qt.locale().name.split("_")[0]] ?? all.en
+    // Read again in onActivate: this is made before the language is chosen
+    property string code: "en"
+    readonly property var texts: all[code] ?? all[code.split("_")[0]] ?? all.en
     property int page: 0
     Timer { id: change; interval: 12000; repeat: true; onTriggered: root.page = (root.page + 1) % root.texts.length }
 
