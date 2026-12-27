@@ -132,6 +132,7 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/desktop-icons-test.sh` tests placing the desktop icons: the places on this Mac
   (`desktop-layout-test.js`), then dragging with a pretend mouse off-screen on the Pi.
 - `tools/files-test.sh` tests Files (Nemo) off-screen (half a minute); where Nemo is not installed it is unpacked for the test. Keys in it with `wtype` are untested: let the user try them.
+- `tools/app-icons-test.sh` installs a pretend app while the shell runs, off-screen on the Pi: its icon must show at once.
 - `tools/terminal-test.py` tests the colours of the Terminal and the Chromium look of a new profile (this Mac); `tools/look.sh fc…` pictures Files, Chromium and the Terminal.
 - `tools/keys-test.sh` tests the laptop keys and touchpad settings off-screen (`ON=docker`: also the key bindings, with `wtype`).
 - `tools/windows-test.sh [snap|desktop]` tests the shortcuts for windows (halves, quarters, Show the desktop) off-screen, the same on labwc 0.8.3 (`ON=pc` or
