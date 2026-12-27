@@ -27,33 +27,6 @@ Description: basic apps for Lychee Desktop
 
 Package: lychee-apps
 Architecture: all
-Version: 2.0.0~~rc1~202612250001.af7d18d
-Priority: optional
-Section: metapackages
-Maintainer: Lychee Desktop <46729648+mbgroen@users.noreply.github.com>
-Installed-Size: 24
-Recommends: chromium,
- rpi-chromium-mods,
- mousepad,
- vlc,
- geany | code
-Filename: pool/main/l/lychee-desktop/lychee-apps_2.0.0~~rc1~202612250001.af7d18d_all.deb
-Size: 1632
-MD5sum: cda5db709de1fc486dd95c8c5764d69a
-SHA1: 7ba7c511e9706c6996bf96e8a3b9a6ba641c79a3
-SHA256: 69a19ff07ce7729af8b80ec7c51cec48635821878ab2022d370873d6a1bddf0e
-SHA512: 1e014841bbff50f2c29caa9f222604581f1eeca059cd1dadd5ede7e8d0e25f9ec6e29edbc3e2260de24922b5dd49c3f60757c37c843afe46821af07334d6e381
-Homepage: https://github.com/mbgroen/LycheeDesktop
-Description: basic apps for Lychee Desktop
- The web browser (Chromium), text editor (Mousepad), media player (VLC) and
- code editor (Geany, or Visual Studio Code) that Lychee Desktop comes with.
- Files and the terminal come with the desktop itself.
- .
- This package holds nothing itself. The apps are recommendations, so each one
- can be removed without taking the others away.
-
-Package: lychee-apps
-Architecture: all
 Version: 2.0.0~~rc2~202612250946.648a40d
 Priority: optional
 Section: metapackages
@@ -124,6 +97,33 @@ MD5sum: d15c560c6a2a962b281081836757f2f9
 SHA1: 3f991092800a9a2651255c3725aad25bc98cf12b
 SHA256: a614bcbde00d0f7d25781654fcc28eb13f325b216faa72cf98270eef9e26cad7
 SHA512: 7e9731d84c1bd71e96c45dab82f187fdc76c877204dbd0a9c84625054ee0e3d7940f490dea983d851a98ce7eafb7083174a0952836ea5bb8d271cbec4ccc21c3
+Homepage: https://github.com/mbgroen/LycheeDesktop
+Description: basic apps for Lychee Desktop
+ The web browser (Chromium), text editor (Mousepad), media player (VLC) and
+ code editor (Geany, or Visual Studio Code) that Lychee Desktop comes with.
+ Files and the terminal come with the desktop itself.
+ .
+ This package holds nothing itself. The apps are recommendations, so each one
+ can be removed without taking the others away.
+
+Package: lychee-apps
+Architecture: all
+Version: 2.0.2~202612271010.9f1f1de
+Priority: optional
+Section: metapackages
+Maintainer: Lychee Desktop <46729648+mbgroen@users.noreply.github.com>
+Installed-Size: 24
+Recommends: chromium,
+ rpi-chromium-mods,
+ mousepad,
+ vlc,
+ geany | code
+Filename: pool/main/l/lychee-desktop/lychee-apps_2.0.2~202612271010.9f1f1de_all.deb
+Size: 1628
+MD5sum: fe37f993f5f55b2accc143cc8d9489a6
+SHA1: 58c5dc5bebd80828c6b32d5f3316b23b6231552f
+SHA256: 95b75e5fe9b8c394f6e951646174571c05e1c3d689ee76d392414a4465f70588
+SHA512: 54452fc685170a27a1a16f8fc6e7bde7e3d7aedb71c4b154a2873831ce223bcc6d7f397a28bd28b67885c926335639e08f8e93629222c9750cd6b9ca37aa9f67
 Homepage: https://github.com/mbgroen/LycheeDesktop
 Description: basic apps for Lychee Desktop
  The web browser (Chromium), text editor (Mousepad), media player (VLC) and
@@ -222,102 +222,6 @@ MD5sum: 63a60777f1f73af0a602367d60ddb733
 SHA1: 709fa1efc07dfc9b6b67bff4ed4ceec8b6469b5b
 SHA256: a7f38dcbf0e339e65dc409d93776567e4da78dbe586e968e6e13c34aa2535234
 SHA512: 894450cd9e50dada4e49dbea14cfe4f80292d36f5cd203960ec1edc1dcee997db88653c9d9af52611a048693e1ae6d77f5f5a8a3d30783178f44041ac3f5d441
-Homepage: https://github.com/mbgroen/LycheeDesktop
-Description: Lychee Desktop, a playful desktop for Raspberry Pi OS Lite and Debian
- A desktop for the Raspberry Pi 4 and newer, and for PCs (beta): the labwc window manager with
- Lychee Shell (top bar, Dock, Compass, quick panel and notifications),
- five colour themes for the shell, window frames and apps, and apps of its
- own: Settings, Market, Music, Backup and Drives. The package lychee-pi adds what only a
- Raspberry Pi has, lychee-pc what a PC needs.
- .
- Made for Raspberry Pi OS Lite and for Debian 13 without a desktop: it brings
- what it needs, becomes the desktop of the computer and starts after the next restart.
-
-Package: lychee-desktop
-Architecture: all
-Version: 2.0.0~~rc1~202612250001.af7d18d
-Priority: optional
-Section: x11
-Maintainer: Lychee Desktop <46729648+mbgroen@users.noreply.github.com>
-Installed-Size: 6412
-Depends: lychee-pi (= 2.0.0~~rc1~202612250001.af7d18d) | lychee-pc (= 2.0.0~~rc1~202612250001.af7d18d),
- quickshell (>= 0.3),
- labwc,
- xwayland,
- x11-xserver-utils,
- kanshi,
- wlr-randr,
- swayidle,
- wlopm,
- lxsession,
- qt5ct,
- qt6ct,
- wayvnc,
- lightdm,
- sudo,
- rsync,
- libglib2.0-bin,
- libnotify-bin,
- xdg-user-dirs,
- xdg-utils,
- xdg-desktop-portal-gtk,
- shared-mime-info,
- upower,
- udisks2,
- dosfstools,
- e2fsprogs,
- fdisk,
- exfatprogs,
- network-manager,
- bluez,
- brightness-udev,
- wireplumber,
- pipewire-pulse,
- pulseaudio-utils,
- sound-theme-freedesktop,
- qrencode,
- grim,
- fonts-inter,
- fonts-dejavu-core,
- python3,
- python3-pyside6.qtquick,
- python3-pyside6.qtqml,
- python3-pyside6.qtgui,
- python3-gi,
- gir1.2-gstreamer-1.0,
- gstreamer1.0-plugins-base,
- gstreamer1.0-plugins-good,
- gstreamer1.0-pipewire,
- python3-mutagen,
- gir1.2-lightdm-1,
- appstream,
- python3-yaml
-Recommends: gstreamer1.0-libav,
- gstreamer1.0-plugins-bad,
- cups,
- cups-client,
- cups-ipp-utils,
- avahi-daemon,
- nftables,
- ipp-usb,
- geary,
- gnome-calendar,
- wvkbd,
- lychee-apps
-Suggests: network-manager-openvpn,
- chromium,
- rpi-chromium-mods,
- mousepad,
- vlc,
- geany | code
-Breaks: lychee-pi (<< 1.21.0~~)
-Replaces: lychee-pi (<< 1.21.0~~)
-Filename: pool/main/l/lychee-desktop/lychee-desktop_2.0.0~~rc1~202612250001.af7d18d_all.deb
-Size: 2273336
-MD5sum: 8607d2473fb25219390df3e020c62a90
-SHA1: b7dad1b58b350493aecccf08b1c07de0f33a1214
-SHA256: e581267f2a2b3d3127cbb5ea84bb0a26bf36b119bc9f28d3d1987bc607e46a84
-SHA512: 58245109a730f93ba2072c831e27ed63b0010fae2ac964ca76c73caa805e18f718d0d1d5189e030e58c84601a5f6a2dd56d4037da4f1b2ad0d77614132cc9b4b
 Homepage: https://github.com/mbgroen/LycheeDesktop
 Description: Lychee Desktop, a playful desktop for Raspberry Pi OS Lite and Debian
  A desktop for the Raspberry Pi 4 and newer, and for PCs (beta): the labwc window manager with
@@ -625,6 +529,106 @@ Description: Lychee Desktop, a playful desktop for Raspberry Pi OS Lite and Debi
  Made for Raspberry Pi OS Lite and for Debian 13 without a desktop: it brings
  what it needs, becomes the desktop of the computer and starts after the next restart.
 
+Package: lychee-desktop
+Architecture: all
+Version: 2.0.2~202612271010.9f1f1de
+Priority: optional
+Section: x11
+Maintainer: Lychee Desktop <46729648+mbgroen@users.noreply.github.com>
+Installed-Size: 7144
+Provides: gnome-disk-utility, yelp, inxi
+Depends: lychee-pi (= 2.0.2~202612271010.9f1f1de) | lychee-pc (= 2.0.2~202612271010.9f1f1de),
+ quickshell (>= 0.3),
+ labwc,
+ xwayland,
+ x11-xserver-utils,
+ kanshi,
+ wlr-randr,
+ swayidle,
+ wlopm,
+ lxsession,
+ qt5ct,
+ qt6ct,
+ wayvnc,
+ lightdm,
+ sudo,
+ rsync,
+ libglib2.0-bin,
+ libnotify-bin,
+ xdg-user-dirs,
+ xdg-utils,
+ xdg-desktop-portal-gtk,
+ shared-mime-info,
+ upower,
+ udisks2,
+ dosfstools,
+ e2fsprogs,
+ fdisk,
+ exfatprogs,
+ network-manager,
+ bluez,
+ brightness-udev,
+ wireplumber,
+ pipewire-pulse,
+ pulseaudio-utils,
+ sound-theme-freedesktop,
+ qrencode,
+ grim,
+ fonts-inter,
+ fonts-dejavu-core,
+ python3,
+ python3-pyside6.qtquick,
+ python3-pyside6.qtqml,
+ python3-pyside6.qtgui,
+ python3-gi,
+ gir1.2-gstreamer-1.0,
+ gstreamer1.0-plugins-base,
+ gstreamer1.0-plugins-good,
+ gstreamer1.0-pipewire,
+ python3-mutagen,
+ gir1.2-lightdm-1,
+ appstream,
+ python3-yaml,
+ nemo,
+ nemo-fileroller,
+ cinnamon-l10n
+Recommends: gstreamer1.0-libav,
+ gstreamer1.0-plugins-bad,
+ cups,
+ cups-client,
+ cups-ipp-utils,
+ avahi-daemon,
+ nftables,
+ ipp-usb,
+ geary,
+ gnome-calendar,
+ wvkbd,
+ lychee-apps
+Suggests: network-manager-openvpn,
+ chromium,
+ rpi-chromium-mods,
+ mousepad,
+ vlc,
+ geany | code
+Breaks: lychee-pi (<< 1.21.0~~)
+Replaces: lychee-pi (<< 1.21.0~~)
+Filename: pool/main/l/lychee-desktop/lychee-desktop_2.0.2~202612271010.9f1f1de_all.deb
+Size: 2688004
+MD5sum: 475a564e37da5b0b3233d5949117cb40
+SHA1: d4639e5c5698adf92daac7ae239811652995b843
+SHA256: 226931346c8a55ec1edf248eeda036a4fa9ccc35208544dfaba460a0daeb0b51
+SHA512: 8ba1555744e620cb0ea9c41afcc281f70031ad7104b16eb7174f92051ff429037a445024365d3648834b4e46ba0ecc3042f324f24383eecfba601645707992f3
+Homepage: https://github.com/mbgroen/LycheeDesktop
+Description: Lychee Desktop, a playful desktop for Raspberry Pi OS Lite and Debian
+ A desktop for the Raspberry Pi 4 and newer, and for PCs (beta): the labwc window manager with
+ Lychee Shell (top bar, Dock, Compass, quick panel and notifications),
+ five colour themes for the shell, window frames and apps, and apps of its
+ own: Settings, Market, Music, Backup and Drives. The package lychee-pi adds what only a
+ Raspberry Pi has, lychee-pc what a PC needs.
+ .
+ Made for Raspberry Pi OS Lite and for Debian 13 without a desktop: it brings
+ what it needs, becomes the desktop of the computer and starts after the next restart.
+
 Package: lychee-pi
 Architecture: all
 Version: 2.0.0~202612262250.f0ffe65
@@ -656,46 +660,6 @@ MD5sum: e08400d43631bfbf7c609024d2e689b5
 SHA1: f4f55845f139020252d1c0a26f291b369db40a80
 SHA256: 6ba91c4ae61abe900a192b0806c378176382a06aea2d7ffa5fae0566eabd07fa
 SHA512: 1b421ea16ef8b11a1e57d3d0486e93f4abfe729105066df3c6642411d5bcf81500195bd95bef078b6482469d2c0940e6c9d4d16fceeb533cb91eb9555b71d14a
-Homepage: https://github.com/mbgroen/LycheeDesktop
-Description: Lychee Desktop on a Raspberry Pi
- What only a Raspberry Pi needs of Lychee Desktop: Pi Lab for the GPIO pins,
- Pi health (warnings about power and heat), and changing the boot order, the
- bootloader, config.txt and the interfaces. It
- also brings the packages of Raspberry Pi OS that the desktop uses.
- .
- Lychee Desktop brings this package along on a Raspberry Pi.
-
-Package: lychee-pi
-Architecture: all
-Version: 2.0.0~~rc1~202612250001.af7d18d
-Priority: optional
-Section: x11
-Maintainer: Lychee Desktop <46729648+mbgroen@users.noreply.github.com>
-Installed-Size: 952
-Depends: lychee-desktop (= 2.0.0~~rc1~202612250001.af7d18d),
- bluez-firmware,
- raspi-config-core,
- raspi-utils-core,
- python3-lgpio,
- rpd-common,
- pixtrix-theme,
- pixtrix-icons,
- rpd-wallpaper,
- rpd-wallpaper-trixie
-Recommends: rpi-connect,
- pi-bluetooth,
- rpicam-apps-core,
- pciutils,
- python3-smbus2,
- python3-gpiozero
-Breaks: lychee-desktop (<< 1.6.0~~)
-Replaces: lychee-desktop (<< 1.6.0~~)
-Filename: pool/main/l/lychee-desktop/lychee-pi_2.0.0~~rc1~202612250001.af7d18d_all.deb
-Size: 557976
-MD5sum: e087e9d137196bb760fce0fbdba7187a
-SHA1: ef8a00b3b8fa57123618d6be0463a85fab4700ac
-SHA256: 8452c3d813b6130b514a5f0cff796a67f6c38f0faed2b5a45973814170aac0c1
-SHA512: 1f3e85371ac32e558c55a894b9ea5ef76322858769cef40eb5d7dc8d4a849e67e528a5bffdd71aa484917753f07f61e526486c08154e6a4795fd59b805f0cf4f
 Homepage: https://github.com/mbgroen/LycheeDesktop
 Description: Lychee Desktop on a Raspberry Pi
  What only a Raspberry Pi needs of Lychee Desktop: Pi Lab for the GPIO pins,
@@ -816,6 +780,46 @@ MD5sum: 3c42d215dd7b302b995d38ee7b3bceb6
 SHA1: 93ced3ed99ee9718b573e65fa05b3926abc4a3ef
 SHA256: de3c50d72db7cb89497dda56717e24ff9d83f3575ecba3e26ff08e07ee21ad01
 SHA512: d6743fa690740160c6fc8983eb769499ba8229e52b2f6fc55bec3a3c989d4597b17279b18167038e60c4948c34eaddd5b7b914f368000f9aba6eb94ccd00af75
+Homepage: https://github.com/mbgroen/LycheeDesktop
+Description: Lychee Desktop on a Raspberry Pi
+ What only a Raspberry Pi needs of Lychee Desktop: Pi Lab for the GPIO pins,
+ Pi health (warnings about power and heat), and changing the boot order, the
+ bootloader, config.txt and the interfaces. It
+ also brings the packages of Raspberry Pi OS that the desktop uses.
+ .
+ Lychee Desktop brings this package along on a Raspberry Pi.
+
+Package: lychee-pi
+Architecture: all
+Version: 2.0.2~202612271010.9f1f1de
+Priority: optional
+Section: x11
+Maintainer: Lychee Desktop <46729648+mbgroen@users.noreply.github.com>
+Installed-Size: 1048
+Depends: lychee-desktop (= 2.0.2~202612271010.9f1f1de),
+ bluez-firmware,
+ raspi-config-core,
+ raspi-utils-core,
+ python3-lgpio,
+ rpd-common,
+ pixtrix-theme,
+ pixtrix-icons,
+ rpd-wallpaper,
+ rpd-wallpaper-trixie
+Recommends: rpi-connect,
+ pi-bluetooth,
+ rpicam-apps-core,
+ pciutils,
+ python3-smbus2,
+ python3-gpiozero
+Breaks: lychee-desktop (<< 1.6.0~~)
+Replaces: lychee-desktop (<< 1.6.0~~)
+Filename: pool/main/l/lychee-desktop/lychee-pi_2.0.2~202612271010.9f1f1de_all.deb
+Size: 649392
+MD5sum: 71d79c118c31697cecb0caee66621ade
+SHA1: db20df5062457b8c0bc05525c55638db5159174e
+SHA256: 54d063e0a45a8f0dabe40e4417a445431ea83c8ba8d2ea9cb5d17cd0d673ccab
+SHA512: abd448f396d8f2d836639f18caff615079a410f387ad2b9c77d4dbf265e0f6f3fd52d5c79d8eb71f8d1c0e6a2440c1766b91e52a0db4e0521b73583cbf35219a
 Homepage: https://github.com/mbgroen/LycheeDesktop
 Description: Lychee Desktop on a Raspberry Pi
  What only a Raspberry Pi needs of Lychee Desktop: Pi Lab for the GPIO pins,
