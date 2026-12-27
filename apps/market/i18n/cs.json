@@ -78,5 +78,17 @@
   "App of the week": "Aplikace týdne",
   "Open %1": "Otevřít %1",
   "Install %1": "Nainstalovat %1",
-  "Every day, in the background. The bootloader is only updated when you choose Update all.": "Každý den na pozadí. Zavaděč se aktualizuje jen volbou Aktualizovat vše."
+  "Every day, in the background. The bootloader is only updated when you choose Update all.": "Každý den na pozadí. Zavaděč se aktualizuje jen volbou Aktualizovat vše.",
+  "Code editor for programming, from Microsoft": "Editor kódu pro programování od Microsoftu",
+  "A powerful editor for programming in Python, C, JavaScript and many other languages, with extensions, a terminal and Git built in.": "Výkonný editor pro programování v Pythonu, C, JavaScriptu a mnoha dalších jazycích, s rozšířeními, terminálem a Gitem.",
+  "Put an operating system on an SD card or USB drive": "Nahrajte operační systém na kartu SD nebo disk USB",
+  "Choose an operating system, choose the card or drive, and Imager writes it for you. It can also set the user, Wi-Fi and SSH beforehand.": "Vyberte operační systém a kartu nebo disk a Imager ho za vás zapíše. Může také předem nastavit uživatele, Wi-Fi a SSH.",
+  "Programming with blocks, for children and beginners": "Programování z bloků pro děti a začátečníky",
+  "Make stories, games and animations by snapping blocks together. On the Raspberry Pi, Scratch can also use the GPIO pins.": "Skládáním bloků vytvářejte příběhy, hry a animace. Na Raspberry Pi může Scratch používat i piny GPIO.",
+  "Connect to other computers, over VNC, RDP, SSH and more": "Připojte se k jiným počítačům přes VNC, RDP, SSH a další",
+  "One list of all your computers: their screen over VNC, RDP or SPICE, a terminal and files over SSH, and serial consoles. Phosphor finds the computers on your network.": "Jeden seznam všech vašich počítačů: jejich obrazovka přes VNC, RDP nebo SPICE, terminál a soubory přes SSH a sériové konzole. Phosphor najde počítače ve vaší síti.",
+  "See and control another computer": "Zobrazit a ovládat jiný počítač",
+  "RealVNC Viewer shows the screen of another computer and lets you use it with your own mouse and keyboard.": "RealVNC Viewer ukazuje obrazovku jiného počítače a umožňuje ho ovládat vlastní myší a klávesnicí.",
+  "Web browser from Mozilla": "Webový prohlížeč od Mozilly",
+  "The Firefox web browser, built by Raspberry Pi.": "Webový prohlížeč Firefox sestavený firmou Raspberry Pi."
 }

@@ -76,5 +76,17 @@
   "App of the week": "Aplicación de la semana",
   "Open %1": "Abrir %1",
   "Install %1": "Instalar %1",
-  "Every day, in the background. The bootloader is only updated when you choose Update all.": "Cada día, en segundo plano. El cargador de arranque solo se actualiza con Actualizar todo."
+  "Every day, in the background. The bootloader is only updated when you choose Update all.": "Cada día, en segundo plano. El cargador de arranque solo se actualiza con Actualizar todo.",
+  "Code editor for programming, from Microsoft": "Editor de código para programar, de Microsoft",
+  "A powerful editor for programming in Python, C, JavaScript and many other languages, with extensions, a terminal and Git built in.": "Un potente editor para programar en Python, C, JavaScript y muchos otros lenguajes, con extensiones, terminal y Git incluidos.",
+  "Put an operating system on an SD card or USB drive": "Grabar un sistema operativo en una tarjeta SD o unidad USB",
+  "Choose an operating system, choose the card or drive, and Imager writes it for you. It can also set the user, Wi-Fi and SSH beforehand.": "Elige un sistema operativo y la tarjeta o unidad, e Imager lo graba por ti. También puede configurar antes el usuario, el Wi-Fi y SSH.",
+  "Programming with blocks, for children and beginners": "Programar con bloques, para niños y principiantes",
+  "Make stories, games and animations by snapping blocks together. On the Raspberry Pi, Scratch can also use the GPIO pins.": "Crea historias, juegos y animaciones encajando bloques. En la Raspberry Pi, Scratch también puede usar los pines GPIO.",
+  "Connect to other computers, over VNC, RDP, SSH and more": "Conéctate a otros equipos por VNC, RDP, SSH y más",
+  "One list of all your computers: their screen over VNC, RDP or SPICE, a terminal and files over SSH, and serial consoles. Phosphor finds the computers on your network.": "Una sola lista de todos tus equipos: su pantalla por VNC, RDP o SPICE, terminal y archivos por SSH, y consolas serie. Phosphor encuentra los equipos de tu red.",
+  "See and control another computer": "Ver y controlar otro equipo",
+  "RealVNC Viewer shows the screen of another computer and lets you use it with your own mouse and keyboard.": "RealVNC Viewer muestra la pantalla de otro equipo y permite usarlo con tu propio ratón y teclado.",
+  "Web browser from Mozilla": "Navegador web de Mozilla",
+  "The Firefox web browser, built by Raspberry Pi.": "El navegador web Firefox, compilado por Raspberry Pi."
 }

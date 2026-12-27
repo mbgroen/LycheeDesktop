@@ -369,6 +369,8 @@ class Market(QObject):
                      "screenshot": ""}
                 apps.append(a)
                 by_pkg[a["package"]] = a
+            if p.get("icon") and not a.get("icon"):    # an app that is not in Debian's catalogue
+                a["icon"] = str(HERE / p["icon"])
             a["pick"] = True
             a["source"] = p.get("source", "")
         self._apps = apps

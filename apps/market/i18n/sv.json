@@ -76,5 +76,17 @@
   "App of the week": "Veckans app",
   "Open %1": "Öppna %1",
   "Install %1": "Installera %1",
-  "Every day, in the background. The bootloader is only updated when you choose Update all.": "Varje dag i bakgrunden. Starthanteraren uppdateras bara med Uppdatera allt."
+  "Every day, in the background. The bootloader is only updated when you choose Update all.": "Varje dag i bakgrunden. Starthanteraren uppdateras bara med Uppdatera allt.",
+  "Code editor for programming, from Microsoft": "Kodredigerare för programmering, från Microsoft",
+  "A powerful editor for programming in Python, C, JavaScript and many other languages, with extensions, a terminal and Git built in.": "En kraftfull redigerare för programmering i Python, C, JavaScript och många andra språk, med tillägg, terminal och Git inbyggt.",
+  "Put an operating system on an SD card or USB drive": "Lägg ett operativsystem på ett SD-kort eller en USB-enhet",
+  "Choose an operating system, choose the card or drive, and Imager writes it for you. It can also set the user, Wi-Fi and SSH beforehand.": "Välj ett operativsystem och kortet eller enheten, så skriver Imager det åt dig. Den kan också ställa in användare, wifi och SSH i förväg.",
+  "Programming with blocks, for children and beginners": "Programmering med block, för barn och nybörjare",
+  "Make stories, games and animations by snapping blocks together. On the Raspberry Pi, Scratch can also use the GPIO pins.": "Gör berättelser, spel och animationer genom att sätta ihop block. På Raspberry Pi kan Scratch även använda GPIO-stiften.",
+  "Connect to other computers, over VNC, RDP, SSH and more": "Anslut till andra datorer med VNC, RDP, SSH med mera",
+  "One list of all your computers: their screen over VNC, RDP or SPICE, a terminal and files over SSH, and serial consoles. Phosphor finds the computers on your network.": "En lista över alla dina datorer: deras skärm via VNC, RDP eller SPICE, terminal och filer via SSH samt seriella konsoler. Phosphor hittar datorerna i ditt nätverk.",
+  "See and control another computer": "Se och styr en annan dator",
+  "RealVNC Viewer shows the screen of another computer and lets you use it with your own mouse and keyboard.": "RealVNC Viewer visar skärmen på en annan dator och låter dig använda den med din egen mus och ditt tangentbord.",
+  "Web browser from Mozilla": "Webbläsare från Mozilla",
+  "The Firefox web browser, built by Raspberry Pi.": "Webbläsaren Firefox, byggd av Raspberry Pi."
 }

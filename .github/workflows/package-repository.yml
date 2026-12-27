@@ -48,6 +48,9 @@ jobs:
               ls -1 "$pool/$name"_*.deb | sort -V | head -n -5 | xargs -r rm -f
           done
 
+      - name: Add Phosphor, a recommended app in Market
+        run: sh packaging/phosphor.sh site || echo "::warning::Phosphor was not fetched; the package repository keeps the one it has."
+
       - name: Sign and build the package repository
         env:
           LYCHEE_APT_KEY: ${{ secrets.LYCHEE_APT_KEY }}
