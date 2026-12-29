@@ -75,11 +75,6 @@ PanelWindow {
 
     function close() { ShellState.compassOpen = false; }
 
-    function openSettings() {
-        close();
-        Apps.launch(DesktopEntries.byId("lychee-settings"));
-    }
-
     function run(item) {
         if (!item) return;
         close();
@@ -138,7 +133,7 @@ PanelWindow {
     // For tests: what is chosen, everything that was found, and how many apps do not fit in the width
     function status() { return more ? "more " + more.name : selected ? selected.kind + " " + selected.name : ""; }
     function resultList() { return results.map(r => r.kind + " " + r.name + " (" + r.sub + ")").join("\n"); }
-    function outside() { return grid.x < 0 || grid.x + grid.width > width || row.x < 0 || row.x + row.width > width ? 1 : 0; }
+    function outside() { return grid.x < 0 || grid.x + grid.width > width || field.x < 0 || field.x + field.width > width ? 1 : 0; }
 
     // ---------- The landscape ----------
 
@@ -200,86 +195,50 @@ PanelWindow {
             anchors.fill: parent
             enabled: root.more === null
 
-            // ---------- The search field, and Settings ----------
-            Item {
-                id: row
-                width: Math.min(parent.width - 2 * root.margin, 680 + settingsButton.width + 12)
+            // ---------- The search field ----------
+            Rectangle {
+                id: field
+                width: Math.min(parent.width - 2 * root.margin, 680)
                 height: Math.max(root.low ? 48 : 56, input.implicitHeight + 16)
                 anchors.horizontalCenter: parent.horizontalCenter
                 y: root.low ? 20 : Math.round(root.height * 0.07)
+                radius: height / 2
+                color: Theme.card
+                border.color: Theme.isDark ? Theme.accentDark : Theme.accent
+                border.width: 2
 
-                Rectangle {
-                    id: field
-                    anchors { left: parent.left; right: settingsButton.left; rightMargin: 12; top: parent.top; bottom: parent.bottom }
-                    radius: height / 2
-                    color: Theme.card
-                    border.color: Theme.isDark ? Theme.accentDark : Theme.accent
-                    border.width: 2
+                Icon { x: 20; anchors.verticalCenter: parent.verticalCenter; path: Icons.search; color: Theme.accentDark; size: Math.round(22 * root.grow) }
 
-                    Icon { x: 20; anchors.verticalCenter: parent.verticalCenter; path: Icons.search; color: Theme.accentDark; size: Math.round(22 * root.grow) }
+                TextInput {
+                    id: input
+                    anchors { left: parent.left; leftMargin: 34 + Math.round(22 * root.grow); right: esc.left; rightMargin: 12; verticalCenter: parent.verticalCenter }
+                    font { family: Theme.font; pixelSize: Theme.textLarge; weight: Font.Medium }
+                    color: Theme.ink
+                    selectionColor: Theme.accentSoft
+                    selectedTextColor: Theme.ink
+                    clip: true
+                    activeFocusOnTab: true
+                    Accessible.role: Accessible.EditableText
+                    Accessible.name: "Compass"
+                    onTextChanged: root.query = text
+                    Keys.onPressed: event => root.key(event)
 
-                    TextInput {
-                        id: input
-                        anchors { left: parent.left; leftMargin: 34 + Math.round(22 * root.grow); right: esc.left; rightMargin: 12; verticalCenter: parent.verticalCenter }
-                        font { family: Theme.font; pixelSize: Theme.textLarge; weight: Font.Medium }
-                        color: Theme.ink
-                        selectionColor: Theme.accentSoft
-                        selectedTextColor: Theme.ink
-                        clip: true
-                        activeFocusOnTab: true
-                        Accessible.role: Accessible.EditableText
-                        Accessible.name: "Compass"
-                        onTextChanged: root.query = text
-                        Keys.onPressed: event => root.key(event)
-
-                        Text {
-                            visible: input.text === ""
-                            width: parent.width; elide: Text.ElideRight
-                            text: I18n.tr("Search for an app, file or setting")
-                            color: Theme.inkMuted
-                            font: input.font
-                        }
-                    }
-
-                    Rectangle {
-                        id: esc
-                        anchors { right: parent.right; rightMargin: 16; verticalCenter: parent.verticalCenter }
-                        width: escText.implicitWidth + 18; height: escText.implicitHeight + 8; radius: Theme.radiusSmall
-                        color: Theme.subtle
-                        Text { id: escText; anchors.centerIn: parent; text: "Esc"; color: Theme.inkMuted; font { family: Theme.font; pixelSize: Theme.textHint; weight: Font.DemiBold } }
-                        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.close() }
+                    Text {
+                        visible: input.text === ""
+                        width: parent.width; elide: Text.ElideRight
+                        text: I18n.tr("Search for an app, file or setting")
+                        color: Theme.inkMuted
+                        font: input.font
                     }
                 }
 
                 Rectangle {
-                    id: settingsButton
-                    anchors { right: parent.right; top: parent.top; bottom: parent.bottom }
-                    width: settingsRow.implicitWidth + 40
-                    radius: height / 2
-                    color: settingsMouse.containsMouse ? Theme.accentSoft : Theme.card
-                    border.width: Theme.contrast ? 1 : 0
-                    border.color: Theme.line
-                    activeFocusOnTab: true
-                    Accessible.role: Accessible.Button
-                    Accessible.name: I18n.tr("Settings")
-                    Accessible.onPressAction: root.openSettings()
-                    Keys.onSpacePressed: root.openSettings()
-                    Keys.onReturnPressed: root.openSettings()
-                    Keys.onEnterPressed: root.openSettings()
-                    FocusRing {}
-                    Row {
-                        id: settingsRow
-                        anchors.centerIn: parent
-                        spacing: 9
-                        Icon { path: Icons.sliders; size: Math.round(20 * root.grow); color: Theme.accentDark }
-                        Text {
-                            anchors.verticalCenter: parent.verticalCenter
-                            text: I18n.tr("Settings")
-                            color: Theme.ink
-                            font { family: Theme.font; pixelSize: Theme.textBody; weight: Font.DemiBold }
-                        }
-                    }
-                    MouseArea { id: settingsMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.openSettings() }
+                    id: esc
+                    anchors { right: parent.right; rightMargin: 16; verticalCenter: parent.verticalCenter }
+                    width: escText.implicitWidth + 18; height: escText.implicitHeight + 8; radius: Theme.radiusSmall
+                    color: Theme.subtle
+                    Text { id: escText; anchors.centerIn: parent; text: "Esc"; color: Theme.inkMuted; font { family: Theme.font; pixelSize: Theme.textHint; weight: Font.DemiBold } }
+                    MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.close() }
                 }
             }
 
@@ -290,7 +249,7 @@ PanelWindow {
                 // In the middle when they fit on one line
                 readonly property real wanted: { let w = -spacing; for (const c of children) if (c.implicitWidth > 0) w += c.implicitWidth + spacing; return w; }
                 width: Math.min(wanted, parent.width - 2 * root.margin)
-                anchors { horizontalCenter: parent.horizontalCenter; top: row.bottom; topMargin: root.low ? 12 : 22 }
+                anchors { horizontalCenter: parent.horizontalCenter; top: field.bottom; topMargin: root.low ? 12 : 22 }
                 height: visible ? implicitHeight : 0
                 spacing: 8
                 Repeater {
@@ -399,8 +358,8 @@ PanelWindow {
             Rectangle {
                 id: card
                 visible: !root.browsing
-                anchors { horizontalCenter: parent.horizontalCenter; top: row.bottom; topMargin: root.low ? 12 : 22 }
-                width: row.width
+                anchors { horizontalCenter: parent.horizontalCenter; top: field.bottom; topMargin: root.low ? 12 : 22 }
+                width: field.width
                 height: Math.min(list.count === 0 ? 120 : list.contentHeight + 20, hint.y - y - 16)
                 radius: Theme.radiusPanel
                 color: Qt.alpha(Theme.panel, 1)
