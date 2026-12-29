@@ -91,13 +91,14 @@ You see the test window on the Pi's screen, or over VNC.
 | Formatting and renaming on a real USB disk, with ext4, FAT32 and exFAT. **It erases that disk**, and only starts when the model and size are right and there is no file on it (asks for the sudo password) | `tools/drives-test.sh disk <model> <GB>` |
 | The app Drives, used with a pretend mouse and keyboard and pretend disks, off-screen; also dark, with the largest text and in other languages | `tools/drives-pages-test.sh` |
 | Copying the system, on files that act as disks, and what is refused. In a container on the Mac (Docker must run), or on the Pi itself (asks for the sudo password) | `tools/copy-test.sh`, `tools/copy-test.sh real` |
-| The app Backup (also without a disk) and the page Startup and speed, clicked through with a pretend `sudo` | `tools/boot-pages-test.sh` |
+| The app Backup (also without a disk) and the page Startup and speed, the proxy server and *Completely off*, clicked through with a pretend `sudo` | `tools/boot-pages-test.sh` |
 | Forgetting changes at restart (overlay file system), with the real `raspi-config` on pretend files, and its page; no restart | `tools/overlay-test.sh` |
 | The same for real: restarts the Pi twice, which forgets what is saved in between (asks for the sudo password) | `tools/overlay-restart-test.sh on`, then `off` |
 | What is found out about the computer (runs on any computer, no Pi needed) | `tools/hardware-test.py` |
 | The Dock and quick panel show only what the computer has, on this Pi and a pretend Pi 4, off-screen | `tools/hardware-shell-test.sh` |
 | The Dock and the quick panel with a pretend mouse and keyboard, off-screen: the search button, Tab, Escape, one step deeper and back, what a screen reader hears, and that the panel stays above the Dock, also on a small screen | `tools/panel-test.sh` |
 | Choosing a Wi-Fi network in Settings, off-screen with a pretend NetworkManager: a wrong and a right password, known, open and hidden networks, trouble, the keyboard, what a screen reader hears. The Pi keeps its own connection | `tools/wifi-test.sh` |
+| What Settings changes with `raspi-config` (Wi-Fi power, proxy, logs…) and the settings of the bootloader; the real `raspi-config`, in a container on this Mac | `tools/raspi-settings-test.sh` |
 | `config.txt` and rotation (runs on any computer, no Pi needed) | `tools/bootconfig-test.py` |
 | Your own themes: bad and good theme files, saving, adding and removing one, the shell, apps and login screen follow (`files`: only the files, on your own computer) | `tools/themes-test.sh` |
 | The help of every app: the button, topics and pictures, in English, Dutch and the fallback, without a network | `tools/help-test.sh` |

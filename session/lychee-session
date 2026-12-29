@@ -18,6 +18,9 @@ if [ -z "${XKB_DEFAULT_LAYOUT:-}" ] && [ -f /etc/default/keyboard ]; then
 fi
 set +a
 
+# The proxy server of Settings → Wi-Fi and network (raspi-config keeps it here, for logins)
+[ -f /etc/profile.d/proxy.sh ] && . /etc/profile.d/proxy.sh
+
 # The colourful icons and the pointer of Raspberry Pi OS (PiXtrix) are not in Debian:
 # there Papirus and Adwaita take their place (lychee-labwc does the same for labwc).
 if [ ! -d /usr/share/icons/PiXtrix ]; then

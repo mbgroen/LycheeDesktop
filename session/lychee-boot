@@ -7,6 +7,8 @@ stays in charge of how it is done.
     lychee-boot order sd|usb          start from the SD card first, or from an SSD or
                                       USB drive first (raspi-config's B1 and B2); the
                                       other stays a fallback. Works from the next restart.
+    lychee-boot halt full|standby     switched off the computer uses almost no power, or it
+                                      keeps the power on its pins (raspi-config: Shutdown Behaviour)
     lychee-boot firmware update       install the newest bootloader at the next restart
     lychee-boot firmware cancel       do not install a waiting bootloader update
 
@@ -53,6 +55,9 @@ PENDING_FLAG = "/run/rpi-eeprom-update-pending"
 # bootloader keeps telling the old settings until the next restart. So the boot
 # order we wrote is noted here (in /run, so a restart forgets it) for Settings.
 WRITTEN_ORDER = "/run/lychee-boot-order"
+# All the settings we wrote, so a second change does not undo the first
+WRITTEN_CONFIG = "/run/lychee-boot-config"
+UPDATED = "/run/lychee-boot-updated"       # the newest bootloader is written, but does not run yet
 
 
 def written_at_once():
@@ -63,10 +68,10 @@ def written_at_once():
         return False
 
 
-def written_order():
+def written_config():
     try:
-        with open(WRITTEN_ORDER) as f:
-            return f.read().strip() if written_at_once() else ""
+        with open(WRITTEN_CONFIG) as f:
+            return f.read() if written_at_once() else ""
     except OSError:
         return ""
 
@@ -101,24 +106,65 @@ def apply_config(config, image, steps):
         do(["rpi-eeprom-config", "--apply", conf, img], steps)
 
 
-def set_order(value, steps):
-    image = pending_image()
-    if not image:      # nothing waiting: the way raspi-config does it
-        option = "B1" if value in ("0xf461", "0xf41") else "B2"
-        do(["raspi-config", "nonint", "do_boot_order", option], steps)
-        if steps is None and not pending_image() and written_at_once():
-            with open(WRITTEN_ORDER, "w") as f:
-                f.write(value + "\n")
-        return
-    config = run(["rpi-eeprom-config", image]).stdout
-    if boot_order_of(config) == value:
-        return
-    lines = [l for l in config.splitlines() if not l.startswith(("BOOT_ORDER=", "SD_BOOT_MAX_RETRIES=",
-                                                                  "NET_BOOT_MAX_RETRIES="))]
+def changed(config, values):
+    """The bootloader settings with these values: a dict, None takes one away."""
+    lines = [l for l in config.splitlines() if l.split("=")[0] not in values]
     if not any(l.strip() for l in lines):
         lines = ["[all]"]
-    lines.append("BOOT_ORDER=" + value)
-    apply_config("\n".join(lines) + "\n", image, steps)
+    return "\n".join(lines + [f"{k}={v}" for k, v in values.items() if v is not None]) + "\n"
+
+
+def image_to_write():
+    """The bootloader to put settings in: "" for the newest, when that is already
+    written, else the one that runs, as raspi-config finds it."""
+    if os.path.exists(UPDATED):
+        return ""
+    image = run(["raspi-config", "nonint", "eval", 'get_bootloader_filename; echo "$FILNAME"']).stdout.strip()
+    return image if os.path.isfile(image) else ""
+
+
+def write_config(config, steps):
+    """Writes all the settings, into the waiting image or the bootloader itself."""
+    image = pending_image()
+    if image:
+        apply_config(config, image, steps)
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        conf = os.path.join(tmp, "boot.conf")
+        with open(conf, "w") as f:
+            f.write(config)
+        image = image_to_write()
+        do(["rpi-eeprom-config", "--apply", conf] + ([image] if image else []), steps)
+
+
+def note(config, steps):
+    if steps is None and not pending_image() and written_at_once():
+        for path, text in ((WRITTEN_ORDER, boot_order_of(config) + "\n"), (WRITTEN_CONFIG, config)):
+            with open(path, "w") as f:
+                f.write(text)
+
+
+def set_values(values, option, steps):
+    """Changes settings and keeps what is waiting; option is how raspi-config does it."""
+    image = pending_image()
+    old = run(["rpi-eeprom-config", image]).stdout if image else written_config() or run(["rpi-eeprom-config"]).stdout
+    new = changed(old, values)
+    if not image and not written_at_once():     # nothing waiting: the way raspi-config does it
+        do(["raspi-config", "nonint", *option], steps)
+    elif set(new.split()) != set(old.split()):
+        write_config(new, steps)
+    note(new, steps)
+
+
+def set_order(value, steps):
+    option = "B1" if value in ("0xf461", "0xf41") else "B2"
+    set_values({"BOOT_ORDER": value, "SD_BOOT_MAX_RETRIES": None, "NET_BOOT_MAX_RETRIES": None},
+               ["do_boot_order", option], steps)
+
+
+def set_halt(full, steps):
+    set_values({"POWER_OFF_ON_HALT": "1" if full else "0", "WAKE_ON_GPIO": "0" if full else "1"},
+               ["do_power_off_on_halt", "B1" if full else "B2"], steps)
 
 
 def do(cmd, steps):
@@ -151,6 +197,10 @@ def main():
         if value not in ("sd", "usb"):
             fail("Choose sd or usb.")
         set_order(order_value(value), steps)
+    elif command == "halt":
+        if value not in ("full", "standby"):
+            fail("Choose full or standby.")
+        set_halt(value == "full", steps)
     elif command == "firmware":
         if value == "cancel":
             if written_at_once() and not pending_image():
@@ -158,10 +208,14 @@ def main():
             do(["rpi-eeprom-update", "-r"], steps)
         elif value == "update":
             image = pending_image()
-            waiting = boot_order_of(run(["rpi-eeprom-config", image]).stdout) if image else written_order()
+            waiting = run(["rpi-eeprom-config", image]).stdout if image else written_config()
             do(["rpi-eeprom-update", "-a"], steps)
-            if waiting and steps is None:     # keep a boot order that was waiting
-                set_order(waiting, steps)
+            if steps is None:
+                if written_at_once() and not pending_image():
+                    open(UPDATED, "w").close()
+                if waiting:                   # keep the settings that were waiting
+                    write_config(waiting, steps)
+                    note(waiting, steps)
         else:
             fail("Choose update or cancel.")
     else:

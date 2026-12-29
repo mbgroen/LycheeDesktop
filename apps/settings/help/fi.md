@@ -49,6 +49,8 @@ Liitetty näyttö toimii heti, muiden vieressä ja sopivalla tekstikoolla (★).
 
 **Super+P** tai näyttönäppäin vaihtaa: näytöt vierekkäin, sama kaikkialla, vain toinen näyttö, vain oma. **Järjestä automaattisesti** aloittaa alusta.
 
+Raspberry Pi 4:ssä **4K, 60 kuvaa sekunnissa** tekee ensimmäiseen HDMI-liitäntään liitetystä 4K-näytöstä sulavamman.
+
 ## Wi-Fi ja verkko
 <!-- pages: network -->
 Kohdassa **Lähellä olevat Wi-Fi-verkot** valitset verkon: napsauta sitä ja kirjoita salasana. Lukko tarkoittaa, että salasana tarvitaan; *tunnetun* verkon salasana on tietokoneella jo. Oikean yläkulman **pikapaneeli** näyttää samat verkot. Lisäksi täällä ovat:
@@ -56,7 +58,9 @@ Kohdassa **Lähellä olevat Wi-Fi-verkot** valitset verkon: napsauta sitä ja ki
 - tietokoneen **nimi** ja **verkko-osoite** sekä puhelimella skannattava koodi;
 - tunnetut Wi-Fi-verkot: ensimmäistä lähellä olevaa käytetään; voit unohtaa verkkoja tai liittyä **piilotettuun verkkoon**;
 - **Wi-Fi-maa**;
+- **Wi-Fi säästää virtaa**: poista käytöstä, jos Wi-Fi katkeilee;
 - **kiinteä osoite** palvelinkäytössä. Väärällä osoitteella pääsee vain näytöllä ja näppäimistöllä.
+- **oma osoite** kaapelille suoraan toiseen tietokoneeseen ja **välityspalvelin**, jos koulu tai yritys vaatii sen.
 
 ## VPN
 <!-- pages: vpn -->
@@ -147,13 +151,15 @@ Valitse, milloin näyttö sammuu, milloin salasana tarvitaan ja mitä **virtapai
 
 Näytöttömällä, VNC:llä käytettävällä koneella ei ole sammutettavaa: näyttö pysyy päällä, mutta lukittuu valittuna aikana.
 
+Kun **Kokonaan pois sammutuksen jälkeen** on päällä, sammutettu tietokone ei käytä juuri lainkaan virtaa. Älä käytä sitä lisäkortin kanssa, joka tarvitsee virtaa koko ajan.
+
 ## Esteettömyys
 <!-- pages: accessibility -->
 Helpottaa näkemistä, kuulemista ja kirjoittamista.
 
 - **Näkeminen**: suuri kontrasti, suurempi teksti, suurempi osoitin ja suurennuslasi: pidä **Super** (Windows-näppäin) ja vieritä. **Vähemmän liikettä** poistaa animaatiot käytöstä.
 - **Kuuleminen**: ruudunlukija Orca lukee sen, mihin siirryt Sarkain- ja nuolinäppäimillä. Se asennetaan ensimmäisellä käyttöönotolla.
-- **Kirjoittaminen**: näyttönäppäimistö; *alas jäävät näppäimet* antavat painaa Shift, Ctrl tai Alt ennen toista näppäintä; *hitaat näppäimet* laskevat näppäimen vasta hetken pidon jälkeen.
+- **Kirjoittaminen**: näyttönäppäimistö; *alas jäävät näppäimet* antavat painaa Shift, Ctrl tai Alt ennen toista näppäintä; *hitaat näppäimet* laskevat näppäimen vasta hetken pidon jälkeen. **Aina kosketusnäytön kanssa** tuo näppäimistön esiin itsestään.
 
 ## Tietoja tietokoneesta
 <!-- pages: about -->
@@ -170,6 +176,7 @@ Valitse valikoiden, päivämäärien ja lukujen **kieli**, **näppäimistöasett
 Käynnistyksen aikaiset asiat:
 
 - käynnistä työpöydälle vai tekstiin, kuvalla vai tekstillä;
+- **Säilytä lokit uudelleenkäynnistyksen jälkeen**, jotta selviää, miksi tietokone kaatui;
 - **Käynnistyy laitteelta**: kokeileeko tietokone ensin SD-korttia, SSD:tä vai USB-asemaa;
 - päivitä **käynnistyslatain**;
 - nopeampi suoritin (vain hyvällä jäähdytyksellä) ja lisälaitteisto: äänikortti, infrapunavastaanotin tai kellomoduuli.

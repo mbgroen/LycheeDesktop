@@ -45,12 +45,12 @@ The first plan was a distribution of its own, based on Debian. On 16 December 20
 |---|---|
 | The apps (Python) | `computer()["gpio"]` |
 | Settings (QML) | `computer.has.gpio`; a page with `needs: "pi"` in `apps/settings/pages.json` is there only on such a computer |
-| The shell | `Computer.gpio` (`shell/Computer.qml`), asked again when the quick panel opens |
+| The shell | `Computer.gpio` (`shell/Computer.qml`), asked again when the quick panel opens and when a screen is plugged in |
 | Root helpers | The same file, run or imported from the package. They check for themselves and refuse what cannot be done here |
 
-It tells: the name, which Raspberry Pi and its generation, and whether there are GPIO pins, a bootloader chip, starting from NVMe, a backlight, a touchpad and a fan.
+It tells: the name, which Raspberry Pi and its generation, and whether there are GPIO pins, a bootloader chip, starting from NVMe, a backlight, a touchpad, a touch screen and a fan.
 
-What that hides: on a Pi 3 the boot order and bootloader; without a touchpad *Tap to click*; without a backlight the brightness; without a fan or power meter those numbers in the quick panel. In a container of the tests, which is no Pi (kind `other`), also Pi Lab and the warnings of Pi health.
+What that hides: on a Pi 3 the boot order and bootloader; without a touchpad *Tap to click*; without a touch screen *Always with a touch screen*; without a backlight the brightness; without a fan or power meter those numbers in the quick panel. In a container of the tests, which is no Pi (kind `other`), also Pi Lab and the warnings of Pi health.
 
 `LYCHEE_COMPUTER=pi4` (or `pi5`, `pi5-display`, `pi3`, `other`) pretends to be another computer, for tests. Root does not listen to it.
 
@@ -131,8 +131,8 @@ Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain
 | Date, time, time zone | `lychee-time` | Calendar under the clock, and the same controls in Settings |
 | The clock of the login screen (24 or 12 hours) | `lychee-system greeter-clock` | The shell, after a change in Settings → Language and time |
 | Theme | `lychee-theme` (the shell watches `~/.config/lychee/theme`) | Settings, Compass, Setup |
-| Name, login, start, splash, language, keyboard, Wi-Fi country, fan, USB current, forgetting changes at restart (overlay file system) | `lychee-system` | Settings, Setup (through `lychee-setup`) |
-| Boot order, bootloader updates | `lychee-boot` | Settings → Startup and speed |
+| Name, login, start, splash, language, keyboard, Wi-Fi country, fan, USB current, forgetting changes at restart (overlay file system), saving power on Wi-Fi, an address of its own (link-local), the proxy server, keeping the logs, the light | `lychee-system` | Settings, Setup (through `lychee-setup`) |
+| Boot order, bootloader updates, completely off after shutting down | `lychee-boot` | Settings → Startup and speed, Power and lock |
 | Backup of the home folder | `lychee-backup` | Backup |
 | Speed profiles and extra hardware (`config.txt`), rotation at startup (`cmdline.txt`) | `lychee-bootconfig` | Settings → Startup and speed |
 | Copying the system to another disk | `lychee-copy` (asks for your password) | Backup |
@@ -153,18 +153,18 @@ A page that exists already is reused (one QML component), not built a second tim
 | Notifications | Do not disturb, off per app, on the lock screen or not | — |
 | Sound | Speaker and microphone, volume per app, balance, alert sound, AirPlay speakers | — |
 | Bluetooth | Pairing, connecting, renaming, forgetting, battery level | — |
-| Wi-Fi and network | The Pi's name and address, joining a Wi-Fi network nearby, known and hidden networks, the Wi-Fi country, a fixed address | rc-gui, rasputin |
+| Wi-Fi and network | The Pi's name and address, joining a Wi-Fi network nearby, known and hidden networks, the Wi-Fi country, saving power on Wi-Fi, a fixed address, an address of its own without a router, a proxy server | rc-gui, rasputin, raspi-config |
 | VPN | WireGuard and OpenVPN connections: adding from a file or by hand, connecting, removing | — |
 | People | *Login*: your password, automatic login, lock after an automatic login; people (standard or administrator), their passwords, groups | rc-gui |
 | About this computer | The model, the system and the versions, and a button to the updates in Market | — |
 | Default apps | The app for web, mail, music, video, pictures, PDF and text, and for any single file type (`Gio.AppInfo`, kept in `~/.config/mimeapps.list`); what happens when a drive is plugged in | rc-gui (default browser) |
-| Screens | Arrangement, mirroring, the main screen, resolution, scale, rotation; the size without a monitor (VNC) | raindrop, rc-gui |
+| Screens | Arrangement, mirroring, the main screen, resolution, scale, rotation; the size without a monitor (VNC); 4K at 60 Hz on a Pi 4 | raindrop, rc-gui |
 | Access from outside | *Remote access*: SSH, VNC, Raspberry Pi Connect; sharing folders with a Mac or PC (I²C, SPI, serial and 1-Wire are in Pi Lab); *Firewall*: one switch, and what stays reachable | rc-gui (our existing pages) |
-| Startup and speed | Desktop or console, splash screen; what the Pi starts from and the boot order; the bootloader version and its updates; *Performance*: speed profiles, temperature, fan, USB current limit, forgetting changes at restart (overlay file system); extra hardware and rotation while starting | rc-gui, raspi-config (Boot Order, Bootloader Version), `rpi-eeprom-update` |
+| Startup and speed | Desktop or console, splash screen, the light, keeping the logs; what the Pi starts from and the boot order; the bootloader version and its updates; *Performance*: speed profiles, temperature, fan, USB current limit, forgetting changes at restart (overlay file system); extra hardware and rotation while starting | rc-gui, raspi-config (Boot Order, Bootloader Version), `rpi-eeprom-update` |
 | Language and time | Language, a 24 or 12-hour clock, the first day of the week, time zone, keyboard, Wi-Fi country | rc-gui, rasputin |
 | Appearance | Theme, your own themes (change colours, add, save, remove), light or dark, text size, background, the Dock, the Wastebasket | pipanel (our own themes) |
 | Mouse and keyboard | Speed, double-click, natural scrolling, left-handed, tap to click, pointer size, key repeat; *Keyboard shortcuts*: those of Lychee (Compass, switching and placing windows) to change or turn off, and shortcuts that start an app | rasputin, pished |
-| Accessibility | High contrast, text and pointer size, magnifier, screen reader, on-screen keyboard, sticky and slow keys | — |
+| Accessibility | High contrast, text and pointer size, magnifier, screen reader, on-screen keyboard (also by itself with a touch screen), sticky and slow keys | — |
 | Printers | Your printers with their queue; adding one that is found on the network (driverless, IPP Everywhere) or on USB, the default printer, a test page, removing | rpinters (CUPS) |
 
 **Finding a page.** Settings starts with an overview (`apps/settings/qml/Overview.qml`): 17 pages in nine groups (Display and appearance, Network and internet, Sound, Devices, Apps and notifications, People and login, Power and lock, Accessibility, This computer; six categories and 21 pages until 2.0.0-rc.14), and a search field. `apps/settings/pages.json` is the one list of pages, for Settings and for Compass, with for each its name, file, icon and the words a search also finds it by (translated like the other texts); capitals and accents make no difference, and pages with the words in their name come first. A group with one page opens it at once, and says in a line what is there (`says`). Next to an open page all groups are on the left, the open one with its pages, and a button back to the overview. `settings.py --<page>` (for example `--screens`) opens a page at once. Every list is one stop for the Tab key: the arrow keys move in it, Enter opens, Alt+Left goes back and Ctrl+F searches. With large text the overview has two columns or one instead of three. `tools/settings-nav-test.sh` tests all of this.
@@ -275,6 +275,7 @@ Not there: blocking all traffic when a VPN drops (a "kill switch"), connecting b
 
 - *Boot order*: two choices, as in raspi-config — SD card first (`0xf461`, or `0xf41` without NVMe) or SSD/USB first (`0xf146`, `0xf14`), through `raspi-config nonint do_boot_order B1|B2`. The other drives stay a fallback; it works from the next restart. A change to the bootloader waits in the boot partition (`pieeprom.upd`) until then; a new boot order and a bootloader update each keep what the other one is waiting with.
 - *Bootloader*: the version and whether a newer one is ready (`rpi-eeprom-update`); *Install at next restart* runs `rpi-eeprom-update -a`, *Cancel* `-r`. The settings in the EEPROM are kept.
+- *Completely off* (Power and lock, 3.1.0): `lychee-boot halt full|standby` is *Shutdown Behaviour* of raspi-config (`POWER_OFF_ON_HALT`, `WAKE_ON_GPIO`). A Pi 5 writes its bootloader at once, while the running one keeps telling the old settings until the restart, so `raspi-config` would undo the change before it. The helper therefore notes all the settings it wrote (`/run/lychee-boot-config`) and adds the next change to those; the same for a bootloader update.
 - *Pages*: **My files** and **The whole computer**, one step at a time: without a disk `ConnectCard.qml` says what to connect and why, then the disks are cards to click (`DiskRow.qml`), then comes the chosen one with its free space and **Back up now**.
 - *Backup*: `rsync` copies the home folder (without `.cache` and the Trash) to the folder `Lychee backup/<user>` on another drive, and `Lychee backup/<user>.json` notes when. That is a USB drive, a memory card or another built-in disk, never a disk the system runs from or uses (mounted outside `/media`, swap, `fstab`, RAID, LVM); a built-in one is marked as such, with a warning that the backup is lost with the computer. the helper mounts it for a moment when it is not mounted. On ext4 and other Linux file systems it keeps owners and links; on FAT, exFAT and NTFS only files and times. *Restore* copies back without removing anything and keeps files that are newer on the Pi. The chosen drive (by its UUID) is kept in `~/.config/lychee/backup.json`.
 - *The whole computer* (`lychee-copy`, like SD Card Copier or `rpi-clone`): makes new partitions on another disk, copies `/` with `rsync -aHAXx` twice (the second round takes what changed meanwhile), then the boot partition, gives the copy its own numbers and checks both file systems. The old and the new disk can stay connected together. The app shows what `lychee-copy check` (without root) says: a reason why this system cannot be copied, or the space it needs.
@@ -284,6 +285,7 @@ Not there: blocking all traffic when a VPN drops (a "kill switch"), connecting b
   - *Left out*: temporary files, the swap file, the random seed and a bootloader update that is waiting.
   - *Tests*: `tools/copy-test.sh` (files that act as disks).
 - *config.txt* (`lychee-bootconfig`): one block between two marks at the end of the file; the rest is never changed, and is kept once as `config.txt.before-lychee`. It only writes lines from its own list, so the sudo rule without a password cannot be used to load anything else. The speed profiles are for a Pi 5 (2.6 and 2.8 GHz) and a Pi 4 or 400 (2.0 GHz), stand under a `[pi5]` or `[pi4]` filter so they do nothing in another model, and never use `force_turbo`. Two extras that need the same GPIO pins are refused. Lines you wrote yourself are shown but left alone. `tools/bootconfig-test.py` tests it, without a Pi.
+- *More of raspi-config* (3.1.0, `apps/settings/tweaks.py`, on the pages where they belong): the helper `lychee-system` calls `raspi-config nonint`, so its menu and Settings show the same. Three things are added. *Saving power on Wi-Fi* also works at once with NetworkManager. *Logs* that are kept take at most 200 MB (`/etc/systemd/journald.conf.d/85-lychee-size.conf`); normally Raspberry Pi OS keeps them only in memory. *The proxy server* goes in `/etc/profile.d/proxy.sh`, a script that every login runs, and which `lychee-session` reads too: so the helper takes only the characters of an address, and no name and password, which everybody on the computer could read there. The light shows only where raspi-config can change it. `tools/raspi-settings-test.sh` tests all this with the real raspi-config.
 - *Rotation while starting*: `config.txt` cannot do this with the KMS graphics driver, so it is `video=<screen>:panel_orientation=…` in `cmdline.txt`, which the text console and Plymouth both follow. labwc does not, so the login screen and the desktop keep the rotation of Screens.
 - `tools/boot-pages-test.sh` clicks through both pages with a pretend `sudo`.
 

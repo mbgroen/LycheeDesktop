@@ -3,6 +3,7 @@ import "../../common/qml"
 
 // When the screen turns off and locks, and what the power button does.
 SettingsPage {
+    Component.onCompleted: if (computer.has.bootloader) boot.refresh()
     // ---- turning off and locking (the shell applies it: shell/LockScreen.qml) ----
     Text {
         topPadding: 6
@@ -67,6 +68,26 @@ SettingsPage {
                       { value: "lock", label: qsTr("Lock the screen") }, { value: "off", label: qsTr("Turn the screen off") },
                       { value: "nothing", label: qsTr("Do nothing") }]
             onPicked: v => lock.set("powerButton", v)
+        }
+    }
+
+    Text {
+        visible: fullOff.visible
+        topPadding: 18
+        bottomPadding: 2
+        text: qsTr("Switched off")
+        font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
+    }
+    Setting {
+        id: fullOff
+        visible: computer.has.bootloader
+        title: qsTr("Completely off after shutting down")
+        hint: boot.busy === "halt" ? qsTr("Writing this to the bootloader… This takes a few seconds.")
+              : qsTr("The computer then uses almost no power. Leave this off with an add-on board that needs power all the time, or with a power button on the GPIO pins.")
+        Switch {
+            on: boot.firmware.fullOff === true
+            opacity: boot.busy !== "" || boot.firmware.loading ? 0.5 : 1
+            onClicked: if (boot.busy === "" && !boot.firmware.loading) boot.setFullOff(!on)
         }
     }
 }

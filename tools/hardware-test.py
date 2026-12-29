@@ -75,6 +75,10 @@ full = look({"proc/device-tree/model": "Raspberry Pi 5 Model B Rev 1.0\0", "sys/
 check("a Pi with a touch display, a fan and a touchpad", [full[k] for k in ("backlight", "fan", "touchpad")], [True] * 3)
 check("a mouse is no touchpad", look(device(1, keys=(LEFT,)))["touchpad"], False)
 check("a touch screen is no touchpad", look(device(1, keys=(TOUCH, FINGER), axes=(0, 1), properties=(1,)))["touchpad"], False)
+touch = device(1, keys=(TOUCH,), axes=(0, 1, 0x2f, 0x35), properties=(1,))
+check("a touch screen", look(touch)["touchscreen"])
+check("a touchpad and a mouse are no touch screen", [look(d)["touchscreen"] for d in (touchpad, device(1, keys=(LEFT,)))], [False] * 2)
+check("a drawing tablet with a screen is no touch screen", look(device(1, keys=(TOUCH, PEN), axes=(0, 1), properties=(1,)))["touchscreen"], False)
 check("a drawing tablet is no touchpad", look(device(1, keys=(TOUCH, FINGER, PEN), axes=(0, 1)))["touchpad"], False)
 check("a Pi with a touchpad plugged in", look({"proc/device-tree/model": "Raspberry Pi 5 Model B Rev 1.0\0", **touchpad})["touchpad"])
 

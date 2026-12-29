@@ -56,7 +56,7 @@ PanelWindow {
     // quick panel. Hover an icon for a short explanation; scroll over the
     // speaker to change the volume.
     Pill {   // shows or hides the on-screen keyboard, while that is on (Settings → Accessibility)
-        visible: Accessibility.keyboard
+        visible: Accessibility.keyboardOn
         anchors { right: status.left; rightMargin: 8; verticalCenter: parent.verticalCenter }
         clickable: true
         name: I18n.tr("On-screen keyboard")

@@ -2,10 +2,11 @@
 by tools/boot-pages-test.sh. `sudo` is a pretend one that copies nothing, and
 config.txt is a file in a temporary folder.
 
-    python3 pages.py <lychee folder> <folder for the pictures> home|none|system|second|boot
+    python3 pages.py <lychee folder> <folder for the pictures> home|none|system|second|boot|network|power
 
 home: My files; none: no disk to back up to; system: the whole system, on a Pi; second: the same, for a
-second computer; boot: Settings → Startup and speed.
+second computer; boot: Settings → Startup and speed; network and power: what raspi-config has on
+those pages.
 """
 import json
 import os
@@ -28,6 +29,9 @@ a = sys.argv[1:]
 if a[0] == "-n":
     if a[1].endswith("/lychee-bootconfig"):
         os.execv(sys.executable, [sys.executable, "-B", "{code}/session/lychee-bootconfig", *a[2:]])
+    if a[1].endswith(("/lychee-system", "/lychee-boot")):
+        open("{tools}/asked", "a").write(" ".join([os.path.basename(a[1]), *a[2:]]) + "\\n")
+        sys.exit(0)
     if a[1].endswith("/lychee-backup"):
         open("{tools}/asked", "a").write(" ".join(a[1:]) + "\\n")
         if a[2] == "drive":
@@ -54,11 +58,12 @@ for n in range(0, 101, 5):
 print("done")
 ''')
 (tools / "sudo").chmod(0o755)
-name = "settings" if part == "boot" else "backup"
+SETTINGS = ("boot", "network", "power")
+name = "settings" if part in SETTINGS else "backup"
 sys.path[:0] = [str(code / "apps" / name), str(code / "apps/common")]
-sys.argv = [str(code / "apps" / name / (name + ".py")), "--" + ("home" if part == "none" else part if part in ("boot", "home") else "system")]
+sys.argv = [str(code / "apps" / name / (name + ".py")), "--" + ("home" if part == "none" else part if part in (*SETTINGS, "home") else "system")]
 import disks     # noqa: E402
-if part == "boot":
+if part in SETTINGS:
     import boot              # noqa: E402
     import settings as tested      # noqa: E402
 else:
@@ -86,7 +91,7 @@ def pretend_run(*a, **k):
 
 
 disks.run = tested.run = pretend_run
-if part == "boot":
+if part in SETTINGS:
     boot.run = pretend_run
     boot.Boot._connected = classmethod(lambda cls: ["HDMI-A-1"])
 else:
@@ -102,7 +107,7 @@ def check(what, ok):
 
 def walk(app, engine):
     win, context = engine.rootObjects()[0], engine._context
-    b = context["boot" if part == "boot" else "tasks"]
+    b = context["tweaks" if part == "network" else "boot" if part in SETTINGS else "tasks"]
     said = []
     b.failed.connect(lambda t: said.append(t))
     b.done.connect(lambda t: said.append(t))
@@ -159,7 +164,7 @@ def walk(app, engine):
         subprocess.run(["grim", f"{out}/boot-pages-{name}.png"])
 
     def idle():
-        pump(lambda: b.property("busy" if part == "boot" else "what") in ("", None), 10)
+        pump(lambda: b.property("busy" if part in SETTINGS else "what") in ("", None), 10)
         pump()
 
     pump(seconds=1.5)
@@ -239,7 +244,47 @@ def walk(app, engine):
         check("ready", said[-1] == "The copy is ready." and system.property("ready") == "usb")
         check("the watcher of drives works again", not (Path(os.environ["XDG_RUNTIME_DIR"]) / "lychee-formatting").exists())
         picture(part + "-ready")
+    elif part == "network":
+        import tweaks
+        file = bootfs / "proxy.sh"
+        tweaks.PROXY = file
+        field = lambda title: items(lambda i: i.property("placeholderText") is not None and any(     # noqa: E731
+            p.property("settingTitle") == title for p in above(i)))[-1]
+        click(switch("An address of its own without a router"))
+        idle()
+        check("an address of its own", asked.read_text().splitlines()[-1].startswith("lychee-system link-local o") and said[-1] == "This works after a restart.")
+        check("no exceptions without a proxy server", find("settingTitle", "Not for these addresses") is None and button("Stop using it") is None)
+        address = field("Address")
+        address.setProperty("text", "me:secret@proxy:80")
+        pump()
+        before = asked.read_text()
+        click(items(lambda i: i.property("label") == "Save")[-1])
+        idle()
+        check("a wrong address is not sent", asked.read_text() == before and said[-1].startswith("Check the address"))
+        address.setProperty("text", "proxy.example.com:8080")
+        pump()
+        picture("proxy")
+        file.write_text('export http_proxy="http://proxy.example.com:8080"\nexport no_proxy="localhost,127.0.0.1,.local"\n')
+        click(items(lambda i: i.property("label") == "Save")[-1])
+        idle()
+        check("the proxy server is sent", asked.read_text().splitlines()[-1] == "lychee-system proxy http://proxy.example.com:8080 localhost,127.0.0.1,.local")
+        check("the page shows what was saved", address.property("text") == "http://proxy.example.com:8080" and button("Save") is None)
+        address.setProperty("text", "")
+        pump()
+        file.write_text("")
+        click(button("Stop using it"))
+        idle()
+        check("and none again", asked.read_text().splitlines()[-1] == "lychee-system proxy off" and button("Stop using it") is None)
+    elif part == "power":
+        pump(lambda: not b.property("firmware").get("loading"), 10)
+        click(switch("Completely off after shutting down"))
+        idle()
+        check("completely off", asked.read_text() in ("lychee-boot halt full\n", "lychee-boot halt standby\n"))
+        picture("power")
     else:
+        click(switch("Keep the logs after a restart"))
+        pump(seconds=1)
+        check("the logs", asked.read_text() in ("lychee-system logs keep\n", "lychee-system logs forget\n"))
         config = lambda: (bootfs / "config.txt").read_text()     # noqa: E731
         find("settingTitle", "Processor speed")
         speed = items(lambda i: i.property("options") is not None and any(p.property("settingTitle") == "Processor speed" for p in above(i)))[0]

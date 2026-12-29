@@ -25,7 +25,7 @@ SettingsPage {
             onClicked: if (!page.changing && !extra.now.byHand) boot.setExtra(extra.key, !extra.now.on)
         }
     }
-    Component.onCompleted: boot.refresh()
+    Component.onCompleted: { boot.refresh(); tweaks.refresh(); }
 
     component Value: Text {
         font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.ink
@@ -66,6 +66,27 @@ SettingsPage {
                 value: (cfg.turns && cfg.turns[modelData]) || "0"
                 onPicked: (v) => { if (!page.changing) boot.setTurn(modelData, v) }
             }
+        }
+    }
+
+    Setting {
+        visible: !!tweaks.state.led
+        title: qsTr("Light on the computer")
+        Seg {
+            width: Math.max(260, implicitWidth)
+            opacity: tweaks.busy === "led" ? 0.5 : 1
+            options: [{ value: "on", label: qsTr("Always on") }, { value: "activity", label: qsTr("Flashes with the disk") }]
+            value: tweaks.state.led || ""
+            onPicked: v => tweaks.setLed(v)
+        }
+    }
+    Setting {
+        title: qsTr("Keep the logs after a restart")
+        hint: qsTr("Helps to find out why the computer crashed or did not start well. Off spares the SD card: the logs are then only in memory.")
+        Switch {
+            on: tweaks.state.logs === true
+            opacity: tweaks.busy === "logs" ? 0.5 : 1
+            onClicked: tweaks.setLogs(!on)
         }
     }
 

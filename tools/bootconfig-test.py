@@ -73,6 +73,8 @@ for wrong in (("overclock", "3000"), ("overclock", "fast\nx=1"), ("overlay", "x"
 
 p = Pi(PI4)
 check("Pi 4: one profile, 2000 MHz", p.show()["profiles"] == {"fast": 2000} and not p.ok("overclock", "faster"))
+check("4K at 60 Hz: only a Pi 4", p.ok("overlay", "hdmi-4k60", "on") and b"\nhdmi_enable_4kp60=1\n" in p.config
+      and p.ok("overlay", "hdmi-4k60", "off") and not Pi(PI5).ok("overlay", "hdmi-4k60", "on"))
 check("clock and I2C", p.ok("overlay", "clock-ds3231", "on") and b"dtparam=i2c_arm=on\ndtoverlay=i2c-rtc,ds3231" in p.config)
 check("the clock and a sound card share I2C", p.ok("overlay", "sound-dacplus", "on"))
 check("the power button needs pin 3", p.run("overlay", "power-button", "on").returncode == 3)

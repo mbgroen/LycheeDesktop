@@ -16,6 +16,11 @@
 #   lychee-system greeter-theme - [dark] <file   the same, for an own theme: its theme file on stdin
 #   lychee-system usb-current limited|unlimited   Pi 5: more current for USB devices
 #   lychee-system overlay on|off             forget all changes at each restart (overlay file system)
+#   lychee-system wifi-saving on|off          the Wi-Fi of this computer saves power
+#   lychee-system link-local on|off           an address of its own when the network gives none
+#   lychee-system proxy ADDRESS [EXCEPTIONS]  one proxy server for everything; off: none
+#   lychee-system logs keep|forget            keep the logs after a restart, or only in memory
+#   lychee-system led activity|on             the light flashes when the disk is used, or stays on
 #   lychee-system fan off | fan GPIO TEMP     Pi 4: a case fan on GPIO pin 2-27, on at 60-120 °C
 set -eu
 
@@ -129,6 +134,41 @@ case "${1:-}" in
   usb-current)
     has pi5 || no "Only a Raspberry Pi 5 has this setting."
     case "$value" in unlimited) raspi-config nonint do_usb_current 0 ;; limited) raspi-config nonint do_usb_current 1 ;; *) no "Choose limited or unlimited." ;; esac ;;
+  wifi-saving)
+    case "$value" in on) config do_wifi_power_save 0 ;; off) config do_wifi_power_save 1 ;; *) no "Choose on or off." ;; esac
+    # raspi-config only finds Wi-Fi of wpa_supplicant, and NetworkManager uses the choice at
+    # the next connection: so tell every Wi-Fi card now
+    for card in /sys/class/net/*/wireless; do
+        [ -d "$card" ] || continue
+        iw dev "$(basename "$(dirname "$card")")" set power_save "$value" 2>/dev/null || true
+    done ;;
+  link-local)
+    case "$value" in on) config do_link_local_fallback 0 ;; off) config do_link_local_fallback 1 ;; *) no "Choose on or off." ;; esac ;;
+  proxy)
+    # raspi-config writes this in a file that every login runs, so nothing but the
+    # characters of an address may pass (a new line is refused too)
+    except="${3:-}"
+    if [ "$value" = off ]; then config do_proxy all ""; config do_proxy no ""; exit; fi
+    case "$value" in http://?*|https://?*) ;; *) no "Start the address with http:// or https://." ;; esac
+    case "${value#*://}" in *[!A-Za-z0-9.:-]*|*:*:*|*:|:*) no "Use an address like http://proxy.example.com:8080." ;; esac
+    case "$except" in *[!A-Za-z0-9.,:/*_-]*) no "Use addresses with a comma between them." ;; esac
+    config do_proxy all "$value"
+    config do_proxy no "$except" ;;
+  logs)
+    # Raspberry Pi OS keeps them in memory, to spare the SD card. 3: persistent, 2: volatile
+    limit=/etc/systemd/journald.conf.d/85-lychee-size.conf
+    case "$value" in
+        keep)
+            config do_journald_storage 3
+            printf '# Made by Settings of Lychee Desktop: the logs do not fill an SD card\n[Journal]\nSystemMaxUse=200M\n' > "$limit" ;;
+        forget) rm -f "$limit"; config do_journald_storage 2 ;;
+        *) no "Choose keep or forget." ;;
+    esac
+    systemctl restart systemd-journald
+    [ "$value" = forget ] || journalctl --flush ;;
+  led)
+    [ "$(config get_leds)" != -1 ] || no "The light of this computer cannot be changed."
+    case "$value" in activity) config do_leds 0 ;; on) config do_leds 1 ;; *) no "Choose activity or on." ;; esac ;;
   overlay)
     case "$value" in on) wanted=0 ;; off) wanted=1 ;; *) no "Choose on or off." ;; esac
     if [ "$value" = on ]; then
@@ -158,5 +198,7 @@ case "${1:-}" in
     echo "       | splash on|off | language xx_XX.UTF-8 | keyboard LAYOUT | wifi-country XX" >&2
     echo "       | languages | greeter-theme NAME|- [light|dark] | greeter-clock auto|12|24" >&2
     echo "       | overlay on|off | usb-current limited|unlimited | fan off | fan GPIO TEMP" >&2
+    echo "       | wifi-saving on|off | link-local on|off | proxy off|ADDRESS [EXCEPTIONS]" >&2
+    echo "       | logs keep|forget | led activity|on" >&2
     exit 2 ;;
 esac
