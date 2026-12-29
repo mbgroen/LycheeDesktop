@@ -11,6 +11,7 @@ that way too) and the Pi's bootloader (through lychee-boot).
 
 import gzip
 import html
+import io
 import json
 import os
 import re
@@ -28,6 +29,7 @@ from gi.repository import GLib   # noqa: E402
 from PySide6.QtCore import QObject, QProcess, QProcessEnvironment, Property, Signal, Slot  # noqa: E402
 
 import debfile   # noqa: E402
+import sources   # noqa: E402
 from filewindow import FileWindow   # noqa: E402
 from hardware import computer   # noqa: E402
 from lychee_app import (HELPERS, Theme, _, forgets_changes, helper_problem, load_window, make_app, system_languages,   # noqa: E402
@@ -306,6 +308,10 @@ class Market(QObject):
     _file_read = Signal(str, "QVariantMap")
     _own_read = Signal("QVariantList", "QVariantMap", "QVariantMap")
 
+    sourcesChanged = Signal()   # the page Software sources
+    _sources_read = Signal("QVariantList", bool)
+    _source_checked = Signal(int, "QVariantMap")
+
     def __init__(self, file=""):
         super().__init__()
         self._langs = [l.replace("-", "_") for l in system_languages()]
@@ -334,6 +340,13 @@ class Market(QObject):
         self._reading = False
         self._looks = {}        # checksum: its own name and icon (debfile.looks), which take longer
         self._window = FileWindow(self, self.readFile, lambda text: self.failed.emit(_("That did not work: %s") % text))
+        self._source_rows = []  # sources.read_sources()
+        self._ask_password = True
+        self._new_source = {}   # sources.check(), of what was pasted
+        self._checking_source = False
+        self._source_try = 0
+        self._sources_read.connect(self._take_sources)
+        self._source_checked.connect(self._take_new_source)
         self._file_read.connect(self._take_file)
         self._loaded.connect(self._take)
         self._own_read.connect(self._take_own)
@@ -849,15 +862,19 @@ class Market(QObject):
                 return
             self._run("install", found["package"], ["file", found["checksum"]], secret if found["askPassword"] else "", file)
 
-        if not found["askPassword"]:
-            install()
+        self._with_password(secret, found["askPassword"], found["package"], "install", install)
+
+    def _with_password(self, secret, ask, busy, action, then):
+        """Does then() when the password is right, or at once when sudo asks for none."""
+        if not ask:
+            then()
             return
-        proc = QProcess(self)       # is the password right?
+        proc = QProcess(self)
         env = QProcessEnvironment.systemEnvironment()
         env.insert("LC_ALL", "C")
         proc.setProcessEnvironment(env)
         # Nothing else may start while sudo thinks about it (a wrong password takes seconds)
-        self._busy, self._action, self._progress, self._step = found["package"], "install", 0, ""
+        self._busy, self._action, self._progress, self._step = busy, action, 0, ""
         self.stateChanged.emit()
 
         def checked(code, _status):
@@ -866,7 +883,7 @@ class Market(QObject):
             self._busy = self._action = ""
             self.stateChanged.emit()
             if code == 0:
-                install()
+                then()
             elif "may not run sudo" in err or "not in the sudoers" in err:
                 self.failed.emit(_("You are not allowed to install software. Ask the owner of this Pi."))
             else:
@@ -874,6 +891,94 @@ class Market(QObject):
         proc.finished.connect(checked)
         proc.started.connect(lambda: (proc.write((secret + "\n").encode()), proc.closeWriteChannel()))
         proc.start("sudo", ["-k", "-S", "-p", "", "-v"])
+
+    # ---- the sources of software ----------------------------------------------
+
+    sources = Property("QVariantList", lambda self: self._source_rows, notify=sourcesChanged)
+    sourcePassword = Property(bool, lambda self: self._ask_password, notify=sourcesChanged)
+    newSource = Property("QVariantMap", lambda self: self._new_source, notify=sourcesChanged)
+    checkingSource = Property(bool, lambda self: self._checking_source, notify=sourcesChanged)
+
+    @Slot()
+    def readSources(self):
+        def work():
+            # sudo -k: also when it remembers your password
+            self._sources_read.emit(sources.read_sources(), debfile.run("sudo", "-n", "-k", "true").returncode != 0)
+        threading.Thread(target=work, daemon=True).start()
+
+    def _take_sources(self, rows, ask):
+        self._source_rows, self._ask_password = rows, ask
+        self.sourcesChanged.emit()
+
+    @Slot(str)
+    def checkSource(self, text):
+        """Tries the source in these instructions; nothing is changed. "" forgets the last one."""
+        self._source_try += 1
+        mine = self._source_try
+        self._new_source, self._checking_source = {}, bool(text.strip())
+        self.sourcesChanged.emit()
+        if text.strip():
+            threading.Thread(target=lambda: self._source_checked.emit(mine, sources.check(text)), daemon=True).start()
+
+    def _take_new_source(self, which, found):
+        if which != self._source_try:       # another one was tried meanwhile
+            return
+        detail = found.get("detail", "")
+        self._new_source = {**found, "why": {
+            "": "",
+            "none": _("There is no source of software in this text. Look for a line that starts with “deb”."),
+            "have": _("You already have this source."),
+            "key": _("The key of this source is missing. Paste its address (https://…) here too."),
+            "fetch": _("The key of this source could not be fetched: %1").replace("%1", detail),
+            "apt": _("This source does not work: %1").replace("%1", detail),
+            "empty": _("This source has nothing for this Pi."),
+        }[found["problem"]]}
+        self._checking_source = False
+        self.sourcesChanged.emit()
+
+    @Slot(str)
+    def addSource(self, secret):
+        """Adds the source that was checked. The password goes to sudo only and is not kept."""
+        found = self._new_source
+        if found.get("source"):
+            self._change_source("add", "", found["name"], secret, found["source"])
+
+    @Slot(str, str, str)
+    def changeSource(self, action, file, secret):
+        """action: "on", "off" or "remove"."""
+        name = next((r["name"] for r in self._source_rows if r["file"] == file and not r["keep"]), "")
+        if name and action in ("on", "off", "remove"):
+            self._change_source(action, file, name, secret)
+
+    def _change_source(self, action, file, name, secret, data=""):
+        if self._ask_password and not secret:
+            return
+        if self._busy or self._refreshing:
+            self.failed.emit(_("Wait until the other change is finished."))
+            return
+
+        def finished(ok, err):
+            self._busy = self._action = ""
+            self.stateChanged.emit()
+            if ok:
+                if action == "add":
+                    self.checkSource("")
+                text = {"add": _("%1 is added."), "on": _("%1 is turned on."), "off": _("%1 is turned off."),
+                        "remove": _("%1 is removed.")}[action].replace("%1", name)
+                self.done.emit(text + " " + _("This Pi forgets that at the next restart.") if FORGETS else text)
+                self._makers = {}
+                self.load()
+            else:
+                self.failed.emit(_("This source could not be changed: %1").replace("%1", err.splitlines()[-1] if err else "?"))
+            self.readSources()
+
+        def change():
+            self._busy, self._action, self._progress, self._step = "*", "source", 0, ""
+            self.stateChanged.emit()
+            self._helper(["source", action] + ([file] if file else []), finished,
+                         secret if self._ask_password else "", io.BytesIO(data.encode()))
+
+        self._with_password(secret, self._ask_password, "*", "source", change)
 
     @Slot(str)
     def install(self, package):

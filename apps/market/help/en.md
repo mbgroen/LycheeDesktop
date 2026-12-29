@@ -38,3 +38,16 @@ Everything that can be updated is here in one place: your apps, the system, Lych
 ## All packages
 <!-- pages: packages -->
 For those who want it: turn on **Advanced** at the bottom left to search every package, also the ones that are not apps, such as libraries and tools for the terminal. You do not need this for everyday use.
+
+## Software sources
+<!-- pages: sources -->
+Under **Advanced** too, **Software sources** shows where software and updates come from. The ones Lychee needs say **Required**; the others you can turn off.
+
+Some makers have a source of their own, so their app gets updates too:
+
+1. Look on the maker's website for how to install it on **Debian**, and copy the lines for the terminal.
+2. Choose **Add a source…**, paste them and click **Check**. Market only reads them and runs nothing.
+3. Market shows whose source it is and how many packages it has. Type your password and click **Add**. Then install the app by its name.
+
+- Whoever runs a source can change everything on your Pi, also with every later update. Only add sources of makers you trust.
+- **Remove** takes away a source you added here. What you installed from it stays, but gets no more updates.

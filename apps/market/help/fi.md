@@ -38,3 +38,16 @@ Tässä on kaikki päivitettävä: sovelluksesi, järjestelmä, Lychee Desktop j
 ## Kaikki paketit
 <!-- pages: packages -->
 Halutessasi ota vasemmasta alakulmasta käyttöön **Lisäasetukset** hakeaksesi kaikista paketeista, myös niistä, jotka eivät ole sovelluksia, kuten kirjastoista ja päätetyökaluista. Arjessa sitä ei tarvita.
+
+## Ohjelmistolähteet
+<!-- pages: sources -->
+Myös **Lisäasetukset**-kytkimen takana: **Ohjelmistolähteet** näyttää, mistä ohjelmistot ja päivitykset tulevat. Lycheen tarvitsemien kohdalla lukee **Tarvitaan**; muut voi poistaa käytöstä.
+
+Joillakin tekijöillä on oma lähde, jotta heidän sovelluksensa saa myös päivityksiä:
+
+1. Etsi tekijän verkkosivustolta, miten sovellus asennetaan **Debianiin**, ja kopioi päätteen rivit.
+2. Valitse **Lisää lähde…**, liitä rivit ja napsauta **Tarkista**. Kauppa vain lukee ne eikä suorita mitään.
+3. Kauppa näyttää, kenen lähde se on ja montako pakettia siinä on. Kirjoita salasanasi ja napsauta **Lisää**. Asenna sovellus sitten nimellä.
+
+- Lähteen ylläpitäjä voi muuttaa kaikkea Pi:ssäsi, myös jokaisen myöhemmän päivityksen yhteydessä. Lisää vain sellaisten tekijöiden lähteitä, joihin luotat.
+- **Poista** poistaa täällä lisäämäsi lähteen. Siitä asentamasi ohjelmat säilyvät, mutta eivät enää saa päivityksiä.

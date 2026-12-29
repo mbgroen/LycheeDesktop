@@ -38,3 +38,16 @@ Tu jest wszystko, co można zaktualizować: Twoje aplikacje, system, Lychee Desk
 ## Wszystkie pakiety
 <!-- pages: packages -->
 Dla chętnych: włącz **Zaawansowane** u dołu po lewej, aby szukać we wszystkich pakietach, także tych, które nie są programami, jak biblioteki i narzędzia terminala. Na co dzień nie jest to potrzebne.
+
+## Źródła oprogramowania
+<!-- pages: sources -->
+Także w **Zaawansowane**: **Źródła oprogramowania** pokazuje, skąd pochodzą programy i aktualizacje. Przy tych, których Lychee potrzebuje, jest napis **Wymagany**; pozostałe można wyłączyć.
+
+Niektórzy producenci mają własne źródło, dzięki czemu ich program też dostaje aktualizacje:
+
+1. Znajdź na stronie producenta, jak zainstalować program w **Debianie**, i skopiuj wiersze do terminala.
+2. Wybierz **Dodaj źródło…**, wklej je i kliknij **Sprawdź**. Sklep tylko je czyta i niczego nie uruchamia.
+3. Sklep pokazuje, czyje to źródło i ile ma pakietów. Wpisz hasło i kliknij **Dodaj**. Potem zainstaluj program po nazwie.
+
+- Kto prowadzi źródło, może zmienić wszystko na Twoim Pi, także przy każdej późniejszej aktualizacji. Dodawaj tylko źródła producentów, którym ufasz.
+- **Usuń** usuwa źródło dodane tutaj. To, co z niego zainstalowano, zostaje, ale nie dostaje już aktualizacji.

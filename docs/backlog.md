@@ -83,6 +83,7 @@ The numbered items (10 was split into 13 to 17):
 | 56 | **A package file in Market** | Installing a `.deb` from a disk: a double click in Files or *From a file* in Market shows what is in it and what else it installs or removes, and asks for your password | 3.4.0 |
 | 58 | **Automatic follows the sun** | Light and dark change at sunrise and sunset, worked out from the date and the city of your time zone, without a location service; the login screen follows too (§3.6) | 3.5.0 |
 | 59 | **Where an app came from** | Market says of what is installed which source it came from (Debian, Raspberry Pi, Lychee or another one) or that it was a file | 3.6.0 |
+| 60 | **Software sources in Market** | Under *Advanced*: seeing which sources of apt are used, turning one off, and adding one by pasting the instructions of its maker, which Market checks but never runs | 3.7.0 |
 
 #### The redesign: Horizon
 

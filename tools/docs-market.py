@@ -1,14 +1,15 @@
 """Starts Market on its Updates page with pretend updates, or with a pretend
-package file, for the pictures in the documentation. Used on the Pi by tools/docs-shots.sh:
+package file or software sources, for the pictures in the documentation. Used on the Pi by tools/docs-shots.sh:
 
-    python3 docs-market.py <lychee folder> [file]
+    python3 docs-market.py <lychee folder> [file|sources]
 """
 import sys
 
 code = sys.argv[1]
 sys.path[:0] = [code + "/apps/market", code + "/apps/common"]
 file = sys.argv[2:] == ["file"]
-sys.argv = [code + "/apps/market/market.py", "/home/pi/Downloads/star-map_2.4.1_arm64.deb" if file else "--updates"]
+sources = sys.argv[2:] == ["sources"]
+sys.argv = [code + "/apps/market/market.py", "/home/pi/Downloads/star-map_2.4.1_arm64.deb" if file else "--sources" if sources else "--updates"]
 
 import market  # noqa: E402
 
@@ -24,6 +25,15 @@ market.restart_needed = lambda: False
 market.automatic_updates = lambda: {"on": True, "last": {"date": "2026-12-21 00:42", "count": 6, "ok": True}}
 market.Market._lists_old = lambda self: False
 market.Path.home = classmethod(lambda cls: cls("/tmp/nobody"))
+if sources:
+    market.sources.read_sources = lambda: [
+        {"file": name, "name": name, "address": address, "suites": suites, "on": on, "keep": keep, "own": own}
+        for name, address, suites, on, keep, own in (
+            ("Debian", "deb.debian.org/debian", "trixie, trixie-updates, trixie-security", True, True, False),
+            ("Lychee Desktop", "mbgroen.github.io/LycheeDesktop/apt", "trixie", True, True, False),
+            ("Raspberry Pi", "archive.raspberrypi.com/debian", "trixie", True, True, False),
+            ("Debian Backports", "deb.debian.org/debian", "trixie-backports", False, False, False),
+            ("Star Map", "example.org/apt", "stable", True, False, True))]
 if file:
     icon = "/tmp/star-map.svg"
     with open(icon, "w") as f:

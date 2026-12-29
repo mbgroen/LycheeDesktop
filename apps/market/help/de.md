@@ -38,3 +38,16 @@ Alles, was aktualisiert werden kann, steht hier an einem Ort: Ihre Apps, das Sys
 ## Alle Pakete
 <!-- pages: packages -->
 Wer möchte, schaltet unten links **Erweitert** ein und durchsucht jedes Paket, auch solche, die keine Apps sind, wie Bibliotheken und Werkzeuge für das Terminal. Für den Alltag braucht man das nicht.
+
+## Softwarequellen
+<!-- pages: sources -->
+Auch unter **Erweitert**: **Softwarequellen** zeigt, woher Software und Updates kommen. Bei denen, die Lychee braucht, steht **Erforderlich**; die anderen können Sie ausschalten.
+
+Manche Hersteller haben eine eigene Quelle, damit ihre App auch Updates bekommt:
+
+1. Suchen Sie auf der Website des Herstellers, wie man die App unter **Debian** installiert, und kopieren Sie die Zeilen für das Terminal.
+2. Wählen Sie **Quelle hinzufügen…**, fügen Sie die Zeilen ein und klicken Sie auf **Prüfen**. Markt liest sie nur und führt nichts aus.
+3. Markt zeigt, von wem die Quelle ist und wie viele Pakete sie hat. Geben Sie Ihr Passwort ein und klicken Sie auf **Hinzufügen**. Installieren Sie danach die App über ihren Namen.
+
+- Wer eine Quelle betreibt, kann alles auf Ihrem Pi ändern, auch mit jedem späteren Update. Fügen Sie nur Quellen von Herstellern hinzu, denen Sie vertrauen.
+- **Entfernen** nimmt eine Quelle weg, die Sie hier hinzugefügt haben. Was Sie daraus installiert haben, bleibt, bekommt aber keine Updates mehr.
