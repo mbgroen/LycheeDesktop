@@ -32,6 +32,7 @@ Singleton {
     property var own: ({})
     property bool ownLoaded: false
     FileView {
+        id: ownFile
         path: root.home + "/.config/lychee/themes.json"
         blockLoading: true
         printErrors: false
@@ -65,6 +66,9 @@ Singleton {
 
     property string name: "Lychee"
     property string wanted: "Lychee"      // what ~/.config/lychee/theme says
+    // Read before the first picture, or you see another theme for a moment after logging in:
+    // asking for the text waits for the file (blockLoading), and runs its onLoaded
+    Component.onCompleted: { for (const f of [ownFile, themeFile, modeFile, sunFile]) f.text(); }
 
     // ---- light, dark or automatic ----
     readonly property var modes: ["light", "dark", "auto"]
@@ -73,9 +77,23 @@ Singleton {
     SystemClock { id: clock; precision: SystemClock.Minutes }
     readonly property int minute: clock.hours * 60 + clock.minutes
     // The first and last minute with light today, at the place of the time zone (sun.py).
-    // The last is the smaller one when the sun sets after midnight. Until it is known: 7:00 to 20:00.
+    // The last is the smaller one when the sun sets after midnight. Until it is known: the ones
+    // of the last time, which differ a few minutes at most, or else 7:00 to 20:00.
     property int sunrise: 7 * 60
     property int sunset: 20 * 60
+    function useSun(text) {
+        const t = text.trim().split(" ").map(Number);
+        if (t.length !== 2 || !t.every(n => n >= 0 && n <= 1440)) return false;
+        sunrise = t[0]; sunset = t[1];
+        return true;
+    }
+    FileView {
+        id: sunFile
+        path: root.home + "/.cache/lychee/sun"
+        blockLoading: true
+        printErrors: false
+        onLoaded: if (!root.sunLoaded) root.useSun(text())
+    }
     property bool sunLoaded: false
     readonly property bool isNight: sunrise <= sunset ? minute < sunrise || minute >= sunset : minute >= sunset && minute < sunrise
     readonly property bool isDark: mode === "dark" || (mode === "auto" && isNight)
@@ -84,10 +102,7 @@ Singleton {
         command: ["python3", "-B", root.lycheeDir + "/apps/common/sun.py"]
         running: true
         stdout: StdioCollector {
-            onStreamFinished: {
-                const t = text.trim().split(" ").map(Number);
-                if (t.length === 2 && t.every(n => n >= 0 && n <= 1440)) { root.sunrise = t[0]; root.sunset = t[1]; }
-            }
+            onStreamFinished: if (root.useSun(text)) sunFile.setText(text)
         }
         onExited: { root.sunLoaded = true; root.firstApply(); }
     }
@@ -102,7 +117,9 @@ Singleton {
     property bool loaded: false
     property bool modeLoaded: false
     FileView {
+        id: themeFile
         path: root.home + "/.config/lychee/theme"
+        blockLoading: true
         watchChanges: true                 // Settings writes the theme here too
         onFileChanged: reload()
         // The first time: apply the saved theme. After that a new name applies itself (onNameChanged).
@@ -110,7 +127,9 @@ Singleton {
         onLoadFailed: { root.loaded = true; root.firstApply(); }
     }
     FileView {
+        id: modeFile
         path: root.home + "/.config/lychee/mode"
+        blockLoading: true
         watchChanges: true                 // Settings writes the mode here
         onFileChanged: reload()
         onLoaded: { const first = !root.modeLoaded; const m = text().trim(); root.mode = root.modes.includes(m) ? m : "light"; root.modeLoaded = true; if (first) root.firstApply(); }
