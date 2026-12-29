@@ -190,3 +190,15 @@ Na stránce *Spouštění a rychlost*.
 Sledujte teplotu, na Pi 5 dejte zařízením USB víc proudu (jen s oficiálním zdrojem 27 W nebo 5 A) nebo nastavte ventilátor skříně.
 
 **Zapomínat změny po restartu** vrací počítač po každém restartu, například ve třídě. Vše uložené potom se ztratí, i dokumenty a fotky. Soubory na USB zůstanou. Vypnete to na stejné stránce; je nutný restart.
+
+## Pokročilé
+<!-- pages: advanced risky -->
+Co potřebuje jen málokdo. Když nevíte, co nastavení dělá, nechte ho být.
+
+První část je neškodná: přihlášení přes sériový kabel, názvy síťových adaptérů, spuštění nebo instalace přes síť a stará televize. **Spuštění ze sítě** se uplatní, jen když na žádném disku není systém.
+
+V části **Může uškodit** vás chyba může stát celý systém, proto každé nastavení říká, co se může pokazit, a ptá se ještě jednou. Nejdřív zálohujte.
+
+- **Obnovit zavaděč** pomůže, když se počítač po změně zavaděče špatně spouští.
+- **Testovací verze (beta)** přinášejí nedokončené aktualizace. Ke starým verzím se nedá jednoduše vrátit.
+- **Správce bez hesla** dovolí každému programu měnit celý počítač. Zapnutí vyžaduje heslo, vypnutí ne.

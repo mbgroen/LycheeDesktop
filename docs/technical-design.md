@@ -48,7 +48,7 @@ The first plan was a distribution of its own, based on Debian. On 16 December 20
 | The shell | `Computer.gpio` (`shell/Computer.qml`), asked again when the quick panel opens and when a screen is plugged in |
 | Root helpers | The same file, run or imported from the package. They check for themselves and refuse what cannot be done here |
 
-It tells: the name, which Raspberry Pi and its generation, and whether there are GPIO pins, a bootloader chip, starting from NVMe, a backlight, a touchpad, a touch screen and a fan.
+It tells: the name, which Raspberry Pi and its generation, and whether there are GPIO pins, a bootloader chip, starting from NVMe, analogue video, a backlight, a touchpad, a touch screen and a fan.
 
 What that hides: on a Pi 3 the boot order and bootloader; without a touchpad *Tap to click*; without a touch screen *Always with a touch screen*; without a backlight the brightness; without a fan or power meter those numbers in the quick panel. In a container of the tests, which is no Pi (kind `other`), also Pi Lab and the warnings of Pi health.
 
@@ -132,7 +132,8 @@ Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain
 | The clock of the login screen (24 or 12 hours) | `lychee-system greeter-clock` | The shell, after a change in Settings → Language and time |
 | Theme | `lychee-theme` (the shell watches `~/.config/lychee/theme`) | Settings, Compass, Setup |
 | Name, login, start, splash, language, keyboard, Wi-Fi country, fan, USB current, forgetting changes at restart (overlay file system), saving power on Wi-Fi, an address of its own (link-local), the proxy server, keeping the logs, the light | `lychee-system` | Settings, Setup (through `lychee-setup`) |
-| Boot order, bootloader updates, completely off after shutting down | `lychee-boot` | Settings → Startup and speed, Power and lock |
+| Boot order, bootloader updates and settings, completely off after shutting down | `lychee-boot` | Settings → Startup and speed, Power and lock, Advanced |
+| Serial login, names of network adapters, two bootloaders, analogue video, test versions, administrator without a password | `lychee-advanced` | Settings → Advanced |
 | Backup of the home folder | `lychee-backup` | Backup |
 | Speed profiles and extra hardware (`config.txt`), rotation at startup (`cmdline.txt`) | `lychee-bootconfig` | Settings → Startup and speed |
 | Copying the system to another disk | `lychee-copy` (asks for your password) | Backup |
@@ -161,6 +162,7 @@ A page that exists already is reused (one QML component), not built a second tim
 | Screens | Arrangement, mirroring, the main screen, resolution, scale, rotation; the size without a monitor (VNC); 4K at 60 Hz on a Pi 4 | raindrop, rc-gui |
 | Access from outside | *Remote access*: SSH, VNC, Raspberry Pi Connect; sharing folders with a Mac or PC (I²C, SPI, serial and 1-Wire are in Pi Lab); *Firewall*: one switch, and what stays reachable | rc-gui (our existing pages) |
 | Startup and speed | Desktop or console, splash screen, the light, keeping the logs; what the Pi starts from and the boot order; the bootloader version and its updates; *Performance*: speed profiles, temperature, fan, USB current limit, forgetting changes at restart (overlay file system); extra hardware and rotation while starting | rc-gui, raspi-config (Boot Order, Bootloader Version), `rpi-eeprom-update` |
+| Advanced | Login over the serial port, names of network adapters, starting from the network, the network install screen, two copies of the bootloader, analogue video; *Can do harm*: resetting the bootloader, test versions, administrator without a password | raspi-config |
 | Language and time | Language, a 24 or 12-hour clock, the first day of the week, time zone, keyboard, Wi-Fi country | rc-gui, rasputin |
 | Appearance | Theme, your own themes (change colours, add, save, remove), light or dark, text size, background, the Dock, the Wastebasket | pipanel (our own themes) |
 | Mouse and keyboard | Speed, double-click, natural scrolling, left-handed, tap to click, pointer size, key repeat; *Keyboard shortcuts*: those of Lychee (Compass, switching and placing windows) to change or turn off, and shortcuts that start an app | rasputin, pished |
@@ -286,6 +288,12 @@ Not there: blocking all traffic when a VPN drops (a "kill switch"), connecting b
   - *Tests*: `tools/copy-test.sh` (files that act as disks).
 - *config.txt* (`lychee-bootconfig`): one block between two marks at the end of the file; the rest is never changed, and is kept once as `config.txt.before-lychee`. It only writes lines from its own list, so the sudo rule without a password cannot be used to load anything else. The speed profiles are for a Pi 5 (2.6 and 2.8 GHz) and a Pi 4 or 400 (2.0 GHz), stand under a `[pi5]` or `[pi4]` filter so they do nothing in another model, and never use `force_turbo`. Two extras that need the same GPIO pins are refused. Lines you wrote yourself are shown but left alone. `tools/bootconfig-test.py` tests it, without a Pi.
 - *More of raspi-config* (3.1.0, `apps/settings/tweaks.py`, on the pages where they belong): the helper `lychee-system` calls `raspi-config nonint`, so its menu and Settings show the same. Three things are added. *Saving power on Wi-Fi* also works at once with NetworkManager. *Logs* that are kept take at most 200 MB (`/etc/systemd/journald.conf.d/85-lychee-size.conf`); normally Raspberry Pi OS keeps them only in memory. *The proxy server* goes in `/etc/profile.d/proxy.sh`, a script that every login runs, and which `lychee-session` reads too: so the helper takes only the characters of an address, and no name and password, which everybody on the computer could read there. The light shows only where raspi-config can change it. `tools/raspi-settings-test.sh` tests all this with the real raspi-config.
+- *Advanced* (3.2.0, `AdvancedPage.qml`, `apps/settings/advanced.py`): the rest of raspi-config. Above what is rarely needed, below *Can do harm* (a part of its own in `pages.json`), where every change says what can go wrong and asks once more. `lychee-advanced` calls `raspi-config nonint`; `lychee-boot` does the bootloader.
+  - *Start from the network* is not raspi-config's `0xf21`, which forgets the SSD and USB drives: here the network is added after the other drives (`0xf2146`), and another boot order keeps it.
+  - *Reset the bootloader* is raspi-config's *Factory default* with its standard settings.
+  - *Test versions* off also puts the bootloader back on the normal versions, which raspi-config does not do.
+  - *Administrator without a password* is the one deliberate exception to our rule that nothing makes someone root without a password; the owner asked for it. It is raspi-config's own file (`/etc/sudoers.d/010_<user>-nopasswd`). `lychee-advanced admin-password never` has no sudo rule without a password, so Settings asks for yours and gives it to `sudo` only; no program can turn it on by itself. Turning it off is free, but refused for who has no password, since they could never be an administrator again.
+  - Tests: `tools/raspi-settings-test.sh` (the helper and the sudo rules), `tools/boot-pages-test.sh` (the page).
 - *Rotation while starting*: `config.txt` cannot do this with the KMS graphics driver, so it is `video=<screen>:panel_orientation=…` in `cmdline.txt`, which the text console and Plymouth both follow. labwc does not, so the login screen and the desktop keep the rotation of Screens.
 - `tools/boot-pages-test.sh` clicks through both pages with a pretend `sudo`.
 
@@ -518,7 +526,7 @@ The package depends on Quickshell, labwc, the login system, wayvnc, PySide6 and 
 |---|---|
 | Pi Lab | `/usr/share/lychee/apps/pilab` |
 | Pi health (warnings about power and heat, power use) | `/usr/share/lychee/shell/pi` |
-| `lychee-boot` (boot order, bootloader updates), `lychee-bootconfig` (`config.txt`, rotation at startup), `lychee-interface` (I²C, SPI, serial, 1-Wire) | `/usr/libexec/lychee` |
+| `lychee-boot` (boot order, bootloader updates), `lychee-advanced` (Settings → Advanced), `lychee-bootconfig` (`config.txt`, rotation at startup), `lychee-interface` (I²C, SPI, serial, 1-Wire) | `/usr/libexec/lychee` |
 | The sudo rules of those helpers | `/etc/sudoers.d/lychee-pi` |
 
 It depends on `raspi-config-core`, `raspi-utils-core`, `bluez-firmware` and `python3-lgpio`, and since 1.9.0 on the packages of Raspberry Pi OS that the desktop uses (`rpd-common`, the PiXtrix theme and icons, the wallpapers), and recommends Raspberry Pi Connect, `pi-bluetooth`, the camera tools and what Pi Lab's examples use. Three things of `lychee-system` that only a Pi has (the case fan, the current for USB, the overlay file system) are still in `lychee-desktop`; that helper refuses them elsewhere.

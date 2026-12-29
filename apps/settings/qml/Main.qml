@@ -98,6 +98,7 @@ AppWindow {
     Connections { target: accessibility; function onFailed(t) { win.say(t, true) } }
     Connections { target: defaults; function onFailed(t) { win.say(t, true) } }
     Connections { target: tweaks; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
+    Connections { target: advanced; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: boot; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: users; function onFailed(t) { win.say(t, true) } function onDone(t) { win.say(t, false) } }
     Connections { target: system; function onPasswordDone(ok, t) { win.say(t, !ok) } }

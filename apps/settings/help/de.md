@@ -190,3 +190,15 @@ Auf der Seite *Start und Tempo*.
 Sehen Sie die Temperatur, geben Sie USB-Geräten an einem Pi 5 mehr Strom (nur mit dem offiziellen 27-W-Netzteil oder einem mit 5 A) oder richten Sie einen Gehäuselüfter ein.
 
 **Änderungen beim Neustart vergessen** bringt den Computer bei jedem Neustart in den alten Zustand zurück, zum Beispiel für ein Klassenzimmer. Alles, was Sie nach dem Einschalten speichern, geht beim nächsten Neustart verloren, auch Dokumente und Fotos im persönlichen Ordner. Dateien auf einem USB-Laufwerk bleiben. Ausschalten auf derselben Seite; auch dafür ist ein Neustart nötig.
+
+## Erweitert
+<!-- pages: advanced risky -->
+Was nur wenige brauchen. Lass eine Einstellung, wie sie ist, wenn du nicht weißt, was sie tut.
+
+Der erste Teil ist harmlos: Anmelden über ein serielles Kabel, die Namen der Netzwerkadapter, Starten oder Installieren über das Netzwerk und ein alter Fernseher. **Vom Netzwerk starten** tut nur etwas, wenn auf keinem Laufwerk ein System ist.
+
+Unter **Kann Schaden anrichten** kann ein Fehler dich das System kosten. Darum sagt jede Einstellung, was schiefgehen kann, und fragt noch einmal. Mach zuerst eine Sicherung.
+
+- **Bootloader zurücksetzen** hilft, wenn der Computer nach einer Änderung am Startprogramm schlecht startet.
+- **Testversionen (Beta)** bringen Updates, die noch nicht fertig sind. Zurück zu den alten Versionen geht es nicht einfach.
+- **Administrator ohne Passwort** lässt jedes Programm den ganzen Computer ändern. Zum Einschalten brauchst du dein Passwort, zum Ausschalten nicht.

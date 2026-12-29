@@ -190,3 +190,15 @@ On the page *Startup and speed*.
 See the temperature, give USB devices more power on a Pi 5 (only with the official 27 W power supply or one of 5 A), or set up a case fan.
 
 **Forget changes at restart** brings the computer back to how it was at every restart, for example in a classroom. Everything you save after turning it on is lost at the next restart, also documents and photos in your home folder. Files on a USB drive stay. Turn it off on the same page; that takes a restart too.
+
+## Advanced
+<!-- pages: advanced risky -->
+What only a few people need. Leave a setting as it is when you do not know what it does.
+
+The first part is harmless: logging in over a serial cable, the names of network adapters, starting or installing over the network, and an old television. **Start from the network** only does something when no drive has a system on it.
+
+Under **Can do harm** a mistake can cost you the system, so each setting says what can go wrong and asks once more. Make a backup first.
+
+- **Reset the bootloader** helps when the computer starts badly after a change to its start program.
+- **Test versions (beta)** gives updates that are not finished. You cannot simply go back to the old versions.
+- **Administrator without a password** lets every program change the whole computer. Turning it on takes your password; turning it off does not.

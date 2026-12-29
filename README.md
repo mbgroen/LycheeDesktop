@@ -108,7 +108,7 @@ Lychee's own Control Centre. It starts with an overview in nine groups and a sea
 | People and login | Your password, logging in, everyone who uses the computer |
 | Power and lock | When the screen turns off and locks, the power button |
 | Accessibility | Easier to see, hear and type |
-| This computer | About this computer, Language and time, Startup and speed |
+| This computer | About this computer, Language and time, Startup and speed, Advanced |
 
 With the keyboard: type to search, the arrow keys choose a page, Enter opens it, **Alt+Left** goes back and **Ctrl+F** searches again. A scroll bar beside the page shows where you are and that there is more; every app has it.
 
@@ -167,6 +167,12 @@ The same page shows the temperature, and lets USB devices use more power on a Pi
 | Starting | Speed and extra hardware |
 |---|---|
 | ![Settings: Startup and speed](docs/screenshots/settings-boot.png) | ![Settings: performance and extra hardware](docs/screenshots/settings-performance.png) |
+
+**Advanced** has the rest of what `raspi-config` can do, for the few who need it: logging in over the serial port, names of network adapters, starting or installing over the network, two copies of the bootloader and analogue video. Below that, under **Can do harm**, are resetting the bootloader, test versions of Raspberry Pi OS and an administrator without a password. Those say what can go wrong and ask once more.
+
+| Advanced |
+|---|
+| ![Settings: Advanced](docs/screenshots/settings-advanced.png) |
 
 **Access from outside** turns on SSH and VNC, and shares folders with a Mac or PC: choose any folder in your home folder or on a drive, whether others may only look or also change files, and a password that is only for sharing. The Pi then shows in the Finder under Network; on Windows, type `\\` and the name of the Pi in the address bar of Explorer. At the bottom, the **firewall** is one switch that keeps other computers out, except for what you turned on above it.
 

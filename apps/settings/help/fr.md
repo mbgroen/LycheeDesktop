@@ -190,3 +190,15 @@ Sur la page *Démarrage et vitesse*.
 Voyez la température, donnez plus de courant aux appareils USB sur un Pi 5 (seulement avec l’alimentation officielle 27 W ou une de 5 A) ou installez un ventilateur de boîtier.
 
 **Oublier les changements au redémarrage** remet l’ordinateur comme avant à chaque redémarrage, par exemple en classe. Tout ce que vous enregistrez ensuite est perdu, aussi documents et photos. Les fichiers sur USB restent. Désactivez-le sur la même page ; il faut redémarrer.
+
+## Avancé
+<!-- pages: advanced risky -->
+Ce dont peu de gens ont besoin. Laissez un réglage tel quel si vous ne savez pas ce qu’il fait.
+
+La première partie est sans danger : se connecter par un câble série, les noms des adaptateurs réseau, démarrer ou installer par le réseau, et une vieille télévision. **Démarrer depuis le réseau** n’agit que si aucun disque ne contient de système.
+
+Sous **Peut faire des dégâts**, une erreur peut vous coûter le système : chaque réglage dit donc ce qui peut mal tourner et demande encore une fois. Faites d’abord une sauvegarde.
+
+- **Réinitialiser le chargeur d’amorçage** aide quand l’ordinateur démarre mal après un changement de son programme de démarrage.
+- **Versions de test (bêta)** donne des mises à jour inachevées. On ne revient pas simplement aux anciennes versions.
+- **Administrateur sans mot de passe** laisse chaque programme modifier tout l’ordinateur. L’activer demande votre mot de passe ; le désactiver, non.
