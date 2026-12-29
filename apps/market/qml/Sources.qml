@@ -10,17 +10,22 @@ Flickable {
     readonly property var found: market.newSource           // what was pasted, after checking it
     readonly property bool fits: !!found.source
     property bool adding: false
-    property var asking: ({})                               // {action, file}: waits for your password
+    property var asking: ({})                               // {action, file, option}: waits for your password
+    property string shown: ""                               // the file whose options are in sight
 
     function close() { adding = false; paste.text = ""; market.checkSource(""); }
-    function ask(action, file) {
+    function ask(action, file, option) {
         if (market.busy !== "") return;
-        if (!market.sourcePassword && action !== "remove") market.changeSource(action, file, "");
-        else asking = { action: action, file: file };
+        asking = { action: action, file: file, option: option || "" };
+        if (!market.sourcePassword && action !== "remove") go("");
+    }
+    function go(word) {
+        if (asking.option) market.setSourceOption(asking.file, asking.option, asking.action === "on", word);
+        else market.changeSource(asking.action, asking.file, word);
     }
     function toEnd() { contentY = Math.max(0, contentHeight - height); }        // the form is below the list
     onContentHeightChanged: if (adding) Qt.callLater(toEnd)
-    onVisibleChanged: { asking = {}; close(); if (visible) market.readSources(); }
+    onVisibleChanged: { asking = {}; shown = ""; close(); if (visible) market.readSources(); }
     Component.onCompleted: if (visible) market.readSources()     // Market opened on this page
     Connections {
         target: market
@@ -91,7 +96,8 @@ Flickable {
             delegate: Rectangle {
                 id: row
                 required property var modelData
-                readonly property bool asked: page.asking.file === modelData.file
+                readonly property bool asked: page.asking.file === modelData.file && !page.asking.option
+                readonly property bool open: page.shown === modelData.file
                 width: body.width
                 height: inside.implicitHeight + 24
                 radius: theme.radiusCard
@@ -125,13 +131,20 @@ Flickable {
                                 font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold; color: win.muted
                             }
                             SmallBtn {
+                                visible: row.modelData.on && row.modelData.options.length > 0
+                                anchors.verticalCenter: parent.verticalCenter
+                                label: row.open ? qsTr("Fewer options") : qsTr("Options")
+                                Accessible.name: label + ": " + row.modelData.name
+                                onClicked: { page.asking = {}; page.shown = row.open ? "" : row.modelData.file; }
+                            }
+                            SmallBtn {
                                 visible: row.modelData.own
                                 anchors.verticalCenter: parent.verticalCenter
                                 label: qsTr("Remove")
                                 onClicked: page.ask("remove", row.modelData.file)
                             }
                             Switch {
-                                visible: !row.modelData.keep
+                                visible: !row.modelData.keep || !row.modelData.on
                                 anchors.verticalCenter: parent.verticalCenter
                                 name: row.modelData.name
                                 on: row.modelData.on
@@ -146,8 +159,46 @@ Flickable {
                     Confirm {
                         visible: row.asked
                         label: page.asking.action === "on" ? qsTr("Turn on") : page.asking.action === "off" ? qsTr("Turn off") : qsTr("Remove")
-                        onAccepted: word => market.changeSource(page.asking.action, row.modelData.file, word)
+                        onAccepted: word => page.go(word)
                         onCancelled: page.asking = {}
+                    }
+
+                    // The parts of the source of Debian or Raspberry Pi
+                    Column {
+                        visible: row.open
+                        width: parent.width
+                        Words {
+                            text: qsTr("Always on: %1").arg(row.modelData.always)
+                            font.pixelSize: theme.textHint; color: win.muted
+                        }
+                        Repeater {
+                            model: row.open ? row.modelData.options : []
+                            delegate: Column {
+                                id: part
+                                required property var modelData
+                                width: parent.width
+                                spacing: 4
+                                Setting {
+                                    title: part.modelData.title
+                                    hint: part.modelData.hint
+                                    Switch {
+                                        on: part.modelData.on
+                                        onClicked: page.ask(part.modelData.on ? "off" : "on", row.modelData.file, part.modelData.key)
+                                    }
+                                }
+                                Words {
+                                    visible: go.visible && page.asking.action === "off" && part.modelData.key !== "source"
+                                    text: qsTr("What you installed from this source stays, but gets no more updates.")
+                                }
+                                Confirm {
+                                    id: go
+                                    visible: page.asking.file === row.modelData.file && page.asking.option === part.modelData.key
+                                    label: page.asking.action === "on" ? qsTr("Turn on") : qsTr("Turn off")
+                                    onAccepted: word => page.go(word)
+                                    onCancelled: page.asking = {}
+                                }
+                            }
+                        }
                     }
                 }
             }

@@ -130,5 +130,18 @@
   "%1 is added.": "%1 is toegevoegd.",
   "%1 is turned on.": "%1 staat aan.",
   "%1 is turned off.": "%1 staat uit.",
-  "This source could not be changed: %1": "Deze bron kon niet worden gewijzigd: %1"
+  "This source could not be changed: %1": "Deze bron kon niet worden gewijzigd: %1",
+  "Additional software (%1)": "Aanvullende software (%1)",
+  "Free software that needs software with a limited licence.": "Vrije software die software met een beperkte licentie nodig heeft.",
+  "Software with a limited licence (%1)": "Software met een beperkte licentie (%1)",
+  "It costs nothing, but its makers do not allow everything.": "Kost niets, maar de makers staan niet alles toe.",
+  "Updates in between (%1)": "Tussentijdse updates (%1)",
+  "Fixes that do not wait for the next version of Debian. Better leave this on.": "Verbeteringen die niet wachten op de volgende versie van Debian. Laat dit liever aan.",
+  "Test updates (%1)": "Testupdates (%1)",
+  "They are still being tested and can contain mistakes. Only for who wants to help testing.": "Ze worden nog getest en kunnen fouten bevatten. Alleen voor wie wil helpen testen.",
+  "Source code (%1)": "Broncode (%1)",
+  "To build software yourself, with “apt source” in the Terminal. Looking for updates takes a little longer.": "Om zelf software te bouwen, met ‘apt source’ in de Terminal. Zoeken naar updates duurt iets langer.",
+  "Options": "Opties",
+  "Fewer options": "Minder opties",
+  "Always on: %1": "Altijd aan: %1"
 }

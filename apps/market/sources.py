@@ -13,7 +13,14 @@ import urllib.request
 from debfile import run, source_names
 
 FOLDER = "/etc/apt/sources.list.d"
-BASE = {"debian.sources", "raspi.sources", "lychee.sources"}    # the same in session/lychee-packages
+BASE = {"debian.sources", "debian-backports.sources", "raspi.sources", "lychee.sources"}    # the same in session/lychee-packages
+# What can be turned on and off in these files, a word in one of their fields: also in lychee-packages. %s: codename()
+OPTIONS = {
+    "debian.sources": {"contrib": ("components", "contrib"), "non-free": ("components", "non-free"),
+                       "updates": ("suites", "%s-updates"), "proposed": ("suites", "%s-proposed-updates"), "source": ("types", "deb-src")},
+    "debian-backports.sources": {"contrib": ("components", "contrib"), "non-free": ("components", "non-free"), "source": ("types", "deb-src")},
+    "raspi.sources": {"beta": ("components", "beta"), "source": ("types", "deb-src")},
+}
 OWN = "market-"             # so begin the files that Market made
 OFF = ".disabled"           # apt skips a file that ends so
 ADDRESS = r"https?://[A-Za-z0-9.-]+(?::\d+)?(?:/[A-Za-z0-9._~%+/-]*)?"
@@ -44,9 +51,24 @@ def stanzas(text, name):
     return found
 
 
+def options(text, name):
+    """The parts of the source in this file that can be on or off: ([{"key", "word", "on"}], [what is always there])."""
+    words = {}
+    for field, value in re.findall(r"(?m)^([A-Za-z-]+):[ \t]*(.*)$", text):
+        words.setdefault(field.lower(), []).extend(value.split())
+    found = []
+    for key, (field, word) in OPTIONS.get(name, {}).items():
+        word = word.replace("%s", codename())
+        found.append({"key": key, "word": word, "on": word in words.get(field, [])})
+    loose = {o["word"] for o in found}
+    always = [w for field in ("suites", "components") for w in dict.fromkeys(words.get(field, [])) if w not in loose]
+    return found, always if found else []
+
+
 def read_sources(names=None, folder=FOLDER):
     """Every file with sources: [{"file", "name" (as its maker calls it), "address", "suites", "on",
-    "keep" (Lychee needs it), "own" (Market may delete it)}], the ones that are needed first."""
+    "keep" (Lychee needs it), "own" (Market may delete it), "options" and "always" (see options())}], the ones that
+    are needed first."""
     names = source_names() if names is None else names
     rows = []
     paths = glob.glob(os.path.join(folder, "*")) + [os.path.join(os.path.dirname(folder), "sources.list")]
@@ -57,9 +79,10 @@ def read_sources(names=None, folder=FOLDER):
             continue
         try:
             with open(path, errors="replace") as f:
-                found = stanzas(f.read(), plain)
+                text = f.read()
         except OSError:
             continue
+        found = stanzas(text, plain)
         if not found:
             continue
         address, suites, _on = found[0]
@@ -67,7 +90,8 @@ def read_sources(names=None, folder=FOLDER):
         maker = next((maker for source, maker in names.items() for suite in suites
                       if maker and source.startswith((start + suite + "/", start + suite + " "))), "")
         site = re.sub(r"^[a-z+]+://(?:[^/@]*@)?", "", address).strip("/")
-        rows.append({"file": plain, "name": maker or site.split("/")[0] or address, "address": site or address,
+        parts, always = options(text, plain)
+        rows.append({"options": parts, "always": ", ".join(always), "file": plain, "name": maker or site.split("/")[0] or address, "address": site or address,
                      "suites": ", ".join(dict.fromkeys(s for _a, more, _o in found for s in more)),
                      "on": not file.endswith(OFF) and any(on for _a, _s, on in found),
                      "keep": plain in BASE or plain == "sources.list", "own": plain.startswith(OWN)})

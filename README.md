@@ -68,7 +68,7 @@ Find, install and remove software: the apps from Debian's catalogue, Raspberry P
 
 An app that its maker offers as a **.deb** file can be installed too: double-click it in Files, or choose **From a file**. Market first shows what is in it (name, version, maker, website and what else would be installed or removed), warns that nobody has checked it, and asks for your password. Afterwards it is under **Installed**, like every other app. There you also see where each app came from: Debian, Raspberry Pi, Lychee, another source, or a file.
 
-With **Advanced** on, **Software sources** shows where all software comes from. You can turn a source off, or add one by pasting what its maker's website says for Debian: Market checks it first and then asks for your password.
+With **Advanced** on, **Software sources** shows where all software comes from. You can turn a source off, choose parts of the Debian and Raspberry Pi sources (such as test updates and source code), or add one by pasting what its maker's website says for Debian: Market checks it first and then asks for your password.
 
 ![Software sources in Market: Debian, Lychee and Raspberry Pi are needed, others can be turned off](docs/screenshots/market-sources.png)
 
