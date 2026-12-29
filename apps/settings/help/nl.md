@@ -190,3 +190,15 @@ Op de pagina *Starten en snelheid*.
 Bekijk de temperatuur, geef USB-apparaten op een Pi 5 meer stroom (alleen met de officiële voeding van 27 W of een van 5 A), of stel een behuizingsventilator in.
 
 **Wijzigingen vergeten bij herstart** brengt de computer bij elke herstart terug naar hoe hij was, bijvoorbeeld in een klaslokaal. Alles wat je daarna bewaart, is bij de volgende herstart weg, ook documenten en foto's in je persoonlijke map. Bestanden op een USB-schijf blijven. Je zet het op dezelfde pagina weer uit; ook dat vraagt een herstart.
+
+## Geavanceerd
+<!-- pages: advanced risky -->
+Wat maar weinig mensen nodig hebben. Laat een instelling zoals die is als je niet weet wat hij doet.
+
+Het eerste deel kan geen kwaad: inloggen via een seriële kabel, de namen van netwerkadapters, starten of installeren via het netwerk, en een oude televisie. **Starten vanaf het netwerk** doet alleen iets als er op geen enkele schijf een systeem staat.
+
+Onder **Kan kwaad** kan een fout je het systeem kosten. Daarom zegt elke instelling wat er mis kan gaan en vraagt die het nog een keer. Maak eerst een back-up.
+
+- **De bootloader terugzetten** helpt als de computer slecht start na een wijziging in zijn startprogramma.
+- **Testversies (bèta)** geeft updates die nog niet af zijn. Je kunt niet zomaar terug naar de oude versies.
+- **Beheerder zonder wachtwoord** laat elk programma de hele computer veranderen. Voor aanzetten is je wachtwoord nodig, voor uitzetten niet.

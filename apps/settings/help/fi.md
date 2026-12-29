@@ -190,3 +190,15 @@ Sivulla *Käynnistys ja nopeus*.
 Näe lämpötila, anna Pi 5:llä USB-laitteille enemmän virtaa (vain virallisella 27 W:n tai 5 A:n virtalähteellä) tai aseta kotelotuuletin.
 
 **Unohda muutokset käynnistyksessä** palauttaa tietokoneen joka käynnistyksessä, esimerkiksi luokassa. Kaikki sen jälkeen tallennettu häviää, myös asiakirjat ja valokuvat. USB:n tiedostot säilyvät. Poista käytöstä samalla sivulla; vaatii uudelleenkäynnistyksen.
+
+## Lisäasetukset
+<!-- pages: advanced risky -->
+Asioita, joita vain harva tarvitsee. Jätä asetus ennalleen, jos et tiedä, mitä se tekee.
+
+Ensimmäinen osa on vaaraton: kirjautuminen sarjakaapelilla, verkkosovittimien nimet, käynnistys tai asennus verkosta ja vanha televisio. **Käynnistä verkosta** vaikuttaa vain, kun millään asemalla ei ole järjestelmää.
+
+Kohdassa **Voi aiheuttaa vahinkoa** virhe voi maksaa koko järjestelmän, joten jokainen asetus kertoo, mikä voi mennä vikaan, ja kysyy vielä kerran. Varmuuskopioi ensin.
+
+- **Palauta käynnistyslatain** auttaa, kun tietokone käynnistyy huonosti käynnistysohjelman muutoksen jälkeen.
+- **Testiversiot (beta)** tuo keskeneräisiä päivityksiä. Vanhoihin versioihin ei voi palata noin vain.
+- **Järjestelmänvalvoja ilman salasanaa** antaa jokaisen ohjelman muuttaa koko tietokonetta. Käyttöönotto vaatii salasanasi, poistaminen ei.

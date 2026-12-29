@@ -57,6 +57,10 @@ def pi(model):
     return [found[k] for k in ("kind", "pi", "generation", "pi5", "gpio", "bootloader", "nvmeBoot")]
 
 
+for name, there in (("4 Model B Rev 1.5", True), ("5 Model B Rev 1.0", True), ("Zero 2 W Rev 1.0", True), ("400 Rev 1.0", False),
+                    ("500 Rev 1.0", False), ("Compute Module 5 Rev 1.0", False)):
+    check(f"analogue video: {name}", look({"proc/device-tree/model": "Raspberry Pi " + name + "\0"})["composite"], there)
+
 # ---- Raspberry Pis
 check("Pi 5", pi("Raspberry Pi 5 Model B Rev 1.0"), ["pi", "5", 5, True, True, True, True])
 check("Pi 500", pi("Raspberry Pi 500 Rev 1.0"), ["pi", "500", 5, True, True, True, True])

@@ -20,7 +20,6 @@ What is still to do and what is done. "§" means a section of the [technical des
 | 24 | **More languages** | Lychee in every Raspberry Pi OS language, following the system language. Done for the shell, all apps and their help: English, Czech, Danish, Dutch, Finnish, French, German, Italian, Norwegian Bokmål, Polish, Portuguese (Portugal, Brazil), Spanish and Swedish (1.19.0); still to do: the other Raspberry Pi OS languages, and a check by native speakers | the `i18n` folders (§3.7) | Sonnet | in progress |
 | 28 | **AirPlay 2** | Playing on Macs, Apple TVs and HomePods. These only accept AirPlay 2 with a one-time pairing (they answer 403 to the AirPlay 1 that PipeWire's `module-raop-sink` speaks, whatever "Allow AirPlay for" says). To look into: [OwnTone](https://owntone.github.io/owntone-server/), which pairs with them, as the way the Pi's sound reaches them; its packaging for trixie; and showing them in Music and the quick panel again. For now Music and the quick panel hide them (§3.3, [AirPlay speakers](airplay.md)) | Music, the quick panel (§3.3) | Opus (research first) | planned |
 | 22 | **Camera Studio** | An app for the Pi camera: live view, photo, video and timelapse | `apps/`, `picamera2` (§3.4) | Opus | planned |
-| 52 | **Settings → Advanced** | The rest of raspi-config, rarely needed: login over the serial port, network interface names, starting from the network, the network install screen, A/B firmware, analogue video. And under a warning of their own, since they can do harm: the factory bootloader, test versions (beta) and administrator without a password; that last one asks for the password first | Settings → This computer | Opus (root helpers, security) | next, 3.2.0 |
 
 ## Done
 
@@ -77,6 +76,7 @@ The numbered items (10 was split into 13 to 17):
 | 44 | **Horizon** | The look and use of everything renewed, in twelve parts ([below](#the-redesign-horizon)) | 2.0.0 |
 | 50 | **A scroll bar that you see** | Beside every page and list of every app, always there while not everything fits, so you see where you are and that there is more (`ScrollLine`, §3.6) | 3.0.0 |
 | 51 | **More of raspi-config in Settings** | On the pages where they belong: saving power on Wi-Fi, an address of its own without a router, a proxy server, completely off after shutting down, keeping the logs, the light, 4K at 60 Hz on a Pi 4, and the on-screen keyboard by itself with a touch screen. Not possible: choosing the screen of that keyboard (`wvkbd` cannot do it). Left out: expanding the file system (it happens at the first start) and I²C, SPI, serial and 1-Wire (in Pi Lab) | 3.1.0 |
+| 52 | **Settings → Advanced** | The rest of raspi-config. Rarely needed: login over the serial port, names of network adapters, starting from the network, the network install screen, two copies of the bootloader, analogue video. Under *Can do harm*, each with a warning and a second question: resetting the bootloader, test versions (beta) and administrator without a password, which asks for the password first | 3.2.0 |
 
 #### The redesign: Horizon
 

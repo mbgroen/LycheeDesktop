@@ -10,6 +10,7 @@ root helpers ask here, and never look at the model or the processor themselves.
     gpio        the GPIO pins of a Raspberry Pi
     bootloader  the bootloader in a chip of its own (EEPROM), with a boot order: Pi 4 and newer
     nvmeBoot    it can start from an NVMe SSD through that bootloader
+    composite   analogue video (a connector or pads); not on a Pi 400, 500 and CM5
     backlight   a screen whose brightness can be set
     touchpad    a touchpad, built in or plugged in
     touchscreen a screen you can touch
@@ -36,7 +37,7 @@ from pathlib import Path
 ROOT = Path("/")
 
 NOTHING = {"name": "Computer", "kind": "other", "pi": "", "generation": 0, "pi5": False, "gpio": False, "bootloader": False,
-           "nvmeBoot": False, "backlight": False, "touchpad": False, "touchscreen": False, "fan": False,
+           "nvmeBoot": False, "composite": False, "backlight": False, "touchpad": False, "touchscreen": False, "fan": False,
            "sensor": ""}
 
 # Numbers of the kernel (linux/input-event-codes.h)
@@ -70,7 +71,8 @@ def pi_facts(model):
     else:
         generation = int(m.group(2)[0])      # 500 → 5, 4S → 4
     return {"name": model, "kind": "pi", "pi": which, "generation": generation, "pi5": generation == 5,
-            "gpio": True, "bootloader": generation >= 4, "nvmeBoot": generation == 5 or which == "CM4"}
+            "gpio": True, "bootloader": generation >= 4, "nvmeBoot": generation == 5 or which == "CM4",
+            "composite": not which.startswith(("400", "500", "CM5"))}
 
 
 # ---- the parts --------------------------------------------------------------------

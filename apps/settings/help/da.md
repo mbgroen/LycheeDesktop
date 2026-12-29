@@ -190,3 +190,15 @@ På siden *Start og hastighed*.
 Se, hvor varm computeren er, giv USB-enheder mere strøm på en Pi 5 (kun med den officielle 27 W-forsyning eller en på 5 A), eller indstil en kabinetblæser.
 
 **Glem ændringer ved genstart** sætter computeren tilbage ved hver genstart, fx i et klasseværelse. Alt, du gemmer bagefter, går tabt, også dokumenter og billeder. Filer på USB bliver. Slå det fra på samme side; det kræver genstart.
+
+## Avanceret
+<!-- pages: advanced risky -->
+Det, som kun få har brug for. Lad en indstilling være, hvis du ikke ved, hvad den gør.
+
+Den første del er harmløs: log ind via et serielt kabel, navnene på netkort, start eller installation over netværket og et gammelt fjernsyn. **Start fra netværket** gør kun noget, når intet drev har et system.
+
+Under **Kan gøre skade** kan en fejl koste dig systemet, så hver indstilling siger, hvad der kan gå galt, og spørger en gang til. Lav først en sikkerhedskopi.
+
+- **Nulstil bootloaderen** hjælper, når computeren starter dårligt efter en ændring i startprogrammet.
+- **Testversioner (beta)** giver opdateringer, der ikke er færdige. Du kan ikke bare gå tilbage til de gamle versioner.
+- **Administrator uden adgangskode** lader alle programmer ændre hele computeren. Det kræver din adgangskode at slå det til, men ikke at slå det fra.

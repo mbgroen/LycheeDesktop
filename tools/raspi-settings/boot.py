@@ -12,6 +12,7 @@ helper = importlib.util.module_from_spec(importlib.util.spec_from_loader("lychee
 loader.exec_module(helper)
 bad = 0
 START = "[all]\nBOOT_UART=1\nPOWER_OFF_ON_HALT=0\nBOOT_ORDER=0xf146\n"
+STANDARD = "[all]\nBOOT_UART=0\nPOWER_OFF_ON_HALT=0\nBOOT_ORDER=0xf41\n"
 
 
 def check(what, got, wanted=True):
@@ -61,6 +62,11 @@ class Pi:
             return Out(str(self.dir / "old") + "\n")
         elif args[2] == "do_boot_order":        # as raspi-config: from the running settings
             self.install("old", re.sub("BOOT_ORDER=.*", "BOOT_ORDER=" + helper.order_value("sd" if args[3] == "B1" else "usb"), START))
+        elif args[2] == "do_network_install_ui":
+            self.install("old", START + ("NET_INSTALL_AT_POWER_ON=1\n" if args[3] == "B1" else ""))
+        elif args[2] == "do_boot_rom":
+            (self.dir / "old").write_text("old\n" + STANDARD)
+            self.install("old", STANDARD)
         elif args[2] == "do_power_off_on_halt":
             full = args[3] == "B1"
             self.install("old", START.replace("POWER_OFF_ON_HALT=0\n", "") + f"POWER_OFF_ON_HALT={int(full)}\nWAKE_ON_GPIO={int(not full)}\n")
@@ -97,7 +103,32 @@ for name, at_once, sd in (("Pi 4", False, "0xf41"), ("Pi 5", True, "0xf461")):
     ask("firmware", "update")
     ask("order", "sd")
     check(f"{name}: first the update, then the order", pi.now(), ("new", sd, "0", "1"))
-for wrong in (("halt", "x"), ("order", "x"), ("x", "y")):
+    pi = Pi(at_once)
+    ask("network", "on")
+    check(f"{name}: the network after the drives", pi.now()[1], "0xf2146")
+    ask("network", "on")
+    check(f"{name}: and only once", pi.now()[1], "0xf2146")
+    ask("order", "sd")
+    check(f"{name}: another order keeps the network", pi.now()[1], sd.replace("f", "f2"))
+    ask("install-screen", "always")
+    check(f"{name}: the install screen beside it", (pi.now()[1], "NET_INSTALL_AT_POWER_ON=1" in pi.written), (sd.replace("f", "f2"), True))
+    ask("network", "off")
+    ask("install-screen", "asked")
+    check(f"{name}: both off again", (pi.now(), "NET_INSTALL" in pi.written), (("old", sd, "0", "1"), False))
+    pi = Pi(at_once)
+    ask("install-screen", "always")
+    check(f"{name}: only the install screen", "NET_INSTALL_AT_POWER_ON=1" in pi.written)
+    pi = Pi(at_once)
+    pi.running = pi.running.replace("0xf146", "0xf21")
+    ask("network", "off")
+    check(f"{name}: raspi-config's network boot goes back to the drives", pi.now()[1], sd)
+    pi = Pi(at_once)
+    ask("halt", "full")
+    ask("firmware", "reset")
+    check(f"{name}: the standard settings", pi.now(), ("old", "0xf41", "0", "0"))
+    ask("network", "on")
+    check(f"{name}: a change after that keeps them", pi.now(), ("old", "0xf241", "0", "0"))
+for wrong in (("network", "x"), ("install-screen", "x"), ("firmware", "x"), ("halt", "x"), ("order", "x"), ("x", "y")):
     sys.stderr, real = open("/dev/null", "w"), sys.stderr
     try:
         ask(*wrong)

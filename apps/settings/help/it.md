@@ -190,3 +190,15 @@ Nella pagina *Avvio e velocità*.
 Guarda la temperatura, dai più corrente ai dispositivi USB su un Pi 5 (solo con l'alimentatore ufficiale da 27 W o uno da 5 A) o imposta una ventola del case.
 
 **Dimentica le modifiche al riavvio** riporta il computer com'era a ogni riavvio, per esempio in un'aula. Tutto ciò che salvi dopo averlo attivato si perde al riavvio, anche documenti e foto. I file su USB restano. Disattivalo nella stessa pagina; serve un riavvio.
+
+## Avanzate
+<!-- pages: advanced risky -->
+Ciò che serve solo a pochi. Lascia un’impostazione com’è se non sai che cosa fa.
+
+La prima parte è innocua: accedere con un cavo seriale, i nomi degli adattatori di rete, avviare o installare dalla rete e un vecchio televisore. **Avvio dalla rete** agisce solo quando nessuna unità contiene un sistema.
+
+In **Può fare danni** un errore può costarti il sistema, perciò ogni impostazione dice che cosa può andare storto e chiede ancora una volta. Fai prima un backup.
+
+- **Ripristina il bootloader** aiuta quando il computer si avvia male dopo una modifica al suo programma di avvio.
+- **Versioni di prova (beta)** porta aggiornamenti non finiti. Non si torna semplicemente alle vecchie versioni.
+- **Amministratore senza password** lascia che ogni programma cambi tutto il computer. Attivarlo richiede la password; disattivarlo no.

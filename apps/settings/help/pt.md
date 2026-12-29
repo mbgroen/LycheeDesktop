@@ -190,3 +190,15 @@ Na página *Arranque e velocidade*.
 Veja a temperatura, dê mais corrente aos USB num Pi 5 (só com a fonte oficial de 27 W ou uma de 5 A) ou configure uma ventoinha de caixa.
 
 **Esquecer as alterações ao reiniciar** repõe o computador como estava a cada reinício, por exemplo numa sala de aula. Tudo o que guardar depois de ativar perde-se no próximo reinício, também documentos e fotografias da pasta pessoal. Ficheiros numa unidade USB ficam. Desative na mesma página; também exige reiniciar.
+
+## Avançado
+<!-- pages: advanced risky -->
+O que só poucas pessoas precisam. Deixe uma definição como está se não souber o que faz.
+
+A primeira parte é inofensiva: iniciar sessão por um cabo série, os nomes dos adaptadores de rede, arrancar ou instalar pela rede e um televisor antigo. **Arrancar pela rede** só faz algo quando nenhuma unidade tem um sistema.
+
+Em **Pode causar danos** um erro pode custar-lhe o sistema, por isso cada definição diz o que pode correr mal e pergunta mais uma vez. Faça primeiro uma cópia de segurança.
+
+- **Repor o carregador de arranque** ajuda quando o computador arranca mal depois de uma alteração no seu programa de arranque.
+- **Versões de teste (beta)** traz atualizações inacabadas. Não é possível voltar simplesmente às versões antigas.
+- **Administrador sem palavra-passe** deixa qualquer programa alterar todo o computador. Ligar exige a sua palavra-passe; desligar não.

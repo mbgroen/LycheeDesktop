@@ -190,3 +190,15 @@ En la página *Arranque y velocidad*.
 Mira la temperatura, da más corriente a los USB en una Pi 5 (solo con la fuente oficial de 27 W o una de 5 A) o configura un ventilador de caja.
 
 **Olvidar los cambios al reiniciar** deja el ordenador como estaba en cada reinicio, por ejemplo en un aula. Todo lo que guardes después de activarlo se pierde al reiniciar, también documentos y fotos de tu carpeta personal. Los archivos en un USB se quedan. Desactívalo en la misma página; también hay que reiniciar.
+
+## Avanzado
+<!-- pages: advanced risky -->
+Lo que solo necesitan unos pocos. Deja un ajuste como está si no sabes qué hace.
+
+La primera parte es inofensiva: iniciar sesión por un cable serie, los nombres de los adaptadores de red, arrancar o instalar por la red y un televisor antiguo. **Arrancar desde la red** solo actúa cuando ninguna unidad tiene un sistema.
+
+En **Puede causar daños** un error puede costarte el sistema, así que cada ajuste dice qué puede salir mal y pregunta otra vez. Haz antes una copia de seguridad.
+
+- **Restablecer el cargador de arranque** ayuda cuando el ordenador arranca mal tras un cambio en su programa de arranque.
+- **Versiones de prueba (beta)** trae actualizaciones sin terminar. No se puede volver sin más a las versiones antiguas.
+- **Administrador sin contraseña** permite que cualquier programa cambie todo el ordenador. Activarlo pide tu contraseña; desactivarlo, no.

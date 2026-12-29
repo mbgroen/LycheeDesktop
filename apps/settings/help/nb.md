@@ -190,3 +190,15 @@ På siden *Oppstart og hastighet*.
 Se hvor varm datamaskinen er, gi USB-enheter mer strøm på en Pi 5 (bare med den offisielle 27 W-strømforsyningen eller en på 5 A) eller sett opp en kabinettvifte.
 
 **Glem endringer ved omstart** setter datamaskinen tilbake ved hver omstart, for eksempel i et klasserom. Alt du lagrer etterpå går tapt, også dokumenter og bilder. Filer på USB blir. Slå det av på samme side; det krever omstart.
+
+## Avansert
+<!-- pages: advanced risky -->
+Det bare noen få trenger. La en innstilling være hvis du ikke vet hva den gjør.
+
+Den første delen er harmløs: innlogging via en seriell kabel, navnene på nettverkskort, start eller installasjon over nettverket og en gammel TV. **Start fra nettverket** gjør bare noe når ingen disk har et system.
+
+Under **Kan gjøre skade** kan en feil koste deg systemet, så hver innstilling sier hva som kan gå galt, og spør en gang til. Ta en sikkerhetskopi først.
+
+- **Tilbakestill oppstartslasteren** hjelper når datamaskinen starter dårlig etter en endring i oppstartsprogrammet.
+- **Testversjoner (beta)** gir oppdateringer som ikke er ferdige. Du kan ikke bare gå tilbake til de gamle versjonene.
+- **Administrator uten passord** lar alle programmer endre hele datamaskinen. Å slå det på krever passordet ditt, å slå det av gjør ikke det.

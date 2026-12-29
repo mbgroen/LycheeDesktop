@@ -190,3 +190,15 @@ På sidan *Start och hastighet*.
 Se hur varm datorn är, ge USB-enheter mer ström på en Pi 5 (bara med den officiella 27 W-adaptern eller en på 5 A) eller ställ in en chassifläkt.
 
 **Glöm ändringar vid omstart** återställer datorn vid varje omstart, till exempel i ett klassrum. Allt du sparar efteråt försvinner, även dokument och foton. Filer på USB finns kvar. Stäng av det på samma sida; det kräver omstart.
+
+## Avancerat
+<!-- pages: advanced risky -->
+Det som bara några få behöver. Låt en inställning vara om du inte vet vad den gör.
+
+Den första delen är ofarlig: logga in via en seriell kabel, namnen på nätverkskort, starta eller installera via nätverket och en gammal tv. **Starta från nätverket** gör bara något när ingen disk har ett system.
+
+Under **Kan göra skada** kan ett misstag kosta dig systemet, så varje inställning säger vad som kan gå fel och frågar en gång till. Gör en säkerhetskopia först.
+
+- **Återställ starthanteraren** hjälper när datorn startar dåligt efter en ändring i startprogrammet.
+- **Testversioner (beta)** ger uppdateringar som inte är färdiga. Du kan inte bara gå tillbaka till de gamla versionerna.
+- **Administratör utan lösenord** låter alla program ändra hela datorn. Att slå på det kräver ditt lösenord, att stänga av det gör det inte.

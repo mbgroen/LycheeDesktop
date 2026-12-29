@@ -190,3 +190,15 @@ Na stronie *Start i szybkość*.
 Zobacz temperaturę, daj urządzeniom USB więcej prądu na Pi 5 (tylko z oficjalnym zasilaczem 27 W lub 5 A) albo ustaw wentylator obudowy.
 
 **Zapominaj zmiany po uruchomieniu** przywraca komputer przy każdym starcie, np. w klasie. Wszystko zapisane potem przepada, także dokumenty i zdjęcia. Pliki na USB zostają. Wyłączysz to na tej samej stronie; wymaga ponownego uruchomienia.
+
+## Zaawansowane
+<!-- pages: advanced risky -->
+To, czego potrzebują nieliczni. Zostaw ustawienie bez zmian, jeśli nie wiesz, co robi.
+
+Pierwsza część jest nieszkodliwa: logowanie kablem szeregowym, nazwy kart sieciowych, start lub instalacja przez sieć i stary telewizor. **Uruchamianie z sieci** działa tylko wtedy, gdy na żadnym dysku nie ma systemu.
+
+W części **Może zaszkodzić** błąd może kosztować cały system, dlatego każde ustawienie mówi, co może pójść źle, i pyta jeszcze raz. Najpierw zrób kopię zapasową.
+
+- **Zresetuj program rozruchowy** pomaga, gdy komputer źle się uruchamia po zmianie programu rozruchowego.
+- **Wersje testowe (beta)** dają niedokończone aktualizacje. Nie da się tak po prostu wrócić do starych wersji.
+- **Administrator bez hasła** pozwala każdemu programowi zmieniać cały komputer. Włączenie wymaga hasła, wyłączenie nie.

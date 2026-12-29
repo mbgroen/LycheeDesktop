@@ -9,8 +9,12 @@ stays in charge of how it is done.
                                       other stays a fallback. Works from the next restart.
     lychee-boot halt full|standby     switched off the computer uses almost no power, or it
                                       keeps the power on its pins (raspi-config: Shutdown Behaviour)
+    lychee-boot network on|off        start from a server on the network when no drive has a system
+    lychee-boot install-screen always|asked   offer to install over the network at every start, or
+                                      only with Shift or without a system
     lychee-boot firmware update       install the newest bootloader at the next restart
     lychee-boot firmware cancel       do not install a waiting bootloader update
+    lychee-boot firmware reset        the standard settings of the bootloader (raspi-config: Factory default)
 
 For tests, LYCHEE_BOOT_TEST=1 (which sudo does not pass on) makes dry runs of them.
 """
@@ -144,19 +148,65 @@ def note(config, steps):
                 f.write(text)
 
 
-def set_values(values, option, steps):
-    """Changes settings and keeps what is waiting; option is how raspi-config does it."""
+def chosen_config():
+    """The settings as chosen: what is waiting for the restart, else what runs."""
     image = pending_image()
-    old = run(["rpi-eeprom-config", image]).stdout if image else written_config() or run(["rpi-eeprom-config"]).stdout
+    return run(["rpi-eeprom-config", image]).stdout if image else written_config() or run(["rpi-eeprom-config"]).stdout
+
+
+def set_values(values, option, steps):
+    """Changes settings and keeps what is waiting; option is how raspi-config does it
+    ([]: it cannot do this)."""
+    image = pending_image()
+    old = chosen_config()
     new = changed(old, values)
-    if not image and not written_at_once():     # nothing waiting: the way raspi-config does it
+    if option and not image and not written_at_once():     # nothing waiting: the way raspi-config does it
         do(["raspi-config", "nonint", *option], steps)
     elif set(new.split()) != set(old.split()):
         write_config(new, steps)
     note(new, steps)
 
 
+# The digits of BOOT_ORDER are tried from right to left; f at the end starts again. raspi-config's
+# network boot is 0xf21, which forgets the SSD and USB drives; here the network comes after them.
+
+def with_network(value, on):
+    digits = value.removeprefix("0x").replace("2", "")
+    if on:
+        return "0x" + (digits[0] + "2" + digits[1:] if digits[:1] in ("e", "f") else "2" + digits)
+    return "0x" + digits
+
+
+def has_network(value):
+    return "2" in value.removeprefix("0x")
+
+
+def set_network(on, steps):
+    now = boot_order_of(chosen_config())
+    new = with_network(order_value("sd") if now in ("", "0xf21") else now, on)
+    if new != now:
+        set_values({"BOOT_ORDER": new}, [], steps)
+
+
+def set_install_screen(always, steps):
+    set_values({"NET_INSTALL_AT_POWER_ON": "1" if always else None},
+               ["do_network_install_ui", "B1" if always else "B2"], steps)
+
+
+def reset(steps):
+    """As raspi-config does it; on a Pi 5 that is written at once, and noted as the settings from now on."""
+    do(["raspi-config", "nonint", "do_boot_rom", "E2", "0"], steps)
+    if steps is None and written_at_once() and not pending_image():
+        if os.path.exists(UPDATED):
+            os.remove(UPDATED)
+        image = image_to_write()
+        note(run(["rpi-eeprom-config", image]).stdout if image else "", steps)
+
+
 def set_order(value, steps):
+    if has_network(boot_order_of(chosen_config())):
+        set_values({"BOOT_ORDER": with_network(value, True), "SD_BOOT_MAX_RETRIES": None, "NET_BOOT_MAX_RETRIES": None}, [], steps)
+        return
     option = "B1" if value in ("0xf461", "0xf41") else "B2"
     set_values({"BOOT_ORDER": value, "SD_BOOT_MAX_RETRIES": None, "NET_BOOT_MAX_RETRIES": None},
                ["do_boot_order", option], steps)
@@ -201,11 +251,21 @@ def main():
         if value not in ("full", "standby"):
             fail("Choose full or standby.")
         set_halt(value == "full", steps)
+    elif command == "network":
+        if value not in ("on", "off"):
+            fail("Choose on or off.")
+        set_network(value == "on", steps)
+    elif command == "install-screen":
+        if value not in ("always", "asked"):
+            fail("Choose always or asked.")
+        set_install_screen(value == "always", steps)
     elif command == "firmware":
         if value == "cancel":
             if written_at_once() and not pending_image():
                 fail("The bootloader is already written; there is nothing to cancel.")
             do(["rpi-eeprom-update", "-r"], steps)
+        elif value == "reset":
+            reset(steps)
         elif value == "update":
             image = pending_image()
             waiting = run(["rpi-eeprom-config", image]).stdout if image else written_config()
@@ -217,7 +277,7 @@ def main():
                     write_config(waiting, steps)
                     note(waiting, steps)
         else:
-            fail("Choose update or cancel.")
+            fail("Choose update, cancel or reset.")
     else:
         fail(__doc__.strip())
     print("done", flush=True)

@@ -190,3 +190,15 @@ Na página *Início e velocidade*.
 Veja a temperatura, dê mais corrente aos USB num Pi 5 (só com a fonte oficial de 27 W ou uma de 5 A) ou configure uma ventoinha de caixa.
 
 **Esquecer as alterações ao reiniciar** repõe o computador como estava a cada reinício, por exemplo numa sala de aula. Tudo o que salvar depois de ativar é perdido no próximo reinício, também documentos e fotos da pasta pessoal. Arquivos numa unidade USB ficam. Desative na mesma página; também exige reiniciar.
+
+## Avançado
+<!-- pages: advanced risky -->
+O que só poucas pessoas precisam. Deixe uma configuração como está se não souber o que ela faz.
+
+A primeira parte é inofensiva: entrar por um cabo serial, os nomes dos adaptadores de rede, iniciar ou instalar pela rede e uma televisão antiga. **Iniciar pela rede** só faz algo quando nenhuma unidade tem um sistema.
+
+Em **Pode causar danos** um erro pode custar o sistema, por isso cada configuração diz o que pode dar errado e pergunta mais uma vez. Faça antes um backup.
+
+- **Redefinir o bootloader** ajuda quando o computador inicia mal depois de uma mudança no programa de inicialização.
+- **Versões de teste (beta)** traz atualizações inacabadas. Não dá para simplesmente voltar às versões antigas.
+- **Administrador sem senha** deixa qualquer programa mudar o computador inteiro. Ativar exige sua senha; desativar não.
