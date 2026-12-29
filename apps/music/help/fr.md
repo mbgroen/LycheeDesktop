@@ -22,6 +22,6 @@ Avec **Choisir un haut-parleur**, vous choisissez où va le son ; c’est le m�
 Au clavier, **Tab** mène à la liste, les **flèches** choisissent une station, un album ou un morceau, et **Entrée** le lit.
 
 ## Haut-parleurs AirPlay
-Beaucoup d’amplis et enceintes AirPlay fonctionnent, par exemple Yamaha ou Denon, ou un AirPort Express. Activez **Haut-parleurs AirPlay** dans la liste. Une enceinte protégée demande son mot de passe une fois. Les Mac, Apple TV et HomePod ne fonctionnent pas encore.
+Beaucoup d’amplis et enceintes AirPlay fonctionnent, par exemple Yamaha ou Denon, ou un AirPort Express. Activez **Haut-parleurs AirPlay** dans la liste. Une enceinte protégée demande son mot de passe une fois. Les Mac, Apple TV et HomePod ne fonctionnent pas encore. Un ampli avec écran affiche le titre et l’artiste en cours, aussi pour d’autres applications comme le navigateur web.
 
 Apple Music et Spotify se lisent dans le navigateur, sur le même haut-parleur.

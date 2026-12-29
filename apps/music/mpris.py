@@ -2,6 +2,8 @@
 media keys of a keyboard work (shell/MediaKeys.qml). Qt dispatches GLib's events, so
 this needs no loop of its own."""
 
+import time
+
 from gi.repository import Gio, GLib
 
 PATH = "/org/mpris/MediaPlayer2"
@@ -30,6 +32,8 @@ XML = f"""<node>
     <method name="Play"/>
     <property name="PlaybackStatus" type="s" access="read"/>
     <property name="Metadata" type="a{{sv}}" access="read"/>
+    <property name="Position" type="x" access="read"/>
+    <signal name="Seeked"><arg name="Position" type="x"/></signal>
     <property name="CanGoNext" type="b" access="read"/>
     <property name="CanGoPrevious" type="b" access="read"/>
     <property name="CanPlay" type="b" access="read"/>
@@ -46,7 +50,9 @@ class Mpris:
         self._bus = None
         self._told = {}
         Gio.bus_own_name(Gio.BusType.SESSION, NAME, Gio.BusNameOwnerFlags.NONE, self._connected, None, None)
+        self._at = (0.0, 0.0)         # how far it was, and when
         player.changed.connect(self._changed)
+        player.position.connect(self._moved)
 
     def _connected(self, bus, _name):
         self._bus = bus
@@ -70,6 +76,10 @@ class Mpris:
         metadata = {"mpris:trackid": GLib.Variant("o", f"{PATH}/Track/{max(0, p.index)}"),
                     "xesam:title": GLib.Variant("s", str(now.get("title", ""))),
                     "xesam:artist": GLib.Variant("as", [str(now["artist"])] if now.get("artist") else [])}
+        if now.get("album"):
+            metadata["xesam:album"] = GLib.Variant("s", str(now["album"]))
+        if p.duration > 0 and now.get("kind") != "radio":
+            metadata["mpris:length"] = GLib.Variant("x", int(p.duration * 1e6))
         return {
             "PlaybackStatus": GLib.Variant("s", {"playing": "Playing", "loading": "Playing",
                                                  "paused": "Paused"}.get(p.state, "Stopped")),
@@ -83,6 +93,8 @@ class Mpris:
         }
 
     def _get(self, _bus, _sender, _path, interface, name):
+        if name == "Position":       # not in _properties: it changes all the time, and is only asked for
+            return GLib.Variant("x", int(self._player.elapsed * 1e6))
         if interface == PLAYER:
             return self._properties().get(name)
         return {"CanQuit": GLib.Variant("b", False), "CanRaise": GLib.Variant("b", False),
@@ -90,6 +102,14 @@ class Mpris:
                 "DesktopEntry": GLib.Variant("s", "lychee-music"),
                 "SupportedUriSchemes": GLib.Variant("as", []),
                 "SupportedMimeTypes": GLib.Variant("as", [])}.get(name)
+
+    def _moved(self):
+        """Tells a jump in the song; who shows how far it is counts on by itself."""
+        now, (was, then) = (self._player.elapsed, time.monotonic()), self._at
+        self._at = now
+        if self._bus and self._player.state == "playing" and self._player.duration > 0 \
+                and abs(now[0] - was - (now[1] - then)) > 2:
+            self._bus.emit_signal(None, PATH, PLAYER, "Seeked", GLib.Variant("(x)", (int(now[0] * 1e6),)))
 
     def _changed(self):
         if self._bus is None:

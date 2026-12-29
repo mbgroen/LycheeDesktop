@@ -22,6 +22,6 @@ Com **Escolher caixa de som** decide para onde vai o som; é a mesma escolha do 
 Com o teclado, **Tab** leva à lista, as **setas** escolhem uma estação, um álbum ou uma música e **Enter** toca.
 
 ## Caixas de som AirPlay
-Funcionam muitos recetores e caixas de som AirPlay, por exemplo da Yamaha ou Denon, ou um AirPort Express. Ative **Caixas de som AirPlay** na lista de caixas de som. Uma caixa de som com senha pede-a uma vez. Macs, Apple TV e HomePods ainda não funcionam.
+Funcionam muitos recetores e caixas de som AirPlay, por exemplo da Yamaha ou Denon, ou um AirPort Express. Ative **Caixas de som AirPlay** na lista de caixas de som. Uma caixa de som com senha pede-a uma vez. Macs, Apple TV e HomePods ainda não funcionam. Um receiver com tela mostra o título e o artista do que está tocando, também de outros aplicativos, como o navegador.
 
 O Apple Music e o Spotify tocam no navegador, na mesma caixa de som.

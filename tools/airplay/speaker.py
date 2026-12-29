@@ -83,6 +83,7 @@ def strict():
     for s in udp:
         s.bind(("", 0))
     ports = [s.getsockname()[1] for s in udp]
+    slow = []
 
     def packets():
         last, count, told = None, 0, time.monotonic()
@@ -128,22 +129,32 @@ def strict():
                     rest = rest[8 + n:]
             elif method == "SET_PARAMETER" and body.startswith(b"progress: "):
                 say("prgr", text=body[10:].decode().strip())
+            if method == "SETUP":
+                say("setup")
+                if part.endswith("race") and not slow:
+                    slow.append(1)
+                    time.sleep(2)
+            if method == "TEARDOWN" and "race" in part:
+                time.sleep(0.4)          # as over a network
             more = {"SETUP": "Session: 7\r\nTransport: RTP/AVP/UDP;unicast;mode=record;server_port=%d;control_port=%d;"
                              "timing_port=%d\r\n" % tuple(ports)}.get(method, "")
             c.sendall(f"RTSP/1.0 200 OK\r\nCSeq: {number}\r\nServer: AirTunes/211.1\r\n{more}\r\n".encode())
 
 
-name, password = sys.argv[1], sys.argv[2:]
+part, password = sys.argv[1], sys.argv[2:]
+name = "Strict" if part.endswith(("auth", "race")) else "Speaker"
+if part == "late":
+    time.sleep(12)
 with open("/tmp/speaker.conf", "w") as f:
     f.write('general = { name = "%s"; output_backend = "stdout"; ignore_volume_control = "yes"; %s };\n'
-            'metadata = { enabled = "yes"; include_cover_art = "yes"; };\n'
+            'metadata = { enabled = "%s"; include_cover_art = "no"; };\n'
             'diagnostics = { log_output_to = "/out/shairport.log"; statistics = "yes"; log_verbosity = 1; };\n'
-            % (name, 'password = "%s";' % password[0] if password else ""))
+            % (name, 'password = "%s";' % password[0] if password else "", "no" if part.startswith("direct") else "yes"))
 subprocess.run("rm -rf /run/dbus /run/avahi-daemon /tmp/shairport-sync-metadata; mkdir -p /run/dbus; dbus-daemon --system; avahi-daemon -D >/dev/null 2>&1; "
                "mkfifo /tmp/shairport-sync-metadata", shell=True)
 if name == "Strict":
     subprocess.Popen(["avahi-publish", "-s", "001122334455@Speaker", "_raop._tcp", "5000", "cn=0,1", "da=true", "et=0,4",
-                      "md=0,2", "tp=UDP", "vn=65537", "vs=211.1"])
+                      *([] if part.startswith("direct") else ["md=0,2"]), "tp=UDP", "vn=65537", "vs=211.1"])
     say("ready")
     strict()
 threading.Thread(target=titles, daemon=True).start()

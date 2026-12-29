@@ -22,6 +22,6 @@ Med **Välj en högtalare** bestämmer du vart ljudet går; det är samma val so
 Med tangentbordet går du med **Tab** till listan, väljer en station, ett album eller en låt med **piltangenterna** och spelar den med **Enter**.
 
 ## AirPlay-högtalare
-Många förstärkare och högtalare med AirPlay fungerar, till exempel Yamaha eller Denon, eller en AirPort Express. Slå på **AirPlay-högtalare** i listan. En skyddad högtalare frågar efter lösenord en gång. Mac, Apple TV och HomePod fungerar inte än.
+Många förstärkare och högtalare med AirPlay fungerar, till exempel Yamaha eller Denon, eller en AirPort Express. Slå på **AirPlay-högtalare** i listan. En skyddad högtalare frågar efter lösenord en gång. Mac, Apple TV och HomePod fungerar inte än. En förstärkare med display visar titel och artist för det som spelas, även från andra appar som webbläsaren.
 
 Apple Music och Spotify spelas i webbläsaren på samma högtalare.

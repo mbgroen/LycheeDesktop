@@ -22,6 +22,6 @@ With **Choose a speaker** you pick where the sound goes; it is the same choice a
 With the keyboard, **Tab** goes to the list, the **arrow keys** choose a station, album or song, and **Enter** plays it.
 
 ## AirPlay speakers
-Many AirPlay receivers and speakers work, for example from Yamaha or Denon, or an AirPort Express. Turn on **AirPlay speakers** in the speaker list. A speaker with a password asks for it once. Macs, Apple TVs and HomePods do not work yet.
+Many AirPlay receivers and speakers work, for example from Yamaha or Denon, or an AirPort Express. Turn on **AirPlay speakers** in the speaker list. A speaker with a password asks for it once. Macs, Apple TVs and HomePods do not work yet. A receiver with a display shows the title and artist of what plays, also from other apps such as the web browser.
 
 Apple Music and Spotify play in the web browser, on the same speaker.

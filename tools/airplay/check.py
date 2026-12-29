@@ -1,5 +1,5 @@
-"""The computer in tools/airplay-titles-test.sh: PipeWire 1.4.2, the AirPlay helper with rules as
-session/lychee-airplay writes them, and the relay. `check.py <part> [seconds]`; see that script."""
+"""The Pi in tools/airplay-titles-test.sh: PipeWire 1.4.2, session/lychee-airplay, and a pretend
+program that tells what it plays (MPRIS). `check.py <part> [seconds]`; see that script."""
 
 import json
 import os
@@ -10,8 +10,9 @@ import time
 from pathlib import Path
 
 part, seconds = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 20
-direct = part.startswith("direct")      # without the relay, to compare
+direct = part.startswith("direct")      # a speaker that takes no titles: PipeWire plays to it itself
 OUT, NOW = Path("/out"), Path("/tmp/now.json")
+PLAYER = str(Path(__file__).with_name("player.py"))
 SPEAKER, PORT = os.environ["SPEAKER"], 5000
 os.environ.update(XDG_RUNTIME_DIR="/tmp/run", HOME="/tmp/home")
 PASSWORD = "geheim 1" if part == "password" else None
@@ -75,11 +76,6 @@ def play_now(**now):
     NOW.with_suffix(".new").rename(NOW)
 
 
-def relay():
-    start("relay", "python3", "-B", "/src/tools/airplay/relay.py", "7100", SPEAKER, str(PORT), str(NOW),
-          *([PASSWORD] if PASSWORD else []))
-
-
 def node():
     nodes = json.loads(subprocess.run(["pw-dump"], capture_output=True, text=True).stdout or "[]")
     for n in nodes:
@@ -107,6 +103,12 @@ def play():
                                     + ("- < /tmp/sound.raw" if "exec" in make else "-"), shell=True,
                                     env={**os.environ, "SOUND": SOUND},
                                     start_new_session=True, stdout=open(OUT / "play.log", "a"), stderr=subprocess.STDOUT)
+
+
+def slow():
+    subprocess.run(["sh", "-c", f'python3 -c "$SOUND" 2>/dev/null | head -c {192000 * (seconds + 40)} > /tmp/sound.raw'], env={**os.environ, "SOUND": SOUND})
+    kids["play"] = subprocess.Popen(f"(sleep 4; cat /tmp/sound.raw) | exec pacat -p -d {node()[0]} --raw --format=s16le --rate=48000 --channels=2",
+                                    shell=True, start_new_session=True, stdout=open(OUT / "play.log", "a"), stderr=subprocess.STDOUT)
 
 
 def stop_playing():
@@ -148,17 +150,22 @@ def even(what, seconds, since):
 
 
 def helper():
-    rule = {"raop.password": PASSWORD} if PASSWORD else {}
-    if not direct:
-        rule |= {"raop.ip": "127.0.0.1", "raop.port": "7100",
-                 "node.name": f"raop_sink.speaker.local.{SPEAKER}.{PORT}"}
-    props = " ".join(f"{k} = {json.dumps(v)}" for k, v in {**rule, "raop.encryption.type": "auth_setup" if part.endswith("auth") else "none"}.items())
-    rules = '{ matches = [ { raop.ip = "%s" } ] actions = { create-stream = { %s } } }' % (SPEAKER, props)
-    text = Path("/src/session/pipewire-airplay.conf").read_text().replace(
-        "{ name = libpipewire-module-raop-discover }",
-        "{ name = libpipewire-module-raop-discover args = { stream.rules = [ %s ] } }" % rules)
-    Path("/tmp/airplay.conf").write_text(text.replace("log.level = 1", "log.level = 3"))
-    start("helper", "pipewire", "-c", "/tmp/airplay.conf")
+    """The real one, a copy: PipeWire 1.4.2 cannot do the encryption shairport-sync asks for (RSA, with
+    today's OpenSSL), so that is turned off, except for the strict receiver."""
+    subprocess.run("mkdir -p /tmp/session /tmp/home/.config/lychee; cp /src/session/*airplay* /tmp/session", shell=True)
+    if not part.endswith(("auth", "race")):
+        p = Path("/tmp/session/lychee-airplay")
+        p.write_text(p.read_text().replace("create-stream = { ", "create-stream = { raop.encryption.type = none "))
+    if part in ("direct", "direct-slow", "direct-busy", "direct-speaker-gone"):
+        # shairport-sync always says it takes titles; "direct-auth" does not say so
+        Path("/tmp/session/lychee_airplay_titles.py").unlink()
+    if PASSWORD:
+        Path("/tmp/home/.config/lychee/airplay-passwords").write_text(json.dumps({"speaker.local": PASSWORD}))
+    start("helper", "python3", "/tmp/session/lychee-airplay", env={**os.environ, "LYCHEE_AIRPLAY_LOG": "1"})
+
+
+def helper_log():
+    return (OUT / "helper.log").read_text()
 
 
 def main():
@@ -170,12 +177,14 @@ def main():
     wait(lambda: Path("/tmp/run/pipewire-0").exists())
     time.sleep(0.5)
     start("wireplumber", "wireplumber")
+    if part.endswith("slow"):
+        start("pulse", "pipewire-pulse")
     play_now(title="Dream Ünïted 夢", artist="Zoë & the Test", album="Radio Pretend", position=30, duration=200)
-    if not direct:
-        relay()
+    start("player", "python3", "-B", PLAYER, "one", str(NOW))
+    began = time.time()
     helper()
-    found = wait(node)
-    ok("the speaker is found", bool(found), found[0] if found else "")
+    found = wait(node, 40)
+    ok("the speaker is found, under its own address", bool(found) and found[0] == f"raop_sink.speaker.local.{SPEAKER}.{PORT}", found and found[0])
     if not found:
         return
     # WirePlumber must know the speaker too, or the first sound goes nowhere
@@ -184,23 +193,40 @@ def main():
     if part.endswith("busy"):
         for n in range(4):
             start(f"burn{n}", "python3", "-c", "while True: pass")
+    if part == "late":       # it turned up after the helper started
+        ok("PipeWire starts again for it", bool(wait(lambda: '"raop.ip": "127.0.0.1"' in Path("/tmp/run/lychee-airplay.conf").read_text()
+                                                    or "raop.ip = " in Path("/tmp/run/lychee-airplay.conf").read_text(), 20)))
+        wait(lambda: node() is None, 3)
+        wait(node)
+        time.sleep(3)
+    if part.endswith("race"):    # the sound stops while the speaker makes itself ready (it takes 2 s), and comes back
+        play()
+        wait(lambda: news("setup"))
+        time.sleep(0.5)
+        stop_playing()
+        time.sleep(2.5)
     since = time.time()
-    play()
+    if part.endswith("slow"):    # a station that buffers first: the output is open, and no sound yet
+        slow()
+    else:
+        play()
     even("playing", seconds, since)
 
-    if part in ("titles", "password", "busy", "long", "auth"):
+    if part in ("titles", "password", "busy", "long", "auth", "late", "race"):
         ok("title, with special letters", told("minm", "Dream Ünïted 夢"))
         ok("artist", told("asar", "Zoë & the Test"))
         ok("album", told("asal", "Radio Pretend"))
         p = [e["text"].split("/") for e in news("prgr")]
         good = [x for x in p if x != ["0", "0", "0"]]
+        good_at = next((e["t"] for e in news("prgr") if e["text"] != "0/0/0"), 0)
         a, b, c = map(int, good[0]) if good else (0, 0, 0)
-        ok("progress 30 s of 200", abs(((b - a) & 0xFFFFFFFF) / 44100 - 30) < 0.1 and abs(((c - a) & 0xFFFFFFFF) / 44100 - 200) < 0.1)
+        at = ((b - a) & 0xFFFFFFFF) / 44100 - (good_at - began)
+        ok("progress: it began at 30 s of 200", abs(at - 30) < 1.5 and abs(((c - a) & 0xFFFFFFFF) / 44100 - 200) < 0.1)
 
     if part == "titles":
         since = time.time()
         for n in range(10):
-            play_now(title=f"Song {n}", artist="Someone")
+            play_now(title=f"Song {n}", artist="Someone", position=5, duration=100)
             time.sleep(1.5)
         time.sleep(3)
         ok("ten titles in a row, all told", [e["text"] for e in news("minm", since)] == [f"Song {n}" for n in range(10)])
@@ -211,6 +237,19 @@ def main():
             time.sleep(0.7)
         v = [e["text"].split(",")[0] for e in news("pvol", since)]
         ok("the volume reaches the speaker", len(set(v)) == 3, " ".join(v))
+        since = time.time()
+        play_now(title="A station", artist="Someone")
+        time.sleep(2)
+        ok("from a song to a station: no more progress", [e["text"] for e in news("prgr", since)][-1:] == ["0/0/0"])
+        now2 = Path("/tmp/now2.json")
+        now2.write_text(json.dumps({"title": "A video", "artist": ""}))
+        start("player2", "python3", "-B", PLAYER, "two", str(now2))
+        ok("another program that starts later", told("minm", "A video", since))
+        since2 = time.time()
+        kids["player2"].kill()
+        ok("and the first one again when that ends", told("minm", "A station", since2))
+        play_now(title="A\nB\u0007" + "x" * 3000, artist="")
+        ok("strange and long titles", bool(wait(lambda: any(e["text"].startswith("A B") and len(e["text"]) <= 500 for e in news("minm", since)))))
         stop_playing()
         time.sleep(9)
         since = time.time()
@@ -220,33 +259,29 @@ def main():
         ok("the new title is told", told("minm", "After the pause", since))
 
     if part == "auth":
-        ok("auth-setup and feedback go through the relay", all(x in (OUT / "relay.log").read_text() for x in ("/auth-setup 200", "/feedback 200")))
+        ok("auth-setup and feedback go through the relay", all(x in helper_log() for x in ("/auth-setup 200", "/feedback 200")))
         wrong = [e["text"] for e in news("wrong")]
         ok("every request belongs to the session, numbered on", not wrong, " ".join(wrong)[:300])
         since = time.time()
         play_now(title="Between the feedback", artist="Someone")
         ok("a title in between them", told("minm", "Between the feedback", since))
 
+    if part.endswith("race"):
+        ok("the helper noticed that it was not told to start", "trying again" in helper_log())
+
     if part == "password":
-        ok("the relay asked with the password", "401" in (OUT / "relay.log").read_text())
+        ok("it asked with the password", "401" in helper_log())
 
     if part.endswith("-gone"):
         print("     (gone…)", flush=True)
-        if part == "relay-gone":
-            kids["relay"].kill()
-            kids["relay"].wait()
-        else:
-            Path("/out/kill").touch()
-            wait(lambda: not Path("/out/kill").exists())
+        Path("/out/kill").touch()
+        wait(lambda: not Path("/out/kill").exists())
         time.sleep(4)
         ok("the desktop's own sound still works", subprocess.run(["wpctl", "status"], capture_output=True, timeout=5).returncode == 0)
         ok("the helper still runs", kids["helper"].poll() is None)
         stop_playing()
-        if part == "relay-gone":
-            relay()
-        else:
-            Path("/out/start").touch()
-            wait(lambda: not Path("/out/start").exists())
+        Path("/out/start").touch()
+        wait(lambda: not Path("/out/start").exists())
         time.sleep(8)
         back = wait(node)
         ok("the speaker is in the list again", bool(back))
@@ -255,10 +290,13 @@ def main():
             play()
             even("playing again", 6, since)
 
-    if not direct:
-        cpu = sum(map(int, Path(f"/proc/{kids['relay'].pid}/stat").read_text().split()[13:15])) / os.sysconf("SC_CLK_TCK")
-        rss = next(l for l in Path(f"/proc/{kids['relay'].pid}/status").read_text().splitlines() if l.startswith("VmRSS"))
-        print(f"     relay: {cpu:.1f} s of processor time, {int(rss.split()[1]) // 1024} MB", flush=True)
+    if direct:
+        ok("it plays without our relay", "PipeWire closed" not in helper_log() and "ANNOUNCE" not in helper_log())
+    else:
+        ok("it plays through our relay", "RECORD 200" in helper_log())
+        cpu = sum(map(int, Path(f"/proc/{kids['helper'].pid}/stat").read_text().split()[13:15])) / os.sysconf("SC_CLK_TCK")
+        rss = next(l for l in Path(f"/proc/{kids['helper'].pid}/status").read_text().splitlines() if l.startswith("VmRSS"))
+        print(f"     helper: {cpu:.1f} s of processor time, {int(rss.split()[1]) // 1024} MB", flush=True)
 
 
 threading.Thread(target=watch, daemon=True).start()
