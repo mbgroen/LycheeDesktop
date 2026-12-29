@@ -1,7 +1,7 @@
 """Uses the player of Music (player.py and engine.py) with a real PipeWire and a pretend
 speaker, one part per run. Used by tools/music-test.sh.
 
-    python3 check.py <lychee folder> play|hang|still|never|gone|close
+    python3 check.py <lychee folder> play|hang|still|never|gone|missing|close
 """
 import http.server
 import os
@@ -130,6 +130,12 @@ elif part == "gone":
     until("a song plays", lambda: player.state == "playing" and player.elapsed > 1)
     os.system("pw-cli destroy nul >/dev/null")
     until("the speaker goes away: silence and a message", lambda: failures and player.state == "stopped")
+    until("and nothing plays on the other speaker", lambda: "other:playback" not in os.popen("pw-link -l").read(), 1)
+elif part == "missing":
+    player.setTarget("not-there")
+    songs()
+    until("a speaker that is not there gives a message", lambda: failures and player.state == "stopped", 40)
+    until("and it plays nowhere", lambda: ":playback" not in os.popen("pw-link -l").read(), 1)
 elif part == "close":
     songs()
     until("a song plays", lambda: player.state == "playing" and player.elapsed > 1)

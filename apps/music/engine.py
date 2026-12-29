@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """The part of Music that makes the sound: one GStreamer playbin, in a process of its own.
 
-PipeWire's part for GStreamer can lock up for good (seen with an AirPlay speaker: a call to
-pause waited for PipeWire's thread, which waited for a lock the call itself held). In the
-app that froze the window; here only this process hangs. player.py notices, ends it and
-starts a new one.
+The sound goes to PipeWire through its PulseAudio side (pulsesink). PipeWire's own part for
+GStreamer (pipewiresink, 1.4.2) loses count of its lock: it then stays silent, and the next
+call waits forever, which froze the window. Should this process ever hang, player.py
+notices, ends it and starts a new one.
 
 Commands come in as lines of JSON, and news goes out as lines of JSON:
     {"do": "play", "n": 3, "uri": …, "target": <speaker>, "at": <seconds>, "hold": <start paused>}
@@ -35,16 +35,20 @@ class Engine:
         # Only sound: no video window for a stream that also has pictures
         flags = self._bin.get_property("flags")
         self._bin.set_property("flags", flags & ~(1 << 0) & ~(1 << 2))   # no video, no subtitles
-        # Straight to PipeWire, tied to the speaker that was chosen: when that one
+        # Tied to the speaker that was chosen: when that one
         # goes away or refuses, the sound must not move to another speaker on its
         # own (maybe in a room where someone sleeps); it stays silent instead
         silent = os.environ.get("LYCHEE_TEST") and os.environ.get("LYCHEE_MUSIC_SILENT")
-        self._sink = Gst.ElementFactory.make("fakesink" if silent else "pipewiresink", "out")
+        self._sink = Gst.ElementFactory.make("fakesink" if silent else "pulsesink", "out")
         if silent:
             self._sink.set_property("sync", True)
         elif self._sink is not None:
+            self._sink.set_property("client-name", "Music")
+            # Half a second ahead (µs), so a busy computer does not make it stutter
+            self._sink.set_property("buffer-time", 500000)
+            # As text: pulsesink leaves out anything else
             self._sink.set_property("stream-properties", Gst.Structure.new_from_string(
-                "props,node.dont-reconnect=true,node.dont-fallback=true,media.role=Music"))
+                "props,node.dont-reconnect=(string)true,node.dont-fallback=(string)true,media.role=(string)music"))
         if self._sink is not None:
             self._bin.set_property("audio-sink", self._sink)
         self._targeted = self._sink is not None and not silent
@@ -69,7 +73,7 @@ class Engine:
             self._at, self._hold = float(c.get("at", 0)), bool(c.get("hold"))
             self._bin.set_property("uri", c["uri"])
             if self._targeted:
-                self._sink.set_property("target-object", c["target"])
+                self._sink.set_property("device", c["target"])
             # Always full: the volume is that of the speaker (see speakers.py)
             self._bin.set_property("volume", 1.0)
             self._wanted = "playing"

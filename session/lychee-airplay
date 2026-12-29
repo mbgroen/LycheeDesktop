@@ -17,6 +17,7 @@ for a password speaker would add that speaker twice, so the general rule skips
 them. When the file changes, the helper starts again with the new rules.
 """
 
+import ctypes
 import json
 import os
 import re
@@ -97,7 +98,13 @@ def main():
             pass
         sys.exit(0)
 
+    # Stop with the shell, also when that ends without warning. A helper left behind
+    # finds every speaker once more, next to the one of the new shell.
     signal.signal(signal.SIGTERM, stop)
+    parent = os.getppid()
+    ctypes.CDLL(None).prctl(1, signal.SIGTERM)      # PR_SET_PDEATHSIG
+    if os.getppid() != parent:
+        stop()
     signal.signal(signal.SIGINT, stop)
     signal.signal(signal.SIGHUP, stop)
     while True:
