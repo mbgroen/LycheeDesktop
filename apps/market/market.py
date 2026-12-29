@@ -82,6 +82,7 @@ def apt_names():
 # Packages Market never offers to remove: the desktop itself.
 FORGETS = forgets_changes()     # Settings → Startup and speed; only a restart changes it
 KEEP = {"lychee-desktop", "lychee-pi"}
+OURS = KEEP | {"lychee-apps"}      # a test build of Lychee is not an app from a file
 
 
 def installed_packages():
@@ -311,6 +312,7 @@ class Market(QObject):
     updatesChanged = Signal()
     fileChanged = Signal()      # the package file on the page From a file
     _file_read = Signal(str, "QVariantMap")
+    _own_read = Signal("QVariantList")
 
     def __init__(self, file=""):
         super().__init__()
@@ -318,6 +320,7 @@ class Market(QObject):
         self._apps = []
         self._by_pkg = {}
         self._installed = {}
+        self._own = {}          # the packages that came from a file (debfile.own_packages), also removed ones
         self._ready = False
         self._picks = []
         self._listed = None     # what the lists were made of
@@ -339,6 +342,7 @@ class Market(QObject):
         self._window = FileWindow(self, self.readFile, lambda text: self.failed.emit(_("That did not work: %s") % text))
         self._file_read.connect(self._take_file)
         self._loaded.connect(self._take)
+        self._own_read.connect(self._take_own)
         self._checked.connect(self._take_updates)
         self.load()
         if self._lists_old():
@@ -368,6 +372,7 @@ class Market(QObject):
                 show(apps)
             if not fresh:
                 show(read_catalogue(self._langs))
+            self._read_own()
         threading.Thread(target=work, daemon=True).start()
 
     def _take(self, apps, picks):
@@ -398,6 +403,21 @@ class Market(QObject):
         self.changed.emit()
         self.checkUpdates()
 
+    def _read_own(self):
+        """Which packages came from a file; takes a second, so never while the window waits."""
+        self._own_read.emit(debfile.own_packages(self._langs, OURS))
+
+    def _take_own(self, apps):
+        own = {a["package"]: {**a, "categories": [], "keywords": "", "screenshot": ""} for a in apps}
+        own = {**self._own, **own}      # a removed one stays known, so nothing offers to install it
+        if own != self._own:
+            self._own = own
+            self.changed.emit()
+
+    def _known(self, package):
+        """What we know of this app: from the catalogue, or else from the package itself."""
+        return self._by_pkg.get(package) or self._own.get(package) or {}
+
     def _lists_old(self):
         try:
             newest = max(f.stat().st_mtime for f in LISTS.glob("*_Packages"))
@@ -420,7 +440,10 @@ class Market(QObject):
         if group == "picks" and not q:
             return [self._row(self._by_pkg[p]) for p in self._picks if p in self._by_pkg]
         found = []
-        for a in self._apps:
+        # Apps from a file cannot be installed again from here: only under Installed, and when you search
+        own = [a for p, a in self._own.items() if p not in self._by_pkg and p in self._installed
+               and (q or group == "installed")]
+        for a in self._apps + own:
             if group == "installed" and a["package"] not in self._installed:
                 continue
             if group in GROUPS and not any(c in GROUPS[group] for c in a["categories"]):
@@ -445,9 +468,10 @@ class Market(QObject):
 
     @Slot(str, result=str)
     def state(self, package):
-        """"install", "open" (installed and it can be started) or "installed"."""
+        """"install", "open" (installed and it can be started), "installed", or "gone" (it came
+        from a file and is removed)."""
         if package not in self._installed:
-            return "install"
+            return "gone" if package in self._own and package not in self._by_pkg else "install"
         return "open" if self._start_of(package) else "installed"
 
     def _start_of(self, package):
@@ -481,8 +505,8 @@ class Market(QObject):
     def details(self, package):
         a = self._by_pkg.get(package)
         if not a:
-            return self._versions({"package": package, "name": package, "summary": "", "description": "", "icon": "",
-                                   "homepage": "", "screenshot": "", "installed": package in self._installed, "source": ""})
+            return self._versions({"name": package, "summary": "", "description": "", "icon": "", "homepage": "", "screenshot": "",
+                                   **self._own.get(package, {}), "package": package, "installed": package in self._installed, "source": ""})
         d = dict(a)
         d["installed"] = package in self._installed
         d["source"] = a.get("source") or "Debian"
@@ -718,7 +742,7 @@ class Market(QObject):
         if self._busy or self._refreshing:
             self.failed.emit(_("Wait until the other change is finished."))
             return
-        name = (self._file.get("name") if file else "") or self._by_pkg.get(package, {}).get("name") or package
+        name = (self._file.get("name") if file else "") or self._known(package).get("name") or package
         self._busy, self._action, self._progress, self._step = package, action, 0, ""
         self.stateChanged.emit()
 
@@ -727,6 +751,7 @@ class Market(QObject):
             self._installed, self._starts = installed_packages(), {}
             self.stateChanged.emit()
             self.changed.emit()
+            threading.Thread(target=self._read_own, daemon=True).start()
             self.checkUpdates()
             if self._path:
                 self.readFile(self._path)
@@ -775,7 +800,7 @@ class Market(QObject):
     def _take_file(self, path, found):
         if path != self._path:          # another one was chosen meanwhile
             return
-        known = self._by_pkg.get(found.get("package"), {})
+        known = self._known(found.get("package"))
         looks = found.get("looks") or {}
         problem, detail = found["problem"], found.get("detail", "")
         self._file = {**found, "file": os.path.basename(path), "name": looks.get("name") or known.get("name") or found.get("package") or os.path.basename(path),

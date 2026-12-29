@@ -12,7 +12,7 @@ En haut des **Recommandées** se trouve l’**Application de la semaine** : une 
 
 ## Supprimer une appli
 <!-- pages: installed -->
-Sous **Installées** se trouvent les applis ajoutées avec la Boutique. Ouvrez-en une, cliquez sur **Supprimer**, puis sur **Vraiment supprimer ?** pour confirmer.
+Sous **Installées** se trouvent les applis ajoutées avec la Boutique, y compris celles d’un fichier. Ouvrez-en une, cliquez sur **Supprimer**, puis sur **Vraiment supprimer ?** pour confirmer.
 
 ## Installer un paquet depuis un fichier
 <!-- pages: file -->
@@ -22,7 +22,7 @@ La Boutique montre d’abord ce qu’il contient : le nom, la version, l’auteu
 
 - Un paquet peut tout modifier sur votre Pi, et ni Debian ni Lychee ne l’ont vérifié. N’installez que des paquets d’auteurs de confiance.
 - Sur un site web, choisissez le fichier pour **arm64**. Un fichier pour **amd64** est destiné à un PC ordinaire.
-- Pour le supprimer : choisissez à nouveau le fichier, ou cherchez le paquet dans **Tous les paquets**.
+- Pour le supprimer : ouvrez-le sous **Installées**, ou choisissez à nouveau le fichier. Un paquet absent du menu s’y trouve aussi, sous son propre nom.
 
 ## Mises à jour
 <!-- pages: updates -->

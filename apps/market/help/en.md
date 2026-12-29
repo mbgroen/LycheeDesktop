@@ -12,7 +12,7 @@ At the top of **Recommended** is the **App of the week**: a different one every 
 
 ## Removing an app
 <!-- pages: installed -->
-Under **Installed** are the apps you added with Market. Open one and click **Remove**, then **Really remove?** to confirm.
+Under **Installed** are the apps you added with Market, also those from a file. Open one and click **Remove**, then **Really remove?** to confirm.
 
 ## Installing a package from a file
 <!-- pages: file -->
@@ -22,7 +22,7 @@ Market first shows what is in it: the name, the version, who made it, and what e
 
 - A package can change everything on your Pi, and Debian and Lychee have not checked it. Only install packages from makers you trust.
 - On a website, choose the file for **arm64**. A file for **amd64** is for an ordinary PC.
-- Removing it goes here too: choose the file again, or look for the package under **All packages**.
+- Removing it: open it under **Installed**, or choose the file again. A package without a place in the menu is there too, under its own name.
 
 ## Updates
 <!-- pages: updates -->

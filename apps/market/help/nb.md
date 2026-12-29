@@ -12,7 +12,7 @@ Klikk på en app for å lese mer, og så på **Installer**. **Åpne** starter en
 
 ## Fjerne en app
 <!-- pages: installed -->
-Under **Installert** står appene du har lagt til med Butikk. Åpne en, klikk på **Fjern** og så **Virkelig fjerne?** for å bekrefte.
+Under **Installert** står appene du har lagt til med Butikk, også de fra en fil. Åpne en, klikk på **Fjern** og så **Virkelig fjerne?** for å bekrefte.
 
 ## Installere en pakke fra en fil
 <!-- pages: file -->
@@ -22,7 +22,7 @@ Butikk viser først hva som er i den: navnet, versjonen, hvem som har laget den,
 
 - En pakke kan endre alt på Pi-en din, og verken Debian eller Lychee har kontrollert den. Installer bare pakker fra noen du stoler på.
 - Velg filen for **arm64** på et nettsted. En fil for **amd64** er for en vanlig PC.
-- Fjerne den gjør du også her: velg filen på nytt, eller søk etter pakken under **Alle pakker**.
+- Fjerne den: åpne den under **Installert**, eller velg filen på nytt. En pakke som ikke er i menyen, står der også, under sitt eget navn.
 
 ## Oppdateringer
 <!-- pages: updates -->

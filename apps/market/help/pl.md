@@ -12,7 +12,7 @@ Na górze **Polecanych** jest **Aplikacja tygodnia**: co tydzień inna. Przycisk
 
 ## Usuwanie programu
 <!-- pages: installed -->
-W **Zainstalowane** są programy dodane przez Sklep. Otwórz jeden, kliknij **Usuń**, a potem **Na pewno usunąć?**, aby potwierdzić.
+W **Zainstalowane** są programy dodane przez Sklep, także te z pliku. Otwórz jeden, kliknij **Usuń**, a potem **Na pewno usunąć?**, aby potwierdzić.
 
 ## Instalowanie pakietu z pliku
 <!-- pages: file -->
@@ -22,7 +22,7 @@ Sklep najpierw pokazuje, co zawiera: nazwę, wersję, autora oraz co jeszcze zos
 
 - Pakiet może zmienić wszystko na twoim Pi, a Debian i Lychee go nie sprawdziły. Instaluj tylko pakiety od autorów, którym ufasz.
 - Na stronie internetowej wybierz plik dla **arm64**. Plik dla **amd64** jest przeznaczony dla zwykłego PC.
-- Usuniesz go też tutaj: wybierz plik ponownie albo poszukaj pakietu we **Wszystkie pakiety**.
+- Usuwanie: otwórz go w **Zainstalowane** albo wybierz plik ponownie. Pakiet, którego nie ma w menu, też tam jest, pod własną nazwą.
 
 ## Aktualizacje
 <!-- pages: updates -->

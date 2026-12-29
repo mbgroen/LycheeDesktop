@@ -12,7 +12,7 @@ Napsauta sovellusta saadaksesi lisätietoja ja sitten **Asenna**. **Avaa** käyn
 
 ## Sovelluksen poistaminen
 <!-- pages: installed -->
-**Asennetut**-kohdassa ovat Kaupan kautta lisätyt sovellukset. Avaa yksi, napsauta **Poista** ja vahvista **Poistetaanko varmasti?**.
+**Asennetut**-kohdassa ovat Kaupan kautta lisätyt sovellukset, myös tiedostosta asennetut. Avaa yksi, napsauta **Poista** ja vahvista **Poistetaanko varmasti?**.
 
 ## Paketin asentaminen tiedostosta
 <!-- pages: file -->
@@ -22,7 +22,7 @@ Kauppa näyttää ensin, mitä siinä on: nimen, version, tekijän ja mitä muut
 
 - Paketti voi muuttaa kaikkea Pi:ssäsi, eivätkä Debian ja Lychee ole tarkistaneet sitä. Asenna vain sellaisten tekijöiden paketteja, joihin luotat.
 - Valitse verkkosivulla tiedosto, joka on tarkoitettu **arm64**:lle. **amd64**-tiedosto on tavalliselle PC:lle.
-- Voit poistaa sen myös täällä: valitse tiedosto uudelleen tai etsi paketti kohdasta **Kaikki paketit**.
+- Poistaminen: avaa se kohdasta **Asennetut** tai valitse tiedosto uudelleen. Myös paketti, joka ei ole valikossa, on siellä omalla nimellään.
 
 ## Päivitykset
 <!-- pages: updates -->

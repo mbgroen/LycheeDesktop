@@ -1,5 +1,5 @@
-"""What is in a package file (.deb), and what installing it would do. Only looks, as yourself:
-installing is up to lychee-packages."""
+"""What is in a package file (.deb), what installing it would do, and which installed packages came
+from one (own_packages). Only looks, as yourself: installing is up to lychee-packages."""
 
 import hashlib
 import os
@@ -80,6 +80,25 @@ def website(address):
     return address if re.fullmatch(r"https?://[^\s\"'<>\\]{1,300}", address) else ""
 
 
+def menu_entry(text, langs):
+    """(name, icon) of a menu entry, the name in the first language it has; ("", "") when it is not in the menu."""
+    main = text.partition("[Desktop Entry]")[2].partition("\n[")[0]
+    values = dict(line.split("=", 1) for line in main.splitlines() if "=" in line and not line.startswith("#"))
+    if values.get("NoDisplay") == "true" or not values.get("Name"):
+        return "", ""
+    names = [values.get(f"Name[{word}]") for lang in langs for word in (lang, lang.split("_")[0])]
+    return next(filter(None, names), values["Name"]).strip()[:100], values.get("Icon", "").strip()
+
+
+def icon_stem(icon):
+    return re.sub(r"\.(png|svg)$", "", os.path.basename(icon))
+
+
+def icon_size(match):
+    """The size of the icon that ICON matched; one that can be any size counts as large."""
+    return 1000 if match[2] else int(match[1] or 48)
+
+
 def looks(path, langs, folder):
     """The name and icon that the app in this package has in the menu: {"name", "icon"}, "" for what
     it does not have. The icon is put in folder. Reads the whole package, which takes a while."""
@@ -97,19 +116,16 @@ def looks(path, langs, folder):
                     if entry:
                         entries.append(data.decode(errors="replace"))
                     else:
-                        size = 1000 if icon[2] else int(icon[1] or 48)
-                        icons.setdefault(icon[3], []).append((abs(size - 256), icon[4], data))    # the nearest to 256
+                        icons.setdefault(icon[3], []).append((abs(icon_size(icon) - 256), icon[4], data))    # the nearest to 256
         except (tarfile.TarError, OSError):
             pass
         proc.kill()
     for text in entries:
-        main = text.partition("[Desktop Entry]")[2].partition("\n[")[0]
-        values = dict(line.split("=", 1) for line in main.splitlines() if "=" in line and not line.startswith("#"))
-        if values.get("NoDisplay") == "true" or not values.get("Name"):
+        name, icon = menu_entry(text, langs)
+        if not name:
             continue
-        names = [values.get(f"Name[{word}]") for lang in langs for word in (lang, lang.split("_")[0])]
-        found = {"name": next(filter(None, names), values["Name"]).strip()[:100], "icon": ""}
-        stem = re.sub(r"\.(png|svg)$", "", os.path.basename(values.get("Icon", "").strip()))
+        found = {"name": name, "icon": ""}
+        stem = icon_stem(icon)
         if stem in icons:
             _far, kind, data = min(icons[stem])
             os.makedirs(folder, exist_ok=True)
@@ -121,6 +137,58 @@ def looks(path, langs, folder):
                 f.write(data)
         return found
     return {"name": "", "icon": ""}
+
+
+def own_packages(langs, skip=()):
+    """The installed packages that no source of apt has, so from a file: [{"package", "name", "summary",
+    "description", "icon", "homepage"}]. Not what came along with another package, and not one that apt has
+    a newer version of: that is an ordinary update."""
+    names = [n for n in run("apt-mark", "showmanual").stdout.split() if n.split(":")[0] not in skip]
+    if not names:
+        return []
+    own = []
+    for block in re.split(r"(?m)^(?=\S)", run("apt-cache", "policy", "--", *names).stdout):
+        lines = block.splitlines()
+        at = next((i for i, line in enumerate(lines) if line.startswith(" *** ")), None)
+        if at is None or ["Candidate:", lines[at].split()[1]] not in [line.split() for line in lines[:at]]:
+            continue
+        sources = []
+        for line in lines[at + 1:]:
+            if not line.startswith(" " * 7):        # the next version
+                break
+            sources.append(line.split()[-1])
+        if sources == ["/var/lib/dpkg/status"]:
+            own.append(lines[0].rstrip(":"))
+    return [_installed_app(name, langs) for name in own]
+
+
+def _installed_app(name, langs):
+    """An installed package as Market shows it; its name and icon are those in the menu, if it is there."""
+    out = run("dpkg-query", "-W", "-f", "Package: ${Package}\nHomepage: ${Homepage}\nDescription: ${Description}\n", "--", name)
+    control = fields(out.stdout)
+    summary, text = description(control.get("Description", ""))
+    package = control.get("Package") or name
+    app = {"package": package, "name": package, "summary": summary, "description": text, "icon": "",
+           "homepage": website(control.get("Homepage", ""))}
+    files = run("dpkg-query", "-L", "--", name).stdout.splitlines()
+    for file in files:
+        if not re.fullmatch(r"/usr/share/applications/[^/]+\.desktop", file):
+            continue
+        try:
+            with open(file, errors="replace") as f:
+                title, icon = menu_entry(f.read(SMALL), langs)
+        except OSError:
+            continue
+        if not title:
+            continue
+        app["name"] = title
+        if icon.startswith("/"):
+            app["icon"] = icon if os.path.isfile(icon) else ""
+        else:
+            fits = [(abs(icon_size(m) - 256), f) for f in files if (m := ICON.fullmatch(f[1:])) and m[3] == icon_stem(icon)]
+            app["icon"] = min(fits)[1] if fits else ""
+        break
+    return app
 
 
 def inspect(path, keep=()):
