@@ -194,5 +194,56 @@ check("one that disagrees about a key stays off", (helper("on", "old.list") != "
 for file in ("debian.sources", "../sources.list", "/etc/passwd", "nothing.sources", "-x.sources"):
     check(f"not {file}", (helper("off", file) != "done", (FOLDER / "debian.sources").exists()), (True, True))
 check("Debian is needed", (row("debian.sources")["keep"], row("debian.sources")["name"]), (True, "Debian"))
+print("-- parts of the source of Debian")
+FILE = FOLDER / "debian.sources"
+FILE.write_text("""# Debian itself
+Types: deb
+URIs: http://deb.debian.org/debian/
+Suites: trixie trixie-updates
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.pgp
+
+Types: deb
+URIs: http://deb.debian.org/debian-security/
+Suites: trixie-security
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.pgp
+""")
+first = FILE.read_text()
+now = lambda: {o["key"]: o["on"] for o in row("debian.sources")["options"]}
+put = lambda option, to, file="debian.sources": helper("set", file, option, to)
+check("what is on", now(), {"contrib": True, "non-free": True, "updates": True, "proposed": False, "source": False})
+check("what is always on", row("debian.sources")["always"], "trixie, trixie-security, main, non-free-firmware")
+none = sh("runuser", "-u", "anna", "--", "sudo", "-n", HELPER, "source", "set", "debian.sources", "source", "on")
+check("never without a password", ("password is required" in none.stderr, FILE.read_text() == first), (True, True))
+check("contrib off, in both", (put("contrib", "off"), FILE.read_text()), ("done", first.replace(" contrib", "")))
+check("updates off, only there", (put("updates", "off"), "Suites: trixie\n" in FILE.read_text(), "trixie-security" in FILE.read_text()), ("done", True, True))
+check("off twice is fine", put("updates", "off"), "done")
+check("test updates on, only beside trixie", (put("proposed", "on"), "Suites: trixie trixie-proposed-updates\n" in FILE.read_text(), "Suites: trixie-security\n" in FILE.read_text()),
+      ("done", True, True))
+check("no source code yet", sh("apt-get", "source", "--print-uris", "hello").returncode != 0)
+check("source code on", (put("source", "on"), now()["source"], FILE.read_text().count("Types: deb deb-src\n")), ("done", True, 2))
+check("apt source works", "hello_" in sh("apt-get", "source", "--print-uris", "hello").stdout)
+check("the comment stays", FILE.read_text().startswith("# Debian itself\n"))
+for option, to in (("proposed", "off"), ("source", "off"), ("updates", "on"), ("contrib", "on")):
+    put(option, to)
+check("all back", now(), {"contrib": True, "non-free": True, "updates": True, "proposed": False, "source": False})
+before = FILE.read_text()
+for args in (("main", "off"), ("non-free-firmware", "off"), ("beta", "on"), ("source", "maybe"), ("source on\nx", "on"), ("source", "on", "old.list"),
+             ("source", "on", "raspi.sources"), ("source", "on", "../x")):
+    check(f"refused: {args}", (put(*args) != "done", FILE.read_text() == before), (True, True))
+FILE.write_text(before.replace("/debian/\n", "/nothing/\n"))
+broken = FILE.read_text()
+check("one that does not work is put back", (put("source", "on") != "done", FILE.read_text() == broken), (True, True))
+FILE.write_text(before.replace("Components: main ", "Components: main\n "))
+check("written in another way: left alone", put("contrib", "off"), "This source is written in a way that Market does not change.")
+FILE.write_text(before)
+check("nothing is left behind", [p.name for p in Path("/etc/apt").iterdir() if p.name.endswith(".new")], [])
+back = FOLDER / "debian-backports.sources"
+back.write_text(before.split("\n\n")[0].replace("trixie trixie-updates", "trixie-backports") + "\n")
+check("backports is needed", (helper("off", back.name) != "done", row(back.name)["keep"], back.exists()), (True, True, True))
+back.rename(FOLDER / (back.name + ".disabled"))
+check("off since 3.7.0: can go on", (helper("on", back.name), row(back.name)["on"]), ("done", True))
+
 check("away", (helper("remove", NAME), row(NAME)), ("done", None))
 sys.exit(1 if bad else 0)

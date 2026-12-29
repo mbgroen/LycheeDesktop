@@ -43,6 +43,8 @@ Kdo chce, zapne vlevo dole **Pokročilé** a hledá ve všech balíčcích, i t�
 <!-- pages: sources -->
 Také pod **Pokročilé**: **Zdroje softwaru** ukazují, odkud pochází software a aktualizace. U těch, které Lychee potřebuje, je **Vyžadováno**; ostatní můžete vypnout.
 
+**Možnosti** u Debianu a Raspberry Pi zapínají nebo vypínají části těchto zdrojů: doplňkový software, průběžné aktualizace, testovací aktualizace a zdrojový kód. U každé je uvedeno, k čemu je. Se zapnutým **Zdrojovým kódem** stáhne `apt source název` v Terminálu zdrojový kód balíčku. Co potřebuje každé Pi, je vždy zapnuté.
+
 Někteří výrobci mají vlastní zdroj, aby i jejich aplikace dostávala aktualizace:
 
 1. Najděte na webu výrobce, jak se aplikace instaluje v **Debianu**, a zkopírujte řádky pro terminál.

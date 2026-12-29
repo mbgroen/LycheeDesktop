@@ -130,5 +130,18 @@
   "%1 is added.": "%1 on lisätty.",
   "%1 is turned on.": "%1 on käytössä.",
   "%1 is turned off.": "%1 on poissa käytöstä.",
-  "This source could not be changed: %1": "Tätä lähdettä ei voitu muuttaa: %1"
+  "This source could not be changed: %1": "Tätä lähdettä ei voitu muuttaa: %1",
+  "Additional software (%1)": "Lisäohjelmistot (%1)",
+  "Free software that needs software with a limited licence.": "Vapaita ohjelmistoja, jotka tarvitsevat rajoitetun lisenssin ohjelmistoja.",
+  "Software with a limited licence (%1)": "Rajoitetun lisenssin ohjelmistot (%1)",
+  "It costs nothing, but its makers do not allow everything.": "Ne ovat maksuttomia, mutta tekijät eivät salli kaikkea.",
+  "Updates in between (%1)": "Välipäivitykset (%1)",
+  "Fixes that do not wait for the next version of Debian. Better leave this on.": "Korjauksia, jotka eivät odota Debianin seuraavaa versiota. Pidä tämä mieluiten käytössä.",
+  "Test updates (%1)": "Testipäivitykset (%1)",
+  "They are still being tested and can contain mistakes. Only for who wants to help testing.": "Niitä testataan vielä, ja niissä voi olla virheitä. Vain niille, jotka haluavat auttaa testaamisessa.",
+  "Source code (%1)": "Lähdekoodi (%1)",
+  "To build software yourself, with “apt source” in the Terminal. Looking for updates takes a little longer.": "Ohjelmistojen kääntämiseen itse komennolla ”apt source” päätteessä. Päivitysten etsiminen kestää hieman kauemmin.",
+  "Options": "Valinnat",
+  "Fewer options": "Vähemmän valintoja",
+  "Always on: %1": "Aina käytössä: %1"
 }

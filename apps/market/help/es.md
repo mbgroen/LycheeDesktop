@@ -43,6 +43,8 @@ Para quien lo quiera: activa **Avanzado** abajo a la izquierda para buscar en to
 <!-- pages: sources -->
 También en **Avanzado**: **Fuentes de software** muestra de dónde vienen el software y las actualizaciones. Las que Lychee necesita dicen **Necesaria**; las demás se pueden desactivar.
 
+**Opciones**, en Debian y Raspberry Pi, activa o desactiva partes de esas fuentes: software adicional, actualizaciones intermedias, actualizaciones de prueba y código fuente. Cada una dice para qué sirve. Con **Código fuente** activado, `apt source nombre` en el Terminal obtiene el código fuente de un paquete. Lo que todo Pi necesita está siempre activado.
+
 Algunos creadores tienen su propia fuente, para que su app también reciba actualizaciones:
 
 1. Busca en el sitio web del creador cómo se instala en **Debian** y copia las líneas para el terminal.

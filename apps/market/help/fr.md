@@ -43,6 +43,8 @@ Pour ceux qui le veulent : activez **Avancé** en bas à gauche pour chercher d
 <!-- pages: sources -->
 Aussi sous **Avancé** : **Sources de logiciels** montre d’où viennent les logiciels et les mises à jour. Celles dont Lychee a besoin portent la mention **Requis** ; vous pouvez désactiver les autres.
 
+**Options**, chez Debian et Raspberry Pi, active ou désactive des parties de ces sources : logiciels supplémentaires, mises à jour intermédiaires, mises à jour de test et code source. Chacune dit à quoi elle sert. Avec **Code source** activé, `apt source nom` dans le Terminal récupère le code source d’un paquet. Ce dont chaque Pi a besoin est toujours activé.
+
 Certains éditeurs ont leur propre source, pour que leur appli reçoive aussi des mises à jour :
 
 1. Cherchez sur le site de l’éditeur comment l’installer sur **Debian**, et copiez les lignes pour le terminal.

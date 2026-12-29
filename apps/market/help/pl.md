@@ -43,6 +43,8 @@ Dla chętnych: włącz **Zaawansowane** u dołu po lewej, aby szukać we wszystk
 <!-- pages: sources -->
 Także w **Zaawansowane**: **Źródła oprogramowania** pokazuje, skąd pochodzą programy i aktualizacje. Przy tych, których Lychee potrzebuje, jest napis **Wymagany**; pozostałe można wyłączyć.
 
+**Opcje**, przy Debianie i Raspberry Pi, włączają lub wyłączają części tych źródeł: dodatkowe oprogramowanie, aktualizacje pośrednie, aktualizacje testowe i kod źródłowy. Przy każdej jest napisane, do czego służy. Gdy **Kod źródłowy** jest włączony, `apt source nazwa` w Terminalu pobiera kod źródłowy pakietu. To, czego potrzebuje każde Pi, jest zawsze włączone.
+
 Niektórzy producenci mają własne źródło, dzięki czemu ich program też dostaje aktualizacje:
 
 1. Znajdź na stronie producenta, jak zainstalować program w **Debianie**, i skopiuj wiersze do terminala.

@@ -43,6 +43,8 @@ Til dem, der vil: slå **Avanceret** til nederst til venstre for at søge i alle
 <!-- pages: sources -->
 Også under **Avanceret**: **Softwarekilder** viser, hvor software og opdateringer kommer fra. Ved dem, Lychee har brug for, står der **Påkrævet**; de andre kan du slå fra.
 
+**Valgmuligheder**, ved Debian og Raspberry Pi, slår dele af de kilder til eller fra: ekstra software, opdateringer ind imellem, testopdateringer og kildekode. Ved hver står der, hvad den er til. Med **Kildekode** slået til henter `apt source navn` i Terminal kildekoden til en pakke. Det, enhver Pi har brug for, er altid slået til.
+
 Nogle producenter har deres egen kilde, så deres program også får opdateringer:
 
 1. Find på producentens websted, hvordan det installeres på **Debian**, og kopiér linjerne til terminalen.

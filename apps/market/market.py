@@ -907,6 +907,17 @@ class Market(QObject):
         threading.Thread(target=work, daemon=True).start()
 
     def _take_sources(self, rows, ask):
+        words = {       # what the parts of a source are, for who does not know their names
+            "contrib": (_("Additional software (%1)"), _("Free software that needs software with a limited licence.")),
+            "non-free": (_("Software with a limited licence (%1)"), _("It costs nothing, but its makers do not allow everything.")),
+            "updates": (_("Updates in between (%1)"), _("Fixes that do not wait for the next version of Debian. Better leave this on.")),
+            "proposed": (_("Test updates (%1)"), _("They are still being tested and can contain mistakes. Only for who wants to help testing.")),
+            "source": (_("Source code (%1)"), _("To build software yourself, with “apt source” in the Terminal. Looking for updates takes a little longer.")),
+        }
+        words["beta"] = words["proposed"]
+        for row in rows:
+            row["options"] = [{**o, "title": words[o["key"]][0].replace("%1", o["word"]), "hint": words[o["key"]][1]}
+                              for o in row.get("options", [])]
         self._source_rows, self._ask_password = rows, ask
         self.sourcesChanged.emit()
 
@@ -941,16 +952,25 @@ class Market(QObject):
         """Adds the source that was checked. The password goes to sudo only and is not kept."""
         found = self._new_source
         if found.get("source"):
-            self._change_source("add", "", found["name"], secret, found["source"])
+            self._change_source("add", [], found["name"], secret, found["source"])
 
     @Slot(str, str, str)
     def changeSource(self, action, file, secret):
         """action: "on", "off" or "remove"."""
-        name = next((r["name"] for r in self._source_rows if r["file"] == file and not r["keep"]), "")
+        name = next((r["name"] for r in self._source_rows if r["file"] == file and (action == "on" or not r["keep"])), "")
         if name and action in ("on", "off", "remove"):
-            self._change_source(action, file, name, secret)
+            self._change_source(action, [file], name, secret)
 
-    def _change_source(self, action, file, name, secret, data=""):
+    @Slot(str, str, bool, str)
+    def setSourceOption(self, file, option, on, secret):
+        """Turns a part of the source of Debian or Raspberry Pi on or off."""
+        title = next((o["title"] for r in self._source_rows if r["file"] == file for o in r["options"] if o["key"] == option), "")
+        if title:
+            self._change_source("on" if on else "off", ["set", file, option], title, secret)
+
+    def _change_source(self, action, which, name, secret, data=""):
+        """which: [] (add), [file], or ["set", file, option]."""
+        args = [*which, action] if which[:1] == ["set"] else [action, *which]
         if self._ask_password and not secret:
             return
         if self._busy or self._refreshing:
@@ -975,7 +995,7 @@ class Market(QObject):
         def change():
             self._busy, self._action, self._progress, self._step = "*", "source", 0, ""
             self.stateChanged.emit()
-            self._helper(["source", action] + ([file] if file else []), finished,
+            self._helper(["source", *args], finished,
                          secret if self._ask_password else "", io.BytesIO(data.encode()))
 
         self._with_password(secret, self._ask_password, "*", "source", change)

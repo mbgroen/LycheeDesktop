@@ -43,6 +43,8 @@ Voor wie dat wil: zet linksonder **Geavanceerd** aan om in alle pakketten te zoe
 <!-- pages: sources -->
 Ook onder **Geavanceerd**: **Softwarebronnen** laat zien waar software en updates vandaan komen. Bij de bronnen die Lychee nodig heeft staat **Vereist**; de andere kun je uitzetten.
 
+Met **Opties**, bij Debian en Raspberry Pi, zet je onderdelen van die bronnen aan of uit: aanvullende software, tussentijdse updates, testupdates en broncode. Bij elk staat waar het voor is. Staat **Broncode** aan, dan haalt `apt source naam` in de Terminal de broncode van een pakket op. Wat elke Pi nodig heeft, staat altijd aan.
+
 Sommige makers hebben een eigen bron, zodat hun app ook updates krijgt:
 
 1. Zoek op de website van de maker hoe je de app op **Debian** installeert en kopieer de regels voor de terminal.

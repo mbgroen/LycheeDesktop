@@ -132,5 +132,18 @@
   "%1 is added.": "Přidáno: %1.",
   "%1 is turned on.": "Zapnuto: %1.",
   "%1 is turned off.": "Vypnuto: %1.",
-  "This source could not be changed: %1": "Tento zdroj se nepodařilo změnit: %1"
+  "This source could not be changed: %1": "Tento zdroj se nepodařilo změnit: %1",
+  "Additional software (%1)": "Doplňkový software (%1)",
+  "Free software that needs software with a limited licence.": "Svobodný software, který potřebuje software s omezenou licencí.",
+  "Software with a limited licence (%1)": "Software s omezenou licencí (%1)",
+  "It costs nothing, but its makers do not allow everything.": "Nic nestojí, ale výrobci nedovolují všechno.",
+  "Updates in between (%1)": "Průběžné aktualizace (%1)",
+  "Fixes that do not wait for the next version of Debian. Better leave this on.": "Opravy, které nečekají na další verzi Debianu. Raději nechte zapnuté.",
+  "Test updates (%1)": "Testovací aktualizace (%1)",
+  "They are still being tested and can contain mistakes. Only for who wants to help testing.": "Ještě se testují a mohou obsahovat chyby. Jen pro ty, kdo chtějí pomáhat s testováním.",
+  "Source code (%1)": "Zdrojový kód (%1)",
+  "To build software yourself, with “apt source” in the Terminal. Looking for updates takes a little longer.": "Pro vlastní sestavování softwaru příkazem „apt source“ v Terminálu. Hledání aktualizací trvá o něco déle.",
+  "Options": "Možnosti",
+  "Fewer options": "Méně možností",
+  "Always on: %1": "Vždy zapnuto: %1"
 }
