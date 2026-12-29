@@ -49,6 +49,8 @@ Una pantalla que conectas funciona al momento, junto a las otras y con un tamañ
 
 **Super+P**, o la tecla con una pantalla, cambia entre pantallas una junto a otra, lo mismo en todas, solo la otra pantalla y solo la del ordenador. **Organizar automáticamente** empieza de nuevo.
 
+En una Raspberry Pi 4, **4K a 60 imágenes por segundo** hace más fluida una pantalla 4K en el primer conector HDMI.
+
 ## Wi-Fi y red
 <!-- pages: network -->
 En **Redes Wi-Fi cercanas** eliges una red: haz clic en ella y escribe su contraseña. Un candado significa que hace falta una contraseña; la de una red *conocida* la tiene ya el ordenador. El **panel rápido** arriba a la derecha muestra las mismas redes. Aquí encuentras también:
@@ -56,7 +58,9 @@ En **Redes Wi-Fi cercanas** eliges una red: haz clic en ella y escribe su contra
 - el **nombre** del ordenador y su **dirección**, con un código que puedes escanear con el móvil;
 - las redes Wi-Fi que conoce: se usa la primera de la lista que esté cerca; puedes olvidarlas o entrar en una **red oculta**;
 - el **país del Wi-Fi**;
+- **El wifi ahorra energía**: desactívalo si el wifi se corta;
 - una **dirección fija**, para un ordenador que haga de servidor. Con una dirección errónea solo llegarás al ordenador con pantalla y teclado.
+- una **dirección propia**, para un cable directo a otro ordenador, y un **servidor proxy**, si tu escuela o empresa lo pide.
 
 ## VPN
 <!-- pages: vpn -->
@@ -147,13 +151,15 @@ Elige cuándo se apaga la pantalla, cuándo se pide la contraseña y qué hace e
 
 Un ordenador sin monitor usado por VNC no tiene nada que apagar: su pantalla queda encendida y aun así se bloquea a la hora elegida.
 
+Con **Totalmente apagado tras cerrar** el ordenador casi no gasta cuando está apagado. No lo uses con una placa adicional que necesite corriente siempre.
+
 ## Accesibilidad
 <!-- pages: accessibility -->
 Hace el ordenador más fácil de ver, oír y escribir.
 
 - **Visión**: alto contraste, texto más grande, un puntero mayor y una lupa: mantén **Super** (la tecla Windows) y desplaza. **Menos movimiento** quita las animaciones.
 - **Audición**: el lector de pantalla Orca lee en voz alta lo que alcanzas con Tab y las flechas. Se instala la primera vez que lo activas.
-- **Escritura**: un teclado en pantalla; las *teclas fijas* dejan pulsar Mayús, Ctrl o Alt antes de la otra tecla en vez de a la vez; las *teclas lentas* solo cuentan una tecla si la mantienes un momento.
+- **Escritura**: un teclado en pantalla; las *teclas fijas* dejan pulsar Mayús, Ctrl o Alt antes de la otra tecla en vez de a la vez; las *teclas lentas* solo cuentan una tecla si la mantienes un momento. Con **Siempre con una pantalla táctil** el teclado aparece solo.
 
 ## Acerca de este ordenador
 <!-- pages: about -->
@@ -170,6 +176,7 @@ El **Reloj** es de 24 horas (14:30) o de 12 horas (2:30 PM), y el **Primer día 
 Para lo que pasa al arrancar el ordenador:
 
 - arrancar en el escritorio o en una pantalla de texto, con imagen o con texto;
+- **Conservar los registros tras reiniciar**, para averiguar por qué falló el ordenador;
 - **Arranca desde**: si el ordenador prueba primero la tarjeta SD, el SSD o una unidad USB;
 - actualizar el **cargador de arranque**, el programa de inicio del ordenador;
 - un procesador más rápido (solo con buena refrigeración) y hardware adicional como tarjeta de sonido, receptor infrarrojo o módulo de reloj.
@@ -183,3 +190,15 @@ En la página *Arranque y velocidad*.
 Mira la temperatura, da más corriente a los USB en una Pi 5 (solo con la fuente oficial de 27 W o una de 5 A) o configura un ventilador de caja.
 
 **Olvidar los cambios al reiniciar** deja el ordenador como estaba en cada reinicio, por ejemplo en un aula. Todo lo que guardes después de activarlo se pierde al reiniciar, también documentos y fotos de tu carpeta personal. Los archivos en un USB se quedan. Desactívalo en la misma página; también hay que reiniciar.
+
+## Avanzado
+<!-- pages: advanced risky -->
+Lo que solo necesitan unos pocos. Deja un ajuste como está si no sabes qué hace.
+
+La primera parte es inofensiva: iniciar sesión por un cable serie, los nombres de los adaptadores de red, arrancar o instalar por la red y un televisor antiguo. **Arrancar desde la red** solo actúa cuando ninguna unidad tiene un sistema.
+
+En **Puede causar daños** un error puede costarte el sistema, así que cada ajuste dice qué puede salir mal y pregunta otra vez. Haz antes una copia de seguridad.
+
+- **Restablecer el cargador de arranque** ayuda cuando el ordenador arranca mal tras un cambio en su programa de arranque.
+- **Versiones de prueba (beta)** trae actualizaciones sin terminar. No se puede volver sin más a las versiones antiguas.
+- **Administrador sin contraseña** permite que cualquier programa cambie todo el ordenador. Activarlo pide tu contraseña; desactivarlo, no.

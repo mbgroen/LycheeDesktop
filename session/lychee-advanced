@@ -1,0 +1,67 @@
+#!/bin/sh
+# The rest of raspi-config for Settings → Advanced, on a Raspberry Pi (package lychee-pi).
+# Runs as root via sudo (see lychee-advanced.sudoers); raspi-config does the work.
+#
+#   lychee-advanced serial-login on|off         log in over the serial port
+#   lychee-advanced net-names own|classic       enx001122334455, or eth0 and wlan0
+#   lychee-advanced two-bootloaders on|off      a bootloader update beside the old one (generation 5)
+#   lychee-advanced composite on|off            analogue video; HDMI then goes off before generation 5
+#   lychee-advanced beta on|off                 test versions of Raspberry Pi OS
+#   lychee-advanced admin-password ask|never    never: sudo asks no password of who runs this
+#
+# "admin-password never" has NO sudo rule without a password: Settings asks for your password
+# first, so no program can do it by itself. Never add a rule for it.
+set -eu
+
+[ "$(id -u)" -eq 0 ] || { echo "Run this with sudo." >&2; exit 1; }
+fail() { echo "$1" >&2; exit 2; }
+[ $# -eq 2 ] || fail "Usage: lychee-advanced <setting> <value>"
+
+# While the overlay file system is on, a change is gone at the restart (see lychee-system)
+[ "$(findmnt -no FSTYPE / | tail -n 1)" != overlay ] || fail overlay
+
+# What this computer has: apps/common/hardware.py of the package (or of this copy)
+here="$(dirname "$(readlink -f "$0")")"
+hardware="$here/../../share/lychee/apps/common/hardware.py"
+[ -f "$hardware" ] || hardware="$here/../apps/common/hardware.py"
+has() { python3 -I -B "$hardware" has "$1"; }
+has gpio || fail "This is not a Raspberry Pi."
+
+config() { raspi-config nonint "$@"; }
+
+case "$1 $2" in
+  "serial-login on")
+    config do_serial_cons 0
+    # Generation 5 has a connector of its own for it; before that it is the port on the pins
+    has pi5 || config do_serial_hw 0 ;;
+  "serial-login off") config do_serial_cons 1 ;;
+  "net-names own")     config do_net_names 0 ;;
+  "net-names classic") config do_net_names 1 ;;
+  "two-bootloaders on" | "two-bootloaders off")
+    has pi5 || fail "This computer cannot do that."
+    if [ "$2" = on ]; then config do_ab_firmware B1; else config do_ab_firmware B2; fi ;;
+  "composite on" | "composite off")
+    has composite || fail "This computer has no analogue video."
+    if [ "$2" = on ]; then config do_composite 0; else config do_composite 1; fi ;;
+  "beta on") config do_beta_mode B1 ;;
+  "beta off")
+    config do_beta_mode B2
+    # raspi-config leaves the newest bootloaders on; 1: its settings stay as they are
+    if has bootloader; then config do_boot_rom E2 1; fi ;;
+  "admin-password ask" | "admin-password never")
+    who="${SUDO_USER:-}"
+    # As the names of People. A dot, for example, would make sudo skip the file.
+    case "$who" in "" | root | -* | *[!a-z0-9_-]*) fail "Run this with sudo, as yourself." ;; esac
+    id -nG "$who" | tr ' ' '\n' | grep -qx sudo || fail "Only an administrator can do this."
+    if [ "$2" = ask ]; then
+      # Without a password of your own you could never be an administrator again
+      [ "$(passwd -S "$who" | cut -d ' ' -f 2)" = P ] || fail no-password
+      config do_sudo_pass 0
+      [ "$(config get_sudo_pass)" = 0 ] || fail "Another rule in /etc/sudoers.d still allows it."
+    else
+      config do_sudo_pass 1
+      chmod 440 "/etc/sudoers.d/010_$who-nopasswd"
+      visudo -cqf "/etc/sudoers.d/010_$who-nopasswd" || { rm -f "/etc/sudoers.d/010_$who-nopasswd"; fail "That was refused."; }
+    fi ;;
+  *) fail "Usage: lychee-advanced <setting> <value>" ;;
+esac

@@ -13,6 +13,7 @@ case $part in      # the choices the shell starts with
     dark) choose '{"highContrast": true}'; echo dark > $c/mode ;;
     largest) echo 1.5 > $c/text-size ;;
     lock) choose '{"keyboard": true}' ;;
+    touch) choose '{"keyboardTouch": true}'; export LYCHEE_COMPUTER=pi5-display ;;     # a pretend touch screen
 esac
 python3 -B $code/session/lychee-labwc
 WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER=pixman labwc -C $c/labwc >/dev/null 2>&1 &
@@ -33,6 +34,10 @@ case $part in
     reader)     # what a screen reader gets
         busctl --user set-property org.a11y.Bus /org/a11y/bus org.a11y.Status IsEnabled b true
         settings; ipc quickpanel open; sleep 2; timeout 20 python3 -B test/tree.py ;;
+    touch)      # the on-screen keyboard comes by itself with a touch screen
+        echo "touch screen: $(ipc accessibility status)"; settings; grim $out/a11y-touch.png
+        echo "the shortcut hides it: $(ipc accessibility toggle keyboard) $(tr -d ' \n' < $c/accessibility.json)"
+        choose '{}'; sleep 3; echo "switched off: $(ipc accessibility status)" ;;
     drives)     # the same for the app Drives, with pretend disks
         busctl --user set-property org.a11y.Bus /org/a11y/bus org.a11y.Status IsEnabled b true
         python3 -B test/pretend.py $code > $out/drives.log 2>&1 & sleep 6; timeout 20 python3 -B test/tree.py; kill $! ;;

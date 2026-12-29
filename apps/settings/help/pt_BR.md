@@ -49,6 +49,8 @@ Uma tela que conecta funciona logo, ao lado dos outros e com um tamanho de texto
 
 **Super+P**, ou a tecla com uma tela, alterna entre telas lado a lado, o mesmo em todos, só o outra tela e só o do computador. **Dispor automaticamente** recomeça.
 
+Em um Raspberry Pi 4, **4K a 60 imagens por segundo** deixa mais fluida uma tela 4K no primeiro conector HDMI.
+
 ## Wi-Fi e rede
 <!-- pages: network -->
 Em **Redes Wi-Fi próximas** você escolhe uma rede: clique nela e digite a senha. Um cadeado significa que é preciso uma senha; a de uma rede *conhecida* o computador já tem. O **painel rápido** no canto superior direito mostra as mesmas redes. Aqui você também encontra:
@@ -56,7 +58,9 @@ Em **Redes Wi-Fi próximas** você escolhe uma rede: clique nela e digite a senh
 - o **nome** do computador e o seu **endereço**, com um código que pode ler com o celular;
 - as redes Wi-Fi que o computador conhece: usa-se a primeira da lista que esteja perto; pode esquecê-las ou entrar numa **rede oculta**;
 - o **País do Wi-Fi**;
+- **O Wi-Fi economiza energia**: desative se o Wi-Fi cair;
 - um **Endereço fixo**, para um computador que sirva de servidor. Com um endereço errado só volta a acessar com tela e teclado.
+- um **endereço próprio**, para um cabo direto a outro computador, e um **servidor proxy**, se a escola ou empresa pedir.
 
 ## VPN
 <!-- pages: vpn -->
@@ -147,13 +151,15 @@ Escolha ao fim de quanto tempo a tela se desliga, quando é pedida a senha e o q
 
 Um computador sem monitor usado por VNC não tem nada a desligar: a tela fica ligado e mesmo assim bloqueia à hora escolhida.
 
+Com **Totalmente desligado após desligar o sistema** o computador quase não gasta energia quando está desligado. Não use com uma placa adicional que precise sempre de energia.
+
 ## Acessibilidade
 <!-- pages: accessibility -->
 Torna o computador mais fácil de ver, ouvir e escrever.
 
 - **Visão**: alto contraste, texto maior, um ponteiro maior e uma lupa: pressione **Super** (a tecla Windows) e role. **Menos movimento** desativa as animações.
 - **Audição**: o leitor de tela Orca lê em voz alta o que alcança com Tab e as setas. É instalado na primeira vez que o liga.
-- **Escrita**: um teclado na tela; as *teclas presas* deixam pressionar Shift, Ctrl ou Alt antes da outra tecla em vez de juntas; as *teclas lentas* só contam uma tecla se a mantiver um momento.
+- **Escrita**: um teclado na tela; as *teclas presas* deixam pressionar Shift, Ctrl ou Alt antes da outra tecla em vez de juntas; as *teclas lentas* só contam uma tecla se a mantiver um momento. Com **Sempre com uma tela sensível ao toque** o teclado aparece sozinho.
 
 ## Sobre este computador
 <!-- pages: about -->
@@ -170,6 +176,7 @@ O **Relógio** é de 24 horas (14:30) ou 12 horas (2:30 PM), e o **Primeiro dia 
 Para o que acontece na inicialização do computador:
 
 - iniciar na área de trabalho ou num tela de texto, com imagem ou com texto;
+- **Manter os registros após reiniciar**, para descobrir por que o computador travou;
 - **Inicia de**: se o computador experimenta primeiro o cartão SD, o SSD ou uma unidade USB;
 - atualizar o **bootloader**, o programa de inicialização do computador;
 - um processador mais rápido (só com boa refrigeração) e hardware adicional como placa de som, recetor de infravermelho ou módulo de relógio.
@@ -183,3 +190,15 @@ Na página *Início e velocidade*.
 Veja a temperatura, dê mais corrente aos USB num Pi 5 (só com a fonte oficial de 27 W ou uma de 5 A) ou configure uma ventoinha de caixa.
 
 **Esquecer as alterações ao reiniciar** repõe o computador como estava a cada reinício, por exemplo numa sala de aula. Tudo o que salvar depois de ativar é perdido no próximo reinício, também documentos e fotos da pasta pessoal. Arquivos numa unidade USB ficam. Desative na mesma página; também exige reiniciar.
+
+## Avançado
+<!-- pages: advanced risky -->
+O que só poucas pessoas precisam. Deixe uma configuração como está se não souber o que ela faz.
+
+A primeira parte é inofensiva: entrar por um cabo serial, os nomes dos adaptadores de rede, iniciar ou instalar pela rede e uma televisão antiga. **Iniciar pela rede** só faz algo quando nenhuma unidade tem um sistema.
+
+Em **Pode causar danos** um erro pode custar o sistema, por isso cada configuração diz o que pode dar errado e pergunta mais uma vez. Faça antes um backup.
+
+- **Redefinir o bootloader** ajuda quando o computador inicia mal depois de uma mudança no programa de inicialização.
+- **Versões de teste (beta)** traz atualizações inacabadas. Não dá para simplesmente voltar às versões antigas.
+- **Administrador sem senha** deixa qualquer programa mudar o computador inteiro. Ativar exige sua senha; desativar não.

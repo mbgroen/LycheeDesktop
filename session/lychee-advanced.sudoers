@@ -1,0 +1,4 @@
+# Lets users in the sudo group change Settings → Advanced of Lychee Desktop without a
+# password. Only these exact commands are allowed. "admin-password never" is not among
+# them on purpose: it lets someone become root without a password, so sudo asks for one.
+%sudo ALL=(root) NOPASSWD: /usr/libexec/lychee/lychee-advanced serial-login on, /usr/libexec/lychee/lychee-advanced serial-login off, /usr/libexec/lychee/lychee-advanced net-names own, /usr/libexec/lychee/lychee-advanced net-names classic, /usr/libexec/lychee/lychee-advanced two-bootloaders on, /usr/libexec/lychee/lychee-advanced two-bootloaders off, /usr/libexec/lychee/lychee-advanced composite on, /usr/libexec/lychee/lychee-advanced composite off, /usr/libexec/lychee/lychee-advanced beta on, /usr/libexec/lychee/lychee-advanced beta off, /usr/libexec/lychee/lychee-advanced admin-password ask

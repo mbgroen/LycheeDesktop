@@ -34,6 +34,8 @@ sys.path.insert(0, str(HERE.parent / "common"))   # shared with Pi Lab
 import screens   # noqa: E402
 import themes   # noqa: E402
 from accessibility import Accessibility   # noqa: E402
+from advanced import Advanced   # noqa: E402
+from tweaks import Tweaks   # noqa: E402
 from hardware import computer   # noqa: E402
 from lychee_app import HELPERS, Computer, Theme, _, forgets_changes, formats, load_window, locale_hour12, make_app, run_helper, run_app   # noqa: E402
 from boot import Boot   # noqa: E402
@@ -2090,7 +2092,7 @@ def main():
     engine = load_window(app, HERE / "qml" / "Main.qml", {
         "theme": Theme(), "look": look, "editor": ThemeEditor(look), "system": System(), "screens": Screens(),
         "accessibility": Accessibility(), "input": Input(), "shortcuts": Shortcuts(), "printers": Printers(), "lock": Lock(), "notifications": Notifications(),
-        "formats": Formats(), "performance": Performance(), "boot": Boot(), "about": About(), "network": network, "wifi": wifi, "users": Users(),
+        "formats": Formats(), "performance": Performance(), "tweaks": Tweaks(), "advanced": Advanced(), "boot": Boot(), "about": About(), "network": network, "wifi": wifi, "users": Users(),
         "sound": Sound(), "bluetooth": BluetoothDevices(),
         "defaults": DefaultApps(), "sharing": Sharing(), "firewall": Firewall(), "vpn": Vpn(),
         "computer": Computer(), "pageList": PAGE_LIST, "startPage": start, "startPart": start_part(sys.argv),

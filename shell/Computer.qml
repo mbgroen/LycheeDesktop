@@ -13,7 +13,7 @@ Singleton {
     // Until the answer is there (a moment after the start) it is a Raspberry Pi, so nothing
     // disappears from the Dock and comes back
     property var has: ({ name: "", kind: "pi", pi: "", generation: 0, pi5: false, gpio: true, bootloader: true,
-                         nvmeBoot: false, backlight: true, touchpad: false, fan: false,
+                         nvmeBoot: false, backlight: true, touchpad: false, touchscreen: false, fan: false,
                          sensor: "/sys/class/thermal/thermal_zone0/temp" })
 
     readonly property string name: has.name
@@ -25,6 +25,7 @@ Singleton {
     readonly property bool bootloader: has.bootloader
     readonly property bool backlight: has.backlight
     readonly property bool touchpad: has.touchpad
+    readonly property bool touchscreen: has.touchscreen === true
     readonly property bool fan: has.fan
     readonly property string sensor: has.sensor     // the file with the temperature; "" without one
 
@@ -40,6 +41,11 @@ Singleton {
     }
     function refresh() { if (!reader.running) reader.running = true; }
     Component.onCompleted: refresh()
+    Connections {       // a touch screen that is plugged in: its touch comes a moment after the picture
+        target: Quickshell
+        function onScreensChanged() { later.restart(); }
+    }
+    Timer { id: later; interval: 3000; onTriggered: root.refresh() }
     // Something may have been plugged in, or a driver was late
     Connections {
         target: ShellState

@@ -108,7 +108,7 @@ Lychee's own Control Centre. It starts with an overview in nine groups and a sea
 | People and login | Your password, logging in, everyone who uses the computer |
 | Power and lock | When the screen turns off and locks, the power button |
 | Accessibility | Easier to see, hear and type |
-| This computer | About this computer, Language and time, Startup and speed |
+| This computer | About this computer, Language and time, Startup and speed, Advanced |
 
 With the keyboard: type to search, the arrow keys choose a page, Enter opens it, **Alt+Left** goes back and **Ctrl+F** searches again. A scroll bar beside the page shows where you are and that there is more; every app has it.
 
@@ -118,7 +118,7 @@ With the keyboard: type to search, the arrow keys choose a page, Enter opens it,
 
 ![Settings: changing the colours of a theme](docs/screenshots/settings-theme-editor.png)
 
-**Power and lock** sets when the screen turns off and locks, what the power button does (without a monitor, over VNC, the screen stays on; it still locks). **Notifications** has do not disturb, a switch per app and whether they show on the lock screen.
+**Power and lock** sets when the screen turns off and locks, what the power button does (without a monitor, over VNC, the screen stays on; it still locks), and can let the Pi use almost no power when it is off. **Notifications** has do not disturb, a switch per app and whether they show on the lock screen.
 
 | Power and lock | Notifications |
 |---|---|
@@ -144,7 +144,7 @@ The keys of a keyboard for brightness, sound, media and flight mode work, and a 
 |---|---|
 | ![Settings: Sound](docs/screenshots/settings-sound.png) | ![Settings: Bluetooth](docs/screenshots/settings-bluetooth.png) |
 
-**Accessibility** makes the Pi easier to see, hear and type on: high contrast, larger text, less motion, a magnifier (hold Super and scroll), a screen reader (Orca, installed when you turn it on), an on-screen keyboard that is also on the lock and login screens, and sticky and slow keys. Larger letters and high contrast are also there on the first start and the login screen, under **Readability**.
+**Accessibility** makes the Pi easier to see, hear and type on: high contrast, larger text, less motion, a magnifier (hold Super and scroll), a screen reader (Orca, installed when you turn it on), an on-screen keyboard that is also on the lock and login screens and can come by itself with a touch screen, and sticky and slow keys. Larger letters and high contrast are also there on the first start and the login screen, under **Readability**.
 
 | Accessibility | High contrast |
 |---|---|
@@ -160,7 +160,7 @@ The keys of a keyboard for brightness, sound, media and flight mode work, and a 
 |---|
 | ![Settings: Language and time](docs/screenshots/settings-region.png) |
 
-**Startup and speed** shows what the Pi starts from and in which order, and does what you would otherwise change in `config.txt` by hand: a faster processor (with a warning about cooling), rotation while starting, a faster SSD connection, and extra hardware such as a sound card, an infrared receiver or a clock module, each with an explanation.
+**Startup and speed** shows what the Pi starts from and in which order, keeps the logs after a restart if you want, and does what you would otherwise change in `config.txt` by hand: a faster processor (with a warning about cooling), rotation while starting, a faster SSD connection, and extra hardware such as a sound card, an infrared receiver or a clock module, each with an explanation.
 
 The same page shows the temperature, and lets USB devices use more power on a Pi 5 or switches a case fan on a Pi 4. It can also make the Pi **forget changes at every restart**, for a classroom, an exhibition or a Pi that loses its power often: whatever somebody does, a restart brings the Pi back to how you left it. Everything saved on the Pi is then lost at a restart, also in your home folder, and updates wait until you turn it off again there.
 
@@ -168,13 +168,19 @@ The same page shows the temperature, and lets USB devices use more power on a Pi
 |---|---|
 | ![Settings: Startup and speed](docs/screenshots/settings-boot.png) | ![Settings: performance and extra hardware](docs/screenshots/settings-performance.png) |
 
+**Advanced** has the rest of what `raspi-config` can do, for the few who need it: logging in over the serial port, names of network adapters, starting or installing over the network, two copies of the bootloader and analogue video. Below that, under **Can do harm**, are resetting the bootloader, test versions of Raspberry Pi OS and an administrator without a password. Those say what can go wrong and ask once more.
+
+| Advanced |
+|---|
+| ![Settings: Advanced](docs/screenshots/settings-advanced.png) |
+
 **Access from outside** turns on SSH and VNC, and shares folders with a Mac or PC: choose any folder in your home folder or on a drive, whether others may only look or also change files, and a password that is only for sharing. The Pi then shows in the Finder under Network; on Windows, type `\\` and the name of the Pi in the address bar of Explorer. At the bottom, the **firewall** is one switch that keeps other computers out, except for what you turned on above it.
 
 | Remote access and shared folders | Firewall |
 |---|---|
 | ![Settings: Access from outside](docs/screenshots/settings-access.png) | ![Settings: the firewall](docs/screenshots/settings-firewall.png) |
 
-**Wi-Fi and network** shows the Pi's address with a QR code and the Wi-Fi networks nearby: click one and type its password. Below them are the networks it knows, in the order it tries them. **VPN** connects WireGuard or OpenVPN, with the file of your provider or by hand; while one is connected, the top bar shows a shield. **Printers** adds a printer it finds on the network or on USB, and shows its ink. **People and login** has your password and logging in, and adds and removes people; an administrator unlocks it with their own password.
+**Wi-Fi and network** shows the Pi's address with a QR code and the Wi-Fi networks nearby: click one and type its password. Below them are the networks it knows, in the order it tries them. A proxy server, for a school or company, is there too. **VPN** connects WireGuard or OpenVPN, with the file of your provider or by hand; while one is connected, the top bar shows a shield. **Printers** adds a printer it finds on the network or on USB, and shows its ink. **People and login** has your password and logging in, and adds and removes people; an administrator unlocks it with their own password.
 
 | Wi-Fi and network | Printers |
 |---|---|

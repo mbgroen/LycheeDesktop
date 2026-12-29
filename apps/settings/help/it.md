@@ -49,6 +49,8 @@ Uno schermo collegato funziona subito, accanto agli altri e con testo di dimensi
 
 **Super+P**, o il tasto con uno schermo, passa tra schermi affiancati, lo stesso su tutti, solo l'altro e solo quello del computer. **Disponi automaticamente** ricomincia.
 
+Su un Raspberry Pi 4, **4K a 60 immagini al secondo** rende più fluido uno schermo 4K sul primo connettore HDMI.
+
 ## Wi-Fi e rete
 <!-- pages: network -->
 In **Reti Wi-Fi nelle vicinanze** scegli una rete: fai clic e scrivi la password. Un lucchetto indica che serve una password; quella di una rete *conosciuta* il computer ce l'ha già. Il **pannello rapido** in alto a destra mostra le stesse reti. Qui trovi anche:
@@ -56,7 +58,9 @@ In **Reti Wi-Fi nelle vicinanze** scegli una rete: fai clic e scrivi la password
 - il **nome** del computer e il suo **indirizzo**, con un codice da scansionare col telefono;
 - le reti Wi-Fi conosciute: si usa la prima dell'elenco vicina; puoi dimenticarle o entrare in una **rete nascosta**;
 - il **Paese del Wi-Fi**;
+- **Il Wi-Fi risparmia energia**: disattivalo se il Wi-Fi cade;
 - un **Indirizzo fisso**, per un computer che fa da server. Con un indirizzo errato lo raggiungi solo con schermo e tastiera.
+- un **indirizzo proprio**, per un cavo diretto a un altro computer, e un **server proxy**, se la scuola o l’azienda lo richiede.
 
 ## VPN
 <!-- pages: vpn -->
@@ -147,13 +151,15 @@ Scegli dopo quanto si spegne lo schermo, quando serve la password e cosa fa il *
 
 Un computer senza monitor usato via VNC non ha nulla da spegnere: lo schermo resta acceso e si blocca comunque all'ora scelta.
 
+Con **Del tutto spento dopo l’arresto** il computer spento non consuma quasi nulla. Non usarlo con una scheda aggiuntiva che ha sempre bisogno di corrente.
+
 ## Accessibilità
 <!-- pages: accessibility -->
 Rende il computer più facile da vedere, sentire e usare.
 
 - **Vista**: contrasto elevato, testo più grande, un puntatore più grande e una lente: tieni premuto **Super** (il tasto Windows) e scorri. **Meno movimento** disattiva le animazioni.
 - **Udito**: il lettore di schermo Orca legge ciò che raggiungi con Tab e frecce. Si installa la prima volta che lo attivi.
-- **Scrittura**: una tastiera su schermo; i *tasti permanenti* permettono di premere Maiusc, Ctrl o Alt prima dell'altro tasto invece che insieme; i *tasti lenti* contano un tasto solo se lo tieni un momento.
+- **Scrittura**: una tastiera su schermo; i *tasti permanenti* permettono di premere Maiusc, Ctrl o Alt prima dell'altro tasto invece che insieme; i *tasti lenti* contano un tasto solo se lo tieni un momento. Con **Sempre con uno schermo tattile** la tastiera appare da sola.
 
 ## Informazioni sul computer
 <!-- pages: about -->
@@ -170,6 +176,7 @@ L'**Orologio** è a 24 ore (14:30) o 12 ore (2:30 PM), e il **Primo giorno della
 Per ciò che succede all'avvio:
 
 - avviare nel desktop o in una schermata di testo, con immagine o testo;
+- **Conserva i registri dopo un riavvio**, per capire perché il computer si è bloccato;
 - **Si avvia da**: se il computer prova prima scheda SD, SSD o unità USB;
 - aggiornare il **bootloader**, il programma di avvio del computer;
 - un processore più veloce (solo con buon raffreddamento) e hardware aggiuntivo come scheda audio, ricevitore a infrarossi o modulo orologio.
@@ -183,3 +190,15 @@ Nella pagina *Avvio e velocità*.
 Guarda la temperatura, dai più corrente ai dispositivi USB su un Pi 5 (solo con l'alimentatore ufficiale da 27 W o uno da 5 A) o imposta una ventola del case.
 
 **Dimentica le modifiche al riavvio** riporta il computer com'era a ogni riavvio, per esempio in un'aula. Tutto ciò che salvi dopo averlo attivato si perde al riavvio, anche documenti e foto. I file su USB restano. Disattivalo nella stessa pagina; serve un riavvio.
+
+## Avanzate
+<!-- pages: advanced risky -->
+Ciò che serve solo a pochi. Lascia un’impostazione com’è se non sai che cosa fa.
+
+La prima parte è innocua: accedere con un cavo seriale, i nomi degli adattatori di rete, avviare o installare dalla rete e un vecchio televisore. **Avvio dalla rete** agisce solo quando nessuna unità contiene un sistema.
+
+In **Può fare danni** un errore può costarti il sistema, perciò ogni impostazione dice che cosa può andare storto e chiede ancora una volta. Fai prima un backup.
+
+- **Ripristina il bootloader** aiuta quando il computer si avvia male dopo una modifica al suo programma di avvio.
+- **Versioni di prova (beta)** porta aggiornamenti non finiti. Non si torna semplicemente alle vecchie versioni.
+- **Amministratore senza password** lascia che ogni programma cambi tutto il computer. Attivarlo richiede la password; disattivarlo no.
