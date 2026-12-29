@@ -5,6 +5,7 @@
 #   off      sunset passes with the screen off
 #   choose   Automatic is chosen while the desktop runs, for the first time, and then sunset passes
 #   update   the files of the shell are replaced while it runs, as an update does, and sunset passes
+#   begin    after logging in, the first picture is already in your own theme, light or dark
 #   login    the login screen gets "auto" from lychee-theme, and changes while it is there
 #   lock     sunset passes with the screen locked
 #   jump     the clock is moved, as after sleep or when the time comes from the internet
@@ -78,6 +79,20 @@ sys.exit(not right)
 PY
     exit $bad
 fi
+if [ $part = begin ]; then       # 17:30: dark by the sun, light by the fixed hours
+    clock 17:30; mkdir -p $HOME/.config/lychee; echo auto > $HOME/.config/lychee/mode; echo Orange > $HOME/.config/lychee/theme
+    export LD_PRELOAD=$there/clock.so
+    WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER=pixman labwc -C $code/session/labwc >/dev/null 2>&1 & labwc=$!
+    for i in $(seq 50); do d=$(ls $XDG_RUNTIME_DIR | grep -m1 "^wayland-[0-9]*$"); [ -n "$d" ] && break; sleep 0.2; done
+    export WAYLAND_DISPLAY=$d; sleep 12
+    colour() { grim -g "400,300 1x1" -t ppm - | tail -c 3 | od -An -tx1 | tr -d ' \n'; }
+    shell() { for p in $(pgrep -f "qs -p $code/shell"); do grep -qz "^XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR$" /proc/$p/environ 2>/dev/null && kill $p; done; }
+    right=$(colour); shell; sleep 2; empty=$(colour)
+    qs -p $code/shell >/dev/null 2>&1 &         # the next login
+    seen=$(for i in $(seq 120); do colour; echo; sleep 0.03; done | grep -vx "$empty" | uniq | tr '\n' ' ')
+    if [ "$seen" = "$right " ] && [ "$right" != "$empty" ]; then echo "ok    begin: in your own theme at once"; else echo "WRONG begin: first $(echo $seen | cut -c1-60), not $right"; bad=1; fi
+    shell; kill $labwc; exit $bad
+fi
 case $part in evening|off|choose|update|lock) at=16:32:35; before=light; after=dark ;; summer) at=22:05:35; before=light; after=dark ;; morning) at=08:49:35; before=dark; after=light ;; jump) at=12:00:35; before=light; after=dark ;; esac
 clock $at
 mkdir -p $HOME/.config/lychee; [ $part = choose ] || echo auto > $HOME/.config/lychee/mode; echo Orange > $HOME/.config/lychee/theme
@@ -115,7 +130,7 @@ rm -rf "\$HOME" "\$XDG_RUNTIME_DIR" 2>/dev/null
 exit \$bad
 REMOTE
 }
-[ $# -gt 0 ] || set -- evening morning summer off jump choose update lock login
+[ $# -gt 0 ] || set -- evening morning summer off jump choose update lock login begin
 bad=0; runs=()
 for part; do run "$part" & runs+=($!); done
 for r in "${runs[@]}"; do wait "$r" || bad=1; done
