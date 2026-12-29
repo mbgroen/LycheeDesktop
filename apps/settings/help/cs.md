@@ -14,7 +14,7 @@ Klávesnicí: šipky vybírají stránku, Enter otevírá, **Alt+Vlevo** jde zp�
 
 ## Vzhled
 <!-- pages: appearance -->
-- **Světlý nebo tmavý**: *Automaticky* je tmavý od 20:00 do 7:00.
+- **Světlý nebo tmavý**: *Automaticky* je tmavý od západu do východu slunce. Místem je město vašeho časového pásma; pásmo bez města je tmavé od 20:00 do 7:00.
 - **Motiv**: barví horní lištu, Dock, okna a aplikace s ladícím pozadím.
 - **Velikost textu** a **Pozadí**: krajina motivu nebo vlastní obrázek ze složky Obrázky.
 - **Dock**: *Vrátit standardní aplikace* zruší úpravy. Aplikaci přidáte nebo odeberete pravým klikem v Docku.

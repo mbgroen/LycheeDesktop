@@ -16,7 +16,7 @@ since it also runs as root:
     themes.py palette ACCENT DARK SOFT light|dark [high]
                                         every colour of a theme, as name=#RRGGBB for a script,
                                         and the corners, as radiusSmall=10
-    themes.py greeter NAME light|dark   root: the theme of the login screen;
+    themes.py greeter NAME light|dark|auto   root: the theme of the login screen;
                                         NAME - reads a theme of your own from stdin
 """
 import colorsys
@@ -32,6 +32,7 @@ DESIGN_FILE = BUILTIN_FILE.with_name("design.json")
 GREETER_FILE = Path("/var/lib/lychee/greeter")
 
 FORMAT = 1                  # "lychee-theme": 1 in a theme file
+MODES = ("light", "dark", "auto")
 SUFFIX = ".lychee-theme"
 MAX_SIZE = 64 * 1024        # a theme file is about 1 kB
 MAX_OWN = 50
@@ -214,10 +215,19 @@ def add(theme):
 
 # ---- the login screen -------------------------------------------------------------
 
+def is_night(mode):
+    """Whether it is dark now; automatic is dark from sunset to sunrise, as in shell/Theme.qml."""
+    if mode == "auto":
+        import sun      # here: root runs this file without its folder in the path (python3 -I)
+        return sun.dark_now()
+    return mode == "dark"
+
+
 def write_greeter(name, mode, raw=b""):
     """For root: which theme the login screen shows. A built-in one by its name
-    ("Kiwi dark"), one of your own with all its colours."""
-    if mode not in ("light", "dark"):
+    ("Kiwi dark"), one of your own with all its colours. With "auto" the login screen
+    looks at the clock itself."""
+    if mode not in MODES:
         raise ThemeError("mode")
     if name == "-":
         text = json.dumps({"mode": mode, "theme": parse(raw)}, ensure_ascii=False)
@@ -230,16 +240,17 @@ def write_greeter(name, mode, raw=b""):
 
 
 def read_greeter():
-    """The colours for the login screen, and whether it is dark."""
+    """The colours for the login screen, and its mode: light, dark or auto."""
     try:
         text = GREETER_FILE.read_text(encoding="utf-8")
         if text.startswith("{"):
             saved = json.loads(text)
-            return check(saved.get("theme")), saved.get("mode") == "dark"
+            mode = saved.get("mode")
+            return check(saved.get("theme")), mode if mode in MODES else "light"
     except (OSError, ValueError, RecursionError):
         text = ""
     words = text.split()
-    return THEMES.get(words[0] if words else "", THEMES["Lychee"]), words[1:2] == ["dark"]
+    return THEMES.get(words[0] if words else "", THEMES["Lychee"]), words[1] if words[1:2] and words[1] in MODES else "light"
 
 
 # ---- as a command -----------------------------------------------------------------

@@ -11,9 +11,9 @@
 #   lychee-system keyboard us                 keyboard layout
 #   lychee-system wifi-country NL             the country for Wi-Fi rules
 #   lychee-system languages                   make the languages of Lychee usable (login screen)
-#   lychee-system greeter-theme Kiwi [dark]   the theme of the login screen (the last one chosen), light or dark
+#   lychee-system greeter-theme Kiwi [dark|auto]   the theme of the login screen (the last one chosen): light, dark or by the clock
 #   lychee-system greeter-clock auto|12|24   the clock of the login screen
-#   lychee-system greeter-theme - [dark] <file   the same, for an own theme: its theme file on stdin
+#   lychee-system greeter-theme - [dark|auto] <file   the same, for an own theme: its theme file on stdin
 #   lychee-system usb-current limited|unlimited   Pi 5: more current for USB devices
 #   lychee-system overlay on|off             forget all changes at each restart (overlay file system)
 #   lychee-system wifi-saving on|off          the Wi-Fi of this computer saves power
@@ -196,7 +196,7 @@ case "${1:-}" in
   *)
     echo "Usage: lychee-system hostname NAME | login automatic|password | start desktop|console" >&2
     echo "       | splash on|off | language xx_XX.UTF-8 | keyboard LAYOUT | wifi-country XX" >&2
-    echo "       | languages | greeter-theme NAME|- [light|dark] | greeter-clock auto|12|24" >&2
+    echo "       | languages | greeter-theme NAME|- [light|dark|auto] | greeter-clock auto|12|24" >&2
     echo "       | overlay on|off | usb-current limited|unlimited | fan off | fan GPIO TEMP" >&2
     echo "       | wifi-saving on|off | link-local on|off | proxy off|ADDRESS [EXCEPTIONS]" >&2
     echo "       | logs keep|forget | led activity|on" >&2

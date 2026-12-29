@@ -14,7 +14,7 @@ Näppäimistöllä: nuolet valitsevat sivun, Enter avaa, **Alt+Vasen** palaa, **
 
 ## Ulkoasu
 <!-- pages: appearance -->
-- **Vaalea tai tumma**: *Automaattinen* on tumma klo 20.00–7.00.
+- **Vaalea tai tumma**: *Automaattinen* on tumma auringonlaskusta auringonnousuun. Paikka on aikavyöhykkeesi kaupunki; ilman kaupunkia se on tumma klo 20.00–7.00.
 - **Teema**: värittää yläpalkin, Dockin, ikkunat ja sovellukset sopivalla taustalla.
 - **Tekstin koko** ja **Tausta**: teeman maisema tai oma kuva Kuvat-kansiosta.
 - **Dock**: *Palauta vakiosovellukset* kumoaa muutokset. Lisää tai poista sovellus napsauttamalla sitä Dockissa oikealla.

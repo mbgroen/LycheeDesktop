@@ -121,7 +121,7 @@
   "development version": "kehitysversio",
   "unknown error": "tuntematon virhe",
   "Light or dark": "Vaalea tai tumma",
-  "Dark mode gives the desktop, window frames and apps dark colours, and the landscape a night sky. Automatic is dark from 20:00 to 7:00.": "Tumma tila antaa työpöydälle, ikkunakehyksille ja sovelluksille tummat värit ja maisemalle yötaivaan. Automaattinen on tumma klo 20.00–7.00.",
+  "Dark mode gives the desktop, window frames and apps dark colours, and the landscape a night sky. Automatic is dark from sunset to sunrise.": "Tumma tila antaa työpöydälle, ikkunakehyksille ja sovelluksille tummat värit ja maisemalle yötaivaan. Automaattinen on tumma auringonlaskusta auringonnousuun.",
   "Light": "Vaalea",
   "Dark": "Tumma",
   "Automatic": "Automaattinen",

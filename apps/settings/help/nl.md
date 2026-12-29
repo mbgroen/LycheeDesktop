@@ -14,7 +14,7 @@ Met het toetsenbord: de pijltjes kiezen een pagina, Enter opent haar, **Alt+Link
 
 ## Uiterlijk
 <!-- pages: appearance -->
-- **Licht of donker**: *Automatisch* is donker van 20:00 tot 7:00.
+- **Licht of donker**: *Automatisch* is donker van zonsondergang tot zonsopkomst. De plaats is de stad van je tijdzone; een tijdzone zonder stad is donker van 20:00 tot 7:00.
 - **Thema**: kleurt de bovenbalk, het Dock, vensters en apps, met een passende achtergrond.
 - **Tekstgrootte** en **Achtergrond**: het landschap van het thema, of een eigen afbeelding uit de map Afbeeldingen.
 - **Dock**: *Standaardapps terugzetten* maakt je wijzigingen aan het Dock ongedaan. Een app toevoegen of weghalen doe je met de rechtermuisknop in het Dock.

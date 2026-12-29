@@ -26,7 +26,7 @@ ShellRoot {
             return "Theme: " + name;
         }
         function get(): string { return Theme.name + (Theme.isDark ? " (dark)" : " (light)"); }
-        // light, dark or auto (dark from 20:00 to 7:00):  ... ipc call theme mode dark
+        // light, dark or auto (dark from sunset to sunrise):  ... ipc call theme mode dark
         function mode(value: string): string {
             if (!Theme.modes.includes(value)) return "Choose from: " + Theme.modes.join(", ");
             Theme.setMode(value);

@@ -121,7 +121,7 @@
   "development version": "Entwicklungsversion",
   "unknown error": "unbekannter Fehler",
   "Light or dark": "Hell oder dunkel",
-  "Dark mode gives the desktop, window frames and apps dark colours, and the landscape a night sky. Automatic is dark from 20:00 to 7:00.": "Der dunkle Modus gibt Desktop, Fensterrahmen und Apps dunkle Farben und der Landschaft einen Nachthimmel. Automatisch ist von 20:00 bis 7:00 Uhr dunkel.",
+  "Dark mode gives the desktop, window frames and apps dark colours, and the landscape a night sky. Automatic is dark from sunset to sunrise.": "Der dunkle Modus gibt Desktop, Fensterrahmen und Apps dunkle Farben und der Landschaft einen Nachthimmel. Automatisch ist von Sonnenuntergang bis Sonnenaufgang dunkel.",
   "Light": "Hell",
   "Dark": "Dunkel",
   "Automatic": "Automatisch",

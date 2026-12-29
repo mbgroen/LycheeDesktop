@@ -14,7 +14,7 @@ Med tastaturet: pilene velger side, Enter åpner den, **Alt+Venstre** går tilba
 
 ## Utseende
 <!-- pages: appearance -->
-- **Lys eller mørk**: *Automatisk* er mørk fra 20:00 til 7:00.
+- **Lys eller mørk**: *Automatisk* er mørk fra solnedgang til soloppgang. Stedet er byen i tidssonen din; en tidssone uten by er mørk fra 20:00 til 7:00.
 - **Tema**: farger topplinjen, Dock, vinduer og apper, med passende bakgrunn.
 - **Tekststørrelse** og **Bakgrunn**: temaets landskap eller ditt eget bilde fra Bilder-mappen.
 - **Dock**: *Sett tilbake standardappene* angrer endringene. For å legge til eller fjerne en app, høyreklikk på den i Dock.

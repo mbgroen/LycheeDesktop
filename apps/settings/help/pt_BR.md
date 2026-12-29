@@ -14,7 +14,7 @@ Com o teclado: as setas escolhem uma página, Enter abre-a, **Alt+Esquerda** vol
 
 ## Aparência
 <!-- pages: appearance -->
-- **Claro ou escuro**: *Automático* é escuro das 20:00 às 7:00.
+- **Claro ou escuro**: *Automático* é escuro do pôr ao nascer do sol. O local é a cidade do seu fuso horário; um fuso sem cidade é escuro das 20:00 às 7:00.
 - **Tema**: colore a barra superior, a Dock, as janelas e as apps, com um fundo a condizer.
 - **Tamanho do texto** e **Fundo**: a paisagem do tema ou uma imagem sua da pasta Imagens.
 - **Dock**: *Repor as apps padrão* cancela as suas alterações. Para adicionar ou remover uma app, clique nela na Dock com o botão direito.
