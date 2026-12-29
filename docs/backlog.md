@@ -52,7 +52,7 @@ The numbered items (10 was split into 13 to 17):
 | 9 | **Help in every app** | A Help button with offline help in each app | 0.14.0 |
 | 11 | **Settings in categories** | An overview with categories and search | 0.8.34 |
 | 12 | **Make visuals look better** | The design language: one softer landscape everywhere, shadows, coloured icons, calmer windows | 0.15.0 |
-| 18 | **Settings within reach** | A button in Compass and in the bottom row of the quick panel | 0.16.0 |
+| 18 | **Settings within reach** | A button in the bottom row of the quick panel (and in Compass until 3.2.3, where Settings is also one of the apps) | 0.16.0 |
 | 19 | **Own themes** | Changing, saving, sharing and importing themes ([themes.md](themes.md)) | 0.17.0 |
 | 21 | **Setup on a fresh card** | The release candidate on a freshly written card: Wi-Fi from the file on the boot partition, then Setup from start to finish (language, time zone, the first person) | 1.0.0-rc.1 |
 | 31 | **A Wastebasket that shows when it is full** | On the desktop and in the Dock the picture changes when something is in the Wastebasket, also when Files fills or empties it; one count for both (`Trash.qml`) | 1.1.0 |
