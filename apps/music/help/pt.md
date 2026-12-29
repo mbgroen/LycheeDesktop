@@ -22,6 +22,6 @@ Com **Escolher coluna** decide para onde vai o som; é a mesma escolha do painel
 Com o teclado, **Tab** leva à lista, as **setas** escolhem uma estação, um álbum ou uma música e **Enter** reproduz.
 
 ## Colunas AirPlay
-Funcionam muitos recetores e colunas AirPlay, por exemplo da Yamaha ou Denon, ou um AirPort Express. Ative **Colunas AirPlay** na lista de colunas. Uma coluna com palavra-passe pede-a uma vez. Macs, Apple TV e HomePods ainda não funcionam.
+Funcionam muitos recetores e colunas AirPlay, por exemplo da Yamaha ou Denon, ou um AirPort Express. Ative **Colunas AirPlay** na lista de colunas. Uma coluna com palavra-passe pede-a uma vez. Macs, Apple TV e HomePods ainda não funcionam. Um recetor com ecrã mostra o título e o artista do que está a tocar, também de outras aplicações como o navegador web.
 
 O Apple Music e o Spotify tocam no navegador, na mesma coluna.

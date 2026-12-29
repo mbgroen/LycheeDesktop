@@ -22,6 +22,6 @@ Met **Kies een speaker** bepaal je waar het geluid uitkomt; het is dezelfde keuz
 Met het toetsenbord ga je met **Tab** naar de lijst, kies je met de **pijltjestoetsen** een zender, album of nummer en speel je het af met **Enter**.
 
 ## AirPlay-speakers
-Veel AirPlay-receivers en -speakers werken, bijvoorbeeld van Yamaha of Denon, of een AirPort Express. Zet in de lijst met speakers **AirPlay-speakers** aan. Een speaker met een wachtwoord vraagt er één keer om. Macs, Apple TV's en HomePods werken nog niet.
+Veel AirPlay-receivers en -speakers werken, bijvoorbeeld van Yamaha of Denon, of een AirPort Express. Zet in de lijst met speakers **AirPlay-speakers** aan. Een speaker met een wachtwoord vraagt er één keer om. Macs, Apple TV's en HomePods werken nog niet. Een receiver met een schermpje toont de titel en artiest van wat er speelt, ook van andere apps zoals de webbrowser.
 
 Apple Music en Spotify speel je in de webbrowser, op dezelfde speaker.

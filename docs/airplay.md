@@ -16,6 +16,14 @@ Settings → Sound has the same switch and list. Music, the quick panel and Sett
 
 Some speakers can be set to ask for an AirPlay password. The first time you choose such a speaker in Music, it asks for the password. Music checks it with the speaker, and the Pi keeps it in `~/.config/lychee/airplay-passwords`, a file only you can read. You only type it once; after that it just plays. When you change the password on the speaker, Music asks for the new one.
 
+## Title and artist on the receiver
+
+A receiver with a display that takes titles over AirPlay shows what plays: the title, the artist and, for a song, how far it is. Nothing needs to be turned on. It works for Music and for every other app that tells the desktop what it plays, such as the web browser, so the title of a video can show there too. When several play, it is the one that started last.
+
+- **Only the title, no artist:** some displays show one line at a time. Look for a button such as *Display* or *Info* on the receiver or its remote.
+- **Nothing shows:** not every receiver takes titles. Some stations send no titles; then the name of the station shows.
+- **No cover:** Lychee does not send pictures.
+
 ## The music never jumps to another speaker
 
 When the sound gets stuck while the speaker is still there, Music starts the same station or song again on that speaker, by itself, within about ten seconds.

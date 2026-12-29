@@ -87,6 +87,7 @@ You see the test window on the Pi's screen, or over VNC.
 | Slow keys, on a pretend keyboard (asks for the sudo password) | `tools/accessibility-test.sh slow` |
 | Every app really ends when its window is closed; how busy Music is | `tools/close-test.sh`, `tools/close-test.sh load` |
 | Music plays, pauses and moves to another speaker, and goes on when its playing part hangs or a station goes silent or its speaker goes away, never on another speaker; the AirPlay helper ends with the shell, and an AirPlay speaker gets sound again after a pause (a pretend one; no sound) | `tools/music-test.sh` |
+| Title, artist and progress reach an AirPlay receiver, and the sound to it stays whole, also with a password, a busy Pi, a receiver that goes away or comes later (on this Mac, in Docker, with pretend receivers) | `tools/airplay-titles-test.sh` |
 | Ejecting, renaming and formatting with the real UDisks, on a file that acts as a drive: in a container on the Mac (Docker must run), or on the Pi itself (asks for the sudo password) | `tools/drives-test.sh`, `tools/drives-test.sh real` |
 | The helper of the home folder backup on a file that acts as a disk, in a container on the Mac (Docker must run) | `tools/backup-helper-test.sh` |
 | Formatting and renaming on a real USB disk, with ext4, FAT32 and exFAT. **It erases that disk**, and only starts when the model and size are right and there is no file on it (asks for the sudo password) | `tools/drives-test.sh disk <model> <GB>` |

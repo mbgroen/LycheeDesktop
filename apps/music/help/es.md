@@ -22,6 +22,6 @@ Con **Elegir altavoz** decides adónde va el sonido; es la misma elección que e
 Con el teclado, **Tab** lleva a la lista, las **flechas** eligen una emisora, un álbum o una canción, e **Intro** la reproduce.
 
 ## Altavoces AirPlay
-Funcionan muchos receptores y altavoces AirPlay, por ejemplo de Yamaha o Denon, o un AirPort Express. Activa **Altavoces AirPlay** en la lista de altavoces. Un altavoz con contraseña la pide una vez. Los Mac, Apple TV y HomePod aún no funcionan.
+Funcionan muchos receptores y altavoces AirPlay, por ejemplo de Yamaha o Denon, o un AirPort Express. Activa **Altavoces AirPlay** en la lista de altavoces. Un altavoz con contraseña la pide una vez. Los Mac, Apple TV y HomePod aún no funcionan. Un receptor con pantalla muestra el título y el artista de lo que suena, también de otras aplicaciones como el navegador web.
 
 Apple Music y Spotify suenan en el navegador, por el mismo altavoz.

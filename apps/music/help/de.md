@@ -22,6 +22,6 @@ Mit **Lautsprecher wählen** bestimmen Sie, wohin der Ton geht; es ist dieselbe 
 Mit der Tastatur führt **Tab** zur Liste, die **Pfeiltasten** wählen einen Sender, ein Album oder einen Titel, und die **Eingabetaste** spielt ihn ab.
 
 ## AirPlay-Lautsprecher
-Viele AirPlay-Receiver und -Lautsprecher funktionieren, etwa von Yamaha oder Denon, oder ein AirPort Express. Schalten Sie in der Lautsprecherliste **AirPlay-Lautsprecher** ein. Ein Lautsprecher mit Passwort fragt nur einmal danach. Macs, Apple TVs und HomePods funktionieren noch nicht.
+Viele AirPlay-Receiver und -Lautsprecher funktionieren, etwa von Yamaha oder Denon, oder ein AirPort Express. Schalten Sie in der Lautsprecherliste **AirPlay-Lautsprecher** ein. Ein Lautsprecher mit Passwort fragt nur einmal danach. Macs, Apple TVs und HomePods funktionieren noch nicht. Ein Receiver mit Display zeigt Titel und Interpret der Wiedergabe, auch von anderen Apps wie dem Webbrowser.
 
 Apple Music und Spotify laufen im Webbrowser, auf demselben Lautsprecher.
