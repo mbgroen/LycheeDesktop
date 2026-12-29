@@ -116,7 +116,8 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/imager-list.py` makes and checks the list for Raspberry Pi Imager; `tools/imager-test.sh <image.img.zst>` starts an image in Docker with
   Imager's settings and checks the first start (this Mac, five minutes, 20 GB free; `docker rmi lychee-imager-root` for a new image).
 - `tools/airplay-titles-test.sh [part]` tests the titles on an AirPlay receiver (`session/lychee_airplay_titles.py`) and `lychee-airplay` in containers on this Mac
-  with pretend receivers, and that their volume is never louder than chosen (`volume`, `stubborn`; Docker must run; three minutes); `… long 3600`: an hour. A gap at a moment that Docker stood still (it says so) is not ours.
+  with pretend receivers, and that their volume is never louder than chosen (`volume`, `stubborn`, `yamaha`; Docker must run; three minutes); `… long 3600`: an hour. A gap at a moment that Docker stood still (it says so) is not ours.
+- `tools/airplay-real-test.sh <name.local>` tests the volume with a real Yamaha, in silence and never above 27 of 161 (the user's limit: below 30); it stops what plays, so ask first.
 - `tools/market-test.sh` uses Market with the keyboard and a screen reader, off-screen; installing is only noted (half a minute).
 - `tools/market-file-test.sh` tests installing a .deb with the real apt and sudo in a container on this Mac (Docker must run; seconds, no password); `… page` uses the page *From a file*
   off-screen with a pretend sudo (half a minute; also `ON=docker`). `lychee-packages file` must never get a sudo rule without a password.

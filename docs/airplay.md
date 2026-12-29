@@ -12,7 +12,11 @@ Lychee Desktop can play its sound on AirPlay speakers in your network: AV receiv
 
 Settings → Sound has the same switch and list. Music, the quick panel and Settings use the same setting, so they show the same speaker. The volume slider in any of them sets the **speaker's own volume**: the receiver turns its own volume up or down. There is one volume, not one on the Pi and another on the speaker.
 
-A speaker that plays for the first time starts at a calm 30%, and the Pi remembers the volume of every speaker. Until a speaker has played since you logged in, the slider is dimmed, as its volume is not known yet. When you turn the knob on the receiver itself while it plays, the slider follows within a few seconds, on a receiver that shows titles and tells its volume. To be safe, a receiver that turned louder is only believed after you have changed its volume from the Pi twice.
+A speaker that plays for the first time starts at a calm 30%, and the Pi remembers the volume of every speaker. Until a speaker has played since you logged in, the slider is dimmed, as its volume is not known yet.
+
+**The knob on a Yamaha with MusicCast** works together with the slider: turn it while the Pi plays, and the slider follows within about a second. When the playing starts, the softest of the two counts, so a Yamaha never jumps up. The Pi asks the Yamaha for its volume over the network, and only the one you play on. The slider is full at 121 of the 161 steps of the Yamaha, as that is the loudest AirPlay goes; the knob can go further.
+
+Other receivers follow when they show titles and tell their volume over AirPlay; not all do. To be safe, such a receiver that turned louder is only believed after you have changed its volume from the Pi twice.
 
 ## A password
 
