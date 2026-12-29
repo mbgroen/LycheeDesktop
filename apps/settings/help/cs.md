@@ -49,6 +49,8 @@ Připojená obrazovka funguje hned, vedle ostatních a s vhodnou velikostí text
 
 **Super+P** nebo klávesa obrazovky přepíná: obrazovky vedle sebe, totéž všude, jen druhá, jen vlastní. **Uspořádat automaticky** začne znovu.
 
+Na Raspberry Pi 4 je díky volbě **4K při 60 snímcích za sekundu** obraz na 4K obrazovce na prvním konektoru HDMI plynulejší.
+
 ## Wi-Fi a síť
 <!-- pages: network -->
 V části **Sítě Wi-Fi v okolí** vyberete síť: klikněte na ni a napište heslo. Zámek znamená, že je potřeba heslo; heslo *známé* sítě počítač už má. **Rychlý panel** vpravo nahoře ukazuje stejné sítě. Dále tu najdete:
@@ -56,7 +58,9 @@ V části **Sítě Wi-Fi v okolí** vyberete síť: klikněte na ni a napište h
 - **název** počítače a **síťovou adresu** s kódem k naskenování telefonem;
 - známé sítě Wi-Fi: používá se první dostupná ze seznamu; lze je zapomenout nebo se připojit ke **skryté síti**;
 - **Země Wi-Fi**;
+- **Wi-Fi šetří energii**: vypněte to, když Wi-Fi vypadává;
 - **Pevná adresa** pro počítač-server. Se špatnou adresou se k němu dostanete jen s obrazovkou a klávesnicí.
+- **vlastní adresa** pro kabel vedoucí přímo k jinému počítači a **proxy server**, když ho vyžaduje škola nebo firma.
 
 ## VPN
 <!-- pages: vpn -->
@@ -147,13 +151,15 @@ Zvolte, po jaké době se obrazovka vypne, kdy je třeba heslo a co dělá **Tla
 
 Počítač bez obrazovky používaný přes VNC nemá co vypínat: obrazovka zůstává zapnutá, ale v zvoleném čase se zamkne.
 
+S volbou **Po vypnutí úplně bez proudu** počítač po vypnutí nespotřebuje téměř žádnou energii. Nepoužívejte ji s přídavnou deskou, která potřebuje proud pořád.
+
 ## Přístupnost
 <!-- pages: accessibility -->
 Usnadňuje vidění, slyšení a psaní.
 
 - **Zrak**: vysoký kontrast, větší text, větší ukazatel a lupa: držte **Super** (klávesa Windows) a rolujte. **Méně pohybu** vypne animace.
 - **Sluch**: čtečka obrazovky Orca čte, na co se dostanete klávesou Tab a šipkami. Nainstaluje se při prvním zapnutí.
-- **Psaní**: klávesnice na obrazovce; *lepivé klávesy* umožní stisknout Shift, Ctrl nebo Alt před druhou klávesou; *pomalé klávesy* počítají klávesu až po chvíli držení.
+- **Psaní**: klávesnice na obrazovce; *lepivé klávesy* umožní stisknout Shift, Ctrl nebo Alt před druhou klávesou; *pomalé klávesy* počítají klávesu až po chvíli držení. S volbou **Vždy s dotykovou obrazovkou** se klávesnice objeví sama.
 
 ## O tomto počítači
 <!-- pages: about -->
@@ -170,6 +176,7 @@ Zvolte **jazyk** nabídek, dat a čísel, **rozložení klávesnice**, **časov�
 Pro to, co se děje při startu:
 
 - spustit na plochu nebo do textu, s obrázkem či textem;
+- **Uchovat protokoly po restartu**, abyste zjistili, proč počítač spadl;
 - **Spouští se z**: zda počítač nejprve zkouší kartu SD, SSD nebo USB disk;
 - aktualizovat **zavaděč**;
 - rychlejší procesor (jen s dobrým chlazením) a další hardware: zvuková karta, infračervený přijímač nebo modul hodin.

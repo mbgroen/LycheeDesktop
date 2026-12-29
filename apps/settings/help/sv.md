@@ -49,6 +49,8 @@ En ansluten skärm fungerar direkt, bredvid de andra och med passande textstorle
 
 **Super+P**, eller skärmtangenten, växlar mellan skärmar bredvid varandra, samma överallt, bara den andra och bara datorns egen. **Ordna automatiskt** börjar om.
 
+På en Raspberry Pi 4 gör **4K med 60 bilder i sekunden** en 4K-skärm på den första HDMI-kontakten mjukare.
+
 ## Wi-Fi och nätverk
 <!-- pages: network -->
 Under **Wifi-nätverk i närheten** väljer du ett nätverk: klicka på det och skriv lösenordet. Ett lås betyder att det behövs ett lösenord; till ett nätverk som är *känt* har datorn det redan. **Snabbpanelen** uppe till höger visar samma nätverk. Här finns också:
@@ -56,7 +58,9 @@ Under **Wifi-nätverk i närheten** väljer du ett nätverk: klicka på det och 
 - datorns **namn** och **nätverksadress**, med en kod att skanna med telefonen;
 - kända wifi-nätverk: det första i listan i närheten används; du kan glömma dem eller ansluta till ett **dolt nätverk**;
 - **Wifi-land**;
+- **Wi-Fi sparar ström**: stäng av detta när Wi-Fi tappar anslutningen;
 - **Fast adress**, för en dator som är server. Med fel adress krävs skärm och tangentbord för att nå den.
+- en **egen adress** för en kabel direkt till en annan dator, och en **proxyserver** när skolan eller företaget kräver det.
 
 ## VPN
 <!-- pages: vpn -->
@@ -147,13 +151,15 @@ Välj hur länge skärmen är på, när lösenordet krävs och vad **Strömknapp
 
 En dator utan skärm som används via VNC har ingen skärm att stänga av: skärmen förblir på och låses ändå vid vald tid.
 
+Med **Helt av efter avstängning** drar datorn nästan ingen ström när den är avstängd. Använd det inte med ett tilläggskort som alltid behöver ström.
+
 ## Hjälpmedel
 <!-- pages: accessibility -->
 Gör det lättare att se, höra och skriva.
 
 - **Syn**: hög kontrast, större text, större pekare och förstoringsglas: håll **Super** (Windows-tangenten) och rulla. **Mindre rörelse** stänger av animationer.
 - **Hörsel**: skärmläsaren Orca läser upp det du når med Tabb och piltangenterna. Den installeras första gången du slår på den.
-- **Skrivning**: skärmtangentbord; *klistriga tangenter* låter dig trycka Skift, Ctrl eller Alt före den andra tangenten; *tröga tangenter* räknar en tangent först när du håller den en stund.
+- **Skrivning**: skärmtangentbord; *klistriga tangenter* låter dig trycka Skift, Ctrl eller Alt före den andra tangenten; *tröga tangenter* räknar en tangent först när du håller den en stund. Med **Alltid med en pekskärm** kommer tangentbordet av sig självt.
 
 ## Om den här datorn
 <!-- pages: about -->
@@ -170,6 +176,7 @@ Välj **språk** för menyer, datum och tal, **tangentbordslayout**, **tidszon**
 För det som händer vid start:
 
 - starta till skrivbordet eller text, med bild eller text;
+- **Behåll loggarna efter en omstart**, för att ta reda på varför datorn kraschade;
 - **Startar från**: om datorn först provar SD-kort, SSD eller USB-disk;
 - uppdatera **starthanteraren**;
 - snabbare processor (bara med god kylning) och extra maskinvara: ljudkort, infraröd mottagare eller klockmodul.

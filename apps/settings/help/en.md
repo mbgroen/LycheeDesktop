@@ -49,6 +49,8 @@ A screen you plug in works at once, next to the others and with text of a fittin
 
 **Super+P**, or the key with a screen, switches between the screens side by side, the same on every screen, only the other screen and only the computer's own. **Arrange automatically** starts afresh.
 
+On a Raspberry Pi 4, **4K at 60 pictures a second** makes a 4K screen on the first HDMI connector smoother.
+
 ## Wi-Fi and network
 <!-- pages: network -->
 Under **Wi-Fi networks nearby** you choose a network: click it and type its password. A lock means that it needs a password; for a network that is *known*, the computer still has it. The **quick panel** at the top right of the screen shows the same networks. Below them are:
@@ -56,7 +58,9 @@ Under **Wi-Fi networks nearby** you choose a network: click it and type its pass
 - the **name** of the computer, and its **address**, with a code you can scan with your phone;
 - the Wi-Fi networks the computer knows: the first one in the list that is nearby is used; you can forget them, or join a **hidden network**;
 - the **Wi-Fi country**;
+- **Wi-Fi saves power**: turn this off when the Wi-Fi drops out;
 - a **fixed address**, for a computer that works as a server. With a wrong address you can only reach the computer again with a screen and keyboard.
+- an **address of its own**, for a cable straight to another computer, and a **proxy server**, when your school or company asks for one.
 
 ## VPN
 <!-- pages: vpn -->
@@ -147,13 +151,15 @@ Choose after how long the screen turns off, when your password is asked, and wha
 
 A computer without a monitor, used over VNC, has nothing to turn off: its screen stays on and still locks at the chosen time.
 
+With **Completely off after shutting down** the computer uses almost no power when it is off. Do not use it with an add-on board that needs power all the time.
+
 ## Accessibility
 <!-- pages: accessibility -->
 Makes the computer easier to see, hear and type on.
 
 - **Seeing**: high contrast, larger text, a larger pointer, and a magnifier: hold **Super** (the Windows key) and scroll. **Less motion** turns animations off.
 - **Listening**: the screen reader Orca reads aloud what you reach with Tab and the arrow keys. It is installed the first time you turn it on.
-- **Typing**: an on-screen keyboard; *sticky keys* let you press Shift, Ctrl or Alt before the other key instead of together; *slow keys* count a key only when you hold it a moment.
+- **Typing**: an on-screen keyboard; *sticky keys* let you press Shift, Ctrl or Alt before the other key instead of together; *slow keys* count a key only when you hold it a moment. **Always with a touch screen** brings the keyboard by itself.
 
 ## About this computer
 <!-- pages: about -->
@@ -170,6 +176,7 @@ Choose the **language** for menus, dates and numbers, the **keyboard**, the **ti
 For what happens when the computer starts:
 
 - start to the desktop or to a text screen, with a picture or with text;
+- **Keep the logs after a restart**, to find out why the computer crashed;
 - **Starts from**: whether the computer first tries the SD card, the SSD or a USB drive;
 - updating the **bootloader**, the computer's own start program;
 - a faster processor (only with good cooling), and extra hardware such as a sound card, infrared receiver or clock module.

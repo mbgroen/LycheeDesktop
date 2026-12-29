@@ -49,6 +49,8 @@ Podłączony ekran działa od razu, obok pozostałych i z pasującym rozmiarem t
 
 **Super+P** lub klawisz ekranu przełącza: ekrany obok siebie, to samo wszędzie, tylko drugi ekran, tylko własny. **Ułóż automatycznie** zaczyna od nowa.
 
+Na Raspberry Pi 4 opcja **4K z 60 obrazami na sekundę** sprawia, że ekran 4K na pierwszym złączu HDMI działa płynniej.
+
 ## Wi-Fi i sieć
 <!-- pages: network -->
 W części **Sieci Wi-Fi w pobliżu** wybierasz sieć: kliknij ją i wpisz hasło. Kłódka oznacza, że potrzebne jest hasło; hasło sieci *znanej* komputer już ma. **Panel szybki** u góry po prawej pokazuje te same sieci. Poza tym znajdziesz tu:
@@ -56,7 +58,9 @@ W części **Sieci Wi-Fi w pobliżu** wybierasz sieć: kliknij ją i wpisz hasł
 - **nazwę** komputera i **adres sieciowy**, z kodem do zeskanowania telefonem;
 - znane sieci Wi-Fi: używana jest pierwsza dostępna z listy; możesz je zapomnieć lub dołączyć do **ukrytej sieci**;
 - **Kraj Wi-Fi**;
+- **Wi-Fi oszczędza energię**: wyłącz to, gdy Wi-Fi się rozłącza;
 - **Stały adres**, dla komputera-serwera. Przy złym adresie dostęp tylko z ekranem i klawiaturą.
+- **własny adres** dla kabla prosto do innego komputera oraz **serwer proxy**, gdy wymaga go szkoła lub firma.
 
 ## VPN
 <!-- pages: vpn -->
@@ -147,13 +151,15 @@ Wybierz, po jakim czasie ekran się wyłącza, kiedy potrzebne jest hasło i co 
 
 Komputer bez ekranu używany przez VNC nie ma czego wyłączać: ekran zostaje włączony, ale i tak blokuje się o wybranym czasie.
 
+Z opcją **Całkowicie wyłączony po zamknięciu** wyłączony komputer nie zużywa prawie żadnej energii. Nie używaj jej z płytką rozszerzeń, która stale potrzebuje prądu.
+
 ## Dostępność
 <!-- pages: accessibility -->
 Ułatwia widzenie, słyszenie i pisanie.
 
 - **Wzrok**: wysoki kontrast, większy tekst, większy wskaźnik i lupa: przytrzymaj **Super** (klawisz Windows) i przewijaj. **Mniej ruchu** wyłącza animacje.
 - **Słuch**: czytnik ekranu Orca czyta to, co osiągasz klawiszem Tab i strzałkami. Instaluje się przy pierwszym włączeniu.
-- **Pisanie**: klawiatura ekranowa; *klawisze trwałe* pozwalają nacisnąć Shift, Ctrl lub Alt przed drugim klawiszem; *klawisze powolne* liczą klawisz dopiero po chwili przytrzymania.
+- **Pisanie**: klawiatura ekranowa; *klawisze trwałe* pozwalają nacisnąć Shift, Ctrl lub Alt przed drugim klawiszem; *klawisze powolne* liczą klawisz dopiero po chwili przytrzymania. Z opcją **Zawsze przy ekranie dotykowym** klawiatura pojawia się sama.
 
 ## O tym komputerze
 <!-- pages: about -->
@@ -170,6 +176,7 @@ Wybierz **język** menu, dat i liczb, **układ klawiatury**, **strefę czasową*
 Dotyczy tego, co dzieje się podczas startu:
 
 - start do pulpitu lub tekstu, z obrazem lub tekstem;
+- **Zachowaj dzienniki po ponownym uruchomieniu**, aby ustalić, dlaczego komputer się zawiesił;
 - **Startuje z**: czy komputer najpierw próbuje karty SD, SSD czy dysku USB;
 - aktualizacja **programu rozruchowego**;
 - szybszy procesor (tylko z dobrym chłodzeniem) i dodatkowy sprzęt: karta dźwiękowa, odbiornik podczerwieni lub moduł zegara.

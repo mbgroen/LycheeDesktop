@@ -11,7 +11,7 @@ set -euo pipefail
 mkdir -p "$REPO_DIR/shots"
 there="$(pi 'mktemp -d /tmp/lychee-overlay.XXXXXX')"
 trap 'pi "rm -rf $there"' EXIT
-rsync -az -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/apps" "$REPO_DIR/themes" "$REPO_DIR/session" "$TOOLS_DIR"/overlay/* "$PI:$there/"
+rsync -az -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/apps" "$REPO_DIR/shell" "$REPO_DIR/themes" "$REPO_DIR/session" "$TOOLS_DIR"/overlay/* "$PI:$there/"
 code=0
 pi "bash -s" "$there" <<'REMOTE' || code=$?
 export there=$1 LYCHEE_TEST=1 LANG=en_GB.UTF-8 LANGUAGE=en

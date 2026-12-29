@@ -49,6 +49,8 @@ Un écran branché fonctionne aussitôt, à côté des autres et avec une taille
 
 **Super+P**, ou la touche écran, passe entre écrans côte à côte, le même partout, l’autre écran seul et celui de l’ordinateur seul. **Disposer automatiquement** repart de zéro.
 
+Sur un Raspberry Pi 4, **4K à 60 images par seconde** rend plus fluide un écran 4K sur la première prise HDMI.
+
 ## Wi-Fi et réseau
 <!-- pages: network -->
 Sous **Réseaux Wi-Fi à proximité**, choisissez un réseau : cliquez dessus et tapez son mot de passe. Un cadenas indique qu’il faut un mot de passe ; pour un réseau *connu*, l’ordinateur l’a encore. Le **panneau rapide** en haut à droite montre les mêmes réseaux. Vous trouvez aussi ici :
@@ -56,7 +58,9 @@ Sous **Réseaux Wi-Fi à proximité**, choisissez un réseau : cliquez dessus et
 - le **nom** de l’ordinateur et son **adresse**, avec un code à scanner avec le téléphone ;
 - les réseaux Wi-Fi connus : le premier de la liste à proximité est utilisé ; vous pouvez les oublier ou rejoindre un **réseau masqué** ;
 - le **Pays du Wi-Fi** ;
+- **Le Wi-Fi économise l’énergie** : désactivez-le si le Wi-Fi se coupe ;
 - une **Adresse fixe**, pour un ordinateur serveur. Avec une mauvaise adresse, seuls un écran et un clavier permettent d’y accéder.
+- une **adresse à lui**, pour un câble relié directement à un autre ordinateur, et un **serveur proxy**, si votre école ou entreprise le demande.
 
 ## VPN
 <!-- pages: vpn -->
@@ -147,13 +151,15 @@ Choisissez après combien de temps l’écran s’éteint, quand le mot de passe
 
 Un ordinateur sans écran utilisé par VNC n’a rien à éteindre : son écran reste allumé et se verrouille tout de même à l’heure choisie.
 
+Avec **Complètement éteint après l’arrêt**, l’ordinateur éteint ne consomme presque rien. Ne l’utilisez pas avec une carte d’extension qui a toujours besoin de courant.
+
 ## Accessibilité
 <!-- pages: accessibility -->
 Facilite la vue, l’écoute et la saisie.
 
 - **Vue** : contraste élevé, texte plus grand, pointeur plus grand et loupe : maintenez **Super** (la touche Windows) et faites défiler. **Moins de mouvement** désactive les animations.
 - **Ouïe** : le lecteur d’écran Orca lit à voix haute ce que vous atteignez avec Tab et les flèches. Il est installé à la première activation.
-- **Saisie** : un clavier visuel ; les *touches rémanentes* permettent d’appuyer sur Maj, Ctrl ou Alt avant l’autre touche ; les *touches lentes* ne comptent une touche que maintenue un instant.
+- **Saisie** : un clavier visuel ; les *touches rémanentes* permettent d’appuyer sur Maj, Ctrl ou Alt avant l’autre touche ; les *touches lentes* ne comptent une touche que maintenue un instant. Avec **Toujours avec un écran tactile**, le clavier apparaît de lui-même.
 
 ## À propos de cet ordinateur
 <!-- pages: about -->
@@ -170,6 +176,7 @@ L’**Horloge** est en 24 heures (14:30) ou 12 heures (2:30 PM), et le **Premier
 Pour ce qui se passe au démarrage :
 
 - démarrer sur le bureau ou en mode texte, avec image ou texte ;
+- **Garder les journaux après un redémarrage**, pour comprendre pourquoi l’ordinateur a planté ;
 - **Démarre depuis** : si l’ordinateur essaie d’abord la carte SD, le SSD ou un disque USB ;
 - mettre à jour le **chargeur d’amorçage** ;
 - un processeur plus rapide (seulement bien refroidi) et du matériel en plus : carte son, récepteur infrarouge ou module horloge.

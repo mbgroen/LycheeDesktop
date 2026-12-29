@@ -96,6 +96,7 @@ A feature is not finished until its documentation is, in the same pull request:
   Mac (Docker must run; `… real` on the Pi, `… disk <model> <GB>` erases a real, empty USB disk there; sudo: Terminal tab); `tools/drives-pages-test.sh` uses the app Drives with pretend disks, off-screen.
 - `tools/copy-test.sh` tests copying the system on files that act as disks, in a container on this Mac (Docker must run); `… real` on the Pi, `… disk <model>` really copies the Pi to a USB disk and erases that (sudo: Terminal tab). `tools/boot-pages-test.sh` clicks through the app Backup
   and Settings → Startup and speed with a pretend sudo; `tools/bootconfig-test.py` tests config.txt on this Mac.
+- `tools/raspi-settings-test.sh` tests what `lychee-system` and `lychee-boot` change with the real raspi-config (read from the Pi), in a container on this Mac (Docker must run; seconds, no password).
 - `tools/panel-test.sh` uses the Dock and the quick panel with a pretend mouse and keyboard, off-screen, on a normal and a small screen (under a minute).
 - `tools/accessibility-test.sh [part…]` tests Accessibility off-screen (`motion`: *Less motion*); `… slow` tests slow keys
   (asks for the sudo password: run it in a Terminal tab).

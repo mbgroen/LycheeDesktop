@@ -12,6 +12,7 @@ root helpers ask here, and never look at the model or the processor themselves.
     nvmeBoot    it can start from an NVMe SSD through that bootloader
     backlight   a screen whose brightness can be set
     touchpad    a touchpad, built in or plugged in
+    touchscreen a screen you can touch
     fan         a fan that tells how fast it turns
     sensor      the file with the temperature of the processor, in thousandths of a degree;
                 "" when there is none
@@ -35,11 +36,11 @@ from pathlib import Path
 ROOT = Path("/")
 
 NOTHING = {"name": "Computer", "kind": "other", "pi": "", "generation": 0, "pi5": False, "gpio": False, "bootloader": False,
-           "nvmeBoot": False, "backlight": False, "touchpad": False, "fan": False,
+           "nvmeBoot": False, "backlight": False, "touchpad": False, "touchscreen": False, "fan": False,
            "sensor": ""}
 
 # Numbers of the kernel (linux/input-event-codes.h)
-PROP_DIRECT, ABS_X, ABS_Y, BTN_TOOL_PEN, BTN_TOOL_FINGER = 1, 0, 1, 0x140, 0x145
+PROP_DIRECT, ABS_X, ABS_Y, BTN_TOOL_PEN, BTN_TOOL_FINGER, BTN_TOUCH = 1, 0, 1, 0x140, 0x145, 0x14a
 
 
 def _text(path):
@@ -93,6 +94,12 @@ def _is_touchpad(device):
                 and axes >> ABS_Y & 1 and not _bits(device / "properties") >> PROP_DIRECT & 1)
 
 
+def _is_touchscreen(device):
+    keys, axes = _bits(device / "capabilities/key"), _bits(device / "capabilities/abs")
+    return bool(keys >> BTN_TOUCH & 1 and not keys >> BTN_TOOL_PEN & 1 and axes >> ABS_X & 1
+                and axes >> ABS_Y & 1 and _bits(device / "properties") >> PROP_DIRECT & 1)
+
+
 PI_SENSOR = "/sys/class/thermal/thermal_zone0/temp"
 
 
@@ -109,6 +116,7 @@ def _parts(root):
     return {
         "backlight": bool(_files(root / "sys/class/backlight", "*/max_brightness")),
         "touchpad": any(_is_touchpad(i) for i in inputs),
+        "touchscreen": any(_is_touchscreen(i) for i in inputs),
         "fan": bool(_files(root / "sys/class/hwmon", "hwmon*/fan*_input")),
         "sensor": _sensor(root),
     }
@@ -127,7 +135,7 @@ def look(root=ROOT):
 
 PRETEND = {
     "pi5": {**NOTHING, "sensor": PI_SENSOR, **pi_facts("Raspberry Pi 5 Model B Rev 1.0"), "fan": True},
-    "pi5-display": {**NOTHING, "sensor": PI_SENSOR, **pi_facts("Raspberry Pi 5 Model B Rev 1.0"), "fan": True, "backlight": True, "touchpad": True},
+    "pi5-display": {**NOTHING, "sensor": PI_SENSOR, **pi_facts("Raspberry Pi 5 Model B Rev 1.0"), "fan": True, "backlight": True, "touchpad": True, "touchscreen": True},
     "pi4": {**NOTHING, "sensor": PI_SENSOR, **pi_facts("Raspberry Pi 4 Model B Rev 1.4")},
     "pi3": {**NOTHING, "sensor": PI_SENSOR, **pi_facts("Raspberry Pi 3 Model B Rev 1.2")},
     "other": {**NOTHING},

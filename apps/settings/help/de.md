@@ -49,6 +49,8 @@ Ein angeschlossener Bildschirm funktioniert sofort, neben den anderen und mit pa
 
 **Super+P** oder die Taste mit dem Bildschirm wechselt zwischen Bildschirme nebeneinander, auf allen Bildschirmen dasselbe, nur der andere Bildschirm und nur der eingebaute. **Automatisch anordnen** beginnt von vorn.
 
+Auf einem Raspberry Pi 4 macht **4K mit 60 Bildern pro Sekunde** einen 4K-Bildschirm am ersten HDMI-Anschluss flüssiger.
+
 ## WLAN und Netzwerk
 <!-- pages: network -->
 Unter **WLANs in der Nähe** wählen Sie ein Netzwerk: Klicken Sie darauf und geben Sie das Passwort ein. Ein Schloss bedeutet, dass ein Passwort nötig ist; bei einem Netzwerk, das *bekannt* ist, hat der Computer es noch. Die **Schnelleinstellungen** oben rechts zeigen dieselben Netzwerke. Außerdem finden Sie hier:
@@ -56,7 +58,9 @@ Unter **WLANs in der Nähe** wählen Sie ein Netzwerk: Klicken Sie darauf und ge
 - den **Namen** des Computers und seine **Adresse**, mit einem Code, den Sie mit dem Telefon scannen können;
 - die WLAN-Netzwerke, die der Computer kennt: Das erste der Liste, das in der Nähe ist, wird verwendet; Sie können sie vergessen oder sich mit einem **versteckten Netzwerk** verbinden;
 - das **WLAN-Land**;
+- **WLAN spart Strom**: Schalte das aus, wenn das WLAN abbricht;
 - eine **feste Adresse**, für einen Computer, der als Server läuft. Mit falscher Adresse erreichen Sie den Computer nur noch mit Bildschirm und Tastatur.
+- eine **eigene Adresse** für ein Kabel direkt zu einem anderen Computer und ein **Proxyserver**, wenn deine Schule oder Firma ihn verlangt.
 
 ## VPN
 <!-- pages: vpn -->
@@ -147,13 +151,15 @@ Wählen Sie, nach welcher Zeit der Bildschirm ausgeht, wann nach dem Passwort ge
 
 Ein Computer ohne Monitor, der über VNC genutzt wird, hat nichts auszuschalten: Sein Bildschirm bleibt an und sperrt trotzdem zur gewählten Zeit.
 
+Mit **Nach dem Herunterfahren ganz aus** braucht der ausgeschaltete Computer fast keinen Strom. Nutze das nicht mit einer Zusatzplatine, die immer Strom braucht.
+
 ## Barrierefreiheit
 <!-- pages: accessibility -->
 Macht den Computer leichter zu sehen, zu hören und zu bedienen.
 
 - **Sehen**: hoher Kontrast, größerer Text, ein größerer Zeiger und eine Bildschirmlupe: **Super** (die Windows-Taste) halten und scrollen. **Weniger Bewegung** schaltet Animationen aus.
 - **Zuhören**: Der Bildschirmleser Orca liest vor, was Sie mit Tab und den Pfeiltasten erreichen. Er wird beim ersten Einschalten installiert.
-- **Tippen**: eine Bildschirmtastatur; mit *Einrastende Tasten* drücken Sie Umschalt, Strg oder Alt vor der anderen Taste statt gleichzeitig; die *Anschlagverzögerung* zählt eine Taste erst, wenn Sie sie kurz halten.
+- **Tippen**: eine Bildschirmtastatur; mit *Einrastende Tasten* drücken Sie Umschalt, Strg oder Alt vor der anderen Taste statt gleichzeitig; die *Anschlagverzögerung* zählt eine Taste erst, wenn Sie sie kurz halten. Mit **Immer mit einem Touchscreen** erscheint die Tastatur von selbst.
 
 ## Über diesen Computer
 <!-- pages: about -->
@@ -170,6 +176,7 @@ Die **Uhr** zeigt 24 Stunden (14:30) oder 12 Stunden (2:30 PM), und der **Erste 
 Für das, was beim Start des Computers passiert:
 
 - zum Desktop oder in eine Textanzeige starten, mit Bild oder mit Text;
+- **Protokolle nach einem Neustart behalten**, um herauszufinden, warum der Computer abgestürzt ist;
 - **Startet von**: ob der Computer zuerst SD-Karte, SSD oder USB-Laufwerk versucht;
 - den **Bootloader** aktualisieren, das eigene Startprogramm des Computers;
 - ein schnellerer Prozessor (nur bei guter Kühlung) und zusätzliche Hardware wie Soundkarte, Infrarot-Empfänger oder Uhrenmodul.

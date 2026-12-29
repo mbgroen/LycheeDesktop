@@ -49,6 +49,8 @@ Een scherm dat je aansluit werkt meteen, naast de andere en met tekst van een pa
 
 **Super+P**, of de toets met een scherm, wisselt tussen de schermen naast elkaar, hetzelfde op elk scherm, alleen het andere scherm en alleen het eigen scherm. **Automatisch indelen** begint opnieuw.
 
+Op een Raspberry Pi 4 maakt **4K met 60 beelden per seconde** een 4K-scherm op de eerste HDMI-aansluiting vloeiender.
+
 ## Wifi en netwerk
 <!-- pages: network -->
 Onder **Wifi-netwerken in de buurt** kies je een netwerk: klik erop en typ het wachtwoord. Een slotje betekent dat er een wachtwoord nodig is; van een netwerk dat *bekend* is, heeft de computer dat nog. Het **snelpaneel** rechtsboven in beeld toont dezelfde netwerken. Verder vind je hier:
@@ -56,7 +58,9 @@ Onder **Wifi-netwerken in de buurt** kies je een netwerk: klik erop en typ het w
 - de **naam** van de computer en zijn **adres**, met een code die je met je telefoon kunt scannen;
 - de wifi-netwerken die de computer kent: het eerste uit de lijst dat in de buurt is, wordt gebruikt; je kunt ze vergeten, of verbinden met een **verborgen netwerk**;
 - het **wifi-land**;
+- **Wifi spaart stroom**: zet dit uit als de wifi wegvalt;
 - een **vast adres**, voor een computer die als server werkt. Met een verkeerd adres kun je alleen nog met een scherm en toetsenbord bij de computer.
+- een **eigen adres**, voor een kabel rechtstreeks naar een andere computer, en een **proxyserver**, als je school of bedrijf daarom vraagt.
 
 ## VPN
 <!-- pages: vpn -->
@@ -147,13 +151,15 @@ Kies na hoeveel tijd het scherm uitgaat, wanneer om je wachtwoord wordt gevraagd
 
 Bij een computer zonder beeldscherm, die je via VNC gebruikt, valt er niets uit te zetten: het scherm blijft aan en vergrendelt wel op het gekozen moment.
 
+Met **Helemaal uit na het afsluiten** gebruikt de computer bijna geen stroom als hij uit staat. Gebruik dit niet met een uitbreidingskaart die altijd stroom nodig heeft.
+
 ## Toegankelijkheid
 <!-- pages: accessibility -->
 Maakt de computer makkelijker om te zien, te horen en op te typen.
 
 - **Zien**: hoog contrast, grotere tekst, een grotere aanwijzer en een vergrootglas: houd **Super** (de Windows-toets) ingedrukt en scroll. **Minder beweging** zet animaties uit.
 - **Luisteren**: de schermlezer Orca leest voor waar je met Tab en de pijltjes komt. Hij wordt geïnstalleerd als je hem voor het eerst aanzet.
-- **Typen**: een schermtoetsenbord; met *plaktoetsen* druk je Shift, Ctrl of Alt vóór de andere toets in plaats van tegelijk; met *trage toetsen* telt een toets pas als je hem even ingedrukt houdt.
+- **Typen**: een schermtoetsenbord; met *plaktoetsen* druk je Shift, Ctrl of Alt vóór de andere toets in plaats van tegelijk; met *trage toetsen* telt een toets pas als je hem even ingedrukt houdt. Met **Altijd bij een aanraakscherm** komt het toetsenbord vanzelf.
 
 ## Over deze computer
 <!-- pages: about -->
@@ -170,6 +176,7 @@ De **Klok** is 24-uurs (14:30) of 12-uurs (2:30 PM), en de **Eerste dag van de w
 Voor wat er gebeurt als de computer start:
 
 - opstarten naar het bureaublad of naar een tekstscherm, met een plaatje of met tekst;
+- **Logboeken bewaren na een herstart**, om uit te zoeken waarom de computer vastliep;
 - **Start vanaf**: of de computer eerst de SD-kaart, de SSD of een USB-schijf probeert;
 - de **bootloader** bijwerken, het eigen startprogramma van de computer;
 - een snellere processor (alleen met goede koeling), en extra hardware zoals een geluidskaart, infraroodontvanger of klokmodule.

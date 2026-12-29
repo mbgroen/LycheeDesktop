@@ -49,6 +49,8 @@ Um ecrã que liga funciona logo, ao lado dos outros e com um tamanho de texto ad
 
 **Super+P**, ou a tecla com um ecrã, alterna entre ecrãs lado a lado, o mesmo em todos, só o outro ecrã e só o do computador. **Dispor automaticamente** recomeça.
 
+Num Raspberry Pi 4, **4K a 60 imagens por segundo** torna mais fluido um ecrã 4K no primeiro conector HDMI.
+
 ## Wi-Fi e rede
 <!-- pages: network -->
 Em **Redes Wi-Fi próximas** escolhe uma rede: clique nela e escreva a palavra-passe. Um cadeado significa que é precisa uma palavra-passe; a de uma rede *conhecida* o computador já tem. O **painel rápido** em cima à direita mostra as mesmas redes. Aqui encontra também:
@@ -56,7 +58,9 @@ Em **Redes Wi-Fi próximas** escolhe uma rede: clique nela e escreva a palavra-p
 - o **nome** do computador e o seu **endereço**, com um código que pode ler com o telemóvel;
 - as redes Wi-Fi que o computador conhece: usa-se a primeira da lista que esteja perto; pode esquecê-las ou entrar numa **rede oculta**;
 - o **País do Wi-Fi**;
+- **O Wi-Fi poupa energia**: desligue se o Wi-Fi falhar;
 - um **Endereço fixo**, para um computador que sirva de servidor. Com um endereço errado só volta a aceder com ecrã e teclado.
+- um **endereço próprio**, para um cabo direto a outro computador, e um **servidor proxy**, se a escola ou empresa o pedir.
 
 ## VPN
 <!-- pages: vpn -->
@@ -147,13 +151,15 @@ Escolha ao fim de quanto tempo o ecrã se desliga, quando é pedida a palavra-pa
 
 Um computador sem monitor usado por VNC não tem nada a desligar: o ecrã fica ligado e mesmo assim bloqueia à hora escolhida.
 
+Com **Totalmente desligado após encerrar** o computador quase não gasta energia quando está desligado. Não use com uma placa adicional que precise sempre de corrente.
+
 ## Acessibilidade
 <!-- pages: accessibility -->
 Torna o computador mais fácil de ver, ouvir e escrever.
 
 - **Visão**: alto contraste, texto maior, um ponteiro maior e uma lupa: prima **Super** (a tecla Windows) e rode. **Menos movimento** desliga as animações.
 - **Audição**: o leitor de ecrã Orca lê em voz alta o que alcança com Tab e as setas. É instalado na primeira vez que o liga.
-- **Escrita**: um teclado no ecrã; as *teclas presas* deixam premir Shift, Ctrl ou Alt antes da outra tecla em vez de juntas; as *teclas lentas* só contam uma tecla se a mantiver um momento.
+- **Escrita**: um teclado no ecrã; as *teclas presas* deixam premir Shift, Ctrl ou Alt antes da outra tecla em vez de juntas; as *teclas lentas* só contam uma tecla se a mantiver um momento. Com **Sempre com um ecrã tátil** o teclado aparece sozinho.
 
 ## Acerca deste computador
 <!-- pages: about -->
@@ -170,6 +176,7 @@ O **Relógio** é de 24 horas (14:30) ou 12 horas (2:30 PM), e o **Primeiro dia 
 Para o que acontece no arranque do computador:
 
 - arrancar no ambiente de trabalho ou num ecrã de texto, com imagem ou com texto;
+- **Manter os registos após reiniciar**, para descobrir porque o computador falhou;
 - **Arranca de**: se o computador experimenta primeiro o cartão SD, o SSD ou uma unidade USB;
 - atualizar o **carregador de arranque**, o programa de arranque do computador;
 - um processador mais rápido (só com boa refrigeração) e hardware adicional como placa de som, recetor de infravermelhos ou módulo de relógio.

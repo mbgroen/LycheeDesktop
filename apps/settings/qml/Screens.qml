@@ -269,4 +269,18 @@ SettingsPage {
             Item { width: 1; height: 18 }
         }
     }
+    // A Pi 4 needs a choice in config.txt for this (lychee-bootconfig)
+    Setting {
+        id: fourK
+        readonly property var now: boot.config.overlays ? boot.config.overlays["hdmi-4k60"] : undefined
+        visible: now !== undefined
+        title: qsTr("4K at 60 pictures a second")
+        hint: qsTr("For a 4K screen on the first HDMI connector, the one next to the power. Films and moving windows are smoother; the computer gets a little warmer.")
+              + (now && now.byHand ? " " + qsTr("This is in config.txt itself, so it can only be changed there.") : "")
+        Switch {
+            on: fourK.now !== undefined && (fourK.now.on || fourK.now.byHand)
+            opacity: boot.busy !== "" || (fourK.now && fourK.now.byHand) ? 0.5 : 1
+            onClicked: if (boot.busy === "" && !fourK.now.byHand) boot.setExtra("hdmi-4k60", !fourK.now.on)
+        }
+    }
 }

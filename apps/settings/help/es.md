@@ -49,6 +49,8 @@ Una pantalla que conectas funciona al momento, junto a las otras y con un tamañ
 
 **Super+P**, o la tecla con una pantalla, cambia entre pantallas una junto a otra, lo mismo en todas, solo la otra pantalla y solo la del ordenador. **Organizar automáticamente** empieza de nuevo.
 
+En una Raspberry Pi 4, **4K a 60 imágenes por segundo** hace más fluida una pantalla 4K en el primer conector HDMI.
+
 ## Wi-Fi y red
 <!-- pages: network -->
 En **Redes Wi-Fi cercanas** eliges una red: haz clic en ella y escribe su contraseña. Un candado significa que hace falta una contraseña; la de una red *conocida* la tiene ya el ordenador. El **panel rápido** arriba a la derecha muestra las mismas redes. Aquí encuentras también:
@@ -56,7 +58,9 @@ En **Redes Wi-Fi cercanas** eliges una red: haz clic en ella y escribe su contra
 - el **nombre** del ordenador y su **dirección**, con un código que puedes escanear con el móvil;
 - las redes Wi-Fi que conoce: se usa la primera de la lista que esté cerca; puedes olvidarlas o entrar en una **red oculta**;
 - el **país del Wi-Fi**;
+- **El wifi ahorra energía**: desactívalo si el wifi se corta;
 - una **dirección fija**, para un ordenador que haga de servidor. Con una dirección errónea solo llegarás al ordenador con pantalla y teclado.
+- una **dirección propia**, para un cable directo a otro ordenador, y un **servidor proxy**, si tu escuela o empresa lo pide.
 
 ## VPN
 <!-- pages: vpn -->
@@ -147,13 +151,15 @@ Elige cuándo se apaga la pantalla, cuándo se pide la contraseña y qué hace e
 
 Un ordenador sin monitor usado por VNC no tiene nada que apagar: su pantalla queda encendida y aun así se bloquea a la hora elegida.
 
+Con **Totalmente apagado tras cerrar** el ordenador casi no gasta cuando está apagado. No lo uses con una placa adicional que necesite corriente siempre.
+
 ## Accesibilidad
 <!-- pages: accessibility -->
 Hace el ordenador más fácil de ver, oír y escribir.
 
 - **Visión**: alto contraste, texto más grande, un puntero mayor y una lupa: mantén **Super** (la tecla Windows) y desplaza. **Menos movimiento** quita las animaciones.
 - **Audición**: el lector de pantalla Orca lee en voz alta lo que alcanzas con Tab y las flechas. Se instala la primera vez que lo activas.
-- **Escritura**: un teclado en pantalla; las *teclas fijas* dejan pulsar Mayús, Ctrl o Alt antes de la otra tecla en vez de a la vez; las *teclas lentas* solo cuentan una tecla si la mantienes un momento.
+- **Escritura**: un teclado en pantalla; las *teclas fijas* dejan pulsar Mayús, Ctrl o Alt antes de la otra tecla en vez de a la vez; las *teclas lentas* solo cuentan una tecla si la mantienes un momento. Con **Siempre con una pantalla táctil** el teclado aparece solo.
 
 ## Acerca de este ordenador
 <!-- pages: about -->
@@ -170,6 +176,7 @@ El **Reloj** es de 24 horas (14:30) o de 12 horas (2:30 PM), y el **Primer día 
 Para lo que pasa al arrancar el ordenador:
 
 - arrancar en el escritorio o en una pantalla de texto, con imagen o con texto;
+- **Conservar los registros tras reiniciar**, para averiguar por qué falló el ordenador;
 - **Arranca desde**: si el ordenador prueba primero la tarjeta SD, el SSD o una unidad USB;
 - actualizar el **cargador de arranque**, el programa de inicio del ordenador;
 - un procesador más rápido (solo con buena refrigeración) y hardware adicional como tarjeta de sonido, receptor infrarrojo o módulo de reloj.
