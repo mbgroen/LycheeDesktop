@@ -14,6 +14,16 @@ Klik på et program for at læse mere, og så på **Installer**. **Åbn** starte
 <!-- pages: installed -->
 Under **Installeret** står de programmer, du har tilføjet med Butik. Åbn et, klik på **Fjern** og så på **Virkelig fjerne?** for at bekræfte.
 
+## Installer en pakke fra en fil
+<!-- pages: file -->
+Nogle udviklere tilbyder deres program som en fil, der ender på **.deb**. Dobbeltklik på den i Filer, eller vælg **Fra en fil** i Butik og derefter **Vælg en fil…**.
+
+Butik viser først, hvad der er i den: navnet, versionen, hvem der har lavet den, og hvad der ellers installeres eller fjernes. Skriv derefter din adgangskode, og klik på **Installer**.
+
+- En pakke kan ændre alt på din Pi, og hverken Debian eller Lychee har kontrolleret den. Installer kun pakker fra nogen, du stoler på.
+- Vælg filen til **arm64** på et websted. En fil til **amd64** er til en almindelig pc.
+- Fjern den også her: vælg filen igen, eller find pakken under **Alle pakker**.
+
 ## Opdateringer
 <!-- pages: updates -->
 Alt, der kan opdateres, står her: dine programmer, systemet, Lychee Desktop og **bootloaderen** (programmet, der starter Pi'en).

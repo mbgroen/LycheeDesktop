@@ -14,6 +14,16 @@ Nahoře v **Doporučených** je **Aplikace týdne**: každý týden jiná. Tlač
 <!-- pages: installed -->
 V **Nainstalované** jsou aplikace přidané přes Obchod. Otevřete jednu, klikněte na **Odebrat** a potvrďte **Opravdu odebrat?**.
 
+## Instalace balíčku ze souboru
+<!-- pages: file -->
+Někteří autoři nabízejí svou aplikaci jako soubor, který končí na **.deb**. Dvakrát na něj klikněte v Souborech, nebo v Obchodu zvolte **Ze souboru** a pak **Vybrat soubor…**.
+
+Obchod nejdřív ukáže, co v něm je: název, verzi, autora a co dalšího se nainstaluje nebo odebere. Pak napište své heslo a klikněte na **Instalovat**.
+
+- Balíček může na vašem Pi změnit cokoli a Debian ani Lychee ho nezkontrolovaly. Instalujte jen balíčky od autorů, kterým důvěřujete.
+- Na webu vyberte soubor pro **arm64**. Soubor pro **amd64** je pro běžné PC.
+- Odebrat ho můžete také tady: vyberte soubor znovu, nebo balíček vyhledejte v části **Všechny balíčky**.
+
 ## Aktualizace
 <!-- pages: updates -->
 Tady je vše, co lze aktualizovat: vaše aplikace, systém, Lychee Desktop a **zavaděč** (spouštěcí program Pi).

@@ -37,6 +37,7 @@ AppWindow {
         { key: "games", label: qsTr("Games"), icon: "M6 9h12a4 4 0 0 1 0 8c-1.5 0-2.5-1-3.5-2h-5c-1 1-2 2-3.5 2a4 4 0 0 1 0-8zM8 11v4M6 13h4M16 12h.01M18 14h.01" },
         { key: "tools", label: qsTr("Tools"), icon: "M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.5 2.5-2.5-.5-.5-2.5z" },
         { key: "installed", label: qsTr("Installed"), icon: "M5 12.5l4.5 4.5L19 7" },
+        { key: "file", label: qsTr("From a file"), icon: "M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM12 10v6M9.5 13.5L12 16l2.5-2.5" },
         { key: "updates", label: qsTr("Updates"), icon: "M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5" }
     ]
     readonly property var packagesPage: ({ key: "packages", label: qsTr("All packages"), icon: "M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10" })
@@ -155,7 +156,7 @@ AppWindow {
         Text {
             id: title
             x: 26; y: 20
-            text: win.query.trim() !== "" && win.page !== "packages" && win.page !== "updates" ? qsTr("Search") : win.current.label
+            text: win.query.trim() !== "" && win.page !== "packages" && win.page !== "updates" && win.page !== "file" ? qsTr("Search") : win.current.label
             font.family: "Inter"; font.pixelSize: theme.textTitle; font.weight: Font.Bold; color: win.ink
         }
         Text {
@@ -174,7 +175,7 @@ AppWindow {
         // Search field
         Rectangle {
             id: search
-            visible: win.page !== "updates"
+            visible: win.page !== "updates" && win.page !== "file"
             anchors { right: help.left; rightMargin: 12; verticalCenter: title.verticalCenter }
             width: Math.min(300, main.width - title.x - title.implicitWidth - help.width - 56)
             height: theme.heightControl; radius: theme.radiusControl
@@ -204,8 +205,9 @@ AppWindow {
         Item {
             anchors { top: title.bottom; topMargin: 18; left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 18; rightMargin: 18; bottomMargin: busyBar.visible ? 76 : 16 }
 
-            AppGrid { anchors.fill: parent; visible: win.open === "" && win.page !== "packages" && win.page !== "updates" }
+            AppGrid { anchors.fill: parent; visible: win.open === "" && win.page !== "packages" && win.page !== "updates" && win.page !== "file" }
             Updates { anchors.fill: parent; visible: win.open === "" && win.page === "updates" }
+            FromFile { anchors.fill: parent; visible: win.open === "" && win.page === "file" }
             Packages { anchors.fill: parent; visible: win.open === "" && win.page === "packages" }
             Details { anchors.fill: parent; visible: win.open !== "" }
         }

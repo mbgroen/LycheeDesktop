@@ -5,6 +5,9 @@ Runs as root via sudo (see lychee-packages.sudoers) and checks every value.
     lychee-packages refresh              fetch the newest lists of software (apt-get update)
     lychee-packages install NAME...      install packages
     lychee-packages remove NAME...       remove packages (never Lychee Desktop itself)
+    lychee-packages file SHA256          install the package file (.deb) that comes in on stdin, when
+                                         it is the one with this checksum. A package can change
+                                         everything, so this has no sudo rule: it asks for a password
     lychee-packages upgrade              install all updates (never removes anything)
     lychee-packages update NAME...       update only these installed packages (and what
                                          they need; never removes anything)
@@ -17,15 +20,18 @@ While it works it prints lines like "progress 42 Installing vlc" on stdout;
 the last line is "done" or the error is on stderr with a non-zero exit code.
 """
 
+import hashlib
 import json
 import os
 import re
 import signal
 import subprocess
 import sys
+import tempfile
 from datetime import datetime, timezone
 
 NAME = re.compile(r"^[a-z0-9][a-z0-9+.-]{0,99}$")
+CHECKSUM = re.compile(r"^[0-9a-f]{64}$")
 INSTALLED_NAME = re.compile(r"^[a-z0-9][a-z0-9+.-]{0,99}(:[a-z0-9]{1,20})?$")
 KEEP = {"lychee-desktop", "lychee-pi"}   # removing these would take the desktop away
 ENV = dict(os.environ, DEBIAN_FRONTEND="noninteractive", LC_ALL="C.UTF-8")
@@ -108,6 +114,39 @@ def is_installed(name):
     return out.returncode == 0 and "installed" == out.stdout.strip()
 
 
+def install_file(checksum):
+    """Installs the package file on stdin. A copy of our own, which nobody else can change:
+    what is installed is what Market showed (the checksum)."""
+    with tempfile.TemporaryDirectory(prefix="lychee-package-", dir="/var/tmp") as folder:
+        os.chmod(folder, 0o755)         # apt reads it as its own user, _apt
+        path = os.path.join(folder, "package.deb")
+        found = hashlib.sha256()
+        try:
+            with open(path, "xb") as copy:
+                while part := sys.stdin.buffer.read(1 << 20):
+                    found.update(part)
+                    copy.write(part)
+        except OSError as e:
+            fail(e.strerror or "The file could not be copied.", 1)
+        if found.hexdigest() != checksum:
+            fail("changed")
+        os.chmod(path, 0o644)
+
+        def field(name):
+            out = subprocess.run(["dpkg-deb", "-f", path, name], env=ENV, capture_output=True, text=True)
+            return out.stdout.strip() if out.returncode == 0 else ""
+
+        package, version = field("Package"), field("Version")
+        if not NAME.match(package) or not version:
+            fail("Not a package.")
+        # The same or an older version is fine too: you chose this file. (Without these, apt does nothing.)
+        args = ["install", "--reinstall", "--allow-downgrades", path]
+        if would_remove(args) & KEEP:
+            fail("This would remove Lychee Desktop, so it was not done.")
+        say(1, "Starting")
+        run_apt(args, 0, 100)
+
+
 def auto_marked():
     """The packages apt installed because another one needs them."""
     return set(subprocess.run(["apt-mark", "showauto"], env=ENV, capture_output=True, text=True).stdout.split())
@@ -177,6 +216,8 @@ def main():
         upgrade()
     elif command == "update" and names:
         update(names)
+    elif command == "file" and len(names) == 1 and CHECKSUM.match(names[0]):
+        install_file(names[0])
     elif command == "auto" and names in (["on"], ["off"]):
         verb = "enable" if names == ["on"] else "disable"
         out = subprocess.run(["systemctl", verb, "--now", TIMER], capture_output=True, text=True)
