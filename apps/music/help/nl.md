@@ -17,7 +17,7 @@ Een mediaserver in je netwerk (DLNA: bijvoorbeeld een NAS, Plex of Jellyfin) ver
 ## De speler en de speakers
 De balk onderaan toont wat er speelt: **pauze**, **vorige**, **volgende** en **herhalen**. Ook de **spatiebalk** pauzeert.
 
-Met **Kies een speaker** bepaal je waar het geluid uitkomt; het is dezelfde keuze als in het snelpaneel. De schuif regelt het volume van die speaker. Valt de speaker weg, dan stopt de muziek: ze springt nooit vanzelf naar een andere speaker.
+Met **Kies een speaker** bepaal je waar het geluid uitkomt; het is dezelfde keuze als in het snelpaneel. De schuif regelt het volume van die speaker. Valt de speaker weg, dan stopt de muziek: ze springt nooit vanzelf naar een andere speaker. De schuif van een AirPlay-speaker is gedimd tot die heeft gespeeld; de eerste keer begint hij op 30%.
 
 Met het toetsenbord ga je met **Tab** naar de lijst, kies je met de **pijltjestoetsen** een zender, album of nummer en speel je het af met **Enter**.
 

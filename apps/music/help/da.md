@@ -17,7 +17,7 @@ En medieserver på netværket (DLNA: en NAS, Plex eller Jellyfin) vises af sig s
 ## Afspilleren og højttalere
 Linjen nederst viser, hvad der spiller: **pause**, **forrige**, **næste** og **gentag**. **Mellemrum** pauser også.
 
-Med **Vælg en højttaler** bestemmer du, hvor lyden går; det er samme valg som i hurtigpanelet. Skyderen er højttalerens lydstyrke. Forsvinder den, stopper musikken: den springer aldrig selv til en anden.
+Med **Vælg en højttaler** bestemmer du, hvor lyden går; det er samme valg som i hurtigpanelet. Skyderen er højttalerens lydstyrke. Forsvinder den, stopper musikken: den springer aldrig selv til en anden. Skyderen for en AirPlay-højttaler er nedtonet, indtil den har spillet; første gang begynder den på 30 %.
 
 Med tastaturet går du med **Tab** til listen, vælger en station, et album eller en sang med **piletasterne** og afspiller den med **Enter**.
 

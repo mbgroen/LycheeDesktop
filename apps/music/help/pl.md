@@ -17,7 +17,7 @@ Serwer multimediów w sieci (DLNA: NAS, Plex lub Jellyfin) pojawia się sam w **
 ## Odtwarzacz i głośniki
 Pasek na dole pokazuje, co gra: **wstrzymaj**, **poprzedni**, **następny** i **powtarzaj**. **Spacja** też wstrzymuje.
 
-Przez **Wybierz głośnik** decydujesz, dokąd idzie dźwięk; to ten sam wybór co w panelu szybkim. Suwak to głośność tego głośnika. Gdy głośnik zniknie, muzyka się zatrzyma: nigdy sama nie przeskoczy na inny.
+Przez **Wybierz głośnik** decydujesz, dokąd idzie dźwięk; to ten sam wybór co w panelu szybkim. Suwak to głośność tego głośnika. Gdy głośnik zniknie, muzyka się zatrzyma: nigdy sama nie przeskoczy na inny. Suwak głośnika AirPlay jest przygaszony, dopóki głośnik nie zagra; za pierwszym razem zaczyna od 30%.
 
 Na klawiaturze **Tab** przechodzi do listy, **strzałki** wybierają stację, album lub utwór, a **Enter** je odtwarza.
 

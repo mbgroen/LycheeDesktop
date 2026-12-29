@@ -17,7 +17,7 @@ Un serveur multimédia de votre réseau (DLNA : un NAS, Plex ou Jellyfin) appar
 ## Le lecteur et les haut-parleurs
 La barre du bas montre ce qui joue : **pause**, **précédent**, **suivant** et **répéter**. La barre **Espace** met aussi en pause.
 
-Avec **Choisir un haut-parleur**, vous choisissez où va le son ; c’est le même choix que dans le panneau rapide. Le curseur règle le volume de ce haut-parleur. S’il disparaît, la musique s’arrête : elle ne passe jamais seule à un autre.
+Avec **Choisir un haut-parleur**, vous choisissez où va le son ; c’est le même choix que dans le panneau rapide. Le curseur règle le volume de ce haut-parleur. S’il disparaît, la musique s’arrête : elle ne passe jamais seule à un autre. Le curseur d’un haut-parleur AirPlay est grisé tant qu’il n’a pas joué ; la première fois, elle commence à 30 %.
 
 Au clavier, **Tab** mène à la liste, les **flèches** choisissent une station, un album ou un morceau, et **Entrée** le lit.
 

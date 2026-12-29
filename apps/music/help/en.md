@@ -17,7 +17,7 @@ A media server in your network (DLNA: for example a NAS, Plex or Jellyfin) appea
 ## The player and speakers
 The bar at the bottom shows what plays: **pause**, **previous**, **next** and **repeat**. The **Space** bar pauses too.
 
-With **Choose a speaker** you pick where the sound goes; it is the same choice as in the quick panel. The slider sets the volume of that speaker. When the speaker goes away, the music stops: it never jumps to another speaker by itself.
+With **Choose a speaker** you pick where the sound goes; it is the same choice as in the quick panel. The slider sets the volume of that speaker. When the speaker goes away, the music stops: it never jumps to another speaker by itself. The slider of an AirPlay speaker is dimmed until it has played; the first time, it starts at 30%.
 
 With the keyboard, **Tab** goes to the list, the **arrow keys** choose a station, album or song, and **Enter** plays it.
 

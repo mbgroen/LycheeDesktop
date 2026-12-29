@@ -17,7 +17,7 @@ Ein Medienserver in Ihrem Netzwerk (DLNA: zum Beispiel ein NAS, Plex oder Jellyf
 ## Der Player und die Lautsprecher
 Die Leiste unten zeigt, was läuft: **Pause**, **Zurück**, **Weiter** und **Wiederholen**. Auch die **Leertaste** pausiert.
 
-Mit **Lautsprecher wählen** bestimmen Sie, wohin der Ton geht; es ist dieselbe Wahl wie in den Schnelleinstellungen. Der Schieberegler stellt die Lautstärke dieses Lautsprechers ein. Verschwindet der Lautsprecher, hört die Musik auf: Sie springt nie von selbst auf einen anderen.
+Mit **Lautsprecher wählen** bestimmen Sie, wohin der Ton geht; es ist dieselbe Wahl wie in den Schnelleinstellungen. Der Schieberegler stellt die Lautstärke dieses Lautsprechers ein. Verschwindet der Lautsprecher, hört die Musik auf: Sie springt nie von selbst auf einen anderen. Der Schieberegler eines AirPlay-Lautsprechers ist abgeblendet, bis dieser gespielt hat; beim ersten Mal beginnt er bei 30 %.
 
 Mit der Tastatur führt **Tab** zur Liste, die **Pfeiltasten** wählen einen Sender, ein Album oder einen Titel, und die **Eingabetaste** spielt ihn ab.
 
