@@ -14,6 +14,16 @@ Napsauta sovellusta saadaksesi lisätietoja ja sitten **Asenna**. **Avaa** käyn
 <!-- pages: installed -->
 **Asennetut**-kohdassa ovat Kaupan kautta lisätyt sovellukset. Avaa yksi, napsauta **Poista** ja vahvista **Poistetaanko varmasti?**.
 
+## Paketin asentaminen tiedostosta
+<!-- pages: file -->
+Jotkut tekijät tarjoavat sovelluksensa tiedostona, jonka pääte on **.deb**. Kaksoisnapsauta sitä Tiedostoissa tai valitse Kaupassa **Tiedostosta** ja sitten **Valitse tiedosto…**.
+
+Kauppa näyttää ensin, mitä siinä on: nimen, version, tekijän ja mitä muuta asennetaan tai poistetaan. Kirjoita sitten salasanasi ja napsauta **Asenna**.
+
+- Paketti voi muuttaa kaikkea Pi:ssäsi, eivätkä Debian ja Lychee ole tarkistaneet sitä. Asenna vain sellaisten tekijöiden paketteja, joihin luotat.
+- Valitse verkkosivulla tiedosto, joka on tarkoitettu **arm64**:lle. **amd64**-tiedosto on tavalliselle PC:lle.
+- Voit poistaa sen myös täällä: valitse tiedosto uudelleen tai etsi paketti kohdasta **Kaikki paketit**.
+
 ## Päivitykset
 <!-- pages: updates -->
 Tässä on kaikki päivitettävä: sovelluksesi, järjestelmä, Lychee Desktop ja **käynnistyslatain** (Pi:n käynnistysohjelma).

@@ -16,7 +16,7 @@
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 ALL="desktop desktop-icons files terminal compass compass-search calendar quick-panel quick-computer quick-power settings-input keys themes dark high-contrast lock-screen login setup
-     market market-updates pi-lab pi-lab-projects music backup backup-system drives drives-format
+     market market-updates market-file pi-lab pi-lab-projects music backup backup-system drives drives-format
      settings settings-appearance settings-screens settings-theme-editor settings-power settings-notifications settings-sound settings-bluetooth settings-accessibility
      settings-region settings-defaults settings-boot settings-performance settings-advanced settings-network settings-wifi settings-vpn settings-firewall settings-access settings-printers settings-users
      help help-pictures"
@@ -81,6 +81,7 @@ for page in overview appearance screens theme-editor power notifications sound b
 done
 app market 14 python3 -B $code/apps/market/market.py
 app market-updates 14 python3 -B $there/docs-market.py $code
+app market-file 14 python3 -B $there/docs-market.py $code file
 app pi-lab 6 python3 -B $code/apps/pilab/pilab.py
 app pi-lab-projects 6 python3 -B $code/apps/pilab/pilab.py --projects
 app music 14 python3 -B $code/apps/music/music.py

@@ -19,13 +19,18 @@ class FileWindow(QObject):
         self._chosen, self._problem = chosen, problem
         self._signal = 0
 
-    def open(self, title, button):
-        self._ask("OpenFile", title, button, {})
+    def open(self, title, button, kind=None, folder=None):
+        """kind: (its name, a file type), to show only those files; folder: where to start."""
+        options = {}
+        if kind:
+            name, mime = kind
+            options["filters"] = GLib.Variant("a(sa(us))", [(name, [(1, mime)])])
+        self._ask("OpenFile", title, button, options, folder)
 
     def save(self, title, button, name):
         self._ask("SaveFile", title, button, {"current_name": GLib.Variant("s", name)})
 
-    def _ask(self, method, title, button, options):
+    def _ask(self, method, title, button, options, folder=None):
         if self._signal:
             return
         try:
@@ -34,7 +39,7 @@ class FileWindow(QObject):
             token = "lychee%d" % time.monotonic_ns()
             request = "/org/freedesktop/portal/desktop/request/%s/%s" % (bus.get_unique_name()[1:].replace(".", "_"), token)
             options = {**options, "handle_token": GLib.Variant("s", token), "accept_label": GLib.Variant("s", button),
-                       "current_folder": GLib.Variant("ay", os.fsencode(Path.home()) + b"\0")}
+                       "current_folder": GLib.Variant("ay", os.fsencode(folder or Path.home()) + b"\0")}
             self._signal = bus.signal_subscribe(PORTAL, "org.freedesktop.portal.Request", "Response", request, None,
                                                 Gio.DBusSignalFlags.NONE, self._answer)
             bus.call(PORTAL, "/org/freedesktop/portal/desktop", "org.freedesktop.portal.FileChooser", method,
