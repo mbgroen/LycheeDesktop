@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests the firewall on the test Pi (or PC, with ON=pc) from this Mac, with the installed package
+# Tests the firewall on the test Pi from this Mac, with the installed package
 # (tools/package.sh, tools/install-test.sh). Half a minute, no password. SSH must be on; VNC is
 # looked at when it is on.
 #

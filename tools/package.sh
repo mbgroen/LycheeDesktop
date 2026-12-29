@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Builds the lychee-desktop, lychee-pi, lychee-pc and lychee-apps packages on the test Pi
-# (with ON=pc on the test PC) and puts them in build/.
+# Builds the lychee-desktop, lychee-pi and lychee-apps packages on the test Pi and puts them in build/.
 #
 #   tools/package.sh            build
 #   tools/package.sh install    build and install it there
@@ -12,15 +11,15 @@ set -euo pipefail
 
 base=$(cat "$REPO_DIR/packaging/VERSION")
 version="$base~$(date -u +%Y%m%d%H%M).$(git -C "$REPO_DIR" rev-parse --short HEAD)"
-[ -z "$(git -C "$REPO_DIR" status --porcelain -- shell session themes branding apps boot packaging)" ] || version="$version.modified"
+[ -z "$(git -C "$REPO_DIR" status --porcelain -- shell session themes branding apps packaging)" ] || version="$version.modified"
 
 pi 'rm -rf ~/lychee-build && mkdir -p ~/lychee-build/src ~/lychee-build/out'
-# With tar: a bare Debian has no rsync yet
+# With tar: a fresh system has no rsync yet
 COPYFILE_DISABLE=1 tar -C "$REPO_DIR" --no-xattrs --exclude __pycache__ --exclude .DS_Store -czf - \
-    shell session themes branding apps boot packaging | pi 'tar -C lychee-build/src -xzf -'
+    shell session themes branding apps packaging | pi 'tar -C lychee-build/src -xzf -'
 deb=$(pi "sh ~/lychee-build/src/packaging/build.sh '$version' ~/lychee-build/out")
 mkdir -p "$REPO_DIR/build"
-for name in lychee-desktop lychee-pi lychee-pc lychee-apps; do
+for name in lychee-desktop lychee-pi lychee-apps; do
     file="${name}_${deb##*/lychee-desktop_}"
     scp -q "${SSH_OPTS[@]}" "$PI:${deb%/*}/$file" "$REPO_DIR/build/"
     echo "$REPO_DIR/build/$file"

@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls.Basic as Basic
 import "../../common/qml"
 
 // The apps of a group, as cards. A click shows one app in full.
@@ -20,6 +21,7 @@ GridView {
     cellHeight: Math.max(126, Math.round(74 * theme.textScale) + theme.heightCompact + 24)
     boundsBehavior: Flickable.StopAtBounds
 
+    Basic.ScrollBar.vertical: ScrollLine { flick: grid; gap: 4 }
     header: Item {
         width: grid.width
         height: week.active && week.item ? week.item.height : 0

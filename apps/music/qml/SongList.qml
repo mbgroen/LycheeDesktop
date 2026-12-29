@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls.Basic as Basic
 import "../../common/qml"
 import "Roving.js" as Roving
 
@@ -17,6 +18,8 @@ ListView {
     boundsBehavior: Flickable.StopAtBounds
     spacing: 2
     keyNavigationEnabled: false
+
+    Basic.ScrollBar.vertical: ScrollLine { flick: list; gap: 4 }
 
     delegate: Rectangle {
         id: row

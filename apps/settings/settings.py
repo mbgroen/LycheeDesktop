@@ -3,8 +3,7 @@
 
 The window is QML (qml/Main.qml). Settings that need root go through our
 helpers in /usr/libexec/lychee (lychee-system, lychee-access, lychee-time), which
-use raspi-config on a Pi, so Raspberry Pi OS stays in charge of how a setting is made, and
-lychee-config (the Debian way) on another computer.
+use raspi-config, so Raspberry Pi OS stays in charge of how a setting is made.
 Screens are set with wlr-randr and kept with kanshi (apps/common/screens.py); mouse, keyboard and
 keyboard shortcuts go into the labwc settings through session/lychee-labwc;
 printers are CUPS, managed through the helper lychee-printers; shared folders are
@@ -36,8 +35,7 @@ import screens   # noqa: E402
 import themes   # noqa: E402
 from accessibility import Accessibility   # noqa: E402
 from hardware import computer   # noqa: E402
-from lychee_app import HELPERS, Computer, Theme, _, forgets_changes, on_stick, formats, load_window, locale_hour12, make_app, run_helper, run_app   # noqa: E402
-from battery import Battery   # noqa: E402
+from lychee_app import HELPERS, Computer, Theme, _, forgets_changes, formats, load_window, locale_hour12, make_app, run_helper, run_app   # noqa: E402
 from boot import Boot   # noqa: E402
 from devices import BluetoothDevices, Sound   # noqa: E402
 from defaults import APPS, DefaultApps   # noqa: E402
@@ -78,12 +76,8 @@ def run(*args, timeout=5):
 
 
 def raspi_get(name):
-    """How a system setting is now: from raspi-config on a Pi, else from our own lychee-config,
-    which gives the same answers the Debian way."""
-    if computer()["pi"]:
-        return run("raspi-config", "nonint", "get_" + name)
-    helper = HELPERS / "lychee-config"
-    return run(str(helper if helper.exists() else HERE.parent.parent / "session" / helper.name), "get_" + name)
+    """How a system setting is now: from raspi-config."""
+    return run("raspi-config", "nonint", "get_" + name)
 
 
 class Formats(QObject):
@@ -641,15 +635,9 @@ class Screens(QObject):
         QCoreApplication.instance().aboutToQuit.connect(self.undoTrial)
         self.refresh()
 
-    def _look(self):
-        """The screens now; one that is off only because the lid is closed is left out."""
-        now = screens.look()
-        off = screens.lid_off(now)
-        return [s for s in now if s["name"] not in off]
-
     @Slot()
     def refresh(self):
-        self._screens = self._look()
+        self._screens = screens.look()
         labels = {s["name"]: _("Built-in screen") if s["own"] else screens.label(s) for s in self._screens}
         outputs = []
         for s in self._screens:
@@ -683,7 +671,7 @@ class Screens(QObject):
     # -- trying and keeping ----------------------------------------------------------
     def _put(self, wanted, trial=True):
         """Sets the screens. A trial is only kept after keepTrial()."""
-        before = self._look()
+        before = screens.look()
         trial = trial and not all(s["virtual"] for s in before)     # over VNC there is always a picture
         if trial and not self._left:
             self._before = before
@@ -732,7 +720,7 @@ class Screens(QObject):
     def undoTrial(self):
         if not self._left:
             return
-        names = {s["name"] for s in self._look()}
+        names = {s["name"] for s in screens.look()}
         if {s["name"] for s in self._before} == names:
             screens.put(self._before)
             self._end_trial()
@@ -797,19 +785,19 @@ class Screens(QObject):
     def setPositions(self, places):
         """places: [{name, x, y}] in desktop pixels; all at once, so they never overlap halfway."""
         wanted = {p["name"]: {"x": int(p["x"]), "y": int(p["y"])} for p in places if p.get("name")}
-        self._put([{**s, **wanted.get(s["name"], {})} for s in self._look()], trial=False)
+        self._put([{**s, **wanted.get(s["name"], {})} for s in screens.look()], trial=False)
 
     @Slot(bool)
     def setMirror(self, on):
         """Mirrored: every screen shows the same place. Not mirrored: side by side, as before."""
-        every, _now = screens.ways(self._look(), screens.read_store())
+        every, _now = screens.ways(screens.look(), screens.read_store())
         self._put(every["mirror" if on else "extend"])
 
     @Slot()
     def automatic(self):
         """As for screens that were never connected before."""
-        main = next((s["name"] for s in self._look() if s["own"]), self._main_name())
-        self._put(screens.side_by_side([screens.fresh(s) for s in self._look()], main))
+        main = next((s["name"] for s in screens.look() if s["own"]), self._main_name())
+        self._put(screens.side_by_side([screens.fresh(s) for s in screens.look()], main))
 
     def _main_name(self):
         return screens.main_of(self._screens) if self._screens else ""
@@ -1060,17 +1048,14 @@ class Shortcuts(QObject):
 
 class Lock(QObject):
     """Turning the screen off and locking when idle, locking after an
-    automatic login, the power button, sleep and the lid. Kept in ~/.config/lychee/lock.json; the shell
-    (shell/LockScreen.qml and Sleep.qml) watches that file and applies a change at once."""
+    automatic login, and the power button. Kept in ~/.config/lychee/lock.json; the shell
+    (shell/LockScreen.qml) watches that file and applies a change at once."""
     changed = Signal()
     DEFAULTS = {"blank": 10,          # minutes without use before the screen turns off; 0 = never
                 "lock": 0,            # minutes before locking; 0 = when the screen turns off, -1 = never
                 "lockAtStart": False,  # lock right after an automatic login
                 "grace": 0,           # seconds from screen off to locking, when "lock" is 0
-                "powerButton": "ask",  # ask, shutdown, sleep, lock, off (the screen) or nothing
-                "sleep": 0,           # minutes without use before the computer sleeps; 0 = never
-                "lid": "sleep",       # closing the lid: sleep, lock or nothing
-                "lidExternal": "screen"}  # with another screen: go on there, or "same" as without
+                "powerButton": "ask"}  # ask, shutdown, lock, off (the screen) or nothing
 
     def __init__(self):
         super().__init__()
@@ -1082,6 +1067,8 @@ class Lock(QObject):
         self._values = dict(self.DEFAULTS)
         self._values.update({k: v for k, v in saved.items()
                              if k in self.DEFAULTS and type(v) is type(self.DEFAULTS[k])})
+        if self._values["powerButton"] not in ("ask", "shutdown", "lock", "off", "nothing"):
+            self._values["powerButton"] = "ask"
 
     @Slot(str, "QVariant")
     def set(self, key, value):
@@ -1187,7 +1174,7 @@ class Performance(QObject):
         except OSError:
             asked = False
         return {
-            "forgets": now, "stick": on_stick(),
+            "forgets": now,
             "forgetsNext": chosen,
             "forgetsFailed": chosen and asked and not now,       # the Pi started with it, but it is not there
             "forgetsReady": run("dpkg-query", "-W", "-f", "${db:Status-Status}", "overlayroot") == "installed",
@@ -2104,7 +2091,7 @@ def main():
         "theme": Theme(), "look": look, "editor": ThemeEditor(look), "system": System(), "screens": Screens(),
         "accessibility": Accessibility(), "input": Input(), "shortcuts": Shortcuts(), "printers": Printers(), "lock": Lock(), "notifications": Notifications(),
         "formats": Formats(), "performance": Performance(), "boot": Boot(), "about": About(), "network": network, "wifi": wifi, "users": Users(),
-        "sound": Sound(), "battery": Battery(), "bluetooth": BluetoothDevices(),
+        "sound": Sound(), "bluetooth": BluetoothDevices(),
         "defaults": DefaultApps(), "sharing": Sharing(), "firewall": Firewall(), "vpn": Vpn(),
         "computer": Computer(), "pageList": PAGE_LIST, "startPage": start, "startPart": start_part(sys.argv),
     })

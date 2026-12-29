@@ -20,7 +20,7 @@ Singleton {
     readonly property bool none: !sink || sink.name === "auto_null" || hidden
     readonly property string deviceName: none ? I18n.tr("No speakers") : (sink.description || sink.nickname || sink.name)
 
-    // The microphone that is listened to, for the key that turns it off (LaptopKeys.qml)
+    // The microphone that is listened to, for the key that turns it off (MediaKeys.qml)
     readonly property var source: Pipewire.defaultAudioSource
     readonly property bool microphone: source !== null && source.audio !== null
     readonly property bool micMuted: microphone ? source.audio.muted : false

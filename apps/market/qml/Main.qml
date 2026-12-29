@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls.Basic as Basic
 import QtQuick.Window
 import "../../common/qml"
 
@@ -64,6 +65,7 @@ AppWindow {
             contentHeight: list.height
             clip: true
             boundsBehavior: Flickable.StopAtBounds
+            Basic.ScrollBar.vertical: ScrollLine { flick: groups; gap: 0 }
             function show(item) {       // the one with the keyboard stays in view
                 if (item.y < contentY) contentY = item.y;
                 else if (item.y + item.height > contentY + height) contentY = item.y + item.height - height;

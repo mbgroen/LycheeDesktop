@@ -63,8 +63,6 @@
     {"label": "Power and lock", "tint": "#B5553C", "says": "When the screen turns off and locks, and the power button", "pages": [
       {"key": "power", "file": "PowerPage.qml", "label": "Power and lock",
         "words": "screen off blank lock power button password switch off",
-        "more": [{"needs": ["battery"], "words": "battery charge power saver performance mode"},
-                 {"needs": ["sleep", "lid"], "words": "sleep suspend lid close"}],
         "icon": "M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z"}
     ]},
     {"label": "Accessibility", "tint": "#2B8C8C", "says": "Easier to see, hear and type", "pages": [

@@ -107,9 +107,7 @@ Singleton {
             n.tracked = true;
             root.times[n.id] = new Date();
             if (!n.transient) root.unread += 1;
-            // An almost empty battery cannot wait: that warning also comes with Do not disturb
-            const urgent = n.hints["lychee-battery"] === true && n.urgency === NotificationUrgency.Critical;
-            if ((!root.doNotDisturb || urgent) && !ShellState.quickOpen) root.popups = root.popups.concat([n]);
+            if (!root.doNotDisturb && !ShellState.quickOpen) root.popups = root.popups.concat([n]);
             root.playAlert(n);
             if (root.locked && root.onLockScreen && !root.doNotDisturb && !n.transient) {
                 root.lockNotes = [{ app: n.appName, title: n.summary }].concat(root.lockNotes).slice(0, 3);

@@ -61,11 +61,13 @@ rules() { on_pc nft list ruleset 2>/dev/null; }
 is() { on_pc python3 -c 'import json,sys; s=json.loads(sys.argv[1]); print(s["on"], s["failed"], s["other"], ",".join(s["open"]))' "$(fw status)"; }
 
 until_true started || { echo "The container does not start." >&2; docker logs "$pc" | tail; exit 1; }
-on_pc sh -c '/src/packaging/build.sh 0.0.1 /tmp/out >/dev/null && for p in desktop pc; do dpkg-deb -x /tmp/out/lychee-${p}_0.0.1_all.deb /tmp/root; done
+on_pc sh -c '/src/packaging/build.sh 0.0.1 /tmp/out >/dev/null && for p in desktop pi; do dpkg-deb -x /tmp/out/lychee-${p}_0.0.1_all.deb /tmp/root; done
     cp -a /tmp/root/usr/libexec /tmp/root/usr/share /usr/ && cp -a /tmp/root/usr/lib/. /usr/lib/ && cp /tmp/root/etc/sudoers.d/* /etc/sudoers.d/
     # The pretend VNC: the port is answered by net.py
-    mkdir -p /etc/systemd/system/lychee-vnc.service.d
-    printf "[Service]\nExecStart=\nExecStart=/usr/bin/sleep infinity\n" > /etc/systemd/system/lychee-vnc.service.d/test.conf
+    printf "[Service]\nExecStart=/usr/bin/sleep infinity\n[Install]\nWantedBy=multi-user.target\n" > /etc/systemd/system/wayvnc.service
+    # A pretend raspi-config: nonint do_ssh|do_vnc 0|1
+    printf "#!/bin/sh\ncase \$2 in do_ssh) s=ssh ;; do_vnc) s=wayvnc ;; *) exit 1 ;; esac\n[ \$3 = 0 ] && systemctl enable --now \$s || systemctl disable --now \$s\n" > /usr/bin/raspi-config
+    chmod +x /usr/bin/raspi-config
     # A pretend NetworkManager, to see that the firewall is there first
     printf "[Unit]\nWants=network-pre.target\nAfter=network-pre.target\n[Service]\nExecStart=/usr/bin/sleep infinity\n[Install]\nWantedBy=multi-user.target\n" > /etc/systemd/system/pretend-net.service
     systemctl daemon-reload; systemctl -q enable pretend-net'

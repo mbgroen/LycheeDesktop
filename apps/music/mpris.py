@@ -1,5 +1,5 @@
 """Tells the desktop what Music plays and lets it be controlled (MPRIS, on D-Bus), so the
-media keys of a keyboard work (shell/LaptopKeys.qml). Qt dispatches GLib's events, so
+media keys of a keyboard work (shell/MediaKeys.qml). Qt dispatches GLib's events, so
 this needs no loop of its own."""
 
 from gi.repository import Gio, GLib

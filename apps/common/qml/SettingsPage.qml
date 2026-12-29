@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls.Basic as Basic
 import QtQuick.Window
 
 // A page that scrolls when its settings do not fit.
@@ -8,6 +9,7 @@ Flickable {
     contentHeight: column.implicitHeight
     clip: true
     boundsBehavior: Flickable.StopAtBounds
+    Basic.ScrollBar.vertical: ScrollLine { flick: page }
     // Scrolls as far as needed to see all of an item of this page
     function reveal(item) {
         for (let p = item; p; p = p.parent) {

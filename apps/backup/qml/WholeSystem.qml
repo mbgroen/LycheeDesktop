@@ -7,7 +7,6 @@ SettingsPage {
     id: page
     readonly property bool working: tasks.what !== "" && tasks.what !== "drive"
     readonly property bool copying: tasks.what === "copy"
-    readonly property bool pi: computer.has.kind === "pi"
     property string target: ""        // the disk to copy to
     readonly property var disk: system.targets.find(t => t.value === target)
     property string use: "same"       // for this computer, or for a second one
@@ -63,8 +62,7 @@ SettingsPage {
         Setting {
             visible: system.ready !== "" && !page.copying
             title: qsTr("The copy is ready.")
-            hint: (!page.pi ? qsTr("To start from it, restart and open the start menu of the computer itself, often with F12, F11, F8 or Esc, and choose the disk there. In another computer it starts by itself when it is the only disk.")
-                 : system.ready === "sd" ? qsTr("A computer that looks at the SD card first starts from the copy at the next restart. Take the card out if you do not want that.")
+            hint: (system.ready === "sd" ? qsTr("A computer that looks at the SD card first starts from the copy at the next restart. Take the card out if you do not want that.")
                  : qsTr("To start from it, choose the SSD or USB drive under Try first in Settings → Startup and speed and restart, or switch the computer off and take the SD card out."))
         }
 

@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls.Basic as Basic
 import "../../common/qml"
 import "Roving.js" as Roving
 
@@ -22,6 +23,7 @@ Item {
         cellWidth: width / columns
         cellHeight: Math.max(64, theme.textBody + theme.textHint + 34)
 
+        Basic.ScrollBar.vertical: ScrollLine { flick: list; gap: 4 }
         delegate: Item {
             id: cell
             required property var modelData

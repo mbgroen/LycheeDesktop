@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls.Basic as Basic
 import "../../common/qml"
 
 // All updates of this Pi in one place (apt, Lychee Desktop and the bootloader), with
@@ -42,8 +43,7 @@ Item {
                 id: forgets
                 x: 12; anchors.verticalCenter: parent.verticalCenter; width: parent.width - 24
                 wrapMode: Text.WordWrap
-                text: market.stick ? qsTr("Lychee runs from the USB stick or DVD, so updates would be gone at the next restart. Install it first.")
-                    : qsTr("This computer forgets all changes at every restart, so updates would be gone too. To install them, turn that off in Settings → Startup and speed and restart.")
+                text: qsTr("This computer forgets all changes at every restart, so updates would be gone too. To install them, turn that off in Settings → Startup and speed and restart.")
                 font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.dark
             }
         }
@@ -62,6 +62,8 @@ Item {
     }
 
     ListView {
+        id: updateList
+        Basic.ScrollBar.vertical: ScrollLine { flick: updateList; gap: 4 }
         anchors { top: notes.bottom; topMargin: notes.height > 0 ? 8 : 0; left: parent.left; right: parent.right; bottom: auto.top; bottomMargin: 10 }
         model: market.updates
         clip: true

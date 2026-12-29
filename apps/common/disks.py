@@ -27,7 +27,7 @@ def size_text(n):
 def kind_name(kind):
     return {"sd": _("SD card"), "usb": _("USB drive"), "nvme": _("NVMe SSD"),
             "network": _("Network"),
-            "ssd": _("SSD"), "hdd": _("Hard disk"), "disk": _("Disk"), "live": _("USB stick or DVD")}.get(kind, kind)
+            "ssd": _("SSD"), "hdd": _("Hard disk"), "disk": _("Disk")}.get(kind, kind)
 
 
 def disk_kind(dev):

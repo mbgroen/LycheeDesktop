@@ -54,6 +54,7 @@ AppWindow {
             contentHeight: list.height
             clip: true
             boundsBehavior: Flickable.StopAtBounds
+            ScrollBar.vertical: ScrollLine { flick: sideScroll; gap: -2 }
             Accessible.role: Accessible.PageTabList
             Accessible.name: qsTr("Help topics")
 
@@ -141,7 +142,7 @@ AppWindow {
             activeFocusOnTab: true
             Keys.onUpPressed: win.scrollBy(-60)
             Keys.onDownPressed: win.scrollBy(60)
-            ScrollBar.vertical: ScrollBar {}
+            ScrollBar.vertical: ScrollLine { flick: reading; gap: -12 }
 
             Column {
                 id: page

@@ -47,7 +47,7 @@ Choose the **resolution**, the **size of text and buttons** and the **rotation**
 
 A screen you plug in works at once, next to the others and with text of a fitting size (★). What you change is **remembered for these screens**: at home, at work and with a projector it can be different. After a change you are asked whether the picture is good; without an answer it goes back after 15 seconds.
 
-**Super+P**, or the key with a screen on a laptop, switches between the screens side by side, the same on every screen, only the other screen and only the computer's own. **Arrange automatically** starts afresh.
+**Super+P**, or the key with a screen, switches between the screens side by side, the same on every screen, only the other screen and only the computer's own. **Arrange automatically** starts afresh.
 
 ## Wi-Fi and network
 <!-- pages: network -->
@@ -103,7 +103,7 @@ Set how fast the pointer moves and how quickly you must double-click, choose nat
 
 When there is a **touchpad**, it has its own speed and scrolling: tap to click (two fingers: right-click), tap and drag, how you right-click when you press it down, ignoring it while you type, and turning it off while a mouse is plugged in. Scroll with two fingers. Pinching to zoom works in apps that support it, such as the browser; swiping with three or four fingers to switch windows is not possible.
 
-**Keys for brightness, sound and media** on a laptop or keyboard work by themselves and show a short picture of what changed. The media keys control what is playing, such as Music or a video in the browser. The flight-mode key turns Wi-Fi and Bluetooth off and on again.
+**Keys for brightness, sound and media** on a keyboard work by themselves and show a short picture of what changed. The media keys control what is playing, such as Music or a video in the browser. The flight-mode key turns Wi-Fi and Bluetooth off and on again.
 
 ## Keyboard shortcuts
 <!-- pages: shortcuts -->
@@ -144,12 +144,6 @@ Change your **password**, and choose whether the computer asks for it when it st
 ## Power and lock
 <!-- pages: power -->
 Choose after how long the screen turns off, when your password is asked, and what the **power button** does. Holding the button down for a few seconds always switches the computer off. **Super+L** locks the screen at once.
-
-On a computer that can **sleep** you also choose after how long it does that when you do not use it; while music or a film plays it stays awake. *Sleep* is in Compass, the quick panel and the window of the power button too. It always locks first. Asleep it uses very little power and your apps stay open, but other computers cannot reach it.
-
-On a laptop you choose what **closing the lid** does: sleep, lock, or nothing. With another screen connected the computer goes on there and the laptop's own screen turns off, unless you choose *The same as without it*.
-
-With a **battery** the page starts with how full it is and how long it lasts, and the **power mode**: *Power saver* makes the battery last longer, *Performance* is faster. The top bar shows the battery too, and the quick panel lets you change the mode. You are warned at 20%, 10% and 5%; the last two also come while **Do not disturb** is on. To stop the warnings, turn off *Battery* under Notifications.
 
 A computer without a monitor, used over VNC, has nothing to turn off: its screen stays on and still locks at the chosen time.
 

@@ -104,7 +104,7 @@ Scope {
     }
 
     // ---------- flight mode ----------
-    // Most laptops: the kernel itself switches the radios off at this key, before it gets
+    // Often the kernel itself switches the radios off at this key, before it gets
     // here. So wait a moment, and only switch when nothing changed.
     property real radioChanged: 0
     // For tests: a folder that stands for /sys/class/rfkill; then no radio is ever switched

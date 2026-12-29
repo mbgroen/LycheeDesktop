@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls.Basic as Basic
 import "../../common/qml"
 
 // Page 3 of Pi Lab: small starter projects. Each one says what you need,
@@ -105,6 +106,7 @@ Item {
             contentHeight: listCol.height
             boundsBehavior: Flickable.StopAtBounds
 
+        Basic.ScrollBar.vertical: ScrollLine { flick: listFlick; gap: 1 }
         Column {
             id: listCol
             width: parent.width
@@ -205,6 +207,7 @@ Item {
             clip: true
             contentHeight: body.implicitHeight
             boundsBehavior: Flickable.StopAtBounds
+            Basic.ScrollBar.vertical: ScrollLine { flick: flick; gap: 4 }
             Connections { target: root; function onChosenChanged() { flick.contentY = 0 } }
 
             Column {

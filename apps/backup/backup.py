@@ -285,12 +285,10 @@ class WholeSystem(QObject):
     changed = Signal()
     _checked = Signal("QVariantMap")
 
-    def __init__(self, tasks, disks, computer):
+    def __init__(self, tasks, disks):
         super().__init__()
         self._tasks, self._disks = tasks, disks
-        self._pi = computer["kind"] == "pi"
-        # The kinds lychee-copy accepts: a PC also has disks built in
-        self._kinds = ("usb", "nvme", "sd") if self._pi else ("usb", "nvme", "sd", "ssd", "hdd", "disk")
+        self._kinds = ("usb", "nvme", "sd")          # the kinds lychee-copy accepts
         self._system = {"loading": True, "problem": "", "need": ""}
         self._need = 0
         self._targets = []
@@ -312,11 +310,6 @@ class WholeSystem(QObject):
         """Why this system cannot be copied."""
         return problem and {
             "overlay": helper_problem("overlay"),
-            "bios": _("This computer starts with an old BIOS or in its legacy mode. Only a computer that starts with UEFI can be copied."),
-            "encrypted": _("The disk of this system is encrypted. Such a system cannot be copied yet."),
-            "lvm": _("The disk of this system is divided with LVM. Such a system cannot be copied yet."),
-            "divided": _("Part of this system, such as the home folders, is on a partition of its own. Such a system cannot be copied yet."),
-            "others": _("The disk of this system also has other partitions, perhaps of another system such as Windows. Only a system that has its disk to itself can be copied."),
         }.get(problem, _("This system is set up in a way that cannot be copied."))
 
     @staticmethod
@@ -400,7 +393,7 @@ class WholeSystem(QObject):
                             *(["second"] if second else [])])
 
     def _copy_problem(self, err):
-        if err in ("overlay", "bios", "encrypted", "lvm", "divided", "others", "layout"):
+        if err in ("overlay", "layout"):
             return self._why_not(err)
         return {
             "stopped": _("The copy is stopped."),
@@ -427,7 +420,7 @@ def main():
     start = next((a[2:] for a in sys.argv[1:] if a.startswith("--") and a[2:] in PAGES), "home")
     computer, tasks = Computer(), Tasks()
     disks = Disks(tasks)
-    home, system = HomeFolder(tasks, disks), WholeSystem(tasks, disks, computer.has)
+    home, system = HomeFolder(tasks, disks), WholeSystem(tasks, disks)
     disks.refresh()
     engine = load_window(app, HERE / "qml" / "Main.qml", {
         "theme": Theme(), "computer": computer, "tasks": tasks, "disks": disks, "home": home, "system": system, "startPage": start,

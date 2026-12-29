@@ -15,7 +15,7 @@
 # (not for the documentation):  DOCS_LANGUAGE=de_DE tools/docs-shots.sh settings setup
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
-ALL="desktop desktop-icons files terminal compass compass-search calendar quick-panel quick-computer quick-power battery settings-battery settings-sleep settings-input keys themes dark high-contrast lock-screen login setup
+ALL="desktop desktop-icons files terminal compass compass-search calendar quick-panel quick-computer quick-power settings-input keys themes dark high-contrast lock-screen login setup
      market market-updates pi-lab pi-lab-projects music backup backup-system drives drives-format
      settings settings-appearance settings-screens settings-theme-editor settings-power settings-notifications settings-sound settings-bluetooth settings-accessibility
      settings-region settings-defaults settings-boot settings-performance settings-network settings-wifi settings-vpn settings-firewall settings-access settings-printers settings-users
@@ -27,7 +27,6 @@ shots="$(echo $(for name in "$@"; do if [ "$name" = help-pictures ]; then echo $
 
 there="$(pi 'mktemp -d /tmp/lychee-docs.XXXXXX')"
 pi "mkdir -p $there/code $there/out"
-rsync -az -e "ssh ${SSH_OPTS[*]}" "$TOOLS_DIR/battery/" "$PI:$there/battery/"
 for dir in shell session branding themes apps; do
     rsync -az -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/$dir/" "$PI:$there/code/$dir/"
 done
@@ -175,28 +174,10 @@ pkill_test() {
 pkill_test "qs -p $code/shell"; pkill_test swayidle
 kill $labwc; wait $labwc 2>/dev/null
 
-# The battery, on a pretend laptop: the quick panel and the page Power and lock
-if wanted settings-sleep; then      # on a pretend laptop, the end of the page Power and lock
-    ( export LYCHEE_COMPUTER=laptop; headless $code/session/labwc; sleep 8
-      app settings-sleep 6 python3 -B $there/docs-settings.py $code power end
-      pkill_test "qs -p $code/shell"; pkill_test swayidle; kill $labwc; wait $labwc 2>/dev/null )
-fi
-if wanted battery || wanted settings-battery; then
-    (
-        export LYCHEE_COMPUTER=laptop LYCHEE_BATTERY="64 discharging 7800" LYCHEE_BACKLIGHT_DIR=$there/none PATH=$there/battery:$PATH
-        headless $code/session/labwc
-        sleep 8
-        app settings-battery 6 python3 -B $there/docs-settings.py $code power
-        if wanted battery; then ipc quickpanel open; sleep 3; grab battery; ipc quickpanel close; fi
-        pkill_test "qs -p $code/shell"; pkill_test swayidle
-        kill $labwc; wait $labwc 2>/dev/null
-    )
-fi
-
-# The keys of a laptop, and the touchpad in Mouse and keyboard, on a pretend laptop
+# The media keys, and the touchpad in Mouse and keyboard
 if wanted settings-input || wanted keys; then
     (
-        export LYCHEE_COMPUTER=laptop LYCHEE_BACKLIGHT_DIR=$there/backlight
+        export LYCHEE_COMPUTER=pi5-display LYCHEE_BACKLIGHT_DIR=$there/backlight
         mkdir -p $there/backlight/screen; echo 100 > $there/backlight/screen/max_brightness; echo 65 > $there/backlight/screen/brightness
         headless $code/session/labwc
         sleep 8

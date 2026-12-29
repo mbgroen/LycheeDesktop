@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls.Basic as Basic
 import "../../common/qml"
 
 // One app in full: what it is, a picture, and Install, Open or Remove.
@@ -13,6 +14,7 @@ Flickable {
     clip: true
     boundsBehavior: Flickable.StopAtBounds
 
+    Basic.ScrollBar.vertical: ScrollLine { flick: page; gap: 4 }
     Column {
         id: body
         x: 8

@@ -39,7 +39,7 @@ put(boot + "/pieeprom.upd", "x")
 with open(source + "/home/anna/big", "wb") as f:
     f.write(os.urandom(150 * 1000 ** 2))
 
-ENV = dict(os.environ, LYCHEE_COPY_TEST="1", LYCHEE_COPY_AS="pi", LYCHEE_COPY_SOURCE=source, LYCHEE_COPY_BOOT=boot)
+ENV = dict(os.environ, LYCHEE_COPY_TEST="1", LYCHEE_COPY_SOURCE=source, LYCHEE_COPY_BOOT=boot)
 def start(path, seq, env=ENV):
     return subprocess.Popen([sys.executable, "-B", HELPER, path, str(seq)], env=env, text=True,
                             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -65,7 +65,7 @@ try:
     # What must never be erased. These run the real check, which stops before anything is written.
     sys.dont_write_bytecode = True
     from importlib.machinery import SourceFileLoader
-    os.environ.update(LYCHEE_COPY_TEST="1", LYCHEE_COPY_AS="pi")
+    os.environ.update(LYCHEE_COPY_TEST="1")
     helper = SourceFileLoader("helper", HELPER).load_module()
     def refused(path, number):
         try:

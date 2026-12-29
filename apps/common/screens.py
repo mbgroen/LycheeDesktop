@@ -30,9 +30,7 @@ STORE = CONFIG / "screens.json"
 MAIN = CONFIG / "main-screen"                               # the shell watches it (ShellState.qml)
 KANSHI = Path.home() / ".config" / "kanshi" / "config"
 RUNTIME = Path(os.environ.get("XDG_RUNTIME_DIR", "/nonexistent"))
-LID = RUNTIME / "lychee-lid-screen.json"                    # session/lychee-lid-screen: off because the lid is closed
 TRIAL = RUNTIME / "lychee-screens-trial"                    # Settings waits for "Keep"
-STALE = RUNTIME / "lychee-kanshi-stale"                     # kanshi has not read its new settings yet
 
 SCALES = (1, 1.25, 1.5, 2)
 TURNED = ("90", "270", "flipped-90", "flipped-270")
@@ -46,7 +44,7 @@ def is_virtual(name):
 
 
 def is_own(name):
-    """The computer's own screen: in the lid of a laptop, or a touch display on a Raspberry Pi."""
+    """The computer's own screen: a touch display on a Raspberry Pi."""
     return re.match(r"(eDP|LVDS|DSI)-", name) is not None
 
 
@@ -108,27 +106,6 @@ def look():
 
 def key_of(screens):
     return " + ".join(sorted(s["id"] for s in screens))
-
-
-def lid_off(screens):
-    """The names of the screens that are off only because the lid is closed."""
-    try:
-        names = {o["name"] for o in json.loads(LID.read_text())}
-    except (OSError, ValueError, KeyError, TypeError):
-        return set()
-    off = {s["name"] for s in screens if not s["on"] and s["name"] in names}
-    return off if any(s["on"] for s in screens) else set()
-
-
-def as_open(screens):
-    """The screens as they are with the lid open: what is kept, also when Settings is used
-    with the lid closed."""
-    off = lid_off(screens)
-    if not off:
-        return screens
-    was = {s["name"]: s for s in understand(json.loads(LID.read_text()))}
-    return [{**s, **{k: was[s["name"]][k] for k in ("on", "mode", "scale", "transform", "x", "y")}}
-            if s["name"] in off else s for s in screens]
 
 
 # ---- choosing an arrangement ------------------------------------------------------
@@ -318,8 +295,6 @@ def keep(screens, main=None):
     """Remembers how the screens are now, for the next time this set is connected."""
     if not any(s["on"] for s in screens):
         return
-    lid = bool(lid_off(screens))
-    screens = as_open(screens)
     store = read_store()
     key = key_of(screens)
     before = store["sets"].pop(key, {})          # the newest last
@@ -335,24 +310,16 @@ def keep(screens, main=None):
     store["old"].pop(old_key(screens), None)
     write(STORE, json.dumps(store, indent=2))
     write(KANSHI, kanshi_settings(store))
-    # kanshi would turn the screen in the closed lid on again: it reads this when the lid opens
-    reload_kanshi(later=lid)
+    reload_kanshi()
 
 
 def old_key(screens):
     return ",".join(sorted(s["name"] for s in screens))
 
 
-def reload_kanshi(later=False):
+def reload_kanshi():
     """kanshi reads its settings again, or starts when it was not running. Only the one of
     this desktop: a test has its own."""
-    try:
-        if later:
-            STALE.touch()
-            return
-        STALE.unlink(missing_ok=True)
-    except OSError:
-        pass
     mine = {k: os.environ.get(k, "") for k in ("XDG_RUNTIME_DIR", "WAYLAND_DISPLAY")}
     found = False
     for comm in Path("/proc").glob("[0-9]*/comm"):
@@ -442,31 +409,23 @@ def settle():
         return
     store = read_store()
     wanted, main, new = arrange(screens, store)
-    off = lid_off(screens)
-    lit = [s for s in wanted if s["name"] not in off]
-    if not any(s["on"] for s in lit):            # kept as off, but the lid closed over the other one
-        lit = [{**s, "on": True} for s in lit]
-    put(lit)
+    if not any(s["on"] for s in wanted):         # never without a picture
+        wanted = [{**s, "on": True} for s in wanted]
+    put(wanted)
     if len(screens) > 1:
         set_main(main)
     if new:
         now = look()
         if key_of(now) == key_of(screens):       # nothing came or went in the meantime
             keep(now, main)
-    elif STALE.exists() and not off:
-        reload_kanshi()
 
 
 def login():
-    """The login screen: sharp, and never only on the screen in a closed lid."""
+    """The login screen: sharp, side by side."""
     screens = look()
     if not screens or all(s["virtual"] for s in screens):
         return
     wanted = side_by_side([fresh(s) for s in screens])
-    if any(not s["own"] and not s["virtual"] for s in wanted) and lid_closed():
-        wanted = [{**s, "on": False} if s["own"] else s for s in wanted]
-        x = min(s["x"] for s in wanted if s["on"])
-        wanted = [{**s, "x": s["x"] - x} if s["on"] else s for s in wanted]
     put(wanted)
 
 
@@ -477,15 +436,6 @@ def follow(app):
     later.timeout.connect(lambda: QProcess.startDetached(sys.executable, ["-B", __file__, "login"]))
     app.screenAdded.connect(lambda _screen: later.start())
     app.screenRemoved.connect(lambda _screen: later.start())
-
-
-def lid_closed():
-    try:
-        done = subprocess.run(["busctl", "get-property", "org.freedesktop.login1", "/org/freedesktop/login1",
-                               "org.freedesktop.login1.Manager", "LidClosed"], capture_output=True, text=True, timeout=3)
-        return done.stdout.strip() == "b true"
-    except (OSError, subprocess.SubprocessError):
-        return False
 
 
 # ---- the key for screens ------------------------------------------------------------
@@ -519,9 +469,8 @@ def ways(screens, store):
 def following():
     """What the key for screens does. {"kind", "screen"}; kind "one" when there is one screen."""
     screens = look()
-    off = lid_off(screens)
     # A virtual one is not in the way of real ones, and labwc stops when it is turned off and on
-    here = [s for s in screens if s["name"] not in off and not s["virtual"]]
+    here = [s for s in screens if not s["virtual"]]
     if len(here) < 2:
         return {"kind": "one", "screen": ""}
     every, now = ways(here, read_store())

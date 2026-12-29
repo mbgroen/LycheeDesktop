@@ -32,5 +32,4 @@ work/
 
 # Test Pi settings and screenshots
 tools/pi.env
-tools/pc.env
 shots/

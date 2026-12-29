@@ -105,8 +105,8 @@ def ssh_ports():
 
 
 def vnc_ports():
-    # wayvnc: Raspberry Pi OS; lychee-vnc: a PC; the last: RealVNC, of older systems
-    if not is_on("wayvnc.service", "lychee-vnc.service", "vncserver-x11-serviced.service"):
+    # wayvnc: Raspberry Pi OS; the last: RealVNC, of older systems
+    if not is_on("wayvnc.service", "vncserver-x11-serviced.service"):
         return []
     try:
         config = Path("/etc/wayvnc/config").read_text(errors="replace")

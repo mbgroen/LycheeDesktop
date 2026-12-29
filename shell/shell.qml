@@ -72,18 +72,6 @@ ShellRoot {
         }
     }
 
-    // The battery. For testing without one (on a computer that has a battery, or with
-    // LYCHEE_COMPUTER=laptop):  qs -p <folder> ipc call battery simulate "8 discharging 1200"    ("" = real)
-    IpcHandler {
-        target: "battery"
-        function simulate(value: string): string { Battery.simulated = value; return status(); }
-        function status(): string {
-            return !Battery.available ? "no battery" : Battery.percent + "% " + Battery.state + " | " + Battery.status
-                + " | " + (Battery.profiles.join(" ") || "no profiles") + " | " + Battery.profile;
-        }
-        function profile(name: string): void { Battery.setProfile(name); }
-    }
-
     Compass { id: compass; screen: ShellState.mainScreen }
     QuickPanel { id: quick; screen: ShellState.mainScreen }
     CalendarPanel { screen: ShellState.mainScreen }
@@ -91,7 +79,7 @@ ShellRoot {
     LockScreen {}
     Drives {}
     Windows {}
-    LaptopKeys { id: keys }
+    MediaKeys { id: keys }
     Screens { keys: keys }
     PowerDialog { screen: ShellState.mainScreen }
 

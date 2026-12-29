@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls.Basic as Basic
 import QtQuick.Window
 
 // The switches for I²C, SPI, serial and 1-Wire, with a bar to restart the Pi
@@ -20,6 +21,7 @@ Item {
         anchors.bottom: bar.top
         anchors.bottomMargin: 8
         clip: true
+        Basic.ScrollBar.vertical: ScrollLine { flick: list; gap: 4 }
         contentHeight: switches.implicitHeight
         boundsBehavior: Flickable.StopAtBounds
         // The keyboard can reach a switch that is scrolled out of sight

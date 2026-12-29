@@ -1,7 +1,6 @@
 #!/bin/sh
 # Builds the Debian packages lychee-desktop, lychee-pi (what only a Raspberry Pi needs,
-# see pi.files), lychee-pc (what only a PC needs, see pc.files) and lychee-apps (the
-# basic apps) from this repository.
+# see pi.files) and lychee-apps (the basic apps) from this repository.
 # Runs on Debian or Raspberry Pi OS (it needs dpkg-deb and visudo):
 #
 #   packaging/build.sh <version> [output folder]
@@ -25,9 +24,7 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 root="$work/root"
 pi="$work/pi"
-pc="$work/pc"
 pi_files="$(grep -v '^#' "$src/packaging/pi.files")"
-pc_files="$(grep -v '^#' "$src/packaging/pc.files")"
 share="$root/usr/share/lychee"
 
 # The shell, themes, apps and session settings
@@ -42,7 +39,7 @@ rm -f "$share"/session/*.sudoers "$share"/session/*.pam
 install -D -m 755 "$src/session/lychee-session" "$root/usr/bin/lychee-session"
 
 # Helpers that run as root, only through the sudo rules below
-for helper in lychee-access lychee-time lychee-interface lychee-system lychee-packages lychee-printers lychee-users lychee-share lychee-firewall lychee-vpn lychee-backup lychee-boot lychee-bootconfig lychee-copy lychee-setup lychee-wifi-join lychee-firstnet lychee-keys lychee-netmove lychee-config lychee-vnc lychee-graphics; do
+for helper in lychee-access lychee-time lychee-interface lychee-system lychee-packages lychee-printers lychee-users lychee-share lychee-firewall lychee-vpn lychee-backup lychee-boot lychee-bootconfig lychee-copy lychee-setup lychee-wifi-join lychee-firstnet lychee-keys; do
     install -D -m 755 "$src/session/$helper" "$root/usr/libexec/lychee/$helper"
 done
 sudo_rules() {   # sudo_rules <file> <package's name> <sudoers of the helpers…>
@@ -92,21 +89,6 @@ for unit in mpris-proxy xdg-document-portal; do
 done
 install -D -m 644 "$src/session/lychee-stop-printers.conf" "$root/usr/lib/systemd/system/cups-browsed.service.d/lychee-stop.conf"
 rm -f "$share/session/lychee-stop.conf" "$share/session/lychee-stop-printers.conf"
-
-# VNC on a PC (Settings → Remote access turns it on)
-install -D -m 644 "$src/session/lychee-vnc.service" "$pc/usr/lib/systemd/system/lychee-vnc.service"
-install -D -m 644 "$src/session/lychee-vnc.sysusers" "$pc/usr/lib/sysusers.d/lychee-vnc.conf"
-rm -f "$share/session/lychee-vnc.service" "$share/session/lychee-vnc.sysusers"
-
-# The start menu and the picture while a PC starts (made by tools/boot-look.sh)
-mkdir -p "$pc/usr/share/grub/themes/lychee" "$pc/usr/share/plymouth/themes/lychee"
-install -m 644 "$src"/boot/grub/*.png "$src"/boot/grub/*.pf2 "$src/boot/grub/theme.txt" "$pc/usr/share/grub/themes/lychee/"
-install -m 644 "$src"/boot/plymouth/lychee.* "$src"/boot/plymouth/*.png "$pc/usr/share/plymouth/themes/lychee/"
-install -m 644 "$src/boot/plymouth/plymouthd.defaults" "$pc/usr/share/plymouth/"
-install -D -m 644 "$src/boot/grub/lychee.cfg" "$pc/etc/default/grub.d/lychee.cfg"
-install -D -m 755 "$src/boot/grub/06_lychee" "$pc/etc/grub.d/06_lychee"
-install -D -m 644 "$src/boot/console/issue" "$pc/usr/share/lychee/issue"
-install -D -m 644 "$src/boot/console/10-lychee.conf" "$pc/usr/lib/systemd/system/getty@.service.d/10-lychee.conf"
 
 # Automatic updates (Market, Updates turns them on)
 for unit in lychee-update.service lychee-update.timer; do
@@ -163,7 +145,7 @@ License: GPL-3+
  version 3 can be found in /usr/share/common-licenses/GPL-3.
 EOF
 
-# What only a Raspberry Pi or only a PC needs moves to lychee-pi or lychee-pc
+# What only a Raspberry Pi needs moves to lychee-pi
 move() { mkdir -p "$1/$(dirname "$2")"; mv "$root/$2" "$1/$2"; }
 split() {   # split <folder of the package> <its files…>
     to="$1"; shift
@@ -177,13 +159,10 @@ split() {   # split <folder of the package> <its files…>
 }
 # shellcheck disable=SC2086   # lists of files
 split "$pi" $pi_files
-# shellcheck disable=SC2086
-split "$pc" $pc_files
 install -D -m 644 "$root/usr/share/doc/lychee-desktop/copyright" "$pi/usr/share/doc/lychee-pi/copyright"
-install -D -m 644 "$root/usr/share/doc/lychee-desktop/copyright" "$pc/usr/share/doc/lychee-pc/copyright"
 
 # Nobody but root may change what is installed
-for tree in "$root" "$pi" "$pc"; do
+for tree in "$root" "$pi"; do
     chmod -R go-w "$tree"
     find "$tree" -type d -exec chmod 755 {} +
     [ ! -d "$tree/etc/sudoers.d" ] || chmod 440 "$tree"/etc/sudoers.d/*
@@ -209,13 +188,6 @@ pack "$root" lychee-desktop
 control "$pi" pi.control.in
 conffiles "$pi"
 pack "$pi" lychee-pi
-
-control "$pc" pc.control.in
-conffiles "$pc"
-for script in preinst postinst postrm; do
-    install -m 755 "$src/packaging/pc.maintscript" "$pc/DEBIAN/$script"
-done
-pack "$pc" lychee-pc
 
 # The metapackage of the basic apps: only its control file and the copyright
 apps="$work/apps"

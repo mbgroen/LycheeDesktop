@@ -1,6 +1,0 @@
-# What only a PC needs: build.sh puts it in the package lychee-pc instead of
-# lychee-desktop, the way pi.files does it for lychee-pi.
-session/lychee-netmove
-session/lychee-config
-session/lychee-vnc
-session/lychee-graphics

@@ -12,7 +12,7 @@
 #    The Pi joins that network, and the file is removed (it holds a password).
 #
 # 2. The Pi's own Wi-Fi network: with no network after a minute, the Pi opens
-#    "Lychee-Setup" with the password "lychee-setup". Join it with a laptop,
+#    "Lychee-Setup" with the password "lychee-setup". Join it with a computer,
 #    tablet or phone and open VNC at 10.42.0.1. Setup's Wi-Fi step then joins your own network, which
 #    closes this one (one Wi-Fi chip does one thing at a time); should that
 #    fail, the Pi's own network comes back.
@@ -91,7 +91,7 @@ open_hotspot() {
     say "opening the Wi-Fi network $ssid"
     run nmcli connection delete "$HOTSPOT" >/dev/null 2>&1
     # Channel 6: without a Wi-Fi country (a new card) the chip would pick channel
-    # 13, which many phones and laptops (iPhones, Macs) do not show
+    # 13, which many phones and other computers (iPhones, Macs) do not show
     run nmcli device wifi hotspot ifname wlan0 con-name "$HOTSPOT" ssid "$ssid" band bg channel 6 password "$PASSWORD" >/dev/null || return 1
     run nmcli connection modify "$HOTSPOT" connection.autoconnect no
     [ "$dry" = 1 ] || echo "$ssid $PASSWORD" > "$STATE"

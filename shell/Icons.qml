@@ -48,7 +48,6 @@ Singleton {
     readonly property string volumeHigh: "M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"
     readonly property string volumeOff: "M4 10v4h4l5 4V6L8 10zM16 10l4 4M20 10l-4 4"
     readonly property string moon: "M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"
-    readonly property string sleep: "M4 6h7l-7 8h7M14 12h6l-6 7h6"
     // A shield with a keyhole: a VPN is connected
     readonly property string shield: "M12 3l7.5 2.5V11c0 4.7-3.1 8.3-7.5 10-4.4-1.7-7.5-5.3-7.5-10V5.5zM12 10.5v3.5"
     readonly property string lock: "M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z"
@@ -61,7 +60,6 @@ Singleton {
     readonly property string swap: "M7 7h12l-3-3M17 17H5l3 3"
     readonly property string warning: "M12 4L21.5 20H2.5zM12 10v4.5M12 17.2v.3"
     readonly property string fan: "M12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4M12 10c-1-3 0-6 3-6s2.5 4-1 6.5M14 12c3-1 6 0 6 3s-4 2.5-6.5-1M12 14c1 3 0 6-3 6s-2.5-4 1-6.5M10 12c-3 1-6 0-6-3s4-2.5 6.5 1"
-    readonly property string battery: "M4 7.5h13a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 15V9A1.5 1.5 0 0 1 4 7.5zM21.5 10.5v3"
     readonly property string bolt: "M13 3L5 14h6l-1 7 8-11h-6z"
     readonly property string gauge: "M4 17a8 8 0 1 1 16 0M12 17l4-5"
     readonly property string check: "M5 12.5l4.5 4.5L19 7"
@@ -78,7 +76,7 @@ Singleton {
     // Sun: bright and dim, for the brightness of the screen
     readonly property string sun: "M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
     readonly property string sunDim: "M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6M12 4.5v.01M12 19.5v.01M4.5 12h.01M19.5 12h.01M6.7 6.7h.01M17.3 17.3h.01M6.7 17.3h.01M17.3 6.7h.01"
-    // The keys of a laptop (LaptopKeys.qml)
+    // The media keys of a keyboard (MediaKeys.qml)
     readonly property string playing: "M8 5l11 7-11 7z"
     readonly property string paused: "M9 5v14M15 5v14"
     readonly property string stopped: "M7 7h10v10H7z"
