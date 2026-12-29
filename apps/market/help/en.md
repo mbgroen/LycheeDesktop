@@ -43,6 +43,8 @@ For those who want it: turn on **Advanced** at the bottom left to search every p
 <!-- pages: sources -->
 Under **Advanced** too, **Software sources** shows where software and updates come from. The ones Lychee needs say **Required**; the others you can turn off.
 
+**Options**, at Debian and Raspberry Pi, turns parts of those sources on or off: additional software, updates in between, test updates and source code. Each one says what it is for. With **Source code** on, `apt source name` in the Terminal fetches the source code of a package. What every Pi needs is always on.
+
 Some makers have a source of their own, so their app gets updates too:
 
 1. Look on the maker's website for how to install it on **Debian**, and copy the lines for the terminal.

@@ -130,5 +130,18 @@
   "%1 is added.": "%1 se ha añadido.",
   "%1 is turned on.": "%1 está activada.",
   "%1 is turned off.": "%1 está desactivada.",
-  "This source could not be changed: %1": "No se ha podido cambiar esta fuente: %1"
+  "This source could not be changed: %1": "No se ha podido cambiar esta fuente: %1",
+  "Additional software (%1)": "Software adicional (%1)",
+  "Free software that needs software with a limited licence.": "Software libre que necesita software con licencia limitada.",
+  "Software with a limited licence (%1)": "Software con licencia limitada (%1)",
+  "It costs nothing, but its makers do not allow everything.": "No cuesta nada, pero sus creadores no lo permiten todo.",
+  "Updates in between (%1)": "Actualizaciones intermedias (%1)",
+  "Fixes that do not wait for the next version of Debian. Better leave this on.": "Correcciones que no esperan a la próxima versión de Debian. Es mejor dejarlo activado.",
+  "Test updates (%1)": "Actualizaciones de prueba (%1)",
+  "They are still being tested and can contain mistakes. Only for who wants to help testing.": "Aún se están probando y pueden contener errores. Solo para quien quiera ayudar a probar.",
+  "Source code (%1)": "Código fuente (%1)",
+  "To build software yourself, with “apt source” in the Terminal. Looking for updates takes a little longer.": "Para compilar software tú mismo, con «apt source» en el Terminal. Buscar actualizaciones tarda un poco más.",
+  "Options": "Opciones",
+  "Fewer options": "Menos opciones",
+  "Always on: %1": "Siempre activado: %1"
 }

@@ -27,12 +27,13 @@ market.Market._lists_old = lambda self: False
 market.Path.home = classmethod(lambda cls: cls("/tmp/nobody"))
 if sources:
     market.sources.read_sources = lambda: [
-        {"file": name, "name": name, "address": address, "suites": suites, "on": on, "keep": keep, "own": own}
+        {"options": [{"key": "source", "word": "deb-src", "on": False}] if name in ("Debian", "Debian Backports", "Raspberry Pi") else [],
+         "always": "trixie, main", "file": name, "name": name, "address": address, "suites": suites, "on": on, "keep": keep, "own": own}
         for name, address, suites, on, keep, own in (
             ("Debian", "deb.debian.org/debian", "trixie, trixie-updates, trixie-security", True, True, False),
             ("Lychee Desktop", "mbgroen.github.io/LycheeDesktop/apt", "trixie", True, True, False),
             ("Raspberry Pi", "archive.raspberrypi.com/debian", "trixie", True, True, False),
-            ("Debian Backports", "deb.debian.org/debian", "trixie-backports", False, False, False),
+            ("Debian Backports", "deb.debian.org/debian", "trixie-backports", True, True, False),
             ("Star Map", "example.org/apt", "stable", True, False, True))]
 if file:
     icon = "/tmp/star-map.svg"

@@ -30,11 +30,13 @@ from PySide6.QtCore import QEvent, QTimer, Qt  # noqa: E402
 from PySide6.QtGui import QAccessible, QGuiApplication, QKeyEvent  # noqa: E402
 
 row = lambda file, name, address, suites, on=True, keep=False, own=False: {
-    "file": file, "name": name, "address": address, "suites": suites, "on": on, "keep": keep, "own": own}
+    "file": file, "name": name, "address": address, "suites": suites, "on": on, "keep": keep, "own": own,
+    "options": [{"key": "contrib", "word": "contrib", "on": True}, {"key": "source", "word": "deb-src", "on": False}] if name == "Debian" else [],
+    "always": "trixie, main"}
 ROWS = [row("debian.sources", "Debian", "deb.debian.org/debian", "trixie, trixie-updates, trixie-security", keep=True),
         row("lychee.sources", "Lychee Desktop", "mbgroen.github.io/LycheeDesktop/apt", "trixie", keep=True),
         row("raspi.sources", "Raspberry Pi", "archive.raspberrypi.com/debian", "trixie", keep=True),
-        row("debian-backports.sources", "Debian Backports", "deb.debian.org/debian", "trixie-backports"),
+        row("other.sources", "Other Shop", "example.net/apt", "stable"),
         row("market-example.sources", "Star Shop", "example.org/apt", "stable", own=True)]
 market.sources.read_sources = lambda: ROWS
 SOURCE = json.dumps({"uri": "https://example.com/apt"})
@@ -103,7 +105,7 @@ def steps(shop, window):
     yield shot("list")
 
     say.clear()
-    click(named("Debian Backports"))
+    click(named("Other Shop"))
     check("turning off asks for the password", (named("Your password") is not None, asked()), (True, ""))
     yield shot("off")
     say.clear()
@@ -117,12 +119,30 @@ def steps(shop, window):
     type_text("right")
     press(window, Qt.Key.Key_Return)
     yield lambda: say
-    check("off", (say, asked()), ([("done", t("%1 is turned off.").replace("%1", "Debian Backports"))], "source off debian-backports.sources"))
+    check("off", (say, asked()), ([("done", t("%1 is turned off.").replace("%1", "Other Shop"))], "source off other.sources"))
     check("the password field is gone", named("Your password"), None)
     yield lambda: not shop.busy and not shop.refreshing
 
+    check("only Debian has options here", len([i for i in look() if spoken(i).startswith(t("Options"))]), 1)
+    click(next(i for i in look() if spoken(i).startswith(t("Options"))))
+    QGuiApplication.processEvents()
+    code_title = t("Source code (%1)").replace("%1", "deb-src")
+    check("its parts, and what is always on", (code_title in texts(), t("Always on: %1").replace("%1", "trixie, main") in texts()), (True, True))
+    yield shot("options")
+    say.clear()
+    click(next(i for i in look() if spoken(i) == code_title and i.activeFocusOnTab()))
+    check("a part asks for the password too", named("Your password") is not None)
+    named("Your password").forceActiveFocus()
+    type_text("right")
+    press(window, Qt.Key.Key_Return)
+    yield lambda: say
+    check("source code on", (say, asked()), ([("done", t("%1 is turned on.").replace("%1", code_title))], "source set debian.sources source on"))
+    yield lambda: not shop.busy and not shop.refreshing
+    click(next(i for i in look() if spoken(i).startswith(t("Fewer options"))))
+    asked_before = asked()
+
     click(named("Remove"))
-    check("removing asks too", (named("Your password") is not None, asked()), (True, "source off debian-backports.sources"))
+    check("removing asks too", (named("Your password") is not None, asked()), (True, asked_before))
     click(named("Cancel"))
     check("Cancel", named("Your password"), None)
 
@@ -141,7 +161,7 @@ def steps(shop, window):
     press(window, Qt.Key.Key_Return)
     yield lambda: shop.newSource
     check("whose it is, as it is written", "<b>Moon</b> Shop" in texts())
-    check("not yet added", asked(), "source off debian-backports.sources")
+    check("not yet added", asked(), asked_before)
     yield shot("add")
     field = named("Your password")
     bottom = field.mapToScene(field.boundingRect().bottomLeft()).y()

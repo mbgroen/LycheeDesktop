@@ -130,5 +130,18 @@
   "%1 is added.": "%1 er lagt til.",
   "%1 is turned on.": "%1 er slått på.",
   "%1 is turned off.": "%1 er slått av.",
-  "This source could not be changed: %1": "Denne kilden kunne ikke endres: %1"
+  "This source could not be changed: %1": "Denne kilden kunne ikke endres: %1",
+  "Additional software (%1)": "Tilleggsprogramvare (%1)",
+  "Free software that needs software with a limited licence.": "Fri programvare som trenger programvare med begrenset lisens.",
+  "Software with a limited licence (%1)": "Programvare med begrenset lisens (%1)",
+  "It costs nothing, but its makers do not allow everything.": "Den koster ingenting, men utgiverne tillater ikke alt.",
+  "Updates in between (%1)": "Oppdateringer innimellom (%1)",
+  "Fixes that do not wait for the next version of Debian. Better leave this on.": "Rettelser som ikke venter på neste versjon av Debian. La helst dette stå på.",
+  "Test updates (%1)": "Testoppdateringer (%1)",
+  "They are still being tested and can contain mistakes. Only for who wants to help testing.": "De er fortsatt under testing og kan inneholde feil. Bare for dem som vil hjelpe til med å teste.",
+  "Source code (%1)": "Kildekode (%1)",
+  "To build software yourself, with “apt source” in the Terminal. Looking for updates takes a little longer.": "For å bygge programvare selv, med «apt source» i Terminal. Det tar litt lengre tid å se etter oppdateringer.",
+  "Options": "Alternativer",
+  "Fewer options": "Færre alternativer",
+  "Always on: %1": "Alltid på: %1"
 }

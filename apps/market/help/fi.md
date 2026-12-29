@@ -43,6 +43,8 @@ Halutessasi ota vasemmasta alakulmasta käyttöön **Lisäasetukset** hakeaksesi
 <!-- pages: sources -->
 Myös **Lisäasetukset**-kytkimen takana: **Ohjelmistolähteet** näyttää, mistä ohjelmistot ja päivitykset tulevat. Lycheen tarvitsemien kohdalla lukee **Tarvitaan**; muut voi poistaa käytöstä.
 
+**Valinnat** Debianin ja Raspberry Pin kohdalla ottaa näiden lähteiden osia käyttöön tai poistaa ne käytöstä: lisäohjelmistot, välipäivitykset, testipäivitykset ja lähdekoodi. Jokaisen kohdalla lukee, mihin se on. Kun **Lähdekoodi** on käytössä, `apt source nimi` hakee päätteessä paketin lähdekoodin. Se, mitä jokainen Pi tarvitsee, on aina käytössä.
+
 Joillakin tekijöillä on oma lähde, jotta heidän sovelluksensa saa myös päivityksiä:
 
 1. Etsi tekijän verkkosivustolta, miten sovellus asennetaan **Debianiin**, ja kopioi päätteen rivit.

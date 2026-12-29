@@ -43,6 +43,8 @@ Wer möchte, schaltet unten links **Erweitert** ein und durchsucht jedes Paket, 
 <!-- pages: sources -->
 Auch unter **Erweitert**: **Softwarequellen** zeigt, woher Software und Updates kommen. Bei denen, die Lychee braucht, steht **Erforderlich**; die anderen können Sie ausschalten.
 
+Mit **Optionen**, bei Debian und Raspberry Pi, schalten Sie Teile dieser Quellen ein oder aus: zusätzliche Software, Zwischenupdates, Testupdates und Quellcode. Bei jedem steht, wofür er ist. Ist **Quellcode** an, holt `apt source name` im Terminal den Quellcode eines Pakets. Was jeder Pi braucht, ist immer an.
+
 Manche Hersteller haben eine eigene Quelle, damit ihre App auch Updates bekommt:
 
 1. Suchen Sie auf der Website des Herstellers, wie man die App unter **Debian** installiert, und kopieren Sie die Zeilen für das Terminal.

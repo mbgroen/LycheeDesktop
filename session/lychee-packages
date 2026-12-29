@@ -12,6 +12,9 @@ Runs as root via sudo (see lychee-packages.sudoers) and checks every value.
                                          "components" and "key". Its packages can change everything too:
                                          no sudo rule for "source" either
     lychee-packages source on|off FILE   use this source or not (a file in /etc/apt/sources.list.d)
+    lychee-packages source set FILE OPTION on|off
+                                         a part of the source of Debian or Raspberry Pi: contrib, non-free,
+                                         updates, proposed, beta or source (code); see OPTIONS
     lychee-packages source remove FILE   delete one that was added here
     lychee-packages upgrade              install all updates (never removes anything)
     lychee-packages update NAME...       update only these installed packages (and what
@@ -46,7 +49,18 @@ APT = ["apt-get", "-y", "-q",
 UPGRADE = ["upgrade", "--with-new-pkgs"]
 TIMER = "lychee-update.timer"
 SOURCES = "/etc/apt/sources.list.d"
-BASE = {"debian.sources", "raspi.sources", "lychee.sources"}    # never without these (also in Market's sources.py)
+# Never without these: Quickshell comes from backports (also in Market's sources.py)
+BASE = {"debian.sources", "debian-backports.sources", "raspi.sources", "lychee.sources"}
+# What can be turned on and off in them, the same as in sources.py: a word in a field of the file.
+# %s is the name of the Debian version; a word with it only goes where that version itself is.
+OPTIONS = {
+    "debian.sources": {"contrib": ("Components", "contrib"), "non-free": ("Components", "non-free"),
+                       "updates": ("Suites", "%s-updates"), "proposed": ("Suites", "%s-proposed-updates"),
+                       "source": ("Types", "deb-src")},
+    "debian-backports.sources": {"contrib": ("Components", "contrib"), "non-free": ("Components", "non-free"),
+                                 "source": ("Types", "deb-src")},
+    "raspi.sources": {"beta": ("Components", "beta"), "source": ("Types", "deb-src")},
+}
 SOURCE_FILE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,150}\.(sources|list)$")
 ADDRESS = re.compile(r"https?://[A-Za-z0-9.-]+(:\d{1,5})?(/[A-Za-z0-9._~%+/-]*)?")
 SUITE = re.compile(r"\./|[A-Za-z0-9][A-Za-z0-9._+/-]{0,99}")
@@ -205,7 +219,7 @@ def change_source(action, name):
         fail("Not a source of software.")
     path = f"{SOURCES}/{name}"
     off = path + ".disabled"
-    if name in BASE:
+    if name in BASE and action != "on":       # 3.7.0 could still turn backports off
         fail("Lychee Desktop needs this source.")
     if not os.path.isfile(path) and not os.path.isfile(off):
         fail("There is no such source.")
@@ -236,6 +250,75 @@ def change_source(action, name):
                 with open(path, "w") as f:
                     f.write(before)
             fail(problem, 1)
+
+
+def codename():
+    with open("/etc/os-release") as f:
+        found = re.search(r"^VERSION_CODENAME=\"?([a-z]+)\"?$", f.read(), re.M)
+    if not found:
+        fail("The name of this Debian version is not known.")
+    return found[1]
+
+
+def with_word(text, field, word, on, beside=""):
+    """The text of a .sources file with this word in (or out of) a field of every source in it, or only of those
+    that have the word beside there. None when a field is written in a way we do not change."""
+    lines = text.splitlines()
+    done = False
+    for i, line in enumerate(lines):
+        entry = re.match(rf"({field}:)\s*(.*)$", line, re.I)
+        if not entry:
+            continue
+        words = entry[2].split()
+        if not words or lines[i + 1:i + 2] and lines[i + 1][:1] in (" ", "\t"):     # it goes on on the next line
+            return None
+        if beside and beside not in words:
+            continue
+        done = True
+        if on and word not in words:
+            words.append(word)
+        elif not on:
+            words = [w for w in words if w != word]
+        if not words:
+            return None
+        lines[i] = f"{entry[1]} {' '.join(words)}"
+    return "\n".join(lines) + "\n" if done else None
+
+
+def write_source(path, text):
+    """Replaces the file in one go: apt never sees half of it."""
+    new = f"/etc/apt/{os.path.basename(path)}.new"
+    with open(new, "w") as f:
+        f.write(text)
+    os.chmod(new, 0o644)
+    os.replace(new, path)
+
+
+def set_option(name, option, on):
+    if option not in OPTIONS.get(name, {}):
+        fail("Not an option of this source.")
+    path = f"{SOURCES}/{name}"
+    if not os.path.isfile(path):
+        fail("There is no such source.")
+    field, word = OPTIONS[name][option]
+    beside = ""
+    if "%s" in word:
+        beside = codename()
+        word = word % beside
+    with open(path) as f:
+        before = f.read()
+    after = with_word(before, field, word, on, beside)
+    if after is None:
+        fail("This source is written in a way that Market does not change.")
+    if after == before:
+        return
+    if on:
+        say(20, "Fetching the lists of software")
+    write_source(path, after)
+    problem = fetch_source(path) if on else ""      # without a part of it there is nothing to fetch
+    if problem:
+        write_source(path, before)
+        fail(problem, 1)
 
 
 def auto_marked():
@@ -313,6 +396,8 @@ def main():
         add_source()
     elif command == "source" and len(names) == 2 and names[0] in ("on", "off", "remove"):
         change_source(*names)
+    elif command == "source" and len(names) == 4 and names[0] == "set" and names[3] in ("on", "off"):
+        set_option(names[1], names[2], names[3] == "on")
     elif command == "auto" and names in (["on"], ["off"]):
         verb = "enable" if names == ["on"] else "disable"
         out = subprocess.run(["systemctl", verb, "--now", TIMER], capture_output=True, text=True)
