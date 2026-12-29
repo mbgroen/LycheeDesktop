@@ -38,3 +38,16 @@ Alt som kan oppdateres står her: programmene dine, systemet, Lychee Desktop og 
 ## Alle pakker
 <!-- pages: packages -->
 For de som vil: slå på **Avansert** nede til venstre for å søke i alle pakker, også de som ikke er apper, som biblioteker og terminalverktøy. Til daglig bruk trengs det ikke.
+
+## Programvarekilder
+<!-- pages: sources -->
+Også under **Avansert**: **Programvarekilder** viser hvor programvare og oppdateringer kommer fra. Ved dem Lychee trenger, står det **Påkrevd**; de andre kan du slå av.
+
+Noen utgivere har sin egen kilde, slik at appen deres også får oppdateringer:
+
+1. Finn på nettstedet til utgiveren hvordan den installeres på **Debian**, og kopier linjene for terminalen.
+2. Velg **Legg til en kilde…**, lim dem inn og klikk på **Kontroller**. Butikk leser dem bare og kjører ingenting.
+3. Butikk viser hvem sin kilde det er, og hvor mange pakker den har. Skriv passordet ditt og klikk på **Legg til**. Installer deretter appen ved navn.
+
+- Den som driver en kilde, kan endre alt på Pi-en din, også ved hver senere oppdatering. Legg bare til kilder fra utgivere du stoler på.
+- **Fjern** tar bort en kilde du har lagt til her. Det du har installert fra den, blir værende, men får ikke flere oppdateringer.

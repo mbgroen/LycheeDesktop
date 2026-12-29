@@ -8,6 +8,11 @@ Runs as root via sudo (see lychee-packages.sudoers) and checks every value.
     lychee-packages file SHA256          install the package file (.deb) that comes in on stdin, when
                                          it is the one with this checksum. A package can change
                                          everything, so this has no sudo rule: it asks for a password
+    lychee-packages source add           add a source of software: JSON on stdin with "uri", "suite",
+                                         "components" and "key". Its packages can change everything too:
+                                         no sudo rule for "source" either
+    lychee-packages source on|off FILE   use this source or not (a file in /etc/apt/sources.list.d)
+    lychee-packages source remove FILE   delete one that was added here
     lychee-packages upgrade              install all updates (never removes anything)
     lychee-packages update NAME...       update only these installed packages (and what
                                          they need; never removes anything)
@@ -40,6 +45,13 @@ APT = ["apt-get", "-y", "-q",
        "-o", "Dpkg::Options::=--force-confdef", "-o", "Dpkg::Options::=--force-confold"]
 UPGRADE = ["upgrade", "--with-new-pkgs"]
 TIMER = "lychee-update.timer"
+SOURCES = "/etc/apt/sources.list.d"
+BASE = {"debian.sources", "raspi.sources", "lychee.sources"}    # never without these (also in Market's sources.py)
+SOURCE_FILE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,150}\.(sources|list)$")
+ADDRESS = re.compile(r"https?://[A-Za-z0-9.-]+(:\d{1,5})?(/[A-Za-z0-9._~%+/-]*)?")
+SUITE = re.compile(r"\./|[A-Za-z0-9][A-Za-z0-9._+/-]{0,99}")
+COMPONENT = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+/-]{0,99}")
+KEY = re.compile(r"-----BEGIN PGP PUBLIC KEY BLOCK-----\n\n([A-Za-z0-9+/=]{1,64}\n)+-----END PGP PUBLIC KEY BLOCK-----")
 LAST = "/var/lib/lychee/auto-update.json"     # everyone may read it: Market shows it
 
 
@@ -147,6 +159,85 @@ def install_file(checksum):
         run_apt(args, 0, 100)
 
 
+def fetch_source(path):
+    """Fetches the lists of only this source; the reason when it, or apt with it, does not work."""
+    out = subprocess.run(["apt-cache", "policy"], env=ENV, capture_output=True, text=True)
+    if out.returncode == 0:         # all sources can be read together
+        out = subprocess.run(["apt-get", "-q", "-o", "DPkg::Lock::Timeout=120", "-o", f"Dir::Etc::sourcelist={path}",
+                              "-o", "Dir::Etc::sourceparts=/dev/null", "-o", "APT::Get::List-Cleanup=0",
+                              "-o", "APT::Update::Error-Mode=any", "update"], env=ENV, capture_output=True, text=True)
+    lines = [l[3:] for l in out.stderr.splitlines() if l.startswith("E: ")]
+    return "" if out.returncode == 0 else (lines or ["apt-get update failed"])[0]
+
+
+def add_source():
+    try:
+        source = json.loads(sys.stdin.buffer.read(3 << 20))
+        uri, suite, components, key = (source[k] for k in ("uri", "suite", "components", "key"))
+        good = (ADDRESS.fullmatch(uri) and SUITE.fullmatch(suite) and KEY.fullmatch(key) and isinstance(components, list)
+                and len(components) <= 20 and all(COMPONENT.fullmatch(c) for c in components)
+                and suite.endswith("/") != bool(components))
+    except (ValueError, KeyError, TypeError):
+        good = False
+    if not good:
+        fail("Not a source of software.")
+    site = re.sub(r"[^a-z0-9]+", "-", f"{uri.split('://')[1]} {suite}".lower()).strip("-")[:100]
+    path = f"{SOURCES}/market-{site}.sources"
+    if os.path.lexists(path) or os.path.lexists(path + ".disabled"):
+        fail("This source is already there.")
+    processor = subprocess.run(["dpkg", "--print-architecture"], capture_output=True, text=True).stdout.strip()
+    lines = ["Types: deb", f"URIs: {uri}", f"Suites: {suite}"]
+    if components:
+        lines.append("Components: " + " ".join(components))
+    lines += [f"Architectures: {processor}", "Signed-By:"] + [" " + (line or ".") for line in key.splitlines()]
+    say(20, "Fetching the lists of software")
+    with open(path, "x") as f:
+        f.write("\n".join(lines) + "\n")
+    os.chmod(path, 0o644)
+    problem = fetch_source(path)
+    if problem:
+        os.unlink(path)
+        fail(problem, 1)
+
+
+def change_source(action, name):
+    if not SOURCE_FILE.match(name):
+        fail("Not a source of software.")
+    path = f"{SOURCES}/{name}"
+    off = path + ".disabled"
+    if name in BASE:
+        fail("Lychee Desktop needs this source.")
+    if not os.path.isfile(path) and not os.path.isfile(off):
+        fail("There is no such source.")
+    if action == "remove":
+        if not name.startswith("market-"):
+            fail("This source was not added in Market.")
+        for one in (path, off):
+            if os.path.lexists(one):
+                os.unlink(one)
+    elif action == "off":
+        if os.path.isfile(path):
+            os.replace(path, off)
+    else:
+        before = None
+        if not os.path.isfile(path):
+            os.replace(off, path)
+        elif name.endswith(".sources"):     # turned off by a line in it
+            with open(path) as f:
+                before = f.read()
+            with open(path, "w") as f:
+                f.write(re.sub(r"(?mi)^Enabled:.*\n?", "", before))
+        say(20, "Fetching the lists of software")
+        problem = fetch_source(path)
+        if problem:
+            if before is None:
+                os.replace(path, off)
+            else:
+                with open(path, "w") as f:
+                    f.write(before)
+            fail(problem, 1)
+
+
 def auto_marked():
     """The packages apt installed because another one needs them."""
     return set(subprocess.run(["apt-mark", "showauto"], env=ENV, capture_output=True, text=True).stdout.split())
@@ -218,6 +309,10 @@ def main():
         update(names)
     elif command == "file" and len(names) == 1 and CHECKSUM.match(names[0]):
         install_file(names[0])
+    elif command == "source" and names == ["add"]:
+        add_source()
+    elif command == "source" and len(names) == 2 and names[0] in ("on", "off", "remove"):
+        change_source(*names)
     elif command == "auto" and names in (["on"], ["off"]):
         verb = "enable" if names == ["on"] else "disable"
         out = subprocess.run(["systemctl", verb, "--now", TIMER], capture_output=True, text=True)

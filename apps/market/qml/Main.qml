@@ -19,7 +19,7 @@ AppWindow {
     readonly property color muted: theme.muted
     readonly property color line: theme.line
 
-    property bool advanced: startPage === "packages"
+    property bool advanced: startPage === "packages" || startPage === "sources"
     property string page: startPage || "picks"
     property string open: ""            // the package shown in full, "" = the list
     property string query: ""
@@ -41,7 +41,10 @@ AppWindow {
         { key: "updates", label: qsTr("Updates"), icon: "M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5" }
     ]
     readonly property var packagesPage: ({ key: "packages", label: qsTr("All packages"), icon: "M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10" })
-    readonly property var current: page === "packages" ? packagesPage : (pages.find(p => p.key === page) || pages[0])
+    readonly property var sourcesPage: ({ key: "sources", label: qsTr("Software sources"), icon: "M4 5h16v5H4zM4 14h16v5H4zM7.5 7.5h.01M7.5 16.5h.01" })
+    readonly property var shownPages: advanced ? pages.concat([packagesPage, sourcesPage]) : pages
+    readonly property var current: shownPages.find(p => p.key === page) || pages[0]
+    readonly property bool cards: !["packages", "updates", "file", "sources"].includes(page)     // a page with apps
 
     function choose(key) { page = key; open = ""; }
     function say(text, bad) { toast.text = text; toast.bad = bad; toast.opacity = 1; toastTimer.restart(); }
@@ -67,6 +70,9 @@ AppWindow {
             clip: true
             boundsBehavior: Flickable.StopAtBounds
             Basic.ScrollBar.vertical: ScrollLine { flick: groups; gap: 0 }
+            // The pages of Advanced come at the end: in sight when it is turned on
+            readonly property bool more: win.advanced
+            onContentHeightChanged: if (more) Qt.callLater(() => contentY = Math.max(0, contentHeight - height))
             function show(item) {       // the one with the keyboard stays in view
                 if (item.y < contentY) contentY = item.y;
                 else if (item.y + item.height > contentY + height) contentY = item.y + item.height - height;
@@ -78,7 +84,7 @@ AppWindow {
             spacing: 2
 
             Repeater {
-                model: win.advanced ? win.pages.concat([win.packagesPage]) : win.pages
+                model: win.shownPages
                 delegate: Rectangle {
                     required property var modelData
                     readonly property bool chosen: win.page === modelData.key
@@ -132,14 +138,15 @@ AppWindow {
             border.color: win.line
             Column {
                 id: advancedWords
-                anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
+                anchors { left: parent.left; leftMargin: 12; right: advancedSwitch.left; rightMargin: 8; verticalCenter: parent.verticalCenter }
                 Text { text: qsTr("Advanced"); font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: win.ink }
-                Text { text: qsTr("Show all packages"); font.family: "Inter"; font.pixelSize: theme.textSmall; color: win.muted }
+                Text { width: parent.width; wrapMode: Text.WordWrap; text: qsTr("All packages and sources"); font.family: "Inter"; font.pixelSize: theme.textSmall; color: win.muted }
             }
             Switch {
+                id: advancedSwitch
                 anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
                 on: win.advanced
-                onClicked: { win.advanced = !win.advanced; if (!win.advanced && win.page === "packages") win.choose("picks"); }
+                onClicked: { win.advanced = !win.advanced; if (!win.shownPages.some(p => p.key === win.page)) win.choose("picks"); }
             }
         }
     }
@@ -156,7 +163,7 @@ AppWindow {
         Text {
             id: title
             x: 26; y: 20
-            text: win.query.trim() !== "" && win.page !== "packages" && win.page !== "updates" && win.page !== "file" ? qsTr("Search") : win.current.label
+            text: win.query.trim() !== "" && win.cards ? qsTr("Search") : win.current.label
             font.family: "Inter"; font.pixelSize: theme.textTitle; font.weight: Font.Bold; color: win.ink
         }
         Text {
@@ -175,7 +182,7 @@ AppWindow {
         // Search field
         Rectangle {
             id: search
-            visible: win.page !== "updates" && win.page !== "file"
+            visible: win.cards || win.page === "packages"
             anchors { right: help.left; rightMargin: 12; verticalCenter: title.verticalCenter }
             width: Math.min(300, main.width - title.x - title.implicitWidth - help.width - 56)
             height: theme.heightControl; radius: theme.radiusControl
@@ -205,10 +212,11 @@ AppWindow {
         Item {
             anchors { top: title.bottom; topMargin: 18; left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 18; rightMargin: 18; bottomMargin: busyBar.visible ? 76 : 16 }
 
-            AppGrid { anchors.fill: parent; visible: win.open === "" && win.page !== "packages" && win.page !== "updates" && win.page !== "file" }
+            AppGrid { anchors.fill: parent; visible: win.open === "" && win.cards }
             Updates { anchors.fill: parent; visible: win.open === "" && win.page === "updates" }
             FromFile { anchors.fill: parent; visible: win.open === "" && win.page === "file" }
             Packages { anchors.fill: parent; visible: win.open === "" && win.page === "packages" }
+            Sources { anchors.fill: parent; visible: win.open === "" && win.page === "sources" }
             Details { anchors.fill: parent; visible: win.open !== "" }
         }
 
@@ -224,7 +232,8 @@ AppWindow {
                 anchors { left: parent.left; leftMargin: 16; top: parent.top; topMargin: 8 }
                 width: parent.width - 32
                 elide: Text.ElideRight
-                text: (market.action === "upgrade" ? qsTr("Installing updates")
+                text: (market.action === "source" ? qsTr("Getting the newest list of software…")
+                       : market.action === "upgrade" ? qsTr("Installing updates")
                        : (market.action === "install" ? qsTr("Installing %1") : qsTr("Removing %1")).arg(market.busy ? market.details(market.busy).name : ""))
                       + (market.step ? " · " + market.step : "")
                 font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold; color: win.ink

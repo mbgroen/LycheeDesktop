@@ -38,3 +38,16 @@ Alles wat bijgewerkt kan worden staat hier bij elkaar: je apps, het systeem, Lyc
 ## Alle pakketten
 <!-- pages: packages -->
 Voor wie dat wil: zet linksonder **Geavanceerd** aan om in alle pakketten te zoeken, ook die geen app zijn, zoals bibliotheken en hulpmiddelen voor de terminal. Voor dagelijks gebruik heb je dit niet nodig.
+
+## Softwarebronnen
+<!-- pages: sources -->
+Ook onder **Geavanceerd**: **Softwarebronnen** laat zien waar software en updates vandaan komen. Bij de bronnen die Lychee nodig heeft staat **Vereist**; de andere kun je uitzetten.
+
+Sommige makers hebben een eigen bron, zodat hun app ook updates krijgt:
+
+1. Zoek op de website van de maker hoe je de app op **Debian** installeert en kopieer de regels voor de terminal.
+2. Kies **Bron toevoegen…**, plak ze en klik op **Controleren**. Markt leest ze alleen en voert niets uit.
+3. Markt laat zien van wie de bron is en hoeveel pakketten die heeft. Typ je wachtwoord en klik op **Toevoegen**. Installeer daarna de app op naam.
+
+- Wie een bron beheert, kan alles op je Pi veranderen, ook bij elke latere update. Voeg alleen bronnen toe van makers die je vertrouwt.
+- **Verwijderen** haalt een bron weg die je hier hebt toegevoegd. Wat je eruit hebt geïnstalleerd blijft, maar krijgt geen updates meer.

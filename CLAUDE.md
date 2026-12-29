@@ -120,6 +120,8 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/market-test.sh` uses Market with the keyboard and a screen reader, off-screen; installing is only noted (half a minute).
 - `tools/market-file-test.sh` tests installing a .deb with the real apt and sudo in a container on this Mac (Docker must run; seconds, no password); `… page` uses the page *From a file*
   off-screen with a pretend sudo (half a minute; also `ON=docker`). `lychee-packages file` must never get a sudo rule without a password.
+- `tools/market-sources-test.sh` tests the sources of software (`lychee-packages source`, `sources.py`) with a signed source of its own in a container on this Mac (Docker must run; seconds, no password); `… page` uses the page
+  off-screen with a pretend sudo (also `ON=docker`). `lychee-packages source` must never get a sudo rule without a password.
 - `tools/market-start.sh [commit]` measures the start of Market (window and apps) off-screen on the Pi, also of that commit.
 - `tools/keyboard-test.sh` uses Music, Pi Lab and the calendar with the keyboard only, off-screen.
 - `tools/music-test.sh [part…]` tests the player of Music with a PipeWire of its own and a pretend speaker, also when it hangs, and playing again after a pause on a pretend AirPlay speaker (`again`; a minute, no sound).
