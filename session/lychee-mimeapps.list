@@ -1,2 +1,4 @@
 [Default Applications]
 inode/directory=nemo.desktop
+application/vnd.debian.binary-package=lychee-market.desktop
+application/x-deb=lychee-market.desktop

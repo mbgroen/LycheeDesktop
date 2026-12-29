@@ -221,6 +221,8 @@ apt-get -s remove <package>       # a dry run: shows what would be removed
 
 `tools/market-test.sh` uses Market off-screen with the keyboard and reads it as a screen reader does: the app of the week, **Install** on the cards, one **Update all** button. Installing is only noted, never done (half a minute). `tools/market-start.sh` measures how long Market takes to show its window and its apps, off-screen, without and with the kept list (half a minute; `… <commit>`: also that commit, to compare).
 
+`tools/market-file-test.sh` tests installing a package file (`.deb`) with the real apt and sudo, in a container on the Mac: what Market says about good, wrong and harmful packages, that it never goes without a password, and that a file that changed is refused (seconds). `tools/market-file-test.sh page` uses the page *From a file* off-screen on the Pi with a pretend sudo, so nothing is installed (half a minute).
+
 The top bar shows the updates icon when `apt` has updates; Market's **Check again** fetches the lists of software at once.
 
 ## An image for an SD card

@@ -66,9 +66,13 @@ A pin map of the GPIO header that shows what each pin does and lets you use it a
 
 Find, install and remove software: the apps from Debian's catalogue, Raspberry Pi's own apps and a list of recommended ones, with an **app of the week** on top. Every card has its own **Install** or **Open** button. **Updates** is the one place for everything: Raspberry Pi OS and your apps, Lychee Desktop itself and the Pi's bootloader, with your applications and the system listed apart and one button, **Update all**. It can also install updates every day by itself. **Advanced** shows every package for those who want it.
 
+An app that its maker offers as a **.deb** file can be installed too: double-click it in Files, or choose **From a file**. Market first shows what is in it (name, version, maker, website and what else would be installed or removed), warns that nobody has checked it, and asks for your password.
+
 ![Market](docs/screenshots/market.png)
 
 ![Market's Updates page: the bootloader, Lychee Desktop and other updates, with a switch for automatic updates](docs/screenshots/market-updates.png)
+
+![Market with a package file: what is in it, a warning and the password](docs/screenshots/market-file.png)
 
 ### Music
 

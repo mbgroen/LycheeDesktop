@@ -108,7 +108,7 @@ for app in "$src"/apps/*/lychee-*.desktop; do
     sed "s|@DIR@|$dir|g" "$app" > "$root/usr/share/applications/$(basename "$app")"
 done
 
-# Files (Nemo): how it looks and works in Lychee until you choose otherwise, and that it opens folders
+# Files (Nemo): how it looks and works in Lychee until you choose otherwise, and what opens folders and package files
 install -D -m 644 "$src/session/lychee-files.gschema.override" "$root/usr/share/glib-2.0/schemas/50_lychee-desktop.gschema.override"
 install -D -m 644 "$src/session/lychee-mimeapps.list" "$root/usr/share/applications/lychee-mimeapps.list"
 rm -f "$share/session/lychee-files.gschema.override" "$share/session/lychee-mimeapps.list"

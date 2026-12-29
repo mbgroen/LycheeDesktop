@@ -14,6 +14,16 @@ Bovenaan de **Aanraders** staat de **App van de week**: elke week een andere. Me
 <!-- pages: installed -->
 Onder **Geïnstalleerd** staan de apps die je met Markt hebt toegevoegd. Open er een en klik op **Verwijderen**, en dan op **Echt verwijderen?** om te bevestigen.
 
+## Een pakket uit een bestand installeren
+<!-- pages: file -->
+Sommige makers bieden hun app aan als bestand dat eindigt op **.deb**. Dubbelklik erop in Bestanden, of kies **Uit een bestand** in Markt en dan **Kies een bestand…**.
+
+Markt laat eerst zien wat erin zit: de naam, de versie, de maker, en wat er verder wordt geïnstalleerd of verwijderd. Daarna typ je je wachtwoord en klik je op **Installeren**.
+
+- Een pakket kan alles op je Pi veranderen, en Debian en Lychee hebben het niet gecontroleerd. Installeer alleen pakketten van makers die je vertrouwt.
+- Kies op een website het bestand voor **arm64**. Een bestand voor **amd64** is voor een gewone pc.
+- Verwijderen doe je hier ook: kies het bestand opnieuw, of zoek het pakket onder **Alle pakketten**.
+
 ## Updates
 <!-- pages: updates -->
 Alles wat bijgewerkt kan worden staat hier bij elkaar: je apps, het systeem, Lychee Desktop en de **bootloader** (het eigen startprogramma van de Pi).
