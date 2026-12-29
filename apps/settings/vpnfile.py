@@ -258,7 +258,7 @@ def wireguard(text, name):
     if "key" not in own:
         raise Problem(_("The private key is missing in the file."))
     if not own["address"]:
-        raise Problem(_("The address of this computer in the VPN is missing in the file."))
+        raise Problem(_("The address of this Pi in the VPN is missing in the file."))
     if not peers or any("public" not in p for p in peers) or not any("endpoint" in p for p in peers):
         raise Problem(_("The server is missing in the file."))
     if not any(p["allowed"] for p in peers):

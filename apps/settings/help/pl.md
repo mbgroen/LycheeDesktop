@@ -53,18 +53,18 @@ Na Raspberry Pi 4 opcja **4K z 60 obrazami na sekundę** sprawia, że ekran 4K n
 
 ## Wi-Fi i sieć
 <!-- pages: network -->
-W części **Sieci Wi-Fi w pobliżu** wybierasz sieć: kliknij ją i wpisz hasło. Kłódka oznacza, że potrzebne jest hasło; hasło sieci *znanej* komputer już ma. **Panel szybki** u góry po prawej pokazuje te same sieci. Poza tym znajdziesz tu:
+W części **Sieci Wi-Fi w pobliżu** wybierasz sieć: kliknij ją i wpisz hasło. Kłódka oznacza, że potrzebne jest hasło; hasło sieci *znanej* Pi już ma. **Panel szybki** u góry po prawej pokazuje te same sieci. Poza tym znajdziesz tu:
 
-- **nazwę** komputera i **adres sieciowy**, z kodem do zeskanowania telefonem;
+- **nazwę** Pi i **adres sieciowy**, z kodem do zeskanowania telefonem;
 - znane sieci Wi-Fi: używana jest pierwsza dostępna z listy; możesz je zapomnieć lub dołączyć do **ukrytej sieci**;
 - **Kraj Wi-Fi**;
 - **Wi-Fi oszczędza energię**: wyłącz to, gdy Wi-Fi się rozłącza;
-- **Stały adres**, dla komputera-serwera. Przy złym adresie dostęp tylko z ekranem i klawiaturą.
+- **Stały adres**, dla Pi działającego jako serwer. Przy złym adresie dostęp tylko z ekranem i klawiaturą.
 - **własny adres** dla kabla prosto do innego komputera oraz **serwer proxy**, gdy wymaga go szkoła lub firma.
 
 ## VPN
 <!-- pages: vpn -->
-Z VPN komputer łączy się z internetem przez serwer dostawcy lub z siecią w pracy czy w domu. Jeden naraz.
+Z VPN Pi łączy się z internetem przez serwer dostawcy lub z siecią w pracy czy w domu. Jeden naraz.
 
 Pobierz plik od dostawcy (WireGuard, `.conf`, lub OpenVPN, `.ovpn`) i kliknij **Wybierz plik…**. Osobne pliki certyfikatów umieść w tym samym folderze. Po dodaniu kliknij **Połącz**; tarcza na górnym pasku pokazuje, że działa. Dla WireGuard możesz też wypełnić wszystko **Ręcznie…**.
 
@@ -76,10 +76,10 @@ Pobierz plik od dostawcy (WireGuard, `.conf`, lub OpenVPN, `.ovpn`) i kliknij **
 
 ## Dostęp z zewnątrz
 <!-- pages: access -->
-- **SSH** i **VNC**: używaj tego komputera z innego, w terminalu lub z całym pulpitem.
+- **SSH** i **VNC**: używaj tego Pi z innego komputera, w terminalu lub z całym pulpitem.
 - **Udostępniaj foldery**: otwórz folder na Macu lub PC. Najpierw wybierz **Hasło udostępniania** (inne niż logowania), potem **Wybierz folder…** i czy inni mogą tylko czytać, czy też zmieniać.
 
-Na Macu komputer widać w Finderze w *Sieci*; w Windows wpisz `\\` i nazwę komputera w pasku adresu Eksploratora.
+Na Macu Pi widać w Finderze w *Sieci*; w Windows wpisz `\\` i nazwę Pi w pasku adresu Eksploratora.
 
 ![Strona Dostęp zdalny](images/access.png)
 
@@ -137,21 +137,21 @@ Poniżej wybierasz, co ma się stać po podłączeniu dysku: powiadomienie, otwa
 
 ## Osoby
 <!-- pages: users -->
-Dodawaj i usuwaj osoby, zmieniaj imiona i hasła i przypisuj je do **grup** dających dodatkowe prawa. Aby coś zmienić, administrator najpierw klika **Odblokuj, aby zmieniać** i podaje hasło. *Administrator* może zmienić wszystko; *zwykły użytkownik* może używać komputera bez zmiany ustawień.
+Dodawaj i usuwaj osoby, zmieniaj imiona i hasła i przypisuj je do **grup** dających dodatkowe prawa. Aby coś zmienić, administrator najpierw klika **Odblokuj, aby zmieniać** i podaje hasło. *Administrator* może zmienić wszystko; *zwykły użytkownik* może używać Pi bez zmiany ustawień.
 
 ## Logowanie
 <!-- pages: system -->
 Na stronie *Osoby*.
 
-Zmień swoje **hasło** i wybierz, czy komputer pyta o nie przy starcie. *Mimo to pytaj o hasło* uruchamia komputer sam, ale na ekranie blokady.
+Zmień swoje **hasło** i wybierz, czy Pi pyta o nie przy starcie. *Mimo to pytaj o hasło* uruchamia Pi samo, ale na ekranie blokady.
 
 ## Zasilanie i blokada
 <!-- pages: power -->
-Wybierz, po jakim czasie ekran się wyłącza, kiedy potrzebne jest hasło i co robi **Przycisk zasilania**. Przytrzymany kilka sekund zawsze wyłącza komputer. **Super+L** blokuje od razu.
+Wybierz, po jakim czasie ekran się wyłącza, kiedy potrzebne jest hasło i co robi **Przycisk zasilania**. Przytrzymany kilka sekund zawsze wyłącza Pi. **Super+L** blokuje od razu.
 
-Komputer bez ekranu używany przez VNC nie ma czego wyłączać: ekran zostaje włączony, ale i tak blokuje się o wybranym czasie.
+Pi bez ekranu używane przez VNC nie ma czego wyłączać: ekran zostaje włączony, ale i tak blokuje się o wybranym czasie.
 
-Z opcją **Całkowicie wyłączony po zamknięciu** wyłączony komputer nie zużywa prawie żadnej energii. Nie używaj jej z płytką rozszerzeń, która stale potrzebuje prądu.
+Z opcją **Całkowicie wyłączony po zamknięciu** wyłączone Pi nie zużywa prawie żadnej energii. Nie używaj jej z płytką rozszerzeń, która stale potrzebuje prądu.
 
 ## Dostępność
 <!-- pages: accessibility -->
@@ -161,9 +161,9 @@ Ułatwia widzenie, słyszenie i pisanie.
 - **Słuch**: czytnik ekranu Orca czyta to, co osiągasz klawiszem Tab i strzałkami. Instaluje się przy pierwszym włączeniu.
 - **Pisanie**: klawiatura ekranowa; *klawisze trwałe* pozwalają nacisnąć Shift, Ctrl lub Alt przed drugim klawiszem; *klawisze powolne* liczą klawisz dopiero po chwili przytrzymania. Z opcją **Zawsze przy ekranie dotykowym** klawiatura pojawia się sama.
 
-## O tym komputerze
+## O tym Pi
 <!-- pages: about -->
-Model komputera, pamięć oraz wersje systemu i Lychee Desktop. **Otwórz Market** prowadzi do aktualizacji systemu i programów.
+Model Pi, pamięć oraz wersje systemu i Lychee Desktop. **Otwórz Market** prowadzi do aktualizacji systemu i programów.
 
 ## Język i czas
 <!-- pages: region -->
@@ -176,8 +176,8 @@ Wybierz **język** menu, dat i liczb, **układ klawiatury**, **strefę czasową*
 Dotyczy tego, co dzieje się podczas startu:
 
 - start do pulpitu lub tekstu, z obrazem lub tekstem;
-- **Zachowaj dzienniki po ponownym uruchomieniu**, aby ustalić, dlaczego komputer się zawiesił;
-- **Startuje z**: czy komputer najpierw próbuje karty SD, SSD czy dysku USB;
+- **Zachowaj dzienniki po ponownym uruchomieniu**, aby ustalić, dlaczego Pi się zawiesiło;
+- **Startuje z**: czy Pi najpierw próbuje karty SD, SSD czy dysku USB;
 - aktualizacja **programu rozruchowego**;
 - szybszy procesor (tylko z dobrym chłodzeniem) i dodatkowy sprzęt: karta dźwiękowa, odbiornik podczerwieni lub moduł zegara.
 
@@ -189,7 +189,7 @@ Na stronie *Start i szybkość*.
 
 Zobacz temperaturę, daj urządzeniom USB więcej prądu na Pi 5 (tylko z oficjalnym zasilaczem 27 W lub 5 A) albo ustaw wentylator obudowy.
 
-**Zapominaj zmiany po uruchomieniu** przywraca komputer przy każdym starcie, np. w klasie. Wszystko zapisane potem przepada, także dokumenty i zdjęcia. Pliki na USB zostają. Wyłączysz to na tej samej stronie; wymaga ponownego uruchomienia.
+**Zapominaj zmiany po uruchomieniu** przywraca Pi przy każdym starcie, np. w klasie. Wszystko zapisane potem przepada, także dokumenty i zdjęcia. Pliki na USB zostają. Wyłączysz to na tej samej stronie; wymaga ponownego uruchomienia.
 
 ## Zaawansowane
 <!-- pages: advanced risky -->
@@ -199,6 +199,6 @@ Pierwsza część jest nieszkodliwa: logowanie kablem szeregowym, nazwy kart sie
 
 W części **Może zaszkodzić** błąd może kosztować cały system, dlatego każde ustawienie mówi, co może pójść źle, i pyta jeszcze raz. Najpierw zrób kopię zapasową.
 
-- **Zresetuj program rozruchowy** pomaga, gdy komputer źle się uruchamia po zmianie programu rozruchowego.
+- **Zresetuj program rozruchowy** pomaga, gdy Pi źle się uruchamia po zmianie programu rozruchowego.
 - **Wersje testowe (beta)** dają niedokończone aktualizacje. Nie da się tak po prostu wrócić do starych wersji.
-- **Administrator bez hasła** pozwala każdemu programowi zmieniać cały komputer. Włączenie wymaga hasła, wyłączenie nie.
+- **Administrator bez hasła** pozwala każdemu programowi zmieniać całe Pi. Włączenie wymaga hasła, wyłączenie nie.

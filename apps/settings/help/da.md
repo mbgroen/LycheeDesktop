@@ -47,24 +47,24 @@ Vælg **opløsning**, **størrelse på tekst og knapper** og **rotation** for hv
 
 En tilsluttet skærm virker straks, ved siden af de andre og med passende tekststørrelse (★). Indstillingerne huskes **for de skærme**: hjemme, på arbejde og med projektor kan det være forskelligt. Efter en ændring spørger den, om billedet er godt; uden svar går den tilbage efter 15 sekunder.
 
-**Super+P**, eller skærmtasten, skifter mellem skærme side om side, det samme overalt, kun den anden og kun computerens egen. **Arranger automatisk** begynder forfra.
+**Super+P**, eller skærmtasten, skifter mellem skærme side om side, det samme overalt, kun den anden og kun Pi'ens egen. **Arranger automatisk** begynder forfra.
 
 På en Raspberry Pi 4 gør **4K med 60 billeder i sekundet** en 4K-skærm på det første HDMI-stik mere flydende.
 
 ## Wi-Fi og netværk
 <!-- pages: network -->
-Under **Wifi-netværk i nærheden** vælger du et netværk: klik på det, og skriv adgangskoden. En hængelås betyder, at der kræves en adgangskode; til et netværk, der er *kendt*, har computeren den allerede. **Hurtigpanelet** øverst til højre viser de samme netværk. Her finder du også:
+Under **Wifi-netværk i nærheden** vælger du et netværk: klik på det, og skriv adgangskoden. En hængelås betyder, at der kræves en adgangskode; til et netværk, der er *kendt*, har Pi'en den allerede. **Hurtigpanelet** øverst til højre viser de samme netværk. Her finder du også:
 
-- computerens **navn** og **netværksadresse** med en kode, du kan scanne med telefonen;
+- Pi'ens **navn** og **netværksadresse** med en kode, du kan scanne med telefonen;
 - kendte wifi-netværk: det første på listen i nærheden bruges; du kan glemme dem eller forbinde til et **skjult netværk**;
 - **Wifi-land**;
 - **Wi-Fi sparer strøm**: slå det fra, når Wi-Fi falder ud;
-- **Fast adresse** til en computer, der er server. Med forkert adresse kræves skærm og tastatur for at nå den.
+- **Fast adresse** til en Pi, der er server. Med forkert adresse kræves skærm og tastatur for at nå den.
 - en **egen adresse** til et kabel direkte til en anden computer, og en **proxyserver**, når din skole eller dit firma kræver det.
 
 ## VPN
 <!-- pages: vpn -->
-Med et VPN går computeren på nettet via en udbyders server eller når arbejdets eller hjemmets netværk. Ét ad gangen.
+Med et VPN går Pi'en på nettet via en udbyders server eller når arbejdets eller hjemmets netværk. Ét ad gangen.
 
 Hent udbyderens fil (WireGuard, `.conf`, eller OpenVPN, `.ovpn`), og klik på **Vælg en fil…**. Kommer der separate certifikatfiler med, så læg dem i samme mappe. Når det er tilføjet, klik på **Forbind**; et skjold i toplinjen viser, at det er slået til. Med WireGuard kan du også udfylde alt **Manuelt…**.
 
@@ -76,10 +76,10 @@ Hent udbyderens fil (WireGuard, `.conf`, eller OpenVPN, `.ovpn`), og klik på **
 
 ## Adgang udefra
 <!-- pages: access -->
-- **SSH** og **VNC**: brug computeren fra en anden, i en terminal eller med hele skrivebordet.
+- **SSH** og **VNC**: brug Pi'en fra en anden computer, i en terminal eller med hele skrivebordet.
 - **Del mapper**: åbn en mappe på en Mac eller PC. Vælg først en **Adgangskode til deling** (en anden end login), så **Vælg en mappe…** og om andre kun må se eller også ændre.
 
-På en Mac vises computeren i Finder under *Netværk*; i Windows skriver du `\\` og computerens navn i Stifinders adresselinje.
+På en Mac vises Pi'en i Finder under *Netværk*; i Windows skriver du `\\` og Pi'ens navn i Stifinders adresselinje.
 
 ![Siden Fjernadgang](images/access.png)
 
@@ -105,7 +105,7 @@ En tilføjet enhed kan forbindes, afbrydes, omdøbes eller **Glem enheden**. For
 <!-- pages: input -->
 Indstil markørens og dobbeltklikkets hastighed, vælg naturlig rulning (som på telefonen), og byt knapper, hvis du er venstrehåndet. For tastaturet: hvornår og hvor hurtigt en tast gentages. **Tastaturlayout** findes under *Sprog og tid*.
 
-Har computeren et **pegefelt**, har det egen hastighed og rulning: tryk for at klikke (to fingre for højreklik), tryk og træk, hvordan du højreklikker ved at trykke det ned, ignorer under indtastning og fra når en mus er tilsluttet. Rul med to fingre. Knibezoom virker i programmer, der understøtter det, som browseren; at skifte vindue med tre eller fire fingre kan man ikke.
+Har Pi'en et **pegefelt**, har det egen hastighed og rulning: tryk for at klikke (to fingre for højreklik), tryk og træk, hvordan du højreklikker ved at trykke det ned, ignorer under indtastning og fra når en mus er tilsluttet. Rul med to fingre. Knibezoom virker i programmer, der understøtter det, som browseren; at skifte vindue med tre eller fire fingre kan man ikke.
 
 **Tasterne til lysstyrke, lyd og medier** på et tastatur virker af sig selv og viser kort, hvad der ændres. Medietasterne styrer det, der spiller, som Musik eller en video i browseren. Flytilstandstasten slår wifi og Bluetooth fra og til.
 
@@ -121,7 +121,7 @@ Nogle nyttige: **Super+Mellemrum** åbner Kompas, **Super+D** viser skrivebordet
 <!-- pages: printers -->
 Printere på netværket eller USB findes af sig selv. Klik på **Tilføj en printer…**, og så på **Tilføj** ved din. Her udskriver du også en **Testside**, vælger **Gør til standard**, ser blækket og annullerer udskrifter.
 
-Ikke på listen? Tjek at printeren er tændt og forbundet med USB eller på samme netværk som computeren.
+Ikke på listen? Tjek at printeren er tændt og forbundet med USB eller på samme netværk som Pi'en.
 
 ## Standardprogrammer
 <!-- pages: defaults -->
@@ -137,21 +137,21 @@ Nedenunder vælger du, hvad der sker, når du tilslutter et drev: en meddelelse,
 
 ## Personer
 <!-- pages: users -->
-Tilføj og fjern personer, skift navne og adgangskoder, og læg dem i **grupper**, der giver ekstra rettigheder. For at ændre noget klikker en administrator først på **Lås op for at ændre** med sin adgangskode. En *administrator* kan ændre alt; en *almindelig bruger* kan bruge computeren uden at ændre indstillingerne.
+Tilføj og fjern personer, skift navne og adgangskoder, og læg dem i **grupper**, der giver ekstra rettigheder. For at ændre noget klikker en administrator først på **Lås op for at ændre** med sin adgangskode. En *administrator* kan ændre alt; en *almindelig bruger* kan bruge Pi'en uden at ændre indstillingerne.
 
 ## Login
 <!-- pages: system -->
 På siden *Personer*.
 
-Skift din **adgangskode**, og vælg, om computeren beder om den ved start. *Bed alligevel om adgangskode* starter selv, men på låseskærmen.
+Skift din **adgangskode**, og vælg, om Pi'en beder om den ved start. *Bed alligevel om adgangskode* starter selv, men på låseskærmen.
 
 ## Strøm og låsning
 <!-- pages: power -->
-Vælg, hvor længe skærmen er tændt, hvornår adgangskoden kræves, og hvad **Tænd/sluk-knappen** gør. Holder du den nede i nogle sekunder, slukker computeren altid. **Super+L** låser straks.
+Vælg, hvor længe skærmen er tændt, hvornår adgangskoden kræves, og hvad **Tænd/sluk-knappen** gør. Holder du den nede i nogle sekunder, slukker Pi'en altid. **Super+L** låser straks.
 
-En computer uden skærm, der bruges over VNC, har ingen skærm at slukke: skærmen bliver tændt og låses alligevel til det valgte tidspunkt.
+En Pi uden skærm, der bruges over VNC, har ingen skærm at slukke: skærmen bliver tændt og låses alligevel til det valgte tidspunkt.
 
-Med **Helt slukket efter nedlukning** bruger computeren næsten ingen strøm, når den er slukket. Brug det ikke med et tilføjelseskort, der altid skal have strøm.
+Med **Helt slukket efter nedlukning** bruger Pi'en næsten ingen strøm, når den er slukket. Brug det ikke med et tilføjelseskort, der altid skal have strøm.
 
 ## Tilgængelighed
 <!-- pages: accessibility -->
@@ -161,9 +161,9 @@ Gør det lettere at se, høre og skrive.
 - **Hørelse**: skærmlæseren Orca læser højt det, du når med Tab og piletasterne. Den installeres, første gang du slår den til.
 - **Indtastning**: skærmtastatur; *klistrede taster* lader dig trykke Skift, Ctrl eller Alt før den anden tast; *langsomme taster* tæller først en tast, når du holder den lidt. Med **Altid med en berøringsskærm** kommer tastaturet af sig selv.
 
-## Om denne computer
+## Om denne Pi
 <!-- pages: about -->
-Computerens model, hukommelse og versionerne af systemet og Lychee Desktop. **Åbn Market** fører til opdateringerne for systemet og appene.
+Pi'ens model, hukommelse og versionerne af systemet og Lychee Desktop. **Åbn Market** fører til opdateringerne for systemet og appene.
 
 ## Sprog og tid
 <!-- pages: region -->
@@ -176,8 +176,8 @@ Vælg **sprog** til menuer, datoer og tal, **tastaturlayout**, **tidszone** og w
 Til det, der sker under start:
 
 - start til skrivebordet eller tekst, med billede eller tekst;
-- **Behold loggene efter en genstart**, for at finde ud af, hvorfor computeren gik ned;
-- **Starter fra**: om computeren først prøver SD-kort, SSD eller USB-drev;
+- **Behold loggene efter en genstart**, for at finde ud af, hvorfor Pi'en gik ned;
+- **Starter fra**: om Pi'en først prøver SD-kort, SSD eller USB-drev;
 - opdater **bootloaderen**;
 - hurtigere processor (kun med god køling) og ekstra hardware: lydkort, infrarød modtager eller urmodul.
 
@@ -187,9 +187,9 @@ De fleste ændringer virker efter genstart.
 <!-- pages: performance -->
 På siden *Start og hastighed*.
 
-Se, hvor varm computeren er, giv USB-enheder mere strøm på en Pi 5 (kun med den officielle 27 W-forsyning eller en på 5 A), eller indstil en kabinetblæser.
+Se, hvor varm Pi'en er, giv USB-enheder mere strøm på en Pi 5 (kun med den officielle 27 W-forsyning eller en på 5 A), eller indstil en kabinetblæser.
 
-**Glem ændringer ved genstart** sætter computeren tilbage ved hver genstart, fx i et klasseværelse. Alt, du gemmer bagefter, går tabt, også dokumenter og billeder. Filer på USB bliver. Slå det fra på samme side; det kræver genstart.
+**Glem ændringer ved genstart** sætter Pi'en tilbage ved hver genstart, fx i et klasseværelse. Alt, du gemmer bagefter, går tabt, også dokumenter og billeder. Filer på USB bliver. Slå det fra på samme side; det kræver genstart.
 
 ## Avanceret
 <!-- pages: advanced risky -->
@@ -199,6 +199,6 @@ Den første del er harmløs: log ind via et serielt kabel, navnene på netkort, 
 
 Under **Kan gøre skade** kan en fejl koste dig systemet, så hver indstilling siger, hvad der kan gå galt, og spørger en gang til. Lav først en sikkerhedskopi.
 
-- **Nulstil bootloaderen** hjælper, når computeren starter dårligt efter en ændring i startprogrammet.
+- **Nulstil bootloaderen** hjælper, når Pi'en starter dårligt efter en ændring i startprogrammet.
 - **Testversioner (beta)** giver opdateringer, der ikke er færdige. Du kan ikke bare gå tilbage til de gamle versioner.
-- **Administrator uden adgangskode** lader alle programmer ændre hele computeren. Det kræver din adgangskode at slå det til, men ikke at slå det fra.
+- **Administrator uden adgangskode** lader alle programmer ændre hele Pi'en. Det kræver din adgangskode at slå det til, men ikke at slå det fra.

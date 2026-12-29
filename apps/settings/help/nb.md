@@ -47,24 +47,24 @@ Velg **oppløsning**, **størrelse på tekst og knapper** og **rotasjon** for hv
 
 En skjerm du kobler til virker straks, ved siden av de andre og med passende tekststørrelse (★). Innstillingene huskes **for disse skjermene**: hjemme, på jobb og med en projektor kan det være forskjellig. Etter en endring spør den om bildet er bra; uten svar går den tilbake etter 15 sekunder.
 
-**Super+P**, eller skjermtasten, bytter mellom skjermene side om side, det samme overalt, bare den andre skjermen og bare datamaskinens egen. **Ordne automatisk** starter på nytt.
+**Super+P**, eller skjermtasten, bytter mellom skjermene side om side, det samme overalt, bare den andre skjermen og bare Pi-ens egen. **Ordne automatisk** starter på nytt.
 
 På en Raspberry Pi 4 gjør **4K med 60 bilder i sekundet** en 4K-skjerm på den første HDMI-kontakten jevnere.
 
 ## Wi-Fi og nettverk
 <!-- pages: network -->
-Under **Wi-Fi-nettverk i nærheten** velger du et nettverk: klikk på det og skriv passordet. En hengelås betyr at det trengs et passord; til et nettverk som er *kjent*, har datamaskinen det allerede. **Hurtigpanelet** øverst til høyre viser de samme nettverkene. Her finner du også:
+Under **Wi-Fi-nettverk i nærheten** velger du et nettverk: klikk på det og skriv passordet. En hengelås betyr at det trengs et passord; til et nettverk som er *kjent*, har Pi-en det allerede. **Hurtigpanelet** øverst til høyre viser de samme nettverkene. Her finner du også:
 
-- datamaskinens **navn** og **nettverksadresse**, med en kode du kan skanne med telefonen;
+- Pi-ens **navn** og **nettverksadresse**, med en kode du kan skanne med telefonen;
 - kjente Wi-Fi-nettverk: det første i listen som er i nærheten brukes; du kan glemme dem eller koble til et **skjult nettverk**;
 - **Wi-Fi-land**;
 - **Wi-Fi sparer strøm**: slå det av når Wi-Fi faller ut;
-- **Fast adresse**, for en datamaskin som er tjener. Med feil adresse trenger du skjerm og tastatur for å nå den igjen.
+- **Fast adresse**, for en Pi som er tjener. Med feil adresse trenger du skjerm og tastatur for å nå den igjen.
 - en **egen adresse** for en kabel rett til en annen datamaskin, og en **proxyserver** når skolen eller firmaet krever det.
 
 ## VPN
 <!-- pages: vpn -->
-Med VPN går datamaskinen på internett via en VPN-leverandørs tjener, eller når nettverket på jobben eller hjemme. Én om gangen.
+Med VPN går Pi-en på internett via en VPN-leverandørs tjener, eller når nettverket på jobben eller hjemme. Én om gangen.
 
 Last ned filen fra leverandøren (WireGuard, `.conf`, eller OpenVPN, `.ovpn`) og klikk på **Velg en fil…**. Kommer det med egne sertifikatfiler, legg dem i samme mappe. Etter at den er lagt til, klikk på **Koble til**; et skjold i topplinjen viser at den er på. Med WireGuard kan du også fylle inn alt **For hånd…**.
 
@@ -76,10 +76,10 @@ Last ned filen fra leverandøren (WireGuard, `.conf`, eller OpenVPN, `.ovpn`) og
 
 ## Tilgang utenfra
 <!-- pages: access -->
-- **SSH** og **VNC**: bruk datamaskinen fra en annen, i en terminal eller med hele skrivebordet.
+- **SSH** og **VNC**: bruk Pi-en fra en annen datamaskin, i en terminal eller med hele skrivebordet.
 - **Del mapper**: åpne en mappe på en Mac eller PC. Velg først et **Passord for deling** (et annet enn innloggingen), så **Velg en mappe…** og om de andre bare kan se eller også endre.
 
-På en Mac vises datamaskinen i Finder under *Nettverk*; i Windows skriver du `\\` og datamaskinens navn i adressefeltet i Utforsker.
+På en Mac vises Pi-en i Finder under *Nettverk*; i Windows skriver du `\\` og Pi-ens navn i adressefeltet i Utforsker.
 
 ![Siden Fjerntilgang](images/access.png)
 
@@ -121,7 +121,7 @@ Noen nyttige: **Super+Mellomrom** åpner Kompass, **Super+D** viser skrivebordet
 <!-- pages: printers -->
 Skrivere på nettverket eller USB blir funnet av seg selv. Klikk på **Legg til en skriver…** og så **Legg til** ved din. Her skriver du også ut en **Testside**, setter den som standard (**Sett som standard**), ser blekket og avbryter utskrifter.
 
-Ikke i listen? Sjekk at skriveren er på og koblet med USB eller i samme nettverk som datamaskinen.
+Ikke i listen? Sjekk at skriveren er på og koblet med USB eller i samme nettverk som Pi-en.
 
 ## Standardapper
 <!-- pages: defaults -->
@@ -137,21 +137,21 @@ Nedenfor velger du hva som skjer når du kobler til en disk: et varsel, åpne de
 
 ## Personer
 <!-- pages: users -->
-Legg til personer, fjern dem, endre navn og passord og sett dem i **grupper** som gir ekstra rettigheter. For å endre noe klikker en administrator først på **Lås opp for å endre** med sitt passord. En *administrator* kan endre alt; en *vanlig bruker* kan bruke datamaskinen uten å endre innstillingene.
+Legg til personer, fjern dem, endre navn og passord og sett dem i **grupper** som gir ekstra rettigheter. For å endre noe klikker en administrator først på **Lås opp for å endre** med sitt passord. En *administrator* kan endre alt; en *vanlig bruker* kan bruke Pi-en uten å endre innstillingene.
 
 ## Innlogging
 <!-- pages: system -->
 På siden *Personer*.
 
-Endre **passordet** ditt og velg om datamaskinen spør etter det ved oppstart. *Be om passord likevel* starter av seg selv, men på låseskjermen.
+Endre **passordet** ditt og velg om Pi-en spør etter det ved oppstart. *Be om passord likevel* starter av seg selv, men på låseskjermen.
 
 ## Strøm og lås
 <!-- pages: power -->
-Velg hvor lenge skjermen er på, når passordet kreves og hva **Av/på-knappen** gjør. Holder du den noen sekunder, slås datamaskinen alltid av. **Super+L** låser straks.
+Velg hvor lenge skjermen er på, når passordet kreves og hva **Av/på-knappen** gjør. Holder du den noen sekunder, slås Pi-en alltid av. **Super+L** låser straks.
 
-En datamaskin uten skjerm som brukes over VNC har ingen skjerm å slå av: skjermen blir på og låses likevel til valgt tid.
+En Pi uten skjerm som brukes over VNC har ingen skjerm å slå av: skjermen blir på og låses likevel til valgt tid.
 
-Med **Helt av etter avslutning** bruker datamaskinen nesten ingen strøm når den er av. Ikke bruk det med et tilleggskort som alltid trenger strøm.
+Med **Helt av etter avslutning** bruker Pi-en nesten ingen strøm når den er av. Ikke bruk det med et tilleggskort som alltid trenger strøm.
 
 ## Tilgjengelighet
 <!-- pages: accessibility -->
@@ -161,9 +161,9 @@ Gjør det lettere å se, høre og skrive.
 - **Hørsel**: skjermleseren Orca leser høyt det du når med Tab og piltastene. Den installeres første gang du slår den på.
 - **Skriving**: skjermtastatur; *trege taster* lar deg trykke Shift, Ctrl eller Alt før den andre tasten; *forsinkede taster* teller en tast først når du holder den en stund. Med **Alltid med en berøringsskjerm** kommer tastaturet av seg selv.
 
-## Om denne datamaskinen
+## Om denne Pi-en
 <!-- pages: about -->
-Datamaskinens modell, minne og versjonene av systemet og Lychee Desktop. **Åpne Market** går til oppdateringene for systemet og appene.
+Pi-ens modell, minne og versjonene av systemet og Lychee Desktop. **Åpne Market** går til oppdateringene for systemet og appene.
 
 ## Språk og tid
 <!-- pages: region -->
@@ -176,8 +176,8 @@ Velg **språk** for menyer, datoer og tall, **tastaturoppsett**, **tidssone** og
 For det som skjer under oppstart:
 
 - start til skrivebordet eller tekst, med bilde eller tekst;
-- **Behold loggene etter en omstart**, for å finne ut hvorfor datamaskinen krasjet;
-- **Starter fra**: om datamaskinen først prøver SD-kort, SSD eller USB-disk;
+- **Behold loggene etter en omstart**, for å finne ut hvorfor Pi-en krasjet;
+- **Starter fra**: om Pi-en først prøver SD-kort, SSD eller USB-disk;
 - oppdater **oppstartslasteren**;
 - raskere prosessor (bare med god kjøling) og ekstra maskinvare: lydkort, infrarød mottaker eller klokkemodul.
 
@@ -187,9 +187,9 @@ De fleste endringer virker etter omstart.
 <!-- pages: performance -->
 På siden *Oppstart og hastighet*.
 
-Se hvor varm datamaskinen er, gi USB-enheter mer strøm på en Pi 5 (bare med den offisielle 27 W-strømforsyningen eller en på 5 A) eller sett opp en kabinettvifte.
+Se hvor varm Pi-en er, gi USB-enheter mer strøm på en Pi 5 (bare med den offisielle 27 W-strømforsyningen eller en på 5 A) eller sett opp en kabinettvifte.
 
-**Glem endringer ved omstart** setter datamaskinen tilbake ved hver omstart, for eksempel i et klasserom. Alt du lagrer etterpå går tapt, også dokumenter og bilder. Filer på USB blir. Slå det av på samme side; det krever omstart.
+**Glem endringer ved omstart** setter Pi-en tilbake ved hver omstart, for eksempel i et klasserom. Alt du lagrer etterpå går tapt, også dokumenter og bilder. Filer på USB blir. Slå det av på samme side; det krever omstart.
 
 ## Avansert
 <!-- pages: advanced risky -->
@@ -199,6 +199,6 @@ Den første delen er harmløs: innlogging via en seriell kabel, navnene på nett
 
 Under **Kan gjøre skade** kan en feil koste deg systemet, så hver innstilling sier hva som kan gå galt, og spør en gang til. Ta en sikkerhetskopi først.
 
-- **Tilbakestill oppstartslasteren** hjelper når datamaskinen starter dårlig etter en endring i oppstartsprogrammet.
+- **Tilbakestill oppstartslasteren** hjelper når Pi-en starter dårlig etter en endring i oppstartsprogrammet.
 - **Testversjoner (beta)** gir oppdateringer som ikke er ferdige. Du kan ikke bare gå tilbake til de gamle versjonene.
-- **Administrator uten passord** lar alle programmer endre hele datamaskinen. Å slå det på krever passordet ditt, å slå det av gjør ikke det.
+- **Administrator uten passord** lar alle programmer endre hele Pi-en. Å slå det på krever passordet ditt, å slå det av gjør ikke det.

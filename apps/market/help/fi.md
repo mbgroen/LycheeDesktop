@@ -16,14 +16,14 @@ Napsauta sovellusta saadaksesi lisätietoja ja sitten **Asenna**. **Avaa** käyn
 
 ## Päivitykset
 <!-- pages: updates -->
-Tässä on kaikki päivitettävä: sovelluksesi, järjestelmä, Lychee Desktop ja **käynnistyslatain** (tietokoneen käynnistysohjelma).
+Tässä on kaikki päivitettävä: sovelluksesi, järjestelmä, Lychee Desktop ja **käynnistyslatain** (Pi:n käynnistysohjelma).
 
 ![Päivitykset-sivu](images/updates.png)
 
 - **Päivitä kaikki** asentaa kaiken.
 - **Asenna päivitykset automaattisesti** tekee sen päivittäin taustalla. Käynnistyslatain päivittyy vain valinnalla *Päivitä kaikki*.
-- Joskus Kauppa pyytää **käynnistämään tietokoneen uudelleen** viimeistelyä varten.
-- Jos tietokone unohtaa muutokset joka käynnistyksessä (Asetukset → Käynnistys ja nopeus), päivitykset odottavat, kunnes poistat sen käytöstä.
+- Joskus Kauppa pyytää **käynnistämään Pi:n uudelleen** viimeistelyä varten.
+- Jos Pi unohtaa muutokset joka käynnistyksessä (Asetukset → Käynnistys ja nopeus), päivitykset odottavat, kunnes poistat sen käytöstä.
 
 ## Kaikki paketit
 <!-- pages: packages -->

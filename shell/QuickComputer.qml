@@ -1,6 +1,6 @@
 import QtQuick
 
-// The page "This computer" of the quick panel: what is wrong with advice, and
+// The page "This Pi" of the quick panel: what is wrong with advice, and
 // the power mode, the measurements, and the way to Remote access.
 Column {
     id: root

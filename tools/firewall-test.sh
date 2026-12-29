@@ -175,7 +175,7 @@ if [ "$part" = others ]; then
 echo "-- a firewall of somebody else"
 refuses() {     # refuses <what> <name>: "on" refuses, says why, and changes nothing
     before="$(rules)"
-    out="$(fw on 2>&1)" && no "$1" "it was turned on" || same "$1" "This computer already has a firewall of its own ($2)." "$out"
+    out="$(fw on 2>&1)" && no "$1" "it was turned on" || same "$1" "This Pi already has a firewall of its own ($2)." "$out"
     same "… and their rules are as they were" "$before" "$(rules)"
 }
 theirs() { printf 'table inet filter {\n chain input {\n type filter hook input priority 0; policy drop;\n iif lo accept\n ct state established accept\n tcp dport 22 accept\n }\n}\n' | on_pc nft -f -; }

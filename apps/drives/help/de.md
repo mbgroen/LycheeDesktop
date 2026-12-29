@@ -2,7 +2,7 @@
 
 ## Was Sie sehen
 <!-- pages: drives -->
-Links stehen die Datenträger dieses Computers. **Angeschlossene Laufwerke** sind die USB-Festplatten, Sticks und Speicherkarten, die Sie entfernen oder formatieren können. **In diesem Computer** stehen die Datenträger, die eingebaut sind oder die das System verwendet. Eine eingebaute Festplatte, die das System nicht verwendet, lässt sich ebenfalls öffnen, umbenennen und formatieren; eventuell wird nach Ihrem Passwort gefragt, und auswerfen lässt sie sich nicht. Einen Datenträger, den das System verwendet, können Sie nur ansehen.
+Links stehen die Datenträger dieses Pi. **Angeschlossene Laufwerke** sind die USB-Festplatten, Sticks und Speicherkarten, die Sie entfernen oder formatieren können. **In diesem Pi** stehen die Datenträger, die eingebaut sind oder die das System verwendet. Eine eingebaute Festplatte, die das System nicht verwendet, lässt sich ebenfalls öffnen, umbenennen und formatieren; eventuell wird nach Ihrem Passwort gefragt, und auswerfen lässt sie sich nicht. Einen Datenträger, den das System verwendet, können Sie nur ansehen.
 
 Rechts oben sehen Sie, wie viel Platz frei ist, mit den Knöpfen **Öffnen**, **Umbenennen…**, **Auswerfen** und **Formatieren…**. Liegt mehr als eines auf einem Laufwerk, hat jeder Teil eine eigene Zeile. **Details** zeigt das Technische: Modell, Gerät, Dateisystem, Ordner und die Aufteilung des Datenträgers.
 
@@ -20,7 +20,7 @@ Ein Name kann bei FAT32 und exFAT 11 Zeichen haben, bei ext4 16; bei FAT32 steht
 
 - **exFAT** funktioniert mit Windows, Mac und Linux: die beste Wahl für die meisten Laufwerke.
 - **FAT32** funktioniert auch mit alten Geräten, aber nicht mit Dateien über 4 GB.
-- **ext4** ist nur für Linux: am besten für ein Laufwerk, das an diesem Computer bleibt.
+- **ext4** ist nur für Linux: am besten für ein Laufwerk, das an diesem Pi bleibt.
 
 ## Der Zustand eines Datenträgers
 Viele Festplatten überwachen sich selbst (SMART). Meldet ein Datenträger etwas, sehen Sie es unter **Details** bei **Zustand**. Meldet er, dass er bald ausfallen könnte, steht das ganz oben: Kopieren Sie Ihre Dateien sofort auf eine andere Festplatte, zum Beispiel mit der App Sicherung. Sticks, Speicherkarten und manche USB-Gehäuse melden nichts; dann fehlt die Zeile.

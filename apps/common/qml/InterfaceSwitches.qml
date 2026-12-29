@@ -139,7 +139,7 @@ Item {
             font.family: "Inter"; font.pixelSize: theme.textHint
             color: interfaces.needsRestart ? "white" : root.muted
             text: interfaces.needsRestart
-                ? qsTr("Restart the computer to make the change work.")
+                ? qsTr("Restart the Pi to make the change work.")
                 : qsTr("The same settings as in raspi-config, under Interface Options.")
         }
         Btn {

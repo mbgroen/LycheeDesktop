@@ -25,7 +25,7 @@ tools/login-session.sh install    # build and install the package, and copy the 
 tools/login-session.sh status     # installed version and login settings
 ```
 
-The package makes Lychee the session of the login system (also with automatic login) and lets the Pi start to the desktop; after the first install, restart the Pi or the login system (`sudo systemctl restart lightdm`). VNC is turned on in the quick panel → This computer → Remote access, or with `sudo raspi-config nonint do_vnc 0`.
+The package makes Lychee the session of the login system (also with automatic login) and lets the Pi start to the desktop; after the first install, restart the Pi or the login system (`sudo systemctl restart lightdm`). VNC is turned on in the quick panel → This Pi → Remote access, or with `sudo raspi-config nonint do_vnc 0`.
 
 ### The package and the files you work on
 
@@ -86,6 +86,7 @@ You see the test window on the Pi's screen, or over VNC.
 | Accessibility: contrast, on-screen keyboard, sticky keys, lock and login, what a screen reader gets (or only the parts you name) | `tools/accessibility-test.sh` |
 | Slow keys, on a pretend keyboard (asks for the sudo password) | `tools/accessibility-test.sh slow` |
 | Every app really ends when its window is closed; how busy Music is | `tools/close-test.sh`, `tools/close-test.sh load` |
+| Music plays, pauses and moves to another speaker, and goes on when its playing part hangs or a station goes silent or its speaker goes away, never on another speaker; the AirPlay helper ends with the shell, and an AirPlay speaker gets sound again after a pause (a pretend one; no sound) | `tools/music-test.sh` |
 | Ejecting, renaming and formatting with the real UDisks, on a file that acts as a drive: in a container on the Mac (Docker must run), or on the Pi itself (asks for the sudo password) | `tools/drives-test.sh`, `tools/drives-test.sh real` |
 | The helper of the home folder backup on a file that acts as a disk, in a container on the Mac (Docker must run) | `tools/backup-helper-test.sh` |
 | Formatting and renaming on a real USB disk, with ext4, FAT32 and exFAT. **It erases that disk**, and only starts when the model and size are right and there is no file on it (asks for the sudo password) | `tools/drives-test.sh disk <model> <GB>` |
@@ -129,7 +130,7 @@ cp /usr/share/applications/chromium.desktop "$d/"     # an app launcher: shows t
 
 ## Quick panel and notifications
 
-Click the pill at the top right with temperature, Wi-Fi, sound and the bell. There you find Wi-Fi, Bluetooth, Do not disturb, dark mode, the volume, one line about the computer and your notifications, and at the bottom Settings, Lock and Turn off…. What has an arrow opens a page in the same panel; the arrow at its top left, or Escape, goes back. `ipc call quickpanel page wifi` (or `bluetooth`, `sound`, `computer`, `remote`, `power`) opens a page while the panel is open. `tools/panel-test.sh` tests it all with a pretend mouse and keyboard, off-screen.
+Click the pill at the top right with temperature, Wi-Fi, sound and the bell. There you find Wi-Fi, Bluetooth, Do not disturb, dark mode, the volume, one line about the Pi and your notifications, and at the bottom Settings, Lock and Turn off…. What has an arrow opens a page in the same panel; the arrow at its top left, or Escape, goes back. `ipc call quickpanel page wifi` (or `bluetooth`, `sound`, `computer`, `remote`, `power`) opens a page while the panel is open. `tools/panel-test.sh` tests it all with a pretend mouse and keyboard, off-screen.
 
 **Sound:** click the round arrow next to the volume for the list of outputs (HDMI, headphones, Bluetooth). The checked one plays; click another to switch. At the bottom, **AirPlay speakers** adds AirPlay speakers on your network (AirPort Express, many hi-fi receivers) to that list, with the same speakers as Music: Macs, Apple TVs and HomePods only take AirPlay 2, and stay out of both lists (`pw-dump | grep lychee.airplay` shows them marked `2`). To test: turn it on, wait a few seconds, open the list again and choose the AirPlay speaker, then play something in VLC or Chromium. Check too that no Mac, Apple TV or HomePod shows up in the list, and that after choosing one there (when you still had it in an older version) the sound returns to a speaker that can play. Check also that `pgrep -a pipewire` shows a second `pipewire -c …/pipewire-airplay.conf` while the switch is on and not after it is off. It needs `avahi-daemon` running (`systemctl status avahi-daemon`). `qs -p "$(cat ~/.cache/lychee/dir)/shell" ipc call quickpanel page sound` opens the list (after `ipc call quickpanel open`). When the Pi has no other speakers (no monitor, only VNC), PipeWire makes the first AirPlay speaker it finds the output; tested on a Pi 5 with an Apple TV, two Yamaha receivers and two Macs.
 
@@ -180,7 +181,7 @@ LANG=nl_NL.UTF-8 python3 ~/lychee/apps/pilab/pilab.py
 
 ## Pi health
 
-The top bar and the quick panel show whether the Pi gets enough power and does not get too hot. When something goes wrong, a warning triangle appears in the top bar with a notification and advice. A click on the line about the computer in the quick panel also shows the temperature, memory, clock speed, the fan and (on the Pi 5) the power use and the supply voltage.
+The top bar and the quick panel show whether the Pi gets enough power and does not get too hot. When something goes wrong, a warning triangle appears in the top bar with a notification and advice. A click on the line about the Pi in the quick panel also shows the temperature, memory, clock speed, the fan and (on the Pi 5) the power use and the supply voltage.
 
 Faking a problem without a bad power supply:
 
@@ -192,7 +193,7 @@ qs -p "$(cat ~/.cache/lychee/dir)/shell" ipc call health real               # ba
 
 ## Remote access
 
-In the quick panel, click the line about the computer and then **Remote access** for a short list of switches for SSH, VNC and Raspberry Pi Connect. Below them are the Pi's name, its IP address and your user name (click to copy), with a QR code to connect from your phone or tablet.
+In the quick panel, click the line about the Pi and then **Remote access** for a short list of switches for SSH, VNC and Raspberry Pi Connect. Below them are the Pi's name, its IP address and your user name (click to copy), with a QR code to connect from your phone or tablet.
 
 - Sharing folders is in Settings → Access from outside, through the helper `lychee-share`. `tools/share-test.sh` tests it with the real Samba and a person made for the test; it asks for the sudo password, so run it in a terminal.
 - SSH and VNC are turned on and off with `raspi-config`, through the helper `lychee-access` (sudo without a password, only for these four choices).

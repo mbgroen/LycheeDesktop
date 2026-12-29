@@ -57,7 +57,7 @@ Item {
                 width: parent.width
                 wrapMode: Text.WordWrap
                 text: root.wrong ? qsTr("That password is not right. Try again.")
-                                 : qsTr("This speaker asks for its AirPlay password. You only type it once: this computer keeps it.")
+                                 : qsTr("This speaker asks for its AirPlay password. You only type it once: this Pi keeps it.")
                 font.family: "Inter"; font.pixelSize: theme.textBody
                 color: root.wrong ? theme.danger : win.muted
             }

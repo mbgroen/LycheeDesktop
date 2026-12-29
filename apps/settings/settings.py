@@ -1539,7 +1539,7 @@ class Printers(QObject):
             known = {p["uri"] for p in self._printers}
             for f in found:
                 f["added"] = any(u in known for u in f.get("uris", [f["uri"]]))
-                f["kind"] = {"network": _("Network"), "direct": "USB", "file": _("On this computer")}.get(f["kind"], "")
+                f["kind"] = {"network": _("Network"), "direct": "USB", "file": _("On this Pi")}.get(f["kind"], "")
             self._found = found
             self.changed.emit()
         proc.finished.connect(finished)
@@ -1837,7 +1837,7 @@ class Users(QObject):
 
     @staticmethod
     def _about():
-        return {"sudo": _("Administrator: can change the whole computer"), "adm": _("Read the system logs"),
+        return {"sudo": _("Administrator: can change the whole Pi"), "adm": _("Read the system logs"),
                 "lpadmin": _("Manage printers"), "audio": _("Sound"), "video": _("Screen and camera"),
                 "render": _("Graphics acceleration"), "input": _("Mouse, keyboard and game controllers"),
                 "plugdev": _("USB sticks and devices"), "netdev": _("Network settings"),

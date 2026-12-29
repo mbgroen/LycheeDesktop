@@ -53,18 +53,18 @@ Op een Raspberry Pi 4 maakt **4K met 60 beelden per seconde** een 4K-scherm op d
 
 ## Wifi en netwerk
 <!-- pages: network -->
-Onder **Wifi-netwerken in de buurt** kies je een netwerk: klik erop en typ het wachtwoord. Een slotje betekent dat er een wachtwoord nodig is; van een netwerk dat *bekend* is, heeft de computer dat nog. Het **snelpaneel** rechtsboven in beeld toont dezelfde netwerken. Verder vind je hier:
+Onder **Wifi-netwerken in de buurt** kies je een netwerk: klik erop en typ het wachtwoord. Een slotje betekent dat er een wachtwoord nodig is; van een netwerk dat *bekend* is, heeft de Pi dat nog. Het **snelpaneel** rechtsboven in beeld toont dezelfde netwerken. Verder vind je hier:
 
-- de **naam** van de computer en zijn **adres**, met een code die je met je telefoon kunt scannen;
-- de wifi-netwerken die de computer kent: het eerste uit de lijst dat in de buurt is, wordt gebruikt; je kunt ze vergeten, of verbinden met een **verborgen netwerk**;
+- de **naam** van de Pi en zijn **adres**, met een code die je met je telefoon kunt scannen;
+- de wifi-netwerken die de Pi kent: het eerste uit de lijst dat in de buurt is, wordt gebruikt; je kunt ze vergeten, of verbinden met een **verborgen netwerk**;
 - het **wifi-land**;
 - **Wifi spaart stroom**: zet dit uit als de wifi wegvalt;
-- een **vast adres**, voor een computer die als server werkt. Met een verkeerd adres kun je alleen nog met een scherm en toetsenbord bij de computer.
+- een **vast adres**, voor een Pi die als server werkt. Met een verkeerd adres kun je alleen nog met een scherm en toetsenbord bij de Pi.
 - een **eigen adres**, voor een kabel rechtstreeks naar een andere computer, en een **proxyserver**, als je school of bedrijf daarom vraagt.
 
 ## VPN
 <!-- pages: vpn -->
-Met een VPN gaat deze computer via de server van een VPN-aanbieder het internet op, of bereikt hij van elders het netwerk van je werk of je huis. Er kan er één tegelijk verbonden zijn.
+Met een VPN gaat deze Pi via de server van een VPN-aanbieder het internet op, of bereikt hij van elders het netwerk van je werk of je huis. Er kan er één tegelijk verbonden zijn.
 
 Download het bestand van je aanbieder (WireGuard, `.conf`, of OpenVPN, `.ovpn`) en klik op **Kies een bestand…**. Horen er losse certificaten bij? Bewaar die in dezelfde map. Klik na het toevoegen op **Verbind**; een schildje in de bovenbalk laat zien dat het aan staat. Bij WireGuard kun je alles ook **Met de hand…** invullen.
 
@@ -76,10 +76,10 @@ Download het bestand van je aanbieder (WireGuard, `.conf`, of OpenVPN, `.ovpn`) 
 
 ## Toegang van buiten
 <!-- pages: access -->
-- **SSH** en **VNC**: gebruik deze computer vanaf een andere computer, met een terminal of met het hele bureaublad.
-- **Mappen delen**: open een map van deze computer op een Mac of pc. Kies eerst een **wachtwoord voor delen** (een ander dan je inlogwachtwoord), dan **Kies een map…** en of anderen alleen mogen bekijken of ook bestanden mogen wijzigen.
+- **SSH** en **VNC**: gebruik deze Pi vanaf een andere computer, met een terminal of met het hele bureaublad.
+- **Mappen delen**: open een map van deze Pi op een Mac of pc. Kies eerst een **wachtwoord voor delen** (een ander dan je inlogwachtwoord), dan **Kies een map…** en of anderen alleen mogen bekijken of ook bestanden mogen wijzigen.
 
-Op een Mac zie je de computer in de Finder onder *Netwerk*; in Windows typ je `\\` en de naam van de computer in de adresbalk van Verkenner.
+Op een Mac zie je de Pi in de Finder onder *Netwerk*; in Windows typ je `\\` en de naam van de Pi in de adresbalk van Verkenner.
 
 ![De pagina Op afstand](images/access-nl.png)
 
@@ -121,7 +121,7 @@ Handige sneltoetsen: **Super+Spatie** opent Compass, **Super+D** toont het burea
 <!-- pages: printers -->
 Printers op je netwerk of via USB worden vanzelf gevonden. Klik op **Printer toevoegen…** en dan op **Toevoegen** naast die van jou. Hier print je ook een **testpagina**, maak je een printer **standaard**, zie je de inkt en annuleer je printopdrachten.
 
-Staat hij er niet bij? Kijk of de printer aan staat, en met USB of op hetzelfde netwerk als de computer is aangesloten.
+Staat hij er niet bij? Kijk of de printer aan staat, en met USB of op hetzelfde netwerk als de Pi is aangesloten.
 
 ## Standaardapps
 <!-- pages: defaults -->
@@ -137,33 +137,33 @@ Daaronder kies je wat er gebeurt **als je een schijf aansluit**: een melding, op
 
 ## Mensen
 <!-- pages: users -->
-Voeg mensen toe, verwijder ze, wijzig namen en wachtwoorden, en zet mensen in **groepen** die extra rechten geven. Om iets te wijzigen klikt een beheerder eerst op **Ontgrendel** met het eigen wachtwoord. Een *beheerder* kan de hele computer aanpassen; een *standaardgebruiker* kan de computer gebruiken, maar niet de instellingen wijzigen.
+Voeg mensen toe, verwijder ze, wijzig namen en wachtwoorden, en zet mensen in **groepen** die extra rechten geven. Om iets te wijzigen klikt een beheerder eerst op **Ontgrendel** met het eigen wachtwoord. Een *beheerder* kan de hele Pi aanpassen; een *standaardgebruiker* kan de Pi gebruiken, maar niet de instellingen wijzigen.
 
 ## Inloggen
 <!-- pages: system -->
 Op de pagina *Mensen*.
 
-Wijzig je **wachtwoord** en kies of de computer erom vraagt bij het starten. Met *Toch om het wachtwoord vragen* start de computer vanzelf, maar met het vergrendelscherm.
+Wijzig je **wachtwoord** en kies of de Pi erom vraagt bij het starten. Met *Toch om het wachtwoord vragen* start de Pi vanzelf, maar met het vergrendelscherm.
 
 ## Aan/uit en vergrendelen
 <!-- pages: power -->
-Kies na hoeveel tijd het scherm uitgaat, wanneer om je wachtwoord wordt gevraagd en wat de **aan/uit-knop** doet. De knop een paar seconden ingedrukt houden zet de computer altijd uit. **Super+L** vergrendelt het scherm meteen.
+Kies na hoeveel tijd het scherm uitgaat, wanneer om je wachtwoord wordt gevraagd en wat de **aan/uit-knop** doet. De knop een paar seconden ingedrukt houden zet de Pi altijd uit. **Super+L** vergrendelt het scherm meteen.
 
-Bij een computer zonder beeldscherm, die je via VNC gebruikt, valt er niets uit te zetten: het scherm blijft aan en vergrendelt wel op het gekozen moment.
+Bij een Pi zonder beeldscherm, die je via VNC gebruikt, valt er niets uit te zetten: het scherm blijft aan en vergrendelt wel op het gekozen moment.
 
-Met **Helemaal uit na het afsluiten** gebruikt de computer bijna geen stroom als hij uit staat. Gebruik dit niet met een uitbreidingskaart die altijd stroom nodig heeft.
+Met **Helemaal uit na het afsluiten** gebruikt de Pi bijna geen stroom als hij uit staat. Gebruik dit niet met een uitbreidingskaart die altijd stroom nodig heeft.
 
 ## Toegankelijkheid
 <!-- pages: accessibility -->
-Maakt de computer makkelijker om te zien, te horen en op te typen.
+Maakt de Pi makkelijker om te zien, te horen en op te typen.
 
 - **Zien**: hoog contrast, grotere tekst, een grotere aanwijzer en een vergrootglas: houd **Super** (de Windows-toets) ingedrukt en scroll. **Minder beweging** zet animaties uit.
 - **Luisteren**: de schermlezer Orca leest voor waar je met Tab en de pijltjes komt. Hij wordt geïnstalleerd als je hem voor het eerst aanzet.
 - **Typen**: een schermtoetsenbord; met *plaktoetsen* druk je Shift, Ctrl of Alt vóór de andere toets in plaats van tegelijk; met *trage toetsen* telt een toets pas als je hem even ingedrukt houdt. Met **Altijd bij een aanraakscherm** komt het toetsenbord vanzelf.
 
-## Over deze computer
+## Over deze Pi
 <!-- pages: about -->
-Het model van je computer, het geheugen en de versies van het systeem en Lychee Desktop. **Market openen** brengt je naar de updates, van het systeem en de apps.
+Het model van je Pi, het geheugen en de versies van het systeem en Lychee Desktop. **Market openen** brengt je naar de updates, van het systeem en de apps.
 
 ## Taal en tijd
 <!-- pages: region -->
@@ -173,12 +173,12 @@ De **Klok** is 24-uurs (14:30) of 12-uurs (2:30 PM), en de **Eerste dag van de w
 
 ## Starten en snelheid
 <!-- pages: boot -->
-Voor wat er gebeurt als de computer start:
+Voor wat er gebeurt als de Pi start:
 
 - opstarten naar het bureaublad of naar een tekstscherm, met een plaatje of met tekst;
-- **Logboeken bewaren na een herstart**, om uit te zoeken waarom de computer vastliep;
-- **Start vanaf**: of de computer eerst de SD-kaart, de SSD of een USB-schijf probeert;
-- de **bootloader** bijwerken, het eigen startprogramma van de computer;
+- **Logboeken bewaren na een herstart**, om uit te zoeken waarom de Pi vastliep;
+- **Start vanaf**: of de Pi eerst de SD-kaart, de SSD of een USB-schijf probeert;
+- de **bootloader** bijwerken, het eigen startprogramma van de Pi;
 - een snellere processor (alleen met goede koeling), en extra hardware zoals een geluidskaart, infraroodontvanger of klokmodule.
 
 De meeste wijzigingen werken na een herstart.
@@ -189,7 +189,7 @@ Op de pagina *Starten en snelheid*.
 
 Bekijk de temperatuur, geef USB-apparaten op een Pi 5 meer stroom (alleen met de officiële voeding van 27 W of een van 5 A), of stel een behuizingsventilator in.
 
-**Wijzigingen vergeten bij herstart** brengt de computer bij elke herstart terug naar hoe hij was, bijvoorbeeld in een klaslokaal. Alles wat je daarna bewaart, is bij de volgende herstart weg, ook documenten en foto's in je persoonlijke map. Bestanden op een USB-schijf blijven. Je zet het op dezelfde pagina weer uit; ook dat vraagt een herstart.
+**Wijzigingen vergeten bij herstart** brengt de Pi bij elke herstart terug naar hoe hij was, bijvoorbeeld in een klaslokaal. Alles wat je daarna bewaart, is bij de volgende herstart weg, ook documenten en foto's in je persoonlijke map. Bestanden op een USB-schijf blijven. Je zet het op dezelfde pagina weer uit; ook dat vraagt een herstart.
 
 ## Geavanceerd
 <!-- pages: advanced risky -->
@@ -199,6 +199,6 @@ Het eerste deel kan geen kwaad: inloggen via een seriële kabel, de namen van ne
 
 Onder **Kan kwaad** kan een fout je het systeem kosten. Daarom zegt elke instelling wat er mis kan gaan en vraagt die het nog een keer. Maak eerst een back-up.
 
-- **De bootloader terugzetten** helpt als de computer slecht start na een wijziging in zijn startprogramma.
+- **De bootloader terugzetten** helpt als de Pi slecht start na een wijziging in zijn startprogramma.
 - **Testversies (bèta)** geeft updates die nog niet af zijn. Je kunt niet zomaar terug naar de oude versies.
-- **Beheerder zonder wachtwoord** laat elk programma de hele computer veranderen. Voor aanzetten is je wachtwoord nodig, voor uitzetten niet.
+- **Beheerder zonder wachtwoord** laat elk programma de hele Pi veranderen. Voor aanzetten is je wachtwoord nodig, voor uitzetten niet.

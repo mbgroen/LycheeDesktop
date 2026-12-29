@@ -51,7 +51,7 @@
         "words": "messages alerts do not disturb",
         "icon": "M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"}
     ]},
-    {"label": "People and login", "tint": "#2F7D5B", "says": "Your password, logging in, and who uses this computer", "pages": [
+    {"label": "People and login", "tint": "#2F7D5B", "says": "Your password, logging in, and who uses this Pi", "pages": [
       {"key": "users", "file": "UsersPage.qml", "label": "People",
         "words": "people users groups accounts administrator password",
         "parts": [
@@ -70,8 +70,8 @@
         "words": "contrast magnifier zoom screen reader orca on-screen keyboard sticky slow keys motion animation",
         "icon": "M12 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM4 8.5l8 1.5 8-1.5M12 10v5M12 14l-3.5 7M12 14l3.5 7"}
     ]},
-    {"label": "This computer", "tint": "#6A6FD8", "icon": "M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9 21h6M12 17v4", "pages": [
-      {"key": "about", "file": "About.qml", "label": "About this computer",
+    {"label": "This Pi", "tint": "#6A6FD8", "icon": "M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9 21h6M12 17v4", "pages": [
+      {"key": "about", "file": "About.qml", "label": "About this Pi",
         "words": "version model memory system information updates",
         "icon": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8h.01"},
       {"key": "region", "file": "Region.qml", "label": "Language and time",

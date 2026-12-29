@@ -53,18 +53,18 @@ Auf einem Raspberry Pi 4 macht **4K mit 60 Bildern pro Sekunde** einen 4K-Bildsc
 
 ## WLAN und Netzwerk
 <!-- pages: network -->
-Unter **WLANs in der Nähe** wählen Sie ein Netzwerk: Klicken Sie darauf und geben Sie das Passwort ein. Ein Schloss bedeutet, dass ein Passwort nötig ist; bei einem Netzwerk, das *bekannt* ist, hat der Computer es noch. Die **Schnelleinstellungen** oben rechts zeigen dieselben Netzwerke. Außerdem finden Sie hier:
+Unter **WLANs in der Nähe** wählen Sie ein Netzwerk: Klicken Sie darauf und geben Sie das Passwort ein. Ein Schloss bedeutet, dass ein Passwort nötig ist; bei einem Netzwerk, das *bekannt* ist, hat der Pi es noch. Die **Schnelleinstellungen** oben rechts zeigen dieselben Netzwerke. Außerdem finden Sie hier:
 
-- den **Namen** des Computers und seine **Adresse**, mit einem Code, den Sie mit dem Telefon scannen können;
-- die WLAN-Netzwerke, die der Computer kennt: Das erste der Liste, das in der Nähe ist, wird verwendet; Sie können sie vergessen oder sich mit einem **versteckten Netzwerk** verbinden;
+- den **Namen** des Pi und seine **Adresse**, mit einem Code, den Sie mit dem Telefon scannen können;
+- die WLAN-Netzwerke, die der Pi kennt: Das erste der Liste, das in der Nähe ist, wird verwendet; Sie können sie vergessen oder sich mit einem **versteckten Netzwerk** verbinden;
 - das **WLAN-Land**;
 - **WLAN spart Strom**: Schalte das aus, wenn das WLAN abbricht;
-- eine **feste Adresse**, für einen Computer, der als Server läuft. Mit falscher Adresse erreichen Sie den Computer nur noch mit Bildschirm und Tastatur.
+- eine **feste Adresse**, für einen Pi, der als Server läuft. Mit falscher Adresse erreichen Sie den Pi nur noch mit Bildschirm und Tastatur.
 - eine **eigene Adresse** für ein Kabel direkt zu einem anderen Computer und ein **Proxyserver**, wenn deine Schule oder Firma ihn verlangt.
 
 ## VPN
 <!-- pages: vpn -->
-Mit einem VPN geht dieser Computer über den Server eines VPN-Anbieters ins Internet oder erreicht von anderswo das Netzwerk Ihrer Arbeit oder Ihres Zuhauses. Es kann nur eines verbunden sein.
+Mit einem VPN geht dieser Pi über den Server eines VPN-Anbieters ins Internet oder erreicht von anderswo das Netzwerk Ihrer Arbeit oder Ihres Zuhauses. Es kann nur eines verbunden sein.
 
 Laden Sie die Datei Ihres Anbieters herunter (WireGuard, `.conf`, oder OpenVPN, `.ovpn`) und klicken Sie auf **Datei wählen…**. Gehören separate Zertifikate dazu? Legen Sie sie in denselben Ordner. Nach dem Hinzufügen klicken Sie auf **Verbinden**; ein Schild in der oberen Leiste zeigt, dass es an ist. Bei WireGuard können Sie auch alles **Von Hand…** eingeben.
 
@@ -76,10 +76,10 @@ Laden Sie die Datei Ihres Anbieters herunter (WireGuard, `.conf`, oder OpenVPN, 
 
 ## Zugriff von außen
 <!-- pages: access -->
-- **SSH** und **VNC**: diesen Computer von einem anderen aus benutzen, mit Terminal oder dem ganzen Desktop.
-- **Ordner freigeben**: einen Ordner dieses Computers auf einem Mac oder PC öffnen. Wählen Sie zuerst ein **Freigabepasswort** (ein anderes als Ihr Anmeldepasswort), dann **Ordner wählen…** und ob andere nur ansehen oder auch Dateien ändern dürfen.
+- **SSH** und **VNC**: diesen Pi von einem anderen Computer aus benutzen, mit Terminal oder dem ganzen Desktop.
+- **Ordner freigeben**: einen Ordner dieses Pi auf einem Mac oder PC öffnen. Wählen Sie zuerst ein **Freigabepasswort** (ein anderes als Ihr Anmeldepasswort), dann **Ordner wählen…** und ob andere nur ansehen oder auch Dateien ändern dürfen.
 
-Auf einem Mac erscheint der Computer im Finder unter *Netzwerk*; unter Windows geben Sie `\\` und den Namen des Computers in die Adressleiste des Explorers ein.
+Auf einem Mac erscheint der Pi im Finder unter *Netzwerk*; unter Windows geben Sie `\\` und den Namen des Pi in die Adressleiste des Explorers ein.
 
 ![Die Seite Fernzugriff](images/access.png)
 
@@ -121,7 +121,7 @@ Praktisch: **Super+Leertaste** öffnet Kompass, **Super+D** zeigt den Desktop, *
 <!-- pages: printers -->
 Drucker im Netzwerk oder an USB werden von selbst gefunden. Klicken Sie auf **Drucker hinzufügen…** und dann neben Ihrem auf **Hinzufügen**. Hier drucken Sie auch eine **Testseite**, machen einen Drucker zum **Standard**, sehen seine Tinte und brechen Druckaufträge ab.
 
-Nicht in der Liste? Ist der Drucker eingeschaltet und per USB oder im selben Netzwerk wie der Computer verbunden?
+Nicht in der Liste? Ist der Drucker eingeschaltet und per USB oder im selben Netzwerk wie der Pi verbunden?
 
 ## Standard-Apps
 <!-- pages: defaults -->
@@ -137,33 +137,33 @@ Darunter wählen Sie, was beim Anschließen eines Laufwerks passiert: eine Benac
 
 ## Personen
 <!-- pages: users -->
-Fügen Sie Personen hinzu, entfernen Sie sie, ändern Sie Namen und Passwörter und nehmen Sie Personen in **Gruppen** auf, die ihnen zusätzliche Rechte geben. Zum Ändern klickt ein Administrator zuerst mit seinem eigenen Passwort auf **Zum Ändern entsperren**. Ein *Administrator* kann den ganzen Computer ändern; ein *Standardbenutzer* kann ihn nutzen, aber nicht seine Einstellungen ändern.
+Fügen Sie Personen hinzu, entfernen Sie sie, ändern Sie Namen und Passwörter und nehmen Sie Personen in **Gruppen** auf, die ihnen zusätzliche Rechte geben. Zum Ändern klickt ein Administrator zuerst mit seinem eigenen Passwort auf **Zum Ändern entsperren**. Ein *Administrator* kann den ganzen Pi ändern; ein *Standardbenutzer* kann ihn nutzen, aber nicht seine Einstellungen ändern.
 
 ## Anmeldung
 <!-- pages: system -->
 Auf der Seite *Personen*.
 
-Ändern Sie Ihr **Passwort** und wählen Sie, ob der Computer beim Start danach fragt. *Trotzdem nach dem Passwort fragen* startet den Computer von allein, aber mit dem Sperrbildschirm.
+Ändern Sie Ihr **Passwort** und wählen Sie, ob der Pi beim Start danach fragt. *Trotzdem nach dem Passwort fragen* startet den Pi von allein, aber mit dem Sperrbildschirm.
 
 ## Energie und Sperren
 <!-- pages: power -->
-Wählen Sie, nach welcher Zeit der Bildschirm ausgeht, wann nach dem Passwort gefragt wird und was die **Ein-/Aus-Taste** tut. Mehrere Sekunden gedrückt halten schaltet den Computer immer aus. **Super+L** sperrt den Bildschirm sofort.
+Wählen Sie, nach welcher Zeit der Bildschirm ausgeht, wann nach dem Passwort gefragt wird und was die **Ein-/Aus-Taste** tut. Mehrere Sekunden gedrückt halten schaltet den Pi immer aus. **Super+L** sperrt den Bildschirm sofort.
 
-Ein Computer ohne Monitor, der über VNC genutzt wird, hat nichts auszuschalten: Sein Bildschirm bleibt an und sperrt trotzdem zur gewählten Zeit.
+Ein Pi ohne Monitor, der über VNC genutzt wird, hat nichts auszuschalten: Sein Bildschirm bleibt an und sperrt trotzdem zur gewählten Zeit.
 
-Mit **Nach dem Herunterfahren ganz aus** braucht der ausgeschaltete Computer fast keinen Strom. Nutze das nicht mit einer Zusatzplatine, die immer Strom braucht.
+Mit **Nach dem Herunterfahren ganz aus** braucht der ausgeschaltete Pi fast keinen Strom. Nutze das nicht mit einer Zusatzplatine, die immer Strom braucht.
 
 ## Barrierefreiheit
 <!-- pages: accessibility -->
-Macht den Computer leichter zu sehen, zu hören und zu bedienen.
+Macht den Pi leichter zu sehen, zu hören und zu bedienen.
 
 - **Sehen**: hoher Kontrast, größerer Text, ein größerer Zeiger und eine Bildschirmlupe: **Super** (die Windows-Taste) halten und scrollen. **Weniger Bewegung** schaltet Animationen aus.
 - **Zuhören**: Der Bildschirmleser Orca liest vor, was Sie mit Tab und den Pfeiltasten erreichen. Er wird beim ersten Einschalten installiert.
 - **Tippen**: eine Bildschirmtastatur; mit *Einrastende Tasten* drücken Sie Umschalt, Strg oder Alt vor der anderen Taste statt gleichzeitig; die *Anschlagverzögerung* zählt eine Taste erst, wenn Sie sie kurz halten. Mit **Immer mit einem Touchscreen** erscheint die Tastatur von selbst.
 
-## Über diesen Computer
+## Über diesen Pi
 <!-- pages: about -->
-Das Modell Ihres Computers, sein Speicher und die Versionen des Systems und von Lychee Desktop. **Market öffnen** führt zu den Aktualisierungen für das System und die Apps.
+Das Modell Ihres Pi, sein Speicher und die Versionen des Systems und von Lychee Desktop. **Market öffnen** führt zu den Aktualisierungen für das System und die Apps.
 
 ## Sprache und Zeit
 <!-- pages: region -->
@@ -173,12 +173,12 @@ Die **Uhr** zeigt 24 Stunden (14:30) oder 12 Stunden (2:30 PM), und der **Erste 
 
 ## Start und Tempo
 <!-- pages: boot -->
-Für das, was beim Start des Computers passiert:
+Für das, was beim Start des Pi passiert:
 
 - zum Desktop oder in eine Textanzeige starten, mit Bild oder mit Text;
-- **Protokolle nach einem Neustart behalten**, um herauszufinden, warum der Computer abgestürzt ist;
-- **Startet von**: ob der Computer zuerst SD-Karte, SSD oder USB-Laufwerk versucht;
-- den **Bootloader** aktualisieren, das eigene Startprogramm des Computers;
+- **Protokolle nach einem Neustart behalten**, um herauszufinden, warum der Pi abgestürzt ist;
+- **Startet von**: ob der Pi zuerst SD-Karte, SSD oder USB-Laufwerk versucht;
+- den **Bootloader** aktualisieren, das eigene Startprogramm des Pi;
 - ein schnellerer Prozessor (nur bei guter Kühlung) und zusätzliche Hardware wie Soundkarte, Infrarot-Empfänger oder Uhrenmodul.
 
 Die meisten Änderungen wirken nach einem Neustart.
@@ -189,7 +189,7 @@ Auf der Seite *Start und Tempo*.
 
 Sehen Sie die Temperatur, geben Sie USB-Geräten an einem Pi 5 mehr Strom (nur mit dem offiziellen 27-W-Netzteil oder einem mit 5 A) oder richten Sie einen Gehäuselüfter ein.
 
-**Änderungen beim Neustart vergessen** bringt den Computer bei jedem Neustart in den alten Zustand zurück, zum Beispiel für ein Klassenzimmer. Alles, was Sie nach dem Einschalten speichern, geht beim nächsten Neustart verloren, auch Dokumente und Fotos im persönlichen Ordner. Dateien auf einem USB-Laufwerk bleiben. Ausschalten auf derselben Seite; auch dafür ist ein Neustart nötig.
+**Änderungen beim Neustart vergessen** bringt den Pi bei jedem Neustart in den alten Zustand zurück, zum Beispiel für ein Klassenzimmer. Alles, was Sie nach dem Einschalten speichern, geht beim nächsten Neustart verloren, auch Dokumente und Fotos im persönlichen Ordner. Dateien auf einem USB-Laufwerk bleiben. Ausschalten auf derselben Seite; auch dafür ist ein Neustart nötig.
 
 ## Erweitert
 <!-- pages: advanced risky -->
@@ -199,6 +199,6 @@ Der erste Teil ist harmlos: Anmelden über ein serielles Kabel, die Namen der Ne
 
 Unter **Kann Schaden anrichten** kann ein Fehler dich das System kosten. Darum sagt jede Einstellung, was schiefgehen kann, und fragt noch einmal. Mach zuerst eine Sicherung.
 
-- **Bootloader zurücksetzen** hilft, wenn der Computer nach einer Änderung am Startprogramm schlecht startet.
+- **Bootloader zurücksetzen** hilft, wenn der Pi nach einer Änderung am Startprogramm schlecht startet.
 - **Testversionen (Beta)** bringen Updates, die noch nicht fertig sind. Zurück zu den alten Versionen geht es nicht einfach.
-- **Administrator ohne Passwort** lässt jedes Programm den ganzen Computer ändern. Zum Einschalten brauchst du dein Passwort, zum Ausschalten nicht.
+- **Administrator ohne Passwort** lässt jedes Programm den ganzen Pi ändern. Zum Einschalten brauchst du dein Passwort, zum Ausschalten nicht.

@@ -287,9 +287,9 @@ class Wifi(QObject):
         if reason == 7:             # it asks for the password again
             return _("The password is not right.")
         if reason in (8, 9, 10, 11):
-            return _("The network does not let this computer in. Check the password, or try again later.")
+            return _("The network does not let this Pi in. Check the password, or try again later.")
         if reason in (5, 6, 15, 16, 17):
-            return _("The network gives this computer no address. Try again, or restart the router.")
+            return _("The network gives this Pi no address. Try again, or restart the router.")
         if reason == 53:
             return _("This network is out of reach now. Move closer and try again.")
         return _("Joining this network did not work. Try again.")
