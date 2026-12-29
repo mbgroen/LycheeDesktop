@@ -22,6 +22,6 @@ Volbou **Vyberte reproduktor** určíte, kam zvuk jde; je to stejná volba jako 
 Na klávesnici přejdete klávesou **Tab** na seznam, **šipkami** vyberete stanici, album nebo skladbu a klávesou **Enter** ji přehrajete.
 
 ## Reproduktory AirPlay
-Funguje mnoho receiverů a reproduktorů s AirPlay, například Yamaha nebo Denon, či AirPort Express. Zapněte v seznamu **Reproduktory AirPlay**. Reproduktor s heslem se zeptá jednou. Mac, Apple TV a HomePod zatím nefungují.
+Funguje mnoho receiverů a reproduktorů s AirPlay, například Yamaha nebo Denon, či AirPort Express. Zapněte v seznamu **Reproduktory AirPlay**. Reproduktor s heslem se zeptá jednou. Mac, Apple TV a HomePod zatím nefungují. Receiver s displejem ukazuje název a interpreta toho, co hraje, i z jiných aplikací, například z webového prohlížeče.
 
 Apple Music a Spotify hrají v prohlížeči na stejném reproduktoru.

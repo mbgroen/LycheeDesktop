@@ -28,7 +28,7 @@ one() (
             kill $a $b $d; exit
         fi
         if [ $1 = again ]; then        # the helper, with one pretend speaker in place of those on the network
-            cp $0/session/lychee-airplay $HOME; port=$((20000 + $$ % 20000))
+            cp $0/session/lychee-airplay $0/session/lychee_airplay_titles.py $HOME; port=$((20000 + $$ % 20000))
             sed "s/{ name = libpipewire-module-raop-discover }/{ name = libpipewire-module-raop-sink args = { raop.ip = 127.0.0.1 raop.port = $port raop.transport = udp raop.encryption.type = auth_setup raop.audio.codec = PCM stream.props = { node.name = raop_sink.test.127.0.0.1.$port } } }/" $0/session/pipewire-airplay.conf >$HOME/pipewire-airplay.conf
             python3 -B $0/music/receiver.py $port $HOME/speaker & r=$!; sleep 0.5
             python3 $HOME/lychee-airplay 2>$HOME/helper & s=$!; sleep 2; export SPEAKER=raop_sink.test.127.0.0.1.$port

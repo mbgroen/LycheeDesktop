@@ -20,6 +20,10 @@ PipeWire (1.4, and still in its newest code) tells a speaker to start (RECORD) o
 already runs at the moment the speaker is ready. A station that is still buffering loses that
 race: everything says "playing", and the speaker stays silent. So the helper reads the log of
 PipeWire, and lets a speaker that was made ready without that start begin again (see Starts).
+
+A speaker that shows what plays gets the title and artist: PipeWire then plays to a relay here,
+which adds them (lychee_airplay_titles.py). Those speakers are known before PipeWire starts; for one
+that turns up later, PipeWire starts again as soon as no AirPlay speaker plays.
 """
 
 import ctypes
@@ -32,6 +36,13 @@ import sys
 import threading
 import time
 from pathlib import Path
+
+sys.dont_write_bytecode = True
+try:
+    from lychee_airplay_titles import Titles
+except (ImportError, ValueError) as e:       # the sound matters more than the titles
+    print("airplay: no titles:", e, file=sys.stderr, flush=True)
+    Titles = None
 
 HERE = Path(__file__).resolve().parent
 BASE = HERE / "pipewire-airplay.conf"
@@ -53,22 +64,32 @@ def passwords():
     return {h: p for h, p in data.items() if isinstance(h, str) and HOST.match(h) and isinstance(p, str) and p}
 
 
-def write_conf(known):
+def write_conf(known, ways):
     text = BASE.read_text()
     # Every speaker matches exactly one rule (two would add it twice):
     # - Apple devices get a mark, lychee.airplay = "2": Music and the quick panel
     #   leave them out
     # - each speaker with a password gets it
+    # - each speaker that shows what plays goes through our relay, under its own name and
+    #   address (Music reads those), with its password if it has one
     # - all other speakers: as they are
     rules = ['{ matches = [ { device.model = "%s" } ] actions = { create-stream = '
              '{ stream.props = { lychee.airplay = "2" } } } }' % APPLE]
     not_apple = 'device.model = "!%s"' % APPLE
+    for host, (address, port, relay) in ways.items():
+        props = {"raop.ip": "127.0.0.1", "raop.port": str(relay), "node.name": f"raop_sink.{host}.{address}.{port}"}
+        if host in known:
+            props["raop.password"] = known[host]
+        rules.append('{ matches = [ { raop.hostname = %s %s } ] actions = { create-stream = { %s } } }'
+                     % (json.dumps(host), not_apple, " ".join(f"{k} = {json.dumps(v)}" for k, v in props.items())))
     for host, pw in sorted(known.items()):
+        if host in ways:
+            continue
         # json.dumps gives a quoted string PipeWire's config reads the same way
         rules.append('{ matches = [ { raop.hostname = %s %s } ] actions = { create-stream = { raop.password = %s } } }'
                      % (json.dumps(host), not_apple, json.dumps(pw)))
-    if known:
-        hosts = "|".join(h.replace(".", "[.]") for h in sorted(known))
+    if known or ways:
+        hosts = "|".join(h.replace(".", "[.]") for h in sorted({*known, *ways}))
         rules.append('{ matches = [ { raop.hostname = "!~^(%s)$" %s } ] actions = { create-stream = { } } }'
                      % (hosts, not_apple))
     else:
@@ -84,10 +105,13 @@ def write_conf(known):
 class Starts:
     """Sees to it that a speaker that plays was also told to start."""
     WAIT, TRIES = 0.6, 5        # seconds a speaker gets, and how often it is tried
+    AGAIN = 3                   # seconds in which it must be made ready again
 
-    def __init__(self, log):
+    def __init__(self, log, behind):
+        self.behind = behind    # the address of the speaker behind a port of our relay
         self.ready = {}         # port of the speaker for the sound: since when it waits for its start
         self.tries = 0
+        self.again = {}         # address of a speaker that must begin again: since when
         self.done = False
         threading.Thread(target=self.read, args=(log,), daemon=True).start()
         threading.Thread(target=self.watch, daemon=True).start()
@@ -96,6 +120,7 @@ class Starts:
         for line in log:
             if m := re.search(r"server port:(\d+)", line):
                 self.ready[int(m[1])] = time.monotonic()
+                self.again.clear()
             elif "record status: 200" in line and self.ready:
                 self.ready.popitem()        # the start follows at once, so it is the last one
                 self.tries = 0
@@ -109,20 +134,31 @@ class Starts:
             for port, since in list(self.ready.items()):
                 if time.monotonic() - since < self.WAIT:
                     continue
-                address = self.address(port)
+                address = self.behind(port) or self.address(port)
                 if address is None or self.tries >= self.TRIES:     # closed again, or it does not help
                     self.ready.pop(port, None)
                     self.tries = 0
                 elif (node := self.playing(address)) is not None:
                     self.ready.pop(port, None)
-                    self.tries += 1
-                    print("airplay: a speaker was not told to start, trying again", file=sys.stderr, flush=True)
-                    # Closes the connection; what plays opens it again, now with sound that runs
-                    try:
-                        subprocess.run(["pw-cli", "send-command", str(node), "Suspend", "{}"],
-                                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5)
-                    except (OSError, subprocess.TimeoutExpired):
-                        pass
+                    self.restart(address, node)
+            # PipeWire forgets to begin again when the speaker answers the goodbye too late
+            for address, since in list(self.again.items()):
+                if time.monotonic() - since < self.AGAIN:
+                    continue
+                self.again.pop(address, None)
+                if self.tries < self.TRIES and (node := self.playing(address)) is not None:
+                    self.restart(address, node)
+
+    def restart(self, address, node):
+        self.tries += 1
+        self.again[address] = time.monotonic()
+        print("airplay: a speaker was not told to start, trying again", file=sys.stderr, flush=True)
+        # Closes the connection; what plays opens it again, now with sound that runs
+        try:
+            subprocess.run(["pw-cli", "send-command", str(node), "Suspend", "{}"],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5)
+        except (OSError, subprocess.TimeoutExpired):
+            pass
 
     @staticmethod
     def address(port):
@@ -159,6 +195,16 @@ def stamp():
         return 0
 
 
+def plays():
+    """Does an AirPlay speaker play now? When in doubt, yes."""
+    try:
+        things = json.loads(subprocess.run(["pw-dump"], capture_output=True, text=True, timeout=5).stdout)
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return True
+    return any((t.get("info") or {}).get("state") == "running"
+               and str(((t["info"].get("props")) or {}).get("node.name")).startswith("raop_sink.") for t in things)
+
+
 def main():
     child = None
 
@@ -184,16 +230,22 @@ def main():
         stop()
     signal.signal(signal.SIGINT, stop)
     signal.signal(signal.SIGHUP, stop)
+    titles = Titles(lambda host: passwords().get(host)) if Titles else None
     while True:
-        seen = stamp()
-        write_conf(passwords())
+        seen, ways = stamp(), titles.ways() if titles else {}
+        write_conf(passwords(), ways)
         child = subprocess.Popen(["pipewire", "-c", str(CONF)], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
                                  text=True, errors="replace",
                                  env={**os.environ, "PIPEWIRE_DEBUG": "1,mod.raop-sink:3", "PIPEWIRE_LOG_COLOR": "false"})
-        Starts(child.stderr)
-        # Start again when a password is added or changed, or when PipeWire stops
+        Starts(child.stderr, titles.behind if titles else lambda _port: None)
+        # Start again when a password is added or changed, when PipeWire stops, or when a speaker
+        # that shows what plays came or got another address, once nothing plays on any of them
         while child.poll() is None and stamp() == seen:
             time.sleep(1)
+            if titles and titles.ways() != ways:
+                time.sleep(2)            # more may follow
+                if not plays():
+                    break
         if child.poll() is None:
             child.terminate()
             try:

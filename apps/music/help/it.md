@@ -22,6 +22,6 @@ Con **Scegli altoparlante** decidi dove va l'audio; è la stessa scelta del pann
 Con la tastiera, **Tab** porta all’elenco, le **frecce** scelgono una stazione, un album o un brano e **Invio** lo riproduce.
 
 ## Altoparlanti AirPlay
-Funzionano molti ricevitori e altoparlanti AirPlay, per esempio Yamaha o Denon, o un AirPort Express. Attiva **Altoparlanti AirPlay** nell'elenco. Un altoparlante con password la chiede una volta. Mac, Apple TV e HomePod non funzionano ancora.
+Funzionano molti ricevitori e altoparlanti AirPlay, per esempio Yamaha o Denon, o un AirPort Express. Attiva **Altoparlanti AirPlay** nell'elenco. Un altoparlante con password la chiede una volta. Mac, Apple TV e HomePod non funzionano ancora. Un ricevitore con display mostra il titolo e l'artista del brano in riproduzione, anche da altre app come il browser web.
 
 Apple Music e Spotify suonano nel browser, sullo stesso altoparlante.

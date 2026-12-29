@@ -22,6 +22,6 @@ Przez **Wybierz głośnik** decydujesz, dokąd idzie dźwięk; to ten sam wybór
 Na klawiaturze **Tab** przechodzi do listy, **strzałki** wybierają stację, album lub utwór, a **Enter** je odtwarza.
 
 ## Głośniki AirPlay
-Działa wiele amplitunerów i głośników AirPlay, np. Yamaha czy Denon, albo AirPort Express. Włącz **Głośniki AirPlay** na liście. Głośnik z hasłem zapyta o nie raz. Mac, Apple TV i HomePod jeszcze nie działają.
+Działa wiele amplitunerów i głośników AirPlay, np. Yamaha czy Denon, albo AirPort Express. Włącz **Głośniki AirPlay** na liście. Głośnik z hasłem zapyta o nie raz. Mac, Apple TV i HomePod jeszcze nie działają. Amplituner z wyświetlaczem pokazuje tytuł i wykonawcę odtwarzanego utworu, także z innych aplikacji, np. przeglądarki.
 
 Apple Music i Spotify grają w przeglądarce, na tym samym głośniku.

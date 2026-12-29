@@ -22,6 +22,6 @@ Alapalkki näyttää, mitä soi: **tauko**, **edellinen**, **seuraava** ja **ker
 Näppäimistöllä **Tab** vie luetteloon, **nuolinäppäimillä** valitaan asema, albumi tai kappale ja **Enter** soittaa sen.
 
 ## AirPlay-kaiuttimet
-Monet AirPlay-vahvistimet ja -kaiuttimet toimivat, kuten Yamaha tai Denon, tai AirPort Express. Ota luettelosta käyttöön **AirPlay-kaiuttimet**. Salasanallinen kaiutin kysyy sen kerran. Mac, Apple TV ja HomePod eivät vielä toimi.
+Monet AirPlay-vahvistimet ja -kaiuttimet toimivat, kuten Yamaha tai Denon, tai AirPort Express. Ota luettelosta käyttöön **AirPlay-kaiuttimet**. Salasanallinen kaiutin kysyy sen kerran. Mac, Apple TV ja HomePod eivät vielä toimi. Näytöllinen vahvistin näyttää soivan kappaleen nimen ja esittäjän, myös muista sovelluksista, kuten verkkoselaimesta.
 
 Apple Music ja Spotify soivat selaimessa samalla kaiuttimella.
