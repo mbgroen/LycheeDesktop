@@ -10,6 +10,8 @@ Flickable {
     readonly property bool mine: market.busy === win.open && win.open !== ""
     readonly property bool canOpen: { win.tick; return win.open !== "" && market.state(win.open) === "open" }
 
+    readonly property bool gone: { win.tick; return market.state(win.open) === "gone" }     // it came from a file
+
     contentHeight: body.implicitHeight + 20
     clip: true
     boundsBehavior: Flickable.StopAtBounds
@@ -69,7 +71,7 @@ Flickable {
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 8
                 Btn {
-                    visible: !page.app.installed && !page.mine
+                    visible: !page.app.installed && !page.mine && !page.gone
                     primary: true
                     label: qsTr("Install")
                     onClicked: market.install(win.open)

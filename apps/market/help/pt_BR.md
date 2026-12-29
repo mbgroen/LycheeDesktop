@@ -12,7 +12,7 @@ No topo das **Recomendadas** está o **App da semana**: um diferente a cada sema
 
 ## Remover uma app
 <!-- pages: installed -->
-Em **Instaladas** estão as apps que adicionou com a Loja. Abra uma, clique em **Remover** e depois em **Remover mesmo?** para confirmar.
+Em **Instaladas** estão as apps que adicionou com a Loja, também as de um arquivo. Abra uma, clique em **Remover** e depois em **Remover mesmo?** para confirmar.
 
 ## Instalar um pacote de um arquivo
 <!-- pages: file -->
@@ -22,7 +22,7 @@ A Loja mostra primeiro o que ele contém: o nome, a versão, o autor e o que mai
 
 - Um pacote pode mudar tudo no seu Pi, e nem o Debian nem o Lychee o verificaram. Instale só pacotes de autores em quem você confia.
 - Em um site, escolha o arquivo para **arm64**. Um arquivo para **amd64** é para um PC comum.
-- Para remover: escolha o arquivo de novo, ou procure o pacote em **Todos os pacotes**.
+- Para remover: abra-o em **Instaladas**, ou escolha o arquivo de novo. Um pacote que não está no menu também aparece ali, com seu próprio nome.
 
 ## Atualizações
 <!-- pages: updates -->
