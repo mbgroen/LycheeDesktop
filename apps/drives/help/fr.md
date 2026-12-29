@@ -2,7 +2,7 @@
 
 ## Ce que vous voyez
 <!-- pages: drives -->
-À gauche se trouvent les disques de cet ordinateur. Les **Lecteurs branchés** sont les disques USB, clés et cartes mémoire que vous pouvez retirer ou formater. **Dans cet ordinateur** se trouvent les disques internes ou utilisés par le système. Un disque interne que le système n’utilise pas peut aussi être ouvert, renommé et formaté ; votre mot de passe peut être demandé et il ne peut pas être éjecté. Un disque utilisé par le système peut seulement être consulté.
+À gauche se trouvent les disques de ce Pi. Les **Lecteurs branchés** sont les disques USB, clés et cartes mémoire que vous pouvez retirer ou formater. **Dans ce Pi** se trouvent les disques internes ou utilisés par le système. Un disque interne que le système n’utilise pas peut aussi être ouvert, renommé et formaté ; votre mot de passe peut être demandé et il ne peut pas être éjecté. Un disque utilisé par le système peut seulement être consulté.
 
 À droite, en haut, vous voyez la place libre, avec les boutons **Ouvrir**, **Renommer…**, **Éjecter** et **Formater…**. Quand un disque contient plusieurs parties, chacune a sa propre ligne. **Détails** montre les informations techniques : le modèle, le périphérique, le système de fichiers, le dossier et la division du disque.
 
@@ -20,7 +20,7 @@ Un nom peut avoir 11 caractères en FAT32 et exFAT, et 16 en ext4 ; en FAT32, il
 
 - **exFAT** fonctionne avec Windows, Mac et Linux : le meilleur choix en général.
 - **FAT32** fonctionne aussi avec de vieux appareils, mais pas avec des fichiers de plus de 4 Go.
-- **ext4** est réservé à Linux : idéal pour un lecteur qui reste branché à cet ordinateur.
+- **ext4** est réservé à Linux : idéal pour un lecteur qui reste branché à ce Pi.
 
 ## La santé d'un disque
 Beaucoup de disques se surveillent eux-mêmes (SMART). Quand un disque signale quelque chose, vous le voyez sous **Détails**, à **État de santé**. S’il annonce une panne proche, c’est affiché en haut : copiez aussitôt vos fichiers sur un autre disque, par exemple avec l’application Sauvegarde. Les clés, les cartes mémoire et certains boîtiers USB ne signalent rien ; la ligne n’apparaît alors pas.

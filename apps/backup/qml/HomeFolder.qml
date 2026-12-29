@@ -10,7 +10,7 @@ SettingsPage {
     property bool confirm: false
     property bool changing: false                    // choosing another disk than the chosen one
     readonly property bool choosing: !state.connected || changing
-    readonly property string why: qsTr("A backup on another disk keeps your files safe when this computer breaks or is lost, or when you remove something by mistake.")
+    readonly property string why: qsTr("A backup on another disk keeps your files safe when this Pi breaks or is lost, or when you remove something by mistake.")
     readonly property string away: state.drive && !state.connected
         ? qsTr("%1 is not connected.").arg(state.label) + (state.last ? " " + qsTr("Last backup: %1.").arg(state.last) : "") : ""
 
@@ -33,7 +33,7 @@ SettingsPage {
     ConnectCard {
         visible: page.choosing && home.drives.length === 0
         title: page.away ? qsTr("Connect your backup disk") : qsTr("Connect a USB disk")
-        text: (page.away || page.why) + "\n\n" + qsTr("Connect a USB stick or disk, or use a second disk in the computer. The disk the computer starts from cannot be chosen.")
+        text: (page.away || page.why) + "\n\n" + qsTr("Connect a USB stick or disk, or use a second disk in the Pi. The disk the Pi starts from cannot be chosen.")
     }
 
     // ---- which disk ------------------------------------------------------------
@@ -87,7 +87,7 @@ SettingsPage {
                 Small {
                     text: tasks.what === "backup" ? qsTr("Backing up… %1 %").arg(tasks.percent)
                         : (page.state.free ? page.state.free + ". " : "") + qsTr("Your files go into the folder “Lychee backup” on it.")
-                          + (page.state.internal ? " " + qsTr("This disk is inside the computer: if the computer breaks or is stolen, the backup is lost too.") : "")
+                          + (page.state.internal ? " " + qsTr("This disk is inside the Pi: if the Pi breaks or is stolen, the backup is lost too.") : "")
                 }
                 Btn {
                     id: backUpButton
@@ -112,7 +112,7 @@ SettingsPage {
             visible: page.state.hasBackup
             title: qsTr("Restore")
             hint: page.confirm
-                ? qsTr("Bring back the files from the backup? Files that are newer on the computer are kept, and nothing is removed.")
+                ? qsTr("Bring back the files from the backup? Files that are newer on the Pi are kept, and nothing is removed.")
                 : tasks.what === "restore" ? qsTr("Restoring… %1 %").arg(tasks.percent)
                 : qsTr("Bring back files from the backup on this drive.")
             Row {

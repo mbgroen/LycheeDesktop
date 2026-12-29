@@ -16,14 +16,14 @@ Under **Installerade** finns apparna du lagt till med Butik. Öppna en, klicka p
 
 ## Uppdateringar
 <!-- pages: updates -->
-Allt som kan uppdateras finns här: dina program, systemet, Lychee Desktop och **starthanteraren** (programmet som startar datorn).
+Allt som kan uppdateras finns här: dina program, systemet, Lychee Desktop och **starthanteraren** (programmet som startar Pi:n).
 
 ![Sidan Uppdateringar](images/updates.png)
 
 - **Uppdatera allt** installerar allt.
 - **Installera uppdateringar automatiskt** gör det varje dag i bakgrunden. Starthanteraren uppdateras bara med *Uppdatera allt*.
-- Ibland ber Butik dig att **starta om datorn** för att slutföra.
-- Om datorn glömmer ändringar vid varje omstart (Inställningar → Start och hastighet) väntar uppdateringarna tills du stänger av det.
+- Ibland ber Butik dig att **starta om Pi:n** för att slutföra.
+- Om Pi:n glömmer ändringar vid varje omstart (Inställningar → Start och hastighet) väntar uppdateringarna tills du stänger av det.
 
 ## Alla paket
 <!-- pages: packages -->

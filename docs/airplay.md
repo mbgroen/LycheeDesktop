@@ -18,11 +18,14 @@ Some speakers can be set to ask for an AirPlay password. The first time you choo
 
 ## The music never jumps to another speaker
 
+When the sound gets stuck while the speaker is still there, Music starts the same station or song again on that speaker, by itself, within about ten seconds.
+
 When the speaker Music plays on goes away (switched off, out of range, AirPlay turned off) or refuses the Pi, Music stops. It never moves the music on its own to another speaker, which might be in a room where someone sleeps. To play elsewhere, choose that speaker yourself. Music only contacts the speaker you choose; the others hear nothing from the Pi.
 
 ## When you hear nothing
 
 - **The speaker is not in the list:** check that AirPlay speakers is on, and that the Pi and the speaker are in the same network. Avahi (`avahi-daemon`) must be running on the Pi; it comes with Lychee Desktop. A Mac, Apple TV or HomePod is left out on purpose (see above).
 - **Music says the speaker does not allow this Pi:** the speaker only lets in certain devices. Look in its settings (or its app) for who may use AirPlay, and allow everyone in the network.
+- **Silent after pausing for a while:** this can take a second or two longer than usual. PipeWire sometimes forgets to tell the speaker to start; Lychee notices that and does it again.
 - **Very quiet:** turn the volume up in Music or the quick panel; that is the speaker's own volume.
 - **The receiver plays something else:** switch it to its AirPlay or network input.

@@ -53,9 +53,9 @@ Raspberry Pi 4:ssä **4K, 60 kuvaa sekunnissa** tekee ensimmäiseen HDMI-liitän
 
 ## Wi-Fi ja verkko
 <!-- pages: network -->
-Kohdassa **Lähellä olevat Wi-Fi-verkot** valitset verkon: napsauta sitä ja kirjoita salasana. Lukko tarkoittaa, että salasana tarvitaan; *tunnetun* verkon salasana on tietokoneella jo. Oikean yläkulman **pikapaneeli** näyttää samat verkot. Lisäksi täällä ovat:
+Kohdassa **Lähellä olevat Wi-Fi-verkot** valitset verkon: napsauta sitä ja kirjoita salasana. Lukko tarkoittaa, että salasana tarvitaan; *tunnetun* verkon salasana on Pi:llä jo. Oikean yläkulman **pikapaneeli** näyttää samat verkot. Lisäksi täällä ovat:
 
-- tietokoneen **nimi** ja **verkko-osoite** sekä puhelimella skannattava koodi;
+- Pi:n **nimi** ja **verkko-osoite** sekä puhelimella skannattava koodi;
 - tunnetut Wi-Fi-verkot: ensimmäistä lähellä olevaa käytetään; voit unohtaa verkkoja tai liittyä **piilotettuun verkkoon**;
 - **Wi-Fi-maa**;
 - **Wi-Fi säästää virtaa**: poista käytöstä, jos Wi-Fi katkeilee;
@@ -64,7 +64,7 @@ Kohdassa **Lähellä olevat Wi-Fi-verkot** valitset verkon: napsauta sitä ja ki
 
 ## VPN
 <!-- pages: vpn -->
-VPN:llä tietokone menee internetiin palveluntarjoajan palvelimen kautta tai tavoittaa työ- tai kotiverkon muualta. Vain yksi kerrallaan.
+VPN:llä Pi menee internetiin palveluntarjoajan palvelimen kautta tai tavoittaa työ- tai kotiverkon muualta. Vain yksi kerrallaan.
 
 Lataa tiedosto palveluntarjoajalta (WireGuard, `.conf`, tai OpenVPN, `.ovpn`) ja napsauta **Valitse tiedosto…**. Laita erilliset varmennetiedostot samaan kansioon. Lisäämisen jälkeen napsauta **Yhdistä**; yläpalkin kilpi kertoo, että se on päällä. WireGuardin voi täyttää myös **Käsin…**.
 
@@ -76,10 +76,10 @@ Lataa tiedosto palveluntarjoajalta (WireGuard, `.conf`, tai OpenVPN, `.ovpn`) ja
 
 ## Pääsy ulkoa
 <!-- pages: access -->
-- **SSH** ja **VNC**: käytä tietokonetta toiselta, päätteessä tai koko työpöydällä.
+- **SSH** ja **VNC**: käytä Pi:tä toiselta tietokoneelta, päätteessä tai koko työpöydällä.
 - **Jaa kansioita**: avaa kansio Macilla tai PC:llä. Valitse ensin **Jakosalasana** (muu kuin kirjautumissalasana), sitten **Valitse kansio…** ja saavatko muut vain lukea vai myös muuttaa.
 
-Macissa tietokone näkyy Finderin *Verkossa*; Windowsissa kirjoita Resurssienhallinnan osoiteriville `\\` ja tietokoneen nimi.
+Macissa Pi näkyy Finderin *Verkossa*; Windowsissa kirjoita Resurssienhallinnan osoiteriville `\\` ja Pi:n nimi.
 
 ![Etäkäyttö-sivu](images/access.png)
 
@@ -137,13 +137,13 @@ Sen alla valitset, mitä tapahtuu, kun liität aseman: ilmoitus, avaaminen Tiedo
 
 ## Henkilöt
 <!-- pages: users -->
-Lisää ja poista henkilöitä, muuta nimiä ja salasanoja ja liitä heidät **ryhmiin**, jotka antavat lisäoikeuksia. Ennen muutoksia ylläpitäjä napsauttaa **Avaa muutoksia varten** ja antaa salasanansa. *Ylläpitäjä* voi muuttaa kaiken; *peruskäyttäjä* käyttää tietokonetta muuttamatta asetuksia.
+Lisää ja poista henkilöitä, muuta nimiä ja salasanoja ja liitä heidät **ryhmiin**, jotka antavat lisäoikeuksia. Ennen muutoksia ylläpitäjä napsauttaa **Avaa muutoksia varten** ja antaa salasanansa. *Ylläpitäjä* voi muuttaa kaiken; *peruskäyttäjä* käyttää Pi:tä muuttamatta asetuksia.
 
 ## Kirjautuminen
 <!-- pages: system -->
 Sivulla *Henkilöt*.
 
-Vaihda **salasanasi** ja valitse, kysyykö tietokone sitä käynnistyessä. *Pyydä salasanaa silti* käynnistää itse, mutta lukitusnäytölle.
+Vaihda **salasanasi** ja valitse, kysyykö Pi sitä käynnistyessä. *Pyydä salasanaa silti* käynnistää itse, mutta lukitusnäytölle.
 
 ## Virta ja lukitus
 <!-- pages: power -->
@@ -151,7 +151,7 @@ Valitse, milloin näyttö sammuu, milloin salasana tarvitaan ja mitä **virtapai
 
 Näytöttömällä, VNC:llä käytettävällä koneella ei ole sammutettavaa: näyttö pysyy päällä, mutta lukittuu valittuna aikana.
 
-Kun **Kokonaan pois sammutuksen jälkeen** on päällä, sammutettu tietokone ei käytä juuri lainkaan virtaa. Älä käytä sitä lisäkortin kanssa, joka tarvitsee virtaa koko ajan.
+Kun **Kokonaan pois sammutuksen jälkeen** on päällä, sammutettu Pi ei käytä juuri lainkaan virtaa. Älä käytä sitä lisäkortin kanssa, joka tarvitsee virtaa koko ajan.
 
 ## Esteettömyys
 <!-- pages: accessibility -->
@@ -161,9 +161,9 @@ Helpottaa näkemistä, kuulemista ja kirjoittamista.
 - **Kuuleminen**: ruudunlukija Orca lukee sen, mihin siirryt Sarkain- ja nuolinäppäimillä. Se asennetaan ensimmäisellä käyttöönotolla.
 - **Kirjoittaminen**: näyttönäppäimistö; *alas jäävät näppäimet* antavat painaa Shift, Ctrl tai Alt ennen toista näppäintä; *hitaat näppäimet* laskevat näppäimen vasta hetken pidon jälkeen. **Aina kosketusnäytön kanssa** tuo näppäimistön esiin itsestään.
 
-## Tietoja tietokoneesta
+## Tietoja Pi:stä
 <!-- pages: about -->
-Tietokoneen malli, muisti sekä järjestelmän ja Lychee Desktopin versiot. **Avaa Market** vie järjestelmän ja sovellusten päivityksiin.
+Pi:n malli, muisti sekä järjestelmän ja Lychee Desktopin versiot. **Avaa Market** vie järjestelmän ja sovellusten päivityksiin.
 
 ## Kieli ja aika
 <!-- pages: region -->
@@ -176,8 +176,8 @@ Valitse valikoiden, päivämäärien ja lukujen **kieli**, **näppäimistöasett
 Käynnistyksen aikaiset asiat:
 
 - käynnistä työpöydälle vai tekstiin, kuvalla vai tekstillä;
-- **Säilytä lokit uudelleenkäynnistyksen jälkeen**, jotta selviää, miksi tietokone kaatui;
-- **Käynnistyy laitteelta**: kokeileeko tietokone ensin SD-korttia, SSD:tä vai USB-asemaa;
+- **Säilytä lokit uudelleenkäynnistyksen jälkeen**, jotta selviää, miksi Pi kaatui;
+- **Käynnistyy laitteelta**: kokeileeko Pi ensin SD-korttia, SSD:tä vai USB-asemaa;
 - päivitä **käynnistyslatain**;
 - nopeampi suoritin (vain hyvällä jäähdytyksellä) ja lisälaitteisto: äänikortti, infrapunavastaanotin tai kellomoduuli.
 
@@ -189,7 +189,7 @@ Sivulla *Käynnistys ja nopeus*.
 
 Näe lämpötila, anna Pi 5:llä USB-laitteille enemmän virtaa (vain virallisella 27 W:n tai 5 A:n virtalähteellä) tai aseta kotelotuuletin.
 
-**Unohda muutokset käynnistyksessä** palauttaa tietokoneen joka käynnistyksessä, esimerkiksi luokassa. Kaikki sen jälkeen tallennettu häviää, myös asiakirjat ja valokuvat. USB:n tiedostot säilyvät. Poista käytöstä samalla sivulla; vaatii uudelleenkäynnistyksen.
+**Unohda muutokset käynnistyksessä** palauttaa Pi:n joka käynnistyksessä, esimerkiksi luokassa. Kaikki sen jälkeen tallennettu häviää, myös asiakirjat ja valokuvat. USB:n tiedostot säilyvät. Poista käytöstä samalla sivulla; vaatii uudelleenkäynnistyksen.
 
 ## Lisäasetukset
 <!-- pages: advanced risky -->
@@ -199,6 +199,6 @@ Ensimmäinen osa on vaaraton: kirjautuminen sarjakaapelilla, verkkosovittimien n
 
 Kohdassa **Voi aiheuttaa vahinkoa** virhe voi maksaa koko järjestelmän, joten jokainen asetus kertoo, mikä voi mennä vikaan, ja kysyy vielä kerran. Varmuuskopioi ensin.
 
-- **Palauta käynnistyslatain** auttaa, kun tietokone käynnistyy huonosti käynnistysohjelman muutoksen jälkeen.
+- **Palauta käynnistyslatain** auttaa, kun Pi käynnistyy huonosti käynnistysohjelman muutoksen jälkeen.
 - **Testiversiot (beta)** tuo keskeneräisiä päivityksiä. Vanhoihin versioihin ei voi palata noin vain.
-- **Järjestelmänvalvoja ilman salasanaa** antaa jokaisen ohjelman muuttaa koko tietokonetta. Käyttöönotto vaatii salasanasi, poistaminen ei.
+- **Järjestelmänvalvoja ilman salasanaa** antaa jokaisen ohjelman muuttaa koko Pi:tä. Käyttöönotto vaatii salasanasi, poistaminen ei.

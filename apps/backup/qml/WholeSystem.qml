@@ -24,7 +24,7 @@ SettingsPage {
 
     Small {
         bottomPadding: 14
-        text: qsTr("Copies the system, your apps and all files to another disk that the computer can start from. For example to move to a larger or faster disk, or to have a spare one.")
+        text: qsTr("Copies the system, your apps and all files to another disk that the Pi can start from. For example to move to a larger or faster disk, or to have a spare one.")
     }
     Rectangle {      // this system cannot be copied, and why
         visible: system.system.problem !== ""
@@ -62,8 +62,8 @@ SettingsPage {
         Setting {
             visible: system.ready !== "" && !page.copying
             title: qsTr("The copy is ready.")
-            hint: (system.ready === "sd" ? qsTr("A computer that looks at the SD card first starts from the copy at the next restart. Take the card out if you do not want that.")
-                 : qsTr("To start from it, choose the SSD or USB drive under Try first in Settings → Startup and speed and restart, or switch the computer off and take the SD card out."))
+            hint: (system.ready === "sd" ? qsTr("A Pi that looks at the SD card first starts from the copy at the next restart. Take the card out if you do not want that.")
+                 : qsTr("To start from it, choose the SSD or USB drive under Try first in Settings → Startup and speed and restart, or switch the Pi off and take the SD card out."))
         }
 
         // ---- to which disk -----------------------------------------------------
@@ -96,10 +96,10 @@ SettingsPage {
             title: qsTr("Step 2: where do you use the copy?")
             hint: page.use === "same"
                 ? qsTr("The copy takes the place of this system, or is a spare one. Do not use both on the same network at the same time.")
-                : qsTr("The copy gets an identity of its own on the network, and VPN connections do not start by themselves. Give the second computer another name in Settings → Wi-Fi and network.")
+                : qsTr("The copy gets an identity of its own on the network, and VPN connections do not start by themselves. Give the second Pi another name in Settings → Wi-Fi and network.")
             Seg {
                 width: Math.max(300, implicitWidth)
-                options: [{ value: "same", label: qsTr("This computer") }, { value: "second", label: qsTr("A second one") }]
+                options: [{ value: "same", label: qsTr("This Pi") }, { value: "second", label: qsTr("A second one") }]
                 value: page.use
                 onPicked: (v) => { if (!page.working) page.use = v }
             }

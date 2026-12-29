@@ -303,7 +303,7 @@ AppWindow {
                 id: forgetsText
                 x: 14; width: parent.width - 28; anchors.verticalCenter: parent.verticalCenter
                 wrapMode: Text.WordWrap
-                text: qsTr("This computer forgets all changes at the next restart, also what you change here. Turn that off in Performance.")
+                text: qsTr("This Pi forgets all changes at the next restart, also what you change here. Turn that off in Performance.")
                 font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold; color: theme.dark
             }
             MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.openByKey("performance", false); win.showPart("forgets", false); } }

@@ -167,7 +167,7 @@ case "${1:-}" in
     systemctl restart systemd-journald
     [ "$value" = forget ] || journalctl --flush ;;
   led)
-    [ "$(config get_leds)" != -1 ] || no "The light of this computer cannot be changed."
+    [ "$(config get_leds)" != -1 ] || no "The light of this Pi cannot be changed."
     case "$value" in activity) config do_leds 0 ;; on) config do_leds 1 ;; *) no "Choose activity or on." ;; esac ;;
   overlay)
     case "$value" in on) wanted=0 ;; off) wanted=1 ;; *) no "Choose on or off." ;; esac
@@ -186,7 +186,7 @@ case "${1:-}" in
     fi ;;
   fan)
     # raspi-config offers this only for a Pi 4 and older; a Pi 5 has its own fan connector
-    has gpio || no "This computer has no GPIO pins."
+    has gpio || no "This Pi has no GPIO pins."
     ! has pi5 || no "A Raspberry Pi 5 controls its fan itself."
     if [ "$value" = off ]; then raspi-config nonint do_fan 1; exit; fi
     temp="${3:-}"

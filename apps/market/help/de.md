@@ -2,7 +2,7 @@
 
 ## Apps finden und installieren
 <!-- pages: picks all internet office graphics media education programming games tools -->
-In Markt bekommen Sie Software für Ihren Computer. **Empfohlen** ist eine kurze Liste guter Apps; die Gruppen links zeigen den Rest, und *Apps suchen…* findet eine App nach Name oder Funktion.
+In Markt bekommen Sie Software für Ihren Pi. **Empfohlen** ist eine kurze Liste guter Apps; die Gruppen links zeigen den Rest, und *Apps suchen…* findet eine App nach Name oder Funktion.
 
 ![Markt mit den empfohlenen Apps](images/recommended.png)
 
@@ -16,14 +16,14 @@ Unter **Installiert** stehen die Apps, die Sie mit Markt hinzugefügt haben. Öf
 
 ## Updates
 <!-- pages: updates -->
-Alles, was aktualisiert werden kann, steht hier an einem Ort: Ihre Apps, das System, Lychee Desktop und der **Bootloader** (das eigene Startprogramm des Computers).
+Alles, was aktualisiert werden kann, steht hier an einem Ort: Ihre Apps, das System, Lychee Desktop und der **Bootloader** (das eigene Startprogramm des Pi).
 
 ![Die Seite Updates](images/updates.png)
 
 - **Alle aktualisieren** installiert alles.
 - **Updates automatisch installieren** erledigt das jeden Tag im Hintergrund. Der Bootloader wird nur aktualisiert, wenn Sie *Alle aktualisieren* wählen.
-- Manchmal bittet Markt Sie, **den Computer neu zu starten**, um abzuschließen.
-- Wenn der Computer bei jedem Neustart Änderungen vergisst (Einstellungen → Start und Tempo), warten Updates, bis Sie das ausschalten.
+- Manchmal bittet Markt Sie, **den Pi neu zu starten**, um abzuschließen.
+- Wenn der Pi bei jedem Neustart Änderungen vergisst (Einstellungen → Start und Tempo), warten Updates, bis Sie das ausschalten.
 
 ## Alle Pakete
 <!-- pages: packages -->

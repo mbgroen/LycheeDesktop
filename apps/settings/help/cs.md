@@ -53,18 +53,18 @@ Na Raspberry Pi 4 je díky volbě **4K při 60 snímcích za sekundu** obraz na 
 
 ## Wi-Fi a síť
 <!-- pages: network -->
-V části **Sítě Wi-Fi v okolí** vyberete síť: klikněte na ni a napište heslo. Zámek znamená, že je potřeba heslo; heslo *známé* sítě počítač už má. **Rychlý panel** vpravo nahoře ukazuje stejné sítě. Dále tu najdete:
+V části **Sítě Wi-Fi v okolí** vyberete síť: klikněte na ni a napište heslo. Zámek znamená, že je potřeba heslo; heslo *známé* sítě Pi už má. **Rychlý panel** vpravo nahoře ukazuje stejné sítě. Dále tu najdete:
 
-- **název** počítače a **síťovou adresu** s kódem k naskenování telefonem;
+- **název** Pi a **síťovou adresu** s kódem k naskenování telefonem;
 - známé sítě Wi-Fi: používá se první dostupná ze seznamu; lze je zapomenout nebo se připojit ke **skryté síti**;
 - **Země Wi-Fi**;
 - **Wi-Fi šetří energii**: vypněte to, když Wi-Fi vypadává;
-- **Pevná adresa** pro počítač-server. Se špatnou adresou se k němu dostanete jen s obrazovkou a klávesnicí.
+- **Pevná adresa** pro Pi jako server. Se špatnou adresou se k němu dostanete jen s obrazovkou a klávesnicí.
 - **vlastní adresa** pro kabel vedoucí přímo k jinému počítači a **proxy server**, když ho vyžaduje škola nebo firma.
 
 ## VPN
 <!-- pages: vpn -->
-S VPN jde počítač na internet přes server poskytovatele nebo do sítě v práci či doma. Vždy jen jedna.
+S VPN jde Pi na internet přes server poskytovatele nebo do sítě v práci či doma. Vždy jen jedna.
 
 Stáhněte soubor od poskytovatele (WireGuard, `.conf`, nebo OpenVPN, `.ovpn`) a klikněte na **Vybrat soubor…**. Samostatné soubory certifikátů uložte do stejné složky. Po přidání klikněte na **Připojit**; štít v horní liště ukazuje, že je zapnutá. U WireGuard lze vše vyplnit i **Ručně…**.
 
@@ -76,10 +76,10 @@ Stáhněte soubor od poskytovatele (WireGuard, `.conf`, nebo OpenVPN, `.ovpn`) a
 
 ## Přístup zvenčí
 <!-- pages: access -->
-- **SSH** a **VNC**: používejte počítač z jiného, v terminálu nebo s celou plochou.
+- **SSH** a **VNC**: používejte Pi z jiného počítače, v terminálu nebo s celou plochou.
 - **Sdílet složky**: otevřete složku na Macu nebo PC. Nejprve zvolte **Heslo pro sdílení** (jiné než přihlašovací), pak **Vybrat složku…** a zda ostatní smějí jen číst, nebo i měnit.
 
-Na Macu je počítač ve Finderu v *Síti*; ve Windows napište `\\` a název počítače do adresního řádku Průzkumníka.
+Na Macu je Pi ve Finderu v *Síti*; ve Windows napište `\\` a název Pi do adresního řádku Průzkumníka.
 
 ![Stránka Vzdálený přístup](images/access.png)
 
@@ -137,21 +137,21 @@ Níže zvolíte, co se stane po připojení disku: oznámení, otevření v Soub
 
 ## Osoby
 <!-- pages: users -->
-Přidávejte a odebírejte osoby, měňte jména a hesla a zařazujte je do **skupin**, které dávají další práva. Před změnami správce klikne na **Odemknout pro úpravy** a zadá heslo. *Správce* může měnit vše; *běžný uživatel* počítač používá bez změny nastavení.
+Přidávejte a odebírejte osoby, měňte jména a hesla a zařazujte je do **skupin**, které dávají další práva. Před změnami správce klikne na **Odemknout pro úpravy** a zadá heslo. *Správce* může měnit vše; *běžný uživatel* Pi používá bez změny nastavení.
 
 ## Přihlášení
 <!-- pages: system -->
 Na stránce *Osoby*.
 
-Změňte své **heslo** a zvolte, zda se na něj počítač ptá při startu. *Přesto chtít heslo* nastartuje sám, ale na zamčené obrazovce.
+Změňte své **heslo** a zvolte, zda se na něj Pi ptá při startu. *Přesto chtít heslo* nastartuje sám, ale na zamčené obrazovce.
 
 ## Napájení a zamykání
 <!-- pages: power -->
-Zvolte, po jaké době se obrazovka vypne, kdy je třeba heslo a co dělá **Tlačítko napájení**. Podržením několik sekund počítač vždy vypnete. **Super+L** zamkne hned.
+Zvolte, po jaké době se obrazovka vypne, kdy je třeba heslo a co dělá **Tlačítko napájení**. Podržením několik sekund Pi vždy vypnete. **Super+L** zamkne hned.
 
-Počítač bez obrazovky používaný přes VNC nemá co vypínat: obrazovka zůstává zapnutá, ale v zvoleném čase se zamkne.
+Pi bez obrazovky používané přes VNC nemá co vypínat: obrazovka zůstává zapnutá, ale v zvoleném čase se zamkne.
 
-S volbou **Po vypnutí úplně bez proudu** počítač po vypnutí nespotřebuje téměř žádnou energii. Nepoužívejte ji s přídavnou deskou, která potřebuje proud pořád.
+S volbou **Po vypnutí úplně bez proudu** Pi po vypnutí nespotřebuje téměř žádnou energii. Nepoužívejte ji s přídavnou deskou, která potřebuje proud pořád.
 
 ## Přístupnost
 <!-- pages: accessibility -->
@@ -161,9 +161,9 @@ Usnadňuje vidění, slyšení a psaní.
 - **Sluch**: čtečka obrazovky Orca čte, na co se dostanete klávesou Tab a šipkami. Nainstaluje se při prvním zapnutí.
 - **Psaní**: klávesnice na obrazovce; *lepivé klávesy* umožní stisknout Shift, Ctrl nebo Alt před druhou klávesou; *pomalé klávesy* počítají klávesu až po chvíli držení. S volbou **Vždy s dotykovou obrazovkou** se klávesnice objeví sama.
 
-## O tomto počítači
+## O tomto Pi
 <!-- pages: about -->
-Model počítače, paměť a verze systému a Lychee Desktop. **Otevřít Market** vede k aktualizacím systému a aplikací.
+Model Pi, paměť a verze systému a Lychee Desktop. **Otevřít Market** vede k aktualizacím systému a aplikací.
 
 ## Jazyk a čas
 <!-- pages: region -->
@@ -176,8 +176,8 @@ Zvolte **jazyk** nabídek, dat a čísel, **rozložení klávesnice**, **časov�
 Pro to, co se děje při startu:
 
 - spustit na plochu nebo do textu, s obrázkem či textem;
-- **Uchovat protokoly po restartu**, abyste zjistili, proč počítač spadl;
-- **Spouští se z**: zda počítač nejprve zkouší kartu SD, SSD nebo USB disk;
+- **Uchovat protokoly po restartu**, abyste zjistili, proč Pi spadlo;
+- **Spouští se z**: zda Pi nejprve zkouší kartu SD, SSD nebo USB disk;
 - aktualizovat **zavaděč**;
 - rychlejší procesor (jen s dobrým chlazením) a další hardware: zvuková karta, infračervený přijímač nebo modul hodin.
 
@@ -189,7 +189,7 @@ Na stránce *Spouštění a rychlost*.
 
 Sledujte teplotu, na Pi 5 dejte zařízením USB víc proudu (jen s oficiálním zdrojem 27 W nebo 5 A) nebo nastavte ventilátor skříně.
 
-**Zapomínat změny po restartu** vrací počítač po každém restartu, například ve třídě. Vše uložené potom se ztratí, i dokumenty a fotky. Soubory na USB zůstanou. Vypnete to na stejné stránce; je nutný restart.
+**Zapomínat změny po restartu** vrací Pi po každém restartu, například ve třídě. Vše uložené potom se ztratí, i dokumenty a fotky. Soubory na USB zůstanou. Vypnete to na stejné stránce; je nutný restart.
 
 ## Pokročilé
 <!-- pages: advanced risky -->
@@ -199,6 +199,6 @@ První část je neškodná: přihlášení přes sériový kabel, názvy síťo
 
 V části **Může uškodit** vás chyba může stát celý systém, proto každé nastavení říká, co se může pokazit, a ptá se ještě jednou. Nejdřív zálohujte.
 
-- **Obnovit zavaděč** pomůže, když se počítač po změně zavaděče špatně spouští.
+- **Obnovit zavaděč** pomůže, když se Pi po změně zavaděče špatně spouští.
 - **Testovací verze (beta)** přinášejí nedokončené aktualizace. Ke starým verzím se nedá jednoduše vrátit.
-- **Správce bez hesla** dovolí každému programu měnit celý počítač. Zapnutí vyžaduje heslo, vypnutí ne.
+- **Správce bez hesla** dovolí každému programu měnit celé Pi. Zapnutí vyžaduje heslo, vypnutí ne.

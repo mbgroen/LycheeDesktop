@@ -226,7 +226,7 @@ def forgets_changes():
 def helper_problem(err):
     """What a root helper answered, in words: some answers are a code."""
     return {
-        "overlay": _("This computer forgets changes at every restart. Turn that off first, in Settings → Startup and speed."),
+        "overlay": _("This Pi forgets changes at every restart. Turn that off first, in Settings → Startup and speed."),
         "read-only": _("The boot partition can only be read. Settings → Startup and speed can turn that off."),
     }.get(err, err)
 

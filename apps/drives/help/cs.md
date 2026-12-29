@@ -2,7 +2,7 @@
 
 ## Co vidíte
 <!-- pages: drives -->
-Vlevo jsou disky tohoto počítače. **Připojené disky** jsou USB disky, klíčenky a paměťové karty, které můžete vyjmout nebo formátovat. **V tomto počítači** jsou disky vestavěné nebo používané systémem. Vestavěný disk, který systém nepoužívá, lze také otevřít, přejmenovat a formátovat; můžete být požádáni o heslo a nelze ho vysunout. Disk, který systém používá, si můžete jen prohlížet.
+Vlevo jsou disky tohoto Pi. **Připojené disky** jsou USB disky, klíčenky a paměťové karty, které můžete vyjmout nebo formátovat. **V tomto Pi** jsou disky vestavěné nebo používané systémem. Vestavěný disk, který systém nepoužívá, lze také otevřít, přejmenovat a formátovat; můžete být požádáni o heslo a nelze ho vysunout. Disk, který systém používá, si můžete jen prohlížet.
 
 Vpravo nahoře vidíte volné místo a tlačítka **Otevřít**, **Přejmenovat…**, **Vysunout** a **Formátovat…**. Když je na disku víc částí, má každá svůj řádek. **Podrobnosti** ukazuje technické věci: model, zařízení, souborový systém, složku a rozdělení disku.
 
@@ -20,7 +20,7 @@ Název může mít 11 znaků u FAT32 a exFAT, a 16 u ext4; u FAT32 je vždy velk
 
 - **exFAT** funguje ve Windows, na Macu i v Linuxu: nejlepší volba pro většinu disků.
 - **FAT32** funguje i na starých zařízeních, ale ne se soubory většími než 4 GB.
-- **ext4** je jen pro Linux: nejlepší pro disk, který zůstává připojený k tomuto počítači.
+- **ext4** je jen pro Linux: nejlepší pro disk, který zůstává připojený k tomuto Pi.
 
 ## Stav disku
 Mnoho disků se hlídá samo (SMART). Když disk něco hlásí, uvidíte to v části **Podrobnosti** u položky **Stav disku**. Pokud hlásí, že se může brzy porouchat, je to vidět nahoře: hned zkopírujte soubory na jiný disk, například aplikací Záloha. Flash disky, paměťové karty a některé USB boxy nic nehlásí; pak tento řádek chybí.

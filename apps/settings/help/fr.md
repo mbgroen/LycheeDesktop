@@ -47,24 +47,24 @@ Choisissez la **résolution**, la **taille du texte et des boutons** et la **rot
 
 Un écran branché fonctionne aussitôt, à côté des autres et avec une taille de texte adaptée (★). Vos réglages sont **mémorisés pour ces écrans** : à la maison, au travail et avec un projecteur, cela peut différer. Après un changement, on vous demande si l’image est bonne ; sans réponse, retour après 15 secondes.
 
-**Super+P**, ou la touche écran, passe entre écrans côte à côte, le même partout, l’autre écran seul et celui de l’ordinateur seul. **Disposer automatiquement** repart de zéro.
+**Super+P**, ou la touche écran, passe entre écrans côte à côte, le même partout, l’autre écran seul et celui du Pi seul. **Disposer automatiquement** repart de zéro.
 
 Sur un Raspberry Pi 4, **4K à 60 images par seconde** rend plus fluide un écran 4K sur la première prise HDMI.
 
 ## Wi-Fi et réseau
 <!-- pages: network -->
-Sous **Réseaux Wi-Fi à proximité**, choisissez un réseau : cliquez dessus et tapez son mot de passe. Un cadenas indique qu’il faut un mot de passe ; pour un réseau *connu*, l’ordinateur l’a encore. Le **panneau rapide** en haut à droite montre les mêmes réseaux. Vous trouvez aussi ici :
+Sous **Réseaux Wi-Fi à proximité**, choisissez un réseau : cliquez dessus et tapez son mot de passe. Un cadenas indique qu’il faut un mot de passe ; pour un réseau *connu*, le Pi l’a encore. Le **panneau rapide** en haut à droite montre les mêmes réseaux. Vous trouvez aussi ici :
 
-- le **nom** de l’ordinateur et son **adresse**, avec un code à scanner avec le téléphone ;
+- le **nom** du Pi et son **adresse**, avec un code à scanner avec le téléphone ;
 - les réseaux Wi-Fi connus : le premier de la liste à proximité est utilisé ; vous pouvez les oublier ou rejoindre un **réseau masqué** ;
 - le **Pays du Wi-Fi** ;
 - **Le Wi-Fi économise l’énergie** : désactivez-le si le Wi-Fi se coupe ;
-- une **Adresse fixe**, pour un ordinateur serveur. Avec une mauvaise adresse, seuls un écran et un clavier permettent d’y accéder.
+- une **Adresse fixe**, pour un Pi serveur. Avec une mauvaise adresse, seuls un écran et un clavier permettent d’y accéder.
 - une **adresse à lui**, pour un câble relié directement à un autre ordinateur, et un **serveur proxy**, si votre école ou entreprise le demande.
 
 ## VPN
 <!-- pages: vpn -->
-Avec un VPN, l’ordinateur passe par le serveur d’un fournisseur, ou rejoint le réseau du travail ou de la maison. Un seul à la fois.
+Avec un VPN, le Pi passe par le serveur d’un fournisseur, ou rejoint le réseau du travail ou de la maison. Un seul à la fois.
 
 Téléchargez le fichier de votre fournisseur (WireGuard, `.conf`, ou OpenVPN, `.ovpn`) et cliquez sur **Choisir un fichier…**. Des certificats séparés ? Mettez-les dans le même dossier. Après l’ajout, cliquez sur **Connecter** ; un bouclier dans la barre du haut indique qu’il est actif. Avec WireGuard, vous pouvez aussi tout remplir **À la main…**.
 
@@ -76,10 +76,10 @@ Téléchargez le fichier de votre fournisseur (WireGuard, `.conf`, ou OpenVPN, `
 
 ## Accès de l’extérieur
 <!-- pages: access -->
-- **SSH** et **VNC** : utiliser cet ordinateur depuis un autre, en terminal ou avec tout le bureau.
+- **SSH** et **VNC** : utiliser ce Pi depuis un autre ordinateur, en terminal ou avec tout le bureau.
 - **Partager des dossiers** : ouvrir un dossier sur un Mac ou un PC. Choisissez d’abord un **Mot de passe de partage** (différent de celui de connexion), puis **Choisir un dossier…** et si les autres peuvent seulement lire ou aussi modifier.
 
-Sur Mac, l’ordinateur apparaît dans le Finder sous *Réseau* ; sous Windows, tapez `\\` et le nom de l’ordinateur dans la barre d’adresse de l’Explorateur.
+Sur Mac, le Pi apparaît dans le Finder sous *Réseau* ; sous Windows, tapez `\\` et le nom du Pi dans la barre d’adresse de l’Explorateur.
 
 ![La page Accès à distance](images/access.png)
 
@@ -121,7 +121,7 @@ Quelques utiles : **Super+Espace** ouvre Boussole, **Super+D** montre le bureau
 <!-- pages: printers -->
 Les imprimantes du réseau ou USB sont trouvées seules. Cliquez sur **Ajouter une imprimante…**, puis sur **Ajouter** à côté de la vôtre. Ici vous imprimez aussi une **Page de test**, la mettez **Par défaut**, voyez son encre et annulez les travaux.
 
-Pas dans la liste ? Vérifiez qu’elle est allumée, en USB ou sur le même réseau que l’ordinateur.
+Pas dans la liste ? Vérifiez qu’elle est allumée, en USB ou sur le même réseau que le Pi.
 
 ## Applis par défaut
 <!-- pages: defaults -->
@@ -137,21 +137,21 @@ En dessous, choisissez ce qui se passe quand vous branchez un lecteur : une noti
 
 ## Personnes
 <!-- pages: users -->
-Ajoutez des personnes, supprimez-les, changez noms et mots de passe et placez-les dans des **groupes** qui donnent des droits en plus. Pour modifier, un administrateur clique d’abord sur **Déverrouiller pour modifier** avec son mot de passe. Un *administrateur* peut tout changer ; un *utilisateur standard* peut utiliser l’ordinateur sans changer ses réglages.
+Ajoutez des personnes, supprimez-les, changez noms et mots de passe et placez-les dans des **groupes** qui donnent des droits en plus. Pour modifier, un administrateur clique d’abord sur **Déverrouiller pour modifier** avec son mot de passe. Un *administrateur* peut tout changer ; un *utilisateur standard* peut utiliser le Pi sans changer ses réglages.
 
 ## Connexion
 <!-- pages: system -->
 Sur la page *Personnes*.
 
-Changez votre **mot de passe** et choisissez si l’ordinateur le demande au démarrage. *Demander quand même le mot de passe* démarre seul, mais sur l’écran verrouillé.
+Changez votre **mot de passe** et choisissez si le Pi le demande au démarrage. *Demander quand même le mot de passe* démarre seul, mais sur l’écran verrouillé.
 
 ## Alimentation et verrouillage
 <!-- pages: power -->
-Choisissez après combien de temps l’écran s’éteint, quand le mot de passe est demandé et ce que fait le **Bouton d’alimentation**. Le maintenir quelques secondes éteint toujours l’ordinateur. **Super+L** verrouille aussitôt.
+Choisissez après combien de temps l’écran s’éteint, quand le mot de passe est demandé et ce que fait le **Bouton d’alimentation**. Le maintenir quelques secondes éteint toujours le Pi. **Super+L** verrouille aussitôt.
 
-Un ordinateur sans écran utilisé par VNC n’a rien à éteindre : son écran reste allumé et se verrouille tout de même à l’heure choisie.
+Un Pi sans écran utilisé par VNC n’a rien à éteindre : son écran reste allumé et se verrouille tout de même à l’heure choisie.
 
-Avec **Complètement éteint après l’arrêt**, l’ordinateur éteint ne consomme presque rien. Ne l’utilisez pas avec une carte d’extension qui a toujours besoin de courant.
+Avec **Complètement éteint après l’arrêt**, le Pi éteint ne consomme presque rien. Ne l’utilisez pas avec une carte d’extension qui a toujours besoin de courant.
 
 ## Accessibilité
 <!-- pages: accessibility -->
@@ -161,9 +161,9 @@ Facilite la vue, l’écoute et la saisie.
 - **Ouïe** : le lecteur d’écran Orca lit à voix haute ce que vous atteignez avec Tab et les flèches. Il est installé à la première activation.
 - **Saisie** : un clavier visuel ; les *touches rémanentes* permettent d’appuyer sur Maj, Ctrl ou Alt avant l’autre touche ; les *touches lentes* ne comptent une touche que maintenue un instant. Avec **Toujours avec un écran tactile**, le clavier apparaît de lui-même.
 
-## À propos de cet ordinateur
+## À propos de ce Pi
 <!-- pages: about -->
-Le modèle de l’ordinateur, sa mémoire et les versions du système et de Lychee Desktop. **Ouvrir Market** mène aux mises à jour du système et des applis.
+Le modèle du Pi, sa mémoire et les versions du système et de Lychee Desktop. **Ouvrir Market** mène aux mises à jour du système et des applis.
 
 ## Langue et heure
 <!-- pages: region -->
@@ -176,8 +176,8 @@ L’**Horloge** est en 24 heures (14:30) ou 12 heures (2:30 PM), et le **Premier
 Pour ce qui se passe au démarrage :
 
 - démarrer sur le bureau ou en mode texte, avec image ou texte ;
-- **Garder les journaux après un redémarrage**, pour comprendre pourquoi l’ordinateur a planté ;
-- **Démarre depuis** : si l’ordinateur essaie d’abord la carte SD, le SSD ou un disque USB ;
+- **Garder les journaux après un redémarrage**, pour comprendre pourquoi le Pi a planté ;
+- **Démarre depuis** : si le Pi essaie d’abord la carte SD, le SSD ou un disque USB ;
 - mettre à jour le **chargeur d’amorçage** ;
 - un processeur plus rapide (seulement bien refroidi) et du matériel en plus : carte son, récepteur infrarouge ou module horloge.
 
@@ -189,7 +189,7 @@ Sur la page *Démarrage et vitesse*.
 
 Voyez la température, donnez plus de courant aux appareils USB sur un Pi 5 (seulement avec l’alimentation officielle 27 W ou une de 5 A) ou installez un ventilateur de boîtier.
 
-**Oublier les changements au redémarrage** remet l’ordinateur comme avant à chaque redémarrage, par exemple en classe. Tout ce que vous enregistrez ensuite est perdu, aussi documents et photos. Les fichiers sur USB restent. Désactivez-le sur la même page ; il faut redémarrer.
+**Oublier les changements au redémarrage** remet le Pi comme avant à chaque redémarrage, par exemple en classe. Tout ce que vous enregistrez ensuite est perdu, aussi documents et photos. Les fichiers sur USB restent. Désactivez-le sur la même page ; il faut redémarrer.
 
 ## Avancé
 <!-- pages: advanced risky -->
@@ -199,6 +199,6 @@ La première partie est sans danger : se connecter par un câble série, les nom
 
 Sous **Peut faire des dégâts**, une erreur peut vous coûter le système : chaque réglage dit donc ce qui peut mal tourner et demande encore une fois. Faites d’abord une sauvegarde.
 
-- **Réinitialiser le chargeur d’amorçage** aide quand l’ordinateur démarre mal après un changement de son programme de démarrage.
+- **Réinitialiser le chargeur d’amorçage** aide quand le Pi démarre mal après un changement de son programme de démarrage.
 - **Versions de test (bêta)** donne des mises à jour inachevées. On ne revient pas simplement aux anciennes versions.
-- **Administrateur sans mot de passe** laisse chaque programme modifier tout l’ordinateur. L’activer demande votre mot de passe ; le désactiver, non.
+- **Administrateur sans mot de passe** laisse chaque programme modifier tout le Pi. L’activer demande votre mot de passe ; le désactiver, non.

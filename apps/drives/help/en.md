@@ -2,7 +2,7 @@
 
 ## What you see
 <!-- pages: drives -->
-On the left are the disks of this computer. **Connected drives** are the USB drives, sticks and memory cards that you can take out or format. **In this computer** are the disks that are built in or that the system uses. A built-in disk that the system does not use can be opened, renamed and formatted too; you may be asked for your password, and it cannot be ejected. A disk the system uses can only be looked at.
+On the left are the disks of this Pi. **Connected drives** are the USB drives, sticks and memory cards that you can take out or format. **In this Pi** are the disks that are built in or that the system uses. A built-in disk that the system does not use can be opened, renamed and formatted too; you may be asked for your password, and it cannot be ejected. A disk the system uses can only be looked at.
 
 On the right, at the top, you see how much room is free, with the buttons **Open**, **Rename…**, **Eject** and **Format…**. When there is more than one thing on a drive, each part has a line of its own. **Details** shows the technical things: the model, the device, the file system, the folder and how the disk is divided.
 
@@ -20,7 +20,7 @@ A name can have 11 characters with FAT32 and exFAT, and 16 with ext4; with FAT32
 
 - **exFAT** works on Windows, Mac and Linux: the best choice for most drives.
 - **FAT32** also works on old devices, but not with files larger than 4 GB.
-- **ext4** is only for Linux: the best for a drive that stays connected to this computer.
+- **ext4** is only for Linux: the best for a drive that stays connected to this Pi.
 
 ## The health of a disk
 Many disks keep an eye on themselves (SMART). When a disk tells something, you see it under **Details**, after **Health**. If it says that it may fail soon, that is shown at the top: copy your files to another disk at once, for example with the app Backup. Sticks, memory cards and some USB cases tell nothing; then there is no such line.

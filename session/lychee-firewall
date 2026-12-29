@@ -225,7 +225,7 @@ def main(args):
     if word == "on":
         other = other_firewall()
         if other:
-            fail(f"This computer already has a firewall of its own ({other}).", 3)
+            fail(f"This Pi already has a firewall of its own ({other}).", 3)
         if not shutil.which("nft", path=ENV["PATH"]):
             # Part of nearly every Debian. No dependency: apt would hold an update back for it
             run("apt-get", "-y", "-q", "-o", "DPkg::Lock::Timeout=120", "install", "nftables", timeout=900)

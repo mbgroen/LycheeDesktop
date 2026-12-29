@@ -108,7 +108,7 @@ fi
 if wanted terminal; then          # a made-up name and folder, never those of this computer
     cat > $there/terminal-show.sh <<'SHOW'
 g='\033[1;32m'; b='\033[1;34m'; n='\033[0m'
-prompt() { printf "${g}anna@computer${n}:${b}~/Documents${n}\$ "; }
+prompt() { printf "${g}anna@pi${n}:${b}~/Documents${n}\$ "; }
 prompt; echo ls; printf "${b}Recipes${n}  ${b}School${n}  Letter.txt  \033[32mbackup.sh${n}\n"
 prompt; echo "df -h ~"; printf "Filesystem      Size  Used Avail Use%% Mounted on\n/dev/mmcblk0p2   59G   12G   45G  21%% /\n"
 prompt; sleep 30

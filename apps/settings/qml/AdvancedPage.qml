@@ -48,7 +48,7 @@ SettingsPage {
     OnOff {
         key: "serial"
         title: qsTr("Log in over the serial port")
-        hint: qsTr("With a cable on the serial port you see the computer start and can log in, without a screen or network. So can anyone else with such a cable and a password.")
+        hint: qsTr("With a cable on the serial port you see the Pi start and can log in, without a screen or network. So can anyone else with such a cable and a password.")
         on: s.serial === true
         onPicked: on => advanced.setSerial(on)
     }
@@ -63,7 +63,7 @@ SettingsPage {
         visible: computer.has.bootloader
         key: "network"
         title: qsTr("Start from the network")
-        hint: qsTr("When no drive has a system on it, the computer starts from a server on the network. The boot order stays as it is.")
+        hint: qsTr("When no drive has a system on it, the Pi starts from a server on the network. The boot order stays as it is.")
         on: fw.network === true
         onPicked: on => { if (!fw.loading) boot.setNetwork(on); }
     }
@@ -71,7 +71,7 @@ SettingsPage {
         visible: computer.has.bootloader
         key: "install"
         title: qsTr("Always show the network install screen")
-        hint: qsTr("For a few seconds after switching on, the computer offers to install a system over the network. Off: only when you hold Shift, or when it finds no system.")
+        hint: qsTr("For a few seconds after switching on, the Pi offers to install a system over the network. Off: only when you hold Shift, or when it finds no system.")
         on: fw.installScreen === true
         onPicked: on => { if (!fw.loading) boot.setInstallScreen(on); }
     }
@@ -79,7 +79,7 @@ SettingsPage {
         visible: computer.has.pi5
         key: "two"
         title: qsTr("Two copies of the bootloader")
-        hint: qsTr("An update is written beside the old bootloader, so the computer still starts when the update fails.")
+        hint: qsTr("An update is written beside the old bootloader, so the Pi still starts when the update fails.")
         on: s.twoBootloaders === true
         onPicked: on => advanced.setTwoBootloaders(on)
     }
@@ -95,7 +95,7 @@ SettingsPage {
     Sure {
         key: "composite"
         title: qsTr("Turn HDMI off?")
-        hint: qsTr("On this computer HDMI does not work together with analogue video: after the restart an HDMI screen stays black. To go back without a television: put the SD card or SSD in another computer, open config.txt and remove “,composite”.")
+        hint: qsTr("On this Pi HDMI does not work together with analogue video: after the restart an HDMI screen stays black. To go back without a television: put the SD card or SSD in another computer, open config.txt and remove “,composite”.")
         yes: qsTr("Turn on")
         onAgreed: advanced.setComposite(true)
     }
@@ -104,12 +104,12 @@ SettingsPage {
     PartHeading { part: "risky"; text: qsTr("Can do harm") }
     Says {
         color: theme.danger
-        text: qsTr("These settings can damage the system or make the computer unsafe. Make a backup first, and leave them alone when you are not sure.")
+        text: qsTr("These settings can damage the system or make the Pi unsafe. Make a backup first, and leave them alone when you are not sure.")
     }
     Setting {
         visible: computer.has.bootloader
         title: qsTr("Reset the bootloader")
-        hint: qsTr("Puts back the standard settings of the bootloader, for when the computer starts badly because of a change to them.")
+        hint: qsTr("Puts back the standard settings of the bootloader, for when the Pi starts badly because of a change to them.")
         Btn {
             opacity: boot.busy === "reset" ? 0.5 : 1
             label: qsTr("Reset…")
@@ -119,7 +119,7 @@ SettingsPage {
     Sure {
         key: "reset"
         title: qsTr("Put back the standard settings?")
-        hint: qsTr("The boot order and everything else that was changed in the bootloader is lost. An SSD that needs a setting of its own may no longer start. Do not switch the computer off meanwhile, nor at the next start.")
+        hint: qsTr("The boot order and everything else that was changed in the bootloader is lost. An SSD that needs a setting of its own may no longer start. Do not switch the Pi off meanwhile, nor at the next start.")
         yes: qsTr("Reset")
         onAgreed: boot.resetFirmware()
     }
@@ -133,7 +133,7 @@ SettingsPage {
     Sure {
         key: "beta"
         title: qsTr("Use test versions?")
-        hint: qsTr("Programs can stop working, and the computer may no longer start after an update. Turning this off later does not bring the old versions back: that takes a backup or a new installation.")
+        hint: qsTr("Programs can stop working, and the Pi may no longer start after an update. Turning this off later does not bring the old versions back: that takes a backup or a new installation.")
         yes: qsTr("Turn on")
         onAgreed: advanced.setBeta(true)
     }
@@ -171,6 +171,6 @@ SettingsPage {
     Says {
         id: why
         visible: admin.visible
-        text: qsTr("Every program you start, and everyone who uses this computer as you, also from outside, can then change or erase everything without you noticing. Type your password to turn it on.")
+        text: qsTr("Every program you start, and everyone who uses this Pi as you, also from outside, can then change or erase everything without you noticing. Type your password to turn it on.")
     }
 }

@@ -36,7 +36,7 @@ SettingsPage {
     // ---- what it starts to ----------------------------------------------------
     Setting {
         title: qsTr("Start to the desktop")
-        hint: qsTr("Off: the computer starts to a text console, for example to use it as a server.")
+        hint: qsTr("Off: the Pi starts to a text console, for example to use it as a server.")
         Switch {
             on: system.state.desktop
             opacity: system.busy === "desktop" ? 0.5 : 1
@@ -45,7 +45,7 @@ SettingsPage {
     }
     Setting {
         title: qsTr("Picture while starting")
-        hint: qsTr("Shows a picture instead of text while the computer starts.")
+        hint: qsTr("Shows a picture instead of text while the Pi starts.")
         Switch {
             on: system.state.splash
             opacity: system.busy === "splash" ? 0.5 : 1
@@ -58,7 +58,7 @@ SettingsPage {
         Setting {
             required property string modelData
             title: cfg.screens.length > 1 ? qsTr("Rotation while starting (%1)").arg(modelData) : qsTr("Rotation while starting")
-            hint: qsTr("Turns the picture and the text while the computer starts, for a screen that hangs on its side or upside down. The desktop has its own rotation, in Screens.")
+            hint: qsTr("Turns the picture and the text while the Pi starts, for a screen that hangs on its side or upside down. The desktop has its own rotation, in Screens.")
             Seg {
                 width: Math.max(260, implicitWidth)
                 opacity: page.changing ? 0.5 : 1
@@ -71,7 +71,7 @@ SettingsPage {
 
     Setting {
         visible: !!tweaks.state.led
-        title: qsTr("Light on the computer")
+        title: qsTr("Light on the Pi")
         Seg {
             width: Math.max(260, implicitWidth)
             opacity: tweaks.busy === "led" ? 0.5 : 1
@@ -82,7 +82,7 @@ SettingsPage {
     }
     Setting {
         title: qsTr("Keep the logs after a restart")
-        hint: qsTr("Helps to find out why the computer crashed or did not start well. Off spares the SD card: the logs are then only in memory.")
+        hint: qsTr("Helps to find out why the Pi crashed or did not start well. Off spares the SD card: the logs are then only in memory.")
         Switch {
             on: tweaks.state.logs === true
             opacity: tweaks.busy === "logs" ? 0.5 : 1
@@ -103,7 +103,7 @@ SettingsPage {
         hint: boot.busy === "order" ? qsTr("Writing the new order to the bootloader… This takes a few seconds.")
               : (fw.pendingList && fw.pendingList.length
                ? qsTr("From the next restart: %1.").arg(fw.pendingList.join(" → ")) + " " : "")
-              + qsTr("Works from the next restart. When the first one has no system on it, the computer starts from the next one, so the other drive stays a fallback.")
+              + qsTr("Works from the next restart. When the first one has no system on it, the Pi starts from the next one, so the other drive stays a fallback.")
         Seg {
             width: Math.max(300, implicitWidth)
             opacity: boot.busy === "order" || fw.loading ? 0.5 : 1
@@ -120,8 +120,8 @@ SettingsPage {
         visible: computer.has.bootloader
         title: qsTr("Bootloader (EEPROM)")
         hint: fw.loading ? qsTr("Checking for updates…")
-            : fw.written ? qsTr("A change is written to the bootloader and works when the computer starts again.")
-            : fw.pending ? qsTr("A change to the bootloader is installed when the computer starts again. Do not switch it off while it starts.")
+            : fw.written ? qsTr("A change is written to the bootloader and works when the Pi starts again.")
+            : fw.pending ? qsTr("A change to the bootloader is installed when the Pi starts again. Do not switch it off while it starts.")
             : fw.available ? qsTr("A newer version is ready: %1.").arg(fw.latest)
             : qsTr("This is the newest version.")
         Value { text: fw.current || "—" }
@@ -147,7 +147,7 @@ SettingsPage {
         readonly property var profiles: cfg.profiles || ({})
         visible: Object.keys(profiles).length > 0
         title: qsTr("Processor speed")
-        hint: qsTr("Faster than normal makes the computer warmer and use more power. Not every computer can do it.")
+        hint: qsTr("Faster than normal makes the Pi warmer and use more power. Not every Pi can do it.")
               + (cfg.ownSpeed ? " " + qsTr("There are also speed settings in config.txt itself; a faster choice here goes first.") : "")
         Seg {
             width: Math.max(340, implicitWidth)
@@ -164,9 +164,9 @@ SettingsPage {
     }
     Setting {
         visible: page.wanted !== ""
-        title: qsTr("Does this computer have good cooling?")
-        hint: (computer.has.pi5 && !cfg.fan ? qsTr("No fan was found on this computer.") + " " : "")
-              + qsTr("Use this only with a fan or a large cooler and a good power supply. If the computer crashes, choose Normal again. If it no longer starts: put its SD card or SSD in another computer, open config.txt and remove the lines between the two Lychee Desktop marks.")
+        title: qsTr("Does this Pi have good cooling?")
+        hint: (computer.has.pi5 && !cfg.fan ? qsTr("No fan was found on this Pi.") + " " : "")
+              + qsTr("Use this only with a fan or a large cooler and a good power supply. If the Pi crashes, choose Normal again. If it no longer starts: put its SD card or SSD in another computer, open config.txt and remove the lines between the two Lychee Desktop marks.")
         Row {
             spacing: 8
             Btn { label: qsTr("Cancel"); onClicked: page.wanted = "" }
@@ -214,17 +214,17 @@ SettingsPage {
     Extra {
         key: "power-button"
         title: qsTr("Power button on the GPIO pins")
-        about: qsTr("A button between GPIO 3 (pin 5) and ground (pin 6) switches the computer off, and on again. It cannot be used together with I²C.")
+        about: qsTr("A button between GPIO 3 (pin 5) and ground (pin 6) switches the Pi off, and on again. It cannot be used together with I²C.")
     }
     Extra {
         key: "clock-ds3231"
         title: qsTr("Clock module (DS3231)")
-        about: qsTr("Keeps the time while the computer is off and has no network. It is connected through I²C, which is turned on too.")
+        about: qsTr("Keeps the time while the Pi is off and has no network. It is connected through I²C, which is turned on too.")
     }
     Extra {
         key: "wifi-off"
         title: qsTr("Turn off built-in Wi-Fi")
-        about: qsTr("For a computer with a network cable or a Wi-Fi stick. Without one of those, the computer has no network after the restart.")
+        about: qsTr("For a Pi with a network cable or a Wi-Fi stick. Without one of those, the Pi has no network after the restart.")
     }
     Extra {
         key: "bluetooth-off"
