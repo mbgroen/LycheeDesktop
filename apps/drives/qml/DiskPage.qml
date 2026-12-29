@@ -119,9 +119,9 @@ SettingsPage {
         topPadding: 6; bottomPadding: 12
         text: page.doing === "format" ? qsTr("Formatting…")
             : page.doing === "eject" ? qsTr("Writing the last files…")
-            : page.disk.internal ? qsTr("This disk is built into the computer. Formatting it erases everything on it, also another system such as Windows. You may be asked for your password.")
+            : page.disk.internal ? qsTr("This disk is built into the Pi. Formatting it erases everything on it, also another system such as Windows. You may be asked for your password.")
             : page.mine ? qsTr("Eject a drive before you take it out, so everything is written to it.")
-            : page.disk.system ? qsTr("The computer runs from this disk, so here you can only look at it.")
+            : page.disk.system ? qsTr("The Pi runs from this disk, so here you can only look at it.")
             : qsTr("This disk is built in or in use by the system, so here you can only look at it.")
     }
 
@@ -155,7 +155,7 @@ SettingsPage {
                 Small {
                     text: page.fstype === "exfat" ? qsTr("Works on Windows, Mac and Linux. The best choice for most drives.")
                         : page.fstype === "vfat" ? qsTr("Works on almost everything, also old devices. No files larger than 4 GB.")
-                        : qsTr("Only for Linux, such as this computer. Best for a drive that stays connected.")
+                        : qsTr("Only for Linux, such as this Pi. Best for a drive that stays connected.")
                 }
                 Field {
                     id: newName
@@ -197,7 +197,7 @@ SettingsPage {
     Small {
         visible: page.disk.parts.length === 0
         topPadding: 6; bottomPadding: 14
-        text: page.mine ? qsTr("Nothing on it that the computer can read. Format it to use it.") : qsTr("Nothing on it that the computer can read.")
+        text: page.mine ? qsTr("Nothing on it that the Pi can read. Format it to use it.") : qsTr("Nothing on it that the Pi can read.")
     }
     Repeater {
         id: rows

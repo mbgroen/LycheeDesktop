@@ -2,7 +2,7 @@
 
 ## Qué ves
 <!-- pages: drives -->
-A la izquierda están los discos de este equipo. **Unidades conectadas** son los discos USB, memorias y tarjetas que puedes sacar o formatear. **En este equipo** están los discos integrados o que usa el sistema. Un disco integrado que el sistema no usa también se puede abrir, renombrar y formatear; puede que se te pida la contraseña y no se puede expulsar. Un disco que usa el sistema solo se puede mirar.
+A la izquierda están los discos de esta Pi. **Unidades conectadas** son los discos USB, memorias y tarjetas que puedes sacar o formatear. **En esta Pi** están los discos integrados o que usa el sistema. Un disco integrado que el sistema no usa también se puede abrir, renombrar y formatear; puede que se te pida la contraseña y no se puede expulsar. Un disco que usa el sistema solo se puede mirar.
 
 A la derecha, arriba, ves el espacio libre, con los botones **Abrir**, **Cambiar nombre…**, **Expulsar** y **Formatear…**. Si la unidad tiene varias partes, cada una tiene su propia línea. **Detalles** muestra lo técnico: el modelo, el dispositivo, el sistema de archivos, la carpeta y cómo está dividido el disco.
 
@@ -20,7 +20,7 @@ Un nombre puede tener 11 caracteres con FAT32 y exFAT, y 16 con ext4; con FAT32 
 
 - **exFAT** funciona en Windows, Mac y Linux: la mejor opción para la mayoría.
 - **FAT32** funciona también en aparatos antiguos, pero no con archivos de más de 4 GB.
-- **ext4** es solo para Linux: lo mejor para una unidad que se queda conectada a este equipo.
+- **ext4** es solo para Linux: lo mejor para una unidad que se queda conectada a esta Pi.
 
 ## La salud de un disco
 Muchos discos se vigilan a sí mismos (SMART). Cuando un disco informa de algo, lo ves en **Detalles**, en **Estado de salud**. Si avisa de que puede fallar pronto, aparece arriba: copia enseguida tus archivos a otro disco, por ejemplo con la aplicación Copia de seguridad. Las memorias, las tarjetas y algunas cajas USB no informan de nada; entonces no hay esa línea.

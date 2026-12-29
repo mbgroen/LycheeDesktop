@@ -47,24 +47,24 @@ Scegli **risoluzione**, **dimensione di testo e pulsanti** e **rotazione** di og
 
 Uno schermo collegato funziona subito, accanto agli altri e con testo di dimensione adatta (★). Ciò che cambi è **ricordato per questi schermi**: a casa, al lavoro e col proiettore può essere diverso. Dopo una modifica ti viene chiesto se l'immagine va bene; senza risposta torna indietro dopo 15 secondi.
 
-**Super+P**, o il tasto con uno schermo, passa tra schermi affiancati, lo stesso su tutti, solo l'altro e solo quello del computer. **Disponi automaticamente** ricomincia.
+**Super+P**, o il tasto con uno schermo, passa tra schermi affiancati, lo stesso su tutti, solo l'altro e solo quello del Pi. **Disponi automaticamente** ricomincia.
 
 Su un Raspberry Pi 4, **4K a 60 immagini al secondo** rende più fluido uno schermo 4K sul primo connettore HDMI.
 
 ## Wi-Fi e rete
 <!-- pages: network -->
-In **Reti Wi-Fi nelle vicinanze** scegli una rete: fai clic e scrivi la password. Un lucchetto indica che serve una password; quella di una rete *conosciuta* il computer ce l'ha già. Il **pannello rapido** in alto a destra mostra le stesse reti. Qui trovi anche:
+In **Reti Wi-Fi nelle vicinanze** scegli una rete: fai clic e scrivi la password. Un lucchetto indica che serve una password; quella di una rete *conosciuta* il Pi ce l'ha già. Il **pannello rapido** in alto a destra mostra le stesse reti. Qui trovi anche:
 
-- il **nome** del computer e il suo **indirizzo**, con un codice da scansionare col telefono;
+- il **nome** del Pi e il suo **indirizzo**, con un codice da scansionare col telefono;
 - le reti Wi-Fi conosciute: si usa la prima dell'elenco vicina; puoi dimenticarle o entrare in una **rete nascosta**;
 - il **Paese del Wi-Fi**;
 - **Il Wi-Fi risparmia energia**: disattivalo se il Wi-Fi cade;
-- un **Indirizzo fisso**, per un computer che fa da server. Con un indirizzo errato lo raggiungi solo con schermo e tastiera.
+- un **Indirizzo fisso**, per un Pi che fa da server. Con un indirizzo errato lo raggiungi solo con schermo e tastiera.
 - un **indirizzo proprio**, per un cavo diretto a un altro computer, e un **server proxy**, se la scuola o l’azienda lo richiede.
 
 ## VPN
 <!-- pages: vpn -->
-Con una VPN il computer va su Internet dal server di un provider, o raggiunge la rete del lavoro o di casa da fuori. Una alla volta.
+Con una VPN il Pi va su Internet dal server di un provider, o raggiunge la rete del lavoro o di casa da fuori. Una alla volta.
 
 Scarica il file del provider (WireGuard, `.conf`, o OpenVPN, `.ovpn`) e clicca **Scegli un file…**. Ci sono certificati separati? Mettili nella stessa cartella. Dopo averla aggiunta, clicca **Connetti**; uno scudo nella barra in alto mostra che è attiva. Con WireGuard puoi anche compilare tutto **A mano…**.
 
@@ -76,10 +76,10 @@ Scarica il file del provider (WireGuard, `.conf`, o OpenVPN, `.ovpn`) e clicca *
 
 ## Accesso dall’esterno
 <!-- pages: access -->
-- **SSH** e **VNC**: usare questo computer da un altro, con terminale o con tutto il desktop.
-- **Condividi cartelle**: aprire una cartella di questo computer da un Mac o PC. Scegli prima una **Password di condivisione** (diversa da quella di accesso), poi **Scegli una cartella…** e se gli altri possono solo vedere o anche modificare i file.
+- **SSH** e **VNC**: usare questo Pi da un altro computer, con terminale o con tutto il desktop.
+- **Condividi cartelle**: aprire una cartella di questo Pi da un Mac o PC. Scegli prima una **Password di condivisione** (diversa da quella di accesso), poi **Scegli una cartella…** e se gli altri possono solo vedere o anche modificare i file.
 
-Su un Mac il computer compare nel Finder in *Rete*; su Windows scrivi `\\` e il nome del computer nella barra degli indirizzi di Esplora.
+Su un Mac il Pi compare nel Finder in *Rete*; su Windows scrivi `\\` e il nome del Pi nella barra degli indirizzi di Esplora.
 
 ![La pagina Accesso remoto](images/access.png)
 
@@ -121,7 +121,7 @@ Alcune utili: **Super+Spazio** apre Bussola, **Super+D** mostra il desktop, **Su
 <!-- pages: printers -->
 Le stampanti di rete o USB si trovano da sole. Clicca **Aggiungi stampante…**, poi **Aggiungi** accanto alla tua. Qui stampi anche una **Pagina di prova**, la rendi **Predefinita**, vedi l'inchiostro e annulli i lavori.
 
-Non è in elenco? Controlla che sia accesa e collegata via USB o alla stessa rete del computer.
+Non è in elenco? Controlla che sia accesa e collegata via USB o alla stessa rete del Pi.
 
 ## App predefinite
 <!-- pages: defaults -->
@@ -137,33 +137,33 @@ Sotto scegli cosa succede quando colleghi un'unità: una notifica, aprirla in Fi
 
 ## Persone
 <!-- pages: users -->
-Aggiungi persone, rimuovile, cambia nomi e password e mettile in **gruppi** che danno diritti extra. Per modificare, un amministratore clicca prima **Sblocca per modificare** con la sua password. Un *amministratore* può cambiare tutto il computer; un *utente standard* può usarlo ma non cambiarne le impostazioni.
+Aggiungi persone, rimuovile, cambia nomi e password e mettile in **gruppi** che danno diritti extra. Per modificare, un amministratore clicca prima **Sblocca per modificare** con la sua password. Un *amministratore* può cambiare tutto il Pi; un *utente standard* può usarlo ma non cambiarne le impostazioni.
 
 ## Accesso
 <!-- pages: system -->
 Nella pagina *Persone*.
 
-Cambia la **password** e scegli se il computer la chiede all'avvio. *Chiedi comunque la password* avvia il computer da solo, ma con la schermata di blocco.
+Cambia la **password** e scegli se il Pi la chiede all'avvio. *Chiedi comunque la password* avvia il Pi da solo, ma con la schermata di blocco.
 
 ## Energia e blocco
 <!-- pages: power -->
-Scegli dopo quanto si spegne lo schermo, quando serve la password e cosa fa il **Pulsante di accensione**. Tenerlo premuto qualche secondo spegne sempre il computer. **Super+L** blocca subito.
+Scegli dopo quanto si spegne lo schermo, quando serve la password e cosa fa il **Pulsante di accensione**. Tenerlo premuto qualche secondo spegne sempre il Pi. **Super+L** blocca subito.
 
-Un computer senza monitor usato via VNC non ha nulla da spegnere: lo schermo resta acceso e si blocca comunque all'ora scelta.
+Un Pi senza monitor usato via VNC non ha nulla da spegnere: lo schermo resta acceso e si blocca comunque all'ora scelta.
 
-Con **Del tutto spento dopo l’arresto** il computer spento non consuma quasi nulla. Non usarlo con una scheda aggiuntiva che ha sempre bisogno di corrente.
+Con **Del tutto spento dopo l’arresto** il Pi spento non consuma quasi nulla. Non usarlo con una scheda aggiuntiva che ha sempre bisogno di corrente.
 
 ## Accessibilità
 <!-- pages: accessibility -->
-Rende il computer più facile da vedere, sentire e usare.
+Rende il Pi più facile da vedere, sentire e usare.
 
 - **Vista**: contrasto elevato, testo più grande, un puntatore più grande e una lente: tieni premuto **Super** (il tasto Windows) e scorri. **Meno movimento** disattiva le animazioni.
 - **Udito**: il lettore di schermo Orca legge ciò che raggiungi con Tab e frecce. Si installa la prima volta che lo attivi.
 - **Scrittura**: una tastiera su schermo; i *tasti permanenti* permettono di premere Maiusc, Ctrl o Alt prima dell'altro tasto invece che insieme; i *tasti lenti* contano un tasto solo se lo tieni un momento. Con **Sempre con uno schermo tattile** la tastiera appare da sola.
 
-## Informazioni sul computer
+## Informazioni sul Pi
 <!-- pages: about -->
-Il modello del computer, la memoria e le versioni del sistema e di Lychee Desktop. **Apri Market** porta agli aggiornamenti del sistema e delle app.
+Il modello del Pi, la memoria e le versioni del sistema e di Lychee Desktop. **Apri Market** porta agli aggiornamenti del sistema e delle app.
 
 ## Lingua e ora
 <!-- pages: region -->
@@ -176,9 +176,9 @@ L'**Orologio** è a 24 ore (14:30) o 12 ore (2:30 PM), e il **Primo giorno della
 Per ciò che succede all'avvio:
 
 - avviare nel desktop o in una schermata di testo, con immagine o testo;
-- **Conserva i registri dopo un riavvio**, per capire perché il computer si è bloccato;
-- **Si avvia da**: se il computer prova prima scheda SD, SSD o unità USB;
-- aggiornare il **bootloader**, il programma di avvio del computer;
+- **Conserva i registri dopo un riavvio**, per capire perché il Pi si è bloccato;
+- **Si avvia da**: se il Pi prova prima scheda SD, SSD o unità USB;
+- aggiornare il **bootloader**, il programma di avvio del Pi;
 - un processore più veloce (solo con buon raffreddamento) e hardware aggiuntivo come scheda audio, ricevitore a infrarossi o modulo orologio.
 
 La maggior parte delle modifiche vale dopo un riavvio.
@@ -189,7 +189,7 @@ Nella pagina *Avvio e velocità*.
 
 Guarda la temperatura, dai più corrente ai dispositivi USB su un Pi 5 (solo con l'alimentatore ufficiale da 27 W o uno da 5 A) o imposta una ventola del case.
 
-**Dimentica le modifiche al riavvio** riporta il computer com'era a ogni riavvio, per esempio in un'aula. Tutto ciò che salvi dopo averlo attivato si perde al riavvio, anche documenti e foto. I file su USB restano. Disattivalo nella stessa pagina; serve un riavvio.
+**Dimentica le modifiche al riavvio** riporta il Pi com'era a ogni riavvio, per esempio in un'aula. Tutto ciò che salvi dopo averlo attivato si perde al riavvio, anche documenti e foto. I file su USB restano. Disattivalo nella stessa pagina; serve un riavvio.
 
 ## Avanzate
 <!-- pages: advanced risky -->
@@ -199,6 +199,6 @@ La prima parte è innocua: accedere con un cavo seriale, i nomi degli adattatori
 
 In **Può fare danni** un errore può costarti il sistema, perciò ogni impostazione dice che cosa può andare storto e chiede ancora una volta. Fai prima un backup.
 
-- **Ripristina il bootloader** aiuta quando il computer si avvia male dopo una modifica al suo programma di avvio.
+- **Ripristina il bootloader** aiuta quando il Pi si avvia male dopo una modifica al suo programma di avvio.
 - **Versioni di prova (beta)** porta aggiornamenti non finiti. Non si torna semplicemente alle vecchie versioni.
-- **Amministratore senza password** lascia che ogni programma cambi tutto il computer. Attivarlo richiede la password; disattivarlo no.
+- **Amministratore senza password** lascia che ogni programma cambi tutto il Pi. Attivarlo richiede la password; disattivarlo no.

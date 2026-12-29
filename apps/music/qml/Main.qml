@@ -139,7 +139,7 @@ AppWindow {
                 Entry { key: "favourites"; label: qsTr("Favourites"); icon: win.icons.favourites }
                 Entry { key: "radio"; label: qsTr("Stations"); icon: win.icons.radio }
 
-                Group { text: qsTr("On this computer").toUpperCase() }
+                Group { text: qsTr("On this Pi").toUpperCase() }
                 Entry { key: "library"; label: qsTr("My music"); icon: win.icons.library }
 
                 Item {

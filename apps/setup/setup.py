@@ -377,7 +377,7 @@ class Setup(QObject):
         why = {"password": _("That password is not right."),
                "length": _("A Wi-Fi password has 8 to 63 characters."),
                "enterprise": _("This network also asks for a user name, as at a school or a company. Choose another one."),
-               "address": _("The network gives this computer no address. Try again, or restart the router."),
+               "address": _("The network gives this Pi no address. Try again, or restart the router."),
                "reach": _("This network is out of reach now. Move closer and try again.")}
         return why.get(err.split()[-1] if err else "", _("Joining this network did not work. Try again."))
 
@@ -464,7 +464,7 @@ class Setup(QObject):
             except Exception as e:     # noqa: BLE001 - LightDM gives a GLib.Error
                 self.failed.emit(_("The desktop did not start: %s") % e)
         else:
-            self.failed.emit(_("Your account is ready, but logging in did not work. Restart the computer and log in."))
+            self.failed.emit(_("Your account is ready, but logging in did not work. Restart the Pi and log in."))
         self._busy = False
         self._progress = ""
         self.changed.emit()

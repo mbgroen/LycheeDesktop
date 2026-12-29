@@ -16,14 +16,14 @@ Under **Installert** står appene du har lagt til med Butikk. Åpne en, klikk p�
 
 ## Oppdateringer
 <!-- pages: updates -->
-Alt som kan oppdateres står her: programmene dine, systemet, Lychee Desktop og **oppstartslasteren** (programmet som starter datamaskinen).
+Alt som kan oppdateres står her: programmene dine, systemet, Lychee Desktop og **oppstartslasteren** (programmet som starter Pi-en).
 
 ![Siden Oppdateringer](images/updates.png)
 
 - **Oppdater alt** installerer alt.
 - **Installer oppdateringer automatisk** gjør det hver dag i bakgrunnen. Oppstartslasteren oppdateres bare med *Oppdater alt*.
-- Noen ganger ber Butikk deg om å **starte datamaskinen på nytt** for å fullføre.
-- Glemmer datamaskinen endringer ved hver omstart (Innstillinger → Oppstart og hastighet), venter oppdateringene til du slår det av.
+- Noen ganger ber Butikk deg om å **starte Pi-en på nytt** for å fullføre.
+- Glemmer Pi-en endringer ved hver omstart (Innstillinger → Oppstart og hastighet), venter oppdateringene til du slår det av.
 
 ## Alle pakker
 <!-- pages: packages -->

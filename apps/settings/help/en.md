@@ -47,24 +47,24 @@ Choose the **resolution**, the **size of text and buttons** and the **rotation**
 
 A screen you plug in works at once, next to the others and with text of a fitting size (★). What you change is **remembered for these screens**: at home, at work and with a projector it can be different. After a change you are asked whether the picture is good; without an answer it goes back after 15 seconds.
 
-**Super+P**, or the key with a screen, switches between the screens side by side, the same on every screen, only the other screen and only the computer's own. **Arrange automatically** starts afresh.
+**Super+P**, or the key with a screen, switches between the screens side by side, the same on every screen, only the other screen and only the Pi's own. **Arrange automatically** starts afresh.
 
 On a Raspberry Pi 4, **4K at 60 pictures a second** makes a 4K screen on the first HDMI connector smoother.
 
 ## Wi-Fi and network
 <!-- pages: network -->
-Under **Wi-Fi networks nearby** you choose a network: click it and type its password. A lock means that it needs a password; for a network that is *known*, the computer still has it. The **quick panel** at the top right of the screen shows the same networks. Below them are:
+Under **Wi-Fi networks nearby** you choose a network: click it and type its password. A lock means that it needs a password; for a network that is *known*, the Pi still has it. The **quick panel** at the top right of the screen shows the same networks. Below them are:
 
-- the **name** of the computer, and its **address**, with a code you can scan with your phone;
-- the Wi-Fi networks the computer knows: the first one in the list that is nearby is used; you can forget them, or join a **hidden network**;
+- the **name** of the Pi, and its **address**, with a code you can scan with your phone;
+- the Wi-Fi networks the Pi knows: the first one in the list that is nearby is used; you can forget them, or join a **hidden network**;
 - the **Wi-Fi country**;
 - **Wi-Fi saves power**: turn this off when the Wi-Fi drops out;
-- a **fixed address**, for a computer that works as a server. With a wrong address you can only reach the computer again with a screen and keyboard.
+- a **fixed address**, for a Pi that works as a server. With a wrong address you can only reach the Pi again with a screen and keyboard.
 - an **address of its own**, for a cable straight to another computer, and a **proxy server**, when your school or company asks for one.
 
 ## VPN
 <!-- pages: vpn -->
-With a VPN this computer goes to the internet through the server of a VPN provider, or reaches the network of your work or home from elsewhere. One can be connected at a time.
+With a VPN this Pi goes to the internet through the server of a VPN provider, or reaches the network of your work or home from elsewhere. One can be connected at a time.
 
 Download the file of your provider (WireGuard, `.conf`, or OpenVPN, `.ovpn`) and click **Choose a file…**. Does it come with separate certificates? Keep them in the same folder. After adding it, click **Connect**; a shield in the top bar shows that it is on. With WireGuard you can also fill in everything **By hand…**.
 
@@ -76,10 +76,10 @@ Download the file of your provider (WireGuard, `.conf`, or OpenVPN, `.ovpn`) and
 
 ## Access from outside
 <!-- pages: access -->
-- **SSH** and **VNC**: use this computer from another computer, with a terminal or with the whole desktop.
-- **Share folders**: open a folder of this computer on a Mac or PC. First choose a **password for sharing** (another one than your login password), then **Choose a folder…** and whether others may only look or also change files.
+- **SSH** and **VNC**: use this Pi from another computer, with a terminal or with the whole desktop.
+- **Share folders**: open a folder of this Pi on a Mac or PC. First choose a **password for sharing** (another one than your login password), then **Choose a folder…** and whether others may only look or also change files.
 
-On a Mac the computer shows in the Finder under *Network*; on Windows, type `\\` and the name of the computer in the address bar of Explorer.
+On a Mac the Pi shows in the Finder under *Network*; on Windows, type `\\` and the name of the Pi in the address bar of Explorer.
 
 ![The Remote access page](images/access.png)
 
@@ -121,7 +121,7 @@ Some handy ones: **Super+Space** opens Compass, **Super+D** shows the desktop, *
 <!-- pages: printers -->
 Printers on your network or on USB are found by themselves. Click **Add a printer…**, then **Add** next to yours. Here you also print a **test page**, make a printer the **default**, see its ink and cancel print jobs.
 
-Not in the list? Check that the printer is on, and connected with USB or to the same network as the computer.
+Not in the list? Check that the printer is on, and connected with USB or to the same network as the Pi.
 
 ## Default apps
 <!-- pages: defaults -->
@@ -137,33 +137,33 @@ Below that you choose what happens **when you plug in a drive**: a notification,
 
 ## People
 <!-- pages: users -->
-Add people, remove them, change names and passwords, and put people in **groups** that give them extra rights. To change anything, an administrator first clicks **Unlock** with their own password. An *administrator* can change the whole computer; a *standard user* can use it, but not change its settings.
+Add people, remove them, change names and passwords, and put people in **groups** that give them extra rights. To change anything, an administrator first clicks **Unlock** with their own password. An *administrator* can change the whole Pi; a *standard user* can use it, but not change its settings.
 
 ## Login
 <!-- pages: system -->
 On the page *People*.
 
-Change your **password**, and choose whether the computer asks for it when it starts. *Ask for the password anyway* starts the computer by itself, but with the lock screen.
+Change your **password**, and choose whether the Pi asks for it when it starts. *Ask for the password anyway* starts the Pi by itself, but with the lock screen.
 
 ## Power and lock
 <!-- pages: power -->
-Choose after how long the screen turns off, when your password is asked, and what the **power button** does. Holding the button down for a few seconds always switches the computer off. **Super+L** locks the screen at once.
+Choose after how long the screen turns off, when your password is asked, and what the **power button** does. Holding the button down for a few seconds always switches the Pi off. **Super+L** locks the screen at once.
 
-A computer without a monitor, used over VNC, has nothing to turn off: its screen stays on and still locks at the chosen time.
+A Pi without a monitor, used over VNC, has nothing to turn off: its screen stays on and still locks at the chosen time.
 
-With **Completely off after shutting down** the computer uses almost no power when it is off. Do not use it with an add-on board that needs power all the time.
+With **Completely off after shutting down** the Pi uses almost no power when it is off. Do not use it with an add-on board that needs power all the time.
 
 ## Accessibility
 <!-- pages: accessibility -->
-Makes the computer easier to see, hear and type on.
+Makes the Pi easier to see, hear and type on.
 
 - **Seeing**: high contrast, larger text, a larger pointer, and a magnifier: hold **Super** (the Windows key) and scroll. **Less motion** turns animations off.
 - **Listening**: the screen reader Orca reads aloud what you reach with Tab and the arrow keys. It is installed the first time you turn it on.
 - **Typing**: an on-screen keyboard; *sticky keys* let you press Shift, Ctrl or Alt before the other key instead of together; *slow keys* count a key only when you hold it a moment. **Always with a touch screen** brings the keyboard by itself.
 
-## About this computer
+## About this Pi
 <!-- pages: about -->
-The model of your computer, its memory and the versions of the system and Lychee Desktop. **Open Market** takes you to the updates, for the system and the apps.
+The model of your Pi, its memory and the versions of the system and Lychee Desktop. **Open Market** takes you to the updates, for the system and the apps.
 
 ## Language and time
 <!-- pages: region -->
@@ -173,12 +173,12 @@ Choose the **language** for menus, dates and numbers, the **keyboard**, the **ti
 
 ## Startup and speed
 <!-- pages: boot -->
-For what happens when the computer starts:
+For what happens when the Pi starts:
 
 - start to the desktop or to a text screen, with a picture or with text;
-- **Keep the logs after a restart**, to find out why the computer crashed;
-- **Starts from**: whether the computer first tries the SD card, the SSD or a USB drive;
-- updating the **bootloader**, the computer's own start program;
+- **Keep the logs after a restart**, to find out why the Pi crashed;
+- **Starts from**: whether the Pi first tries the SD card, the SSD or a USB drive;
+- updating the **bootloader**, the Pi's own start program;
 - a faster processor (only with good cooling), and extra hardware such as a sound card, infrared receiver or clock module.
 
 Most changes work after a restart.
@@ -189,7 +189,7 @@ On the page *Startup and speed*.
 
 See the temperature, give USB devices more power on a Pi 5 (only with the official 27 W power supply or one of 5 A), or set up a case fan.
 
-**Forget changes at restart** brings the computer back to how it was at every restart, for example in a classroom. Everything you save after turning it on is lost at the next restart, also documents and photos in your home folder. Files on a USB drive stay. Turn it off on the same page; that takes a restart too.
+**Forget changes at restart** brings the Pi back to how it was at every restart, for example in a classroom. Everything you save after turning it on is lost at the next restart, also documents and photos in your home folder. Files on a USB drive stay. Turn it off on the same page; that takes a restart too.
 
 ## Advanced
 <!-- pages: advanced risky -->
@@ -199,6 +199,6 @@ The first part is harmless: logging in over a serial cable, the names of network
 
 Under **Can do harm** a mistake can cost you the system, so each setting says what can go wrong and asks once more. Make a backup first.
 
-- **Reset the bootloader** helps when the computer starts badly after a change to its start program.
+- **Reset the bootloader** helps when the Pi starts badly after a change to its start program.
 - **Test versions (beta)** gives updates that are not finished. You cannot simply go back to the old versions.
-- **Administrator without a password** lets every program change the whole computer. Turning it on takes your password; turning it off does not.
+- **Administrator without a password** lets every program change the whole Pi. Turning it on takes your password; turning it off does not.

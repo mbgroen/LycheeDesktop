@@ -13,7 +13,7 @@ Column {
         readonly property var now: firewall.state
         readonly property bool blocked: now.other !== "" && !now.on && !now.failed   // somebody's own firewall
         title: qsTr("Use the firewall")
-        hint: blocked ? qsTr("This computer already has a firewall that was set up outside Settings (%1). It stays as it is. To use this switch, turn that firewall off first.").arg(now.other)
+        hint: blocked ? qsTr("This Pi already has a firewall that was set up outside Settings (%1). It stays as it is. To use this switch, turn that firewall off first.").arg(now.other)
               : now.failed ? qsTr("The firewall is turned on, but it did not start. Turn it off and on again.")
               : now.on && now.other !== "" ? qsTr("On. There is also a firewall that was set up outside Settings (%1): other computers only get in when both allow it.").arg(now.other)
               : now.on && now.open.length ? qsTr("On. Other computers can only reach what you turned on in Remote access: %1.").arg(now.open.map(o => o === "share" ? qsTr("shared folders") : o.toUpperCase()).join(", "))

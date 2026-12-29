@@ -5,13 +5,13 @@
 Dit zijn je documenten, foto's, muziek en de instellingen van je apps (je persoonlijke map). Sluit een USB-stick of -schijf aan, klik die aan onder **Stap 1: kies een schijf** en klik op **Nu back-up maken**. De back-up komt in de map *Lychee backup*; wat er verder op de schijf staat, blijft staan. Met **Kies een andere schijf…** kies je een andere schijf.
 
 - Bestanden die je hebt verwijderd, gaan ook uit de back-up. Tijdelijke bestanden en de prullenbak worden overgeslagen.
-- **Terugzetten…** haalt bestanden terug. Nieuwere bestanden op de computer blijven staan, en er wordt niets verwijderd.
+- **Terugzetten…** haalt bestanden terug. Nieuwere bestanden op de Pi blijven staan, en er wordt niets verwijderd.
 - Kies **Uitwerpen** voordat je de schijf eruit haalt.
-- Je kunt ook een tweede, ingebouwde schijf kiezen. Let op: gaat de computer stuk of wordt hij gestolen, dan ben je die back-up ook kwijt.
+- Je kunt ook een tweede, ingebouwde schijf kiezen. Let op: gaat de Pi stuk of wordt hij gestolen, dan ben je die back-up ook kwijt.
 
-## De hele computer
+## De hele Pi
 <!-- pages: system -->
-Hiermee kopieer je alles naar een andere schijf waarvan de computer kan starten: het systeem, je apps en de bestanden van iedereen. Gebruik het om over te stappen op een grotere of snellere schijf, of om een reserve te hebben.
+Hiermee kopieer je alles naar een andere schijf waarvan de Pi kan starten: het systeem, je apps en de bestanden van iedereen. Gebruik het om over te stappen op een grotere of snellere schijf, of om een reserve te hebben.
 
 - Kies de schijf. Het merk, de grootte en wat er nu op staat helpen je de goede te kiezen. **Alles wat erop staat wordt gewist**, dus er wordt om je wachtwoord gevraagd.
 - Een schijf die te klein is of die het systeem gebruikt, kun je niet kiezen.
@@ -19,8 +19,8 @@ Hiermee kopieer je alles naar een andere schijf waarvan de computer kan starten:
 - De kopie kan op een SSD, een USB-schijf of een geheugenkaart. Bij Instellingen → Starten en snelheid kies je wat hij eerst probeert.
 - De oude en de nieuwe schijf mogen tegelijk aangesloten blijven.
 
-## Eén computer of twee
-- **Deze computer**: de kopie is precies hetzelfde, ook de naam, de SSH-sleutels en de VPN-verbindingen. Dat is goed voor overstappen en voor een reserveschijf. Gebruik ze niet allebei tegelijk.
-- **Een tweede**: de kopie krijgt een nieuwe identiteit op het netwerk en nieuwe SSH-sleutels. VPN-verbindingen blijven bewaard maar starten niet vanzelf, want een sleutel werkt vaak voor één computer tegelijk. Geef de tweede computer een andere naam bij Instellingen → Wifi en netwerk.
+## Eén Pi of twee
+- **Deze Pi**: de kopie is precies hetzelfde, ook de naam, de SSH-sleutels en de VPN-verbindingen. Dat is goed voor overstappen en voor een reserveschijf. Gebruik ze niet allebei tegelijk.
+- **Een tweede**: de kopie krijgt een nieuwe identiteit op het netwerk en nieuwe SSH-sleutels. VPN-verbindingen blijven bewaard maar starten niet vanzelf, want een sleutel werkt vaak voor één Pi tegelijk. Geef de tweede Pi een andere naam bij Instellingen → Wifi en netwerk.
 
-De firewall is in beide gelijk. Vergeet de computer wijzigingen bij elke herstart (Instellingen → Starten en snelheid)? Zet dat dan uit voordat je kopieert.
+De firewall is in beide gelijk. Vergeet de Pi wijzigingen bij elke herstart (Instellingen → Starten en snelheid)? Zet dat dan uit voordat je kopieert.

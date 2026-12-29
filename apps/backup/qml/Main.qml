@@ -17,7 +17,7 @@ AppWindow {
     property string page: startPage
     readonly property var pages: [
         { key: "home", file: "HomeFolder.qml", label: qsTr("My files"), icon: "M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" },
-        { key: "system", file: "WholeSystem.qml", label: qsTr("The whole computer"), icon: "M5 5h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 14h16M16 16.5h.01" }
+        { key: "system", file: "WholeSystem.qml", label: qsTr("The whole Pi"), icon: "M5 5h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 14h16M16 16.5h.01" }
     ]
 
     Connections { target: tasks; function onDone(t) { toast.say(t, false) } function onFailed(t) { toast.say(t, true) } }

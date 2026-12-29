@@ -47,24 +47,24 @@ Elige la **resolución**, el **tamaño de texto y botones** y la **rotación** d
 
 Una pantalla que conectas funciona al momento, junto a las otras y con un tamaño de texto adecuado (★). Lo que cambias se **recuerda para estas pantallas**: en casa, en el trabajo y con proyector puede ser distinto. Tras un cambio se pregunta si se ve bien; sin respuesta vuelve atrás a los 15 segundos.
 
-**Super+P**, o la tecla con una pantalla, cambia entre pantallas una junto a otra, lo mismo en todas, solo la otra pantalla y solo la del ordenador. **Organizar automáticamente** empieza de nuevo.
+**Super+P**, o la tecla con una pantalla, cambia entre pantallas una junto a otra, lo mismo en todas, solo la otra pantalla y solo la de la Pi. **Organizar automáticamente** empieza de nuevo.
 
 En una Raspberry Pi 4, **4K a 60 imágenes por segundo** hace más fluida una pantalla 4K en el primer conector HDMI.
 
 ## Wi-Fi y red
 <!-- pages: network -->
-En **Redes Wi-Fi cercanas** eliges una red: haz clic en ella y escribe su contraseña. Un candado significa que hace falta una contraseña; la de una red *conocida* la tiene ya el ordenador. El **panel rápido** arriba a la derecha muestra las mismas redes. Aquí encuentras también:
+En **Redes Wi-Fi cercanas** eliges una red: haz clic en ella y escribe su contraseña. Un candado significa que hace falta una contraseña; la de una red *conocida* la tiene ya la Pi. El **panel rápido** arriba a la derecha muestra las mismas redes. Aquí encuentras también:
 
-- el **nombre** del ordenador y su **dirección**, con un código que puedes escanear con el móvil;
+- el **nombre** de la Pi y su **dirección**, con un código que puedes escanear con el móvil;
 - las redes Wi-Fi que conoce: se usa la primera de la lista que esté cerca; puedes olvidarlas o entrar en una **red oculta**;
 - el **país del Wi-Fi**;
 - **El wifi ahorra energía**: desactívalo si el wifi se corta;
-- una **dirección fija**, para un ordenador que haga de servidor. Con una dirección errónea solo llegarás al ordenador con pantalla y teclado.
+- una **dirección fija**, para una Pi que haga de servidor. Con una dirección errónea solo llegarás a la Pi con pantalla y teclado.
 - una **dirección propia**, para un cable directo a otro ordenador, y un **servidor proxy**, si tu escuela o empresa lo pide.
 
 ## VPN
 <!-- pages: vpn -->
-Con una VPN el ordenador sale a internet por el servidor de un proveedor, o llega a la red de tu trabajo o casa desde fuera. Solo una a la vez.
+Con una VPN la Pi sale a internet por el servidor de un proveedor, o llega a la red de tu trabajo o casa desde fuera. Solo una a la vez.
 
 Descarga el archivo de tu proveedor (WireGuard, `.conf`, u OpenVPN, `.ovpn`) y haz clic en **Elegir archivo…**. ¿Vienen certificados aparte? Ponlos en la misma carpeta. Después de añadirla, haz clic en **Conectar**; un escudo en la barra superior indica que está activa. Con WireGuard también puedes rellenar todo **A mano…**.
 
@@ -76,10 +76,10 @@ Descarga el archivo de tu proveedor (WireGuard, `.conf`, u OpenVPN, `.ovpn`) y h
 
 ## Acceso desde fuera
 <!-- pages: access -->
-- **SSH** y **VNC**: usar este ordenador desde otro, con terminal o con todo el escritorio.
-- **Compartir carpetas**: abrir una carpeta de este ordenador en un Mac o PC. Elige primero una **Contraseña para compartir** (distinta de la de inicio de sesión), luego **Elegir carpeta…** y si los demás solo pueden ver o también cambiar archivos.
+- **SSH** y **VNC**: usar esta Pi desde otro ordenador, con terminal o con todo el escritorio.
+- **Compartir carpetas**: abrir una carpeta de esta Pi en un Mac o PC. Elige primero una **Contraseña para compartir** (distinta de la de inicio de sesión), luego **Elegir carpeta…** y si los demás solo pueden ver o también cambiar archivos.
 
-En un Mac el ordenador aparece en el Finder, en *Red*; en Windows escribe `\\` y el nombre del ordenador en la barra de direcciones del Explorador.
+En un Mac la Pi aparece en el Finder, en *Red*; en Windows escribe `\\` y el nombre de la Pi en la barra de direcciones del Explorador.
 
 ![La página Acceso remoto](images/access.png)
 
@@ -121,7 +121,7 @@ Algunos útiles: **Super+Espacio** abre Brújula, **Super+D** muestra el escrito
 <!-- pages: printers -->
 Las impresoras de tu red o por USB se encuentran solas. Haz clic en **Añadir impresora…** y luego en **Añadir** junto a la tuya. Aquí también imprimes una **página de prueba**, la haces **Predeterminada**, ves su tinta y cancelas trabajos.
 
-¿No está en la lista? Comprueba que esté encendida y conectada por USB o a la misma red que el ordenador.
+¿No está en la lista? Comprueba que esté encendida y conectada por USB o a la misma red que la Pi.
 
 ## Apps predeterminadas
 <!-- pages: defaults -->
@@ -137,33 +137,33 @@ Debajo eliges qué pasa al conectar una unidad: una notificación, abrirla en Ar
 
 ## Personas
 <!-- pages: users -->
-Añade personas, elimínalas, cambia nombres y contraseñas y ponlas en **grupos** que les dan permisos extra. Para cambiar algo, un administrador hace clic primero en **Desbloquear para cambiar** con su contraseña. Un *administrador* puede cambiar todo el ordenador; un *usuario estándar* puede usarlo, pero no cambiar sus ajustes.
+Añade personas, elimínalas, cambia nombres y contraseñas y ponlas en **grupos** que les dan permisos extra. Para cambiar algo, un administrador hace clic primero en **Desbloquear para cambiar** con su contraseña. Un *administrador* puede cambiar toda la Pi; un *usuario estándar* puede usarlo, pero no cambiar sus ajustes.
 
 ## Inicio de sesión
 <!-- pages: system -->
 En la página *Personas*.
 
-Cambia tu **contraseña** y elige si el ordenador la pide al arrancar. *Pedir la contraseña igualmente* arranca el ordenador solo, pero con la pantalla de bloqueo.
+Cambia tu **contraseña** y elige si la Pi la pide al arrancar. *Pedir la contraseña igualmente* arranca la Pi sola, pero con la pantalla de bloqueo.
 
 ## Energía y bloqueo
 <!-- pages: power -->
-Elige cuándo se apaga la pantalla, cuándo se pide la contraseña y qué hace el **botón de encendido**. Mantenerlo unos segundos siempre apaga el ordenador. **Super+L** bloquea al momento.
+Elige cuándo se apaga la pantalla, cuándo se pide la contraseña y qué hace el **botón de encendido**. Mantenerlo unos segundos siempre apaga la Pi. **Super+L** bloquea al momento.
 
-Un ordenador sin monitor usado por VNC no tiene nada que apagar: su pantalla queda encendida y aun así se bloquea a la hora elegida.
+Una Pi sin monitor usada por VNC no tiene nada que apagar: su pantalla queda encendida y aun así se bloquea a la hora elegida.
 
-Con **Totalmente apagado tras cerrar** el ordenador casi no gasta cuando está apagado. No lo uses con una placa adicional que necesite corriente siempre.
+Con **Totalmente apagado tras cerrar** la Pi casi no gasta cuando está apagada. No lo uses con una placa adicional que necesite corriente siempre.
 
 ## Accesibilidad
 <!-- pages: accessibility -->
-Hace el ordenador más fácil de ver, oír y escribir.
+Hace la Pi más fácil de ver, oír y escribir.
 
 - **Visión**: alto contraste, texto más grande, un puntero mayor y una lupa: mantén **Super** (la tecla Windows) y desplaza. **Menos movimiento** quita las animaciones.
 - **Audición**: el lector de pantalla Orca lee en voz alta lo que alcanzas con Tab y las flechas. Se instala la primera vez que lo activas.
 - **Escritura**: un teclado en pantalla; las *teclas fijas* dejan pulsar Mayús, Ctrl o Alt antes de la otra tecla en vez de a la vez; las *teclas lentas* solo cuentan una tecla si la mantienes un momento. Con **Siempre con una pantalla táctil** el teclado aparece solo.
 
-## Acerca de este ordenador
+## Acerca de esta Pi
 <!-- pages: about -->
-El modelo de tu ordenador, su memoria y las versiones del sistema y de Lychee Desktop. **Abrir Market** te lleva a las actualizaciones del sistema y de las apps.
+El modelo de tu Pi, su memoria y las versiones del sistema y de Lychee Desktop. **Abrir Market** te lleva a las actualizaciones del sistema y de las apps.
 
 ## Idioma y hora
 <!-- pages: region -->
@@ -173,12 +173,12 @@ El **Reloj** es de 24 horas (14:30) o de 12 horas (2:30 PM), y el **Primer día 
 
 ## Arranque y velocidad
 <!-- pages: boot -->
-Para lo que pasa al arrancar el ordenador:
+Para lo que pasa al arrancar la Pi:
 
 - arrancar en el escritorio o en una pantalla de texto, con imagen o con texto;
-- **Conservar los registros tras reiniciar**, para averiguar por qué falló el ordenador;
-- **Arranca desde**: si el ordenador prueba primero la tarjeta SD, el SSD o una unidad USB;
-- actualizar el **cargador de arranque**, el programa de inicio del ordenador;
+- **Conservar los registros tras reiniciar**, para averiguar por qué falló la Pi;
+- **Arranca desde**: si la Pi prueba primero la tarjeta SD, el SSD o una unidad USB;
+- actualizar el **cargador de arranque**, el programa de inicio de la Pi;
 - un procesador más rápido (solo con buena refrigeración) y hardware adicional como tarjeta de sonido, receptor infrarrojo o módulo de reloj.
 
 La mayoría de los cambios valen tras reiniciar.
@@ -189,7 +189,7 @@ En la página *Arranque y velocidad*.
 
 Mira la temperatura, da más corriente a los USB en una Pi 5 (solo con la fuente oficial de 27 W o una de 5 A) o configura un ventilador de caja.
 
-**Olvidar los cambios al reiniciar** deja el ordenador como estaba en cada reinicio, por ejemplo en un aula. Todo lo que guardes después de activarlo se pierde al reiniciar, también documentos y fotos de tu carpeta personal. Los archivos en un USB se quedan. Desactívalo en la misma página; también hay que reiniciar.
+**Olvidar los cambios al reiniciar** deja la Pi como estaba en cada reinicio, por ejemplo en un aula. Todo lo que guardes después de activarlo se pierde al reiniciar, también documentos y fotos de tu carpeta personal. Los archivos en un USB se quedan. Desactívalo en la misma página; también hay que reiniciar.
 
 ## Avanzado
 <!-- pages: advanced risky -->
@@ -199,6 +199,6 @@ La primera parte es inofensiva: iniciar sesión por un cable serie, los nombres 
 
 En **Puede causar daños** un error puede costarte el sistema, así que cada ajuste dice qué puede salir mal y pregunta otra vez. Haz antes una copia de seguridad.
 
-- **Restablecer el cargador de arranque** ayuda cuando el ordenador arranca mal tras un cambio en su programa de arranque.
+- **Restablecer el cargador de arranque** ayuda cuando la Pi arranca mal tras un cambio en su programa de arranque.
 - **Versiones de prueba (beta)** trae actualizaciones sin terminar. No se puede volver sin más a las versiones antiguas.
-- **Administrador sin contraseña** permite que cualquier programa cambie todo el ordenador. Activarlo pide tu contraseña; desactivarlo, no.
+- **Administrador sin contraseña** permite que cualquier programa cambie toda la Pi. Activarlo pide tu contraseña; desactivarlo, no.

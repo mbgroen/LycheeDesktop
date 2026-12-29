@@ -2,7 +2,7 @@
 
 ## Wat je ziet
 <!-- pages: drives -->
-Links staan de schijven van deze computer. **Aangesloten schijven** zijn de USB-schijven, sticks en geheugenkaarten die je eruit kunt halen of formatteren. **In deze computer** staan de schijven die ingebouwd zijn of die het systeem gebruikt. Een ingebouwde schijf die het systeem niet gebruikt, kun je ook openen, een andere naam geven en formatteren; er kan om je wachtwoord worden gevraagd, en uitwerpen kan niet. Een schijf die het systeem gebruikt, kun je alleen bekijken.
+Links staan de schijven van deze Pi. **Aangesloten schijven** zijn de USB-schijven, sticks en geheugenkaarten die je eruit kunt halen of formatteren. **In deze Pi** staan de schijven die ingebouwd zijn of die het systeem gebruikt. Een ingebouwde schijf die het systeem niet gebruikt, kun je ook openen, een andere naam geven en formatteren; er kan om je wachtwoord worden gevraagd, en uitwerpen kan niet. Een schijf die het systeem gebruikt, kun je alleen bekijken.
 
 Rechts zie je bovenaan hoeveel ruimte er vrij is, met de knoppen **Openen**, **Naam wijzigen…**, **Uitwerpen** en **Formatteren…**. Staat er meer dan één ding op een schijf, dan heeft elk deel een eigen regel. **Details** toont de technische dingen: het model, het apparaat, het bestandssysteem, de map en hoe de schijf is ingedeeld.
 
@@ -20,7 +20,7 @@ Een naam mag 11 tekens hebben bij FAT32 en exFAT, en 16 bij ext4; bij FAT32 is h
 
 - **exFAT** werkt op Windows, Mac en Linux: de beste keuze voor de meeste schijven.
 - **FAT32** werkt ook op oude apparaten, maar niet met bestanden groter dan 4 GB.
-- **ext4** is alleen voor Linux: het best voor een schijf die op deze computer aangesloten blijft.
+- **ext4** is alleen voor Linux: het best voor een schijf die op deze Pi aangesloten blijft.
 
 ## De gezondheid van een schijf
 Veel schijven houden zichzelf in de gaten (SMART). Meldt een schijf iets, dan zie je dat onder **Details**, bij **Gezondheid**. Meldt hij dat hij binnenkort kapot kan gaan, dan staat dat bovenaan: kopieer je bestanden meteen naar een andere schijf, bijvoorbeeld met de app Back-up. Sticks, geheugenkaarten en sommige USB-behuizingen melden niets; dan staat die regel er niet.

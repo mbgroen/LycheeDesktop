@@ -17,8 +17,8 @@ SettingsPage {
 
     // ---- 1. The name of this Pi --------------------------------------------
     Setting {
-        title: qsTr("Name of this computer")
-        hint: qsTr("Other computers find the computer as %1.local.").arg(system.state.hostname)
+        title: qsTr("Name of this Pi")
+        hint: qsTr("Other computers find the Pi as %1.local.").arg(system.state.hostname)
         Row {
             spacing: 8
             PageField {
@@ -39,12 +39,12 @@ SettingsPage {
     }
 
     // ---- 2. This Pi on the network -----------------------------------------
-    Heading { text: qsTr("This computer on the network") }
+    Heading { text: qsTr("This Pi on the network") }
     Text {
         visible: network.devices.length === 0
         width: parent.width; wrapMode: Text.WordWrap
         topPadding: 6; bottomPadding: 12
-        text: qsTr("The computer is not connected to a network. Choose a Wi-Fi network below, or plug in a network cable.")
+        text: qsTr("The Pi is not connected to a network. Choose a Wi-Fi network below, or plug in a network cable.")
         font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.muted
     }
     Item {
@@ -146,8 +146,8 @@ SettingsPage {
     Text {
         width: parent.width; wrapMode: Text.WordWrap
         bottomPadding: 8
-        text: network.wifi.length === 0 ? qsTr("The computer does not know any Wi-Fi network yet.")
-                                        : qsTr("The computer joins the first network in this list that is nearby.")
+        text: network.wifi.length === 0 ? qsTr("The Pi does not know any Wi-Fi network yet.")
+                                        : qsTr("The Pi joins the first network in this list that is nearby.")
         font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
     }
     Repeater {
@@ -233,7 +233,7 @@ SettingsPage {
     Setting {
         visible: wifi.available
         title: qsTr("Wi-Fi saves power")
-        hint: qsTr("Turn this off when the Wi-Fi is slow to answer or drops out. The computer then uses a little more power.")
+        hint: qsTr("Turn this off when the Wi-Fi is slow to answer or drops out. The Pi then uses a little more power.")
         Switch {
             on: tweaks.state.wifiSaving === true
             opacity: tweaks.busy === "wifi" ? 0.5 : 1
@@ -246,7 +246,7 @@ SettingsPage {
     Text {
         width: parent.width; wrapMode: Text.WordWrap
         bottomPadding: 4
-        text: qsTr("Normally the router gives the computer an address. Give it a fixed one when the computer works as a server, so others always find it at the same address.")
+        text: qsTr("Normally the router gives the Pi an address. Give it a fixed one when the Pi works as a server, so others always find it at the same address.")
         font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
     }
     Item {
@@ -326,7 +326,7 @@ SettingsPage {
                     Text {
                         visible: fixed.confirm
                         width: parent.width; wrapMode: Text.WordWrap
-                        text: qsTr("The connection restarts with the new setting. If you are connected over VNC or SSH, you lose the connection for a moment; with a wrong address, the computer can only be reached again with a screen and keyboard.")
+                        text: qsTr("The connection restarts with the new setting. If you are connected over VNC or SSH, you lose the connection for a moment; with a wrong address, the Pi can only be reached again with a screen and keyboard.")
                         font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.danger
                     }
                     Row {
@@ -349,7 +349,7 @@ SettingsPage {
     }
     Setting {
         title: qsTr("An address of its own without a router")
-        hint: qsTr("When nothing on the network gives an address, the computer chooses one itself. For a cable straight to another computer.")
+        hint: qsTr("When nothing on the network gives an address, the Pi chooses one itself. For a cable straight to another computer.")
         Switch {
             on: tweaks.state.linkLocal === true
             opacity: tweaks.busy === "link" ? 0.5 : 1
@@ -367,7 +367,7 @@ SettingsPage {
     }
     Setting {
         title: qsTr("Address")
-        hint: qsTr("For apps, web pages and updates, and for everybody on this computer.")
+        hint: qsTr("For apps, web pages and updates, and for everybody on this Pi.")
         PageField { id: proxy; text: tweaks.state.proxy || ""; placeholderText: "proxy.example.com:8080"; onAccepted: saveProxy.clicked() }
     }
     Setting {

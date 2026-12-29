@@ -579,7 +579,7 @@ class Market(QObject):
     def setAutoUpdates(self, on):
         def finished(ok, err):
             if not ok:
-                self.failed.emit(_("You are not allowed to install software. Ask the owner of this computer.")
+                self.failed.emit(_("You are not allowed to install software. Ask the owner of this Pi.")
                                  if "password is required" in err or "not allowed" in err
                                  else _("Updating did not work: %1").replace("%1", err.splitlines()[-1]))
             self.checkUpdates()
@@ -601,7 +601,7 @@ class Market(QObject):
             self.checkUpdates()
             if ok:
                 text = _("Everything is up to date.")
-                self.done.emit(text + " " + _("Restart the computer to finish.") if restart_needed() else text)
+                self.done.emit(text + " " + _("Restart the Pi to finish.") if restart_needed() else text)
             else:
                 self.failed.emit(_("Updating did not work: %1").replace("%1", err.splitlines()[-1] if err else "?"))
 
@@ -685,9 +685,9 @@ class Market(QObject):
             self.checkUpdates()
             if ok:
                 text = (_("%1 is installed.") if action == "install" else _("%1 is removed.")).replace("%1", name)
-                self.done.emit(text + " " + _("This computer forgets that at the next restart.") if FORGETS else text)
+                self.done.emit(text + " " + _("This Pi forgets that at the next restart.") if FORGETS else text)
             elif "a password is required" in err or "not allowed" in err:
-                self.failed.emit(_("You are not allowed to install software. Ask the owner of this computer."))
+                self.failed.emit(_("You are not allowed to install software. Ask the owner of this Pi."))
             else:
                 self.failed.emit((_("%1 could not be installed: %2") if action == "install"
                                   else _("%1 could not be removed: %2")).replace("%1", name).replace("%2", err.splitlines()[-1] if err else "?"))

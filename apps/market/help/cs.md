@@ -16,14 +16,14 @@ V **Nainstalované** jsou aplikace přidané přes Obchod. Otevřete jednu, klik
 
 ## Aktualizace
 <!-- pages: updates -->
-Tady je vše, co lze aktualizovat: vaše aplikace, systém, Lychee Desktop a **zavaděč** (spouštěcí program počítače).
+Tady je vše, co lze aktualizovat: vaše aplikace, systém, Lychee Desktop a **zavaděč** (spouštěcí program Pi).
 
 ![Stránka Aktualizace](images/updates.png)
 
 - **Aktualizovat vše** nainstaluje všechno.
 - **Instalovat aktualizace automaticky** to dělá denně na pozadí. Zavaděč se aktualizuje jen volbou *Aktualizovat vše*.
-- Někdy Obchod požádá o **restartování počítače** pro dokončení.
-- Pokud počítač při každém restartu zapomíná změny (Nastavení → Spouštění a rychlost), aktualizace čekají, až to vypnete.
+- Někdy Obchod požádá o **restartování Pi** pro dokončení.
+- Pokud Pi při každém restartu zapomíná změny (Nastavení → Spouštění a rychlost), aktualizace čekají, až to vypnete.
 
 ## Všechny balíčky
 <!-- pages: packages -->

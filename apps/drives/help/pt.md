@@ -2,7 +2,7 @@
 
 ## O que vê
 <!-- pages: drives -->
-À esquerda estão os discos deste computador. **Unidades ligadas** são os discos USB, pens e cartões de memória que pode retirar ou formatar. **Neste computador** estão os discos internos ou que o sistema usa. Um disco interno que o sistema não usa também pode ser aberto, mudado de nome e formatado; pode ser pedida a sua palavra-passe e não se pode ejetar. Um disco que o sistema usa só pode ser visto.
+À esquerda estão os discos deste Pi. **Unidades ligadas** são os discos USB, pens e cartões de memória que pode retirar ou formatar. **Neste Pi** estão os discos internos ou que o sistema usa. Um disco interno que o sistema não usa também pode ser aberto, mudado de nome e formatado; pode ser pedida a sua palavra-passe e não se pode ejetar. Um disco que o sistema usa só pode ser visto.
 
 À direita, em cima, vê o espaço livre, com os botões **Abrir**, **Mudar o nome…**, **Ejetar** e **Formatar…**. Quando a unidade tem mais do que uma parte, cada uma tem a sua linha. **Detalhes** mostra a parte técnica: o modelo, o dispositivo, o sistema de ficheiros, a pasta e a divisão do disco.
 
@@ -20,7 +20,7 @@ Um nome pode ter 11 caracteres com FAT32 e exFAT, e 16 com ext4; com FAT32 fica 
 
 - **exFAT** funciona no Windows, Mac e Linux: a melhor escolha para a maioria.
 - **FAT32** funciona também em aparelhos antigos, mas não com ficheiros maiores do que 4 GB.
-- **ext4** é só para Linux: o melhor para uma unidade que fica ligada a este computador.
+- **ext4** é só para Linux: o melhor para uma unidade que fica ligada a este Pi.
 
 ## A saúde de um disco
 Muitos discos vigiam-se a si próprios (SMART). Quando um disco informa algo, vê-o em **Detalhes**, em **Estado de saúde**. Se disser que pode avariar em breve, isso aparece em cima: copie já os ficheiros para outro disco, por exemplo com a aplicação Cópia de segurança. Pens, cartões de memória e algumas caixas USB não informam nada; então essa linha não existe.

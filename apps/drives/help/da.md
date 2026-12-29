@@ -2,7 +2,7 @@
 
 ## Hvad du ser
 <!-- pages: drives -->
-Til venstre står computerens drev. **Tilsluttede drev** er de USB-drev, stik og hukommelseskort, du kan tage ud eller formatere. **I denne computer** står de drev, der er indbygget eller bruges af systemet. Et indbygget drev, som systemet ikke bruger, kan også åbnes, omdøbes og formateres; du kan blive bedt om adgangskoden, og det kan ikke skubbes ud. Et drev, systemet bruger, kan du kun se på.
+Til venstre står Pi'ens drev. **Tilsluttede drev** er de USB-drev, stik og hukommelseskort, du kan tage ud eller formatere. **I denne Pi** står de drev, der er indbygget eller bruges af systemet. Et indbygget drev, som systemet ikke bruger, kan også åbnes, omdøbes og formateres; du kan blive bedt om adgangskoden, og det kan ikke skubbes ud. Et drev, systemet bruger, kan du kun se på.
 
 Til højre, øverst, ser du den ledige plads med knapperne **Åbn**, **Omdøb…**, **Skub ud** og **Formater…**. Har et drev mere end én del, har hver del sin egen linje. **Detaljer** viser det tekniske: model, enhed, filsystem, mappe og hvordan disken er delt.
 
@@ -20,7 +20,7 @@ Et navn kan have 11 tegn med FAT32 og exFAT, og 16 med ext4; med FAT32 står det
 
 - **exFAT** virker på Windows, Mac og Linux: det bedste valg til de fleste drev.
 - **FAT32** virker også på gamle enheder, men ikke med filer over 4 GB.
-- **ext4** er kun til Linux: bedst til et drev, der bliver siddende i denne computer.
+- **ext4** er kun til Linux: bedst til et drev, der bliver siddende i denne Pi.
 
 ## Et drevs tilstand
 Mange diske holder øje med sig selv (SMART). Når en disk melder noget, ser du det under **Detaljer** ved **Tilstand**. Melder den, at den snart kan svigte, står det øverst: kopiér straks dine filer til en anden disk, for eksempel med appen Sikkerhedskopi. USB-stik, hukommelseskort og nogle USB-kabinetter melder intet; så er linjen der ikke.

@@ -5,13 +5,13 @@
 Nämä ovat asiakirjasi, kuvasi, musiikkisi ja sovellusten asetukset (kotikansiosi). Liitä USB-tikku tai -levy, napsauta sitä kohdassa **Vaihe 1: valitse asema** ja sitten **Varmuuskopioi nyt**. Kopio menee kansioon *Lychee backup*; muu asemalla säilyy. **Valitse toinen asema…** valitsee toisen aseman.
 
 - Poistamasi tiedostot poistuvat kopiostakin. Väliaikaiset tiedostot ja roskakori ohitetaan.
-- **Palauta…** palauttaa tiedostot. Tietokoneen uudemmat tiedostot säilyvät eikä mitään poisteta.
+- **Palauta…** palauttaa tiedostot. Pi:n uudemmat tiedostot säilyvät eikä mitään poisteta.
 - Valitse **Poista asema**, ennen kuin irrotat sen.
-- Voit valita myös toisen, sisäisen levyn. Huomaa: jos tietokone rikkoutuu tai varastetaan, myös tämä kopio menetetään.
+- Voit valita myös toisen, sisäisen levyn. Huomaa: jos Pi rikkoutuu tai varastetaan, myös tämä kopio menetetään.
 
-## Koko tietokone
+## Koko Pi
 <!-- pages: system -->
-Kopioi kaiken toiselle levylle, jolta tietokone voi käynnistyä: järjestelmän, sovelluksesi ja kaikkien tiedostot. Käytä sitä suurempaan tai nopeampaan levyyn siirtymiseen tai varalevyn tekemiseen.
+Kopioi kaiken toiselle levylle, jolta Pi voi käynnistyä: järjestelmän, sovelluksesi ja kaikkien tiedostot. Käytä sitä suurempaan tai nopeampaan levyyn siirtymiseen tai varalevyn tekemiseen.
 
 - Valitse levy. Valmistaja, koko ja nykyinen sisältö auttavat valitsemaan oikean. **Kaikki sillä oleva poistetaan**, joten salasanasi kysytään.
 - Liian pientä tai järjestelmän käyttämää levyä ei voi valita.
@@ -19,8 +19,8 @@ Kopioi kaiken toiselle levylle, jolta tietokone voi käynnistyä: järjestelmän
 - Kopio voi olla SSD:llä, USB-asemalla tai muistikortilla. Kohdassa Asetukset → Käynnistys ja nopeus valitset, mitä kokeillaan ensin.
 - Vanha ja uusi levy voivat olla yhtä aikaa liitettyinä.
 
-## Yksi tietokone vai kaksi
-- **Tässä tietokoneessa**: kopio on täysin samanlainen, myös nimi, SSH-avaimet ja VPN-yhteydet. Se sopii levyn vaihtoon ja varalle. Älä käytä molempia yhtä aikaa.
-- **Toisessa**: kopio saa uuden identiteetin verkossa ja uudet SSH-avaimet. VPN-yhteydet säilyvät mutta eivät käynnisty itsestään, koska avain toimii usein vain yhdessä tietokoneessa kerrallaan. Anna toiselle tietokoneelle toinen nimi kohdassa Asetukset → Wi-Fi ja verkko.
+## Yksi Pi vai kaksi
+- **Tässä Pi:ssä**: kopio on täysin samanlainen, myös nimi, SSH-avaimet ja VPN-yhteydet. Se sopii levyn vaihtoon ja varalle. Älä käytä molempia yhtä aikaa.
+- **Toisessa**: kopio saa uuden identiteetin verkossa ja uudet SSH-avaimet. VPN-yhteydet säilyvät mutta eivät käynnisty itsestään, koska avain toimii usein vain yhdessä Pi:ssä kerrallaan. Anna toiselle Pi:lle toinen nimi kohdassa Asetukset → Wi-Fi ja verkko.
 
-Palomuuri on kummassakin sama. Jos tietokone unohtaa muutokset joka käynnistyksessä (Asetukset → Käynnistys ja nopeus), poista se käytöstä ennen kopiointia.
+Palomuuri on kummassakin sama. Jos Pi unohtaa muutokset joka käynnistyksessä (Asetukset → Käynnistys ja nopeus), poista se käytöstä ennen kopiointia.

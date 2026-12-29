@@ -16,14 +16,14 @@ Sous **Installées** se trouvent les applis ajoutées avec la Boutique. Ouvrez-e
 
 ## Mises à jour
 <!-- pages: updates -->
-Tout ce qui peut être mis à jour est ici : vos applis, le système, Lychee Desktop et le **chargeur d’amorçage** (le programme de démarrage de l’ordinateur).
+Tout ce qui peut être mis à jour est ici : vos applis, le système, Lychee Desktop et le **chargeur d’amorçage** (le programme de démarrage du Pi).
 
 ![La page Mises à jour](images/updates.png)
 
 - **Tout mettre à jour** installe tout.
 - **Installer les mises à jour automatiquement** le fait chaque jour en arrière-plan. Le chargeur d’amorçage n’est mis à jour qu’avec *Tout mettre à jour*.
-- La Boutique demande parfois de **redémarrer l’ordinateur** pour terminer.
-- Si l’ordinateur oublie les changements à chaque redémarrage (Paramètres → Démarrage et vitesse), les mises à jour attendent que vous le désactiviez.
+- La Boutique demande parfois de **redémarrer le Pi** pour terminer.
+- Si le Pi oublie les changements à chaque redémarrage (Paramètres → Démarrage et vitesse), les mises à jour attendent que vous le désactiviez.
 
 ## Tous les paquets
 <!-- pages: packages -->

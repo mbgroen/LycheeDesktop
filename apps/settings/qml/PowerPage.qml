@@ -60,7 +60,7 @@ SettingsPage {
     }
     Setting {
         title: qsTr("When you press the power button")
-        hint: qsTr("Holding it down for a few seconds always switches the computer off.")
+        hint: qsTr("Holding it down for a few seconds always switches the Pi off.")
         Choice {
             width: 240
             value: lock.values.powerButton
@@ -83,7 +83,7 @@ SettingsPage {
         visible: computer.has.bootloader
         title: qsTr("Completely off after shutting down")
         hint: boot.busy === "halt" ? qsTr("Writing this to the bootloader… This takes a few seconds.")
-              : qsTr("The computer then uses almost no power. Leave this off with an add-on board that needs power all the time, or with a power button on the GPIO pins.")
+              : qsTr("The Pi then uses almost no power. Leave this off with an add-on board that needs power all the time, or with a power button on the GPIO pins.")
         Switch {
             on: boot.firmware.fullOff === true
             opacity: boot.busy !== "" || boot.firmware.loading ? 0.5 : 1

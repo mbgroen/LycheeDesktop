@@ -19,9 +19,9 @@ Column {
             { key: "logout", icon: Icons.logout, label: I18n.tr("Log out"),
               question: I18n.tr("Log out? Open apps will be closed."), command: ["labwc", "--exit"] },
             { key: "restart", icon: Icons.restart, label: I18n.tr("Restart"),
-              question: I18n.tr("Restart the computer?"), command: ["systemctl", "reboot"] },
+              question: I18n.tr("Restart the Pi?"), command: ["systemctl", "reboot"] },
             { key: "poweroff", icon: Icons.power, label: I18n.tr("Turn off"),
-              question: I18n.tr("Turn the computer off? Only unplug the power after that."),
+              question: I18n.tr("Turn the Pi off? Only unplug the power after that."),
               command: ["systemctl", "poweroff"] }
         ]
         Column {
