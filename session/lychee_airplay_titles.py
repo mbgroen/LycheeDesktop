@@ -8,7 +8,8 @@ message, with a numbering of its own; the sound, control and timing over UDP) an
 Every other speaker keeps its direct connection.
 
 The relay also asks the speaker how loud it is while it plays, and tells PipeWire when that is not what
-it thought: someone turned the knob on the speaker, or it did not take the volume it was sent.
+it thought: someone turned the knob on the speaker, or it did not take the volume it was sent. A Yamaha
+does not tell that over AirPlay, but it does over its own control on the network (MusicCast).
 
     Relay      the connections, in a thread of its own
     Speakers   which speakers take titles, from Avahi
@@ -20,6 +21,7 @@ The format: https://openairplay.github.io/airplay-spec/print.html, Metadata.
 import asyncio
 import base64
 import hashlib
+import json
 import os
 import re
 import socket
@@ -27,6 +29,7 @@ import struct
 import sys
 import threading
 import time
+import urllib.request
 
 from gi.repository import Gio, GLib
 
@@ -35,6 +38,8 @@ MAX_BODY = 1 << 20
 PORTS = range(6001, 6011)       # where a speaker may ask for the time: open in the firewall
 HOST = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.-]*$")
 APPLE = re.compile(r"^(Mac|iMac|AppleTV|AudioAccessory)")      # AirPlay 2 only, see lychee-airplay
+# The models of Yamaha: they go through the relay for their volume, also those without titles
+YAMAHA = re.compile(r"^(R-N|RX-|WX|CX-|NX-|TSR-|HTR-|CRX-|MCR-|CD-NT|NP-S|YSP-|YAS-|ATS-|SR-)")
 
 
 def log(*what):
@@ -74,6 +79,18 @@ def decibels(body):
     """The volume in the text of a message (0 is full, -30 the softest, -144 muted), or None."""
     m = re.search(rb"^volume: *(-?\d+(?:\.\d+)?)", body, re.M)
     return float(m[1]) if m else None
+
+
+def musiccast(address):
+    """(volume, full volume) of a Yamaha with MusicCast, in its own units; None when it is another speaker,
+    is muted or plays something else. Only asks, changes nothing."""
+    ask = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    with ask.open(f"http://{address}/YamahaExtendedControl/v1/main/getStatus", timeout=2) as r:
+        s = json.loads(r.read(5000))
+    volume, full = s["volume"], s["max_volume"]
+    if s["response_code"] or s["mute"] or s["input"] != "airplay" or not 0 <= volume <= full or full < 10:
+        return None
+    return volume, full
 
 
 def pack(first, headers, body=b""):
@@ -119,6 +136,8 @@ async def udp(got, host, ports):
 class Session:
     """One connection of PipeWire, and ours to the speaker."""
     LISTEN, SETTLE = 2, 1.5     # seconds between two questions how loud it is, and after a change
+    KNOB = 1                    # the same for a Yamaha, which answers at once
+    SHARE = 0.75                # AirPlay's full volume is this part of the scale of a Yamaha (measured: R-N602)
 
     def __init__(self, relay, speaker):
         self.relay, self.speaker = relay, speaker
@@ -137,6 +156,7 @@ class Session:
         self.sent_at = 0
         self.fresh = False                  # sent by someone's choice, and not looked at yet
         self.taken = None                   # the volume that came from the speaker itself
+        self.taken_at = 0
 
     async def run(self, reader, writer):
         self.pw_writer = writer
@@ -201,6 +221,10 @@ class Session:
             if method == "FLUSH":
                 self.recording = False
             if method == "SET_PARAMETER" and (level := decibels(body)) is not None:
+                if await self.keeps_its_own(level):
+                    self.pw_writer.write(pack("RTSP/1.0 200 OK", [["CSeq", cseq]]))
+                    await self.pw_writer.drain()
+                    continue
                 self.fresh = self.taken is None or abs(level - self.taken) > 0.3      # else only the echo of what it told
                 self.sent, self.sent_at = level, time.monotonic()
             if method == "TEARDOWN":
@@ -311,12 +335,62 @@ class Session:
         return answer
 
     # ---- how loud it is
+    def yamaha_is_at(self, units, full):
+        """The volume of a Yamaha in dB, as AirPlay counts."""
+        return min(0.0, 30 * units / (full * self.SHARE) - 30)
+
+    async def ask_yamaha(self):
+        """Its volume in dB; None when it is not known now. What is no Yamaha is asked once."""
+        if self.speaker.get("yamaha") is False:
+            return None
+        try:
+            found = await asyncio.to_thread(musiccast, self.address)
+        except (OSError, ValueError, KeyError, TypeError) as e:
+            if self.speaker.setdefault("yamaha", False) is False:
+                log("no Yamaha:", repr(e))
+            return None
+        self.speaker["yamaha"] = True
+        return self.yamaha_is_at(*found) if found else None
+
+    async def turned(self, theirs):
+        log("the speaker is at", theirs, "and not at", self.sent)
+        self.taken = self.sent = theirs
+        self.taken_at = time.monotonic()
+        s = self.speaker
+        await asyncio.to_thread(self.relay.turned, f"raop_sink.{s['host']}.{s['address']}.{s['port']}", 1 + theirs / 30)
+
+    async def keeps_its_own(self, level):
+        """Is this volume of PipeWire not for the speaker? For a Yamaha: the echo of what it told itself (it
+        would work against the hand on the knob), and the first one when the speaker is softer already."""
+        if self.sent is None:
+            theirs = await self.ask_yamaha()
+            if theirs is not None and -30 < theirs < level - 0.4:
+                await self.turned(theirs)
+                return True
+        return bool(self.speaker.get("yamaha") and self.taken is not None and abs(level - self.taken) < 0.1
+                    and time.monotonic() - self.taken_at < 3)
+
+    async def follow_yamaha(self):
+        while True:
+            await asyncio.sleep(self.KNOB)
+            sent, at = self.sent, self.sent_at
+            if not self.recording or sent is None or sent < -30 or time.monotonic() - at < self.KNOB:      # below -30: muted
+                continue
+            theirs = await self.ask_yamaha()
+            # Nothing was chosen on the Pi meanwhile, and more than the rounding to its own steps
+            if theirs is not None and self.recording and self.sent_at == at and abs(theirs - sent) > 0.4:
+                await self.turned(theirs)
+
     async def listen(self):
         """Keeps PipeWire's volume the same as that of the speaker. Not every speaker tells the truth, and
         one that always says "full" must never make the sound loud. So what it says counts only when it is
         softer than we think, until it was seen to follow two different volumes; and when it does not
         follow a volume that was just chosen, it is not believed at all."""
         s, first = self.speaker, True
+        while not self.recording or self.sent is None:
+            await asyncio.sleep(0.2)
+        if s.get("yamaha"):
+            await self.follow_yamaha()
         while not s.get("silent"):
             await asyncio.sleep(self.LISTEN)
             if not self.recording:
@@ -346,13 +420,12 @@ class Session:
                 s["trust"] = 0
                 s.pop("matched", None)
             elif s.get("trust", 1) == 2 or (s.get("trust", 1) == 1 and level < ours):
-                log("the speaker is at", theirs, "and not at", sent)
-                self.taken = self.sent = theirs
-                await asyncio.to_thread(self.relay.turned, f"raop_sink.{s['host']}.{s['address']}.{s['port']}", level)
+                await self.turned(theirs)
             first = False
 
     async def tell(self):
         """Tells every change. Whatever goes wrong here, the sound goes on."""
+        self.deaf = "0" not in self.speaker["md"].split(",")
         while True:
             await asyncio.sleep(0.25)
             now = self.relay.now
@@ -435,8 +508,8 @@ class Speakers:
         services = list(self._services.values())
         hosts = [s[0] for s in services]
         # Two speakers with the same host name cannot be told apart in PipeWire's rules
-        return {host: (address, port, txt["md"]) for host, address, port, txt in services
-                if "0" in txt.get("md", "").split(",") and "UDP" in txt.get("tp", "UDP").upper().split(",")
+        return {host: (address, port, txt.get("md", "")) for host, address, port, txt in services
+                if ("0" in txt.get("md", "").split(",") or YAMAHA.match(txt.get("am", ""))) and "UDP" in txt.get("tp", "UDP").upper().split(",")
                 and not APPLE.match(txt.get("am", "")) and HOST.match(host) and hosts.count(host) == 1
                 and not address.startswith("169.254.")}
 

@@ -15,6 +15,7 @@ import subprocess
 import sys
 import threading
 import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import numpy as np
@@ -79,8 +80,27 @@ def strict():
     """A receiver that wants auth-setup first, as the Yamaha does and shairport-sync does not know in
     AirPlay 1. It does not play: it checks that every request belongs to the session and is numbered
     on, and counts the packets of the sound. What is wrong is told as "wrong". It has a volume, which it tells
-    when asked: /out/knob (in dB) turns it by hand; "stubborn" always says that it is at full strength."""
+    when asked: /out/knob (in dB) turns it by hand; "stubborn" always says that it is at full strength. "yamaha"
+    does as an R-N602: over AirPlay it does not tell its volume, only over its own control on the network, from
+    0 to 161 (AirPlay's full volume is 121), and /out/knob is in those units."""
     volume = 0.0
+    if part == "yamaha":
+        units = [40]
+
+        class Control(BaseHTTPRequestHandler):
+            def do_GET(self):
+                if (knob := Path("/out/knob")).exists():
+                    units[0] = int(knob.read_text())
+                    knob.unlink()
+                    say("knob", units=units[0])
+                body = json.dumps({"response_code": 0, "power": "on", "volume": units[0], "mute": False, "max_volume": 161, "input": "airplay"})
+                self.send_response(200 if self.path == "/YamahaExtendedControl/v1/main/getStatus" else 404)
+                self.end_headers()
+                self.wfile.write(body.encode())
+
+            def log_message(self, *_a):
+                pass
+        threading.Thread(target=ThreadingHTTPServer(("", 80), Control).serve_forever, daemon=True).start()
     server = socket.create_server(("", 5000))
     udp = [socket.socket(socket.AF_INET, socket.SOCK_DGRAM) for _ in range(3)]
     for s in udp:
@@ -135,8 +155,10 @@ def strict():
             elif method == "SET_PARAMETER" and body.startswith(b"volume: "):
                 volume = float(body[8:])
                 say("volume", db=volume)
+                if part == "yamaha":
+                    units[0] = round(121 * (1 + volume / 30))
             told = b""
-            if method == "GET_PARAMETER" and body == b"volume\r\n":
+            if method == "GET_PARAMETER" and part != "yamaha" and body == b"volume\r\n":
                 if (knob := Path("/out/knob")).exists():
                     volume = float(knob.read_text())
                     knob.unlink()
@@ -154,7 +176,7 @@ def strict():
 
 
 part, password = sys.argv[1], sys.argv[2:]
-name = "Strict" if part.endswith(("auth", "race", "volume", "stubborn")) else "Speaker"
+name = "Strict" if part.endswith(("auth", "race", "volume", "stubborn", "yamaha")) else "Speaker"
 if part == "late":
     time.sleep(12)
 with open("/tmp/speaker.conf", "w") as f:
@@ -166,7 +188,7 @@ subprocess.run("rm -rf /run/dbus /run/avahi-daemon /tmp/shairport-sync-metadata;
                "mkfifo /tmp/shairport-sync-metadata", shell=True)
 if name == "Strict":
     subprocess.Popen(["avahi-publish", "-s", "001122334455@Speaker", "_raop._tcp", "5000", "cn=0,1", "da=true", "et=0,4",
-                      *([] if part.startswith("direct") else ["md=0,2"]), "tp=UDP", "vn=65537", "vs=211.1"])
+                      *(["am=WXA-50"] if part == "yamaha" else [] if part.startswith("direct") else ["md=0,2"]), "tp=UDP", "vn=65537", "vs=211.1"])
     say("ready")
     strict()
 threading.Thread(target=titles, daemon=True).start()

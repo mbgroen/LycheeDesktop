@@ -153,7 +153,7 @@ def helper():
     """The real one, a copy: PipeWire 1.4.2 cannot do the encryption shairport-sync asks for (RSA, with
     today's OpenSSL), so that is turned off, except for the strict receiver."""
     subprocess.run("mkdir -p /tmp/session /tmp/home/.config/lychee; cp /src/session/*airplay* /tmp/session", shell=True)
-    if not part.endswith(("auth", "race", "volume", "stubborn")):
+    if not part.endswith(("auth", "race", "volume", "stubborn", "yamaha")):
         p = Path("/tmp/session/lychee-airplay")
         p.write_text(p.read_text().replace("create-stream = { ", "create-stream = { raop.encryption.type = none "))
     if part in ("direct", "direct-slow", "direct-busy", "direct-speaker-gone"):
@@ -193,6 +193,43 @@ def knob(value):
 
 def choose(v):
     subprocess.run(["wpctl", "set-volume", str(node()[1]), str(v)])
+
+
+def yamaha():
+    """The knob of a Yamaha is followed both ways at once, and never worked against."""
+    knob(20)                     # softer than the 30% of the Pi
+    play()
+    is_at("it starts at 20 of 161, softer than the Pi: that stays", 20 / 121)
+    ok("and it is sent no volume", not db(), db())
+    for units in (29, 12, 25):
+        since = time.time()
+        knob(units)
+        is_at(f"the knob to {units}", units / 121, 4)
+        time.sleep(2)
+        ok("and nothing is sent back", not db(since), db(since))
+    since = time.time()
+    choose(0.19)                 # the complaint: a bit softer on the Pi made it louder first
+    time.sleep(3)
+    ok("a bit softer on the Pi: at once softer", bool(db(since)) and max(db(since)) <= 30 * 25 / 121 - 30, db(since))
+    is_at("and the slider stays there", 0.19, 1)
+    for units in range(20, 30):  # while the knob keeps turning
+        knob(units)
+        time.sleep(0.3)
+    since = time.time()
+    is_at("a knob that keeps turning", 29 / 121, 4)
+    time.sleep(2)
+    ok("is not worked against", not db(since), db(since))
+    knob(150)
+    is_at("louder than AirPlay goes: the slider is full", 1.0, 4)
+    choose(0.1)
+    time.sleep(3)
+    stop_playing()
+    time.sleep(8)
+    knob(30)
+    since = time.time()
+    play()
+    ok("playing again, with the Yamaha louder than the Pi: the softest wins", bool(wait(lambda: db(since))) and abs(db(since)[0] + 27) < 0.2, db(since))
+    ok("without titles, which it did not ask for", not news("minm"))
 
 
 def volumes():
@@ -278,8 +315,8 @@ def main():
         wait(lambda: node() is None, 3)
         wait(node)
         time.sleep(3)
-    if part.endswith(("volume", "stubborn")):
-        volumes()
+    if part.endswith(("volume", "stubborn", "yamaha")):
+        yamaha() if part == "yamaha" else volumes()
         wrong = [e["text"] for e in news("wrong")]
         ok("every request belongs to the session, numbered on", not wrong, " ".join(wrong)[:300])
         return
