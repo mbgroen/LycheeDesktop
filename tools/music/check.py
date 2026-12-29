@@ -89,6 +89,9 @@ player.setTarget("nul")
 if part == "play":
     songs()
     until("a song plays", lambda: player.state == "playing" and player.elapsed > 1)
+    steps = [int(line.split()[2]) for line in os.popen("timeout 4 pw-top -b -n 2").read().splitlines()
+             if line.split()[-1:] == ["nul"] and line.split()[2].isdigit()]
+    until(f"in small steps, which AirPlay needs {steps}", lambda: 0 < max(steps, default=0) <= 1024, 1)
     player.toggle()
     until("it pauses", lambda: player.state == "paused")
     at = player.elapsed

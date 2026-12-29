@@ -46,9 +46,12 @@ class Engine:
             self._sink.set_property("client-name", "Music")
             # Half a second ahead (µs), so a busy computer does not make it stutter
             self._sink.set_property("buffer-time", 500000)
+            # node.max-latency: PipeWire goes on in small steps. With that half second it
+            # took steps of 8192, and then sends nothing at all to an AirPlay speaker.
             # As text: pulsesink leaves out anything else
             self._sink.set_property("stream-properties", Gst.Structure.new_from_string(
-                "props,node.dont-reconnect=(string)true,node.dont-fallback=(string)true,media.role=(string)music"))
+                "props,node.dont-reconnect=(string)true,node.dont-fallback=(string)true,"
+                "node.max-latency=(string)1024/48000,media.role=(string)music"))
         if self._sink is not None:
             self._bin.set_property("audio-sink", self._sink)
         self._targeted = self._sink is not None and not silent
