@@ -12,7 +12,7 @@ Bovenaan de **Aanraders** staat de **App van de week**: elke week een andere. Me
 
 ## Een app verwijderen
 <!-- pages: installed -->
-Onder **Geïnstalleerd** staan de apps die je met Markt hebt toegevoegd. Open er een en klik op **Verwijderen**, en dan op **Echt verwijderen?** om te bevestigen.
+Onder **Geïnstalleerd** staan de apps die je met Markt hebt toegevoegd, ook die uit een bestand. Open er een en klik op **Verwijderen**, en dan op **Echt verwijderen?** om te bevestigen.
 
 ## Een pakket uit een bestand installeren
 <!-- pages: file -->
@@ -22,7 +22,7 @@ Markt laat eerst zien wat erin zit: de naam, de versie, de maker, en wat er verd
 
 - Een pakket kan alles op je Pi veranderen, en Debian en Lychee hebben het niet gecontroleerd. Installeer alleen pakketten van makers die je vertrouwt.
 - Kies op een website het bestand voor **arm64**. Een bestand voor **amd64** is voor een gewone pc.
-- Verwijderen doe je hier ook: kies het bestand opnieuw, of zoek het pakket onder **Alle pakketten**.
+- Verwijderen: open het onder **Geïnstalleerd**, of kies het bestand opnieuw. Een pakket dat niet in het menu staat, vind je daar ook, onder zijn eigen naam.
 
 ## Updates
 <!-- pages: updates -->

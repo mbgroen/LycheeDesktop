@@ -11,6 +11,7 @@ Item {
 
     readonly property string state_: { win.tick; return pkg === "" ? "" : market.state(pkg) }
     readonly property bool busy: market.busy === pkg && pkg !== ""
+    readonly property bool offers: !busy && (state_ === "open" || state_ === "install")
     readonly property string label: state_ === "open" ? qsTr("Open") : qsTr("Install")
     readonly property string spoken: (state_ === "open" ? qsTr("Open %1") : qsTr("Install %1")).arg(name)
 
@@ -21,7 +22,7 @@ Item {
 
     Btn {
         id: big
-        visible: root.primary && !root.busy && root.state_ !== "installed"
+        visible: root.primary && root.offers
         primary: true
         label: root.label
         Accessible.name: root.spoken
@@ -29,7 +30,7 @@ Item {
     }
     SmallBtn {
         id: small
-        visible: !root.primary && !root.busy && root.state_ !== "installed"
+        visible: !root.primary && root.offers
         label: root.label
         Accessible.name: root.spoken
         onClicked: root.act()

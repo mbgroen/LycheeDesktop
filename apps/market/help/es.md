@@ -12,7 +12,7 @@ Arriba en **Recomendadas** está la **Aplicación de la semana**: cada semana un
 
 ## Quitar una app
 <!-- pages: installed -->
-En **Instaladas** están las apps que has añadido con Tienda. Abre una y haz clic en **Quitar**, y luego en **¿Seguro que quitar?** para confirmar.
+En **Instaladas** están las apps que has añadido con Tienda, también las de un archivo. Abre una y haz clic en **Quitar**, y luego en **¿Seguro que quitar?** para confirmar.
 
 ## Instalar un paquete desde un archivo
 <!-- pages: file -->
@@ -22,7 +22,7 @@ Tienda muestra primero lo que contiene: el nombre, la versión, el autor y qué 
 
 - Un paquete puede cambiar todo en tu Pi, y ni Debian ni Lychee lo han comprobado. Instala solo paquetes de autores en los que confíes.
 - En una web, elige el archivo para **arm64**. Un archivo para **amd64** es para un PC normal.
-- Para quitarlo: elige el archivo de nuevo, o busca el paquete en **Todos los paquetes**.
+- Para quitarlo: ábrelo en **Instaladas**, o elige el archivo de nuevo. Un paquete que no está en el menú también aparece ahí, con su propio nombre.
 
 ## Actualizaciones
 <!-- pages: updates -->

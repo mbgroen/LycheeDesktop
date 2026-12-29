@@ -12,7 +12,7 @@ Oben bei **Empfohlen** steht die **App der Woche**: jede Woche eine andere. Mit 
 
 ## Eine App entfernen
 <!-- pages: installed -->
-Unter **Installiert** stehen die Apps, die Sie mit Markt hinzugefügt haben. Öffnen Sie eine und klicken Sie auf **Entfernen**, dann zur Bestätigung auf **Wirklich entfernen?**
+Unter **Installiert** stehen die Apps, die Sie mit Markt hinzugefügt haben, auch die aus einer Datei. Öffnen Sie eine und klicken Sie auf **Entfernen**, dann zur Bestätigung auf **Wirklich entfernen?**
 
 ## Ein Paket aus einer Datei installieren
 <!-- pages: file -->
@@ -22,7 +22,7 @@ Markt zeigt zuerst, was darin ist: den Namen, die Version, den Hersteller und wa
 
 - Ein Paket kann alles auf Ihrem Pi ändern, und Debian und Lychee haben es nicht geprüft. Installieren Sie nur Pakete von Herstellern, denen Sie vertrauen.
 - Wählen Sie auf einer Website die Datei für **arm64**. Eine Datei für **amd64** ist für einen gewöhnlichen PC.
-- Entfernen geht auch hier: Wählen Sie die Datei noch einmal, oder suchen Sie das Paket unter **Alle Pakete**.
+- Entfernen: Öffnen Sie es unter **Installiert**, oder wählen Sie die Datei noch einmal. Ein Paket, das nicht im Menü steht, finden Sie dort auch, unter seinem eigenen Namen.
 
 ## Updates
 <!-- pages: updates -->

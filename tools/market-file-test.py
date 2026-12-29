@@ -107,6 +107,9 @@ check("without an app: none", debfile.looks(one, ["nl"], "/tmp/icons"), {"name":
 check("its website", inspect(shiny)["website"], "https://example.org/shiny")
 check("only a real web address", inspect(deb("odd-app", Homepage="file:///etc/passwd"))["website"], "")
 
+own = lambda: {a["package"]: a for a in debfile.own_packages(["nl_NL"], {"lychee-desktop"})}
+check("nothing is from a file yet", own(), {})
+
 print("-- who may install")
 no_password = sh("runuser", "-u", "anna", "--", "sudo", "-n", HELPER, "file", "0" * 64)
 check("never without a password", ("password is required" in no_password.stderr, no_password.returncode != 0), (True, True))
@@ -132,6 +135,17 @@ tree = "/home/anna/tree-app_1.0.deb"
 check("with what it needs", (install(tree), version("tree-app"), version("tree") != ""), ("done", "1.0", True))
 check("never without Lychee", (install(rival), version("rival-app"), version("lychee-desktop")),
       ("This would remove Lychee Desktop, so it was not done.", "", "3.0"))
+check("an app from a file is found again, what came along is not", set(own()), {"small-app", "tree-app"})
+check("without a place in the menu: its package", (own()["small-app"]["name"], own()["small-app"]["summary"], own()["small-app"]["icon"]),
+      ("small-app", "A small test", ""))
+install(shiny)
+found = own()["shiny-app"]
+check("with its own name, icon and website", (found["name"], found["icon"], found["homepage"]),
+      ("Glimmend", "/" + icons.format("256x256"), "https://example.org/shiny"))
+sh("apt-mark", "manual", "tree")
+check("a package that apt has is not from a file", "tree" in own(), False)
+sh("dpkg", "-r", "shiny-app")
+check("removed: gone from the list", "shiny-app" in own(), False)
 swap = deb("swap-app", Conflicts="small-app")
 check("says what it removes", inspect(swap)["removes"], ["small-app"])
 check("nothing is left behind", [p for p in os.listdir("/var/tmp") if p.startswith("lychee-")], [])
