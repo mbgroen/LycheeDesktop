@@ -37,6 +37,12 @@ ListView {
                     text: (hover.containsMouse ? row.modelData.version : row.modelData.versionShort) || ""
                     font.family: "Inter"; font.pixelSize: theme.textHint; color: win.muted
                 }
+                Text {
+                    anchors.baseline: parent.children[0].baseline
+                    visible: !!row.modelData.source
+                    text: "· " + row.modelData.source
+                    font.family: "Inter"; font.pixelSize: theme.textHint; color: win.muted
+                }
             }
             Text { width: parent.width; elide: Text.ElideRight; text: row.modelData.summary; font.family: "Inter"; font.pixelSize: theme.textHint; color: win.muted }
         }

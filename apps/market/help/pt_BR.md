@@ -12,7 +12,7 @@ No topo das **Recomendadas** está o **App da semana**: um diferente a cada sema
 
 ## Remover uma app
 <!-- pages: installed -->
-Em **Instaladas** estão as apps que adicionou com a Loja, também as de um arquivo. Abra uma, clique em **Remover** e depois em **Remover mesmo?** para confirmar.
+Em **Instaladas** estão as apps que adicionou com a Loja, também as de um arquivo. Abra uma, clique em **Remover** e depois em **Remover mesmo?** para confirmar. Cada uma indica de onde veio: uma fonte de software, como Debian ou Raspberry Pi, ou um arquivo.
 
 ## Instalar um pacote de um arquivo
 <!-- pages: file -->

@@ -12,7 +12,7 @@ In cima ai **Consigliati** c’è l’**App della settimana**: ogni settimana un
 
 ## Rimuovere un'app
 <!-- pages: installed -->
-In **Installate** ci sono le app aggiunte con il Negozio, anche quelle da un file. Aprine una, clicca **Rimuovi**, poi **Rimuovere davvero?** per confermare.
+In **Installate** ci sono le app aggiunte con il Negozio, anche quelle da un file. Aprine una, clicca **Rimuovi**, poi **Rimuovere davvero?** per confermare. Ognuna indica da dove viene: una fonte di software, come Debian o Raspberry Pi, o un file.
 
 ## Installare un pacchetto da un file
 <!-- pages: file -->

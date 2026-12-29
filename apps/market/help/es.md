@@ -12,7 +12,7 @@ Arriba en **Recomendadas** está la **Aplicación de la semana**: cada semana un
 
 ## Quitar una app
 <!-- pages: installed -->
-En **Instaladas** están las apps que has añadido con Tienda, también las de un archivo. Abre una y haz clic en **Quitar**, y luego en **¿Seguro que quitar?** para confirmar.
+En **Instaladas** están las apps que has añadido con Tienda, también las de un archivo. Abre una y haz clic en **Quitar**, y luego en **¿Seguro que quitar?** para confirmar. Cada una indica de dónde viene: una fuente de software, como Debian o Raspberry Pi, o un archivo.
 
 ## Instalar un paquete desde un archivo
 <!-- pages: file -->

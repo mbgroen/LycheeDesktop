@@ -12,7 +12,7 @@ Klikk på en app for å lese mer, og så på **Installer**. **Åpne** starter en
 
 ## Fjerne en app
 <!-- pages: installed -->
-Under **Installert** står appene du har lagt til med Butikk, også de fra en fil. Åpne en, klikk på **Fjern** og så **Virkelig fjerne?** for å bekrefte.
+Under **Installert** står appene du har lagt til med Butikk, også de fra en fil. Åpne en, klikk på **Fjern** og så **Virkelig fjerne?** for å bekrefte. Ved hver står det hvor den kommer fra: en programvarekilde som Debian eller Raspberry Pi, eller en fil.
 
 ## Installere en pakke fra en fil
 <!-- pages: file -->

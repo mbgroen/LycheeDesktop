@@ -12,7 +12,7 @@ Klik på et program for at læse mere, og så på **Installer**. **Åbn** starte
 
 ## Fjern et program
 <!-- pages: installed -->
-Under **Installeret** står de programmer, du har tilføjet med Butik, også dem fra en fil. Åbn et, klik på **Fjern** og så på **Virkelig fjerne?** for at bekræfte.
+Under **Installeret** står de programmer, du har tilføjet med Butik, også dem fra en fil. Åbn et, klik på **Fjern** og så på **Virkelig fjerne?** for at bekræfte. Ved hvert står der, hvor det kommer fra: en softwarekilde som Debian eller Raspberry Pi, eller en fil.
 
 ## Installer en pakke fra en fil
 <!-- pages: file -->

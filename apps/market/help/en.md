@@ -12,7 +12,7 @@ At the top of **Recommended** is the **App of the week**: a different one every 
 
 ## Removing an app
 <!-- pages: installed -->
-Under **Installed** are the apps you added with Market, also those from a file. Open one and click **Remove**, then **Really remove?** to confirm.
+Under **Installed** are the apps you added with Market, also those from a file. Open one and click **Remove**, then **Really remove?** to confirm. Each one says where it came from: a source of software, such as Debian or Raspberry Pi, or a file.
 
 ## Installing a package from a file
 <!-- pages: file -->

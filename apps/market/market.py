@@ -125,14 +125,6 @@ def short_version(version):
     return v or version
 
 
-def candidate_version(package):
-    """The version apt would install, or ""."""
-    out = subprocess.run(["apt-cache", "policy", "--", package], capture_output=True, text=True,
-                         env={**os.environ, "LC_ALL": "C"})
-    m = re.search(r"^\s*Candidate:\s*(\S+)", out.stdout, re.M)
-    return m.group(1) if m and m.group(1) != "(none)" else ""
-
-
 def pending_updates():
     """The packages that have a newer version: [(package, old, new)]. A dry run, no root needed."""
     out = subprocess.run(["apt-get", "-s", "-q", "-o", "Debug::NoLocking=1", "upgrade", "--with-new-pkgs"],
@@ -312,7 +304,7 @@ class Market(QObject):
     updatesChanged = Signal()
     fileChanged = Signal()      # the package file on the page From a file
     _file_read = Signal(str, "QVariantMap")
-    _own_read = Signal("QVariantList")
+    _own_read = Signal("QVariantList", "QVariantMap", "QVariantMap")
 
     def __init__(self, file=""):
         super().__init__()
@@ -321,6 +313,8 @@ class Market(QObject):
         self._by_pkg = {}
         self._installed = {}
         self._own = {}          # the packages that came from a file (debfile.own_packages), also removed ones
+        self._sources = {}      # installed app: the name of its source (debfile.source_of)
+        self._makers = {}       # the names of the sources of apt (debfile.source_names)
         self._ready = False
         self._picks = []
         self._listed = None     # what the lists were made of
@@ -371,8 +365,9 @@ class Market(QObject):
             if apps is not None:
                 show(apps)
             if not fresh:
-                show(read_catalogue(self._langs))
-            self._read_own()
+                apps = read_catalogue(self._langs)
+                show(apps)
+            self._read_own({a["package"] for a in apps or []} | {p["package"] for p in picks})
         threading.Thread(target=work, daemon=True).start()
 
     def _take(self, apps, picks):
@@ -389,7 +384,6 @@ class Market(QObject):
                 apps.append(a)
                 by_pkg[a["package"]] = a
             a["pick"] = True
-            a["source"] = p.get("source", "")
         self._apps = apps
         self._by_pkg = by_pkg
         self._picks = [p["package"] for p in picks if p["package"] in by_pkg]
@@ -403,20 +397,34 @@ class Market(QObject):
         self.changed.emit()
         self.checkUpdates()
 
-    def _read_own(self):
-        """Which packages came from a file; takes a second, so never while the window waits."""
-        self._own_read.emit(debfile.own_packages(self._langs, OURS))
+    def _read_own(self, apps):
+        """Which packages came from a file, and from which source the others are; takes a
+        second or two, so never while the window waits."""
+        makers = debfile.source_names()
+        about = debfile.policy(sorted(apps & self._installed.keys()))
+        self._own_read.emit(debfile.own_packages(self._langs, OURS),
+                            {name: debfile.source_of(a, makers) for name, a in about.items()}, makers)
 
-    def _take_own(self, apps):
+    def _take_own(self, apps, sources, makers):
         own = {a["package"]: {**a, "categories": [], "keywords": "", "screenshot": ""} for a in apps}
         own = {**self._own, **own}      # a removed one stays known, so nothing offers to install it
-        if own != self._own:
-            self._own = own
+        if (own, sources) != (self._own, self._sources):
+            self._own, self._sources, self._makers = own, sources, makers
             self.changed.emit()
 
     def _known(self, package):
         """What we know of this app: from the catalogue, or else from the package itself."""
         return self._by_pkg.get(package) or self._own.get(package) or {}
+
+    @Slot(str, result=str)
+    def source(self, package):
+        """Where an installed app came from, in words; "" when that is not known."""
+        return self._source_text(package, self._sources.get(package, "")) if package in self._installed else ""
+
+    def _source_text(self, package, source):
+        if package in self._own and package in self._installed and not source:
+            return _("From a file")
+        return _("From %1").replace("%1", source) if source else ""
 
     def _lists_old(self):
         try:
@@ -506,17 +514,19 @@ class Market(QObject):
         a = self._by_pkg.get(package)
         if not a:
             return self._versions({"name": package, "summary": "", "description": "", "icon": "", "homepage": "", "screenshot": "",
-                                   **self._own.get(package, {}), "package": package, "installed": package in self._installed, "source": ""})
+                                   **self._own.get(package, {}), "package": package, "installed": package in self._installed})
         d = dict(a)
         d["installed"] = package in self._installed
-        d["source"] = a.get("source") or "Debian"
         return self._versions(d)
 
     def _versions(self, d):
         """Add the installed version, the version apt offers, and whether it may be removed."""
         package = d["package"]
         d["version"] = self._installed.get(package, "")
-        d["candidate"] = candidate_version(package)
+        about = debfile.policy([package]).get(package)
+        d["candidate"] = about["candidate"] if about else ""
+        self._makers = self._makers or debfile.source_names()
+        d["source"] = self._source_text(package, debfile.source_of(about, self._makers) if about else "")
         d["versionShort"] = short_version(d["version"])
         d["candidateShort"] = short_version(d["candidate"])
         d["keep"] = package in KEEP
@@ -536,12 +546,15 @@ class Market(QObject):
             for line in out.stdout.splitlines():
                 name, _sep, summary = line.partition(" - ")
                 rows.append((0 if name.startswith(q.lower()) else 1, name, summary))
-            rows.sort()
+            rows = sorted(rows)[:200]
+            makers = self._makers or debfile.source_names()
+            about = debfile.policy([n for _r, n, _s in rows if n in self._installed])
+            source = {n: self._source_text(n, debfile.source_of(a, makers)) for n, a in about.items()}
             self.packagesFound.emit([{"package": n, "summary": s, "installed": n in self._installed,
                                       "version": self._installed.get(n, ""),
                                       "versionShort": short_version(self._installed.get(n, "")),
-                                      "keep": n in KEEP}
-                                     for _r, n, s in rows[:200]])
+                                      "source": source.get(n, ""), "keep": n in KEEP}
+                                     for _r, n, s in rows])
         threading.Thread(target=work, daemon=True).start()
 
     # ---- updates ----------------------------------------------------------------
@@ -751,7 +764,7 @@ class Market(QObject):
             self._installed, self._starts = installed_packages(), {}
             self.stateChanged.emit()
             self.changed.emit()
-            threading.Thread(target=self._read_own, daemon=True).start()
+            threading.Thread(target=self._read_own, args=(set(self._by_pkg),), daemon=True).start()
             self.checkUpdates()
             if self._path:
                 self.readFile(self._path)

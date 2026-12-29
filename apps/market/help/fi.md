@@ -12,7 +12,7 @@ Napsauta sovellusta saadaksesi lisätietoja ja sitten **Asenna**. **Avaa** käyn
 
 ## Sovelluksen poistaminen
 <!-- pages: installed -->
-**Asennetut**-kohdassa ovat Kaupan kautta lisätyt sovellukset, myös tiedostosta asennetut. Avaa yksi, napsauta **Poista** ja vahvista **Poistetaanko varmasti?**.
+**Asennetut**-kohdassa ovat Kaupan kautta lisätyt sovellukset, myös tiedostosta asennetut. Avaa yksi, napsauta **Poista** ja vahvista **Poistetaanko varmasti?**. Jokaisen kohdalla lukee, mistä se on peräisin: ohjelmistolähteestä, kuten Debian tai Raspberry Pi, tai tiedostosta.
 
 ## Paketin asentaminen tiedostosta
 <!-- pages: file -->

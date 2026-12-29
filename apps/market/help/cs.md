@@ -12,7 +12,7 @@ Nahoře v **Doporučených** je **Aplikace týdne**: každý týden jiná. Tlač
 
 ## Odebrání aplikace
 <!-- pages: installed -->
-V **Nainstalované** jsou aplikace přidané přes Obchod, i ty ze souboru. Otevřete jednu, klikněte na **Odebrat** a potvrďte **Opravdu odebrat?**.
+V **Nainstalované** jsou aplikace přidané přes Obchod, i ty ze souboru. Otevřete jednu, klikněte na **Odebrat** a potvrďte **Opravdu odebrat?**. U každé je uvedeno, odkud pochází: ze zdroje softwaru, jako je Debian nebo Raspberry Pi, nebo ze souboru.
 
 ## Instalace balíčku ze souboru
 <!-- pages: file -->

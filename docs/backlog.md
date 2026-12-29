@@ -82,6 +82,7 @@ The numbered items (10 was split into 13 to 17):
 | 55 | **What plays, on the AirPlay receiver** | A receiver that takes titles shows the title and artist of what plays, from Music and every other app that tells it (MPRIS), and how far a song is: a small relay in `lychee-airplay` adds them to the connection of PipeWire, whose module does not send them ([open request](https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/4043)). Tried first on a Pi 5 with a Yamaha R-N602. An AirPlay speaker that stayed silent when something played again at once after stopping now gets sound. Not done: covers (`image/jpeg`, for receivers with `md` 1). Known: PipeWire 1.4.2 itself spoils one packet (8 ms) every 23.8 seconds; repaired in PipeWire in September 2026 (merge request 2984), not in trixie (§3.3, [AirPlay speakers](airplay.md)) | 3.3.0 |
 | 56 | **A package file in Market** | Installing a `.deb` from a disk: a double click in Files or *From a file* in Market shows what is in it and what else it installs or removes, and asks for your password | 3.4.0 |
 | 58 | **Automatic follows the sun** | Light and dark change at sunrise and sunset, worked out from the date and the city of your time zone, without a location service; the login screen follows too (§3.6) | 3.5.0 |
+| 59 | **Where an app came from** | Market says of what is installed which source it came from (Debian, Raspberry Pi, Lychee or another one) or that it was a file | 3.6.0 |
 
 #### The redesign: Horizon
 
