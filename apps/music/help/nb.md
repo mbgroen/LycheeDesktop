@@ -17,7 +17,7 @@ En medietjener i nettverket (DLNA: en NAS, Plex eller Jellyfin) vises av seg sel
 ## Spilleren og høyttalere
 Linjen nederst viser hva som spilles: **pause**, **forrige**, **neste** og **gjenta**. **Mellomrom** pauser også.
 
-Med **Velg en høyttaler** velger du hvor lyden går; det er samme valg som i hurtigpanelet. Glidebryteren er volumet på den høyttaleren. Forsvinner den, stopper musikken: den hopper aldri til en annen av seg selv.
+Med **Velg en høyttaler** velger du hvor lyden går; det er samme valg som i hurtigpanelet. Glidebryteren er volumet på den høyttaleren. Forsvinner den, stopper musikken: den hopper aldri til en annen av seg selv. Glidebryteren for en AirPlay-høyttaler er nedtonet til den har spilt; første gang begynner den på 30 %.
 
 Med tastaturet går du med **Tab** til listen, velger en stasjon, et album eller en sang med **piltastene** og spiller den av med **Enter**.
 

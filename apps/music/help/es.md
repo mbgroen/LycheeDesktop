@@ -17,7 +17,7 @@ Un servidor multimedia de tu red (DLNA: por ejemplo un NAS, Plex o Jellyfin) apa
 ## El reproductor y los altavoces
 La barra de abajo muestra lo que suena: **pausa**, **anterior**, **siguiente** y **repetir**. La barra **Espacio** también pausa.
 
-Con **Elegir altavoz** decides adónde va el sonido; es la misma elección que en el panel rápido. El control deslizante ajusta el volumen de ese altavoz. Si el altavoz desaparece, la música se para: nunca salta sola a otro.
+Con **Elegir altavoz** decides adónde va el sonido; es la misma elección que en el panel rápido. El control deslizante ajusta el volumen de ese altavoz. Si el altavoz desaparece, la música se para: nunca salta sola a otro. El control deslizante de un altavoz AirPlay aparece atenuado hasta que haya sonado; la primera vez empieza al 30 %.
 
 Con el teclado, **Tab** lleva a la lista, las **flechas** eligen una emisora, un álbum o una canción, e **Intro** la reproduce.
 

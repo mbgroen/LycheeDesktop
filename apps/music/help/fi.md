@@ -17,7 +17,7 @@ Verkon mediapalvelin (DLNA: NAS, Plex tai Jellyfin) näkyy itsestään kohdassa 
 ## Soitin ja kaiuttimet
 Alapalkki näyttää, mitä soi: **tauko**, **edellinen**, **seuraava** ja **kertaus**. **Väli**näppäinkin keskeyttää.
 
-**Valitse kaiutin** -painikkeella päätät, mihin ääni menee; sama valinta kuin pikapaneelissa. Liukusäädin on tämän kaiuttimen äänenvoimakkuus. Jos kaiutin katoaa, musiikki pysähtyy: se ei koskaan hyppää itsestään toiselle.
+**Valitse kaiutin** -painikkeella päätät, mihin ääni menee; sama valinta kuin pikapaneelissa. Liukusäädin on tämän kaiuttimen äänenvoimakkuus. Jos kaiutin katoaa, musiikki pysähtyy: se ei koskaan hyppää itsestään toiselle. AirPlay-kaiuttimen liukusäädin on himmennetty, kunnes kaiutin on soinut; ensimmäisellä kerralla se aloittaa 30 prosentista.
 
 Näppäimistöllä **Tab** vie luetteloon, **nuolinäppäimillä** valitaan asema, albumi tai kappale ja **Enter** soittaa sen.
 

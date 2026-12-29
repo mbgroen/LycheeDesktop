@@ -17,7 +17,7 @@ En medieserver i nätverket (DLNA: en NAS, Plex eller Jellyfin) visas av sig sj�
 ## Spelaren och högtalare
 Raden längst ner visar vad som spelas: **pausa**, **föregående**, **nästa** och **upprepa**. **Blanksteg** pausar också.
 
-Med **Välj en högtalare** bestämmer du vart ljudet går; det är samma val som i snabbpanelen. Reglaget är högtalarens volym. Försvinner högtalaren stannar musiken: den hoppar aldrig till en annan av sig själv.
+Med **Välj en högtalare** bestämmer du vart ljudet går; det är samma val som i snabbpanelen. Reglaget är högtalarens volym. Försvinner högtalaren stannar musiken: den hoppar aldrig till en annan av sig själv. Reglaget för en AirPlay-högtalare är nedtonat tills den har spelat; första gången börjar den på 30 %.
 
 Med tangentbordet går du med **Tab** till listan, väljer en station, ett album eller en låt med **piltangenterna** och spelar den med **Enter**.
 

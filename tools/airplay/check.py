@@ -153,7 +153,7 @@ def helper():
     """The real one, a copy: PipeWire 1.4.2 cannot do the encryption shairport-sync asks for (RSA, with
     today's OpenSSL), so that is turned off, except for the strict receiver."""
     subprocess.run("mkdir -p /tmp/session /tmp/home/.config/lychee; cp /src/session/*airplay* /tmp/session", shell=True)
-    if not part.endswith(("auth", "race")):
+    if not part.endswith(("auth", "race", "volume", "stubborn")):
         p = Path("/tmp/session/lychee-airplay")
         p.write_text(p.read_text().replace("create-stream = { ", "create-stream = { raop.encryption.type = none "))
     if part in ("direct", "direct-slow", "direct-busy", "direct-speaker-gone"):
@@ -166,6 +166,85 @@ def helper():
 
 def helper_log():
     return (OUT / "helper.log").read_text()
+
+
+def level():
+    """The volume of the speaker in PipeWire, as on the slider: what everything shows. None: not known."""
+    for n in json.loads(subprocess.run(["pw-dump"], capture_output=True, text=True).stdout or "[]"):
+        info = n.get("info") or {}
+        if str((info.get("props") or {}).get("node.name")).startswith("raop_sink."):
+            v = next((p["channelVolumes"] for p in info["params"].get("Props", []) if "channelVolumes" in p), [])
+            return round((sum(v) / len(v)) ** (1 / 3), 2) if v else None
+    return None
+
+
+def is_at(what, wanted, seconds=8):
+    ok(what, bool(wait(lambda: level() is not None and abs(level() - wanted) < 0.02, seconds)), level())
+
+
+def db(since=0.0):
+    return [round(e["db"], 1) for e in news("volume", since)]
+
+
+def knob(value):
+    Path("/out/knob.new").write_text(str(value))
+    Path("/out/knob.new").rename("/out/knob")
+
+
+def choose(v):
+    subprocess.run(["wpctl", "set-volume", str(node()[1]), str(v)])
+
+
+def volumes():
+    """Never louder than what the slider says, and the slider says what the speaker does."""
+    ok("before it plays, no volume is shown", level() is None, level())
+    play()
+    ok("the first volume it is sent is that 30%", bool(wait(lambda: db())) and abs(db()[0] + 21) < 0.2, db())
+    is_at("and the slider shows that", 0.3)
+    time.sleep(5)
+    if part == "stubborn":       # says "full" whatever it is sent: that must never be believed
+        for v in (0.5, 0.4, 1.0, 0.6, 0.2):
+            choose(v)
+            time.sleep(5)
+            is_at(f"it says 100%, and {v:.0%} stays", v, 1)
+        ok("it was sent only what was chosen", db() == [-21.0, -15.0, -18.0, 0.0, -12.0, -24.0], db())
+        return
+    if part == "direct-volume":
+        choose(0.5)
+        ok("another volume reaches it", bool(wait(lambda: db()[-1] == -15.0)), db())
+        return
+    knob(-25.5)                  # at first only softer is believed
+    is_at("the knob on the speaker turned down: 15%", 0.15)
+    since = time.time()
+    choose(0.14)
+    ok("a bit down from there makes it softer, not louder", bool(wait(lambda: db(since))) and max(db(since)) <= -25.5, db(since))
+    time.sleep(5)
+    for v in (0.4, 0.6):
+        choose(v)
+        time.sleep(5)
+        is_at(f"{v:.0%} chosen", v, 1)
+    knob(-6)                     # it was seen to follow, so louder is believed too
+    is_at("the knob on the speaker turned up: 80%", 0.8)
+    choose(0.35)
+    time.sleep(4)
+    stop_playing()
+    time.sleep(8)
+    since = time.time()
+    play()
+    ok("playing again: the same volume", bool(wait(lambda: db(since))) and abs(db(since)[0] + 19.5) < 0.2, db(since))
+    stop_playing()
+    for _ in range(2):           # twice without playing: WirePlumber alone forgets it then
+        kids["helper"].terminate()
+        kids["helper"].wait()
+        wait(lambda: node() is None)
+        helper()
+        wait(node, 40)
+        time.sleep(3)
+    since = time.time()
+    play()
+    ok("after the desktop started again twice: still 35%", bool(wait(lambda: db(since))) and abs(db(since)[0] + 19.5) < 0.2, db(since))
+    is_at("and the slider shows it", 0.35)
+    ok("nothing is left behind by the helper", int(subprocess.run("pgrep -cf 'pw-dump --monito[r]'", shell=True, capture_output=True, text=True).stdout) == 1)
 
 
 def main():
@@ -199,6 +278,11 @@ def main():
         wait(lambda: node() is None, 3)
         wait(node)
         time.sleep(3)
+    if part.endswith(("volume", "stubborn")):
+        volumes()
+        wrong = [e["text"] for e in news("wrong")]
+        ok("every request belongs to the session, numbered on", not wrong, " ".join(wrong)[:300])
+        return
     if part.endswith("race"):    # the sound stops while the speaker makes itself ready (it takes 2 s), and comes back
         play()
         wait(lambda: news("setup"))

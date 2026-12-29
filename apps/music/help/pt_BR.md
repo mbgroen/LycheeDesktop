@@ -17,7 +17,7 @@ Um servidor multimídia na rede (DLNA: por exemplo um NAS, Plex ou Jellyfin) apa
 ## O leitor e as caixas de som
 A barra em baixo mostra o que toca: **pausa**, **anterior**, **seguinte** e **repetir**. A barra de **Espaço** também faz pausa.
 
-Com **Escolher caixa de som** decide para onde vai o som; é a mesma escolha do painel rápido. O cursor regula o volume dessa caixa de som. Se a caixa de som desaparecer, a música para: nunca salta sozinha para outra.
+Com **Escolher caixa de som** decide para onde vai o som; é a mesma escolha do painel rápido. O cursor regula o volume dessa caixa de som. Se a caixa de som desaparecer, a música para: nunca salta sozinha para outra. O cursor de uma caixa de som AirPlay fica esmaecido até que ela tenha tocado; na primeira vez, começa em 30%.
 
 Com o teclado, **Tab** leva à lista, as **setas** escolhem uma estação, um álbum ou uma música e **Enter** toca.
 

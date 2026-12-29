@@ -6,7 +6,9 @@ the same speaker and volume:
 - choosing one sets PipeWire's default output (`wpctl set-default`), as the
   panel does; WirePlumber remembers it
 - the volume is that of the speaker itself (`wpctl set-volume`). For an AirPlay
-  speaker PipeWire sends it to the device, so its own volume moves along
+  speaker PipeWire sends it to the device, so its own volume moves along; the
+  AirPlay helper sees to it that the speaker has one, and hears it when someone
+  turns the knob on the speaker
 - AirPlay speakers are found while ~/.config/lychee/airplay says "on"; the
   shell watches that file and starts or stops the AirPlay helper
 - Macs and Apple TVs refuse AirPlay from devices outside their own Apple account
@@ -124,6 +126,7 @@ class Speakers(QObject):
         self._list = []          # [{id, name, airplay}]
         self._current = -1       # id of the chosen speaker
         self._volume = 0.0
+        self._known = True       # is its volume known?
         self._muted = False
         self._airplay = self._read_airplay()
         self._answers = {}       # AirPlay node name → ok / refused / password / gone
@@ -200,6 +203,11 @@ class Speakers(QObject):
         changed = new_list != self._list or (cur["id"] if cur else -1) != self._current
         self._list = new_list
         self._current = cur["id"] if cur else -1
+        # PipeWire only shows the volume of an AirPlay speaker once it has played (the AirPlay
+        # helper gave it one before). Until then none is shown, and not that of the speaker before
+        known = not (cur and cur["airplay"] and not cur["volumes"])
+        if known != self._known:
+            self._known, changed = known, True
         if cur and cur["volumes"] and self._held <= 0:
             # wpctl's scale: the cube root of PipeWire's own volume, as ears hear it
             v = round((sum(cur["volumes"]) / len(cur["volumes"])) ** (1 / 3), 3)
@@ -291,7 +299,7 @@ class Speakers(QObject):
 
     @Slot(float)
     def setVolume(self, v):
-        if self._current < 0:
+        if self._current < 0 or not self._known:
             return
         self._volume = max(0.0, min(1.0, v))
         self._pending = self._volume
@@ -326,7 +334,8 @@ class Speakers(QObject):
     current = Property(int, lambda self: self._current, notify=changed)
     name = Property(str, _name, notify=changed)
     node = Property(str, lambda self: self._node, notify=changed)
-    volume = Property(float, lambda self: self._volume, notify=changed)
+    volume = Property(float, lambda self: self._volume if self._known else 0.0, notify=changed)
+    volumeKnown = Property(bool, lambda self: self._known, notify=changed)
     muted = Property(bool, lambda self: self._muted, notify=changed)
     airplay = Property(bool, lambda self: self._airplay, notify=changed)
     showAirplay = Property(bool, lambda self: True, constant=True)

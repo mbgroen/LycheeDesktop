@@ -15,6 +15,7 @@ import subprocess
 import sys
 import threading
 import time
+from pathlib import Path
 
 import numpy as np
 
@@ -77,7 +78,9 @@ def sound(pipe):
 def strict():
     """A receiver that wants auth-setup first, as the Yamaha does and shairport-sync does not know in
     AirPlay 1. It does not play: it checks that every request belongs to the session and is numbered
-    on, and counts the packets of the sound. What is wrong is told as "wrong"."""
+    on, and counts the packets of the sound. What is wrong is told as "wrong". It has a volume, which it tells
+    when asked: /out/knob (in dB) turns it by hand; "stubborn" always says that it is at full strength."""
+    volume = 0.0
     server = socket.create_server(("", 5000))
     udp = [socket.socket(socket.AF_INET, socket.SOCK_DGRAM) for _ in range(3)]
     for s in udp:
@@ -129,6 +132,15 @@ def strict():
                     rest = rest[8 + n:]
             elif method == "SET_PARAMETER" and body.startswith(b"progress: "):
                 say("prgr", text=body[10:].decode().strip())
+            elif method == "SET_PARAMETER" and body.startswith(b"volume: "):
+                volume = float(body[8:])
+                say("volume", db=volume)
+            told = b""
+            if method == "GET_PARAMETER" and body == b"volume\r\n":
+                if (knob := Path("/out/knob")).exists():
+                    volume = float(knob.read_text())
+                    knob.unlink()
+                told = b"volume: %.6f\r\n" % (0 if part == "stubborn" else volume)
             if method == "SETUP":
                 say("setup")
                 if part.endswith("race") and not slow:
@@ -138,11 +150,11 @@ def strict():
                 time.sleep(0.4)          # as over a network
             more = {"SETUP": "Session: 7\r\nTransport: RTP/AVP/UDP;unicast;mode=record;server_port=%d;control_port=%d;"
                              "timing_port=%d\r\n" % tuple(ports)}.get(method, "")
-            c.sendall(f"RTSP/1.0 200 OK\r\nCSeq: {number}\r\nServer: AirTunes/211.1\r\n{more}\r\n".encode())
+            c.sendall(f"RTSP/1.0 200 OK\r\nCSeq: {number}\r\nServer: AirTunes/211.1\r\n{more}Content-Length: {len(told)}\r\n\r\n".encode() + told)
 
 
 part, password = sys.argv[1], sys.argv[2:]
-name = "Strict" if part.endswith(("auth", "race")) else "Speaker"
+name = "Strict" if part.endswith(("auth", "race", "volume", "stubborn")) else "Speaker"
 if part == "late":
     time.sleep(12)
 with open("/tmp/speaker.conf", "w") as f:

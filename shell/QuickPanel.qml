@@ -292,7 +292,7 @@ PanelWindow {
                     BigSlider {
                         width: parent.width - soundMore.width - parent.spacing
                         low: root.low
-                        opacity: Audio.ready ? 1 : 0.5
+                        opacity: Audio.known ? 1 : 0.5
                         icon: Audio.muted || !Audio.ready ? Icons.volumeOff : Icons.volume
                         iconButton: true
                         name: I18n.tr("Volume")

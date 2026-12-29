@@ -17,7 +17,7 @@ Mediální server v síti (DLNA: NAS, Plex nebo Jellyfin) se sám objeví v **Ve
 ## Přehrávač a reproduktory
 Lišta dole ukazuje, co hraje: **pozastavit**, **předchozí**, **další** a **opakovat**. Pozastaví i **Mezerník**.
 
-Volbou **Vyberte reproduktor** určíte, kam zvuk jde; je to stejná volba jako v rychlém panelu. Posuvník je hlasitost tohoto reproduktoru. Pokud zmizí, hudba se zastaví: sama nikdy nepřeskočí jinam.
+Volbou **Vyberte reproduktor** určíte, kam zvuk jde; je to stejná volba jako v rychlém panelu. Posuvník je hlasitost tohoto reproduktoru. Pokud zmizí, hudba se zastaví: sama nikdy nepřeskočí jinam. Posuvník reproduktoru AirPlay je zašedlý, dokud reproduktor nehrál; poprvé začíná na 30 %.
 
 Na klávesnici přejdete klávesou **Tab** na seznam, **šipkami** vyberete stanici, album nebo skladbu a klávesou **Enter** ji přehrajete.
 

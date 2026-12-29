@@ -7,6 +7,9 @@ goes through a small relay here, on 127.0.0.1: it passes everything on unchanged
 message, with a numbering of its own; the sound, control and timing over UDP) and adds the titles.
 Every other speaker keeps its direct connection.
 
+The relay also asks the speaker how loud it is while it plays, and tells PipeWire when that is not what
+it thought: someone turned the knob on the speaker, or it did not take the volume it was sent.
+
     Relay      the connections, in a thread of its own
     Speakers   which speakers take titles, from Avahi
     Playing    what plays: any program that tells the desktop (MPRIS), as for the media keys
@@ -67,6 +70,12 @@ def put(headers, name, value):
     headers.append([name, str(value)])
 
 
+def decibels(body):
+    """The volume in the text of a message (0 is full, -30 the softest, -144 muted), or None."""
+    m = re.search(rb"^volume: *(-?\d+(?:\.\d+)?)", body, re.M)
+    return float(m[1]) if m else None
+
+
 def pack(first, headers, body=b""):
     return (first + "\r\n" + "".join(f"{k}: {v}\r\n" for k, v in headers) + "\r\n").encode("latin-1") + body
 
@@ -109,6 +118,8 @@ async def udp(got, host, ports):
 
 class Session:
     """One connection of PipeWire, and ours to the speaker."""
+    LISTEN, SETTLE = 2, 1.5     # seconds between two questions how loud it is, and after a change
+
     def __init__(self, relay, speaker):
         self.relay, self.speaker = relay, speaker
         self.address = speaker["address"]
@@ -122,6 +133,10 @@ class Session:
         self.deaf = False                   # it does not take titles after all
         self.pipes = []
         self.behind = None                  # our port that stands for the speaker's (see Relay.behind)
+        self.sent = None                    # the volume PipeWire sent last, in dB
+        self.sent_at = 0
+        self.fresh = False                  # sent by someone's choice, and not looked at yet
+        self.taken = None                   # the volume that came from the speaker itself
 
     async def run(self, reader, writer):
         self.pw_writer = writer
@@ -133,7 +148,7 @@ class Session:
             writer.close()
             return
         self.local = self.up_writer.get_extra_info("sockname")[0]
-        tasks = [asyncio.create_task(t) for t in (self.answers(), self.requests(reader), self.tell())]
+        tasks = [asyncio.create_task(t) for t in (self.answers(), self.requests(reader), self.tell(), self.listen())]
         try:
             done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
             for t in done:
@@ -185,6 +200,9 @@ class Session:
                 await self.setup_ours(headers)
             if method == "FLUSH":
                 self.recording = False
+            if method == "SET_PARAMETER" and (level := decibels(body)) is not None:
+                self.fresh = self.taken is None or abs(level - self.taken) > 0.3      # else only the echo of what it told
+                self.sent, self.sent_at = level, time.monotonic()
             if method == "TEARDOWN":
                 # PipeWire forgets to begin when something plays again before the goodbye is
                 # answered. So it gets its answer now, and makes a new connection the next time
@@ -278,15 +296,60 @@ class Session:
         answer = md5(f"{md5(f'iTunes:{realm}:{password}')}:{nonce}:{md5(f'{method}:{self.url}')}")
         return f'Digest username="iTunes", realm="{realm}", nonce="{nonce}", uri="{self.url}", response="{answer}"'
 
-    async def parameter(self, kind, body, stamp):
+    async def parameter(self, kind, body, stamp=None, method="SET_PARAMETER"):
         headers = [["CSeq", ""], ["User-Agent", "iTunes/11.0"], ["Session", self.session or "1"],
-                   ["Content-Type", kind], ["RTP-Info", f"rtptime={stamp}"], ["Content-Length", str(len(body))]]
-        if auth := self.authorization("SET_PARAMETER"):
+                   ["Content-Type", kind], ["Content-Length", str(len(body))]]
+        if stamp is not None:
+            headers.append(["RTP-Info", f"rtptime={stamp}"])
+        if auth := self.authorization(method):
             headers.append(["Authorization", auth])
-        first, *_ = await self.ask(f"SET_PARAMETER {self.url} RTSP/1.0", headers, body, 4)
-        log("told", kind, first)
+        first, _headers, answer = await self.ask(f"{method} {self.url} RTSP/1.0", headers, body, 4)
+        if stamp is not None:
+            log("told", kind, first)
         if first.split(" ")[1] != "200":
             raise ValueError(first)
+        return answer
+
+    # ---- how loud it is
+    async def listen(self):
+        """Keeps PipeWire's volume the same as that of the speaker. Not every speaker tells the truth, and
+        one that always says "full" must never make the sound loud. So what it says counts only when it is
+        softer than we think, until it was seen to follow two different volumes; and when it does not
+        follow a volume that was just chosen, it is not believed at all."""
+        s, first = self.speaker, True
+        while not s.get("silent"):
+            await asyncio.sleep(self.LISTEN)
+            if not self.recording:
+                first = True
+                continue
+            if self.sent is None or self.sent < -30 or time.monotonic() - self.sent_at < self.SETTLE:     # below -30: muted
+                continue
+            sent = self.sent
+            try:
+                theirs = decibels(await self.parameter("text/parameters", b"volume\r\n", method="GET_PARAMETER"))
+            except (ValueError, IndexError, asyncio.TimeoutError) as e:
+                log("the speaker does not tell its volume:", repr(e))
+                theirs = None
+            if theirs is None:
+                s["silent"] = True
+                return
+            if theirs < -30 or self.sent != sent or not self.recording:
+                continue
+            level, ours = (min(1, 1 + x / 30) for x in (theirs, sent))
+            fresh, self.fresh = self.fresh, False
+            if abs(level - ours) < 0.04:
+                if fresh:
+                    if abs(s.setdefault("matched", ours) - ours) > 0.05:
+                        s["trust"] = 2
+            elif fresh and not first:
+                log("the speaker does not follow:", sent, theirs)
+                s["trust"] = 0
+                s.pop("matched", None)
+            elif s.get("trust", 1) == 2 or (s.get("trust", 1) == 1 and level < ours):
+                log("the speaker is at", theirs, "and not at", sent)
+                self.taken = self.sent = theirs
+                await asyncio.to_thread(self.relay.turned, f"raop_sink.{s['host']}.{s['address']}.{s['port']}", level)
+            first = False
 
     async def tell(self):
         """Tells every change. Whatever goes wrong here, the sound goes on."""
@@ -314,9 +377,10 @@ class Session:
 
 
 class Relay:
-    """`password(host)` gives the password of a speaker, or None."""
-    def __init__(self, password):
-        self.password = password
+    """`password(host)` gives the password of a speaker, or None; `turned(name of the output, 0…1)` is
+    told when the speaker has another volume than PipeWire thinks."""
+    def __init__(self, password, turned):
+        self.password, self.turned = password, turned
         self.now = None            # what plays, from Playing: a new dict for every change
         self.behind = {}           # our port for the sound → the address of the speaker behind it
         self._speakers = {}        # host → {host, address, port, md, relay: our port}
@@ -499,8 +563,8 @@ class Playing:
 
 class Titles:
     """All of it together, for lychee-airplay."""
-    def __init__(self, password):
-        self.relay = Relay(password)
+    def __init__(self, password, turned=lambda _name, _level: None):
+        self.relay = Relay(password, turned)
         self._speakers = None
         ready = threading.Event()
 
