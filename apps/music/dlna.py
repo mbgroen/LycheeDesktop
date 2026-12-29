@@ -54,6 +54,8 @@ def discover(wait=3.0):
                 key, _sep, value = line.partition(":")
                 if key.strip().lower() == "location" and value.strip():
                     found.add(value.strip())
+    except OSError:                    # no network: no servers, and you can search again later
+        pass
     finally:
         sock.close()
     return sorted(found)

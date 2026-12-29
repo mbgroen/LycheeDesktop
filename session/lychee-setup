@@ -110,7 +110,7 @@ case "$cmd" in
     if [ "$name" != "$first" ] && getent passwd "$name" >/dev/null; then
         no "This user name is taken."
     fi
-    [ -x /usr/lib/userconf-pi/userconf ] || no "userconf-pi is missing."
+    [ "$dry" = 1 ] || [ -x /usr/lib/userconf-pi/userconf ] || no "userconf-pi is missing."
     # Raspberry Pi's own way: rename the placeholder user, give it a login shell,
     # then cancel-rename takes the SSH notice away, turns userconfig.service off
     # and lets the Pi start to the desktop with a password (B3).

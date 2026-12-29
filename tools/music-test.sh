@@ -31,7 +31,9 @@ one() (
             cp $0/session/lychee-airplay $0/session/lychee_airplay_titles.py $HOME; port=$((20000 + $$ % 20000))
             sed "s/{ name = libpipewire-module-raop-discover }/{ name = libpipewire-module-raop-sink args = { raop.ip = 127.0.0.1 raop.port = $port raop.transport = udp raop.encryption.type = auth_setup raop.audio.codec = PCM stream.props = { node.name = raop_sink.test.127.0.0.1.$port } } }/" $0/session/pipewire-airplay.conf >$HOME/pipewire-airplay.conf
             python3 -B $0/music/receiver.py $port $HOME/speaker & r=$!; sleep 0.5
-            python3 $HOME/lychee-airplay 2>$HOME/helper & s=$!; sleep 2; export SPEAKER=raop_sink.test.127.0.0.1.$port
+            python3 $HOME/lychee-airplay 2>$HOME/helper & s=$!; export SPEAKER=raop_sink.test.127.0.0.1.$port
+            # Playing starts when the speaker is there: the helper first looks for speakers that show titles (3 seconds)
+            for i in $(seq 75); do pactl list short sinks 2>/dev/null | grep -qF $SPEAKER && break; sleep 0.2; done
         fi
         python3 -B $0/music/check.py $0 $1 >$HOME/out 2>$HOME/err; code=$?
         grep -E "^(ok|FAIL)" $HOME/out
