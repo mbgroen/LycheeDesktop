@@ -14,7 +14,7 @@ Mit der Tastatur: Die Pfeiltasten wählen eine Seite, die Eingabetaste öffnet s
 
 ## Erscheinungsbild
 <!-- pages: appearance -->
-- **Hell oder dunkel**: *Automatisch* ist von 20:00 bis 7:00 Uhr dunkel.
+- **Hell oder dunkel**: *Automatisch* ist von Sonnenuntergang bis Sonnenaufgang dunkel. Der Ort ist die Stadt Ihrer Zeitzone; eine Zeitzone ohne Stadt ist von 20:00 bis 7:00 Uhr dunkel.
 - **Design**: färbt die obere Leiste, das Dock, Fenster und Apps, mit passendem Hintergrundbild.
 - **Textgröße** und **Hintergrund**: die Landschaft des Designs oder ein eigenes Bild aus dem Ordner Bilder.
 - **Dock**: *Standard-Apps wiederherstellen* macht Ihre Änderungen am Dock rückgängig. Um eine App hinzuzufügen oder zu entfernen, klicken Sie sie im Dock mit der rechten Taste an.

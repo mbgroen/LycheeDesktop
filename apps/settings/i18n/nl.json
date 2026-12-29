@@ -121,7 +121,7 @@
   "development version": "ontwikkelversie",
   "unknown error": "onbekende fout",
   "Light or dark": "Licht of donker",
-  "Dark mode gives the desktop, window frames and apps dark colours, and the landscape a night sky. Automatic is dark from 20:00 to 7:00.": "Donkere modus geeft het bureaublad, de vensterranden en de apps donkere kleuren, en het landschap een nachtelijke hemel. Automatisch is donker van 20:00 tot 7:00.",
+  "Dark mode gives the desktop, window frames and apps dark colours, and the landscape a night sky. Automatic is dark from sunset to sunrise.": "Donkere modus geeft het bureaublad, de vensterranden en de apps donkere kleuren, en het landschap een nachtelijke hemel. Automatisch is donker van zonsondergang tot zonsopkomst.",
   "Light": "Licht",
   "Dark": "Donker",
   "Automatic": "Automatisch",

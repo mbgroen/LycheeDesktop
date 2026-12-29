@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Tests that Automatic (Settings → Appearance: dark from 20:00 to 7:00) changes the desktop and the
-# apps by itself while it runs. The parts run at the same time, each with a desktop of its own:
-#   evening  20:00 passes        morning  7:00 passes
-#   off      20:00 passes with the screen off
-#   choose   Automatic is chosen while the desktop runs, for the first time, and then 20:00 passes
-#   update   the files of the shell are replaced while it runs, as an update does, and 20:00 passes
+# Tests that Automatic (Settings → Appearance: dark from sunset to sunrise) changes the desktop and the
+# apps by itself while it runs, in Amsterdam (16:33 and 8:50 on 29 December). The parts run at the same time, each with a desktop of its own:
+#   evening  sunset passes       morning  sunrise passes       summer  sunset on 21 June, 22:06
+#   off      sunset passes with the screen off
+#   choose   Automatic is chosen while the desktop runs, for the first time, and then sunset passes
+#   update   the files of the shell are replaced while it runs, as an update does, and sunset passes
 #   login    the login screen gets "auto" from lychee-theme, and changes while it is there
-#   lock     20:00 passes with the screen locked
+#   lock     sunset passes with the screen locked
 #   jump     the clock is moved, as after sleep or when the time comes from the internet
 # The clock is a pretend one (tools/daynight/clock.c), so it runs in a container on this Mac:
 #
@@ -28,16 +28,17 @@ pi "cat > $there/inner.sh" <<'INNER'
 part=$1; code=$there/$1; bad=0      # a copy of its own: one part replaces files
 cp -R $there/code $code
 export LYCHEE_DIR=$code LYCHEE_TEST=1 TZ=Europe/Amsterdam PRETEND_CLOCK=$HOME/clock
+day=2026-12-29; [ $part != summer ] || day=2026-06-21
 # The same file is written over, never replaced: it is mapped
 clock() { python3 -c 'import struct, sys; f = open(sys.argv[1], "r+b" if len(sys.argv) > 3 else "wb"); f.write(struct.pack("l", int(sys.argv[2])))' \
-    $PRETEND_CLOCK $(( $(date -d "2026-12-29 $1" +%s) - $(date +%s) )) ${2:-}; }
+    $PRETEND_CLOCK $(( $(date -d "$day $1" +%s) - $(date +%s) )) ${2:-}; }
 get() { timeout 5 qs -p $code/shell ipc call theme get 2>/dev/null; }
 is() {   # is <what> <light|dark>: the shell, and what lychee-theme gave the apps
     now="$(get), apps $(sed 's/.*"mode": "\([a-z]*\)".*/\1/' $HOME/.config/lychee/colors)"
     if [ "$now" = "Orange ($2), apps $2" ]; then echo "ok    $part: $1"; else echo "WRONG $part: $1: $now, not $2"; bad=1; fi
 }
 if [ $part = login ]; then
-    clock 19:59:55; mkdir -p $HOME/bin
+    clock 16:00; mkdir -p $HOME/bin
     printf '#!/bin/sh\necho "$@" >> $HOME/sudo\n' > $HOME/bin/sudo; chmod +x $HOME/bin/sudo
     PATH=$HOME/bin:$PATH sh $code/session/lychee-theme Orange "#C45410" "#9A3F0A" "#FBE9DD" light auto >/dev/null 2>&1
     [ ! -e $HOME/sudo ] && echo "ok    login: a test leaves the real login screen alone" || { echo "WRONG login: a test changed the login screen"; bad=1; }
@@ -64,20 +65,20 @@ def moved(clock):       # writes the pretend clock over: that time, today
 def wait(ms):
     QTimer.singleShot(ms, app.quit)
     app.exec()
-moved((19, 59))
+moved((16, 32))
 theme = greeter.THEMES["Orange"]
 look, fixed = greeter.Look(theme, greeter.is_night("auto")), greeter.Look(theme, False)
 look.follow("auto"); fixed.follow("light")
 seen = [look._dark]
-for clock in ((20, 0), (7, 0)):
+for clock in ((16, 34), (8, 51)):
     moved(clock); wait(6000); seen.append(look._dark)
 right = seen == [False, True, False] and not fixed._dark
-print("ok    login: changes at 20:00 and 7:00" if right else f"WRONG login: dark was {seen}")
+print("ok    login: changes at sunset and sunrise" if right else f"WRONG login: dark was {seen}")
 sys.exit(not right)
 PY
     exit $bad
 fi
-case $part in evening|off|choose|update|lock) at=19:59:35; before=light; after=dark ;; morning) at=06:59:35; before=dark; after=light ;; jump) at=12:00:35; before=light; after=dark ;; esac
+case $part in evening|off|choose|update|lock) at=16:32:35; before=light; after=dark ;; summer) at=22:05:35; before=light; after=dark ;; morning) at=08:49:35; before=dark; after=light ;; jump) at=12:00:35; before=light; after=dark ;; esac
 clock $at
 mkdir -p $HOME/.config/lychee; [ $part = choose ] || echo auto > $HOME/.config/lychee/mode; echo Orange > $HOME/.config/lychee/theme
 LD_PRELOAD=$there/clock.so WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER=pixman labwc -C $code/session/labwc >/dev/null 2>&1 &
@@ -114,7 +115,7 @@ rm -rf "\$HOME" "\$XDG_RUNTIME_DIR" 2>/dev/null
 exit \$bad
 REMOTE
 }
-[ $# -gt 0 ] || set -- evening morning off jump choose update lock login
+[ $# -gt 0 ] || set -- evening morning summer off jump choose update lock login
 bad=0; runs=()
 for part; do run "$part" & runs+=($!); done
 for r in "${runs[@]}"; do wait "$r" || bad=1; done

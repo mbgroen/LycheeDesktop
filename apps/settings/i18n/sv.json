@@ -121,7 +121,7 @@
   "development version": "utvecklingsversion",
   "unknown error": "okänt fel",
   "Light or dark": "Ljust eller mörkt",
-  "Dark mode gives the desktop, window frames and apps dark colours, and the landscape a night sky. Automatic is dark from 20:00 to 7:00.": "Mörkt läge ger skrivbordet, fönster och appar mörka färger och landskapet en natthimmel. Automatiskt är mörkt 20:00–7:00.",
+  "Dark mode gives the desktop, window frames and apps dark colours, and the landscape a night sky. Automatic is dark from sunset to sunrise.": "Mörkt läge ger skrivbordet, fönster och appar mörka färger och landskapet en natthimmel. Automatiskt är mörkt från solnedgång till soluppgång.",
   "Light": "Ljust",
   "Dark": "Mörkt",
   "Automatic": "Automatiskt",

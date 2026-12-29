@@ -14,7 +14,7 @@ Con el teclado: las flechas eligen una página, Intro la abre, **Alt+Izquierda**
 
 ## Apariencia
 <!-- pages: appearance -->
-- **Claro u oscuro**: *Automático* es oscuro de 20:00 a 7:00.
+- **Claro u oscuro**: *Automático* es oscuro desde la puesta hasta la salida del sol. El lugar es la ciudad de tu zona horaria; una zona sin ciudad es oscura de 20:00 a 7:00.
 - **Tema**: colorea la barra superior, el Dock, las ventanas y las apps, con un fondo a juego.
 - **Tamaño del texto** y **Fondo**: el paisaje del tema o tu propia imagen de la carpeta Imágenes.
 - **Dock**: *Recuperar las apps estándar* deshace tus cambios. Para añadir o quitar una app, haz clic derecho en ella en el Dock.

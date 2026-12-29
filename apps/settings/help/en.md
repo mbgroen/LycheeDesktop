@@ -14,7 +14,7 @@ With the keyboard: the arrow keys choose a page, Enter opens it, **Alt+Left** go
 
 ## Appearance
 <!-- pages: appearance -->
-- **Light or dark**: *Automatic* is dark from 20:00 to 7:00.
+- **Light or dark**: *Automatic* is dark from sunset to sunrise. The place is the city of your time zone; a time zone without a city is dark from 20:00 to 7:00.
 - **Theme**: colours the top bar, the Dock, windows and apps, with a wallpaper to match.
 - **Text size** and **Background**: the landscape of the theme, or your own picture from the Pictures folder.
 - **Dock**: *Put back the standard apps* undoes your changes to the Dock. To add or remove an app, right-click it in the Dock.

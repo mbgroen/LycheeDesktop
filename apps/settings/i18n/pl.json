@@ -121,7 +121,7 @@
   "development version": "wersja rozwojowa",
   "unknown error": "nieznany błąd",
   "Light or dark": "Jasny lub ciemny",
-  "Dark mode gives the desktop, window frames and apps dark colours, and the landscape a night sky. Automatic is dark from 20:00 to 7:00.": "Tryb ciemny daje ciemne kolory pulpitu, okien i programów oraz nocne niebo. Automatyczny: ciemno od 20:00 do 7:00.",
+  "Dark mode gives the desktop, window frames and apps dark colours, and the landscape a night sky. Automatic is dark from sunset to sunrise.": "Tryb ciemny daje ciemne kolory pulpitu, okien i programów oraz nocne niebo. Automatyczny: ciemno od zachodu do wschodu słońca.",
   "Light": "Jasny",
   "Dark": "Ciemny",
   "Automatic": "Automatyczny",

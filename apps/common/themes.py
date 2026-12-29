@@ -25,7 +25,6 @@ import os
 import re
 import sys
 import unicodedata
-from datetime import datetime
 from pathlib import Path
 
 BUILTIN_FILE = Path(__file__).resolve().parent.parent.parent / "themes" / "themes.json"
@@ -216,11 +215,11 @@ def add(theme):
 
 # ---- the login screen -------------------------------------------------------------
 
-def is_night(mode, hour=None):
-    """Whether it is dark now; automatic is dark from 20:00 to 7:00, as in shell/Theme.qml."""
+def is_night(mode):
+    """Whether it is dark now; automatic is dark from sunset to sunrise, as in shell/Theme.qml."""
     if mode == "auto":
-        hour = datetime.now().hour if hour is None else hour
-        return hour >= 20 or hour < 7
+        import sun      # here: root runs this file without its folder in the path (python3 -I)
+        return sun.dark_now()
     return mode == "dark"
 
 

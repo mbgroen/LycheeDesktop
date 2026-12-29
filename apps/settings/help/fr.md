@@ -14,7 +14,7 @@ Au clavier : les flèches choisissent une page, Entrée l’ouvre, **Alt+Gauche
 
 ## Apparence
 <!-- pages: appearance -->
-- **Clair ou sombre** : *Automatique* est sombre de 20:00 à 7:00.
+- **Clair ou sombre** : *Automatique* est sombre du coucher au lever du soleil. Le lieu est la ville de votre fuseau horaire ; un fuseau sans ville est sombre de 20:00 à 7:00.
 - **Thème** : colore la barre du haut, le Dock, les fenêtres et les applis, avec un fond assorti.
 - **Taille du texte** et **Fond d’écran** : le paysage du thème ou votre image du dossier Images.
 - **Dock** : *Remettre les applis standard* annule vos changements. Pour ajouter ou retirer une appli, faites un clic droit dessus dans le Dock.
