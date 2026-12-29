@@ -16,14 +16,14 @@ W **Zainstalowane** są programy dodane przez Sklep. Otwórz jeden, kliknij **Us
 
 ## Aktualizacje
 <!-- pages: updates -->
-Tu jest wszystko, co można zaktualizować: Twoje aplikacje, system, Lychee Desktop i **program rozruchowy** (program startowy komputera).
+Tu jest wszystko, co można zaktualizować: Twoje aplikacje, system, Lychee Desktop i **program rozruchowy** (program startowy Pi).
 
 ![Strona Aktualizacje](images/updates.png)
 
 - **Aktualizuj wszystko** instaluje wszystko.
 - **Instaluj aktualizacje automatycznie** robi to codziennie w tle. Program rozruchowy aktualizuje się tylko przez *Aktualizuj wszystko*.
-- Czasem Sklep prosi, aby **uruchomić komputer ponownie** i dokończyć.
-- Jeśli komputer zapomina zmiany przy każdym uruchomieniu (Ustawienia → Start i szybkość), aktualizacje czekają, aż to wyłączysz.
+- Czasem Sklep prosi, aby **uruchomić Pi ponownie** i dokończyć.
+- Jeśli Pi zapomina zmiany przy każdym uruchomieniu (Ustawienia → Start i szybkość), aktualizacje czekają, aż to wyłączysz.
 
 ## Wszystkie pakiety
 <!-- pages: packages -->

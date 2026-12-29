@@ -84,7 +84,7 @@ AppWindow {
                             width: parent.width - 20
                             leftPadding: 10; topPadding: 12; bottomPadding: 6
                             wrapMode: Text.WordWrap
-                            text: one.mine ? qsTr("Connected drives") : qsTr("In this computer")
+                            text: one.mine ? qsTr("Connected drives") : qsTr("In this Pi")
                             font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold; color: theme.muted
                         }
                         Rectangle {
@@ -98,7 +98,7 @@ AppWindow {
                             Behavior on color { ColorAnimation { duration: theme.fast } }
                             activeFocusOnTab: chosen
                             Accessible.role: Accessible.PageTab
-                            Accessible.name: [one.disk.title, one.disk.note, one.disk.model, one.mine ? qsTr("Connected drives") : qsTr("In this computer")].join(", ")
+                            Accessible.name: [one.disk.title, one.disk.note, one.disk.model, one.mine ? qsTr("Connected drives") : qsTr("In this Pi")].join(", ")
                             Accessible.selected: chosen
                             Accessible.onPressAction: win.device = one.disk.device
                             Keys.onSpacePressed: win.device = one.disk.device

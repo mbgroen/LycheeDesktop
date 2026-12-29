@@ -196,10 +196,10 @@ def change(speed=None, overlay=None, on=False):
     if speed is None:
         speed = now["overclock"]
     elif speed != "none" and speed not in PROFILES.get(model, {}):
-        fail("This speed is not for this computer.")
+        fail("This speed is not for this Pi.")
     if overlay:
         if overlay not in OVERLAYS or not allowed(overlay, model):
-            fail("This is not possible on this computer.")
+            fail("This is not possible on this Pi.")
         names.discard(overlay)
         if on:
             if overlay.startswith("sound-"):         # one sound card at a time
@@ -263,7 +263,7 @@ def main():
     if os.geteuid() != 0 and not TEST_DIR:
         fail("Run this with sudo.", 1)
     if not computer()["pi"]:
-        fail("This computer has no config.txt.")
+        fail("This Pi has no config.txt.")
     if len(args) == 2 and args[0] == "overclock":
         change(speed=args[1])
     elif len(args) == 3 and args[0] == "overlay" and args[2] in ("on", "off"):

@@ -47,24 +47,24 @@ Escolha a **resolução**, o **tamanho do texto e botões** e a **rotação** de
 
 Uma tela que conecta funciona logo, ao lado dos outros e com um tamanho de texto adequado (★). O que muda é **salvo para estas telas**: em casa, no trabalho e com projetor pode ser diferente. Depois de uma mudança pergunta-se se a imagem está boa; sem resposta volta atrás em 15 segundos.
 
-**Super+P**, ou a tecla com uma tela, alterna entre telas lado a lado, o mesmo em todos, só o outra tela e só o do computador. **Dispor automaticamente** recomeça.
+**Super+P**, ou a tecla com uma tela, alterna entre telas lado a lado, o mesmo em todos, só o outra tela e só o do Pi. **Dispor automaticamente** recomeça.
 
 Em um Raspberry Pi 4, **4K a 60 imagens por segundo** deixa mais fluida uma tela 4K no primeiro conector HDMI.
 
 ## Wi-Fi e rede
 <!-- pages: network -->
-Em **Redes Wi-Fi próximas** você escolhe uma rede: clique nela e digite a senha. Um cadeado significa que é preciso uma senha; a de uma rede *conhecida* o computador já tem. O **painel rápido** no canto superior direito mostra as mesmas redes. Aqui você também encontra:
+Em **Redes Wi-Fi próximas** você escolhe uma rede: clique nela e digite a senha. Um cadeado significa que é preciso uma senha; a de uma rede *conhecida* o Pi já tem. O **painel rápido** no canto superior direito mostra as mesmas redes. Aqui você também encontra:
 
-- o **nome** do computador e o seu **endereço**, com um código que pode ler com o celular;
-- as redes Wi-Fi que o computador conhece: usa-se a primeira da lista que esteja perto; pode esquecê-las ou entrar numa **rede oculta**;
+- o **nome** do Pi e o seu **endereço**, com um código que pode ler com o celular;
+- as redes Wi-Fi que o Pi conhece: usa-se a primeira da lista que esteja perto; pode esquecê-las ou entrar numa **rede oculta**;
 - o **País do Wi-Fi**;
 - **O Wi-Fi economiza energia**: desative se o Wi-Fi cair;
-- um **Endereço fixo**, para um computador que sirva de servidor. Com um endereço errado só volta a acessar com tela e teclado.
+- um **Endereço fixo**, para um Pi que sirva de servidor. Com um endereço errado só volta a acessar com tela e teclado.
 - um **endereço próprio**, para um cabo direto a outro computador, e um **servidor proxy**, se a escola ou empresa pedir.
 
 ## VPN
 <!-- pages: vpn -->
-Com uma VPN o computador vai à internet pelo servidor de um fornecedor, ou chega à rede do trabalho ou de casa de outro lado. Só uma de cada vez.
+Com uma VPN o Pi vai à internet pelo servidor de um fornecedor, ou chega à rede do trabalho ou de casa de outro lado. Só uma de cada vez.
 
 Baixe o arquivo do fornecedor (WireGuard, `.conf`, ou OpenVPN, `.ovpn`) e clique em **Escolher arquivo…**. Vem com certificados à parte? Ponha-os na mesma pasta. Depois de a adicionar, clique em **Conectar**; um escudo na barra superior mostra que está conectada. Com WireGuard também pode preencher tudo **À mão…**.
 
@@ -76,10 +76,10 @@ Baixe o arquivo do fornecedor (WireGuard, `.conf`, ou OpenVPN, `.ovpn`) e clique
 
 ## Acesso de fora
 <!-- pages: access -->
-- **SSH** e **VNC**: usar este computador a partir de outro, com terminal ou com todo a área de trabalho.
-- **Compartilhar pastas**: abrir uma pasta deste computador num Mac ou PC. Escolha primeiro uma **Senha de compartilha** (diferente da de sessão), depois **Escolher uma pasta…** e se os outros só podem ver ou também alterar arquivos.
+- **SSH** e **VNC**: usar este Pi a partir de outro computador, com terminal ou com todo a área de trabalho.
+- **Compartilhar pastas**: abrir uma pasta deste Pi num Mac ou PC. Escolha primeiro uma **Senha de compartilha** (diferente da de sessão), depois **Escolher uma pasta…** e se os outros só podem ver ou também alterar arquivos.
 
-Num Mac o computador aparece no Finder em *Rede*; no Windows escreva `\\` e o nome do computador na barra de endereços do Explorador.
+Num Mac o Pi aparece no Finder em *Rede*; no Windows escreva `\\` e o nome do Pi na barra de endereços do Explorador.
 
 ![A página Acesso remoto](images/access.png)
 
@@ -121,7 +121,7 @@ Alguns úteis: **Super+Espaço** abre a Bússola, **Super+D** mostra a área de 
 <!-- pages: printers -->
 As impressoras na rede ou por USB são encontradas sozinhas. Clique em **Adicionar impressora…** e depois em **Adicionar** junto da sua. Aqui também imprime uma **Página de teste**, torna-a **Padrão**, vê a tinta e cancela tarefas.
 
-Não está na lista? Verifique se está ligada, por USB ou na mesma rede do computador.
+Não está na lista? Verifique se está ligada, por USB ou na mesma rede do Pi.
 
 ## Apps padrão
 <!-- pages: defaults -->
@@ -137,33 +137,33 @@ Abaixo você escolhe o que acontece ao conectar uma unidade: uma notificação, 
 
 ## Pessoas
 <!-- pages: users -->
-Adicione pessoas, remova-as, mude nomes e senhas e ponha-as em **grupos** que lhes dão direitos extra. Para alterar algo, um administrador clica primeiro em **Desbloquear para alterar** com a sua senha. Um *administrador* pode alterar todo o computador; um *usuário normal* pode usá-lo, mas não mudar as configurações.
+Adicione pessoas, remova-as, mude nomes e senhas e ponha-as em **grupos** que lhes dão direitos extra. Para alterar algo, um administrador clica primeiro em **Desbloquear para alterar** com a sua senha. Um *administrador* pode alterar todo o Pi; um *usuário normal* pode usá-lo, mas não mudar as configurações.
 
 ## Início de sessão
 <!-- pages: system -->
 Na página *Pessoas*.
 
-Mude a **senha** e escolha se o computador a pede na inicialização. *Pedir a senha na mesma* inicia sozinho, mas com a tela de bloqueio.
+Mude a **senha** e escolha se o Pi a pede na inicialização. *Pedir a senha na mesma* inicia sozinho, mas com a tela de bloqueio.
 
 ## Energia e bloqueio
 <!-- pages: power -->
-Escolha ao fim de quanto tempo a tela se desliga, quando é pedida a senha e o que faz o **Botão de energia**. Mantê-lo alguns segundos desliga sempre o computador. **Super+L** bloqueia logo.
+Escolha ao fim de quanto tempo a tela se desliga, quando é pedida a senha e o que faz o **Botão de energia**. Mantê-lo alguns segundos desliga sempre o Pi. **Super+L** bloqueia logo.
 
-Um computador sem monitor usado por VNC não tem nada a desligar: a tela fica ligado e mesmo assim bloqueia à hora escolhida.
+Um Pi sem monitor usado por VNC não tem nada a desligar: a tela fica ligado e mesmo assim bloqueia à hora escolhida.
 
-Com **Totalmente desligado após desligar o sistema** o computador quase não gasta energia quando está desligado. Não use com uma placa adicional que precise sempre de energia.
+Com **Totalmente desligado após desligar o sistema** o Pi quase não gasta energia quando está desligado. Não use com uma placa adicional que precise sempre de energia.
 
 ## Acessibilidade
 <!-- pages: accessibility -->
-Torna o computador mais fácil de ver, ouvir e escrever.
+Torna o Pi mais fácil de ver, ouvir e escrever.
 
 - **Visão**: alto contraste, texto maior, um ponteiro maior e uma lupa: pressione **Super** (a tecla Windows) e role. **Menos movimento** desativa as animações.
 - **Audição**: o leitor de tela Orca lê em voz alta o que alcança com Tab e as setas. É instalado na primeira vez que o liga.
 - **Escrita**: um teclado na tela; as *teclas presas* deixam pressionar Shift, Ctrl ou Alt antes da outra tecla em vez de juntas; as *teclas lentas* só contam uma tecla se a mantiver um momento. Com **Sempre com uma tela sensível ao toque** o teclado aparece sozinho.
 
-## Sobre este computador
+## Sobre este Pi
 <!-- pages: about -->
-O modelo do computador, a memória e as versões do sistema e do Lychee Desktop. **Abrir o Market** leva você às atualizações do sistema e dos apps.
+O modelo do Pi, a memória e as versões do sistema e do Lychee Desktop. **Abrir o Market** leva você às atualizações do sistema e dos apps.
 
 ## Idioma e hora
 <!-- pages: region -->
@@ -173,12 +173,12 @@ O **Relógio** é de 24 horas (14:30) ou 12 horas (2:30 PM), e o **Primeiro dia 
 
 ## Início e velocidade
 <!-- pages: boot -->
-Para o que acontece na inicialização do computador:
+Para o que acontece na inicialização do Pi:
 
 - iniciar na área de trabalho ou num tela de texto, com imagem ou com texto;
-- **Manter os registros após reiniciar**, para descobrir por que o computador travou;
-- **Inicia de**: se o computador experimenta primeiro o cartão SD, o SSD ou uma unidade USB;
-- atualizar o **bootloader**, o programa de inicialização do computador;
+- **Manter os registros após reiniciar**, para descobrir por que o Pi travou;
+- **Inicia de**: se o Pi experimenta primeiro o cartão SD, o SSD ou uma unidade USB;
+- atualizar o **bootloader**, o programa de inicialização do Pi;
 - um processador mais rápido (só com boa refrigeração) e hardware adicional como placa de som, recetor de infravermelho ou módulo de relógio.
 
 A maioria das alterações vale após reiniciar.
@@ -189,7 +189,7 @@ Na página *Início e velocidade*.
 
 Veja a temperatura, dê mais corrente aos USB num Pi 5 (só com a fonte oficial de 27 W ou uma de 5 A) ou configure uma ventoinha de caixa.
 
-**Esquecer as alterações ao reiniciar** repõe o computador como estava a cada reinício, por exemplo numa sala de aula. Tudo o que salvar depois de ativar é perdido no próximo reinício, também documentos e fotos da pasta pessoal. Arquivos numa unidade USB ficam. Desative na mesma página; também exige reiniciar.
+**Esquecer as alterações ao reiniciar** repõe o Pi como estava a cada reinício, por exemplo numa sala de aula. Tudo o que salvar depois de ativar é perdido no próximo reinício, também documentos e fotos da pasta pessoal. Arquivos numa unidade USB ficam. Desative na mesma página; também exige reiniciar.
 
 ## Avançado
 <!-- pages: advanced risky -->
@@ -199,6 +199,6 @@ A primeira parte é inofensiva: entrar por um cabo serial, os nomes dos adaptado
 
 Em **Pode causar danos** um erro pode custar o sistema, por isso cada configuração diz o que pode dar errado e pergunta mais uma vez. Faça antes um backup.
 
-- **Redefinir o bootloader** ajuda quando o computador inicia mal depois de uma mudança no programa de inicialização.
+- **Redefinir o bootloader** ajuda quando o Pi inicia mal depois de uma mudança no programa de inicialização.
 - **Versões de teste (beta)** traz atualizações inacabadas. Não dá para simplesmente voltar às versões antigas.
-- **Administrador sem senha** deixa qualquer programa mudar o computador inteiro. Ativar exige sua senha; desativar não.
+- **Administrador sem senha** deixa qualquer programa mudar o Pi inteiro. Ativar exige sua senha; desativar não.

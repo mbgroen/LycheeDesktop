@@ -2,7 +2,7 @@
 
 ## Mitä näet
 <!-- pages: drives -->
-Vasemmalla ovat tämän tietokoneen levyt. **Liitetyt asemat** ovat USB-levyjä, tikkuja ja muistikortteja, jotka voit irrottaa tai alustaa. **Tässä tietokoneessa** ovat levyt, jotka ovat sisäisiä tai järjestelmän käytössä. Myös sisäisen levyn, jota järjestelmä ei käytä, voi avata, nimetä uudelleen ja alustaa; sinulta voidaan kysyä salasanaa, eikä levyä voi poistaa käytöstä. Järjestelmän käyttämää levyä voi vain katsella.
+Vasemmalla ovat tämän Pi:n levyt. **Liitetyt asemat** ovat USB-levyjä, tikkuja ja muistikortteja, jotka voit irrottaa tai alustaa. **Tässä Pi:ssä** ovat levyt, jotka ovat sisäisiä tai järjestelmän käytössä. Myös sisäisen levyn, jota järjestelmä ei käytä, voi avata, nimetä uudelleen ja alustaa; sinulta voidaan kysyä salasanaa, eikä levyä voi poistaa käytöstä. Järjestelmän käyttämää levyä voi vain katsella.
 
 Oikealla ylhäällä näet vapaan tilan ja painikkeet **Avaa**, **Nimeä uudelleen…**, **Poista asema** ja **Alusta…**. Jos asemalla on useampi osa, jokaisella on oma rivinsä. **Tiedot** näyttää tekniset asiat: mallin, laitteen, tiedostojärjestelmän, kansion ja levyn osituksen.
 
@@ -20,7 +20,7 @@ Nimessä voi olla 11 merkkiä FAT32:ssa ja exFATissa ja 16 ext4:ssä; FAT32:ssa 
 
 - **exFAT** toimii Windowsissa, Macissa ja Linuxissa: paras valinta useimmille asemille.
 - **FAT32** toimii myös vanhoissa laitteissa, mutta ei yli 4 Gt:n tiedostoilla.
-- **ext4** on vain Linuxille: paras asemalle, joka pysyy tässä tietokoneessa.
+- **ext4** on vain Linuxille: paras asemalle, joka pysyy tässä Pi:ssä.
 
 ## Levyn kunto
 Monet levyt tarkkailevat itseään (SMART). Kun levy kertoo jotain, näet sen kohdassa **Tiedot**, rivillä **Kunto**. Jos se ilmoittaa voivansa pian hajota, se näkyy ylhäällä: kopioi tiedostosi heti toiselle levylle, esimerkiksi Varmuuskopio-sovelluksella. USB-tikut, muistikortit ja jotkin USB-kotelot eivät kerro mitään; silloin riviä ei ole.

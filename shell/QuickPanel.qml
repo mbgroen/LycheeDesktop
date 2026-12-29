@@ -25,7 +25,7 @@ PanelWindow {
         wifi: { title: "Wi-Fi", file: "QuickWifi.qml" },
         bluetooth: { title: "Bluetooth", file: "QuickBluetooth.qml" },
         sound: { title: I18n.tr("Sound"), file: "QuickSound.qml" },
-        computer: { title: I18n.tr("This computer"), file: "QuickComputer.qml" },
+        computer: { title: I18n.tr("This Pi"), file: "QuickComputer.qml" },
         remote: { title: I18n.tr("Remote access"), file: "QuickRemote.qml", from: "computer" },
         power: { title: I18n.tr("Turn off"), file: "QuickPower.qml" }
     })
@@ -339,7 +339,7 @@ PanelWindow {
                     quiet: !problem ? Theme.subtle : problem.level === 2 ? Theme.dangerSoft : Theme.warnSoft
                     icon: problem ? Icons.warning : Computer.isPi ? Icons.check : Icons.chip
                     iconColor: tint
-                    title: problem ? problem.title : Computer.isPi ? I18n.tr("This computer is fine") : I18n.tr("This computer")
+                    title: problem ? problem.title : Computer.isPi ? I18n.tr("This Pi is fine") : I18n.tr("This Pi")
                     detail: problem ? (root.low ? "" : problem.advice) : ""
                     wrapDetail: problem !== null && !root.low
                     onClicked: root.open("computer")

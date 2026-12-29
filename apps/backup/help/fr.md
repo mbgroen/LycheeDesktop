@@ -5,13 +5,13 @@
 Ce sont vos documents, images, musiques et les réglages de vos applications (votre dossier personnel). Connectez une clé ou un disque USB, cliquez dessus sous **Étape 1 : choisissez un disque** puis sur **Sauvegarder maintenant**. La sauvegarde va dans le dossier *Lychee backup* ; le reste du disque est conservé. **Choisir un autre disque…** permet d’en prendre un autre.
 
 - Les fichiers supprimés sont aussi retirés de la sauvegarde. Les fichiers temporaires et la corbeille sont ignorés.
-- **Restaurer…** récupère des fichiers. Les plus récents sur l’ordinateur sont gardés, et rien n’est supprimé.
+- **Restaurer…** récupère des fichiers. Les plus récents sur le Pi sont gardés, et rien n’est supprimé.
 - Cliquez sur **Éjecter** avant de retirer le disque.
-- Vous pouvez aussi choisir un deuxième disque interne. Attention : si l’ordinateur tombe en panne ou est volé, cette sauvegarde est perdue aussi.
+- Vous pouvez aussi choisir un deuxième disque interne. Attention : si le Pi tombe en panne ou est volé, cette sauvegarde est perdue aussi.
 
-## L’ordinateur entier
+## Le Pi entier
 <!-- pages: system -->
-Copie tout sur un autre disque sur lequel l’ordinateur peut démarrer : le système, vos applis et les fichiers de tout le monde. Pour passer à un disque plus grand ou plus rapide, ou en avoir un de secours.
+Copie tout sur un autre disque sur lequel le Pi peut démarrer : le système, vos applis et les fichiers de tout le monde. Pour passer à un disque plus grand ou plus rapide, ou en avoir un de secours.
 
 - Choisissez le disque. Sa marque, sa taille et son contenu actuel vous aident à prendre le bon. **Tout ce qu’il contient est effacé**, donc votre mot de passe est demandé.
 - Un disque trop petit, ou que le système utilise, ne peut pas être choisi.
@@ -19,8 +19,8 @@ Copie tout sur un autre disque sur lequel l’ordinateur peut démarrer : le sys
 - La copie peut aller sur un SSD, un disque USB ou une carte mémoire. Choisissez ce qu’il essaie d’abord dans Paramètres → Démarrage et vitesse.
 - L’ancien et le nouveau disque peuvent rester connectés ensemble.
 
-## Un ordinateur ou deux
-- **Cet ordinateur** : la copie est identique, y compris le nom, les clés SSH et les connexions VPN. C’est ce qu’il faut pour changer de disque ou en avoir un de secours. N’utilisez pas les deux en même temps.
-- **Un deuxième** : la copie reçoit une nouvelle identité sur le réseau et de nouvelles clés SSH. Les connexions VPN sont gardées mais ne démarrent pas toutes seules, car une clé ne sert souvent qu’à un ordinateur à la fois. Donnez un autre nom au deuxième ordinateur dans Paramètres → Wi-Fi et réseau.
+## Un Pi ou deux
+- **Ce Pi** : la copie est identique, y compris le nom, les clés SSH et les connexions VPN. C’est ce qu’il faut pour changer de disque ou en avoir un de secours. N’utilisez pas les deux en même temps.
+- **Un deuxième** : la copie reçoit une nouvelle identité sur le réseau et de nouvelles clés SSH. Les connexions VPN sont gardées mais ne démarrent pas toutes seules, car une clé ne sert souvent qu’à un Pi à la fois. Donnez un autre nom au deuxième Pi dans Paramètres → Wi-Fi et réseau.
 
-Le pare-feu est le même dans les deux. Si l’ordinateur oublie les changements à chaque redémarrage (Paramètres → Démarrage et vitesse), désactivez cela avant de copier.
+Le pare-feu est le même dans les deux. Si le Pi oublie les changements à chaque redémarrage (Paramètres → Démarrage et vitesse), désactivez cela avant de copier.

@@ -2,7 +2,7 @@
 
 ## Trovare e installare app
 <!-- pages: picks all internet office graphics media education programming games tools -->
-Nel Negozio trovi il software per il computer. **Consigliate** è un breve elenco di buone app; i gruppi a sinistra mostrano il resto, e *Cerca app…* trova un'app per nome o funzione.
+Nel Negozio trovi il software per il Pi. **Consigliate** è un breve elenco di buone app; i gruppi a sinistra mostrano il resto, e *Cerca app…* trova un'app per nome o funzione.
 
 ![Il Negozio con le app consigliate](images/recommended.png)
 
@@ -16,14 +16,14 @@ In **Installate** ci sono le app aggiunte con il Negozio. Aprine una, clicca **R
 
 ## Aggiornamenti
 <!-- pages: updates -->
-Tutto ciò che si può aggiornare è qui: le app, il sistema, Lychee Desktop e il **bootloader** (il programma di avvio del computer).
+Tutto ciò che si può aggiornare è qui: le app, il sistema, Lychee Desktop e il **bootloader** (il programma di avvio del Pi).
 
 ![La pagina Aggiornamenti](images/updates.png)
 
 - **Aggiorna tutto** installa tutto.
 - **Installa aggiornamenti automaticamente** lo fa ogni giorno in background. Il bootloader si aggiorna solo con *Aggiorna tutto*.
-- A volte il Negozio chiede di **riavviare il computer** per completare.
-- Se il computer dimentica le modifiche a ogni riavvio (Impostazioni → Avvio e velocità), gli aggiornamenti aspettano finché non lo disattivi.
+- A volte il Negozio chiede di **riavviare il Pi** per completare.
+- Se il Pi dimentica le modifiche a ogni riavvio (Impostazioni → Avvio e velocità), gli aggiornamenti aspettano finché non lo disattivi.
 
 ## Tutti i pacchetti
 <!-- pages: packages -->

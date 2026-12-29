@@ -17,7 +17,7 @@ here="$(dirname "$(readlink -f "$0")")"
 hardware="$here/../../share/lychee/apps/common/hardware.py"
 [ -f "$hardware" ] || hardware="$here/../apps/common/hardware.py"
 has() { python3 -I -B "$hardware" has "$1"; }
-has gpio || { echo "This computer has no GPIO pins." >&2; exit 2; }
+has gpio || { echo "This Pi has no GPIO pins." >&2; exit 2; }
 
 # Removes overlays that were loaded while the Pi was running, by name.
 remove_overlay() {

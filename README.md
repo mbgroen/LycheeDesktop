@@ -44,15 +44,15 @@ The Terminal takes the colours of your theme, light or dark, with a clear letter
 
 ### Calendar and the quick panel
 
-Click the clock for a calendar, with the time on the landscape of your theme, week numbers and the time settings; a click on a day opens Calendar on that day. With the keyboard, the arrow keys go through the days and Page Up and Page Down through the months. A 24 or 12-hour clock and the day your week starts on are in Settings → Language and time. The pill at the top right opens the **quick panel**, with the landscape of your theme at the top: Wi-Fi, Bluetooth, Do not disturb and dark mode, the volume (and brightness on a touch display), your notifications, and Settings, Lock and Turn off. What has an arrow opens one step deeper in the same panel: the Wi-Fi networks, the Bluetooth devices, the speakers (AirPlay speakers too), and sleep (where the computer can), log out and restart behind **Turn off…**. **This computer is fine** opens the temperature, memory, clock speed, fan and power use, and remote access (SSH, VNC, Raspberry Pi Connect). When updates are waiting, an icon appears in that pill.
+Click the clock for a calendar, with the time on the landscape of your theme, week numbers and the time settings; a click on a day opens Calendar on that day. With the keyboard, the arrow keys go through the days and Page Up and Page Down through the months. A 24 or 12-hour clock and the day your week starts on are in Settings → Language and time. The pill at the top right opens the **quick panel**, with the landscape of your theme at the top: Wi-Fi, Bluetooth, Do not disturb and dark mode, the volume (and brightness on a touch display), your notifications, and Settings, Lock and Turn off. What has an arrow opens one step deeper in the same panel: the Wi-Fi networks, the Bluetooth devices, the speakers (AirPlay speakers too), and sleep (where the Pi can), log out and restart behind **Turn off…**. **This computer is fine** opens the temperature, memory, clock speed, fan and power use, and remote access (SSH, VNC, Raspberry Pi Connect). When updates are waiting, an icon appears in that pill.
 
 | Calendar | Quick panel |
 |---|---|
 | ![Calendar under the clock](docs/screenshots/calendar.png) | ![Quick panel](docs/screenshots/quick-panel.png) |
 
-| How the computer is doing | Turn off, restart, log out |
+| How the Pi is doing | Turn off, restart, log out |
 |---|---|
-| ![The computer in the quick panel](docs/screenshots/quick-computer.png) | ![Turn off in the quick panel](docs/screenshots/quick-power.png) |
+| ![The Pi in the quick panel](docs/screenshots/quick-computer.png) | ![Turn off in the quick panel](docs/screenshots/quick-power.png) |
 
 ### Pi Lab
 
@@ -78,15 +78,15 @@ Internet radio, the music in your Music folder and the music on media servers in
 
 ### Backup
 
-**My files** copies your documents, pictures, music and app settings to a USB drive or a second disk in the computer and brings them back; without a disk it says to connect one, and why. **The whole computer** copies everything to another disk that the computer can start from: to move to a larger or faster disk, for example from an SD card to an SSD, or to have a spare one. You see the maker, the size and the contents of every disk, a disk that is too small or in use cannot be chosen, and nothing is erased without your password. More is in [its help](apps/backup/help/en.md).
+**My files** copies your documents, pictures, music and app settings to a USB drive or a second disk in the Pi and brings them back; without a disk it says to connect one, and why. **The whole Pi** copies everything to another disk that the Pi can start from: to move to a larger or faster disk, for example from an SD card to an SSD, or to have a spare one. You see the maker, the size and the contents of every disk, a disk that is too small or in use cannot be chosen, and nothing is erased without your password. More is in [its help](apps/backup/help/en.md).
 
-| My files | The whole computer |
+| My files | The whole Pi |
 |---|---|
-| ![Backup: My files](docs/screenshots/backup.png) | ![Backup: The whole computer](docs/screenshots/backup-system.png) |
+| ![Backup: My files](docs/screenshots/backup.png) | ![Backup: The whole Pi](docs/screenshots/backup-system.png) |
 
 ### Drives
 
-Every disk, USB drive, stick and memory card of the computer, by the name you gave it, with how much space is free; the technical things (device, file system, partitions) are under **Details**. Open, eject, rename or format the drives you plug in; renaming keeps your files, and formatting first shows the maker, the size and what is on the drive. A second disk built into the computer can be opened, renamed and formatted too, after your password. The disks the computer itself uses can only be looked at. Disks that keep an eye on themselves (SMART) also tell their health.
+Every disk, USB drive, stick and memory card of the Pi, by the name you gave it, with how much space is free; the technical things (device, file system, partitions) are under **Details**. Open, eject, rename or format the drives you plug in; renaming keeps your files, and formatting first shows the maker, the size and what is on the drive. A second disk built into the Pi can be opened, renamed and formatted too, after your password. The disks the computer itself uses can only be looked at. Disks that keep an eye on themselves (SMART) also tell their health.
 
 | A drive | Formatting |
 |---|---|
@@ -105,10 +105,10 @@ Lychee's own Control Centre. It starts with an overview in nine groups and a sea
 | Sound | Speakers, microphone, volume, the alert sound |
 | Devices | Bluetooth, Mouse and keyboard (with the keyboard shortcuts), Printers |
 | Apps and notifications | Default apps, Notifications |
-| People and login | Your password, logging in, everyone who uses the computer |
+| People and login | Your password, logging in, everyone who uses the Pi |
 | Power and lock | When the screen turns off and locks, the power button |
 | Accessibility | Easier to see, hear and type |
-| This computer | About this computer, Language and time, Startup and speed, Advanced |
+| This Pi | About this Pi, Language and time, Startup and speed, Advanced |
 
 With the keyboard: type to search, the arrow keys choose a page, Enter opens it, **Alt+Left** goes back and **Ctrl+F** searches again. A scroll bar beside the page shows where you are and that there is more; every app has it.
 
@@ -194,7 +194,7 @@ The same page shows the temperature, and lets USB devices use more power on a Pi
 
 ### Login, lock screen and themes
 
-A login screen of its own, in the colours of the last theme, with a choice of language and, when more people use the computer, a list of them (click, or the arrow keys; who logged in last is already chosen), and a lock screen in the same style (**Super+L**). **Readability** at the bottom of the login screen makes the letters larger and the contrast higher, and the eye shows the password you type. Choose a theme in Settings or Compass and the top bar, Dock, window frames, apps and wallpaper follow at once; every theme has a calm landscape in its own colours. Every theme also has a dark mode, with the landscape at night.
+A login screen of its own, in the colours of the last theme, with a choice of language and, when more people use the Pi, a list of them (click, or the arrow keys; who logged in last is already chosen), and a lock screen in the same style (**Super+L**). **Readability** at the bottom of the login screen makes the letters larger and the contrast higher, and the eye shows the password you type. Choose a theme in Settings or Compass and the top bar, Dock, window frames, apps and wallpaper follow at once; every theme has a calm landscape in its own colours. Every theme also has a dark mode, with the landscape at night.
 
 | Login screen | Lock screen |
 |---|---|
@@ -230,7 +230,7 @@ You need a Raspberry Pi 4, 400, 5, 500, CM4 or CM5 with a fresh **Raspberry Pi O
    curl -fsSL https://mbgroen.github.io/LycheeDesktop/install.sh | sudo sh
    ```
 
-3. Restart the computer. It starts in Lychee Desktop.
+3. Restart the Pi. It starts in Lychee Desktop.
 
 The web browser (Chromium), text editor (Mousepad), media player (VLC) and code editor (Geany) come in a package of their own, `lychee-apps`, which the desktop brings along. You can remove any of them in Market without losing the others. Pi Lab and the boot settings are in the package `lychee-pi`, which comes along by itself.
 

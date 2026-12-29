@@ -237,7 +237,7 @@ def main():
     command, value = args
 
     if not computer()["bootloader"]:
-        fail("This computer has no Raspberry Pi bootloader.")
+        fail("This Pi has no Raspberry Pi bootloader.")
     # Gone at the restart, or the boot partition cannot be written
     if forgets_changes():
         fail("overlay")

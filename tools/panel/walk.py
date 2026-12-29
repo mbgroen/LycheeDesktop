@@ -162,7 +162,7 @@ for _ in range(14):
     said += press("Tab")
 names = "\n".join(said)
 picture("keyboard")
-for name in ("Bluetooth", "Do not disturb", "Dark mode", "Volume", "Sound", "This computer is fine", "Settings", "Lock", "Turn off…"):
+for name in ("Bluetooth", "Do not disturb", "Dark mode", "Volume", "Sound", "This Pi is fine", "Settings", "Lock", "Turn off…"):
     if name != "Bluetooth" or ipc("quickpanel", "tiles") == "4":
         check(f"Tab reaches {name}", any(s.startswith(name) for s in said), names)
 
@@ -175,7 +175,7 @@ def go(name):
     return False
 
 
-check("Tab finds the computer", go("This computer"))
+check("Tab finds the computer", go("This Pi"))
 press("Return")
 check("Enter opens the page", state() == "open computer", state())
 check("Tab finds Remote access", go("Remote access"))

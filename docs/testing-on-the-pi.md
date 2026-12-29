@@ -25,7 +25,7 @@ tools/login-session.sh install    # build and install the package, and copy the 
 tools/login-session.sh status     # installed version and login settings
 ```
 
-The package makes Lychee the session of the login system (also with automatic login) and lets the Pi start to the desktop; after the first install, restart the Pi or the login system (`sudo systemctl restart lightdm`). VNC is turned on in the quick panel → This computer → Remote access, or with `sudo raspi-config nonint do_vnc 0`.
+The package makes Lychee the session of the login system (also with automatic login) and lets the Pi start to the desktop; after the first install, restart the Pi or the login system (`sudo systemctl restart lightdm`). VNC is turned on in the quick panel → This Pi → Remote access, or with `sudo raspi-config nonint do_vnc 0`.
 
 ### The package and the files you work on
 
@@ -130,7 +130,7 @@ cp /usr/share/applications/chromium.desktop "$d/"     # an app launcher: shows t
 
 ## Quick panel and notifications
 
-Click the pill at the top right with temperature, Wi-Fi, sound and the bell. There you find Wi-Fi, Bluetooth, Do not disturb, dark mode, the volume, one line about the computer and your notifications, and at the bottom Settings, Lock and Turn off…. What has an arrow opens a page in the same panel; the arrow at its top left, or Escape, goes back. `ipc call quickpanel page wifi` (or `bluetooth`, `sound`, `computer`, `remote`, `power`) opens a page while the panel is open. `tools/panel-test.sh` tests it all with a pretend mouse and keyboard, off-screen.
+Click the pill at the top right with temperature, Wi-Fi, sound and the bell. There you find Wi-Fi, Bluetooth, Do not disturb, dark mode, the volume, one line about the Pi and your notifications, and at the bottom Settings, Lock and Turn off…. What has an arrow opens a page in the same panel; the arrow at its top left, or Escape, goes back. `ipc call quickpanel page wifi` (or `bluetooth`, `sound`, `computer`, `remote`, `power`) opens a page while the panel is open. `tools/panel-test.sh` tests it all with a pretend mouse and keyboard, off-screen.
 
 **Sound:** click the round arrow next to the volume for the list of outputs (HDMI, headphones, Bluetooth). The checked one plays; click another to switch. At the bottom, **AirPlay speakers** adds AirPlay speakers on your network (AirPort Express, many hi-fi receivers) to that list, with the same speakers as Music: Macs, Apple TVs and HomePods only take AirPlay 2, and stay out of both lists (`pw-dump | grep lychee.airplay` shows them marked `2`). To test: turn it on, wait a few seconds, open the list again and choose the AirPlay speaker, then play something in VLC or Chromium. Check too that no Mac, Apple TV or HomePod shows up in the list, and that after choosing one there (when you still had it in an older version) the sound returns to a speaker that can play. Check also that `pgrep -a pipewire` shows a second `pipewire -c …/pipewire-airplay.conf` while the switch is on and not after it is off. It needs `avahi-daemon` running (`systemctl status avahi-daemon`). `qs -p "$(cat ~/.cache/lychee/dir)/shell" ipc call quickpanel page sound` opens the list (after `ipc call quickpanel open`). When the Pi has no other speakers (no monitor, only VNC), PipeWire makes the first AirPlay speaker it finds the output; tested on a Pi 5 with an Apple TV, two Yamaha receivers and two Macs.
 
@@ -181,7 +181,7 @@ LANG=nl_NL.UTF-8 python3 ~/lychee/apps/pilab/pilab.py
 
 ## Pi health
 
-The top bar and the quick panel show whether the Pi gets enough power and does not get too hot. When something goes wrong, a warning triangle appears in the top bar with a notification and advice. A click on the line about the computer in the quick panel also shows the temperature, memory, clock speed, the fan and (on the Pi 5) the power use and the supply voltage.
+The top bar and the quick panel show whether the Pi gets enough power and does not get too hot. When something goes wrong, a warning triangle appears in the top bar with a notification and advice. A click on the line about the Pi in the quick panel also shows the temperature, memory, clock speed, the fan and (on the Pi 5) the power use and the supply voltage.
 
 Faking a problem without a bad power supply:
 
@@ -193,7 +193,7 @@ qs -p "$(cat ~/.cache/lychee/dir)/shell" ipc call health real               # ba
 
 ## Remote access
 
-In the quick panel, click the line about the computer and then **Remote access** for a short list of switches for SSH, VNC and Raspberry Pi Connect. Below them are the Pi's name, its IP address and your user name (click to copy), with a QR code to connect from your phone or tablet.
+In the quick panel, click the line about the Pi and then **Remote access** for a short list of switches for SSH, VNC and Raspberry Pi Connect. Below them are the Pi's name, its IP address and your user name (click to copy), with a QR code to connect from your phone or tablet.
 
 - Sharing folders is in Settings → Access from outside, through the helper `lychee-share`. `tools/share-test.sh` tests it with the real Samba and a person made for the test; it asks for the sudo password, so run it in a terminal.
 - SSH and VNC are turned on and off with `raspi-config`, through the helper `lychee-access` (sudo without a password, only for these four choices).

@@ -16,14 +16,14 @@ Under **Installeret** står de programmer, du har tilføjet med Butik. Åbn et, 
 
 ## Opdateringer
 <!-- pages: updates -->
-Alt, der kan opdateres, står her: dine programmer, systemet, Lychee Desktop og **bootloaderen** (programmet, der starter computeren).
+Alt, der kan opdateres, står her: dine programmer, systemet, Lychee Desktop og **bootloaderen** (programmet, der starter Pi'en).
 
 ![Siden Opdateringer](images/updates.png)
 
 - **Opdater alt** installerer alt.
 - **Installer opdateringer automatisk** gør det hver dag i baggrunden. Bootloaderen opdateres kun med *Opdater alt*.
-- Somme tider beder Butik dig **genstarte computeren** for at afslutte.
-- Glemmer computeren ændringer ved hver genstart (Indstillinger → Start og hastighed), venter opdateringerne, til du slår det fra.
+- Somme tider beder Butik dig **genstarte Pi'en** for at afslutte.
+- Glemmer Pi'en ændringer ved hver genstart (Indstillinger → Start og hastighed), venter opdateringerne, til du slår det fra.
 
 ## Alle pakker
 <!-- pages: packages -->

@@ -20,15 +20,15 @@ Window {
     readonly property int count: 5
     readonly property bool done: step >= count
     readonly property string heading: [qsTr("Welcome to Lychee Desktop"), qsTr("Keyboard and time zone"), qsTr("Wi-Fi"), qsTr("Choose a theme"),
-                                       qsTr("About you"), qsTr("Getting your computer ready")][Math.min(step, count)]
+                                       qsTr("About you"), qsTr("Getting your Pi ready")][Math.min(step, count)]
     readonly property bool roomy: height >= 560 * theme.textScale      // on a low screen the language comes first
     readonly property string words: [
-        qsTr("Let's get your computer ready. It takes a minute. First choose your language.") + (roomy ? "\n\n" + qsTr("You can change everything later in Settings.") : ""),
+        qsTr("Let's get your Pi ready. It takes a minute. First choose your language.") + (roomy ? "\n\n" + qsTr("You can change everything later in Settings.") : ""),
         qsTr("We picked these from your language. Change them if they are not right."),
-        setup.cable ? qsTr("Your computer is connected by cable. You can also choose a Wi-Fi network, or skip this.")
+        setup.cable ? qsTr("Your Pi is connected by cable. You can also choose a Wi-Fi network, or skip this.")
                     : qsTr("Choose your network to get updates and apps. You can also skip this."),
         qsTr("The theme colours the desktop, window frames and apps, with a landscape to match."),
-        qsTr("You log in to your computer with this name and password. Over VNC the connection closes once when you start: connect again and log in with this name and password."),
+        qsTr("You log in to your Pi with this name and password. Over VNC the connection closes once when you start: connect again and log in with this name and password."),
         ""][Math.min(step, count)]
 
     // ---- the places --------------------------------------------------------------
@@ -199,7 +199,7 @@ Window {
                             x: 14; y: 12
                             width: parent.width - 28
                             color: theme.ink
-                            text: qsTr("You are connected through the computer's own network, %1. Once the computer joins your network, that one closes and VNC disconnects: put your computer back on your own network and connect VNC to %2.local.")
+                            text: qsTr("You are connected through the Pi's own network, %1. Once the Pi joins your network, that one closes and VNC disconnects: put your computer back on your own network and connect VNC to %2.local.")
                                   .arg(setup.hotspot).arg(setup.hostName)
                         }
                     }

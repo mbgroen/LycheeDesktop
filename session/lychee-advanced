@@ -38,10 +38,10 @@ case "$1 $2" in
   "net-names own")     config do_net_names 0 ;;
   "net-names classic") config do_net_names 1 ;;
   "two-bootloaders on" | "two-bootloaders off")
-    has pi5 || fail "This computer cannot do that."
+    has pi5 || fail "This Pi cannot do that."
     if [ "$2" = on ]; then config do_ab_firmware B1; else config do_ab_firmware B2; fi ;;
   "composite on" | "composite off")
-    has composite || fail "This computer has no analogue video."
+    has composite || fail "This Pi has no analogue video."
     if [ "$2" = on ]; then config do_composite 0; else config do_composite 1; fi ;;
   "beta on") config do_beta_mode B1 ;;
   "beta off")

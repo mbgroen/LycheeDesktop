@@ -16,7 +16,7 @@ The design is in `docs/technical-design.md`; read only the section you need.
   `shell/i18n`, and English): its interface texts (`apps/<app>/i18n`), its help (`apps/<app>/help/<language>.md`)
   and its menu entry (`Name[..]`, `Comment[..]`, `Keywords[..]`). Add a new app to the folders in
   `tools/i18n-check.py`, so it checks them. An app is not finished while a language is missing.
-- Interface text and help say *computer*, not *Pi*; *Pi* only for Raspberry Pi products, models and Pi Lab.
+- Interface text, help and docs say *Pi* for the device Lychee runs on, never *computer*; *computer* only for another one (a laptop with VNC, the computer that reads the SD card).
 - Everything in the repository is in English (code, docs, commits). Chat with
   the user in their language.
 - Each finished change raises `packaging/VERSION` and names it in the commit title,

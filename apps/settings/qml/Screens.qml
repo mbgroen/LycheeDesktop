@@ -220,7 +220,7 @@ SettingsPage {
                 visible: out.modelData.virtual
                 width: parent.width
                 wrapMode: Text.WordWrap
-                text: qsTr("The computer has no screen right now. This is the size of the desktop you see over VNC.")
+                text: qsTr("The Pi has no screen right now. This is the size of the desktop you see over VNC.")
                 font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
             }
             Setting {
@@ -275,7 +275,7 @@ SettingsPage {
         readonly property var now: boot.config.overlays ? boot.config.overlays["hdmi-4k60"] : undefined
         visible: now !== undefined
         title: qsTr("4K at 60 pictures a second")
-        hint: qsTr("For a 4K screen on the first HDMI connector, the one next to the power. Films and moving windows are smoother; the computer gets a little warmer.")
+        hint: qsTr("For a 4K screen on the first HDMI connector, the one next to the power. Films and moving windows are smoother; the Pi gets a little warmer.")
               + (now && now.byHand ? " " + qsTr("This is in config.txt itself, so it can only be changed there.") : "")
         Switch {
             on: fourK.now !== undefined && (fourK.now.on || fourK.now.byHand)

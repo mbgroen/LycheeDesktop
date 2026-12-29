@@ -11,7 +11,7 @@ SettingsPage {
     Text {
         width: parent.width; wrapMode: Text.WordWrap
         bottomPadding: 8
-        text: qsTr("With a VPN this computer goes to the internet through the server of a VPN provider, or reaches the network of your work or home from elsewhere. One can be connected at a time.")
+        text: qsTr("With a VPN this Pi goes to the internet through the server of a VPN provider, or reaches the network of your work or home from elsewhere. One can be connected at a time.")
         font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
     }
     Repeater {
@@ -197,7 +197,7 @@ SettingsPage {
             Note {
                 visible: !!plan.file.commands && plan.file.commands.length > 0
                 color: theme.danger
-                text: visible ? qsTr("This file wants to run commands on your computer (%1). Lychee never does that: they are left out. The VPN usually works without them.").arg(plan.file.commands.join(", ")) : ""
+                text: visible ? qsTr("This file wants to run commands on your Pi (%1). Lychee never does that: they are left out. The VPN usually works without them.").arg(plan.file.commands.join(", ")) : ""
             }
             Note {
                 visible: !!plan.file.ignored && plan.file.ignored.length > 0
