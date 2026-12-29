@@ -14,7 +14,7 @@ Med tangentbordet: pilarna väljer sida, Enter öppnar, **Alt+Vänster** går ti
 
 ## Utseende
 <!-- pages: appearance -->
-- **Ljust eller mörkt**: *Automatiskt* är mörkt 20:00–7:00.
+- **Ljust eller mörkt**: *Automatiskt* är mörkt från solnedgång till soluppgång. Platsen är staden i din tidszon; en tidszon utan stad är mörk 20:00–7:00.
 - **Tema**: färgar toppraden, Dockan, fönster och appar, med passande bakgrund.
 - **Textstorlek** och **Bakgrund**: temats landskap eller en egen bild från mappen Bilder.
 - **Dockan**: *Återställ standardapparna* ångrar ändringarna. Högerklicka på en app i Dockan för att lägga till eller ta bort.

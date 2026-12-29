@@ -14,7 +14,7 @@ Med tastaturet: pilene vælger side, Enter åbner, **Alt+Venstre** går tilbage,
 
 ## Udseende
 <!-- pages: appearance -->
-- **Lys eller mørk**: *Automatisk* er mørk 20:00–7:00.
+- **Lys eller mørk**: *Automatisk* er mørk fra solnedgang til solopgang. Stedet er byen i din tidszone; en tidszone uden by er mørk 20:00–7:00.
 - **Tema**: farver toplinjen, Dock, vinduer og programmer med en passende baggrund.
 - **Tekststørrelse** og **Baggrund**: temaets landskab eller et eget billede fra mappen Billeder.
 - **Dock**: *Sæt standardprogrammerne tilbage* fortryder ændringerne. Højreklik på et program i Dock for at tilføje eller fjerne det.

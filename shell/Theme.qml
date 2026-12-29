@@ -8,7 +8,7 @@ import Quickshell.Io
 // kept in one list that the apps read too (see builtIn).
 //
 // Every theme can be light or dark. The mode is "light", "dark" or "auto"
-// (dark from 20:00 to 7:00), kept in ~/.config/lychee/mode. In dark mode the
+// (dark from sunset to sunrise), kept in ~/.config/lychee/mode. In dark mode the
 // soft and dark accent colours turn around: the soft one becomes a deep tint
 // (backgrounds), the dark one a light tint (text on that background). What is
 // the same in every theme (neutral colours, letter sizes, corners, movement) is
@@ -69,9 +69,31 @@ Singleton {
     // ---- light, dark or automatic ----
     readonly property var modes: ["light", "dark", "auto"]
     property string mode: "light"
-    property int hour: new Date().getHours()
-    Timer { interval: 60000; running: root.mode === "auto"; repeat: true; triggeredOnStart: true; onTriggered: root.hour = new Date().getHours() }
-    readonly property bool isDark: mode === "dark" || (mode === "auto" && (hour >= 20 || hour < 7))
+    // The same clock as the time in the top bar: a QML Timer goes with the animations of the windows
+    SystemClock { id: clock; precision: SystemClock.Minutes }
+    readonly property int minute: clock.hours * 60 + clock.minutes
+    // The first and last minute with light today, at the place of the time zone (sun.py).
+    // The last is the smaller one when the sun sets after midnight. Until it is known: 7:00 to 20:00.
+    property int sunrise: 7 * 60
+    property int sunset: 20 * 60
+    property bool sunLoaded: false
+    readonly property bool isNight: sunrise <= sunset ? minute < sunrise || minute >= sunset : minute >= sunset && minute < sunrise
+    readonly property bool isDark: mode === "dark" || (mode === "auto" && isNight)
+    Process {
+        id: sun
+        command: ["python3", "-B", root.lycheeDir + "/apps/common/sun.py"]
+        running: true
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const t = text.trim().split(" ").map(Number);
+                if (t.length === 2 && t.every(n => n >= 0 && n <= 1440)) { root.sunrise = t[0]; root.sunset = t[1]; }
+            }
+        }
+        onExited: { root.sunLoaded = true; root.firstApply(); }
+    }
+    // Every hour: another day, another time zone, or the right date from the internet
+    Connections { target: clock; function onHoursChanged() { sun.running = true; } }
+    Connections { target: TimeSettings; function onZoneChanged() { sun.running = true; } }
 
     // The choices are remembered in ~/.config/lychee/theme and .../mode (written by
     // lychee-theme and Settings). Window frames and apps follow via lychee-theme.
@@ -105,18 +127,19 @@ Singleton {
         onLoadFailed: root.textScale = 1.0
     }
     onTextScaleChanged: if (ready) applyTimer.restart()
-    readonly property bool ready: loaded && modeLoaded && ownLoaded
+    readonly property bool ready: loaded && modeLoaded && ownLoaded && sunLoaded
     function firstApply() { if (ready) applyTimer.restart(); }
     onNameChanged: { wanted = name; if (ready) applyTimer.restart(); }
     // High contrast (Settings → Accessibility)
     readonly property bool contrast: Accessibility.highContrast
     onContrastChanged: if (ready) applyTimer.restart()
     onIsDarkChanged: if (ready) applyTimer.restart()
+    onModeChanged: if (ready) applyTimer.restart()       // the login screen has to know "auto", also when the colours stay
     // A theme and a mode chosen together give one run of lychee-theme, with both
     Timer { id: applyTimer; interval: 150; onTriggered: root.apply() }
     function apply() {
         const t = themes[name] ?? themes["Lychee"];   // not `current`: that may not be updated yet
-        Quickshell.execDetached(["sh", lycheeDir + "/session/lychee-theme", name, t.accent, t.dark, t.soft, isDark ? "dark" : "light"]);
+        Quickshell.execDetached(["sh", lycheeDir + "/session/lychee-theme", name, t.accent, t.dark, t.soft, isDark ? "dark" : "light", mode]);
     }
     // Change the mode (the quick panel, Compass): saved, so Settings and the next start agree
     function setMode(m) {

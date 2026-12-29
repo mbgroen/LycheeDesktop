@@ -18,7 +18,7 @@ rsync -az -e "ssh ${SSH_OPTS[*]}" "$TOOLS_DIR/themes/walk.py" "$PI:$there/"
 scp -q "${SSH_OPTS[@]}" "$REPO_DIR/docs/themes.md" "$PI:$there/docs-themes.md"
 code=0
 pi "bash -s" "$there" <<'REMOTE' || code=$?
-export there=$1 LYCHEE_DIR=$1 LYCHEE_TEST=1 LANG=en_GB.UTF-8 LANGUAGE=en PATH=$1/bin:$PATH
+export there=$1 LYCHEE_DIR=$1 LYCHEE_TEST=sudo LANG=en_GB.UTF-8 LANGUAGE=en PATH=$1/bin:$PATH
 unset DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY DISPLAY XDG_CONFIG_HOME XDG_DATA_HOME AT_SPI_BUS_ADDRESS
 mkdir -p $there/out $there/bin
 cat > $there/bin/sudo <<'SUDO'

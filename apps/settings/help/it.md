@@ -14,7 +14,7 @@ Con la tastiera: le frecce scelgono una pagina, Invio la apre, **Alt+Sinistra** 
 
 ## Aspetto
 <!-- pages: appearance -->
-- **Chiaro o scuro**: *Automatico* è scuro dalle 20:00 alle 7:00.
+- **Chiaro o scuro**: *Automatico* è scuro dal tramonto all'alba. Il luogo è la città del tuo fuso orario; un fuso senza città è scuro dalle 20:00 alle 7:00.
 - **Tema**: colora barra in alto, Dock, finestre e app, con uno sfondo adatto.
 - **Dimensione del testo** e **Sfondo**: il paesaggio del tema o una tua immagine dalla cartella Immagini.
 - **Dock**: *Ripristina le app standard* annulla le tue modifiche. Per aggiungere o rimuovere un'app, fai clic destro su di essa nel Dock.

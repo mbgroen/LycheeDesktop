@@ -14,7 +14,7 @@ Klawiaturą: strzałki wybierają stronę, Enter otwiera, **Alt+Lewo** wraca, **
 
 ## Wygląd
 <!-- pages: appearance -->
-- **Jasny lub ciemny**: *Automatyczny* jest ciemny od 20:00 do 7:00.
+- **Jasny lub ciemny**: *Automatyczny* jest ciemny od zachodu do wschodu słońca. Miejsce to miasto Twojej strefy czasowej; strefa bez miasta jest ciemna od 20:00 do 7:00.
 - **Motyw**: barwi górny pasek, Dock, okna i programy, z pasującym tłem.
 - **Rozmiar tekstu** i **Tło**: krajobraz motywu lub własny obraz z folderu Obrazy.
 - **Dock**: *Przywróć standardowe programy* cofa zmiany. Aby dodać lub usunąć program, kliknij go prawym przyciskiem w Docku.

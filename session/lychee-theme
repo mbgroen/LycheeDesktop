@@ -3,12 +3,14 @@
 # colours of the chosen theme, light or dark, and tells labwc, GTK and Qt apps
 # to load it again.
 # The shell calls this at start-up and whenever you pick another theme or mode:
-#   lychee-theme <name> <accent> <dark> <soft> [light|dark]
+#   lychee-theme <name> <accent> <dark> <soft> [light|dark] [auto]
 #   e.g. lychee-theme Kiwi "#11806A" "#0B5E4E" "#DDEFEA" dark
+# "auto" after it: that mode was chosen by the clock, so the login screen looks at the clock too.
 # The colours are always the day colours of the theme; themes.py works out all the
 # others from them, light or dark.
 set -eu
 name="$1"; accent="$2"; dark="$3"; soft="$4"; mode="${5:-light}"
+[ "${6:-}" = auto ] && login=auto || login="$mode"
 for colour in "$accent" "$dark" "$soft"; do
     case "$colour" in \#[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]) ;; *) echo "Not a colour: $colour" >&2; exit 2 ;; esac
 done
@@ -217,13 +219,16 @@ python3 "$(dirname "$0")/lychee-labwc" 2>/dev/null || true
 # labwc picks up the new window frames at once
 [ -n "${LABWC_PID:-}" ] && kill -HUP "$LABWC_PID" 2>/dev/null || true
 
-# The login screen shows the theme that was chosen last, light or dark
+# The login screen shows the theme that was chosen last, light, dark or automatic
 # (a theme of your own goes along with its colours: the login screen cannot read your files)
+# A test never changes the real login screen ("sudo": it has a pretend sudo)
+case "${LYCHEE_TEST:-}" in ""|sudo) ;; *) login= ;; esac
 own="$(python3 -B "$themes" own "$name" 2>/dev/null || true)"
-if [ -n "$own" ]; then
-    printf '%s\n' "$own" | sudo -n /usr/libexec/lychee/lychee-system greeter-theme - "$mode" >/dev/null 2>&1 || true
+if [ -z "$login" ]; then :
+elif [ -n "$own" ]; then
+    printf '%s\n' "$own" | sudo -n /usr/libexec/lychee/lychee-system greeter-theme - "$login" >/dev/null 2>&1 || true
 else
-    sudo -n /usr/libexec/lychee/lychee-system greeter-theme "$name" "$mode" >/dev/null 2>&1 || true
+    sudo -n /usr/libexec/lychee/lychee-system greeter-theme "$name" "$login" >/dev/null 2>&1 || true
 fi
 
 # Colours for our own apps (Pi Lab, Settings, Market), which watch this file.

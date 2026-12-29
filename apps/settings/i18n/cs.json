@@ -121,7 +121,7 @@
   "development version": "vývojová verze",
   "unknown error": "neznámá chyba",
   "Light or dark": "Světlý nebo tmavý",
-  "Dark mode gives the desktop, window frames and apps dark colours, and the landscape a night sky. Automatic is dark from 20:00 to 7:00.": "Tmavý režim dává ploše, oknům a aplikacím tmavé barvy a krajině noční oblohu. Automaticky je tma od 20:00 do 7:00.",
+  "Dark mode gives the desktop, window frames and apps dark colours, and the landscape a night sky. Automatic is dark from sunset to sunrise.": "Tmavý režim dává ploše, oknům a aplikacím tmavé barvy a krajině noční oblohu. Automaticky je tma od západu do východu slunce.",
   "Light": "Světlý",
   "Dark": "Tmavý",
   "Automatic": "Automaticky",

@@ -121,7 +121,7 @@
   "development version": "version de développement",
   "unknown error": "erreur inconnue",
   "Light or dark": "Clair ou sombre",
-  "Dark mode gives the desktop, window frames and apps dark colours, and the landscape a night sky. Automatic is dark from 20:00 to 7:00.": "Le mode sombre donne des couleurs sombres au bureau, aux cadres et applis, et un ciel de nuit au paysage. Automatique : sombre de 20:00 à 7:00.",
+  "Dark mode gives the desktop, window frames and apps dark colours, and the landscape a night sky. Automatic is dark from sunset to sunrise.": "Le mode sombre donne des couleurs sombres au bureau, aux cadres et applis, et un ciel de nuit au paysage. Automatique : sombre du coucher au lever du soleil.",
   "Light": "Clair",
   "Dark": "Sombre",
   "Automatic": "Automatique",

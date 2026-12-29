@@ -13,7 +13,7 @@ SettingsPage {
         width: parent.width
         wrapMode: Text.WordWrap
         bottomPadding: 14
-        text: qsTr("Dark mode gives the desktop, window frames and apps dark colours, and the landscape a night sky. Automatic is dark from 20:00 to 7:00.")
+        text: qsTr("Dark mode gives the desktop, window frames and apps dark colours, and the landscape a night sky. Automatic is dark from sunset to sunrise.")
         font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.muted
     }
     Seg {

@@ -398,7 +398,7 @@ class Look(QObject):
             self._name, self._last_wallpaper, self._mode = name, wallpaper, mode
             self.changed.emit()
 
-    # -- light, dark or automatic (dark from 20:00 to 7:00); the shell applies it --
+    # -- light, dark or automatic (dark from sunset to sunrise); the shell applies it --
     def _mode_now(self):
         try:
             mode = (CONFIG / "mode").read_text().strip()
