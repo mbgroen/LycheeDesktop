@@ -11,6 +11,7 @@ that way too) and the Pi's bootloader (through lychee-boot).
 
 import gzip
 import html
+import io
 import json
 import os
 import re
@@ -28,6 +29,7 @@ from gi.repository import GLib   # noqa: E402
 from PySide6.QtCore import QObject, QProcess, QProcessEnvironment, Property, Signal, Slot  # noqa: E402
 
 import debfile   # noqa: E402
+import sources   # noqa: E402
 from filewindow import FileWindow   # noqa: E402
 from hardware import computer   # noqa: E402
 from lychee_app import (HELPERS, Theme, _, forgets_changes, helper_problem, load_window, make_app, system_languages,   # noqa: E402
@@ -123,14 +125,6 @@ def short_version(version):
     v = re.split(r"[-+]", v, maxsplit=1)[0]             # Debian's revision and extras
     v = re.sub(r"~~rc(\d+)$", r"-rc.\1", v)
     return v or version
-
-
-def candidate_version(package):
-    """The version apt would install, or ""."""
-    out = subprocess.run(["apt-cache", "policy", "--", package], capture_output=True, text=True,
-                         env={**os.environ, "LC_ALL": "C"})
-    m = re.search(r"^\s*Candidate:\s*(\S+)", out.stdout, re.M)
-    return m.group(1) if m and m.group(1) != "(none)" else ""
 
 
 def pending_updates():
@@ -312,7 +306,11 @@ class Market(QObject):
     updatesChanged = Signal()
     fileChanged = Signal()      # the package file on the page From a file
     _file_read = Signal(str, "QVariantMap")
-    _own_read = Signal("QVariantList")
+    _own_read = Signal("QVariantList", "QVariantMap", "QVariantMap")
+
+    sourcesChanged = Signal()   # the page Software sources
+    _sources_read = Signal("QVariantList", bool)
+    _source_checked = Signal(int, "QVariantMap")
 
     def __init__(self, file=""):
         super().__init__()
@@ -321,6 +319,8 @@ class Market(QObject):
         self._by_pkg = {}
         self._installed = {}
         self._own = {}          # the packages that came from a file (debfile.own_packages), also removed ones
+        self._sources = {}      # installed app: the name of its source (debfile.source_of)
+        self._makers = {}       # the names of the sources of apt (debfile.source_names)
         self._ready = False
         self._picks = []
         self._listed = None     # what the lists were made of
@@ -340,6 +340,13 @@ class Market(QObject):
         self._reading = False
         self._looks = {}        # checksum: its own name and icon (debfile.looks), which take longer
         self._window = FileWindow(self, self.readFile, lambda text: self.failed.emit(_("That did not work: %s") % text))
+        self._source_rows = []  # sources.read_sources()
+        self._ask_password = True
+        self._new_source = {}   # sources.check(), of what was pasted
+        self._checking_source = False
+        self._source_try = 0
+        self._sources_read.connect(self._take_sources)
+        self._source_checked.connect(self._take_new_source)
         self._file_read.connect(self._take_file)
         self._loaded.connect(self._take)
         self._own_read.connect(self._take_own)
@@ -371,8 +378,9 @@ class Market(QObject):
             if apps is not None:
                 show(apps)
             if not fresh:
-                show(read_catalogue(self._langs))
-            self._read_own()
+                apps = read_catalogue(self._langs)
+                show(apps)
+            self._read_own({a["package"] for a in apps or []} | {p["package"] for p in picks})
         threading.Thread(target=work, daemon=True).start()
 
     def _take(self, apps, picks):
@@ -389,7 +397,6 @@ class Market(QObject):
                 apps.append(a)
                 by_pkg[a["package"]] = a
             a["pick"] = True
-            a["source"] = p.get("source", "")
         self._apps = apps
         self._by_pkg = by_pkg
         self._picks = [p["package"] for p in picks if p["package"] in by_pkg]
@@ -403,20 +410,34 @@ class Market(QObject):
         self.changed.emit()
         self.checkUpdates()
 
-    def _read_own(self):
-        """Which packages came from a file; takes a second, so never while the window waits."""
-        self._own_read.emit(debfile.own_packages(self._langs, OURS))
+    def _read_own(self, apps):
+        """Which packages came from a file, and from which source the others are; takes a
+        second or two, so never while the window waits."""
+        makers = debfile.source_names()
+        about = debfile.policy(sorted(apps & self._installed.keys()))
+        self._own_read.emit(debfile.own_packages(self._langs, OURS),
+                            {name: debfile.source_of(a, makers) for name, a in about.items()}, makers)
 
-    def _take_own(self, apps):
+    def _take_own(self, apps, sources, makers):
         own = {a["package"]: {**a, "categories": [], "keywords": "", "screenshot": ""} for a in apps}
         own = {**self._own, **own}      # a removed one stays known, so nothing offers to install it
-        if own != self._own:
-            self._own = own
+        if (own, sources) != (self._own, self._sources):
+            self._own, self._sources, self._makers = own, sources, makers
             self.changed.emit()
 
     def _known(self, package):
         """What we know of this app: from the catalogue, or else from the package itself."""
         return self._by_pkg.get(package) or self._own.get(package) or {}
+
+    @Slot(str, result=str)
+    def source(self, package):
+        """Where an installed app came from, in words; "" when that is not known."""
+        return self._source_text(package, self._sources.get(package, "")) if package in self._installed else ""
+
+    def _source_text(self, package, source):
+        if package in self._own and package in self._installed and not source:
+            return _("From a file")
+        return _("From %1").replace("%1", source) if source else ""
 
     def _lists_old(self):
         try:
@@ -506,17 +527,19 @@ class Market(QObject):
         a = self._by_pkg.get(package)
         if not a:
             return self._versions({"name": package, "summary": "", "description": "", "icon": "", "homepage": "", "screenshot": "",
-                                   **self._own.get(package, {}), "package": package, "installed": package in self._installed, "source": ""})
+                                   **self._own.get(package, {}), "package": package, "installed": package in self._installed})
         d = dict(a)
         d["installed"] = package in self._installed
-        d["source"] = a.get("source") or "Debian"
         return self._versions(d)
 
     def _versions(self, d):
         """Add the installed version, the version apt offers, and whether it may be removed."""
         package = d["package"]
         d["version"] = self._installed.get(package, "")
-        d["candidate"] = candidate_version(package)
+        about = debfile.policy([package]).get(package)
+        d["candidate"] = about["candidate"] if about else ""
+        self._makers = self._makers or debfile.source_names()
+        d["source"] = self._source_text(package, debfile.source_of(about, self._makers) if about else "")
         d["versionShort"] = short_version(d["version"])
         d["candidateShort"] = short_version(d["candidate"])
         d["keep"] = package in KEEP
@@ -536,12 +559,15 @@ class Market(QObject):
             for line in out.stdout.splitlines():
                 name, _sep, summary = line.partition(" - ")
                 rows.append((0 if name.startswith(q.lower()) else 1, name, summary))
-            rows.sort()
+            rows = sorted(rows)[:200]
+            makers = self._makers or debfile.source_names()
+            about = debfile.policy([n for _r, n, _s in rows if n in self._installed])
+            source = {n: self._source_text(n, debfile.source_of(a, makers)) for n, a in about.items()}
             self.packagesFound.emit([{"package": n, "summary": s, "installed": n in self._installed,
                                       "version": self._installed.get(n, ""),
                                       "versionShort": short_version(self._installed.get(n, "")),
-                                      "keep": n in KEEP}
-                                     for _r, n, s in rows[:200]])
+                                      "source": source.get(n, ""), "keep": n in KEEP}
+                                     for _r, n, s in rows])
         threading.Thread(target=work, daemon=True).start()
 
     # ---- updates ----------------------------------------------------------------
@@ -751,7 +777,7 @@ class Market(QObject):
             self._installed, self._starts = installed_packages(), {}
             self.stateChanged.emit()
             self.changed.emit()
-            threading.Thread(target=self._read_own, daemon=True).start()
+            threading.Thread(target=self._read_own, args=(set(self._by_pkg),), daemon=True).start()
             self.checkUpdates()
             if self._path:
                 self.readFile(self._path)
@@ -836,15 +862,19 @@ class Market(QObject):
                 return
             self._run("install", found["package"], ["file", found["checksum"]], secret if found["askPassword"] else "", file)
 
-        if not found["askPassword"]:
-            install()
+        self._with_password(secret, found["askPassword"], found["package"], "install", install)
+
+    def _with_password(self, secret, ask, busy, action, then):
+        """Does then() when the password is right, or at once when sudo asks for none."""
+        if not ask:
+            then()
             return
-        proc = QProcess(self)       # is the password right?
+        proc = QProcess(self)
         env = QProcessEnvironment.systemEnvironment()
         env.insert("LC_ALL", "C")
         proc.setProcessEnvironment(env)
         # Nothing else may start while sudo thinks about it (a wrong password takes seconds)
-        self._busy, self._action, self._progress, self._step = found["package"], "install", 0, ""
+        self._busy, self._action, self._progress, self._step = busy, action, 0, ""
         self.stateChanged.emit()
 
         def checked(code, _status):
@@ -853,7 +883,7 @@ class Market(QObject):
             self._busy = self._action = ""
             self.stateChanged.emit()
             if code == 0:
-                install()
+                then()
             elif "may not run sudo" in err or "not in the sudoers" in err:
                 self.failed.emit(_("You are not allowed to install software. Ask the owner of this Pi."))
             else:
@@ -861,6 +891,94 @@ class Market(QObject):
         proc.finished.connect(checked)
         proc.started.connect(lambda: (proc.write((secret + "\n").encode()), proc.closeWriteChannel()))
         proc.start("sudo", ["-k", "-S", "-p", "", "-v"])
+
+    # ---- the sources of software ----------------------------------------------
+
+    sources = Property("QVariantList", lambda self: self._source_rows, notify=sourcesChanged)
+    sourcePassword = Property(bool, lambda self: self._ask_password, notify=sourcesChanged)
+    newSource = Property("QVariantMap", lambda self: self._new_source, notify=sourcesChanged)
+    checkingSource = Property(bool, lambda self: self._checking_source, notify=sourcesChanged)
+
+    @Slot()
+    def readSources(self):
+        def work():
+            # sudo -k: also when it remembers your password
+            self._sources_read.emit(sources.read_sources(), debfile.run("sudo", "-n", "-k", "true").returncode != 0)
+        threading.Thread(target=work, daemon=True).start()
+
+    def _take_sources(self, rows, ask):
+        self._source_rows, self._ask_password = rows, ask
+        self.sourcesChanged.emit()
+
+    @Slot(str)
+    def checkSource(self, text):
+        """Tries the source in these instructions; nothing is changed. "" forgets the last one."""
+        self._source_try += 1
+        mine = self._source_try
+        self._new_source, self._checking_source = {}, bool(text.strip())
+        self.sourcesChanged.emit()
+        if text.strip():
+            threading.Thread(target=lambda: self._source_checked.emit(mine, sources.check(text)), daemon=True).start()
+
+    def _take_new_source(self, which, found):
+        if which != self._source_try:       # another one was tried meanwhile
+            return
+        detail = found.get("detail", "")
+        self._new_source = {**found, "why": {
+            "": "",
+            "none": _("There is no source of software in this text. Look for a line that starts with “deb”."),
+            "have": _("You already have this source."),
+            "key": _("The key of this source is missing. Paste its address (https://…) here too."),
+            "fetch": _("The key of this source could not be fetched: %1").replace("%1", detail),
+            "apt": _("This source does not work: %1").replace("%1", detail),
+            "empty": _("This source has nothing for this Pi."),
+        }[found["problem"]]}
+        self._checking_source = False
+        self.sourcesChanged.emit()
+
+    @Slot(str)
+    def addSource(self, secret):
+        """Adds the source that was checked. The password goes to sudo only and is not kept."""
+        found = self._new_source
+        if found.get("source"):
+            self._change_source("add", "", found["name"], secret, found["source"])
+
+    @Slot(str, str, str)
+    def changeSource(self, action, file, secret):
+        """action: "on", "off" or "remove"."""
+        name = next((r["name"] for r in self._source_rows if r["file"] == file and not r["keep"]), "")
+        if name and action in ("on", "off", "remove"):
+            self._change_source(action, file, name, secret)
+
+    def _change_source(self, action, file, name, secret, data=""):
+        if self._ask_password and not secret:
+            return
+        if self._busy or self._refreshing:
+            self.failed.emit(_("Wait until the other change is finished."))
+            return
+
+        def finished(ok, err):
+            self._busy = self._action = ""
+            self.stateChanged.emit()
+            if ok:
+                if action == "add":
+                    self.checkSource("")
+                text = {"add": _("%1 is added."), "on": _("%1 is turned on."), "off": _("%1 is turned off."),
+                        "remove": _("%1 is removed.")}[action].replace("%1", name)
+                self.done.emit(text + " " + _("This Pi forgets that at the next restart.") if FORGETS else text)
+                self._makers = {}
+                self.load()
+            else:
+                self.failed.emit(_("This source could not be changed: %1").replace("%1", err.splitlines()[-1] if err else "?"))
+            self.readSources()
+
+        def change():
+            self._busy, self._action, self._progress, self._step = "*", "source", 0, ""
+            self.stateChanged.emit()
+            self._helper(["source", action] + ([file] if file else []), finished,
+                         secret if self._ask_password else "", io.BytesIO(data.encode()))
+
+        self._with_password(secret, self._ask_password, "*", "source", change)
 
     @Slot(str)
     def install(self, package):

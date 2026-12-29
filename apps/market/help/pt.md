@@ -12,7 +12,7 @@ No topo das **Recomendadas** está a **Aplicação da semana**: uma diferente to
 
 ## Remover uma app
 <!-- pages: installed -->
-Em **Instaladas** estão as apps que adicionou com a Loja, também as de um ficheiro. Abra uma, clique em **Remover** e depois em **Remover mesmo?** para confirmar.
+Em **Instaladas** estão as apps que adicionou com a Loja, também as de um ficheiro. Abra uma, clique em **Remover** e depois em **Remover mesmo?** para confirmar. Cada uma indica de onde veio: uma fonte de software, como Debian ou Raspberry Pi, ou um ficheiro.
 
 ## Instalar um pacote de um ficheiro
 <!-- pages: file -->
@@ -38,3 +38,16 @@ Tudo o que pode ser atualizado está aqui: as suas apps, o sistema, o Lychee Des
 ## Todos os pacotes
 <!-- pages: packages -->
 Para quem quiser: ative **Avançado** em baixo à esquerda para procurar em todos os pacotes, também os que não são apps, como bibliotecas e ferramentas para o terminal. No dia a dia não é preciso.
+
+## Fontes de software
+<!-- pages: sources -->
+Também em **Avançado**: **Fontes de software** mostra de onde vêm o software e as atualizações. As de que o Lychee precisa dizem **Necessário**; as outras podem ser desativadas.
+
+Alguns criadores têm a sua própria fonte, para que a app deles também receba atualizações:
+
+1. Procure no site do criador como se instala em **Debian** e copie as linhas para o terminal.
+2. Escolha **Adicionar uma fonte…**, cole-as e clique em **Verificar**. A Loja só as lê e não executa nada.
+3. A Loja mostra de quem é a fonte e quantos pacotes tem. Escreva a sua palavra-passe e clique em **Adicionar**. Depois instale a app pelo nome.
+
+- Quem gere uma fonte pode mudar tudo no seu Pi, também em cada atualização futura. Adicione só fontes de criadores em quem confia.
+- **Remover** retira uma fonte que adicionou aqui. O que instalou dela fica, mas deixa de receber atualizações.

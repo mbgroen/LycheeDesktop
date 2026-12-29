@@ -12,7 +12,7 @@ Klicka på en app för att läsa mer och sedan på **Installera**. **Öppna** st
 
 ## Ta bort en app
 <!-- pages: installed -->
-Under **Installerade** finns apparna du lagt till med Butik, även de från en fil. Öppna en, klicka på **Ta bort** och sedan **Ta verkligen bort?** för att bekräfta.
+Under **Installerade** finns apparna du lagt till med Butik, även de från en fil. Öppna en, klicka på **Ta bort** och sedan **Ta verkligen bort?** för att bekräfta. Vid varje app står varifrån den kommer: en programkälla, som Debian eller Raspberry Pi, eller en fil.
 
 ## Installera ett paket från en fil
 <!-- pages: file -->
@@ -38,3 +38,16 @@ Allt som kan uppdateras finns här: dina program, systemet, Lychee Desktop och *
 ## Alla paket
 <!-- pages: packages -->
 För den som vill: slå på **Avancerat** nere till vänster för att söka bland alla paket, även de som inte är appar, som bibliotek och terminalverktyg. Behövs inte till vardags.
+
+## Programkällor
+<!-- pages: sources -->
+Också under **Avancerat**: **Programkällor** visar varifrån program och uppdateringar kommer. Vid dem som Lychee behöver står det **Krävs**; de andra kan du slå av.
+
+Vissa utgivare har en egen källa, så att deras app också får uppdateringar:
+
+1. Leta på utgivarens webbplats efter hur den installeras på **Debian** och kopiera raderna för terminalen.
+2. Välj **Lägg till en källa…**, klistra in dem och klicka på **Kontrollera**. Butik läser dem bara och kör ingenting.
+3. Butik visar vems källa det är och hur många paket den har. Skriv ditt lösenord och klicka på **Lägg till**. Installera sedan appen med dess namn.
+
+- Den som driver en källa kan ändra allt på din Pi, också vid varje senare uppdatering. Lägg bara till källor från utgivare du litar på.
+- **Ta bort** tar bort en källa som du har lagt till här. Det du har installerat från den finns kvar, men får inga fler uppdateringar.

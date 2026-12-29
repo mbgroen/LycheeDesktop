@@ -80,7 +80,15 @@ GridView {
                     lineHeight: 1.1
                 }
             }
+            Text {      // under Installed: where it came from
+                anchors { left: logo.right; leftMargin: 12; right: button.left; rightMargin: 8; verticalCenter: button.verticalCenter }
+                visible: win.page === "installed" && text !== ""
+                elide: Text.ElideRight
+                text: { win.tick; return market.source(cell.modelData.package) }
+                font.family: "Inter"; font.pixelSize: theme.textSmall; font.weight: Font.DemiBold; color: win.muted
+            }
             InstallButton {
+                id: button
                 anchors { right: parent.right; rightMargin: 10; bottom: parent.bottom; bottomMargin: 8 }
                 width: implicitWidth; height: implicitHeight
                 pkg: cell.modelData.package

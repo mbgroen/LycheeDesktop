@@ -12,7 +12,7 @@ Klik på et program for at læse mere, og så på **Installer**. **Åbn** starte
 
 ## Fjern et program
 <!-- pages: installed -->
-Under **Installeret** står de programmer, du har tilføjet med Butik, også dem fra en fil. Åbn et, klik på **Fjern** og så på **Virkelig fjerne?** for at bekræfte.
+Under **Installeret** står de programmer, du har tilføjet med Butik, også dem fra en fil. Åbn et, klik på **Fjern** og så på **Virkelig fjerne?** for at bekræfte. Ved hvert står der, hvor det kommer fra: en softwarekilde som Debian eller Raspberry Pi, eller en fil.
 
 ## Installer en pakke fra en fil
 <!-- pages: file -->
@@ -38,3 +38,16 @@ Alt, der kan opdateres, står her: dine programmer, systemet, Lychee Desktop og 
 ## Alle pakker
 <!-- pages: packages -->
 Til dem, der vil: slå **Avanceret** til nederst til venstre for at søge i alle pakker, også dem der ikke er programmer, som biblioteker og terminalværktøjer. Det behøves ikke til daglig.
+
+## Softwarekilder
+<!-- pages: sources -->
+Også under **Avanceret**: **Softwarekilder** viser, hvor software og opdateringer kommer fra. Ved dem, Lychee har brug for, står der **Påkrævet**; de andre kan du slå fra.
+
+Nogle producenter har deres egen kilde, så deres program også får opdateringer:
+
+1. Find på producentens websted, hvordan det installeres på **Debian**, og kopiér linjerne til terminalen.
+2. Vælg **Tilføj en kilde…**, indsæt dem, og klik på **Kontrollér**. Butik læser dem kun og kører intet.
+3. Butik viser, hvis kilde det er, og hvor mange pakker den har. Skriv din adgangskode, og klik på **Tilføj**. Installér derefter programmet ved navn.
+
+- Den, der driver en kilde, kan ændre alt på din Pi, også ved hver senere opdatering. Tilføj kun kilder fra producenter, du stoler på.
+- **Fjern** tager en kilde væk, som du har tilføjet her. Det, du har installeret fra den, bliver, men får ikke flere opdateringer.

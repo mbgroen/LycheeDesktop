@@ -146,6 +146,33 @@ sh("apt-mark", "manual", "tree")
 check("a package that apt has is not from a file", "tree" in own(), False)
 sh("dpkg", "-r", "shiny-app")
 check("removed: gone from the list", "shiny-app" in own(), False)
+
+print("-- where it came from")
+repo = Path("/srv/repo")
+repo.mkdir(parents=True)
+for v in ("1.0", "2.0"):
+    shutil.copy(deb("shop-app", v), repo)
+sh("dpkg", "-i", str(repo / "shop-app_1.0.deb"))
+def publish(*versions, origin="Origin: Our Shop Foundation\n"):
+    """A source of apt with these versions of shop-app."""
+    text = ""
+    for v in versions:
+        file = repo / f"shop-app_{v}.deb"
+        text += sh("dpkg-deb", "-f", file).stdout + f"Filename: ./{file.name}\nSize: {file.stat().st_size}\nSHA256: {hashlib.sha256(file.read_bytes()).hexdigest()}\n\n"
+    (repo / "Packages").write_text(text)
+    (repo / "Release").write_text(origin + f"SHA256:\n {hashlib.sha256(text.encode()).hexdigest()} {len(text)} Packages\n")
+    Path("/etc/apt/sources.list.d/shop.list").write_text("deb [trusted=yes] file:/srv/repo ./\n")
+    return sh("apt-get", "update", "--allow-releaseinfo-change").returncode
+def source(package):
+    return debfile.source_of(debfile.policy([package])[package], debfile.source_names())
+check("from Debian", source("tree"), "Debian")
+check("from a file: no source", (source("small-app"), "shop-app" in own()), ("", True))
+check("from another source, by its own name", (publish("1.0"), source("shop-app"), "shop-app" in own()), (0, "Our Shop", False))
+check("also when it only has a newer one", (publish("2.0"), source("shop-app"), "shop-app" in own()), (0, "Our Shop", False))
+check("a source without a name", (publish("1.0", origin=""), source("shop-app")), (0, ""))
+os.remove("/etc/apt/sources.list.d/shop.list")
+check("not installed: where it would come from", source("hello"), "Debian")
+check("no such package", debfile.policy(["no-such-thing"]), {})
 swap = deb("swap-app", Conflicts="small-app")
 check("says what it removes", inspect(swap)["removes"], ["small-app"])
 check("nothing is left behind", [p for p in os.listdir("/var/tmp") if p.startswith("lychee-")], [])

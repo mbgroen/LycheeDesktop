@@ -12,7 +12,7 @@ Nahoře v **Doporučených** je **Aplikace týdne**: každý týden jiná. Tlač
 
 ## Odebrání aplikace
 <!-- pages: installed -->
-V **Nainstalované** jsou aplikace přidané přes Obchod, i ty ze souboru. Otevřete jednu, klikněte na **Odebrat** a potvrďte **Opravdu odebrat?**.
+V **Nainstalované** jsou aplikace přidané přes Obchod, i ty ze souboru. Otevřete jednu, klikněte na **Odebrat** a potvrďte **Opravdu odebrat?**. U každé je uvedeno, odkud pochází: ze zdroje softwaru, jako je Debian nebo Raspberry Pi, nebo ze souboru.
 
 ## Instalace balíčku ze souboru
 <!-- pages: file -->
@@ -38,3 +38,16 @@ Tady je vše, co lze aktualizovat: vaše aplikace, systém, Lychee Desktop a **z
 ## Všechny balíčky
 <!-- pages: packages -->
 Kdo chce, zapne vlevo dole **Pokročilé** a hledá ve všech balíčcích, i těch, které nejsou aplikace, například knihovnách a nástrojích terminálu. Pro běžné používání to není potřeba.
+
+## Zdroje softwaru
+<!-- pages: sources -->
+Také pod **Pokročilé**: **Zdroje softwaru** ukazují, odkud pochází software a aktualizace. U těch, které Lychee potřebuje, je **Vyžadováno**; ostatní můžete vypnout.
+
+Někteří výrobci mají vlastní zdroj, aby i jejich aplikace dostávala aktualizace:
+
+1. Najděte na webu výrobce, jak se aplikace instaluje v **Debianu**, a zkopírujte řádky pro terminál.
+2. Zvolte **Přidat zdroj…**, vložte je a klikněte na **Zkontrolovat**. Obchod je jen přečte a nic nespustí.
+3. Obchod ukáže, čí zdroj to je a kolik má balíčků. Napište heslo a klikněte na **Přidat**. Potom aplikaci nainstalujte podle názvu.
+
+- Kdo zdroj spravuje, může na vašem Pi změnit cokoli, i při každé další aktualizaci. Přidávejte jen zdroje výrobců, kterým důvěřujete.
+- **Odebrat** odstraní zdroj, který jste tu přidali. Co jste z něj nainstalovali, zůstane, ale už nedostane aktualizace.

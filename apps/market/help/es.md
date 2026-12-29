@@ -12,7 +12,7 @@ Arriba en **Recomendadas** está la **Aplicación de la semana**: cada semana un
 
 ## Quitar una app
 <!-- pages: installed -->
-En **Instaladas** están las apps que has añadido con Tienda, también las de un archivo. Abre una y haz clic en **Quitar**, y luego en **¿Seguro que quitar?** para confirmar.
+En **Instaladas** están las apps que has añadido con Tienda, también las de un archivo. Abre una y haz clic en **Quitar**, y luego en **¿Seguro que quitar?** para confirmar. Cada una indica de dónde viene: una fuente de software, como Debian o Raspberry Pi, o un archivo.
 
 ## Instalar un paquete desde un archivo
 <!-- pages: file -->
@@ -38,3 +38,16 @@ Todo lo que se puede actualizar está aquí: tus apps, el sistema, Lychee Deskto
 ## Todos los paquetes
 <!-- pages: packages -->
 Para quien lo quiera: activa **Avanzado** abajo a la izquierda para buscar en todos los paquetes, también los que no son apps, como bibliotecas y herramientas para el terminal. No hace falta para el día a día.
+
+## Fuentes de software
+<!-- pages: sources -->
+También en **Avanzado**: **Fuentes de software** muestra de dónde vienen el software y las actualizaciones. Las que Lychee necesita dicen **Necesaria**; las demás se pueden desactivar.
+
+Algunos creadores tienen su propia fuente, para que su app también reciba actualizaciones:
+
+1. Busca en el sitio web del creador cómo se instala en **Debian** y copia las líneas para el terminal.
+2. Elige **Añadir una fuente…**, pégalas y haz clic en **Comprobar**. Tienda solo las lee y no ejecuta nada.
+3. Tienda muestra de quién es la fuente y cuántos paquetes tiene. Escribe tu contraseña y haz clic en **Añadir**. Después instala la app por su nombre.
+
+- Quien gestiona una fuente puede cambiarlo todo en tu Pi, también con cada actualización posterior. Añade solo fuentes de creadores en los que confíes.
+- **Quitar** elimina una fuente que añadiste aquí. Lo que instalaste de ella se queda, pero ya no recibe actualizaciones.

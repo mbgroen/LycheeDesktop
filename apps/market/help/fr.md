@@ -12,7 +12,7 @@ En haut des **Recommandées** se trouve l’**Application de la semaine** : une 
 
 ## Supprimer une appli
 <!-- pages: installed -->
-Sous **Installées** se trouvent les applis ajoutées avec la Boutique, y compris celles d’un fichier. Ouvrez-en une, cliquez sur **Supprimer**, puis sur **Vraiment supprimer ?** pour confirmer.
+Sous **Installées** se trouvent les applis ajoutées avec la Boutique, y compris celles d’un fichier. Ouvrez-en une, cliquez sur **Supprimer**, puis sur **Vraiment supprimer ?** pour confirmer. Chacune indique d’où elle vient : une source de logiciels, comme Debian ou Raspberry Pi, ou un fichier.
 
 ## Installer un paquet depuis un fichier
 <!-- pages: file -->
@@ -38,3 +38,16 @@ Tout ce qui peut être mis à jour est ici : vos applis, le système, Lychee De
 ## Tous les paquets
 <!-- pages: packages -->
 Pour ceux qui le veulent : activez **Avancé** en bas à gauche pour chercher dans tous les paquets, aussi ceux qui ne sont pas des applis, comme les bibliothèques et outils du terminal. Inutile au quotidien.
+
+## Sources de logiciels
+<!-- pages: sources -->
+Aussi sous **Avancé** : **Sources de logiciels** montre d’où viennent les logiciels et les mises à jour. Celles dont Lychee a besoin portent la mention **Requis** ; vous pouvez désactiver les autres.
+
+Certains éditeurs ont leur propre source, pour que leur appli reçoive aussi des mises à jour :
+
+1. Cherchez sur le site de l’éditeur comment l’installer sur **Debian**, et copiez les lignes pour le terminal.
+2. Choisissez **Ajouter une source…**, collez-les et cliquez sur **Vérifier**. La Boutique les lit seulement et n’exécute rien.
+3. La Boutique montre à qui est la source et combien de paquets elle contient. Tapez votre mot de passe et cliquez sur **Ajouter**. Installez ensuite l’appli par son nom.
+
+- Qui gère une source peut tout changer sur votre Pi, y compris à chaque mise à jour. N’ajoutez que les sources d’éditeurs de confiance.
+- **Supprimer** retire une source ajoutée ici. Ce que vous en avez installé reste, mais ne reçoit plus de mises à jour.
