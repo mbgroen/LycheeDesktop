@@ -171,8 +171,18 @@ def main():
     time.sleep(0.5)
     start("wireplumber", "wireplumber")
     play_now(title="Dream Ünïted 夢", artist="Zoë & the Test", album="Radio Pretend", position=30, duration=200)
-    if not direct:
+    if not direct and part != "rehearse":
         relay()
+    if part == "rehearse":
+        r = subprocess.run(["python3", "-B", "/src/tools/airplay/try.py", SPEAKER, str(PORT)])
+        v = {e["text"].split(",")[0] for e in news("pvol")}
+        ok("the trial ran", r.returncode == 0)
+        ok("never louder than -25", v == {"-25.00"}, v)
+        t = [e["text"] for e in news("minm")]
+        ok("the three titles", len(t) == 3, t)
+        ok("no gap", missing(0)[0] == 0)
+        ok("nothing left running", subprocess.run(["pgrep", "-f", "relay.py|trial.conf"]).returncode == 1)
+        return
     helper()
     found = wait(node)
     ok("the speaker is found", bool(found), found[0] if found else "")
@@ -255,7 +265,7 @@ def main():
             play()
             even("playing again", 6, since)
 
-    if not direct:
+    if not direct and "relay" in kids:
         cpu = sum(map(int, Path(f"/proc/{kids['relay'].pid}/stat").read_text().split()[13:15])) / os.sysconf("SC_CLK_TCK")
         rss = next(l for l in Path(f"/proc/{kids['relay'].pid}/status").read_text().splitlines() if l.startswith("VmRSS"))
         print(f"     relay: {cpu:.1f} s of processor time, {int(rss.split()[1]) // 1024} MB", flush=True)

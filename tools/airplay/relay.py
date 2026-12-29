@@ -6,6 +6,7 @@ speaker, and adds what plays (title, artist, album, progress) in the same connec
 
 PipeWire connects to 127.0.0.1:<own port>. RTSP goes on message by message, one at a time, with
 our own CSeq; the sound, control and timing go on over UDP, unchanged.
+LOUDEST=-25 in the environment keeps the volume at or under that (dB, 0 is full): PipeWire starts at 0.
 """
 
 import asyncio
@@ -21,6 +22,7 @@ import time
 
 MAX_BODY = 1 << 20
 RATE = 44100
+LOUDEST = float(os.environ["LOUDEST"]) if os.environ.get("LOUDEST") else None
 
 
 def log(*what):
@@ -165,6 +167,10 @@ class Session:
                 await self.setup_ours(headers)
             if method in ("TEARDOWN", "FLUSH"):
                 self.recording = False
+            if LOUDEST is not None and method == "SET_PARAMETER" and body.startswith(b"volume:"):
+                body = b"volume: %.6f\r\n" % min(float(body[7:]), LOUDEST)
+                put(headers, "Content-Length", len(body))
+                log("volume", body.decode().strip())
             answer = await self.ask(f"{method} {url} {version}", headers, body)
             code = answer[0].split(" ")[1]
             log(method, *([url] if url.startswith("/") else []), code)
