@@ -6,7 +6,8 @@ speaker, and adds what plays (title, artist, album, progress) in the same connec
 
 PipeWire connects to 127.0.0.1:<own port>. RTSP goes on message by message, one at a time, with
 our own CSeq; the sound, control and timing go on over UDP, unchanged.
-LOUDEST=-25 in the environment keeps the volume at or under that (dB, 0 is full): PipeWire starts at 0.
+In the environment, for a trial on a real speaker (move.py): KEEP_VOLUME=1 passes no volume on, and
+GO=<file> only connects to the speaker once that file is there, and lets it go when the file goes.
 """
 
 import asyncio
@@ -22,7 +23,7 @@ import time
 
 MAX_BODY = 1 << 20
 RATE = 44100
-LOUDEST = float(os.environ["LOUDEST"]) if os.environ.get("LOUDEST") else None
+KEEP_VOLUME, GO = os.environ.get("KEEP_VOLUME"), os.environ.get("GO")
 
 
 def log(*what):
@@ -113,6 +114,11 @@ class Session:
     # ---- RTSP
     async def run(self, reader, writer):
         self.pw_writer = writer
+        self.free = False                   # let go of the speaker: PipeWire talks to us only
+        for _ in range(200):
+            if not GO or os.path.exists(GO):
+                break
+            await asyncio.sleep(0.1)
         try:
             self.up_reader, self.up_writer = await asyncio.wait_for(asyncio.open_connection(*self.speaker), 5)
         except (OSError, asyncio.TimeoutError) as e:
@@ -120,7 +126,7 @@ class Session:
             writer.close()
             return
         self.local = self.up_writer.get_extra_info("sockname")[0]
-        tasks = [asyncio.create_task(t) for t in (self.answers(), self.requests(reader), self.tell())]
+        tasks = [asyncio.create_task(t) for t in (self.answers(), self.requests(reader), self.tell(), self.let_go())]
         done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
         for t in tasks:
             t.cancel()
@@ -139,6 +145,8 @@ class Session:
 
     async def ask(self, first, headers, body=b""):
         async with self.line:
+            if self.free:
+                return "RTSP/1.0 200 OK", [], b""
             self.cseq += 1
             put(headers, "CSeq", self.cseq)
             self.waiting = asyncio.get_running_loop().create_future()
@@ -146,10 +154,26 @@ class Session:
             await self.up_writer.drain()
             return await asyncio.wait_for(self.waiting, 15)
 
+    async def let_go(self):
+        while not GO or os.path.exists(GO):
+            await asyncio.sleep(0.1)
+        self.recording = False
+        if self.url and self.session:
+            headers = [["CSeq", ""], ["User-Agent", "iTunes/11.0"], ["Session", self.session]]
+            if auth := self.authorization("TEARDOWN"):
+                headers.append(["Authorization", auth])
+            log("let go:", (await self.ask(f"TEARDOWN {self.url} RTSP/1.0", headers))[0])
+        self.free = True
+        self.close_pipes()
+        self.up_writer.close()
+        await asyncio.Event().wait()
+
     async def answers(self):
         while (msg := await read_message(self.up_reader)) is not None:
             if self.waiting and not self.waiting.done() and get(msg[1], "CSeq") in (str(self.cseq), None):
                 self.waiting.set_result(msg)
+        if self.free:
+            await asyncio.Event().wait()
         log("speaker closed the connection")
 
     async def requests(self, reader):
@@ -167,10 +191,10 @@ class Session:
                 await self.setup_ours(headers)
             if method in ("TEARDOWN", "FLUSH"):
                 self.recording = False
-            if LOUDEST is not None and method == "SET_PARAMETER" and body.startswith(b"volume:"):
-                body = b"volume: %.6f\r\n" % min(float(body[7:]), LOUDEST)
-                put(headers, "Content-Length", len(body))
-                log("volume", body.decode().strip())
+            if KEEP_VOLUME and method == "SET_PARAMETER" and body.startswith(b"volume:"):
+                log("kept from the speaker:", body.decode().strip())
+                self.pw_writer.write(pack("RTSP/1.0 200 OK", [["CSeq", cseq]]))
+                continue
             answer = await self.ask(f"{method} {url} {version}", headers, body)
             code = answer[0].split(" ")[1]
             log(method, *([url] if url.startswith("/") else []), code)

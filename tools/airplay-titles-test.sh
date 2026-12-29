@@ -11,7 +11,7 @@
 # nothing. "direct…" is without the relay, to compare. "busy": the computer has two processors and four
 # programs that want them. Logs stay in shots/airplay/<part>/ (not committed).
 #
-# "rehearse" runs tools/airplay/try.py, the short trial on a real receiver, on the pretend one.
+# "rehearse" runs tools/airplay/move.py, the trial on a real receiver, on the pretend one ("rehearse-broken": ended halfway).
 set -euo pipefail
 all="direct titles auth direct-auth password busy direct-busy relay-gone speaker-gone direct-speaker-gone"
 repo="$(cd "$(dirname "$0")/.." && pwd)"
@@ -26,12 +26,12 @@ if [ $# -eq 0 ]; then
     done
     exit "$failed"
 fi
-part="$1"; [[ " long direct-long rehearse $all " = *" $part "* ]] || { echo "Choose from: long direct-long rehearse $all" >&2; exit 2; }
+part="$1"; [[ " long direct-long rehearse rehearse-broken $all " = *" $part "* ]] || { echo "Choose from: long direct-long rehearse rehearse-broken $all" >&2; exit 2; }
 name="lychee-airplay-$part-$$"; out="$repo/shots/airplay/$part"
 rm -rf "$out"; mkdir -p "$out"; touch "$out/speaker.jsonl"
 clean() { [ -z "${watch:-}" ] || { kill "$watch"; wait "$watch"; } 2>/dev/null || true; docker rm -f "$name-pc" "$name-speaker" >/dev/null 2>&1 || true; docker network rm "$name" >/dev/null 2>&1 || true; }
 trap clean EXIT
-nr=0; for p in long direct-long rehearse $all; do nr=$((nr + 1)); [ "$p" != "$part" ] || break; done
+nr=0; for p in long direct-long rehearse rehearse-broken $all; do nr=$((nr + 1)); [ "$p" != "$part" ] || break; done
 net="172.31.$((100 + nr))"; ip="$net.10"      # its own, so the receiver keeps its address after a restart
 docker network create --subnet "$net.0/24" "$name" >/dev/null
 speaker=Speaker; [[ "$part" != *auth ]] || speaker=Strict

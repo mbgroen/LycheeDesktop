@@ -10,7 +10,7 @@ import time
 from pathlib import Path
 
 part, seconds = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 20
-direct = part.startswith("direct")      # without the relay, to compare
+direct = part.startswith("direct") or part.startswith("rehearse")      # without the relay, to compare
 OUT, NOW = Path("/out"), Path("/tmp/now.json")
 SPEAKER, PORT = os.environ["SPEAKER"], 5000
 os.environ.update(XDG_RUNTIME_DIR="/tmp/run", HOME="/tmp/home")
@@ -161,6 +161,52 @@ def helper():
     start("helper", "pipewire", "-c", "/tmp/airplay.conf")
 
 
+def rehearse():
+    """move.py, with something that follows the chosen speaker as Music does (looks every 2 seconds)."""
+    def chosen():
+        t = subprocess.run(["pw-metadata", "0", "default.configured.audio.sink"], capture_output=True, text=True).stdout
+        return t.split('"name":')[1].split('"')[1] if '"name":' in t else None
+
+    def music():
+        plays, sound = None, None
+        while True:
+            if (n := chosen()) and n != plays:
+                if sound:
+                    sound.kill()
+                plays = n
+                sound = kids["music"] = subprocess.Popen(["pw-cat", "-p", "--raw", "--format", "s16", "--rate", "48000", "--channels", "2",
+                                                          "--target", n, "-"], stdin=open("/tmp/sound.raw"))
+            time.sleep(2)
+
+    subprocess.run(["sh", "-c", f'python3 -c "$SOUND" 2>/dev/null | head -c {192000 * 90} > /tmp/sound.raw'], env={**os.environ, "SOUND": SOUND})
+    subprocess.run(["wpctl", "set-default", str(node()[1])])
+    threading.Thread(target=music, daemon=True).start()
+    ok("it plays the normal way", bool(wait(lambda: heard(0))))
+    time.sleep(4)
+    move = subprocess.Popen(["python3", "-B", "/src/tools/airplay/move.py", SPEAKER, "20"],
+                            env={**os.environ, "TITLES": str(NOW), "ENCRYPTION": "none"})
+    time.sleep(16)
+    play_now(title="The next one", artist="Someone")
+    if part == "rehearse-broken":        # ended halfway, as when the connection is lost
+        time.sleep(2)
+        move.send_signal(1)
+    move.wait()
+    starts = [e["t"] for e in news("pbeg")]
+    ends = [e["t"] for e in news("pend")]
+    ok("normal, relay, normal", len(starts) == 3, len(starts))
+    if len(starts) == 3:
+        h = [e["t"] for e in heard(0)]
+        quiet = [round(min(x for x in h if x > s) - max(x for x in h if x < s), 1) for s in starts[1:]]
+        ok("the sound drops shortly", max(quiet) < 12, f"{quiet} s")
+        # shairport-sync tells one of its own at every start; PipeWire's comes on top of that
+        v = [sum(a <= e["t"] < b for e in news("pvol")) for a, b in zip(starts, starts[1:] + [time.time()])]
+        ok("the relay told no volume", v[1] == v[0] - 1 == v[2] - 1, v)
+        t = [e["text"] for e in news("minm")]
+        ok("the titles", t == ["Dream Ünïted 夢", "The next one"], t)
+        ok("it plays the normal way again", heard(0)[-1]["t"] > time.time() - 3)
+    ok("nothing of it left running", subprocess.run(["pgrep", "-f", "relay.py|trial.conf"], stdout=subprocess.DEVNULL).returncode == 1)
+
+
 def main():
     subprocess.run("mkdir -p /run/dbus /tmp/home; mkdir -pm 700 /tmp/run; dbus-daemon --system; avahi-daemon -D >/dev/null 2>&1",
                    shell=True)
@@ -171,18 +217,8 @@ def main():
     time.sleep(0.5)
     start("wireplumber", "wireplumber")
     play_now(title="Dream Ünïted 夢", artist="Zoë & the Test", album="Radio Pretend", position=30, duration=200)
-    if not direct and part != "rehearse":
+    if not direct:
         relay()
-    if part == "rehearse":
-        r = subprocess.run(["python3", "-B", "/src/tools/airplay/try.py", SPEAKER, str(PORT)])
-        v = {e["text"].split(",")[0] for e in news("pvol")}
-        ok("the trial ran", r.returncode == 0)
-        ok("never louder than -25", v == {"-25.00"}, v)
-        t = [e["text"] for e in news("minm")]
-        ok("the three titles", len(t) == 3, t)
-        ok("no gap", missing(0)[0] == 0)
-        ok("nothing left running", subprocess.run(["pgrep", "-f", "relay.py|trial.conf"]).returncode == 1)
-        return
     helper()
     found = wait(node)
     ok("the speaker is found", bool(found), found[0] if found else "")
@@ -191,6 +227,8 @@ def main():
     # WirePlumber must know the speaker too, or the first sound goes nowhere
     ok("WirePlumber knows it", bool(wait(lambda: "Speaker" in subprocess.run(["wpctl", "status"], capture_output=True, text=True).stdout)))
     time.sleep(2)
+    if part.startswith("rehearse"):
+        return rehearse()
     if part.endswith("busy"):
         for n in range(4):
             start(f"burn{n}", "python3", "-c", "while True: pass")
@@ -265,7 +303,7 @@ def main():
             play()
             even("playing again", 6, since)
 
-    if not direct and "relay" in kids:
+    if not direct:
         cpu = sum(map(int, Path(f"/proc/{kids['relay'].pid}/stat").read_text().split()[13:15])) / os.sysconf("SC_CLK_TCK")
         rss = next(l for l in Path(f"/proc/{kids['relay'].pid}/status").read_text().splitlines() if l.startswith("VmRSS"))
         print(f"     relay: {cpu:.1f} s of processor time, {int(rss.split()[1]) // 1024} MB", flush=True)
