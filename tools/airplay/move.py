@@ -108,14 +108,22 @@ def go_back(folder, volume):
     subprocess.run(["wpctl", "set-default", str(n[0])], timeout=5)
     # PipeWire sends its own volume at the start. The sound comes two seconds later: time to
     # put back what the receiver had
-    end, plays = time.time() + 12, False
+    end, plays, again = time.time() + 20, False, time.time() + 6
     while time.time() < end:
         if volume is not None and (v := yamaha("main/getStatus").get("volume")) is not None and v > volume:
             say(f"the receiver went to volume {v}: back to {volume}")
             yamaha(f"main/setVolume?volume={volume}")
-        if not plays and (normal() or (0, 0, ""))[2] == "running":
+        # The output runs also when nothing reaches the receiver (that happened on the Yamaha):
+        # only the receiver knows. One that says nothing of itself: the output must do
+        runs = (normal() or (0, 0, ""))[2] == "running"
+        hears = yamaha("netusb/getPlayInfo").get("playback")
+        if not plays and runs and hears in ("play", None):
             plays = True
             say("Music plays the normal way again")
+        elif not plays and runs and time.time() > again:
+            say("the receiver hears nothing: connecting again")
+            subprocess.run(["pw-cli", "send-command", str(normal()[0]), "Suspend", "{}"], stdout=subprocess.DEVNULL, timeout=5)
+            again = time.time() + 6
         time.sleep(0.15)
     if not plays:
         say("MUSIC DOES NOT PLAY AGAIN: press play in Music")
