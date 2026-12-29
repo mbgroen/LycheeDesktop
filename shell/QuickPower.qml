@@ -11,21 +11,19 @@ Column {
     property string confirm: ""
     function run(action) {
         root.done();
-        if (action.sleep) ShellState.sleepRequested();
-        else Quickshell.execDetached(action.command);
+        Quickshell.execDetached(action.command);
     }
 
     Repeater {
         model: [
-            { key: "sleep", icon: Icons.sleep, label: I18n.tr("Sleep"), sleep: true },       // at once: nothing closes
-            { key: "logout", icon: Icons.logout, label: I18n.tr("Log out"), password: true,
+            { key: "logout", icon: Icons.logout, label: I18n.tr("Log out"),
               question: I18n.tr("Log out? Open apps will be closed."), command: ["labwc", "--exit"] },
             { key: "restart", icon: Icons.restart, label: I18n.tr("Restart"),
               question: I18n.tr("Restart the computer?"), command: ["systemctl", "reboot"] },
             { key: "poweroff", icon: Icons.power, label: I18n.tr("Turn off"),
-              question: Computer.battery ? I18n.tr("Turn the computer off?") : I18n.tr("Turn the computer off? Only unplug the power after that."),
+              question: I18n.tr("Turn the computer off? Only unplug the power after that."),
               command: ["systemctl", "poweroff"] }
-        ].filter(a => (!a.password || !Computer.stick) && (!a.sleep || Computer.canSleep))   // nobody knows the password of the installer's stick
+        ]
         Column {
             id: action
             required property var modelData

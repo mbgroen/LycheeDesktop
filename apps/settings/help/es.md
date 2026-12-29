@@ -47,7 +47,7 @@ Elige la **resolución**, el **tamaño de texto y botones** y la **rotación** d
 
 Una pantalla que conectas funciona al momento, junto a las otras y con un tamaño de texto adecuado (★). Lo que cambias se **recuerda para estas pantallas**: en casa, en el trabajo y con proyector puede ser distinto. Tras un cambio se pregunta si se ve bien; sin respuesta vuelve atrás a los 15 segundos.
 
-**Super+P**, o la tecla con una pantalla en un portátil, cambia entre pantallas una junto a otra, lo mismo en todas, solo la otra pantalla y solo la del ordenador. **Organizar automáticamente** empieza de nuevo.
+**Super+P**, o la tecla con una pantalla, cambia entre pantallas una junto a otra, lo mismo en todas, solo la otra pantalla y solo la del ordenador. **Organizar automáticamente** empieza de nuevo.
 
 ## Wi-Fi y red
 <!-- pages: network -->
@@ -103,7 +103,7 @@ Ajusta la velocidad del puntero y lo rápido que debe ser el doble clic, elige e
 
 Si hay **touchpad**, tiene su propia velocidad y desplazamiento: tocar para hacer clic (dos dedos: clic derecho), tocar y arrastrar, cómo hacer clic derecho al pulsarlo, ignorarlo mientras escribes y apagarlo con un ratón conectado. Desplaza con dos dedos. Pellizcar para ampliar funciona en apps que lo admiten, como el navegador; cambiar de ventana deslizando tres o cuatro dedos no es posible.
 
-**Las teclas de brillo, sonido y multimedia** de un portátil o teclado funcionan solas y muestran brevemente lo que ha cambiado. Las multimedia controlan lo que suena, como Música o un vídeo del navegador. La tecla de modo avión apaga y enciende el Wi-Fi y el Bluetooth.
+**Las teclas de brillo, sonido y multimedia** de un teclado funcionan solas y muestran brevemente lo que ha cambiado. Las multimedia controlan lo que suena, como Música o un vídeo del navegador. La tecla de modo avión apaga y enciende el Wi-Fi y el Bluetooth.
 
 ## Atajos de teclado
 <!-- pages: shortcuts -->
@@ -144,12 +144,6 @@ Cambia tu **contraseña** y elige si el ordenador la pide al arrancar. *Pedir la
 ## Energía y bloqueo
 <!-- pages: power -->
 Elige cuándo se apaga la pantalla, cuándo se pide la contraseña y qué hace el **botón de encendido**. Mantenerlo unos segundos siempre apaga el ordenador. **Super+L** bloquea al momento.
-
-En un ordenador que puede **suspenderse** eliges también cuándo lo hace si no lo usas; mientras suena música o una película sigue despierto. *Suspender* está también en Brújula, en el panel rápido y en la ventana del botón de encendido. Siempre bloquea antes. Suspendido gasta muy poco y tus apps siguen abiertas, pero otros ordenadores no lo alcanzan.
-
-En un portátil eliges qué hace **cerrar la tapa**: suspender, bloquear o nada. Con otra pantalla conectada el ordenador sigue en ella y la del portátil se apaga, salvo que elijas *Igual que sin ella*.
-
-Con **batería** la página empieza con su carga, cuánto dura y el **modo de energía**: *Ahorro de energía* alarga la batería, *Rendimiento* es más rápido. La barra superior también muestra la batería y en el panel rápido puedes cambiar el modo. Se avisa al 20 %, 10 % y 5 %; los dos últimos llegan también con **No molestar**. Para quitar los avisos, desactiva *Batería* en Notificaciones.
 
 Un ordenador sin monitor usado por VNC no tiene nada que apagar: su pantalla queda encendida y aun así se bloquea a la hora elegida.
 

@@ -152,7 +152,7 @@ class Boot(QObject):
     def _read_disks(self):
         runs = next((disk_title(dev) for dev in read_devices() if dev["system"]), "")
         self._state = {"startedFrom": kind_name(self._started_from()),
-                       "runsFrom": runs or (kind_name("live") if Path("/run/live/medium").is_dir() else "")}
+                       "runsFrom": runs}
 
     # -- the helper --------------------------------------------------------------
     def _helper(self, key, args, finished):

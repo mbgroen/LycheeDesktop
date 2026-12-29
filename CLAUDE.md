@@ -4,14 +4,13 @@ A desktop for Raspberry Pi OS Lite: a Quickshell shell (`shell/`, QML), labwc
 session files and root helpers (`session/`), and PySide6 + QML apps (`apps/`:
 settings, music, market, backup, drives, pilab, setup, greeter; shared parts in `apps/common`).
 The design is in `docs/technical-design.md`; read only the section you need.
-"Backlog item N" (or "PC3") is in `docs/backlog.md`: three lists, Shared, Raspberry Pi and PC (AMD64, planned). When merged, move the item to Done there.
+"Backlog item N" is in `docs/backlog.md`. When merged, move the item to Done there.
 
 ## Working
 - Follow `docs/workflow.md`: a `feature/…` or `fix/…` branch from `develop`,
   a pull request to `develop` (squash). `main` builds the package on push.
-- Pi and PC are one project: no separate branch, one version number. Test a change on the computers of
-  its list (`docs/workflow.md`, Raspberry Pi and PC). New code asks what the computer has (battery,
-  GPIO pins), never which model or processor: `apps/common/hardware.py` (`computer()` in Python, `Computer` in the
+- Lychee is for the Raspberry Pi only. Code asks what the computer has (GPIO pins, a fan, a backlight, a touchpad), never
+  which model: `apps/common/hardware.py` (`computer()` in Python, `Computer` in the
   shell, `computer.has` in Settings, `needs` for a page). Design: `docs/technical-design.md` §2.1.
 - Every Lychee app, also one still to be made, supports all the languages of Lychee (the ones in
   `shell/i18n`, and English): its interface texts (`apps/<app>/i18n`), its help (`apps/<app>/help/<language>.md`)
@@ -46,6 +45,7 @@ the design language only when the user asks, and then everywhere.
 - Calm windows: always `AppWindow` (`apps/common/qml`), with four round corners; the name of the app only in the title bar, never
   as a heading in the window; the title bar runs from the soft theme colour into the window;
   a list on the left lies on the window and only the page is a card.
+- Whatever scrolls has `Basic.ScrollBar.vertical: ScrollLine { flick: … }` (`apps/common/qml`; import Controls `as Basic`, or it hides our own `Switch`): always in sight while there is more.
 - Details: `docs/technical-design.md` §3.6 Themes. Reuse the shared parts there
   and in `apps/common/qml` before drawing a new one.
 
@@ -67,7 +67,7 @@ A feature is not finished until its documentation is, in the same pull request:
 - Root helpers: `session/lychee-*` (Python or sh), installed to
   `/usr/libexec/lychee`; a new helper goes in the list in `packaging/build.sh`.
   Their sudo rules are `session/<helper>.sudoers` (all joined into one file).
-  What only a Pi needs is listed in `packaging/pi.files` and goes in the package `lychee-pi`; for a PC `pc.files` and `lychee-pc`.
+  What only a Pi needs is listed in `packaging/pi.files` and goes in the package `lychee-pi`.
   A helper checks every value itself. Never add a password-free sudo rule
   that lets someone become root or an administrator (see `lychee-users`).
 - Apps run a helper through `run_helper` in `apps/common/lychee_app.py`.
@@ -87,15 +87,14 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/settings-nav-test.sh` checks that every Settings page and piece can be reached by mouse,
   keyboard, name and search (15 seconds).
 - `tools/hardware-test.py` tests what is found out about the computer (on this Mac); `tools/hardware-shell-test.sh`
-  the Dock and quick panel on pretend computers. `LYCHEE_COMPUTER=laptop` (pi5, pi4, pi3, pc) pretends, in the shell and apps.
+  the Dock and quick panel on a pretend Pi 4. `LYCHEE_COMPUTER=pi4` (pi5, pi5-display, pi3, other) pretends, in the shell and apps.
 - `tools/settings-shot.sh <page>` screenshots a Settings page off-screen and
   prints only errors and the picture's path (in `shots/`, not committed).
 - `tools/look.sh [part…]` pictures almost every screen at once off-screen (light, dark, large letters, German, small screen; `shots/look/sheet.png`)
   and prints the QML warnings; `tools/measure.sh [commit]` compares fluidity, rest and memory with `develop` on the graphics chip of the Pi.
 - `tools/drives-test.sh` tests ejecting, renaming and formatting with the real UDisks on a file that acts as a drive, in a container on this
   Mac (Docker must run; `… real` on the Pi, `… disk <model> <GB>` erases a real, empty USB disk there; sudo: Terminal tab); `tools/drives-pages-test.sh` uses the app Drives with pretend disks, off-screen.
-- `tools/copy-test.sh [pi|pc|start|refuse]` tests copying the system on files that act as disks, in containers on this Mac (Docker must run; `start`:
-  in a virtual machine with Secure Boot); `… real` on the Pi, `… disk <model>` really copies the Pi to a USB disk and erases that (sudo: Terminal tab). `tools/boot-pages-test.sh` clicks through the app Backup
+- `tools/copy-test.sh` tests copying the system on files that act as disks, in a container on this Mac (Docker must run); `… real` on the Pi, `… disk <model>` really copies the Pi to a USB disk and erases that (sudo: Terminal tab). `tools/boot-pages-test.sh` clicks through the app Backup
   and Settings → Startup and speed with a pretend sudo; `tools/bootconfig-test.py` tests config.txt on this Mac.
 - `tools/panel-test.sh` uses the Dock and the quick panel with a pretend mouse and keyboard, off-screen, on a normal and a small screen (under a minute).
 - `tools/accessibility-test.sh [part…]` tests Accessibility off-screen (`motion`: *Less motion*); `… slow` tests slow keys
@@ -108,7 +107,7 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/share-test.sh` tests sharing folders with the real Samba and a test person
   (asks for the sudo password: run it in a Terminal tab).
 - `tools/firewall-test.sh [basic|switches|outside|others]` tests the firewall in containers of its own on this Mac (Docker must run; half a minute, no password).
-- `tools/firewall-real.sh` tests the installed firewall on the Pi (`ON=pc`: the PC) from this Mac, with SSH and VNC connected, and leaves it as it was; `… look` only looks (after a restart).
+- `tools/firewall-real.sh` tests the installed firewall on the Pi from this Mac, with SSH and VNC connected, and leaves it as it was; `… look` only looks (after a restart).
 - `tools/wifi-test.sh` tests choosing a Wi-Fi network in Settings off-screen with a pretend NetworkManager (`tools/wifi/nm.py`), so the Pi stays connected, and `session/lychee-wifi-join` of the first start (a minute).
 - `tools/vpn-test.sh [files|keys|wireguard|openvpn|page|install]` tests VPN connections in containers of its own on this Mac, with a WireGuard
   and an OpenVPN server (Docker must run; a minute, no password). `LYCHEE_VPN=Name` pretends one in the top bar.
@@ -134,14 +133,11 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/files-test.sh` tests Files (Nemo) off-screen (half a minute); where Nemo is not installed it is unpacked for the test. Keys in it with `wtype` are untested: let the user try them.
 - `tools/app-icons-test.sh` installs a pretend app while the shell runs, off-screen on the Pi: its icon must show at once.
 - `tools/terminal-test.py` tests the colours of the Terminal and the Chromium look of a new profile (this Mac); `tools/look.sh fc…` pictures Files, Chromium and the Terminal.
-- `tools/keys-test.sh` tests the laptop keys and touchpad settings off-screen (`ON=docker`: also the key bindings, with `wtype`).
-- `tools/windows-test.sh [snap|desktop]` tests the shortcuts for windows (halves, quarters, Show the desktop) off-screen, the same on labwc 0.8.3 (`ON=pc` or
-  `ON=docker`) and 0.20 (the Pi, which borrows `wtype` from the container: Docker must run).
+- `tools/keys-test.sh` tests the media keys and touchpad settings off-screen (`ON=docker`: also the key bindings, with `wtype`).
+- `tools/windows-test.sh [snap|desktop]` tests the shortcuts for windows (halves, quarters, Show the desktop) off-screen, the same on labwc 0.8.3 (`ON=docker`) and 0.20 (the Pi, which borrows `wtype` from the container: Docker must run).
 - `tools/formats-test.sh` pictures the clock (24/12 hours) and first day of the week everywhere, off-screen.
 - `tools/login-test.sh` uses the login screen (one, three and many people, light and dark) and Setup off-screen, with pretend
   keys and clicks (a minute; pictures in `shots/login/`). Both and the lock screen in `tools/look.sh`: `setup-small`, `de-login-small-big`, `lock-hc`…
-- `tools/sleep-test.sh [part…]` tests sleep and the lid off-screen with a pretend logind and UPower (a minute); real sleep by hand,
-  followed by `ON=pc tools/sleep-real.sh start` and `show`; `… alarm` sleeps and wakes by itself (sudo: Terminal tab).
 - `tools/screens-test.py` tests choosing and keeping the arrangement of screens (`apps/common/screens.py`) on this Mac; `ON=docker tools/screens-test.sh [part…]`
   plugs pretend screens in and out of labwc. Docker's default 64 MB of shared memory crashes labwc with several screens; `tools/docker.sh` gives 1 GB.
 - `ON=docker tools/<test>` runs an off-screen test in a container on this Mac (`tools/docker.sh start` first), when the Pi is in use; `DOCKER_PORT=2223` before both: a container of your own.
@@ -154,22 +150,6 @@ A feature is not finished until its documentation is, in the same pull request:
   a Terminal tab with `run_in_terminal` and let the user type it there.
 - A new SSH host key usually means a fresh install; ask before accepting it.
 - Check QML with `qmllint <file>` (exit 0) and Python with `python3 -m py_compile`.
-
-## Testing on a PC (`docs/testing-on-the-pc.md`)
-- `ON=pc tools/<script>` runs a tool on the test PC of `tools/pc.env` (not committed; copy it into a new worktree).
-- `ON=pc tools/package.sh && ON=pc tools/install-test.sh` builds and installs the packages there (sudo: Terminal tab).
-- `tools/pc-settings-test.sh` tests the system settings and VNC for real on the PC (restarts its desktop three times; sudo: Terminal tab);
-  `tools/pcconfig-test.py` the same helper (`session/lychee-config`, the Debian way of `raspi-config nonint`) on this Mac.
-- `tools/pc-hardware-test.sh` checks drivers, firmware, 3D, Wi-Fi, Bluetooth and sound of the test PC, and starting without a working
-  graphics chip (`session/lychee-graphics`), in half a minute; `… log` also the log of the kernel (sudo: Terminal tab).
-- `tools/pc-package-test.sh` tests the installer and `lychee-pc` on a bare Debian in Docker (a minute; `real` installs everything, long);
-  `tools/netmove-test.py` tests moving the network to NetworkManager, on this Mac.
-- The USB stick for PCs is in `installer/` (design: §5.5), built by `tools/build-iso.sh`. `.github/workflows/iso.yml` builds it and
-  installs it in virtual machines (`tools/iso-test.py`) for a pull request that changes it and for a release; its screenshots are downloads of the run.
-  A push cancels a run that is still busy. A new page or file of the stick only: `installer/live`, which `lychee-installed` removes again.
-- `tools/installer-pages-test.sh` pictures the first page, a question and the slides of the installer in Dutch, in a container on this Mac (Docker must run; half a minute, the first time about 400 MB; `shots/installer/`).
-- `tools/restart-test.py` restarts the stick many times in a virtual machine (Linux with KVM, so on GitHub) and looks what a slow restart waits for.
-- `tools/boot-look.sh` makes the pictures and fonts of the start menu and start picture of a PC (`boot/`, in Docker) after a change of the logo or landscape.
 
 ## Saving tokens
 - Send command output through `tail`, `grep` or `head`; send noisy logs

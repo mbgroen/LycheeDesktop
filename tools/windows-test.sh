@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Tests the shortcuts for windows (halves, quarters, Show the desktop) and pictures the title
 # bars and the list of Alt+Tab, off-screen: its own copy of the code, headless labwc, D-Bus
-# session, HOME and runtime folder. Meant for both labwc versions: ON=docker (or ON=pc) has the
+# session, HOME and runtime folder. Meant for both labwc versions: ON=docker has the
 # 0.8.3 of Debian, the Pi 0.20. The Pi has no wtype: it borrows the one of the container
 # (tools/docker.sh start). Pictures go to shots/windows-*.png. A minute.
 #

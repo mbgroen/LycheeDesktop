@@ -59,7 +59,7 @@ Singleton {
         pending.restart();
     }
 
-    // A brightness key (LaptopKeys.qml): one step up (1) or down (-1). On many laptops the
+    // A brightness key (MediaKeys.qml): one step up (1) or down (-1). Sometimes the
     // computer itself has already changed the brightness when the key gets here (Linux does
     // for an "acpi_video" backlight): then only tell, or one press would be two steps.
     signal stepped()

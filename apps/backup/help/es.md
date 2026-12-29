@@ -16,8 +16,7 @@ Copia todo a otro disco del que el ordenador puede arrancar: el sistema, tus apl
 - Elige el disco. La marca, el tamaño y lo que contiene ahora ayudan a acertar. **Se borra todo lo que tiene**, por eso se pide tu contraseña.
 - No se puede elegir un disco demasiado pequeño ni uno que usa el sistema.
 - Puedes seguir trabajando mientras copia. Si lo detienes, no se puede arrancar de ese disco.
-- *Raspberry Pi*: la copia puede ir a un SSD, una unidad USB o una tarjeta de memoria. En Ajustes → Arranque y velocidad eliges qué prueba primero.
-- *PC o portátil*: elige el disco en el menú de arranque del propio ordenador, a menudo con F12, F11, F8 o Esc. La copia no cambia el orden de arranque del ordenador.
+- La copia puede ir a un SSD, una unidad USB o una tarjeta de memoria. En Ajustes → Arranque y velocidad eliges qué prueba primero.
 - El disco viejo y el nuevo pueden seguir conectados a la vez.
 
 ## Un ordenador o dos
@@ -25,12 +24,3 @@ Copia todo a otro disco del que el ordenador puede arrancar: el sistema, tus apl
 - **Un segundo**: la copia recibe una identidad nueva en la red y claves SSH nuevas. Las conexiones VPN se conservan pero no se inician solas, porque una clave suele servir para un ordenador a la vez. Ponle otro nombre al segundo ordenador en Ajustes → Wi-Fi y red.
 
 El cortafuegos es igual en ambos. Si el ordenador olvida los cambios en cada reinicio (Ajustes → Arranque y velocidad), desactívalo antes de copiar.
-
-## Qué no se puede copiar
-Se comprueba antes de borrar nada. En un PC no se puede copiar un sistema
-
-- que arranca con una BIOS antigua en vez de UEFI;
-- en un disco cifrado, o dividido con LVM o RAID;
-- que comparte el disco con otras particiones, como Windows, o que tiene las carpetas personales en una partición propia.
-
-La memoria de intercambio (swap) pasa a ser un archivo en la copia. Tampoco se puede copiar el sistema de la memoria USB o el DVD del instalador: instálalo primero.

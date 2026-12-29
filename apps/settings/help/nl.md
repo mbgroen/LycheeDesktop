@@ -47,7 +47,7 @@ Kies voor elk scherm de **resolutie**, de **grootte van tekst en knoppen** en de
 
 Een scherm dat je aansluit werkt meteen, naast de andere en met tekst van een passende grootte (★). Wat je wijzigt, wordt **onthouden voor deze schermen**: thuis, op het werk en met een beamer kan het anders zijn. Na een wijziging wordt gevraagd of het beeld goed is; zonder antwoord wordt het na 15 seconden weer zoals het was.
 
-**Super+P**, of de toets met een scherm op een laptop, wisselt tussen de schermen naast elkaar, hetzelfde op elk scherm, alleen het andere scherm en alleen het eigen scherm. **Automatisch indelen** begint opnieuw.
+**Super+P**, of de toets met een scherm, wisselt tussen de schermen naast elkaar, hetzelfde op elk scherm, alleen het andere scherm en alleen het eigen scherm. **Automatisch indelen** begint opnieuw.
 
 ## Wifi en netwerk
 <!-- pages: network -->
@@ -103,7 +103,7 @@ Stel in hoe snel de aanwijzer beweegt en hoe snel je moet dubbelklikken, kies na
 
 Is er een **touchpad**, dan heeft die een eigen snelheid en scrolrichting: tikken om te klikken (twee vingers: rechtsklikken), tikken en slepen, hoe je rechtsklikt door hem in te drukken, negeren tijdens het typen, en uitzetten zolang er een muis is aangesloten. Scrollen doe je met twee vingers. Knijpen om te zoomen werkt in apps die dat kunnen, zoals de browser; vegen met drie of vier vingers om van venster te wisselen kan niet.
 
-**Toetsen voor helderheid, geluid en media** op een laptop of toetsenbord werken vanzelf en laten even zien wat er veranderde. De mediatoetsen bedienen wat er speelt, zoals Muziek of een video in de browser. De toets voor de vliegtuigstand zet wifi en Bluetooth uit en weer aan.
+**Toetsen voor helderheid, geluid en media** op een toetsenbord werken vanzelf en laten even zien wat er veranderde. De mediatoetsen bedienen wat er speelt, zoals Muziek of een video in de browser. De toets voor de vliegtuigstand zet wifi en Bluetooth uit en weer aan.
 
 ## Sneltoetsen
 <!-- pages: shortcuts -->
@@ -144,12 +144,6 @@ Wijzig je **wachtwoord** en kies of de computer erom vraagt bij het starten. Met
 ## Aan/uit en vergrendelen
 <!-- pages: power -->
 Kies na hoeveel tijd het scherm uitgaat, wanneer om je wachtwoord wordt gevraagd en wat de **aan/uit-knop** doet. De knop een paar seconden ingedrukt houden zet de computer altijd uit. **Super+L** vergrendelt het scherm meteen.
-
-Op een computer die een **slaapstand** heeft kies je ook na hoeveel tijd hij gaat slapen als je hem niet gebruikt; zolang er muziek of een film speelt blijft hij wakker. *Slaapstand* staat ook in Compass, het snelpaneel en het venster van de aan/uit-knop. Hij vergrendelt altijd eerst. In de slaapstand gebruikt hij heel weinig stroom en blijven je apps open, maar andere computers kunnen hem niet bereiken.
-
-Op een laptop kies je wat er gebeurt als je **de klep sluit**: slapen, vergrendelen of niets. Is er een ander scherm aangesloten, dan gaat de computer daarop door en gaat het eigen scherm van de laptop uit, tenzij je *Hetzelfde als zonder* kiest.
-
-Met een **accu** begint de pagina met hoe vol die is en hoe lang je nog kunt, en de **energiestand**: met *Energie besparen* gaat de accu langer mee, *Prestaties* is sneller. Ook de bovenbalk toont de accu, en in het snelpaneel kun je de stand wijzigen. Je wordt gewaarschuwd bij 20%, 10% en 5%; de laatste twee komen ook als **Niet storen** aanstaat. Wil je geen waarschuwingen, zet dan *Accu* uit bij Meldingen.
 
 Bij een computer zonder beeldscherm, die je via VNC gebruikt, valt er niets uit te zetten: het scherm blijft aan en vergrendelt wel op het gekozen moment.
 

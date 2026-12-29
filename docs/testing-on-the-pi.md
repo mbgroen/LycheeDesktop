@@ -1,6 +1,5 @@
 # Testing on the Pi
 
-The same tools work on a test PC with `ON=pc` in front ([Testing on a PC](testing-on-the-pc.md#the-tools-on-a-pc)).
 
 Lychee Desktop is tested on a Pi with a **fresh Raspberry Pi OS Lite** (trixie, 64-bit), so nothing works by accident because it was already installed. You can look at it in two ways:
 
@@ -70,8 +69,7 @@ You see the test window on the Pi's screen, or over VNC.
 | Settings: every page, and every piece of a page with a name of its own (`--firewall`), by mouse, keyboard, name and search, with pictures of the overview | `tools/settings-nav-test.sh` |
 | The login screen with one, three and many people, light and dark: keys, clicks, who logged in last, what a screen reader gets; and Setup from the first to the last step with the keyboard, on normal and small screens with large letters, off-screen (a minute) | `tools/login-test.sh` |
 | Notifications, lock screen, idle and power button, off-screen | `tools/power-test.sh` |
-| Sleep and the lid, with a pretend logind and UPower: every way to sleep, that the lock screen shows first, the lid with and without another screen, off-screen (a minute; or only the parts you name) | `tools/sleep-test.sh` |
-| External screens, off-screen: labwc plugs pretend screens in and out, with the windows, the lid, the lock screen, Super+P, Settings and the login screen (a minute and a half; or only the parts you name). Needs `wtype`: `ON=docker` has it, or take it along with `WTYPE=<file>` | `tools/screens-test.sh` |
+| More screens, off-screen: labwc plugs pretend screens in and out, with the windows, the lock screen, Super+P, Settings and the login screen (a minute and a half; or only the parts you name). Needs `wtype`: `ON=docker` has it, or take it along with `WTYPE=<file>` | `tools/screens-test.sh` |
 | Which arrangement and scale is chosen and kept, with pretend monitors, on this Mac | `tools/screens-test.py` |
 | A screen that was turned off always comes back; a virtual one (no monitor) stays on, off-screen | `tools/blank-test.sh` |
 | The Wastebasket on the desktop and in the Dock shows when it is full, off-screen | `tools/wastebasket-test.sh` |
@@ -79,8 +77,8 @@ You see the test window on the Pi's screen, or over VNC.
 | The colours of the Terminal and the look of a new Chromium profile, on any computer | `tools/terminal-test.py` |
 | Mail starts at someone's first login and later ones (the keyring is there), off-screen | `tools/keyring-test.sh` |
 | Dragging desktop icons to places of their own, with a pretend mouse, off-screen | `tools/desktop-icons-test.sh` |
-| The keys of a laptop (brightness, sound, media, flight mode) and the touchpad settings, off-screen with a pretend screen and player; the key bindings only with `wtype` (`ON=docker` has it). Real keys and touchpad by hand | `tools/keys-test.sh` |
-| The shortcuts for windows (halves, quarters, *Show the desktop*) and pictures of the title bars and the list of Alt+Tab, off-screen; the same answers are wanted from labwc 0.20 and 0.8.3 (`ON=pc` or `ON=docker`). On the Pi it needs Docker on the Mac, for `wtype` (a minute) | `tools/windows-test.sh` |
+| The media keys of a keyboard (brightness, sound, media, flight mode) and the touchpad settings, off-screen with a pretend screen and player; the key bindings only with `wtype` (`ON=docker` has it). Real keys and touchpad by hand | `tools/keys-test.sh` |
+| The shortcuts for windows (halves, quarters, *Show the desktop*) and pictures of the title bars and the list of Alt+Tab, off-screen; the same answers are wanted from labwc 0.20 and 0.8.3 (`ON=docker`). On the Pi it needs Docker on the Mac, for `wtype` (a minute) | `tools/windows-test.sh` |
 | Almost every screen at once, off-screen, to look at a change of the look: light, dark, large letters, German, a small screen (`SMALL=800x480`: a smaller one); Setup, login and lock also in high contrast (`setup-hc`, `lock-small-big`…); `tools/look.sh` alone names the parts | `tools/look.sh l1 dark1` |
 | Music, Pi Lab and the calendar with the keyboard only, off-screen; pictures of My music in `shots/`. The calendar needs `wtype` (borrowed from the container of `tools/docker.sh`) | `tools/keyboard-test.sh` |
 | Whether this code is as fluid and light as `develop` (or another commit): frames, rest and memory, on the graphics chip | `tools/measure.sh` |
@@ -92,12 +90,12 @@ You see the test window on the Pi's screen, or over VNC.
 | The helper of the home folder backup on a file that acts as a disk, in a container on the Mac (Docker must run) | `tools/backup-helper-test.sh` |
 | Formatting and renaming on a real USB disk, with ext4, FAT32 and exFAT. **It erases that disk**, and only starts when the model and size are right and there is no file on it (asks for the sudo password) | `tools/drives-test.sh disk <model> <GB>` |
 | The app Drives, used with a pretend mouse and keyboard and pretend disks, off-screen; also dark, with the largest text and in other languages | `tools/drives-pages-test.sh` |
-| Copying the system, on files that act as disks: the way of a Pi and of a PC, what is refused, and starting the copy with Secure Boot. In containers on the Mac (Docker must run), or the way of a Pi on the Pi itself (asks for the sudo password) | `tools/copy-test.sh`, `tools/copy-test.sh real` |
+| Copying the system, on files that act as disks, and what is refused. In a container on the Mac (Docker must run), or on the Pi itself (asks for the sudo password) | `tools/copy-test.sh`, `tools/copy-test.sh real` |
 | The app Backup (also without a disk) and the page Startup and speed, clicked through with a pretend `sudo` | `tools/boot-pages-test.sh` |
 | Forgetting changes at restart (overlay file system), with the real `raspi-config` on pretend files, and its page; no restart | `tools/overlay-test.sh` |
 | The same for real: restarts the Pi twice, which forgets what is saved in between (asks for the sudo password) | `tools/overlay-restart-test.sh on`, then `off` |
 | What is found out about the computer (runs on any computer, no Pi needed) | `tools/hardware-test.py` |
-| The Dock and quick panel show only what the computer has, on this Pi, a pretend Pi 4, laptop and PC, off-screen; the battery, its warning and the power profiles with pretend ones | `tools/hardware-shell-test.sh` |
+| The Dock and quick panel show only what the computer has, on this Pi and a pretend Pi 4, off-screen | `tools/hardware-shell-test.sh` |
 | The Dock and the quick panel with a pretend mouse and keyboard, off-screen: the search button, Tab, Escape, one step deeper and back, what a screen reader hears, and that the panel stays above the Dock, also on a small screen | `tools/panel-test.sh` |
 | Choosing a Wi-Fi network in Settings, off-screen with a pretend NetworkManager: a wrong and a right password, known, open and hidden networks, trouble, the keyboard, what a screen reader hears. The Pi keeps its own connection | `tools/wifi-test.sh` |
 | `config.txt` and rotation (runs on any computer, no Pi needed) | `tools/bootconfig-test.py` |
@@ -154,10 +152,10 @@ The **brightness** slider only shows with a screen whose backlight the Pi contro
 
 ## Another computer
 
-`LYCHEE_COMPUTER=laptop` (or `pi5`, `pi4`, `pi3`, `pc`) lets the shell and the apps think they run on that computer, to see what they hide. The root helpers do not listen to it. From a terminal on the Pi:
+`LYCHEE_COMPUTER=pi4` (or `pi5`, `pi5-display`, `pi3`, `other`) lets the shell and the apps think they run on that computer, to see what they hide. The root helpers do not listen to it. From a terminal on the Pi:
 
 ```bash
-LYCHEE_COMPUTER=laptop python3 ~/lychee/apps/settings/settings.py
+LYCHEE_COMPUTER=pi4 python3 ~/lychee/apps/settings/settings.py
 ```
 
 ## Another language
@@ -199,14 +197,14 @@ In the quick panel, click the line about the computer and then **Remote access**
 - SSH and VNC are turned on and off with `raspi-config`, through the helper `lychee-access` (sudo without a password, only for these four choices).
 - Turning one off asks first: whoever is connected over SSH or VNC at that moment is disconnected. **Careful:** do not turn VNC off while you test over VNC.
 - The firewall is in Settings → Access from outside, through the helper `lychee-firewall`. `tools/firewall-test.sh` tests it in Docker on the Mac (half a minute, no password, nothing on the Pi changes). `tools/firewall-real.sh` tests the installed package on the Pi from the Mac, with SSH and VNC connected (half a minute, no password); after a restart, `tools/firewall-real.sh look`. By hand: open a shared folder, play on an AirPlay speaker and look for a printer. See the rules with `sudo nft list table inet lychee`; locked out? `sudo /usr/libexec/lychee/lychee-firewall off` on the Pi itself.
-- Wi-Fi networks nearby are in Settings → Wi-Fi and network. By hand, at the screen of a Pi or PC (not over SSH or VNC, since you lose the connection): join a network with a wrong password first, then with the right one, and look that the network is not under *Known Wi-Fi networks* after the wrong one.
-- VPN connections are in Settings → VPN, through NetworkManager and the helper `lychee-vpn`. `tools/vpn-test.sh` tests them in Docker on the Mac with a WireGuard and an OpenVPN server of its own (a minute, no password, nothing on the Pi changes). By hand on the Pi or PC: add the file of a real provider, connect, look at a website that shows your address and one that tests for DNS leaks, let the computer sleep or change Wi-Fi with the VPN on, and disconnect. **Careful:** over SSH or VNC from outside your own network, a VPN that takes all traffic ends your connection.
+- Wi-Fi networks nearby are in Settings → Wi-Fi and network. By hand, at the screen of the Pi (not over SSH or VNC, since you lose the connection): join a network with a wrong password first, then with the right one, and look that the network is not under *Known Wi-Fi networks* after the wrong one.
+- VPN connections are in Settings → VPN, through NetworkManager and the helper `lychee-vpn`. `tools/vpn-test.sh` tests them in Docker on the Mac with a WireGuard and an OpenVPN server of its own (a minute, no password, nothing on the Pi changes). By hand on the Pi: add the file of a real provider, connect, look at a website that shows your address and one that tests for DNS leaks, change Wi-Fi with the VPN on, and disconnect. **Careful:** over SSH or VNC from outside your own network, a VPN that takes all traffic ends your connection.
 - Raspberry Pi Connect is turned on with `rpi-connect on`. If you are not signed in yet, "Sign in in the browser…" opens the sign-in page.
 - The QR code is made with `qrencode`.
 
 ## Market
 
-Market installs and removes software through the root helper `lychee-packages` (sudo without a password, only for its own commands). It never removes `lychee-desktop`, `lychee-pi` or `lychee-pc`. Try what a removal would do without doing it:
+Market installs and removes software through the root helper `lychee-packages` (sudo without a password, only for its own commands). It never removes `lychee-desktop` or `lychee-pi`. Try what a removal would do without doing it:
 
 ```bash
 apt-get -s remove <package>       # a dry run: shows what would be removed
@@ -273,3 +271,7 @@ qs -p "$(cat ~/.cache/lychee/dir)/shell" ipc call theme set Kiwi
 ```
 
 The login screen can be tried in a window (`apps/greeter/greeter.py --demo`, the password is `demo`).
+
+## More screens by hand
+
+With a real monitor or projector on the second HDMI port: plug it in while the desktop runs (it comes to the right, with text of a fitting size), arrange the two in Settings → Screens, unplug it (its windows come over) and plug it in again (the arrangement is back). Press **Super+P** a few times, lock the screen with both connected, and restart with both.

@@ -47,7 +47,7 @@ Choisissez la **résolution**, la **taille du texte et des boutons** et la **rot
 
 Un écran branché fonctionne aussitôt, à côté des autres et avec une taille de texte adaptée (★). Vos réglages sont **mémorisés pour ces écrans** : à la maison, au travail et avec un projecteur, cela peut différer. Après un changement, on vous demande si l’image est bonne ; sans réponse, retour après 15 secondes.
 
-**Super+P**, ou la touche écran d’un portable, passe entre écrans côte à côte, le même partout, l’autre écran seul et celui de l’ordinateur seul. **Disposer automatiquement** repart de zéro.
+**Super+P**, ou la touche écran, passe entre écrans côte à côte, le même partout, l’autre écran seul et celui de l’ordinateur seul. **Disposer automatiquement** repart de zéro.
 
 ## Wi-Fi et réseau
 <!-- pages: network -->
@@ -103,7 +103,7 @@ Réglez la vitesse du pointeur et du double-clic, choisissez le défilement natu
 
 S’il y a un **pavé tactile**, il a sa vitesse et son défilement : toucher pour cliquer (deux doigts : clic droit), toucher et glisser, comment faire un clic droit en appuyant, l’ignorer pendant la saisie et le couper quand une souris est branchée. Défilez à deux doigts. Le zoom par pincement fonctionne dans les applis qui le gèrent, comme le navigateur ; changer de fenêtre à trois ou quatre doigts n’est pas possible.
 
-**Les touches de luminosité, son et média** d’un portable ou clavier fonctionnent seules et montrent brièvement ce qui change. Les touches média commandent ce qui joue, comme Musique ou une vidéo du navigateur. La touche mode avion coupe et réactive Wi-Fi et Bluetooth.
+**Les touches de luminosité, son et média** d’un clavier fonctionnent seules et montrent brièvement ce qui change. Les touches média commandent ce qui joue, comme Musique ou une vidéo du navigateur. La touche mode avion coupe et réactive Wi-Fi et Bluetooth.
 
 ## Raccourcis clavier
 <!-- pages: shortcuts -->
@@ -144,12 +144,6 @@ Changez votre **mot de passe** et choisissez si l’ordinateur le demande au dé
 ## Alimentation et verrouillage
 <!-- pages: power -->
 Choisissez après combien de temps l’écran s’éteint, quand le mot de passe est demandé et ce que fait le **Bouton d’alimentation**. Le maintenir quelques secondes éteint toujours l’ordinateur. **Super+L** verrouille aussitôt.
-
-Sur un ordinateur qui peut se mettre en **veille**, choisissez aussi après combien de temps d’inactivité ; pendant la musique ou un film, il reste éveillé. *Veille* est aussi dans Boussole, le panneau rapide et la fenêtre du bouton. Il se verrouille toujours d’abord. En veille, il consomme très peu et vos applis restent ouvertes, mais les autres ne peuvent pas l’atteindre.
-
-Sur un portable, choisissez ce que fait **la fermeture du capot** : veille, verrouillage ou rien. Avec un autre écran, l’ordinateur continue dessus et l’écran du portable s’éteint, sauf avec *Comme sans*.
-
-Avec une **batterie**, la page commence par sa charge, son autonomie et le **Mode d’énergie** : *Économie d’énergie* prolonge la batterie, *Performances* est plus rapide. La barre du haut montre aussi la batterie et le panneau rapide change de mode. Vous êtes prévenu à 20 %, 10 % et 5 % ; les deux derniers aussi avec **Ne pas déranger**. Pour arrêter les alertes, désactivez *Batterie* dans Notifications.
 
 Un ordinateur sans écran utilisé par VNC n’a rien à éteindre : son écran reste allumé et se verrouille tout de même à l’heure choisie.
 

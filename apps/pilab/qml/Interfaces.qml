@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls.Basic as Basic
 import "../../common/qml"
 
 // Page 2 of Pi Lab: switch I²C, SPI, serial and 1-Wire on or off (left),
@@ -65,6 +66,8 @@ Item {
         }
 
         Flickable {
+            id: foundFlick
+            Basic.ScrollBar.vertical: ScrollLine { flick: foundFlick; gap: 4 }
             anchors.top: title.bottom
             anchors.topMargin: 12
             anchors.left: parent.left

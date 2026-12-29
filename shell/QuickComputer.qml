@@ -1,6 +1,6 @@
 import QtQuick
 
-// The page "This computer" of the quick panel: what is wrong with advice, the battery and
+// The page "This computer" of the quick panel: what is wrong with advice, and
 // the power mode, the measurements, and the way to Remote access.
 Column {
     id: root
@@ -40,8 +40,6 @@ Column {
             }
         }
     }
-
-    BatteryCard { visible: Battery.available; width: parent.width }
 
     // The measurements: only what this computer can tell
     Rectangle {

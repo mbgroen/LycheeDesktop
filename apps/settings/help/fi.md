@@ -47,7 +47,7 @@ Valitse jokaisen näytön **tarkkuus**, **tekstin ja painikkeiden koko** ja **ki
 
 Liitetty näyttö toimii heti, muiden vieressä ja sopivalla tekstikoolla (★). Asetukset muistetaan **näille näytöille**: kotona, töissä ja projektorin kanssa ne voivat olla erilaiset. Muutoksen jälkeen kysytään, onko kuva hyvä; ilman vastausta palataan 15 sekunnin kuluttua.
 
-**Super+P** tai kannettavan näyttönäppäin vaihtaa: näytöt vierekkäin, sama kaikkialla, vain toinen näyttö, vain oma. **Järjestä automaattisesti** aloittaa alusta.
+**Super+P** tai näyttönäppäin vaihtaa: näytöt vierekkäin, sama kaikkialla, vain toinen näyttö, vain oma. **Järjestä automaattisesti** aloittaa alusta.
 
 ## Wi-Fi ja verkko
 <!-- pages: network -->
@@ -103,7 +103,7 @@ Säädä osoittimen ja kaksoisnapsautuksen nopeus, luonnollinen vieritys (kuin p
 
 **Kosketuslevyllä** on oma nopeus ja vieritys: napauta napsauttaaksesi (kaksi sormea: oikea), napauta ja vedä, oikean napsautuksen tapa painettaessa, ohita kirjoittaessa ja pois hiiren ollessa liitetty. Vieritä kahdella sormella. Nipistyszoomaus toimii sitä tukevissa sovelluksissa, kuten selaimessa; ikkunoiden vaihtaminen kolmella tai neljällä sormella ei onnistu.
 
-Kannettavan tai näppäimistön **kirkkaus-, ääni- ja medianäppäimet** toimivat itsestään ja näyttävät hetken muutoksen. Medianäppäimet ohjaavat soivaa, kuten Musiikkia tai selaimen videota. Lentotilanäppäin kytkee Wi-Fin ja Bluetoothin pois ja päälle.
+Näppäimistön **kirkkaus-, ääni- ja medianäppäimet** toimivat itsestään ja näyttävät hetken muutoksen. Medianäppäimet ohjaavat soivaa, kuten Musiikkia tai selaimen videota. Lentotilanäppäin kytkee Wi-Fin ja Bluetoothin pois ja päälle.
 
 ## Pikanäppäimet
 <!-- pages: shortcuts -->
@@ -144,12 +144,6 @@ Vaihda **salasanasi** ja valitse, kysyykö tietokone sitä käynnistyessä. *Pyy
 ## Virta ja lukitus
 <!-- pages: power -->
 Valitse, milloin näyttö sammuu, milloin salasana tarvitaan ja mitä **virtapainike** tekee. Pohjassa muutaman sekunnin se sammuttaa aina. **Super+L** lukitsee heti.
-
-**Lepotilaan** pystyvällä tietokoneella valitse myös joutenoloaika; musiikin tai elokuvan soidessa se ei nukahda. *Lepotila* on myös Kompassissa, pikapaneelissa ja painikkeen ikkunassa. Ensin aina lukitaan. Lepotilassa se kuluttaa hyvin vähän ja sovellukset pysyvät auki, mutta muut eivät tavoita sitä.
-
-Kannettavalla valitse, mitä **kannen sulkeminen** tekee: lepotila, lukitus tai ei mitään. Toisen näytön kanssa tietokone jatkaa sillä ja kannettavan näyttö sammuu, ellet valitse *Sama kuin ilman sitä*.
-
-**Akullisella** sivu alkaa varauksella, jäljellä olevalla ajalla ja **Virtatilalla**: *Virransäästö* pidentää kestoa, *Suorituskyky* on nopeampi. Yläpalkki näyttää akun, ja tilan voi vaihtaa pikapaneelista. Varoitukset tulevat 20 %:n, 10 %:n ja 5 %:n kohdalla; kaksi viimeistä myös **Älä häiritse** -tilassa. Poista käytöstä kohdassa *Akku* Ilmoituksissa.
 
 Näytöttömällä, VNC:llä käytettävällä koneella ei ole sammutettavaa: näyttö pysyy päällä, mutta lukittuu valittuna aikana.
 

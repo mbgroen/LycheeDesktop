@@ -47,7 +47,7 @@ Vælg **opløsning**, **størrelse på tekst og knapper** og **rotation** for hv
 
 En tilsluttet skærm virker straks, ved siden af de andre og med passende tekststørrelse (★). Indstillingerne huskes **for de skærme**: hjemme, på arbejde og med projektor kan det være forskelligt. Efter en ændring spørger den, om billedet er godt; uden svar går den tilbage efter 15 sekunder.
 
-**Super+P**, eller skærmtasten på en bærbar, skifter mellem skærme side om side, det samme overalt, kun den anden og kun computerens egen. **Arranger automatisk** begynder forfra.
+**Super+P**, eller skærmtasten, skifter mellem skærme side om side, det samme overalt, kun den anden og kun computerens egen. **Arranger automatisk** begynder forfra.
 
 ## Wi-Fi og netværk
 <!-- pages: network -->
@@ -103,7 +103,7 @@ Indstil markørens og dobbeltklikkets hastighed, vælg naturlig rulning (som på
 
 Har computeren et **pegefelt**, har det egen hastighed og rulning: tryk for at klikke (to fingre for højreklik), tryk og træk, hvordan du højreklikker ved at trykke det ned, ignorer under indtastning og fra når en mus er tilsluttet. Rul med to fingre. Knibezoom virker i programmer, der understøtter det, som browseren; at skifte vindue med tre eller fire fingre kan man ikke.
 
-**Tasterne til lysstyrke, lyd og medier** på en bærbar eller et tastatur virker af sig selv og viser kort, hvad der ændres. Medietasterne styrer det, der spiller, som Musik eller en video i browseren. Flytilstandstasten slår wifi og Bluetooth fra og til.
+**Tasterne til lysstyrke, lyd og medier** på et tastatur virker af sig selv og viser kort, hvad der ændres. Medietasterne styrer det, der spiller, som Musik eller en video i browseren. Flytilstandstasten slår wifi og Bluetooth fra og til.
 
 ## Tastaturgenveje
 <!-- pages: shortcuts -->
@@ -144,12 +144,6 @@ Skift din **adgangskode**, og vælg, om computeren beder om den ved start. *Bed 
 ## Strøm og låsning
 <!-- pages: power -->
 Vælg, hvor længe skærmen er tændt, hvornår adgangskoden kræves, og hvad **Tænd/sluk-knappen** gør. Holder du den nede i nogle sekunder, slukker computeren altid. **Super+L** låser straks.
-
-På en computer med **dvale** vælger du også, efter hvor lang tid uden brug; mens musik eller film spiller, er den vågen. *Dvale* findes også i Kompas, hurtigpanelet og knappens vindue. Den låses altid først. I dvale bruger den meget lidt strøm, og programmerne forbliver åbne, men andre kan ikke nå den.
-
-På en bærbar vælger du, hvad **lukning af låget** gør: dvale, lås eller intet. Med en anden skærm fortsætter computeren dér, og den bærbares skærm slukker, medmindre du vælger *Som uden den*.
-
-Med **batteri** begynder siden med opladningen, tid tilbage og **Strømtilstand**: *Strømbesparelse* giver længere batteritid, *Ydeevne* er hurtigere. Toplinjen viser også batteriet, og hurtigpanelet kan skifte tilstand. Du får besked ved 20 %, 10 % og 5 %; de to sidste også med **Forstyr ikke**. Slå *Batteri* fra i Meddelelser, hvis du ikke vil have beskederne.
 
 En computer uden skærm, der bruges over VNC, har ingen skærm at slukke: skærmen bliver tændt og låses alligevel til det valgte tidspunkt.
 

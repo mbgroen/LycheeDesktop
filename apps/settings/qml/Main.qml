@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls.Basic as Basic
 import QtQuick.Window
 import "../../common/qml"
 
@@ -159,6 +160,7 @@ AppWindow {
             id: sideScroll
             anchors { top: backButton.bottom; topMargin: 8; left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 10; rightMargin: 10; bottomMargin: 10 }
             contentHeight: list.height
+            Basic.ScrollBar.vertical: ScrollLine { flick: sideScroll; gap: 0 }
             // The open page stays in view when a group opens or the window gets another size
             onContentHeightChanged: list.show(false)
             onHeightChanged: list.show(false)
@@ -283,28 +285,26 @@ AppWindow {
         Rectangle {
             id: forgets
             objectName: "forgets"
-            readonly property bool stick: performance.state.stick === true   // nothing to turn off there
             visible: performance.state.forgets === true && win.page !== "boot"
             anchors { top: title.bottom; topMargin: visible ? 12 : 0; left: parent.left; right: parent.right; leftMargin: 26; rightMargin: 26 }
             height: visible ? forgetsText.implicitHeight + 18 : 0
             radius: theme.radiusControl
             color: theme.soft
-            activeFocusOnTab: visible && !stick
-            Accessible.role: stick ? Accessible.StaticText : Accessible.Button
+            activeFocusOnTab: visible
+            Accessible.role: Accessible.Button
             Accessible.name: forgetsText.text
-            Accessible.onPressAction: if (!stick) { win.openByKey("performance", true); win.showPart("forgets", true); }
-            Keys.onSpacePressed: if (!stick) { win.openByKey("performance", true); win.showPart("forgets", true); }
-            Keys.onReturnPressed: if (!stick) { win.openByKey("performance", true); win.showPart("forgets", true); }
+            Accessible.onPressAction: { win.openByKey("performance", true); win.showPart("forgets", true); }
+            Keys.onSpacePressed: { win.openByKey("performance", true); win.showPart("forgets", true); }
+            Keys.onReturnPressed: { win.openByKey("performance", true); win.showPart("forgets", true); }
             FocusRing {}
             Text {
                 id: forgetsText
                 x: 14; width: parent.width - 28; anchors.verticalCenter: parent.verticalCenter
                 wrapMode: Text.WordWrap
-                text: forgets.stick ? qsTr("Lychee runs from the USB stick or DVD, so what you change here is gone at the next restart.")
-                                    : qsTr("This computer forgets all changes at the next restart, also what you change here. Turn that off in Performance.")
+                text: qsTr("This computer forgets all changes at the next restart, also what you change here. Turn that off in Performance.")
                 font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold; color: theme.dark
             }
-            MouseArea { anchors.fill: parent; enabled: !forgets.stick; cursorShape: Qt.PointingHandCursor; onClicked: { win.openByKey("performance", false); win.showPart("forgets", false); } }
+            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.openByKey("performance", false); win.showPart("forgets", false); } }
         }
 
         Loader {

@@ -9,7 +9,6 @@ trap 'rm -rf "$W"' EXIT
 chmod 755 "$W"
 mkdir -p "$W/repo" "$W/lists/partial" "$W/cache/archives/partial" "$W/sources.d"
 cp "$out"/*.deb "$W/repo/"
-rm -f "$W"/repo/lychee-pc_*   # as in the real one (packaging/repository.sh)
 desktop="$(ls "$out"/lychee-desktop_*.deb)"
 pi="$(ls "$out"/lychee-pi_*.deb)"
 apps="$(ls "$out"/lychee-apps_*.deb)"

@@ -5,7 +5,7 @@
 # own copy of the code, headless labwc, D-Bus session, HOME and runtime folder.
 # Pictures go to shots/files-*.png; look at them.
 #
-#   tools/files-test.sh          (half a minute; ON=docker or ON=pc for another computer)
+#   tools/files-test.sh          (half a minute; ON=docker for a container on this Mac)
 #
 # Where Nemo is not installed yet, it is unpacked in a folder of its own (no password).
 set -euo pipefail

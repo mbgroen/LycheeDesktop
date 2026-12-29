@@ -47,7 +47,7 @@ Escolha a **resolução**, o **tamanho do texto e botões** e a **rotação** de
 
 Uma tela que conecta funciona logo, ao lado dos outros e com um tamanho de texto adequado (★). O que muda é **salvo para estas telas**: em casa, no trabalho e com projetor pode ser diferente. Depois de uma mudança pergunta-se se a imagem está boa; sem resposta volta atrás em 15 segundos.
 
-**Super+P**, ou a tecla com uma tela num portátil, alterna entre telas lado a lado, o mesmo em todos, só o outra tela e só o do computador. **Dispor automaticamente** recomeça.
+**Super+P**, ou a tecla com uma tela, alterna entre telas lado a lado, o mesmo em todos, só o outra tela e só o do computador. **Dispor automaticamente** recomeça.
 
 ## Wi-Fi e rede
 <!-- pages: network -->
@@ -103,7 +103,7 @@ Defina a velocidade do ponteiro e a rapidez do duplo clique, escolha a rolagem n
 
 Se houver **touchpad**, tem velocidade e rolagem próprias: tocar para clicar (dois dedos: clique direito), tocar e arrastar, como fazer clique direito ao pressioná-lo, ignorá-lo enquanto escreve e desligá-lo com um mouse ligado. Role com dois dedos. Aproximar com dois dedos funciona em apps que o permitem, como o navegador; mudar de janela deslizando três ou quatro dedos não é possível.
 
-**As teclas de brilho, som e multimídia** de um portátil ou teclado funcionam sozinhas e mostram o que mudou. As multimídia controlam o que toca, como a Música ou um vídeo no navegador. A tecla de modo de voo desliga e liga o Wi-Fi e o Bluetooth.
+**As teclas de brilho, som e multimídia** de um teclado funcionam sozinhas e mostram o que mudou. As multimídia controlam o que toca, como a Música ou um vídeo no navegador. A tecla de modo de voo desliga e liga o Wi-Fi e o Bluetooth.
 
 ## Atalhos de teclado
 <!-- pages: shortcuts -->
@@ -144,12 +144,6 @@ Mude a **senha** e escolha se o computador a pede na inicialização. *Pedir a s
 ## Energia e bloqueio
 <!-- pages: power -->
 Escolha ao fim de quanto tempo a tela se desliga, quando é pedida a senha e o que faz o **Botão de energia**. Mantê-lo alguns segundos desliga sempre o computador. **Super+L** bloqueia logo.
-
-Num computador que pode **suspender** escolhe também ao fim de quanto tempo sem uso o faz; com música ou um filme fica acordado. *Suspender* também está na Bússola, no painel rápido e na janela do botão de energia. Bloqueia sempre primeiro. Suspenso gasta muito pouco e as apps ficam abertas, mas outros computadores não lhe chegam.
-
-Num portátil escolhe o que faz **fechar a tampa**: suspender, bloquear ou nada. Com outra tela conectada o computador continua nele e a tela do portátil desliga-se, salvo se escolher *Igual a sem ele*.
-
-Com **bateria** a página começa com a carga, quanto dura e o **Modo de energia**: *Economizar energia* faz durar mais, *Desempenho* é mais rápido. A barra superior também mostra a bateria e no painel rápido muda o modo. É avisado aos 20%, 10% e 5%; os dois últimos também chegam com **Não incomodar**. Para parar os avisos, desligue *Bateria* em Notificações.
 
 Um computador sem monitor usado por VNC não tem nada a desligar: a tela fica ligado e mesmo assim bloqueia à hora escolhida.
 

@@ -47,7 +47,7 @@ Scegli **risoluzione**, **dimensione di testo e pulsanti** e **rotazione** di og
 
 Uno schermo collegato funziona subito, accanto agli altri e con testo di dimensione adatta (★). Ciò che cambi è **ricordato per questi schermi**: a casa, al lavoro e col proiettore può essere diverso. Dopo una modifica ti viene chiesto se l'immagine va bene; senza risposta torna indietro dopo 15 secondi.
 
-**Super+P**, o il tasto con uno schermo su un portatile, passa tra schermi affiancati, lo stesso su tutti, solo l'altro e solo quello del computer. **Disponi automaticamente** ricomincia.
+**Super+P**, o il tasto con uno schermo, passa tra schermi affiancati, lo stesso su tutti, solo l'altro e solo quello del computer. **Disponi automaticamente** ricomincia.
 
 ## Wi-Fi e rete
 <!-- pages: network -->
@@ -103,7 +103,7 @@ Regola la velocità del puntatore e del doppio clic, scegli lo scorrimento natur
 
 Se c'è un **touchpad**, ha velocità e scorrimento propri: tocca per cliccare (due dita: clic destro), tocca e trascina, come fare clic destro premendolo, ignorarlo mentre scrivi e spegnerlo con un mouse collegato. Scorri con due dita. Lo zoom a due dita funziona nelle app che lo supportano, come il browser; cambiare finestra scorrendo con tre o quattro dita non è possibile.
 
-**I tasti di luminosità, audio e media** di un portatile o tastiera funzionano da soli e mostrano cosa è cambiato. I tasti media controllano ciò che suona, come Musica o un video nel browser. Il tasto modalità aereo spegne e riaccende Wi-Fi e Bluetooth.
+**I tasti di luminosità, audio e media** di una tastiera funzionano da soli e mostrano cosa è cambiato. I tasti media controllano ciò che suona, come Musica o un video nel browser. Il tasto modalità aereo spegne e riaccende Wi-Fi e Bluetooth.
 
 ## Scorciatoie da tastiera
 <!-- pages: shortcuts -->
@@ -144,12 +144,6 @@ Cambia la **password** e scegli se il computer la chiede all'avvio. *Chiedi comu
 ## Energia e blocco
 <!-- pages: power -->
 Scegli dopo quanto si spegne lo schermo, quando serve la password e cosa fa il **Pulsante di accensione**. Tenerlo premuto qualche secondo spegne sempre il computer. **Super+L** blocca subito.
-
-Su un computer che può **sospendersi** scegli anche dopo quanto, se non lo usi; con musica o un film resta sveglio. *Sospendi* è anche in Bussola, nel pannello rapido e nella finestra del pulsante. Prima blocca sempre. Sospeso consuma pochissimo e le app restano aperte, ma gli altri computer non lo raggiungono.
-
-Su un portatile scegli cosa fa **chiudere il coperchio**: sospendere, bloccare o nulla. Con un altro schermo collegato il computer continua lì e quello del portatile si spegne, salvo con *Come senza*.
-
-Con la **batteria** la pagina inizia con la carica, la durata e la **Modalità energetica**: *Risparmio energetico* allunga la batteria, *Prestazioni* è più veloce. La barra in alto mostra la batteria e nel pannello rapido cambi modalità. Vieni avvisato al 20%, 10% e 5%; gli ultimi due arrivano anche con **Non disturbare**. Per fermare gli avvisi, disattiva *Batteria* in Notifiche.
 
 Un computer senza monitor usato via VNC non ha nulla da spegnere: lo schermo resta acceso e si blocca comunque all'ora scelta.
 

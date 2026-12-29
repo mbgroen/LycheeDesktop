@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# A computer in Docker on this Mac for the off-screen tests, for when the test Pi and the
-# test PC are in use:
+# A computer in Docker on this Mac for the off-screen tests, for when the test Pi is
+# in use:
 #
 #   tools/docker.sh start        builds it (the first time a few minutes) and starts it
-#   ON=docker tools/power-test.sh   (or sleep-test.sh, blank-test.sh, settings-shot.sh…)
+#   ON=docker tools/power-test.sh   (or blank-test.sh, settings-shot.sh…)
 #   tools/docker.sh stop         removes it
 #
 # DOCKER_PORT=2223 before both gives one of your own, when another session uses the first.

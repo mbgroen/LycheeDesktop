@@ -7,7 +7,7 @@
 #   tools/settings-shot.sh users         the page --users (any page key of Settings)
 #   tools/settings-shot.sh overview      the overview Settings starts with
 #   tools/settings-shot.sh printers 15   wait 15 seconds instead of 9 before the picture
-#   LYCHEE_COMPUTER=laptop tools/settings-shot.sh input   on a pretend computer
+#   LYCHEE_COMPUTER=pi4 tools/settings-shot.sh boot   on a pretend computer
 #
 # Prints the path of the picture in shots/, and only the errors of Settings.
 set -euo pipefail

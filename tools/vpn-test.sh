@@ -68,7 +68,7 @@ at_home="$net.3 $net6:3"
 
 until_true started "$pc" && until_true started "$server" || { echo "The containers do not start." >&2; exit 1; }
 docker exec -d "$server" sh -c "sh /src/tools/vpn/server.sh $net.2 > /tmp/log 2>&1"
-on_pc sh -c '/src/packaging/build.sh 0.0.1 /tmp/out >/dev/null && for p in desktop pc; do dpkg-deb -x /tmp/out/lychee-${p}_0.0.1_all.deb /tmp/root; done
+on_pc sh -c '/src/packaging/build.sh 0.0.1 /tmp/out >/dev/null && for p in desktop pi; do dpkg-deb -x /tmp/out/lychee-${p}_0.0.1_all.deb /tmp/root; done
     cp -a /tmp/root/usr/libexec /tmp/root/usr/share /usr/ && cp -a /tmp/root/usr/lib/. /usr/lib/ && cp /tmp/root/etc/sudoers.d/* /etc/sudoers.d/
     systemctl daemon-reload
     umount /etc/resolv.conf

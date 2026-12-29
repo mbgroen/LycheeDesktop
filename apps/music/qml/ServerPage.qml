@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls.Basic as Basic
 import "../../common/qml"
 import "Roving.js" as Roving
 
@@ -53,6 +54,7 @@ Item {
         clip: true
         boundsBehavior: Flickable.StopAtBounds
 
+        Basic.ScrollBar.vertical: ScrollLine { flick: flick; gap: 4 }
         Column {
             id: col
             width: flick.width
