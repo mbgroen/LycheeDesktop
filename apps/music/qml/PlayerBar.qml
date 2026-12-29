@@ -180,7 +180,7 @@ Rectangle {
         Slider {
             width: 96
             anchors.verticalCenter: parent.verticalCenter
-            enabled: speakers.current >= 0
+            enabled: speakers.current >= 0 && speakers.volumeKnown
             opacity: enabled ? 1 : 0.4
             value: speakers.muted ? 0 : speakers.volume
             onMoved: v => speakers.setVolume(v)

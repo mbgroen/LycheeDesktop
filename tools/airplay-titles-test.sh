@@ -11,15 +11,16 @@
 # receiver that wants auth-setup, as a Yamaha does; it checks and counts, and plays nothing. "late": it
 # turns up after the helper started. "slow": a station that buffers first. "race": the
 # speaker is ready at a moment without sound, and PipeWire forgets to tell it to start. "busy": the Pi has two
-# processors and four programs that want them. Logs stay in shots/airplay/<part>/ (not committed).
+# processors and four programs that want them. "volume": the volume of a speaker that never got one, and the
+# knob on the speaker itself; "stubborn": a speaker that always says it is at full strength. Logs stay in shots/airplay/<part>/ (not committed).
 set -euo pipefail
-all="direct titles auth direct-auth password late slow direct-slow race direct-race busy direct-busy speaker-gone direct-speaker-gone"
+all="volume stubborn direct-volume direct titles auth direct-auth password late slow direct-slow race direct-race busy direct-busy speaker-gone direct-speaker-gone"
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 docker info >/dev/null 2>&1 || { echo "Start Docker first." >&2; exit 1; }
 docker build -q -t lychee-airplay-test "$repo/tools/airplay" >/dev/null
 if [ $# -eq 0 ]; then       # in two groups: more at once makes Docker stand still, and that is heard as a gap
     logs="$(mktemp -d)"; trap 'rm -rf "$logs"' EXIT; failed=0
-    for group in "direct titles auth password busy direct-busy" "direct-auth late slow direct-slow race direct-race speaker-gone direct-speaker-gone"; do
+    for group in "direct titles auth password busy direct-busy" "volume stubborn direct-volume direct-auth late slow direct-slow race direct-race speaker-gone direct-speaker-gone"; do
         for part in $group; do "$0" "$part" > "$logs/$part" 2>&1 & echo $! > "$logs/$part.pid"; done
         for part in $group; do
             wait "$(cat "$logs/$part.pid")" || failed=1

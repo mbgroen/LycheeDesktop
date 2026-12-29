@@ -17,7 +17,7 @@ Un server multimediale in rete (DLNA: per esempio un NAS, Plex o Jellyfin) compa
 ## Il lettore e gli altoparlanti
 La barra in basso mostra cosa suona: **pausa**, **precedente**, **successivo** e **ripeti**. Anche la **barra spaziatrice** mette in pausa.
 
-Con **Scegli altoparlante** decidi dove va l'audio; è la stessa scelta del pannello rapido. Il cursore regola il volume di quell'altoparlante. Se l'altoparlante sparisce, la musica si ferma: non passa mai da sola a un altro.
+Con **Scegli altoparlante** decidi dove va l'audio; è la stessa scelta del pannello rapido. Il cursore regola il volume di quell'altoparlante. Se l'altoparlante sparisce, la musica si ferma: non passa mai da sola a un altro. Il cursore di un altoparlante AirPlay è attenuato finché non ha suonato; la prima volta parte dal 30%.
 
 Con la tastiera, **Tab** porta all’elenco, le **frecce** scelgono una stazione, un album o un brano e **Invio** lo riproduce.
 

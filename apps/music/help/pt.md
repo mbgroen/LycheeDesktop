@@ -17,7 +17,7 @@ Um servidor multimédia na rede (DLNA: por exemplo um NAS, Plex ou Jellyfin) apa
 ## O leitor e as colunas
 A barra em baixo mostra o que toca: **pausa**, **anterior**, **seguinte** e **repetir**. A barra de **Espaço** também faz pausa.
 
-Com **Escolher coluna** decide para onde vai o som; é a mesma escolha do painel rápido. O cursor regula o volume dessa coluna. Se a coluna desaparecer, a música para: nunca salta sozinha para outra.
+Com **Escolher coluna** decide para onde vai o som; é a mesma escolha do painel rápido. O cursor regula o volume dessa coluna. Se a coluna desaparecer, a música para: nunca salta sozinha para outra. O cursor de uma coluna AirPlay fica esbatido até ela ter tocado; da primeira vez, começa a 30%.
 
 Com o teclado, **Tab** leva à lista, as **setas** escolhem uma estação, um álbum ou uma música e **Enter** reproduz.
 

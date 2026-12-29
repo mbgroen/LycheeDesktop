@@ -13,7 +13,10 @@ Singleton {
     // A left-out AirPlay 2 speaker (see hidden below) is not ready either: the
     // volume and mute controls leave it alone, as it never plays
     readonly property bool ready: sink !== null && sink.audio !== null && !hidden
-    readonly property real volume: ready ? sink.audio.volume : 0
+    // PipeWire only shows the volume of an AirPlay speaker once it has played, and says
+    // 100% before that. It plays at the volume session/lychee-airplay remembers for it
+    readonly property bool known: ready && !(sink.name.startsWith("raop_sink.") && sink.audio.volumes.length === 0)
+    readonly property real volume: known ? sink.audio.volume : 0
     readonly property bool muted: ready ? sink.audio.muted : false
     // PipeWire's stand-in when there is nothing to play on: a Pi 5 only has
     // sound over HDMI, so without a monitor (only VNC) there is no speaker
@@ -32,7 +35,7 @@ Singleton {
     PwObjectTracker { objects: [root.sink, root.source].concat(root.sinks) }
 
     function setVolume(v) {
-        if (!ready) return;
+        if (!known) return;
         sink.audio.volume = Math.max(0, Math.min(1, v));
         if (sink.audio.muted && v > 0) sink.audio.muted = false;
     }
