@@ -24,7 +24,7 @@ fi
 
 rm -f "$REPO_DIR"/shots/a11y-*.png
 pi "bash -s" "$@" <<'REMOTE'
-[ $# -gt 0 ] || set -- page contrast dark largest reader drives speech lock login motion
+[ $# -gt 0 ] || set -- page touch contrast dark largest reader drives speech lock login motion
 cd /tmp/lychee-a11y && rm -f out/*
 # wvkbd and the AT-SPI bindings, unpacked here when the Pi does not have them
 if ! ls root/usr/lib/*/girepository-1.0/DBus-1.0.typelib >/dev/null 2>&1; then

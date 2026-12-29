@@ -14,10 +14,10 @@ from lychee_app import _, run_helper
 CONFIG = Path.home() / ".config" / "lychee"
 SLOW_KEYS = Path("/etc/lychee/slow-keys")
 LABWC = Path(__file__).resolve().parent.parent.parent / "session" / "lychee-labwc"
-SWITCHES = ("highContrast", "screenReader", "keyboard", "stickyKeys", "lessMotion")
+SWITCHES = ("highContrast", "screenReader", "keyboard", "keyboardTouch", "stickyKeys", "lessMotion")
 # What a switch needs: the program, and the packages that bring it
 NEEDS = {"screenReader": ("orca", ["orca", "speech-dispatcher", "speech-dispatcher-espeak-ng"]),
-         "keyboard": ("wvkbd-mobintl", ["wvkbd"])}
+         "keyboard": ("wvkbd-mobintl", ["wvkbd"]), "keyboardTouch": ("wvkbd-mobintl", ["wvkbd"])}
 
 
 class Accessibility(QObject):

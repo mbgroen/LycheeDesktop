@@ -13,7 +13,7 @@ SettingsPage {
         font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
     }
 
-    Component.onCompleted: network.refresh()
+    Component.onCompleted: { network.refresh(); tweaks.refresh(); }
 
     // ---- 1. The name of this Pi --------------------------------------------
     Setting {
@@ -230,6 +230,17 @@ SettingsPage {
         }
     }
 
+    Setting {
+        visible: wifi.available
+        title: qsTr("Wi-Fi saves power")
+        hint: qsTr("Turn this off when the Wi-Fi is slow to answer or drops out. The computer then uses a little more power.")
+        Switch {
+            on: tweaks.state.wifiSaving === true
+            opacity: tweaks.busy === "wifi" ? 0.5 : 1
+            onClicked: tweaks.setWifiSaving(!on)
+        }
+    }
+
     // ---- 6. Fixed address (advanced) ----------------------------------------
     Heading { text: qsTr("Fixed address") }
     Text {
@@ -332,6 +343,62 @@ SettingsPage {
                             }
                         }
                     }
+                }
+            }
+        }
+    }
+    Setting {
+        title: qsTr("An address of its own without a router")
+        hint: qsTr("When nothing on the network gives an address, the computer chooses one itself. For a cable straight to another computer.")
+        Switch {
+            on: tweaks.state.linkLocal === true
+            opacity: tweaks.busy === "link" ? 0.5 : 1
+            onClicked: tweaks.setLinkLocal(!on)
+        }
+    }
+
+    // ---- 7. Proxy server -----------------------------------------------------
+    Heading { text: qsTr("Proxy server") }
+    Text {
+        width: parent.width; wrapMode: Text.WordWrap
+        bottomPadding: 4
+        text: qsTr("Some schools and companies only let you on the internet through a proxy server. They tell you its address. At home you leave this empty.")
+        font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
+    }
+    Setting {
+        title: qsTr("Address")
+        hint: qsTr("For apps, web pages and updates, and for everybody on this computer.")
+        PageField { id: proxy; text: tweaks.state.proxy || ""; placeholderText: "proxy.example.com:8080"; onAccepted: saveProxy.clicked() }
+    }
+    Setting {
+        visible: proxy.text !== ""
+        title: qsTr("Not for these addresses")
+        hint: qsTr("With a comma between them.")
+        PageField {
+            id: exceptions
+            text: tweaks.state.proxy ? tweaks.state.exceptions : tweaks.usualExceptions
+            onAccepted: saveProxy.clicked()
+        }
+    }
+    Item {
+        width: parent.width
+        height: saveProxy.height + 24
+        visible: proxy.text !== (tweaks.state.proxy || "") || (proxy.text !== "" && exceptions.text !== tweaks.state.exceptions)
+        Btn {
+            id: saveProxy
+            y: 12
+            primary: true
+            label: tweaks.busy === "proxy" ? qsTr("One moment…") : proxy.text === "" ? qsTr("Stop using it") : qsTr("Save")
+            property bool sent: false
+            onClicked: { sent = true; tweaks.setProxy(proxy.text, exceptions.text); }
+            Connections {       // the fields show what was really saved
+                target: tweaks
+                function onFailed(t) { saveProxy.sent = false; }
+                function onDone(t) {
+                    if (!saveProxy.sent) return;
+                    saveProxy.sent = false;
+                    proxy.text = tweaks.state.proxy;
+                    exceptions.text = tweaks.state.proxy ? tweaks.state.exceptions : tweaks.usualExceptions;
                 }
             }
         }

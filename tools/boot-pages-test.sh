@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Clicks through the app Backup (My files, also without a disk; the whole system, for this and for a second computer)
-# and Settings → Startup and speed (config.txt), off-screen, with a pretend sudo and a config.txt
+# and Settings → Startup and speed (config.txt), the proxy server, completely off and Advanced, off-screen, with a pretend sudo and a config.txt
 # of its own: nothing real is copied or changed. All at the same time, under a minute.
 # Pictures go to shots/boot-pages-*.png.
 #
@@ -27,7 +27,7 @@ one() (
       python3 -B $there/pages.py $there $there/out $part 2>$there/$part.log; code=$?
       kill $labwc; exit $code' >$there/$part.txt 2>/dev/null </dev/null || echo "FAIL $part" >>$there/$part.txt
 )
-for part in home none system second boot; do one $part & done; wait
+for part in home none system second boot network power advanced tv; do one $part & done; wait
 cat $there/*.txt | grep -v ^SpiRegistry
 cat $there/*.log | grep -E "Traceback|Error|File|\.qml:[0-9]+" | grep -v portal | sort | uniq -c | head -20
 ! grep -q FAIL $there/*.txt

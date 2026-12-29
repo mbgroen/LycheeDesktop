@@ -22,6 +22,7 @@ from lychee_app import HELPERS, _, helper_problem, run_helper
 BOOTCONFIG = Path(__file__).resolve().parents[2] / "session" / "lychee-bootconfig"   # only to read
 PENDING_FLAG = Path("/run/rpi-eeprom-update-pending")
 WRITTEN_ORDER = Path("/run/lychee-boot-order")   # see session/lychee-boot
+WRITTEN_CONFIG = Path("/run/lychee-boot-config")
 
 # The digits of BOOT_ORDER, read from right to left.
 BOOT_MODES = {"1": "sd", "2": "network", "4": "usb", "5": "usb", "6": "nvme", "7": "network"}
@@ -42,6 +43,16 @@ def parse_order(value):
 def boot_order_of(config):
     m = re.search(r"^BOOT_ORDER=(\S+)", config, re.M)
     return m.group(1).lower() if m else ""
+
+
+def full_off(config):
+    """Switched off, it gives no power to its pins any more either."""
+    return bool(re.search(r"^POWER_OFF_ON_HALT=1\s*$", config, re.M))
+
+
+def has_network(config):
+    """It starts from the network when no drive has a system."""
+    return "2" in boot_order_of(config).removeprefix("0x")
 
 
 def date_text(timestamp):
@@ -108,12 +119,20 @@ class Boot(QObject):
         info["pending"] = waiting or written
         info["written"] = written
         if waiting:
-            info["pendingOrder"] = boot_order_of(run("rpi-eeprom-config", str(image)))
+            config = run("rpi-eeprom-config", str(image)) or config
+            info["pendingOrder"] = boot_order_of(config)
         else:
             try:
                 info["pendingOrder"] = WRITTEN_ORDER.read_text().strip().lower() if written else ""
             except OSError:
                 info["pendingOrder"] = ""
+            try:
+                config = WRITTEN_CONFIG.read_text() if written else config
+            except OSError:
+                pass
+        info["fullOff"] = full_off(config)      # as chosen: also when it waits for a restart
+        info["network"] = has_network(config)
+        info["installScreen"] = bool(re.search(r"^NET_INSTALL_AT_POWER_ON=1\s*$", config, re.M))
         self._loaded.emit(info)
 
     def _got_firmware(self, info):
@@ -132,6 +151,9 @@ class Boot(QObject):
             "current": date_text(info.get("current")),
             "latest": date_text(info.get("latest")),
             "available": info.get("available", False),
+            "fullOff": info.get("fullOff", False),
+            "network": info.get("network", False),
+            "installScreen": info.get("installScreen", False),
         }
         self.changed.emit()
 
@@ -189,6 +211,23 @@ class Boot(QObject):
             return
         self._simple("order", ["order", choice],
                      _("The new order works from the next restart. The other drives stay a fallback."))
+
+    @Slot(bool)
+    def setFullOff(self, on):
+        self._simple("halt", ["halt", "full" if on else "standby"], _("This works after a restart."))
+
+    # Settings → Advanced
+    @Slot(bool)
+    def setNetwork(self, on):
+        self._simple("network", ["network", "on" if on else "off"], _("This works after a restart."))
+
+    @Slot(bool)
+    def setInstallScreen(self, on):
+        self._simple("install", ["install-screen", "always" if on else "asked"], _("This works after a restart."))
+
+    @Slot()
+    def resetFirmware(self):
+        self._simple("reset", ["firmware", "reset"], _("The bootloader has its standard settings from the next restart."))
 
     @Slot()
     def installFirmware(self):

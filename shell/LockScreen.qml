@@ -115,7 +115,7 @@ Scope {
         running: keep.locked
         // Drawn in software, in the colours of the theme
         command: ["env", "QT_QUICK_BACKEND=software", "LYCHEE_LOCK_COLORS=" + JSON.stringify(root.lockColors),
-                  "LYCHEE_LOCK_NOTES=" + Notifs.lockNotesPath, "LYCHEE_LOCK_READER=" + (Accessibility.screenReader ? 1 : 0), "LYCHEE_LOCK_KEYS=" + (Accessibility.keyboard ? 1 : 0),
+                  "LYCHEE_LOCK_NOTES=" + Notifs.lockNotesPath, "LYCHEE_LOCK_READER=" + (Accessibility.screenReader ? 1 : 0), "LYCHEE_LOCK_KEYS=" + (Accessibility.keyboardOn ? 1 : 0),
                   "qs", "-p", Quickshell.shellDir + "/lock.qml"]
         onStarted: { root.unlocked = false; root.covered = false; }
         stdout: SplitParser { onRead: line => root.hear(line) }

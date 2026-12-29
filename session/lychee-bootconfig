@@ -49,6 +49,7 @@ OVERLAYS = {
     "wifi-off": {"lines": ["dtoverlay=disable-wifi"]},
     "bluetooth-off": {"lines": ["dtoverlay=disable-bt"]},
     "pcie-gen3": {"lines": ["dtparam=pciex1_gen=3"], "only": "pi5"},
+    "hdmi-4k60": {"lines": ["hdmi_enable_4kp60=1"], "only": "pi4"},     # shown in Screens
     "infrared": {"lines": ["dtoverlay=gpio-ir,gpio_pin=18"], "pins": {"gpio18"}},
     "power-button": {"lines": ["dtoverlay=gpio-shutdown"], "pins": {"gpio3"}, "not": "pi5"},
     "clock-ds3231": {"lines": ["dtparam=i2c_arm=on", "dtoverlay=i2c-rtc,ds3231"], "i2c": True, "not": "pi5"},

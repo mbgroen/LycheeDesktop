@@ -6,7 +6,7 @@ import Quickshell.Io
 
 // Accessibility (Settings → Accessibility): the choices are kept in
 // ~/.config/lychee/accessibility.json, which Settings writes too:
-//   { "highContrast", "screenReader", "keyboard", "stickyKeys", "lessMotion": true or false,
+//   { "highContrast", "screenReader", "keyboard", "keyboardTouch", "stickyKeys", "lessMotion": true or false,
 //     "magnifier": "lens" or "screen" }
 // The shell applies high contrast (Theme.qml, lychee-theme) and runs the screen
 // reader (Orca) and the on-screen keyboard (wvkbd). Sticky keys and the magnifier
@@ -17,6 +17,8 @@ Singleton {
     property bool highContrast: false
     property bool screenReader: false
     property bool keyboard: false
+    property bool keyboardTouch: false    // on by itself when there is a touch screen
+    readonly property bool keyboardOn: keyboard || (keyboardTouch && Computer.touchscreen)
     property bool lessMotion: false       // Theme.qml: movements take no time
 
     // For the two shortcuts:  qs -p <folder> ipc call accessibility toggle keyboard
@@ -24,12 +26,14 @@ Singleton {
         target: "accessibility"
         function toggle(what: string): string {
             if (!["highContrast", "screenReader", "keyboard", "lessMotion"].includes(what)) return "Choose from: highContrast, screenReader, keyboard, lessMotion";
+            // On for the touch screen: the shortcut only hides it, or shows it again
+            if (what === "keyboard" && root.keyboardTouch && Computer.touchscreen) { root.toggleKeyboard(); return "keyboard: " + root.keyboardShown; }
             root.set(what, !root[what]);
             return what + ": " + root[what];
         }
         function status(): string {
             return "highContrast=" + root.highContrast + " screenReader=" + root.screenReader + (reader.running ? " (running)" : "")
-                + " keyboard=" + root.keyboard + (keys.running ? " (running)" : "") + " lessMotion=" + root.lessMotion + " (" + Theme.fast + " ms)";
+                + " keyboard=" + root.keyboardOn + (keys.running ? " (running)" : "") + " lessMotion=" + root.lessMotion + " (" + Theme.fast + " ms)";
         }
     }
 
@@ -52,6 +56,7 @@ Singleton {
         highContrast = c.highContrast === true;
         screenReader = c.screenReader === true;
         keyboard = c.keyboard === true;
+        keyboardTouch = c.keyboardTouch === true;
         lessMotion = c.lessMotion === true;
     }
     function set(what, on) {
@@ -65,6 +70,7 @@ Singleton {
     function ifThere(command) { return ["sh", "-c", 'command -v "$0" >/dev/null || exit 127; exec "$0" "$@"'].concat(command); }
     function missing(what) {
         set(what, false);
+        if (what === "keyboard") set("keyboardTouch", false);
         Quickshell.execDetached(["notify-send", "-a", I18n.tr("Accessibility"), I18n.tr("Not installed yet"),
                                  I18n.tr("Turn it on once in Settings → Accessibility, which installs it.")]);
     }
@@ -94,7 +100,7 @@ Singleton {
 
     // ---- the on-screen keyboard --------------------------------------------------
     property bool keyboardShown: true     // the button in the top bar hides it for a moment
-    onKeyboardChanged: keyboardShown = true
+    onKeyboardOnChanged: keyboardShown = true
     function toggleKeyboard() {
         if (!keys.running) return;
         keyboardShown = !keyboardShown;
@@ -106,11 +112,11 @@ Singleton {
     Process {
         id: keys
         command: root.ifThere(["wvkbd-mobintl", "-L", "260", "-H", "300", "-R", "8", "--fn", "Inter " + Math.round(16 * Theme.textScale)].concat(root.keyColours))
-        running: root.keyboard && !keysPause.running
+        running: root.keyboardOn && !keysPause.running
         onCommandChanged: if (running) { root.keyboardShown = true; keysPause.restart(); }   // another theme: start again
         onExited: code => {
             if (code === 127) root.missing("keyboard");
-            else if (root.keyboard) { root.keyboardShown = true; keysPause.restart(); }
+            else if (root.keyboardOn) { root.keyboardShown = true; keysPause.restart(); }
         }
     }
     Timer { id: keysPause; interval: 1000 }

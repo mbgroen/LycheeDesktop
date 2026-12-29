@@ -2,10 +2,11 @@
 by tools/boot-pages-test.sh. `sudo` is a pretend one that copies nothing, and
 config.txt is a file in a temporary folder.
 
-    python3 pages.py <lychee folder> <folder for the pictures> home|none|system|second|boot
+    python3 pages.py <lychee folder> <folder for the pictures> home|none|system|second|boot|network|power|advanced|tv
 
 home: My files; none: no disk to back up to; system: the whole system, on a Pi; second: the same, for a
-second computer; boot: Settings → Startup and speed.
+second computer; boot: Settings → Startup and speed; network and power: what raspi-config has on
+those pages; advanced: Settings → Advanced on a Pi 5; tv: analogue video there on a Pi 4.
 """
 import json
 import os
@@ -20,7 +21,7 @@ GB = 1024 ** 3
 bootfs, tools = Path(tempfile.mkdtemp()), Path(tempfile.mkdtemp())
 (bootfs / "config.txt").write_text("dtparam=audio=on\n[all]\ndtoverlay=disable-bt\n")
 (bootfs / "cmdline.txt").write_text("console=tty1 root=PARTUUID=1-02 rootwait\n")
-os.environ.update(LYCHEE_BOOTCONFIG_DIR=str(bootfs), LYCHEE_COMPUTER="pi5",
+os.environ.update(LYCHEE_BOOTCONFIG_DIR=str(bootfs), LYCHEE_COMPUTER="pi4" if part == "tv" else "pi5",
                   PATH=f"{tools}:{os.environ['PATH']}")
 (tools / "sudo").write_text(f'''#!/usr/bin/python3
 import os, select, sys, time
@@ -28,6 +29,9 @@ a = sys.argv[1:]
 if a[0] == "-n":
     if a[1].endswith("/lychee-bootconfig"):
         os.execv(sys.executable, [sys.executable, "-B", "{code}/session/lychee-bootconfig", *a[2:]])
+    if a[1].endswith(("/lychee-system", "/lychee-boot", "/lychee-advanced")):
+        open("{tools}/asked", "a").write(" ".join([os.path.basename(a[1]), *a[2:]]) + "\\n")
+        sys.exit(0)
     if a[1].endswith("/lychee-backup"):
         open("{tools}/asked", "a").write(" ".join(a[1:]) + "\\n")
         if a[2] == "drive":
@@ -44,6 +48,9 @@ if word != b"right\\n":
     sys.exit("sudo: 1 incorrect password attempt")
 if a[-1] == "-v":
     sys.exit(0)
+if a[-1] == "never":
+    open("{tools}/asked", "a").write(" ".join(a[a.index("--") + 1:]) + "\\n")
+    sys.exit(0)
 open("{tools}/asked", "a").write(" ".join(a[a.index("--") + 1:]) + "\\n")
 print("stage prepare", flush=True)
 for n in range(0, 101, 5):
@@ -54,11 +61,12 @@ for n in range(0, 101, 5):
 print("done")
 ''')
 (tools / "sudo").chmod(0o755)
-name = "settings" if part == "boot" else "backup"
+SETTINGS = ("boot", "network", "power", "advanced", "tv")
+name = "settings" if part in SETTINGS else "backup"
 sys.path[:0] = [str(code / "apps" / name), str(code / "apps/common")]
-sys.argv = [str(code / "apps" / name / (name + ".py")), "--" + ("home" if part == "none" else part if part in ("boot", "home") else "system")]
+sys.argv = [str(code / "apps" / name / (name + ".py")), "--" + ("home" if part == "none" else "advanced" if part == "tv" else part if part in (*SETTINGS, "home") else "system")]
 import disks     # noqa: E402
-if part == "boot":
+if part in SETTINGS:
     import boot              # noqa: E402
     import settings as tested      # noqa: E402
 else:
@@ -86,7 +94,7 @@ def pretend_run(*a, **k):
 
 
 disks.run = tested.run = pretend_run
-if part == "boot":
+if part in SETTINGS:
     boot.run = pretend_run
     boot.Boot._connected = classmethod(lambda cls: ["HDMI-A-1"])
 else:
@@ -102,7 +110,7 @@ def check(what, ok):
 
 def walk(app, engine):
     win, context = engine.rootObjects()[0], engine._context
-    b = context["boot" if part == "boot" else "tasks"]
+    b = context["tweaks" if part == "network" else "advanced" if part in ("advanced", "tv") else "boot" if part in SETTINGS else "tasks"]
     said = []
     b.failed.connect(lambda t: said.append(t))
     b.done.connect(lambda t: said.append(t))
@@ -159,7 +167,7 @@ def walk(app, engine):
         subprocess.run(["grim", f"{out}/boot-pages-{name}.png"])
 
     def idle():
-        pump(lambda: b.property("busy" if part == "boot" else "what") in ("", None), 10)
+        pump(lambda: b.property("busy" if part in SETTINGS else "what") in ("", None), 10)
         pump()
 
     pump(seconds=1.5)
@@ -239,7 +247,104 @@ def walk(app, engine):
         check("ready", said[-1] == "The copy is ready." and system.property("ready") == "usb")
         check("the watcher of drives works again", not (Path(os.environ["XDG_RUNTIME_DIR"]) / "lychee-formatting").exists())
         picture(part + "-ready")
+    elif part == "network":
+        import tweaks
+        file = bootfs / "proxy.sh"
+        tweaks.PROXY = file
+        field = lambda title: items(lambda i: i.property("placeholderText") is not None and any(     # noqa: E731
+            p.property("settingTitle") == title for p in above(i)))[-1]
+        click(switch("An address of its own without a router"))
+        idle()
+        check("an address of its own", asked.read_text().splitlines()[-1].startswith("lychee-system link-local o") and said[-1] == "This works after a restart.")
+        check("no exceptions without a proxy server", find("settingTitle", "Not for these addresses") is None and button("Stop using it") is None)
+        address = field("Address")
+        address.setProperty("text", "me:secret@proxy:80")
+        pump()
+        before = asked.read_text()
+        click(items(lambda i: i.property("label") == "Save")[-1])
+        idle()
+        check("a wrong address is not sent", asked.read_text() == before and said[-1].startswith("Check the address"))
+        address.setProperty("text", "proxy.example.com:8080")
+        pump()
+        picture("proxy")
+        file.write_text('export http_proxy="http://proxy.example.com:8080"\nexport no_proxy="localhost,127.0.0.1,.local"\n')
+        click(items(lambda i: i.property("label") == "Save")[-1])
+        idle()
+        check("the proxy server is sent", asked.read_text().splitlines()[-1] == "lychee-system proxy http://proxy.example.com:8080 localhost,127.0.0.1,.local")
+        check("the page shows what was saved", address.property("text") == "http://proxy.example.com:8080" and button("Save") is None)
+        address.setProperty("text", "")
+        pump()
+        file.write_text("")
+        click(button("Stop using it"))
+        idle()
+        check("and none again", asked.read_text().splitlines()[-1] == "lychee-system proxy off" and button("Stop using it") is None)
+    elif part == "power":
+        pump(lambda: not b.property("firmware").get("loading"), 10)
+        click(switch("Completely off after shutting down"))
+        idle()
+        check("completely off", asked.read_text() in ("lychee-boot halt full\n", "lychee-boot halt standby\n"))
+        picture("power")
+    elif part == "tv":
+        click(switch("Analogue video"))
+        check("analogue video asks first, as HDMI goes off", find("settingTitle", "Turn HDMI off?") is not None and not asked.exists())
+        picture("advanced-tv")
+        click(button("Turn on"))
+        idle()
+        check("analogue video", asked.read_text() == "lychee-advanced composite on\n")
+        check("two bootloaders are for a Pi 5", find("settingTitle", "Two copies of the bootloader") is None)
+    elif part == "advanced":
+        both = context["boot"]
+        both.failed.connect(lambda t: said.append(t))
+        both.done.connect(lambda t: said.append(t))
+
+        def ready():
+            pump(lambda: not both.property("busy") and not b.property("busy") and not both.property("firmware").get("loading"), 10)
+            pump()
+        last = lambda: asked.read_text().splitlines()[-1] if asked.exists() else ""      # noqa: E731
+        ready()
+        picture("advanced")
+        for title, wanted in (("Log in over the serial port", "lychee-advanced serial-login o"), ("Network adapters keep their own name", "lychee-advanced net-names "),
+                              ("Two copies of the bootloader", "lychee-advanced two-bootloaders o"), ("Analogue video", "lychee-advanced composite o"),
+                              ("Start from the network", "lychee-boot network o"), ("Always show the network install screen", "lychee-boot install-screen a")):
+            click(switch(title))
+            ready()
+            check(title, last().startswith(wanted) and said[-1] == "This works after a restart.")
+        before = asked.read_text()
+        click(button("Reset…"))
+        check("the bootloader asks first", button("Reset") is not None and asked.read_text() == before)
+        picture("advanced-reset")
+        click(button("Cancel"))
+        check("Cancel changes nothing", button("Reset") is None and asked.read_text() == before)
+        click(button("Reset…"))
+        click(button("Reset"))
+        ready()
+        check("the bootloader is reset", last() == "lychee-boot firmware reset")
+        click(switch("Test versions (beta)"))
+        check("beta asks first", last() == "lychee-boot firmware reset" and find("settingTitle", "Use test versions?") is not None)
+        click(button("Turn on"))
+        ready()
+        check("beta", last() == "lychee-advanced beta on")
+        admin = "Administrator without a password"
+        click(switch(admin))
+        secret = lambda: find("placeholderText", "Your password")       # noqa: E731
+        check("without a password asks for yours", secret() is not None and last() == "lychee-advanced beta on")
+        click(button("Turn on"))
+        check("nothing without it", last() == "lychee-advanced beta on" and not b.property("busy"))
+        picture("advanced-admin")
+        secret().setProperty("text", "wrong")
+        click(button("Turn on"))
+        ready()
+        check("a wrong password changes nothing", last() == "lychee-advanced beta on" and said[-1] == "The password is not right." and secret() is None)
+        click(switch(admin))
+        check("the password is not kept", secret().property("text") == "")
+        secret().setProperty("text", "right")
+        click(button("Turn on"))
+        ready()
+        check("with the right one", last().endswith("lychee-advanced admin-password never") and said[-1] == "The system no longer asks for your password.")
     else:
+        click(switch("Keep the logs after a restart"))
+        pump(seconds=1)
+        check("the logs", asked.read_text() in ("lychee-system logs keep\n", "lychee-system logs forget\n"))
         config = lambda: (bootfs / "config.txt").read_text()     # noqa: E731
         find("settingTitle", "Processor speed")
         speed = items(lambda i: i.property("options") is not None and any(p.property("settingTitle") == "Processor speed" for p in above(i)))[0]

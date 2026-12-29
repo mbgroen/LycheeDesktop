@@ -49,6 +49,8 @@ En tilsluttet skærm virker straks, ved siden af de andre og med passende teksts
 
 **Super+P**, eller skærmtasten, skifter mellem skærme side om side, det samme overalt, kun den anden og kun computerens egen. **Arranger automatisk** begynder forfra.
 
+På en Raspberry Pi 4 gør **4K med 60 billeder i sekundet** en 4K-skærm på det første HDMI-stik mere flydende.
+
 ## Wi-Fi og netværk
 <!-- pages: network -->
 Under **Wifi-netværk i nærheden** vælger du et netværk: klik på det, og skriv adgangskoden. En hængelås betyder, at der kræves en adgangskode; til et netværk, der er *kendt*, har computeren den allerede. **Hurtigpanelet** øverst til højre viser de samme netværk. Her finder du også:
@@ -56,7 +58,9 @@ Under **Wifi-netværk i nærheden** vælger du et netværk: klik på det, og skr
 - computerens **navn** og **netværksadresse** med en kode, du kan scanne med telefonen;
 - kendte wifi-netværk: det første på listen i nærheden bruges; du kan glemme dem eller forbinde til et **skjult netværk**;
 - **Wifi-land**;
+- **Wi-Fi sparer strøm**: slå det fra, når Wi-Fi falder ud;
 - **Fast adresse** til en computer, der er server. Med forkert adresse kræves skærm og tastatur for at nå den.
+- en **egen adresse** til et kabel direkte til en anden computer, og en **proxyserver**, når din skole eller dit firma kræver det.
 
 ## VPN
 <!-- pages: vpn -->
@@ -147,13 +151,15 @@ Vælg, hvor længe skærmen er tændt, hvornår adgangskoden kræves, og hvad **
 
 En computer uden skærm, der bruges over VNC, har ingen skærm at slukke: skærmen bliver tændt og låses alligevel til det valgte tidspunkt.
 
+Med **Helt slukket efter nedlukning** bruger computeren næsten ingen strøm, når den er slukket. Brug det ikke med et tilføjelseskort, der altid skal have strøm.
+
 ## Tilgængelighed
 <!-- pages: accessibility -->
 Gør det lettere at se, høre og skrive.
 
 - **Syn**: høj kontrast, større tekst, større markør og forstørrelsesglas: hold **Super** (Windows-tasten) nede, og rul. **Mindre bevægelse** slår animationer fra.
 - **Hørelse**: skærmlæseren Orca læser højt det, du når med Tab og piletasterne. Den installeres, første gang du slår den til.
-- **Indtastning**: skærmtastatur; *klistrede taster* lader dig trykke Skift, Ctrl eller Alt før den anden tast; *langsomme taster* tæller først en tast, når du holder den lidt.
+- **Indtastning**: skærmtastatur; *klistrede taster* lader dig trykke Skift, Ctrl eller Alt før den anden tast; *langsomme taster* tæller først en tast, når du holder den lidt. Med **Altid med en berøringsskærm** kommer tastaturet af sig selv.
 
 ## Om denne computer
 <!-- pages: about -->
@@ -170,6 +176,7 @@ Vælg **sprog** til menuer, datoer og tal, **tastaturlayout**, **tidszone** og w
 Til det, der sker under start:
 
 - start til skrivebordet eller tekst, med billede eller tekst;
+- **Behold loggene efter en genstart**, for at finde ud af, hvorfor computeren gik ned;
 - **Starter fra**: om computeren først prøver SD-kort, SSD eller USB-drev;
 - opdater **bootloaderen**;
 - hurtigere processor (kun med god køling) og ekstra hardware: lydkort, infrarød modtager eller urmodul.
@@ -183,3 +190,15 @@ På siden *Start og hastighed*.
 Se, hvor varm computeren er, giv USB-enheder mere strøm på en Pi 5 (kun med den officielle 27 W-forsyning eller en på 5 A), eller indstil en kabinetblæser.
 
 **Glem ændringer ved genstart** sætter computeren tilbage ved hver genstart, fx i et klasseværelse. Alt, du gemmer bagefter, går tabt, også dokumenter og billeder. Filer på USB bliver. Slå det fra på samme side; det kræver genstart.
+
+## Avanceret
+<!-- pages: advanced risky -->
+Det, som kun få har brug for. Lad en indstilling være, hvis du ikke ved, hvad den gør.
+
+Den første del er harmløs: log ind via et serielt kabel, navnene på netkort, start eller installation over netværket og et gammelt fjernsyn. **Start fra netværket** gør kun noget, når intet drev har et system.
+
+Under **Kan gøre skade** kan en fejl koste dig systemet, så hver indstilling siger, hvad der kan gå galt, og spørger en gang til. Lav først en sikkerhedskopi.
+
+- **Nulstil bootloaderen** hjælper, når computeren starter dårligt efter en ændring i startprogrammet.
+- **Testversioner (beta)** giver opdateringer, der ikke er færdige. Du kan ikke bare gå tilbage til de gamle versioner.
+- **Administrator uden adgangskode** lader alle programmer ændre hele computeren. Det kræver din adgangskode at slå det til, men ikke at slå det fra.

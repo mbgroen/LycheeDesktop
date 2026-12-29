@@ -49,6 +49,8 @@ En skjerm du kobler til virker straks, ved siden av de andre og med passende tek
 
 **Super+P**, eller skjermtasten, bytter mellom skjermene side om side, det samme overalt, bare den andre skjermen og bare datamaskinens egen. **Ordne automatisk** starter på nytt.
 
+På en Raspberry Pi 4 gjør **4K med 60 bilder i sekundet** en 4K-skjerm på den første HDMI-kontakten jevnere.
+
 ## Wi-Fi og nettverk
 <!-- pages: network -->
 Under **Wi-Fi-nettverk i nærheten** velger du et nettverk: klikk på det og skriv passordet. En hengelås betyr at det trengs et passord; til et nettverk som er *kjent*, har datamaskinen det allerede. **Hurtigpanelet** øverst til høyre viser de samme nettverkene. Her finner du også:
@@ -56,7 +58,9 @@ Under **Wi-Fi-nettverk i nærheten** velger du et nettverk: klikk på det og skr
 - datamaskinens **navn** og **nettverksadresse**, med en kode du kan skanne med telefonen;
 - kjente Wi-Fi-nettverk: det første i listen som er i nærheten brukes; du kan glemme dem eller koble til et **skjult nettverk**;
 - **Wi-Fi-land**;
+- **Wi-Fi sparer strøm**: slå det av når Wi-Fi faller ut;
 - **Fast adresse**, for en datamaskin som er tjener. Med feil adresse trenger du skjerm og tastatur for å nå den igjen.
+- en **egen adresse** for en kabel rett til en annen datamaskin, og en **proxyserver** når skolen eller firmaet krever det.
 
 ## VPN
 <!-- pages: vpn -->
@@ -147,13 +151,15 @@ Velg hvor lenge skjermen er på, når passordet kreves og hva **Av/på-knappen**
 
 En datamaskin uten skjerm som brukes over VNC har ingen skjerm å slå av: skjermen blir på og låses likevel til valgt tid.
 
+Med **Helt av etter avslutning** bruker datamaskinen nesten ingen strøm når den er av. Ikke bruk det med et tilleggskort som alltid trenger strøm.
+
 ## Tilgjengelighet
 <!-- pages: accessibility -->
 Gjør det lettere å se, høre og skrive.
 
 - **Syn**: høy kontrast, større tekst, større peker og et forstørrelsesglass: hold **Super** (Windows-tasten) og rull. **Mindre bevegelse** slår av animasjoner.
 - **Hørsel**: skjermleseren Orca leser høyt det du når med Tab og piltastene. Den installeres første gang du slår den på.
-- **Skriving**: skjermtastatur; *trege taster* lar deg trykke Shift, Ctrl eller Alt før den andre tasten; *forsinkede taster* teller en tast først når du holder den en stund.
+- **Skriving**: skjermtastatur; *trege taster* lar deg trykke Shift, Ctrl eller Alt før den andre tasten; *forsinkede taster* teller en tast først når du holder den en stund. Med **Alltid med en berøringsskjerm** kommer tastaturet av seg selv.
 
 ## Om denne datamaskinen
 <!-- pages: about -->
@@ -170,6 +176,7 @@ Velg **språk** for menyer, datoer og tall, **tastaturoppsett**, **tidssone** og
 For det som skjer under oppstart:
 
 - start til skrivebordet eller tekst, med bilde eller tekst;
+- **Behold loggene etter en omstart**, for å finne ut hvorfor datamaskinen krasjet;
 - **Starter fra**: om datamaskinen først prøver SD-kort, SSD eller USB-disk;
 - oppdater **oppstartslasteren**;
 - raskere prosessor (bare med god kjøling) og ekstra maskinvare: lydkort, infrarød mottaker eller klokkemodul.
@@ -183,3 +190,15 @@ På siden *Oppstart og hastighet*.
 Se hvor varm datamaskinen er, gi USB-enheter mer strøm på en Pi 5 (bare med den offisielle 27 W-strømforsyningen eller en på 5 A) eller sett opp en kabinettvifte.
 
 **Glem endringer ved omstart** setter datamaskinen tilbake ved hver omstart, for eksempel i et klasserom. Alt du lagrer etterpå går tapt, også dokumenter og bilder. Filer på USB blir. Slå det av på samme side; det krever omstart.
+
+## Avansert
+<!-- pages: advanced risky -->
+Det bare noen få trenger. La en innstilling være hvis du ikke vet hva den gjør.
+
+Den første delen er harmløs: innlogging via en seriell kabel, navnene på nettverkskort, start eller installasjon over nettverket og en gammel TV. **Start fra nettverket** gjør bare noe når ingen disk har et system.
+
+Under **Kan gjøre skade** kan en feil koste deg systemet, så hver innstilling sier hva som kan gå galt, og spør en gang til. Ta en sikkerhetskopi først.
+
+- **Tilbakestill oppstartslasteren** hjelper når datamaskinen starter dårlig etter en endring i oppstartsprogrammet.
+- **Testversjoner (beta)** gir oppdateringer som ikke er ferdige. Du kan ikke bare gå tilbake til de gamle versjonene.
+- **Administrator uten passord** lar alle programmer endre hele datamaskinen. Å slå det på krever passordet ditt, å slå det av gjør ikke det.

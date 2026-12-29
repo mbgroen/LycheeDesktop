@@ -70,6 +70,13 @@ SettingsPage {
         Switch { on: accessibility.values.keyboard; opacity: accessibility.busy ? 0.5 : 1; onClicked: accessibility.set("keyboard", !on) }
     }
     Setting {
+        visible: computer.has.touchscreen
+        title: qsTr("Always with a touch screen")
+        hint: accessibility.busy === "keyboardTouch" ? qsTr("Installing it first. This takes a few minutes…")
+              : qsTr("The on-screen keyboard comes by itself while a touch screen is connected.")
+        Switch { on: accessibility.values.keyboardTouch; opacity: accessibility.busy ? 0.5 : 1; onClicked: accessibility.set("keyboardTouch", !on) }
+    }
+    Setting {
         title: qsTr("Sticky keys")
         hint: qsTr("Press Shift, Ctrl or Alt and then the other key, instead of both at once. Press it twice to keep it down, and once more to let go.")
         Switch { on: accessibility.values.stickyKeys; onClicked: accessibility.set("stickyKeys", !on) }
