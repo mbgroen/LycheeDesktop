@@ -3,7 +3,8 @@
 
 It shows the apps of the software catalogue (AppStream, from Debian), the picks
 in picks.json (Raspberry Pi's own apps and favourites) and, under Advanced, every
-package. Installing and removing goes through the root helper lychee-packages.
+package, and it installs a package file (.deb) from a disk (debfile.py).
+Installing and removing goes through the root helper lychee-packages.
 The Updates page is the one place for all updates: apt (Lychee Desktop comes
 that way too) and the Pi's bootloader (through lychee-boot).
 """
@@ -23,8 +24,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))
 
-from PySide6.QtCore import QObject, QProcess, Property, Signal, Slot  # noqa: E402
+from gi.repository import GLib   # noqa: E402
+from PySide6.QtCore import QObject, QProcess, QProcessEnvironment, Property, Signal, Slot  # noqa: E402
 
+import debfile   # noqa: E402
+from filewindow import FileWindow   # noqa: E402
 from hardware import computer   # noqa: E402
 from lychee_app import (HELPERS, Theme, _, forgets_changes, helper_problem, load_window, make_app, system_languages,   # noqa: E402
                         run_app, run_helper, time_format)
@@ -305,8 +309,10 @@ class Market(QObject):
     _loaded = Signal("QVariantList", "QVariantList")
     _checked = Signal("QVariantList", "QVariant")
     updatesChanged = Signal()
+    fileChanged = Signal()      # the package file on the page From a file
+    _file_read = Signal(str, "QVariantMap")
 
-    def __init__(self):
+    def __init__(self, file=""):
         super().__init__()
         self._langs = [l.replace("-", "_") for l in system_languages()]
         self._apps = []
@@ -326,11 +332,19 @@ class Market(QObject):
         self._updates = []
         self._system = {"bootloader": {}, "restart": False, "auto": False, "last": {}}
         self._checking = False
+        self._path = ""         # the package file, and what is in it (debfile.inspect)
+        self._file = {}
+        self._reading = False
+        self._looks = {}        # checksum: its own name and icon (debfile.looks), which take longer
+        self._window = FileWindow(self, self.readFile, lambda text: self.failed.emit(_("That did not work: %s") % text))
+        self._file_read.connect(self._take_file)
         self._loaded.connect(self._take)
         self._checked.connect(self._take_updates)
         self.load()
         if self._lists_old():
             self.refresh()
+        if file:
+            self.readFile(file)
 
     # ---- the catalogue --------------------------------------------------------
 
@@ -628,7 +642,9 @@ class Market(QObject):
     step = Property(str, lambda self: self._step, notify=stateChanged)
     refreshing = Property(bool, lambda self: self._refreshing, notify=stateChanged)
 
-    def _helper(self, args, finished):
+    def _helper(self, args, finished, secret=None, file=None):
+        """Runs lychee-packages. secret: your password, for what has no sudo rule without one ("" when
+        sudo asks for none). file: an open file that the helper reads."""
         proc = QProcess(self)
         buf = {"out": b""}
 
@@ -649,7 +665,31 @@ class Market(QObject):
 
         proc.readyReadStandardOutput.connect(read)
         proc.finished.connect(end)
-        proc.start("sudo", ["-n", str(HELPERS / "lychee-packages"), *args])
+        if file:
+            def feed(_written=0):       # a piece at a time: a package can be hundreds of megabytes
+                if proc.bytesToWrite() or file.closed:
+                    return
+                try:
+                    part = file.read(1 << 20)
+                except OSError:         # the disk was taken out: the helper sees it is not complete
+                    part = b""
+                if part:
+                    proc.write(part)
+                else:
+                    file.close()
+                    proc.closeWriteChannel()
+
+            def begin():
+                if secret:              # sudo reads this one line, the helper the rest
+                    proc.write((secret + "\n").encode())
+                else:
+                    feed()
+            proc.started.connect(begin)
+            proc.bytesWritten.connect(feed)
+            proc.finished.connect(lambda *_a: file.close())
+        helper = str(HELPERS / "lychee-packages")
+        # -k: never a remembered sudo; -S: the password from stdin, -p "": no prompt
+        proc.start("sudo", ["-k", "-S", "-p", "", "--", helper, *args] if secret else ["-n", helper, *args])
         return proc
 
     @Slot()
@@ -666,14 +706,19 @@ class Market(QObject):
                 self.load()
             else:
                 self.checkUpdates()
+            if self._path:          # what it needs may be known now
+                self.readFile(self._path)
 
         self._helper(["refresh"], finished)
 
     def _change(self, action, package):
+        self._run(action, package, [action, package])
+
+    def _run(self, action, package, args, secret=None, file=None):
         if self._busy or self._refreshing:
             self.failed.emit(_("Wait until the other change is finished."))
             return
-        name = self._by_pkg.get(package, {}).get("name") or package
+        name = (self._file.get("name") if file else "") or self._by_pkg.get(package, {}).get("name") or package
         self._busy, self._action, self._progress, self._step = package, action, 0, ""
         self.stateChanged.emit()
 
@@ -683,16 +728,114 @@ class Market(QObject):
             self.stateChanged.emit()
             self.changed.emit()
             self.checkUpdates()
+            if self._path:
+                self.readFile(self._path)
             if ok:
                 text = (_("%1 is installed.") if action == "install" else _("%1 is removed.")).replace("%1", name)
                 self.done.emit(text + " " + _("This Pi forgets that at the next restart.") if FORGETS else text)
+            elif err == "changed":
+                self.failed.emit(_("The file has changed or is gone. Choose it again."))
             elif "a password is required" in err or "not allowed" in err:
                 self.failed.emit(_("You are not allowed to install software. Ask the owner of this Pi."))
             else:
                 self.failed.emit((_("%1 could not be installed: %2") if action == "install"
                                   else _("%1 could not be removed: %2")).replace("%1", name).replace("%2", err.splitlines()[-1] if err else "?"))
 
-        self._helper([action, package], finished)
+        self._helper(args, finished, secret, file)
+
+    # ---- a package file from a disk -----------------------------------------
+
+    file = Property("QVariantMap", lambda self: self._file, notify=fileChanged)
+    readingFile = Property(bool, lambda self: self._reading, notify=fileChanged)
+
+    @Slot()
+    def chooseFile(self):
+        downloads = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DOWNLOAD)
+        self._window.open(_("Choose a file…"), _("Open"), (_("Packages (.deb)"), debfile.MIME),
+                          downloads if downloads and os.path.isdir(downloads) else None)
+
+    @Slot(str)
+    def readFile(self, path):
+        """Looks what is in this package file; nothing is installed."""
+        path = os.path.abspath(path)
+        if path != self._path:
+            self._file = {}
+        self._path, self._reading = path, True
+        self.fileChanged.emit()
+
+        def work():
+            found = debfile.inspect(path, KEEP)
+            checksum = found.get("checksum")
+            self._file_read.emit(path, {**found, "looks": self._looks.get(checksum, {})})
+            if checksum and checksum not in self._looks:
+                self._looks = {checksum: debfile.looks(path, self._langs, str(CACHE / "market-file"))}
+                self._file_read.emit(path, {**found, "looks": self._looks[checksum]})
+        threading.Thread(target=work, daemon=True).start()
+
+    def _take_file(self, path, found):
+        if path != self._path:          # another one was chosen meanwhile
+            return
+        known = self._by_pkg.get(found.get("package"), {})
+        looks = found.get("looks") or {}
+        problem, detail = found["problem"], found.get("detail", "")
+        self._file = {**found, "file": os.path.basename(path), "name": looks.get("name") or known.get("name") or found.get("package") or os.path.basename(path),
+                      "icon": looks.get("icon") or known.get("icon", ""), "versionShort": short_version(found.get("version", "")),
+                      "installedShort": short_version(found.get("installed", "")),
+                      "keep": found.get("package") in KEEP,
+                      "why": {
+                          "": "",
+                          "file": _("This file is not a package that can be installed."),
+                          "processor": _("This package is made for another kind of processor (%1), not for this Pi.").replace("%1", detail),
+                          "needs": _("This package needs software that is not available for this Pi: %1").replace("%1", detail),
+                          "apt": _("This package does not fit with the software on this Pi."),
+                          "lychee": _("This package would remove Lychee Desktop, so it cannot be installed."),
+                      }[problem]}
+        self._reading = False
+        self.fileChanged.emit()
+
+    @Slot(str)
+    def installFile(self, secret):
+        """Installs the file that is shown. The password goes to sudo only and is not kept."""
+        found = self._file
+        if self._reading or not found or found["problem"] or (found["askPassword"] and not secret):
+            return
+        if self._busy or self._refreshing:
+            self.failed.emit(_("Wait until the other change is finished."))
+            return
+
+        def install():
+            try:
+                file = open(self._path, "rb")
+            except OSError:
+                self.failed.emit(_("The file has changed or is gone. Choose it again."))
+                return
+            self._run("install", found["package"], ["file", found["checksum"]], secret if found["askPassword"] else "", file)
+
+        if not found["askPassword"]:
+            install()
+            return
+        proc = QProcess(self)       # is the password right?
+        env = QProcessEnvironment.systemEnvironment()
+        env.insert("LC_ALL", "C")
+        proc.setProcessEnvironment(env)
+        # Nothing else may start while sudo thinks about it (a wrong password takes seconds)
+        self._busy, self._action, self._progress, self._step = found["package"], "install", 0, ""
+        self.stateChanged.emit()
+
+        def checked(code, _status):
+            err = bytes(proc.readAllStandardError()).decode(errors="replace")
+            proc.deleteLater()
+            self._busy = self._action = ""
+            self.stateChanged.emit()
+            if code == 0:
+                install()
+            elif "may not run sudo" in err or "not in the sudoers" in err:
+                self.failed.emit(_("You are not allowed to install software. Ask the owner of this Pi."))
+            else:
+                self.failed.emit(_("The password is not right."))
+        proc.finished.connect(checked)
+        proc.started.connect(lambda: (proc.write((secret + "\n").encode()), proc.closeWriteChannel()))
+        proc.start("sudo", ["-k", "-S", "-p", "", "-v"])
 
     @Slot(str)
     def install(self, package):
@@ -713,8 +856,11 @@ class Market(QObject):
 def main():
     app = make_app("Market", "lychee-market", HERE / "market.svg")
     start = next((a[2:] for a in sys.argv[1:] if a.startswith("--")), "")
+    file = next((a for a in sys.argv[1:] if not a.startswith("--")), "")
+    if file:
+        start = "file"
     engine = load_window(app, HERE / "qml" / "Main.qml", {
-        "theme": Theme(), "market": Market(), "startPage": start,
+        "theme": Theme(), "market": Market(file), "startPage": start,
     })
     return run_app(app, engine)
 

@@ -14,6 +14,16 @@ In cima ai **Consigliati** c’è l’**App della settimana**: ogni settimana un
 <!-- pages: installed -->
 In **Installate** ci sono le app aggiunte con il Negozio. Aprine una, clicca **Rimuovi**, poi **Rimuovere davvero?** per confermare.
 
+## Installare un pacchetto da un file
+<!-- pages: file -->
+Alcuni autori offrono la loro app come file che finisce in **.deb**. Fai doppio clic su di esso in File, oppure scegli **Da un file** nel Negozio e poi **Scegli un file…**.
+
+Il Negozio mostra prima che cosa contiene: il nome, la versione, l’autore e che cos’altro viene installato o rimosso. Poi scrivi la tua password e fai clic su **Installa**.
+
+- Un pacchetto può cambiare tutto sul tuo Pi, e né Debian né Lychee l’hanno controllato. Installa solo pacchetti di autori di cui ti fidi.
+- Su un sito web scegli il file per **arm64**. Un file per **amd64** è per un normale PC.
+- Per rimuoverlo: scegli di nuovo il file, o cerca il pacchetto in **Tutti i pacchetti**.
+
 ## Aggiornamenti
 <!-- pages: updates -->
 Tutto ciò che si può aggiornare è qui: le app, il sistema, Lychee Desktop e il **bootloader** (il programma di avvio del Pi).

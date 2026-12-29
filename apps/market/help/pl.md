@@ -14,6 +14,16 @@ Na górze **Polecanych** jest **Aplikacja tygodnia**: co tydzień inna. Przycisk
 <!-- pages: installed -->
 W **Zainstalowane** są programy dodane przez Sklep. Otwórz jeden, kliknij **Usuń**, a potem **Na pewno usunąć?**, aby potwierdzić.
 
+## Instalowanie pakietu z pliku
+<!-- pages: file -->
+Niektórzy autorzy udostępniają swój program jako plik kończący się na **.deb**. Kliknij go dwukrotnie w Plikach albo wybierz **Z pliku** w Sklepie, a potem **Wybierz plik…**.
+
+Sklep najpierw pokazuje, co zawiera: nazwę, wersję, autora oraz co jeszcze zostanie zainstalowane lub usunięte. Potem wpisz swoje hasło i kliknij **Zainstaluj**.
+
+- Pakiet może zmienić wszystko na twoim Pi, a Debian i Lychee go nie sprawdziły. Instaluj tylko pakiety od autorów, którym ufasz.
+- Na stronie internetowej wybierz plik dla **arm64**. Plik dla **amd64** jest przeznaczony dla zwykłego PC.
+- Usuniesz go też tutaj: wybierz plik ponownie albo poszukaj pakietu we **Wszystkie pakiety**.
+
 ## Aktualizacje
 <!-- pages: updates -->
 Tu jest wszystko, co można zaktualizować: Twoje aplikacje, system, Lychee Desktop i **program rozruchowy** (program startowy Pi).
