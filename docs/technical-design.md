@@ -207,7 +207,7 @@ In the order we build them:
 | 2 | **Remote access** | SSH, VNC and Raspberry Pi Connect with one switch each; IP address with a QR code; the Pi's name; sharing a folder with a Mac or PC. | `raspi-config nonint`, `rpi-connect`, NetworkManager, Samba |
 | 3 | **Pi Lab** | Pin map with live on/off, input/output/PWM and gpiozero code; turning I²C, SPI, serial and 1-Wire on; I²C scan that recognises known sensors; HAT detection; starter projects; examples open in Geany or VS Code. | `gpiozero` + `lgpio`, `smbus2`, `raspi-config nonint`, `/proc/device-tree/hat` |
 | 4 | **Boot and storage** | Boot order (SD, USB, NVMe); copying an SD card to an SSD; updating firmware; config.txt made visual: screen rotation, overclock profiles with a cooling warning, overlays with explanations. **Done** (Settings → Startup and speed, and the apps Backup and Drives). | `rpi-eeprom-config`, `rpi-eeprom-update`, `rsync`, `/boot/firmware/config.txt` |
-| 5 | **Camera Studio** | Live view, photo, video and timelapse. | `picamera2` |
+| 5 | **Camera Studio** | Live view, photo, video and timelapse with a USB camera. **Done** (`apps/camera`); the camera modules of the Pi are for later. | Qt Multimedia, GStreamer, V4L2 |
 | 6 | **Smaller things** | Backing up your home folder to USB (**done**, the app Backup); one update button (apt, firmware, Lychee; **done**, Market → Updates). | `rsync`, PackageKit |
 
 Pi health is `shell/pi/PiHealth.qml`, which `Health.qml` loads only on a Raspberry Pi (elsewhere the file is not installed); the clock and fan speed are for every computer and in `Health.qml` itself.
@@ -225,6 +225,16 @@ Pi health and remote access live partly in the quick panel and partly in **Setti
 - *Plugging in*: `session/lychee-drives` (started by `shell/Drives.qml`) does what `~/.config/lychee/drives.json` says: mount and notify with Open and Eject (the default), open it in Files, or nothing. That choice is a setting, so it is in Settings → Default apps, and a button in Drives opens it there (`settings.py --defaults --plugged`).
 - *Finding it*: a search in Settings also finds the apps that were pages there, Drives and Backup (`apps` in `apps/settings/pages.json`), and opens them; the overview does not show them.
 - *Tests*: `tools/backup-helper-test.sh` (the helper of the home folder backup), `tools/drives-test.sh` (the real UDisks, on a file that acts as a drive; `… disk <model> <GB>` on a real, empty USB disk) and `tools/drives-pages-test.sh` (the app, with pretend disks).
+
+**Camera Studio** (`apps/camera`) makes photos, videos and timelapses with a USB camera, as the logged-in user (`/dev/video*` belongs to the person at the screen): no root helper.
+
+- *Looking*: Qt Multimedia (`QCamera`, `VideoOutput`). Only cameras on USB are shown: a Pi has more than ten `/dev/video*` that are parts of its graphics chip. For a size it takes the way of sending with the most pictures a second, up to 30; to begin with 1280 × 720. The camera is only on while the window is open.
+- *Recording*: `recorder.py`, with GStreamer. The pictures of the camera go into it as they come, mostly JPEG, and become H.264 (`x264enc`, 4:2:0, which phones need) with AAC in MP4. Not Qt's own recorder: its fixed setting of x264 is too heavy. Measured on a Pi 5 with grainy pictures (`tools/camera-measure.sh`): Qt 11 pictures a second at 1280 × 720 and 14 seconds of waiting after stopping; ours 30 at 1920 × 1080, in about three cores, and no waiting. A Pi that cannot keep up leaves pictures out; they never pile up in memory.
+- *When something goes wrong*: a microphone or camera that is taken out ends the video, and what there is stays a good file. Closing the window first saves. It does not start with less than 500 MB free and stops at 200 MB.
+- *Timelapse*: photos in a folder in Videos, so a power cut loses nothing; at the end one video of them (25 pictures a second, fewer when there are few photos), and the folder goes away.
+- *What the camera can set*: `controls.py` asks the camera through the kernel (V4L2) and shows only what it has: brightness, contrast, colour, sharpness, zoom and focus.
+- *Choices* are in `~/.config/lychee/camera.json`; a camera is remembered by its name.
+- *Tests*: `tools/camera-test.sh`, with a pretend camera (`tools/camera/pretend.py`).
 
 **Sharing folders** (Settings → Access from outside; `apps/settings/sharing.py`). The root helper `lychee-share` installs Samba (without its recommended packages, which are for a Windows domain and change how people log in) and leaves it off until you turn it on. It keeps the shared folders in `/var/lib/lychee/shares.json`, which Settings reads, and makes `/etc/samba/lychee.conf` from it; `smb.conf` only gets a line that includes that file. While `smb.conf` is still Debian's own, its shares of every home folder and the printers are turned off. Samba makes itself known through Avahi, so the Pi shows in the Finder; on Windows you type its address. You choose a folder in the folder window that other apps use too (the file chooser portal, `xdg-desktop-portal-gtk`).
 
@@ -640,6 +650,7 @@ LycheeDesktop/
 │   ├── market/             Market (QML + Python)
 │   ├── backup/             Backup: the home folder, the whole system
 │   ├── drives/             Drives: disks and cards
+│   ├── camera/             Camera Studio: photos, videos and timelapses
 │   └── music/              Music: radio, your own music, media servers
 ├── packaging/              the packages (pi.files: what goes in lychee-pi), the package repository and the installer
 ├── tools/                  helper scripts for the test Pi

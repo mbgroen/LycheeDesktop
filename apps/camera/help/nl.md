@@ -1,0 +1,27 @@
+# Hulp bij Camera Studio
+
+## Een foto maken
+<!-- pages: photo -->
+Links staat wat de camera ziet, rechts staan de keuzes. Kies linksonder **Foto** en klik op de ronde knop, of druk op de spatiebalk. De foto komt in **Afbeeldingen**. Het kleine beeld rechtsonder opent de laatste die je maakte.
+
+Met de **Zelfontspanner** heb je 3 of 10 seconden om in beeld te gaan staan. Een tweede klik op de knop breekt het af.
+
+## Een video opnemen
+<!-- pages: video -->
+Kies **Video** en klik op de ronde knop; klik nog eens om te stoppen. De video komt in **Video's**, als MP4, dat op elke telefoon en computer speelt. Bij **Microfoon** kies je waar het geluid vandaan komt, of **Geen geluid**. Sluit je het venster tijdens een opname, dan wordt de video eerst opgeslagen.
+
+## Een timelapse maken
+<!-- pages: timelapse -->
+Een timelapse laat in een paar seconden zien wat uren duurt: wolken, een plant, een 3D-printer. Kies hoe vaak er een foto wordt gemaakt en wanneer het stopt, en klik op de ronde knop. Aan het eind worden de foto's één video in **Video's**. Tot die tijd staan ze daar in een map, dus ze gaan niet verloren als de stroom uitvalt.
+
+Laat het venster open en de Pi aan. Het scherm mag uitgaan of op slot.
+
+## Het beeld
+- **Grootte van het beeld**: groter is scherper, maar vraagt meer van de Pi en de schijf. 1280 × 720 is een goede keus voor video.
+- **Als in een spiegel** verandert alleen wat je in het venster ziet. Wat je opslaat is nooit gespiegeld.
+- Onder **Beeld** staat alleen wat jouw camera zelf kan instellen, zoals helderheid, scherpte of zoom. **Terug naar normaal** maakt het ongedaan.
+
+## Als er geen beeld is
+- Een camera kan maar door één programma tegelijk worden gebruikt. Sluit bijvoorbeeld een videogesprek in de browser en kies **Opnieuw proberen**.
+- Steek de camera rechtstreeks in de Pi, niet in een hub.
+- Camera Studio is voor USB-camera's. De cameramodules aan de platte kabel van de Pi werken er nog niet mee.

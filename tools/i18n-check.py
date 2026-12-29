@@ -28,6 +28,7 @@ PARTS = {   # translation folder: the code that uses it
     "apps/market/i18n": ["apps/market/*.py", "apps/market/qml/*.qml", "apps/market/picks.json"],
     "apps/backup/i18n": ["apps/backup/*.py", "apps/backup/qml/*.qml"],
     "apps/drives/i18n": ["apps/drives/*.py", "apps/drives/qml/*.qml"],
+    "apps/camera/i18n": ["apps/camera/*.py", "apps/camera/qml/*.qml"],
     "apps/music/i18n": ["apps/music/*.py", "apps/music/qml/*.qml"],
     "apps/greeter/i18n": ["apps/greeter/*.py", "apps/greeter/qml/*.qml"],
     "apps/setup/i18n": ["apps/setup/*.py", "apps/setup/qml/*.qml"],

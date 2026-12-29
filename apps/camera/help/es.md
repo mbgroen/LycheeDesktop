@@ -1,0 +1,27 @@
+# Ayuda de Camera Studio
+
+## Hacer una foto
+<!-- pages: photo -->
+A la izquierda está lo que ve la cámara y a la derecha las opciones. Elige **Foto** abajo a la izquierda y haz clic en el botón redondo, o pulsa la barra espaciadora. La foto se guarda en **Imágenes**. La imagen pequeña de abajo a la derecha abre lo último que hiciste.
+
+Con el **Temporizador** tienes 3 o 10 segundos para ponerte en la imagen. Un segundo clic en el botón lo cancela.
+
+## Grabar un vídeo
+<!-- pages: video -->
+Elige **Vídeo** y haz clic en el botón redondo; haz clic otra vez para parar. El vídeo se guarda en **Vídeos**, como MP4, que funciona en cualquier teléfono y ordenador. En **Micrófono** eliges de dónde viene el sonido, o **Sin sonido**. Si cierras la ventana mientras grabas, primero se guarda el vídeo.
+
+## Hacer un time-lapse
+<!-- pages: timelapse -->
+Un time-lapse muestra en unos segundos lo que dura horas: nubes, una planta, una impresora 3D. Elige cada cuánto se hace una foto y cuándo para, y haz clic en el botón redondo. Al final las fotos se convierten en un vídeo en **Vídeos**. Hasta entonces están allí en una carpeta, así que no se pierden si se va la luz.
+
+Deja la ventana abierta y la Pi encendida. La pantalla puede apagarse o bloquearse.
+
+## La imagen
+- **Tamaño de la imagen**: más grande es más nítido, pero exige más de la Pi y del disco. 1280 × 720 es una buena elección para vídeo.
+- **Como en un espejo** solo cambia lo que ves en la ventana. Lo que guardas nunca está invertido.
+- En **Imagen** solo está lo que tu cámara puede ajustar, como el brillo, la nitidez o el zoom. **Volver a lo normal** lo deshace.
+
+## Cuando no hay imagen
+- Solo un programa a la vez puede usar una cámara. Cierra, por ejemplo, una videollamada en el navegador y elige **Intentar de nuevo**.
+- Conecta la cámara directamente a la Pi, no a un hub.
+- Camera Studio es para cámaras USB. Los módulos de cámara con cable plano de la Pi todavía no funcionan.
