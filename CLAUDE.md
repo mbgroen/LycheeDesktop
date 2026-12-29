@@ -115,6 +115,8 @@ A feature is not finished until its documentation is, in the same pull request:
   and an OpenVPN server (Docker must run; a minute, no password). `LYCHEE_VPN=Name` pretends one in the top bar.
 - `tools/imager-list.py` makes and checks the list for Raspberry Pi Imager; `tools/imager-test.sh <image.img.zst>` starts an image in Docker with
   Imager's settings and checks the first start (this Mac, five minutes, 20 GB free; `docker rmi lychee-imager-root` for a new image).
+- `tools/airplay-titles-test.sh` tries the relay that adds titles to AirPlay 1 (backlog item 54) in containers on this Mac, with a pretend receiver
+  and without the relay to compare (Docker must run; a minute); `… long 3600`: an hour.
 - `tools/market-test.sh` uses Market with the keyboard and a screen reader, off-screen; installing is only noted (half a minute).
 - `tools/market-start.sh [commit]` measures the start of Market (window and apps) off-screen on the Pi, also of that commit.
 - `tools/keyboard-test.sh` uses Music, Pi Lab and the calendar with the keyboard only, off-screen.
