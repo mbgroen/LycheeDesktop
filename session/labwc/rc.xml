@@ -45,13 +45,10 @@
       <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call compass toggle'"/>
     </keybind>
     <!-- The power button: what Settings → Power and lock says (LockScreen.qml) -->
-    <keybind key="XF86Sleep" onRelease="yes" allowWhenLocked="yes">
-      <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call power sleep'"/>
-    </keybind>
     <keybind key="XF86PowerOff" onRelease="yes" allowWhenLocked="yes">
       <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call power button'"/>
     </keybind>
-    <!-- The keys of a laptop, or of a keyboard with such keys (shell/LaptopKeys.qml). Debian's
+    <!-- The media keys of a keyboard (shell/MediaKeys.qml).
          labwc 0.8.3 has names of its own wrong for these, so they are all here. -->
     <keybind key="XF86MonBrightnessUp" allowWhenLocked="yes">
       <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call keys brightnessUp'"/>
@@ -92,7 +89,7 @@
     <keybind key="XF86WLAN" allowWhenLocked="yes">
       <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call keys flight'"/>
     </keybind>
-    <!-- The key for screens (shell/Screens.qml); many laptops send Super+P instead (shortcuts.json) -->
+    <!-- The key for screens (shell/Screens.qml); some keyboards send Super+P instead (shortcuts.json) -->
     <keybind key="XF86Display" allowWhenLocked="yes">
       <action name="Execute" command="sh -c 'qs -p &quot;$LYCHEE_DIR/shell&quot; ipc call screens next'"/>
     </keybind>

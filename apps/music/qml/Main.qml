@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls.Basic as Basic
 import QtQuick.Window
 import "../../common/qml"
 import "Roving.js" as Roving
@@ -84,6 +85,7 @@ AppWindow {
             clip: true
             boundsBehavior: Flickable.StopAtBounds
 
+            Basic.ScrollBar.vertical: ScrollLine { flick: sideScroll; gap: 0 }
             Column {
                 id: sideCol
                 width: parent.width

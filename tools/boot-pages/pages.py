@@ -2,10 +2,10 @@
 by tools/boot-pages-test.sh. `sudo` is a pretend one that copies nothing, and
 config.txt is a file in a temporary folder.
 
-    python3 pages.py <lychee folder> <folder for the pictures> home|system|pc|refused|boot
+    python3 pages.py <lychee folder> <folder for the pictures> home|none|system|second|boot
 
-home: My files; none: no disk to back up to; system: the whole system, on a Pi; pc: the same on a PC, for a
-second computer; refused: a system that cannot be copied; boot: Settings → Startup and speed.
+home: My files; none: no disk to back up to; system: the whole system, on a Pi; second: the same, for a
+second computer; boot: Settings → Startup and speed.
 """
 import json
 import os
@@ -20,7 +20,7 @@ GB = 1024 ** 3
 bootfs, tools = Path(tempfile.mkdtemp()), Path(tempfile.mkdtemp())
 (bootfs / "config.txt").write_text("dtparam=audio=on\n[all]\ndtoverlay=disable-bt\n")
 (bootfs / "cmdline.txt").write_text("console=tty1 root=PARTUUID=1-02 rootwait\n")
-os.environ.update(LYCHEE_BOOTCONFIG_DIR=str(bootfs), LYCHEE_COMPUTER="pc" if part in ("pc", "refused") else "pi5",
+os.environ.update(LYCHEE_BOOTCONFIG_DIR=str(bootfs), LYCHEE_COMPUTER="pi5",
                   PATH=f"{tools}:{os.environ['PATH']}")
 (tools / "sudo").write_text(f'''#!/usr/bin/python3
 import os, select, sys, time
@@ -90,7 +90,7 @@ if part == "boot":
     boot.run = pretend_run
     boot.Boot._connected = classmethod(lambda cls: ["HDMI-A-1"])
 else:
-    tested.can_copy = lambda: {"problem": "encrypted" if part == "refused" else "", "need": 20 * GB}
+    tested.can_copy = lambda: {"problem": "", "need": 20 * GB}
 failed = 0
 
 
@@ -200,22 +200,15 @@ def walk(app, engine):
         pump(seconds=1)
         check("the whole computer asks for a disk too", find("title", "Connect a disk") is not None and button("Copy…") is None)
         picture("none-system")
-    elif part == "refused":
-        system = context["system"]
-        check("it says why not", system.property("system")["problem"].startswith("The disk of this system is encrypted."))
-        check("nothing to click", button("Copy…") is None and not items(lambda i: i.objectName().startswith("disk-")))
-        system.copy("/dev/sda 7", False, "right")
-        check("nor is it copied", not asked.exists() and b.property("what") == "")
-        picture("refused")
-    elif part in ("system", "pc"):
+    elif part in ("system", "second"):
         system = context["system"]
         row = lambda name: find("objectName", "disk-/dev/" + name)      # noqa: E731
         check("only the free disks are offered", [t["value"] for t in system.property("targets")]
-              == ["/dev/sda 7", "/dev/sdc 9"] + (["/dev/sdd 10"] if part == "pc" else []))
+              == ["/dev/sda 7", "/dev/sdc 9"])
         click(row("sdc 9"))
         check("a disk that is too small cannot be chosen", button("Copy…") is None)
         click(row("sda 7"))
-        if part == "pc":
+        if part == "second":
             click(items(lambda i: i.property("options") is not None)[0], 0.8)
         picture(part)
         click(button("Copy…"))
@@ -234,7 +227,7 @@ def walk(app, engine):
         secret.setProperty("text", "right")
         click(button("Erase and copy"))
         pump(lambda: b.property("percent") > 20, 10)
-        check("this disk, by its number", asked.read_text() == "/usr/libexec/lychee/lychee-copy /dev/sda 7" + (" second" if part == "pc" else "") + "\n")
+        check("this disk, by its number", asked.read_text() == "/usr/libexec/lychee/lychee-copy /dev/sda 7" + (" second" if part == "second" else "") + "\n")
         picture(part + "-copying")
         click(button("Stop"))
         idle()

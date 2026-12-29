@@ -3,7 +3,7 @@
 # file of 300 MB that acts as a drive: no real drive is touched.
 #
 #   tools/drives-test.sh         in a container of its own on this Mac (Docker must run; no password)
-#   tools/drives-test.sh real    on the test Pi (ON=pc: the PC). Making such a drive needs root, so
+#   tools/drives-test.sh real    on the test Pi. Making such a drive needs root, so
 #                                sudo asks for your password there: run it in a Terminal tab
 #   tools/drives-test.sh disk <model> <GB>
 #                                ERASES that USB disk on the test Pi and formats and renames it with

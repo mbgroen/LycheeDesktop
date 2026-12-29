@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls.Basic as Basic
 import "../../common/qml"
 
 // Where Settings starts: every page at a glance, in its group, and a search field. A group with one
@@ -111,6 +112,7 @@ Item {
         clip: true
         boundsBehavior: Flickable.StopAtBounds
 
+        Basic.ScrollBar.vertical: ScrollLine { flick: scroll; gap: 2 }
         Grid {
             id: grid
             visible: !root.searching

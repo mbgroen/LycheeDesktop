@@ -26,7 +26,7 @@ sys.path.insert(0, str(HERE.parent / "common"))
 from PySide6.QtCore import QObject, QProcess, Property, Signal, Slot  # noqa: E402
 
 from hardware import computer   # noqa: E402
-from lychee_app import (HELPERS, Theme, _, forgets_changes, helper_problem, load_window, on_stick, make_app, system_languages,   # noqa: E402
+from lychee_app import (HELPERS, Theme, _, forgets_changes, helper_problem, load_window, make_app, system_languages,   # noqa: E402
                         run_app, run_helper, time_format)
 
 CATALOGUE = Path("/var/lib/swcatalog/yaml")
@@ -77,7 +77,7 @@ def apt_names():
 
 # Packages Market never offers to remove: the desktop itself.
 FORGETS = forgets_changes()     # Settings → Startup and speed; only a restart changes it
-KEEP = {"lychee-desktop", "lychee-pi", "lychee-pc"}
+KEEP = {"lychee-desktop", "lychee-pi"}
 
 
 def installed_packages():
@@ -369,8 +369,6 @@ class Market(QObject):
                      "screenshot": ""}
                 apps.append(a)
                 by_pkg[a["package"]] = a
-            if p.get("icon") and not a.get("icon"):    # an app that is not in Debian's catalogue
-                a["icon"] = str(HERE / p["icon"])
             a["pick"] = True
             a["source"] = p.get("source", "")
         self._apps = apps
@@ -537,8 +535,6 @@ class Market(QObject):
                 r["name"], r["icon"] = "Lychee Desktop", str(HERE.parent.parent / "branding" / "lychee.svg")
             elif r["package"] == "lychee-pi":
                 r["name"], r["icon"] = "Lychee Pi", str(HERE.parent.parent / "branding" / "lychee.svg")
-            elif r["package"] == "lychee-pc":
-                r["name"], r["icon"] = "Lychee PC", str(HERE.parent.parent / "branding" / "lychee.svg")
             elif r["package"] == "lychee-apps":
                 r["name"], r["icon"] = "Lychee Apps", str(HERE.parent.parent / "branding" / "lychee.svg")
         # Applications first; in the system Lychee first, then packages with a name of their own
@@ -577,7 +573,6 @@ class Market(QObject):
     autoUpdates = Property(bool, lambda self: self._system["auto"], notify=updatesChanged)
     lastAuto = Property("QVariant", lambda self: self._system["last"], notify=updatesChanged)
     forgets = Property(bool, lambda self: FORGETS, constant=True)
-    stick = Property(bool, lambda self: on_stick(), constant=True)
     checking = Property(bool, lambda self: self._checking, notify=updatesChanged)
 
     @Slot(bool)

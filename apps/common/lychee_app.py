@@ -223,16 +223,10 @@ def forgets_changes():
     return [m.split()[2] for m in mounts if m.split()[1] == "/"][-1:] == ["overlay"]
 
 
-def on_stick():
-    """Lychee runs from the USB stick or DVD of the installer: that always forgets everything."""
-    return Path("/run/live/medium").is_dir()
-
-
 def helper_problem(err):
     """What a root helper answered, in words: some answers are a code."""
     return {
-        "overlay": _("This does not work while Lychee runs from the USB stick or DVD. Install it first.") if on_stick()
-        else _("This computer forgets changes at every restart. Turn that off first, in Settings → Startup and speed."),
+        "overlay": _("This computer forgets changes at every restart. Turn that off first, in Settings → Startup and speed."),
         "read-only": _("The boot partition can only be read. Settings → Startup and speed can turn that off."),
     }.get(err, err)
 

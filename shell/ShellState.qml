@@ -38,7 +38,6 @@ Singleton {
     }
 
     signal lockRequested()             // lock the screen (LockScreen.qml)
-    signal sleepRequested()            // lock and sleep (Sleep.qml)
     function openPower() { compassOpen = false; quickOpen = false; calendarOpen = false; powerOpen = true; }
     function openCompassWith(text) { compassQuery = text; quickOpen = false; calendarOpen = false; compassOpen = true; }
     function toggleCompass() { quickOpen = false; calendarOpen = false; compassOpen = !compassOpen; }

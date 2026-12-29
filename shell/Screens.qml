@@ -9,7 +9,7 @@ import Quickshell.Io
 Scope {
     id: root
 
-    required property var keys          // LaptopKeys.qml: show()
+    required property var keys          // MediaKeys.qml: show()
     readonly property string helper: Theme.lycheeDir + "/apps/common/screens.py"
     // Not in the test window: a pretend screen there is not a set to remember
     readonly property bool active: !Quickshell.env("LYCHEE_TEST") || Quickshell.env("LYCHEE_SCREENS") === "1"

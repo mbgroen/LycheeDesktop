@@ -1,6 +1,6 @@
 # Lychee Desktop
 
-**A cheerful, simple desktop for Raspberry Pi OS Lite**, on the Raspberry Pi 4 and newer. There is a beta for [PCs](#on-a-pc-beta), which you install from a USB stick.
+**A cheerful, simple desktop for Raspberry Pi OS Lite**, on the Raspberry Pi 4 and newer.
 
 Lychee Desktop turns a Raspberry Pi into a calm, modern computer: a clean top bar, a Dock with your apps, search that also does sums, and apps of its own for the things a Pi is good at. It is the only desktop on the Pi, with its own apps and settings; it does not sit next to the Raspberry Pi desktop.
 
@@ -10,7 +10,7 @@ Lychee Desktop turns a Raspberry Pi into a calm, modern computer: a clean top ba
 - **For makers and hobbyists:** Pi Lab shows the GPIO pins, turns interfaces like I²C and SPI on, and has starter projects with working Python code.
 - **Fruity:** choose a colour theme (Lychee, Blueberry, Kiwi, Orange or Plum), or [make your own](docs/themes.md), and the whole desktop follows, apps included.
 
-> **Status: 2.0.0.** Lychee Desktop runs every day as the desktop of a Raspberry Pi 5 and installs with `apt`. It speaks English, Czech, Danish, Dutch, Finnish, French, German, Italian, Norwegian, Polish, Portuguese (of Portugal and of Brazil), Spanish and Swedish; it follows the language of Raspberry Pi OS, and more languages are welcome.
+> **Status: 3.0.0.** Lychee Desktop runs every day as the desktop of a Raspberry Pi 5 and installs with `apt`. It speaks English, Czech, Danish, Dutch, Finnish, French, German, Italian, Norwegian, Polish, Portuguese (of Portugal and of Brazil), Spanish and Swedish; it follows the language of Raspberry Pi OS, and more languages are welcome.
 
 ## A quick tour
 
@@ -44,7 +44,7 @@ The Terminal takes the colours of your theme, light or dark, with a clear letter
 
 ### Calendar and the quick panel
 
-Click the clock for a calendar, with the time on the landscape of your theme, week numbers and the time settings; a click on a day opens Calendar on that day. With the keyboard, the arrow keys go through the days and Page Up and Page Down through the months. A 24 or 12-hour clock and the day your week starts on are in Settings → Language and time. The pill at the top right opens the **quick panel**, with the landscape of your theme at the top: Wi-Fi, Bluetooth, Do not disturb and dark mode, the volume (and brightness on a touch display), your notifications, and Settings, Lock and Turn off. What has an arrow opens one step deeper in the same panel: the Wi-Fi networks, the Bluetooth devices, the speakers (AirPlay speakers too), and sleep (where the computer can), log out and restart behind **Turn off…**. **This computer is fine** opens the temperature, memory, clock speed, fan and power use, the power mode on a laptop, and remote access (SSH, VNC, Raspberry Pi Connect). When updates are waiting, an icon appears in that pill.
+Click the clock for a calendar, with the time on the landscape of your theme, week numbers and the time settings; a click on a day opens Calendar on that day. With the keyboard, the arrow keys go through the days and Page Up and Page Down through the months. A 24 or 12-hour clock and the day your week starts on are in Settings → Language and time. The pill at the top right opens the **quick panel**, with the landscape of your theme at the top: Wi-Fi, Bluetooth, Do not disturb and dark mode, the volume (and brightness on a touch display), your notifications, and Settings, Lock and Turn off. What has an arrow opens one step deeper in the same panel: the Wi-Fi networks, the Bluetooth devices, the speakers (AirPlay speakers too), and sleep (where the computer can), log out and restart behind **Turn off…**. **This computer is fine** opens the temperature, memory, clock speed, fan and power use, and remote access (SSH, VNC, Raspberry Pi Connect). When updates are waiting, an icon appears in that pill.
 
 | Calendar | Quick panel |
 |---|---|
@@ -64,7 +64,7 @@ A pin map of the GPIO header that shows what each pin does and lets you use it a
 
 ### Market
 
-Find, install and remove software: the apps from Debian's catalogue, Raspberry Pi's own apps and a list of recommended ones, among them [Phosphor](https://github.com/mbgroen/Phosphor) to connect to other computers (VNC, RDP, SPICE, SSH and serial), with an **app of the week** on top. Every card has its own **Install** or **Open** button. **Updates** is the one place for everything: Raspberry Pi OS and your apps, Lychee Desktop itself and the Pi's bootloader, with your applications and the system listed apart and one button, **Update all**. It can also install updates every day by itself. **Advanced** shows every package for those who want it.
+Find, install and remove software: the apps from Debian's catalogue, Raspberry Pi's own apps and a list of recommended ones, with an **app of the week** on top. Every card has its own **Install** or **Open** button. **Updates** is the one place for everything: Raspberry Pi OS and your apps, Lychee Desktop itself and the Pi's bootloader, with your applications and the system listed apart and one button, **Update all**. It can also install updates every day by itself. **Advanced** shows every package for those who want it.
 
 ![Market](docs/screenshots/market.png)
 
@@ -78,7 +78,7 @@ Internet radio, the music in your Music folder and the music on media servers in
 
 ### Backup
 
-**My files** copies your documents, pictures, music and app settings to a USB drive or a second disk in the computer and brings them back; without a disk it says to connect one, and why. **The whole computer** copies everything to another disk that the computer can start from: to move to a larger or faster disk, for example from an SD card to an SSD, or to have a spare one. It works on a Raspberry Pi and on a PC that starts with UEFI, also with Secure Boot. You see the maker, the size and the contents of every disk, a disk that is too small or in use cannot be chosen, and nothing is erased without your password. What cannot be copied (yet) is in [its help](apps/backup/help/en.md).
+**My files** copies your documents, pictures, music and app settings to a USB drive or a second disk in the computer and brings them back; without a disk it says to connect one, and why. **The whole computer** copies everything to another disk that the computer can start from: to move to a larger or faster disk, for example from an SD card to an SSD, or to have a spare one. You see the maker, the size and the contents of every disk, a disk that is too small or in use cannot be chosen, and nothing is erased without your password. More is in [its help](apps/backup/help/en.md).
 
 | My files | The whole computer |
 |---|---|
@@ -106,11 +106,11 @@ Lychee's own Control Centre. It starts with an overview in nine groups and a sea
 | Devices | Bluetooth, Mouse and keyboard (with the keyboard shortcuts), Printers |
 | Apps and notifications | Default apps, Notifications |
 | People and login | Your password, logging in, everyone who uses the computer |
-| Power and lock | The battery, when the screen turns off and locks, sleep, the power button |
+| Power and lock | When the screen turns off and locks, the power button |
 | Accessibility | Easier to see, hear and type |
 | This computer | About this computer, Language and time, Startup and speed |
 
-With the keyboard: type to search, the arrow keys choose a page, Enter opens it, **Alt+Left** goes back and **Ctrl+F** searches again.
+With the keyboard: type to search, the arrow keys choose a page, Enter opens it, **Alt+Left** goes back and **Ctrl+F** searches again. A scroll bar beside the page shows where you are and that there is more; every app has it.
 
 **Appearance** sets the theme, light or dark, the text size, the background, the Dock and the Wastebasket. **Change the colours…** makes a theme of your own: pick a theme colour and the rest moves along, landscape included. Themes can be saved to a file and shared; see [Making your own theme](docs/themes.md).
 
@@ -118,36 +118,24 @@ With the keyboard: type to search, the arrow keys choose a page, Enter opens it,
 
 ![Settings: changing the colours of a theme](docs/screenshots/settings-theme-editor.png)
 
-**Power and lock** sets when the screen turns off and locks, what the power button does, on a computer with a battery the power mode, and on a computer that can sleep when it does and what closing the lid does (without a monitor, over VNC, the screen stays on; it still locks). **Notifications** has do not disturb, a switch per app and whether they show on the lock screen.
+**Power and lock** sets when the screen turns off and locks, what the power button does (without a monitor, over VNC, the screen stays on; it still locks). **Notifications** has do not disturb, a switch per app and whether they show on the lock screen.
 
 | Power and lock | Notifications |
 |---|---|
 | ![Settings: Power and lock](docs/screenshots/settings-power.png) | ![Settings: Notifications](docs/screenshots/settings-notifications.png) |
 
-On a laptop the top bar and quick panel show the **battery**, you are warned when it runs low, and you choose between saving power and speed (click the battery in the quick panel).
-
-| Quick panel with a battery | Power and lock with a battery |
-|---|---|
-| ![Quick panel on a laptop](docs/screenshots/battery.png) | ![Settings: the battery](docs/screenshots/settings-battery.png) |
-
-The computer **sleeps** from Compass, the quick panel, the power button, after a time you choose, or when you **close the lid**. It locks first, so your password is always asked after waking. With another screen connected you can close the lid and go on there.
-
-| Sleep and the lid |
-|---|
-| ![Settings: sleep and the lid](docs/screenshots/settings-sleep.png) |
-
 ### More screens
 
-Plug in a monitor, a projector or a dock and it works at once, next to your own screen and with text of a fitting size, also on a 4K screen. In **Settings → Screens** you drag the screens to where they stand, choose the main one, mirror them or turn one off. Your arrangement is remembered for each set of screens, so at home, at work and with a projector it can be different. A change you cannot read goes back by itself after 15 seconds. **Super+P**, or the screen key of a laptop, switches between side by side, the same on every screen, only the other screen and only your own. When you unplug a screen, its windows come to the one that is left.
+Plug in a monitor, a projector or a second screen and it works at once, next to the first and with text of a fitting size, also on a 4K screen. In **Settings → Screens** you drag the screens to where they stand, choose the main one, mirror them or turn one off. Your arrangement is remembered for each set of screens, so at home, at work and with a projector it can be different. A change you cannot read goes back by itself after 15 seconds. **Super+P**, or the screen key of a keyboard, switches between side by side, the same on every screen, only the other screen and only the first. When you unplug a screen, its windows come to the one that is left.
 
 | ![Settings: two screens](docs/screenshots/settings-screens.png) |
 |---|
 
-### Laptop keys and touchpad
+### Media keys and touchpad
 
-The keys for brightness, sound, media and flight mode work, and a short picture shows what changed. The media keys control whatever plays: Music, a video in the browser, VLC. **Mouse and keyboard** has settings of its own for a touchpad: tap to click and drag, right-click with two fingers or in the corner, scrolling direction and speed, ignoring it while you type, and off while a mouse is plugged in. Swiping with three or four fingers is not possible (labwc, the window manager, cannot do that); pinch to zoom works in apps that support it.
+The keys of a keyboard for brightness, sound, media and flight mode work, and a short picture shows what changed. The media keys control whatever plays: Music, a video in the browser, VLC. **Mouse and keyboard** has settings of its own for a touchpad: tap to click and drag, right-click with two fingers or in the corner, scrolling direction and speed, ignoring it while you type, and off while a mouse is plugged in. Swiping with three or four fingers is not possible (labwc, the window manager, cannot do that); pinch to zoom works in apps that support it.
 
-| ![The brightness key on a laptop](docs/screenshots/keys.png) | ![Settings: the touchpad](docs/screenshots/settings-input.png) |
+| ![The brightness key](docs/screenshots/keys.png) | ![Settings: the touchpad](docs/screenshots/settings-input.png) |
 |---|---|
 
 **Sound** chooses the speaker and the microphone, with the volume per app, the balance and an alert sound. **Bluetooth** pairs new devices and shows the battery of those you have; you can rename or forget them.
@@ -238,32 +226,9 @@ You need a Raspberry Pi 4, 400, 5, 500, CM4 or CM5 with a fresh **Raspberry Pi O
 
 3. Restart the computer. It starts in Lychee Desktop.
 
-The web browser (Chromium), text editor (Mousepad), media player (VLC) and code editor (Geany) come in a package of their own, `lychee-apps`, which the desktop brings along. You can remove any of them in Market without losing the others. What only a Raspberry Pi needs, like Pi Lab and the boot settings, is in the package `lychee-pi`, which comes along by itself.
+The web browser (Chromium), text editor (Mousepad), media player (VLC) and code editor (Geany) come in a package of their own, `lychee-apps`, which the desktop brings along. You can remove any of them in Market without losing the others. Pi Lab and the boot settings are in the package `lychee-pi`, which comes along by itself.
 
 The installer adds Lychee's signed package repository, so updates arrive like every other update: in Market, or with `sudo apt update && sudo apt full-upgrade`. It refuses a Pi that already has the Raspberry Pi desktop.
-
-### On a PC (beta)
-
-Lychee Desktop also runs on a 64-bit PC or laptop (AMD64), on top of **Debian 13** (trixie). This is a beta: it was tried on one laptop with Intel graphics.
-
-**From a USB stick.** Each [release](https://github.com/mbgroen/LycheeDesktop/releases) has an installer (`lychee-setup.iso`). Write it to a USB stick and start the computer from it: you can try Lychee first, without changing anything, and install it with a few clicks, on the whole disk or next to another system. It needs no network. After the restart, Setup asks for your language, keyboard, Wi-Fi, theme and account. Step by step: [Installing on a PC](docs/installing-on-a-pc.md).
-
-![The installer on the desktop of the USB stick](docs/screenshots/pc-installer.png)
-
-**On a Debian you already have**, without a desktop:
-
-1. Install [Debian 13](https://www.debian.org/distrib/), and under *Software selection* choose no desktop environment (only *standard system utilities*). Leave the root password empty, so that you may use `sudo`.
-2. Log in and run (a bare Debian has no `curl`):
-
-   ```bash
-   wget -qO- https://mbgroen.github.io/LycheeDesktop/install.sh | sudo sh
-   ```
-
-3. Restart the computer. It starts in Lychee Desktop, and Wi-Fi is then in the quick panel.
-
-It brings the firmware for common graphics, Wi-Fi, Bluetooth and sound (about 200 MB). Where the graphics chip does not work, as in some virtual machines, the desktop starts without it, a little slower. For NVIDIA it uses the free driver of Debian, which has not been tried yet; [more about NVIDIA](docs/technical-design.md#21-pcs-and-laptops-beta).
-
-The installer refuses a Debian that already has a desktop, such as GNOME or KDE. It moves the network connection of Debian's installer to NetworkManager, which Lychee uses; a connection with settings of its own, such as a fixed address, stays as it is. The old settings are kept in `/etc/network/interfaces.before-lychee`.
 
 ### The ready-made image (beta)
 
@@ -284,7 +249,7 @@ and choose **Apply & Restart**. **Lychee Desktop** is then in the list of system
 A Pi without a screen and without a network cable can still get on Wi-Fi:
 
 - **A Wi-Fi file:** after writing, open the card's boot partition (the drive **bootfs**) on your computer, copy the example `lychee-wifi-example.txt` that is already there to `lychee-wifi.txt` and fill in your country, network name and password. The Pi joins that network when it starts and then removes the file.
-- **The Pi's own network:** without that file, the Pi opens a Wi-Fi network of its own a minute after it starts, `Lychee-Setup`, password `lychee-setup`. Join it with a laptop, tablet or phone and connect VNC to `10.42.0.1`. In Setup's Wi-Fi step, choose your own network: the Pi's network then closes, and you connect again over your own network. The Pi's network is only there until Setup is done.
+- **The Pi's own network:** without that file, the Pi opens a Wi-Fi network of its own a minute after it starts, `Lychee-Setup`, password `lychee-setup`. Join it with another computer, a tablet or a phone and connect VNC to `10.42.0.1`. In Setup's Wi-Fi step, choose your own network: the Pi's network then closes, and you connect again over your own network. The Pi's network is only there until Setup is done.
 
 Step by step, with what to do when something doesn't work: [Getting started with the image](docs/getting-started.md).
 
@@ -292,20 +257,18 @@ Step by step, with what to do when something doesn't work: [Getting started with
 
 | Layer | Choice |
 |---|---|
-| Base | Raspberry Pi OS Lite (trixie, 64-bit); on a PC, Debian 13 (beta) |
+| Base | Raspberry Pi OS Lite (trixie, 64-bit) |
 | Compositor | labwc (Wayland), from Raspberry Pi OS |
 | Shell | Lychee Shell: our own QML design on [Quickshell](https://quickshell.org/about) |
 | Apps | Pi Lab, Settings, Market, Music, Setup and a login screen of our own (QML and Python with PySide6) |
-| Delivery | The Debian packages `lychee-desktop`, `lychee-pi` (what only a Raspberry Pi needs), `lychee-pc` (what only a PC needs) and `lychee-apps` (the basic apps) from our own signed package repository |
+| Delivery | The Debian packages `lychee-desktop`, `lychee-pi` (Pi Lab and the boot settings) and `lychee-apps` (the basic apps) from our own signed package repository |
 
 ## Documentation
 
 - [Getting started with the image](docs/getting-started.md): writing the card, Wi-Fi without a cable, and Setup.
-- [Installing on a PC](docs/installing-on-a-pc.md): the USB stick, trying Lychee and installing it.
 - [Technical design](docs/technical-design.md): the parts, how they fit together, and the decisions.
-- [Backlog](docs/backlog.md): what is still to do and what is done, for the Raspberry Pi and for PCs.
+- [Backlog](docs/backlog.md): what is still to do and what is done.
 - [Testing on the Pi](docs/testing-on-the-pi.md): trying changes on a Raspberry Pi.
-- [Testing on a PC](docs/testing-on-the-pc.md): the test laptop, installing Debian on it from a distance, and trying Lychee on it.
 - [Workflow](docs/workflow.md): branches, pull requests and versions.
 - [Concept and mock-ups](https://claude.ai/artifact/Sxy8yPUpuwjBitMoq8neu1): the design Lychee Desktop grew from.
 

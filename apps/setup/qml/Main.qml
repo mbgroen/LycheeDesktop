@@ -130,7 +130,7 @@ Window {
         SettingsPage {
             id: page
             anchors { left: parent.left; right: parent.right; top: parent.top; bottom: buttons.top; margins: 24; leftMargin: 32; rightMargin: 14; bottomMargin: 14 }
-            ScrollBar.vertical: ScrollBar { policy: page.contentHeight > page.height + 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
+            ScrollBar.vertical: ScrollLine { flick: page; gap: 2 }
 
             Column {
                 id: pages

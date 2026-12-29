@@ -38,7 +38,7 @@ CALLS = [re.compile(r'\b(?:qsTr|I18n\.tr|_|words)\(\s*' + STRING),   # words(): 
          re.compile(r'\bI18n\.trn\(\s*' + STRING)]
 PLACEHOLDER = re.compile(r"%(?:\([a-z_]+\)[sd]|[0-9]|[sdn])?")
 TAG = re.compile(r"</?[a-zA-Z][^<>]*>")
-DESKTOP = ["apps/*/*.desktop", "session/lychee.desktop", "installer/live/usr/share/applications/*.desktop"]
+DESKTOP = ["apps/*/*.desktop", "session/lychee.desktop"]
 LABEL = re.compile(r'"(?:label|words|says|summary|description)"\s*:\s*' + STRING)   # data files: what Settings translates of them
 
 

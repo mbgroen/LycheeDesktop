@@ -1,8 +1,7 @@
 #!/bin/sh
 # System settings for the Settings app of Lychee Desktop.
 # Runs as root via sudo; checks every value itself (see the sudoers file).
-# On a Pi it uses raspi-config, so Raspberry Pi OS stays in charge of how it is done; on
-# another computer lychee-config, which does the same the Debian way.
+# It uses raspi-config, so Raspberry Pi OS stays in charge of how it is done.
 #
 #   lychee-system hostname pi-kitchen         the computer's name on the network
 #   lychee-system login automatic|password    log in by itself, or ask for the password
@@ -30,8 +29,7 @@ themes="$here/../../share/lychee/apps/common/themes.py"
 [ -f "$themes" ] || themes="$here/../apps/common/themes.py"
 # What this computer has, from the same folder: has pi5
 has() { python3 -I -B "$(dirname "$themes")/hardware.py" has "$1"; }
-# How the system does it: raspi-config on a Pi, the Debian way on another computer
-config() { if has pi; then raspi-config nonint "$@"; else "$here/lychee-config" "$@"; fi; }
+config() { raspi-config nonint "$@"; }
 
 # While the overlay file system is on, / is an overlay in memory: a change is
 # gone at the restart that most of these settings wait for, and the boot
@@ -132,7 +130,6 @@ case "${1:-}" in
     has pi5 || no "Only a Raspberry Pi 5 has this setting."
     case "$value" in unlimited) raspi-config nonint do_usb_current 0 ;; limited) raspi-config nonint do_usb_current 1 ;; *) no "Choose limited or unlimited." ;; esac ;;
   overlay)
-    has pi || no "Only a Raspberry Pi has this setting."
     case "$value" in on) wanted=0 ;; off) wanted=1 ;; *) no "Choose on or off." ;; esac
     if [ "$value" = on ]; then
         # raspi-config would install it without asking; Settings asks first

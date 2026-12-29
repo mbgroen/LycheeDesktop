@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls.Basic as Basic
 import "../../common/qml"
 import QtQuick.Window
 
@@ -133,6 +134,7 @@ AppWindow {
                 contentHeight: pinmap.height + 8
                 clip: true
                 boundsBehavior: Flickable.StopAtBounds
+                Basic.ScrollBar.vertical: ScrollLine { flick: pinflick; gap: -12 }
                 function reveal() {
                     const y = Math.floor((win.selectedPin - 1) / 2) * board.rowHeight;
                     if (y < contentY) contentY = y;
@@ -275,6 +277,7 @@ AppWindow {
                 clip: true
                 boundsBehavior: Flickable.StopAtBounds
                 contentHeight: Math.max(height, codeCard.y + codeCard.need + 12)
+                Basic.ScrollBar.vertical: ScrollLine { flick: detailFlick; gap: -12 }
                 Connections { target: win; function onSelectedPinChanged() { detailFlick.contentY = 0 } }
 
             Column {

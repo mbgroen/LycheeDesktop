@@ -16,8 +16,7 @@ Kopiert alles auf eine andere Festplatte, von der der Computer starten kann: das
 - Wählen Sie die Festplatte. Hersteller, Größe und jetziger Inhalt helfen bei der Wahl. **Alles darauf wird gelöscht**, deshalb wird Ihr Passwort verlangt.
 - Eine zu kleine Festplatte oder eine, die das System benutzt, lässt sich nicht wählen.
 - Sie können währenddessen weiterarbeiten. Wenn Sie abbrechen, kann von dieser Festplatte nicht gestartet werden.
-- *Raspberry Pi*: Die Kopie kann auf eine SSD, ein USB-Laufwerk oder eine Speicherkarte. Unter Einstellungen → Start und Tempo wählen Sie, was er zuerst versucht.
-- *PC oder Laptop*: Wählen Sie die Festplatte im Startmenü des Computers selbst, oft mit F12, F11, F8 oder Esc. Die Kopie ändert nichts an der Startreihenfolge des Computers.
+- Die Kopie kann auf eine SSD, ein USB-Laufwerk oder eine Speicherkarte. Unter Einstellungen → Start und Tempo wählen Sie, was er zuerst versucht.
 - Die alte und die neue Festplatte können zusammen angeschlossen bleiben.
 
 ## Ein Computer oder zwei
@@ -25,12 +24,3 @@ Kopiert alles auf eine andere Festplatte, von der der Computer starten kann: das
 - **Ein zweiter**: Die Kopie bekommt eine neue Identität im Netzwerk und neue SSH-Schlüssel. VPN-Verbindungen bleiben, starten aber nicht von selbst, denn ein Schlüssel gilt oft nur für einen Computer zugleich. Geben Sie dem zweiten Computer unter Einstellungen → WLAN und Netzwerk einen anderen Namen.
 
 Die Firewall ist in beiden gleich. Vergisst der Computer Änderungen bei jedem Neustart (Einstellungen → Start und Tempo), schalten Sie das vor dem Kopieren aus.
-
-## Was nicht kopiert werden kann
-Das wird geprüft, bevor etwas gelöscht wird. Auf einem PC kann ein System nicht kopiert werden,
-
-- das mit einem alten BIOS statt mit UEFI startet;
-- auf einer verschlüsselten oder mit LVM oder RAID aufgeteilten Festplatte;
-- das seine Festplatte mit anderen Partitionen teilt, etwa Windows, oder dessen persönliche Ordner auf einer eigenen Partition liegen.
-
-Auslagerungsspeicher (Swap) wird in der Kopie eine Datei. Auch das System auf dem USB-Stick oder der DVD des Installationsprogramms kann nicht kopiert werden: Installieren Sie es zuerst.

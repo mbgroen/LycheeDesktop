@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 from PySide6.QtCore import QObject, QProcess, Property, QTimer, Signal, Slot
+from PySide6.QtGui import QGuiApplication
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))   # shared with Settings

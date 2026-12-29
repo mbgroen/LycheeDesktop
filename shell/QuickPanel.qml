@@ -89,7 +89,7 @@ PanelWindow {
         property string firstName: ""
         readonly property string user: Quickshell.env("USER") || ""
         Process {      // the name of who is logged in; not "pi", which is nobody's name
-            running: panel.user !== "" && panel.user !== "pi" && !Computer.stick
+            running: panel.user !== "" && panel.user !== "pi"
             command: ["getent", "passwd", panel.user]
             stdout: StdioCollector {
                 onStreamFinished: {
@@ -329,21 +329,18 @@ PanelWindow {
                     onMoved: v => Brightness.set(v)
                 }
 
-                // The computer in one line: what is wrong, or the battery, or that all is well
+                // The computer in one line: what is wrong, or that all is well
                 PanelRow {
                     readonly property var problem: Health.problems[0] ?? null
-                    readonly property bool battery: !problem && Battery.available
                     readonly property color tint: problem ? (problem.level === 2 ? Theme.danger : Theme.warn)
-                        : battery ? (Battery.level === 2 ? Theme.danger : Battery.level === 1 ? Theme.warn : Theme.accentDark)
                         : Computer.isPi ? Theme.ok : Theme.inkMuted
                     width: parent.width
                     block: true; more: true; low: root.low
                     quiet: !problem ? Theme.subtle : problem.level === 2 ? Theme.dangerSoft : Theme.warnSoft
-                    icon: battery ? "" : problem ? Icons.warning : Computer.isPi ? Icons.check : Icons.chip
+                    icon: problem ? Icons.warning : Computer.isPi ? Icons.check : Icons.chip
                     iconColor: tint
-                    BatteryIcon { visible: parent.parent.battery; color: parent.parent.tint; size: 20 }
-                    title: problem ? problem.title : battery ? Battery.percent + "%" : Computer.isPi ? I18n.tr("This computer is fine") : I18n.tr("This computer")
-                    detail: problem ? (root.low ? "" : problem.advice) : battery ? Battery.status : ""
+                    title: problem ? problem.title : Computer.isPi ? I18n.tr("This computer is fine") : I18n.tr("This computer")
+                    detail: problem ? (root.low ? "" : problem.advice) : ""
                     wrapDetail: problem !== null && !root.low
                     onClicked: root.open("computer")
                 }
@@ -416,7 +413,7 @@ PanelWindow {
                     { key: "settings", icon: Icons.sliders, label: I18n.tr("Settings") },
                     { key: "lock", icon: Icons.lock, label: I18n.tr("Lock") },
                     { key: "power", icon: Icons.power, label: I18n.tr("Turn off…") }
-                ].filter(a => a.key !== "lock" || !Computer.stick)   // nobody knows the password of the installer's stick
+                ]
                 // Together as wide as the panel; a long word gets more of it
                 readonly property real wanted: { let w = 0; for (const c of children) if (c.words) w += c.words; return w; }
                 readonly property real spare: panel.width - 36 - spacing * (shown.length - 1) - wanted

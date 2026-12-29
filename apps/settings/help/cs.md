@@ -47,7 +47,7 @@ Zvolte **rozlišení**, **velikost textu a tlačítek** a **otočení** každé 
 
 Připojená obrazovka funguje hned, vedle ostatních a s vhodnou velikostí textu (★). Nastavení se pamatuje **pro tyto obrazovky**: doma, v práci a s projektorem se může lišit. Po změně se zeptá, zda je obraz v pořádku; bez odpovědi se po 15 sekundách vrátí.
 
-**Super+P** nebo klávesa obrazovky na notebooku přepíná: obrazovky vedle sebe, totéž všude, jen druhá, jen vlastní. **Uspořádat automaticky** začne znovu.
+**Super+P** nebo klávesa obrazovky přepíná: obrazovky vedle sebe, totéž všude, jen druhá, jen vlastní. **Uspořádat automaticky** začne znovu.
 
 ## Wi-Fi a síť
 <!-- pages: network -->
@@ -103,7 +103,7 @@ Nastavte rychlost ukazatele a dvojkliku, přirozené posouvání (jako v telefon
 
 Je-li **touchpad**, má vlastní rychlost a posouvání: klepnutím kliknout (dva prsty: pravý klik), klepnout a táhnout, jak kliknout pravým stiskem, ignorovat při psaní a vypnout s myší. Posouvejte dvěma prsty. Zvětšování sevřením funguje v aplikacích, které to umějí, například v prohlížeči; přepínání oken třemi nebo čtyřmi prsty nelze.
 
-**Klávesy jasu, zvuku a médií** na notebooku nebo klávesnici fungují samy a krátce ukážou změnu. Klávesy médií ovládají, co hraje, jako Hudbu nebo video v prohlížeči. Klávesa režimu letadlo vypíná a zapíná Wi-Fi a Bluetooth.
+**Klávesy jasu, zvuku a médií** na klávesnici fungují samy a krátce ukážou změnu. Klávesy médií ovládají, co hraje, jako Hudbu nebo video v prohlížeči. Klávesa režimu letadlo vypíná a zapíná Wi-Fi a Bluetooth.
 
 ## Klávesové zkratky
 <!-- pages: shortcuts -->
@@ -144,12 +144,6 @@ Změňte své **heslo** a zvolte, zda se na něj počítač ptá při startu. *P
 ## Napájení a zamykání
 <!-- pages: power -->
 Zvolte, po jaké době se obrazovka vypne, kdy je třeba heslo a co dělá **Tlačítko napájení**. Podržením několik sekund počítač vždy vypnete. **Super+L** zamkne hned.
-
-Na počítači, který umí **spánek**, zvolte i dobu nečinnosti; při hudbě nebo filmu neusíná. *Spánek* je i v Kompasu, rychlém panelu a okně tlačítka. Vždy se nejprve zamkne. Ve spánku spotřebuje velmi málo a aplikace zůstávají otevřené, ale ostatní se k němu nedostanou.
-
-Na notebooku zvolte, co udělá **zavření víka**: spánek, zamčení nebo nic. S druhou obrazovkou počítač pokračuje na ní a obrazovka notebooku zhasne, pokud nezvolíte *Stejně jako bez ní*.
-
-S **baterií** stránka začíná nabitím, zbývajícím časem a **Režimem napájení**: *Úsporný režim* prodlouží výdrž, *Výkon* je rychlejší. Baterii ukazuje i horní lišta a režim přepnete v rychlém panelu. Upozornění přijdou při 20 %, 10 % a 5 %; poslední dvě i s **Nerušit**. Vypnout je lze volbou *Baterie* v Oznámeních.
 
 Počítač bez obrazovky používaný přes VNC nemá co vypínat: obrazovka zůstává zapnutá, ale v zvoleném čase se zamkne.
 

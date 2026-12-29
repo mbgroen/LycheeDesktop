@@ -47,7 +47,7 @@ Wybierz **rozdzielczość**, **rozmiar tekstu i przycisków** i **obrót** każd
 
 Podłączony ekran działa od razu, obok pozostałych i z pasującym rozmiarem tekstu (★). Ustawienia są pamiętane **dla tych ekranów**: w domu, w pracy i z projektorem mogą być różne. Po zmianie pojawia się pytanie, czy obraz jest dobry; bez odpowiedzi po 15 sekundach wraca poprzedni.
 
-**Super+P** lub klawisz ekranu w laptopie przełącza: ekrany obok siebie, to samo wszędzie, tylko drugi ekran, tylko własny. **Ułóż automatycznie** zaczyna od nowa.
+**Super+P** lub klawisz ekranu przełącza: ekrany obok siebie, to samo wszędzie, tylko drugi ekran, tylko własny. **Ułóż automatycznie** zaczyna od nowa.
 
 ## Wi-Fi i sieć
 <!-- pages: network -->
@@ -103,7 +103,7 @@ Ustaw szybkość wskaźnika i dwukliku, naturalne przewijanie (jak w telefonie) 
 
 Jeśli jest **gładzik**, ma własną szybkość i przewijanie: stuknięcie jako kliknięcie (dwa palce: prawy przycisk), stuknij i przeciągnij, sposób kliknięcia prawym przez wciśnięcie, ignorowanie podczas pisania i wyłączanie przy podłączonej myszy. Przewijaj dwoma palcami. Powiększanie szczypnięciem działa w programach, które to obsługują, np. w przeglądarce; przełączanie okien trzema lub czterema palcami nie jest możliwe.
 
-**Klawisze jasności, dźwięku i multimediów** w laptopie lub klawiaturze działają same i na chwilę pokazują zmianę. Klawisze multimediów sterują tym, co gra, np. Muzyką lub filmem w przeglądarce. Klawisz trybu samolotowego wyłącza i włącza Wi-Fi oraz Bluetooth.
+**Klawisze jasności, dźwięku i multimediów** na klawiaturze działają same i na chwilę pokazują zmianę. Klawisze multimediów sterują tym, co gra, np. Muzyką lub filmem w przeglądarce. Klawisz trybu samolotowego wyłącza i włącza Wi-Fi oraz Bluetooth.
 
 ## Skróty klawiszowe
 <!-- pages: shortcuts -->
@@ -144,12 +144,6 @@ Zmień swoje **hasło** i wybierz, czy komputer pyta o nie przy starcie. *Mimo t
 ## Zasilanie i blokada
 <!-- pages: power -->
 Wybierz, po jakim czasie ekran się wyłącza, kiedy potrzebne jest hasło i co robi **Przycisk zasilania**. Przytrzymany kilka sekund zawsze wyłącza komputer. **Super+L** blokuje od razu.
-
-Na komputerze z **uśpieniem** wybierz też czas bezczynności; gdy gra muzyka lub film, nie zasypia. *Uśpienie* jest też w Kompasie, panelu szybkim i oknie przycisku. Zawsze najpierw się blokuje. Uśpiony pobiera bardzo mało prądu, programy zostają otwarte, ale inni się z nim nie połączą.
-
-Na laptopie wybierz, co robi **zamknięcie pokrywy**: uśpienie, blokadę lub nic. Z drugim ekranem komputer pracuje dalej na nim, a ekran laptopa się wyłącza, chyba że wybierzesz *Tak jak bez niego*.
-
-Z **baterią** strona zaczyna się od naładowania, pozostałego czasu i **Trybu zasilania**: *Oszczędzanie energii* wydłuża pracę, *Wydajność* jest szybsza. Górny pasek też pokazuje baterię, a panel szybki zmienia tryb. Ostrzeżenia pojawiają się przy 20%, 10% i 5%; dwa ostatnie także przy **Nie przeszkadzać**. Aby je wyłączyć, wyłącz *Bateria* w Powiadomieniach.
 
 Komputer bez ekranu używany przez VNC nie ma czego wyłączać: ekran zostaje włączony, ale i tak blokuje się o wybranym czasie.
 

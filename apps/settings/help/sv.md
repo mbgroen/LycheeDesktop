@@ -47,7 +47,7 @@ Välj **upplösning**, **storlek på text och knappar** och **rotation** för va
 
 En ansluten skärm fungerar direkt, bredvid de andra och med passande textstorlek (★). Inställningarna sparas **för de skärmarna**: hemma, på jobbet och med projektor kan det skilja sig. Efter en ändring frågar den om bilden är bra; utan svar går den tillbaka efter 15 sekunder.
 
-**Super+P**, eller skärmtangenten på en bärbar, växlar mellan skärmar bredvid varandra, samma överallt, bara den andra och bara datorns egen. **Ordna automatiskt** börjar om.
+**Super+P**, eller skärmtangenten, växlar mellan skärmar bredvid varandra, samma överallt, bara den andra och bara datorns egen. **Ordna automatiskt** börjar om.
 
 ## Wi-Fi och nätverk
 <!-- pages: network -->
@@ -103,7 +103,7 @@ Ställ pekarens och dubbelklickets hastighet, välj naturlig rullning (som på t
 
 Finns en **styrplatta** har den egen hastighet och rullning: tryck för att klicka (två fingrar för högerklick), tryck och dra, hur du högerklickar genom att trycka ner den, ignorera vid skrivning och av när en mus är ansluten. Rulla med två fingrar. Nypzoom fungerar i appar som stöder det, som webbläsaren; att byta fönster med tre eller fyra fingrar går inte.
 
-**Tangenterna för ljusstyrka, ljud och media** på en bärbar eller ett tangentbord fungerar direkt och visar kort vad som ändras. Mediatangenterna styr det som spelas, som Musik eller en video i webbläsaren. Flygplanstangenten stänger av och slår på wifi och Bluetooth.
+**Tangenterna för ljusstyrka, ljud och media** på ett tangentbord fungerar direkt och visar kort vad som ändras. Mediatangenterna styr det som spelas, som Musik eller en video i webbläsaren. Flygplanstangenten stänger av och slår på wifi och Bluetooth.
 
 ## Kortkommandon
 <!-- pages: shortcuts -->
@@ -144,12 +144,6 @@ På sidan *Personer*.
 ## Ström och lås
 <!-- pages: power -->
 Välj hur länge skärmen är på, när lösenordet krävs och vad **Strömknappen** gör. Håller du in den några sekunder stängs datorn alltid av. **Super+L** låser direkt.
-
-På en dator med **vänteläge** väljer du även efter hur lång tid utan användning; medan musik eller film spelas är den vaken. *Vänteläge* finns även i Kompass, snabbpanelen och knappens fönster. Den låses alltid först. I vänteläge drar den mycket lite ström och apparna förblir öppna, men andra kan inte nå den.
-
-På en bärbar väljer du vad **stängning av locket** gör: vänteläge, lås eller inget. Med en annan skärm fortsätter datorn där och bärbarens skärm stängs av, om du inte väljer *Som utan den*.
-
-Med **batteri** börjar sidan med laddning, tid kvar och **Energiläge**: *Energisparläge* ger längre batteritid, *Prestanda* är snabbare. Toppraden visar batteriet och snabbpanelen kan byta läge. Du varnas vid 20 %, 10 % och 5 %; de två sista även med **Stör ej** på. Stäng av *Batteri* i Notiser för att slippa varningarna.
 
 En dator utan skärm som används via VNC har ingen skärm att stänga av: skärmen förblir på och låses ändå vid vald tid.
 

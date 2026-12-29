@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls.Basic as Basic
 import "../../common/qml"
 
 // Advanced: every package that matches the search, with Install or Remove.
@@ -14,6 +15,7 @@ ListView {
     spacing: 4
     boundsBehavior: Flickable.StopAtBounds
 
+    Basic.ScrollBar.vertical: ScrollLine { flick: list; gap: 4 }
     delegate: Rectangle {
         id: row
         required property var modelData

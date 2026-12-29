@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls.Basic as Basic
 import QtQuick.Window
 import "../../common/qml"
 
@@ -52,6 +53,7 @@ AppWindow {
             contentHeight: list.height
             clip: true
             boundsBehavior: Flickable.StopAtBounds
+            Basic.ScrollBar.vertical: ScrollLine { flick: scroll; gap: 0 }
             Column {
                 id: list
                 width: parent.width

@@ -44,12 +44,15 @@ jobs:
           pool=site/apt/pool/main/l/lychee-desktop
           mkdir -p "$pool"
           cp build/*.deb "$pool/"
-          for name in lychee-desktop lychee-pi lychee-pc lychee-apps; do
+          for name in lychee-desktop lychee-pi lychee-apps; do
               ls -1 "$pool/$name"_*.deb | sort -V | head -n -5 | xargs -r rm -f
           done
 
-      - name: Add Phosphor, a recommended app in Market
-        run: sh packaging/phosphor.sh site || echo "::warning::Phosphor was not fetched; the package repository keeps the one it has."
+      - name: Keep only our own packages
+        run: |
+          pool=site/apt/pool/main/l/lychee-desktop
+          find site/apt/pool -name '*.deb' ! -path "$pool/lychee-desktop_*" ! -path "$pool/lychee-pi_*" ! -path "$pool/lychee-apps_*" -delete
+          find site/apt/pool -type d -empty -delete
 
       - name: Sign and build the package repository
         env:

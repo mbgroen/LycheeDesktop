@@ -115,24 +115,19 @@ Singleton {
         actions.push(
             { name: I18n.tr("Lock"), words: Apps.words("lock screen away password"),
               desc: I18n.tr("Locks the screen. Your password unlocks it."), glyph: Icons.lock,
-              run: () => ShellState.lockRequested(), password: true },
-            { name: I18n.tr("Sleep"), words: Apps.words("sleep suspend standby away"),
-              desc: I18n.tr("Locks the screen and lets the computer sleep. Your apps stay open."), glyph: Icons.sleep,
-              run: () => ShellState.sleepRequested(), sleep: true },
+              run: () => ShellState.lockRequested() },
             { name: I18n.tr("Log out"), words: Apps.words("log out sign out logout session end"),
               desc: I18n.tr("Closes Lychee Desktop and goes back to the login screen."), glyph: Icons.logout,
-              run: () => Quickshell.execDetached(["labwc", "--exit"]), password: true },
+              run: () => Quickshell.execDetached(["labwc", "--exit"]) },
             { name: I18n.tr("Restart"), words: Apps.words("restart reboot"),
               desc: I18n.tr("Restarts the computer."), glyph: Icons.restart,
               run: () => Quickshell.execDetached(["systemctl", "reboot"]) },
             { name: I18n.tr("Shut down"), words: Apps.words("shut down shutdown power off turn off"),
-              desc: Computer.battery ? I18n.tr("Turns the computer off.")
-                                     : I18n.tr("Turns the computer off. Only unplug the power after that."), glyph: Icons.power,
+              desc: I18n.tr("Turns the computer off. Only unplug the power after that."), glyph: Icons.power,
               run: () => Quickshell.execDetached(["systemctl", "poweroff"]) }
         );
         if (!q) return [];
         return actions
-            .filter(a => (!a.password || !Computer.stick) && (!a.sleep || Computer.canSleep))
             .map(a => ({ a: a, s: Math.max(score(q, a.name, 65), score(q, a.words, 55)) }))
             .filter(x => x.s > 0)
             .map(x => ({

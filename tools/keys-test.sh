@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests the keys of a laptop (brightness, sound, media, flight mode) and the settings of
+# Tests the media keys of a keyboard (brightness, sound, media, flight mode) and the settings of
 # mouse and touchpad on the test Pi, off-screen: its own copy of the code, headless labwc,
 # D-Bus session, HOME and runtime folder. Keys are pressed with wtype (without it: the shell is told directly), the screen that is
 # dimmed and the radios are pretend, and no radio is ever switched. Pictures go to
@@ -20,7 +20,7 @@ code=0
 pi "bash -s" "$there" <<'REMOTE' || code=$?
 export there=$1 code=$1/code out=$1/out LYCHEE_DIR=$1/code LYCHEE_TEST=1 LANG=en_GB.UTF-8 LANGUAGE=en
 unset DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY DISPLAY XDG_CONFIG_HOME XDG_DATA_HOME
-export HOME=$there/home XDG_RUNTIME_DIR=$there/run LYCHEE_COMPUTER=laptop
+export HOME=$there/home XDG_RUNTIME_DIR=$there/run LYCHEE_COMPUTER=pi5-display
 export LYCHEE_BACKLIGHT_DIR=$there/backlight LYCHEE_RFKILL_DIR=$there/rfkill
 mkdir -p $HOME/.config/lychee $there/backlight/screen $there/rfkill/rfkill0 $there/bin; mkdir -m 700 $XDG_RUNTIME_DIR
 echo 100 > $there/backlight/screen/max_brightness; echo 50 > $there/backlight/screen/brightness
@@ -86,7 +86,7 @@ rc=$out/rc.xml
 check "the touchpad keeps the old scrolling" "$(grep -c '<naturalScroll>yes</naturalScroll>' $rc)" 2
 check "and the old speed" "$(grep -c '<pointerSpeed>0.50</pointerSpeed>' $rc)" 2
 check "a profile for the touchpad" "$(grep -c '<device category="touchpad">' $rc)" 1
-grep -iE "LaptopKeys|Mpris|\.qml:[0-9]+" $out/shell.log | grep -iE "error|warn" | head -5
+grep -iE "MediaKeys|Mpris|\.qml:[0-9]+" $out/shell.log | grep -iE "error|warn" | head -5
 grep -iE "libinput|clickMethod|sendEvents|invalid" $out/labwc.log | grep -iE "error|invalid" | head -5
 [ $bad = 0 ] || { head -20 $out/player.log; cat $out/result.txt; }
 exit $bad

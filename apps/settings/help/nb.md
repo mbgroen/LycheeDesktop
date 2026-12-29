@@ -47,7 +47,7 @@ Velg **oppløsning**, **størrelse på tekst og knapper** og **rotasjon** for hv
 
 En skjerm du kobler til virker straks, ved siden av de andre og med passende tekststørrelse (★). Innstillingene huskes **for disse skjermene**: hjemme, på jobb og med en projektor kan det være forskjellig. Etter en endring spør den om bildet er bra; uten svar går den tilbake etter 15 sekunder.
 
-**Super+P**, eller skjermtasten på en bærbar, bytter mellom skjermene side om side, det samme overalt, bare den andre skjermen og bare datamaskinens egen. **Ordne automatisk** starter på nytt.
+**Super+P**, eller skjermtasten, bytter mellom skjermene side om side, det samme overalt, bare den andre skjermen og bare datamaskinens egen. **Ordne automatisk** starter på nytt.
 
 ## Wi-Fi og nettverk
 <!-- pages: network -->
@@ -103,7 +103,7 @@ Still pekerens hastighet og dobbeltklikket, velg naturlig rulling (som på telef
 
 Finnes det en **styreplate**, har den egen hastighet og rulling: trykk for å klikke (to fingre for høyreklikk), trykk og dra, hvordan du høyreklikker ved å trykke den ned, ignorer mens du skriver og av når en mus er koblet til. Rull med to fingre. Zooming med klypebevegelse virker i apper som støtter det, som nettleseren; å bytte vindu med tre eller fire fingre går ikke.
 
-**Tastene for lysstyrke, lyd og media** på en bærbar eller et tastatur virker av seg selv og viser kort hva som endres. Medietastene styrer det som spilles, som Musikk eller en video i nettleseren. Flymodustasten slår Wi-Fi og Bluetooth av og på.
+**Tastene for lysstyrke, lyd og media** på et tastatur virker av seg selv og viser kort hva som endres. Medietastene styrer det som spilles, som Musikk eller en video i nettleseren. Flymodustasten slår Wi-Fi og Bluetooth av og på.
 
 ## Hurtigtaster
 <!-- pages: shortcuts -->
@@ -144,12 +144,6 @@ Endre **passordet** ditt og velg om datamaskinen spør etter det ved oppstart. *
 ## Strøm og lås
 <!-- pages: power -->
 Velg hvor lenge skjermen er på, når passordet kreves og hva **Av/på-knappen** gjør. Holder du den noen sekunder, slås datamaskinen alltid av. **Super+L** låser straks.
-
-På en datamaskin med **hvilemodus** velger du også etter hvor lang tid uten bruk; mens musikk eller film spilles, holder den seg våken. *Hvilemodus* finnes også i Kompass, hurtigpanelet og vinduet fra knappen. Den låses alltid først. Mens den hviler, bruker den svært lite strøm og appene forblir åpne, men andre kan ikke nå den.
-
-På en bærbar velger du hva **lukking av lokket** gjør: hvile, lås eller ingenting. Med en annen skjerm fortsetter datamaskinen der, og den bærbare skjermen slås av, med mindre du velger *Samme som uten*.
-
-Med **batteri** begynner siden med ladingen, tiden igjen og **Strømmodus**: *Strømsparing* gir lengre batteritid, *Ytelse* er raskere. Topplinjen viser også batteriet og hurtigpanelet kan bytte modus. Du varsles ved 20 %, 10 % og 5 %; de to siste også med **Ikke forstyrr** på. Vil du ikke ha varslene, slå av *Batteri* i Varsler.
 
 En datamaskin uten skjerm som brukes over VNC har ingen skjerm å slå av: skjermen blir på og låses likevel til valgt tid.
 

@@ -34,7 +34,7 @@ def monitor(name, make, model, serial, modes, mm):
 
 FULL = [(1920, 1080), (1280, 720)]
 UHD = [(3840, 2160), (2560, 1440), (1920, 1080)]
-laptop = lambda: monitor("LVDS-1", "Seiko Epson", "0x4C54", None, [(1366, 768)], (309, 174))
+own = lambda: monitor("DSI-1", "Seiko Epson", "0x4C54", None, [(1366, 768)], (309, 174))
 dell = lambda name="HDMI-A-1": monitor(name, "Dell Inc.", "DELL U2720Q", "ABC123", UHD, (600, 340))
 office = lambda name="HDMI-A-1": monitor(name, "Iiyama", "PL2483H", "77", FULL, (531, 299))
 
@@ -50,10 +50,10 @@ for what, got, wanted in (
         ("24 inch, 4K", scale(UHD, (531, 299)), 2), ("television of 55 inch, 4K", scale(UHD, (1210, 680)), 2),
         ("television of 43 inch, 4K", scale(UHD, (941, 529)), 1.5), ("television, 1080p", scale(FULL, (1210, 680)), 1),
         ("size unknown, 4K", scale(UHD, (0, 0)), 1.5), ("only the shape, 4K", scale(UHD, (160, 90)), 1.5),
-        ("laptop of 14 inch, 1080p", scale(FULL, (309, 174), "eDP-1"), 1),
-        ("laptop of 13 inch, 2560 x 1600", scale([(2560, 1600)], (286, 179), "eDP-1"), 2),
-        ("laptop of 13.5 inch, 2256 x 1504", scale([(2256, 1504)], (285, 190), "eDP-1"), 1.5),
-        ("laptop of 11.6 inch, 1366 x 768", scale([(1366, 768)], (256, 144), "eDP-1"), 1),
+        ("own screen of 14 inch, 1080p", scale(FULL, (309, 174), "eDP-1"), 1),
+        ("own screen of 13 inch, 2560 x 1600", scale([(2560, 1600)], (286, 179), "eDP-1"), 2),
+        ("own screen of 13.5 inch, 2256 x 1504", scale([(2256, 1504)], (285, 190), "eDP-1"), 1.5),
+        ("own screen of 11.6 inch, 1366 x 768", scale([(1366, 768)], (256, 144), "eDP-1"), 1),
         ("touch display of 7 inch, 720 x 1280", scale([(720, 1280)], (90, 151), "DSI-1"), 1)):
     check("fits: " + what, got, wanted)
 
@@ -92,8 +92,7 @@ def pretend(args, **_more):
 
 
 screens.subprocess.run = pretend
-told = []
-screens.reload_kanshi = lambda later=False: told.append(later)
+screens.reload_kanshi = lambda: None
 
 
 def plug(*monitors):
@@ -114,13 +113,13 @@ def main_screen():
 
 
 # ---- new screens
-plug(laptop())
+plug(own())
 screens.settle()
-check("laptop alone", now(), {"LVDS-1": ("1366x768", 1, 0, 0)})
-plug(dell(), laptop())
+check("its own alone", now(), {"DSI-1": ("1366x768", 1, 0, 0)})
+plug(dell(), own())
 screens.settle()
-check("with a 4K monitor: to the right, sharp", now(), {"LVDS-1": ("1366x768", 1, 0, 0), "HDMI-A-1": ("3840x2160", 1.5, 1366, 0)})
-check("the main screen is the laptop's own", main_screen(), "LVDS-1")
+check("with a 4K monitor: to the right, sharp", now(), {"DSI-1": ("1366x768", 1, 0, 0), "HDMI-A-1": ("3840x2160", 1.5, 1366, 0)})
+check("the main screen is its own", main_screen(), "DSI-1")
 text = screens.KANSHI.read_text()
 check("kanshi knows both sets", text.count("profile {"), 2)
 check("by maker, model and number", 'output "Dell Inc. DELL U2720Q ABC123" enable mode 3840x2160@60.000Hz position 1366,0 scale 1.5' in text, True)
@@ -132,86 +131,68 @@ for s in wanted:
     s.update({"x": 2560, "y": 300} if s["own"] else {"x": 0, "y": 0})
 screens.put(wanted)
 screens.keep(screens.look(), "HDMI-A-1")
-plug(laptop(), office())
+plug(own(), office())
 screens.settle()
-check("another monitor on the same connector: its own arrangement", now(), {"LVDS-1": ("1366x768", 1, 0, 0), "HDMI-A-1": ("1920x1080", 1, 1366, 0)})
-check("and main screen", main_screen(), "LVDS-1")
-plug(laptop(), dell("DP-3"))
+check("another monitor on the same connector: its own arrangement", now(), {"DSI-1": ("1366x768", 1, 0, 0), "HDMI-A-1": ("1920x1080", 1, 1366, 0)})
+check("and main screen", main_screen(), "DSI-1")
+plug(own(), dell("DP-3"))
 screens.settle()
-check("the first one on another connector (a dock)", now(), {"LVDS-1": ("1366x768", 1, 2560, 300), "DP-3": ("3840x2160", 1.5, 0, 0)})
+check("the first one on another connector (a dock)", now(), {"DSI-1": ("1366x768", 1, 2560, 300), "DP-3": ("3840x2160", 1.5, 0, 0)})
 check("and its main screen", main_screen(), "DP-3")
-plug(laptop(), dell("DP-3"), office())
+plug(own(), dell("DP-3"), office())
 screens.settle()
-check("all three: each as it was", now(), {"LVDS-1": ("1366x768", 1, 0, 0), "DP-3": ("3840x2160", 1.5, 1366, 0), "HDMI-A-1": ("1920x1080", 1, 3926, 0)})
+check("all three: each as it was", now(), {"DSI-1": ("1366x768", 1, 0, 0), "DP-3": ("3840x2160", 1.5, 1366, 0), "HDMI-A-1": ("1920x1080", 1, 3926, 0)})
 plug(office("DP-1"), {**office("DP-2")})
 screens.settle()
 check("two of the same without a difference: by connector", 'output "DP-2" enable' in screens.KANSHI.read_text(), True)
 
 # ---- the key for screens
-plug(laptop(), dell())
+plug(own(), dell())
 screens.settle()
 check("key: the same picture", screens.following()["kind"], "mirror")
 places = now()
-check("on the same place", (places["LVDS-1"][2:], places["HDMI-A-1"][2:]), ((0, 0), (0, 0)))
+check("on the same place", (places["DSI-1"][2:], places["HDMI-A-1"][2:]), ((0, 0), (0, 0)))
 sizes = [screens.size(s) for s in screens.look()]
 check("as large", all(abs(a - b) < 6 for a, b in zip(*sizes)), True)
 check("key: only the other", screens.following(), {"kind": "others", "screen": "Dell Inc. DELL U2720Q"})
-check("the laptop is off", now(), {"LVDS-1": "off", "HDMI-A-1": ("3840x2160", 1.5, 0, 0)})
-check("key: only the laptop", screens.following(), {"kind": "first", "screen": "own"})
+check("its own is off", now(), {"DSI-1": "off", "HDMI-A-1": ("3840x2160", 1.5, 0, 0)})
+check("key: only its own", screens.following(), {"kind": "first", "screen": "own"})
 check("key: side by side, as it was arranged", (screens.following()["kind"], now()),
-      ("extend", {"LVDS-1": ("1366x768", 1, 2560, 300), "HDMI-A-1": ("3840x2160", 1.5, 0, 0)}))
+      ("extend", {"DSI-1": ("1366x768", 1, 2560, 300), "HDMI-A-1": ("3840x2160", 1.5, 0, 0)}))
 check("and the main screen stayed", screens.read_store()["sets"][screens.key_of(screens.look())]["main"], "Dell Inc. DELL U2720Q ABC123")
 screens.following(), screens.following()
-plug(laptop())
+plug(own())
 desk[0]["enabled"] = False
 screens.settle()
-check("only the other, and that is unplugged: the laptop is on", now(), {"LVDS-1": ("1366x768", 1, 0, 0)})
+check("only the other, and that is unplugged: its own is on", now(), {"DSI-1": ("1366x768", 1, 0, 0)})
 check("key with one screen", screens.following()["kind"], "one")
-plug(office("DP-1"), dell("DP-2"))      # a PC without a screen of its own
+plug(office("DP-1"), dell("DP-2"))      # without a screen of its own
 screens.settle()
-check("a PC: the key goes round", [screens.following()["kind"] for _ in range(5)], ["mirror", "others", "first", "extend", "mirror"])
-
-# ---- the lid
-plug(laptop(), office())
-screens.settle()
-screens.LID.write_text(json.dumps([desk[0]]))
-desk[0]["enabled"] = False
-told.clear()
-screens.settle()
-check("lid closed: the laptop stays off", now()["LVDS-1"], "off")
-desk[1]["modes"][0]["current"], desk[1]["modes"][1]["current"] = False, True
-screens.keep(screens.look())
-check("kept as with the lid open", [s["on"] for s in screens.read_store()["sets"][screens.key_of(screens.look())]["screens"]], [True, True])
-check("kanshi hears it later", told, [True])
-check("key with the lid closed", screens.following()["kind"], "one")
-desk.pop(1)
-screens.settle()
-check("lid closed and the other unplugged: on", now()["LVDS-1"], ("1366x768", 1, 0, 0))
-screens.LID.unlink()
+check("two others: the key goes round", [screens.following()["kind"] for _ in range(5)], ["mirror", "others", "first", "extend", "mirror"])
 
 # ---- no usable screen, and Settings that waits for an answer
 check("never all off", screens.put([{**s, "on": False} for s in screens.look()]), "no screen would be left")
-plug(laptop(), office())
+plug(own(), office())
 screens.settle()
 desk[0]["enabled"] = False
 screens.TRIAL.write_text(json.dumps({"pid": os.getpid(), "key": screens.key_of(screens.look())}))
 screens.settle()
-check("Settings tries something: left alone", now()["LVDS-1"], "off")
+check("Settings tries something: left alone", now()["DSI-1"], "off")
 screens.TRIAL.write_text(json.dumps({"pid": 99999999, "key": screens.key_of(screens.look())}))
 screens.settle()
-check("Settings is gone: back", now()["LVDS-1"], ("1366x768", 1, 0, 0))
+check("Settings is gone: back", now()["DSI-1"], ("1366x768", 1, 0, 0))
 screens.STORE.write_text("nonsense")
 screens.settle()
 check("a broken file", len(screens.read_store()["sets"]), 1)
 
 # ---- what was kept until 1.15, by connector
 screens.STORE.write_text(json.dumps({
-    "HDMI-A-1,LVDS-1": [{"name": "LVDS-1", "virtual": False, "mode": "1366x768@60.000", "scale": 1.0, "transform": "normal", "x": 0, "y": 1440},
+    "DSI-1,HDMI-A-1": [{"name": "DSI-1", "virtual": False, "mode": "1366x768@60.000", "scale": 1.0, "transform": "normal", "x": 0, "y": 1440},
                         {"name": "HDMI-A-1", "virtual": False, "mode": "2560x1440@60.000", "scale": 1.0, "transform": "normal", "x": 0, "y": 0}],
     "NOOP-1": [{"name": "NOOP-1", "virtual": True, "mode": "1280x720", "scale": 1.0, "transform": "normal", "x": 0, "y": 0}]}))
-plug(laptop(), dell())
+plug(own(), dell())
 screens.settle()
-check("what was set before stays", now(), {"LVDS-1": ("1366x768", 1, 0, 1440), "HDMI-A-1": ("2560x1440", 1, 0, 0)})
+check("what was set before stays", now(), {"DSI-1": ("1366x768", 1, 0, 1440), "HDMI-A-1": ("2560x1440", 1, 0, 0)})
 text = screens.KANSHI.read_text()
 check("the size for VNC too", 'output "NOOP-1" enable mode --custom 1280x720 position' in text, True)
 check("each set once", text.count("profile {"), 2)
@@ -221,22 +202,19 @@ screens.settle()
 check("without a monitor nothing is kept", screens.STORE.read_text(), before)
 
 screens.KANSHI.write_text("profile mine {\n  output HDMI-A-1 scale 3\n}\n")
-plug(laptop(), office("DP-9"))
+plug(own(), office("DP-9"))
 desk[1]["scale"] = 3.0
 screens.settle()
 check("settings of kanshi written by hand stay", (now()["DP-9"][1], "profile mine" in screens.KANSHI.read_text()), (3, True))
 screens.KANSHI.unlink()
 
 # ---- the login screen
-plug(laptop(), dell())
+plug(own(), dell())
 screens.login()
-check("login: side by side and sharp", now(), {"LVDS-1": ("1366x768", 1, 0, 0), "HDMI-A-1": ("3840x2160", 1.5, 1366, 0)})
-screens.lid_closed = lambda: True
-screens.login()
-check("login with the lid closed", now(), {"LVDS-1": "off", "HDMI-A-1": ("3840x2160", 1.5, 0, 0)})
-plug(laptop())
+check("login: side by side and sharp", now(), {"DSI-1": ("1366x768", 1, 0, 0), "HDMI-A-1": ("3840x2160", 1.5, 1366, 0)})
+plug(own())
 desk[0]["enabled"] = False
 screens.login()
-check("and that one unplugged", now(), {"LVDS-1": ("1366x768", 1, 0, 0)})
+check("and that one unplugged", now(), {"DSI-1": ("1366x768", 1, 0, 0)})
 print("All good." if not bad else "Something is wrong.")
 sys.exit(bad)

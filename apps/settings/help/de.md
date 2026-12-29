@@ -47,7 +47,7 @@ Wählen Sie für jeden Bildschirm die **Auflösung**, die **Größe von Text und
 
 Ein angeschlossener Bildschirm funktioniert sofort, neben den anderen und mit passender Textgröße (★). Was Sie ändern, wird **für diese Bildschirme gemerkt**: zu Hause, bei der Arbeit und mit Beamer kann es verschieden sein. Nach einer Änderung werden Sie gefragt, ob das Bild gut ist; ohne Antwort geht es nach 15 Sekunden zurück.
 
-**Super+P** oder die Taste mit dem Bildschirm an einem Laptop wechselt zwischen Bildschirme nebeneinander, auf allen Bildschirmen dasselbe, nur der andere Bildschirm und nur der eingebaute. **Automatisch anordnen** beginnt von vorn.
+**Super+P** oder die Taste mit dem Bildschirm wechselt zwischen Bildschirme nebeneinander, auf allen Bildschirmen dasselbe, nur der andere Bildschirm und nur der eingebaute. **Automatisch anordnen** beginnt von vorn.
 
 ## WLAN und Netzwerk
 <!-- pages: network -->
@@ -103,7 +103,7 @@ Stellen Sie ein, wie schnell sich der Zeiger bewegt und wie schnell der Doppelkl
 
 Gibt es ein **Touchpad**, hat es eigenes Tempo und Scrollen: Tippen zum Klicken (zwei Finger: Rechtsklick), Tippen und ziehen, wie Sie beim Drücken rechtsklicken, es beim Tippen ignorieren und ausschalten, solange eine Maus angeschlossen ist. Scrollen mit zwei Fingern. Zoomen mit zwei Fingern geht in Apps, die das können, wie dem Browser; Fensterwechsel durch Wischen mit drei oder vier Fingern ist nicht möglich.
 
-**Tasten für Helligkeit, Ton und Medien** an Laptop oder Tastatur funktionieren von selbst und zeigen kurz, was sich geändert hat. Die Medientasten steuern, was gerade läuft, etwa Musik oder ein Video im Browser. Die Flugmodus-Taste schaltet WLAN und Bluetooth aus und wieder ein.
+**Tasten für Helligkeit, Ton und Medien** an der Tastatur funktionieren von selbst und zeigen kurz, was sich geändert hat. Die Medientasten steuern, was gerade läuft, etwa Musik oder ein Video im Browser. Die Flugmodus-Taste schaltet WLAN und Bluetooth aus und wieder ein.
 
 ## Tastenkürzel
 <!-- pages: shortcuts -->
@@ -144,12 +144,6 @@ Auf der Seite *Personen*.
 ## Energie und Sperren
 <!-- pages: power -->
 Wählen Sie, nach welcher Zeit der Bildschirm ausgeht, wann nach dem Passwort gefragt wird und was die **Ein-/Aus-Taste** tut. Mehrere Sekunden gedrückt halten schaltet den Computer immer aus. **Super+L** sperrt den Bildschirm sofort.
-
-Auf einem Computer mit **Ruhezustand** wählen Sie auch, nach welcher Zeit ohne Benutzung er dorthin geht; während Musik oder ein Film läuft, bleibt er wach. *Ruhezustand* finden Sie auch in Kompass, den Schnelleinstellungen und im Fenster der Ein-/Aus-Taste. Er sperrt immer zuerst. Im Ruhezustand verbraucht er sehr wenig Strom und Ihre Apps bleiben offen, aber andere Computer erreichen ihn nicht.
-
-Auf einem Laptop wählen Sie, was beim **Schließen des Deckels** passiert: Ruhezustand, Sperren oder nichts. Mit angeschlossenem zweiten Bildschirm arbeitet der Computer dort weiter und der Laptop-Bildschirm geht aus, außer Sie wählen *Wie ohne ihn*.
-
-Mit **Akku** beginnt die Seite mit dem Ladestand und der verbleibenden Zeit und dem **Energiemodus**: *Energie sparen* verlängert die Akkulaufzeit, *Leistung* ist schneller. Die obere Leiste zeigt den Akku ebenfalls, und in den Schnelleinstellungen ändern Sie den Modus. Sie werden bei 20 %, 10 % und 5 % gewarnt; die letzten beiden kommen auch bei **Nicht stören**. Um die Warnungen abzuschalten, schalten Sie *Akku* unter Mitteilungen aus.
 
 Ein Computer ohne Monitor, der über VNC genutzt wird, hat nichts auszuschalten: Sein Bildschirm bleibt an und sperrt trotzdem zur gewählten Zeit.
 

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Tests external screens off-screen: labwc plugs pretend screens in and out (eDP-1 is the
-# laptop's own, DP-1 and HDMI-A-1 others) with the real shell, kanshi and Settings. Its own copy of the code,
+# Tests external screens off-screen: labwc plugs pretend screens in and out (eDP-1 is
+# its own, DP-1 and HDMI-A-1 others) with the real shell, kanshi and Settings. Its own copy of the code,
 # buses, HOME and runtime folder; the screens you use are not touched. It needs wtype
 # (ON=docker has it). A minute and a half; the parts run at the same time. The choice of scale and
 # known monitors on other connectors: tools/screens-test.py.
 #
 #   tools/screens-test.sh              everything
-#   tools/screens-test.sh lid locked   only these: plug windows key lid locked settings login
+#   tools/screens-test.sh key locked   only these: plug windows key locked settings login
 #
 # WTYPE=<file> takes the program wtype along for a computer that does not have it.
 # Pictures go to shots/screens/.
@@ -20,9 +20,9 @@ pi "mkdir -p $there/code"
 for dir in shell session branding themes apps; do
     rsync -az -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/$dir/" "$PI:$there/code/$dir/"
 done
-rsync -az -e "ssh ${SSH_OPTS[*]}" "$TOOLS_DIR/screens/" "$TOOLS_DIR/sleep/logind.py" "$PI:$there/screens/"
+rsync -az -e "ssh ${SSH_OPTS[*]}" "$TOOLS_DIR/screens/" "$PI:$there/screens/"
 code=0
-[ $# -gt 0 ] || set -- plug windows key lid locked settings login
+[ $# -gt 0 ] || set -- plug windows key locked settings login
 pi "bash -s" "$there" "$@" <<'REMOTE' || code=$?
 all=$1; shift; export PATH=$all/bin:$PATH
 unset DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY DISPLAY XDG_CONFIG_HOME

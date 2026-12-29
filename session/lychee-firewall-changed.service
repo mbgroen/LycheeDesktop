@@ -11,4 +11,4 @@ Type=oneshot
 ExecStart=/usr/bin/systemctl --no-block restart lychee-firewall-update.service
 
 [Install]
-WantedBy=ssh.service ssh.socket smbd.service wayvnc.service lychee-vnc.service vncserver-x11-serviced.service
+WantedBy=ssh.service ssh.socket smbd.service wayvnc.service vncserver-x11-serviced.service
