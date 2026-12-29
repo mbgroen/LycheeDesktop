@@ -26,5 +26,6 @@ When the speaker Music plays on goes away (switched off, out of range, AirPlay t
 
 - **The speaker is not in the list:** check that AirPlay speakers is on, and that the Pi and the speaker are in the same network. Avahi (`avahi-daemon`) must be running on the Pi; it comes with Lychee Desktop. A Mac, Apple TV or HomePod is left out on purpose (see above).
 - **Music says the speaker does not allow this Pi:** the speaker only lets in certain devices. Look in its settings (or its app) for who may use AirPlay, and allow everyone in the network.
+- **Silent after pausing for a while:** this can take a second or two longer than usual. PipeWire sometimes forgets to tell the speaker to start; Lychee notices that and does it again.
 - **Very quiet:** turn the volume up in Music or the quick panel; that is the speaker's own volume.
 - **The receiver plays something else:** switch it to its AirPlay or network input.

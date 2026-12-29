@@ -1,7 +1,7 @@
 """Uses the player of Music (player.py and engine.py) with a real PipeWire and a pretend
 speaker, one part per run. Used by tools/music-test.sh.
 
-    python3 check.py <lychee folder> play|hang|still|never|gone|missing|close
+    python3 check.py <lychee folder> play|hang|still|never|gone|missing|close|again
 """
 import http.server
 import os
@@ -37,7 +37,10 @@ class Radio(http.server.BaseHTTPRequestHandler):
         self.send_header("Content-Type", "audio/x-wav")
         self.end_headers()
         try:
-            for i in range(60):
+            for i in range(600 if part == "again" else 0):      # comes a bit faster than it plays: buffers first
+                self.wfile.write(data[i * 17640:(i + 1) * 17640])
+                time.sleep(0.025)
+            for i in range(0 if part == "again" else 60):
                 if i == 6 and (len(asked) == 1 or part == "never"):
                     time.sleep(60)
                 self.wfile.write(data[i * 176400:(i + 1) * 176400])
@@ -136,6 +139,20 @@ elif part == "missing":
     songs()
     until("a speaker that is not there gives a message", lambda: failures and player.state == "stopped", 40)
     until("and it plays nowhere", lambda: ":playback" not in os.popen("pw-link -l").read(), 1)
+elif part == "again":
+    def heard():
+        """Packets of sound in the last two seconds (125 each second)."""
+        lines = [line.split() for line in open(os.environ["HOME"] + "/speaker")]
+        return sum(int(x[2]) for x in lines if x[1] == "PACKETS" and float(x[0]) > time.time() - 2.2)
+    player.setTarget(os.environ["SPEAKER"])
+    for i in range(5):
+        player.playStation({"name": "Test", "url": f"http://127.0.0.1:{server.server_port}/"})
+        until("the AirPlay speaker gets sound" + (" again, after a while of silence" if i else ""), lambda: heard() > 150, 8)
+        player.stop()
+        end = time.time() + 5.6         # after 5 seconds PipeWire closes the connection
+        while time.time() < end:
+            app.processEvents()
+            time.sleep(0.02)
 elif part == "close":
     songs()
     until("a song plays", lambda: player.state == "playing" and player.elapsed > 1)

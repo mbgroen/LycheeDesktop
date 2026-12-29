@@ -15,6 +15,11 @@ only by the user. Each is given to PipeWire with a rule for that speaker; the
 other speakers get a rule without a password. A rule for every speaker plus one
 for a password speaker would add that speaker twice, so the general rule skips
 them. When the file changes, the helper starts again with the new rules.
+
+PipeWire (1.4, and still in its newest code) tells a speaker to start (RECORD) only if sound
+already runs at the moment the speaker is ready. A station that is still buffering loses that
+race: everything says "playing", and the speaker stays silent. So the helper reads the log of
+PipeWire, and lets a speaker that was made ready without that start begin again (see Starts).
 """
 
 import ctypes
@@ -24,6 +29,7 @@ import re
 import signal
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -75,6 +81,77 @@ def write_conf(known):
         f.write(text)
 
 
+class Starts:
+    """Sees to it that a speaker that plays was also told to start."""
+    WAIT, TRIES = 0.6, 5        # seconds a speaker gets, and how often it is tried
+
+    def __init__(self, log):
+        self.ready = {}         # port of the speaker for the sound: since when it waits for its start
+        self.tries = 0
+        self.done = False
+        threading.Thread(target=self.read, args=(log,), daemon=True).start()
+        threading.Thread(target=self.watch, daemon=True).start()
+
+    def read(self, log):
+        for line in log:
+            if m := re.search(r"server port:(\d+)", line):
+                self.ready[int(m[1])] = time.monotonic()
+            elif "record status: 200" in line and self.ready:
+                self.ready.popitem()        # the start follows at once, so it is the last one
+                self.tries = 0
+            elif line.startswith("[E]"):
+                print(line, end="", file=sys.stderr, flush=True)
+        self.done = True
+
+    def watch(self):
+        while not self.done:
+            time.sleep(0.3)
+            for port, since in list(self.ready.items()):
+                if time.monotonic() - since < self.WAIT:
+                    continue
+                address = self.address(port)
+                if address is None or self.tries >= self.TRIES:     # closed again, or it does not help
+                    self.ready.pop(port, None)
+                    self.tries = 0
+                elif (node := self.playing(address)) is not None:
+                    self.ready.pop(port, None)
+                    self.tries += 1
+                    print("airplay: a speaker was not told to start, trying again", file=sys.stderr, flush=True)
+                    # Closes the connection; what plays opens it again, now with sound that runs
+                    try:
+                        subprocess.run(["pw-cli", "send-command", str(node), "Suspend", "{}"],
+                                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5)
+                    except (OSError, subprocess.TimeoutExpired):
+                        pass
+
+    @staticmethod
+    def address(port):
+        """The address of the speaker with a connection for the sound to that port ("" for IPv6)."""
+        for file in ("udp", "udp6"):
+            for line in Path("/proc/net", file).read_text().splitlines()[1:]:
+                host, there = line.split()[2].split(":")
+                if int(there, 16) == port:
+                    return ".".join(str(b) for b in reversed(bytes.fromhex(host))) if file == "udp" else ""
+        return None
+
+    @staticmethod
+    def playing(address):
+        """The number of the output of that speaker, if something plays on it."""
+        try:
+            things = json.loads(subprocess.run(["pw-dump"], capture_output=True, text=True, timeout=5).stdout)
+        except (OSError, ValueError, subprocess.TimeoutExpired):
+            return None
+        found = []
+        for thing in things:
+            info = thing.get("info") or {}
+            name = str((info.get("props") or {}).get("node.name"))
+            if name.startswith("raop_sink.") and info.get("state") == "running":
+                found.append((f".{address}." in name, thing["id"]))
+        if address:
+            return next((node for right, node in found if right), None)
+        return found[0][1] if len(found) == 1 else None
+
+
 def stamp():
     try:
         return PASSWORDS.stat().st_mtime
@@ -110,7 +187,10 @@ def main():
     while True:
         seen = stamp()
         write_conf(passwords())
-        child = subprocess.Popen(["pipewire", "-c", str(CONF)])
+        child = subprocess.Popen(["pipewire", "-c", str(CONF)], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+                                 text=True, errors="replace",
+                                 env={**os.environ, "PIPEWIRE_DEBUG": "1,mod.raop-sink:3", "PIPEWIRE_LOG_COLOR": "false"})
+        Starts(child.stderr)
         # Start again when a password is added or changed, or when PipeWire stops
         while child.poll() is None and stamp() == seen:
             time.sleep(1)
