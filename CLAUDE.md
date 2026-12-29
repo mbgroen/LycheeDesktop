@@ -116,6 +116,7 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/market-test.sh` uses Market with the keyboard and a screen reader, off-screen; installing is only noted (half a minute).
 - `tools/market-start.sh [commit]` measures the start of Market (window and apps) off-screen on the Pi, also of that commit.
 - `tools/keyboard-test.sh` uses Music, Pi Lab and the calendar with the keyboard only, off-screen.
+- `tools/music-test.sh [part…]` tests the player of Music with a PipeWire of its own and a pretend speaker, also when it hangs (under a minute, no sound).
 - `tools/close-test.sh` checks that every app really ends when its window closes;
   `… load` measures how busy Music is. New apps end with `run_app` (`lychee_app.py`).
 - `tools/overlay-test.sh` tests the overlay file system (Performance) without a restart or password;

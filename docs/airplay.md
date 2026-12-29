@@ -18,6 +18,8 @@ Some speakers can be set to ask for an AirPlay password. The first time you choo
 
 ## The music never jumps to another speaker
 
+When the sound gets stuck while the speaker is still there, Music starts the same station or song again on that speaker, by itself, within about ten seconds.
+
 When the speaker Music plays on goes away (switched off, out of range, AirPlay turned off) or refuses the Pi, Music stops. It never moves the music on its own to another speaker, which might be in a room where someone sleeps. To play elsewhere, choose that speaker yourself. Music only contacts the speaker you choose; the others hear nothing from the Pi.
 
 ## When you hear nothing
