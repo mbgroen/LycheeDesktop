@@ -101,18 +101,26 @@ def steps(shop, window):
 
     app = {"package": "star-map", "name": "Star Map", "summary": "The stars", "description": "", "icon": "", "homepage": ""}
     shop._installed["star-map"] = "2.0"
-    shop._take_own([app])
+    shop._take_own([app], {package: "Debian"}, {})
+    shop._installed[package] = "1.0"
     window.setProperty("page", "installed")
     QGuiApplication.processEvents()
     own = lambda group, text: [a["package"] for a in shop.apps(group, text) if a["package"] == "star-map"]
     check("an app from a file is under Installed", own("installed", ""), ["star-map"])
     check("and is found by searching", own("picks", "star map"), ["star-map"])
     check("but is no app of a group", own("", ""), [])
+    shown = lambda: [i.property("text") for i in look() if i.property("text")]
+    check("where it came from", (shop.source("star-map"), shop.source(package)), ("From a file", "From Debian"))
+    window.setProperty("query", "star map")
+    QGuiApplication.processEvents()
+    check("the card says so", "From a file" in shown())
+    window.setProperty("query", "")
     window.setProperty("open", "star-map")
     QGuiApplication.processEvents()
     check("it can be removed", (named("Remove") is not None, named("Install")), (True, None))
     del shop._installed["star-map"]
-    shop._take_own([])
+    shop._take_own([], {}, {})
+    del shop._installed[package]
     shop.changed.emit()
     QGuiApplication.processEvents()
     check("removed: gone, and not offered again", (own("installed", ""), named("Install"), named("Remove")), ([], None, None))

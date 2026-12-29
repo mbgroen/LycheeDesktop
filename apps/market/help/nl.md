@@ -12,7 +12,7 @@ Bovenaan de **Aanraders** staat de **App van de week**: elke week een andere. Me
 
 ## Een app verwijderen
 <!-- pages: installed -->
-Onder **Geïnstalleerd** staan de apps die je met Markt hebt toegevoegd, ook die uit een bestand. Open er een en klik op **Verwijderen**, en dan op **Echt verwijderen?** om te bevestigen.
+Onder **Geïnstalleerd** staan de apps die je met Markt hebt toegevoegd, ook die uit een bestand. Open er een en klik op **Verwijderen**, en dan op **Echt verwijderen?** om te bevestigen. Bij elke app staat waar die vandaan komt: een softwarebron, zoals Debian of Raspberry Pi, of een bestand.
 
 ## Een pakket uit een bestand installeren
 <!-- pages: file -->

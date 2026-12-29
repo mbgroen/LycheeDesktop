@@ -139,6 +139,51 @@ def looks(path, langs, folder):
     return {"name": "", "icon": ""}
 
 
+def policy(names):
+    """What apt knows of these packages: {package: {"installed", "candidate" (the version it would install), both ""
+    when there is none, "versions": {version: [the sources that have it]}}}."""
+    found = {}
+    if not names:
+        return found
+    for block in re.split(r"(?m)^(?=\S)", run("apt-cache", "policy", "--", *names).stdout):
+        name, _newline, rest = block.partition("\n")
+        about, version = {"installed": "", "candidate": "", "versions": {}}, None
+        for line in rest.splitlines():
+            words = line.split()
+            if words[0] in ("Installed:", "Candidate:"):
+                about[words[0][:-1].lower()] = "" if words[1] == "(none)" else words[1]
+            elif re.match(r" (\*\*\*|   ) \S", line):      # a version; its sources are indented further
+                version = about["versions"].setdefault(words[1] if words[0] == "***" else words[0], [])
+            elif version is not None and words[1:] != ["/var/lib/dpkg/status"]:
+                version.append(" ".join(words[1:]))
+        if name:
+            found[name.rstrip(":")] = about
+    return found
+
+
+def source_names():
+    """What the makers of the sources of apt call them: {source, as in policy(): "Debian"}."""
+    found, source = {}, ""
+    for line in run("apt-cache", "policy").stdout.splitlines():
+        entry = re.match(r" *-?\d+ (.*)", line)
+        maker = re.match(r" +release (?:.*,)?o=([^,]+)", line)
+        if entry:
+            source = " ".join(entry[1].split())
+            site = re.match(r"https?://(?:[^/@]*@)?([^/:]+)", source)
+            found[source] = site[1] if site else ""
+        elif maker and source in found:
+            found[source] = maker[1].removesuffix(" Foundation")       # Raspberry Pi
+    return found
+
+
+def source_of(about, names):
+    """The name of the source that a package (from policy()) comes from, or would come from; "" when apt does
+    not know. A version that its source has replaced by a newer one comes from there too."""
+    versions = about["versions"]
+    known = versions.get(about["installed"]) or versions.get(about["candidate"]) or []
+    return next(filter(None, (names.get(s, "") for s in known)), "")
+
+
 def own_packages(langs, skip=()):
     """The installed packages that no source of apt has, so from a file: [{"package", "name", "summary",
     "description", "icon", "homepage"}]. Not what came along with another package, and not one that apt has
@@ -146,19 +191,8 @@ def own_packages(langs, skip=()):
     names = [n for n in run("apt-mark", "showmanual").stdout.split() if n.split(":")[0] not in skip]
     if not names:
         return []
-    own = []
-    for block in re.split(r"(?m)^(?=\S)", run("apt-cache", "policy", "--", *names).stdout):
-        lines = block.splitlines()
-        at = next((i for i, line in enumerate(lines) if line.startswith(" *** ")), None)
-        if at is None or ["Candidate:", lines[at].split()[1]] not in [line.split() for line in lines[:at]]:
-            continue
-        sources = []
-        for line in lines[at + 1:]:
-            if not line.startswith(" " * 7):        # the next version
-                break
-            sources.append(line.split()[-1])
-        if sources == ["/var/lib/dpkg/status"]:
-            own.append(lines[0].rstrip(":"))
+    own = [name for name, p in policy(names).items()
+           if p["installed"] and p["installed"] == p["candidate"] and not p["versions"].get(p["installed"])]
     return [_installed_app(name, langs) for name in own]
 
 

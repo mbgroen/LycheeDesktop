@@ -48,7 +48,7 @@ Flickable {
                     Rectangle {
                         visible: (page.app.source || "") !== ""
                         height: 22; radius: theme.radiusControl; width: srcText.implicitWidth + 16; color: theme.subtle
-                        Text { id: srcText; anchors.centerIn: parent; text: qsTr("From %1").arg(page.app.source || ""); font.family: "Inter"; font.pixelSize: theme.textSmall; font.weight: Font.DemiBold; color: win.muted }
+                        Text { id: srcText; anchors.centerIn: parent; text: page.app.source || ""; font.family: "Inter"; font.pixelSize: theme.textSmall; font.weight: Font.DemiBold; color: win.muted }
                     }
                     Rectangle {
                         visible: !!page.app.installed

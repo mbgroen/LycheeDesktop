@@ -12,7 +12,7 @@ En haut des **Recommandées** se trouve l’**Application de la semaine** : une 
 
 ## Supprimer une appli
 <!-- pages: installed -->
-Sous **Installées** se trouvent les applis ajoutées avec la Boutique, y compris celles d’un fichier. Ouvrez-en une, cliquez sur **Supprimer**, puis sur **Vraiment supprimer ?** pour confirmer.
+Sous **Installées** se trouvent les applis ajoutées avec la Boutique, y compris celles d’un fichier. Ouvrez-en une, cliquez sur **Supprimer**, puis sur **Vraiment supprimer ?** pour confirmer. Chacune indique d’où elle vient : une source de logiciels, comme Debian ou Raspberry Pi, ou un fichier.
 
 ## Installer un paquet depuis un fichier
 <!-- pages: file -->

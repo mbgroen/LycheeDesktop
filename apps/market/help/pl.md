@@ -12,7 +12,7 @@ Na górze **Polecanych** jest **Aplikacja tygodnia**: co tydzień inna. Przycisk
 
 ## Usuwanie programu
 <!-- pages: installed -->
-W **Zainstalowane** są programy dodane przez Sklep, także te z pliku. Otwórz jeden, kliknij **Usuń**, a potem **Na pewno usunąć?**, aby potwierdzić.
+W **Zainstalowane** są programy dodane przez Sklep, także te z pliku. Otwórz jeden, kliknij **Usuń**, a potem **Na pewno usunąć?**, aby potwierdzić. Przy każdym widać, skąd pochodzi: ze źródła oprogramowania, takiego jak Debian lub Raspberry Pi, albo z pliku.
 
 ## Instalowanie pakietu z pliku
 <!-- pages: file -->

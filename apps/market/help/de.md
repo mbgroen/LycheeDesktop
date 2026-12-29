@@ -12,7 +12,7 @@ Oben bei **Empfohlen** steht die **App der Woche**: jede Woche eine andere. Mit 
 
 ## Eine App entfernen
 <!-- pages: installed -->
-Unter **Installiert** stehen die Apps, die Sie mit Markt hinzugefügt haben, auch die aus einer Datei. Öffnen Sie eine und klicken Sie auf **Entfernen**, dann zur Bestätigung auf **Wirklich entfernen?**
+Unter **Installiert** stehen die Apps, die Sie mit Markt hinzugefügt haben, auch die aus einer Datei. Öffnen Sie eine und klicken Sie auf **Entfernen**, dann zur Bestätigung auf **Wirklich entfernen?** Bei jeder steht, woher sie kommt: aus einer Softwarequelle wie Debian oder Raspberry Pi oder aus einer Datei.
 
 ## Ein Paket aus einer Datei installieren
 <!-- pages: file -->
