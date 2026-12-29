@@ -103,6 +103,7 @@ You see the test window on the Pi's screen, or over VNC.
 | What Settings changes with `raspi-config` (Wi-Fi power, proxy, logs, Advanced…), its sudo rules, and the settings of the bootloader; the real `raspi-config`, in a container on this Mac | `tools/raspi-settings-test.sh` |
 | `config.txt` and rotation (runs on any computer, no Pi needed) | `tools/bootconfig-test.py` |
 | Your own themes: bad and good theme files, saving, adding and removing one, the shell, apps and login screen follow (`files`: only the files, on your own computer) | `tools/themes-test.sh` |
+| *Automatic* changes the desktop, apps and login screen by itself at 20:00 and 7:00, also with the screen off or locked (a pretend clock, in a container on your own computer) | `tools/daynight-test.sh` |
 | The help of every app: the button, topics and pictures, in English, Dutch and the fallback, without a network | `tools/help-test.sh` |
 | Texts without a translation (on the Mac) | `tools/i18n-check.py nl` |
 

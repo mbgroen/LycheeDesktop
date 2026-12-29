@@ -27,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))
 
 import lychee_app                                                   # noqa: E402
-from themes import SCENE, THEMES, palette, read_greeter          # noqa: E402,F401  (Setup uses THEMES)
+from themes import SCENE, THEMES, is_night, palette, read_greeter          # noqa: E402,F401  (Setup uses THEMES)
 import screens                                                               # noqa: E402
 from lychee_app import _, load_window, make_app, run_app                     # noqa: E402
 
@@ -61,6 +61,18 @@ class Look(lychee_app.Design):
         keep("reading", json.dumps({"text": size, "contrast": high}))
         self.use(self._colours, self._dark)
         self.chosen.emit()
+
+    def follow(self, mode):
+        """Light, dark or automatic: that one follows the clock, also when the time
+        only comes in from the internet while the login screen is there."""
+        def look():
+            if is_night(mode) != self._dark:
+                self.use(self._colours, not self._dark)
+        look()
+        if mode == "auto":
+            self._watch = QTimer(self, interval=5000)
+            self._watch.timeout.connect(look)
+            self._watch.start()
 
     textChoice = Property(str, lambda self: self._choice, notify=chosen)
 
@@ -333,8 +345,11 @@ def main():
     app.installTranslator(app._translator)
     holder = {}
     greeter = Greeter(lambda: holder.get("engine"))
+    theme, mode = read_greeter()
+    look = Look(theme, is_night(mode))
+    look.follow(mode)
     engine = load_window(app, HERE / "qml" / "Main.qml", {
-        "greeter": greeter, "theme": Look(*read_greeter()), "demo": DEMO, "clockChoice": clock_choice(),
+        "greeter": greeter, "theme": look, "demo": DEMO, "clockChoice": clock_choice(),
     })
     if engine is None:
         return 1

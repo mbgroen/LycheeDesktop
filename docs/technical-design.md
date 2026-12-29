@@ -362,7 +362,7 @@ A neutral colour takes a little of the theme along: `["#FFFFFF", 0.4]` is white 
 
 - `themes.check()` keeps only the parts we know. Every colour has to be `#` and six hexadecimal digits, and a name has only letters, digits, spaces and hyphens (it also goes into CSS and the settings of other programs) and cannot be that of a built-in theme. A file is at most 64 kB.
 - Settings keeps the added themes in `~/.config/lychee/themes.json` (at most 50), a list like the built-in one. The shell watches it and checks the colours again. Adding a theme with a name you already have updates it; when the theme in use is removed, the desktop goes back to Lychee.
-- The login screen runs as another user and cannot read your files. `lychee-theme` sends an own theme to `lychee-system greeter-theme -` on stdin; that root helper runs the same check and writes a copy to `/var/lib/lychee/greeter`, and the login screen checks it once more when it reads it.
+- The login screen runs as another user and cannot read your files. `lychee-theme` sends an own theme to `lychee-system greeter-theme -` on stdin; that root helper runs the same check and writes a copy to `/var/lib/lychee/greeter`, and the login screen checks it once more when it reads it. With `LYCHEE_TEST=1` nothing is sent, so a test never changes the real login screen.
 - Settings warns when text would be hard to read (white on the accent below 3 : 1, white on the dark accent or dark on soft below 4.5 : 1), but adds the theme.
 
 The file windows are those of the system (the file chooser portal, `apps/settings/filewindow.py`). `tools/themes-test.sh` tests all of it.
@@ -450,7 +450,7 @@ Test: `tools/screens-test.py` (choosing and keeping, on this Mac) and `tools/scr
 - *Sticky keys*: an xkb option of our own, `lychee:sticky`, which `lychee-labwc` writes and labwc finds through `XKB_CONFIG_EXTRA_PATH`. Super is left out, because tapping it opens Compass.
 - *Slow keys*: nothing in Wayland offers this, so `lychee-keys` reads the keyboards and passes a key on only when it was held long enough. It is a service for the whole Pi (`/etc/lychee/slow-keys` holds the time) with access to input devices only, no network and no home folders.
 
-**Light and dark.** Every theme has a light and a dark mode: *Light*, *Dark* or *Automatic* (dark from 20:00 to 7:00), chosen in Settings → Appearance, with the quick panel tile or in Compass, and kept in `~/.config/lychee/mode`. The shell decides which one applies now and passes it to `lychee-theme`. In dark mode:
+**Light and dark.** Every theme has a light and a dark mode: *Light*, *Dark* or *Automatic* (dark from 20:00 to 7:00), chosen in Settings → Appearance, with the quick panel tile or in Compass, and kept in `~/.config/lychee/mode`. The shell decides which one applies now, with the clock of the top bar (`SystemClock`), and passes it to `lychee-theme`. The login screen is told *Automatic* itself and looks at the clock on its own, so it is right at the time you log in (`tools/daynight-test.sh`). In dark mode:
 
 - the neutral colours (text, panels, cards, lines) turn dark, the same in every theme; the soft accent becomes a deep tint of the accent and the dark accent a light tint, so "dark accent on soft accent" reads well in both modes (from `themes/design.json`: soft = accent with 68 % of `#1C1B2B`, dark = accent with 58 % white);
 - the landscape becomes a night: a dark sky in the theme's colours with stars and a smaller moon, the same hills in darker shades;
@@ -515,7 +515,7 @@ Three packages (architecture `all`), all built by `packaging/build.sh` with the 
 | `/etc/sudoers.d/lychee-desktop` | Lets the sudo group run exactly those helper commands without a password |
 | `/usr/share/wayland-sessions/lychee.desktop` | The session `lychee`, which the login system starts |
 | `/usr/share/xgreeters/lychee-greeter.desktop` | The login screen, in a labwc of its own. It runs `apps/greeter/greeter.py` as the user lightdm (through python3-gi and gir1.2-lightdm-1); if that does not start, pi-greeter takes over. On the first start of an image it runs Setup instead (§3.3) |
-| `/var/lib/lychee/greeter` | The theme the login screen shows: the last one chosen, by name, or with all its colours when it is one of your own (written by `lychee-system greeter-theme`) |
+| `/var/lib/lychee/greeter` | The theme the login screen shows: the last one chosen, by name, or with all its colours when it is one of your own, and `light`, `dark` or `auto` (written by `lychee-system greeter-theme`) |
 | `/etc/apt/sources.list.d/lychee.sources` and `/usr/share/keyrings/lychee-archive-keyring.asc` | Our package repository and its key, so updates keep coming |
 
 The package depends on Quickshell, labwc, the login system, wayvnc, PySide6 and the rest, and on `lychee-pi`; it recommends `lychee-apps`. On install it makes Lychee the session in `lightdm.conf` (also for automatic login), sets its own login screen and lets the computer start to the desktop. Splitting it into several packages (shell, session, themes, our own apps) can come later if it helps.

@@ -69,8 +69,9 @@ Singleton {
     // ---- light, dark or automatic ----
     readonly property var modes: ["light", "dark", "auto"]
     property string mode: "light"
-    property int hour: new Date().getHours()
-    Timer { interval: 60000; running: root.mode === "auto"; repeat: true; triggeredOnStart: true; onTriggered: root.hour = new Date().getHours() }
+    // The same clock as the time in the top bar: a QML Timer goes with the animations of the windows
+    SystemClock { id: clock; precision: SystemClock.Minutes }
+    readonly property int hour: clock.hours
     readonly property bool isDark: mode === "dark" || (mode === "auto" && (hour >= 20 || hour < 7))
 
     // The choices are remembered in ~/.config/lychee/theme and .../mode (written by
@@ -112,11 +113,12 @@ Singleton {
     readonly property bool contrast: Accessibility.highContrast
     onContrastChanged: if (ready) applyTimer.restart()
     onIsDarkChanged: if (ready) applyTimer.restart()
+    onModeChanged: if (ready) applyTimer.restart()       // the login screen has to know "auto", also when the colours stay
     // A theme and a mode chosen together give one run of lychee-theme, with both
     Timer { id: applyTimer; interval: 150; onTriggered: root.apply() }
     function apply() {
         const t = themes[name] ?? themes["Lychee"];   // not `current`: that may not be updated yet
-        Quickshell.execDetached(["sh", lycheeDir + "/session/lychee-theme", name, t.accent, t.dark, t.soft, isDark ? "dark" : "light"]);
+        Quickshell.execDetached(["sh", lycheeDir + "/session/lychee-theme", name, t.accent, t.dark, t.soft, isDark ? "dark" : "light", mode]);
     }
     // Change the mode (the quick panel, Compass): saved, so Settings and the next start agree
     function setMode(m) {

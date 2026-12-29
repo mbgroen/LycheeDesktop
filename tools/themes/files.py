@@ -76,11 +76,17 @@ except t.ThemeError as e:
 
 # the login screen
 t.GREETER_FILE = Path(os.environ["HOME"]) / "state" / "greeter"
-check("no choice yet", t.read_greeter(), (t.THEMES["Lychee"], False))
+check("no choice yet", t.read_greeter(), (t.THEMES["Lychee"], "light"))
 t.write_greeter("Kiwi", "dark")
-check("a built-in theme", (t.GREETER_FILE.read_text(), t.read_greeter()), ("Kiwi dark\n", (t.THEMES["Kiwi"], True)))
+check("a built-in theme", (t.GREETER_FILE.read_text(), t.read_greeter()), ("Kiwi dark\n", (t.THEMES["Kiwi"], "dark")))
+t.write_greeter("Kiwi", "auto")
+check("automatic", t.read_greeter(), (t.THEMES["Kiwi"], "auto"))
+check("automatic is dark from 20:00 to 7:00", [h for h in range(24) if t.is_night("auto", h)], [*range(7), *range(20, 24)])
+check("light and dark do not look at the clock", (t.is_night("light", 23), t.is_night("dark", 12)), (False, True))
 t.write_greeter("-", "light", json.dumps(mango).encode())
-check("an own theme", t.read_greeter(), (good, False))
+check("an own theme", t.read_greeter(), (good, "light"))
+t.write_greeter("-", "auto", json.dumps(mango).encode())
+check("an own theme, automatic", t.read_greeter(), (good, "auto"))
 check("everyone may read it", oct(t.GREETER_FILE.stat().st_mode & 0o777), "0o644")
 before = t.GREETER_FILE.read_text()
 for args in [("Mango", "light"), ("Kiwi", "x"), ("-", "dark", b"{}"), ("../x", "dark")]:

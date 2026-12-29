@@ -131,6 +131,8 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/help-test.sh` tests the help of every app; a new page in an app needs a
   topic in `apps/<app>/help/*.md` (pictures: `tools/docs-shots.sh help-pictures`).
 - `tools/themes-test.sh` tests own themes (half a minute; `files`: only the theme files, on this Mac).
+- `tools/daynight-test.sh [part…]` tests that *Automatic* changes the desktop, apps and login screen by itself at 20:00 and 7:00, with a pretend clock
+  (`tools/daynight/clock.c`) in the container on this Mac (`tools/docker.sh start` first; under a minute).
 - `tools/wastebasket-test.sh` checks off-screen that the Wastebasket shows when it is full.
 - `tools/keyring-test.sh` checks off-screen that Mail starts at a first and a later login (half a minute).
 - `tools/desktop-icons-test.sh` tests placing the desktop icons: the places on this Mac
