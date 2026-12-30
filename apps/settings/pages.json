@@ -1,4 +1,4 @@
-{ "about": "The pages of Settings in their groups, and the apps a search there finds. Read by Settings (qml/Main.qml, settings.py) and by Compass (shell/Search.qml). label, says and words are translated in i18n, a name is the same in every language. says: what a group with one page is about. needs: what the computer must have (apps/common/hardware.py), or it is not there; lacking: the label on a computer without that; more: search words only for a computer with one of these. parts: pieces of a page that a search finds and that open by their own name (they were pages until 2.0.0-rc.13); in the page the piece starts with PartHeading { part: key }.",
+{ "about": "The pages of Settings in their groups, and the apps a search there finds. Read by Settings (qml/Main.qml, settings.py) and by Compass (shell/Search.qml). label and words are translated in i18n, a name is the same in every language. needs: what the computer must have (apps/common/hardware.py), or it is not there; lacking: the label on a computer without that; more: search words only for a computer with one of these. parts: pieces of a page that a search finds and that open by their own name (they were pages until 2.0.0-rc.13); in the page the piece starts with PartHeading { part: key }.",
   "categories": [
     {"label": "Display and appearance", "tint": "#D9506A", "icon": "M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.4-4-7.8-9-7.8zM7.5 12a1 1 0 1 0 0-.1M10 8a1 1 0 1 0 0-.1M14.5 8a1 1 0 1 0 0-.1", "pages": [
       {"key": "appearance", "file": "Appearance.qml", "label": "Appearance",
@@ -26,7 +26,7 @@
             "icon": "M4 5h16v14H4zM4 9.7h16M4 14.3h16M10 5v4.7M15 9.7v4.6M9 14.3V19"}],
         "icon": "M9 21H5V4h9v5M20 14H10M14 10l-4 4 4 4"}
     ]},
-    {"label": "Sound", "tint": "#A557B5", "says": "Speakers, microphone, volume and the alert sound", "pages": [
+    {"label": "Sound", "tint": "#A557B5", "pages": [
       {"key": "sound", "file": "SoundPage.qml", "label": "Sound",
         "words": "volume speaker microphone balance audio alert",
         "icon": "M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"}
@@ -54,7 +54,7 @@
         "words": "messages alerts do not disturb",
         "icon": "M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"}
     ]},
-    {"label": "People and login", "tint": "#2F7D5B", "says": "Your password, logging in, and who uses this Pi", "pages": [
+    {"label": "People and login", "tint": "#2F7D5B", "pages": [
       {"key": "users", "file": "UsersPage.qml", "label": "People",
         "words": "people users groups accounts administrator password",
         "parts": [
@@ -63,12 +63,12 @@
             "icon": "M14 4h5v16h-5M4 12h10M10 8l4 4-4 4"}],
         "icon": "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 3.1a4 4 0 0 1 0 7.8M22 21v-1a6 6 0 0 0-4-5.6"}
     ]},
-    {"label": "Power and lock", "tint": "#B5553C", "says": "When the screen turns off and locks, and the power button", "pages": [
+    {"label": "Power and lock", "tint": "#B5553C", "pages": [
       {"key": "power", "file": "PowerPage.qml", "label": "Power and lock",
         "words": "screen off blank lock power button password switch off shut down",
         "icon": "M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z"}
     ]},
-    {"label": "Accessibility", "tint": "#2B8C8C", "says": "Easier to see, hear and type", "pages": [
+    {"label": "Accessibility", "tint": "#2B8C8C", "pages": [
       {"key": "accessibility", "file": "AccessibilityPage.qml", "label": "Accessibility",
         "words": "contrast magnifier zoom screen reader orca on-screen keyboard sticky slow keys motion animation",
         "icon": "M12 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM4 8.5l8 1.5 8-1.5M12 10v5M12 14l-3.5 7M12 14l3.5 7"}

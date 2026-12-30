@@ -1,14 +1,14 @@
 # Pomoc Ustawień
 
 ## Poruszanie się
-Ustawienia otwierają się na przeglądzie wszystkich stron w dziewięciu grupach.
+Ustawienia otwierają się na przeglądzie: ten Pi, co wymaga uwagi (np. aktualizacje lub prawie pełny dysk) oraz jak są teraz ustawione sieć, dźwięk i wygląd. Kliknij wiersz, aby go zmienić.
 
 ![Przegląd Ustawień](images/overview.png)
 
-- **Wpisz, czego szukasz** w *Szukaj w ustawieniach*, np. „wifi” lub „hasło”. Enter otwiera pierwszy wynik.
+- **Wpisz, czego szukasz** w *Szukaj w ustawieniach*, np. „wifi” lub „hasło”. Enter otwiera pierwszy wynik. Pole wyszukiwania jest nad listą na każdej stronie.
 - Compass (**Super+Spacja**) też znajduje te strony: wpisz tam słowo i od razu otwórz stronę.
 - Kliknij stronę, aby ją otworzyć. Wszystkie grupy zostają po lewej, a otwarta pokazuje swoje strony.
-- **Wszystkie ustawienia** wraca do przeglądu.
+- **Przegląd** na górze listy wraca na początek.
 
 Klawiaturą: strzałki wybierają stronę, Enter otwiera, **Alt+Lewo** wraca, **Ctrl+F** szuka, a **F1** otwiera tę pomoc. Przycisk **?** otwiera pomoc o bieżącej stronie.
 

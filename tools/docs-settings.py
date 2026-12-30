@@ -96,6 +96,17 @@ class PretendBluetooth(devices.BluetoothDevices):
 devices.Sound, devices.BluetoothDevices = PretendSound, PretendBluetooth
 
 
+import overview  # noqa: E402
+
+
+class PretendOverview(overview.Overview):
+    def refresh(self):
+        self._set(about="Raspberry Pi 5 Model B · 8 GB · Lychee Desktop", updates=3, lychee=True)
+
+
+overview.Overview = PretendOverview
+
+
 # A touch display with a 4K monitor
 def monitor(name, model, mm, x, scale, modes):
     return {"name": name, "make": "", "model": model, "serial": "1", "physical_size": {"width": mm[0], "height": mm[1]},
@@ -206,6 +217,13 @@ if show_remove:
 import settings  # noqa: E402
 
 
+class PretendSystem(settings.System):
+    def refresh(self):
+        super().refresh()
+        self._state.update(hostname="raspberrypi", ssh=True, vnc=True)
+        self.changed.emit()
+
+
 class PretendNetwork(settings.Network):
     def refresh(self):
         self._devices = [{"device": "wlan0", "wifi": True, "connection": "Home", "address": "192.168.1.20",
@@ -304,7 +322,7 @@ class PretendPerformance(settings.Performance):
         self.changed.emit()
 
 
-settings.Performance = PretendPerformance
+settings.Performance, settings.System = PretendPerformance, PretendSystem
 settings.Network, settings.Wifi, settings.Printers, settings.Users = PretendNetwork, PretendWifi, PretendPrinters, PretendUsers
 settings.Sharing, settings.Firewall, settings.Vpn, settings.Accounts = PretendSharing, PretendFirewall, PretendVpn, PretendAccounts
 if to_end:

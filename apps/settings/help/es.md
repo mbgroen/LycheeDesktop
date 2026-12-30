@@ -1,14 +1,14 @@
 # Ayuda de Ajustes
 
 ## Cómo orientarte
-Ajustes empieza con una vista general de todas las páginas, en nueve grupos.
+Ajustes empieza con la vista general: este Pi, lo que requiere atención (como actualizaciones o un disco casi lleno) y cómo están ahora la red, el sonido y la apariencia. Haz clic en una línea para cambiarla.
 
 ![La vista general de Ajustes](images/overview.png)
 
-- **Escribe lo que buscas** en *Buscar en los ajustes*, por ejemplo «wifi» o «contraseña». Intro abre el primer resultado.
+- **Escribe lo que buscas** en *Buscar en los ajustes*, por ejemplo «wifi» o «contraseña». Intro abre el primer resultado. El campo de búsqueda está encima de la lista en todas las páginas.
 - Compass (**Super+Espacio**) también encuentra estas páginas: escribe allí la palabra y abre la página al momento.
 - Haz clic en una página para abrirla. Todos los grupos quedan a la izquierda, y el que está abierto muestra sus páginas.
-- **Todos los ajustes** te devuelve a la vista general.
+- **Vista general**, arriba en la lista, te devuelve al principio.
 
 Con el teclado: las flechas eligen una página, Intro la abre, **Alt+Izquierda** vuelve, **Ctrl+F** busca y **F1** abre esta ayuda. El botón **?** abre la ayuda de la página en la que estás.
 

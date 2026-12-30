@@ -1,14 +1,14 @@
 # Hjælp til Indstillinger
 
 ## Find rundt
-Indstillinger åbner med en oversigt over alle sider i ni grupper.
+Indstillinger åbner med oversigten: denne Pi, det der kræver opmærksomhed (fx opdateringer eller en disk, der næsten er fuld), og hvordan netværk, lyd og udseende er indstillet nu. Klik på en linje for at ændre den.
 
 ![Oversigten i Indstillinger](images/overview.png)
 
-- **Skriv det, du leder efter**, i *Søg i indstillinger*, fx “wifi” eller “adgangskode”. Enter åbner det første resultat.
+- **Skriv det, du leder efter**, i *Søg i indstillinger*, fx “wifi” eller “adgangskode”. Enter åbner det første resultat. Søgefeltet står over listen på alle sider.
 - Compass (**Super+Mellemrum**) finder også disse sider: skriv ordet der, og åbn siden med det samme.
 - Klik på en side for at åbne den. Alle grupper bliver til venstre, og den åbne viser sine sider.
-- **Alle indstillinger** går tilbage til oversigten.
+- **Oversigt**, øverst på listen, går tilbage til begyndelsen.
 
 Med tastaturet: pilene vælger side, Enter åbner, **Alt+Venstre** går tilbage, **Ctrl+F** søger, og **F1** åbner hjælpen. Knappen **?** åbner hjælp om den side, du er på.
 
