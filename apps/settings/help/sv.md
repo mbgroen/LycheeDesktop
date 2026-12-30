@@ -83,7 +83,7 @@ Logga in en gång, så använder **E-post** och **Kalender** kontot. Välj sort 
 - **Nextcloud**: kalendrarna, med ett applösenord från Inställningar → Säkerhet i din Nextcloud.
 - **Annan e-post** och **Annan kalender**: alla leverantörer med IMAP eller CalDAV. E-postservrarna hittas av sig själva; för det skickas bara delen efter @ till Thunderbirds lista. Hittas de inte? Använd **Servrar för hand…**.
 
-Lösenordet provas först, och bara över en säker anslutning. Det finns i nyckelringen på den här Pi:n, inte i en fil. Sedan väljer du för varje konto **Använd det i E-post** och **Använd det i Kalender**.
+Lösenordet provas först, och bara över en säker anslutning. Det finns i nyckelringen på den här Pi:n, inte i en fil. För ett konto med båda kan du välja **Använd det i E-post** och **Använd det i Kalender**.
 
 Bytt lösenord? Klicka på **Nytt lösenord…**. Att ta bort ett konto tar bort det från den här Pi:n; e-post och möten finns kvar hos leverantören.
 

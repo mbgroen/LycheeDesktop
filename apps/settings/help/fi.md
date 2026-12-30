@@ -83,7 +83,7 @@ Kirjaudu kerran, niin **Sähköposti** ja **Kalenteri** käyttävät tiliä. Val
 - **Nextcloud**: kalenterit, sovellussalasanalla, jonka luot Nextcloudissasi kohdassa Asetukset → Turvallisuus.
 - **Muu sähköposti** ja **Muu kalenteri**: mikä tahansa palveluntarjoaja, jolla on IMAP tai CalDAV. Postipalvelimet löytyvät itsestään; sitä varten vain @-merkin jälkeinen osa lähetetään Thunderbirdin luetteloon. Eikö löytynyt? Käytä **Palvelimet käsin…**.
 
-Salasanaa kokeillaan ensin, ja vain suojatulla yhteydellä. Se on tämän Pi:n avainrenkaassa, ei tiedostossa. Sitten valitset tilikohtaisesti **Käytä Sähköpostissa** ja **Käytä Kalenterissa**.
+Salasanaa kokeillaan ensin, ja vain suojatulla yhteydellä. Se on tämän Pi:n avainrenkaassa, ei tiedostossa. Jos tilissä on molemmat, voit valita **Käytä Sähköpostissa** ja **Käytä Kalenterissa**.
 
 Vaihtuiko salasana? Napsauta **Uusi salasana…**. Tilin poistaminen poistaa sen tästä Pi:stä; posti ja tapaamiset jäävät palveluntarjoajalle.
 

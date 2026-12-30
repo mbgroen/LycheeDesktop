@@ -83,7 +83,7 @@ Log ind én gang, så bruger **Mail** og **Kalender** kontoen. Vælg slags under
 - **Nextcloud**: kalenderne, med en app-adgangskode fra Indstillinger → Sikkerhed i din Nextcloud.
 - **Anden mail** og **Anden kalender**: enhver udbyder med IMAP eller CalDAV. Mailserverne findes af sig selv; til det sendes kun delen efter @ til Thunderbirds liste. Ikke fundet? Brug **Servere i hånden…**.
 
-Adgangskoden prøves først, og kun over en sikker forbindelse. Den ligger i nøgleringen på denne Pi, ikke i en fil. Bagefter vælger du for hver konto **Brug den i Mail** og **Brug den i Kalender**.
+Adgangskoden prøves først, og kun over en sikker forbindelse. Den ligger i nøgleringen på denne Pi, ikke i en fil. For en konto med begge dele kan du vælge **Brug den i Mail** og **Brug den i Kalender**.
 
 Skiftet adgangskode? Klik på **Ny adgangskode…**. At fjerne en konto tager den af denne Pi; mail og aftaler bliver hos udbyderen.
 

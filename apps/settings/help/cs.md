@@ -83,7 +83,7 @@ Přihlaste se jednou a **Pošta** i **Kalendář** budou účet používat. Druh
 - **Nextcloud**: kalendáře, s heslem aplikace z Nastavení → Zabezpečení ve vašem Nextcloudu.
 - **Jiná pošta** a **Jiný kalendář**: každý poskytovatel s IMAP nebo CalDAV. Poštovní servery se najdou samy; k tomu jde do seznamu Thunderbirdu jen část za @. Nenašly se? Použijte **Servery ručně…**.
 
-Heslo se nejdřív vyzkouší, a jen přes zabezpečené připojení. Je v klíčence tohoto Pi, ne v souboru. Potom u každého účtu zvolíte **Používat v Poště** a **Používat v Kalendáři**.
+Heslo se nejdřív vyzkouší, a jen přes zabezpečené připojení. Je v klíčence tohoto Pi, ne v souboru. U účtu s obojím můžete zvolit **Používat v Poště** a **Používat v Kalendáři**.
 
 Změnili jste heslo? Klikněte na **Nové heslo…**. Odebrání účtu ho odstraní z tohoto Pi; pošta a schůzky zůstanou u poskytovatele.
 

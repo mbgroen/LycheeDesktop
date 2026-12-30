@@ -83,7 +83,7 @@ Logg inn én gang, så bruker **E-post** og **Kalender** kontoen. Velg slag unde
 - **Nextcloud**: kalenderne, med et app-passord fra Innstillinger → Sikkerhet i Nextcloud.
 - **Annen e-post** og **Annen kalender**: enhver leverandør med IMAP eller CalDAV. E-postserverne finnes av seg selv; til det sendes bare delen etter @ til Thunderbirds liste. Ikke funnet? Bruk **Servere for hånd…**.
 
-Passordet prøves først, og bare over en sikker forbindelse. Det ligger i nøkkelringen på denne Pi-en, ikke i en fil. Etterpå velger du for hver konto **Bruk den i E-post** og **Bruk den i Kalender**.
+Passordet prøves først, og bare over en sikker forbindelse. Det ligger i nøkkelringen på denne Pi-en, ikke i en fil. For en konto med begge deler kan du velge **Bruk den i E-post** og **Bruk den i Kalender**.
 
 Byttet passord? Klikk på **Nytt passord…**. Å fjerne en konto tar den bort fra denne Pi-en; e-post og avtaler blir hos leverandøren.
 

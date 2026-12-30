@@ -83,7 +83,7 @@ Inicia sesión una vez, y **Correo** y **Calendario** usan la cuenta. Elige el t
 - **Nextcloud**: los calendarios, con una contraseña de aplicación de Ajustes → Seguridad en tu Nextcloud.
 - **Otro correo** y **Otro calendario**: cualquier proveedor con IMAP o CalDAV. Los servidores de correo se encuentran solos; para eso solo la parte tras la @ va a la lista de Thunderbird. ¿No aparecen? Usa **Servidores a mano…**.
 
-La contraseña se prueba primero, y solo por una conexión segura. Está en el llavero de esta Pi, no en un archivo. Después eliges por cuenta **Usarla en Correo** y **Usarla en Calendario**.
+La contraseña se prueba primero, y solo por una conexión segura. Está en el llavero de esta Pi, no en un archivo. En una cuenta con ambos puedes elegir **Usarla en Correo** y **Usarla en Calendario**.
 
 ¿Has cambiado la contraseña? Haz clic en **Nueva contraseña…**. Quitar una cuenta la quita de esta Pi; tu correo y tus citas siguen en el proveedor.
 

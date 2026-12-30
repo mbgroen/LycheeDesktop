@@ -83,7 +83,7 @@ Inicie sessão uma vez, e o **Correio** e o **Calendário** usam a conta. Escolh
 - **Nextcloud**: os calendários, com uma palavra-passe de aplicação de Definições → Segurança no seu Nextcloud.
 - **Outro correio** e **Outro calendário**: qualquer fornecedor com IMAP ou CalDAV. Os servidores de correio são encontrados sozinhos; para isso só a parte depois do @ vai para a lista do Thunderbird. Não encontrados? Use **Servidores à mão…**.
 
-A palavra-passe é primeiro experimentada, e só por uma ligação segura. Fica no porta-chaves deste Pi, não num ficheiro. Depois escolhe por conta **Usar no Correio** e **Usar no Calendário**.
+A palavra-passe é primeiro experimentada, e só por uma ligação segura. Fica no porta-chaves deste Pi, não num ficheiro. Numa conta com ambos pode escolher **Usar no Correio** e **Usar no Calendário**.
 
 Mudou a palavra-passe? Clique em **Nova palavra-passe…**. Remover uma conta tira-a deste Pi; o correio e os compromissos ficam no fornecedor.
 

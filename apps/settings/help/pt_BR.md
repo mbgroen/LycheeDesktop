@@ -83,7 +83,7 @@ Entre uma vez, e o **E-mail** e o **Calendário** usam a conta. Escolha o tipo e
 - **Nextcloud**: os calendários, com uma senha de aplicativo de Configurações → Segurança no seu Nextcloud.
 - **Outro e-mail** e **Outro calendário**: qualquer provedor com IMAP ou CalDAV. Os servidores de e-mail são encontrados sozinhos; para isso só a parte depois do @ vai para a lista do Thunderbird. Não encontrados? Use **Servidores à mão…**.
 
-A senha é testada primeiro, e só por uma conexão segura. Ela fica no chaveiro deste Pi, não em um arquivo. Depois você escolhe por conta **Usar no E-mail** e **Usar no Calendário**.
+A senha é testada primeiro, e só por uma conexão segura. Ela fica no chaveiro deste Pi, não em um arquivo. Em uma conta com os dois você pode escolher **Usar no E-mail** e **Usar no Calendário**.
 
 Mudou a senha? Clique em **Nova senha…**. Remover uma conta a tira deste Pi; seus e-mails e compromissos ficam no provedor.
 

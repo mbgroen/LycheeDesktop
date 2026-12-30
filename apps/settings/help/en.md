@@ -83,7 +83,7 @@ Sign in once, and **Mail** and **Calendar** use the account. Choose the kind und
 - **Nextcloud**: the calendars, with an app password from Settings → Security in your Nextcloud.
 - **Other mail** and **Other calendar**: any provider with IMAP or CalDAV. The mail servers are found by themselves; for that only the part after the @ goes to the list of Thunderbird. Not found? Use **Servers by hand…**.
 
-The password is tried first, and only over a secure connection. It is kept in the keyring of this Pi, not in a file. Afterwards you choose per account **Use it in Mail** and **Use it in Calendar**.
+The password is tried first, and only over a secure connection. It is kept in the keyring of this Pi, not in a file. For an account with both you can choose **Use it in Mail** and **Use it in Calendar**.
 
 Changed your password? Click **New password…**. Removing an account takes it off this Pi; your mail and appointments stay with the provider.
 

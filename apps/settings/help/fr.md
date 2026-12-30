@@ -83,7 +83,7 @@ Connectez-vous une fois : **Courriel** et **Agenda** utilisent le compte. Choisi
 - **Nextcloud** : les agendas, avec un mot de passe d’application créé dans Paramètres → Sécurité de votre Nextcloud.
 - **Autre courrier** et **Autre agenda** : tout fournisseur avec IMAP ou CalDAV. Les serveurs de courrier se trouvent tout seuls ; pour cela, seule la partie après le @ est envoyée à la liste de Thunderbird. Rien trouvé ? Utilisez **Serveurs à la main…**.
 
-Le mot de passe est d’abord essayé, et seulement par une connexion sécurisée. Il est dans le trousseau de ce Pi, pas dans un fichier. Ensuite vous choisissez par compte **L’utiliser dans Courriel** et **L’utiliser dans Agenda**.
+Le mot de passe est d’abord essayé, et seulement par une connexion sécurisée. Il est dans le trousseau de ce Pi, pas dans un fichier. Pour un compte qui a les deux, vous pouvez choisir **L’utiliser dans Courriel** et **L’utiliser dans Agenda**.
 
 Mot de passe changé ? Cliquez sur **Nouveau mot de passe…**. Supprimer un compte l’enlève de ce Pi ; votre courrier et vos rendez-vous restent chez le fournisseur.
 

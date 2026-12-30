@@ -83,7 +83,7 @@ Melden Sie sich einmal an, und **Mail** und **Kalender** verwenden das Konto. W�
 - **Nextcloud**: die Kalender, mit einem App-Passwort aus Einstellungen → Sicherheit in Ihrer Nextcloud.
 - **Andere Mail** und **Anderer Kalender**: jeder Anbieter mit IMAP oder CalDAV. Die Mailserver werden von selbst gefunden; dafür geht nur der Teil nach dem @ an die Liste von Thunderbird. Nicht gefunden? Nehmen Sie **Server von Hand…**.
 
-Das Passwort wird zuerst ausprobiert, und nur über eine sichere Verbindung. Es liegt im Schlüsselbund dieses Pi, nicht in einer Datei. Danach wählen Sie je Konto **In Mail verwenden** und **In Kalender verwenden**.
+Das Passwort wird zuerst ausprobiert, und nur über eine sichere Verbindung. Es liegt im Schlüsselbund dieses Pi, nicht in einer Datei. Bei einem Konto mit beidem können Sie wählen: **In Mail verwenden** und **In Kalender verwenden**.
 
 Passwort geändert? Klicken Sie auf **Neues Passwort…**. Ein Konto zu entfernen nimmt es nur von diesem Pi; Mail und Termine bleiben beim Anbieter.
 

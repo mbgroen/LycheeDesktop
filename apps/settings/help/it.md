@@ -83,7 +83,7 @@ Accedi una volta, e **Posta** e **Calendario** usano l’account. Scegli il tipo
 - **Nextcloud**: i calendari, con una password per app da Impostazioni → Sicurezza nel tuo Nextcloud.
 - **Altra posta** e **Altro calendario**: ogni fornitore con IMAP o CalDAV. I server di posta si trovano da soli; per questo solo la parte dopo la @ va all’elenco di Thunderbird. Non trovati? Usa **Server a mano…**.
 
-La password viene prima provata, e solo su una connessione sicura. Sta nel portachiavi di questo Pi, non in un file. Poi scegli per ogni account **Usalo in Posta** e **Usalo in Calendario**.
+La password viene prima provata, e solo su una connessione sicura. Sta nel portachiavi di questo Pi, non in un file. Per un account con entrambi puoi scegliere **Usalo in Posta** e **Usalo in Calendario**.
 
 Password cambiata? Clicca **Nuova password…**. Rimuovere un account lo toglie da questo Pi; posta e appuntamenti restano dal fornitore.
 

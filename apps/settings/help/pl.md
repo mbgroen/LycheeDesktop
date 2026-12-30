@@ -83,7 +83,7 @@ Zaloguj się raz, a **Poczta** i **Kalendarz** będą korzystać z konta. Wybier
 - **Nextcloud**: kalendarze, z hasłem aplikacji z Ustawienia → Bezpieczeństwo w twoim Nextcloud.
 - **Inna poczta** i **Inny kalendarz**: każdy dostawca z IMAP lub CalDAV. Serwery poczty znajdują się same; do tego tylko część po @ trafia do listy Thunderbirda. Nie znaleziono? Użyj **Serwery ręcznie…**.
 
-Hasło jest najpierw sprawdzane, i tylko przez bezpieczne połączenie. Jest w bazie kluczy tego Pi, nie w pliku. Potem wybierasz dla każdego konta **Używaj w Poczcie** i **Używaj w Kalendarzu**.
+Hasło jest najpierw sprawdzane, i tylko przez bezpieczne połączenie. Jest w bazie kluczy tego Pi, nie w pliku. Dla konta z jednym i drugim możesz wybrać **Używaj w Poczcie** i **Używaj w Kalendarzu**.
 
 Zmienione hasło? Kliknij **Nowe hasło…**. Usunięcie konta usuwa je z tego Pi; poczta i spotkania zostają u dostawcy.
 
