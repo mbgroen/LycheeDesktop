@@ -18,7 +18,7 @@ for d in shell session branding themes apps; do rsync -az --exclude __pycache__ 
 scp -q "${SSH_OPTS[@]}" "$TOOLS_DIR"/docs-{settings,market,backup}.py "$TOOLS_DIR/drives-pages/pretend.py" "$TOOLS_DIR/look/parts.sh" "$TOOLS_DIR/files/files-env.sh" "$PI:$there/"
 rsync -az -e "ssh ${SSH_OPTS[*]}" "$TOOLS_DIR/camera" "$PI:$there/"
 if ! pi 'command -v wtype >/dev/null'; then
-    docker exec "lychee-test${DOCKER_PORT:+-$DOCKER_PORT}" cat /usr/bin/wtype 2>/dev/null | pi "cat > $there/bin/wtype; chmod +x $there/bin/wtype; [ -s $there/bin/wtype ] || rm $there/bin/wtype"
+    docker exec "lychee-test${DOCKER_PORT:+-$DOCKER_PORT}" cat /usr/bin/wtype 2>/dev/null | pi "cat > $there/bin/wtype; chmod +x $there/bin/wtype; [ -s $there/bin/wtype ] || rm $there/bin/wtype" || true     # without Docker: no typing
 fi
 # No name of a real Wi-Fi network, and no looking for media servers
 pi "sed -i 's/subtitle: Wifi.summary/subtitle: \"Home\"/' $there/code/shell/QuickPanel.qml; sed -i '/^def discover(wait=3.0):/a\    return []' $there/code/apps/music/dlna.py"

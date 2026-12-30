@@ -1,14 +1,14 @@
 # Aiuto delle Impostazioni
 
 ## Orientarsi
-Le Impostazioni iniziano con una panoramica di tutte le pagine, in nove gruppi.
+Le Impostazioni iniziano con la panoramica: questo Pi, ciò che richiede attenzione (come aggiornamenti o un disco quasi pieno) e come sono impostati ora rete, audio e aspetto. Clicca una riga per cambiarla.
 
 ![La panoramica delle Impostazioni](images/overview.png)
 
-- **Scrivi ciò che cerchi** in *Cerca nelle impostazioni*, per esempio «wifi» o «password». Invio apre il primo risultato.
+- **Scrivi ciò che cerchi** in *Cerca nelle impostazioni*, per esempio «wifi» o «password». Invio apre il primo risultato. Il campo di ricerca è sopra l'elenco in ogni pagina.
 - Anche Compass (**Super+Spazio**) trova queste pagine: scrivi lì la parola e apri subito la pagina.
 - Clicca una pagina per aprirla. Tutti i gruppi restano a sinistra, e quello aperto mostra le sue pagine.
-- **Tutte le impostazioni** riporta alla panoramica.
+- **Panoramica**, in cima all'elenco, riporta all'inizio.
 
 Con la tastiera: le frecce scelgono una pagina, Invio la apre, **Alt+Sinistra** torna indietro, **Ctrl+F** cerca e **F1** apre questo aiuto. Il pulsante **?** apre l'aiuto sulla pagina attuale.
 

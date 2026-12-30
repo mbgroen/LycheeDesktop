@@ -1,14 +1,14 @@
 # Hulp bij Instellingen
 
 ## De weg vinden
-Instellingen begint met een overzicht van alle pagina's, in negen groepen.
+Instellingen begint met het overzicht: deze Pi, wat aandacht vraagt (zoals updates, of een schijf die bijna vol is), en hoe je netwerk, geluid en uiterlijk nu zijn ingesteld. Klik op een regel om die te wijzigen.
 
 ![Het overzicht van Instellingen](images/overview-nl.png)
 
-- **Typ wat je zoekt** in het zoekveld, bijvoorbeeld "wifi" of "wachtwoord". Enter opent het eerste resultaat.
+- **Typ wat je zoekt** in het zoekveld, bijvoorbeeld "wifi" of "wachtwoord". Enter opent het eerste resultaat. Het zoekveld staat op elke pagina boven de lijst.
 - Ook Compass (**Super+Spatie**) vindt deze pagina's: typ het woord daar en open de pagina meteen.
 - Klik op een pagina om haar te openen. Alle groepen blijven links staan, en de open groep laat haar pagina's zien.
-- Met **Alle instellingen** ga je terug naar het overzicht.
+- Met **Overzicht**, bovenaan de lijst, ga je terug naar het begin.
 
 Met het toetsenbord: de pijltjes kiezen een pagina, Enter opent haar, **Alt+Links** gaat terug, **Ctrl+F** zoekt en **F1** opent deze hulp. De knop **?** opent de hulp over de pagina waarop je bent.
 

@@ -1,14 +1,14 @@
 # Asetusten ohje
 
 ## Liikkuminen
-Asetukset avautuu yleiskuvaan, jossa sivut ovat yhdeksässä ryhmässä.
+Asetukset avautuu yleiskuvaan: tämä Pi, mikä vaatii huomiota (kuten päivitykset tai melkein täysi levy) ja miten verkko, ääni ja ulkoasu on nyt asetettu. Muuta asetusta napsauttamalla riviä.
 
 ![Asetusten yleiskuva](images/overview.png)
 
-- **Kirjoita mitä etsit** kohtaan *Etsi asetuksista*, esimerkiksi ”wifi” tai ”salasana”. Enter avaa ensimmäisen tuloksen.
+- **Kirjoita mitä etsit** kohtaan *Etsi asetuksista*, esimerkiksi ”wifi” tai ”salasana”. Enter avaa ensimmäisen tuloksen. Hakukenttä on luettelon yläpuolella joka sivulla.
 - Myös Compass (**Super+Väli**) löytää nämä sivut: kirjoita sana siihen ja avaa sivu heti.
 - Avaa sivu napsauttamalla. Kaikki ryhmät jäävät vasemmalle, ja avoin ryhmä näyttää sivunsa.
-- **Kaikki asetukset** palaa yleiskuvaan.
+- **Yleiskuva** luettelon ylimpänä palaa alkuun.
 
 Näppäimistöllä: nuolet valitsevat sivun, Enter avaa, **Alt+Vasen** palaa, **Ctrl+F** hakee ja **F1** avaa tämän ohjeen. **?**-painike avaa nykyisen sivun ohjeen.
 

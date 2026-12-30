@@ -108,7 +108,7 @@ Photos, videos and timelapses with a USB camera. One round button takes the phot
 
 ### Settings
 
-Lychee's own Control Centre. It starts with an overview in nine groups and a search field that also knows other words: "password" finds Login, "firewall" opens Access from outside at the firewall. Next to an open page all nine groups stay in sight, the open one with its pages; **All settings** goes back.
+Lychee's own Control Centre. It starts with an overview: your Pi, what needs attention (updates, a disk that is almost full, too little power) and how the network, Bluetooth, sound, appearance and access from outside are set now, each a click away. On the left are all pages in nine groups, the open one with its pages, and above them a search field that also knows other words: "password" finds Login, "firewall" opens Access from outside at the firewall.
 
 ![Settings](docs/screenshots/settings.png)
 

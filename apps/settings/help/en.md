@@ -1,14 +1,14 @@
 # Settings help
 
 ## Finding your way
-Settings starts with an overview of every page, in nine groups.
+Settings starts with the overview: this Pi, what needs attention (such as updates, or a disk that is almost full), and how your network, sound and appearance are set now. Click one of those to change it.
 
 ![The overview of Settings](images/overview.png)
 
-- **Type what you are looking for** in *Search settings*, for example "wifi" or "password". Enter opens the first result.
+- **Type what you are looking for** in *Search settings*, for example "wifi" or "password". Enter opens the first result. The search field is above the list on every page.
 - Compass (**Super+Space**) finds these pages too: type the word there and open the page at once.
 - Click a page to open it. All the groups stay on the left, and the open one shows its pages.
-- **All settings** takes you back to the overview.
+- **Overview**, at the top of the list, takes you back to where you started.
 
 With the keyboard: the arrow keys choose a page, Enter opens it, **Alt+Left** goes back, **Ctrl+F** searches and **F1** opens this help. The **?** button opens the help about the page you are on.
 
