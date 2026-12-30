@@ -9,5 +9,7 @@
   "Erase": "Radera",
   "Space": "Blanksteg",
   "Who logs in": "Vem loggar in",
-  "Language": "Språk"
+  "Language": "Språk",
+  "Logged in": "Inloggad",
+  "Still logged in: %1. Programs that are open there will be closed.": "Fortfarande inloggad: %1. Program som är öppna där stängs."
 }

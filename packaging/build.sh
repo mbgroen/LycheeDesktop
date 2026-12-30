@@ -38,8 +38,8 @@ rm -f "$share"/session/*.sudoers "$share"/session/*.pam
 # The session, started by the login screen
 install -D -m 755 "$src/session/lychee-session" "$root/usr/bin/lychee-session"
 
-# Helpers that run as root, only through the sudo rules below
-for helper in lychee-access lychee-time lychee-interface lychee-system lychee-packages lychee-printers lychee-users lychee-share lychee-firewall lychee-vpn lychee-backup lychee-boot lychee-bootconfig lychee-advanced lychee-copy lychee-setup lychee-wifi-join lychee-firstnet lychee-keys; do
+# Helpers that run as root, only through the sudo rules below (lychee-vnc-follow: as vnc, by systemd)
+for helper in lychee-access lychee-time lychee-interface lychee-system lychee-packages lychee-printers lychee-users lychee-share lychee-firewall lychee-vpn lychee-backup lychee-boot lychee-bootconfig lychee-advanced lychee-copy lychee-setup lychee-wifi-join lychee-firstnet lychee-keys lychee-vnc-follow; do
     install -D -m 755 "$src/session/$helper" "$root/usr/libexec/lychee/$helper"
 done
 sudo_rules() {   # sudo_rules <file> <package's name> <sudoers of the helpers…>
@@ -68,6 +68,12 @@ sudo_rules "$pi/etc/sudoers.d/lychee-pi" "Lychee Desktop on a Raspberry Pi" $pi_
 # A network for Setup on a Pi without a cable (turned on in the Lychee image only)
 install -D -m 644 "$src/session/lychee-firstnet.service" "$root/usr/lib/systemd/system/lychee-firstnet.service"
 rm -f "$share/session/lychee-firstnet.service"
+
+# VNC shows who is at the screen: it runs whenever wayvnc does
+install -D -m 644 "$src/session/lychee-vnc-follow.service" "$root/usr/lib/systemd/system/lychee-vnc-follow.service"
+mkdir -p "$root/usr/lib/systemd/system/wayvnc.service.wants"
+ln -s ../lychee-vnc-follow.service "$root/usr/lib/systemd/system/wayvnc.service.wants/lychee-vnc-follow.service"
+rm -f "$share/session/lychee-vnc-follow.service"
 
 # Slow keys (Settings → Accessibility turns it on)
 install -D -m 644 "$src/session/lychee-slowkeys.service" "$root/usr/lib/systemd/system/lychee-slowkeys.service"

@@ -9,7 +9,11 @@ person logging in, with a choice of language for the session.
     greeter.py           as LightDM's greeter
     greeter.py --demo    a window to try it in a normal session; the password is "demo"
 
-With --demo, LYCHEE_GREETER_PEOPLE="Anna,Bob" pretends there are these people.
+With --demo, LYCHEE_GREETER_PEOPLE="Anna,Bob" pretends there are these people, and
+LYCHEE_GREETER_HERE="Anna" that these are logged in.
+
+After Switch person (shell/Seat.qml) it runs next to the desktop of who is logged in. When
+that person logs in here, LightDM goes back to that desktop instead of starting a second one.
 
 Who logged in last, and the text size and contrast chosen here, are kept in the cache of the
 user lightdm.
@@ -28,6 +32,7 @@ sys.path.insert(0, str(HERE.parent / "common"))
 
 import lychee_app                                                   # noqa: E402
 from themes import SCENE, THEMES, is_night, palette, read_greeter          # noqa: E402,F401  (Setup uses THEMES)
+import people                                                                # noqa: E402
 import screens                                                               # noqa: E402
 from lychee_app import _, load_window, make_app, run_app                     # noqa: E402
 
@@ -169,11 +174,20 @@ def read_reading():
         return "1", False
 
 
-def first_choice(users, hint, last):
-    """Who is chosen at the start: the one LightDM names, else who logged in
-    last, else the first person."""
+def first_choice(users, hint, last, here=()):
+    """Who is chosen at the start: the one LightDM names, else who logged in last, else the first
+    person. When people are still logged in, `last` just made place: with a desktop that is still
+    open (or never named, after an automatic login) for another person, without one for who was there before."""
     names = [u["name"] for u in users]
-    return next((n for n in (hint, last) if n in names), names[0] if names else "")
+    if hint in names:
+        return hint
+    if here:
+        others = [n for n in names if n != last] if last in here else [n for n in names if n not in here]
+        if last in names and last not in here:
+            others = [n for n in names if n in here]
+        if others:
+            return others[0]
+    return last if last in names else names[0] if names else ""
 
 
 def clock_choice():
@@ -197,6 +211,7 @@ def use_language(code):
 class Greeter(QObject):
     """Logging in through LightDM: one user at a time, a password, the session."""
     changed = Signal()
+    hereChanged = Signal()
     hostnameChanged = Signal()
     failed = Signal(str)
 
@@ -236,7 +251,38 @@ class Greeter(QObject):
                                     "language": u.get_language() or ""})
             hint = self._ld.get_select_user_hint() or ""
         self._languages = available_languages()
-        self.chooseUser(first_choice(self._users, hint, read_last_user()))
+        # Who still has a desktop open. This login screen can stay while they come and go
+        self._here = []
+        self._guard = None
+        self.lookWho()
+        if len(self._users) > 1:
+            self._who_timer = QTimer(self, interval=10000)
+            self._who_timer.timeout.connect(self.lookWho)
+            self._who_timer.start()
+        self.chooseUser(first_choice(self._users, hint, read_last_user(), self._here))
+
+    # -- who is still logged in --------------------------------------------------
+    @Slot()
+    def lookWho(self):
+        if DEMO:
+            now = [p for p in os.environ.get("LYCHEE_GREETER_HERE", "").split(",") if p]
+        else:
+            now = people.logged_in() if len(self._users) > 1 else []
+        if now != self._here:
+            self._here = now
+            self.hereChanged.emit()
+        # Without this the power button turns the Pi off at once, with their programs
+        if now and not DEMO and self._guard is None:
+            try:
+                self._guard = subprocess.Popen(
+                    ["systemd-inhibit", "--what=handle-power-key:handle-suspend-key", "--who=Lychee Desktop",
+                     "--why=Someone is still logged in", "cat"], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL)
+            except OSError as e:
+                print("the power button is not guarded:", e, file=sys.stderr)
+        elif not now and self._guard is not None:
+            self._guard.stdin.close()
+            self._guard.wait()
+            self._guard = None
 
     # -- choosing ---------------------------------------------------------------
     @Slot(str)
@@ -331,6 +377,7 @@ class Greeter(QObject):
     users = Property("QVariantList", lambda self: self._users, constant=True)
     user = Property(str, lambda self: self._user, notify=changed)
     languages = Property("QVariantList", lambda self: self._languages, constant=True)
+    here = Property("QVariantList", lambda self: self._here, notify=hereChanged)
     language = Property(str, lambda self: self._language, notify=changed)
     busy = Property(bool, lambda self: self._busy, notify=changed)
     hostname = Property(str, lambda self: self._hostname, notify=hostnameChanged)

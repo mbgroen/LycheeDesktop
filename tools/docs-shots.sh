@@ -170,7 +170,9 @@ if wanted high-contrast; then
     echo '{"highContrast": true}' > $choices; ipc quickpanel open; sleep 5; grab high-contrast; ipc quickpanel close
     echo '{"highContrast": false}' > $choices; sleep 3
 fi
-if wanted lock-screen; then ipc lock lock; sleep 5; grab lock-screen; fi
+# with the button Switch person: two people, and a seat, only for the lock screen
+printf 'pi:x:1000:1000:Anna:/:/bin/bash\nbob:x:1001:1001:Bob:/:/bin/bash\n' > $there/people
+if wanted lock-screen; then sed -i 's|"qs", "-p", Quickshell.shellDir|"LYCHEE_PASSWD='$there'/people", "XDG_SEAT_PATH=/pretend", "XDG_SESSION_ID=pretend", &|' $code/shell/LockScreen.qml; sleep 3; ipc lock lock; sleep 5; grab lock-screen; fi
 pkill_test() {
     for p in $(pgrep -f "$1"); do
         grep -qz "^XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR$" /proc/$p/environ 2>/dev/null && kill $p
@@ -233,7 +235,10 @@ for part in login setup; do
         # the language of the pictures, whatever the test Pi itself has
         echo "LANG=$LANG" > $there/no-locale
         sed -i "s|/etc/default/locale|$there/no-locale|" $code/apps/greeter/greeter.py
-        LYCHEE_GREETER_PEOPLE="Anna,Bob,Carla" python3 -B $code/apps/greeter/greeter.py --demo > $out/$part.log 2>&1 &
+        # not the theme the test Pi itself has now, and a made-up name on the network
+        sed -i "s|/var/lib/lychee/greeter\"|$there/no-theme\"|" $code/apps/common/themes.py
+        sed -i 's|^def network_name():|&\n    return "raspberrypi.lan"|' $code/apps/greeter/greeter.py
+        LYCHEE_GREETER_PEOPLE="Anna,Bob,Carla" LYCHEE_GREETER_HERE="Anna" python3 -B $code/apps/greeter/greeter.py --demo > $out/$part.log 2>&1 &
     else
         python3 -B $code/apps/setup/setup.py --demo --step 3 > $out/$part.log 2>&1 &
     fi

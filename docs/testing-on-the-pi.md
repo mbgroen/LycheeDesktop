@@ -67,7 +67,9 @@ You see the test window on the Pi's screen, or over VNC.
 |---|---|
 | One Settings page as a picture, off-screen, with the errors it gives | `tools/settings-shot.sh <page>` |
 | Settings: every page, and every piece of a page with a name of its own (`--firewall`), by mouse, keyboard, name and search, with pictures of the overview | `tools/settings-nav-test.sh` |
-| The login screen with one, three and many people, light and dark: keys, clicks, who logged in last, what a screen reader gets; and Setup from the first to the last step with the keyboard, on normal and small screens with large letters, off-screen (a minute) | `tools/login-test.sh` |
+| The login screen with one, three and many people, light and dark: keys, clicks, who logged in last, who is still logged in, what a screen reader gets; and Setup from the first to the last step with the keyboard, on normal and small screens with large letters, off-screen (a minute) | `tools/login-test.sh` |
+| Switch person with two people, in virtual machines with the real LightDM, labwc, logind and VNC server on the Mac (Docker and QEMU; a minute and a half, the first time ten minutes more; nothing on the Pi changes) | `tools/switch-test.sh` |
+| Who counts as logged in and when a restart asks first, on the Mac | `tools/people-test.py` |
 | Notifications, lock screen, idle and power button, off-screen | `tools/power-test.sh` |
 | More screens, off-screen: labwc plugs pretend screens in and out, with the windows, the lock screen, Super+P, Settings and the login screen (a minute and a half; or only the parts you name). Needs `wtype`: `ON=docker` has it, or take it along with `WTYPE=<file>` | `tools/screens-test.sh` |
 | Which arrangement and scale is chosen and kept, with pretend monitors, on this Mac | `tools/screens-test.py` |
@@ -287,3 +289,20 @@ The login screen can be tried in a window (`apps/greeter/greeter.py --demo`, the
 ## More screens by hand
 
 With a real monitor or projector on the second HDMI port: plug it in while the desktop runs (it comes to the right, with text of a fitting size), arrange the two in Settings → Screens, unplug it (its windows come over) and plug it in again (the arrangement is back). Press **Super+P** a few times, lock the screen with both connected, and restart with both.
+
+## Switch person by hand
+
+`tools/switch-test.sh` tests it with the real login system, but in a machine without a graphics chip, HDMI sound, Bluetooth or USB. So once on the Pi itself, at its screen, with the package installed (not only `~/lychee`: the VNC part is a service) and the Pi restarted after that. Save your work first.
+
+1. Settings → People and login: add a second person, a standard user. Lock the screen (**Super+L**): the button **Switch person** is at the bottom right. Without a second person it is not there.
+2. Open a text with something you did not save, let Music play, and choose **Switch person** on the lock screen. The music stops and the login screen comes, with *Logged in* behind your name and the other person chosen.
+3. Log in as the other person. Play music there: it must come out of the same speaker (try HDMI, a USB or Bluetooth speaker). Put in a USB stick: it opens on this desktop only.
+4. Press **Ctrl+Alt+F7**, **F8**, **F1** and so on: your desktop may only show its lock screen, never your windows. The same keys bring you back.
+5. Choose Turn off… in the quick panel: it says that you are still logged in. Do not go on. Do the same on the login screen, and press the power button of the Pi once there.
+6. Lock, **Switch person**, and log in as yourself: your text and windows are there without a second password, and the sound works.
+7. A wrong password on the login screen: nothing opens.
+8. Wait until the screen turns off while the other person is logged in; move the mouse: it comes back, locked for whoever was there.
+9. VNC: connect as yourself while your desktop is on the screen, then switch to the other person. You may see the login screen, and are disconnected when the other person is in. Try the same with Raspberry Pi Connect (screen sharing).
+10. Log out as the other person: the login screen comes, and you can go back to your desktop.
+11. With automatic login on (Settings → People and login): restart, then repeat steps 2, 3 and 6.
+12. With two desktops open, `free -m` in the Terminal says how much memory is left (*available*).

@@ -280,5 +280,8 @@
   "Previous month": "Mês anterior",
   "Next month": "Mês seguinte",
   "Show the password": "Mostrar a palavra-passe",
-  "camera webcam photo picture video film record timelapse selfie": "câmara webcam fotografia imagem vídeo filme gravar time-lapse selfie"
+  "camera webcam photo picture video film record timelapse selfie": "câmara webcam fotografia imagem vídeo filme gravar time-lapse selfie",
+  "Switch person": "Mudar de pessoa",
+  "The login screen could not be opened.": "Não foi possível abrir o ecrã de início de sessão.",
+  "Still logged in: %1. Programs that are open there will be closed.": "Ainda com sessão iniciada: %1. Os programas abertos aí serão fechados."
 }

@@ -160,6 +160,8 @@ På sidan *Personer*.
 
 Ändra ditt **lösenord** och välj om Pi:n frågar efter det vid start. *Fråga ändå efter lösenord* startar själv, men på låsskärmen.
 
+Vill någon annan använda Pi:n en stund? Lås skärmen och välj **Byt person** längst ned till höger. Dina program förblir öppna och ingen annan kommer åt dem; musiken pausas. Välj ditt namn på inloggningsskärmen för att fortsätta där du var. Innan Pi:n startar om eller stängs av säger den vem som fortfarande är inloggad.
+
 ## Ström och lås
 <!-- pages: power -->
 Välj hur länge skärmen är på, när lösenordet krävs och vad **Strömknappen** gör. Håller du in den några sekunder stängs Pi:n alltid av. **Super+L** låser direkt.

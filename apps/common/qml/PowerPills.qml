@@ -5,14 +5,15 @@ Row {
     id: root
     signal chosen(string what)          // "restart" or "shutdown"
     property string asking: ""
+    property string warning: ""         // what happens to who is still logged in; then there is more time to read
     spacing: 10
     function ask(what) {
         if (asking === what) { asking = ""; chosen(what); return; }
         asking = what;
         forget.restart();
-        Accessible.announce(what === "restart" ? qsTr("Restart?") : qsTr("Turn off?"));
+        Accessible.announce((what === "restart" ? qsTr("Restart?") : qsTr("Turn off?")) + " " + warning);
     }
-    Timer { id: forget; interval: 4000; onTriggered: root.asking = "" }
+    Timer { id: forget; interval: root.warning ? 10000 : 4000; onTriggered: root.asking = "" }
 
     Pill {
         icon: "M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"

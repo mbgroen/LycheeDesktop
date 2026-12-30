@@ -7,7 +7,9 @@ import Quickshell.Io
 // texts of its notifications come from here, in your language.
 Item {
     // Not in a test window: that would act on the real drives a second time
-    readonly property bool wanted: !Quickshell.env("LYCHEE_TEST")
+    // and not while someone else is at the screen: the drive is for them
+    readonly property bool wanted: !Quickshell.env("LYCHEE_TEST") && Seat.active
+    onWantedChanged: if (wanted) { tries = 0; start.restart(); } else watcher.running = false
     readonly property string texts: JSON.stringify({
         app: I18n.tr("Drives"),
         drive: I18n.tr("Drive"),
@@ -28,6 +30,6 @@ Item {
         id: watcher
         command: ["python3", Theme.lycheeDir + "/session/lychee-drives", texts]
         stdinEnabled: true
-        onExited: { tries = Math.min(tries + 1, 5); start.restart(); }
+        onExited: if (wanted) { tries = Math.min(tries + 1, 5); start.restart(); }
     }
 }

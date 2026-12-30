@@ -160,6 +160,8 @@ Nella pagina *Persone*.
 
 Cambia la **password** e scegli se il Pi la chiede all'avvio. *Chiedi comunque la password* avvia il Pi da solo, ma con la schermata di blocco.
 
+Qualcun altro vuole usare il Pi per un momento? Blocca lo schermo e scegli **Cambia persona** in basso a destra. I tuoi programmi restano aperti e nessun altro può vederli; la musica va in pausa. Nella schermata di accesso scegli il tuo nome per riprendere da dove eri. Prima di riavviarsi o spegnersi, il Pi dice chi ha ancora la sessione aperta.
+
 ## Energia e blocco
 <!-- pages: power -->
 Scegli dopo quanto si spegne lo schermo, quando serve la password e cosa fa il **Pulsante di accensione**. Tenerlo premuto qualche secondo spegne sempre il Pi. **Super+L** blocca subito.

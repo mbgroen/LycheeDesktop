@@ -9,5 +9,7 @@
   "Erase": "Slett",
   "Space": "Mellomrom",
   "Who logs in": "Hvem logger inn",
-  "Language": "Språk"
+  "Language": "Språk",
+  "Logged in": "Logget inn",
+  "Still logged in: %1. Programs that are open there will be closed.": "Fortsatt logget inn: %1. Programmer som er åpne der, lukkes."
 }

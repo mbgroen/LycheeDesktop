@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import Quickshell.Services.Mpris
 import Quickshell.Services.Pipewire
 
 // The speaker or headphones that sound goes to, and its volume.
@@ -82,8 +83,24 @@ Singleton {
         airplay = on;
         airplayFile.setText((on ? "on" : "off") + "\n");
     }
+    // Sound is for who is at the screen. While that is someone else, players pause and WirePlumber, which
+    // connects programs to speakers and microphones, stops here: that frees the speaker for the other one.
+    // Nothing is kept of it: back at the screen, or at the next login, WirePlumber simply starts.
+    readonly property bool shared: Seat.canSwitch && !Quickshell.env("LYCHEE_TEST")
+    onSharedChanged: if (shared) connector.go()
+    Connections {
+        target: Seat
+        function onActiveChanged() {
+            if (!Seat.active) for (const p of Mpris.players.values) if (p.isPlaying && p.canPause) p.pause();
+            if (root.shared) connector.go();
+        }
+    }
     Process {
-        running: root.airplay
+        id: connector
+        function go() { running = false; command = ["systemctl", "--user", Seat.active ? "start" : "stop", "wireplumber.service"]; running = true; }
+    }
+    Process {
+        running: root.airplay && Seat.active
         // session/lychee-airplay runs PipeWire with pipewire-airplay.conf, plus the
         // passwords some speakers ask for (Music keeps those)
         command: ["python3", Theme.lycheeDir + "/session/lychee-airplay"]

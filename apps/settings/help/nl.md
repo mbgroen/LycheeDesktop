@@ -160,6 +160,8 @@ Op de pagina *Mensen*.
 
 Wijzig je **wachtwoord** en kies of de Pi erom vraagt bij het starten. Met *Toch om het wachtwoord vragen* start de Pi vanzelf, maar met het vergrendelscherm.
 
+Wil iemand anders de Pi even gebruiken? Vergrendel het scherm en kies rechtsonder **Van persoon wisselen**. Je programma's blijven open en niemand anders kan erbij; muziek pauzeert. Kies op het inlogscherm je eigen naam om verder te gaan waar je was. Voordat de Pi opnieuw start of uitgaat, zegt hij wie er nog ingelogd is.
+
 ## Aan/uit en vergrendelen
 <!-- pages: power -->
 Kies na hoeveel tijd het scherm uitgaat, wanneer om je wachtwoord wordt gevraagd en wat de **aan/uit-knop** doet. De knop een paar seconden ingedrukt houden zet de Pi altijd uit. **Super+L** vergrendelt het scherm meteen.

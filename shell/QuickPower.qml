@@ -9,6 +9,7 @@ Column {
     signal done()
 
     property string confirm: ""
+    Component.onCompleted: Seat.look()
     function run(action) {
         root.done();
         Quickshell.execDetached(action.command);
@@ -43,7 +44,7 @@ Column {
             PanelQuestion {
                 visible: root.confirm === action.modelData.key
                 width: parent.width
-                text: action.modelData.question ?? ""
+                text: action.modelData.question + (Seat.warning && action.modelData.key !== "logout" ? "\n" + Seat.warning : "")
                 yes: action.modelData.label
                 onRefused: root.confirm = ""
                 onAccepted: root.run(action.modelData)
