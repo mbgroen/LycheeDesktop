@@ -180,6 +180,7 @@ When you click **Start**, the Pi makes your account and logs you in.
 - **Remote access:** VNC and SSH stay on. You can turn them off in Settings → Access from outside. There you can also share folders with a Mac or PC.
 - **Firewall:** off at first. Settings → Access from outside turns it on; what you turned on in Remote access stays reachable.
 - **VPN:** download the WireGuard file (`.conf`) or OpenVPN file (`.ovpn`) from your provider and choose it in Settings → VPN. A shield in the top bar shows that it is connected.
+- **Mail and calendar:** add your account once in Settings → Online accounts, and Mail and Calendar use it. For iCloud you need an app-specific password from account.apple.com, for Nextcloud an app password from its settings. Mail from Microsoft (Outlook, Hotmail) does not work in Mail; read it in the browser.
 - **The Pi's own network:** `Lychee-Setup` was only there for Setup. It does not come back.
 
 ## If something doesn't work

@@ -74,6 +74,21 @@ Descarga el archivo de tu proveedor (WireGuard, `.conf`, u OpenVPN, `.ovpn`) y h
 - Con OpenVPN eliges si todo el tráfico pasa por ella o solo el de la red de la VPN.
 - Lo activado en **Acceso remoto** también se alcanza por la VPN. El cortafuegos detiene el resto.
 
+## Cuentas en línea
+<!-- pages: accounts -->
+Inicia sesión una vez, y **Correo** y **Calendario** usan la cuenta. Elige el tipo en **Añadir una cuenta**:
+
+- **Google**: inicias sesión en tu navegador. Ajustes nunca ve tu contraseña.
+- **iCloud**: correo y calendario juntos, con una contraseña específica de app. Créala en account.apple.com, en Inicio de sesión y seguridad. La de tu cuenta de Apple no funciona.
+- **Nextcloud**: los calendarios, con una contraseña de aplicación de Ajustes → Seguridad en tu Nextcloud.
+- **Otro correo** y **Otro calendario**: cualquier proveedor con IMAP o CalDAV. Los servidores de correo se encuentran solos; para eso solo la parte tras la @ va a la lista de Thunderbird. ¿No aparecen? Usa **Servidores a mano…**.
+
+La contraseña se prueba primero, y solo por una conexión segura. Está en el llavero de esta Pi, no en un archivo. En una cuenta con ambos puedes elegir **Usarla en Correo** y **Usarla en Calendario**.
+
+¿Has cambiado la contraseña? Haz clic en **Nueva contraseña…**. Quitar una cuenta la quita de esta Pi; tu correo y tus citas siguen en el proveedor.
+
+Microsoft (Outlook, Hotmail) no está: Microsoft pide un inicio de sesión que Correo no tiene. Lee ese correo en el navegador. Los contactos y archivos de una cuenta no se usan.
+
 ## Acceso desde fuera
 <!-- pages: access -->
 - **SSH** y **VNC**: usar esta Pi desde otro ordenador, con terminal o con todo el escritorio.

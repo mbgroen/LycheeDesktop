@@ -74,6 +74,21 @@ Download the file of your provider (WireGuard, `.conf`, or OpenVPN, `.ovpn`) and
 - With OpenVPN you choose whether all traffic goes through it, or only that for the network of the VPN.
 - What you turned on in **Remote access** can also be reached through the VPN. The firewall stops the rest.
 
+## Online accounts
+<!-- pages: accounts -->
+Sign in once, and **Mail** and **Calendar** use the account. Choose the kind under **Add an account**:
+
+- **Google**: you sign in in your browser. Settings never sees your password.
+- **iCloud**: mail and calendar together, with an app-specific password. Make one at account.apple.com, under Sign-In and Security. The password of your Apple Account does not work.
+- **Nextcloud**: the calendars, with an app password from Settings → Security in your Nextcloud.
+- **Other mail** and **Other calendar**: any provider with IMAP or CalDAV. The mail servers are found by themselves; for that only the part after the @ goes to the list of Thunderbird. Not found? Use **Servers by hand…**.
+
+The password is tried first, and only over a secure connection. It is kept in the keyring of this Pi, not in a file. For an account with both you can choose **Use it in Mail** and **Use it in Calendar**.
+
+Changed your password? Click **New password…**. Removing an account takes it off this Pi; your mail and appointments stay with the provider.
+
+Microsoft (Outlook, Hotmail) is not there: Microsoft wants a sign-in that Mail does not have. Read that mail in the browser. Contacts and files of an account are not used.
+
 ## Access from outside
 <!-- pages: access -->
 - **SSH** and **VNC**: use this Pi from another computer, with a terminal or with the whole desktop.

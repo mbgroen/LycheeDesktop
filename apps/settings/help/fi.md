@@ -74,6 +74,21 @@ Lataa tiedosto palveluntarjoajalta (WireGuard, `.conf`, tai OpenVPN, `.ovpn`) ja
 - OpenVPN:ssä valitset, kulkeeko kaikki vai vain VPN:n verkkoon menevä.
 - **Etäkäytössä** käyttöön otettu tavoitetaan VPN:n kautta. Muun palomuuri estää.
 
+## Verkkotilit
+<!-- pages: accounts -->
+Kirjaudu kerran, niin **Sähköposti** ja **Kalenteri** käyttävät tiliä. Valitse laji kohdasta **Lisää tili**:
+
+- **Google**: kirjaudut selaimessasi. Asetukset ei koskaan näe salasanaasi.
+- **iCloud**: posti ja kalenteri yhdessä, appikohtaisella salasanalla. Luo se osoitteessa account.apple.com kohdassa Sisäänkirjautuminen ja suojaus. Apple-tilisi salasana ei toimi.
+- **Nextcloud**: kalenterit, sovellussalasanalla, jonka luot Nextcloudissasi kohdassa Asetukset → Turvallisuus.
+- **Muu sähköposti** ja **Muu kalenteri**: mikä tahansa palveluntarjoaja, jolla on IMAP tai CalDAV. Postipalvelimet löytyvät itsestään; sitä varten vain @-merkin jälkeinen osa lähetetään Thunderbirdin luetteloon. Eikö löytynyt? Käytä **Palvelimet käsin…**.
+
+Salasanaa kokeillaan ensin, ja vain suojatulla yhteydellä. Se on tämän Pi:n avainrenkaassa, ei tiedostossa. Jos tilissä on molemmat, voit valita **Käytä Sähköpostissa** ja **Käytä Kalenterissa**.
+
+Vaihtuiko salasana? Napsauta **Uusi salasana…**. Tilin poistaminen poistaa sen tästä Pi:stä; posti ja tapaamiset jäävät palveluntarjoajalle.
+
+Microsoft (Outlook, Hotmail) ei ole mukana: Microsoft vaatii kirjautumisen, jota Sähköpostissa ei ole. Lue se posti selaimessa. Tilin yhteystietoja ja tiedostoja ei käytetä.
+
 ## Pääsy ulkoa
 <!-- pages: access -->
 - **SSH** ja **VNC**: käytä Pi:tä toiselta tietokoneelta, päätteessä tai koko työpöydällä.

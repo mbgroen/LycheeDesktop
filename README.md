@@ -115,7 +115,7 @@ Lychee's own Control Centre. It starts with an overview in nine groups and a sea
 | Group | What is in it |
 |---|---|
 | Display and appearance | Appearance, Screens |
-| Network and internet | Wi-Fi and network, VPN, Access from outside (remote access, sharing folders, the firewall) |
+| Network and internet | Wi-Fi and network, VPN, Online accounts, Access from outside (remote access, sharing folders, the firewall) |
 | Sound | Speakers, microphone, volume, the alert sound |
 | Devices | Bluetooth, Mouse and keyboard (with the keyboard shortcuts), Printers |
 | Apps and notifications | Default apps, Notifications |
@@ -194,7 +194,7 @@ The same page shows the temperature, and lets USB devices use more power on a Pi
 |---|---|
 | ![Settings: Access from outside](docs/screenshots/settings-access.png) | ![Settings: the firewall](docs/screenshots/settings-firewall.png) |
 
-**Wi-Fi and network** shows the Pi's address with a QR code and the Wi-Fi networks nearby: click one and type its password. Below them are the networks it knows, in the order it tries them. A proxy server, for a school or company, is there too. **VPN** connects WireGuard or OpenVPN, with the file of your provider or by hand; while one is connected, the top bar shows a shield. **Printers** adds a printer it finds on the network or on USB, and shows its ink. **People and login** has your password and logging in, and adds and removes people; an administrator unlocks it with their own password.
+**Wi-Fi and network** shows the Pi's address with a QR code and the Wi-Fi networks nearby: click one and type its password. Below them are the networks it knows, in the order it tries them. A proxy server, for a school or company, is there too. **VPN** connects WireGuard or OpenVPN, with the file of your provider or by hand; while one is connected, the top bar shows a shield. **Online accounts** signs you in once for Mail and Calendar, with Google, iCloud, Nextcloud, or any other provider with IMAP or CalDAV. The passwords are in the keyring of the Pi. Mail from Microsoft (Outlook, Hotmail) does not work. **Printers** adds a printer it finds on the network or on USB, and shows its ink. **People and login** has your password and logging in, and adds and removes people; an administrator unlocks it with their own password.
 
 | Wi-Fi and network | Printers |
 |---|---|
@@ -205,6 +205,8 @@ The same page shows the temperature, and lets USB devices use more power on a Pi
 | VPN | People and login |
 |---|---|
 | ![Settings: VPN](docs/screenshots/settings-vpn.png) | ![Settings: People and login](docs/screenshots/settings-users.png) |
+
+![Settings: Online accounts](docs/screenshots/settings-accounts.png)
 
 ### Login, lock screen and themes
 

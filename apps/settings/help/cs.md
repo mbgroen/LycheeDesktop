@@ -74,6 +74,21 @@ Stáhněte soubor od poskytovatele (WireGuard, `.conf`, nebo OpenVPN, `.ovpn`) a
 - U OpenVPN volíte, zda jde přes ni vše, nebo jen provoz do sítě VPN.
 - Co je zapnuto ve **Vzdáleném přístupu**, je dostupné i přes VPN. Zbytek zastaví firewall.
 
+## Online účty
+<!-- pages: accounts -->
+Přihlaste se jednou a **Pošta** i **Kalendář** budou účet používat. Druh zvolte v části **Přidat účet**:
+
+- **Google**: přihlásíte se v prohlížeči. Nastavení vaše heslo nikdy neuvidí.
+- **iCloud**: pošta i kalendář najednou, s heslem pro aplikaci. Vytvořte ho na account.apple.com v části Přihlášení a zabezpečení. Heslo účtu Apple nefunguje.
+- **Nextcloud**: kalendáře, s heslem aplikace z Nastavení → Zabezpečení ve vašem Nextcloudu.
+- **Jiná pošta** a **Jiný kalendář**: každý poskytovatel s IMAP nebo CalDAV. Poštovní servery se najdou samy; k tomu jde do seznamu Thunderbirdu jen část za @. Nenašly se? Použijte **Servery ručně…**.
+
+Heslo se nejdřív vyzkouší, a jen přes zabezpečené připojení. Je v klíčence tohoto Pi, ne v souboru. U účtu s obojím můžete zvolit **Používat v Poště** a **Používat v Kalendáři**.
+
+Změnili jste heslo? Klikněte na **Nové heslo…**. Odebrání účtu ho odstraní z tohoto Pi; pošta a schůzky zůstanou u poskytovatele.
+
+Microsoft (Outlook, Hotmail) tu není: Microsoft chce přihlášení, které Pošta nemá. Tuto poštu čtěte v prohlížeči. Kontakty a soubory účtu se nepoužívají.
+
 ## Přístup zvenčí
 <!-- pages: access -->
 - **SSH** a **VNC**: používejte Pi z jiného počítače, v terminálu nebo s celou plochou.

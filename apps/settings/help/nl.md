@@ -74,6 +74,21 @@ Download het bestand van je aanbieder (WireGuard, `.conf`, of OpenVPN, `.ovpn`) 
 - Bij OpenVPN kies je of al het verkeer erdoor gaat, of alleen dat voor het netwerk van het VPN.
 - Wat je bij **Op afstand** hebt aangezet, is ook via het VPN bereikbaar. De firewall houdt de rest tegen.
 
+## Online accounts
+<!-- pages: accounts -->
+Log één keer in, en **Mail** en **Agenda** gebruiken het account. Kies de soort bij **Account toevoegen**:
+
+- **Google**: je logt in in je browser. Instellingen ziet je wachtwoord nooit.
+- **iCloud**: mail en agenda samen, met een appspecifiek wachtwoord. Maak er een op account.apple.com, bij Inloggen en beveiliging. Het wachtwoord van je Apple Account werkt niet.
+- **Nextcloud**: de agenda's, met een app-wachtwoord uit Instellingen → Beveiliging in je Nextcloud.
+- **Andere mail** en **Andere agenda**: elke provider met IMAP of CalDAV. De mailservers worden vanzelf gevonden; daarvoor gaat alleen het deel na de @ naar de lijst van Thunderbird. Niet gevonden? Gebruik **Servers zelf invullen…**.
+
+Het wachtwoord wordt eerst geprobeerd, en alleen over een beveiligde verbinding. Het staat in de sleutelbos van deze Pi, niet in een bestand. Bij een account met allebei kun je kiezen: **Gebruiken in Mail** en **Gebruiken in Agenda**.
+
+Wachtwoord veranderd? Klik op **Nieuw wachtwoord…**. Een account verwijderen haalt het van deze Pi; je mail en afspraken blijven bij de provider.
+
+Microsoft (Outlook, Hotmail) staat er niet bij: Microsoft wil een manier van inloggen die Mail niet heeft. Lees die mail in de browser. Contacten en bestanden van een account worden niet gebruikt.
+
 ## Toegang van buiten
 <!-- pages: access -->
 - **SSH** en **VNC**: gebruik deze Pi vanaf een andere computer, met een terminal of met het hele bureaublad.
