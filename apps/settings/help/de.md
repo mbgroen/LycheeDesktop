@@ -160,7 +160,7 @@ Auf der Seite *Personen*.
 
 Ändern Sie Ihr **Passwort** und wählen Sie, ob der Pi beim Start danach fragt. *Trotzdem nach dem Passwort fragen* startet den Pi von allein, aber mit dem Sperrbildschirm.
 
-Möchte jemand anderes den Pi kurz benutzen? Sperren Sie den Bildschirm und wählen Sie unten rechts **Person wechseln**. Ihre Programme bleiben offen, und niemand sonst kommt heran; Musik pausiert. Wählen Sie im Anmeldebildschirm Ihren Namen, um dort weiterzumachen, wo Sie waren. Bevor der Pi neu startet oder ausgeht, sagt er, wer noch angemeldet ist.
+Möchte jemand anderes den Pi kurz benutzen? Sperren Sie den Bildschirm und wählen Sie unten rechts **Person wechseln**. Ihre Programme bleiben offen, und niemand sonst kommt heran; Musik spielt weiter, bis sich jemand anders angemeldet hat. Wählen Sie im Anmeldebildschirm Ihren Namen, um dort weiterzumachen, wo Sie waren. Bevor der Pi neu startet oder ausgeht, sagt er, wer noch angemeldet ist.
 
 Sehen Sie über **VNC** zu? Dann endet die Verbindung, wenn sich die andere Person anmeldet. Verbinden Sie sich neu mit Benutzername und Passwort der Person, die auf dem Bildschirm ist.
 

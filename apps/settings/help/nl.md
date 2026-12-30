@@ -160,7 +160,7 @@ Op de pagina *Mensen*.
 
 Wijzig je **wachtwoord** en kies of de Pi erom vraagt bij het starten. Met *Toch om het wachtwoord vragen* start de Pi vanzelf, maar met het vergrendelscherm.
 
-Wil iemand anders de Pi even gebruiken? Vergrendel het scherm en kies rechtsonder **Van persoon wisselen**. Je programma's blijven open en niemand anders kan erbij; muziek pauzeert. Kies op het inlogscherm je eigen naam om verder te gaan waar je was. Voordat de Pi opnieuw start of uitgaat, zegt hij wie er nog ingelogd is.
+Wil iemand anders de Pi even gebruiken? Vergrendel het scherm en kies rechtsonder **Van persoon wisselen**. Je programma's blijven open en niemand anders kan erbij; muziek speelt door tot iemand anders is ingelogd. Kies op het inlogscherm je eigen naam om verder te gaan waar je was. Voordat de Pi opnieuw start of uitgaat, zegt hij wie er nog ingelogd is.
 
 Kijk je via **VNC**? Dan stopt de verbinding als de ander inlogt. Maak opnieuw verbinding met de gebruikersnaam en het wachtwoord van wie er op het scherm is.
 

@@ -160,7 +160,7 @@ Na stránce *Osoby*.
 
 Změňte své **heslo** a zvolte, zda se na něj Pi ptá při startu. *Přesto chtít heslo* nastartuje sám, ale na zamčené obrazovce.
 
-Chce Pi na chvíli použít někdo jiný? Zamkněte obrazovku a vpravo dole zvolte **Přepnout osobu**. Vaše programy zůstanou otevřené a nikdo jiný se k nim nedostane; hudba se pozastaví. Na přihlašovací obrazovce zvolte své jméno a pokračujte tam, kde jste skončili. Před restartem nebo vypnutím Pi řekne, kdo je stále přihlášen.
+Chce Pi na chvíli použít někdo jiný? Zamkněte obrazovku a vpravo dole zvolte **Přepnout osobu**. Vaše programy zůstanou otevřené a nikdo jiný se k nim nedostane; hudba hraje dál, dokud se nepřihlásí někdo jiný. Na přihlašovací obrazovce zvolte své jméno a pokračujte tam, kde jste skončili. Před restartem nebo vypnutím Pi řekne, kdo je stále přihlášen.
 
 Používáte **VNC**? Připojení skončí, když se přihlásí druhá osoba. Připojte se znovu s uživatelským jménem a heslem toho, kdo je na obrazovce.
 

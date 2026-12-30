@@ -160,7 +160,7 @@ En la página *Personas*.
 
 Cambia tu **contraseña** y elige si la Pi la pide al arrancar. *Pedir la contraseña igualmente* arranca la Pi sola, pero con la pantalla de bloqueo.
 
-¿Otra persona quiere usar la Pi un momento? Bloquea la pantalla y elige **Cambiar de persona** abajo a la derecha. Tus programas siguen abiertos y nadie más puede verlos; la música se pausa. En la pantalla de inicio de sesión, elige tu nombre para seguir donde estabas. Antes de reiniciarse o apagarse, la Pi dice quién tiene aún la sesión abierta.
+¿Otra persona quiere usar la Pi un momento? Bloquea la pantalla y elige **Cambiar de persona** abajo a la derecha. Tus programas siguen abiertos y nadie más puede verlos; la música sigue sonando hasta que otra persona inicia sesión. En la pantalla de inicio de sesión, elige tu nombre para seguir donde estabas. Antes de reiniciarse o apagarse, la Pi dice quién tiene aún la sesión abierta.
 
 ¿Usas **VNC**? La conexión termina cuando la otra persona inicia sesión. Conéctate de nuevo con el nombre de usuario y la contraseña de quien está en la pantalla.
 

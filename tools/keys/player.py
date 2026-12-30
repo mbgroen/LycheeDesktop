@@ -8,9 +8,9 @@ from mpris import Mpris   # noqa: E402
 
 
 class Player(QObject):
-    changed = Signal()
+    changed, position = Signal(), Signal()
     songs = [{"title": "First song", "artist": "Lychee"}, {"title": "Second song", "artist": "Lychee"}]
-    state, index = "playing", 0
+    state, index, duration, elapsed = "playing", 0, 0, 0
     now = property(lambda self: self.songs[self.index])
     hasNext = property(lambda self: self.index + 1 < len(self.songs))
 

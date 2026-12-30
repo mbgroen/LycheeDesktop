@@ -38,21 +38,27 @@ Singleton {
     // ---- is this desktop on the screen? ------------------------------------------
     // Told by logind. Someone else's desktop, the login screen or a text console: then it is not.
     property bool active: true
+    // Whether sound belongs to this desktop. At the login screen nobody else is there yet: the music goes on, and
+    // goes on too when the same person comes back. Only when someone else has logged in is it theirs, until this
+    // desktop is on the screen again.
+    property bool mine: true
     signal unlockAsked()        // LightDM: the password was right on the login screen (see lock.qml)
-    onActiveChanged: if (active) look()
+    onActiveChanged: { if (active) { mine = true; look(); } else holder.running = true; }
     onCanSwitchChanged: if (canSwitch) { look(); listener.running = true; }
 
     property string sessionPath: ""
     function hear(line) {
         if (line.startsWith("path ")) sessionPath = line.slice(5);
-        else if (line.includes(" is owned by ")) state.running = true;       // it listens now: how is it at this moment
+        else if (line.includes(" is owned by ")) { state.running = true; holder.running = true; }    // it listens now: how is it at this moment
+        else if (line.includes("'ActiveSession': <")) { holder.running = false; holder.running = true; }     // of the seat
+        else if (!line.startsWith(sessionPath + ": ")) return;               // the session of someone else
         else if (line.includes("login1.Session.Unlock ")) unlockAsked();
         else if (line.includes("PropertiesChanged") && /'Active': <(true|false)>/.test(line)) active = line.includes("'Active': <true>");
     }
     Process {
         id: listener
         command: ["sh", "-c", 'p=$(busctl call org.freedesktop.login1 /org/freedesktop/login1 org.freedesktop.login1.Manager GetSession s "$0" | cut -d\'"\' -f2)\n' +
-            'echo "path $p"; exec setpriv --pdeathsig TERM gdbus monitor --system --dest org.freedesktop.login1 --object-path "$p"', root.sessionId]
+            'echo "path $p"; exec setpriv --pdeathsig TERM gdbus monitor --system --dest org.freedesktop.login1', root.sessionId]
         stdout: SplitParser { onRead: line => root.hear(line) }
         onExited: again.start()
     }
@@ -61,6 +67,17 @@ Singleton {
         id: state
         command: ["busctl", "get-property", "org.freedesktop.login1", root.sessionPath, "org.freedesktop.login1.Session", "Active"]
         stdout: StdioCollector { onStreamFinished: if (/^b (true|false)/.test(text)) root.active = text.startsWith("b true") }
+    }
+    // Who is at the screen: a person, the login screen ("greeter"), or nobody for a moment
+    Process {
+        id: holder
+        command: ["sh", "-c", 's=$(loginctl show-seat "$0" -p ActiveSession --value); [ -n "$s" ] && loginctl show-session "$s" -p Name -p Class', Quickshell.env("XDG_SEAT") || "seat0"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const who = (/^Name=(.+)$/m.exec(text) || ["", ""])[1];
+                if (who !== "" && /^Class=user/m.test(text)) root.mine = who === root.me;
+            }
+        }
     }
 
     // ---- who else has a desktop open ---------------------------------------------

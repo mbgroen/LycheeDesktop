@@ -160,7 +160,7 @@ Sivulla *Henkilöt*.
 
 Vaihda **salasanasi** ja valitse, kysyykö Pi sitä käynnistyessä. *Pyydä salasanaa silti* käynnistää itse, mutta lukitusnäytölle.
 
-Haluaako joku muu käyttää Pi:tä hetken? Lukitse näyttö ja valitse oikealta alhaalta **Vaihda henkilöä**. Ohjelmasi pysyvät avoinna, eikä kukaan muu pääse niihin; musiikki keskeytyy. Valitse kirjautumisruudussa oma nimesi, niin voit jatkaa siitä, mihin jäit. Ennen uudelleenkäynnistystä tai sammutusta Pi kertoo, kuka on yhä kirjautuneena.
+Haluaako joku muu käyttää Pi:tä hetken? Lukitse näyttö ja valitse oikealta alhaalta **Vaihda henkilöä**. Ohjelmasi pysyvät avoinna, eikä kukaan muu pääse niihin; musiikki soi, kunnes joku muu on kirjautunut sisään. Valitse kirjautumisruudussa oma nimesi, niin voit jatkaa siitä, mihin jäit. Ennen uudelleenkäynnistystä tai sammutusta Pi kertoo, kuka on yhä kirjautuneena.
 
 Käytätkö **VNC**:tä? Yhteys katkeaa, kun toinen kirjautuu. Yhdistä uudelleen sen käyttäjätunnuksella ja salasanalla, joka on näytöllä.
 

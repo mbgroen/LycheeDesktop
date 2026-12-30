@@ -160,7 +160,7 @@ On the page *People*.
 
 Change your **password**, and choose whether the Pi asks for it when it starts. *Ask for the password anyway* starts the Pi by itself, but with the lock screen.
 
-Does somebody else want to use the Pi for a while? Lock the screen and choose **Switch person** at the bottom right. Your programs stay open and nobody else can get at them; music pauses. On the login screen, choose your own name to go on where you were. Before the Pi restarts or turns off, it says who is still logged in.
+Does somebody else want to use the Pi for a while? Lock the screen and choose **Switch person** at the bottom right. Your programs stay open and nobody else can get at them; music plays on until somebody else has logged in. On the login screen, choose your own name to go on where you were. Before the Pi restarts or turns off, it says who is still logged in.
 
 Do you watch with **VNC**? Then the connection ends when the other person logs in. Connect again with the user name and password of whoever is on the screen.
 

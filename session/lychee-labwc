@@ -5,7 +5,7 @@ Our own rc.xml and environment (in $LYCHEE_DIR/session/labwc) stay as they
 are; this copies them with your choices from the Settings app added
 (~/.config/lychee/input.json: mouse, touchpad, keyboard repeat, cursor size;
 ~/.config/lychee/shortcuts.json: keyboard shortcuts, see shortcuts.json next
-to rc.xml; ~/.config/lychee/accessibility.json: the magnifier and sticky keys) and links the autostart. A running labwc reads the new rc.xml at once.
+to rc.xml; ~/.config/lychee/accessibility.json: the magnifier and sticky keys) and links the autostart and shutdown. A running labwc reads the new rc.xml at once.
 
 Run by lychee-session at every login, and by Settings after a change.
 """
@@ -336,10 +336,11 @@ def main():
     header = "<!-- Written by lychee-labwc at login and by Settings; changes here are overwritten. -->\n"
     (TARGET / "rc.xml").write_text(rc.replace("<labwc_config>", header + "<labwc_config>", 1))
     (TARGET / "environment").write_text("# Written by lychee-labwc; changes here are overwritten.\n" + env)
-    link = TARGET / "autostart"
-    if link.is_symlink() or link.exists():
-        link.unlink()
-    link.symlink_to(SOURCE / "autostart")
+    for name in ("autostart", "shutdown"):
+        link = TARGET / name
+        if link.is_symlink() or link.exists():
+            link.unlink()
+        link.symlink_to(SOURCE / name)
 
     if "--apply" in sys.argv:   # a running labwc reads its settings again
         pid = os.environ.get("LABWC_PID", "")

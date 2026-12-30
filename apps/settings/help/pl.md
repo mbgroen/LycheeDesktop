@@ -160,7 +160,7 @@ Na stronie *Osoby*.
 
 Zmień swoje **hasło** i wybierz, czy Pi pyta o nie przy starcie. *Mimo to pytaj o hasło* uruchamia Pi samo, ale na ekranie blokady.
 
-Ktoś inny chce na chwilę skorzystać z Pi? Zablokuj ekran i wybierz **Zmień osobę** w prawym dolnym rogu. Twoje programy pozostają otwarte i nikt inny nie ma do nich dostępu; muzyka się wstrzymuje. Na ekranie logowania wybierz swoje imię, aby kontynuować od tego samego miejsca. Przed ponownym uruchomieniem lub wyłączeniem Pi mówi, kto jest nadal zalogowany.
+Ktoś inny chce na chwilę skorzystać z Pi? Zablokuj ekran i wybierz **Zmień osobę** w prawym dolnym rogu. Twoje programy pozostają otwarte i nikt inny nie ma do nich dostępu; muzyka gra dalej, dopóki nie zaloguje się ktoś inny. Na ekranie logowania wybierz swoje imię, aby kontynuować od tego samego miejsca. Przed ponownym uruchomieniem lub wyłączeniem Pi mówi, kto jest nadal zalogowany.
 
 Używasz **VNC**? Połączenie kończy się, gdy zaloguje się druga osoba. Połącz się ponownie z nazwą użytkownika i hasłem osoby, która jest na ekranie.
 
