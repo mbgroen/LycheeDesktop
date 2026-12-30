@@ -53,6 +53,9 @@ Depends: lychee-pi (= @VERSION@),
  gstreamer1.0-plugins-base,
  gstreamer1.0-plugins-good,
  gstreamer1.0-pipewire,
+ gstreamer1.0-plugins-ugly,
+ python3-pyside6.qtmultimedia,
+ qml6-module-qtmultimedia,
  python3-mutagen,
  gir1.2-lightdm-1,
  appstream,
@@ -86,7 +89,7 @@ Description: Lychee Desktop, a playful desktop for Raspberry Pi OS Lite
  A desktop for the Raspberry Pi 4 and newer: the labwc window manager with
  Lychee Shell (top bar, Dock, Compass, quick panel and notifications),
  five colour themes for the shell, window frames and apps, and apps of its
- own: Settings, Market, Music, Backup and Drives. The package lychee-pi adds the
+ own: Settings, Market, Music, Backup, Drives and Camera Studio. The package lychee-pi adds the
  GPIO pins, the bootloader and the packages of Raspberry Pi OS.
  .
  Made for Raspberry Pi OS Lite: it brings what it needs, becomes the desktop

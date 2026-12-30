@@ -100,6 +100,12 @@ Every disk, USB drive, stick and memory card of the Pi, by the name you gave it,
 |---|---|
 | ![Drives](docs/screenshots/drives.png) | ![Drives: formatting](docs/screenshots/drives-format.png) |
 
+### Camera Studio
+
+Photos, videos and timelapses with a USB camera. One round button takes the photo or starts and stops the recording; the choices are beside it: the size of the picture, a self-timer, the microphone, how often a timelapse takes a photo, and what your camera lets you set itself (brightness, sharpness, zoom…). On a Pi 5 it records 1920 × 1080 with 30 pictures a second. Photos go to Pictures and videos to Videos, as MP4. The camera modules on the flat cable of the Pi do not work in it yet.
+
+![Camera Studio](docs/screenshots/camera.png)
+
 ### Settings
 
 Lychee's own Control Centre. It starts with an overview in nine groups and a search field that also knows other words: "password" finds Login, "firewall" opens Access from outside at the firewall. Next to an open page all nine groups stay in sight, the open one with its pages; **All settings** goes back.
@@ -222,6 +228,7 @@ Every app of its own has a help with pictures that also works without internet: 
 | Market | [Market help](apps/market/help/en.md) | [Hulp bij Markt](apps/market/help/nl.md) |
 | Music | [Music help](apps/music/help/en.md) | [Hulp bij Muziek](apps/music/help/nl.md) |
 | Backup | [Backup help](apps/backup/help/en.md) | [Hulp bij Back-up](apps/backup/help/nl.md) |
+| Camera Studio | [Camera Studio help](apps/camera/help/en.md) | [Hulp bij Camera Studio](apps/camera/help/nl.md) |
 | Drives | [Drives help](apps/drives/help/en.md) | [Hulp bij Schijven](apps/drives/help/nl.md) |
 | Pi Lab | [Pi Lab help](apps/pilab/help/en.md) | [Hulp bij Pi Lab](apps/pilab/help/nl.md) |
 
@@ -274,7 +281,7 @@ Step by step, with what to do when something doesn't work: [Getting started with
 | Base | Raspberry Pi OS Lite (trixie, 64-bit) |
 | Compositor | labwc (Wayland), from Raspberry Pi OS |
 | Shell | Lychee Shell: our own QML design on [Quickshell](https://quickshell.org/about) |
-| Apps | Pi Lab, Settings, Market, Music, Setup and a login screen of our own (QML and Python with PySide6) |
+| Apps | Pi Lab, Settings, Market, Music, Camera Studio, Setup and a login screen of our own (QML and Python with PySide6) |
 | Delivery | The Debian packages `lychee-desktop`, `lychee-pi` (Pi Lab and the boot settings) and `lychee-apps` (the basic apps) from our own signed package repository |
 
 ## Documentation

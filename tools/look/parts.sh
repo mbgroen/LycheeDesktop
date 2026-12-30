@@ -27,7 +27,7 @@ own() { mkdir -p $HOME/s; cp $code/session/$1/* $HOME/s/; rm -f $HOME/s/autostar
 case $part in
 dark1) dark; for p in overview appearance network wifi users sound; do set_ dark $p; done; ipc theme set Kiwi; sleep 4; set_ kiwidark overview; stop ;;
 dark2) dark; app dark-market 14 python3 -B $A/market/market.py; app dark-music 12 python3 -B $A/music/music.py; app dark-pilab 6 python3 -B $A/pilab/pilab.py; stop ;;
-dark3) dark; app dark-drives 6 python3 -B $there/pretend.py $code; app dark-backup 6 python3 -B $there/docs-backup.py $code home
+dark3) dark; app dark-drives 6 python3 -B $there/pretend.py $code; app dark-backup 6 python3 -B $there/docs-backup.py $code home; . $there/camera/env.sh; app dark-camera 7 python3 -B $there/camera/pretend.py $code video
   mkdir -p $HOME/Documents/School $HOME/Music $HOME/Pictures; GDK_BACKEND=wayland app dark-files 7 nemo $HOME; comp dark-compass; quick dark-quick; ipc calendar toggle; sleep 2; grab dark-calendar; stop ;;
 small-big) echo 1.5 > $HOME/.config/lychee/text-size; start; for p in network wifi; do set_ smallbig $p; done; stop ;;
 st1) start; for p in shortcuts system about; do set_ st $p; done; ipc power button; sleep 2; grab st-power; key Escape; sleep 1
