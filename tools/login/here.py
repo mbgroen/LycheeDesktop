@@ -8,7 +8,7 @@ from pathlib import Path
 code, out = Path(sys.argv[1]), Path(sys.argv[2])
 sys.argv = [str(code / "apps/greeter/greeter.py"), "--demo"]
 sys.path[:0] = [str(code / "apps/greeter"), str(Path(__file__).parent)]
-os.environ.update(LYCHEE_GREETER_PEOPLE="Anna,Bob Jansen,Carla", LYCHEE_GREETER_HERE="Anna")
+os.environ.update(LYCHEE_GREETER_PEOPLE="Anna,Bob Jansen,Carla", LYCHEE_GREETER_HERE="Anna", LYCHEE_GREETER_VIEWERS="Anna")
 
 import greeter as screen                                         # noqa: E402
 from keys import QTest, asker, check, failed                      # noqa: E402
@@ -38,6 +38,13 @@ def test(app, engine):
     label = "(() => { const r = people.itemAtIndex(%d); return [r.here, r.Accessible.name]; })()"
     check("Anna is logged in, also for a screen reader", list(ask(label % 0)), [True, "Anna, Logged in"])
     check("Bob is not", list(ask(label % 1)), [False, "Bob Jansen"])
+    check("Anna watches with VNC and hears what happens when Bob logs in",
+          (ask("vncText.visible"), "Bob Jansen" in ask("vncText.text")), (True, True))
+    greeter.chooseUser("Anna")
+    QTest.qWait(200)
+    check("not when she logs in herself", ask("vncText.visible"), False)
+    greeter.chooseUser("Bob Jansen")
+    QTest.qWait(200)
     check("the warning waits", ask("stillHere.visible"), False)
     ask("win.powerKey()")          # the key itself: tools/switch-test.sh
     QTest.qWait(400)

@@ -13,6 +13,20 @@ control() { wayvncctl --socket=/run/wayvnc/wayvncctl.sock "$@"; }
 property() { loginctl show-session "$1" --property="$2" --value 2>/dev/null; }
 active() { loginctl show-seat seat0 --property=ActiveSession --value 2>/dev/null; }
 
+# Who watches, for the login screen: it tells them that the connection ends when someone else logs in.
+# Only user names, a line each; the login screen runs as another user and may not ask wayvnc itself.
+viewers() {
+    control --json client-list 2>/dev/null | python3 -Ic '
+import json, sys
+print("\n".join(sorted({c["username"] for c in json.load(sys.stdin) if c.get("username")})))' > "$1/new" 2>/dev/null &&
+        mv -f "$1/new" "$1/viewers"
+}
+if [ -n "$RUNTIME_DIRECTORY" ]; then
+    control --reconnect --json event-receive | while read -r line; do
+        case "$line" in *client-*|*wayvnc-*) viewers "$RUNTIME_DIRECTORY" ;; esac
+    done &
+fi
+
 shown="$(active)"
 gdbus monitor --system --dest org.freedesktop.login1 --object-path /org/freedesktop/login1/seat/seat0 |
 while read -r line; do

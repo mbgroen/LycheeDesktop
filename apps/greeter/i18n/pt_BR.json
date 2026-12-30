@@ -11,5 +11,6 @@
   "Who logs in": "Quem inicia sessão",
   "Language": "Idioma",
   "Logged in": "Sessão iniciada",
-  "Still logged in: %1. Programs that are open there will be closed.": "Ainda com sessão iniciada: %1. Os programas abertos lá serão fechados."
+  "Still logged in: %1. Programs that are open there will be closed.": "Ainda com sessão iniciada: %1. Os programas abertos lá serão fechados.",
+  "The VNC connection ends when %1 logs in. Then connect again with the user name “%2”.": "A conexão VNC termina quando %1 iniciar sessão. Depois conecte-se de novo com o nome de usuário “%2”."
 }
