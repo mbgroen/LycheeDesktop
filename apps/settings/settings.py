@@ -45,6 +45,7 @@ from devices import BluetoothDevices, Sound   # noqa: E402
 from defaults import APPS, DefaultApps   # noqa: E402
 from filewindow import FileWindow   # noqa: E402
 from firewall import Firewall   # noqa: E402
+from overview import Overview
 from sharing import Sharing   # noqa: E402
 from themeeditor import ThemeEditor   # noqa: E402
 from vpn import Vpn   # noqa: E402
@@ -2100,7 +2101,7 @@ def main():
         "formats": Formats(), "performance": Performance(), "tweaks": Tweaks(), "advanced": Advanced(), "boot": Boot(), "about": About(), "network": network, "wifi": wifi, "users": Users(),
         "sound": Sound(), "bluetooth": BluetoothDevices(),
         "defaults": DefaultApps(), "sharing": Sharing(), "firewall": Firewall(), "vpn": Vpn(), "accounts": Accounts(),
-        "computer": Computer(), "pageList": PAGE_LIST, "startPage": start, "startPart": start_part(sys.argv),
+        "overview": Overview(), "computer": Computer(), "pageList": PAGE_LIST, "startPage": start, "startPart": start_part(sys.argv),
     })
     return run_app(app, engine)
 

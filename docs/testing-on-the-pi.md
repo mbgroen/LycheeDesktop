@@ -66,7 +66,7 @@ You see the test window on the Pi's screen, or over VNC.
 | What | Command |
 |---|---|
 | One Settings page as a picture, off-screen, with the errors it gives | `tools/settings-shot.sh <page>` |
-| Settings: every page, and every piece of a page with a name of its own (`--firewall`), by mouse, keyboard, name and search, with pictures of the overview | `tools/settings-nav-test.sh` |
+| Settings: every page, and every piece of a page with a name of its own (`--firewall`), by mouse, keyboard, name and search, and what the overview says, with pictures of it | `tools/settings-nav-test.sh` |
 | The login screen with one, three and many people, light and dark: keys, clicks, who logged in last, who is still logged in, what a screen reader gets; and Setup from the first to the last step with the keyboard, on normal and small screens with large letters, off-screen (a minute) | `tools/login-test.sh` |
 | Switch person with two people, in virtual machines with the real LightDM, labwc, logind and VNC server on the Mac (Docker and QEMU; a minute and a half, the first time ten minutes more; nothing on the Pi changes) | `tools/switch-test.sh` |
 | Who counts as logged in and when a restart asks first, on the Mac | `tools/people-test.py` |
