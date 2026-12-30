@@ -1,0 +1,13 @@
+[Unit]
+Description=VNC shows the desktop of who is at the screen
+BindsTo=wayvnc.service
+After=wayvnc.service
+ConditionPathExists=/etc/wayvnc/config
+
+[Service]
+ExecStart=/usr/libexec/lychee/lychee-vnc-follow
+User=vnc
+Restart=always
+RestartSec=2
+ProtectSystem=full
+PrivateTmp=yes

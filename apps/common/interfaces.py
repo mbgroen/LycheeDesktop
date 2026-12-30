@@ -11,6 +11,7 @@ from PySide6.QtCore import QLocale, QObject, QProcess, Property, QTimer, Signal,
 
 from hardware import computer
 from lychee_app import _, run_helper
+from people import restart_pi
 
 PI5 = computer()["pi5"]
 
@@ -223,7 +224,7 @@ class Connections(QObject):
 
     @Slot()
     def restart(self):
-        QProcess.startDetached("systemctl", ["reboot"])
+        restart_pi()
 
     items = Property("QVariantList", lambda self: self._items, notify=changed)
     i2c = Property("QVariantList", lambda self: self._i2c, notify=changed)

@@ -160,6 +160,8 @@ Na stronie *Osoby*.
 
 Zmień swoje **hasło** i wybierz, czy Pi pyta o nie przy starcie. *Mimo to pytaj o hasło* uruchamia Pi samo, ale na ekranie blokady.
 
+Ktoś inny chce na chwilę skorzystać z Pi? Zablokuj ekran i wybierz **Zmień osobę** w prawym dolnym rogu. Twoje programy pozostają otwarte i nikt inny nie ma do nich dostępu; muzyka się wstrzymuje. Na ekranie logowania wybierz swoje imię, aby kontynuować od tego samego miejsca. Przed ponownym uruchomieniem lub wyłączeniem Pi mówi, kto jest nadal zalogowany.
+
 ## Zasilanie i blokada
 <!-- pages: power -->
 Wybierz, po jakim czasie ekran się wyłącza, kiedy potrzebne jest hasło i co robi **Przycisk zasilania**. Przytrzymany kilka sekund zawsze wyłącza Pi. **Super+L** blokuje od razu.

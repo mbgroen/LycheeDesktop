@@ -124,7 +124,7 @@ Singleton {
 
     Process {
         id: agent
-        running: root.available
+        running: root.answers
         command: ["python3", Theme.lycheeDir + "/session/lychee-bluetooth-agent"]
         stdinEnabled: true
         stdout: SplitParser {
@@ -149,5 +149,8 @@ Singleton {
         }
         onExited: { root.request = null; restart.start(); }
     }
-    Timer { id: restart; interval: 5000; onTriggered: agent.running = root.available }
+    Timer { id: restart; interval: 5000; onTriggered: agent.running = root.answers }
+    // BlueZ asks one agent: that of who is at the screen
+    readonly property bool answers: available && Seat.active
+    onAnswersChanged: agent.running = answers
 }

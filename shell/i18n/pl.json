@@ -283,5 +283,8 @@
   "Previous month": "Poprzedni miesiąc",
   "Next month": "Następny miesiąc",
   "Show the password": "Pokaż hasło",
-  "camera webcam photo picture video film record timelapse selfie": "kamera internetowa zdjęcie obraz wideo film nagrywanie time-lapse selfie"
+  "camera webcam photo picture video film record timelapse selfie": "kamera internetowa zdjęcie obraz wideo film nagrywanie time-lapse selfie",
+  "Switch person": "Zmień osobę",
+  "The login screen could not be opened.": "Nie udało się otworzyć ekranu logowania.",
+  "Still logged in: %1. Programs that are open there will be closed.": "Nadal zalogowane osoby: %1. Otwarte tam programy zostaną zamknięte."
 }

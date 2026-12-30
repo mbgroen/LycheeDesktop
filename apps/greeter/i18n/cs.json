@@ -9,5 +9,7 @@
   "Erase": "Smazat",
   "Space": "Mezerník",
   "Who logs in": "Kdo se přihlašuje",
-  "Language": "Jazyk"
+  "Language": "Jazyk",
+  "Logged in": "Přihlášen(a)",
+  "Still logged in: %1. Programs that are open there will be closed.": "Stále přihlášeni: %1. Programy, které tam jsou otevřené, se zavřou."
 }

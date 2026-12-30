@@ -160,6 +160,8 @@ Sur la page *Personnes*.
 
 Changez votre **mot de passe** et choisissez si le Pi le demande au démarrage. *Demander quand même le mot de passe* démarre seul, mais sur l’écran verrouillé.
 
+Quelqu’un d’autre veut utiliser le Pi un moment ? Verrouillez l’écran et choisissez **Changer de personne** en bas à droite. Vos programmes restent ouverts et personne d’autre n’y a accès ; la musique se met en pause. Sur l’écran de connexion, choisissez votre nom pour reprendre où vous en étiez. Avant de redémarrer ou de s’éteindre, le Pi dit qui est encore connecté.
+
 ## Alimentation et verrouillage
 <!-- pages: power -->
 Choisissez après combien de temps l’écran s’éteint, quand le mot de passe est demandé et ce que fait le **Bouton d’alimentation**. Le maintenir quelques secondes éteint toujours le Pi. **Super+L** verrouille aussitôt.
