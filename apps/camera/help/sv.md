@@ -18,6 +18,7 @@ Låt fönstret vara öppet och Pi:n på. Skärmen får släckas eller låsas.
 
 ## Bilden
 - **Bildens storlek**: större är skarpare, men kräver mer av Pi:n och disken. 1280 × 720 är ett bra val för video.
+- **fps** är hur många bilder i sekunden kameran som mest kan skicka. I svagt ljus skickar en kamera ofta färre, och en video ser mindre mjuk ut. Mer ljus hjälper.
 - **Som i en spegel** ändrar bara det du ser i fönstret. Det du sparar är aldrig spegelvänt.
 - Under **Bild** finns bara det som din kamera själv kan ställa in, till exempel ljusstyrka, skärpa eller zoom. **Tillbaka till normalt** ångrar det.
 

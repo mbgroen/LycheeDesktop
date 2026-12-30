@@ -18,6 +18,7 @@ Deixe a janela aberta e o Pi ligado. O ecrã pode desligar-se ou bloquear.
 
 ## A imagem
 - **Tamanho da imagem**: maior é mais nítido, mas exige mais do Pi e do disco. 1280 × 720 é uma boa escolha para vídeo.
+- **fps** é o número máximo de imagens por segundo que a câmara consegue enviar. Com pouca luz, uma câmara envia muitas vezes menos, e o vídeo parece menos fluido. Mais luz ajuda.
 - **Como num espelho** só muda o que vê na janela. O que guarda nunca fica invertido.
 - Em **Imagem** está apenas o que a sua câmara consegue ajustar, como o brilho, a nitidez ou o zoom. **Voltar ao normal** anula tudo.
 

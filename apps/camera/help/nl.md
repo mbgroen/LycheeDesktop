@@ -18,6 +18,7 @@ Laat het venster open en de Pi aan. Het scherm mag uitgaan of op slot.
 
 ## Het beeld
 - **Grootte van het beeld**: groter is scherper, maar vraagt meer van de Pi en de schijf. 1280 × 720 is een goede keus voor video.
+- **fps** is hoeveel beelden per seconde de camera hoogstens kan sturen. Bij weinig licht stuurt een camera er vaak minder, en oogt een video minder vloeiend. Meer licht helpt.
 - **Als in een spiegel** verandert alleen wat je in het venster ziet. Wat je opslaat is nooit gespiegeld.
 - Onder **Beeld** staat alleen wat jouw camera zelf kan instellen, zoals helderheid, scherpte of zoom. **Terug naar normaal** maakt het ongedaan.
 

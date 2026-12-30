@@ -18,6 +18,7 @@ Nechte okno otevřené a Pi zapnuté. Obrazovka se může vypnout nebo zamknout.
 
 ## Obraz
 - **Velikost obrazu**: větší je ostřejší, ale víc zatíží Pi i disk. 1280 × 720 je pro video dobrá volba.
+- **fps** je nejvyšší počet snímků za sekundu, který kamera dokáže poslat. Při slabém světle jich kamera často posílá méně a video vypadá méně plynule. Více světla pomůže.
 - **Jako v zrcadle** mění jen to, co vidíte v okně. Uložený obraz není nikdy převrácený.
 - V části **Obraz** je jen to, co umí nastavit vaše kamera, například jas, ostrost nebo zoom. **Zpět na běžné** změny vrátí.
 

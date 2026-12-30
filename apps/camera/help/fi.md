@@ -18,6 +18,7 @@ Jätä ikkuna auki ja Pi päälle. Näyttö saa sammua tai lukittua.
 
 ## Kuvan asetukset
 - **Kuvan koko**: suurempi on terävämpi, mutta vaatii enemmän Pi:ltä ja levyltä. 1280 × 720 on hyvä valinta videolle.
+- **fps** on, kuinka monta kuvaa sekunnissa kamera voi enintään lähettää. Hämärässä kamera lähettää usein vähemmän, ja video näyttää nykivämmältä. Lisävalo auttaa.
 - **Kuin peilissä** muuttaa vain sitä, mitä näet ikkunassa. Tallennettu kuva ei ole koskaan peilikuva.
 - Kohdassa **Kuva-asetukset** on vain se, mitä kamerasi osaa itse säätää, kuten kirkkaus, terävyys tai zoom. **Palauta normaaliksi** kumoaa muutokset.
 

@@ -18,6 +18,7 @@ Zostaw okno otwarte, a Pi włączone. Ekran może się wyłączyć lub zablokowa
 
 ## Obraz
 - **Rozmiar obrazu**: większy jest ostrzejszy, ale wymaga więcej od Pi i dysku. 1280 × 720 to dobry wybór dla wideo.
+- **fps** to największa liczba obrazów na sekundę, jaką może wysłać kamera. Przy słabym świetle kamera często wysyła ich mniej i wideo wygląda mniej płynnie. Więcej światła pomaga.
 - **Jak w lustrze** zmienia tylko to, co widzisz w oknie. Zapisany obraz nigdy nie jest odwrócony.
 - W części **Obraz** jest tylko to, co potrafi ustawić twoja kamera, na przykład jasność, ostrość lub powiększenie. **Przywróć normalne** cofa zmiany.
 

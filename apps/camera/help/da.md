@@ -18,6 +18,7 @@ Lad vinduet være åbent og Pi'en tændt. Skærmen må gerne slukke eller låse.
 
 ## Billedet
 - **Billedets størrelse**: større er skarpere, men kræver mere af Pi'en og disken. 1280 × 720 er et godt valg til video.
+- **fps** er, hvor mange billeder i sekundet kameraet højst kan sende. I svagt lys sender et kamera ofte færre, og en video ser mindre flydende ud. Mere lys hjælper.
 - **Som i et spejl** ændrer kun det, du ser i vinduet. Det, du gemmer, er aldrig spejlvendt.
 - Under **Billede** står kun det, dit kamera selv kan indstille, såsom lysstyrke, skarphed eller zoom. **Tilbage til normal** fortryder det.
 

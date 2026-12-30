@@ -18,6 +18,7 @@ Lassen Sie das Fenster offen und den Pi an. Der Bildschirm darf ausgehen oder ge
 
 ## Das Bild
 - **Größe des Bildes**: größer ist schärfer, verlangt aber mehr vom Pi und vom Datenträger. 1280 × 720 ist eine gute Wahl für Video.
+- **fps** ist, wie viele Bilder pro Sekunde die Kamera höchstens senden kann. Bei wenig Licht sendet eine Kamera oft weniger, und ein Video wirkt weniger flüssig. Mehr Licht hilft.
 - **Wie im Spiegel** ändert nur, was Sie im Fenster sehen. Gespeichert wird nie gespiegelt.
 - Unter **Bild** steht nur, was Ihre Kamera selbst einstellen kann, etwa Helligkeit, Schärfe oder Zoom. **Zurück zu normal** macht es rückgängig.
 

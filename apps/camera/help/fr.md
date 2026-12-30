@@ -18,6 +18,7 @@ Laissez la fenêtre ouverte et le Pi allumé. L’écran peut s’éteindre ou s
 
 ## L’image
 - **Taille de l’image** : plus grand est plus net, mais demande plus au Pi et au disque. 1280 × 720 est un bon choix pour la vidéo.
+- **fps** est le nombre maximal d’images par seconde que la caméra peut envoyer. Avec peu de lumière, une caméra en envoie souvent moins, et la vidéo paraît moins fluide. Plus de lumière aide.
 - **Comme dans un miroir** ne change que ce que vous voyez dans la fenêtre. Ce que vous enregistrez n’est jamais inversé.
 - Sous **Image** se trouve seulement ce que votre caméra sait régler, comme la luminosité, la netteté ou le zoom. **Revenir à la normale** l’annule.
 

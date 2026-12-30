@@ -18,6 +18,7 @@ Leave the window open and the Pi on. The screen may turn off or lock.
 
 ## The picture
 - **Size of the picture**: larger is sharper, but asks more of the Pi and the disk. 1280 × 720 is a good choice for video.
+- **fps** is how many pictures a second the camera can send at most. In little light a camera often sends fewer, and a video looks less smooth. More light helps.
 - **As in a mirror** only changes what you see in the window. What you save is never mirrored.
 - Under **Picture** is only what your camera can set itself, such as brightness, sharpness or zoom. **Back to normal** undoes it.
 

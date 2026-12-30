@@ -94,6 +94,7 @@ You see the test window on the Pi's screen, or over VNC.
 | Formatting and renaming on a real USB disk, with ext4, FAT32 and exFAT. **It erases that disk**, and only starts when the model and size are right and there is no file on it (asks for the sudo password) | `tools/drives-test.sh disk <model> <GB>` |
 | Camera Studio with a pretend camera, mouse and keyboard, off-screen: photos, videos (also with sound), timelapses, a full disk, closing halfway, a camera taken out; also dark, with the largest text and in other languages | `tools/camera-test.sh` |
 | How many pictures a second Camera Studio records, and how busy the Pi is then | `tools/camera-measure.sh` |
+| Camera Studio with the real USB camera and its microphone, off-screen: every size, photo, video, timelapse and the settings of the camera; prints only numbers and keeps nothing (a minute; close the app first) | `tools/camera-real-test.sh` |
 | The app Drives, used with a pretend mouse and keyboard and pretend disks, off-screen; also dark, with the largest text and in other languages | `tools/drives-pages-test.sh` |
 | Copying the system, on files that act as disks, and what is refused. In a container on the Mac (Docker must run), or on the Pi itself (asks for the sudo password) | `tools/copy-test.sh`, `tools/copy-test.sh real` |
 | The app Backup (also without a disk) and the page Startup and speed, the proxy server, *Completely off* and Advanced, clicked through with a pretend `sudo` | `tools/boot-pages-test.sh` |

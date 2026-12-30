@@ -18,6 +18,7 @@ Lascia la finestra aperta e il Pi acceso. Lo schermo può spegnersi o bloccarsi.
 
 ## L’immagine
 - **Dimensione dell’immagine**: più grande è più nitida, ma chiede di più al Pi e al disco. 1280 × 720 è una buona scelta per i video.
+- **fps** indica quante immagini al secondo la fotocamera può inviare al massimo. Con poca luce spesso ne invia meno e il video appare meno fluido. Più luce aiuta.
 - **Come in uno specchio** cambia solo ciò che vedi nella finestra. Ciò che salvi non è mai specchiato.
 - In **Immagine** c’è solo ciò che la tua fotocamera può regolare, come luminosità, nitidezza o zoom. **Torna alla normalità** annulla tutto.
 

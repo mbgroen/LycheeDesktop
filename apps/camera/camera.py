@@ -18,6 +18,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))
 from lychee_app import Computer, Theme, _, load_window, make_app, run_app   # noqa: E402
 
+import shiboken6   # noqa: E402
 from PySide6.QtCore import (QBuffer, QElapsedTimer, QIODevice, QObject, Property, QStandardPaths, Qt,   # noqa: E402
                             QTimer, Signal, Slot)
 from PySide6.QtGui import QImage   # noqa: E402
@@ -97,7 +98,7 @@ class Source:
         if self._camera is not None:
             self._camera.stop()
             self._session.setCamera(None)
-            self._camera.deleteLater()
+            shiboken6.delete(self._camera)      # not deleteLater: until it is gone, the camera is "in use" for the next one
             self._camera = None
 
 
