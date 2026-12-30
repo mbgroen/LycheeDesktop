@@ -39,17 +39,13 @@ PanelWindow {
         id: content
         anchors.centerIn: parent
         spacing: 14
-        Text {      // someone else is still logged in
-            visible: Seat.warning !== ""
+        WarnBox {      // someone else is still logged in
+            visible: Seat.stillHere !== ""
             width: row.implicitWidth
-            horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap; textFormat: Text.PlainText
-            text: Seat.warning
-            color: Theme.ink
-            font { family: Theme.font; pixelSize: Theme.textBody }
-            Accessible.role: Accessible.StaticText
-            Accessible.name: text
+            title: Seat.stillHere
+            text: Seat.whatCloses
             readonly property bool say: root.visible && visible && Accessibility.screenReader
-            onSayChanged: if (say) Speech.say(text)
+            onSayChanged: if (say) Speech.say(title + " " + text)
         }
         Row {
             id: row

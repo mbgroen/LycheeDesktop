@@ -951,5 +951,7 @@
   "User name, if it is not your address": "Benutzername, wenn es nicht Ihre Adresse ist",
   "Servers by hand…": "Server von Hand…",
   "Online accounts": "Online-Konten",
-  "mail email calendar google gmail icloud nextcloud imap caldav agenda sign in": "mail e-mail kalender konto konten google gmail icloud nextcloud imap caldav anmelden"
+  "mail email calendar google gmail icloud nextcloud imap caldav agenda sign in": "mail e-mail kalender konto konten google gmail icloud nextcloud imap caldav anmelden",
+  "This person is logged in. They have to log out first.": "Diese Person ist angemeldet und muss sich zuerst abmelden.",
+  "Something of this person still runs. Restart the Pi and try again.": "Von dieser Person läuft noch etwas. Starten Sie den Pi neu und versuchen Sie es noch einmal."
 }

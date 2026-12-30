@@ -291,7 +291,8 @@ SettingsPage {
                                             : qsTr("A new password for %1. Tell them, so they can log in.").arg(card.u.label)
                             font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
                         }
-                        Row {
+                        Flow {
+                            width: parent.width
                             spacing: 8
                             Field { id: pwA; echoMode: TextInput.Password; placeholderText: qsTr("New password"); onAccepted: pwB.forceActiveFocus() }
                             Field { id: pwB; echoMode: TextInput.Password; placeholderText: qsTr("New password again"); onAccepted: users.setPassword(card.u.name, pwA.text, pwB.text) }
@@ -314,11 +315,12 @@ SettingsPage {
                             text: qsTr("Remove %1? They can no longer log in. Their files are in /home/%2.").arg(card.u.label).arg(card.u.name)
                             font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.ink
                         }
-                        Row {
+                        Flow {
+                            width: parent.width
                             spacing: 8
                             Btn { label: qsTr("Cancel"); onClicked: { page.open = ""; page.mode = ""; } }
                             Btn { label: qsTr("Remove, keep the files"); onClicked: users.remove(card.u.name, false) }
-                            Btn { primary: true; label: qsTr("Remove with the files"); onClicked: users.remove(card.u.name, true) }
+                            Btn { primary: true; label: users.busy === "remove" ? qsTr("One moment…") : qsTr("Remove with the files"); onClicked: users.remove(card.u.name, true) }
                         }
                     }
                 }

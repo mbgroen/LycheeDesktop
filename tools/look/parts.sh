@@ -82,6 +82,10 @@ w2) start; python3 -B $A/pilab/pilab.py >/dev/null 2>&1 & a=$!; sleep 5; python3
 setup|setup-small|setup-big|setup-hc|de-setup|de-setup-small|de-setup-small-big) reading; own setup; for i in 0 1 2 3 4; do app $part-$i 5 python3 -B $A/setup/setup.py --demo --step $i; done; kill $labwc ;;
 login|login-small|login-big|login-hc|de-login|de-login-small|de-login-small-big) reading; own greeter; export LYCHEE_GREETER_PEOPLE="Anna"; app $part-one 5 python3 -B $A/greeter/greeter.py --demo; app $part-one-keys 5 python3 -B $A/greeter/greeter.py --demo --keys
   LYCHEE_GREETER_PEOPLE="Anna,Bob Jansen,Carla" app $part-three 5 python3 -B $A/greeter/greeter.py --demo; LYCHEE_GREETER_PEOPLE="Anna,Bob,Carla,Daan,Eva,Fatima,Gijs" app $part-many 5 python3 -B $A/greeter/greeter.py --demo; kill $labwc ;;
+remove|de-remove|de-remove-small-big) reading; start; set_ $part users-remove; stop ;;      # removing someone: every button in sight
+others|others-dark|others-hc|de-others-small-big)     # someone else is still logged in: the warnings before turning off
+  reading; export LYCHEE_OTHERS="Bob Jansen"; case $part in *dark) echo dark > $HOME/.config/lychee/mode ;; esac; start; ipc power button; sleep 2; grab $part-window; key Escape; sleep 1
+  sed -i 's|property string confirm: ""|property string confirm: "poweroff"|' $code/shell/QuickPower.qml; sleep 4; ipc quickpanel open; sleep 2; ipc quickpanel page power; sleep 2; grab $part-quick; stop ;;
 lock|lock-dark|lock-small|lock-big|lock-hc|de-lock|de-lock-small|de-lock-small-big) reading; echo '{"blank":0}' > $HOME/.config/lychee/lock.json; echo '{"lockScreen":true}' > $HOME/.config/lychee/notifications.json
   case $part in *dark) echo dark > $HOME/.config/lychee/mode ;; esac
   # with the button Switch person, but not in the dark one: there is only one person there
