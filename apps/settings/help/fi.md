@@ -162,6 +162,8 @@ Vaihda **salasanasi** ja valitse, kysyykö Pi sitä käynnistyessä. *Pyydä sal
 
 Haluaako joku muu käyttää Pi:tä hetken? Lukitse näyttö ja valitse oikealta alhaalta **Vaihda henkilöä**. Ohjelmasi pysyvät avoinna, eikä kukaan muu pääse niihin; musiikki keskeytyy. Valitse kirjautumisruudussa oma nimesi, niin voit jatkaa siitä, mihin jäit. Ennen uudelleenkäynnistystä tai sammutusta Pi kertoo, kuka on yhä kirjautuneena.
 
+Käytätkö **VNC**:tä? Yhteys katkeaa, kun toinen kirjautuu. Yhdistä uudelleen sen käyttäjätunnuksella ja salasanalla, joka on näytöllä.
+
 ## Virta ja lukitus
 <!-- pages: power -->
 Valitse, milloin näyttö sammuu, milloin salasana tarvitaan ja mitä **virtapainike** tekee. Pohjassa muutaman sekunnin se sammuttaa aina. **Super+L** lukitsee heti.

@@ -162,6 +162,8 @@ Endre **passordet** ditt og velg om Pi-en spør etter det ved oppstart. *Be om p
 
 Vil noen andre bruke Pi-en en stund? Lås skjermen og velg **Bytt person** nederst til høyre. Programmene dine forblir åpne, og ingen andre kommer til dem; musikk settes på pause. Velg navnet ditt på innloggingsskjermen for å fortsette der du var. Før Pi-en starter på nytt eller slås av, sier den hvem som fortsatt er logget inn.
 
+Bruker du **VNC**? Da avsluttes tilkoblingen når den andre logger inn. Koble til på nytt med brukernavnet og passordet til den som er på skjermen.
+
 ## Strøm og lås
 <!-- pages: power -->
 Velg hvor lenge skjermen er på, når passordet kreves og hva **Av/på-knappen** gjør. Holder du den noen sekunder, slås Pi-en alltid av. **Super+L** låser straks.

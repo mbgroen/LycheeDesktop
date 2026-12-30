@@ -162,6 +162,8 @@ Mude a **palavra-passe** e escolha se o Pi a pede no arranque. *Pedir a palavra-
 
 Outra pessoa quer usar o Pi por um momento? Bloqueie o ecrã e escolha **Mudar de pessoa** em baixo à direita. Os seus programas ficam abertos e mais ninguém lhes acede; a música fica em pausa. No ecrã de início de sessão, escolha o seu nome para continuar onde estava. Antes de reiniciar ou desligar, o Pi diz quem ainda tem a sessão iniciada.
 
+Usa **VNC**? A ligação termina quando a outra pessoa inicia sessão. Ligue-se de novo com o nome de utilizador e a palavra-passe de quem está no ecrã.
+
 ## Energia e bloqueio
 <!-- pages: power -->
 Escolha ao fim de quanto tempo o ecrã se desliga, quando é pedida a palavra-passe e o que faz o **Botão de energia**. Mantê-lo alguns segundos desliga sempre o Pi. **Super+L** bloqueia logo.

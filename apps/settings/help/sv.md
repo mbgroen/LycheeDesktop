@@ -162,6 +162,8 @@ På sidan *Personer*.
 
 Vill någon annan använda Pi:n en stund? Lås skärmen och välj **Byt person** längst ned till höger. Dina program förblir öppna och ingen annan kommer åt dem; musiken pausas. Välj ditt namn på inloggningsskärmen för att fortsätta där du var. Innan Pi:n startar om eller stängs av säger den vem som fortfarande är inloggad.
 
+Använder du **VNC**? Då avslutas anslutningen när den andra loggar in. Anslut igen med användarnamnet och lösenordet för den som är på skärmen.
+
 ## Ström och lås
 <!-- pages: power -->
 Välj hur länge skärmen är på, när lösenordet krävs och vad **Strömknappen** gör. Håller du in den några sekunder stängs Pi:n alltid av. **Super+L** låser direkt.

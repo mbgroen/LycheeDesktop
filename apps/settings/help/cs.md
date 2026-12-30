@@ -162,6 +162,8 @@ Změňte své **heslo** a zvolte, zda se na něj Pi ptá při startu. *Přesto c
 
 Chce Pi na chvíli použít někdo jiný? Zamkněte obrazovku a vpravo dole zvolte **Přepnout osobu**. Vaše programy zůstanou otevřené a nikdo jiný se k nim nedostane; hudba se pozastaví. Na přihlašovací obrazovce zvolte své jméno a pokračujte tam, kde jste skončili. Před restartem nebo vypnutím Pi řekne, kdo je stále přihlášen.
 
+Používáte **VNC**? Připojení skončí, když se přihlásí druhá osoba. Připojte se znovu s uživatelským jménem a heslem toho, kdo je na obrazovce.
+
 ## Napájení a zamykání
 <!-- pages: power -->
 Zvolte, po jaké době se obrazovka vypne, kdy je třeba heslo a co dělá **Tlačítko napájení**. Podržením několik sekund Pi vždy vypnete. **Super+L** zamkne hned.

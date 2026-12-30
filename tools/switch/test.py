@@ -284,9 +284,13 @@ def vnc():
     switch("anna")
     time.sleep(3)
     check("she sees the login screen", (watching(), shows()), (["anna"], ["lightdm"]))
+    check("the login screen knows that she watches",
+          bool(until(lambda: ssh("runuser -u lightdm -- cat /run/lychee-vnc/viewers") == "anna")))
+    shot("10-vnc")
     log_in("bob", chosen=True)
     desktop("bob")
     check("but not Bob's desktop", bool(until(lambda: watching() == [])))
+    check("and nobody is left in the list", until(lambda: ssh("cat /run/lychee-vnc/viewers") == ""))
     viewer("anna")
     time.sleep(2)
     check("nor can she come back while he is there", watching(), [])

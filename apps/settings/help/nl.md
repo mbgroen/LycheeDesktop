@@ -162,6 +162,8 @@ Wijzig je **wachtwoord** en kies of de Pi erom vraagt bij het starten. Met *Toch
 
 Wil iemand anders de Pi even gebruiken? Vergrendel het scherm en kies rechtsonder **Van persoon wisselen**. Je programma's blijven open en niemand anders kan erbij; muziek pauzeert. Kies op het inlogscherm je eigen naam om verder te gaan waar je was. Voordat de Pi opnieuw start of uitgaat, zegt hij wie er nog ingelogd is.
 
+Kijk je via **VNC**? Dan stopt de verbinding als de ander inlogt. Maak opnieuw verbinding met de gebruikersnaam en het wachtwoord van wie er op het scherm is.
+
 ## Aan/uit en vergrendelen
 <!-- pages: power -->
 Kies na hoeveel tijd het scherm uitgaat, wanneer om je wachtwoord wordt gevraagd en wat de **aan/uit-knop** doet. De knop een paar seconden ingedrukt houden zet de Pi altijd uit. **Super+L** vergrendelt het scherm meteen.
