@@ -160,6 +160,8 @@ På siden *Personer*.
 
 Skift din **adgangskode**, og vælg, om Pi'en beder om den ved start. *Bed alligevel om adgangskode* starter selv, men på låseskærmen.
 
+Vil en anden bruge Pi'en et øjeblik? Lås skærmen, og vælg **Skift person** nederst til højre. Dine programmer forbliver åbne, og ingen andre kan komme til dem; musik sættes på pause. Vælg dit navn på loginskærmen for at fortsætte, hvor du var. Før Pi'en genstarter eller slukker, siger den, hvem der stadig er logget på.
+
 ## Strøm og låsning
 <!-- pages: power -->
 Vælg, hvor længe skærmen er tændt, hvornår adgangskoden kræves, og hvad **Tænd/sluk-knappen** gør. Holder du den nede i nogle sekunder, slukker Pi'en altid. **Super+L** låser straks.

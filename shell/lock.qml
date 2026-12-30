@@ -10,6 +10,11 @@
 // screen it prints "lychee-lock: shown": only then the computer may sleep. If it
 // stops in any other way, the screens stay locked (black) and the shell starts it again.
 //
+// Switch person (Seat.qml): LightDM opens the login screen next to this desktop, which
+// stays locked. When the same person logs in there, LightDM comes back to this desktop
+// and logind says "unlock": the password was asked a moment ago, so it is not asked twice.
+// That word only counts for a desktop that is not on the screen and comes back to it.
+//
 // Why a program of its own, drawn without the graphics chip: labwc on the Pi
 // shows lock surfaces drawn by the graphics chip garbled (their tiled buffers
 // are read as plain ones); ordinary windows are fine. Drawn in software it
@@ -92,9 +97,7 @@ ShellRoot {
         onCompleted: result => {
             root.password = "";
             if (result === PamResult.Success) {
-                root.problem = "";
-                sessionLock.locked = false;
-                done.start();
+                root.unlock();
             } else {
                 root.problem = I18n.tr("That is not the right password. Try again.");
                 root.failed();
@@ -105,6 +108,41 @@ ShellRoot {
             root.problem = I18n.tr("The password could not be checked.");
             console.warn("lock: PAM error", error);
             root.failed();
+        }
+    }
+
+    function unlock() {
+        root.password = "";
+        root.problem = "";
+        sessionLock.locked = false;
+        done.start();
+    }
+
+    // ---- switch person ---------------------------------------------------------
+    property bool switching: false      // the login screen is on its way
+    function switchPerson() {
+        if (switching || checking || !sessionLock.secure) return;       // never before everything is covered
+        root.password = "";
+        root.problem = "";
+        switching = true;
+        slow.restart();
+        Seat.toLogin();
+    }
+    function noLogin() {
+        switching = false;
+        root.problem = I18n.tr("The login screen could not be opened.");
+    }
+    Timer { id: slow; interval: 20000; onTriggered: if (root.switching) root.noLogin() }
+    property bool welcome: false        // the password was right on the login screen
+    Timer { id: forget; interval: 5000; onTriggered: root.welcome = false }
+    Connections {
+        target: Seat
+        function onSwitchFailed() { slow.stop(); root.noLogin(); }
+        function onUnlockAsked() { if (!Seat.active) { root.welcome = true; forget.restart(); } }
+        function onActiveChanged() {
+            slow.stop();
+            root.switching = false;
+            if (Seat.active && root.welcome) root.unlock();
         }
     }
 
@@ -333,9 +371,9 @@ ShellRoot {
                             visible: text !== ""
                             horizontalAlignment: Text.AlignHCenter
                             wrapMode: Text.WordWrap
-                            text: root.checking ? I18n.tr("One moment…") : root.problem
+                            text: root.checking || root.switching ? I18n.tr("One moment…") : root.problem
                             font { family: root.font; pixelSize: root.colors.textBody }
-                            color: root.checking ? root.muted : root.colors.danger
+                            color: root.checking || root.switching ? root.muted : root.colors.danger
                         }
                     }
 
@@ -415,6 +453,42 @@ ShellRoot {
                     Accessible.onPressAction: root.keysShown = !root.keysShown
                     LineIcon { anchors.centerIn: parent; path: "M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM7 10h.01M11 10h.01M15 10h.01M8 14h8"; color: root.keysShown ? "white" : root.ink }
                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.keysShown = !root.keysShown }
+                }
+
+                // Someone else logs in; this desktop stays as it is, locked
+                Rectangle {
+                    id: switchBtn
+                    visible: Seat.canSwitch
+                    anchors { right: parent.right; bottom: parent.bottom; margins: screen.edge }
+                    readonly property bool words: screen.width >= 760 * root.colors.textScale     // own: next to the lock in the middle
+                    width: words ? switchRow.implicitWidth + 32 : 48; height: screen.foot; radius: height / 2
+                    activeFocusOnTab: true
+                    Keys.onSpacePressed: root.switchPerson()
+                    Keys.onReturnPressed: root.switchPerson()
+                    Keys.onEnterPressed: root.switchPerson()
+                    Ring { name: I18n.tr("Switch person") }
+                    color: switchArea.containsMouse ? root.card : Qt.alpha(root.card, root.colors.high ? 1 : 0.86)
+                    border.width: root.colors.high ? 1 : 0
+                    border.color: root.colors.border
+                    opacity: root.switching ? 0.6 : 1
+                    Accessible.role: Accessible.Button
+                    Accessible.name: I18n.tr("Switch person")
+                    Accessible.onPressAction: root.switchPerson()
+                    Row {
+                        id: switchRow
+                        anchors.centerIn: parent
+                        spacing: 9
+                        LineIcon { anchors.verticalCenter: parent.verticalCenter; color: root.ink
+                                   path: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8" }
+                        Text {
+                            visible: switchBtn.words
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: I18n.tr("Switch person")
+                            font { family: root.font; pixelSize: root.colors.textBody; weight: Font.DemiBold }
+                            color: root.ink
+                        }
+                    }
+                    MouseArea { id: switchArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.switchPerson() }
                 }
 
                 // A small lock at the bottom, so it is clear what this screen is

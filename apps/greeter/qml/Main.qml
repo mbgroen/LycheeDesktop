@@ -152,7 +152,8 @@ Window {
                     activeFocusOnTab: chosen
                     onChosenChanged: if (!chosen && activeFocus) Qt.callLater(() => { const to = people.itemAtIndex(win.chosenIndex); if (to) to.forceActiveFocus(Qt.TabFocusReason); })
                     Accessible.role: Accessible.ListItem
-                    Accessible.name: modelData.label
+                    readonly property bool here: greeter.here.includes(modelData.name)      // a desktop of theirs is still open
+                    Accessible.name: here ? modelData.label + ", " + hereText.text : modelData.label
                     Accessible.selectable: true
                     Accessible.selected: chosen
                     Accessible.focusable: true
@@ -174,11 +175,20 @@ Window {
                         }
                     }
                     Text {
-                        anchors { left: parent.left; leftMargin: 50; right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
+                        anchors { left: parent.left; leftMargin: 50; right: parent.right; rightMargin: person.here ? hereText.width + 24 : 12; verticalCenter: parent.verticalCenter }
                         text: person.modelData.label
                         textFormat: Text.PlainText
                         elide: Text.ElideRight
                         font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: person.chosen ? Font.DemiBold : Font.Medium; color: theme.ink
+                    }
+                    Text {
+                        id: hereText
+                        visible: person.here
+                        anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
+                        width: Math.min(implicitWidth, person.width * 0.4)
+                        elide: Text.ElideRight
+                        text: qsTr("Logged in")
+                        font.family: "Inter"; font.pixelSize: theme.textSmall; font.weight: Font.Medium; color: person.chosen ? theme.dark : theme.muted
                     }
                     MouseArea { id: over; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: person.pick() }
                 }
@@ -368,5 +378,28 @@ Window {
         id: powerRow
         anchors { right: parent.right; bottom: parent.bottom; margins: win.edge }
         onChosen: what => greeter.power(what)
+        onAskingChanged: if (asking !== "") greeter.lookWho()
+        warning: greeter.here.length === 0 ? ""
+            : qsTr("Still logged in: %1. Programs that are open there will be closed.").arg(
+                  greeter.here.map(n => (greeter.users.find(u => u.name === n) || { label: n }).label).join(", "))
     }
+    Rectangle {     // before restarting or turning off: who is still logged in
+        visible: powerRow.asking !== "" && powerRow.warning !== ""
+        anchors { right: parent.right; rightMargin: win.edge; bottom: powerRow.top; bottomMargin: 10 }
+        width: Math.min(360 * theme.textScale, win.width - 2 * win.edge); height: stillHere.implicitHeight + 28
+        radius: theme.radiusCard
+        color: theme.card
+        border.color: theme.highContrast ? theme.border : theme.line
+        Text {
+            id: stillHere
+            anchors { left: parent.left; right: parent.right; margins: 16; verticalCenter: parent.verticalCenter }
+            wrapMode: Text.WordWrap
+            textFormat: Text.PlainText
+            text: powerRow.warning
+            font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.ink
+        }
+    }
+    // The power button of the Pi, while someone is still logged in (greeter.py keeps the system from turning off at once)
+    function powerKey() { powerRow.ask("shutdown"); }      // once more: turn off
+    Shortcut { sequence: "Power Off"; context: Qt.ApplicationShortcut; autoRepeat: false; enabled: greeter.here.length > 0; onActivated: win.powerKey() }
 }

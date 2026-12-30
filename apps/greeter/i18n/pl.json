@@ -9,5 +9,7 @@
   "Erase": "Usuń",
   "Space": "Spacja",
   "Who logs in": "Kto się loguje",
-  "Language": "Język"
+  "Language": "Język",
+  "Logged in": "Sesja otwarta",
+  "Still logged in: %1. Programs that are open there will be closed.": "Nadal zalogowane osoby: %1. Otwarte tam programy zostaną zamknięte."
 }

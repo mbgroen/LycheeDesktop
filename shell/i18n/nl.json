@@ -280,5 +280,8 @@
   "Previous month": "Vorige maand",
   "Next month": "Volgende maand",
   "Show the password": "Wachtwoord tonen",
-  "camera webcam photo picture video film record timelapse selfie": "camera webcam foto beeld video film opnemen timelapse selfie"
+  "camera webcam photo picture video film record timelapse selfie": "camera webcam foto beeld video film opnemen timelapse selfie",
+  "Switch person": "Van persoon wisselen",
+  "The login screen could not be opened.": "Het inlogscherm kon niet worden geopend.",
+  "Still logged in: %1. Programs that are open there will be closed.": "Nog ingelogd: %1. Programma's die daar openstaan, worden gesloten."
 }

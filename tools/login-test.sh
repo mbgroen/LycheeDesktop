@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Tests the login screen with one, three and many people, light and dark, and the first
 # start (Setup): pretend keys and clicks, small screens, large letters, who logged in
-# last, and what a screen reader gets. On the test
+# last, who is still logged in, and what a screen reader gets. On the test
 # Pi, off-screen: its own copy of the code, headless labwc, D-Bus session, HOME
 # and runtime folder; nobody logs in. Pictures go to shots/; look at them.
 #
@@ -52,6 +52,9 @@ mkdir -p $out/setup
 (own setup $code/login/setup.py $code $out/setup) > $out/setup.txt 2>&1 &
 wait $jobs_ $!
 for name in one-light one-dark three-light three-dark many-light many-dark setup; do echo "-- $name"; cat $out/$name.txt; ! grep -q ^FAIL $out/$name.txt || status=1; done
+echo "-- after Switch person: Anna is still logged in"
+mkdir -p $out/here
+timeout 60 python3 -X faulthandler -uB $code/login/here.py $code $out/here 2>$out/here.log || status=1
 echo "-- again: who logged in last is chosen"
 mkdir -p $out/again $HOME/.cache/lychee-greeter; echo Carla > $HOME/.cache/lychee-greeter/last-user
 LYCHEE_GREETER_PEOPLE="Anna,Bob Jansen,Carla" timeout 90 python3 -X faulthandler -uB $code/login/drive.py $code $out/again 2>$out/again.log || status=1

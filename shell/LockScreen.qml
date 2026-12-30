@@ -48,6 +48,19 @@ Scope {
         function onLockRequested() { root.lock(); }
     }
 
+    // A desktop that is not on the screen is always locked, however it got there (Switch person,
+    // Ctrl+Alt+F2, the login screen): whoever comes back to it needs the password.
+    Connections {
+        target: Seat
+        function onActiveChanged() {
+            if (!Seat.active) root.lock();
+            else screensOn.running = true;      // its screens may have gone off in the meantime
+        }
+    }
+    // Unlocked from a distance (Raspberry Pi Connect) while someone else is at the screen: locked again
+    Timer { id: stillAway; interval: 1000; onTriggered: if (!Seat.active) root.lock() }
+    Process { id: screensOn; command: ["wlopm", "--on", "*"] }
+
     IpcHandler {
         target: "lock"
         function lock(): void { root.lock(); }
@@ -62,10 +75,12 @@ Scope {
         target: "power"
         function button(): void { root.pressed(); }
         function choice(): string { return root.powerButton; }
+        function ask(): void { if (!keep.locked) ShellState.openPower(); }      // from an app that wants to restart the Pi
     }
     function pressed() {
         if (powerButton === "nothing") return;
-        if (powerButton === "shutdown") Quickshell.execDetached(["systemctl", "poweroff"]);
+        // Someone else still has programs open: ask first
+        if (powerButton === "shutdown" && !Seat.others.length) Quickshell.execDetached(["systemctl", "poweroff"]);
         else if (keep.locked) screenOff.running = true;   // nothing can be asked on a locked screen
         else if (powerButton === "lock") lock();
         else if (powerButton === "off") screenOff.running = true;
@@ -122,7 +137,7 @@ Scope {
         stderr: SplitParser { onRead: line => root.hear(line) }
         onExited: code => {
             root.covered = false;
-            if (root.unlocked) keep.locked = false;
+            if (root.unlocked) { keep.locked = false; stillAway.restart(); }
             else if (keep.locked) {   // stopped without the password: the screens stay locked; start it again
                 console.warn("lock: the lock screen stopped (" + code + "), starting it again");
                 again.start();

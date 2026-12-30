@@ -38,6 +38,7 @@ from accounts import Accounts   # noqa: E402
 from advanced import Advanced   # noqa: E402
 from tweaks import Tweaks   # noqa: E402
 from hardware import computer   # noqa: E402
+from people import restart_pi   # noqa: E402
 from lychee_app import HELPERS, Computer, Theme, _, forgets_changes, formats, load_window, locale_hour12, make_app, run_helper, run_app   # noqa: E402
 from boot import Boot   # noqa: E402
 from devices import BluetoothDevices, Sound   # noqa: E402
@@ -1249,7 +1250,7 @@ class Performance(QObject):
 
     @Slot()
     def restart(self):
-        QProcess.startDetached("systemctl", ["reboot"])
+        restart_pi()
 
     state = Property("QVariantMap", lambda self: self._state, notify=changed)
     busy = Property(str, lambda self: self._busy, notify=changed)

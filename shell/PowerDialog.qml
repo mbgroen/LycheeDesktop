@@ -29,15 +29,30 @@ PanelWindow {
         id: dialog
         anchors.centerIn: parent
         width: row.implicitWidth + 40
-        height: row.implicitHeight + 40
+        height: content.implicitHeight + 40
         radius: Theme.radiusPanel
         color: Theme.panel
         border.color: Theme.glassBorder
         MouseArea { anchors.fill: parent }   // a click on the window itself does not close it
 
+        Column {
+        id: content
+        anchors.centerIn: parent
+        spacing: 14
+        Text {      // someone else is still logged in
+            visible: Seat.warning !== ""
+            width: row.implicitWidth
+            horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap; textFormat: Text.PlainText
+            text: Seat.warning
+            color: Theme.ink
+            font { family: Theme.font; pixelSize: Theme.textBody }
+            Accessible.role: Accessible.StaticText
+            Accessible.name: text
+            readonly property bool say: root.visible && visible && Accessibility.screenReader
+            onSayChanged: if (say) Speech.say(text)
+        }
         Row {
             id: row
-            anchors.centerIn: parent
             spacing: 10
             Repeater {
                 model: [
@@ -81,6 +96,7 @@ PanelWindow {
                     }
                 }
             }
+        }
         }
     }
 }

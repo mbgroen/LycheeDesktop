@@ -83,7 +83,10 @@ setup|setup-small|setup-big|setup-hc|de-setup|de-setup-small|de-setup-small-big)
 login|login-small|login-big|login-hc|de-login|de-login-small|de-login-small-big) reading; own greeter; export LYCHEE_GREETER_PEOPLE="Anna"; app $part-one 5 python3 -B $A/greeter/greeter.py --demo; app $part-one-keys 5 python3 -B $A/greeter/greeter.py --demo --keys
   LYCHEE_GREETER_PEOPLE="Anna,Bob Jansen,Carla" app $part-three 5 python3 -B $A/greeter/greeter.py --demo; LYCHEE_GREETER_PEOPLE="Anna,Bob,Carla,Daan,Eva,Fatima,Gijs" app $part-many 5 python3 -B $A/greeter/greeter.py --demo; kill $labwc ;;
 lock|lock-dark|lock-small|lock-big|lock-hc|de-lock|de-lock-small|de-lock-small-big) reading; echo '{"blank":0}' > $HOME/.config/lychee/lock.json; echo '{"lockScreen":true}' > $HOME/.config/lychee/notifications.json
-  case $part in *dark) echo dark > $HOME/.config/lychee/mode ;; esac; start; ipc lock lock; sleep 5; grab $part; notify-send -a Market "Updates are ready" x; notify-send -a Drives "HOLIDAY is full" x; sleep 2; grab $part-notes
+  case $part in *dark) echo dark > $HOME/.config/lychee/mode ;; esac
+  # with the button Switch person, but not in the dark one: there is only one person there
+  printf 'pi:x:1000:1000:Anna:/:/bin/bash\n' > $HOME/people; [ $part = lock-dark ] || printf 'bob:x:1001:1001:Bob:/:/bin/bash\n' >> $HOME/people
+  export LYCHEE_PASSWD=$HOME/people XDG_SEAT_PATH=/pretend XDG_SESSION_ID=pretend; start; ipc lock lock; sleep 5; grab $part; notify-send -a Market "Updates are ready" x; notify-send -a Drives "HOLIDAY is full" x; sleep 2; grab $part-notes
   ipc accessibility toggle keyboard; for p in $(pgrep -f "qs -p $code/shell/lock.qml"); do grep -qz "^XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR$" /proc/$p/environ && kill $p; done; sleep 6; grab $part-keys; stop ;;
 all|all-dark|all-hc|all-big|all-small|all-small-big|de-all|de-all-small-big)      # every page of Settings; all2 is the second half
   case $part in *big) echo 1.5 > $HOME/.config/lychee/text-size ;; *hc) echo '{"highContrast": true}' > $HOME/.config/lychee/accessibility.json ;; esac

@@ -9,5 +9,7 @@
   "Erase": "Wissen",
   "Space": "Spatie",
   "Who logs in": "Wie logt in",
-  "Language": "Taal"
+  "Language": "Taal",
+  "Logged in": "Ingelogd",
+  "Still logged in: %1. Programs that are open there will be closed.": "Nog ingelogd: %1. Programma's die daar openstaan, worden gesloten."
 }

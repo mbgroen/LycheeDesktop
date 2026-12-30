@@ -9,5 +9,7 @@
   "Erase": "Apagar",
   "Space": "Espaço",
   "Who logs in": "Quem inicia sessão",
-  "Language": "Idioma"
+  "Language": "Idioma",
+  "Logged in": "Sessão iniciada",
+  "Still logged in: %1. Programs that are open there will be closed.": "Ainda com sessão iniciada: %1. Os programas abertos lá serão fechados."
 }

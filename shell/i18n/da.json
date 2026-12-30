@@ -280,5 +280,8 @@
   "Previous month": "Forrige måned",
   "Next month": "Næste måned",
   "Show the password": "Vis adgangskoden",
-  "camera webcam photo picture video film record timelapse selfie": "kamera webcam foto billede video film optage timelapse selfie"
+  "camera webcam photo picture video film record timelapse selfie": "kamera webcam foto billede video film optage timelapse selfie",
+  "Switch person": "Skift person",
+  "The login screen could not be opened.": "Loginskærmen kunne ikke åbnes.",
+  "Still logged in: %1. Programs that are open there will be closed.": "Stadig logget på: %1. Programmer, der er åbne der, lukkes."
 }
