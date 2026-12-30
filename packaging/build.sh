@@ -38,8 +38,8 @@ rm -f "$share"/session/*.sudoers "$share"/session/*.pam
 # The session, started by the login screen
 install -D -m 755 "$src/session/lychee-session" "$root/usr/bin/lychee-session"
 
-# Helpers that run as root, only through the sudo rules below (lychee-vnc-follow: as vnc, by systemd)
-for helper in lychee-access lychee-time lychee-interface lychee-system lychee-packages lychee-printers lychee-users lychee-share lychee-firewall lychee-vpn lychee-backup lychee-boot lychee-bootconfig lychee-advanced lychee-copy lychee-setup lychee-wifi-join lychee-firstnet lychee-keys lychee-vnc-follow; do
+# Helpers that run as root, only through the sudo rules below (by systemd: lychee-vnc-follow as vnc, lychee-sound-wait as yourself)
+for helper in lychee-access lychee-time lychee-interface lychee-system lychee-packages lychee-printers lychee-users lychee-share lychee-firewall lychee-vpn lychee-backup lychee-boot lychee-bootconfig lychee-advanced lychee-copy lychee-setup lychee-wifi-join lychee-firstnet lychee-keys lychee-vnc-follow lychee-sound-wait; do
     install -D -m 755 "$src/session/$helper" "$root/usr/libexec/lychee/$helper"
 done
 sudo_rules() {   # sudo_rules <file> <package's name> <sudoers of the helpers…>
@@ -88,6 +88,11 @@ done
 # Mail and others find the keyring at someone's first login too
 install -D -m 644 "$src/session/lychee-keyring.conf" "$root/usr/lib/systemd/user/gnome-keyring-daemon.service.d/lychee.conf"
 rm -f "$share/session/lychee-keyring.conf"
+
+# Sound with several people on one Pi
+install -D -m 644 "$src/session/lychee-sound.conf" "$root/usr/lib/systemd/user/wireplumber.service.d/lychee-sound.conf"
+install -D -m 644 "$src/session/lychee-wireplumber.conf" "$root/usr/share/wireplumber/wireplumber.conf.d/60-lychee.conf"
+rm -f "$share/session/lychee-sound.conf" "$share/session/lychee-wireplumber.conf"
 
 # Restarting does not wait for programs that hang while they stop
 for unit in mpris-proxy xdg-document-portal; do

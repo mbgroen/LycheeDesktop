@@ -295,8 +295,8 @@ With a real monitor or projector on the second HDMI port: plug it in while the d
 `tools/switch-test.sh` tests it with the real login system, but in a machine without a graphics chip, HDMI sound, Bluetooth or USB. So once on the Pi itself, at its screen, with the package installed (not only `~/lychee`: the VNC part is a service) and the Pi restarted after that. Save your work first.
 
 1. Settings → People and login: add a second person, a standard user. Lock the screen (**Super+L**): the button **Switch person** is at the bottom right. Without a second person it is not there.
-2. Open a text with something you did not save, let Music play, and choose **Switch person** on the lock screen. The music stops and the login screen comes, with *Logged in* behind your name and the other person chosen.
-3. Log in as the other person. Play music there: it must come out of the same speaker (try HDMI, a USB or Bluetooth speaker). Put in a USB stick: it opens on this desktop only.
+2. Open a text with something you did not save, let Music play, and choose **Switch person** on the lock screen. The login screen comes, with *Logged in* behind your name and the other person chosen, and the music plays on (try HDMI, a USB, Bluetooth and AirPlay speaker). Log in as yourself: it never stopped. Then choose **Switch person** again.
+3. Log in as the other person: now your music pauses. Play music there: it must come out of the same speaker (try HDMI, a USB or Bluetooth speaker). Put in a USB stick: it opens on this desktop only.
 4. Press **Ctrl+Alt+F7**, **F8**, **F1** and so on: your desktop may only show its lock screen, never your windows. The same keys bring you back.
 5. Choose Turn off… in the quick panel: it says that you are still logged in. Do not go on. Do the same on the login screen, and press the power button of the Pi once there.
 6. Lock, **Switch person**, and log in as yourself: your text and windows are there without a second password, and the sound works.
