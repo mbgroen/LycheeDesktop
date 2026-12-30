@@ -286,5 +286,6 @@
   "camera webcam photo picture video film record timelapse selfie": "kamera webkamera fotka obraz video film nahrávat časosběr selfie",
   "Switch person": "Přepnout osobu",
   "The login screen could not be opened.": "Přihlašovací obrazovku se nepodařilo otevřít.",
-  "Still logged in: %1. Programs that are open there will be closed.": "Stále přihlášeni: %1. Programy, které tam jsou otevřené, se zavřou."
+  "Still logged in: %1.": "Stále přihlášeni: %1.",
+  "Programs that are open there will be closed.": "Programy, které tam jsou otevřené, se zavřou."
 }

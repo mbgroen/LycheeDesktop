@@ -302,7 +302,26 @@ def vnc():
     check("Bob does not see Anna's lock screen", bool(until(lambda: watching() == [])))
 
 
-PARTS = {"there": there_and_back, "safe": safe, "asked": asked, "automatic": automatic, "vnc": vnc}
+def remove():
+    """Settings → People removes someone who logged out, also while helpers of their desktop still run. The last part: Bob is gone."""
+    helper = "SUDO_USER=anna /usr/libexec/lychee/lychee-users remove bob delete 2>&1"
+    log_in("anna")
+    desktop("anna")
+    switch("anna")
+    log_in("bob", chosen=True)
+    desktop("bob")
+    check("not while his desktop is open", "logged in" in ssh(helper) and ssh("id -u bob") == "1001")
+    ssh("pkill -TERM -u bob labwc")
+    until(lambda: name() == "lightdm")
+    check("something of him still runs after logging out", ssh("pgrep -u bob >/dev/null && echo yes"), "yes")
+    ssh(helper)
+    check("he is removed", ssh("id -u bob 2>/dev/null"), "")
+    check("with his files", ssh("ls -d /home/bob 2>/dev/null"), "")
+    check("nothing of him runs", ssh("pgrep -u 1001"), "")
+    check("Anna's desktop is still there, locked", locked("anna"))
+
+
+PARTS = {"there": there_and_back, "safe": safe, "asked": asked, "automatic": automatic, "vnc": vnc, "remove": remove}
 
 if __name__ == "__main__":
     for part in sys.argv[1:] or PARTS:

@@ -30,7 +30,7 @@ Window {
     readonly property real rowHeight: Math.max(46, theme.textLarge + 24)
     readonly property real chrome: 56 + 14 + password.height        // the card without the people
     // As many rows as fit, five at most; half a row more shows that there is more below
-    readonly property int rows: Math.max(1, Math.min(5, count, Math.floor((place.room - chrome - (count > 5 ? 24 : 0) + 4) / (rowHeight + 4))))
+    readonly property int rows: Math.max(1, Math.min(5, count, Math.floor((place.room - chrome - (vncBox.visible ? vncBox.height + 14 : 0) - (count > 5 ? 24 : 0) + 4) / (rowHeight + 4))))
     function step(by) {
         const to = chosenIndex + by;
         if (to >= 0 && to < count) greeter.chooseUser(greeter.users[to].name);
@@ -239,18 +239,12 @@ Window {
                 wrapMode: Text.WordWrap
                 font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.danger
             }
-            Text {      // Raspberry Pi OS shows a desktop over VNC only to the one it belongs to
-                id: vncText
+            WarnBox {      // Raspberry Pi OS shows a desktop over VNC only to the one it belongs to
+                id: vncBox
                 visible: !place.compact && !greeter.busy && problem.text === "" && greeter.viewers.some(n => n !== greeter.user)
                 width: parent.width
-                horizontalAlignment: Text.AlignHCenter
-                wrapMode: Text.WordWrap
-                textFormat: Text.PlainText
-                text: qsTr("The VNC connection ends when %1 logs in. Then connect again with the user name “%2”.")
-                      .arg(win.chosenIndex >= 0 ? greeter.users[win.chosenIndex].label : greeter.user).arg(greeter.user)
-                font.family: "Inter"; font.pixelSize: theme.textSmall; color: theme.muted
-                Accessible.role: Accessible.StaticText
-                Accessible.name: text
+                title: qsTr("The VNC connection ends when %1 logs in.").arg(win.chosenIndex >= 0 ? greeter.users[win.chosenIndex].label : greeter.user)
+                text: qsTr("Then connect again with the user name “%1”.").arg(greeter.user)
             }
             Text {
                 visible: greeter.busy
@@ -392,25 +386,17 @@ Window {
         anchors { right: parent.right; bottom: parent.bottom; margins: win.edge }
         onChosen: what => greeter.power(what)
         onAskingChanged: if (asking !== "") greeter.lookWho()
-        warning: greeter.here.length === 0 ? ""
-            : qsTr("Still logged in: %1. Programs that are open there will be closed.").arg(
-                  greeter.here.map(n => (greeter.users.find(u => u.name === n) || { label: n }).label).join(", "))
+        readonly property string stillHere: greeter.here.length === 0 ? ""
+            : qsTr("Still logged in: %1.").arg(greeter.here.map(n => (greeter.users.find(u => u.name === n) || { label: n }).label).join(", "))
+        warning: stillHere === "" ? "" : stillHere + " " + stillHereBox.text
     }
-    Rectangle {     // before restarting or turning off: who is still logged in
+    WarnBox {     // before restarting or turning off: who is still logged in
+        id: stillHereBox
         visible: powerRow.asking !== "" && powerRow.warning !== ""
         anchors { right: parent.right; rightMargin: win.edge; bottom: powerRow.top; bottomMargin: 10 }
-        width: Math.min(360 * theme.textScale, win.width - 2 * win.edge); height: stillHere.implicitHeight + 28
-        radius: theme.radiusCard
-        color: theme.card
-        border.color: theme.highContrast ? theme.border : theme.line
-        Text {
-            id: stillHere
-            anchors { left: parent.left; right: parent.right; margins: 16; verticalCenter: parent.verticalCenter }
-            wrapMode: Text.WordWrap
-            textFormat: Text.PlainText
-            text: powerRow.warning
-            font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.ink
-        }
+        width: Math.min(380 * theme.textScale, win.width - 2 * win.edge)
+        title: powerRow.stillHere
+        text: qsTr("Programs that are open there will be closed.")
     }
     // The power button of the Pi, while someone is still logged in (greeter.py keeps the system from turning off at once)
     function powerKey() { powerRow.ask("shutdown"); }      // once more: turn off

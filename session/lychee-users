@@ -28,6 +28,7 @@ import pwd
 import re
 import subprocess
 import sys
+import time
 
 NAME = re.compile(r"^[a-z][a-z0-9-]{0,31}$")          # as Raspberry Pi's userconf
 GROUP = re.compile(r"^[a-z][a-z0-9_-]{0,31}$")
@@ -127,8 +128,35 @@ def password():
 
 
 def logged_in(name):
-    r = subprocess.run(["pgrep", "-u", name], capture_output=True, env=ENV)
-    return r.returncode == 0
+    """Whether someone has a desktop, a console or SSH open. "closing" is not that: they logged out, and only
+    helpers of the desktop (sound, accessibility, calendar) still run."""
+    def ask(*words):
+        r = subprocess.run(["loginctl", *words], capture_output=True, text=True, env=ENV, timeout=10)
+        if r.returncode != 0:
+            fail("The login system does not answer.", 1)
+        return r.stdout
+    for line in ask("list-sessions", "--no-legend").splitlines():
+        r = subprocess.run(["loginctl", "show-session", line.split()[0], "-p", "Name", "-p", "Class", "-p", "State"],
+                           capture_output=True, text=True, env=ENV, timeout=10)      # it can end in between
+        s = dict(x.split("=", 1) for x in r.stdout.splitlines() if "=" in x)
+        if s.get("Name") == name and not s.get("Class", "").startswith("manager") and s.get("State") != "closing":
+            return True
+    return False
+
+
+def stop_leftovers(name):
+    """What still runs of someone who logged out: ask it to stop, and after ten seconds make it."""
+    def running():
+        return subprocess.run(["pgrep", "-u", name], capture_output=True, env=ENV).returncode == 0
+    for command, seconds in ((["loginctl", "terminate-user", name], 10), (["pkill", "-KILL", "-u", name], 5)):
+        if DRY or not running():
+            return
+        subprocess.run(command, capture_output=True, env=ENV, timeout=30)
+        end = time.monotonic() + seconds
+        while running() and time.monotonic() < end:
+            time.sleep(0.2)
+    if running():
+        fail("Something of this person still runs. Restart the Pi and try again.", 1)
 
 
 def main():
@@ -184,6 +212,7 @@ def main():
             fail("The Pi needs at least one administrator.")
         if logged_in(p.pw_name):
             fail("This person is logged in. They have to log out first.")
+        stop_leftovers(p.pw_name)
         # deluser also removes their personal group when nobody else is in it
         run("deluser", *(["--remove-home"] if args[2] == "delete" else []), p.pw_name)
         # Their shared folders and password for sharing go too

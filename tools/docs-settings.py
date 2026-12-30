@@ -13,7 +13,8 @@ to_end = "end" in sys.argv[3:]     # scrolled to the end of the page
 show_help = page == "help"      # the Appearance page with its help open
 show_editor = page == "theme-editor"      # the Appearance page with the colours of a theme open
 show_wifi = page == "wifi"      # the page Wi-Fi and network, with the password of a network nearby
-page = "appearance" if show_help or show_editor else "network" if show_wifi else page
+show_remove = page == "users-remove"      # the page People, asking whether to remove Sam (tools/look.sh)
+page = "users" if show_remove else "appearance" if show_help or show_editor else "network" if show_wifi else page
 sys.path[:0] = [code + "/apps/settings", code + "/apps/common"]
 sys.argv = [code + "/apps/settings/settings.py", "--" + page] + (["--plugged"] if page == "defaults" else [])     # the end of Default apps
 GB = 1024 ** 3
@@ -168,6 +169,39 @@ if show_wifi:
         return engine
 
     lychee_app.load_window = load_and_ask
+
+if show_remove:
+    from PySide6.QtCore import QPointF, QTimer
+    load = lychee_app.load_window
+
+    def load_and_remove(*args):
+        engine = load(*args)
+
+        def ask():
+            todo = [engine.rootObjects()[0].contentItem()]
+            while todo:
+                some = todo.pop()
+                todo += some.childItems()
+                if some.property("mode") is not None and some.property("open") is not None:
+                    some.setProperty("open", "sam")
+                    some.setProperty("mode", "remove")
+
+        def scroll():
+            todo = [engine.rootObjects()[0].contentItem()]
+            while todo:
+                some = todo.pop()
+                todo += some.childItems()
+                if some.isVisible() and str(some.property("label") or "") in ("Remove with the files", "Mit Dateien entfernen"):
+                    flick = some
+                    while flick.property("contentY") is None:
+                        flick = flick.parentItem()
+                    y = some.mapToItem(flick, QPointF(0, 0)).y() + flick.property("contentY")
+                    flick.setProperty("contentY", y - flick.height() + some.height() + 40)
+        QTimer.singleShot(2500, ask)
+        QTimer.singleShot(3500, scroll)
+        return engine
+
+    lychee_app.load_window = load_and_remove
 
 import settings  # noqa: E402
 

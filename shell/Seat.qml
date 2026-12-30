@@ -65,9 +65,10 @@ Singleton {
 
     // ---- who else has a desktop open ---------------------------------------------
     // That only changes while someone else is at the screen, so look when this desktop comes back
-    property var others: []
-    readonly property string warning: others.length === 0 ? ""
-        : I18n.tr("Still logged in: %1. Programs that are open there will be closed.").arg(others.join(", "))
+    // (in a test LYCHEE_OTHERS="Bob" pretends)
+    property var others: (Quickshell.env("LYCHEE_TEST") && Quickshell.env("LYCHEE_OTHERS") || "").split(",").filter(n => n !== "")
+    readonly property string stillHere: others.length === 0 ? "" : I18n.tr("Still logged in: %1.").arg(others.join(", "))
+    readonly property string whatCloses: others.length === 0 ? "" : I18n.tr("Programs that are open there will be closed.")
     function look() { if (canSwitch) sessions.running = true; }
     Process {
         id: sessions
