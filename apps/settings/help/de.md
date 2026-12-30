@@ -162,6 +162,8 @@ Auf der Seite *Personen*.
 
 Möchte jemand anderes den Pi kurz benutzen? Sperren Sie den Bildschirm und wählen Sie unten rechts **Person wechseln**. Ihre Programme bleiben offen, und niemand sonst kommt heran; Musik pausiert. Wählen Sie im Anmeldebildschirm Ihren Namen, um dort weiterzumachen, wo Sie waren. Bevor der Pi neu startet oder ausgeht, sagt er, wer noch angemeldet ist.
 
+Sehen Sie über **VNC** zu? Dann endet die Verbindung, wenn sich die andere Person anmeldet. Verbinden Sie sich neu mit Benutzername und Passwort der Person, die auf dem Bildschirm ist.
+
 ## Energie und Sperren
 <!-- pages: power -->
 Wählen Sie, nach welcher Zeit der Bildschirm ausgeht, wann nach dem Passwort gefragt wird und was die **Ein-/Aus-Taste** tut. Mehrere Sekunden gedrückt halten schaltet den Pi immer aus. **Super+L** sperrt den Bildschirm sofort.

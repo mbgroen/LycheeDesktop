@@ -302,7 +302,7 @@ With a real monitor or projector on the second HDMI port: plug it in while the d
 6. Lock, **Switch person**, and log in as yourself: your text and windows are there without a second password, and the sound works.
 7. A wrong password on the login screen: nothing opens.
 8. Wait until the screen turns off while the other person is logged in; move the mouse: it comes back, locked for whoever was there.
-9. VNC: connect as yourself while your desktop is on the screen, then switch to the other person. You may see the login screen, and are disconnected when the other person is in. Try the same with Raspberry Pi Connect (screen sharing).
+9. VNC (on a Pi without a monitor all of this goes over VNC: after each login, connect again as that person): connect as yourself while your desktop is on the screen, then switch to the other person. You may see the login screen, which says that the connection ends and which user name comes next, and are disconnected when the other person is in. Try the same with Raspberry Pi Connect (screen sharing).
 10. Log out as the other person: the login screen comes, and you can go back to your desktop.
 11. With automatic login on (Settings → People and login): restart, then repeat steps 2, 3 and 6.
 12. With two desktops open, `free -m` in the Terminal says how much memory is left (*available*).

@@ -7,6 +7,8 @@ ConditionPathExists=/etc/wayvnc/config
 [Service]
 ExecStart=/usr/libexec/lychee/lychee-vnc-follow
 User=vnc
+RuntimeDirectory=lychee-vnc
+RuntimeDirectoryMode=0755
 Restart=always
 RestartSec=2
 ProtectSystem=full

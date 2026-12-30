@@ -10,7 +10,7 @@ person logging in, with a choice of language for the session.
     greeter.py --demo    a window to try it in a normal session; the password is "demo"
 
 With --demo, LYCHEE_GREETER_PEOPLE="Anna,Bob" pretends there are these people, and
-LYCHEE_GREETER_HERE="Anna" that these are logged in.
+LYCHEE_GREETER_HERE="Anna" that these are logged in, LYCHEE_GREETER_VIEWERS="Anna" that these watch with VNC.
 
 After Switch person (shell/Seat.qml) it runs next to the desktop of who is logged in. When
 that person logs in here, LightDM goes back to that desktop instead of starting a second one.
@@ -212,6 +212,7 @@ class Greeter(QObject):
     """Logging in through LightDM: one user at a time, a password, the session."""
     changed = Signal()
     hereChanged = Signal()
+    viewersChanged = Signal()
     hostnameChanged = Signal()
     failed = Signal(str)
 
@@ -259,7 +260,28 @@ class Greeter(QObject):
             self._who_timer = QTimer(self, interval=10000)
             self._who_timer.timeout.connect(self.lookWho)
             self._who_timer.start()
+        # Who watches with VNC: their connection ends when someone else logs in
+        self._viewers = []
+        self.lookViewers()
+        self._viewers_timer = QTimer(self, interval=2000)
+        self._viewers_timer.timeout.connect(self.lookViewers)
+        self._viewers_timer.start()
         self.chooseUser(first_choice(self._users, hint, read_last_user(), self._here))
+
+    def lookViewers(self):
+        """Written by session/lychee-vnc-follow; only names of people who can log in count."""
+        if DEMO:
+            now = os.environ.get("LYCHEE_GREETER_VIEWERS", "").split(",")
+        else:
+            try:
+                now = Path("/run/lychee-vnc/viewers").read_text().splitlines()
+            except (OSError, UnicodeDecodeError):
+                now = []
+        known = {u["name"] for u in self._users}
+        now = [n for n in now if n in known]
+        if now != self._viewers:
+            self._viewers = now
+            self.viewersChanged.emit()
 
     # -- who is still logged in --------------------------------------------------
     @Slot()
@@ -377,6 +399,7 @@ class Greeter(QObject):
     users = Property("QVariantList", lambda self: self._users, constant=True)
     user = Property(str, lambda self: self._user, notify=changed)
     languages = Property("QVariantList", lambda self: self._languages, constant=True)
+    viewers = Property("QVariantList", lambda self: self._viewers, notify=viewersChanged)
     here = Property("QVariantList", lambda self: self._here, notify=hereChanged)
     language = Property(str, lambda self: self._language, notify=changed)
     busy = Property(bool, lambda self: self._busy, notify=changed)

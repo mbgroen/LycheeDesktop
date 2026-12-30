@@ -162,6 +162,8 @@ Mude a **senha** e escolha se o Pi a pede na inicialização. *Pedir a senha na 
 
 Outra pessoa quer usar o Pi por um momento? Bloqueie a tela e escolha **Trocar de pessoa** embaixo, à direita. Seus programas continuam abertos e ninguém mais tem acesso a eles; a música fica em pausa. Na tela de início de sessão, escolha seu nome para continuar de onde parou. Antes de reiniciar ou desligar, o Pi diz quem ainda está com a sessão iniciada.
 
+Você usa **VNC**? A conexão termina quando a outra pessoa inicia sessão. Conecte-se de novo com o nome de usuário e a senha de quem está na tela.
+
 ## Energia e bloqueio
 <!-- pages: power -->
 Escolha ao fim de quanto tempo a tela se desliga, quando é pedida a senha e o que faz o **Botão de energia**. Mantê-lo alguns segundos desliga sempre o Pi. **Super+L** bloqueia logo.

@@ -239,6 +239,19 @@ Window {
                 wrapMode: Text.WordWrap
                 font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.danger
             }
+            Text {      // Raspberry Pi OS shows a desktop over VNC only to the one it belongs to
+                id: vncText
+                visible: !place.compact && !greeter.busy && problem.text === "" && greeter.viewers.some(n => n !== greeter.user)
+                width: parent.width
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.WordWrap
+                textFormat: Text.PlainText
+                text: qsTr("The VNC connection ends when %1 logs in. Then connect again with the user name “%2”.")
+                      .arg(win.chosenIndex >= 0 ? greeter.users[win.chosenIndex].label : greeter.user).arg(greeter.user)
+                font.family: "Inter"; font.pixelSize: theme.textSmall; color: theme.muted
+                Accessible.role: Accessible.StaticText
+                Accessible.name: text
+            }
             Text {
                 visible: greeter.busy
                 width: parent.width
