@@ -1939,6 +1939,9 @@ class Users(QObject):
                 if "try again" in err or "incorrect password" in err:
                     self._secret = None      # your password was changed somewhere else
                     err = _("The password is not right.")
+                err = {"This person is logged in. They have to log out first.": _("This person is logged in. They have to log out first."),
+                       "Something of this person still runs. Restart the Pi and try again.":
+                           _("Something of this person still runs. Restart the Pi and try again.")}.get(err, err)
                 self.failed.emit(_("That did not work: %s") % (err or _("no permission")))
             self.refresh()
         proc.finished.connect(finished)

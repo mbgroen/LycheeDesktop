@@ -44,7 +44,9 @@ Column {
             PanelQuestion {
                 visible: root.confirm === action.modelData.key
                 width: parent.width
-                text: action.modelData.question + (Seat.warning && action.modelData.key !== "logout" ? "\n" + Seat.warning : "")
+                warning: action.modelData.key === "logout" ? "" : Seat.stillHere
+                warningText: Seat.whatCloses
+                text: action.modelData.question
                 yes: action.modelData.label
                 onRefused: root.confirm = ""
                 onAccepted: root.run(action.modelData)

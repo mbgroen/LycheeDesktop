@@ -951,5 +951,7 @@
   "User name, if it is not your address": "Uživatelské jméno, pokud to není vaše adresa",
   "Servers by hand…": "Servery ručně…",
   "Online accounts": "Online účty",
-  "mail email calendar google gmail icloud nextcloud imap caldav agenda sign in": "pošta mail email kalendář účet google gmail icloud nextcloud imap caldav přihlášení"
+  "mail email calendar google gmail icloud nextcloud imap caldav agenda sign in": "pošta mail email kalendář účet google gmail icloud nextcloud imap caldav přihlášení",
+  "This person is logged in. They have to log out first.": "Tato osoba je přihlášená a musí se nejdřív odhlásit.",
+  "Something of this person still runs. Restart the Pi and try again.": "Něco od této osoby stále běží. Restartujte Pi a zkuste to znovu."
 }

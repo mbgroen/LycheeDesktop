@@ -283,5 +283,6 @@
   "camera webcam photo picture video film record timelapse selfie": "kamera webcam foto bild video film aufnehmen zeitraffer selfie",
   "Switch person": "Person wechseln",
   "The login screen could not be opened.": "Der Anmeldebildschirm konnte nicht geöffnet werden.",
-  "Still logged in: %1. Programs that are open there will be closed.": "Noch angemeldet: %1. Dort geöffnete Programme werden geschlossen."
+  "Still logged in: %1.": "Noch angemeldet: %1.",
+  "Programs that are open there will be closed.": "Dort geöffnete Programme werden geschlossen."
 }

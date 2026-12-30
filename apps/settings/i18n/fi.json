@@ -951,5 +951,7 @@
   "User name, if it is not your address": "Käyttäjänimi, jos se ei ole osoitteesi",
   "Servers by hand…": "Palvelimet käsin…",
   "Online accounts": "Verkkotilit",
-  "mail email calendar google gmail icloud nextcloud imap caldav agenda sign in": "sähköposti posti email kalenteri tili google gmail icloud nextcloud imap caldav kirjaudu"
+  "mail email calendar google gmail icloud nextcloud imap caldav agenda sign in": "sähköposti posti email kalenteri tili google gmail icloud nextcloud imap caldav kirjaudu",
+  "This person is logged in. They have to log out first.": "Tämä henkilö on kirjautuneena, ja hänen on ensin kirjauduttava ulos.",
+  "Something of this person still runs. Restart the Pi and try again.": "Jotain tältä henkilöltä on yhä käynnissä. Käynnistä Pi uudelleen ja yritä uudestaan."
 }

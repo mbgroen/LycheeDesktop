@@ -5,6 +5,8 @@ Rectangle {
     id: root
 
     property string text
+    property string warning             // above the question, so it is read first
+    property string warningText
     property string yes: I18n.tr("Turn off")
     signal accepted()
     signal refused()
@@ -12,13 +14,14 @@ Rectangle {
     implicitHeight: col.implicitHeight + 24
     radius: Theme.radiusCard
     color: Theme.accentSoft
-    onVisibleChanged: if (visible && Accessibility.screenReader) Speech.say(text)
+    onVisibleChanged: if (visible && Accessibility.screenReader) Speech.say((warning ? warning + " " + warningText + " " : "") + text)
 
     Column {
         id: col
         x: 14; y: 12
         width: parent.width - 28
         spacing: 10
+        WarnBox { visible: root.warning !== ""; width: parent.width; title: root.warning; text: root.warningText }
         Text {
             width: parent.width; wrapMode: Text.WordWrap
             text: root.text

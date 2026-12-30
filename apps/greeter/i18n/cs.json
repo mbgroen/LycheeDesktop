@@ -11,6 +11,8 @@
   "Who logs in": "Kdo se přihlašuje",
   "Language": "Jazyk",
   "Logged in": "Přihlášen(a)",
-  "Still logged in: %1. Programs that are open there will be closed.": "Stále přihlášeni: %1. Programy, které tam jsou otevřené, se zavřou.",
-  "The VNC connection ends when %1 logs in. Then connect again with the user name “%2”.": "Připojení VNC skončí, až se přihlásí %1. Pak se připojte znovu s uživatelským jménem „%2“."
+  "Still logged in: %1.": "Stále přihlášeni: %1.",
+  "Programs that are open there will be closed.": "Programy, které tam jsou otevřené, se zavřou.",
+  "The VNC connection ends when %1 logs in.": "Připojení VNC skončí, až se přihlásí %1.",
+  "Then connect again with the user name “%1”.": "Pak se připojte znovu s uživatelským jménem „%1“."
 }

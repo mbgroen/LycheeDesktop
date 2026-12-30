@@ -11,6 +11,8 @@
   "Who logs in": "Wie logt in",
   "Language": "Taal",
   "Logged in": "Ingelogd",
-  "Still logged in: %1. Programs that are open there will be closed.": "Nog ingelogd: %1. Programma's die daar openstaan, worden gesloten.",
-  "The VNC connection ends when %1 logs in. Then connect again with the user name “%2”.": "De VNC-verbinding stopt als %1 inlogt. Maak daarna opnieuw verbinding met gebruikersnaam ‘%2’."
+  "Still logged in: %1.": "Nog ingelogd: %1.",
+  "Programs that are open there will be closed.": "Programma's die daar openstaan, worden gesloten.",
+  "The VNC connection ends when %1 logs in.": "De VNC-verbinding stopt als %1 inlogt.",
+  "Then connect again with the user name “%1”.": "Maak daarna opnieuw verbinding met gebruikersnaam ‘%1’."
 }
