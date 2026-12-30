@@ -74,6 +74,21 @@ Téléchargez le fichier de votre fournisseur (WireGuard, `.conf`, ou OpenVPN, `
 - Avec OpenVPN, vous choisissez si tout le trafic y passe ou seulement celui du réseau du VPN.
 - Ce que vous avez activé dans **Accès à distance** reste joignable par le VPN. Le pare-feu bloque le reste.
 
+## Comptes en ligne
+<!-- pages: accounts -->
+Connectez-vous une fois : **Courriel** et **Agenda** utilisent le compte. Choisissez le type sous **Ajouter un compte** :
+
+- **Google** : vous vous connectez dans votre navigateur. Les Paramètres ne voient jamais votre mot de passe.
+- **iCloud** : courrier et agenda ensemble, avec un mot de passe pour application. Créez-le sur account.apple.com, sous Connexion et sécurité. Celui de votre compte Apple ne fonctionne pas.
+- **Nextcloud** : les agendas, avec un mot de passe d’application créé dans Paramètres → Sécurité de votre Nextcloud.
+- **Autre courrier** et **Autre agenda** : tout fournisseur avec IMAP ou CalDAV. Les serveurs de courrier se trouvent tout seuls ; pour cela, seule la partie après le @ est envoyée à la liste de Thunderbird. Rien trouvé ? Utilisez **Serveurs à la main…**.
+
+Le mot de passe est d’abord essayé, et seulement par une connexion sécurisée. Il est dans le trousseau de ce Pi, pas dans un fichier. Ensuite vous choisissez par compte **L’utiliser dans Courriel** et **L’utiliser dans Agenda**.
+
+Mot de passe changé ? Cliquez sur **Nouveau mot de passe…**. Supprimer un compte l’enlève de ce Pi ; votre courrier et vos rendez-vous restent chez le fournisseur.
+
+Microsoft (Outlook, Hotmail) n’y est pas : Microsoft exige une connexion que Courriel n’a pas. Lisez ce courrier dans le navigateur. Les contacts et les fichiers d’un compte ne sont pas utilisés.
+
 ## Accès de l’extérieur
 <!-- pages: access -->
 - **SSH** et **VNC** : utiliser ce Pi depuis un autre ordinateur, en terminal ou avec tout le bureau.

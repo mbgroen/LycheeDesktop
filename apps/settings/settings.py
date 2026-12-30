@@ -34,6 +34,7 @@ sys.path.insert(0, str(HERE.parent / "common"))   # shared with Pi Lab
 import screens   # noqa: E402
 import themes   # noqa: E402
 from accessibility import Accessibility   # noqa: E402
+from accounts import Accounts   # noqa: E402
 from advanced import Advanced   # noqa: E402
 from tweaks import Tweaks   # noqa: E402
 from hardware import computer   # noqa: E402
@@ -2094,7 +2095,7 @@ def main():
         "accessibility": Accessibility(), "input": Input(), "shortcuts": Shortcuts(), "printers": Printers(), "lock": Lock(), "notifications": Notifications(),
         "formats": Formats(), "performance": Performance(), "tweaks": Tweaks(), "advanced": Advanced(), "boot": Boot(), "about": About(), "network": network, "wifi": wifi, "users": Users(),
         "sound": Sound(), "bluetooth": BluetoothDevices(),
-        "defaults": DefaultApps(), "sharing": Sharing(), "firewall": Firewall(), "vpn": Vpn(),
+        "defaults": DefaultApps(), "sharing": Sharing(), "firewall": Firewall(), "vpn": Vpn(), "accounts": Accounts(),
         "computer": Computer(), "pageList": PAGE_LIST, "startPage": start, "startPart": start_part(sys.argv),
     })
     return run_app(app, engine)

@@ -74,6 +74,21 @@ Ladda ner leverantörens fil (WireGuard, `.conf`, eller OpenVPN, `.ovpn`) och kl
 - Med OpenVPN väljer du om all trafik går genom, eller bara trafiken till VPN:ets nätverk.
 - Det du slagit på i **Fjärråtkomst** går att nå via VPN:et. Brandväggen stoppar resten.
 
+## Onlinekonton
+<!-- pages: accounts -->
+Logga in en gång, så använder **E-post** och **Kalender** kontot. Välj sort under **Lägg till ett konto**:
+
+- **Google**: du loggar in i webbläsaren. Inställningar ser aldrig ditt lösenord.
+- **iCloud**: e-post och kalender tillsammans, med ett appspecifikt lösenord. Skapa det på account.apple.com under Inloggning och säkerhet. Lösenordet till ditt Apple-konto fungerar inte.
+- **Nextcloud**: kalendrarna, med ett applösenord från Inställningar → Säkerhet i din Nextcloud.
+- **Annan e-post** och **Annan kalender**: alla leverantörer med IMAP eller CalDAV. E-postservrarna hittas av sig själva; för det skickas bara delen efter @ till Thunderbirds lista. Hittas de inte? Använd **Servrar för hand…**.
+
+Lösenordet provas först, och bara över en säker anslutning. Det finns i nyckelringen på den här Pi:n, inte i en fil. Sedan väljer du för varje konto **Använd det i E-post** och **Använd det i Kalender**.
+
+Bytt lösenord? Klicka på **Nytt lösenord…**. Att ta bort ett konto tar bort det från den här Pi:n; e-post och möten finns kvar hos leverantören.
+
+Microsoft (Outlook, Hotmail) finns inte med: Microsoft kräver en inloggning som E-post inte har. Läs den e-posten i webbläsaren. Ett kontos kontakter och filer används inte.
+
 ## Åtkomst utifrån
 <!-- pages: access -->
 - **SSH** och **VNC**: använd Pi:n från en annan dator, i terminal eller med hela skrivbordet.

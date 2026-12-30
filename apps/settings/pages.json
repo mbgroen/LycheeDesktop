@@ -15,6 +15,9 @@
       {"key": "vpn", "file": "VpnPage.qml", "name": "VPN",
         "words": "wireguard openvpn tunnel privacy",
         "icon": "M12 3l7.5 2.5V11c0 4.7-3.1 8.3-7.5 10-4.4-1.7-7.5-5.3-7.5-10V5.5zM12 10.5v3.5"},
+      {"key": "accounts", "file": "AccountsPage.qml", "label": "Online accounts",
+        "words": "mail email calendar google gmail icloud nextcloud imap caldav agenda sign in",
+        "icon": "M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM3.5 7l8.5 6.5L20.5 7"},
       {"key": "access", "file": "Access.qml", "label": "Access from outside",
         "words": "ssh vnc raspberry pi connect remote desktop share folder samba smb mac windows file sharing",
         "parts": [

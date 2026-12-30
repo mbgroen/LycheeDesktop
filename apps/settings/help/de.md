@@ -74,6 +74,21 @@ Laden Sie die Datei Ihres Anbieters herunter (WireGuard, `.conf`, oder OpenVPN, 
 - Bei OpenVPN wählen Sie, ob der gesamte Verkehr hindurchgeht oder nur der für das VPN-Netzwerk.
 - Was Sie unter **Fernzugriff** eingeschaltet haben, ist auch über das VPN erreichbar. Den Rest hält die Firewall an.
 
+## Online-Konten
+<!-- pages: accounts -->
+Melden Sie sich einmal an, und **Mail** und **Kalender** verwenden das Konto. Wählen Sie die Art unter **Konto hinzufügen**:
+
+- **Google**: Sie melden sich im Browser an. Die Einstellungen sehen Ihr Passwort nie.
+- **iCloud**: Mail und Kalender zusammen, mit einem app-spezifischen Passwort. Erstellen Sie es auf account.apple.com unter Anmeldung und Sicherheit. Das Passwort Ihres Apple Accounts funktioniert nicht.
+- **Nextcloud**: die Kalender, mit einem App-Passwort aus Einstellungen → Sicherheit in Ihrer Nextcloud.
+- **Andere Mail** und **Anderer Kalender**: jeder Anbieter mit IMAP oder CalDAV. Die Mailserver werden von selbst gefunden; dafür geht nur der Teil nach dem @ an die Liste von Thunderbird. Nicht gefunden? Nehmen Sie **Server von Hand…**.
+
+Das Passwort wird zuerst ausprobiert, und nur über eine sichere Verbindung. Es liegt im Schlüsselbund dieses Pi, nicht in einer Datei. Danach wählen Sie je Konto **In Mail verwenden** und **In Kalender verwenden**.
+
+Passwort geändert? Klicken Sie auf **Neues Passwort…**. Ein Konto zu entfernen nimmt es nur von diesem Pi; Mail und Termine bleiben beim Anbieter.
+
+Microsoft (Outlook, Hotmail) ist nicht dabei: Microsoft verlangt eine Anmeldung, die Mail nicht hat. Lesen Sie diese Mail im Browser. Kontakte und Dateien eines Kontos werden nicht verwendet.
+
 ## Zugriff von außen
 <!-- pages: access -->
 - **SSH** und **VNC**: diesen Pi von einem anderen Computer aus benutzen, mit Terminal oder dem ganzen Desktop.

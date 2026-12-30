@@ -74,6 +74,21 @@ Scarica il file del provider (WireGuard, `.conf`, o OpenVPN, `.ovpn`) e clicca *
 - Con OpenVPN scegli se tutto il traffico vi passa o solo quello della rete della VPN.
 - Ciò che hai attivato in **Accesso remoto** si raggiunge anche dalla VPN. Il firewall ferma il resto.
 
+## Account online
+<!-- pages: accounts -->
+Accedi una volta, e **Posta** e **Calendario** usano l’account. Scegli il tipo in **Aggiungi un account**:
+
+- **Google**: accedi nel browser. Le Impostazioni non vedono mai la tua password.
+- **iCloud**: posta e calendario insieme, con una password specifica per le app. Creala su account.apple.com, in Accesso e sicurezza. Quella del tuo account Apple non funziona.
+- **Nextcloud**: i calendari, con una password per app da Impostazioni → Sicurezza nel tuo Nextcloud.
+- **Altra posta** e **Altro calendario**: ogni fornitore con IMAP o CalDAV. I server di posta si trovano da soli; per questo solo la parte dopo la @ va all’elenco di Thunderbird. Non trovati? Usa **Server a mano…**.
+
+La password viene prima provata, e solo su una connessione sicura. Sta nel portachiavi di questo Pi, non in un file. Poi scegli per ogni account **Usalo in Posta** e **Usalo in Calendario**.
+
+Password cambiata? Clicca **Nuova password…**. Rimuovere un account lo toglie da questo Pi; posta e appuntamenti restano dal fornitore.
+
+Microsoft (Outlook, Hotmail) non c’è: Microsoft vuole un accesso che Posta non ha. Leggi quella posta nel browser. Contatti e file di un account non vengono usati.
+
 ## Accesso dall’esterno
 <!-- pages: access -->
 - **SSH** e **VNC**: usare questo Pi da un altro computer, con terminale o con tutto il desktop.

@@ -63,7 +63,7 @@ Depends: lychee-pi (= @VERSION@),
  nemo,
  nemo-fileroller,
  cinnamon-l10n
-Provides: gnome-disk-utility, yelp, inxi
+Provides: gnome-disk-utility, yelp, inxi, gnome-online-accounts-gtk, evolution-ews-core
 Breaks: lychee-pi (<< 1.21.0~~)
 Replaces: lychee-pi (<< 1.21.0~~)
 Recommends: gstreamer1.0-libav,
@@ -76,6 +76,7 @@ Recommends: gstreamer1.0-libav,
  ipp-usb,
  geary,
  gnome-calendar,
+ gnome-online-accounts,
  wvkbd,
  lychee-apps
 Suggests: network-manager-openvpn,
