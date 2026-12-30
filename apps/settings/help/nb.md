@@ -74,6 +74,21 @@ Last ned filen fra leverandøren (WireGuard, `.conf`, eller OpenVPN, `.ovpn`) og
 - Med OpenVPN velger du om all trafikk skal gjennom, eller bare trafikken til VPN-ets nettverk.
 - Det du slo på i **Fjerntilgang** kan fortsatt nås via VPN-et. Brannmuren holder resten ute.
 
+## Nettkontoer
+<!-- pages: accounts -->
+Logg inn én gang, så bruker **E-post** og **Kalender** kontoen. Velg slag under **Legg til en konto**:
+
+- **Google**: du logger inn i nettleseren. Innstillinger ser aldri passordet ditt.
+- **iCloud**: e-post og kalender sammen, med et appspesifikt passord. Lag det på account.apple.com under Pålogging og sikkerhet. Passordet til Apple-kontoen virker ikke.
+- **Nextcloud**: kalenderne, med et app-passord fra Innstillinger → Sikkerhet i Nextcloud.
+- **Annen e-post** og **Annen kalender**: enhver leverandør med IMAP eller CalDAV. E-postserverne finnes av seg selv; til det sendes bare delen etter @ til Thunderbirds liste. Ikke funnet? Bruk **Servere for hånd…**.
+
+Passordet prøves først, og bare over en sikker forbindelse. Det ligger i nøkkelringen på denne Pi-en, ikke i en fil. For en konto med begge deler kan du velge **Bruk den i E-post** og **Bruk den i Kalender**.
+
+Byttet passord? Klikk på **Nytt passord…**. Å fjerne en konto tar den bort fra denne Pi-en; e-post og avtaler blir hos leverandøren.
+
+Microsoft (Outlook, Hotmail) er ikke med: Microsoft krever en innlogging som E-post ikke har. Les den e-posten i nettleseren. Kontakter og filer fra en konto brukes ikke.
+
 ## Tilgang utenfra
 <!-- pages: access -->
 - **SSH** og **VNC**: bruk Pi-en fra en annen datamaskin, i en terminal eller med hele skrivebordet.

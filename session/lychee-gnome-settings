@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Mail (Geary) and Calendar have a button for online accounts, which asks for GNOME Settings over D-Bus
+(org.gnome.Settings, "launch-panel"), and so does the notice that an account wants a new password.
+In Lychee there is no GNOME Settings: this answers in its place and opens Settings → Online accounts.
+
+    lychee-gnome-settings --register   at the start of the session: tells D-Bus to start this when asked
+    lychee-gnome-settings              started by D-Bus; stops again after a few seconds
+
+It is registered in the runtime folder of the session only, so GNOME Settings, when it is installed,
+keeps its own file and works as always in another desktop.
+"""
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+from gi.repository import Gio, GLib
+
+NAME, PATH = "org.gnome.Settings", "/org/gnome/Settings"
+HERE = Path(__file__).resolve()
+PAGES = {"online-accounts": "accounts", "notifications": "notifications"}      # the only ones asked for by apps of ours
+XML = """<node>
+  <interface name="org.gtk.Actions"><method name="Activate">
+    <arg type="s" direction="in"/><arg type="av" direction="in"/><arg type="a{sv}" direction="in"/></method></interface>
+  <interface name="org.freedesktop.Application">
+    <method name="Activate"><arg type="a{sv}" direction="in"/></method>
+    <method name="ActivateAction"><arg type="s" direction="in"/><arg type="av" direction="in"/><arg type="a{sv}" direction="in"/></method>
+  </interface></node>"""
+
+
+def register():
+    folder = Path(os.environ["XDG_RUNTIME_DIR"], "dbus-1/services")
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / (NAME + ".service")).write_text(f'[D-BUS Service]\nName={NAME}\nExec={sys.executable} "{HERE}"\n')
+    Gio.bus_get_sync(Gio.BusType.SESSION).call_sync("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", "ReloadConfig",
+                                                    None, None, Gio.DBusCallFlags.NONE, 5000, None)
+
+
+def asked(_bus, _sender, _path, _interface, method, params, invocation):
+    page = ""
+    values = params.unpack()
+    if len(values) == 3 and values[0] == "launch-panel" and values[1] and isinstance(values[1][0], tuple):
+        page = PAGES.get(values[1][0][0], "")
+    invocation.return_value(None)
+    subprocess.Popen([sys.executable, str(HERE.parent.parent / "apps/settings/settings.py"), *(["--" + page] if page else [])], start_new_session=True)
+
+
+def serve():
+    loop = GLib.MainLoop()
+    bus = Gio.bus_get_sync(Gio.BusType.SESSION)
+    for interface in Gio.DBusNodeInfo.new_for_xml(XML).interfaces:
+        bus.register_object(PATH, interface, asked, None, None)
+    Gio.bus_own_name_on_connection(bus, NAME, Gio.BusNameOwnerFlags.NONE, None, lambda *_a: loop.quit())
+    GLib.timeout_add_seconds(5, loop.quit)
+    loop.run()
+
+
+if __name__ == "__main__":
+    register() if sys.argv[1:] == ["--register"] else serve()

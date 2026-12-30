@@ -74,6 +74,21 @@ Pobierz plik od dostawcy (WireGuard, `.conf`, lub OpenVPN, `.ovpn`) i kliknij **
 - W OpenVPN wybierasz, czy idzie przez niego cały ruch, czy tylko do sieci VPN.
 - To, co włączono w **Dostępie zdalnym**, jest dostępne przez VPN. Resztę zatrzymuje zapora.
 
+## Konta online
+<!-- pages: accounts -->
+Zaloguj się raz, a **Poczta** i **Kalendarz** będą korzystać z konta. Wybierz rodzaj w **Dodaj konto**:
+
+- **Google**: logujesz się w przeglądarce. Ustawienia nigdy nie widzą hasła.
+- **iCloud**: poczta i kalendarz razem, z hasłem dla aplikacji. Utwórz je na account.apple.com, w części Logowanie się i bezpieczeństwo. Hasło do konta Apple nie działa.
+- **Nextcloud**: kalendarze, z hasłem aplikacji z Ustawienia → Bezpieczeństwo w twoim Nextcloud.
+- **Inna poczta** i **Inny kalendarz**: każdy dostawca z IMAP lub CalDAV. Serwery poczty znajdują się same; do tego tylko część po @ trafia do listy Thunderbirda. Nie znaleziono? Użyj **Serwery ręcznie…**.
+
+Hasło jest najpierw sprawdzane, i tylko przez bezpieczne połączenie. Jest w bazie kluczy tego Pi, nie w pliku. Dla konta z jednym i drugim możesz wybrać **Używaj w Poczcie** i **Używaj w Kalendarzu**.
+
+Zmienione hasło? Kliknij **Nowe hasło…**. Usunięcie konta usuwa je z tego Pi; poczta i spotkania zostają u dostawcy.
+
+Microsoftu (Outlook, Hotmail) nie ma: Microsoft wymaga logowania, którego Poczta nie ma. Czytaj tę pocztę w przeglądarce. Kontakty i pliki konta nie są używane.
+
 ## Dostęp z zewnątrz
 <!-- pages: access -->
 - **SSH** i **VNC**: używaj tego Pi z innego komputera, w terminalu lub z całym pulpitem.

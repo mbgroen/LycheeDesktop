@@ -74,6 +74,21 @@ Baixe o arquivo do fornecedor (WireGuard, `.conf`, ou OpenVPN, `.ovpn`) e clique
 - Com OpenVPN escolhe se todo o tráfego passa por ela ou só o da rede da VPN.
 - O que ligou em **Acesso remoto** também é acessível pela VPN. A firewall bloqueia o resto.
 
+## Contas online
+<!-- pages: accounts -->
+Entre uma vez, e o **E-mail** e o **Calendário** usam a conta. Escolha o tipo em **Adicionar uma conta**:
+
+- **Google**: você entra no navegador. As Configurações nunca veem sua senha.
+- **iCloud**: e-mail e calendário juntos, com uma senha específica de app. Crie-a em account.apple.com, em Início de Sessão e Segurança. A da sua Conta Apple não funciona.
+- **Nextcloud**: os calendários, com uma senha de aplicativo de Configurações → Segurança no seu Nextcloud.
+- **Outro e-mail** e **Outro calendário**: qualquer provedor com IMAP ou CalDAV. Os servidores de e-mail são encontrados sozinhos; para isso só a parte depois do @ vai para a lista do Thunderbird. Não encontrados? Use **Servidores à mão…**.
+
+A senha é testada primeiro, e só por uma conexão segura. Ela fica no chaveiro deste Pi, não em um arquivo. Em uma conta com os dois você pode escolher **Usar no E-mail** e **Usar no Calendário**.
+
+Mudou a senha? Clique em **Nova senha…**. Remover uma conta a tira deste Pi; seus e-mails e compromissos ficam no provedor.
+
+A Microsoft (Outlook, Hotmail) não está: ela pede um login que o E-mail não tem. Leia esses e-mails no navegador. Os contatos e arquivos de uma conta não são usados.
+
 ## Acesso de fora
 <!-- pages: access -->
 - **SSH** e **VNC**: usar este Pi a partir de outro computador, com terminal ou com todo a área de trabalho.

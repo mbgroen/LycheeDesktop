@@ -74,6 +74,21 @@ Transfira o ficheiro do fornecedor (WireGuard, `.conf`, ou OpenVPN, `.ovpn`) e c
 - Com OpenVPN escolhe se todo o tráfego passa por ela ou só o da rede da VPN.
 - O que ligou em **Acesso remoto** também é acessível pela VPN. A firewall bloqueia o resto.
 
+## Contas online
+<!-- pages: accounts -->
+Inicie sessão uma vez, e o **Correio** e o **Calendário** usam a conta. Escolha o tipo em **Adicionar uma conta**:
+
+- **Google**: inicia sessão no navegador. As Definições nunca veem a sua palavra-passe.
+- **iCloud**: correio e calendário juntos, com uma palavra-passe específica da app. Crie-a em account.apple.com, em Início de sessão e segurança. A da sua conta Apple não funciona.
+- **Nextcloud**: os calendários, com uma palavra-passe de aplicação de Definições → Segurança no seu Nextcloud.
+- **Outro correio** e **Outro calendário**: qualquer fornecedor com IMAP ou CalDAV. Os servidores de correio são encontrados sozinhos; para isso só a parte depois do @ vai para a lista do Thunderbird. Não encontrados? Use **Servidores à mão…**.
+
+A palavra-passe é primeiro experimentada, e só por uma ligação segura. Fica no porta-chaves deste Pi, não num ficheiro. Numa conta com ambos pode escolher **Usar no Correio** e **Usar no Calendário**.
+
+Mudou a palavra-passe? Clique em **Nova palavra-passe…**. Remover uma conta tira-a deste Pi; o correio e os compromissos ficam no fornecedor.
+
+A Microsoft (Outlook, Hotmail) não está: pede um início de sessão que o Correio não tem. Leia esse correio no navegador. Os contactos e ficheiros de uma conta não são usados.
+
 ## Acesso do exterior
 <!-- pages: access -->
 - **SSH** e **VNC**: usar este Pi a partir de outro computador, com terminal ou com todo o ambiente de trabalho.

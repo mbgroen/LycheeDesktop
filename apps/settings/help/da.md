@@ -74,6 +74,21 @@ Hent udbyderens fil (WireGuard, `.conf`, eller OpenVPN, `.ovpn`), og klik på **
 - Med OpenVPN vælger du, om al trafik skal gennem, eller kun trafikken til VPN'ets netværk.
 - Det, du har slået til i **Fjernadgang**, kan nås via VPN'et. Firewallen holder resten ude.
 
+## Onlinekonti
+<!-- pages: accounts -->
+Log ind én gang, så bruger **Mail** og **Kalender** kontoen. Vælg slags under **Tilføj en konto**:
+
+- **Google**: du logger ind i din browser. Indstillinger ser aldrig din adgangskode.
+- **iCloud**: mail og kalender sammen, med en appspecifik adgangskode. Lav den på account.apple.com under Login og sikkerhed. Adgangskoden til din Apple-konto virker ikke.
+- **Nextcloud**: kalenderne, med en app-adgangskode fra Indstillinger → Sikkerhed i din Nextcloud.
+- **Anden mail** og **Anden kalender**: enhver udbyder med IMAP eller CalDAV. Mailserverne findes af sig selv; til det sendes kun delen efter @ til Thunderbirds liste. Ikke fundet? Brug **Servere i hånden…**.
+
+Adgangskoden prøves først, og kun over en sikker forbindelse. Den ligger i nøgleringen på denne Pi, ikke i en fil. For en konto med begge dele kan du vælge **Brug den i Mail** og **Brug den i Kalender**.
+
+Skiftet adgangskode? Klik på **Ny adgangskode…**. At fjerne en konto tager den af denne Pi; mail og aftaler bliver hos udbyderen.
+
+Microsoft (Outlook, Hotmail) er ikke med: Microsoft kræver et login, som Mail ikke har. Læs den mail i browseren. En kontos kontakter og filer bruges ikke.
+
 ## Adgang udefra
 <!-- pages: access -->
 - **SSH** og **VNC**: brug Pi'en fra en anden computer, i en terminal eller med hele skrivebordet.

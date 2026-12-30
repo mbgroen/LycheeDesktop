@@ -201,6 +201,8 @@ fresh() {
     echo "$new" | grep -qx gnome-disk-utility && no "a new install brings GNOME Disks along" || ok "a new install leaves out GNOME Disks"
     echo "$new" | grep -qx yelp && no "a new install brings the help of GNOME along" || ok "a new install leaves out the help of GNOME"
     echo "$new" | grep -qx inxi && no "a new install brings inxi along" || ok "a new install leaves out inxi"
+    echo "$new" | grep -Eqx "gnome-control-center|gnome-online-accounts-gtk|evolution-ews-core" && no "a new install brings the settings of GNOME or Exchange along" || ok "a new install leaves out the settings of GNOME and Exchange"
+    echo "$new" | grep -qx gnome-online-accounts && ok "a new install brings GNOME Online Accounts" || no "a new install does not bring GNOME Online Accounts"
     [ -z "$missing" ] && ok "a new install brings lychee-pi, Files, the basic apps and the Pi's packages" || no "a new install does not bring:$missing"
 }
 

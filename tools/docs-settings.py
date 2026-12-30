@@ -250,6 +250,16 @@ class PretendVpn(settings.Vpn):
         self.changed.emit()
 
 
+class PretendAccounts(settings.Accounts):
+    def refresh(self):
+        def one(name, service, kind, mail, calendar):
+            return {"key": name + kind, "name": name, "service": service, "kind": kind, "attention": False, "hasMail": mail, "hasCalendar": calendar,
+                    "mail": mail, "calendar": calendar, "password": kind != "google", "parts": []}
+        self._there = True
+        self._list = [one("robin@example.com", "iCloud", "icloud", True, True), one("robin@cloud.example.com", "Nextcloud", "nextcloud", False, True)]
+        self.changed.emit()
+
+
 class PretendPerformance(settings.Performance):
     def refresh(self):
         self._state = {"pi5": True, "usbUnlimited": True, "fan": False, "fanGpio": 14, "fanTemp": 80, "temp": 48,
@@ -262,7 +272,7 @@ class PretendPerformance(settings.Performance):
 
 settings.Performance = PretendPerformance
 settings.Network, settings.Wifi, settings.Printers, settings.Users = PretendNetwork, PretendWifi, PretendPrinters, PretendUsers
-settings.Sharing, settings.Firewall, settings.Vpn = PretendSharing, PretendFirewall, PretendVpn
+settings.Sharing, settings.Firewall, settings.Vpn, settings.Accounts = PretendSharing, PretendFirewall, PretendVpn, PretendAccounts
 if to_end:
     from PySide6.QtCore import QTimer
     from PySide6.QtQuick import QQuickItem
