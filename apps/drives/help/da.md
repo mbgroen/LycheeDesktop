@@ -4,7 +4,7 @@
 <!-- pages: drives -->
 Til venstre står Pi'ens drev. **Tilsluttede drev** er de USB-drev, stik og hukommelseskort, du kan tage ud eller formatere. **I denne Pi** står de drev, der er indbygget eller bruges af systemet. Et indbygget drev, som systemet ikke bruger, kan også åbnes, omdøbes og formateres; du kan blive bedt om adgangskoden, og det kan ikke skubbes ud. Et drev, systemet bruger, kan du kun se på.
 
-Til højre, øverst, ser du den ledige plads med knapperne **Åbn**, **Omdøb…**, **Skub ud** og **Formater…**. Har et drev mere end én del, har hver del sin egen linje. **Detaljer** viser det tekniske: model, enhed, filsystem, mappe og hvordan disken er delt.
+Til højre, øverst, ser du den ledige plads med knapperne **Åbn**, **Omdøb…**, **Skub ud**, **Kontrollér** og **Formater…**. Har et drev mere end én del, har hver del sin egen linje. **Detaljer** viser det tekniske: model, enhed, filsystem, mappe og hvordan disken er delt.
 
 - **Åbn** viser filerne.
 - **Skub ud** skriver de sidste filer, så du trygt kan tage drevet ud. Gør altid det først.
@@ -14,6 +14,14 @@ Til højre, øverst, ser du den ledige plads med knapperne **Åbn**, **Omdøb…
 **Omdøb…** giver et drev et andet navn. Filerne bliver liggende. Drevet lukkes et øjeblik, så luk først filer, der er åbne på det.
 
 Et navn kan have 11 tegn med FAT32 og exFAT, og 16 med ext4; med FAT32 står det altid med store bogstaver.
+
+## Kontrollere og reparere
+**Kontrollér** leder efter fejl på et drev, for eksempel når filer ikke længere kan åbnes, eller når drevet er taget ud uden at blive skubbet ud. Intet på drevet ændres. Det lukkes et øjeblik, så luk først filer, der er åbne på det. Et stort drev kan tage mange minutter.
+
+Er der fejl, kan du vælge **Reparer…**. Det ændrer drevet, og beskadigede filer kan gå tabt: Kopiér først dine filer til et andet drev, hvis du stadig kan åbne dem.
+
+- **exFAT**, **FAT32** og **ext4** kan kontrolleres og repareres.
+- **NTFS** hører til Windows: Kun Windows kan kontrollere det ordentligt.
 
 ## Formatere
 **Formater…** gør et drev tomt og klar til brug. **Det sletter alt på hele drevet** og kan ikke fortrydes, så se først på mærket, størrelsen og navnene.

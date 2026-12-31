@@ -4,7 +4,7 @@
 <!-- pages: drives -->
 À esquerda estão os discos deste Pi. **Unidades ligadas** são os discos USB, pens e cartões de memória que pode retirar ou formatar. **Neste Pi** estão os discos internos ou que o sistema usa. Um disco interno que o sistema não usa também pode ser aberto, mudado de nome e formatado; pode ser pedida a sua palavra-passe e não se pode ejetar. Um disco que o sistema usa só pode ser visto.
 
-À direita, em cima, vê o espaço livre, com os botões **Abrir**, **Mudar o nome…**, **Ejetar** e **Formatar…**. Quando a unidade tem mais do que uma parte, cada uma tem a sua linha. **Detalhes** mostra a parte técnica: o modelo, o dispositivo, o sistema de ficheiros, a pasta e a divisão do disco.
+À direita, em cima, vê o espaço livre, com os botões **Abrir**, **Mudar o nome…**, **Ejetar**, **Verificar** e **Formatar…**. Quando a unidade tem mais do que uma parte, cada uma tem a sua linha. **Detalhes** mostra a parte técnica: o modelo, o dispositivo, o sistema de ficheiros, a pasta e a divisão do disco.
 
 - **Abrir** mostra os ficheiros.
 - **Ejetar** escreve os últimos ficheiros, para poder retirar a unidade em segurança. Faça-o sempre primeiro.
@@ -14,6 +14,14 @@
 **Mudar o nome…** dá outro nome a uma unidade. Os ficheiros ficam. A unidade é fechada por um momento, por isso feche primeiro os ficheiros abertos nela.
 
 Um nome pode ter 11 caracteres com FAT32 e exFAT, e 16 com ext4; com FAT32 fica sempre em maiúsculas.
+
+## Verificar e reparar
+**Verificar** procura erros numa unidade, por exemplo quando os ficheiros já não abrem ou quando foi retirada sem a ejetar. Nada muda na unidade. É fechada por um momento, por isso feche primeiro os ficheiros abertos nela. Uma unidade grande pode demorar muitos minutos.
+
+Se houver erros, pode escolher **Reparar…**. Isso já altera a unidade, e os ficheiros danificados podem perder-se: copie primeiro os seus ficheiros para outra unidade, se ainda os conseguir abrir.
+
+- **exFAT**, **FAT32** e **ext4** podem ser verificados e reparados.
+- O **NTFS** é do Windows: só o Windows o consegue verificar bem.
 
 ## Formatar
 **Formatar…** deixa uma unidade vazia e pronta a usar. **Isto apaga tudo na unidade inteira** e não se pode anular, por isso veja primeiro a marca, o tamanho e os nomes.

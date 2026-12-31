@@ -94,11 +94,15 @@ Internet radio, the music in your Music folder and the music on media servers in
 
 ### Drives
 
-Every disk, USB drive, stick and memory card of the Pi, by the name you gave it, with how much space is free; the technical things (device, file system, partitions) are under **Details**. Open, eject, rename or format the drives you plug in; renaming keeps your files, and formatting first shows the maker, the size and what is on the drive. A second disk built into the Pi can be opened, renamed and formatted too, after your password. The disks the computer itself uses can only be looked at. Disks that keep an eye on themselves (SMART) also tell their health.
+Every disk, USB drive, stick and memory card of the Pi, by the name you gave it, with how much space is free; the technical things (device, file system, partitions) are under **Details**. Open, eject, rename, check or format the drives you plug in; renaming keeps your files, and formatting first shows the maker, the size and what is on the drive. **Check** looks for errors without changing anything, and when there are any the drive can be repaired, after a question (exFAT, FAT32 and ext4; for NTFS you need Windows). A second disk built into the Pi can be opened, renamed and formatted too, after your password. The disks the computer itself uses can only be looked at. Disks that keep an eye on themselves (SMART) also tell their health.
 
 | A drive | Formatting |
 |---|---|
 | ![Drives](docs/screenshots/drives.png) | ![Drives: formatting](docs/screenshots/drives-format.png) |
+
+| Checking and repairing | |
+|---|---|
+| ![Drives: checking and repairing](docs/screenshots/drives-check.png) | |
 
 ### Camera Studio
 

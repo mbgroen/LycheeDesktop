@@ -4,7 +4,7 @@
 <!-- pages: drives -->
 A la izquierda están los discos de esta Pi. **Unidades conectadas** son los discos USB, memorias y tarjetas que puedes sacar o formatear. **En esta Pi** están los discos integrados o que usa el sistema. Un disco integrado que el sistema no usa también se puede abrir, renombrar y formatear; puede que se te pida la contraseña y no se puede expulsar. Un disco que usa el sistema solo se puede mirar.
 
-A la derecha, arriba, ves el espacio libre, con los botones **Abrir**, **Cambiar nombre…**, **Expulsar** y **Formatear…**. Si la unidad tiene varias partes, cada una tiene su propia línea. **Detalles** muestra lo técnico: el modelo, el dispositivo, el sistema de archivos, la carpeta y cómo está dividido el disco.
+A la derecha, arriba, ves el espacio libre, con los botones **Abrir**, **Cambiar nombre…**, **Expulsar**, **Comprobar** y **Formatear…**. Si la unidad tiene varias partes, cada una tiene su propia línea. **Detalles** muestra lo técnico: el modelo, el dispositivo, el sistema de archivos, la carpeta y cómo está dividido el disco.
 
 - **Abrir** muestra los archivos.
 - **Expulsar** escribe los últimos archivos para que puedas sacar la unidad sin peligro. Hazlo siempre antes.
@@ -14,6 +14,14 @@ A la derecha, arriba, ves el espacio libre, con los botones **Abrir**, **Cambiar
 **Cambiar nombre…** da otro nombre a una unidad. Los archivos se quedan. La unidad se cierra un momento, así que cierra antes los archivos que tengas abiertos en ella.
 
 Un nombre puede tener 11 caracteres con FAT32 y exFAT, y 16 con ext4; con FAT32 va siempre en mayúsculas.
+
+## Comprobar y reparar
+**Comprobar** busca errores en una unidad, por ejemplo cuando ya no se abren los archivos o cuando se ha sacado sin expulsarla. Nada cambia en la unidad. Se cierra un momento, así que cierra antes los archivos que tengas abiertos en ella. Con una unidad grande puede tardar muchos minutos.
+
+Si hay errores, puedes elegir **Reparar…**. Eso sí cambia la unidad, y los archivos dañados pueden perderse: copia antes tus archivos a otra unidad, si aún puedes abrirlos.
+
+- **exFAT**, **FAT32** y **ext4** se pueden comprobar y reparar.
+- **NTFS** es de Windows: solo Windows puede comprobarlo bien.
 
 ## Formatear
 **Formatear…** deja una unidad vacía y lista para usar. **Esto borra todo lo que hay en la unidad entera** y no se puede deshacer, así que mira antes la marca, el tamaño y los nombres.

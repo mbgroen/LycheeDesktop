@@ -4,7 +4,7 @@
 <!-- pages: drives -->
 Links stehen die Datenträger dieses Pi. **Angeschlossene Laufwerke** sind die USB-Festplatten, Sticks und Speicherkarten, die Sie entfernen oder formatieren können. **In diesem Pi** stehen die Datenträger, die eingebaut sind oder die das System verwendet. Eine eingebaute Festplatte, die das System nicht verwendet, lässt sich ebenfalls öffnen, umbenennen und formatieren; eventuell wird nach Ihrem Passwort gefragt, und auswerfen lässt sie sich nicht. Einen Datenträger, den das System verwendet, können Sie nur ansehen.
 
-Rechts oben sehen Sie, wie viel Platz frei ist, mit den Knöpfen **Öffnen**, **Umbenennen…**, **Auswerfen** und **Formatieren…**. Liegt mehr als eines auf einem Laufwerk, hat jeder Teil eine eigene Zeile. **Details** zeigt das Technische: Modell, Gerät, Dateisystem, Ordner und die Aufteilung des Datenträgers.
+Rechts oben sehen Sie, wie viel Platz frei ist, mit den Knöpfen **Öffnen**, **Umbenennen…**, **Auswerfen**, **Prüfen** und **Formatieren…**. Liegt mehr als eines auf einem Laufwerk, hat jeder Teil eine eigene Zeile. **Details** zeigt das Technische: Modell, Gerät, Dateisystem, Ordner und die Aufteilung des Datenträgers.
 
 - **Öffnen** zeigt die Dateien.
 - **Auswerfen** schreibt die letzten Dateien, sodass Sie das Laufwerk sicher abziehen können. Tun Sie das immer zuerst.
@@ -14,6 +14,14 @@ Rechts oben sehen Sie, wie viel Platz frei ist, mit den Knöpfen **Öffnen**, **
 **Umbenennen…** gibt einem Laufwerk einen anderen Namen. Die Dateien bleiben erhalten. Das Laufwerk wird kurz geschlossen; schließen Sie also zuerst Dateien, die darauf geöffnet sind.
 
 Ein Name kann bei FAT32 und exFAT 11 Zeichen haben, bei ext4 16; bei FAT32 steht er immer in Großbuchstaben.
+
+## Prüfen und reparieren
+**Prüfen** sucht nach Fehlern auf einem Laufwerk, zum Beispiel wenn sich Dateien nicht mehr öffnen lassen oder das Laufwerk ohne Auswerfen abgezogen wurde. Nichts auf dem Laufwerk ändert sich. Es wird kurz geschlossen, schließen Sie also zuerst Dateien, die darauf geöffnet sind. Bei einem großen Laufwerk kann es viele Minuten dauern.
+
+Gibt es Fehler, können Sie **Reparieren…** wählen. Das ändert das Laufwerk, und beschädigte Dateien können verloren gehen: Kopieren Sie Ihre Dateien zuerst auf ein anderes Laufwerk, falls sie sich noch öffnen lassen.
+
+- **exFAT**, **FAT32** und **ext4** lassen sich prüfen und reparieren.
+- **NTFS** gehört zu Windows: Nur Windows kann es richtig prüfen.
 
 ## Formatieren
 **Formatieren…** macht ein Laufwerk leer und bereit zur Verwendung. **Das löscht alles auf dem ganzen Laufwerk** und lässt sich nicht rückgängig machen. Prüfen Sie also zuerst Hersteller, Größe und Namen.

@@ -4,7 +4,7 @@
 <!-- pages: drives -->
 Til venstre står diskene i denne Pi-en. **Tilkoblede disker** er USB-disker, pinner og minnekort som du kan ta ut eller formatere. **I denne Pi-en** står diskene som er innebygd eller brukes av systemet. En innebygd disk som systemet ikke bruker, kan også åpnes, få nytt navn og formateres; du kan bli bedt om passordet, og den kan ikke løses ut. En disk systemet bruker, kan du bare se på.
 
-Til høyre, øverst, ser du ledig plass, med knappene **Åpne**, **Gi nytt navn…**, **Løs ut** og **Formater…**. Har disken mer enn én del, får hver del sin egen linje. **Detaljer** viser det tekniske: modell, enhet, filsystem, mappe og hvordan disken er delt.
+Til høyre, øverst, ser du ledig plass, med knappene **Åpne**, **Gi nytt navn…**, **Løs ut**, **Kontroller** og **Formater…**. Har disken mer enn én del, får hver del sin egen linje. **Detaljer** viser det tekniske: modell, enhet, filsystem, mappe og hvordan disken er delt.
 
 - **Åpne** viser filene.
 - **Løs ut** skriver de siste filene, så du trygt kan ta ut disken. Gjør alltid dette først.
@@ -14,6 +14,14 @@ Til høyre, øverst, ser du ledig plass, med knappene **Åpne**, **Gi nytt navn�
 **Gi nytt navn…** gir en disk et annet navn. Filene blir værende. Disken lukkes et øyeblikk, så lukk først filer som er åpne på den.
 
 Et navn kan ha 11 tegn med FAT32 og exFAT, og 16 med ext4; med FAT32 er det alltid med store bokstaver.
+
+## Kontrollere og reparere
+**Kontroller** leter etter feil på en disk, for eksempel når filer ikke lenger kan åpnes, eller når disken er tatt ut uten å løses ut. Ingenting på disken endres. Den lukkes et øyeblikk, så lukk først filer som er åpne på den. En stor disk kan ta mange minutter.
+
+Er det feil, kan du velge **Reparer…**. Det endrer disken, og skadede filer kan gå tapt: Kopier først filene dine til en annen disk, hvis du fortsatt kan åpne dem.
+
+- **exFAT**, **FAT32** og **ext4** kan kontrolleres og repareres.
+- **NTFS** hører til Windows: Bare Windows kan kontrollere det ordentlig.
 
 ## Formatere
 **Formater…** gjør en disk tom og klar til bruk. **Dette sletter alt på hele disken** og kan ikke angres, så se først på merket, størrelsen og navnene.
