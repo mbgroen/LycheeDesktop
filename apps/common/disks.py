@@ -110,6 +110,9 @@ def drive_problem(code, text=""):
         "toobig": _("The image is bigger than this drive."),
         "ondrive": _("The image is on this drive itself. Copy it to another place first."),
         "stopped": _("Stopped. The drive cannot be used now: write the image again, or format it."),
+        "errors": _("There are errors on it, so its size was not changed. Check the drive first."),
+        "small": _("Its files do not fit in that size. Nothing was changed."),
+        "full": _("This drive cannot have more than four partitions."),
         "unequal": _("The drive does not keep what is written to it. It is probably worn out: use another one."),
         "denied": _("You have no permission to do this."),
     }.get(code) or _("That did not work: %s") % text

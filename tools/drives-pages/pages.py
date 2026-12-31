@@ -1,7 +1,7 @@
 """Uses the app Drives with a pretend mouse and keyboard and pretend disks; run by
 tools/drives-pages-test.sh.
 
-    python3 pages.py <lychee folder> <folder for the pictures> mouse|keys|check|crypt|image|dark|largest|<language>
+    python3 pages.py <lychee folder> <folder for the pictures> mouse|keys|check|crypt|image|parts|dark|largest|<language>
 """
 import os
 import subprocess
@@ -13,7 +13,7 @@ from pathlib import Path
 out, part = sys.argv[2], sys.argv[3]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pretend import DISKS, Pretend, PretendImage, drives   # noqa: E402
-from PySide6.QtCore import QCoreApplication, QEvent, QPointF, Qt   # noqa: E402
+from PySide6.QtCore import QCoreApplication, QEvent, QObject, QPointF, Qt   # noqa: E402
 from PySide6.QtGui import QFocusEvent, QKeyEvent, QMouseEvent   # noqa: E402
 
 started = []
@@ -66,6 +66,14 @@ def walk(app, engine):
 
     def click(name, n=0):
         item = items(name)[n]
+        low = item.mapToScene(QPointF(0, 0)).y() + item.height() - (win.height() - 100)      # a message can lie over the bottom
+        scroll = win.findChild(QObject, "page")
+        high = item.mapToScene(QPointF(0, 0)).y() - 110      # under the title
+        inside = item.mapToScene(QPointF(0, 0)).x() > 330 and scroll and scroll.property("contentY") > 0
+        low = low if low > 0 else high if inside and high < 0 else 0
+        if low and scroll:                   # scrolled into sight, as a person would
+            scroll.setProperty("contentY", scroll.property("contentY") + low)
+            pump(0.2)
         at = item.mapToScene(QPointF(item.width() / 2, item.height() / 2))
         for kind, held in ((QEvent.Type.MouseButtonPress, Qt.MouseButton.LeftButton), (QEvent.Type.MouseButtonRelease, Qt.MouseButton.NoButton)):
             QCoreApplication.sendEvent(win, QMouseEvent(kind, at, win.mapToGlobal(at), Qt.MouseButton.LeftButton, held, Qt.KeyboardModifier.NoModifier))
@@ -361,6 +369,104 @@ def walk(app, engine):
         pump(1.5)
         check("pulled out: the question is gone", (len(items("yesImage")), dict(model.property("image"))), (0, {}))
 
+    def parts():
+        gb = 1024 ** 3
+        sdb = next(d for d in DISKS if d["path"] == "/dev/sdb")
+        pieces = lambda: [i.property("text") for i in items("piece")]
+        did = lambda: [e for e in Pretend.log if e[0] != "look"]
+        def size(text):
+            items("size")[0].forceActiveFocus()
+            items("size")[0].setProperty("text", text)
+            key(K.Key_Return)
+        click("disk-/dev/mmcblk0")
+        check("not for the disk of the system", len(items("partitions")), 0)
+        click("disk-/dev/nvme0n1")
+        check("not for a disk the system uses", len(items("partitions")), 0)
+        click("disk-/dev/sdb")
+        click("partitions")
+        check("the card shows both, and the keyboard is in it", (pieces(), focus(), len(items("format"))), (["Backup", "Photos"], "partsDone", 0))
+        check("the size only of ext4", (len(items("resize")), len(items("remove")), len(items("add"))), (1, 2, 0))
+        # smaller
+        click("resize")
+        idle()
+        check("it looks first, and tells the limits", (items("limits")[0].property("text")[:27], did()), ("From 137.0 GB to 380.0 GB. "[:27], []))
+        check("the question names the partition, the drive and the size",
+              "Change the size of Backup (380.0 GB) on Backup, Photos, Example Portable SSD (500.0 GB)?" in texts(), True)
+        check("the keyboard is on Cancel", focus(), "noPart")
+        click("yesResize")
+        idle()
+        check("the same size: nothing happens", did(), [])
+        size("5")
+        check("too small becomes the smallest", items("size")[0].property("text"), "137.0")
+        size("nonsense")
+        check("nonsense changes nothing", items("size")[0].property("text"), "137.0")
+        size("300")
+        picture("resize")
+        click("yesResize")
+        idle()
+        check("smaller, once", did(), [("resize", "/dev/sdb|1", f"/sdb1|0|{380 * gb}", 300 * gb)])
+        check("the empty space is where it was", (pieces(), said[-1]), (["Backup", "Empty space", "Photos"], "The size is changed."))
+        # a new one
+        click("add")
+        check("all of it is proposed", items("size")[0].property("text"), "80.0")
+        items("sizeSlider")[0].forceActiveFocus()
+        for _ in range(3):
+            key(K.Key_Left)
+        check("the slider with the keyboard", items("size")[0].property("text"), "68.0")
+        size("50")
+        items("partName")[0].forceActiveFocus()
+        write("music")
+        picture("add")
+        click("yesAdd")
+        idle()
+        check("made, once, in that place", (did()[1:], pieces()), ([("add", "/dev/sdb|1", 300 * gb, 50 * gb, "exfat", "music")], ["Backup", "music", "Empty space", "Photos"]))
+        click("add")
+        items("partName")[0].forceActiveFocus()
+        items("partName")[0].setProperty("text", "a/b")
+        click("yesAdd")
+        idle()
+        check("a wrong name: it says so, the form stays", (said[-1][:27], len(items("yesAdd")), len(did())), ("This name cannot be used on", 1, 2))
+        key(K.Key_Escape)
+        check("Escape closes only the form", (len(items("yesAdd")), len(items("partsDone")), focus()), (0, 1, "partsDone"))
+        # removing
+        click("remove", 1)
+        check("the question names it", "Remove music (50.0 GB) from Backup, Photos, music, Example Portable SSD (500.0 GB)?" in texts(), True)
+        check("the keyboard is on Cancel", focus(), "noPart")
+        picture("remove")
+        click("noPart")
+        check("Cancel: nothing", (len(did()), len(items("yesRemove"))), (2, 0))
+        click("remove", 1)
+        Pretend.problem = "busy"
+        click("yesRemove")
+        idle()
+        check("something open: it says so, nothing removed", (said[-1][:18], len(did()), len(pieces())), ("A file or folder o", 2, 4))
+        Pretend.slow = 0.6
+        click("yesRemove")
+        win.close()
+        check("the window stays open while it works", win.isVisible())
+        idle()
+        Pretend.slow = 0
+        check("removed, only that one", (did()[2:], pieces()), ([("remove", "/dev/sdb|1", f"/sdb7|{300 * gb}|{50 * gb}")], ["Backup", "Empty space", "Photos"]))
+        # a partition becomes smaller elsewhere while its form is open
+        click("resize")
+        idle()
+        sdb["children"][0]["size"] -= gb
+        Pretend.changed()
+        pump(1.5)
+        check("divided in another way: the form closes", len(items("yesResize")), 0)
+        # another partition while the question is open
+        click("remove", 1)
+        DISKS[DISKS.index(sdb)] = {**sdb, "children": sdb["children"][:1]}
+        Pretend.changed()
+        pump(1.5)
+        check("the partition is gone: so is its question", len(items("yesRemove")), 0)
+        Pretend.old = "old"
+        Pretend.changed()
+        pump(1.5)
+        check("divided in an old way: nothing to click but Done", (len(items("remove")), len(items("add")), any("The Pi leaves those alone" in t for t in texts())), (0, 0, True))
+        click("disk-/dev/sda")
+        check("another drive: the card is closed", len(items("partsDone")), 0)
+
     def keys():
         for _ in range(12):
             key(K.Key_Tab)
@@ -370,10 +476,10 @@ def walk(app, engine):
         key(K.Key_Down)
         check("Down chooses the next one", (focus(), win.property("device")), ("disk-/dev/sdb", "/dev/sdb"))
         seen = []
-        for _ in range(11):
+        for _ in range(12):
             key(K.Key_Tab)
             seen.append(focus())
-        check("Tab goes along the buttons", [s for s in seen if s], ["plugged", "helpButton", "eject", "check", "image", "format", "rename", "open", "rename", "open", "details"])
+        check("Tab goes along the buttons", [s for s in seen if s], ["plugged", "helpButton", "eject", "check", "image", "partitions", "format", "rename", "open", "rename", "open", "details"])
         for _ in range(20):
             if focus() == "rename":
                 break
@@ -413,6 +519,8 @@ def walk(app, engine):
         crypt()
     elif part == "image":
         image()
+    elif part == "parts":
+        parts()
     else:
         if part == "largest":
             win.setWidth(840)
@@ -444,6 +552,13 @@ def walk(app, engine):
         model._chosen("/home/pi/lychee-desktop-3.17.0-arm64.img.zst")
         idle()
         picture(part + "-image")
+        click("noImage")
+        click("disk-/dev/sdb")
+        click("partitions")
+        picture(part + "-parts")
+        click("resize")
+        idle()
+        picture(part + "-resize")
 
 
 def run(app, engine):

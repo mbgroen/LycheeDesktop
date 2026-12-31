@@ -46,6 +46,15 @@ Yarıda durdurursanız, kalıbı yeniden yazana ya da biçimlendirene dek sürü
 - .img ve .iso ile çalışır; .xz, .zst, .gz, .bz2 veya .zip olarak paketlenmiş olanlarla da.
 - Önceden ad, parola veya Wi-Fi ayarlamak mı istiyorsunuz? Bunu Raspberry Pi Imager yapabilir.
 
+## Sürücüyü bölümlere ayırma
+Bölüm, bir sürücünün kendi başına bir sürücü gibi çalışan parçasıdır. **Bölümler…** sürücünün baştan sona nasıl bölündüğünü gösterir.
+
+- **Yeni bölüm…** boş alanda bir bölüm oluşturur. Ötekiler olduğu gibi kalır.
+- **Kaldır…** sorduktan sonra bir bölümü üzerindeki her şeyle birlikte siler.
+- **Boyutu değiştir…** bir ext4 bölümünü büyütür veya küçültür; dosyalarınız kalır. Yalnızca hemen arkasında boş alan varsa büyüyebilir. Önemli dosyaları önce başka bir sürücüye kopyalayın.
+
+Pi; exFAT, FAT32, NTFS ve şifreli bölümlerin boyutunu değiştiremez. O zaman dosyaları kopyalayın, bölümü kaldırın ve yenisini oluşturun.
+
 ## Diskin sağlığı
 Birçok disk kendini izler (SMART). Disk bir şey bildirirse bunu **Ayrıntılar** altında, **Sağlık** satırında görürsünüz. Yakında bozulabileceğini bildirirse bu en üstte gösterilir: dosyalarınızı hemen başka bir diske kopyalayın, örneğin Yedekleme uygulamasıyla. Bellekler, bellek kartları ve bazı USB kutuları hiçbir şey bildirmez; o zaman böyle bir satır olmaz.
 

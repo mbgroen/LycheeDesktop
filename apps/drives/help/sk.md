@@ -46,6 +46,15 @@ Ak zápis zastavíte v polovici, disk sa nedá použiť, kým obraz nezapíšete
 - Funguje so súbormi .img a .iso, aj zabalenými ako .xz, .zst, .gz, .bz2 alebo .zip.
 - Chcete vopred nastaviť meno, heslo alebo Wi-Fi? To dokáže Raspberry Pi Imager.
 
+## Rozdelenie disku na oddiely
+Oddiel je časť disku, ktorá sa správa ako samostatný disk. **Oddiely…** ukáže, ako je disk rozdelený, od začiatku do konca.
+
+- **Nový oddiel…** vytvorí oddiel vo voľnom mieste. Ostatné ostanú, ako sú.
+- **Odstrániť…** po otázke vymaže jeden oddiel so všetkým, čo na ňom je.
+- **Zmeniť veľkosť…** zväčší alebo zmenší oddiel ext4; vaše súbory ostanú. Zväčšiť sa dá, len keď je hneď za ním voľné miesto. Dôležité súbory najprv skopírujte na iný disk.
+
+Veľkosť oddielov exFAT, FAT32, NTFS a šifrovaných oddielov Pi zmeniť nevie. Vtedy skopírujte súbory, odstráňte oddiel a vytvorte nový.
+
 ## Stav disku
 Mnohé disky sa samy sledujú (SMART). Ak disk niečo hlási, uvidíte to v časti **Podrobnosti** pri položke **Stav**. Ak hlási, že sa môže čoskoro pokaziť, ukáže sa to hore: hneď skopírujte súbory na iný disk, napríklad aplikáciou Záloha. Kľúče, pamäťové karty a niektoré USB puzdrá nehlásia nič; vtedy tam taký riadok nie je.
 

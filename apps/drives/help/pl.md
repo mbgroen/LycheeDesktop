@@ -46,6 +46,15 @@ Po zatrzymaniu w połowie dysku nie można używać, dopóki nie zapiszesz obraz
 - Działa z plikami .img i .iso, także spakowanymi jako .xz, .zst, .gz, .bz2 lub .zip.
 - Chcesz wcześniej ustawić nazwę, hasło lub Wi-Fi? Potrafi to Raspberry Pi Imager.
 
+## Dzielenie dysku na partycje
+Partycja to część dysku, która działa jak osobny dysk. **Partycje…** pokazuje, jak dysk jest podzielony, od początku do końca.
+
+- **Nowa partycja…** tworzy partycję w pustym miejscu. Pozostałe zostają bez zmian.
+- **Usuń…** po pytaniu wymazuje jedną partycję ze wszystkim, co na niej jest.
+- **Zmień rozmiar…** powiększa lub zmniejsza partycję ext4; Twoje pliki zostają. Powiększyć ją można tylko wtedy, gdy tuż za nią jest puste miejsce. Ważne pliki najpierw skopiuj na inny dysk.
+
+Pi nie potrafi zmienić rozmiaru partycji exFAT, FAT32, NTFS ani zaszyfrowanych. Skopiuj wtedy pliki, usuń partycję i utwórz nową.
+
 ## Stan dysku
 Wiele dysków samo się pilnuje (SMART). Gdy dysk coś zgłasza, widać to w **Szczegóły**, przy **Stan dysku**. Jeśli zgłasza, że może się wkrótce zepsuć, widać to u góry: od razu skopiuj pliki na inny dysk, na przykład aplikacją Kopia zapasowa. Pendrive'y, karty pamięci i niektóre obudowy USB nic nie zgłaszają; wtedy tego wiersza nie ma.
 

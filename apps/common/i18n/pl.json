@@ -76,5 +76,8 @@
   "The image is bigger than this drive.": "Obraz jest większy niż ten dysk.",
   "The image is on this drive itself. Copy it to another place first.": "Obraz znajduje się na tym samym dysku. Najpierw skopiuj go w inne miejsce.",
   "Stopped. The drive cannot be used now: write the image again, or format it.": "Zatrzymano. Dysku nie można teraz używać: zapisz obraz ponownie albo sformatuj dysk.",
-  "The drive does not keep what is written to it. It is probably worn out: use another one.": "Dysk nie zachowuje tego, co się na nim zapisuje. Pewnie jest zużyty: użyj innego."
+  "The drive does not keep what is written to it. It is probably worn out: use another one.": "Dysk nie zachowuje tego, co się na nim zapisuje. Pewnie jest zużyty: użyj innego.",
+  "There are errors on it, so its size was not changed. Check the drive first.": "Są na niej błędy, więc rozmiar nie został zmieniony. Najpierw sprawdź dysk.",
+  "Its files do not fit in that size. Nothing was changed.": "Pliki nie zmieszczą się w tym rozmiarze. Nic nie zostało zmienione.",
+  "This drive cannot have more than four partitions.": "Ten dysk nie może mieć więcej niż cztery partycje."
 }

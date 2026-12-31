@@ -46,6 +46,15 @@ Stopper du halvveis, kan ikke disken brukes før du skriver et avbilde på nytt 
 - Det virker med .img og .iso, også pakket som .xz, .zst, .gz, .bz2 eller .zip.
 - Vil du stille inn navn, passord eller wifi på forhånd? Det kan Raspberry Pi Imager.
 
+## Dele en disk i partisjoner
+En partisjon er en del av en disk som virker som en egen disk. **Partisjoner…** viser hvordan disken er delt, fra start til slutt.
+
+- **Ny partisjon…** oppretter en i tom plass. De andre blir som de er.
+- **Fjern…** sletter én partisjon med alt på den, etter et spørsmål.
+- **Endre størrelse…** gjør en ext4-partisjon større eller mindre; filene dine blir værende. Større kan den bare bli når det er tom plass rett bak. Kopier viktige filer til en annen disk først.
+
+Pi-en kan ikke endre størrelsen på exFAT, FAT32, NTFS og krypterte partisjoner. Kopier da filene, fjern partisjonen og opprett en ny.
+
 ## Helsen til en disk
 Mange disker passer på seg selv (SMART). Når en disk melder noe, ser du det under **Detaljer** ved **Helse**. Melder den at den snart kan svikte, står det øverst: kopier filene til en annen disk med en gang, for eksempel med appen Sikkerhetskopi. Minnepinner, minnekort og noen USB-kabinetter melder ingenting; da finnes ikke linjen.
 

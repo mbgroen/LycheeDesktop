@@ -14,7 +14,8 @@ SettingsPage {
     readonly property string doing: mine && drives.busy.id === disk.id ? drives.busy.what : ""
     property bool formatting: false      // the form is open
     readonly property bool imaging: mine && drives.image.id === disk.id      // an image is chosen for this drive
-    readonly property bool asking: formatting || imaging
+    property bool parting: false         // the card with the partitions is open
+    readonly property bool asking: formatting || imaging || parting
     property string fstype: "exfat"
     property string renaming: ""         // the partition whose name is being changed
     property bool encrypting: false      // the new file system gets a password
@@ -34,7 +35,7 @@ SettingsPage {
 
     // Another drive, also one that takes the place of this one: nothing stays open
     readonly property string which: disk.device + disk.id
-    onWhichChanged: { formatting = false; renaming = ""; unlocking = ""; repairing = ""; details = false; contentY = 0; }
+    onWhichChanged: { formatting = false; parting = false; renaming = ""; unlocking = ""; repairing = ""; details = false; contentY = 0; }
 
     Connections {
         target: drives
@@ -137,6 +138,17 @@ SettingsPage {
                 }
             }
             Btn {
+                id: partsButton
+                objectName: "partitions"
+                visible: !page.disk.readOnly && !page.asking
+                label: qsTr("Partitions…")
+                onClicked: if (!page.working) {
+                    page.renaming = ""; page.unlocking = ""; page.repairing = "";
+                    page.parting = true;
+                    Qt.callLater(partitions.start);
+                }
+            }
+            Btn {
                 id: formatButton
                 objectName: "format"
                 visible: !page.disk.readOnly && !page.asking && drives.formats.length > 0
@@ -159,6 +171,10 @@ SettingsPage {
         topPadding: 6; bottomPadding: 12
         text: page.doing === "format" ? qsTr("Formatting…")
             : page.doing === "write" ? qsTr("Do not take the drive out.")
+            : page.doing === "look" ? qsTr("Looking how much room the files need…")
+            : page.doing === "add" ? qsTr("Making the partition…")
+            : page.doing === "remove" ? qsTr("Removing the partition…")
+            : page.doing === "resize" ? qsTr("Changing the size… Do not take the drive out. This can take many minutes.")
             : page.doing === "check" ? qsTr("Checking… The drive is closed for a moment, and nothing on it changes. A large drive can take many minutes.")
             : page.doing === "unlock" ? qsTr("Opening the drive… This takes a few seconds.")
             : page.doing === "repair" ? qsTr("Repairing… Do not take the drive out.")
@@ -239,6 +255,14 @@ SettingsPage {
                 }
             }
         }
+    }
+
+    PartitionsCard {
+        id: partitions
+        visible: page.parting && page.mine
+        width: parent.width
+        page: page
+        onClosed: { page.parting = false; partsButton.forceActiveFocus(); }
     }
 
     // ---- what the check found ------------------------------------------------------
@@ -479,7 +503,7 @@ SettingsPage {
         }
     }
 
-    // ---- what is on it ---------------------------------------------------------------
+    // ---- what is on it (the card with the partitions tells it itself) ---------------------------------------------------------------
     Small {
         visible: page.disk.parts.length === 0
         topPadding: 6; bottomPadding: 14
@@ -490,6 +514,7 @@ SettingsPage {
         model: page.main.length
         delegate: Item {
             id: row
+            visible: !page.parting           // the card tells it already
             required property int index
             readonly property var part: page.main[index] ?? ({ name: "", label: "", path: "", fstype: "", usage: "", size: "", fraction: -1 })
             readonly property bool opening: page.unlocking !== "" && page.unlocking === part.path

@@ -76,5 +76,8 @@
   "The image is bigger than this drive.": "Obraz je väčší ako tento disk.",
   "The image is on this drive itself. Copy it to another place first.": "Obraz je na samotnom disku. Najprv ho skopírujte inam.",
   "Stopped. The drive cannot be used now: write the image again, or format it.": "Zastavené. Disk sa teraz nedá použiť: zapíšte obraz znova alebo ho naformátujte.",
-  "The drive does not keep what is written to it. It is probably worn out: use another one.": "Disk neudrží, čo sa naň zapíše. Pravdepodobne je opotrebovaný: použite iný."
+  "The drive does not keep what is written to it. It is probably worn out: use another one.": "Disk neudrží, čo sa naň zapíše. Pravdepodobne je opotrebovaný: použite iný.",
+  "There are errors on it, so its size was not changed. Check the drive first.": "Sú na ňom chyby, preto sa veľkosť nezmenila. Najprv disk skontrolujte.",
+  "Its files do not fit in that size. Nothing was changed.": "Súbory sa do tejto veľkosti nezmestia. Nič sa nezmenilo.",
+  "This drive cannot have more than four partitions.": "Tento disk nemôže mať viac ako štyri oddiely."
 }

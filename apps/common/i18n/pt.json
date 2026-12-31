@@ -76,5 +76,8 @@
   "The image is bigger than this drive.": "A imagem é maior do que esta unidade.",
   "The image is on this drive itself. Copy it to another place first.": "A imagem está nesta mesma unidade. Copie-a primeiro para outro sítio.",
   "Stopped. The drive cannot be used now: write the image again, or format it.": "Parado. A unidade não pode ser usada agora: escreva a imagem de novo ou formate-a.",
-  "The drive does not keep what is written to it. It is probably worn out: use another one.": "A unidade não guarda o que nela se escreve. Provavelmente está gasta: use outra."
+  "The drive does not keep what is written to it. It is probably worn out: use another one.": "A unidade não guarda o que nela se escreve. Provavelmente está gasta: use outra.",
+  "There are errors on it, so its size was not changed. Check the drive first.": "Tem erros, por isso o tamanho não foi alterado. Verifique primeiro a unidade.",
+  "Its files do not fit in that size. Nothing was changed.": "Os ficheiros não cabem nesse tamanho. Nada foi alterado.",
+  "This drive cannot have more than four partitions.": "Esta unidade não pode ter mais de quatro partições."
 }

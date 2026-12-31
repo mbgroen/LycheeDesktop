@@ -46,6 +46,15 @@ Stop je halverwege, dan is de schijf niet te gebruiken tot je opnieuw een image 
 - Het kan met .img en .iso, ook ingepakt als .xz, .zst, .gz, .bz2 of .zip.
 - Wil je vooraf een naam, een wachtwoord of wifi instellen? Dat kan Raspberry Pi Imager.
 
+## Een schijf in partities verdelen
+Een partitie is een deel van een schijf dat werkt als een eigen schijf. **Partities…** laat zien hoe de schijf is verdeeld, van begin tot eind.
+
+- **Nieuwe partitie…** maakt er een in lege ruimte. De andere blijven zoals ze zijn.
+- **Verwijderen…** wist één partitie met alles erop, na een vraag.
+- **Grootte wijzigen…** maakt een ext4-partitie groter of kleiner; je bestanden blijven staan. Groter kan alleen als er direct achter lege ruimte is. Kopieer belangrijke bestanden eerst naar een andere schijf.
+
+De grootte van exFAT, FAT32, NTFS en versleutelde partities kan de Pi niet veranderen. Kopieer dan de bestanden, verwijder de partitie en maak een nieuwe.
+
 ## De gezondheid van een schijf
 Veel schijven houden zichzelf in de gaten (SMART). Meldt een schijf iets, dan zie je dat onder **Details**, bij **Gezondheid**. Meldt hij dat hij binnenkort kapot kan gaan, dan staat dat bovenaan: kopieer je bestanden meteen naar een andere schijf, bijvoorbeeld met de app Back-up. Sticks, geheugenkaarten en sommige USB-behuizingen melden niets; dan staat die regel er niet.
 

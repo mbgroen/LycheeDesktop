@@ -16,7 +16,7 @@
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 ALL="desktop desktop-icons files terminal compass compass-search calendar quick-panel quick-computer quick-power settings-input keys themes dark high-contrast lock-screen login setup
-     market market-updates market-file market-sources pi-lab pi-lab-projects music backup backup-system drives drives-format drives-check drives-encrypt drives-image camera
+     market market-updates market-file market-sources pi-lab pi-lab-projects music backup backup-system drives drives-format drives-check drives-encrypt drives-image drives-partitions camera
      settings settings-appearance settings-screens settings-theme-editor settings-power settings-notifications settings-sound settings-bluetooth settings-accessibility
      settings-region settings-defaults settings-boot settings-performance settings-advanced settings-network settings-wifi settings-vpn settings-accounts settings-firewall settings-access settings-printers settings-users
      help help-pictures"
@@ -94,6 +94,7 @@ app drives-format 6 python3 -B $there/pretend.py $code /dev/sda format
 app drives-check 6 python3 -B $there/pretend.py $code /dev/sdb check
 app drives-encrypt 6 python3 -B $there/pretend.py $code /dev/sda encrypt
 app drives-image 6 python3 -B $there/pretend.py $code /dev/sda image
+app drives-partitions 6 python3 -B $there/pretend.py $code /dev/sdb resize
 wanted camera && . $there/camera/env.sh
 app camera 7 python3 -B $there/camera/pretend.py $code photo
 app help 9 python3 -B $there/docs-settings.py $code help

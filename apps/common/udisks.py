@@ -59,6 +59,9 @@ NAMES = {
 # What the Pi can really check, and whether it can repair it too. Not NTFS: the program for that only
 # looks at the beginning, so "no errors" would say nothing. Not repairing Btrfs: its makers warn against it.
 CHECKS = {"exfat": True, "vfat": True, "ext2": True, "ext3": True, "ext4": True, "xfs": True, "btrfs": False}
+MB = 1024 ** 2
+SMALLEST = 64 * MB                       # of a new partition
+RESIZES = ("ext2", "ext3", "ext4")        # keep their files; UDisks cannot do exFAT, and FAT32 needs a program we do not have
 SHORTEST = 8                              # characters of the password of a new encrypted drive
 NOTHING = GLib.Variant("(a{sv})", ({},))
 
@@ -66,6 +69,7 @@ NOTHING = GLib.Variant("(a{sv})", ({},))
 class DriveError(Exception):
     """code: busy, changed, system, name, readonly, password, weak, denied, cancelled or other;
     and with an image nofile, notimage, damaged, toobig, ondrive, stopped or unequal;
+    and with a partition errors, small or full;
     text: what UDisks said."""
     def __init__(self, code, text=""):
         super().__init__(text or code)
@@ -227,8 +231,33 @@ class UDisks:
                 "opened": opened,
                 "volumes": [self._volume(p, objects[p]) for p in everything
                             if FILESYSTEM in objects[p] or ENCRYPTED in objects[p]],
+                "layout": self._layout(whole, mine[1:], objects),
             })
         return sorted(found, key=lambda d: d["device"])
+
+    @staticmethod
+    def _layout(whole, paths, objects):
+        """How a drive is divided: {"why", "full", "parts", "free"}. why: "" when its partitions can be
+        changed, "none" (no partition table) or "old" (partitions inside another one). A part is
+        {"path", "key", "offset", "size"}, and its key is another one as soon as it is another partition."""
+        size, table = int(objects[whole][BLOCK]["Size"]), objects[whole].get(TABLE, {}).get("Type", "")
+        infos = [(p, objects[p][PARTITION]) for p in paths]
+        parts = sorted(({"path": p, "key": f"{p}|{i['Offset']}|{i['Size']}|{i.get('UUID', '')}",
+                         "offset": int(i["Offset"]), "size": int(i["Size"])} for p, i in infos), key=lambda p: p["offset"])
+        out = {"why": "", "full": table == "dos" and len(parts) >= 4, "parts": parts, "free": []}
+        if table not in ("gpt", "dos"):
+            return {**out, "why": "none"}
+        if any(i.get("IsContainer") or i.get("IsContained") for _p, i in infos):
+            return {**out, "why": "old"}
+        # The table is at the beginning, and of GPT also at the end; MBR cannot count past 2 TB
+        end = size - MB if table == "gpt" else min(size, 2 ** 32 * 512 - MB)
+        at = MB
+        for start, after in [(p["offset"], p["offset"] + p["size"]) for p in parts] + [(end, end)]:
+            room = (start // MB) * MB - at
+            if room >= MB:
+                out["free"].append({"offset": at, "size": room})
+            at = max(at, -(-after // MB) * MB)
+        return out
 
     @staticmethod
     def _volume(path, interfaces):
@@ -528,6 +557,167 @@ class UDisks:
                 if e.code != "cancelled" and not e.declined:   # it is formatted; only not opened
                     raise
                 return ""
+        finally:
+            flag.unlink(missing_ok=True)
+
+    # -- partitions --------------------------------------------------------------
+    # UDisks itself protects little here: it removes a partition that is open, and makes one smaller
+    # than the files in it. So everything is looked at again right before.
+    def _part(self, drive_id, key):
+        """The drive, one of its partitions, and what is on that one; only when nothing changed."""
+        drive = self.find(drive_id)
+        part = next((p for p in drive["layout"]["parts"] if p["key"] == key), None)
+        if not part or drive["layout"]["why"]:
+            raise DriveError("changed")
+        if drive["readOnly"]:
+            raise DriveError("readonly")
+        return drive, part, [v for v in drive["volumes"] if part["path"] in (v["path"], v["inside"])]
+
+    def add_partition(self, drive_id, offset, size, fstype, name):
+        """Makes a partition with a file system in empty space. Returns its folder."""
+        if fstype not in FORMATS:
+            raise DriveError("other", "unknown file system")
+        name = check_name(fstype, name)
+        drive = self.find(drive_id)
+        if drive["readOnly"]:
+            raise DriveError("readonly")
+        layout = drive["layout"]
+        if layout["why"] or not any(f["offset"] == offset and SMALLEST <= size <= f["size"] for f in layout["free"]):
+            raise DriveError("changed")
+        if layout["full"]:
+            raise DriveError("full")
+        size = size // MB * MB
+        flag = formatting_flag()
+        flag.write_text(str(os.getpid()))
+        try:
+            gpt = self.objects()[drive["block"]][TABLE]["Type"] == "gpt"
+            options = {"label": GLib.Variant("s", name)}
+            if fstype == "ext4":
+                options["take-ownership"] = GLib.Variant("b", True)   # otherwise only root can write
+            # Else UDisks puts the fourth inside another one
+            plain = {} if gpt else {"partition-type": GLib.Variant("s", "primary")}
+            made = self.call(drive["block"], TABLE, "CreatePartitionAndFormat",
+                             GLib.Variant("(ttssa{sv}sa{sv})", (offset, size, FORMATS[fstype][gpt], "", plain, fstype, options)),
+                             FOREVER)[0]
+            self._wait_for(made, FILESYSTEM)
+            try:
+                return self.call(made, FILESYSTEM, "Mount", NOTHING, FOREVER)[0]
+            except DriveError as e:
+                if e.code != "cancelled" and not e.declined:   # it is made; only not opened
+                    raise
+                return ""
+        finally:
+            flag.unlink(missing_ok=True)
+
+    def _close_part(self, drive_id, key):
+        """Closes everything on one partition (never by force), and looks again whether it is closed."""
+        _drive, part, volumes = self._part(drive_id, key)
+        for volume in volumes:
+            for _n in range(volume["mounts"]):
+                self.call(volume["path"], FILESYSTEM, "Unmount", NOTHING, FOREVER)
+        if any(v["inside"] for v in volumes):
+            self.call(part["path"], ENCRYPTED, "Lock", NOTHING, 60000)
+        _drive, part, volumes = self._part(drive_id, key)
+        if any(v["mounts"] or v["inside"] for v in volumes):
+            raise DriveError("busy")
+        return part
+
+    def remove_partition(self, drive_id, key):
+        """Removes one partition with everything on it; the others stay."""
+        flag = formatting_flag()
+        flag.write_text(str(os.getpid()))
+        try:
+            part = self._close_part(drive_id, key)
+            self.call(part["path"], PARTITION, "Delete", NOTHING, FOREVER)
+            for _n in range(50):             # until UDisks tells it too
+                if part["path"] not in self.objects():
+                    break
+                time.sleep(0.1)
+        finally:
+            flag.unlink(missing_ok=True)
+
+    def _resizable(self, drive_id, key):
+        drive, part, volumes = self._part(drive_id, key)
+        if len(volumes) != 1 or volumes[0]["locked"] or volumes[0]["fstype"] not in RESIZES:
+            raise DriveError("other", "this file system cannot be made bigger or smaller")
+        behind = next((f["size"] for f in drive["layout"]["free"]
+                       if 0 <= f["offset"] - part["offset"] - part["size"] < MB), 0)
+        return part, volumes[0], (part["size"] + behind) // MB * MB
+
+    def limits(self, drive_id, key):
+        """How small and how big one partition can become with its files: {"min", "max", "now"}.
+        It is opened for that when it was closed."""
+        part, volume, most = self._resizable(drive_id, key)
+        flag = formatting_flag()
+        flag.write_text(str(os.getpid()))
+        try:
+            folder = volume["mount"] or self.mount(volume["path"])
+            try:
+                told = os.statvfs(folder)
+            finally:
+                if not volume["mounts"]:
+                    self.call(volume["path"], FILESYSTEM, "Unmount", NOTHING, FOREVER)
+        finally:
+            flag.unlink(missing_ok=True)
+        used = (told.f_blocks - told.f_bfree) * told.f_frsize
+        around = max(0, part["size"] - told.f_blocks * told.f_frsize)      # what the file system needs itself
+        least = -(-int(around + used * 1.1 + 32 * MB) // MB) * MB          # some room, or nothing can be written any more
+        return {"min": min(max(least, SMALLEST), part["size"]), "max": max(most, part["size"]), "now": part["size"]}
+
+    def _holds(self, path):
+        """The size of the file system itself, which can be smaller than its partition."""
+        return int(self.objects().get(path, {}).get(FILESYSTEM, {}).get("Size", 0))
+
+    def resize_partition(self, drive_id, key, size):
+        """Makes an ext4 partition bigger, into the empty space right behind it, or smaller. Its files stay."""
+        size = size // MB * MB
+        part, volume, most = self._resizable(drive_id, key)
+        path, now = part["path"], part["size"]
+        if not SMALLEST <= size <= max(most, now):
+            raise DriveError("changed")
+        if size == now // MB * MB:
+            return
+        flag = formatting_flag()
+        flag.write_text(str(os.getpid()))
+        sized = lambda n: GLib.Variant("(ta{sv})", (n, {}))
+        try:
+            self._close_part(drive_id, key)
+            try:
+                # Never with errors on it. The repair after a good check changes nothing, but without it
+                # resize2fs refuses: only that one is noted on the drive.
+                if self._state(path) != "good" or not self.call(path, FILESYSTEM, "Repair", NOTHING, FOREVER)[0]:
+                    raise DriveError("errors")
+                self._resizable(drive_id, key)       # still the same, and still closed?
+                if self._part(drive_id, key)[2][0]["mounts"]:
+                    raise DriveError("busy")
+                if size > now:
+                    self.call(path, PARTITION, "Resize", sized(size), FOREVER)
+                    self._wait_for(path, FILESYSTEM)
+                    self.call(path, FILESYSTEM, "Resize", sized(0), FOREVER)
+                else:
+                    try:
+                        self.call(path, FILESYSTEM, "Resize", sized(size), FOREVER)
+                    except DriveError as e:
+                        raise DriveError("small", e.text) if "smaller than minimum" in e.text else e from None
+                    # The partition only follows when the file system really is smaller now
+                    for _n in range(50):
+                        if 0 < self._holds(path) <= size:
+                            break
+                        time.sleep(0.1)
+                    else:
+                        raise DriveError("other", "the file system did not become smaller")
+                    try:
+                        self.call(path, PARTITION, "Resize", sized(size), FOREVER)
+                    finally:                 # and fills it, also when the partition stayed as it was
+                        self._wait_for(path, FILESYSTEM)
+                        self.call(path, FILESYSTEM, "Resize", sized(0), FOREVER)
+            finally:
+                if volume["mounts"]:
+                    try:
+                        self._wait_for(path, FILESYSTEM)
+                        self.call(path, FILESYSTEM, "Mount", NOTHING, FOREVER)
+                    except DriveError:       # no password given: it stays closed
+                        pass
         finally:
             flag.unlink(missing_ok=True)
 

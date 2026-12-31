@@ -76,5 +76,8 @@
   "The image is bigger than this drive.": "Imaget er større end dette drev.",
   "The image is on this drive itself. Copy it to another place first.": "Imaget ligger på selve dette drev. Kopiér det først til et andet sted.",
   "Stopped. The drive cannot be used now: write the image again, or format it.": "Stoppet. Drevet kan ikke bruges nu: Skriv imaget igen, eller formater det.",
-  "The drive does not keep what is written to it. It is probably worn out: use another one.": "Drevet beholder ikke det, der skrives på det. Det er nok slidt op: Brug et andet."
+  "The drive does not keep what is written to it. It is probably worn out: use another one.": "Drevet beholder ikke det, der skrives på det. Det er nok slidt op: Brug et andet.",
+  "There are errors on it, so its size was not changed. Check the drive first.": "Der er fejl på det, så størrelsen blev ikke ændret. Kontrollér først drevet.",
+  "Its files do not fit in that size. Nothing was changed.": "Filerne kan ikke være i den størrelse. Intet blev ændret.",
+  "This drive cannot have more than four partitions.": "Dette drev kan ikke have mere end fire partitioner."
 }

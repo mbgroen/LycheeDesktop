@@ -76,5 +76,8 @@
   "The image is bigger than this drive.": "De image is groter dan deze schijf.",
   "The image is on this drive itself. Copy it to another place first.": "De image staat op deze schijf zelf. Kopieer hem eerst naar een andere plek.",
   "Stopped. The drive cannot be used now: write the image again, or format it.": "Gestopt. De schijf is nu niet te gebruiken: schrijf de image opnieuw of formatteer hem.",
-  "The drive does not keep what is written to it. It is probably worn out: use another one.": "De schijf onthoudt niet wat erop wordt geschreven. Hij is waarschijnlijk versleten: gebruik een andere."
+  "The drive does not keep what is written to it. It is probably worn out: use another one.": "De schijf onthoudt niet wat erop wordt geschreven. Hij is waarschijnlijk versleten: gebruik een andere.",
+  "There are errors on it, so its size was not changed. Check the drive first.": "Er staan fouten op, dus de grootte is niet veranderd. Controleer de schijf eerst.",
+  "Its files do not fit in that size. Nothing was changed.": "De bestanden passen niet in die grootte. Er is niets veranderd.",
+  "This drive cannot have more than four partitions.": "Deze schijf kan niet meer dan vier partities hebben."
 }

@@ -46,6 +46,15 @@ Wenn Sie mittendrin anhalten, ist das Laufwerk nicht benutzbar, bis Sie wieder e
 - Es geht mit .img und .iso, auch gepackt als .xz, .zst, .gz, .bz2 oder .zip.
 - Sie möchten vorher einen Namen, ein Passwort oder WLAN einstellen? Das kann Raspberry Pi Imager.
 
+## Ein Laufwerk in Partitionen aufteilen
+Eine Partition ist ein Teil eines Laufwerks, der sich wie ein eigenes Laufwerk verhält. **Partitionen…** zeigt, wie das Laufwerk aufgeteilt ist, von Anfang bis Ende.
+
+- **Neue Partition…** erstellt eine im freien Platz. Die anderen bleiben, wie sie sind.
+- **Entfernen…** löscht nach einer Frage eine Partition mit allem darauf.
+- **Größe ändern…** macht eine ext4-Partition größer oder kleiner; Ihre Dateien bleiben erhalten. Größer geht nur, wenn direkt dahinter freier Platz ist. Kopieren Sie wichtige Dateien vorher auf ein anderes Laufwerk.
+
+Die Größe von exFAT, FAT32, NTFS und verschlüsselten Partitionen kann der Pi nicht ändern. Kopieren Sie dann die Dateien, entfernen Sie die Partition und erstellen Sie eine neue.
+
 ## Der Zustand eines Datenträgers
 Viele Festplatten überwachen sich selbst (SMART). Meldet ein Datenträger etwas, sehen Sie es unter **Details** bei **Zustand**. Meldet er, dass er bald ausfallen könnte, steht das ganz oben: Kopieren Sie Ihre Dateien sofort auf eine andere Festplatte, zum Beispiel mit der App Sicherung. Sticks, Speicherkarten und manche USB-Gehäuse melden nichts; dann fehlt die Zeile.
 

@@ -76,5 +76,8 @@
   "The image is bigger than this drive.": "A lemezkép nagyobb ennél a meghajtónál.",
   "The image is on this drive itself. Copy it to another place first.": "A lemezkép ezen a meghajtón van. Előbb másolja máshová.",
   "Stopped. The drive cannot be used now: write the image again, or format it.": "Leállítva. A meghajtó most nem használható: írja ki újra a lemezképet, vagy formázza.",
-  "The drive does not keep what is written to it. It is probably worn out: use another one.": "A meghajtó nem tartja meg, amit ráírnak. Valószínűleg elhasználódott: használjon másikat."
+  "The drive does not keep what is written to it. It is probably worn out: use another one.": "A meghajtó nem tartja meg, amit ráírnak. Valószínűleg elhasználódott: használjon másikat.",
+  "There are errors on it, so its size was not changed. Check the drive first.": "Hibák vannak rajta, ezért a mérete nem változott. Először ellenőrizze a meghajtót.",
+  "Its files do not fit in that size. Nothing was changed.": "A fájlok nem férnek el ekkora méretben. Semmi nem változott.",
+  "This drive cannot have more than four partitions.": "Ezen a meghajtón legfeljebb négy partíció lehet."
 }

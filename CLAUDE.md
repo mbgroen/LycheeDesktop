@@ -93,7 +93,7 @@ A feature is not finished until its documentation is, in the same pull request:
   prints only errors and the picture's path (in `shots/`, not committed).
 - `tools/look.sh [part…]` pictures almost every screen at once off-screen (light, dark, large letters, German, small screen; `shots/look/sheet.png`)
   and prints the QML warnings; `tools/measure.sh [commit]` compares fluidity, rest and memory with `develop` on the graphics chip of the Pi.
-- `tools/drives-test.sh [test|check|crypt|image]` tests ejecting, renaming, formatting, checking, repairing, encrypting and writing images with the real UDisks on a file that acts as a drive, in a container on this
+- `tools/drives-test.sh [test|check|crypt|image|parts]` tests ejecting, renaming, formatting, checking, repairing, encrypting, writing images and partitions with the real UDisks on a file that acts as a drive, in a container on this
   Mac (Docker must run; `… real` on the Pi, `… disk <model> <GB>` erases a real, empty USB disk there; sudo: Terminal tab); `tools/drives-pages-test.sh` uses the app Drives with pretend disks, off-screen.
 - `tools/copy-test.sh` tests copying the system on files that act as disks, in a container on this Mac (Docker must run); `… real` on the Pi, `… disk <model>` really copies the Pi to a USB disk and erases that (sudo: Terminal tab). `tools/boot-pages-test.sh` clicks through the app Backup
   and Settings → Startup and speed and Advanced with a pretend sudo; `tools/bootconfig-test.py` tests config.txt on this Mac.

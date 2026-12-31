@@ -76,5 +76,8 @@
   "The image is bigger than this drive.": "Levykuva on suurempi kuin tämä asema.",
   "The image is on this drive itself. Copy it to another place first.": "Levykuva on tällä samalla asemalla. Kopioi se ensin muualle.",
   "Stopped. The drive cannot be used now: write the image again, or format it.": "Pysäytetty. Asemaa ei voi nyt käyttää: kirjoita levykuva uudelleen tai alusta asema.",
-  "The drive does not keep what is written to it. It is probably worn out: use another one.": "Asema ei säilytä sille kirjoitettua. Se on luultavasti kulunut loppuun: käytä toista."
+  "The drive does not keep what is written to it. It is probably worn out: use another one.": "Asema ei säilytä sille kirjoitettua. Se on luultavasti kulunut loppuun: käytä toista.",
+  "There are errors on it, so its size was not changed. Check the drive first.": "Siinä on virheitä, joten kokoa ei muutettu. Tarkista ensin asema.",
+  "Its files do not fit in that size. Nothing was changed.": "Tiedostot eivät mahdu siihen kokoon. Mitään ei muutettu.",
+  "This drive cannot have more than four partitions.": "Tällä asemalla voi olla enintään neljä osiota."
 }
