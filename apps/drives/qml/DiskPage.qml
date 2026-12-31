@@ -434,7 +434,6 @@ SettingsPage {
                     newName.text = "";
                     page.formatting = true;
                     kinds.forceActiveFocus();
-                    Qt.callLater(page.reveal, form);
                 }
             }
         }
@@ -644,7 +643,8 @@ SettingsPage {
                 width: parent.width - 32
                 spacing: 12
                 property string problem: ""         // with the password, before anything is erased
-                onVisibleChanged: if (!visible) { secret.text = secretAgain.text = problem = ""; }
+                onVisibleChanged: if (visible) Qt.callLater(page.reveal, this); else { secret.text = secretAgain.text = problem = ""; }
+                onHeightChanged: if (visible) Qt.callLater(page.reveal, this)
                 function close() { page.formatting = false; formatButton.forceActiveFocus(); }
                 function start() {
                     if (!page.encrypting) return drives.format(page.disk.id, page.fstype, newName.text);
