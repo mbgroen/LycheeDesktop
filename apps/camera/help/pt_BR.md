@@ -24,5 +24,6 @@ Deixe a janela aberta e o Pi ligado. A tela pode desligar ou bloquear.
 
 ## Quando não há imagem
 - Só um programa por vez pode usar uma câmera. Feche, por exemplo, uma chamada de vídeo no navegador e escolha **Tentar de novo**.
-- Conecte a câmera diretamente ao Pi, não a um hub.
-- O Camera Studio é para câmeras USB. Os módulos de câmera com cabo plano do Pi ainda não funcionam com ele.
+- Conecte uma câmera USB diretamente ao Pi, não a um hub.
+- Um módulo de câmera com cabo plano: desligue o Pi antes de conectá-lo e verifique se o cabo está reto e bem preso dos dois lados. Ele é encontrado quando o Pi inicia.
+- Com um módulo de câmera, as fotos têm o tamanho que você escolher, no máximo 1920 × 1080.

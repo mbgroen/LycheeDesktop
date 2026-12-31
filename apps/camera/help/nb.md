@@ -24,5 +24,6 @@ La vinduet være åpent og Pi-en på. Skjermen kan slås av eller låses.
 
 ## Når det ikke er noe bilde
 - Bare ett program om gangen kan bruke et kamera. Lukk for eksempel en videosamtale i nettleseren og velg **Prøv igjen**.
-- Koble kameraet rett i Pi-en, ikke i en hub.
-- Camera Studio er for USB-kameraer. Kameramodulene på flatkabelen til Pi-en virker ikke med det ennå.
+- Koble et USB-kamera rett i Pi-en, ikke i en hub.
+- En kameramodul på flatkabelen: slå av Pi-en før du kobler den til, og se etter at kabelen sitter rett og godt fast i begge ender. Den blir funnet når Pi-en starter.
+- Med en kameramodul blir bildene så store som størrelsen du velger, høyst 1920 × 1080.

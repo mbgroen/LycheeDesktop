@@ -24,5 +24,6 @@ Leave the window open and the Pi on. The screen may turn off or lock.
 
 ## When there is no picture
 - Only one program at a time can use a camera. Close a video call in the browser, for example, and choose **Try again**.
-- Plug the camera straight into the Pi, not into a hub.
-- Camera Studio is for USB cameras. The camera modules on the flat cable of the Pi do not work with it yet.
+- Plug a USB camera straight into the Pi, not into a hub.
+- A camera module on the flat cable: turn the Pi off before you connect it, and check that the cable is straight and firmly in on both sides. It is found when the Pi starts.
+- With a camera module, photos are as large as the size you choose, 1920 × 1080 at most.
