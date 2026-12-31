@@ -236,6 +236,15 @@ A new page in an app needs a topic in every language: `tools/help-test.sh` check
 
 The menu entry has `TryExec` on goose, so Pit Crew is in Compass only where `lychee-goose` is installed. `tools/assistant-window-test.sh` uses the window with the real goose and a pretend model. `tools/assistant-test.sh` lets a pretend model try to get out and to find the key, and checks for most attempts that the same command does work outside the fence; `tools/assistant/server.py` is its pretend extension.
 
+**Photos** (`apps/photos`) is a library of all photos and videos of the person: no root, no sudo rule, no database.
+
+- *What is in it*: every picture in Pictures, only the videos in Videos (a timelapse keeps its loose photos there), and both in folders the person adds. The files stay where they are. `scan.py` reads the date (EXIF, HEIC, MP4; otherwise the date of the file) and keeps what it read in `~/.cache/lychee/photos.json`, so looking again only reads what changed. A folder that is not there (a drive taken out) keeps its hearts and albums.
+- *What the person chose* (folders, favourites, albums) is in `~/.config/lychee/photos.json`. An album is a list of files; one that was moved is found again by its date and size.
+- *Staying fluid*: everything slow is a process of its own: `scan.py`, two of `thumbs.py` for the small pictures (`~/.cache/lychee/photos`, videos with GStreamer) and `bring.py`. The grid (`PhotoGrid.qml`) has only the rows that are in sight, used again and again. With 6000 photos on a Pi 5, drawn without the graphics chip: 24 ms for each picture while scrolling, 0.15 s for a search.
+- *Editing* (`edit.py`, Pillow, the same code for the preview and the file): the original goes to a hidden folder beside the photo, `.originals/<name>/`, with what was changed in `edit.json`. Editing again starts from that original, and *Back to the original* puts it back. The new file is written beside the old one and then takes its place, and a failure puts everything back. HEIC, HEIF and AVIF are read through Qt and saved as JPEG; a GIF or video is never edited.
+- *Importing* (`bring.py`): drives under `/media`, and cameras and phones through GVfs (gphoto2, MTP, AFC). It copies to `Pictures/<year>/<year-month>`, leaves out what is there already (the same size and the same first 64 KB) and never deletes anything from the device.
+- Pictures open with Photos by default (`session/lychee-mimeapps.list`); a picture from outside the library then has the other ones of its folder beside it.
+
 The apps share code in `apps/common`: the theme colours, languages and helpers (`lychee_app.py`), the controls (`qml/`), the drives (`udisks.py`) what the computer has (`hardware.py`, §2.1) and the interfaces (`interfaces.py`, `InterfaceSwitches.qml`), with shared translations in `apps/common/i18n`. Every app ends through `run_app`, which takes the window down before the application; the other way round Qt waits forever for the thread that loads pictures, and the closed app stays behind.
 
 ### 3.4 Utilities for the Pi
@@ -718,6 +727,7 @@ LycheeDesktop/
 │   ├── backup/             Backup: the home folder, the whole system
 │   ├── drives/             Drives: disks and cards
 │   ├── assistant/          Pit Crew, the assistant (goose behind a fence)
+│   ├── photos/             Photos: the photo library, editing and importing
 │   ├── camera/             Camera Studio: photos, videos and timelapses
 │   └── music/              Music: radio, your own music, media servers
 ├── packaging/              the packages (pi.files: what goes in lychee-pi), the package repository and the installer

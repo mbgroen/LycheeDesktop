@@ -98,9 +98,13 @@ def fill(pictures, videos, count=30):
     film(videos / "Video 2026-12-20 15.10.00.mp4")
 
 
+MARK = ".pretend"     # we filled this folder ourselves, for an earlier picture
+
+
 def real_home():
     """Never between the photos of a real person."""
-    return "/tmp/" not in str(Path.home()) or any((Path.home() / "Pictures").glob("*"))
+    pictures = Path.home() / "Pictures"
+    return "/tmp/" not in str(Path.home()) or (any(pictures.glob("*")) and not (pictures / MARK).exists())
 
 
 if __name__ == "__main__":
@@ -109,7 +113,9 @@ if __name__ == "__main__":
         sys.exit("only with a HOME of its own, in /tmp")
     import json
     from library import CHOICES, PICTURES, VIDEOS   # noqa: E402
-    fill(PICTURES, VIDEOS)
+    if not (PICTURES / MARK).exists():
+        fill(PICTURES, VIDEOS)
+        (PICTURES / MARK).touch()
     CHOICES.parent.mkdir(parents=True, exist_ok=True)
     CHOICES.write_text(json.dumps({"folders": [], "favourites": [str(PICTURES / f"{n}.jpg") for n in ("Boat", "Hills", "Evening")],
                                    "albums": [{"id": "1", "name": "Birthday", "photos": []}, {"id": "2", "name": "Holiday 2026", "photos": [str(p) for p in sorted((PICTURES / "Holiday").glob("*.jpg"))]}]}))

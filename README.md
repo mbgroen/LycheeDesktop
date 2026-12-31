@@ -122,6 +122,16 @@ Photos, videos and timelapses with a USB camera or a camera module on the flat c
 
 ![Camera Studio](docs/screenshots/camera.png)
 
+### Photos
+
+All your photos and videos in one place, newest first, with the months above them. It shows what is in Pictures and Videos, so the photos of Camera Studio and your screenshots are in it by themselves, and you can add folders of your own, also on a USB drive. Search by name, album or date ("July 2025"), give a photo a heart, and put photos together in albums without copying them. **Import** copies photos from a USB stick, a memory card, a camera or a phone into a folder for each month, leaves out what you already have and deletes nothing from the device.
+
+Editing is simple: turn, mirror, straighten and crop, and change the brightness, contrast, colour and warmth. The original is always kept, so you can go back to it, also months later. Photos of an iPhone (HEIC) can be looked at and edited too; videos only be looked at. Importing is so far only tested with pretend devices. More is in [its help](apps/photos/help/en.md).
+
+| Your library | Editing |
+|---|---|
+| ![Photos](docs/screenshots/photos.png) | ![Photos: editing](docs/screenshots/photos-editor.png) |
+
 ### Pit Crew
 
 An assistant that can also do things for you: it answers questions, and in a folder that you choose it can make and change files and run commands. It asks first and shows exactly what it wants to do; you allow it once, always in that conversation, or not at all. It is shut in: it sees only that folder, has no internet of its own and cannot use `sudo`.
@@ -266,6 +276,7 @@ Every app of its own has a help with pictures that also works without internet: 
 | Backup | [Backup help](apps/backup/help/en.md) | [Hulp bij Back-up](apps/backup/help/nl.md) |
 | Camera Studio | [Camera Studio help](apps/camera/help/en.md) | [Hulp bij Camera Studio](apps/camera/help/nl.md) |
 | Drives | [Drives help](apps/drives/help/en.md) | [Hulp bij Schijven](apps/drives/help/nl.md) |
+| Photos | [Photos help](apps/photos/help/en.md) | [Hulp bij Foto's](apps/photos/help/nl.md) |
 | Pit Crew | [Pit Crew help](apps/assistant/help/en.md) | [Hulp bij Pit Crew](apps/assistant/help/nl.md) |
 | Pi Lab | [Pi Lab help](apps/pilab/help/en.md) | [Hulp bij Pi Lab](apps/pilab/help/nl.md) |
 
@@ -318,7 +329,7 @@ Step by step, with what to do when something doesn't work: [Getting started with
 | Base | Raspberry Pi OS Lite (trixie, 64-bit) |
 | Compositor | labwc (Wayland), from Raspberry Pi OS |
 | Shell | Lychee Shell: our own QML design on [Quickshell](https://quickshell.org/about) |
-| Apps | Pi Lab, Settings, Market, Music, Camera Studio, Setup and a login screen of our own (QML and Python with PySide6) |
+| Apps | Pi Lab, Settings, Market, Music, Photos, Camera Studio, Setup and a login screen of our own (QML and Python with PySide6) |
 | Delivery | The Debian packages `lychee-desktop`, `lychee-pi` (Pi Lab and the boot settings) and `lychee-apps` (the basic apps) from our own signed package repository |
 
 ## Documentation
