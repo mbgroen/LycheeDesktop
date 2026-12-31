@@ -9,7 +9,7 @@ RUN echo 'deb http://deb.debian.org/debian trixie-backports main' > /etc/apt/sou
     python3-pyside6.qtwidgets python3-pyside6.qtquickcontrols2 qml6-module-qtquick-controls qml6-module-qtquick-templates \
     qml6-module-qtquick-layouts qml6-module-qtquick-window qml6-module-qtquick-effects papirus-icon-theme hicolor-icon-theme \
     udisks2 network-manager locales nemo nemo-fileroller cinnamon-l10n gvfs-backends librsvg2-common file lxterminal xdg-desktop-portal xdg-desktop-portal-gtk gir1.2-atspi-2.0 at-spi2-core dconf-gsettings-backend \
- && sed -i 's/# \(en_GB\|nl_NL\|cs_CZ\|da_DK\|de_DE\|es_ES\|fi_FI\|fr_FR\|it_IT\|nb_NO\|pl_PL\|pt_BR\|pt_PT\|sv_SE\).UTF-8 UTF-8/\1.UTF-8 UTF-8/' /etc/locale.gen && locale-gen \
+ && sed -i 's/# \(en_GB\|nl_NL\|cs_CZ\|da_DK\|de_DE\|es_ES\|fi_FI\|fr_FR\|it_IT\|nb_NO\|pl_PL\|pt_BR\|pt_PT\|sv_SE\|el_GR\|hu_HU\|ru_RU\|sk_SK\|tr_TR\|uk_UA\).UTF-8 UTF-8/\1.UTF-8 UTF-8/' /etc/locale.gen && locale-gen \
  && useradd -m -s /bin/bash michiel && mkdir -p /run/sshd
 # Camera Studio, in a layer of its own: the long one above stays as it was
 RUN apt-get update && apt-get install -y --no-install-recommends python3-pyside6.qtmultimedia qml6-module-qtmultimedia gstreamer1.0-plugins-ugly gstreamer1.0-libav

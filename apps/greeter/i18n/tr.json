@@ -1,0 +1,18 @@
+{
+  "Log in": "Giriş yap",
+  "One moment…": "Bir saniye…",
+  "Password": "Parola",
+  "That password is not right. Try again.": "Bu parola doğru değil. Yeniden deneyin.",
+  "The desktop did not start: %s": "Masaüstü başlamadı: %s",
+  "On-screen keyboard": "Ekran klavyesi",
+  "Shift": "Shift",
+  "Erase": "Sil",
+  "Space": "Boşluk",
+  "Who logs in": "Kim giriş yapacak",
+  "Language": "Dil",
+  "Logged in": "Oturumu açık",
+  "Still logged in: %1.": "Hâlâ oturumu açık: %1.",
+  "Programs that are open there will be closed.": "Orada açık olan programlar kapatılacak.",
+  "The VNC connection ends when %1 logs in.": "%1 giriş yapınca VNC bağlantısı kesilir.",
+  "Then connect again with the user name “%1”.": "Sonra “%1” kullanıcı adıyla yeniden bağlanın."
+}

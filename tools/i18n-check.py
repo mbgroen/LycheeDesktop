@@ -11,7 +11,7 @@ Name[..], and help that does not have the topics and pictures of en.md.
 The code is English. Each part has its own i18n/<language>.json (the apps
 also use the shared one in apps/common/i18n) with
 "English": "translation" (for a plural: "singular": ["singular", "plural"]; three
-forms for Polish and Czech: one, a few, many).
+forms for Polish, Czech, Slovak, Russian and Ukrainian: one, a few, many).
 """
 import json
 import re
@@ -33,6 +33,7 @@ PARTS = {   # translation folder: the code that uses it
     "apps/greeter/i18n": ["apps/greeter/*.py", "apps/greeter/qml/*.qml"],
     "apps/setup/i18n": ["apps/setup/*.py", "apps/setup/qml/*.qml"],
 }
+THREE_FORMS = ("pl", "cs", "sk", "ru", "uk")
 SHARED = "apps/common/i18n"   # the apps also use these translations
 STRING = r'"((?:[^"\\]|\\.)*)"'
 CALLS = [re.compile(r'\b(?:qsTr|I18n\.tr|_|words)\(\s*' + STRING),   # words(): search words in Apps.qml
@@ -104,18 +105,20 @@ def check_tables(lang, show_same):
                 bad.append(("plural", text))
                 continue
             forms = value if isinstance(value, list) else [value]
-            if isinstance(value, list) and (len(value) != (3 if lang in ("pl", "cs") else 2) or not all(value)):
+            if isinstance(value, list) and (len(value) != (3 if lang in THREE_FORMS else 2) or not all(value)):
                 bad.append(("plural", text))
                 continue
             # the singular is the English key; the plural's placeholders are those of the Dutch plural
             wanted = [text] + ([dutch[1]] * (len(value) - 1) if isinstance(value, list) else [])
+            if isinstance(value, list) and lang in ("ru", "uk"):
+                wanted[0] = dutch[1]     # also used for 21, 31…: it keeps the number
             # in a singular the number may be written out ("1 update" for "%n update(s)")
             def kept(f, w, one):
                 got, want = marks(f), marks(w)
                 if one:
                     got, want = [[[p for p in m[0] if p not in ("%n", "%1")]] + list(m[1:]) for m in (got, want)]
                 return got == want
-            if not all(kept(f, w, i == 0 and isinstance(value, list)) for i, (f, w) in enumerate(zip(forms, wanted))):
+            if not all(kept(f, w, i == 0 and isinstance(value, list) and lang not in ("ru", "uk")) for i, (f, w) in enumerate(zip(forms, wanted))):
                 bad.append(("marks", text))
             if value == text:
                 same.append(text)

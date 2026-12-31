@@ -1,0 +1,18 @@
+{
+  "Log in": "Bejelentkezés",
+  "One moment…": "Egy pillanat…",
+  "Password": "Jelszó",
+  "That password is not right. Try again.": "Ez a jelszó nem helyes. Próbálja újra.",
+  "The desktop did not start: %s": "Az asztal nem indult el: %s",
+  "On-screen keyboard": "Képernyő-billentyűzet",
+  "Shift": "Shift",
+  "Erase": "Törlés",
+  "Space": "Szóköz",
+  "Who logs in": "Ki jelentkezik be",
+  "Language": "Nyelv",
+  "Logged in": "Bejelentkezve",
+  "Still logged in: %1.": "Még be van jelentkezve: %1.",
+  "Programs that are open there will be closed.": "Az ott megnyitott programok bezárulnak.",
+  "The VNC connection ends when %1 logs in.": "A VNC-kapcsolat megszűnik, amikor %1 bejelentkezik.",
+  "Then connect again with the user name “%1”.": "Utána csatlakozzon újra ezzel a felhasználónévvel: „%1”."
+}

@@ -403,8 +403,11 @@ PanelWindow {
                             }
                             function apply() {
                                 const d = dateField.text.trim().match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/);
-                                // 14:30, or 2:30 pm
-                                const t = timeField.text.trim().match(/^(\d{1,2})[:.](\d{2})(?:\s*([ap])\.?(?:m\.?)?)?$/i);
+                                // 14:30, or 2:30 pm; also the language's own words for am and pm (μ.μ., du.)
+                                let typed = timeField.text.trim().toLowerCase();
+                                for (const [own, latin] of [[Qt.locale().amText, "am"], [Qt.locale().pmText, "pm"]])
+                                    if (own) typed = typed.replace(own.toLowerCase(), latin);
+                                const t = typed.match(/^(\d{1,2})[:.](\d{2})(?:\s*([ap])\.?(?:m\.?)?)?$/i);
                                 if (!d) { error = I18n.tr("Date as %1").arg(I18n.tr("dd-mm-yyyy")); return; }
                                 if (!t || +t[1] > 23 || +t[2] > 59 || (t[3] && (+t[1] < 1 || +t[1] > 12))) { error = I18n.tr("Time as %1").arg(Formats.hour12 ? I18n.tr("h:mm AM or PM") : I18n.tr("hh:mm")); return; }
                                 const pad = n => String(n).padStart(2, "0");

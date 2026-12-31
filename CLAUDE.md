@@ -78,7 +78,7 @@ A feature is not finished until its documentation is, in the same pull request:
   A piece of a page with a name of its own (Firewall) is under `parts` there, with a `PartHeading { part: "…" }` in the page; `--firewall` and searches go to it.
 - Themes: the built-in ones are only in `themes/themes.json`; `apps/common/themes.py` reads and checks
   them (also as a command, as root for the login screen). The theme file is described in `docs/themes.md`.
-- Translations: `<part>/i18n/<language>.json` (13 languages, `nl` is the example). Every new text goes into all of them:
+- Translations: `<part>/i18n/<language>.json` (19 languages, `nl` is the example). Every new text goes into all of them:
   add it at the end, keep the order, and translate the help of the app too (`apps/<app>/help/<language>.md`).
   Check with `python3 tools/i18n-check.py` (must say 0 missing, unused and wrong).
 
