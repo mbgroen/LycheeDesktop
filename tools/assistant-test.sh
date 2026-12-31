@@ -21,16 +21,7 @@ rsync -a --exclude __pycache__ -e "ssh ${SSH_OPTS[*]}" "$TOOLS_DIR/assistant" "$
 pi "there=$there parts='$parts' bash -s" <<'OUTER'
 set -u
 export PYTHONDONTWRITEBYTECODE=1
-goose=/usr/lib/lychee-goose/goose
-if [ ! -x $goose ]; then
-    value() { python3 -c "import json,sys; print(json.load(open('$there/goose.json'))['$1'])"; }
-    cache=~/.cache/lychee-test/goose-$(value version); goose=$cache/goose
-    if [ ! -x $goose ]; then
-        mkdir -p $cache
-        curl -fsSL -o $cache/goose.tar.bz2 "$(value url)" && echo "$(value sha256)  $cache/goose.tar.bz2" | sha256sum -c --quiet \
-            && tar xjf $cache/goose.tar.bz2 -C $cache goose && rm $cache/goose.tar.bz2 || { echo "goose could not be fetched"; exit 1; }
-    fi
-fi
+goose=$(bash $there/assistant/goose.sh $there/goose.json) || exit 1
 bad=0
 alone() {   # a session bus, HOME and runtime folder of its own
     mkdir -p $there/$1/home $there/$1/run; chmod 700 $there/$1/run

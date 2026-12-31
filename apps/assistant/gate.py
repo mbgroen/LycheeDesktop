@@ -6,17 +6,22 @@ assistant can ask its model, but cannot read the key and cannot reach another ad
 what a conversation needs is let through, so the key is of no use for anything else.
 """
 import http.client
+import json
 import os
+import re
 import socketserver
 import ssl
 import threading
 from http.server import BaseHTTPRequestHandler
 from urllib.parse import urlsplit
 
+# goose: how goose calls it. free: only models that cost nothing are let through
 PROVIDERS = {
-    "anthropic": {"url": "https://api.anthropic.com", "key": ("x-api-key", "{}"),
+    "openrouter": {"goose": "openai", "url": "https://openrouter.ai/api", "key": ("Authorization", "Bearer {}"),
+                   "post": {"/v1/chat/completions", "/v1/responses"}, "free": True},
+    "anthropic": {"goose": "anthropic", "url": "https://api.anthropic.com", "key": ("x-api-key", "{}"),
                   "post": {"/v1/messages", "/v1/messages/count_tokens"}},
-    "openai": {"url": "https://api.openai.com", "key": ("Authorization", "Bearer {}"),
+    "openai": {"goose": "openai", "url": "https://api.openai.com", "key": ("Authorization", "Bearer {}"),
                "post": {"/v1/chat/completions", "/v1/responses"}},
 }
 LARGEST = 64 * 1024 * 1024
@@ -26,6 +31,74 @@ OURS = {"authorization", "x-api-key", "api-key", "cookie", "proxy-authorization"
         "connection", "keep-alive", "transfer-encoding", "te", "trailer", "upgrade",
         "content-length", "accept-encoding", "expect", "openai-organization", "openai-project"}
 BACK = {"content-type", "retry-after", "request-id", "x-request-id"}
+
+
+class ProviderError(Exception):
+    """str(error) is a code of fault(); detail: the words of the provider."""
+
+    def __init__(self, code, detail=""):
+        super().__init__(code)
+        self.detail = detail
+
+
+def connect(address, wait):
+    url = urlsplit(address)
+    if url.scheme == "https":
+        return http.client.HTTPSConnection(url.hostname, url.port, timeout=wait,
+                                           context=ssl.create_default_context())
+    return http.client.HTTPConnection(url.hostname, url.port, timeout=wait)
+
+
+def fault(status, body):
+    """What went wrong at the provider: a code for the window, and the provider's own words."""
+    try:
+        words = str(json.loads(body)["error"]["message"])
+    except (ValueError, KeyError, TypeError):
+        words = ""
+    low = words.lower()
+    if status == 404 and "data policy" in low:
+        return "privacy", words
+    if status == 429 and "per-day" in low:
+        return "day-limit", words
+    if status == 402 or "credit balance" in low or "quota" in low or "billing" in low:
+        return "no-credit", words
+    code = {401: "key-refused", 403: "key-refused", 404: "no-model", 429: "too-many"}.get(status)
+    return code or ("provider-down" if status >= 500 else "refused"), words
+
+
+def models(provider, key, url=None):
+    """The models this key may use, newest first, as (id, name): a free question, that also
+    tells whether the key works. Not for goose: the window asks this itself."""
+    about = PROVIDERS[provider]
+    name, form = about["key"]
+    headers = {name: form.format(key), "anthropic-version": "2023-06-01"}
+    address = url or about["url"]
+    # OpenRouter shows its models to everyone, so there the key is asked about first
+    for path in (["/v1/key"] if provider == "openrouter" else []) + ["/v1/models" + ("?limit=100" if provider == "anthropic" else "")]:
+        there = connect(address, 20)
+        try:
+            there.request("GET", urlsplit(address).path + path, None, headers)
+            answer = there.getresponse()
+            body = answer.read(LARGEST)
+        except (OSError, http.client.HTTPException, ValueError):      # ValueError: a key with odd characters
+            raise ProviderError("no-connection") from None
+        finally:
+            there.close()
+        if answer.status != 200:
+            raise ProviderError(*fault(answer.status, body))
+    try:
+        found = [m for m in json.loads(body)["data"] if isinstance(m.get("id"), str)]
+    except (ValueError, KeyError, TypeError, AttributeError):
+        raise ProviderError("provider-down") from None
+    if provider == "openrouter":         # free, and able to use tools
+        found = [m for m in found if m["id"].endswith(":free") and m["id"][0] != "~" and "tools" in (m.get("supported_parameters") or [])]
+        found.sort(key=lambda m: -int(m.get("created") or 0))
+        return [(m["id"], re.sub(r"\s*\(free\)$", "", str(m.get("name") or m["id"]))) for m in found]
+    if provider == "openai":             # its list also holds models for pictures, speech and search
+        found = [m for m in found if re.match(r"(gpt-|o\d|chatgpt-|test-)", m["id"]) and not re.search(
+            r"audio|realtime|image|tts|transcribe|search|embed|instruct|moderation|live", m["id"])]
+        found.sort(key=lambda m: -int(m.get("created") or 0))
+    return [(m["id"], str(m.get("display_name") or m["id"])) for m in found]
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -58,7 +131,18 @@ class Handler(BaseHTTPRequestHandler):
             return self.refuse(411, "length-needed")
         if int(length) > LARGEST:
             return self.refuse(413, "too-large")
-        self.pass_on(self.rfile.read(int(length)))
+        body = self.rfile.read(int(length))
+        if self.server.provider.get("free"):
+            try:                                 # sent on as it was understood here
+                asked = json.loads(body)
+                free = asked["model"].endswith(":free") and not asked.get("models") and not asked.get("plugins")
+                body = json.dumps(asked).encode()
+            except (ValueError, KeyError, TypeError, AttributeError):
+                free = False
+            if not free:
+                self.server.fault = ("no-model", "")
+                return self.refuse(403, "not-free")
+        self.pass_on(body)
 
     def pass_on(self, body):
         key = self.server.key()
@@ -68,15 +152,10 @@ class Handler(BaseHTTPRequestHandler):
                    if name.lower() not in OURS}
         name, form = self.server.provider["key"]
         headers[name] = form.format(key)
-        url = urlsplit(self.server.url)
-        if url.scheme == "https":
-            there = http.client.HTTPSConnection(url.hostname, url.port, timeout=WAIT,
-                                                context=ssl.create_default_context())
-        else:
-            there = http.client.HTTPConnection(url.hostname, url.port, timeout=WAIT)
+        there = connect(self.server.url, WAIT)
         started = False
         try:
-            there.request(self.command, self.path, body, headers)
+            there.request(self.command, urlsplit(self.server.url).path + self.path, body, headers)
             answer = there.getresponse()      # a redirect is passed back, never followed
             started = self.close_connection = True
             self.send_response(answer.status)
@@ -85,10 +164,17 @@ class Handler(BaseHTTPRequestHandler):
                     self.send_header(name, value)
             self.send_header("Connection", "close")
             self.end_headers()
+            if body is not None:
+                self.server.fault = None
+                if answer.status >= 400:
+                    data = answer.read(65536)
+                    self.server.fault = fault(answer.status, data)
+                    self.wfile.write(data)
             while data := answer.read1(65536):
                 self.wfile.write(data)        # at once, so the answer appears while it is made
         except (OSError, http.client.HTTPException):
             if not started:
+                self.server.fault = ("no-connection", "")
                 self.refuse(502, "no-connection")
         finally:
             there.close()
@@ -102,6 +188,7 @@ class Gate(socketserver.ThreadingMixIn, socketserver.UnixStreamServer):
         url: another address, for the tests."""
         self.provider = PROVIDERS[provider]
         self.key = key
+        self.fault = None      # why the last question failed: (code, words of the provider)
         self.url = url or self.provider["url"]
         super().__init__(path, Handler)
         os.chmod(path, 0o600)

@@ -1,0 +1,28 @@
+# Aide de Pit Crew
+
+## Poser une question
+<!-- pages: chat -->
+Tapez votre question en bas et appuyez sur Entrée ; Maj+Entrée commence une nouvelle ligne. La réponse apparaît pendant qu'elle s'écrit, et **Arrêter** l'interrompt. Vos conversations sont à gauche. **Nouvelle conversation** (Ctrl+N) en commence une vide ; la corbeille en supprime une, mais les fichiers de votre dossier restent.
+
+## Autoriser quelque chose
+<!-- pages: chat -->
+Pit Crew peut créer et modifier des fichiers dans votre dossier et y exécuter des commandes. Il demande d'abord et montre exactement ce qu'il veut faire.
+
+- **Autoriser** : seulement cette fois.
+- **Toujours autoriser ceci dans cette conversation** : il ne le demande plus ici, jusqu'à ce que vous cliquiez sur **Redemander**.
+- **Refuser** : cela n'a pas lieu.
+
+En cas de doute, refusez et demandez à Pit Crew à quoi cela sert.
+
+## Obtenir une clé
+<!-- pages: setup -->
+Choisissez un fournisseur et cliquez sur **Créer une clé…**. Sur le site, vous créez un compte et une clé. Copiez la clé, collez-la dans Pit Crew et cliquez sur **Vérifier et enregistrer**. Ne donnez jamais une clé à quelqu'un d'autre.
+
+- **OpenRouter** est gratuit : un compte suffit. Vous avez environ 50 questions par jour, et une tâche peut en demander plusieurs. Le fournisseur peut changer ce nombre.
+- **Anthropic** et **OpenAI** font payer ce que vous utilisez. Un abonnement à leur propre application ne compte pas ici.
+
+Un modèle gratuit est parfois occupé ou lent ; choisissez-en alors un autre. Certains ne fonctionnent que si vous autorisez, dans les réglages de confidentialité du site d'OpenRouter, l'utilisation de vos questions pour les améliorer.
+
+## Ce qu'il peut voir
+<!-- pages: setup -->
+Pit Crew ne voit que les fichiers du dossier que vous choisissez, pas vos autres fichiers, et n'a pas lui-même internet. Ce qu'il lit est envoyé au fournisseur. Gardez donc les mots de passe et les affaires privées d'autrui hors de ce dossier, et conservez une copie des fichiers auxquels vous tenez.

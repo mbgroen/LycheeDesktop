@@ -118,6 +118,18 @@ Photos, videos and timelapses with a USB camera or a camera module on the flat c
 
 ![Camera Studio](docs/screenshots/camera.png)
 
+### Pit Crew
+
+An assistant that can also do things for you: it answers questions, and in a folder that you choose it can make and change files and run commands. It asks first and shows exactly what it wants to do; you allow it once, always in that conversation, or not at all. It is shut in: it sees only that folder, has no internet of its own and cannot use `sudo`.
+
+It works with a model on the internet, with a key that you make yourself. [OpenRouter](https://openrouter.ai/) is free, with an account but without a subscription (about 50 questions a day at the end of 2026; only free models are used). With Anthropic and OpenAI you pay for what you use. The key goes in the keyring of the Pi. What the assistant reads is sent to the provider you chose.
+
+Pit Crew is still being made ([the plan](docs/backlog.md#the-ai-assistant)), so it is not in Market yet. It shows in Compass once its engine is installed: `sudo apt install lychee-goose`.
+
+| A conversation | Key, model and folder |
+|---|---|
+| ![Pit Crew](docs/screenshots/pit-crew.png) | ![Pit Crew: key, model and folder](docs/screenshots/pit-crew-setup.png) |
+
 ### Settings
 
 Lychee's own Control Centre. It starts with an overview: your Pi, what needs attention (updates, a disk that is almost full, too little power) and how the network, Bluetooth, sound, appearance and access from outside are set now, each a click away. On the left are all pages in nine groups, the open one with its pages, and above them a search field that also knows other words: "password" finds Login, "firewall" opens Access from outside at the firewall.
@@ -244,6 +256,7 @@ Every app of its own has a help with pictures that also works without internet: 
 | Backup | [Backup help](apps/backup/help/en.md) | [Hulp bij Back-up](apps/backup/help/nl.md) |
 | Camera Studio | [Camera Studio help](apps/camera/help/en.md) | [Hulp bij Camera Studio](apps/camera/help/nl.md) |
 | Drives | [Drives help](apps/drives/help/en.md) | [Hulp bij Schijven](apps/drives/help/nl.md) |
+| Pit Crew | [Pit Crew help](apps/assistant/help/en.md) | [Hulp bij Pit Crew](apps/assistant/help/nl.md) |
 | Pi Lab | [Pi Lab help](apps/pilab/help/en.md) | [Hulp bij Pi Lab](apps/pilab/help/nl.md) |
 
 ![The help of Settings, next to the app](docs/screenshots/help.png)

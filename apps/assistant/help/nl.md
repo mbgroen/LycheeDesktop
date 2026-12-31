@@ -1,0 +1,28 @@
+# Hulp bij Pit Crew
+
+## Iets vragen
+<!-- pages: chat -->
+Typ je vraag onderaan en druk op Enter; Shift+Enter begint een nieuwe regel. Het antwoord verschijnt terwijl het wordt geschreven, en met **Stop** breek je het af. Links staan je gesprekken. **Nieuw gesprek** (Ctrl+N) begint een leeg gesprek; de prullenbak gooit er een weg, maar de bestanden in je map blijven staan.
+
+## Iets toestaan
+<!-- pages: chat -->
+Pit Crew kan bestanden in je map maken en wijzigen en daar opdrachten uitvoeren. Het vraagt het eerst en laat precies zien wat het wil doen.
+
+- **Toestaan**: alleen deze keer.
+- **Dit in dit gesprek altijd toestaan**: het vraagt dit hier niet meer, tot je op **Weer vragen** klikt.
+- **Weigeren**: het gebeurt niet.
+
+Weiger bij twijfel, en vraag Pit Crew waar het voor is.
+
+## Een sleutel krijgen
+<!-- pages: setup -->
+Kies een aanbieder en klik op **Een sleutel maken…**. Op de website maak je een account en een sleutel. Kopieer de sleutel, plak hem in Pit Crew en klik op **Controleren en opslaan**. Geef een sleutel nooit aan een ander.
+
+- **OpenRouter** is gratis: een account is genoeg. Je krijgt ongeveer 50 vragen per dag, en één taak kan er meerdere kosten. De aanbieder kan dat aantal veranderen.
+- **Anthropic** en **OpenAI** vragen geld voor wat je gebruikt. Een abonnement op hun eigen app telt hiervoor niet.
+
+Een gratis model is soms druk of traag; kies dan een ander. Sommige werken alleen als je in de privacy-instellingen op de website van OpenRouter toestaat dat je vragen worden gebruikt om ze te verbeteren.
+
+## Wat het kan zien
+<!-- pages: setup -->
+Pit Crew ziet alleen de bestanden in de map die je kiest, niet je andere bestanden, en heeft zelf geen internet. Wat het leest, wordt naar de aanbieder gestuurd. Houd wachtwoorden en privézaken van anderen dus buiten die map, en bewaar een kopie van bestanden die je niet kunt missen.

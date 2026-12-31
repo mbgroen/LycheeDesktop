@@ -16,7 +16,7 @@
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 ALL="desktop desktop-icons files terminal compass compass-search calendar quick-panel quick-computer quick-power settings-input keys themes dark high-contrast lock-screen login setup
-     market market-updates market-file market-sources pi-lab pi-lab-projects music backup backup-system drives drives-format drives-check drives-encrypt drives-image drives-partitions camera
+     market market-updates market-file market-sources pi-lab pi-lab-projects music backup backup-system drives drives-format drives-check drives-encrypt drives-image drives-partitions camera pit-crew pit-crew-setup
      settings settings-appearance settings-screens settings-theme-editor settings-power settings-notifications settings-sound settings-bluetooth settings-accessibility
      settings-region settings-defaults settings-boot settings-performance settings-advanced settings-network settings-wifi settings-vpn settings-accounts settings-firewall settings-access settings-printers settings-users
      help help-pictures"
@@ -31,7 +31,7 @@ for dir in shell session branding themes apps; do
     rsync -az -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/$dir/" "$PI:$there/code/$dir/"
 done
 scp -q "${SSH_OPTS[@]}" "$TOOLS_DIR/docs-settings.py" "$TOOLS_DIR/docs-market.py" "$TOOLS_DIR/docs-backup.py" "$TOOLS_DIR/drives-pages/pretend.py" "$TOOLS_DIR/files/files-env.sh" "$PI:$there/"
-rsync -az -e "ssh ${SSH_OPTS[*]}" "$TOOLS_DIR/camera" "$PI:$there/"
+rsync -az -e "ssh ${SSH_OPTS[*]}" "$TOOLS_DIR/camera" "$TOOLS_DIR/assistant" "$PI:$there/"
 # Names from your own network never go in a picture: in this copy the quick panel
 # shows a made-up Wi-Fi network, name and volume, and Music finds no media servers.
 # It stops when the code this changes has moved.
@@ -97,6 +97,8 @@ app drives-image 6 python3 -B $there/pretend.py $code /dev/sda image
 app drives-partitions 6 python3 -B $there/pretend.py $code /dev/sdb resize
 wanted camera && . $there/camera/env.sh
 app camera 7 python3 -B $there/camera/pretend.py $code photo
+app pit-crew 7 python3 -B $there/assistant/pretend.py $code ask
+app pit-crew-setup 6 python3 -B $there/assistant/pretend.py $code setup
 app help 9 python3 -B $there/docs-settings.py $code help
 
 if wanted files; then            # not the real drives of this computer

@@ -284,5 +284,6 @@
   "Switch person": "Αλλαγή χρήστη",
   "The login screen could not be opened.": "Δεν ήταν δυνατό το άνοιγμα της οθόνης σύνδεσης.",
   "Still logged in: %1.": "Ακόμη συνδεδεμένοι: %1.",
-  "Programs that are open there will be closed.": "Τα ανοιχτά προγράμματα εκεί θα κλείσουν."
+  "Programs that are open there will be closed.": "Τα ανοιχτά προγράμματα εκεί θα κλείσουν.",
+  "ai assistant chat ask question help claude chatgpt goose agent": "τεχνητή νοημοσύνη ai βοηθός συνομιλία ερώτηση βοήθεια claude chatgpt goose"
 }
