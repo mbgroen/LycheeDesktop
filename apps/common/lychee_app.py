@@ -78,13 +78,18 @@ def time_format():
 
 
 def plural_index(language, n):
-    """Which of a translation's plural forms goes with n. Polish and Czech have
-    three (one, a few, many), the other languages two."""
+    """Which of a translation's plural forms goes with n. Polish, Czech, Slovak,
+    Russian and Ukrainian have three (one, a few, many), the other languages
+    two. In Russian and Ukrainian "one" is also 21, 31…"""
+    if language in ("ru", "uk"):
+        if n % 10 == 1 and n % 100 != 11:
+            return 0
+        return 1 if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14 else 2
     if n == 1:
         return 0
     if language == "pl":
         return 1 if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14 else 2
-    if language == "cs":
+    if language in ("cs", "sk"):
         return 1 if 2 <= n <= 4 else 2
     return 1
 
