@@ -11,8 +11,10 @@ Hakkında okumak için bir uygulamaya tıklayın, sonra **Kur** düğmesine bas�
 **Önerilen** sayfasının üstünde **Haftanın uygulaması** vardır: her hafta başka bir uygulama. Karttaki düğme uygulamayı hemen kurar veya açar.
 
 ## Uygulama kaldırma
-<!-- pages: installed -->
+<!-- pages: installed lychee -->
 **Kurulu** altında, dosyadan olanlar dahil, Market ile eklediğiniz uygulamalar vardır. Birini açıp **Kaldır** düğmesine, sonra onaylamak için **Kaldırılsın mı?** düğmesine tıklayın. Her biri nereden geldiğini söyler: Debian veya Raspberry Pi gibi bir yazılım kaynağı ya da bir dosya.
+
+**Lychee'den** altında Lychee Desktop'ın vazgeçebileceğiniz kendi uygulamaları vardır: Fotoğraflar, Müzik, Camera Studio, Pi Lab ve Pit Crew. Birini kaldırdıysanız ya da ilk kurulumda kapattıysanız buradan yeniden kurun. Bunun için internet bağlantısı gerekir. Kendi dosyalarınız kalır.
 
 ## Dosyadan paket kurma
 <!-- pages: file -->

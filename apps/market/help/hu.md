@@ -11,8 +11,10 @@ Kattintson egy alkalmazásra, hogy olvasson róla, majd **Telepítés**. A **Meg
 Az **Ajánlott** tetején **A hét alkalmazása** látható: minden héten más. A kártya gombja rögtön telepíti vagy megnyitja az alkalmazást.
 
 ## Alkalmazás eltávolítása
-<!-- pages: installed -->
+<!-- pages: installed lychee -->
 A **Telepítve** alatt a Piactérrel hozzáadott alkalmazások vannak, a fájlból telepítettek is. Nyisson meg egyet, kattintson az **Eltávolítás** gombra, majd a **Biztosan törli?** gombbal erősítse meg. Mindegyiknél látható, honnan származik: egy szoftverforrásból, például a Debianból vagy a Raspberry Pitől, vagy egy fájlból.
+
+**A Lychee-től** alatt a Lychee Desktop azon saját alkalmazásai vannak, amelyek nélkülözhetők: Fényképek, Zene, Camera Studio, Pi Lab és Pit Crew. Ha eltávolított egyet, vagy kikapcsolta az első beállításkor, itt telepítheti újra. Ehhez internetkapcsolat kell. A saját fájljai megmaradnak.
 
 ## Csomag telepítése fájlból
 <!-- pages: file -->

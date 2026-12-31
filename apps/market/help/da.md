@@ -11,8 +11,10 @@ Klik på et program for at læse mere, og så på **Installer**. **Åbn** starte
 Øverst i **Anbefalede** står **Ugens app**: en ny hver uge. Med knappen på et kort installerer eller åbner du en app med det samme.
 
 ## Fjern et program
-<!-- pages: installed -->
+<!-- pages: installed lychee -->
 Under **Installeret** står de programmer, du har tilføjet med Butik, også dem fra en fil. Åbn et, klik på **Fjern** og så på **Virkelig fjerne?** for at bekræfte. Ved hvert står der, hvor det kommer fra: en softwarekilde som Debian eller Raspberry Pi, eller en fil.
+
+Under **Fra Lychee** står de af Lychee Desktops egne programmer, du kan undvære: Fotos, Musik, Camera Studio, Pi Lab og Pit Crew. Har du fjernet et, eller slået det fra under opsætningen, installerer du det igen her. Det kræver en internetforbindelse. Dine egne filer bliver.
 
 ## Installer en pakke fra en fil
 <!-- pages: file -->

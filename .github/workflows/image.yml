@@ -35,6 +35,7 @@ jobs:
         run: |
           version="$(cat packaging/VERSION)~$(date -u +%Y%m%d%H%M).$(git rev-parse --short HEAD)"
           sh packaging/build.sh "$version" build
+          sh packaging/goose.sh build build     # the engine of Pit Crew: everything is in the image
 
       - name: Build the image
         run: |

@@ -5,6 +5,7 @@ Runs as root via sudo (see lychee-packages.sudoers) and checks every value.
     lychee-packages refresh              fetch the newest lists of software (apt-get update)
     lychee-packages install NAME...      install packages
     lychee-packages remove NAME...       remove packages (never Lychee Desktop itself)
+    lychee-packages remove --tidy NAME... and also what was only there for them (goose, with Pit Crew)
     lychee-packages file SHA256          install the package file (.deb) that comes in on stdin, when
                                          it is the one with this checksum. A package can change
                                          everything, so this has no sudo rule: it asks for a password
@@ -119,6 +120,14 @@ def would_remove(args):
         lines = [l[3:] for l in out.stderr.splitlines() if l.startswith("E: ")]
         fail("\n".join(lines) or out.stderr.strip() or "apt-get failed", 1)
     return {l.split()[1] for l in out.stdout.splitlines() if l.startswith("Remv ")}
+
+
+def leftovers(names):
+    """What nobody needs any more once these are removed. Not what was already left over: whoever
+    is at the Pi may still use that."""
+    def unused(args):
+        return {name.split(":")[0] for name in would_remove(args)}
+    return sorted(unused(["remove", "--auto-remove"] + names) - unused(["autoremove"]) - set(names))
 
 
 def refresh():
@@ -406,10 +415,14 @@ def main():
     elif command == "auto-run" and not names:
         auto_run()
     elif command in ("install", "remove") and names:
-        if len(names) > 20 or not all(NAME.match(n) for n in names):
+        tidy = command == "remove" and names[0] == "--tidy"
+        names = names[1:] if tidy else names
+        if not 0 < len(names) <= 20 or not all(NAME.match(n) for n in names):
             fail("Not a package name.")
         if command == "remove" and KEEP & set(names):
             fail("Lychee Desktop itself cannot be removed here.")
+        if tidy:
+            names = names + leftovers(names)
         gone = would_remove([command] + names)
         if gone & KEEP:
             fail("This would remove Lychee Desktop, so it was not done.")

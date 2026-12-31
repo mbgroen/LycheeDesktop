@@ -50,18 +50,6 @@ Depends: lychee-pi (= @VERSION@),
  python3-pyside6.qtqml,
  python3-pyside6.qtgui,
  python3-gi,
- gir1.2-gstreamer-1.0,
- gstreamer1.0-plugins-base,
- gstreamer1.0-plugins-good,
- gstreamer1.0-pipewire,
- gstreamer1.0-plugins-ugly,
- gstreamer1.0-libcamera,
- python3-pyside6.qtmultimedia,
- qml6-module-qtmultimedia,
- python3-mutagen,
- python3-pil,
- qt6-image-formats-plugins,
- kimageformat6-plugins,
  gir1.2-lightdm-1,
  appstream,
  python3-yaml,
@@ -71,9 +59,11 @@ Depends: lychee-pi (= @VERSION@),
 Provides: gnome-disk-utility, yelp, inxi, gnome-online-accounts-gtk, evolution-ews-core
 Breaks: lychee-pi (<< 1.21.0~~)
 Replaces: lychee-pi (<< 1.21.0~~)
-Recommends: passt,
- gstreamer1.0-libav,
- gstreamer1.0-plugins-bad,
+Recommends: lychee-music (= @VERSION@),
+ lychee-photos (= @VERSION@),
+ lychee-camera (= @VERSION@),
+ lychee-pilab (= @VERSION@),
+ lychee-assistant (= @VERSION@),
  cups,
  cups-client,
  cups-ipp-utils,
@@ -96,8 +86,9 @@ Description: Lychee Desktop, a playful desktop for Raspberry Pi OS Lite
  A desktop for the Raspberry Pi 4 and newer: the labwc window manager with
  Lychee Shell (top bar, Dock, Compass, quick panel and notifications),
  five colour themes for the shell, window frames and apps, and apps of its
- own: Settings, Market, Music, Backup, Drives, Photos and Camera Studio. The package lychee-pi adds the
- GPIO pins, the bootloader and the packages of Raspberry Pi OS.
+ own: Settings, Market, Backup and Drives. Music, Photos, Camera Studio, Pi Lab
+ and Pit Crew are packages of their own, which can be removed. The package
+ lychee-pi adds the bootloader and the packages of Raspberry Pi OS.
  .
  Made for Raspberry Pi OS Lite: it brings what it needs, becomes the desktop
  of the Pi and starts after the next restart.

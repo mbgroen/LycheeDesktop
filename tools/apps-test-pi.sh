@@ -12,6 +12,9 @@ cp "$out"/*.deb "$W/repo/"
 desktop="$(ls "$out"/lychee-desktop_*.deb)"
 pi="$(ls "$out"/lychee-pi_*.deb)"
 apps="$(ls "$out"/lychee-apps_*.deb)"
+# Our own apps, each a package of its own since 3.27.0 (tools/own-apps-test.sh tests removing them)
+OWN="lychee-music lychee-photos lychee-camera lychee-pilab lychee-assistant"
+own="$(for p in $OWN; do ls "$out/${p}"_*.deb; done)"
 # A little package source with the new packages
 for deb in "$W"/repo/*.deb; do
     dpkg-deb -f "$deb"
@@ -34,7 +37,7 @@ if [ "${1:-}" = real ]; then
     sudo apt-get update -qq
     # Market's "update" of one package
     sudo /usr/libexec/lychee/lychee-packages update lychee-desktop >/dev/null
-    for p in lychee-desktop lychee-pi lychee-apps $BASIC $PI; do
+    for p in lychee-desktop lychee-pi lychee-apps $OWN $BASIC $PI; do
         state="$(dpkg-query -W -f '${db:Status-Status}' "$p" 2>/dev/null || true)"
         [ "$state" = installed ] && ok "$p installed $(dpkg-query -W -f '${Version}' "$p")" || no "$p is not installed"
     done
@@ -93,9 +96,9 @@ packages() {   # packages <deb…>; NOSUGGESTS=1 leaves out Suggests
 import os, re, subprocess, sys
 state, debs = sys.argv[1], sys.argv[2:]
 entries = [e for e in open(state + "/status").read().strip().split("\n\n")
-           if not re.match(r"Package: lychee-(desktop|pi|apps)\n", e)]
+           if not re.match(r"Package: lychee-(desktop|pi|apps|music|photos|camera|pilab|assistant)\n", e)]
 marks = [e for e in open(state + "/extended").read().strip().split("\n\n")
-         if not re.match(r"Package: lychee-(desktop|pi|apps)\n", e)]
+         if not re.match(r"Package: lychee-(desktop|pi|apps|music|photos|camera|pilab|assistant)\n", e)]
 for deb in debs:
     control = subprocess.check_output(["dpkg-deb", "-f", deb], text=True).strip()
     if os.environ.get("NOSUGGESTS"):
@@ -132,8 +135,9 @@ way() {   # way <from> <what> <apt command…>
     elif ! echo "$plan" | grep -q "^Inst lychee-pi "; then no "$from, $what: does not bring lychee-pi"
     elif ! dpkg-query -W nemo >/dev/null 2>&1 && ! echo "$plan" | grep -q "^Inst nemo "; then no "$from, $what: does not bring Files (Nemo)"
     elif ! dpkg-query -W gnome-disk-utility >/dev/null 2>&1 && echo "$plan" | grep -q "^Inst gnome-disk-utility "; then no "$from, $what: brings GNOME Disks along"
+    elif [ "$(for p in $OWN; do echo "$plan" | grep "^Inst $p "; done | wc -l)" != 5 ]; then no "$from, $what: does not bring all our own apps"
     elif echo "$plan" | grep -q "^Remv "; then no "$from, $what: removes $(echo "$plan" | sed -n 's/^Remv \([^ ]*\).*/\1/p' | tr '\n' ' ')"
-    else ok "$from, $what: brings lychee-pi and Files, removes nothing"; fi
+    else ok "$from, $what: brings lychee-pi, Files and our own apps, removes nothing"; fi
 }
 updates() {   # updates <from>
     way "$1" "apt upgrade" apt -s upgrade
@@ -163,15 +167,15 @@ removed() {
 after() {
     for how in with without; do
         state "after-$how"; bring
-        if [ $how = with ]; then packages "$desktop" "$pi" "$apps"; else packages "$desktop" "$pi"; fi
+        if [ $how = with ]; then packages "$desktop" "$pi" "$apps" $own; else packages "$desktop" "$pi" $own; fi
         gone="$(removed)"
         lost=""
-        for p in apt-failed lychee-pi nemo nemo-fileroller cinnamon-l10n $BASIC $PI; do echo "$gone" | grep -qx "$p" && lost="$lost $p"; done
+        for p in apt-failed lychee-pi nemo nemo-fileroller cinnamon-l10n $OWN $BASIC $PI; do echo "$gone" | grep -qx "$p" && lost="$lost $p"; done
         [ -z "$lost" ] && ok "autoremove keeps the basic apps and the Pi's packages, $how lychee-apps" \
             || no "autoremove $how lychee-apps removes:$lost"
     done
     state after-remove; bring
-    packages "$desktop" "$pi" "$apps"
+    packages "$desktop" "$pi" "$apps" $own
     takes() { plan="$(sim apt-get -s remove "$1")" && echo "$plan" | grep -q "^Remv $1 " && echo "$plan" | grep -q "^Remv $2"; }
     keeps() { plan="$(sim apt-get -s remove "$1")" && echo "$plan" | grep -q "^Remv $1 " && ! echo "$plan" | grep -q "^Remv $2"; }
     keeps vlc lychee- && ok "removing VLC keeps Lychee" || no "removing VLC takes Lychee along, or fails"
@@ -195,7 +199,7 @@ fresh() {
     : > "$S/status"; : > "$S/extended"
     new="$(sim apt-get -s install lychee-desktop | sed -n 's/^Inst \([^ ]*\).*/\1/p')"
     missing=""
-    for p in lychee-pi lychee-apps $BASIC $PI nemo nemo-fileroller cinnamon-l10n lxterminal; do
+    for p in lychee-pi lychee-apps $OWN $BASIC $PI nemo nemo-fileroller cinnamon-l10n lxterminal; do
         echo "$new" | grep -qx "$p" || missing="$missing $p"
     done
     echo "$new" | grep -qx gnome-disk-utility && no "a new install brings GNOME Disks along" || ok "a new install leaves out GNOME Disks"

@@ -11,8 +11,10 @@ Click an app to read about it, then **Install**. **Open** starts an app you have
 At the top of **Recommended** is the **App of the week**: a different one every week. The button on a card installs or opens an app straight away.
 
 ## Removing an app
-<!-- pages: installed -->
+<!-- pages: installed lychee -->
 Under **Installed** are the apps you added with Market, also those from a file. Open one and click **Remove**, then **Really remove?** to confirm. Each one says where it came from: a source of software, such as Debian or Raspberry Pi, or a file.
+
+Under **From Lychee** are the apps of Lychee Desktop itself that you can do without: Photos, Music, Camera Studio, Pi Lab and Pit Crew. Did you remove one, or turn it off in Setup? Install it again here. That needs an internet connection. Your own files stay.
 
 ## Installing a package from a file
 <!-- pages: file -->

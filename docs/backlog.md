@@ -41,7 +41,7 @@ An extension that was added over ACP worked at once in goose's own terminal comm
 - *Keys stay out of reach.* They are in the keyring, never in a file, a log or on a command line. Without a keyring goose writes them readable in `secrets.yaml`; Lychee does not allow that. The aim is that the key does not enter the fence at all, but is added to the request outside it.
 - *Only allowed ways to sign in.* Anthropic: an API key; a Claude subscription is [not allowed](https://code.claude.com/docs/en/legal-and-compliance) in an app of others. OpenAI: an API key, and [ChatGPT Plus or Pro](https://developers.openai.com/siwc/llms-full.txt) for open source apps.
 - *A fixed version.* goose comes out almost every week and calls part of what we use "unstable". Lychee installs one version, checked by its SHA-256, and moves on after our tests. goose's own updates and its reports to the makers are off.
-- *Each part is complete*: all languages, help, pictures and a test script in `tools/`, with a pretend model, so tests cost nothing. Until part 7 the app is not in Market.
+- *Each part is complete*: all languages, help, pictures and a test script in `tools/`, with a pretend model, so tests cost nothing. Since 3.27.0 Pit Crew is on every Pi and can be left out in Setup or removed in Market, like our other apps (item 68; decided by the owner on 31 December 2026).
 
 | Part | What | Done when | Model | State |
 |---|---|---|---|---|
@@ -51,7 +51,7 @@ An extension that was added over ACP worked at once in goose's own terminal comm
 | 4 | **MCPB files**: open a `.mcpb`, see who made it and what it can do, fill in its settings (a form made from its `manifest.json`, secrets to the keyring), install. Says so when a file is only for a Mac. Node comes from Debian (20.19) when one needs it; `uv` files are looked into | At least three of the owner's own files work, such as Zonneplan, UniFi and OpenMediaVault | Opus | planned |
 | 5 | **The terminal version**: the command `pitcrew`, the same conversations, models and extensions, permission with one key; also over SSH, where the keyring may be locked | A conversation started in the window goes on in the terminal, and the other way round | Opus | planned |
 | 6 | **More models and costs**: signing in with ChatGPT, Ollama on another computer, what a conversation used | Each tried by the owner | Sonnet | planned |
-| 7 | **For everyone**: in Market, Dock and Compass; removing it cleanly; tried on a Pi 4 | Installs on a clean image, and a Pi 4 is usable, if a little slower; then 4.0.0 | Sonnet | planned |
+| 7 | **For everyone**: in the Dock; tried on a Pi 4 (in Market and Setup, and removing it cleanly: done in 3.27.0) | Installs on a clean image, and a Pi 4 is usable, if a little slower; then 4.0.0 | Sonnet | planned |
 
 **The version.** When part 7 is done, Lychee Desktop 4.0.0 comes out: a new major release (decided by the owner on 31 December 2026). Until then each part raises the second number as usual. Item 66 (the AI HAT+ 2) does not hold it up.
 
@@ -166,5 +166,6 @@ Item 44. The look and use of everything renewed for 2.0.0 (decided on 25 Decembe
 | 12 | **Last round**: large text, small screens, German, all pictures, measuring again | Sonnet | 2.0.0 |
 | 57 | **The real volume of an AirPlay speaker** | The slider no longer says 100% for a speaker that did not play yet, and such a speaker is never sent the maximum: it starts at the volume it had, or 30%. The slider follows the knob on a Yamaha with MusicCast, and on other receivers that tell their volume. Tested with pretend receivers and a real R-N602 | 3.8.1, 3.8.2 |
 | 67 | **Photos** | A photo library of all photos and videos in Pictures, Videos and folders of your own: by month, favourites, albums and searching; turning, cropping, straightening and light, with the original kept; importing from a drive, camera or phone (§3.3). Tested with pretend photos and devices; still to try with a real phone, a camera and photos of an iPhone | 3.26.0 |
+| 68 | **Choosing your apps** | Setup asks which apps you want: all of them are on, and what you turn off is removed, without the internet. Photos, Music, Camera Studio, Pi Lab and Pit Crew are packages of their own, with a group *From Lychee* in Market to remove them and install them again (§5.1). Tested in containers; still to try: a new image on a card | 3.27.0 |
 
 **Still to decide.** The labels above the Dock icons and under the top bar icons are glass with dark text (like the top bar pills) for now. The other candidate is the theme colour (`accentDeep`) with white text, which stands out more; the choice is in `Theme.labelInk` and the label backgrounds in `AppButton.qml` and `TopBar.qml`.

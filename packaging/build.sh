@@ -1,6 +1,7 @@
 #!/bin/sh
-# Builds the Debian packages lychee-desktop, lychee-pi (what only a Raspberry Pi needs,
-# see pi.files) and lychee-apps (the basic apps) from this repository.
+# Builds the Debian packages of Lychee Desktop from this repository: lychee-desktop, lychee-pi
+# (what only a Raspberry Pi needs, see pi.files), lychee-apps (the basic apps) and one for
+# every app of our own that you can remove (app-<folder in apps>.control.in).
 # Runs on Debian or Raspberry Pi OS (it needs dpkg-deb and visudo):
 #
 #   packaging/build.sh <version> [output folder]
@@ -170,10 +171,18 @@ split() {   # split <folder of the package> <its files…>
 }
 # shellcheck disable=SC2086   # lists of files
 split "$pi" $pi_files
+
+# Our own apps that can be removed: a package for each folder in apps/ that has a control file here
+# Market shows them, also when they are not there: it has their icons
+own_apps="$(cd "$src/packaging" && ls app-*.control.in | sed 's/^app-//; s/\.control\.in$//')"
+for app in $own_apps; do
+    install -D -m 644 "$src/apps/$app/$app.svg" "$share/apps/market/own/$app.svg"
+    split "$work/app-$app" "apps/$app"
+done
 install -D -m 644 "$root/usr/share/doc/lychee-desktop/copyright" "$pi/usr/share/doc/lychee-pi/copyright"
 
 # Nobody but root may change what is installed
-for tree in "$root" "$pi"; do
+for tree in "$root" "$pi" "$work"/app-*; do
     chmod -R go-w "$tree"
     find "$tree" -type d -exec chmod 755 {} +
     [ ! -d "$tree/etc/sudoers.d" ] || chmod 440 "$tree"/etc/sudoers.d/*
@@ -206,4 +215,13 @@ install -D -m 644 "$root/usr/share/doc/lychee-desktop/copyright" "$apps/usr/shar
 find "$apps" -type d -exec chmod 755 {} +
 control "$apps" apps.control.in
 pack "$apps" lychee-apps
+
+for app in $own_apps; do
+    tree="$work/app-$app"
+    name="$(sed -n 's/^Package: //p' "$src/packaging/app-$app.control.in")"
+    install -D -m 644 "$root/usr/share/doc/lychee-desktop/copyright" "$tree/usr/share/doc/$name/copyright"
+    find "$tree" -type d -exec chmod 755 {} +
+    control "$tree" "app-$app.control.in"
+    pack "$tree" "$name"
+done
 echo "$out/lychee-desktop_${version}_all.deb"

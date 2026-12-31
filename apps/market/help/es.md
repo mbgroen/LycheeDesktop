@@ -11,8 +11,10 @@ Haz clic en una app para leer sobre ella y luego en **Instalar**. **Abrir** inic
 Arriba en **Recomendadas** está la **Aplicación de la semana**: cada semana una distinta. Con el botón de una tarjeta instalas o abres una app directamente.
 
 ## Quitar una app
-<!-- pages: installed -->
+<!-- pages: installed lychee -->
 En **Instaladas** están las apps que has añadido con Tienda, también las de un archivo. Abre una y haz clic en **Quitar**, y luego en **¿Seguro que quitar?** para confirmar. Cada una indica de dónde viene: una fuente de software, como Debian o Raspberry Pi, o un archivo.
+
+En **De Lychee** están las apps del propio Lychee Desktop de las que puedes prescindir: Fotos, Música, Camera Studio, Pi Lab y Pit Crew. Si quitaste una, o la desactivaste en la configuración inicial, vuelve a instalarla aquí. Para eso hace falta conexión a internet. Tus archivos se conservan.
 
 ## Instalar un paquete desde un archivo
 <!-- pages: file -->
