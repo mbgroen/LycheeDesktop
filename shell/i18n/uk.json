@@ -288,5 +288,7 @@
   "The login screen could not be opened.": "Не вдалося відкрити екран входу.",
   "Still logged in: %1.": "Досі в системі: %1.",
   "Programs that are open there will be closed.": "Відкриті там програми буде закрито.",
-  "ai assistant chat ask question help claude chatgpt goose agent": "ші ai штучний інтелект помічник чат запитання допомога claude chatgpt goose агент"
+  "ai assistant chat ask question help claude chatgpt goose agent": "ші ai штучний інтелект помічник чат запитання допомога claude chatgpt goose агент",
+  "Photos": "Фото",
+  "photos pictures images album library gallery edit crop import viewer": "фото фотографії зображення світлини альбом медіатека галерея змінити обрізати імпорт"
 }

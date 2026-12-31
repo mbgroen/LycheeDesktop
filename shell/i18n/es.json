@@ -285,5 +285,7 @@
   "The login screen could not be opened.": "No se pudo abrir la pantalla de inicio de sesión.",
   "Still logged in: %1.": "Aún con la sesión abierta: %1.",
   "Programs that are open there will be closed.": "Los programas abiertos allí se cerrarán.",
-  "ai assistant chat ask question help claude chatgpt goose agent": "ia asistente chat pregunta ayuda claude chatgpt goose agente"
+  "ai assistant chat ask question help claude chatgpt goose agent": "ia asistente chat pregunta ayuda claude chatgpt goose agente",
+  "Photos": "Fotos",
+  "photos pictures images album library gallery edit crop import viewer": "fotos foto imágenes álbum biblioteca galería editar recortar importar"
 }

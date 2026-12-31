@@ -2,7 +2,7 @@
 
 A desktop for Raspberry Pi OS Lite: a Quickshell shell (`shell/`, QML), labwc
 session files and root helpers (`session/`), and PySide6 + QML apps (`apps/`:
-settings, music, market, backup, drives, camera, pilab, setup, greeter, assistant (Pit Crew, item 20: being made); shared parts in `apps/common`).
+settings, music, market, backup, drives, camera, photos, pilab, setup, greeter, assistant (Pit Crew, item 20: being made); shared parts in `apps/common`).
 The design is in `docs/technical-design.md`; read only the section you need.
 "Backlog item N" is in `docs/backlog.md`. When merged, move the item to Done there.
 
@@ -126,6 +126,7 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/assistant-window-test.sh [talk|faults|flow|extensions|file|start|look-…]` uses the window of Pit Crew with the real goose, a pretend model and pretend keys (half a minute; `tools/look.sh pc…`: pictures). Never with a real key: the user tries those.
 - `tools/camera-test.sh [part…]` uses Camera Studio off-screen with a pretend camera (`flat`: a camera module, `pi_camera.py`; 20 seconds; `ON=docker`: all but `sound`); `tools/camera-measure.sh` measures recording on the Pi
   (a minute, one after another: run nothing else there). `tools/camera-real-test.sh` uses the real USB camera in the Pi (a minute, only numbers; close the app there first). Videos are written by GStreamer, never by Qt's recorder (too heavy for a Pi).
+- `tools/photos-test.sh [part…]` uses Photos off-screen with pretend photos, videos and devices (20 seconds with `ON=docker`; `many`: 6000 photos, how fluid). Never with the user's real photos: `tools/photos/pretend.py` only starts with a HOME in /tmp.
 - `tools/market-test.sh` uses Market with the keyboard and a screen reader, off-screen; installing is only noted (half a minute).
 - `tools/market-file-test.sh` tests installing a .deb with the real apt and sudo in a container on this Mac (Docker must run; seconds, no password); `… page` uses the page *From a file*
   off-screen with a pretend sudo (half a minute; also `ON=docker`). `lychee-packages file` must never get a sudo rule without a password.

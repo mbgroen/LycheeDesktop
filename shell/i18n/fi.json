@@ -285,5 +285,7 @@
   "The login screen could not be opened.": "Kirjautumisruutua ei voitu avata.",
   "Still logged in: %1.": "Yhä kirjautuneena: %1.",
   "Programs that are open there will be closed.": "Siellä avoinna olevat ohjelmat suljetaan.",
-  "ai assistant chat ask question help claude chatgpt goose agent": "tekoäly ai avustaja chat kysymys apu claude chatgpt goose agentti"
+  "ai assistant chat ask question help claude chatgpt goose agent": "tekoäly ai avustaja chat kysymys apu claude chatgpt goose agentti",
+  "Photos": "Kuvat",
+  "photos pictures images album library gallery edit crop import viewer": "kuvat kuva valokuvat albumi kirjasto galleria muokkaa rajaa tuo"
 }
