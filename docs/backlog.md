@@ -12,9 +12,54 @@ What is still to do and what is done. "§" means a section of the [technical des
 
 | # | Item | What | Where | Model | State |
 |---|---|---|---|---|---|
-| 20 | **AI assistant** | An AI harness (an assistant that can also carry out tasks: read and change files, run commands, use tools) as an app, with a window and a command in the terminal. Proposal: [goose](https://github.com/aaif-goose/goose) (Apache-2.0, Linux Foundation's Agentic AI Foundation), which has an app and a CLI for any model provider, as `.deb` for arm64 (about 125 MB; the CLI is a separate download). Alternative: [OpenCode](https://github.com/anomalyco/opencode) (MIT), more aimed at programming. First research and test on the Pi 5: whether it starts with the Pi's 16 KB memory pages, memory use, and how to install and update it (it is not in Debian's apt). Optional, installed through Market, never a dependency. The user chooses the model: an online service with their own key, or Ollama on a stronger computer in the network (models on the Pi itself are slow). It asks before it changes or runs something, and never gets password-free root. | Market; a Dock and Compass entry; `apps/` only if it needs a setup page | Opus (research first; it runs commands and holds keys) | planned |
+| 20 | **AI assistant** | An assistant that can also carry out tasks: read and change files, run commands, use tools (MCP). A window in the Lychee look and a version in the terminal, on one engine: [goose](https://github.com/aaif-goose/goose) (Apache-2.0). The user brings a key of Anthropic or OpenAI; extensions work in both. Optional, never a dependency, and it asks before it changes or runs something. In seven parts: [the plan](#the-ai-assistant) | `apps/assistant` (new), Market, Dock and Compass | Opus (it runs commands and holds keys) | planned: part 1 is next |
 | 24 | **More languages** | Lychee in every Raspberry Pi OS language, following the system language. Done for the shell, all apps and their help: English, Czech, Danish, Dutch, Finnish, French, German, Italian, Norwegian Bokmål, Polish, Portuguese (Portugal, Brazil), Spanish and Swedish (1.19.0), then Greek, Hungarian, Russian, Slovak, Turkish and Ukrainian; still to do: the other Raspberry Pi OS languages (Catalan, Romanian, Chinese, Japanese, Korean, later right-to-left), and a check by native speakers | the `i18n` folders (§3.7) | Sonnet | in progress |
 | 28 | **AirPlay 2** | Playing on Macs, Apple TVs and HomePods. These only accept AirPlay 2 with a one-time pairing (they answer 403 to the AirPlay 1 that PipeWire's `module-raop-sink` speaks, whatever "Allow AirPlay for" says). To look into: [OwnTone](https://owntone.github.io/owntone-server/), which pairs with them, as the way the Pi's sound reaches them; its packaging for trixie; and showing them in Music and the quick panel again. For now Music and the quick panel hide them (§3.3, [AirPlay speakers](airplay.md)) | Music, the quick panel (§3.3) | Opus (research first) | planned |
+| 66 | **A model on the AI HAT+ 2** | Let the assistant (item 20) use a small language model on the Pi itself, without internet or costs. The [AI HAT+ 2](https://www.raspberrypi.com/products/ai-hat-plus-2/) (Hailo-10H, 8 GB of its own memory, Pi 5) runs models of about 1 to 3 billion parameters through `hailo-ollama`; the earlier AI HAT+ is mainly for camera pictures. Expect simple chat, not tasks: users report that tools work only with some models and that the models can read little text at once, while goose already sent about 18 KB with a first question. It speeds nothing up for Claude or OpenAI. `hailo-h10-all` is in the apt sources of Raspberry Pi OS; whether `hailo-ollama` is too is to be found out. The owner wants it supported but has no board: the choice shows only when the Pi has one (`computer.has`), and it stays "not tested on real hardware" until there is one | `apps/assistant`, `apps/common/hardware.py` | Opus | later, after item 20 |
+
+## The AI assistant
+
+Item 20. Researched on 31 December 2026; the owner chose goose with a window and a terminal version of our own.
+
+**Why goose.** An app of our own can drive it over the open [Agent Client Protocol](https://agentclientprotocol.com/) (ACP): `goose acp`, lines of JSON over stdin and stdout, the way its own desktop app does. Measured twice on the Pi 5 (16 KB memory pages) with a pretend model:
+
+| | goose 1.64.0 | OpenCode 2.7.0 |
+|---|---|---|
+| Ready for the first question | under 0.5 s | 2 to 3.5 s |
+| Memory | 153 to 225 MB | 372 to 559 MB |
+| Processor at rest, just after a chat | 0% | about 8% |
+| On disk | 200 MB | 268 MB |
+
+An extension that was added over ACP worked at once in goose's own terminal command, because both read the same settings. Not tested yet: a real key, a Pi 4, the keyring, a real `.mcpb` file.
+
+**How it fits together.** `apps/assistant/engine.py` starts goose and speaks ACP. The window (QML) and the terminal version ([Textual](https://textual.textualize.io/), 2.1.2 in Debian) both use it, so models, extensions and conversations are the same in both.
+
+**Rules for every part**
+
+- *It asks first.* goose does everything without asking by default (`auto`); Lychee always sets `approve`. Allowing everything is never the default.
+- *It is shut in.* Being asked is not a fence. goose and its extensions run in `bubblewrap`, with only the folder that the user chose to write in. `sudo` does not work in there, which matters because several Lychee helpers need no password (`session/*.sudoers`). The session bus stays outside too, since through it a program could start others outside the fence.
+- *Keys stay out of reach.* They are in the keyring, never in a file, a log or on a command line. Without a keyring goose writes them readable in `secrets.yaml`; Lychee does not allow that. The aim is that the key does not enter the fence at all, but is added to the request outside it.
+- *Only allowed ways to sign in.* Anthropic: an API key; a Claude subscription is [not allowed](https://code.claude.com/docs/en/legal-and-compliance) in an app of others. OpenAI: an API key, and [ChatGPT Plus or Pro](https://developers.openai.com/siwc/llms-full.txt) for open source apps.
+- *A fixed version.* goose comes out almost every week and calls part of what we use "unstable". Lychee installs one version, checked by its SHA-256, and moves on after our tests. goose's own updates and its reports to the makers are off.
+- *Each part is complete*: all languages, help, pictures and a test script in `tools/`, with a pretend model, so tests cost nothing. Until part 7 the app is not in Market.
+
+| Part | What | Done when | Model | State |
+|---|---|---|---|---|
+| 1 | **Engine and fence**: `engine.py`, the fence, keys in the keyring, installing the fixed version of goose. No window yet | On the Pi a question gets an answer; tests show that the assistant cannot use `sudo`, cannot write outside its folder and cannot read the key | Opus | planned |
+| 2 | **The window**: conversations, the answer while it comes in, asking permission (allow, always allow, refuse), stop, choosing a folder; a key of Anthropic or OpenAI and a model | The owner has a real conversation with both, and it stays fluid on the Pi 5 | Opus | planned |
+| 3 | **Extensions**: add an ordinary MCP by command or web address, test it, switch it on and off, remove it; which folders and network it may use | An MCP added in the window works | Opus | planned |
+| 4 | **MCPB files**: open a `.mcpb`, see who made it and what it can do, fill in its settings (a form made from its `manifest.json`, secrets to the keyring), install. Says so when a file is only for a Mac. Node comes from Debian (20.19) when one needs it; `uv` files are looked into | At least three of the owner's own files work, such as Zonneplan, UniFi and OpenMediaVault | Opus | planned |
+| 5 | **The terminal version**: the command `lychee-assistant`, the same conversations, models and extensions, permission with one key; also over SSH, where the keyring may be locked | A conversation started in the window goes on in the terminal, and the other way round | Opus | planned |
+| 6 | **More models and costs**: signing in with ChatGPT, Ollama on another computer, what a conversation used | Each tried by the owner | Sonnet | planned |
+| 7 | **For everyone**: in Market, Dock and Compass; removing it cleanly; tried on a Pi 4 | Installs on a clean image, and a Pi 4 is usable, if a little slower; then 4.0.0 | Sonnet | planned |
+
+**The version.** When part 7 is done, Lychee Desktop 4.0.0 comes out: a new major release (decided by the owner on 31 December 2026). Until then each part raises the second number as usual. Item 66 (the AI HAT+ 2) does not hold it up.
+
+**To find out in part 1**
+
+- How goose reaches the Pi: a package in our own repository (updates through apt, about 50 MB for each version, so keep one instead of five) or a download by a helper that checks the SHA-256. The package is preferred.
+- Whether goose can work with a key that is added outside the fence, for both Anthropic and OpenAI. If not, how the key is given without the assistant being able to read it.
+- Whether extensions that must reach the local network (UniFi, OpenMediaVault) can, while the fence stays closed for the rest.
 
 ## Done
 
