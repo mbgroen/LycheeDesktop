@@ -85,7 +85,8 @@ def walk(app, engine):
         key(K.Key_Return, "\r")
 
     def asked():
-        return pump(10, lambda: bool(crew.property("asks"))) and pump(0.8) is False
+        # The card takes no answer in its first moments (Chat.qml)
+        return pump(10, lambda: bool(crew.property("asks"))) and pump(5, lambda: items("permission")[0].property("settled")) and pump(0.1) is False
 
     def picture(name):
         pump(0.4)

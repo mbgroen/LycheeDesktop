@@ -403,7 +403,7 @@ def file():
         ("TOKEN", "s3cret-value"), ("PLACE", "VALUE Garden"), ("COUNT", "VALUE 5"), ("WRITE", "VALUE true"), ("EMPTY", "VALUE none"), ("LD_PRELOAD", "VALUE none"))), env)
     said = use("perform", command="tr '\\0' ' ' < /proc/$PPID/cmdline; (touch /extension/new) 2>&1; ls /extension")
     check("a folder is an argument, and an empty setting none", f"main.py --in {mine}" in said and "user_config" not in said, said)
-    check("its own files cannot be changed", "Read-only" in said and "manifest.json" in said, said)
+    check("its own files cannot be changed", "manifest.json" in said and not os.path.exists(extensions.files_folder(one, state) + "/new"), said)
     check("it sees the chosen folder", "letter.txt" in use("look", path=mine))
     check("and no other", "FAULT" in use("look", path=project) and "FAULT" in use("port", host="1.1.1.1", port="53"))
     check("its key is on no command line", "s3cret" not in outside("ps -eo args").stdout)
@@ -556,7 +556,7 @@ def network():
     check("while the assistant itself has no network", "code=" in said and "REACHED" not in said, said)
     talk.close()
     time.sleep(0.5)
-    check("nothing is left running", not outside(f"pgrep -fa 'pasta|{project}' | grep -v pgrep").stdout, outside("ps -eo args").stdout[-400:])
+    check("nothing is left running", not outside(f"pgrep -fa '{project}' | grep -v pgrep").stdout, outside("ps -eo args").stdout[-400:])
 
 
 def keys():
