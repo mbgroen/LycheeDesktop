@@ -28,7 +28,6 @@
   "Erase and format": "Sil ve biçimlendir",
   "Nothing on it that the Pi can read. Format it to use it.": "Üzerinde Pi'nin okuyabileceği bir şey yok. Kullanmak için biçimlendirin.",
   "Nothing on it that the Pi can read.": "Üzerinde Pi'nin okuyabileceği bir şey yok.",
-  "Encrypted: open it in Files with its password.": "Şifreli: Dosyalar'da parolasıyla açın.",
   "Encrypted": "Şifreli",
   "Swap space of the system": "Sistemin takas alanı",
   "not in use": "kullanılmıyor",
@@ -74,5 +73,15 @@
   "Repair %1?": "%1 onarılsın mı?",
   "Repairing changes what is on the drive, and damaged files can get lost. Copy your files to another drive first, if you can still open them.": "Onarım sürücüdekileri değiştirir ve hasarlı dosyalar kaybolabilir. Hâlâ açabiliyorsanız önce dosyalarınızı başka bir sürücüye kopyalayın.",
   "Repairing…": "Onarılıyor…",
-  "Repair": "Onar"
+  "Repair": "Onar",
+  "The drive is locked. It opens only with its password.": "Sürücü kilitli. Yalnızca parolasıyla açılır.",
+  "Lock": "Kilitle",
+  "Opening the drive… This takes a few seconds.": "Sürücü açılıyor… Bu birkaç saniye sürer.",
+  "The two passwords are not the same.": "İki parola aynı değil.",
+  "Encrypt with a password": "Parolayla şifrele",
+  "Without the password nobody can open the drive. If you forget it, your files are lost for good. The drive opens only on Linux, such as this Pi, not on Windows or a Mac.": "Parola olmadan sürücüyü kimse açamaz. Unutursanız dosyalarınız tümüyle kaybolur. Sürücü yalnızca bu Pi gibi Linux’ta açılır; Windows’ta veya Mac’te açılmaz.",
+  "Password": "Parola",
+  "Password again": "Parola (yeniden)",
+  "Opens with its password": "Parolasıyla açılır",
+  "Open…": "Aç…"
 }

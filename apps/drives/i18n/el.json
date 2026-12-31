@@ -28,7 +28,6 @@
   "Erase and format": "Σβήσιμο και διαμόρφωση",
   "Nothing on it that the Pi can read. Format it to use it.": "Δεν έχει τίποτα που να διαβάζει το Pi. Διαμορφώστε τη για να τη χρησιμοποιήσετε.",
   "Nothing on it that the Pi can read.": "Δεν έχει τίποτα που να διαβάζει το Pi.",
-  "Encrypted: open it in Files with its password.": "Κρυπτογραφημένη: ανοίξτε την στα Αρχεία με τον κωδικό της.",
   "Encrypted": "Κρυπτογραφημένο",
   "Swap space of the system": "Χώρος swap του συστήματος",
   "not in use": "δεν χρησιμοποιείται",
@@ -74,5 +73,15 @@
   "Repair %1?": "Επιδιόρθωση του %1;",
   "Repairing changes what is on the drive, and damaged files can get lost. Copy your files to another drive first, if you can still open them.": "Η επιδιόρθωση αλλάζει το περιεχόμενο του δίσκου και τα κατεστραμμένα αρχεία μπορεί να χαθούν. Αντιγράψτε πρώτα τα αρχεία σας σε άλλον δίσκο, αν ανοίγουν ακόμη.",
   "Repairing…": "Γίνεται επιδιόρθωση…",
-  "Repair": "Επιδιόρθωση"
+  "Repair": "Επιδιόρθωση",
+  "The drive is locked. It opens only with its password.": "Η μονάδα είναι κλειδωμένη. Ανοίγει μόνο με τον κωδικό της.",
+  "Lock": "Κλείδωμα",
+  "Opening the drive… This takes a few seconds.": "Άνοιγμα της μονάδας… Διαρκεί λίγα δευτερόλεπτα.",
+  "The two passwords are not the same.": "Οι δύο κωδικοί δεν είναι ίδιοι.",
+  "Encrypt with a password": "Κρυπτογράφηση με κωδικό",
+  "Without the password nobody can open the drive. If you forget it, your files are lost for good. The drive opens only on Linux, such as this Pi, not on Windows or a Mac.": "Χωρίς τον κωδικό κανείς δεν μπορεί να ανοίξει τη μονάδα. Αν τον ξεχάσετε, τα αρχεία σας χάνονται για πάντα. Η μονάδα ανοίγει μόνο σε Linux, όπως σε αυτό το Pi, όχι σε Windows ή Mac.",
+  "Password": "Κωδικός",
+  "Password again": "Ξανά ο κωδικός",
+  "Opens with its password": "Ανοίγει με τον κωδικό της",
+  "Open…": "Άνοιγμα…"
 }

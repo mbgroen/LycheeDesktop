@@ -67,5 +67,7 @@
   "Large": "Великий",
   "Largest": "Найбільший",
   "Readability": "Зручність читання",
-  "Show the password": "Показати пароль"
+  "Show the password": "Показати пароль",
+  "That password is not right.": "Неправильний пароль.",
+  "Use a password of at least 8 characters.": "Задайте пароль щонайменше з 8 символів."
 }

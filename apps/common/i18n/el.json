@@ -67,5 +67,7 @@
   "Large": "Μεγάλο",
   "Largest": "Μέγιστο",
   "Readability": "Αναγνωσιμότητα",
-  "Show the password": "Εμφάνιση κωδικού"
+  "Show the password": "Εμφάνιση κωδικού",
+  "That password is not right.": "Ο κωδικός δεν είναι σωστός.",
+  "Use a password of at least 8 characters.": "Χρησιμοποιήστε κωδικό με τουλάχιστον 8 χαρακτήρες."
 }

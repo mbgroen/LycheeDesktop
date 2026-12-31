@@ -28,7 +28,6 @@
   "Erase and format": "Vymazať a formátovať",
   "Nothing on it that the Pi can read. Format it to use it.": "Nie je na ňom nič, čo by Pi vedelo prečítať. Naformátujte ho, aby sa dal použiť.",
   "Nothing on it that the Pi can read.": "Nie je na ňom nič, čo by Pi vedelo prečítať.",
-  "Encrypted: open it in Files with its password.": "Šifrovaný: otvorte ho v Súboroch s jeho heslom.",
   "Encrypted": "Šifrovaný",
   "Swap space of the system": "Odkladací priestor systému",
   "not in use": "nepoužíva sa",
@@ -74,5 +73,15 @@
   "Repair %1?": "Opraviť %1?",
   "Repairing changes what is on the drive, and damaged files can get lost. Copy your files to another drive first, if you can still open them.": "Oprava mení obsah disku a poškodené súbory sa môžu stratiť. Ak sa súbory ešte dajú otvoriť, najprv ich skopírujte na iný disk.",
   "Repairing…": "Opravuje sa…",
-  "Repair": "Opraviť"
+  "Repair": "Opraviť",
+  "The drive is locked. It opens only with its password.": "Disk je zamknutý. Otvorí sa len heslom.",
+  "Lock": "Zamknúť",
+  "Opening the drive… This takes a few seconds.": "Otvára sa disk… Trvá to niekoľko sekúnd.",
+  "The two passwords are not the same.": "Heslá sa nezhodujú.",
+  "Encrypt with a password": "Zašifrovať heslom",
+  "Without the password nobody can open the drive. If you forget it, your files are lost for good. The drive opens only on Linux, such as this Pi, not on Windows or a Mac.": "Bez hesla disk nikto neotvorí. Ak ho zabudnete, súbory sú navždy stratené. Disk sa otvorí len v Linuxe, napríklad na tomto Pi, nie vo Windows ani na Macu.",
+  "Password": "Heslo",
+  "Password again": "Heslo znova",
+  "Opens with its password": "Otvára sa heslom",
+  "Open…": "Otvoriť…"
 }

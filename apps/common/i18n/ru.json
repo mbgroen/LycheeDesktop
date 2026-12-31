@@ -67,5 +67,7 @@
   "Large": "Крупный",
   "Largest": "Огромный",
   "Readability": "Читаемость",
-  "Show the password": "Показать пароль"
+  "Show the password": "Показать пароль",
+  "That password is not right.": "Неверный пароль.",
+  "Use a password of at least 8 characters.": "Задайте пароль не короче 8 символов."
 }

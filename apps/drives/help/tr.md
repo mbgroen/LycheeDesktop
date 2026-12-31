@@ -8,7 +8,7 @@ Sağda, üstte ne kadar boş yer olduğunu ve **Aç**, **Yeniden adlandır…**,
 
 - **Aç** dosyaları gösterir.
 - **Çıkar** son dosyaları yazar ve sürücüyü güvenle çekilebilir yapar. Her zaman önce bunu yapın.
-- Şifreli sürücü, parolasıyla Dosyalar'da açılır.
+- Şifreli sürücü parolasıyla açılır: **Aç…** seçeneğini kullanın.
 
 ## Adı değiştirme
 **Yeniden adlandır…** sürücüye başka bir ad verir. Üzerindeki dosyalar kalır. Sürücü bir an kapatılır, bu yüzden önce üzerindeki açık dosyaları kapatın.
@@ -29,6 +29,14 @@ Hata varsa **Onar…** seçeneğini kullanabilirsiniz. Bu, sürücüyü değişt
 - **exFAT** Windows, Mac ve Linux'ta çalışır: çoğu sürücü için en iyi seçim.
 - **FAT32** eski aygıtlarda da çalışır, ama 4 GB'tan büyük dosyalarla çalışmaz.
 - **ext4** yalnızca Linux içindir: bu Pi'ye hep bağlı kalacak sürücü için en iyisi.
+
+## Parolalı sürücü
+Biçimlendirirken **Parolayla şifrele** seçeneğini açın. O zaman sürücüyü kaybetseniz bile üzerindekileri parola olmadan kimse okuyamaz. **Parolayı unutursanız dosyalarınız kaybolur**: kimse geri getiremez.
+
+Sürücüyü bağladığınızda **Aç…** seçeneğine basıp parolayı yazın. **Kilitle** onu yeniden kapatır, çıkarmak da öyle.
+
+- Böyle bir sürücü ext4 kullanır ve yalnızca bu Pi gibi Linux’ta açılır; Windows’ta veya Mac’te açılmaz.
+- Açmak 1 GB’a kadar bellek kullanır. Az bellekli bir Pi’de, daha büyük bir Pi’de hazırlanan sürücü açılmayabilir.
 
 ## Diskin sağlığı
 Birçok disk kendini izler (SMART). Disk bir şey bildirirse bunu **Ayrıntılar** altında, **Sağlık** satırında görürsünüz. Yakında bozulabileceğini bildirirse bu en üstte gösterilir: dosyalarınızı hemen başka bir diske kopyalayın, örneğin Yedekleme uygulamasıyla. Bellekler, bellek kartları ve bazı USB kutuları hiçbir şey bildirmez; o zaman böyle bir satır olmaz.

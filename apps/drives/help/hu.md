@@ -8,7 +8,7 @@ Jobbra fent látja, mennyi a szabad hely, a **Megnyitás**, **Átnevezés…**, 
 
 - A **Megnyitás** megmutatja a fájlokat.
 - A **Kiadás** kiírja az utolsó fájlokat, és a meghajtó biztonságosan kihúzható. Mindig ezt tegye először.
-- A titkosított meghajtó a Fájlokban nyílik meg, a jelszavával.
+- A titkosított meghajtó a jelszavával nyílik meg: válassza a **Megnyitás…** lehetőséget.
 
 ## A név módosítása
 Az **Átnevezés…** más nevet ad a meghajtónak. A fájlok megmaradnak. A meghajtó egy pillanatra bezáródik, ezért előbb zárja be a rajta megnyitott fájlokat.
@@ -29,6 +29,14 @@ A **Formázás…** üressé és használatra késszé teszi a meghajtót. **Ez 
 - Az **exFAT** Windowson, Macen és Linuxon is működik: a legtöbb meghajtóhoz a legjobb.
 - A **FAT32** régi eszközökön is működik, de 4 GB-nál nagyobb fájlokkal nem.
 - Az **ext4** csak Linuxhoz való: ehhez a Pihez állandóan csatlakoztatott meghajtóhoz a legjobb.
+
+## Jelszavas meghajtó
+Formázáskor kapcsolja be a **Titkosítás jelszóval** lehetőséget. Ekkor a jelszó nélkül senki sem olvashatja el, amit rajta tárol, akkor sem, ha elveszíti. **Ha elfelejti a jelszót, a fájljai elvesznek**: senki sem tudja visszaállítani.
+
+A meghajtó csatlakoztatása után válassza a **Megnyitás…** lehetőséget, és írja be a jelszót. A **Zárolás** újra lezárja, és a kiadás is.
+
+- Az ilyen meghajtó ext4-et használ, és csak Linuxon nyílik meg, például ezen a Pi-n, Windowson vagy Macen nem.
+- A megnyitáshoz akár 1 GB memória is kell. Kevés memóriájú Pi-n lehet, hogy a nagyobb Pi-n készített meghajtó nem nyílik meg.
 
 ## A lemez állapota
 Sok lemez figyeli saját magát (SMART). Ha a lemez jelez valamit, a **Részletek** alatt látja, az **Állapot** után. Ha azt jelzi, hogy hamarosan meghibásodhat, az fent jelenik meg: azonnal másolja át a fájljait másik lemezre, például a Biztonsági mentés alkalmazással. A pendrive-ok, memóriakártyák és egyes USB-házak semmit sem jeleznek; ilyenkor nincs ilyen sor.

@@ -28,7 +28,6 @@
   "Erase and format": "Стереть и форматировать",
   "Nothing on it that the Pi can read. Format it to use it.": "На нём нет ничего, что Pi может прочитать. Отформатируйте его.",
   "Nothing on it that the Pi can read.": "На нём нет ничего, что Pi может прочитать.",
-  "Encrypted: open it in Files with its password.": "Зашифрован: откройте в «Файлах» с паролем.",
   "Encrypted": "Зашифрован",
   "Swap space of the system": "Раздел подкачки системы",
   "not in use": "не используется",
@@ -74,5 +73,15 @@
   "Repair %1?": "Исправить %1?",
   "Repairing changes what is on the drive, and damaged files can get lost. Copy your files to another drive first, if you can still open them.": "Исправление меняет содержимое диска, и повреждённые файлы могут пропасть. Сначала скопируйте файлы на другой диск, если они ещё открываются.",
   "Repairing…": "Исправление…",
-  "Repair": "Исправить"
+  "Repair": "Исправить",
+  "The drive is locked. It opens only with its password.": "Накопитель заблокирован. Он открывается только с паролем.",
+  "Lock": "Заблокировать",
+  "Opening the drive… This takes a few seconds.": "Открытие накопителя… Это займёт несколько секунд.",
+  "The two passwords are not the same.": "Пароли не совпадают.",
+  "Encrypt with a password": "Зашифровать паролем",
+  "Without the password nobody can open the drive. If you forget it, your files are lost for good. The drive opens only on Linux, such as this Pi, not on Windows or a Mac.": "Без пароля накопитель никто не откроет. Если вы его забудете, файлы пропадут навсегда. Накопитель открывается только в Linux, например на этом Pi, но не в Windows и не на Mac.",
+  "Password": "Пароль",
+  "Password again": "Пароль ещё раз",
+  "Opens with its password": "Открывается с паролем",
+  "Open…": "Открыть…"
 }
