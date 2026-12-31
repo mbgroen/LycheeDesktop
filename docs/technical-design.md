@@ -206,6 +206,22 @@ A new page in an app needs a topic in every language: `tools/help-test.sh` check
 
 **How Setup runs.** LightDM starts `session/lychee-greeter-start` for the login screen. When nobody can log in yet (every user from uid 1000 up has `nologin`, as the placeholder user of Raspberry Pi OS Lite has until Imager or `userconf` sets one up), it starts Setup instead, in a labwc of its own (`session/setup`), as the user lightdm. When Imager did set a user (cloud-init), the login screen starts as always. Setup may run `lychee-setup` through sudo (`lychee-setup.sudoers`), and that helper refuses everything once someone can log in. It makes the first person the way Raspberry Pi OS does: `userconf` renames the placeholder user and gives it a login shell, and `cancel-rename` removes the SSH notice, turns `userconfig.service` off and lets the Pi start to the desktop with a password. Setup applies the keyboard layout at once (labwc reads its environment again), turns Wi-Fi on once the Wi-Fi country is set, keeps the network as a system connection, and then logs you in through LightDM with the new password. Passwords go to the helper on stdin, never on a command line. `lychee-setup wifi-connect` passes the Wi-Fi password on, also on stdin, to `lychee-wifi-join`, which gives it to NetworkManager over D-Bus (until 2.0.0-rc.17 it was on the command line of `nmcli`, where every program could read it). It takes a connection that fails away again and answers with one word (`password`, `length`, `address`, `reach`…), of which Setup makes a sentence. What a network needs for its kind of security is in `apps/common/nmwifi.py`, which Settings uses too. VNC needs no password during Setup (there is nobody to log in as yet); once the first person exists, the helper turns its password check (PAM) back on. `setup.py --demo` shows it in a window and runs the helper with `--dry-run`, so nothing changes.
 
+**The engine of the assistant** (`apps/assistant`, since 3.20.0; the window comes later, [backlog item 20](backlog.md#the-ai-assistant)). The work is done by [goose](https://github.com/aaif-goose/goose), from the optional package `lychee-goose` (§5.1). Nothing here uses Qt, so the window and the terminal version share it.
+
+| File | What |
+|---|---|
+| `engine.py` | Starts goose and speaks the Agent Client Protocol with it: conversations, the answer while it is made, asking permission, stopping. Conversations are in `~/.local/share/lychee/assistant` |
+| `fence.py` | The `bubblewrap` command, and which folders may be chosen: not the home folder itself, a hidden folder, `~/bin`, or one of the system |
+| `relay.py` | Runs inside the fence: brings goose's requests from the fence's own 127.0.0.1 to the socket of the gate |
+| `gate.py` | Runs outside: adds the key and sends the request to the provider over HTTPS. Only the addresses for a conversation are let through, and redirects are not followed |
+| `keys.py` | The keys in the keyring (`org.freedesktop.secrets`). Without a keyring it refuses; there is no file to fall back on |
+
+- *Permission is not the fence.* goose always runs in its mode `approve`, so it asks before it writes a file or runs a command, and allowing is for one time. But an allowed command can do more than it says; what holds it is the fence.
+- *Inside the fence* are the programs of the system (read-only), the chosen folder, goose's conversations and, read-only, its settings. There is no network, session bus, keyring, screen or other file of yours, and `sudo` refuses to work (`no new privileges`), also for the helpers that need no password.
+- *What stays possible:* everything in the chosen folder can be changed or lost once you allow it, what is read there goes to the provider, and the assistant can use up credit of the key by asking its model more.
+
+`tools/assistant-test.sh` lets a pretend model try to get out and to find the key, and checks for most attempts that the same command does work outside the fence.
+
 The apps share code in `apps/common`: the theme colours, languages and helpers (`lychee_app.py`), the controls (`qml/`), the drives (`udisks.py`) what the computer has (`hardware.py`, §2.1) and the interfaces (`interfaces.py`, `InterfaceSwitches.qml`), with shared translations in `apps/common/i18n`. Every app ends through `run_app`, which takes the window down before the application; the other way round Qt waits forever for the thread that loads pictures, and the closed app stays behind.
 
 ### 3.4 Utilities for the Pi
@@ -597,6 +613,8 @@ Since 1.21.0 `lychee-copy` is in `lychee-desktop`: `Breaks` and `Replaces` let i
 
 **`lychee-apps`** is a metapackage: it holds no files of its own and only *recommends* Chromium (with `rpi-chromium-mods`), Mousepad, VLC and Geany or VS Code. Recommends rather than depends, so removing one app does not remove `lychee-apps` and leave the others to `apt autoremove`. Files (Nemo) is a dependency of `lychee-desktop`; the terminal (LXTerminal) comes with `rpd-common`. Who does not want the apps installs `lychee-desktop` with `--no-install-recommends` (which leaves out the other recommendations too) or removes `lychee-apps`.
 
+**`lychee-goose`** (3.20.0, only `arm64`) holds goose, the engine of the assistant, as its makers release it: `/usr/lib/lychee-goose/goose`, with no command of its own. `packaging/goose.json` names the version, address and SHA-256; `packaging/goose.sh` fetches, checks and packs it. It has goose's version number, so an update of Lychee does not download it again, and the package repository keeps one. Nothing depends on it or recommends it.
+
 **Upgrading** from a version that recommended the apps itself: `apt upgrade`, `apt full-upgrade` and Market install the new recommendation `lychee-apps`, which then holds the apps. The old `apt-get upgrade` and `dpkg -i` do not install it, so `lychee-desktop` also *suggests* the apps: `apt autoremove` keeps what is suggested, and no app disappears.
 
 **Upgrading** from a version without `lychee-pi` (before 1.6.0; `tools/apps-test.sh` checks all of this):
@@ -684,6 +702,7 @@ LycheeDesktop/
 │   ├── market/             Market (QML + Python)
 │   ├── backup/             Backup: the home folder, the whole system
 │   ├── drives/             Drives: disks and cards
+│   ├── assistant/          the engine of the assistant (goose behind a fence); no window yet
 │   ├── camera/             Camera Studio: photos, videos and timelapses
 │   └── music/              Music: radio, your own music, media servers
 ├── packaging/              the packages (pi.files: what goes in lychee-pi), the package repository and the installer

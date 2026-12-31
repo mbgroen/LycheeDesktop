@@ -48,10 +48,17 @@ jobs:
               ls -1 "$pool/$name"_*.deb | sort -V | head -n -5 | xargs -r rm -f
           done
 
+      - name: Add goose, the engine of the assistant (only when its version changed; one stays)
+        run: |
+          pool=site/apt/pool/main/l/lychee-desktop
+          deb="lychee-goose_$(sh packaging/goose.sh version)_arm64.deb"
+          [ -f "$pool/$deb" ] || sh packaging/goose.sh build "$pool"
+          find "$pool" -name 'lychee-goose_*.deb' ! -name "$deb" -delete
+
       - name: Keep only our own packages
         run: |
           pool=site/apt/pool/main/l/lychee-desktop
-          find site/apt/pool -name '*.deb' ! -path "$pool/lychee-desktop_*" ! -path "$pool/lychee-pi_*" ! -path "$pool/lychee-apps_*" -delete
+          find site/apt/pool -name '*.deb' ! -path "$pool/lychee-desktop_*" ! -path "$pool/lychee-pi_*" ! -path "$pool/lychee-apps_*" ! -path "$pool/lychee-goose_*" -delete
           find site/apt/pool -type d -empty -delete
 
       - name: Sign and build the package repository
@@ -69,7 +76,7 @@ jobs:
           cd site
           git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -q -m "Package repository: $(ls apt/pool/main/l/lychee-desktop | sort -V | tail -1)"
+            commit -q -m "Package repository: $(ls apt/pool/main/l/lychee-desktop | grep '^lychee-pi_' | sort -V | tail -1)"
           # The list for Raspberry Pi Imager (imager-list.yml) lives on the same
           # branch and may have been pushed meanwhile
           for attempt in 1 2 3 4 5; do

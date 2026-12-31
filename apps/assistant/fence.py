@@ -1,0 +1,85 @@
+"""The fence around the assistant (bubblewrap).
+
+Being asked for permission is not a fence: whatever the assistant is allowed to run could do
+more than it said. So goose, and every command it starts, sees only:
+
+- the programs of the system (/usr), read-only;
+- the one folder the user chose, at its own path, to read and write;
+- its own conversations, and its settings read-only;
+- the socket of the gate (gate.py). There is no network at all, and no session bus, keyring,
+  screen or other files of the user.
+
+sudo does not work in here: bubblewrap sets "no new privileges". That matters, since several
+helpers of Lychee need no password (session/*.sudoers).
+"""
+import os
+
+GOOSE = "/usr/lib/lychee-goose/goose"
+INSIDE = "/lychee"             # goose's own things inside the fence
+PORT = 8127                    # where relay.py listens, inside only
+
+# Few files of /etc: names, the clock, how programs find their libraries, and the public
+# certificates (goose does not start a request without them, even to this fence's own address)
+ETC = ["alternatives", "group", "ld.so.cache", "ld.so.conf", "ld.so.conf.d", "localtime",
+       "nsswitch.conf", "passwd", "python3", "python3.13", "ssl/certs", "timezone"]
+# Folders of the user that something runs from by itself
+RUNS_ITSELF = ["bin", "lychee"]
+
+
+class FenceError(Exception):
+    """str(error) is a code, for the texts of the window: folder-missing, folder-home…"""
+
+
+def check_folder(folder, home=None):
+    """The real path of a folder the assistant may work in, or a FenceError."""
+    home = os.path.realpath(home or os.path.expanduser("~"))
+    real = os.path.realpath(folder)
+    if not os.path.isdir(real):
+        raise FenceError("folder-missing")
+    if home == real or home.startswith(real.rstrip("/") + "/"):
+        raise FenceError("folder-home")      # everything of the user, keys and settings too
+    if not os.access(real, os.R_OK | os.W_OK | os.X_OK):
+        raise FenceError("folder-closed")
+    if real.startswith(home + "/"):
+        parts = os.path.relpath(real, home).split("/")
+        if parts[0] in RUNS_ITSELF:
+            raise FenceError("folder-system")
+    elif real.startswith(("/media/", "/mnt/", "/run/media/")):
+        parts = real.split("/")[1:]
+    else:
+        raise FenceError("folder-system")
+    if any(part.startswith(".") for part in parts):
+        raise FenceError("folder-hidden")    # settings, and files that run at login
+    return real
+
+
+def command(folder, state, sockets, environment, goose=None):
+    """The command line that starts goose behind the fence.
+
+    folder: from check_folder(); state: folder with config, data and state of goose;
+    sockets: folder with the socket of the gate; environment: what goose gets, all of it.
+    """
+    home = os.path.realpath(os.path.expanduser("~"))
+    here = os.path.dirname(os.path.realpath(__file__))
+    line = ["bwrap", "--unshare-all", "--unshare-user", "--disable-userns", "--die-with-parent",
+            "--new-session", "--cap-drop", "ALL", "--clearenv", "--hostname", "lychee",
+            "--ro-bind", "/usr", "/usr"]
+    for name in ("bin", "sbin", "lib", "lib64"):
+        if os.path.islink("/" + name):
+            line += ["--symlink", os.readlink("/" + name), "/" + name]
+    for name in ETC:
+        line += ["--ro-bind-try", "/etc/" + name, "/etc/" + name]
+    line += ["--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp", "--tmpfs", home,
+             "--ro-bind", goose or GOOSE, INSIDE + "/goose",
+             "--ro-bind", os.path.join(here, "relay.py"), INSIDE + "/relay.py",
+             "--ro-bind", os.path.join(state, "config"), INSIDE + "/config",
+             "--bind", os.path.join(state, "data"), INSIDE + "/data",
+             "--bind", os.path.join(state, "state"), INSIDE + "/state",
+             "--ro-bind", sockets, "/run/lychee",
+             "--bind", folder, folder, "--remount-ro", "/", "--chdir", folder]
+    inside = {"PATH": "/usr/bin:/bin", "HOME": home, "SHELL": "/bin/bash", "TMPDIR": "/tmp",
+              "GOOSE_PATH_ROOT": INSIDE, **environment}
+    for name, value in inside.items():
+        line += ["--setenv", name, value]
+    return line + ["/usr/bin/python3", "-I", INSIDE + "/relay.py", str(PORT),
+                   "/run/lychee/gate.sock", INSIDE + "/goose", "acp"]
