@@ -173,8 +173,10 @@ split() {   # split <folder of the package> <its files…>
 split "$pi" $pi_files
 
 # Our own apps that can be removed: a package for each folder in apps/ that has a control file here
+# Market shows them, also when they are not there: it has their icons
 own_apps="$(cd "$src/packaging" && ls app-*.control.in | sed 's/^app-//; s/\.control\.in$//')"
 for app in $own_apps; do
+    install -D -m 644 "$src/apps/$app/$app.svg" "$share/apps/market/own/$app.svg"
     split "$work/app-$app" "apps/$app"
 done
 install -D -m 644 "$root/usr/share/doc/lychee-desktop/copyright" "$pi/usr/share/doc/lychee-pi/copyright"

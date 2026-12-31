@@ -84,7 +84,29 @@ def apt_names():
 # Packages Market never offers to remove: the desktop itself.
 FORGETS = forgets_changes()     # Settings → Startup and speed; only a restart changes it
 KEEP = {"lychee-desktop", "lychee-pi"}
-OURS = KEEP | {"lychee-apps"}      # a test build of Lychee is not an app from a file
+# Our own apps that can be removed: {package: folder in apps/}
+OWN = {"lychee-photos": "photos", "lychee-music": "music", "lychee-camera": "camera", "lychee-pilab": "pilab",
+       "lychee-assistant": "assistant"}
+OURS = KEEP | {"lychee-apps", "lychee-goose"} | set(OWN)      # a test build of Lychee is not an app from a file
+
+
+def own_apps():
+    """Our own apps for the list: they are not in the catalogue of Debian, and once one is removed
+    nothing on the Pi tells about it. The same words as in their menu entries."""
+    def app(package, name, summary, categories, keywords):
+        folder = OWN[package]
+        icons = [HERE / "own" / f"{folder}.svg", HERE.parent / folder / f"{folder}.svg"]     # the package; the repository
+        return {"package": package, "name": name, "summary": summary, "categories": categories, "keywords": keywords,
+                "description": _("This app is part of Lychee Desktop. You can remove it; your own files stay. To install it again later, your Pi needs an internet connection."),
+                "icon": next((str(i) for i in icons if i.is_file()), ""), "screenshot": "", "pick": False,
+                "homepage": "https://github.com/mbgroen/LycheeDesktop"}
+    return [
+        app("lychee-photos", _("Photos"), _("Look at, sort and edit your photos and videos"), ["Graphics"], "photos pictures album import"),
+        app("lychee-music", _("Music"), _("Internet radio, your own music and music on your network"), ["AudioVideo"], "music radio player airplay"),
+        app("lychee-camera", "Camera Studio", _("Take photos, videos and timelapses with your camera"), ["AudioVideo", "Graphics"], "camera webcam video"),
+        app("lychee-pilab", "Pi Lab", _("Look at and try out the GPIO pins, with example code"), ["Development", "Education"], "gpio pins electronics"),
+        app("lychee-assistant", "Pit Crew", _("Ask questions and let an assistant work with your files"), ["Utility"], "ai assistant chat"),
+    ]
 
 
 def installed_packages():
@@ -370,7 +392,8 @@ class Market(QObject):
             self._installed = installed_packages()
 
             def show(apps):
-                self._loaded.emit([a for a in apps if a["package"] in names], picks)
+                own = [a for a in own_apps() if a["package"] in names]
+                self._loaded.emit([a for a in apps if a["package"] in names] + own, picks)
 
             # The kept list first, so the apps are there at once; then a newer one if the
             # lists of software have changed since.
@@ -456,10 +479,12 @@ class Market(QObject):
 
     @Slot(str, str, result="QVariantList")
     def apps(self, group, text):
-        """The apps of a group ("picks", "installed", a key of GROUPS, or "" for all), matching text."""
+        """The apps of a group ("picks", "installed", "lychee" for our own, a key of GROUPS, or "" for all), matching text."""
         q = text.strip().lower()
         if group == "picks" and not q:
             return [self._row(self._by_pkg[p]) for p in self._picks if p in self._by_pkg]
+        if group == "lychee" and not q:
+            return [self._row(self._by_pkg[p]) for p in OWN if p in self._by_pkg]
         found = []
         # Apps from a file cannot be installed again from here: only under Installed, and when you search
         own = [a for p, a in self._own.items() if p not in self._by_pkg and p in self._installed
@@ -762,7 +787,8 @@ class Market(QObject):
         self._helper(["refresh"], finished)
 
     def _change(self, action, package):
-        self._run(action, package, [action, package])
+        # With one of ours also goes what was only there for it (the engine of Pit Crew is large)
+        self._run(action, package, [action] + (["--tidy"] if action == "remove" and package in OWN else []) + [package])
 
     def _run(self, action, package, args, secret=None, file=None):
         if self._busy or self._refreshing:

@@ -143,5 +143,14 @@
   "To build software yourself, with “apt source” in the Terminal. Looking for updates takes a little longer.": "Για να χτίζετε λογισμικό μόνοι σας, με «apt source» στο Τερματικό. Η αναζήτηση ενημερώσεων αργεί λίγο περισσότερο.",
   "Options": "Επιλογές",
   "Fewer options": "Λιγότερες επιλογές",
-  "Always on: %1": "Πάντα ενεργό: %1"
+  "Always on: %1": "Πάντα ενεργό: %1",
+  "From Lychee": "Από το Lychee",
+  "This app is part of Lychee Desktop. You can remove it; your own files stay. To install it again later, your Pi needs an internet connection.": "Αυτή η εφαρμογή είναι μέρος του Lychee Desktop. Μπορείτε να την αφαιρέσετε· τα αρχεία σας μένουν. Για να την εγκαταστήσετε ξανά αργότερα, το Pi χρειάζεται σύνδεση στο διαδίκτυο.",
+  "Photos": "Φωτογραφίες",
+  "Music": "Μουσική",
+  "Look at, sort and edit your photos and videos": "Δείτε, οργανώστε και επεξεργαστείτε τις φωτογραφίες και τα βίντεό σας",
+  "Internet radio, your own music and music on your network": "Διαδικτυακό ραδιόφωνο, η μουσική σας και μουσική στο δίκτυο",
+  "Take photos, videos and timelapses with your camera": "Φωτογραφίες, βίντεο και timelapse με την κάμερά σας",
+  "Look at and try out the GPIO pins, with example code": "Δείτε και δοκιμάστε τους ακροδέκτες GPIO, με παραδείγματα κώδικα",
+  "Ask questions and let an assistant work with your files": "Κάντε ερωτήσεις και αφήστε έναν βοηθό να δουλέψει με τα αρχεία σας"
 }

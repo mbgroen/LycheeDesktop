@@ -143,5 +143,14 @@
   "To build software yourself, with “apt source” in the Terminal. Looking for updates takes a little longer.": "Uçbirimde “apt source” ile yazılımı kendiniz derlemek için. Güncelleme aramak biraz daha uzun sürer.",
   "Options": "Seçenekler",
   "Fewer options": "Daha az seçenek",
-  "Always on: %1": "Her zaman açık: %1"
+  "Always on: %1": "Her zaman açık: %1",
+  "From Lychee": "Lychee'den",
+  "This app is part of Lychee Desktop. You can remove it; your own files stay. To install it again later, your Pi needs an internet connection.": "Bu uygulama Lychee Desktop'ın bir parçasıdır. Kaldırabilirsiniz; kendi dosyalarınız kalır. Daha sonra yeniden kurmak için Pi'nizin internet bağlantısı olmalıdır.",
+  "Photos": "Fotoğraflar",
+  "Music": "Müzik",
+  "Look at, sort and edit your photos and videos": "Fotoğraf ve videolarınıza bakın, düzenleyin ve sıralayın",
+  "Internet radio, your own music and music on your network": "İnternet radyosu, kendi müziğiniz ve ağınızdaki müzik",
+  "Take photos, videos and timelapses with your camera": "Kameranızla fotoğraf, video ve hızlandırılmış video çekin",
+  "Look at and try out the GPIO pins, with example code": "GPIO pinlerine bakın ve örnek kodlarla deneyin",
+  "Ask questions and let an assistant work with your files": "Soru sorun ve bir yardımcının dosyalarınızla çalışmasına izin verin"
 }

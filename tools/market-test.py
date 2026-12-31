@@ -17,6 +17,7 @@ from PySide6.QtGui import QAccessible, QGuiApplication, QKeyEvent  # noqa: E402
 
 done, failed = [], []
 market.Market._lists_old = lambda self: False
+change = market.Market._change
 market.Market._change = lambda self, action, package: done.append((action, package))
 # Only Market's "open" is noted; subprocess.run goes on working
 market.subprocess = types.SimpleNamespace(run=subprocess.run, DEVNULL=subprocess.DEVNULL,
@@ -124,6 +125,34 @@ def steps(shop, window):
     shop.changed.emit()
     QGuiApplication.processEvents()
     check("removed: gone, and not offered again", (own("installed", ""), named("Install"), named("Remove")), ([], None, None))
+    # our own apps, which can be removed and come back (this Pi may not know their packages yet)
+    known = {a["package"] for a in shop._apps}
+    shop._take([a for a in shop._apps] + [a for a in market.own_apps() if a["package"] not in known],
+               [{"package": p} for p in shop._picks])
+    window.setProperty("open", "")
+    window.setProperty("page", "lychee")
+    QGuiApplication.processEvents()
+    check("our own apps have a group", [a["name"] for a in shop.apps("lychee", "")], ["Photos", "Music", "Camera Studio", "Pi Lab", "Pit Crew"])
+    check("each with its icon", all(a["icon"] for a in shop.apps("lychee", "")))
+    was = shop._installed.pop("lychee-photos", None)
+    shop.changed.emit()
+    QGuiApplication.processEvents()
+    check("a removed one can be installed", named("Install Photos") is not None)
+    shop._installed["lychee-photos"] = "3.27.0"
+    window.setProperty("open", "lychee-photos")
+    shop.changed.emit()
+    QGuiApplication.processEvents()
+    check("an installed one can be removed", named("Remove") is not None)
+    asked = []
+    shop._helper = lambda args, *rest: asked.append(args)
+    change(shop, "remove", "lychee-photos")
+    shop._busy = ""
+    change(shop, "remove", "vlc")
+    shop._busy = ""
+    check("with what is only there for it", asked, [["remove", "--tidy", "lychee-photos"], ["remove", "vlc"]])
+    if was is None:
+        del shop._installed["lychee-photos"]
+    shop.stateChanged.emit()
     window.setProperty("open", "")
     QGuiApplication.processEvents()
     tabs = [i for i in look() if spoken(i) == "Updates" and i.activeFocusOnTab()]

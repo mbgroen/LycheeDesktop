@@ -143,5 +143,14 @@
   "To build software yourself, with “apt source” in the Terminal. Looking for updates takes a little longer.": "Szoftver saját fordításához, a Terminálban az „apt source” paranccsal. A frissítéskeresés kicsit tovább tart.",
   "Options": "Beállítások",
   "Fewer options": "Kevesebb beállítás",
-  "Always on: %1": "Mindig be: %1"
+  "Always on: %1": "Mindig be: %1",
+  "From Lychee": "A Lychee-től",
+  "This app is part of Lychee Desktop. You can remove it; your own files stay. To install it again later, your Pi needs an internet connection.": "Ez az alkalmazás a Lychee Desktop része. Eltávolíthatja; a saját fájljai megmaradnak. A későbbi újratelepítéshez a Pi-nek internetkapcsolat kell.",
+  "Photos": "Fényképek",
+  "Music": "Zene",
+  "Look at, sort and edit your photos and videos": "Nézze, rendezze és szerkessze fényképeit és videóit",
+  "Internet radio, your own music and music on your network": "Internetes rádió, saját zene és zene a hálózaton",
+  "Take photos, videos and timelapses with your camera": "Fényképek, videók és gyorsított felvételek a kamerájával",
+  "Look at and try out the GPIO pins, with example code": "A GPIO-lábak megnézése és kipróbálása, példakóddal",
+  "Ask questions and let an assistant work with your files": "Kérdezzen, és hagyja, hogy egy asszisztens a fájljaival dolgozzon"
 }

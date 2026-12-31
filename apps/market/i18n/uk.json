@@ -145,5 +145,14 @@
   "To build software yourself, with “apt source” in the Terminal. Looking for updates takes a little longer.": "Щоб збирати програми самому, з «apt source» у Терміналі. Пошук оновлень триває трохи довше.",
   "Options": "Опції",
   "Fewer options": "Менше опцій",
-  "Always on: %1": "Завжди ввімкнено: %1"
+  "Always on: %1": "Завжди ввімкнено: %1",
+  "From Lychee": "Від Lychee",
+  "This app is part of Lychee Desktop. You can remove it; your own files stay. To install it again later, your Pi needs an internet connection.": "Ця програма є частиною Lychee Desktop. Її можна видалити; ваші файли залишаться. Щоб установити її знову пізніше, Pi потрібне з’єднання з інтернетом.",
+  "Photos": "Фото",
+  "Music": "Музика",
+  "Look at, sort and edit your photos and videos": "Переглядайте, впорядковуйте та змінюйте свої фото й відео",
+  "Internet radio, your own music and music on your network": "Інтернет-радіо, ваша музика й музика в мережі",
+  "Take photos, videos and timelapses with your camera": "Знімайте фото, відео й таймлапси своєю камерою",
+  "Look at and try out the GPIO pins, with example code": "Перегляд і проба виводів GPIO з прикладами коду",
+  "Ask questions and let an assistant work with your files": "Ставте запитання й доручайте помічнику роботу з вашими файлами"
 }

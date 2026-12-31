@@ -11,8 +11,10 @@ Kliknutím na aplikaci se o ní dozvíte víc, pak dejte **Instalovat**. **Otev�
 Nahoře v **Doporučených** je **Aplikace týdne**: každý týden jiná. Tlačítkem na kartě aplikaci nainstalujete nebo otevřete hned.
 
 ## Odebrání aplikace
-<!-- pages: installed -->
+<!-- pages: installed lychee -->
 V **Nainstalované** jsou aplikace přidané přes Obchod, i ty ze souboru. Otevřete jednu, klikněte na **Odebrat** a potvrďte **Opravdu odebrat?**. U každé je uvedeno, odkud pochází: ze zdroje softwaru, jako je Debian nebo Raspberry Pi, nebo ze souboru.
+
+V **Od Lychee** jsou aplikace samotného Lychee Desktop, bez kterých se obejdete: Fotky, Hudba, Camera Studio, Pi Lab a Pit Crew. Pokud jste některou odebrali nebo ji vypnuli při prvním nastavení, nainstalujte ji znovu zde. Potřebujete k tomu připojení k internetu. Vaše soubory zůstanou.
 
 ## Instalace balíčku ze souboru
 <!-- pages: file -->

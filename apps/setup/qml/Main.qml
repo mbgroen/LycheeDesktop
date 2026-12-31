@@ -5,7 +5,7 @@ import "../../common/qml"
 import "../../../shell" as Shell
 
 // Setup, the first start: on the landscape of the chosen theme what a step is about, and next to it a card
-// with the choices: language, keyboard and time zone, Wi-Fi, theme, you. On a small screen, with large
+// with the choices: language, keyboard and time zone, Wi-Fi, theme, apps, you. On a small screen, with large
 // letters or high contrast the words are on the card too, and the card scrolls. Then it makes your account
 // and logs you in.
 Window {
@@ -17,10 +17,10 @@ Window {
     color: theme.scene.sky3
 
     property int step: startStep
-    readonly property int count: 5
+    readonly property int count: 6
     readonly property bool done: step >= count
     readonly property string heading: [qsTr("Welcome to Lychee Desktop"), qsTr("Keyboard and time zone"), qsTr("Wi-Fi and network"), qsTr("Choose a theme"),
-                                       qsTr("About you"), qsTr("Getting your Pi ready")][Math.min(step, count)]
+                                       qsTr("Your apps"), qsTr("About you"), qsTr("Getting your Pi ready")][Math.min(step, count)]
     readonly property bool roomy: height >= 560 * theme.textScale      // on a low screen the language comes first
     readonly property string words: [
         qsTr("Let's get your Pi ready. It takes a minute. First choose your language.") + (roomy ? "\n\n" + qsTr("You can change everything later in Settings.") : ""),
@@ -28,6 +28,7 @@ Window {
         setup.cable ? qsTr("Your Pi is connected by cable. You can also choose a Wi-Fi network, or skip this.")
                     : qsTr("Choose your network to get updates and apps. You can also skip this."),
         qsTr("The theme colours the desktop, window frames and apps, with a landscape to match."),
+        qsTr("These apps are all ready to use. Turn off the ones you do not want on your Pi."),
         qsTr("You log in to your Pi with this name and password. Over VNC the connection closes once when you start: connect again and log in with this name and password."),
         ""][Math.min(step, count)]
 
@@ -38,6 +39,21 @@ Window {
     readonly property real wordsWidth: Math.min(400 * theme.textScale, width * 0.34)
     readonly property real gap: 48
 
+    // The icons of the apps, as in the Dock (shell/Apps.qml)
+    readonly property var appLooks: ({
+        "photos": { tint: "#D9822F", path: "M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8.5 8a1.5 1.5 0 1 0 0 3a1.5 1.5 0 1 0 0-3M3.5 17.5l5-4.5 3.5 3 4.5-5 4.5 4.5" },
+        "music": { tint: "#D9506A", path: "M9 18V6l11-2v12M9 18a3 3 0 1 1-6 0a3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0a3 3 0 0 1 6 0z" },
+        "camera": { tint: "#8A5BB8", path: "M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM12 10a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7" },
+        "pilab": { tint: "#2F7D5B", path: "M8 4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zM9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3" },
+        "assistant": { tint: "#4A6FA5", path: "M14.7 6.3a4.5 4.5 0 0 0-5.9 5.7L3.6 17.2a2 2 0 0 0 3.2 3.2L12 15.2a4.5 4.5 0 0 0 5.7-5.9l-2.7 2.700-2.500-.5-.5-2.500zM19 3v4M17 5h4" },
+        "web": { tint: theme.accent, path: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" },
+        "mail": { tint: "#2F8FB8", path: "M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM3.5 7l8.5 6.5L20.5 7" },
+        "calendar": { tint: "#C9506E", path: "M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4 10h16M8 4v4M16 4v4" },
+        "media": { tint: "#E0784F", path: "M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM10 9v6l5-3z" },
+        "text": { tint: "#D9A23A", path: "M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM14 3v5h5M9 13h6M9 17h4" },
+        "code": { tint: "#2F7D5B", path: "M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14" }
+    })
+
     onStepChanged: {
         if (step === 2) setup.startWifi(); else setup.stopWifi();
         page.contentY = 0;
@@ -46,7 +62,7 @@ Window {
     }
     Component.onCompleted: { if (step === 2) setup.startWifi(); begin.restart(); }
     // The keyboard starts at the first choice of a step
-    Timer { id: begin; interval: 50; onTriggered: { const first = [language, keyboard, piName, themes, fullName][win.step]; if (first) first.forceActiveFocus(); page.contentY = 0; } }
+    Timer { id: begin; interval: 50; onTriggered: { const first = [language, keyboard, piName, themes, apps.itemAt(0), fullName][win.step]; if (first) (first.first ?? first).forceActiveFocus(); page.contentY = 0; } }
 
     Shell.Landscape { anchors.fill: parent; colors: theme.scene; fade: theme.slow }
 
@@ -440,10 +456,60 @@ Window {
                     }
                 }
 
-                // 5. You
+                // 5. Apps
+                Column {
+                    visible: win.step === 4
+                    width: parent.width
+                    spacing: 0
+                    Rectangle {                      // what turning one off means: before the list, so nobody misses it
+                        width: parent.width
+                        height: later.height + 24
+                        radius: theme.radiusCard
+                        color: theme.soft
+                        Accessible.role: Accessible.StaticText
+                        Accessible.name: laterTitle.text + " " + laterText.text
+                        Icon { x: 14; y: 13; size: 22; stroke: 2; color: theme.dark; path: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 11v5.500M12 7.500h.01" }
+                        Column {
+                            id: later
+                            x: 48; y: 12
+                            width: parent.width - 62
+                            spacing: 3
+                            Text { id: laterTitle; width: parent.width; wrapMode: Text.WordWrap; text: qsTr("Do you want an app back later?")
+                                   font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.ink }
+                            Text { id: laterText; width: parent.width; wrapMode: Text.WordWrap; lineHeight: 1.15
+                                   text: qsTr("An app you turn off is removed from the Pi. You can always install it again with Market, but then your Pi needs an internet connection.")
+                                   font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.ink }
+                        }
+                    }
+                    Item { width: 1; height: 8 }
+                    Repeater {
+                        id: apps
+                        model: setup.apps.length
+                        delegate: Item {
+                            id: app
+                            required property int index
+                            readonly property var about: setup.apps[index] ?? ({ key: "", name: "", hint: "", on: true })
+                            readonly property var look: win.appLooks[about.key] ?? ({ path: "", tint: theme.accent })
+                            readonly property Item first: appSwitch
+                            width: parent.width
+                            height: appRow.implicitHeight
+                            IconTile { size: 34; anchors.verticalCenter: parent.verticalCenter; path: app.look.path; tint: app.look.tint; opacity: app.about.on ? 1 : 0.45 }
+                            Setting {
+                                id: appRow
+                                x: 48
+                                width: parent.width - 48
+                                title: app.about.name
+                                hint: app.about.hint
+                                Switch { id: appSwitch; on: app.about.on; onClicked: setup.toggleApp(app.about.key) }
+                            }
+                        }
+                    }
+                }
+
+                // 6. You
                 Column {
                     id: you
-                    visible: win.step === 4
+                    visible: win.step === 5
                     width: parent.width
                     spacing: 6
                     property bool nameEdited: false
@@ -509,7 +575,7 @@ Window {
             Btn {
                 visible: !win.done
                 primary: true
-                label: win.step === 4 ? qsTr("Start")
+                label: win.step === 5 ? qsTr("Start")
                      : (win.step === 2 && setup.joined === "" && piName.wanted === setup.hostName ? qsTr("Skip") : qsTr("Next"))
                 onClicked: win.next()
             }
@@ -517,12 +583,12 @@ Window {
     }
 
     function next() {
-        if (step === 4) {
+        if (step === 5) {
             problem.text = "";
             problem.text = setup.check(userName.text, password.text, again.text);
             if (problem.text !== "") { showProblem.restart(); return; }
             finalProblem.text = "";
-            step = 5;
+            step = 6;
             setup.finish(fullName.text, userName.text, password.text, piName.wanted);
             return;
         }

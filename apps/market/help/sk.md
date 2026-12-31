@@ -11,8 +11,10 @@ Kliknutím na aplikáciu si o nej prečítate, potom ju dáte **Inštalovať**. 
 Navrchu **Odporúčaných** je **Aplikácia týždňa**: každý týždeň iná. Tlačidlo na karte aplikáciu rovno nainštaluje alebo otvorí.
 
 ## Odstránenie aplikácie
-<!-- pages: installed -->
+<!-- pages: installed lychee -->
 Pod **Nainštalované** sú aplikácie, ktoré ste pridali cez Obchod, aj tie zo súboru. Otvorte niektorú a kliknite na **Odstrániť**, potom potvrďte cez **Naozaj odstrániť?**. Pri každej je uvedené, odkiaľ pochádza: zo zdroja softvéru, ako Debian či Raspberry Pi, alebo zo súboru.
+
+Pod **Od Lychee** sú aplikácie samotného Lychee Desktop, bez ktorých sa zaobídete: Fotky, Hudba, Camera Studio, Pi Lab a Pit Crew. Ak ste niektorú odstránili alebo ju vypli pri prvom nastavení, nainštalujte ju znova tu. Potrebujete na to pripojenie na internet. Vaše súbory zostanú.
 
 ## Inštalácia balíka zo súboru
 <!-- pages: file -->
