@@ -30,6 +30,10 @@ Type, and Compass finds apps, the pages of Settings (*printer*, *wallpaper*) and
 |---|---|
 | ![Compass](docs/screenshots/compass.png) | ![Searching in Compass](docs/screenshots/compass-search.png) |
 
+### Windows
+
+Pull at an edge or a corner of a window to make it larger or smaller; the pointer turns into a double arrow where you can. **Super** with the arrow keys puts a window on a half or a quarter of the screen.
+
 ### Files
 
 Your folders, drives and network, in the colours of your theme. Press **F3** for two folders next to each other and drag files from one to the other, **Ctrl+T** for a tab, and choose icons, a list or a compact view at the top right. Right-click to pack or unpack files, to open a folder in the Terminal, or for more. The **Alt** key shows the menu, with the preferences. Files is [Nemo](https://github.com/linuxmint/nemo), the file manager of Linux Mint.
