@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Drives: every disk, USB drive, stick and memory card of this computer with what is on
-it; opening, ejecting, naming and formatting those that the system does not use itself.
+it; opening, ejecting, naming, checking and formatting those that the system does not use itself.
 Part of Lychee Desktop.
 
 It shows what lsblk and UDisks tell, and UDisks does the work as the person who is logged
@@ -119,13 +119,14 @@ class Drives(QObject):
     done = Signal(str, str)                  # what was done, and the text to say
     _signal = Signal()                       # UDisks said something
     _read = Signal("QVariantList", "QVariantList")
-    _finished = Signal(str, str, str)        # what, error code ("" when it worked), text
+    _finished = Signal(str, str, object)     # what, error code ("" when it worked), text or what was found
 
     def __init__(self):
         super().__init__()
         self._list, self._formats = [], []
         self._ready = False
-        self._busy = {}                      # {"id": drive, "what": "open", "eject", "rename" or "format"}
+        self._busy = {}                      # {"id": drive, "what": "open", "eject", "rename", "check", "repair" or "format"}
+        self._checked = {}                   # what the last check found: {"id": drive, "parts": see check() of udisks.py}
         self._disks = None
         self._reading = self._again = False
         self._timer = QTimer(self, interval=400, singleShot=True)
@@ -175,6 +176,8 @@ class Drives(QObject):
         # Only when something is different: the window would lose the place of the keyboard
         if (disks, formats) != (self._list, self._formats) or not self._ready:
             self._list, self._formats, self._ready = disks, formats, True
+            if self._checked and not any(d["id"] == self._checked["id"] for d in disks):
+                self._checked = {}           # taken out
             self.changed.emit()
         if self._again:
             self._again = False
@@ -185,6 +188,8 @@ class Drives(QObject):
         if self._busy or self._disks is None or not drive_id:
             return
         self._busy = {"id": drive_id, "what": what}
+        if what not in ("open", "repair"):   # what was found may not be true any more
+            self._checked = {}
         self.changed.emit()
         # Only a built-in disk asks for a password; refused then means: none was given
         asked = any(d["id"] == drive_id and d["internal"] for d in self._list)
@@ -199,7 +204,19 @@ class Drives(QObject):
         threading.Thread(target=work, daemon=True).start()
 
     def _on_finished(self, what, code, text):
+        drive_id = self._busy.get("id")
         self._busy = {}
+        if what == "check" and not code:
+            self._checked = {"id": drive_id, "parts": text}
+            states = [p["state"] for p in text]
+            text = (_("The check found errors.") if "errors" in states or "unsure" in states
+                    else _("No errors found.") if "good" in states else _("The Pi cannot check this drive."))
+        elif what == "repair" and not code:
+            path, repaired = text
+            self._checked = {**self._checked, "parts": [
+                {**p, "state": "repaired" if repaired else "broken", "repair": False} if p["path"] == path else p
+                for p in self._checked.get("parts", [])]}
+            text = _("The drive is repaired.") if repaired else _("Not everything could be repaired.")
         self.changed.emit()
         if code == "cancelled":              # no password given: nothing to tell
             pass
@@ -211,7 +228,7 @@ class Drives(QObject):
         else:
             self.done.emit(what, {"eject": _("You can take the drive out."),
                                   "rename": _("The name is changed."),
-                                  "format": _("The drive is formatted and ready to use.")}[what])
+                                  "format": _("The drive is formatted and ready to use.")}.get(what, text))
         self.refresh()
 
     @Slot(str, str)
@@ -225,6 +242,14 @@ class Drives(QObject):
     @Slot(str, str, str)
     def rename(self, drive_id, volume, name):
         self._start("rename", drive_id, lambda: self._disks.rename(drive_id, volume, name))
+
+    @Slot(str)
+    def check(self, drive_id):
+        self._start("check", drive_id, lambda: self._disks.check(drive_id))
+
+    @Slot(str, str)
+    def repair(self, drive_id, volume):
+        self._start("repair", drive_id, lambda: (volume, self._disks.repair(drive_id, volume)))
 
     @Slot(str, str, str)
     def format(self, drive_id, fstype, name):
@@ -243,6 +268,7 @@ class Drives(QObject):
     disks = Property("QVariantList", lambda self: self._list, notify=changed)
     formats = Property("QVariantList", lambda self: self._formats, notify=changed)
     ready = Property(bool, lambda self: self._ready, notify=changed)
+    checked = Property("QVariantMap", lambda self: self._checked, notify=changed)
     busy = Property("QVariantMap", lambda self: self._busy, notify=changed)
 
 

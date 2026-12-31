@@ -55,6 +55,11 @@ NAMES = {
     "btrfs": (255, "btrfs"), "xfs": (12, "xfs_admin"),
 }
 
+# What the Pi can really check, and whether it can repair it too. Not NTFS: the program for that only
+# looks at the beginning, so "no errors" would say nothing. Not repairing Btrfs: its makers warn against it.
+CHECKS = {"exfat": True, "vfat": True, "ext2": True, "ext3": True, "ext4": True, "xfs": True, "btrfs": False}
+NOTHING = GLib.Variant("(a{sv})", ({},))
+
 
 class DriveError(Exception):
     """code: busy, changed, system, name, denied, cancelled or other; text: what UDisks said."""
@@ -312,6 +317,93 @@ class UDisks:
                     self.call(volume_path, FILESYSTEM, "Mount", nothing, FOREVER)
         finally:
             flag.unlink(missing_ok=True)
+
+    # -- checking and repairing --------------------------------------------------
+    def _can(self, method, fstype):
+        try:
+            return self.call(ROOT + "/Manager", NAME + ".Manager", method, GLib.Variant("(s)", (fstype,)))[0][0]
+        except DriveError:
+            return False
+
+    def _closed(self, drive_id, volume_path, job):
+        """Does job() while one file system is not mounted, and then opens it again when it was open.
+        UDisks 2.10 crashes when it repairs one that is mounted: so look again right before."""
+        def now():
+            volume = next((v for v in self.find(drive_id)["volumes"] if v["path"] == volume_path), None)
+            if not volume or volume["locked"]:
+                raise DriveError("changed")
+            return volume
+
+        mounts = now()["mounts"]
+        flag = formatting_flag()
+        flag.write_text(str(os.getpid()))
+        try:
+            for _n in range(mounts):         # never by force
+                self.call(volume_path, FILESYSTEM, "Unmount", NOTHING, FOREVER)
+            try:
+                if now()["mounts"]:
+                    raise DriveError("busy")
+                return job()
+            finally:
+                if mounts:
+                    try:
+                        self.call(volume_path, FILESYSTEM, "Mount", NOTHING, FOREVER)
+                    except DriveError:       # too damaged to open, or no password given: it stays closed
+                        pass
+        finally:
+            flag.unlink(missing_ok=True)
+
+    def _state(self, volume_path):
+        """good, errors, or unsure: the check itself stopped, which great damage does too."""
+        try:
+            return "good" if self.call(volume_path, FILESYSTEM, "Check", NOTHING, FOREVER)[0] else "errors"
+        except DriveError as e:
+            if e.code != "other":
+                raise
+            return "unsure"
+
+    def check(self, drive_id):
+        """Looks for errors in every file system of a drive, without changing anything on it.
+        Returns [{"path", "state", "repair"}]; state: good, errors, unsure, locked, or unknown
+        (a kind that cannot be checked here)."""
+        found = []
+        for volume in self.find(drive_id)["volumes"]:
+            path, fstype = volume["path"], volume["fstype"]
+            if volume["locked"]:
+                # What is in it has a line of its own when it is open
+                if not any(self._inside(path)):
+                    found.append({"path": path, "state": "locked", "repair": False})
+                continue
+            if fstype not in CHECKS or not self._can("CanCheck", fstype):
+                found.append({"path": path, "state": "unknown", "repair": False})
+                continue
+            state = self._closed(drive_id, path, lambda p=path: self._state(p))
+            found.append({"path": path, "state": state,
+                          "repair": state != "good" and CHECKS[fstype] and self._can("CanRepair", fstype)})
+        return found
+
+    def _inside(self, locked_path):
+        return (p for p, i in self.objects().items() if i.get(BLOCK, {}).get("CryptoBackingDevice") == locked_path)
+
+    def repair(self, drive_id, volume_path):
+        """Repairs one file system, and checks it again: True when no errors are left."""
+        drive = self.find(drive_id)
+        volume = next((v for v in drive["volumes"] if v["path"] == volume_path), None)
+        if not volume or volume["locked"]:
+            raise DriveError("changed")
+        if drive["readOnly"]:
+            raise DriveError("readonly")
+        if not CHECKS.get(volume["fstype"]) or not self._can("CanRepair", volume["fstype"]):
+            raise DriveError("other", "this file system cannot be repaired")
+
+        def job():
+            try:
+                self.call(volume_path, FILESYSTEM, "Repair", NOTHING, FOREVER)
+            except DriveError as e:
+                if e.code != "other":
+                    raise
+            return self._state(volume_path) == "good"
+        return self._closed(drive_id, volume_path, job)
 
     # -- formatting --------------------------------------------------------------
     def can_format(self):

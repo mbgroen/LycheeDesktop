@@ -4,7 +4,7 @@
 <!-- pages: drives -->
 Vlevo jsou disky tohoto Pi. **Připojené disky** jsou USB disky, klíčenky a paměťové karty, které můžete vyjmout nebo formátovat. **V tomto Pi** jsou disky vestavěné nebo používané systémem. Vestavěný disk, který systém nepoužívá, lze také otevřít, přejmenovat a formátovat; můžete být požádáni o heslo a nelze ho vysunout. Disk, který systém používá, si můžete jen prohlížet.
 
-Vpravo nahoře vidíte volné místo a tlačítka **Otevřít**, **Přejmenovat…**, **Vysunout** a **Formátovat…**. Když je na disku víc částí, má každá svůj řádek. **Podrobnosti** ukazuje technické věci: model, zařízení, souborový systém, složku a rozdělení disku.
+Vpravo nahoře vidíte volné místo a tlačítka **Otevřít**, **Přejmenovat…**, **Vysunout**, **Zkontrolovat** a **Formátovat…**. Když je na disku víc částí, má každá svůj řádek. **Podrobnosti** ukazuje technické věci: model, zařízení, souborový systém, složku a rozdělení disku.
 
 - **Otevřít** ukáže soubory.
 - **Vysunout** zapíše poslední soubory, abyste mohli disk bezpečně vyjmout. Vždy to udělejte jako první.
@@ -14,6 +14,14 @@ Vpravo nahoře vidíte volné místo a tlačítka **Otevřít**, **Přejmenovat�
 **Přejmenovat…** dá disku jiný název. Soubory zůstanou. Disk se na chvíli zavře, takže nejprve zavřete soubory, které jsou na něm otevřené.
 
 Název může mít 11 znaků u FAT32 a exFAT, a 16 u ext4; u FAT32 je vždy velkými písmeny.
+
+## Kontrola a oprava
+**Zkontrolovat** hledá na disku chyby, například když soubory už nejdou otevřít nebo když byl disk vyjmut bez vysunutí. Na disku se nic nemění. Na chvíli se zavře, takže nejprve zavřete soubory, které jsou na něm otevřené. U velkého disku to může trvat mnoho minut.
+
+Pokud se najdou chyby, můžete zvolit **Opravit…**. To už disk mění a poškozené soubory se mohou ztratit: pokud soubory ještě jdou otevřít, nejprve je zkopírujte na jiný disk.
+
+- **exFAT**, **FAT32** a **ext4** lze zkontrolovat i opravit.
+- **NTFS** patří k Windows: správně ho umí zkontrolovat jen Windows.
 
 ## Formátování
 **Formátovat…** disk vyprázdní a připraví k použití. **Smaže to vše na celém disku** a nelze to vrátit, proto nejprve zkontrolujte značku, velikost a názvy.

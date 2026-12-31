@@ -4,7 +4,7 @@
 <!-- pages: drives -->
 A sinistra ci sono i dischi di questo Pi. **Unità collegate** sono i dischi USB, le chiavette e le schede di memoria che puoi estrarre o formattare. **In questo Pi** ci sono i dischi interni o usati dal sistema. Anche un disco interno che il sistema non usa si può aprire, rinominare e formattare; potrebbe essere chiesta la password e non si può espellere. Un disco usato dal sistema si può solo guardare.
 
-A destra, in alto, vedi lo spazio libero, con i pulsanti **Apri**, **Rinomina…**, **Espelli** e **Formatta…**. Se sull'unità c'è più di una parte, ognuna ha la sua riga. **Dettagli** mostra le cose tecniche: il modello, il dispositivo, il file system, la cartella e com'è diviso il disco.
+A destra, in alto, vedi lo spazio libero, con i pulsanti **Apri**, **Rinomina…**, **Espelli**, **Controlla** e **Formatta…**. Se sull'unità c'è più di una parte, ognuna ha la sua riga. **Dettagli** mostra le cose tecniche: il modello, il dispositivo, il file system, la cartella e com'è diviso il disco.
 
 - **Apri** mostra i file.
 - **Espelli** scrive gli ultimi file, così puoi togliere l'unità senza rischi. Fallo sempre prima.
@@ -14,6 +14,14 @@ A destra, in alto, vedi lo spazio libero, con i pulsanti **Apri**, **Rinomina…
 **Rinomina…** dà un altro nome a un'unità. I file restano. L'unità viene chiusa per un momento, quindi chiudi prima i file aperti che contiene.
 
 Un nome può avere 11 caratteri con FAT32 ed exFAT, e 16 con ext4; con FAT32 è sempre in maiuscolo.
+
+## Controllare e riparare
+**Controlla** cerca errori su un'unità, per esempio quando i file non si aprono più o quando è stata tolta senza espellerla. Sull'unità non cambia nulla. Viene chiusa per un momento, quindi chiudi prima i file aperti che contiene. Con un'unità grande possono volerci molti minuti.
+
+Se ci sono errori, puoi scegliere **Ripara…**. Questo cambia l'unità, e i file danneggiati possono andare persi: copia prima i tuoi file su un'altra unità, se riesci ancora ad aprirli.
+
+- **exFAT**, **FAT32** ed **ext4** si possono controllare e riparare.
+- **NTFS** è di Windows: solo Windows può controllarlo bene.
 
 ## Formattare
 **Formatta…** rende un'unità vuota e pronta all'uso. **Questo cancella tutto sull'intera unità** e non si può annullare, quindi controlla prima la marca, la dimensione e i nomi.

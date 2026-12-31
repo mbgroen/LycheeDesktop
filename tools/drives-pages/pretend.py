@@ -1,7 +1,7 @@
 """Starts the app Drives with pretend disks: for the pictures in the documentation
 (tools/docs-shots.sh) and for tools/drives-pages-test.sh. Nothing real is touched.
 
-    python3 pretend.py <lychee folder> [device to show, such as /dev/sda [format|details]]
+    python3 pretend.py <lychee folder> [device to show, such as /dev/sda [format|details|check]]
 """
 import json
 import sys
@@ -12,6 +12,7 @@ sys.path[:0] = [code + "/apps/drives", code + "/apps/common"]
 show = sys.argv[2] if len(sys.argv) > 2 else "/dev/sdb"
 form = "format" in sys.argv[3:]      # with the form to format it open
 details = "details" in sys.argv[3:]
+checked = "check" in sys.argv[3:]    # after a check that found errors
 sys.argv = [code + "/apps/drives/drives.py"]     # its help is next to it
 import disks      # noqa: E402
 import drives     # noqa: E402
@@ -46,6 +47,8 @@ class Pretend:
     problem = ""         # the DriveError the next action gives
     free = ["/dev/sda", "/dev/sdb", "/dev/sdc"]     # sdc is built in
     log = []
+    states = {}          # what a check finds: {"/sda1": "errors"}; the others are good
+    mends = True         # repairing works
 
     def objects(self):
         return {}
@@ -86,6 +89,15 @@ class Pretend:
         self._do("rename", drive_id, volume, name)
         found["label"] = name
 
+    def check(self, drive_id):
+        return [{"path": "/" + p["name"], "state": self.states.get("/" + p["name"], "good"),
+                 "repair": self.states.get("/" + p["name"]) in ("errors", "unsure") and p["fstype"] != "btrfs"}
+                for p in self._do("check", drive_id)["children"]]
+
+    def repair(self, drive_id, volume):
+        self._do("repair", drive_id, volume)
+        return self.mends
+
     def format_drive(self, drive_id, fstype, name):
         name = udisks.check_name(fstype, name)
         dev = self._do("format", drive_id, fstype, name)
@@ -106,6 +118,9 @@ if __name__ == "__main__":
         for name, asked in (("formatting", form), ("details", details)):
             if asked:
                 QTimer.singleShot(1500, lambda n=name: engine.rootObjects()[0].findChild(QObject, "page").setProperty(n, True))
+        if checked:
+            Pretend.states = {"/sda1": "errors", "/sdb2": "errors"}
+            QTimer.singleShot(1500, lambda: engine._context["drives"].check(show + "|1"))
         return engine
 
     drives.load_window = load_and_choose

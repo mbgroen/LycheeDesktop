@@ -4,7 +4,7 @@
 <!-- pages: drives -->
 Vasemmalla ovat tämän Pi:n levyt. **Liitetyt asemat** ovat USB-levyjä, tikkuja ja muistikortteja, jotka voit irrottaa tai alustaa. **Tässä Pi:ssä** ovat levyt, jotka ovat sisäisiä tai järjestelmän käytössä. Myös sisäisen levyn, jota järjestelmä ei käytä, voi avata, nimetä uudelleen ja alustaa; sinulta voidaan kysyä salasanaa, eikä levyä voi poistaa käytöstä. Järjestelmän käyttämää levyä voi vain katsella.
 
-Oikealla ylhäällä näet vapaan tilan ja painikkeet **Avaa**, **Nimeä uudelleen…**, **Poista asema** ja **Alusta…**. Jos asemalla on useampi osa, jokaisella on oma rivinsä. **Tiedot** näyttää tekniset asiat: mallin, laitteen, tiedostojärjestelmän, kansion ja levyn osituksen.
+Oikealla ylhäällä näet vapaan tilan ja painikkeet **Avaa**, **Nimeä uudelleen…**, **Poista asema**, **Tarkista** ja **Alusta…**. Jos asemalla on useampi osa, jokaisella on oma rivinsä. **Tiedot** näyttää tekniset asiat: mallin, laitteen, tiedostojärjestelmän, kansion ja levyn osituksen.
 
 - **Avaa** näyttää tiedostot.
 - **Poista asema** kirjoittaa viimeiset tiedostot, jotta aseman voi irrottaa turvallisesti. Tee se aina ensin.
@@ -14,6 +14,14 @@ Oikealla ylhäällä näet vapaan tilan ja painikkeet **Avaa**, **Nimeä uudelle
 **Nimeä uudelleen…** antaa asemalle toisen nimen. Tiedostot säilyvät. Asema suljetaan hetkeksi, joten sulje ensin siinä avoinna olevat tiedostot.
 
 Nimessä voi olla 11 merkkiä FAT32:ssa ja exFATissa ja 16 ext4:ssä; FAT32:ssa se on aina isoin kirjaimin.
+
+## Tarkistaminen ja korjaaminen
+**Tarkista** etsii asemalta virheitä, esimerkiksi kun tiedostot eivät enää aukea tai kun asema on irrotettu poistamatta sitä ensin käytöstä. Mikään asemalla ei muutu. Se suljetaan hetkeksi, joten sulje ensin siinä avoinna olevat tiedostot. Suuri asema voi viedä monta minuuttia.
+
+Jos virheitä on, voit valita **Korjaa…**. Se muuttaa asemaa, ja vaurioituneita tiedostoja voi kadota: kopioi tiedostosi ensin toiselle asemalle, jos voit vielä avata ne.
+
+- **exFAT**, **FAT32** ja **ext4** voidaan tarkistaa ja korjata.
+- **NTFS** kuuluu Windowsille: vain Windows voi tarkistaa sen kunnolla.
 
 ## Alustaminen
 **Alusta…** tyhjentää aseman käyttövalmiiksi. **Tämä poistaa kaiken koko asemalta** eikä sitä voi perua, joten tarkista ensin merkki, koko ja nimet.
