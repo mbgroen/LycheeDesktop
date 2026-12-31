@@ -13,4 +13,6 @@ RUN echo 'deb http://deb.debian.org/debian trixie-backports main' > /etc/apt/sou
  && useradd -m -s /bin/bash michiel && mkdir -p /run/sshd
 # Camera Studio, in a layer of its own: the long one above stays as it was
 RUN apt-get update && apt-get install -y --no-install-recommends python3-pyside6.qtmultimedia qml6-module-qtmultimedia gstreamer1.0-plugins-ugly gstreamer1.0-libav
+# Photos, also with HEIC
+RUN apt-get update && apt-get install -y --no-install-recommends python3-pil qt6-image-formats-plugins kimageformat6-plugins
 CMD ["/usr/sbin/sshd", "-D"]

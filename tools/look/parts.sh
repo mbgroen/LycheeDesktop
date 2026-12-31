@@ -29,7 +29,9 @@ dark1) dark; for p in overview appearance network wifi users sound; do set_ dark
 dark2) dark; app dark-market 14 python3 -B $A/market/market.py; app dark-music 12 python3 -B $A/music/music.py; app dark-pilab 6 python3 -B $A/pilab/pilab.py; stop ;;
 dark3) dark; app dark-drives 6 python3 -B $there/pretend.py $code; app dark-backup 6 python3 -B $there/docs-backup.py $code home; . $there/camera/env.sh; app dark-camera 7 python3 -B $there/camera/pretend.py $code video
   mkdir -p $HOME/Documents/School $HOME/Music $HOME/Pictures; GDK_BACKEND=wayland app dark-files 7 nemo $HOME; comp dark-compass; quick dark-quick; ipc calendar toggle; sleep 2; grab dark-calendar; stop ;;
-pc|pc-dark|pc-hc|pc-big|de-pc|pc-small|pc-small-big) case $part in *big) echo 1.5 > $HOME/.config/lychee/text-size ;; *hc) echo '{"highContrast": true}' > $HOME/.config/lychee/accessibility.json ;; esac      # Pit Crew
+pc|pc-dark|pc-hc|pc-big|de-pc|pc-small|pc-ph|ph-dark|ph-hc|ph-big|de-ph|ph-small|ph-small-big) case $part in *big) echo 1.5 > $HOME/.config/lychee/text-size ;; *hc) echo '{"highContrast": true}' > $HOME/.config/lychee/accessibility.json ;; esac      # Photos
+  start; case $part in *dark) ipc theme mode dark; sleep 4 ;; esac; . $there/photos/env.sh; for p in all viewer editor light import; do app $part-$p 12 python3 -B $there/photos/pretend.py $code $p; done; stop ;;
+small-big) case $part in *big) echo 1.5 > $HOME/.config/lychee/text-size ;; *hc) echo '{"highContrast": true}' > $HOME/.config/lychee/accessibility.json ;; esac      # Pit Crew
   start; case $part in *dark) ipc theme mode dark; sleep 4 ;; esac; for p in chat ask setup key; do app $part-$p 6 python3 -B $there/assistant/pretend.py $code $p; done; stop ;;
 small-big) echo 1.5 > $HOME/.config/lychee/text-size; start; for p in network wifi; do set_ smallbig $p; done; stop ;;
 st1) start; for p in shortcuts system about; do set_ st $p; done; ipc power button; sleep 2; grab st-power; key Escape; sleep 1

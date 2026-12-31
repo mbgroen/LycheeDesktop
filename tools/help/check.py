@@ -24,6 +24,7 @@ from PySide6.QtGui import QGuiApplication, QKeyEvent  # noqa: E402
 PAGES = {"backup": "home system", "drives": "drives", "assistant": "setup extensions",
          "market": "picks all internet office graphics media education programming games tools installed updates packages",
          "camera": "photo video timelapse",
+         "photos": "library viewer editor import folders",
          "music": "radio favourites library server", "pilab": "pins interfaces projects"}
 failed = 0
 
