@@ -8,7 +8,7 @@ Po prawej, u góry, widać wolne miejsce oraz przyciski **Otwórz**, **Zmień na
 
 - **Otwórz** pokazuje pliki.
 - **Wysuń** zapisuje ostatnie pliki, aby można było bezpiecznie wyjąć dysk. Zawsze rób to najpierw.
-- Zaszyfrowany dysk otwiera się w Plikach, po podaniu hasła.
+- Zaszyfrowany dysk otwiera się hasłem: wybierz **Otwórz…**.
 
 ## Zmiana nazwy
 **Zmień nazwę…** nadaje dyskowi inną nazwę. Pliki zostają. Dysk jest na chwilę zamykany, więc najpierw zamknij otwarte na nim pliki.
@@ -29,6 +29,14 @@ Jeśli są błędy, można wybrać **Napraw…**. To już zmienia dysk, a uszkod
 - **exFAT** działa w Windows, na Macu i w Linuksie: najlepszy wybór dla większości dysków.
 - **FAT32** działa też na starych urządzeniach, ale nie z plikami większymi niż 4 GB.
 - **ext4** jest tylko dla Linuksa: najlepszy dla dysku, który zostaje podłączony do tego Pi.
+
+## Dysk z hasłem
+Podczas formatowania włącz **Zaszyfruj hasłem**. Bez hasła nikt nie odczyta wtedy tego, co zapisujesz na dysku, nawet gdy go zgubisz. **Jeśli zapomnisz hasła, pliki przepadną**: nikt nie może go odzyskać.
+
+Po podłączeniu dysku wybierz **Otwórz…** i wpisz hasło. **Zablokuj** zamyka go z powrotem, tak samo jak wysunięcie.
+
+- Taki dysk używa ext4 i otwiera się tylko w systemie Linux, jak na tym Pi, a nie w Windows ani na Macu.
+- Otwarcie wymaga do 1 GB pamięci. Na Pi z małą pamięcią może się nie udać, jeśli dysk utworzono na większym Pi.
 
 ## Stan dysku
 Wiele dysków samo się pilnuje (SMART). Gdy dysk coś zgłasza, widać to w **Szczegóły**, przy **Stan dysku**. Jeśli zgłasza, że może się wkrótce zepsuć, widać to u góry: od razu skopiuj pliki na inny dysk, na przykład aplikacją Kopia zapasowa. Pendrive'y, karty pamięci i niektóre obudowy USB nic nie zgłaszają; wtedy tego wiersza nie ma.

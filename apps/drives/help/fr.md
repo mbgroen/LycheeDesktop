@@ -8,7 +8,7 @@
 
 - **Ouvrir** montre les fichiers.
 - **Éjecter** écrit les derniers fichiers, pour retirer le lecteur sans risque. Faites-le toujours d'abord.
-- Un lecteur chiffré s'ouvre dans Fichiers, avec son mot de passe.
+- Un lecteur chiffré s'ouvre avec son mot de passe : choisissez **Ouvrir…**.
 
 ## Changer le nom
 **Renommer…** donne un autre nom à un lecteur. Les fichiers restent. Le lecteur est fermé un instant : fermez d'abord les fichiers ouverts qu'il contient.
@@ -29,6 +29,14 @@ S'il y a des erreurs, vous pouvez choisir **Réparer…**. Cela modifie le lecte
 - **exFAT** fonctionne avec Windows, Mac et Linux : le meilleur choix en général.
 - **FAT32** fonctionne aussi avec de vieux appareils, mais pas avec des fichiers de plus de 4 Go.
 - **ext4** est réservé à Linux : idéal pour un lecteur qui reste branché à ce Pi.
+
+## Un lecteur avec mot de passe
+Lors du formatage, activez **Chiffrer avec un mot de passe**. Personne ne peut alors lire sans le mot de passe ce que vous enregistrez sur le lecteur, même si vous le perdez. **Si vous oubliez le mot de passe, vos fichiers sont perdus** : personne ne peut le retrouver.
+
+Quand vous branchez le lecteur, choisissez **Ouvrir…** et tapez le mot de passe. **Verrouiller** le referme, tout comme l'éjection.
+
+- Un tel lecteur utilise ext4 et ne s'ouvre que sous Linux, comme sur ce Pi, pas sous Windows ni sur un Mac.
+- L'ouverture demande jusqu'à 1 Go de mémoire. Sur un Pi qui en a peu, elle peut échouer avec un lecteur créé sur un Pi plus grand.
 
 ## La santé d'un disque
 Beaucoup de disques se surveillent eux-mêmes (SMART). Quand un disque signale quelque chose, vous le voyez sous **Détails**, à **État de santé**. S’il annonce une panne proche, c’est affiché en haut : copiez aussitôt vos fichiers sur un autre disque, par exemple avec l’application Sauvegarde. Les clés, les cartes mémoire et certains boîtiers USB ne signalent rien ; la ligne n’apparaît alors pas.

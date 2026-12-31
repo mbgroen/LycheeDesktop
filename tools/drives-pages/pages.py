@@ -1,7 +1,7 @@
 """Uses the app Drives with a pretend mouse and keyboard and pretend disks; run by
 tools/drives-pages-test.sh.
 
-    python3 pages.py <lychee folder> <folder for the pictures> mouse|keys|check|dark|largest|<language>
+    python3 pages.py <lychee folder> <folder for the pictures> mouse|keys|check|crypt|dark|largest|<language>
 """
 import os
 import subprocess
@@ -244,6 +244,63 @@ def walk(app, engine):
         pump(1.5)
         check("pulled out: the result is gone", (results(), dict(model.property("checked"))), ([], {}))
 
+    def crypt():
+        click("disk-/dev/sda")
+        check("a normal drive has nothing to lock", (len(items("lock")), len(items("unlock"))), (0, 0))
+        click("format")
+        check("no password asked at first", len(items("secret")), 0)
+        click("encrypt")
+        check("with encryption the kind is no choice any more", (len(items("kinds")), len(items("secret")), len(items("secretAgain"))), (0, 1, 1))
+        before = len(Pretend.log)
+        click("secret")
+        write("lychee")
+        click("erase")
+        check("a short password: it says so, and nothing is erased", (items("problem")[0].property("text"), len(Pretend.log), focus()), ("Use a password of at least 8 characters.", before, "secret"))
+        write("lychee123")
+        key(K.Key_Return)
+        check("Enter goes to the second field", focus(), "secretAgain")
+        write("lychee124")
+        click("erase")
+        check("two different ones: nothing is erased", (items("problem")[0].property("text"), len(Pretend.log)), ("The two passwords are not the same.", before))
+        picture("encrypt")
+        check("a password is never readable", ["ych" in i.property("displayText") for i in items("secret") + items("secretAgain")], [False, False])
+        check("and the second is ready to type again", focus(), "secretAgain")
+        write("lychee123")
+        click("newName")
+        write("DIARY")
+        click("erase")
+        idle()
+        check("then it is made, always as ext4", Pretend.log[-1], ("format", "/dev/sda|1", "ext4", "DIARY", "lychee123"))
+        click("format")
+        click("encrypt")
+        check("the passwords are gone from the form", [i.property("text") for i in items("secret") + items("secretAgain")], ["", ""])
+        key(K.Key_Escape)
+        click("lock")
+        idle()
+        check("Lock closes it", (Pretend.log[-1][0], len(items("lock")), len(items("open")), len(items("unlock")), said[-1]),
+              ("lock", 0, 0, 1, "The drive is locked. It opens only with its password."))
+        picture("locked")
+        click("unlock")
+        check("Open asks for the password", focus(), "password")
+        key(K.Key_Return)
+        check("an empty one does nothing", Pretend.log[-1][0], "lock")
+        write("wrong")
+        picture("unlock")
+        key(K.Key_Return)
+        idle()
+        check("a wrong one: it says so, ready to type again", (said[-1], focus(), len(started)), ("That password is not right.", "password", 0))
+        write("lychee123")
+        key(K.Key_Return)
+        idle()
+        check("the right one: the files open", (started[-1], len(items("password")), len(items("lock"))), (["nemo", "/media/pi/Diary"], 0, 1))
+        click("lock")
+        idle()
+        click("unlock")
+        check("and the password is not kept", items("password")[0].property("text"), "")
+        write("lychee")
+        key(K.Key_Escape)
+        check("Escape closes the field, back to the button", (focus(), len(items("password"))), ("unlock", 0))
+
     def keys():
         for _ in range(12):
             key(K.Key_Tab)
@@ -292,6 +349,8 @@ def walk(app, engine):
         keys()
     elif part == "check":
         checking()
+    elif part == "crypt":
+        crypt()
     else:
         if part == "largest":
             win.setWidth(840)
@@ -307,6 +366,17 @@ def walk(app, engine):
         picture(part + "-check")
         click("repair")
         picture(part + "-repair")
+        click("disk-/dev/sda")
+        click("format")
+        click("encrypt")
+        click("erase")
+        picture(part + "-encrypt")
+        key(K.Key_Escape)
+        Pretend().lock("/dev/sda|1", "/sda1")
+        Pretend.changed()
+        pump(1.5)
+        click("unlock")
+        picture(part + "-unlock")
 
 
 def run(app, engine):

@@ -8,6 +8,7 @@ in: no root helper and no sudo rule. apps/common/udisks.py decides which drives 
 touched at all, and looks again right before it changes something.
 """
 
+import os
 import subprocess
 import sys
 import threading
@@ -21,7 +22,7 @@ from PySide6.QtCore import QLocale, QObject, QTimer, Property, Signal, Slot   # 
 
 from disks import drive_problem, kind_name, model_name, parts_of, read_devices, size_text   # noqa: E402
 from lychee_app import Computer, Theme, _, load_window, make_app, run_app   # noqa: E402
-from udisks import NAMES, DriveError, UDisks, can_rename   # noqa: E402
+from udisks import NAMES, SHORTEST, DriveError, UDisks, can_rename   # noqa: E402
 
 SETTINGS = HERE.parent / "settings" / "settings.py"
 
@@ -52,9 +53,10 @@ def part_shown(node, whole, volume=None):
             used = size - free
     return {
         "path": volume["path"] if volume else "", "label": label or "",
-        "name": label or (_("No name") if fstype else _("Not formatted")),
+        "name": label or (_("Encrypted") if fstype == "crypto_LUKS" else _("No name") if fstype else _("Not formatted")),
         "fstype": fstype, "mount": mount, "swap": fstype == "swap",
         "locked": bool(volume and volume["locked"]) or fstype == "crypto_LUKS",
+        "canLock": bool(volume and volume.get("inside")),      # an open encrypted one
         "size": size_text(node.get("size")), "usage": usage(size, free) if known else "",
         "fraction": used / max(1, used + free) if known else -1,
         "share": int(node.get("size") or 0) / max(1, whole),
@@ -89,12 +91,13 @@ def disk_shown(dev, drive, told):
         # Not the little frame around the logical partitions of an old disk
         nodes = [n for n in nodes if n.get("fstype") or int(n.get("size") or 0) > 1024 ** 2]
     else:
-        nodes = [{"path": v["device"], "size": v["size"]} for v in drive["volumes"]]
+        inner = {v.get("inside") for v in drive["volumes"]}
+        nodes = [{"path": v["device"], "size": v["size"]} for v in drive["volumes"] if v["path"] not in inner]
     device = (drive or {}).get("device") or dev["path"]
     maker = (model_name(dev) if dev else "") or (drive or {}).get("model", "")
     model = maker or kind_name(kind)
     system = bool(dev and dev["system"])
-    parts = [part_shown(n, size, volumes.get(n.get("path"))) for n in nodes]
+    parts = [part_shown(n, size, volumes.get(os.path.realpath(n.get("path") or ""))) for n in nodes]
     # The name you gave says most; the disk of the system keeps the name of its maker
     title = (not system and ", ".join(p["label"] for p in parts if p["label"])) or model
     total, used, free = (sum(column) for column in zip(*(p.pop("bytes") for p in parts))) if parts else (0, 0, 0)
@@ -124,8 +127,8 @@ class Drives(QObject):
     def __init__(self):
         super().__init__()
         self._list, self._formats = [], []
-        self._ready = False
-        self._busy = {}                      # {"id": drive, "what": "open", "eject", "rename", "check", "repair" or "format"}
+        self._ready = self._encrypts = False
+        self._busy = {}                      # {"id": drive, "what": "open", "eject", "rename", "check", "repair", "unlock", "lock" or "format"}
         self._checked = {}                   # what the last check found: {"id": drive, "parts": see check() of udisks.py}
         self._disks = None
         self._reading = self._again = False
@@ -137,6 +140,7 @@ class Drives(QObject):
         try:
             self._disks = UDisks()
             self._disks.watch(self._signal.emit)
+            self._encrypts = self._disks.can_encrypt()
         except GLib.Error:
             pass                             # no UDisks: the disks can only be looked at
 
@@ -222,11 +226,16 @@ class Drives(QObject):
             pass
         elif code:
             self.failed.emit(drive_problem(code, text))
-        elif what == "open":
+        elif what in ("open", "unlock"):
+            self.done.emit(what, "")
+            if not text:                     # unlocked, but nothing in it that can be opened
+                self.refresh()
+                return
             subprocess.Popen(["nemo", text], start_new_session=True,
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         else:
             self.done.emit(what, {"eject": _("You can take the drive out."),
+                                  "lock": _("The drive is locked. It opens only with its password."),
                                   "rename": _("The name is changed."),
                                   "format": _("The drive is formatted and ready to use.")}.get(what, text))
         self.refresh()
@@ -252,8 +261,20 @@ class Drives(QObject):
         self._start("repair", drive_id, lambda: (volume, self._disks.repair(drive_id, volume)))
 
     @Slot(str, str, str)
+    def unlock(self, drive_id, volume, passphrase):
+        self._start("unlock", drive_id, lambda: self._disks.unlock(drive_id, volume, passphrase))
+
+    @Slot(str, str)
+    def lock(self, drive_id, volume):
+        self._start("lock", drive_id, lambda: self._disks.lock(drive_id, volume))
+
+    @Slot(str, str, str)
     def format(self, drive_id, fstype, name):
         self._start("format", drive_id, lambda: self._disks.format_drive(drive_id, fstype, name))
+
+    @Slot(str, str, str)
+    def formatEncrypted(self, drive_id, name, passphrase):
+        self._start("format", drive_id, lambda: self._disks.format_drive(drive_id, "ext4", name, passphrase))
 
     @Slot(str, result=int)
     def longestName(self, fstype):
@@ -267,6 +288,8 @@ class Drives(QObject):
 
     disks = Property("QVariantList", lambda self: self._list, notify=changed)
     formats = Property("QVariantList", lambda self: self._formats, notify=changed)
+    canEncrypt = Property(bool, lambda self: self._encrypts and "ext4" in self._formats, notify=changed)
+    shortest = Property(int, lambda self: SHORTEST, constant=True)      # password of a new encrypted drive
     ready = Property(bool, lambda self: self._ready, notify=changed)
     checked = Property("QVariantMap", lambda self: self._checked, notify=changed)
     busy = Property("QVariantMap", lambda self: self._busy, notify=changed)

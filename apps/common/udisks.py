@@ -58,11 +58,13 @@ NAMES = {
 # What the Pi can really check, and whether it can repair it too. Not NTFS: the program for that only
 # looks at the beginning, so "no errors" would say nothing. Not repairing Btrfs: its makers warn against it.
 CHECKS = {"exfat": True, "vfat": True, "ext2": True, "ext3": True, "ext4": True, "xfs": True, "btrfs": False}
+SHORTEST = 8                              # characters of the password of a new encrypted drive
 NOTHING = GLib.Variant("(a{sv})", ({},))
 
 
 class DriveError(Exception):
-    """code: busy, changed, system, name, denied, cancelled or other; text: what UDisks said."""
+    """code: busy, changed, system, name, readonly, password, weak, denied, cancelled or other;
+    text: what UDisks said."""
     def __init__(self, code, text=""):
         super().__init__(text or code)
         # Not allowed after all. After a password window this is also what Cancel
@@ -134,6 +136,13 @@ def can_rename(fstype):
     return fstype in NAMES and shutil.which(NAMES[fstype][1], path="/usr/sbin:/usr/bin:/sbin:/bin") is not None
 
 
+def check_passphrase(passphrase):
+    """The password for a new encrypted drive, or DriveError("weak")."""
+    if len(passphrase) < SHORTEST or len(passphrase.encode()) > 512 or any(ord(c) < 32 or ord(c) == 127 for c in passphrase):
+        raise DriveError("weak")
+    return passphrase
+
+
 class UDisks:
     def __init__(self):
         self.bus = Gio.bus_get_sync(Gio.BusType.SYSTEM, None)
@@ -146,7 +155,7 @@ class UDisks:
             kind = Gio.DBusError.get_remote_error(e) or ""
             text = e.message.split(": ", 1)[-1].strip()
             code = ("cancelled" if kind.endswith(".NotAuthorizedDismissed")   # no password given
-                    else "busy" if kind.endswith(".DeviceBusy") or "target is busy" in text
+                    else "busy" if kind.endswith(".DeviceBusy") or "target is busy" in text or "resource busy" in text
                     else "denied" if ".NotAuthorized" in kind else "other")
             error = DriveError(code, text)
             error.declined = kind.endswith(".NotAuthorized")
@@ -219,7 +228,8 @@ class UDisks:
     def _volume(path, interfaces):
         block = interfaces[BLOCK]
         mounts = [_text(m) for m in interfaces.get(FILESYSTEM, {}).get("MountPoints", [])]
-        volume = {"path": path, "device": _text(block.get("Device")), "label": block.get("IdLabel", ""), "fstype": block.get("IdType", ""),
+        inside = block.get("CryptoBackingDevice", "/")       # of an open encrypted volume: the volume it is in
+        volume = {"path": path, "inside": inside if inside != "/" else "", "device": _text(block.get("Device")), "label": block.get("IdLabel", ""), "fstype": block.get("IdType", ""),
                   "size": int(block.get("Size", 0)), "mount": mounts[0] if mounts else "",
                   "mounts": len(mounts), "locked": ENCRYPTED in interfaces, "free": -1}
         if mounts:
@@ -257,6 +267,49 @@ class UDisks:
             if drive["id"] == drive_id:
                 return drive
         raise DriveError("changed")
+
+    # -- encrypted drives --------------------------------------------------------
+    # The password only goes over D-Bus to UDisks: never on a command line, in a file or in a log.
+    def _opened_in(self, locked_path):
+        """The open volume inside an encrypted one, or ""."""
+        return next((p for p, i in self.objects().items()
+                     if i.get(BLOCK, {}).get("CryptoBackingDevice") == locked_path), "")
+
+    def unlock(self, drive_id, volume_path, passphrase):
+        """Opens an encrypted volume with its password, and mounts what is in it. Returns the folder,
+        or "" when that has no file system that can be opened."""
+        volume = next((v for v in self.find(drive_id)["volumes"] if v["path"] == volume_path), None)
+        if not volume or not volume["locked"]:
+            raise DriveError("changed")
+        flag = formatting_flag()             # the watcher would mount it at the same time
+        flag.write_text(str(os.getpid()))
+        try:
+            opened = self._opened_in(volume_path)
+            if not opened:
+                try:
+                    opened = self.call(volume_path, ENCRYPTED, "Unlock",
+                                       GLib.Variant("(sa{sv})", (passphrase, {})), FOREVER)[0]
+                except DriveError as e:
+                    # The second is what an empty one gives
+                    if "passphrase" in e.text.lower() or "no key available" in e.text.lower():
+                        raise DriveError("password") from None
+                    raise
+            for _n in range(25):             # UDisks still has to look what is in it
+                if FILESYSTEM in self.objects().get(opened, {}):
+                    return self.mount(opened)
+                time.sleep(0.2)
+            return ""
+        finally:
+            flag.unlink(missing_ok=True)
+
+    def lock(self, drive_id, volume_path):
+        """Closes an open encrypted volume, so the password is needed again."""
+        volume = next((v for v in self.find(drive_id)["volumes"] if v["path"] == volume_path), None)
+        if not volume or not volume["inside"]:
+            raise DriveError("changed")
+        for _n in range(volume["mounts"]):   # never by force
+            self.call(volume_path, FILESYSTEM, "Unmount", NOTHING, FOREVER)
+        self.call(volume["inside"], ENCRYPTED, "Lock", NOTHING, 60000)
 
     # -- mounting and ejecting ---------------------------------------------------
     def mount(self, volume_path):
@@ -371,7 +424,7 @@ class UDisks:
             path, fstype = volume["path"], volume["fstype"]
             if volume["locked"]:
                 # What is in it has a line of its own when it is open
-                if not any(self._inside(path)):
+                if not self._opened_in(path):
                     found.append({"path": path, "state": "locked", "repair": False})
                 continue
             if fstype not in CHECKS or not self._can("CanCheck", fstype):
@@ -381,9 +434,6 @@ class UDisks:
             found.append({"path": path, "state": state,
                           "repair": state != "good" and CHECKS[fstype] and self._can("CanRepair", fstype)})
         return found
-
-    def _inside(self, locked_path):
-        return (p for p, i in self.objects().items() if i.get(BLOCK, {}).get("CryptoBackingDevice") == locked_path)
 
     def repair(self, drive_id, volume_path):
         """Repairs one file system, and checks it again: True when no errors are left."""
@@ -418,10 +468,22 @@ class UDisks:
                 pass
         return out
 
-    def format_drive(self, drive_id, fstype, name):
-        """Erases the whole drive and makes one file system on it. Returns its folder."""
+    def can_encrypt(self):
+        try:
+            return "luks2" in self.call(ROOT + "/Manager", PROPERTIES, "Get", GLib.Variant(
+                "(ss)", (NAME + ".Manager", "SupportedEncryptionTypes")))[0]
+        except DriveError:
+            return False
+
+    def format_drive(self, drive_id, fstype, name, passphrase=None):
+        """Erases the whole drive and makes one file system on it, encrypted when there is a
+        passphrase. Returns its folder."""
         if fstype not in FORMATS:
             raise DriveError("other", "unknown file system")
+        if passphrase is not None:
+            check_passphrase(passphrase)
+            if fstype != "ext4":             # nothing but Linux opens it: the others would promise too much
+                raise DriveError("other", "only ext4 can be encrypted")
         name = check_name(fstype, name)
         if self.find(drive_id)["readOnly"]:
             raise DriveError("readonly")
@@ -440,9 +502,19 @@ class UDisks:
             options = {"label": GLib.Variant("s", name)}
             if fstype == "ext4":
                 options["take-ownership"] = GLib.Variant("b", True)   # otherwise only root can write
+            if passphrase is not None:
+                options["encrypt.passphrase"] = GLib.Variant("s", passphrase)
+                options["encrypt.type"] = GLib.Variant("s", "luks2")
             made = self.call(whole, TABLE, "CreatePartitionAndFormat",
                              GLib.Variant("(ttssa{sv}sa{sv})", (0, 0, gpt if table == "gpt" else mbr, "", {},
                                                                 fstype, options)), FOREVER)[0]
+            if passphrase is not None:
+                self._wait_for(made, ENCRYPTED)
+                for _n in range(50):         # it stays open after making it
+                    if self._opened_in(made):
+                        break
+                    time.sleep(0.2)
+                made = self._opened_in(made)
             self._wait_for(made, FILESYSTEM)
             try:
                 return self.call(made, FILESYSTEM, "Mount", GLib.Variant("(a{sv})", ({},)), FOREVER)[0]

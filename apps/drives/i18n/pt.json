@@ -28,7 +28,6 @@
   "Erase and format": "Apagar e formatar",
   "Nothing on it that the Pi can read. Format it to use it.": "Nada que o Pi consiga ler. Formate para usar.",
   "Nothing on it that the Pi can read.": "Não tem nada que o Pi consiga ler.",
-  "Encrypted: open it in Files with its password.": "Cifrada: abra-a em Ficheiros com a sua palavra-passe.",
   "Encrypted": "Encriptado",
   "Swap space of the system": "Espaço de troca do sistema",
   "not in use": "não usado",
@@ -74,5 +73,15 @@
   "Repair %1?": "Reparar %1?",
   "Repairing changes what is on the drive, and damaged files can get lost. Copy your files to another drive first, if you can still open them.": "Reparar altera o que está na unidade, e os ficheiros danificados podem perder-se. Copie primeiro os seus ficheiros para outra unidade, se ainda os conseguir abrir.",
   "Repairing…": "A reparar…",
-  "Repair": "Reparar"
+  "Repair": "Reparar",
+  "The drive is locked. It opens only with its password.": "A unidade está bloqueada. Só abre com a palavra-passe.",
+  "Lock": "Bloquear",
+  "Opening the drive… This takes a few seconds.": "A abrir a unidade… Demora alguns segundos.",
+  "The two passwords are not the same.": "As duas palavras-passe não são iguais.",
+  "Encrypt with a password": "Encriptar com uma palavra-passe",
+  "Without the password nobody can open the drive. If you forget it, your files are lost for good. The drive opens only on Linux, such as this Pi, not on Windows or a Mac.": "Sem a palavra-passe ninguém consegue abrir a unidade. Se a esquecer, perde os seus ficheiros para sempre. A unidade só abre em Linux, como neste Pi, não no Windows nem num Mac.",
+  "Password": "Palavra-passe",
+  "Password again": "Repita a palavra-passe",
+  "Opens with its password": "Abre com a palavra-passe",
+  "Open…": "Abrir…"
 }
