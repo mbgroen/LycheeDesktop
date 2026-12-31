@@ -33,6 +33,12 @@ Díky rozšíření umí Pit Crew něco nového. Klikněte na **Přidat rozší�
 
 Přepínačem ho zapnete a vypnete. Kliknutím na rozšíření ho změníte nebo odeberete. Některá potřebují nejdřív program: pro příkaz, který začíná na `npx`, nainstalujte balíček `npm`.
 
+## Přidání souboru rozšíření
+<!-- pages: extensions -->
+Některá rozšíření jsou soubor, který končí na `.mcpb`. Dvakrát na něj klikněte v Souborech, nebo klikněte na **Přidat rozšíření** a pak na **Vybrat soubor…**. Uvidíte, kdo se uvádí jako autor a co rozšíření umí; nikdo to neověřil. Vyplňte nastavení a klikněte na **Zkontrolovat a přidat**. Novější soubor stejného rozšíření nahradí starý a zachová vaše nastavení.
+
+Pokud potřebuje Node, Pit Crew ho nainstaluje jedním kliknutím. Některé soubory jsou jen pro Mac nebo Windows; to vám Pit Crew řekne. Když nastavení chce skrytý soubor, třeba klíč pro SSH, napište, kde je, například `~/.ssh/id_ed25519`: rozšíření pak smí číst jen tento soubor.
+
 ## Co rozšíření smí
 <!-- pages: extensions -->
 Rozšíření je program někoho jiného, proto je oddělené. Vidí jen složky, které vyberete, a síť používá, jen když to povolíte. Jeho klíče jsou v klíčence. Pit Crew se zeptá, než rozšíření použije; **Vždy povolit v tomto rozhovoru** pak platí pro jednu věc, kterou rozšíření umí, ne pro všechny.

@@ -53,6 +53,22 @@ def check_folder(folder, home=None, write=True):
     return real
 
 
+def check_reach(path, write=True):
+    """A folder, or one file that the user chose for an extension: that may also be a hidden one,
+    such as a key for SSH, but never the keyring or what the assistant keeps."""
+    real = os.path.realpath(path)
+    if not os.path.isfile(real):
+        return check_folder(path, write=write)
+    home = os.path.realpath(os.path.expanduser("~"))
+    if not os.access(real, os.R_OK | (os.W_OK if write else 0)):
+        raise FenceError("folder-closed")
+    if not real.startswith((home + "/", "/media/", "/mnt/", "/run/media/")):
+        raise FenceError("folder-system")
+    if real.startswith((home + "/.local/share/keyrings/", home + "/.local/share/lychee/")):
+        raise FenceError("folder-hidden")
+    return real
+
+
 def system():
     """The programs of the system, read-only, and the few files of /etc they need."""
     line = ["--ro-bind", "/usr", "/usr"]

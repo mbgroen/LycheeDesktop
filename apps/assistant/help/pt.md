@@ -33,6 +33,12 @@ Uma extensão permite ao Pit Crew fazer algo novo. Clique em **Adicionar uma ext
 
 O interruptor liga-a e desliga-a. Clique numa extensão para a alterar ou remover. Algumas precisam primeiro de um programa: para um comando que começa por `npx`, instale o pacote `npm`.
 
+## Adicionar um ficheiro de extensão
+<!-- pages: extensions -->
+Algumas extensões são um ficheiro que termina em `.mcpb`. Faça duplo clique nele em Ficheiros, ou clique em **Adicionar uma extensão** e depois em **Escolher um ficheiro…**. Vê quem diz tê-la criado e o que pode fazer; ninguém o verificou. Preencha as definições e clique em **Verificar e adicionar**. Um ficheiro mais recente da mesma extensão substitui o antigo e mantém as suas definições.
+
+Se precisar do Node, o Pit Crew instala-o com um clique. Alguns ficheiros são só para Mac ou Windows; nesse caso o Pit Crew avisa. Se uma definição pedir um ficheiro oculto, como uma chave para SSH, escreva onde está, por exemplo `~/.ssh/id_ed25519`: a extensão só pode ler esse ficheiro.
+
 ## O que uma extensão pode fazer
 <!-- pages: extensions -->
 Uma extensão é um programa de outra pessoa, por isso está isolada. Só vê as pastas que escolher e só usa a rede se o permitir. As chaves dela estão no porta-chaves. O Pit Crew pergunta antes de usar uma extensão; **Permitir isto sempre nesta conversa** vale então para uma só coisa que a extensão sabe fazer, não para todas.

@@ -33,6 +33,12 @@ En utvidelse gir Pit Crew noe nytt det kan gjøre. Klikk på **Legg til en utvid
 
 Bryteren slår den av og på. Klikk på en utvidelse for å endre eller fjerne den. Noen trenger et program først: for en kommando som begynner med `npx`, installer pakken `npm`.
 
+## Legge til en utvidelsesfil
+<!-- pages: extensions -->
+Noen utvidelser er en fil som slutter på `.mcpb`. Dobbeltklikk på den i Filer, eller klikk på **Legg til en utvidelse** og så på **Velg en fil…**. Du ser hvem som sier de har laget den, og hva den kan; ingen har kontrollert det. Fyll inn innstillingene og klikk på **Sjekk og legg til**. En nyere fil av samme utvidelse erstatter den gamle og beholder innstillingene dine.
+
+Trenger den Node, installerer Pit Crew det med ett klikk. Noen filer er bare for Mac eller Windows; da sier Pit Crew det. Ber en innstilling om en skjult fil, som en nøkkel for SSH, skriver du hvor den ligger, for eksempel `~/.ssh/id_ed25519`: da får utvidelsen bare lese den filen.
+
 ## Hva en utvidelse får gjøre
 <!-- pages: extensions -->
 En utvidelse er et program fra noen andre, så den er skjermet. Den ser bare mappene du velger, og bruker bare nettverket når du tillater det. Nøklene dens er i nøkkelringen. Pit Crew spør før det bruker en utvidelse; **Tillat alltid dette i denne samtalen** gjelder da for én ting utvidelsen kan, ikke for alle.

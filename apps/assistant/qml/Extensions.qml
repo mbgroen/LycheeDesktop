@@ -15,6 +15,9 @@ Flickable {
     readonly property bool idle: crew.busy === ""
     property bool adding: false                 // the field for a command or address
     readonly property bool listing: !one && !adding
+    readonly property bool file: !!one && one.file          // from an extension file (.mcpb)
+    readonly property string needs: file ? one.needs : ""
+    readonly property var nothing: ({ key: "", type: "string", title: "", about: "", required: false, multiple: false, secret: false, kept: false, on: false, value: "", paths: [], range: "" })
     signal removing(var addon)
     function back() { adding = false; addons.leave() }
     onOneChanged: if (one) adding = false
@@ -106,6 +109,8 @@ Flickable {
         Btn { objectName: "add"; visible: root.listing; primary: root.addons.list.length === 0; icon: "M12 5v14M5 12h14"; label: qsTr("Add an extension"); onClicked: if (root.idle) root.adding = true }
 
         // ---- a new one ------------------------------------------------------------------
+        Words { visible: root.adding; text: qsTr("Did you download an extension file (.mcpb)? Then choose it here.") }
+        Btn { objectName: "file"; visible: root.adding; label: qsTr("Choose a file…"); onClicked: root.addons.chooseFile() }
         Words { visible: root.adding; text: qsTr("Paste what the website of the extension gives: a command, a web address, or a piece of settings that begins with {.") }
         LoginField {
             id: what
@@ -129,13 +134,21 @@ Flickable {
         // ---- what one may do ----------------------------------------------------------------
         Heading { visible: !!root.one; text: qsTr("Name") }
         LoginField { id: called; objectName: "called"; visible: !!root.one; width: Math.min(parent.width, 420); font.pixelSize: theme.textBody; placeholderText: qsTr("Name"); maximumLength: 60 }
-        Heading { visible: !!root.one; topPadding: 6; text: root.one && root.one.web ? qsTr("Web address") : qsTr("Command") }
-        Exact { visible: !!root.one; text: root.one ? root.one.what : "" }
+        Heading { visible: !!root.one; topPadding: 6; text: root.file ? qsTr("Extension file") : root.one && root.one.web ? qsTr("Web address") : qsTr("Command") }
+        Words { objectName: "from"; visible: root.file && text !== ""; text: root.one && root.one.from || "" }
+        Exact { visible: !!root.one && !root.file; text: root.one ? root.one.what : "" }
+        Words { visible: root.file; text: root.file ? root.one.what : "" }
 
-        Heading { visible: !!root.one; topPadding: 6; text: qsTr("Keys and settings") }
+        WarnBox { objectName: "replaces"; visible: root.file && text !== ""; width: parent.width; title: qsTr("You already have this extension"); text: root.one && root.one.replaces || "" }
+        Btn { objectName: "separate"; visible: root.file && !!root.one && root.one.replaces !== ""; label: qsTr("Add it as another extension"); onClicked: if (root.idle) root.addons.separate() }
+        WarnBox { visible: root.file && !!root.one && root.one.foreign; width: parent.width; title: qsTr("It may not work on this Pi"); text: qsTr("Parts of this extension are made for another kind of computer.") }
+        Words { objectName: "needs"; visible: root.needs !== ""; color: theme.ink; text: qsTr("This extension needs %1, a free program that comes from the same place as the other software of this Pi.").arg(root.needs) }
+        Btn { objectName: "install"; primary: true; visible: root.needs !== ""; opacity: root.idle ? 1 : 0.5; label: crew.busy === "installing" ? qsTr("Installing…") : qsTr("Install %1").arg(root.needs); onClicked: if (root.idle) root.addons.install() }
+
+        Heading { visible: !!root.one && (!root.file || root.one.fields.length > 0); topPadding: 6; text: qsTr("Keys and settings") }
         Words {
-            visible: !!root.one
-            text: root.one && root.one.web ? qsTr("If the website asks for a key, paste it here. It goes only to this address and is kept in the keyring of this Pi.")
+            visible: !!root.one && (!root.file || root.one.fields.some(f => f.secret))
+            text: root.file ? qsTr("Keys and passwords are kept in the keyring of this Pi, and Pit Crew itself cannot read them.") : root.one && root.one.web ? qsTr("If the website asks for a key, paste it here. It goes only to this address and is kept in the keyring of this Pi.")
                 : qsTr("Some extensions need a key or a setting, with a name that their website gives. They are kept in the keyring of this Pi, and Pit Crew itself cannot read them.")
         }
         Repeater {
@@ -164,8 +177,51 @@ Flickable {
                 }
             }
         }
+        Repeater {                                   // the settings that a file asks for
+            model: root.one ? root.one.fields.length : 0
+            Column {
+                id: field
+                required property int index
+                readonly property var about: root.one && root.one.fields[index] || root.nothing
+                readonly property bool typing: about.type === "string" || about.type === "number"
+                readonly property string label: about.required ? qsTr("%1 (required)").arg(about.title) : about.title
+                onAboutChanged: if (entry.text !== about.value) entry.text = about.value
+                width: all.width
+                spacing: 6
+                Setting {
+                    visible: field.about.type === "boolean"
+                    title: field.label; hint: field.about.about
+                    Switch { objectName: "option"; on: field.about.on; onClicked: root.addons.set(field.about.key, !on) }
+                }
+                Text { visible: field.about.type !== "boolean"; width: parent.width; wrapMode: Text.WordWrap; textFormat: Text.PlainText; text: field.label; font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold; color: theme.ink }
+                Words { visible: field.about.type !== "boolean" && text !== ""; font.pixelSize: theme.textHint; text: field.about.about }
+                LoginField {
+                    id: entry
+                    objectName: "entry"
+                    visible: field.typing
+                    width: parent.width
+                    secret: field.about.secret
+                    font.pixelSize: theme.textBody
+                    placeholderText: field.about.kept ? qsTr("In the keyring. Type here to replace it.") : field.about.range
+                    Accessible.name: field.label
+                    Accessible.description: field.about.about
+                    onTextEdited: root.addons.set(field.about.key, text)
+                }
+                Repeater {
+                    model: field.about.paths.length
+                    Item {
+                        id: chosen
+                        required property int index
+                        width: field.width; height: Math.max(away.height, where.implicitHeight)
+                        Text { id: where; anchors { left: parent.left; right: away.left; rightMargin: 10; verticalCenter: parent.verticalCenter } wrapMode: Text.WrapAnywhere; textFormat: Text.PlainText; text: field.about.paths[chosen.index] || ""; font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.ink; Accessible.role: Accessible.StaticText; Accessible.name: text }
+                        SmallBtn { id: away; anchors { right: parent.right; verticalCenter: parent.verticalCenter } label: qsTr("Remove"); onClicked: root.addons.dropPath(field.about.key, chosen.index) }
+                    }
+                }
+                SmallBtn { objectName: "path"; visible: !field.typing && field.about.type !== "boolean"; label: field.about.type === "file" ? qsTr("Choose a file…") : qsTr("Choose a folder…"); onClicked: root.addons.choosePath(field.about.key) }
+            }
+        }
         Item {
-            visible: !!root.one
+            visible: !!root.one && !root.file
             width: parent.width; height: newKey.height
             function add() { if (newKey.text.trim() !== "" && root.addons.addKey(newKey.text)) newKey.clear() }
             LoginField { id: newKey; objectName: "newKey"; anchors { left: parent.left; right: more.left; rightMargin: 10 } font.pixelSize: theme.textBody; placeholderText: qsTr("Name of another key or setting"); onAccepted: parent.add() }
@@ -203,7 +259,14 @@ Flickable {
                 }
             }
         }
-        Btn { objectName: "addFolder"; visible: !!root.one && !root.one.web; label: qsTr("Add a folder…"); onClicked: root.addons.addFolder() }
+        Flow {
+            visible: !!root.one && !root.one.web
+            width: parent.width
+            spacing: 10
+            Btn { objectName: "addFolder"; label: qsTr("Add a folder…"); onClicked: root.addons.addFolder() }
+            Btn { objectName: "addFile"; label: qsTr("Add a file…"); onClicked: root.addons.addFile() }
+        }
+        Words { visible: root.file && !!root.one && root.one.fetches; font.pixelSize: theme.textHint; text: qsTr("The first time it gets its parts from the internet, also when it may not use the network.") }
         Words { visible: !!root.one && !root.one.web; font.pixelSize: theme.textHint; text: qsTr("It sees nothing else of your files. It has an empty folder of its own to keep things in.") }
 
         Heading { visible: !!root.one && root.one.tools.length > 0; topPadding: 6; text: qsTr("What Pit Crew can ask it") }

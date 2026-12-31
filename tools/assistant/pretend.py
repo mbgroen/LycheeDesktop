@@ -1,7 +1,7 @@
 """Pit Crew with a pretend engine and keyring: for the pictures of the documentation
 (tools/docs-shots.sh, tools/look.sh) and tools/assistant-window-test.sh. No goose, key or network.
 
-    python3 pretend.py <lychee folder> [chat|ask|new|setup|key|extensions|extension]
+    python3 pretend.py <lychee folder> [chat|ask|new|setup|key|extensions|extension|file]
 """
 import sys
 import time
@@ -104,6 +104,21 @@ def make():
     return crew
 
 
+def open_file(crew):
+    """A pretend extension file on the page."""
+    import tempfile
+
+    import bundles
+    with tempfile.TemporaryDirectory() as folder:
+        crew.addons.openFile(bundles.make(folder + "/garden.mcpb", {
+            "name": "garden", "display_name": "Garden sensors", "version": "1.2.0", "author": {"name": "Example Maker"}, "homepage": "https://garden.example.com",
+            "description": "Look at the temperature and the moisture of the soil in your garden.",
+            "user_config": {"address": {"type": "string", "title": "Address of the sensor", "description": "For example 192.168.1.20", "required": True},
+                            "key": {"type": "string", "title": "Key", "description": "It is on the back of the sensor.", "sensitive": True, "required": True},
+                            "water": {"type": "boolean", "title": "Allow watering", "description": "Off: it only looks.", "default": False}},
+            "tools": [{"name": "read_sensors", "description": "What the sensors measure now"}, {"name": "water", "description": "Water the garden for a few minutes"}]}))
+
+
 if __name__ == "__main__":
     from PySide6.QtCore import QTimer
     load = assistant.load_window
@@ -112,9 +127,11 @@ if __name__ == "__main__":
         engine, crew = load(app, qml, context), context["crew"]
         if show in ("chat", "ask"):
             QTimer.singleShot(1500, lambda: crew.open("0"))
-        engine.rootObjects()[0].setProperty("chosen", "setup" if show == "setup" else "extensions" if show.startswith("extension") else "")
+        engine.rootObjects()[0].setProperty("chosen", "setup" if show == "setup" else "extensions" if show.startswith("extension") or show == "file" else "")
         if show == "extension":
             crew.addons.edit("recipes")
+        if show == "file":
+            open_file(crew)
         return engine
 
     assistant.load_window = load_and_show

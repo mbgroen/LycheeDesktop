@@ -142,6 +142,8 @@ It works with a model on the internet, with a key that you make yourself. [OpenR
 
 With **extensions** (MCP servers, as other assistants use them) it can do more, such as looking in your notes or on a website. You paste a command, a web address or the settings a website gives, choose which folders it may see and whether it may use the network, and Pit Crew tries it before it is added. Each extension is shut in on its own, and its keys go in the keyring too.
 
+An extension can also be a file (`.mcpb`, as for Claude Desktop). Double-click it in Files: Pit Crew shows who says to have made it and what it can do, asks for its settings, and installs Node when it needs that. A newer file takes the place of the old one and keeps your settings. It says so when a file is only for a Mac or Windows.
+
 Pit Crew is still being made ([the plan](docs/backlog.md#the-ai-assistant)), but you can use it already. It needs a 64-bit system. Do you not want it? Leave it out in Setup, or remove it in Market.
 
 | A conversation | Key, model and folder |
@@ -151,6 +153,10 @@ Pit Crew is still being made ([the plan](docs/backlog.md#the-ai-assistant)), but
 | The extensions | What an extension may do |
 |---|---|
 | ![Pit Crew: the extensions](docs/screenshots/pit-crew-extensions.png) | ![Pit Crew: one extension](docs/screenshots/pit-crew-extension.png) |
+
+| An extension from a file |
+|---|
+| ![Pit Crew: an extension file](docs/screenshots/pit-crew-file.png) |
 
 ### Settings
 

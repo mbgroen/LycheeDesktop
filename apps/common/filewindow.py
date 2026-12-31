@@ -20,11 +20,11 @@ class FileWindow(QObject):
         self._signal = 0
 
     def open(self, title, button, kind=None, folder=None):
-        """kind: (its name, a file type), to show only those files; folder: where to start."""
+        """kind: (its name, a file type or a pattern as *.txt), to show only those files; folder: where to start."""
         options = {}
         if kind:
             name, mime = kind
-            options["filters"] = GLib.Variant("a(sa(us))", [(name, [(1, mime)])])
+            options["filters"] = GLib.Variant("a(sa(us))", [(name, [(0 if "*" in mime else 1, mime)])])
         self._ask("OpenFile", title, button, options, folder)
 
     def folder(self, title, button, folder=None):

@@ -33,6 +33,12 @@ Egy bővítménnyel a Pit Crew valami újat tud. Kattintson a(z) **Bővítmény 
 
 A kapcsoló be- és kikapcsolja. Kattintson egy bővítményre a módosításához vagy eltávolításához. Némelyiknek előbb egy program kell: az `npx`-szel kezdődő parancshoz telepítse az `npm` csomagot.
 
+## Bővítményfájl hozzáadása
+<!-- pages: extensions -->
+Egyes bővítmények egy `.mcpb` végű fájlból állnak. Kattintson rá duplán a Fájlokban, vagy kattintson a **Bővítmény hozzáadása**, majd a **Fájl kiválasztása…** gombra. Láthatja, ki állítja, hogy ő készítette, és mit tud; ezt senki sem ellenőrizte. Töltse ki a beállításait, és kattintson a **Ellenőrzés és hozzáadás** gombra. Ugyanannak a bővítménynek egy újabb fájlja a régi helyére lép, és megtartja a beállításait.
+
+Ha Node kell hozzá, a Pit Crew egy kattintással telepíti. Egyes fájlok csak Machez vagy Windowshoz valók; ilyenkor a Pit Crew ezt közli. Ha egy beállítás rejtett fájlt kér, például SSH-kulcsot, írja be, hol van, például `~/.ssh/id_ed25519`: ekkor a bővítmény csak azt a fájlt olvashatja.
+
 ## Mit szabad egy bővítménynek
 <!-- pages: extensions -->
 A bővítmény valaki másnak a programja, ezért el van zárva. Csak azokat a mappákat látja, amelyeket kiválaszt, és csak akkor használja a hálózatot, ha engedélyezi. A kulcsai a kulcstartóban vannak. A Pit Crew kérdez, mielőtt egy bővítményt használ; a(z) **Ennek engedélyezése mindig ebben a beszélgetésben** ekkor egyetlen dologra vonatkozik, amit a bővítmény tud, nem mindre.

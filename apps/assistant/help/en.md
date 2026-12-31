@@ -33,6 +33,12 @@ An extension gives Pit Crew something new it can do. Click **Add an extension** 
 
 The switch turns it on and off. Click an extension to change or remove it. Some need a program first: for a command that begins with `npx`, install the package `npm`.
 
+## Adding an extension file
+<!-- pages: extensions -->
+Some extensions are a file that ends in `.mcpb`. Double-click it in Files, or click **Add an extension** and then **Choose a file…**. You see who says to have made it and what it can do; nobody has checked that. Fill in its settings and click **Check and add**. A newer file of the same extension takes the place of the old one and keeps your settings.
+
+If it needs Node, Pit Crew installs that with one click. Some files are only for a Mac or Windows; then Pit Crew says so. When a setting asks for a hidden file, such as a key for SSH, type where it is, for example `~/.ssh/id_ed25519`: then the extension may read only that file.
+
 ## What an extension may do
 <!-- pages: extensions -->
 An extension is a program of someone else, so it is shut in. It only sees the folders you choose, and only uses the network when you allow it. Its keys are in the keyring. Pit Crew asks before it uses an extension; **Always allow this in this conversation** then counts for one thing the extension can do, not for all of them.
