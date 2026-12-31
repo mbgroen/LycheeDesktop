@@ -72,18 +72,26 @@ def photo(path, seed, taken="", size=(1600, 1200), turned=1, camera="Pretend Cam
     return path
 
 
-def film(path, seconds=4):
+def film(path, seconds=4, still=None):
+    """Test bars, or a drawn landscape (its number)."""
     path.parent.mkdir(parents=True, exist_ok=True)
     import gi
     gi.require_version("Gst", "1.0")
     from gi.repository import Gst
     Gst.init(None)
-    line = Gst.parse_launch(f"videotestsrc pattern=smpte75 num-buffers={seconds * 15} ! video/x-raw,format=I420,width=640,height=360,framerate=15/1 ! "
+    source = "videotestsrc pattern=smpte75"
+    if still is not None:
+        drawn = path.with_suffix(".png")
+        scene(640, 360, still).save(str(drawn))
+        source = f"filesrc location=\"{drawn}\" ! pngdec ! videoconvert ! imagefreeze"
+    line = Gst.parse_launch(f"{source} ! identity eos-after={seconds * 15 + 1} ! video/x-raw,format=I420,width=640,height=360,framerate=15/1 ! "
                             f"x264enc speed-preset=ultrafast ! mp4mux ! filesink name=end")
     line.get_by_name("end").set_property("location", str(path))
     line.set_state(Gst.State.PLAYING)
     said = line.get_bus().timed_pop_filtered(30 * Gst.SECOND, Gst.MessageType.EOS | Gst.MessageType.ERROR)
     line.set_state(Gst.State.NULL)
+    if still is not None:
+        drawn.unlink()
     return bool(said) and said.type == Gst.MessageType.EOS
 
 
@@ -95,7 +103,7 @@ def fill(pictures, videos, count=30):
         tall = n % 5 == 3
         photo(pictures / ("Holiday" if month == 11 else "") / f"{name}.jpg", n, f"2026:{month:02d}:{day:02d} {9 + n % 9:02d}:{n * 7 % 60:02d}:00",
               (1200, 1600) if tall else (1600, 1200))
-    film(videos / "Video 2026-12-20 15.10.00.mp4")
+    film(videos / "Video 2026-12-20 15.10.00.mp4", still=14)
 
 
 MARK = ".pretend"     # we filled this folder ourselves, for an earlier picture

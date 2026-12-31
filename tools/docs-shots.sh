@@ -71,6 +71,7 @@ echo "Old" > "$desk/Old list.txt"; gio trash "$desk/Old list.txt"    # so the Wa
 # The apps of this code in the menu, also when the Lychee that is installed there does not have them yet
 menu=$HOME/.local/share/applications; mkdir -p "$menu"
 for entry in $code/apps/*/lychee-*.desktop; do app=${entry%/*}; sed "/^Icon/s|@DIR@|$app|; s|@DIR@|/usr/share/lychee/apps/${app##*/}|" "$entry" > "$menu/${entry##*/}"; done
+update-desktop-database "$menu"          # which files they open, as after a real installation
 
 python3 -B $code/session/lychee-labwc    # the icons of the title bars
 # The autostart of the Lychee session starts the shell
