@@ -5,7 +5,8 @@
 #   sudo sh install.sh lychee-desktop_<version>_all.deb     (a package you have)
 #
 # With a .deb file, lychee-pi (what only a Raspberry Pi needs) of the same version must lie next to it. lychee-apps (the basic apps) is installed too when
-# it lies there; otherwise it comes from the package source.
+# it lies there; otherwise it comes from the package source. The same goes for our own apps
+# (lychee-music, lychee-photos…) and lychee-goose, the engine of Pit Crew.
 #
 # Lychee Desktop is made for a system without a desktop: it brings everything it
 # needs itself and becomes the desktop of the computer.
@@ -33,13 +34,17 @@ if [ -n "$deb" ]; then
     [ -f "$deb" ] || { echo "Package not found: $deb" >&2; exit 1; }
     case "$deb" in /*) ;; *) deb="./$deb" ;; esac
 fi
-owndeb="" apps=""
+owndeb="" more=""
 if [ -n "$deb" ]; then
     beside() { printf '%s\n' "$deb" | sed "s|lychee-desktop_\([^/]*\)\$|$1_\1|"; }
     owndeb="$(beside "$own")"
     [ "$owndeb" != "$deb" ] && [ -f "$owndeb" ] || { echo "Put $own of the same version next to $deb." >&2; exit 1; }
-    apps="$(beside lychee-apps)"
-    [ -f "$apps" ] || apps=""
+    goose="$(ls "$(dirname "$deb")"/lychee-goose_*.deb 2>/dev/null | sort -V | tail -1)"
+    for name in lychee-apps lychee-music lychee-photos lychee-camera lychee-pilab lychee-assistant; do
+        one="$(beside "$name")"
+        [ ! -f "$one" ] || more="$more $one"
+    done
+    more="$more $goose"
 fi
 
 installed() { dpkg-query -W -f '${Status}\n' "$@" 2>/dev/null | grep -q "ok installed"; }
@@ -79,8 +84,9 @@ fi
 # (stdin is this script itself when it comes through a pipe, so nothing else may read it)
 apt-get update -qq </dev/null
 # A settings file that is there already and differs stays: nobody can answer a question here
+# shellcheck disable=SC2086   # a list of files; the folders have no spaces
 DEBIAN_FRONTEND=noninteractive apt-get install -y -o Dpkg::Options::=--force-confdef \
-    -o Dpkg::Options::=--force-confold "${deb:-lychee-desktop}" "${owndeb:-$own}" ${apps:+"$apps"} </dev/null
+    -o Dpkg::Options::=--force-confold "${deb:-lychee-desktop}" "${owndeb:-$own}" $more </dev/null
 
 echo
 echo "Lychee Desktop is installed. Restart the Pi to start it: sudo reboot"
