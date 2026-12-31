@@ -237,7 +237,7 @@ for part in login setup; do
         sed -i "s|/etc/default/locale|$there/no-locale|" $code/apps/greeter/greeter.py
         # not the theme the test Pi itself has now, and a made-up name on the network
         sed -i "s|/var/lib/lychee/greeter\"|$there/no-theme\"|" $code/apps/common/themes.py
-        sed -i 's|^def network_name():|&\n    return "raspberrypi.lan"|' $code/apps/greeter/greeter.py
+        sed -i 's|^def network_name():|&\n    return "raspberrypi.lan"|' $code/apps/common/netname.py
         LYCHEE_GREETER_PEOPLE="Anna,Bob,Carla" LYCHEE_GREETER_HERE="Anna" python3 -B $code/apps/greeter/greeter.py --demo > $out/$part.log 2>&1 &
     else
         python3 -B $code/apps/setup/setup.py --demo --step 3 > $out/$part.log 2>&1 &

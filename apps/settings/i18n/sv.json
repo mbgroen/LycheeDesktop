@@ -258,7 +258,7 @@
   "The router has to be in the same network as the address.": "Routern måste vara i samma nätverk som adressen.",
   "The new address is in use.": "Den nya adressen används.",
   "Copied.": "Kopierat.",
-  "Other computers find the Pi as %1.local.": "Andra datorer hittar den som %1.local.",
+  "Other computers find the Pi as %1.": "Andra datorer hittar den som %1.",
   "This Pi on the network": "Den här Pi:n i nätverket",
   "Wi-Fi · %1": "Wifi · %1",
   "Network cable": "Nätverkskabel",

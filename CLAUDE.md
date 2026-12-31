@@ -140,6 +140,7 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/help-test.sh` tests the help of every app; a new page in an app needs a
   topic in `apps/<app>/help/*.md` (pictures: `tools/docs-shots.sh help-pictures`).
 - `tools/themes-test.sh` tests own themes (half a minute; `files`: only the theme files, on this Mac).
+- `tools/netname-test.py` tests by which name others find the Pi (`apps/common/netname.py`: `pi5.lan` or `pi5.local`; this Mac, a second). Show that name, never a fixed `.local`.
 - `tools/sun-test.py` tests the times of sunrise and sunset (`apps/common/sun.py`; this Mac, a second).
 - `tools/daynight-test.sh [part…]` tests that *Automatic* changes the desktop, apps and login screen by itself at sunset and sunrise, with a pretend clock
   (`tools/daynight/clock.c`) in the container on this Mac (`tools/docker.sh start` first; under a minute).
