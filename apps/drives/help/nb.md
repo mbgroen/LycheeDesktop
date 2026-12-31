@@ -8,6 +8,7 @@ Til høyre, øverst, ser du ledig plass, med knappene **Åpne**, **Gi nytt navn�
 
 - **Åpne** viser filene.
 - **Løs ut** skriver de siste filene, så du trygt kan ta ut disken. Gjør alltid dette først.
+- **Koble til igjen** henter tilbake en disk som du har løst ut, og som fortsatt sitter i Pi-en.
 - En kryptert disk åpnes med passordet: Velg **Åpne…**.
 
 ## Endre navnet

@@ -4,7 +4,7 @@ it; opening, ejecting, naming, checking and formatting those, writing an image t
 Part of Lychee Desktop.
 
 It shows what lsblk and UDisks tell, and UDisks does the work as the person who is logged
-in: no root helper and no sudo rule. apps/common/udisks.py decides which drives may be
+in, without root. Only connecting an ejected drive again needs a root helper (lychee-usb). apps/common/udisks.py decides which drives may be
 touched at all, and looks again right before it changes something.
 """
 
@@ -20,10 +20,11 @@ sys.path.insert(0, str(HERE.parent / "common"))
 from gi.repository import GLib   # noqa: E402
 from PySide6.QtCore import QLocale, QObject, QTimer, Property, Signal, Slot   # noqa: E402
 
+import ejected   # noqa: E402
 from disks import drive_problem, kind_name, model_name, parts_of, read_devices, size_text   # noqa: E402
 from filewindow import FileWindow   # noqa: E402
 from images import Image   # noqa: E402
-from lychee_app import Computer, Theme, _, load_window, make_app, run_app   # noqa: E402
+from lychee_app import HELPERS, Computer, Theme, _, load_window, make_app, run_app   # noqa: E402
 from udisks import NAMES, RESIZES, SHORTEST, SMALLEST, DriveError, UDisks, can_rename   # noqa: E402
 
 SETTINGS = HERE.parent / "settings" / "settings.py"
@@ -141,6 +142,31 @@ def disk_shown(dev, drive, told):
     }
 
 
+def ejected_shown(entry, taken):
+    """An ejected drive for the window, in the same form. taken: the devices that are there."""
+    kind = kind_name("usb")
+    title, size = entry["name"] or entry["model"] or kind, size_text(entry["size"])
+    # It keeps its device, so it stays the chosen one, also when it comes back
+    device = entry["device"] if entry["device"] not in taken else entry["port"]
+    return {"device": device, "id": "", "port": entry["port"], "ejected": True, "kind": "usb",
+            "title": title, "model": entry["model"] or kind, "size": size, "full": title, "free": "", "fraction": -1,
+            "note": size + "  ·  " + _("Ejected"), "system": False, "internal": False, "readOnly": False, "parts": [],
+            "layout": {"why": "", "full": False, "pieces": []}, "health": "", "failing": False}
+
+
+def connect_again(port):
+    """Turns its USB port off and on, with the root helper."""
+    try:
+        done = subprocess.run(["sudo", "-n", str(HELPERS / "lychee-usb"), "again", port],
+                              capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        raise DriveError("other", str(e)) from None
+    if done.returncode == 3:
+        raise DriveError("gone")
+    if done.returncode:
+        raise DriveError("denied")
+
+
 class Drives(QObject):
     changed = Signal()
     progressed = Signal()
@@ -156,7 +182,7 @@ class Drives(QObject):
         self._list, self._formats = [], []
         self._ready = self._encrypts = False
         self._busy = {}                      # {"id": drive, "what": "open", "eject", "rename", "check", "repair", "unlock", "lock",
-                                             # "read" or "write" (an image) "look", "add", "remove", "resize" (partitions)
+                                             # "read" or "write" (an image), "again" (an ejected drive: the id is its port), "look", "add", "remove", "resize" (partitions)
                                              # or "format"}
         self._checked = {}                   # what the last check found: {"id": drive, "parts": see check() of udisks.py}
         self._image, self._image_of = None, ""     # the chosen image, and for which drive
@@ -196,11 +222,12 @@ class Drives(QObject):
         threading.Thread(target=work, daemon=True).start()
 
     def _look(self):
-        drives, health = [], {}
+        drives, health, gone = [], {}, []
         if self._disks:
             try:
                 objects = self._disks.objects()
                 drives, health = self._disks.drives(objects), self._disks.health(objects)
+                gone = ejected.ejected(drives)
             except DriveError:
                 pass
         devices = {d["path"]: d for d in read_devices()}
@@ -209,6 +236,8 @@ class Drives(QObject):
         fixed = [d for d in listed if d["internal"]]
         fixed += [disk_shown(d, None, health.get(path)) for path, d in devices.items()]
         fixed.sort(key=lambda d: not d["system"])
+        taken = {d["device"] for d in mine + fixed}
+        mine += [ejected_shown(entry, taken) for entry in gone]
         return mine + fixed, self._formats or (self._disks.can_format() if self._disks else [])
 
     def _got(self, disks, formats):
@@ -285,6 +314,7 @@ class Drives(QObject):
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         else:
             self.done.emit(what, {"eject": _("You can take the drive out."),
+                                  "again": _("The drive is connected again."),
                                   "lock": _("The drive is locked. It opens only with its password."),
                                   "rename": _("The name is changed."),
                                   "add": _("The partition is ready to use."),
@@ -301,6 +331,23 @@ class Drives(QObject):
     @Slot(str)
     def eject(self, drive_id):
         self._start("eject", drive_id, lambda: self._disks.eject(drive_id))
+
+    @Slot(str)
+    def connectAgain(self, port):
+        def job():
+            entry = next((e for e in ejected.ejected(self._disks.drives()) if e["port"] == port), None)
+            if entry is None:
+                raise DriveError("changed")
+            try:
+                connect_again(port)
+                if not self._disks.came_back(entry):
+                    raise DriveError("gone")
+            except DriveError as e:
+                if e.code == "gone":         # probably taken out: do not keep offering it
+                    ejected.forget(port)
+                raise
+            ejected.forget(port)
+        self._start("again", port, job)
 
     @Slot(str, str, str)
     def rename(self, drive_id, volume, name):

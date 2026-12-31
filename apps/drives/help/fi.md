@@ -8,6 +8,7 @@ Oikealla ylhäällä näet vapaan tilan ja painikkeet **Avaa**, **Nimeä uudelle
 
 - **Avaa** näyttää tiedostot.
 - **Poista asema** kirjoittaa viimeiset tiedostot, jotta aseman voi irrottaa turvallisesti. Tee se aina ensin.
+- **Yhdistä uudelleen** palauttaa aseman, jonka olet poistanut mutta joka on vielä kiinni Pi:ssä.
 - Salattu asema aukeaa salasanalla: valitse **Avaa…**.
 
 ## Nimen vaihtaminen

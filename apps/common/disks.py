@@ -114,5 +114,6 @@ def drive_problem(code, text=""):
         "small": _("Its files do not fit in that size. Nothing was changed."),
         "full": _("This drive cannot have more than four partitions."),
         "unequal": _("The drive does not keep what is written to it. It is probably worn out: use another one."),
+        "gone": _("The Pi does not find the drive. Take the plug out and put it in again."),
         "denied": _("You have no permission to do this."),
     }.get(code) or _("That did not work: %s") % text

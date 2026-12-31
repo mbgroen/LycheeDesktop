@@ -8,6 +8,7 @@ Til højre, øverst, ser du den ledige plads med knapperne **Åbn**, **Omdøb…
 
 - **Åbn** viser filerne.
 - **Skub ud** skriver de sidste filer, så du trygt kan tage drevet ud. Gør altid det først.
+- **Tilslut igen** henter et drev tilbage, som du har skubbet ud, og som stadig sidder i Pi'en.
 - Et krypteret drev åbnes med adgangskoden: Vælg **Åbn…**.
 
 ## Ændre navnet

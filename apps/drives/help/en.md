@@ -8,6 +8,7 @@ On the right, at the top, you see how much room is free, with the buttons **Open
 
 - **Open** shows the files.
 - **Eject** writes the last files and makes the drive safe to take out. Always do this first.
+- **Connect again** brings back a drive that you ejected and that is still in the Pi.
 - An encrypted drive opens with its password: choose **Open…**.
 
 ## Changing the name

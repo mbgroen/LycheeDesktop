@@ -131,5 +131,10 @@
   "Only the size of ext4 can be changed. For another kind: copy the files, remove the partition and make it again.": "Alleen de grootte van ext4 kan worden veranderd. Bij een andere soort: kopieer de bestanden, verwijder de partitie en maak hem opnieuw.",
   "Done": "Klaar",
   "Size": "Grootte",
-  "Size in GB": "Grootte in GB"
+  "Size in GB": "Grootte in GB",
+  "Ejected": "Uitgeworpen",
+  "Connect again": "Opnieuw koppelen",
+  "Connecting… This can take half a minute.": "Koppelen… Dit kan een halve minuut duren.",
+  "This drive is switched off, so you can take it out. Is it still in the Pi? Then you can connect it again here.": "Deze schijf is uitgeschakeld, dus je kunt hem eruit halen. Zit hij nog in de Pi? Dan kun je hem hier opnieuw koppelen.",
+  "The drive is connected again.": "De schijf is weer gekoppeld."
 }
