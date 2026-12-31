@@ -10,7 +10,7 @@ Lychee Desktop turns a Raspberry Pi into a calm, modern computer: a clean top ba
 - **For makers and hobbyists:** Pi Lab shows the GPIO pins, turns interfaces like I²C and SPI on, and has starter projects with working Python code.
 - **Fruity:** choose a colour theme (Lychee, Blueberry, Kiwi, Orange or Plum), or [make your own](docs/themes.md), and the whole desktop follows, apps included.
 
-> **Status: 3.0.0.** Lychee Desktop runs every day as the desktop of a Raspberry Pi 5 and installs with `apt`. It speaks English, Czech, Danish, Dutch, Finnish, French, German, Italian, Norwegian, Polish, Portuguese (of Portugal and of Brazil), Spanish and Swedish; it follows the language of Raspberry Pi OS, and more languages are welcome.
+> **Status: 3.0.0.** Lychee Desktop runs every day as the desktop of a Raspberry Pi 5 and installs with `apt`. It speaks English, Czech, Danish, Dutch, Finnish, French, German, Greek, Hungarian, Italian, Norwegian, Polish, Portuguese (of Portugal and of Brazil), Russian, Slovak, Spanish, Swedish, Turkish and Ukrainian; it follows the language of Raspberry Pi OS, and more languages are welcome.
 
 ## A quick tour
 

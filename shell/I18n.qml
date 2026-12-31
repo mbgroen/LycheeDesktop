@@ -53,9 +53,13 @@ Singleton {
     // Plural: the file holds the singular as key and the forms as value:
     // [one, many], or [one, a few, many] for Polish and Czech
     function pluralIndex(n) {
+        if (language === "ru" || language === "uk") {   // "one" is also 21, 31…
+            if (n % 10 === 1 && n % 100 !== 11) return 0;
+            return n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? 1 : 2;
+        }
         if (n === 1) return 0;
         if (language === "pl") return n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? 1 : 2;
-        if (language === "cs") return n >= 2 && n <= 4 ? 1 : 2;
+        if (language === "cs" || language === "sk") return n >= 2 && n <= 4 ? 1 : 2;
         return 1;
     }
 

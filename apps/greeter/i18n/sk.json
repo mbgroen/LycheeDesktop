@@ -1,0 +1,18 @@
+{
+  "Log in": "Prihlásiť sa",
+  "One moment…": "Chvíľu strpenia…",
+  "Password": "Heslo",
+  "That password is not right. Try again.": "Toto heslo nie je správne. Skúste znova.",
+  "The desktop did not start: %s": "Plocha sa nespustila: %s",
+  "On-screen keyboard": "Klávesnica na obrazovke",
+  "Shift": "Shift",
+  "Erase": "Zmazať",
+  "Space": "Medzera",
+  "Who logs in": "Kto sa prihlasuje",
+  "Language": "Jazyk",
+  "Logged in": "Prihlásený",
+  "Still logged in: %1.": "Stále prihlásení: %1.",
+  "Programs that are open there will be closed.": "Programy, ktoré tam sú otvorené, sa zavrú.",
+  "The VNC connection ends when %1 logs in.": "Spojenie VNC sa skončí, keď sa prihlási %1.",
+  "Then connect again with the user name “%1”.": "Potom sa znova pripojte s používateľským menom „%1“."
+}
