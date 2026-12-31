@@ -1,0 +1,26 @@
+#!/usr/bin/python3 -I
+"""Waits until nobody else uses the speakers and microphones, before WirePlumber starts (lychee-sound.conf).
+
+With Switch person the music of the first person plays on until someone else logs in. Their sound starts at
+that same moment, and WirePlumber leaves out a speaker that is in use while it looks what there is. The shell
+of the first person lets go within a second (shell/Audio.qml). After five seconds it starts anyway.
+"""
+import os
+import time
+from pathlib import Path
+
+
+def others():
+    for status in Path("/proc/asound").glob("card*/pcm*/sub*/status"):
+        try:
+            for line in status.read_text().splitlines():
+                if line.startswith("owner_pid") and os.stat("/proc/" + line.split(":")[1].strip()).st_uid != os.getuid():
+                    return True
+        except (OSError, IndexError):
+            pass            # closed in the meantime
+    return False
+
+
+end = time.monotonic() + 5
+while others() and time.monotonic() < end:
+    time.sleep(0.1)

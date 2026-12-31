@@ -83,24 +83,29 @@ Singleton {
         airplay = on;
         airplayFile.setText((on ? "on" : "off") + "\n");
     }
-    // Sound is for who is at the screen. While that is someone else, players pause and WirePlumber, which
-    // connects programs to speakers and microphones, stops here: that frees the speaker for the other one.
+    // The programs that play (Music, a browser). Kept from the start: Quickshell only begins to look for them when
+    // someone asks, so the first question would find none.
+    readonly property var players: Mpris.players.values
+
+    // Sound is for who is at the screen. Once someone else has logged in (not yet at the login screen), players
+    // pause and WirePlumber, which connects programs to speakers and microphones, stops here: that frees the
+    // speaker for the other one, whose WirePlumber waits for it (session/lychee-sound-wait).
     // Nothing is kept of it: back at the screen, or at the next login, WirePlumber simply starts.
     readonly property bool shared: Seat.canSwitch && !Quickshell.env("LYCHEE_TEST")
     onSharedChanged: if (shared) connector.go()
     Connections {
         target: Seat
-        function onActiveChanged() {
-            if (!Seat.active) for (const p of Mpris.players.values) if (p.isPlaying && p.canPause) p.pause();
+        function onMineChanged() {
+            if (!Seat.mine) for (const p of players) if (p.isPlaying && p.canPause) p.pause();
             if (root.shared) connector.go();
         }
     }
     Process {
         id: connector
-        function go() { running = false; command = ["systemctl", "--user", Seat.active ? "start" : "stop", "wireplumber.service"]; running = true; }
+        function go() { running = false; command = ["systemctl", "--user", Seat.mine ? "start" : "stop", "wireplumber.service"]; running = true; }
     }
     Process {
-        running: root.airplay && Seat.active
+        running: root.airplay && Seat.mine
         // session/lychee-airplay runs PipeWire with pipewire-airplay.conf, plus the
         // passwords some speakers ask for (Music keeps those)
         command: ["python3", Theme.lycheeDir + "/session/lychee-airplay"]

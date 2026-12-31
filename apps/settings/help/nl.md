@@ -1,14 +1,14 @@
 # Hulp bij Instellingen
 
 ## De weg vinden
-Instellingen begint met een overzicht van alle pagina's, in negen groepen.
+Instellingen begint met het overzicht: deze Pi, wat aandacht vraagt (zoals updates, of een schijf die bijna vol is), en hoe je netwerk, geluid en uiterlijk nu zijn ingesteld. Klik op een regel om die te wijzigen.
 
 ![Het overzicht van Instellingen](images/overview-nl.png)
 
-- **Typ wat je zoekt** in het zoekveld, bijvoorbeeld "wifi" of "wachtwoord". Enter opent het eerste resultaat.
+- **Typ wat je zoekt** in het zoekveld, bijvoorbeeld "wifi" of "wachtwoord". Enter opent het eerste resultaat. Het zoekveld staat op elke pagina boven de lijst.
 - Ook Compass (**Super+Spatie**) vindt deze pagina's: typ het woord daar en open de pagina meteen.
 - Klik op een pagina om haar te openen. Alle groepen blijven links staan, en de open groep laat haar pagina's zien.
-- Met **Alle instellingen** ga je terug naar het overzicht.
+- Met **Overzicht**, bovenaan de lijst, ga je terug naar het begin.
 
 Met het toetsenbord: de pijltjes kiezen een pagina, Enter opent haar, **Alt+Links** gaat terug, **Ctrl+F** zoekt en **F1** opent deze hulp. De knop **?** opent de hulp over de pagina waarop je bent.
 
@@ -160,7 +160,7 @@ Op de pagina *Mensen*.
 
 Wijzig je **wachtwoord** en kies of de Pi erom vraagt bij het starten. Met *Toch om het wachtwoord vragen* start de Pi vanzelf, maar met het vergrendelscherm.
 
-Wil iemand anders de Pi even gebruiken? Vergrendel het scherm en kies rechtsonder **Van persoon wisselen**. Je programma's blijven open en niemand anders kan erbij; muziek pauzeert. Kies op het inlogscherm je eigen naam om verder te gaan waar je was. Voordat de Pi opnieuw start of uitgaat, zegt hij wie er nog ingelogd is.
+Wil iemand anders de Pi even gebruiken? Vergrendel het scherm en kies rechtsonder **Van persoon wisselen**. Je programma's blijven open en niemand anders kan erbij; muziek speelt door tot iemand anders is ingelogd. Kies op het inlogscherm je eigen naam om verder te gaan waar je was. Voordat de Pi opnieuw start of uitgaat, zegt hij wie er nog ingelogd is.
 
 Kijk je via **VNC**? Dan stopt de verbinding als de ander inlogt. Maak opnieuw verbinding met de gebruikersnaam en het wachtwoord van wie er op het scherm is.
 

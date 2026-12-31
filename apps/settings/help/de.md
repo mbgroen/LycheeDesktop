@@ -1,14 +1,14 @@
 # Hilfe zu den Einstellungen
 
 ## Sich zurechtfinden
-Die Einstellungen beginnen mit einer Übersicht aller Seiten, in neun Gruppen.
+Die Einstellungen beginnen mit der Übersicht: dieser Pi, was Aufmerksamkeit braucht (etwa Updates oder ein fast voller Datenträger) und wie Netzwerk, Ton und Erscheinungsbild gerade eingestellt sind. Klicken Sie auf eine Zeile, um sie zu ändern.
 
 ![Die Übersicht der Einstellungen](images/overview.png)
 
-- **Tippen Sie, was Sie suchen**, in *Einstellungen suchen*, zum Beispiel „WLAN“ oder „Passwort“. Die Eingabetaste öffnet den ersten Treffer.
+- **Tippen Sie, was Sie suchen**, in *Einstellungen suchen*, zum Beispiel „WLAN“ oder „Passwort“. Die Eingabetaste öffnet den ersten Treffer. Das Suchfeld steht auf jeder Seite über der Liste.
 - Auch Compass (**Super+Leertaste**) findet diese Seiten: Tippen Sie das Wort dort ein und öffnen Sie die Seite sofort.
 - Klicken Sie auf eine Seite, um sie zu öffnen. Alle Gruppen bleiben links, und die offene zeigt ihre Seiten.
-- **Alle Einstellungen** führt zurück zur Übersicht.
+- **Übersicht**, ganz oben in der Liste, führt zurück zum Anfang.
 
 Mit der Tastatur: Die Pfeiltasten wählen eine Seite, die Eingabetaste öffnet sie, **Alt+Links** geht zurück, **Strg+F** sucht und **F1** öffnet diese Hilfe. Die Schaltfläche **?** öffnet die Hilfe zur aktuellen Seite.
 
@@ -160,7 +160,7 @@ Auf der Seite *Personen*.
 
 Ändern Sie Ihr **Passwort** und wählen Sie, ob der Pi beim Start danach fragt. *Trotzdem nach dem Passwort fragen* startet den Pi von allein, aber mit dem Sperrbildschirm.
 
-Möchte jemand anderes den Pi kurz benutzen? Sperren Sie den Bildschirm und wählen Sie unten rechts **Person wechseln**. Ihre Programme bleiben offen, und niemand sonst kommt heran; Musik pausiert. Wählen Sie im Anmeldebildschirm Ihren Namen, um dort weiterzumachen, wo Sie waren. Bevor der Pi neu startet oder ausgeht, sagt er, wer noch angemeldet ist.
+Möchte jemand anderes den Pi kurz benutzen? Sperren Sie den Bildschirm und wählen Sie unten rechts **Person wechseln**. Ihre Programme bleiben offen, und niemand sonst kommt heran; Musik spielt weiter, bis sich jemand anders angemeldet hat. Wählen Sie im Anmeldebildschirm Ihren Namen, um dort weiterzumachen, wo Sie waren. Bevor der Pi neu startet oder ausgeht, sagt er, wer noch angemeldet ist.
 
 Sehen Sie über **VNC** zu? Dann endet die Verbindung, wenn sich die andere Person anmeldet. Verbinden Sie sich neu mit Benutzername und Passwort der Person, die auf dem Bildschirm ist.
 

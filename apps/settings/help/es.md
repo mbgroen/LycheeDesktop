@@ -1,14 +1,14 @@
 # Ayuda de Ajustes
 
 ## Cómo orientarte
-Ajustes empieza con una vista general de todas las páginas, en nueve grupos.
+Ajustes empieza con la vista general: este Pi, lo que requiere atención (como actualizaciones o un disco casi lleno) y cómo están ahora la red, el sonido y la apariencia. Haz clic en una línea para cambiarla.
 
 ![La vista general de Ajustes](images/overview.png)
 
-- **Escribe lo que buscas** en *Buscar en los ajustes*, por ejemplo «wifi» o «contraseña». Intro abre el primer resultado.
+- **Escribe lo que buscas** en *Buscar en los ajustes*, por ejemplo «wifi» o «contraseña». Intro abre el primer resultado. El campo de búsqueda está encima de la lista en todas las páginas.
 - Compass (**Super+Espacio**) también encuentra estas páginas: escribe allí la palabra y abre la página al momento.
 - Haz clic en una página para abrirla. Todos los grupos quedan a la izquierda, y el que está abierto muestra sus páginas.
-- **Todos los ajustes** te devuelve a la vista general.
+- **Vista general**, arriba en la lista, te devuelve al principio.
 
 Con el teclado: las flechas eligen una página, Intro la abre, **Alt+Izquierda** vuelve, **Ctrl+F** busca y **F1** abre esta ayuda. El botón **?** abre la ayuda de la página en la que estás.
 
@@ -160,7 +160,7 @@ En la página *Personas*.
 
 Cambia tu **contraseña** y elige si la Pi la pide al arrancar. *Pedir la contraseña igualmente* arranca la Pi sola, pero con la pantalla de bloqueo.
 
-¿Otra persona quiere usar la Pi un momento? Bloquea la pantalla y elige **Cambiar de persona** abajo a la derecha. Tus programas siguen abiertos y nadie más puede verlos; la música se pausa. En la pantalla de inicio de sesión, elige tu nombre para seguir donde estabas. Antes de reiniciarse o apagarse, la Pi dice quién tiene aún la sesión abierta.
+¿Otra persona quiere usar la Pi un momento? Bloquea la pantalla y elige **Cambiar de persona** abajo a la derecha. Tus programas siguen abiertos y nadie más puede verlos; la música sigue sonando hasta que otra persona inicia sesión. En la pantalla de inicio de sesión, elige tu nombre para seguir donde estabas. Antes de reiniciarse o apagarse, la Pi dice quién tiene aún la sesión abierta.
 
 ¿Usas **VNC**? La conexión termina cuando la otra persona inicia sesión. Conéctate de nuevo con el nombre de usuario y la contraseña de quien está en la pantalla.
 

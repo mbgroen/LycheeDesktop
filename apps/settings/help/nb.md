@@ -1,14 +1,14 @@
 # Hjelp for Innstillinger
 
 ## Finne fram
-Innstillinger åpner med en oversikt over alle sidene, i ni grupper.
+Innstillinger åpner med oversikten: denne Pi-en, det som trenger oppmerksomhet (som oppdateringer eller en disk som nesten er full), og hvordan nettverk, lyd og utseende er stilt inn nå. Klikk på en linje for å endre den.
 
 ![Oversikten i Innstillinger](images/overview.png)
 
-- **Skriv det du leter etter** i *Søk i innstillinger*, for eksempel «wifi» eller «passord». Enter åpner første treff.
+- **Skriv det du leter etter** i *Søk i innstillinger*, for eksempel «wifi» eller «passord». Enter åpner første treff. Søkefeltet står over listen på alle sidene.
 - Compass (**Super+Mellomrom**) finner også disse sidene: skriv ordet der og åpne siden med en gang.
 - Klikk på en side for å åpne den. Alle gruppene blir stående til venstre, og den åpne viser sidene sine.
-- **Alle innstillinger** går tilbake til oversikten.
+- **Oversikt**, øverst i listen, går tilbake til begynnelsen.
 
 Med tastaturet: pilene velger side, Enter åpner den, **Alt+Venstre** går tilbake, **Ctrl+F** søker og **F1** åpner denne hjelpen. Knappen **?** åpner hjelp om siden du er på.
 
@@ -160,7 +160,7 @@ På siden *Personer*.
 
 Endre **passordet** ditt og velg om Pi-en spør etter det ved oppstart. *Be om passord likevel* starter av seg selv, men på låseskjermen.
 
-Vil noen andre bruke Pi-en en stund? Lås skjermen og velg **Bytt person** nederst til høyre. Programmene dine forblir åpne, og ingen andre kommer til dem; musikk settes på pause. Velg navnet ditt på innloggingsskjermen for å fortsette der du var. Før Pi-en starter på nytt eller slås av, sier den hvem som fortsatt er logget inn.
+Vil noen andre bruke Pi-en en stund? Lås skjermen og velg **Bytt person** nederst til høyre. Programmene dine forblir åpne, og ingen andre kommer til dem; musikken spiller videre til noen andre har logget inn. Velg navnet ditt på innloggingsskjermen for å fortsette der du var. Før Pi-en starter på nytt eller slås av, sier den hvem som fortsatt er logget inn.
 
 Bruker du **VNC**? Da avsluttes tilkoblingen når den andre logger inn. Koble til på nytt med brukernavnet og passordet til den som er på skjermen.
 

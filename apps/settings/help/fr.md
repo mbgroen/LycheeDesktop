@@ -1,14 +1,14 @@
 # Aide des Paramètres
 
 ## S’y retrouver
-Les Paramètres s’ouvrent sur une vue d’ensemble de toutes les pages, en neuf groupes.
+Les Paramètres s’ouvrent sur la vue d’ensemble : ce Pi, ce qui est à vérifier (des mises à jour ou un disque presque plein, par exemple) et les réglages actuels du réseau, du son et de l’apparence. Cliquez sur une ligne pour la modifier.
 
 ![La vue d’ensemble des Paramètres](images/overview.png)
 
-- **Tapez ce que vous cherchez** dans *Chercher un paramètre*, par exemple « wifi » ou « mot de passe ». Entrée ouvre le premier résultat.
+- **Tapez ce que vous cherchez** dans *Chercher un paramètre*, par exemple « wifi » ou « mot de passe ». Entrée ouvre le premier résultat. Le champ de recherche est au-dessus de la liste sur chaque page.
 - Compass (**Super+Espace**) trouve aussi ces pages : tapez-y le mot et ouvrez la page aussitôt.
 - Cliquez sur une page pour l’ouvrir. Tous les groupes restent à gauche, et celui qui est ouvert montre ses pages.
-- **Tous les paramètres** ramène à la vue d’ensemble.
+- **Vue d’ensemble**, en haut de la liste, ramène au début.
 
 Au clavier : les flèches choisissent une page, Entrée l’ouvre, **Alt+Gauche** revient, **Ctrl+F** cherche et **F1** ouvre cette aide. Le bouton **?** ouvre l’aide sur la page actuelle.
 
@@ -160,7 +160,7 @@ Sur la page *Personnes*.
 
 Changez votre **mot de passe** et choisissez si le Pi le demande au démarrage. *Demander quand même le mot de passe* démarre seul, mais sur l’écran verrouillé.
 
-Quelqu’un d’autre veut utiliser le Pi un moment ? Verrouillez l’écran et choisissez **Changer de personne** en bas à droite. Vos programmes restent ouverts et personne d’autre n’y a accès ; la musique se met en pause. Sur l’écran de connexion, choisissez votre nom pour reprendre où vous en étiez. Avant de redémarrer ou de s’éteindre, le Pi dit qui est encore connecté.
+Quelqu’un d’autre veut utiliser le Pi un moment ? Verrouillez l’écran et choisissez **Changer de personne** en bas à droite. Vos programmes restent ouverts et personne d’autre n’y a accès ; la musique continue jusqu’à ce que quelqu’un d’autre se soit connecté. Sur l’écran de connexion, choisissez votre nom pour reprendre où vous en étiez. Avant de redémarrer ou de s’éteindre, le Pi dit qui est encore connecté.
 
 Vous utilisez **VNC** ? La connexion s’arrête quand l’autre personne se connecte. Reconnectez-vous avec le nom d’utilisateur et le mot de passe de la personne à l’écran.
 

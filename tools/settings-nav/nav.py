@@ -73,6 +73,13 @@ def walk(app, engine):
     def page():
         return win.property("page")
 
+    def pretend_apps():
+        """Apps that Settings opens are only noted."""
+        import defaults
+        opened = []
+        defaults.subprocess = type("Pretend", (), {"Popen": lambda *a, **k: opened.append(a[0][-1].rsplit("/", 1)[-1]), "DEVNULL": None})
+        return opened
+
     def picture(name):
         pump(1)
         p = subprocess.Popen(["grim", f"{out}/nav-{name}.png"])
@@ -85,29 +92,67 @@ def walk(app, engine):
               [(settings.start_page(["x", "--" + k]), settings.start_part(["x", "--" + k])) for k in OLD], [(p, k) for k, p in OLD.items()])
         check("no name or an unknown one gives the overview", [settings.start_page(["x"]), settings.start_page(["x", "--no"])], ["", ""])
         check("starts in the overview, in the search field", (page(), focus()), ("", "search"))
-        check("the overview has every page once", [len(items("page-" + k)) for k in keys], [1] * len(keys))
+        groups = settings.PAGE_LIST["categories"]
+        single = [c["pages"][0]["key"] for c in groups if len(c["pages"]) == 1]
+        check("all groups are in the list, closed", (len([i for i in range(len(groups)) if items(f"group-{i}")]), [k for k in keys if items("page-" + k)]),
+              (len(groups) - len(single), single))
+        pump(2)
+        check("the overview says what this Pi is", "Lychee Desktop" in engine._context["overview"].state["about"])
+        shown = [k for k in ("network", "bluetooth", "sound", "appearance", "access") if items("now-" + k)]
+        check("and how things are set now", [k for k in shown if not items("now-" + k)[0].property("value")] + [k for k in ("network", "sound", "appearance", "access") if k not in shown], [])
         picture("overview")
 
         bad = []
-        for k in keys:
-            click("page-" + k)
-            loader = items("loader")[0]
-            if page() != k or not loader.childItems():
-                bad.append(k)
-            click("back")
-            if page() != "":
-                bad.append("back from " + k)
+        for i, c in enumerate(groups):
+            for p in c["pages"]:
+                k = p["key"]
+                if k not in single:
+                    click(f"group-{i}")
+                click("page-" + k)
+                if page() != k or not items("loader")[0].childItems():
+                    bad.append(k)
+                click("page-overview")
+                if page() != "" or not items("facts"):
+                    bad.append("back from " + k)
         check("every page opens with a click, and so does the way back", bad, [])
+
+        bad = []
+        for k in shown:
+            click("now-" + k)
+            if page() != k:
+                bad.append(k)
+            click("page-overview")
+        check("a click on how something is set opens its page", bad, [])
+
+        # What needs attention, with a pretend Pi
+        import overview
+        check("the updates are counted", overview.read_updates("Inst lychee-desktop [1] (2)\nInst bash\nConf bash\n"), (2, True))
+        check("too little power, now or earlier, and too hot", [overview.read_power("throttled=" + x) for x in ("0x0", "0x50005", "0x50000", "0x4", "")],
+              [("", False), ("now", False), ("earlier", False), ("", True), ("", False)])
+        GB = overview.GB
+        check("a disk that is almost full", [overview.nearly_full(*x) for x in ((2 * GB, 32 * GB), (20 * GB, 256 * GB), (4 * GB, 16 * GB))], [True, False, False])
+        back_end = engine._context["overview"]
+        back_end.refresh = lambda: None
+        back_end._set(updates=0, power="", hot=False, full=False)
+        pump()
+        check("nothing needs attention when all is well", [k for k in ("power", "heat", "disk", "updates") if items("need-" + k)], [])
+        back_end._set(updates=3, lychee=True, power="earlier", hot=True, temp=84, full=True)
+        pump()
+        check("and otherwise it says what", [k for k in ("power", "heat", "disk", "updates") if items("need-" + k)], ["power", "heat", "disk", "updates"])
+        opened = pretend_apps()
+        click("act-disk")
+        picture("attention")
+        QMetaObject.invokeMethod(items("act-updates")[0], "clicked")
+        pump()
+        check("the buttons open Drives and Market", opened, ["drives.py", "--updates"])
 
         # The groups next to a page
         click("page-sound")
-        check("all groups are next to a page, and only the open one shows its pages",
-              (len(items("group-0")), [k for k in keys if items("page-" + k)]), (1, ["sound", "users", "power", "accessibility"]))
+        check("only the open group shows its pages", [k for k in keys if items("page-" + k)], single)
         click("group-3")
         check("a click on a group opens its first page", (page(), [len(items("page-" + k)) for k in ("bluetooth", "input", "printers")]), ("bluetooth", [1, 1, 1]))
         click("page-power")
         check("a group with one page is that page", (page(), items("page-input")), ("power", []))
-        click("back")
 
     def pieces():
         # Pages of their own until 2.0.0-rc.13
@@ -123,98 +168,87 @@ def walk(app, engine):
             if page() != owner or not 0 <= y < loader.height() - 60:
                 bad.append((k, page(), y))
             picture("part-" + k)
-            click("back")
         check("each piece is in view when it is opened", bad, [])
 
     def arrows(keys):
-        # The keyboard: Tab to the pages, then the arrow keys
+        # The keyboard: Tab to the list, then the arrow keys
         key(K.Key_Tab)
-        check("Tab goes from the search field to the pages", focus(), "page-" + keys[0])
+        check("Tab goes from the search field to the list", focus(), "page-overview")
         key(K.Key_Backtab)
         check("Shift+Tab goes back", focus(), "search")
         key(K.Key_Down)
-        check("Down goes from the search field to the first page", focus(), "page-" + keys[0])
-        columns = [settings.PAGES.index(k) for k in ("network", "sound")]
-        key(K.Key_Right)
-        seen = [focus()]
-        key(K.Key_Right)
-        seen.append(focus())
-        check("Right goes to the next group", seen, ["page-" + keys[i] for i in columns])
-        key(K.Key_Left)
-        key(K.Key_Left)
-        reached = {focus()}
-        for column in range(3):
-            steps = 0
-            while steps < 12:
-                before = focus()
-                key(K.Key_Down)
-                reached.add(focus())
-                steps += 1
-                if focus() == before:
-                    break
-            for _ in range(steps - 1):
-                key(K.Key_Up)
-            reached.add(focus())
-            key(K.Key_Right)
-            reached.add(focus())
-        check("the arrow keys reach every page", sorted({"page-" + k for k in keys} - reached), [])
+        check("Down goes from the search field to the list", focus(), "page-overview")
+        reached = []
+        for _ in keys:
+            key(K.Key_Down)
+            reached.append(page() if focus() == "page-" + page() else focus())
+        check("Down opens every page, one after another", reached, keys)
+        key(K.Key_Down)
+        check("and stops at the last one", page(), keys[-1])
+        for _ in keys:
+            key(K.Key_Up)
+        check("Up goes back to the overview", (page(), focus()), ("", "page-overview"))
+        pump(1)
+        seen = []
+        for _ in range(12):
+            key(K.Key_Tab)
+            seen.append(focus())
+        check("Tab reaches what is on the overview", [k for k in ("network", "sound", "appearance", "access") if "now-" + k not in seen], [])
+        while focus() != "now-sound":
+            key(K.Key_Tab)
+        key(K.Key_Return)
+        check("Enter opens that page, and the keyboard goes along", (page(), focus()), ("sound", "page-sound"))
+        key(K.Key_Up)
+        check("Up goes on from there", page(), "access")
+        key(K.Key_Tab)
+        check("the list is one stop for the Tab key", focus() not in ["page-" + k for k in keys] + ["page-overview"])
+        key(K.Key_Backtab)
+        check("Shift+Tab goes back to the open page", focus(), "page-access")
+        key(K.Key_Backtab)
+        check("before it is the search field", focus(), "search")
+        key(K.Key_Left, "", Qt.KeyboardModifier.AltModifier)
+        check("Alt+Left goes to the overview", (page(), focus()), ("", "page-overview"))
 
     def search(keys):
-        key(K.Key_F, "", Qt.KeyboardModifier.ControlModifier)
-        check("Ctrl+F goes to the search field", focus(), "search")
+        found = lambda: [k for k in keys if items("page-" + k)]
+        find = lambda: key(K.Key_F, "", Qt.KeyboardModifier.ControlModifier)
+        click("page-sound")
+        find()
+        check("Ctrl+F goes to the search field, and the page stays open", (page(), focus()), ("sound", "search"))
         write("password")
-        found = [k for k in keys if items("page-" + k)]
-        check("a search for password finds these pages", found, ["users", "power"])
+        check("a search for password finds these pages", found(), ["users", "power"])
         check("and the piece about logging in", len(items("page-system")), 1)
+        check("instead of the list", items("page-overview"), [])
         picture("search")
         key(K.Key_Down)
         key(K.Key_Down)
         check("Down goes through what was found", focus(), "page-system")
         key(K.Key_Return)
         pump(0.5)
-        check("Enter opens the page with that piece, and the keyboard is in it", (page(), focus() in ("page-users", "back", "search")), ("users", False))
-        key(K.Key_Left, "", Qt.KeyboardModifier.AltModifier)
-        key(K.Key_F, "", Qt.KeyboardModifier.ControlModifier)
+        check("Enter opens the page with that piece, and the keyboard is in it", (page(), focus() in ("page-users", "page-system", "search")), ("users", False))
+        check("what was found stays, with the open one marked", [items("page-" + k)[0].property("chosen") for k in ("system", "users", "power")], [True, False, False])
+        click("page-power")
+        check("a click opens the next one", (page(), found()), ("power", ["users", "power"]))
+        click("clear")
+        check("the cross empties the field and shows the list, at the open page", (page(), focus(), len(items("page-power")), len(items("page-overview"))), ("power", "search", 1, 1))
         write("printing")
-        key(K.Key_Down)
         key(K.Key_Return)
-        check("Enter opens the page and the keyboard goes along", (page(), focus()), ("printers", "page-printers"))
-        key(K.Key_Down)
-        check("Down opens the first page of the next group", (page(), focus()), ("defaults", "page-defaults"))
+        check("Enter in the field opens the first page found, and the keyboard goes along", (page(), focus()), ("printers", "page-printers"))
         picture("page")
-        key(K.Key_Up)
-        check("Up goes back to the group before it", (page(), focus()), ("printers", "page-printers"))
-        key(K.Key_Tab)
-        check("the list is one stop for the Tab key", focus() not in ["page-" + k for k in keys] + ["back"])
-        key(K.Key_Backtab)
-        check("Shift+Tab goes back to the open page", focus(), "page-printers")
-        key(K.Key_Backtab)
-        check("before it is the button to all settings", focus(), "back")
-        key(K.Key_Return)
-        check("which goes back to the page you came from", (page(), focus()), ("", "page-printers"))
-        key(K.Key_Return)
-        key(K.Key_Left, "", Qt.KeyboardModifier.AltModifier)
-        check("Alt+Left goes back too", (page(), focus()), ("", "page-printers"))
-        key(K.Key_F, "", Qt.KeyboardModifier.ControlModifier)
-        write("xyzxyz")
-        check("a search without a result finds no page", [k for k in keys if items("page-" + k)], [])
-        key(K.Key_Return)
-        check("and Enter opens nothing", page(), "")
         key(K.Key_Escape)
-        check("Escape empties the field", len([k for k in keys if items("page-" + k)]), len(keys))
-        write("usb stick")
-        check("a search finds the app Drives, and the page with what happens when you plug one in",
-              ([k for k in keys if items("page-" + k)], len(items("page-app-drives"))), (["defaults"], 1))
-        opened = []
-        import defaults
-        defaults.subprocess = type("Pretend", (), {"Popen": lambda *a, **k: opened.append(a[0][-1].rsplit("/", 1)[-1]), "DEVNULL": None})
-        click("page-app-drives")
-        check("which opens the app, not a page", (opened, page()), (["drives.py"], ""))
-        key(K.Key_F, "", Qt.KeyboardModifier.ControlModifier)
-        write("wifi")
+        check("Escape shows the list again", (page(), focus(), len(items("group-3"))), ("printers", "search", 1))
+        write("xyzxyz")
+        check("a search without a result finds no page", found(), [])
         key(K.Key_Return)
-        check("Enter in the field opens the first page found", (page(), focus()), ("network", "page-network"))
+        check("and Enter opens nothing", page(), "printers")
+        key(K.Key_Escape)
+        write("usb stick")
+        check("a search finds the app Drives, and the page with what happens when you plug one in", (found(), len(items("page-app-drives"))), (["defaults"], 1))
+        opened = pretend_apps()
+        click("page-app-drives")
+        check("which opens the app, not a page", (opened, page()), (["drives.py"], "printers"))
         key(K.Key_Left, "", Qt.KeyboardModifier.AltModifier)
+        check("Alt+Left goes to the overview and empties the field", (page(), focus()), ("", "page-overview"))
 
     def largest():
         # The largest text, in the smallest window
@@ -222,12 +256,14 @@ def walk(app, engine):
         win.setWidth(860)
         win.setHeight(560)
         pump(0.5)
-        key(K.Key_F, "", Qt.KeyboardModifier.ControlModifier)
-        key(K.Key_Down)
+        pump(1.5)
         picture("largest")
         for _ in range(30):
-            key(K.Key_Down)
+            key(K.Key_Tab)
+            if focus() == "now-access":
+                break
         item = win.activeFocusItem()
+        check("Tab reaches the last line of the overview", focus(), "now-access")
         y = item.mapToScene(QPointF(0, 0)).y()
         check("with the largest text the overview scrolls along", 0 < y and y + item.height() < win.height())
         key(K.Key_Return)

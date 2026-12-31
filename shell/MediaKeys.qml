@@ -1,7 +1,6 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import Quickshell.Services.Mpris
 import Quickshell.Wayland
 
 // The keys for brightness, sound, media and flight mode, and the picture that shows for a
@@ -73,7 +72,7 @@ Scope {
     // The one that plays gets the key; else the one that was used last.
     property var lastPlayer: null
     function player() {
-        const all = Mpris.players.values.filter(p => p.canControl);
+        const all = Audio.players.filter(p => p.canControl);
         const found = all.find(p => p.isPlaying) ?? (all.includes(lastPlayer) ? lastPlayer : all[0]);
         lastPlayer = found ?? null;
         return found ?? null;

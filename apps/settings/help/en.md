@@ -1,14 +1,14 @@
 # Settings help
 
 ## Finding your way
-Settings starts with an overview of every page, in nine groups.
+Settings starts with the overview: this Pi, what needs attention (such as updates, or a disk that is almost full), and how your network, sound and appearance are set now. Click one of those to change it.
 
 ![The overview of Settings](images/overview.png)
 
-- **Type what you are looking for** in *Search settings*, for example "wifi" or "password". Enter opens the first result.
+- **Type what you are looking for** in *Search settings*, for example "wifi" or "password". Enter opens the first result. The search field is above the list on every page.
 - Compass (**Super+Space**) finds these pages too: type the word there and open the page at once.
 - Click a page to open it. All the groups stay on the left, and the open one shows its pages.
-- **All settings** takes you back to the overview.
+- **Overview**, at the top of the list, takes you back to where you started.
 
 With the keyboard: the arrow keys choose a page, Enter opens it, **Alt+Left** goes back, **Ctrl+F** searches and **F1** opens this help. The **?** button opens the help about the page you are on.
 
@@ -160,7 +160,7 @@ On the page *People*.
 
 Change your **password**, and choose whether the Pi asks for it when it starts. *Ask for the password anyway* starts the Pi by itself, but with the lock screen.
 
-Does somebody else want to use the Pi for a while? Lock the screen and choose **Switch person** at the bottom right. Your programs stay open and nobody else can get at them; music pauses. On the login screen, choose your own name to go on where you were. Before the Pi restarts or turns off, it says who is still logged in.
+Does somebody else want to use the Pi for a while? Lock the screen and choose **Switch person** at the bottom right. Your programs stay open and nobody else can get at them; music plays on until somebody else has logged in. On the login screen, choose your own name to go on where you were. Before the Pi restarts or turns off, it says who is still logged in.
 
 Do you watch with **VNC**? Then the connection ends when the other person logs in. Connect again with the user name and password of whoever is on the screen.
 

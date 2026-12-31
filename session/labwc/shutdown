@@ -1,0 +1,5 @@
+# Run by labwc when Lychee Desktop ends (the real session and the test window).
+
+# Helpers of the desktop can keep running for a while after logging out. The one for sound may not: it would
+# keep a Bluetooth speaker from who is still logged in (Switch person)
+[ -n "$LYCHEE_TEST" ] || systemctl --user --no-block stop wireplumber.service

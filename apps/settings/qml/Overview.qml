@@ -1,221 +1,221 @@
 import QtQuick
-import QtQuick.Controls.Basic as Basic
 import "../../common/qml"
 
-// Where Settings starts: every page at a glance, in its group, and a search field. A group with one
-// page is that page, with a line about it.
-// The pages are one stop for the Tab key; the arrow keys move between them.
-Item {
-    id: root
+// Where Settings starts: this Pi, what needs attention (only when there is something), and how the
+// things you change most are set now. A click on one of those opens its page. No switches here:
+// those are in the quick panel.
+SettingsPage {
+    id: page
 
-    property var categories: []
-    property var apps: []         // apps of their own, which only a search shows
-    property string current: categories[0].pages[0].key    // where the Tab key stops
-    signal picked(string key, bool keys)
+    property bool ready: false     // the window shows first, then the rest is read
+    readonly property var about: overview.state
 
-    readonly property bool searching: field.text.trim() !== ""
-    readonly property var found: searching ? find(field.text) : []
-    readonly property int columns: Math.max(1, Math.min(3, Math.floor(width / (250 * Math.max(1, theme.textScale)))))
-    readonly property int gap: 14
+    function refresh() {
+        overview.refresh();
+        lookAgain();
+        sharing.refresh();
+        ready = true;
+    }
+    // Something may have changed elsewhere, for example in the quick panel. This takes a fifth of a second,
+    // so only then (the window has just read it when it opens), and after the window has come forward.
+    function comeBack() { system.refresh(); network.refresh(); refresh(); }
+    function lookAgain() { wifi.refresh(); bluetooth.refresh(); sound.refresh(); }
+    Timer { interval: 50; running: true; onTriggered: page.refresh() }
+    Timer { interval: 5000; repeat: true; running: page.ready && win.active; onTriggered: page.lookAgain() }
+    Connections { target: win; function onActiveChanged() { if (win.active && page.ready) back.restart(); } }
 
-    // Upper and lower case and accents make no difference
-    function plain(text) { return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
-    // The pages, the pieces of a page and the apps that have every word: first those with it in their name
-    function find(text) {
-        const words = plain(text).split(/\s+/).filter(w => w);
-        const named = [], others = [];
-        const look = (p, about, tint) => {
-            const note = about === p.label ? "" : about;
-            const name = plain(p.label), all = name + " " + plain(about + " " + p.words);
-            if (words.every(w => name.includes(w))) named.push({ page: p, note: note, tint: tint });
-            else if (words.every(w => all.includes(w))) others.push({ page: p, note: note, tint: tint });
-        };
-        for (const c of categories)
-            for (const p of c.pages) {
-                look(p, c.label, c.tint);
-                for (const part of p.parts) look(part, p.label, c.tint);
-            }
-        for (const a of apps) look(a, qsTr("App"), a.tint);
-        return named.concat(others);
+    Timer { id: back; interval: 400; onTriggered: page.comeBack() }
+
+    // ---- what needs attention: title, text, and what the button says and does ----------------
+    readonly property var needs: {
+        const s = about, list = [];
+        if (s.power === "now")
+            list.push({ key: "power", title: qsTr("Too little power"), text: qsTr("The power supply is not giving enough power now, so the Pi may stall or damage files. Use the official Raspberry Pi power supply (27 W for the Pi 5, 15 W for the Pi 4) and a short cable.") });
+        else if (s.power === "earlier")
+            list.push({ key: "power", title: qsTr("Briefly too little power"), text: qsTr("Since it started, the Pi had too little power for a moment. If that happens more often, use the official Raspberry Pi power supply or unplug heavy USB devices.") });
+        if (s.hot)
+            list.push({ key: "heat", title: qsTr("Too hot: the Pi slows down"), text: qsTr("The Pi is %1 °C and works more slowly to cool down. Give it some air, or use a cooler or a case with a fan.").arg(s.temp) });
+        if (s.full)
+            list.push({ key: "disk", title: qsTr("The disk is almost full"), text: s.space,
+                        button: win.apps.find(a => a.app === "drives").label, act: () => defaults.openApp("drives") });
+        if (s.updates > 0)
+            list.push({ key: "updates", title: qsTr("Updates ready: %1").arg(s.updates), text: s.lychee ? qsTr("A new version of Lychee is among them.") : "",
+                        button: qsTr("View"), act: () => defaults.openUpdates() });
+        return list;
     }
 
-    function search() { field.forceActiveFocus(); field.selectAll(); }
-    function clear() { field.text = ""; }
-    // The keyboard goes to this page in the overview
-    function show(key) {
-        for (let c = 0; c < categories.length; c++) {
-            const i = categories[c].pages.findIndex(p => p.key === key);
-            if (i >= 0) return go(c, i);
+    // ---- how things are set now ---------------------------------------------------------------
+    readonly property string networkNow: {
+        const near = wifi.nearby.find(n => n.connected);
+        if (network.devices.some(d => !d.wifi)) return qsTr("Network cable");
+        const known = network.devices.find(d => d.wifi);
+        return near ? near.name : known ? known.connection : qsTr("Not connected");
+    }
+    readonly property string bluetoothNow: !bluetooth.state.on ? qsTr("Off")
+        : bluetooth.state.paired.filter(d => d.connected).map(d => d.name).join(", ") || qsTr("Not connected")
+    readonly property string soundNow: {
+        const out = sound.state.output;
+        if (!out.label) return qsTr("Not connected");
+        return out.label + " · " + (out.muted ? qsTr("Muted") : Math.round(out.volume * 100) + "%");
+    }
+    readonly property string lookNow: look.name + " · " + ({ light: qsTr("Light"), dark: qsTr("Dark"), auto: qsTr("Automatic") }[look.mode] ?? "")
+    readonly property string accessNow: [system.state.ssh ? "SSH" : "", system.state.vnc ? "VNC" : "",
+        sharing.state.on ? qsTr("shared folders") : ""].filter(t => t).join(", ") || qsTr("Off")
+    readonly property var now: [
+        { key: "network", value: networkNow },
+        { key: "bluetooth", value: bluetoothNow, hidden: !bluetooth.state.available },
+        { key: "sound", value: soundNow },
+        { key: "appearance", value: lookNow },
+        { key: "access", value: accessNow }
+    ]
+
+    // ---- this Pi -------------------------------------------------------------------------------
+    Item {
+        width: parent.width
+        height: Math.max(tile.height, facts.height)
+        IconTile {
+            id: tile
+            anchors.verticalCenter: parent.verticalCenter
+            size: 48
+            path: win.categories[win.categories.length - 1].icon
+            tint: win.categories[win.categories.length - 1].tint
         }
-    }
-    function go(c, i) {
-        const card = cards.itemAt(c);
-        if (!card) return;
-        const item = card.entries.itemAt(Math.max(0, Math.min(i, card.entries.count - 1)));
-        item.forceActiveFocus();   // first: Qt keeps the old entry a Tab stop while it has the focus
-        current = item.page.key;
-        reveal(item);
-    }
-    function goFound(i) {
-        if (i < 0) return field.forceActiveFocus();
-        const item = results.itemAt(i);
-        if (!item) return;
-        item.forceActiveFocus();
-        results.stop = i;
-        reveal(item);
-    }
-    function reveal(item) {
-        const y = item.mapToItem(scroll.contentItem, 0, 0).y;
-        // The first entry of a card brings the name of its category along
-        scroll.contentY = Math.max(0, Math.min(Math.max(scroll.contentY, y + item.height + 10 - scroll.height), y - 50 * theme.textScale));
-    }
-
-    Rectangle {
-        id: searchBox
-        width: Math.min(Math.round(460 * Math.max(1, theme.textScale)), root.width - 54)     // the help button is right of it
-        height: Math.round(theme.heightControl * Math.max(1, theme.textScale))
-        radius: theme.radiusControl
-        color: theme.card
-        border.color: field.activeFocus ? theme.accent : theme.line
-        border.width: field.activeFocus ? 1.5 : 1
-        Icon { x: 12; anchors.verticalCenter: parent.verticalCenter; size: 16; color: theme.muted; path: "M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M20 20l-3.5-3.5" }
-        TextInput {
-            id: field
-            objectName: "search"
-            anchors { left: parent.left; leftMargin: 36; right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
-            font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.ink
-            selectionColor: theme.soft; selectedTextColor: theme.ink
-            clip: true
-            focus: true
-            activeFocusOnTab: true
-            Accessible.role: Accessible.EditableText
-            Accessible.name: qsTr("Search settings")
-            onTextChanged: { results.stop = 0; scroll.contentY = 0; }
-            onAccepted: if (root.found.length) root.picked(root.found[0].page.key, true)
-            Keys.onDownPressed: root.searching ? root.goFound(0) : root.go(0, 0)
-            Keys.onEscapePressed: text = ""
+        Column {
+            id: facts
+            objectName: "facts"
+            anchors { left: tile.right; leftMargin: 14; right: parent.right; verticalCenter: parent.verticalCenter }
+            spacing: 2
+            Accessible.role: Accessible.StaticText
+            Accessible.name: [system.state.hostname, page.about.about, fresh.visible ? fresh.text : ""].filter(t => t).join(". ")
             Text {
-                visible: field.text === ""
                 width: parent.width
                 elide: Text.ElideRight
-                text: qsTr("Search settings")
-                color: theme.muted
-                font: field.font
+                textFormat: Text.PlainText
+                text: system.state.hostname
+                font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
+            }
+            Text {
+                width: parent.width
+                wrapMode: Text.WordWrap
+                text: page.about.about || " "
+                font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
+            }
+            Text {
+                id: fresh
+                visible: page.about.updates === 0
+                width: parent.width
+                wrapMode: Text.WordWrap
+                text: qsTr("Everything is up to date.")
+                font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.ok
             }
         }
     }
 
-    Flickable {
-        id: scroll
-        anchors { top: searchBox.bottom; topMargin: 16; left: parent.left; right: parent.right; bottom: parent.bottom; bottomMargin: 0 }
-        contentHeight: root.searching ? list.height : grid.height
-        clip: true
-        boundsBehavior: Flickable.StopAtBounds
-
-        Basic.ScrollBar.vertical: ScrollLine { flick: scroll; gap: 2 }
-        Grid {
-            id: grid
-            visible: !root.searching
-            width: parent.width
-            columns: root.columns
-            spacing: root.gap
-            Repeater {
-                id: cards
-                model: root.categories
-                delegate: Rectangle {
-                    id: card
-                    required property var modelData
-                    required property int index
-                    readonly property alias entries: entries
-                    readonly property bool single: modelData.pages.length === 1
-                    // As high as the longest group in the same row; the line about a single page takes the room of one
-                    readonly property int most: {
-                        const first = index - index % root.columns;
-                        return Math.max(...root.categories.slice(first, first + root.columns).map(c => Math.max(2, c.pages.length)));
-                    }
-                    width: Math.floor((grid.width - (root.columns - 1) * root.gap) / root.columns)
-                    height: name.y + name.height + 6 + most * Math.round(38 * Math.max(1, theme.textScale)) + 8
-                    radius: theme.radiusCard
-                    color: theme.card
-                    border.color: theme.line
-                    Accessible.role: Accessible.Grouping
-                    Accessible.name: modelData.label
+    PartHeading { visible: page.needs.length > 0; text: qsTr("Needs attention"); bottomPadding: 8 }
+    Column {
+        visible: page.needs.length > 0
+        width: parent.width
+        spacing: 8
+        Repeater {
+            model: page.needs
+            delegate: Rectangle {
+                id: need
+                required property var modelData
+                objectName: "need-" + modelData.key
+                width: parent.width
+                height: Math.max(words.height, action.visible ? action.height : 0) + 22
+                radius: theme.radiusCard
+                color: theme.warnSoft
+                border.width: theme.highContrast ? 1 : 0
+                border.color: theme.warn
+                Column {
+                    id: words
+                    anchors { left: parent.left; leftMargin: 14; right: action.visible ? action.left : parent.right; rightMargin: 14; verticalCenter: parent.verticalCenter }
+                    spacing: 2
+                    Accessible.role: Accessible.StaticText
+                    Accessible.name: need.modelData.title + (need.modelData.text ? ". " + need.modelData.text : "")
                     Text {
-                        id: name
-                        visible: !card.single
-                        x: 18; y: 12
-                        width: parent.width - 30
-                        elide: Text.ElideRight
-                        text: card.modelData.label
-                        font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.Bold; color: theme.dark
+                        width: parent.width
+                        wrapMode: Text.WordWrap
+                        text: need.modelData.title
+                        font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.ink
                     }
-                    Column {
-                        anchors { top: card.single ? parent.top : name.bottom; topMargin: 6; left: parent.left; right: parent.right; leftMargin: 6; rightMargin: 6 }
-                        Repeater {
-                            id: entries
-                            model: card.modelData.pages
-                            delegate: PageEntry {
-                                required property var modelData
-                                required property int index
-                                width: parent.width
-                                page: modelData
-                                label: card.single ? card.modelData.label : modelData.label
-                                strong: card.single
-                                tint: card.modelData.tint
-                                stop: root.current === modelData.key
-                                onPicked: keys => root.picked(modelData.key, keys)
-                                Keys.onDownPressed: index + 1 < entries.count ? root.go(card.index, index + 1) : root.go(card.index + root.columns, 0)
-                                Keys.onUpPressed: index > 0 ? root.go(card.index, index - 1)
-                                                : card.index >= root.columns ? root.go(card.index - root.columns, 99) : field.forceActiveFocus()
-                                Keys.onLeftPressed: root.go(card.index - 1, index)
-                                Keys.onRightPressed: root.go(card.index + 1, index)
-                            }
-                        }
-                        Text {
-                            visible: card.single
-                            x: 46                // under the name of the page, right of its icon
-                            width: parent.width - x - 10
-                            wrapMode: Text.WordWrap
-                            maximumLineCount: 3; elide: Text.ElideRight
-                            text: card.modelData.says ?? ""
-                            font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
-                        }
+                    Text {
+                        visible: text !== ""
+                        width: parent.width
+                        wrapMode: Text.WordWrap
+                        text: need.modelData.text
+                        font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
                     }
+                }
+                Btn {
+                    id: action
+                    objectName: "act-" + need.modelData.key
+                    visible: !!need.modelData.button
+                    anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
+                    primary: true
+                    label: need.modelData.button ?? ""
+                    onClicked: need.modelData.act()
                 }
             }
         }
+    }
 
-        Column {
-            id: list
-            visible: root.searching
+    PartHeading { text: qsTr("Current settings"); bottomPadding: 4 }
+    Repeater {
+        model: page.now.length          // a number: a new value does not make the rows again, so the keyboard stays
+        delegate: Rectangle {
+            id: row
+            required property int index
+            readonly property var entry: page.now[index]
+            readonly property var about: win.pageWith(entry.key)
+            readonly property string value: page.ready ? entry.value : ""
+            objectName: "now-" + entry.key
+            visible: !entry.hidden
             width: parent.width
-            Repeater {
-                id: results
-                property int stop: 0
-                model: root.found
-                delegate: PageEntry {
-                    required property var modelData
-                    required property int index
-                    width: parent.width
-                    page: modelData.page
-                    tint: modelData.tint
-                    note: modelData.note
-                    stop: results.stop === index
-                    onPicked: keys => root.picked(modelData.page.key, keys)
-                    Keys.onDownPressed: root.goFound(index + 1)
-                    Keys.onUpPressed: root.goFound(index - 1)
-                    Keys.onEscapePressed: { field.forceActiveFocus(); root.clear(); }
-                }
+            height: Math.round(48 * Math.max(1, theme.textScale))
+            color: "transparent"
+            activeFocusOnTab: true
+            Accessible.role: Accessible.Button
+            Accessible.name: about.label + ", " + value
+            Accessible.onPressAction: win.openByKey(entry.key, true)
+            Keys.onSpacePressed: win.openByKey(entry.key, true)
+            Keys.onReturnPressed: win.openByKey(entry.key, true)
+            Keys.onEnterPressed: win.openByKey(entry.key, true)
+
+            Rectangle {
+                anchors { fill: parent; topMargin: 3; bottomMargin: 4 }
+                radius: theme.radiusControl
+                color: area.containsMouse ? theme.field : "transparent"
+                Behavior on color { ColorAnimation { duration: theme.fast } }
+            }
+            FocusRing { anchors.margins: 0 }
+            IconTile {
+                id: icon
+                x: 8
+                anchors.verticalCenter: parent.verticalCenter
+                path: row.about.icon
+                tint: win.categories.find(c => c.pages.some(p => p.key === row.entry.key)).tint
             }
             Text {
-                visible: root.searching && root.found.length === 0
-                x: 12
-                width: parent.width - 24
-                wrapMode: Text.WordWrap
-                text: qsTr("Nothing found. Try another word.")
-                font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.muted
-                onVisibleChanged: if (visible) Accessible.announce(text)
+                id: name
+                anchors { left: icon.right; leftMargin: 12; verticalCenter: parent.verticalCenter }
+                width: Math.min(implicitWidth, row.width * 0.55)
+                elide: Text.ElideRight
+                text: row.about.label
+                font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.ink
             }
+            Text {
+                anchors { left: name.right; leftMargin: 12; right: arrow.left; rightMargin: 10; verticalCenter: parent.verticalCenter }
+                horizontalAlignment: Text.AlignRight
+                elide: Text.ElideRight
+                textFormat: Text.PlainText        // the name of a network or a device
+                text: row.value
+                font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
+            }
+            Icon { id: arrow; anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter } size: 14; color: theme.faint; path: "M9 5l7 7-7 7" }
+            Rectangle { visible: row.index < page.now.length - 1; anchors.bottom: parent.bottom; width: parent.width; height: 1; color: theme.line }
+            MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: win.openByKey(row.entry.key, false) }
         }
     }
 }

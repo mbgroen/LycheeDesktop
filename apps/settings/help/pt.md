@@ -1,14 +1,14 @@
 # Ajuda das Definições
 
 ## Orientar-se
-As Definições começam com uma vista geral de todas as páginas, em nove grupos.
+As Definições começam com a vista geral: este Pi, o que requer atenção (como atualizações ou um disco quase cheio) e como estão agora a rede, o som e o aspeto. Clique numa linha para a alterar.
 
 ![A vista geral das Definições](images/overview.png)
 
-- **Escreva o que procura** em *Procurar nas definições*, por exemplo “wifi” ou “palavra-passe”. Enter abre o primeiro resultado.
+- **Escreva o que procura** em *Procurar nas definições*, por exemplo “wifi” ou “palavra-passe”. Enter abre o primeiro resultado. O campo de procura está por cima da lista em todas as páginas.
 - O Compass (**Super+Espaço**) também encontra estas páginas: escreva lá a palavra e abra logo a página.
 - Clique numa página para a abrir. Todos os grupos ficam à esquerda, e o que está aberto mostra as suas páginas.
-- **Todas as definições** leva-o de volta à vista geral.
+- **Vista geral**, no topo da lista, leva-o de volta ao início.
 
 Com o teclado: as setas escolhem uma página, Enter abre-a, **Alt+Esquerda** volta atrás, **Ctrl+F** procura e **F1** abre esta ajuda. O botão **?** abre a ajuda da página onde está.
 
@@ -160,7 +160,7 @@ Na página *Pessoas*.
 
 Mude a **palavra-passe** e escolha se o Pi a pede no arranque. *Pedir a palavra-passe na mesma* arranca sozinho, mas com o ecrã de bloqueio.
 
-Outra pessoa quer usar o Pi por um momento? Bloqueie o ecrã e escolha **Mudar de pessoa** em baixo à direita. Os seus programas ficam abertos e mais ninguém lhes acede; a música fica em pausa. No ecrã de início de sessão, escolha o seu nome para continuar onde estava. Antes de reiniciar ou desligar, o Pi diz quem ainda tem a sessão iniciada.
+Outra pessoa quer usar o Pi por um momento? Bloqueie o ecrã e escolha **Mudar de pessoa** em baixo à direita. Os seus programas ficam abertos e mais ninguém lhes acede; a música continua até outra pessoa iniciar sessão. No ecrã de início de sessão, escolha o seu nome para continuar onde estava. Antes de reiniciar ou desligar, o Pi diz quem ainda tem a sessão iniciada.
 
 Usa **VNC**? A ligação termina quando a outra pessoa inicia sessão. Ligue-se de novo com o nome de utilizador e a palavra-passe de quem está no ecrã.
 

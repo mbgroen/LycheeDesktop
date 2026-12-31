@@ -1,14 +1,14 @@
 # Nápověda Nastavení
 
 ## Orientace
-Nastavení se otevře s přehledem všech stránek v devíti skupinách.
+Nastavení začíná přehledem: tento Pi, co vyžaduje pozornost (třeba aktualizace nebo téměř plný disk) a jak jsou teď nastaveny síť, zvuk a vzhled. Kliknutím na řádek nastavení změníte.
 
 ![Přehled Nastavení](images/overview.png)
 
-- **Napište, co hledáte**, do *Hledat v nastavení*, například „wifi“ nebo „heslo“. Enter otevře první výsledek.
+- **Napište, co hledáte**, do *Hledat v nastavení*, například „wifi“ nebo „heslo“. Enter otevře první výsledek. Vyhledávací pole je nad seznamem na každé stránce.
 - Tyto stránky najde i Compass (**Super+Mezerník**): napište slovo tam a stránku hned otevřete.
 - Kliknutím stránku otevřete. Všechny skupiny zůstanou vlevo a otevřená ukazuje své stránky.
-- **Všechna nastavení** vrátí přehled.
+- **Přehled** nahoře v seznamu vás vrátí na začátek.
 
 Klávesnicí: šipky vybírají stránku, Enter otevírá, **Alt+Vlevo** jde zpět, **Ctrl+F** hledá a **F1** otevře nápovědu. Tlačítko **?** otevře nápovědu k aktuální stránce.
 
@@ -160,7 +160,7 @@ Na stránce *Osoby*.
 
 Změňte své **heslo** a zvolte, zda se na něj Pi ptá při startu. *Přesto chtít heslo* nastartuje sám, ale na zamčené obrazovce.
 
-Chce Pi na chvíli použít někdo jiný? Zamkněte obrazovku a vpravo dole zvolte **Přepnout osobu**. Vaše programy zůstanou otevřené a nikdo jiný se k nim nedostane; hudba se pozastaví. Na přihlašovací obrazovce zvolte své jméno a pokračujte tam, kde jste skončili. Před restartem nebo vypnutím Pi řekne, kdo je stále přihlášen.
+Chce Pi na chvíli použít někdo jiný? Zamkněte obrazovku a vpravo dole zvolte **Přepnout osobu**. Vaše programy zůstanou otevřené a nikdo jiný se k nim nedostane; hudba hraje dál, dokud se nepřihlásí někdo jiný. Na přihlašovací obrazovce zvolte své jméno a pokračujte tam, kde jste skončili. Před restartem nebo vypnutím Pi řekne, kdo je stále přihlášen.
 
 Používáte **VNC**? Připojení skončí, když se přihlásí druhá osoba. Připojte se znovu s uživatelským jménem a heslem toho, kdo je na obrazovce.
 

@@ -136,6 +136,58 @@ def card():
     return ssh("cat /proc/asound/card*/pcm0p/sub0/status | head -1") or "no speaker"
 
 
+def since():
+    """When the speaker began to play: it stays the same as long as the sound was never interrupted."""
+    return ssh("grep -h trigger_time /proc/asound/card*/pcm0p/sub0/status")
+
+
+def music(who):
+    return as_(who, "busctl --user get-property org.mpris.MediaPlayer2.lychee_music /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player PlaybackStatus")
+
+
+def sound():
+    """The music goes on at the login screen, and stops only when someone else has logged in."""
+    log_in("anna")
+    check("Anna's desktop", bool(desktop("anna")))
+    subprocess.run([str(VM), "ssh", "cat > /tmp/player.py"], input=Path(__file__).with_name("player.py").read_bytes(), timeout=20)
+    as_("anna", "sh -c 'setsid python3 /tmp/player.py >/dev/null 2>&1 &'")
+    as_("anna", "sh -c 'setsid pacat -p /dev/zero >/dev/null 2>&1 &'")
+    check("her music plays", until(lambda: card().startswith("state") and "Playing" in music("anna")))
+    ipc("anna", "keys playPause")
+    check("the first press of the media key pauses", bool(until(lambda: "Paused" in music("anna"))))
+    ipc("anna", "keys playPause")
+    check("the second plays", bool(until(lambda: "Playing" in music("anna"))))
+    began = since()
+    switch("anna")
+    time.sleep(5)
+    check("it goes on at the login screen", (card(), since(), music("anna")), ("state: RUNNING", began, 's "Playing"'))
+    check("which has no sound of its own", ssh("pgrep -u lightdm -x wireplumber"), "")
+    log_in("anna")
+    check("Anna is back", bool(desktop("anna")))
+    time.sleep(2)
+    check("and the music never stopped", (card(), since(), music("anna")), ("state: RUNNING", began, 's "Playing"'))
+    switch("anna")
+    time.sleep(2)
+    keys("down")
+    write("wrong")
+    time.sleep(4)
+    check("a wrong password for Bob does not stop it", (card(), since()), ("state: RUNNING", began))
+    write(WORD["bob"])
+    check("Bob's desktop", bool(desktop("bob")))
+    check("now it pauses", bool(until(lambda: "Paused" in music("anna"))))
+    check("Bob has a speaker", bool(until(lambda: "alsa_output" in as_("bob", "pactl get-default-sink"))))
+    check("which is free", bool(until(lambda: card() == "closed")))
+    as_("bob", "sh -c 'setsid pacat -p /dev/zero >/dev/null 2>&1 &'")
+    check("and plays for him", until(lambda: card() == "state: RUNNING"))
+    ssh("pkill -TERM -u bob -x labwc")
+    until(lambda: name() == "lightdm")
+    check("after logging out he lets go of the sound", bool(until(lambda: ssh("pgrep -u bob -x wireplumber") == "")))
+    log_in("anna")
+    check("Anna is back again", bool(desktop("anna")))
+    check("with her speaker", until(lambda: card() == "state: RUNNING"))
+    check("and the music waits for her", music("anna"), 's "Paused"')
+
+
 def there_and_back():
     log_in("anna")
     check("Anna's desktop", bool(desktop("anna")))
@@ -146,9 +198,9 @@ def there_and_back():
     switch("anna")
     time.sleep(4)
     shot("1-login-screen")
-    check("the speaker is free", bool(until(lambda: card() == "closed")))
     log_in("bob", chosen=True)                                       # the other one is chosen already
     check("Bob's desktop", bool(desktop("bob")))
+    check("the speaker is free", bool(until(lambda: card() == "closed")))
     shot("2-bob")
     check("Anna is still locked", locked("anna"))
     check("one session for each", (sessions("anna") == first, len(sessions("bob"))), (True, 1))
@@ -321,7 +373,7 @@ def remove():
     check("Anna's desktop is still there, locked", locked("anna"))
 
 
-PARTS = {"there": there_and_back, "safe": safe, "asked": asked, "automatic": automatic, "vnc": vnc, "remove": remove}
+PARTS = {"there": there_and_back, "sound": sound, "safe": safe, "asked": asked, "automatic": automatic, "vnc": vnc, "remove": remove}
 
 if __name__ == "__main__":
     for part in sys.argv[1:] or PARTS:

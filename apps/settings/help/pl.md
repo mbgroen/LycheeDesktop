@@ -1,14 +1,14 @@
 # Pomoc Ustawień
 
 ## Poruszanie się
-Ustawienia otwierają się na przeglądzie wszystkich stron w dziewięciu grupach.
+Ustawienia otwierają się na przeglądzie: ten Pi, co wymaga uwagi (np. aktualizacje lub prawie pełny dysk) oraz jak są teraz ustawione sieć, dźwięk i wygląd. Kliknij wiersz, aby go zmienić.
 
 ![Przegląd Ustawień](images/overview.png)
 
-- **Wpisz, czego szukasz** w *Szukaj w ustawieniach*, np. „wifi” lub „hasło”. Enter otwiera pierwszy wynik.
+- **Wpisz, czego szukasz** w *Szukaj w ustawieniach*, np. „wifi” lub „hasło”. Enter otwiera pierwszy wynik. Pole wyszukiwania jest nad listą na każdej stronie.
 - Compass (**Super+Spacja**) też znajduje te strony: wpisz tam słowo i od razu otwórz stronę.
 - Kliknij stronę, aby ją otworzyć. Wszystkie grupy zostają po lewej, a otwarta pokazuje swoje strony.
-- **Wszystkie ustawienia** wraca do przeglądu.
+- **Przegląd** na górze listy wraca na początek.
 
 Klawiaturą: strzałki wybierają stronę, Enter otwiera, **Alt+Lewo** wraca, **Ctrl+F** szuka, a **F1** otwiera tę pomoc. Przycisk **?** otwiera pomoc o bieżącej stronie.
 
@@ -160,7 +160,7 @@ Na stronie *Osoby*.
 
 Zmień swoje **hasło** i wybierz, czy Pi pyta o nie przy starcie. *Mimo to pytaj o hasło* uruchamia Pi samo, ale na ekranie blokady.
 
-Ktoś inny chce na chwilę skorzystać z Pi? Zablokuj ekran i wybierz **Zmień osobę** w prawym dolnym rogu. Twoje programy pozostają otwarte i nikt inny nie ma do nich dostępu; muzyka się wstrzymuje. Na ekranie logowania wybierz swoje imię, aby kontynuować od tego samego miejsca. Przed ponownym uruchomieniem lub wyłączeniem Pi mówi, kto jest nadal zalogowany.
+Ktoś inny chce na chwilę skorzystać z Pi? Zablokuj ekran i wybierz **Zmień osobę** w prawym dolnym rogu. Twoje programy pozostają otwarte i nikt inny nie ma do nich dostępu; muzyka gra dalej, dopóki nie zaloguje się ktoś inny. Na ekranie logowania wybierz swoje imię, aby kontynuować od tego samego miejsca. Przed ponownym uruchomieniem lub wyłączeniem Pi mówi, kto jest nadal zalogowany.
 
 Używasz **VNC**? Połączenie kończy się, gdy zaloguje się druga osoba. Połącz się ponownie z nazwą użytkownika i hasłem osoby, która jest na ekranie.
 

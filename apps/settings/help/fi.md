@@ -1,14 +1,14 @@
 # Asetusten ohje
 
 ## Liikkuminen
-Asetukset avautuu yleiskuvaan, jossa sivut ovat yhdeksässä ryhmässä.
+Asetukset avautuu yleiskuvaan: tämä Pi, mikä vaatii huomiota (kuten päivitykset tai melkein täysi levy) ja miten verkko, ääni ja ulkoasu on nyt asetettu. Muuta asetusta napsauttamalla riviä.
 
 ![Asetusten yleiskuva](images/overview.png)
 
-- **Kirjoita mitä etsit** kohtaan *Etsi asetuksista*, esimerkiksi ”wifi” tai ”salasana”. Enter avaa ensimmäisen tuloksen.
+- **Kirjoita mitä etsit** kohtaan *Etsi asetuksista*, esimerkiksi ”wifi” tai ”salasana”. Enter avaa ensimmäisen tuloksen. Hakukenttä on luettelon yläpuolella joka sivulla.
 - Myös Compass (**Super+Väli**) löytää nämä sivut: kirjoita sana siihen ja avaa sivu heti.
 - Avaa sivu napsauttamalla. Kaikki ryhmät jäävät vasemmalle, ja avoin ryhmä näyttää sivunsa.
-- **Kaikki asetukset** palaa yleiskuvaan.
+- **Yleiskuva** luettelon ylimpänä palaa alkuun.
 
 Näppäimistöllä: nuolet valitsevat sivun, Enter avaa, **Alt+Vasen** palaa, **Ctrl+F** hakee ja **F1** avaa tämän ohjeen. **?**-painike avaa nykyisen sivun ohjeen.
 
@@ -160,7 +160,7 @@ Sivulla *Henkilöt*.
 
 Vaihda **salasanasi** ja valitse, kysyykö Pi sitä käynnistyessä. *Pyydä salasanaa silti* käynnistää itse, mutta lukitusnäytölle.
 
-Haluaako joku muu käyttää Pi:tä hetken? Lukitse näyttö ja valitse oikealta alhaalta **Vaihda henkilöä**. Ohjelmasi pysyvät avoinna, eikä kukaan muu pääse niihin; musiikki keskeytyy. Valitse kirjautumisruudussa oma nimesi, niin voit jatkaa siitä, mihin jäit. Ennen uudelleenkäynnistystä tai sammutusta Pi kertoo, kuka on yhä kirjautuneena.
+Haluaako joku muu käyttää Pi:tä hetken? Lukitse näyttö ja valitse oikealta alhaalta **Vaihda henkilöä**. Ohjelmasi pysyvät avoinna, eikä kukaan muu pääse niihin; musiikki soi, kunnes joku muu on kirjautunut sisään. Valitse kirjautumisruudussa oma nimesi, niin voit jatkaa siitä, mihin jäit. Ennen uudelleenkäynnistystä tai sammutusta Pi kertoo, kuka on yhä kirjautuneena.
 
 Käytätkö **VNC**:tä? Yhteys katkeaa, kun toinen kirjautuu. Yhdistä uudelleen sen käyttäjätunnuksella ja salasanalla, joka on näytöllä.
 

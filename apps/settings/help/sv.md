@@ -1,14 +1,14 @@
 # Hjälp för Inställningar
 
 ## Hitta rätt
-Inställningar öppnas med en översikt över alla sidor, i nio grupper.
+Inställningar öppnas med översikten: den här Pi:n, det som kräver uppmärksamhet (som uppdateringar eller en disk som nästan är full) och hur nätverk, ljud och utseende är inställda nu. Klicka på en rad för att ändra den.
 
 ![Översikten i Inställningar](images/overview.png)
 
-- **Skriv det du söker** i *Sök i inställningar*, till exempel ”wifi” eller ”lösenord”. Enter öppnar första träffen.
+- **Skriv det du söker** i *Sök i inställningar*, till exempel ”wifi” eller ”lösenord”. Enter öppnar första träffen. Sökfältet står ovanför listan på alla sidor.
 - Även Compass (**Super+Blanksteg**) hittar de här sidorna: skriv ordet där och öppna sidan direkt.
 - Klicka på en sida för att öppna den. Alla grupper står kvar till vänster, och den öppna visar sina sidor.
-- **Alla inställningar** går tillbaka till översikten.
+- **Översikt**, överst i listan, går tillbaka till början.
 
 Med tangentbordet: pilarna väljer sida, Enter öppnar, **Alt+Vänster** går tillbaka, **Ctrl+F** söker och **F1** öppnar hjälpen. Knappen **?** öppnar hjälp om sidan du är på.
 
@@ -160,7 +160,7 @@ På sidan *Personer*.
 
 Ändra ditt **lösenord** och välj om Pi:n frågar efter det vid start. *Fråga ändå efter lösenord* startar själv, men på låsskärmen.
 
-Vill någon annan använda Pi:n en stund? Lås skärmen och välj **Byt person** längst ned till höger. Dina program förblir öppna och ingen annan kommer åt dem; musiken pausas. Välj ditt namn på inloggningsskärmen för att fortsätta där du var. Innan Pi:n startar om eller stängs av säger den vem som fortfarande är inloggad.
+Vill någon annan använda Pi:n en stund? Lås skärmen och välj **Byt person** längst ned till höger. Dina program förblir öppna och ingen annan kommer åt dem; musiken spelar vidare tills någon annan har loggat in. Välj ditt namn på inloggningsskärmen för att fortsätta där du var. Innan Pi:n startar om eller stängs av säger den vem som fortfarande är inloggad.
 
 Använder du **VNC**? Då avslutas anslutningen när den andra loggar in. Anslut igen med användarnamnet och lösenordet för den som är på skärmen.
 

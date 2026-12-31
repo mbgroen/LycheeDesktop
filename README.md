@@ -108,7 +108,7 @@ Photos, videos and timelapses with a USB camera. One round button takes the phot
 
 ### Settings
 
-Lychee's own Control Centre. It starts with an overview in nine groups and a search field that also knows other words: "password" finds Login, "firewall" opens Access from outside at the firewall. Next to an open page all nine groups stay in sight, the open one with its pages; **All settings** goes back.
+Lychee's own Control Centre. It starts with an overview: your Pi, what needs attention (updates, a disk that is almost full, too little power) and how the network, Bluetooth, sound, appearance and access from outside are set now, each a click away. On the left are all pages in nine groups, the open one with its pages, and above them a search field that also knows other words: "password" finds Login, "firewall" opens Access from outside at the firewall.
 
 ![Settings](docs/screenshots/settings.png)
 
@@ -210,7 +210,7 @@ The same page shows the temperature, and lets USB devices use more power on a Pi
 
 ### Login, lock screen and themes
 
-A login screen of its own, in the colours of the last theme, with a choice of language and, when more people use the Pi, a list of them (click, or the arrow keys; who logged in last is already chosen), and a lock screen in the same style (**Super+L**). **Readability** at the bottom of the login screen makes the letters larger and the contrast higher, and the eye shows the password you type. When more people use the Pi, **Switch person** on the lock screen lets someone else log in while your programs stay open behind the lock; your own password brings you back to them, and before the Pi restarts or turns off it says who is still logged in. Choose a theme in Settings or Compass and the top bar, Dock, window frames, apps and wallpaper follow at once; every theme has a calm landscape in its own colours. Every theme also has a dark mode, with the landscape at night; *Automatic* follows the sunset and sunrise where you live, going by your time zone.
+A login screen of its own, in the colours of the last theme, with a choice of language and, when more people use the Pi, a list of them (click, or the arrow keys; who logged in last is already chosen), and a lock screen in the same style (**Super+L**). **Readability** at the bottom of the login screen makes the letters larger and the contrast higher, and the eye shows the password you type. When more people use the Pi, **Switch person** on the lock screen lets someone else log in while your programs stay open behind the lock (music plays on until they have logged in); your own password brings you back to them, and before the Pi restarts or turns off it says who is still logged in. Choose a theme in Settings or Compass and the top bar, Dock, window frames, apps and wallpaper follow at once; every theme has a calm landscape in its own colours. Every theme also has a dark mode, with the landscape at night; *Automatic* follows the sunset and sunrise where you live, going by your time zone.
 
 | Login screen | Lock screen |
 |---|---|

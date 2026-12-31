@@ -1,14 +1,14 @@
 # Aiuto delle Impostazioni
 
 ## Orientarsi
-Le Impostazioni iniziano con una panoramica di tutte le pagine, in nove gruppi.
+Le Impostazioni iniziano con la panoramica: questo Pi, ciò che richiede attenzione (come aggiornamenti o un disco quasi pieno) e come sono impostati ora rete, audio e aspetto. Clicca una riga per cambiarla.
 
 ![La panoramica delle Impostazioni](images/overview.png)
 
-- **Scrivi ciò che cerchi** in *Cerca nelle impostazioni*, per esempio «wifi» o «password». Invio apre il primo risultato.
+- **Scrivi ciò che cerchi** in *Cerca nelle impostazioni*, per esempio «wifi» o «password». Invio apre il primo risultato. Il campo di ricerca è sopra l'elenco in ogni pagina.
 - Anche Compass (**Super+Spazio**) trova queste pagine: scrivi lì la parola e apri subito la pagina.
 - Clicca una pagina per aprirla. Tutti i gruppi restano a sinistra, e quello aperto mostra le sue pagine.
-- **Tutte le impostazioni** riporta alla panoramica.
+- **Panoramica**, in cima all'elenco, riporta all'inizio.
 
 Con la tastiera: le frecce scelgono una pagina, Invio la apre, **Alt+Sinistra** torna indietro, **Ctrl+F** cerca e **F1** apre questo aiuto. Il pulsante **?** apre l'aiuto sulla pagina attuale.
 
@@ -160,7 +160,7 @@ Nella pagina *Persone*.
 
 Cambia la **password** e scegli se il Pi la chiede all'avvio. *Chiedi comunque la password* avvia il Pi da solo, ma con la schermata di blocco.
 
-Qualcun altro vuole usare il Pi per un momento? Blocca lo schermo e scegli **Cambia persona** in basso a destra. I tuoi programmi restano aperti e nessun altro può vederli; la musica va in pausa. Nella schermata di accesso scegli il tuo nome per riprendere da dove eri. Prima di riavviarsi o spegnersi, il Pi dice chi ha ancora la sessione aperta.
+Qualcun altro vuole usare il Pi per un momento? Blocca lo schermo e scegli **Cambia persona** in basso a destra. I tuoi programmi restano aperti e nessun altro può vederli; la musica continua finché non accede qualcun altro. Nella schermata di accesso scegli il tuo nome per riprendere da dove eri. Prima di riavviarsi o spegnersi, il Pi dice chi ha ancora la sessione aperta.
 
 Usi **VNC**? La connessione termina quando l'altra persona accede. Riconnettiti con il nome utente e la password di chi è sullo schermo.
 
