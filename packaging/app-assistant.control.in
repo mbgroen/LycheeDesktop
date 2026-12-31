@@ -7,10 +7,12 @@ Priority: optional
 Installed-Size: @SIZE@
 Depends: lychee-desktop (= @VERSION@)
 Recommends: lychee-goose,
- passt
+ passt,
+ python3-textual
 Breaks: lychee-desktop (<< 3.27.0~~)
 Replaces: lychee-desktop (<< 3.27.0~~)
 Homepage: https://github.com/mbgroen/LycheeDesktop
 Description: Pit Crew, the assistant of Lychee Desktop
  Ask questions and let an assistant work with the files you choose, with an
- AI service of your choice. The engine is in the package lychee-goose.
+ AI service of your choice, in a window or in the terminal (pitcrew).
+ The engine is in the package lychee-goose.

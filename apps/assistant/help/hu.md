@@ -44,3 +44,9 @@ Ha Node kell hozzá, a Pit Crew egy kattintással telepíti. Egyes fájlok csak 
 A bővítmény valaki másnak a programja, ezért el van zárva. Csak azokat a mappákat látja, amelyeket kiválaszt, és csak akkor használja a hálózatot, ha engedélyezi. A kulcsai a kulcstartóban vannak. A Pit Crew kérdez, mielőtt egy bővítményt használ; a(z) **Ennek engedélyezése mindig ebben a beszélgetésben** ekkor egyetlen dologra vonatkozik, amit a bővítmény tud, nem mindre.
 
 A webcímes bővítmény valaki másnak a számítógépén működik, és amit a Pit Crew kér, oda kerül. Ezért csak olyan bővítményt adjon hozzá, amelyben megbízik.
+
+## A terminálban
+<!-- pages: terminal -->
+A Pit Crew terminálban is működik, másik számítógépről pedig SSH-n keresztül: írja be, hogy `pitcrew`. A beszélgetések, a modell és a bővítmények ugyanazok, mint az ablakban. A `pitcrew -c` az utolsó beszélgetést folytatja, a `pitcrew "a kérdése"` pedig rögtön kérdez valamit. Alul láthatók a használható billentyűk.
+
+Amikor a Pit Crew engedélyt kér, nyomja meg az **1** billentyűt az engedélyezéshez, a **2** billentyűt, hogy ebben a beszélgetésben mindig engedélyezze, vagy a **3** billentyűt az elutasításhoz. SSH-n keresztül a kulcstartó zárolva lehet: ilyenkor írja be a jelszavát, ez általában az, amellyel bejelentkezik. Bővítményeket az ablakban adhat hozzá.

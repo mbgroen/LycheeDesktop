@@ -2,11 +2,16 @@
 
 Speaks to the keyring (org.freedesktop.secrets, GNOME Keyring) over the session bus. When
 there is none, or it stays locked, that is an error: a key is never put in a file instead.
+
+The keyring asks for its password in a window on the screen of the Pi. Who uses the terminal, maybe
+from far away, does not see that: Keys(window=False) says "locked" at once, and unlock() opens it.
 """
 from gi.repository import Gio, GLib
 
 BUS, ROOT = "org.freedesktop.secrets", "/org/freedesktop/secrets"
 SERVICE = "org.freedesktop.Secret."
+# Only GNOME Keyring has this (its real name); its own programs open a keyring with it too
+GUILT = "org.gnome.keyring.InternalUnsupportedGuiltRiddenInterface"
 WAIT = 10_000                  # milliseconds; for the password of the keyring: ASK
 ASK = 120
 
@@ -20,7 +25,8 @@ def _attributes(provider):
 
 
 class Keys:
-    def __init__(self):
+    def __init__(self, window=True):
+        self.window = window
         try:
             self.bus = Gio.bus_get_sync(Gio.BusType.SESSION)
             self.session = self._call(ROOT, "Service", "OpenSession",
@@ -36,6 +42,9 @@ class Keys:
         """The keyring asks something (its password): wait for the user."""
         if path == "/":
             return
+        if not self.window:
+            self._call(path, "Prompt", "Dismiss")
+            raise KeyringError("locked")
         # A context of its own, so this works in any thread and next to any main loop
         context = GLib.MainContext()
         context.push_thread_default()
@@ -69,6 +78,25 @@ class Keys:
         if not opened or prompt != "/":
             self._prompt(prompt)
 
+    def unlock(self, password):
+        """Open the keyring of the user with its password (their login password). False: not the right one."""
+        place = self._safe(self._place)
+        try:
+            self.bus.call_sync(BUS, ROOT, GUILT, "UnlockWithMasterPassword",
+                               GLib.Variant("(o(oayays))", (place, (self.session, b"", password.encode(), "text/plain"))),
+                               None, Gio.DBusCallFlags.NONE, WAIT, None)
+        except GLib.Error as error:
+            if "Denied" in (Gio.DBusError.get_remote_error(error) or ""):
+                return False
+            raise KeyringError("locked") from None
+        return True
+
+    def _place(self):
+        place = self._call(ROOT, "Service", "ReadAlias", GLib.Variant("(s)", ("default",)))[0]
+        if place == "/":
+            raise KeyringError("no-keyring")
+        return place
+
     def _find(self, provider):
         opened, locked = self._call(ROOT, "Service", "SearchItems",
                                     GLib.Variant("(a{ss})", (_attributes(provider),)))
@@ -99,9 +127,7 @@ class Keys:
         self._safe(self._set, provider, key)
 
     def _set(self, provider, key):
-        place = self._call(ROOT, "Service", "ReadAlias", GLib.Variant("(s)", ("default",)))[0]
-        if place == "/":
-            raise KeyringError("no-keyring")
+        place = self._place()
         self._unlock([place])
         about = {SERVICE + "Item.Label": GLib.Variant("s", f"Lychee assistant: {provider}"),
                  SERVICE + "Item.Attributes": GLib.Variant("a{ss}", _attributes(provider))}

@@ -44,3 +44,9 @@ Jeśli wymaga Node, Pit Crew zainstaluje go jednym kliknięciem. Niektóre pliki
 Rozszerzenie to program kogoś innego, dlatego jest odizolowane. Widzi tylko foldery, które wybierzesz, i korzysta z sieci tylko wtedy, gdy na to pozwolisz. Jego klucze są w pęku kluczy. Pit Crew pyta, zanim użyje rozszerzenia; **Zawsze pozwalaj na to w tej rozmowie** dotyczy wtedy jednej rzeczy, którą potrafi rozszerzenie, a nie wszystkich.
 
 Rozszerzenie z adresem internetowym działa na czyimś komputerze i tam trafia to, o co pyta Pit Crew. Dlatego dodawaj tylko rozszerzenia, którym ufasz.
+
+## W terminalu
+<!-- pages: terminal -->
+Pit Crew działa też w terminalu, a z innego komputera przez SSH: wpisz `pitcrew`. Rozmowy, model i rozszerzenia są takie same jak w oknie. `pitcrew -c` kontynuuje ostatnią rozmowę, a `pitcrew "twoje pytanie"` od razu o coś pyta. Na dole widać klawisze, których możesz użyć.
+
+Gdy Pit Crew prosi o pozwolenie, naciśnij **1**, aby pozwolić, **2**, aby zawsze pozwalać w tej rozmowie, albo **3**, aby odmówić. Przez SSH pęk kluczy może być zablokowany: wpisz wtedy jego hasło, zwykle to, którym się logujesz. Rozszerzenia dodaje się w oknie.

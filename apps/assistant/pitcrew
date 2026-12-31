@@ -1,0 +1,3 @@
+#!/bin/sh
+# Pit Crew in the terminal, also over SSH (apps/assistant/terminal.py)
+exec python3 /usr/share/lychee/apps/assistant/terminal.py "$@"

@@ -44,3 +44,9 @@ Node gerekiyorsa Pit Crew onu tek tıklamayla yükler. Bazı dosyalar yalnızca 
 Uzantı başka birinin programıdır, bu yüzden yalıtılmıştır. Yalnızca seçtiğiniz klasörleri görür ve ağı yalnızca izin verirseniz kullanır. Anahtarları anahtarlıktadır. Pit Crew bir uzantıyı kullanmadan önce sorar; **Bu konuşmada buna her zaman izin ver** o zaman uzantının yapabildiği tek bir şey için geçerlidir, hepsi için değil.
 
 Web adresi olan bir uzantı başka birinin bilgisayarında çalışır ve Pit Crew'un sordukları oraya gider. Bu yüzden yalnızca güvendiğiniz bir uzantıyı ekleyin.
+
+## Terminalde
+<!-- pages: terminal -->
+Pit Crew bir terminalde de çalışır, başka bir bilgisayardan da SSH ile: `pitcrew` yazın. Konuşmalar, model ve uzantılar penceredekiyle aynıdır. `pitcrew -c` son konuşmanıza devam eder, `pitcrew "sorunuz"` hemen bir şey sorar. Kullanabileceğiniz tuşlar altta yazar.
+
+Pit Crew izin istediğinde izin vermek için **1**, bu konuşmada her zaman izin vermek için **2**, reddetmek için **3** tuşuna basın. SSH ile anahtarlık kilitli olabilir: o zaman parolasını yazın, bu genellikle oturum açtığınız paroladır. Uzantılar pencerede eklenir.

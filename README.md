@@ -144,6 +144,8 @@ With **extensions** (MCP servers, as other assistants use them) it can do more, 
 
 An extension can also be a file (`.mcpb`, as for Claude Desktop). Double-click it in Files: Pit Crew shows who says to have made it and what it can do, asks for its settings, and installs Node when it needs that. A newer file takes the place of the old one and keeps your settings. It says so when a file is only for a Mac or Windows.
 
+It works **in the terminal** too, also from another computer over SSH: type `pitcrew`. A conversation from the window goes on there, and the other way round. It asks permission with one key: 1, 2 or 3. When the keyring of the Pi is locked, as over SSH, it asks for its password first.
+
 Pit Crew is still being made ([the plan](docs/backlog.md#the-ai-assistant)), but you can use it already. It needs a 64-bit system. Do you not want it? Leave it out in Setup, or remove it in Market.
 
 | A conversation | Key, model and folder |
@@ -154,9 +156,9 @@ Pit Crew is still being made ([the plan](docs/backlog.md#the-ai-assistant)), but
 |---|---|
 | ![Pit Crew: the extensions](docs/screenshots/pit-crew-extensions.png) | ![Pit Crew: one extension](docs/screenshots/pit-crew-extension.png) |
 
-| An extension from a file |
-|---|
-| ![Pit Crew: an extension file](docs/screenshots/pit-crew-file.png) |
+| An extension from a file | In the terminal |
+|---|---|
+| ![Pit Crew: an extension file](docs/screenshots/pit-crew-file.png) | ![Pit Crew in the terminal](docs/screenshots/pit-crew-terminal.png) |
 
 ### Settings
 

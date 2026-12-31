@@ -44,3 +44,9 @@ Is Node nodig, dan installeert Pit Crew dat met één klik. Sommige bestanden zi
 Een uitbreiding is een programma van iemand anders en wordt daarom afgeschermd. Ze ziet alleen de mappen die jij kiest, en gebruikt het netwerk alleen als jij dat toestaat. De sleutels staan in de sleutelbos. Pit Crew vraagt het eerst voordat het een uitbreiding gebruikt; **Dit in dit gesprek altijd toestaan** geldt dan voor één ding dat de uitbreiding kan, niet voor alles.
 
 Een uitbreiding met een webadres werkt op de computer van iemand anders, en wat Pit Crew vraagt gaat daarheen. Voeg dus alleen een uitbreiding toe die je vertrouwt.
+
+## In de terminal
+<!-- pages: terminal -->
+Pit Crew werkt ook in een terminal, en vanaf een andere computer via SSH: typ `pitcrew`. De gesprekken, het model en de uitbreidingen zijn dezelfde als in het venster. `pitcrew -c` gaat verder met je laatste gesprek, en `pitcrew "je vraag"` stelt meteen een vraag. Onderaan staan de toetsen die je kunt gebruiken.
+
+Vraagt Pit Crew om toestemming, druk dan op **1** om het toe te staan, **2** om het in dit gesprek altijd toe te staan of **3** om te weigeren. Via SSH kan de sleutelbos op slot zitten: typ dan het wachtwoord ervan, meestal dat waarmee je inlogt. Uitbreidingen voeg je toe in het venster.

@@ -13,37 +13,9 @@ import fence
 from extensions import ExtensionError
 from filewindow import FileWindow
 from lychee_app import _, run_helper
+from texts import extension_text
 from web import WebError
 from words import shown
-
-
-def problem_text(code, detail=""):
-    """What is wrong with an extension, in words; None for another kind of problem."""
-    return {
-        "ext-empty": _("Type a command or a web address first."),
-        "ext-unclear": _("Pit Crew does not understand this. Give a command, a web address or a piece of settings (JSON)."),
-        "ext-more": _("There is more than one extension in this text. Add them one at a time."),
-        "ext-program": _("The program %s is not on this Pi. Install it first.") % shown(detail),
-        "ext-key": _("Fill in %s first.") % shown(detail),
-        "ext-network": _("The package passt is not installed. Without it an extension cannot use the network."),
-        "ext-inside": _("The program of this extension is in the folder of Pit Crew, so Pit Crew could change it. Move it to another folder."),
-        "ext-ended": _("The extension stopped by itself."),
-        "ext-late": _("The extension does not answer."),
-        "web-address": _("This web address cannot be used."),
-        "web-open": _("This address begins with http, so others could read along. On the internet it must begin with https."),
-        "web-none": _("The address cannot be reached. Check the address and your internet connection."),
-        "web-key": _("The website does not accept the key, or it wants you to sign in there. Pit Crew cannot do that yet."),
-        "web-other": _("This address does not answer as an extension."),
-        "mcpb-broken": _("This file cannot be read as an extension. Download it again."),
-        "mcpb-large": _("This file is too large."),
-        "mcpb-platform": _("This extension is only for %s, so it does not work on a Pi.") % shown(detail),
-        "mcpb-other": _("The program in this file is made for another kind of computer."),
-        "mcpb-secret": _("This extension puts a key where other programs can read it, so Pit Crew does not start it."),
-        "mcpb-space": _("There is not enough space for this extension."),
-        "mcpb-version": _("This extension needs %s, and this Pi has another version.") % shown(detail),
-        "mcpb-gone": _("The files of this extension are gone. Add it again."),
-        "mcpb-number": _("This number cannot be used: %s") % shown(detail),
-    }.get(code)
 
 
 PROGRAMS = {"nodejs": "Node", "python3-venv": "Python venv"}      # what a file can need: package and name
@@ -159,7 +131,7 @@ class Addons(QObject):
         try:
             found = extensions.understand(text)
         except (ExtensionError, WebError) as error:
-            self.crew.failed.emit(problem_text(str(error), error.detail))
+            self.crew.failed.emit(extension_text(str(error), error.detail))
             return
         web = "url" in found
         self._typed = {k: v for k, v in found["values"].items() if extensions._allowed(k, web)}
@@ -417,7 +389,7 @@ class Addons(QObject):
             if value and value.isascii() and value.isprintable() or value and "url" not in one and "\0" not in value:
                 values[key] = value
             elif value:
-                crew.failed.emit(problem_text("web-key"))
+                crew.failed.emit(extension_text("web-key"))
                 return
         had = old["keys"] if old else []
         one["keys"] = [k for k in one["keys"] if k in values or k in had]      # an empty field does not count
@@ -475,7 +447,7 @@ class Addons(QObject):
         """Are the settings of a file filled in? Else it says which one is not."""
         draft, had = self._draft, old["keys"] if old else []
         if self._about.get("gone"):
-            self.crew.failed.emit(problem_text("mcpb-gone"))
+            self.crew.failed.emit(extension_text("mcpb-gone"))
             return False
         for f in self._about["fields"]:
             key = f["key"]
@@ -487,7 +459,7 @@ class Addons(QObject):
             elif f["type"] == "number" and not bundle.number(f, value):
                 wrong = "mcpb-number"
             if wrong:
-                self.crew.failed.emit(problem_text(wrong, f["title"]))
+                self.crew.failed.emit(extension_text(wrong, f["title"]))
                 return False
             if not f["secret"]:
                 draft["settings"][key] = value

@@ -44,3 +44,9 @@ Ak potrebuje Node, Pit Crew ho nainštaluje jedným kliknutím. Niektoré súbor
 Rozšírenie je program niekoho iného, preto je oddelené. Vidí len priečinky, ktoré vyberiete, a sieť používa, len keď to povolíte. Jeho kľúče sú vo zväzku kľúčov. Pit Crew sa opýta, skôr než rozšírenie použije; **Vždy povoliť v tomto rozhovore** potom platí pre jednu vec, ktorú rozšírenie vie, nie pre všetky.
 
 Rozšírenie s webovou adresou beží na počítači niekoho iného a čo sa Pit Crew pýta, ide tam. Pridávajte preto len rozšírenie, ktorému dôverujete.
+
+## V termináli
+<!-- pages: terminal -->
+Pit Crew funguje aj v termináli a z iného počítača cez SSH: napíšte `pitcrew`. Rozhovory, model a rozšírenia sú rovnaké ako v okne. `pitcrew -c` pokračuje v poslednom rozhovore a `pitcrew "vaša otázka"` sa hneď na niečo opýta. Dole sú klávesy, ktoré môžete použiť.
+
+Keď Pit Crew žiada o povolenie, stlačte **1** na povolenie, **2** na trvalé povolenie v tomto rozhovore alebo **3** na odmietnutie. Cez SSH môže byť zväzok kľúčov zamknutý: vtedy zadajte jeho heslo, zvyčajne to, ktorým sa prihlasujete. Rozšírenia sa pridávajú v okne.

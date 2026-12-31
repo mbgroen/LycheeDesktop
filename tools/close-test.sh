@@ -11,7 +11,7 @@ set -euo pipefail
 there="$(pi 'mktemp -d /tmp/lychee-close.XXXXXX')"
 trap 'pi "rm -rf $there"' EXIT
 rsync -az -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/apps" "$REPO_DIR/shell" "$REPO_DIR/themes" "$REPO_DIR/branding" "$TOOLS_DIR"/close/*.py "$PI:$there/"
-pi "bash -s" "$there" "$@" <<'REMOTE'
+pi "bash -s" "$there" "$@" <<'REMOTE' | { bad=0; while IFS= read -r line; do echo "$line"; case "$line" in FAIL*) bad=1 ;; esac; done; exit $bad; }
 there=$1; shift
 one() (          # one <app> <seconds>: a HOME and a D-Bus of its own
     export HOME=$(mktemp -d $there/home.XXXX) XDG_RUNTIME_DIR=$(mktemp -d $there/run.XXXX) QT_QPA_PLATFORM=offscreen LYCHEE_TEST=1
