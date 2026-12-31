@@ -354,6 +354,20 @@ class Theme(Design):
 
 # ---- starting an app ----------------------------------------------------------
 
+def keep_latin_i():
+    """In Turkish and Azerbaijani the capital of i is İ. PySide builds the name
+    "setInterval" with the rule of the locale and then no longer finds it:
+    QTimer(interval=…) fails and the app does not start. So letters follow
+    C.UTF-8 there; texts, dates and numbers stay in the language."""
+    everything = os.environ.get("LC_ALL", "")
+    ctype = everything or os.environ.get("LC_CTYPE") or os.environ.get("LANG", "")
+    if ctype[:3] not in ("tr_", "az_"):
+        return
+    if everything:                       # it would win over LC_CTYPE
+        os.environ["LANG"] = os.environ.pop("LC_ALL")
+    os.environ["LC_CTYPE"] = "C.UTF-8"
+
+
 def make_app(name, desktop_id, icon):
     """The application object, with its name, icon and translations."""
     os.environ.setdefault("QT_QUICK_CONTROLS_STYLE", "Basic")
@@ -364,6 +378,7 @@ def make_app(name, desktop_id, icon):
     full.setGreenBufferSize(8)
     full.setBlueBufferSize(8)
     QSurfaceFormat.setDefaultFormat(full)
+    keep_latin_i()
     app = QGuiApplication(sys.argv)
     app.setApplicationName(name)
     app.setDesktopFileName(desktop_id)
