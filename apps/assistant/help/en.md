@@ -26,3 +26,15 @@ A free model is sometimes busy or slow; then choose another one. Some only work 
 ## What it can see
 <!-- pages: setup -->
 Pit Crew only sees the files in the folder you choose, not your other files, and it has no internet itself. What it reads is sent to the provider. So keep passwords and private things of others out of that folder, and keep a copy of files you cannot miss.
+
+## Adding an extension
+<!-- pages: extensions -->
+An extension gives Pit Crew something new it can do. Click **Add an extension** and paste what its website gives for other assistants: a command, a web address or a piece of settings. Fill in its key if it needs one, choose what it may do and click **Check and add**. Pit Crew starts it once and shows what it can do. If that fails, nothing is kept.
+
+The switch turns it on and off. Click an extension to change or remove it. Some need a program first: for a command that begins with `npx`, install the package `npm`.
+
+## What an extension may do
+<!-- pages: extensions -->
+An extension is a program of someone else, so it is shut in. It only sees the folders you choose, and only uses the network when you allow it. Its keys are in the keyring. Pit Crew asks before it uses an extension; **Always allow this in this conversation** then counts for one thing the extension can do, not for all of them.
+
+An extension with a web address works on the computer of someone else, and what Pit Crew asks goes there. So only add an extension that you trust.

@@ -1,7 +1,7 @@
 """Pit Crew with a pretend engine and keyring: for the pictures of the documentation
 (tools/docs-shots.sh, tools/look.sh) and tools/assistant-window-test.sh. No goose, key or network.
 
-    python3 pretend.py <lychee folder> [chat|ask|new|setup|key]
+    python3 pretend.py <lychee folder> [chat|ask|new|setup|key|extensions|extension]
 """
 import sys
 import time
@@ -45,8 +45,9 @@ class Keys:
 
 class Engine:
     fault = None
+    lame = {}
 
-    def __init__(self, folder, provider, model, key, tell, url=None):
+    def __init__(self, folder, provider, model, key, tell, url=None, addons=(), secret=None):
         self.tell = tell
 
     def start(self):
@@ -92,7 +93,15 @@ def make():
     assistant.Keys = Keys
     assistant.gate.models = lambda provider, key, url=None: [("z-ai/glm-5.3:free", "Z.ai: GLM 5.3"), ("test:free", "Example: small model")]
     assistant.Crew.engine_class = Engine
-    return assistant.Crew()
+    crew = assistant.Crew()
+    base = {"on": True, "network": False, "work": False, "keys": [], "folders": [], "tools": []}
+    crew.addons.all = [
+        {**base, "id": "memory", "name": "Memory", "command": ["npx", "-y", "@modelcontextprotocol/server-memory"], "network": True},
+        {**base, "id": "recipes", "name": "Recipes", "command": ["python3", str(assistant.Path.home() / "Extensions/recipes/server.py")], "keys": ["RECIPES_KEY"],
+         "folders": [{"path": str(assistant.Path.home() / "Extensions/recipes"), "write": False}, {"path": str(assistant.Path.home() / "Documents/Cooking"), "write": True}],
+         "tools": [{"name": "find_recipe", "about": "Find a recipe by its name or by what is in it"}, {"name": "save_recipe", "about": "Keep a new recipe"}]},
+        {**base, "id": "weather", "name": "Weather", "url": "https://weather.example.com/mcp", "on": False}]
+    return crew
 
 
 if __name__ == "__main__":
@@ -103,7 +112,9 @@ if __name__ == "__main__":
         engine, crew = load(app, qml, context), context["crew"]
         if show in ("chat", "ask"):
             QTimer.singleShot(1500, lambda: crew.open("0"))
-        engine.rootObjects()[0].setProperty("choosing", show == "setup")
+        engine.rootObjects()[0].setProperty("chosen", "setup" if show == "setup" else "extensions" if show.startswith("extension") else "")
+        if show == "extension":
+            crew.addons.edit("recipes")
         return engine
 
     assistant.load_window = load_and_show

@@ -128,11 +128,17 @@ An assistant that can also do things for you: it answers questions, and in a fol
 
 It works with a model on the internet, with a key that you make yourself. [OpenRouter](https://openrouter.ai/) is free, with an account but without a subscription (about 50 questions a day at the end of 2026; only free models are used). With Anthropic and OpenAI you pay for what you use. The key goes in the keyring of the Pi. What the assistant reads is sent to the provider you chose.
 
+With **extensions** (MCP servers, as other assistants use them) it can do more, such as looking in your notes or on a website. You paste a command, a web address or the settings a website gives, choose which folders it may see and whether it may use the network, and Pit Crew tries it before it is added. Each extension is shut in on its own, and its keys go in the keyring too.
+
 Pit Crew is still being made ([the plan](docs/backlog.md#the-ai-assistant)), so it is not in Market yet. It shows in Compass once its engine is installed: `sudo apt install lychee-goose`.
 
 | A conversation | Key, model and folder |
 |---|---|
 | ![Pit Crew](docs/screenshots/pit-crew.png) | ![Pit Crew: key, model and folder](docs/screenshots/pit-crew-setup.png) |
+
+| The extensions | What an extension may do |
+|---|---|
+| ![Pit Crew: the extensions](docs/screenshots/pit-crew-extensions.png) | ![Pit Crew: one extension](docs/screenshots/pit-crew-extension.png) |
 
 ### Settings
 

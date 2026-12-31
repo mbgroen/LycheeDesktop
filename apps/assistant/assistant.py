@@ -25,6 +25,7 @@ from PySide6.QtCore import (QAbstractListModel, QByteArray, QLocale, QModelIndex
                             Property, Signal, Slot)
 from PySide6.QtGui import QColor, QGuiApplication, QPalette   # noqa: E402
 
+import addons   # noqa: E402
 import fence   # noqa: E402
 import gate   # noqa: E402
 from engine import Engine, EngineError, state_folder   # noqa: E402
@@ -63,7 +64,7 @@ def problem_text(code, detail=""):
         "folder-closed": _("You may not write in this folder. Choose another one."),
         "folder-system": _("This folder belongs to the system. Choose one in your home folder or on a drive."),
         "folder-hidden": _("This is a hidden folder, with settings of programs. Choose another one."),
-    }.get(code)
+    }.get(code) or addons.problem_text(code, detail)
     if text is None:
         return _("It did not work: %s") % (detail or code)
     return text
@@ -148,7 +149,7 @@ class Talk(QAbstractListModel):
                          if isinstance(c, dict) and isinstance(c.get("content"), dict) and c["content"].get("text"))
         n = next((i for i in range(len(self.rows) - 1, -1, -1) if self.rows[i].get("id") == event["id"]), None)
         if n is None:
-            what, detail = described(event.get("tool", ""), event.get("title", ""), event.get("input"))
+            what, detail = described(event.get("tool", ""), event.get("title", ""), event.get("input"), self.names())
             self.add("tool", shown(said[:LONGEST_SHOWN]), id=event["id"], title=what, detail=detail, state=event.get("status") or "pending")
             return
         values = {"state": event["status"]} if event.get("status") else {}
@@ -157,8 +158,9 @@ class Talk(QAbstractListModel):
         self.change(n, **values)
 
 
-def described(tool, title, values):
-    """What a tool does, in a few words, and exactly (the command, the text of the file)."""
+def described(tool, title, values, names=None):
+    """What a tool does, in a few words, and exactly (the command, the text of the file).
+    names: of the extensions, {id: name}."""
     values = values if isinstance(values, dict) else {}
     path = shown(str(values.get("path") or values.get("source") or ""))
     if tool == "shell":
@@ -172,7 +174,12 @@ def described(tool, title, values):
         return _("Look at the files in the folder"), path
     if tool == "read_image":
         return _("Look at the picture %s") % path, ""
-    return _("Use %s") % shown(tool or title), shown(json.dumps(values, ensure_ascii=False, indent=2)) if values else ""
+    addon, between, name = tool.partition("__")
+    if between and names and addon in names:
+        what = _("Use %1 of the extension %2").replace("%1", shown(name)).replace("%2", shown(names[addon]))
+    else:
+        what = _("Use %s") % shown(tool or title)
+    return what, shown(json.dumps(values, ensure_ascii=False, indent=2)) if values else ""
 
 
 class Crew(QObject):
@@ -183,12 +190,15 @@ class Crew(QObject):
     _event = Signal(object, object)    # from the threads
     _ready = Signal(object, object, object)
 
+    words_for = staticmethod(problem_text)
     engine_class = Engine              # a test gives another
     url = None
 
     def __init__(self):
         super().__init__()
         self.talk = Talk(self)
+        self._addons = addons.Addons(self, state_folder())
+        self.talk.names = self._addons.names
         self._engine = None
         self._chats, self._current = [], ""
         self._firsts = Path(state_folder()) / "titles.json"      # the first question, where goose makes no title
@@ -286,6 +296,7 @@ class Crew(QObject):
             self.changed.emit()
             return
         provider, model, folder = self._provider, self._model.get(self._provider), self._folder
+        on = self._addons.active()
 
         def work():
             if old:
@@ -303,7 +314,8 @@ class Crew(QObject):
             if folder == os.path.join(documents(), "Pit Crew"):
                 os.makedirs(folder, exist_ok=True)
             holder = [None]
-            engine = holder[0] = self.engine_class(folder, provider, chosen, lambda: Keys().get(provider), self._tell(holder), url=self.url)
+            engine = holder[0] = self.engine_class(folder, provider, chosen, lambda: Keys().get(provider), self._tell(holder), url=self.url,
+                                                   addons=on, secret=lambda name: Keys().get(name))
             engine.start()
             return engine, models, chosen, engine.sessions()
 
@@ -328,6 +340,33 @@ class Crew(QObject):
         current = self._current
         self._save()
         self._begin(lambda: self.open(current) if current else None)
+
+    # ---- for the page Extensions (addons.py) ---------------------------------------------
+
+    @staticmethod
+    def ring():
+        return Keys()
+
+    def work_folder(self):
+        return self._folder
+
+    def occupy(self, busy, work, done):
+        self._do(busy, work, done)
+
+    def free(self):
+        self._busy = ""
+        self.changed.emit()
+
+    def later(self, work):
+        self._work.put((work, lambda *_: None))
+
+    def told(self, text):
+        self.done.emit(text)
+
+    def renew(self):
+        """Other extensions: goose starts again, and the open conversation goes on with them."""
+        if self._engine:
+            self._again()
 
     # ---- conversations ------------------------------------------------------------------
 
@@ -392,6 +431,8 @@ class Crew(QObject):
             if error:
                 self._current = ""
                 self.failed.emit(problem_text(*error))
+            else:
+                self._addons.told(engine.lame)
             self.changed.emit()
         self._do("opening", lambda: engine.load(chat), opened)
 
@@ -433,6 +474,7 @@ class Crew(QObject):
                 return self._answered(None, error)
             fresh, self._current = not self._current, value
             if fresh:
+                self._addons.told(engine.lame)
                 self._titles(**{value: text.strip().split("\n")[0][:60]})
                 self._list([{"sessionId": value, "title": None, "updatedAt": datetime.now().astimezone().isoformat()}]
                            + [{"sessionId": c["id"], "title": c["title"], "when": c["when"]} for c in self._chats])
@@ -513,7 +555,7 @@ class Crew(QObject):
             if event["tool"] in self._always and self._busy == "answering":
                 self._answer(event["id"], True)
             else:
-                what, detail = described(event["tool"], event["title"], event["input"])
+                what, detail = described(event["tool"], event["title"], event["input"], self._addons.names())
                 self._asks.append({"id": event["id"], "tool": event["tool"], "what": what, "detail": detail})
                 self.changed.emit()
         elif kind == "stopped" and self._busy == "":
@@ -658,6 +700,7 @@ class Crew(QObject):
         if engine:
             engine.stop()
 
+    addons = Property(QObject, lambda self: self._addons, constant=True)
     model = Property(QObject, lambda self: self.talk, constant=True)
     chats = Property("QVariantList", lambda self: self._chats, notify=titled)
     current = Property(str, lambda self: self._current, notify=changed)

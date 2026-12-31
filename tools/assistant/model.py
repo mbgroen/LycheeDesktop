@@ -75,9 +75,9 @@ class Handler(BaseHTTPRequestHandler):
         run, said = wanted(body["messages"])
         tool = None
         if run and names:
-            ending = {"RUN": "shell", "WRITE": "write", "CALL": "lan"}[run[0]]
+            ending = {"RUN": "shell", "WRITE": "write", "CALL": (run[1].split(" ")[0] if run[0] == "CALL" else "") or "lan"}[run[0]]
             tool = next(n for n in names if n.endswith(ending))
-            values = json.dumps({"RUN": {"command": run[1]}, "WRITE": {"path": run[1], "content": "written"}, "CALL": {}}[run[0]])
+            values = json.dumps({"RUN": {"command": run[1]}, "WRITE": {"path": run[1], "content": "written"}, "CALL": json.loads(run[1].partition(" ")[2] or "{}") if run[0] == "CALL" else {}}[run[0]])
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
         self.end_headers()

@@ -7,7 +7,7 @@ if [ ! -x $goose ]; then
     if [ ! -x $goose ]; then
         mkdir -p $cache
         curl -fsSL -o $cache/goose.tar.bz2 "$(value url)" && echo "$(value sha256)  $cache/goose.tar.bz2" | sha256sum -c --quiet >&2 \
-            && tar xjf $cache/goose.tar.bz2 -C $cache goose && rm $cache/goose.tar.bz2 || { echo "goose could not be fetched" >&2; exit 1; }
+            && tar xjf $cache/goose.tar.bz2 -C $cache ./goose && rm $cache/goose.tar.bz2 || { echo "goose could not be fetched" >&2; exit 1; }
     fi
 fi
 echo $goose
