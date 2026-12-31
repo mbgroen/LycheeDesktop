@@ -1,5 +1,5 @@
 """Run as root by tools/drives-test.sh: python3 test.py <folder with udisks.py>"""
-import os, subprocess, sys, tempfile
+import os, subprocess, sys, tempfile, time
 os.environ["XDG_RUNTIME_DIR"] = tempfile.mkdtemp()
 sys.path.insert(0, sys.argv[1])
 import udisks
@@ -31,6 +31,10 @@ image.truncate(300 * 1000 ** 2)
 loop = sh("losetup", "-P", "-f", "--show", image.name)
 os.environ["LYCHEE_DRIVES_TEST"] = loop
 mine = lambda: next((d for d in u.drives() if d["device"] == loop), None)
+for _n in range(50):                 # UDisks has to notice it first
+    if mine():
+        break
+    time.sleep(0.1)
 try:
     sh("udevadm", "settle")
     check("the empty test drive is listed", mine() is not None)

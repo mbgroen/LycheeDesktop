@@ -78,7 +78,7 @@ A feature is not finished until its documentation is, in the same pull request:
   A piece of a page with a name of its own (Firewall) is under `parts` there, with a `PartHeading { part: "…" }` in the page; `--firewall` and searches go to it.
 - Themes: the built-in ones are only in `themes/themes.json`; `apps/common/themes.py` reads and checks
   them (also as a command, as root for the login screen). The theme file is described in `docs/themes.md`.
-- Translations: `<part>/i18n/<language>.json` (13 languages, `nl` is the example). Every new text goes into all of them:
+- Translations: `<part>/i18n/<language>.json` (19 languages, `nl` is the example). Every new text goes into all of them:
   add it at the end, keep the order, and translate the help of the app too (`apps/<app>/help/<language>.md`).
   Check with `python3 tools/i18n-check.py` (must say 0 missing, unused and wrong).
 
@@ -93,7 +93,7 @@ A feature is not finished until its documentation is, in the same pull request:
   prints only errors and the picture's path (in `shots/`, not committed).
 - `tools/look.sh [part…]` pictures almost every screen at once off-screen (light, dark, large letters, German, small screen; `shots/look/sheet.png`)
   and prints the QML warnings; `tools/measure.sh [commit]` compares fluidity, rest and memory with `develop` on the graphics chip of the Pi.
-- `tools/drives-test.sh` tests ejecting, renaming and formatting with the real UDisks on a file that acts as a drive, in a container on this
+- `tools/drives-test.sh [test|check|crypt|image|parts]` tests ejecting, renaming, formatting, checking, repairing, encrypting, writing images and partitions with the real UDisks on a file that acts as a drive, in a container on this
   Mac (Docker must run; `… real` on the Pi, `… disk <model> <GB>` erases a real, empty USB disk there; sudo: Terminal tab); `tools/drives-pages-test.sh` uses the app Drives with pretend disks, off-screen.
 - `tools/copy-test.sh` tests copying the system on files that act as disks, in a container on this Mac (Docker must run); `… real` on the Pi, `… disk <model>` really copies the Pi to a USB disk and erases that (sudo: Terminal tab). `tools/boot-pages-test.sh` clicks through the app Backup
   and Settings → Startup and speed and Advanced with a pretend sudo; `tools/bootconfig-test.py` tests config.txt on this Mac.
@@ -120,7 +120,7 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/airplay-titles-test.sh [part]` tests the titles on an AirPlay receiver (`session/lychee_airplay_titles.py`) and `lychee-airplay` in containers on this Mac
   with pretend receivers, and that their volume is never louder than chosen (`volume`, `stubborn`, `yamaha`; Docker must run; three minutes); `… long 3600`: an hour. A gap at a moment that Docker stood still (it says so) is not ours.
 - `tools/airplay-real-test.sh <name.local>` tests the volume with a real Yamaha, in silence and never above 27 of 161 (the user's limit: below 30); it stops what plays, so ask first.
-- `tools/camera-test.sh [part…]` uses Camera Studio off-screen with a pretend camera (20 seconds; `ON=docker`: all but `sound`); `tools/camera-measure.sh` measures recording on the Pi
+- `tools/camera-test.sh [part…]` uses Camera Studio off-screen with a pretend camera (`flat`: a camera module, `pi_camera.py`; 20 seconds; `ON=docker`: all but `sound`); `tools/camera-measure.sh` measures recording on the Pi
   (a minute, one after another: run nothing else there). `tools/camera-real-test.sh` uses the real USB camera in the Pi (a minute, only numbers; close the app there first). Videos are written by GStreamer, never by Qt's recorder (too heavy for a Pi).
 - `tools/market-test.sh` uses Market with the keyboard and a screen reader, off-screen; installing is only noted (half a minute).
 - `tools/market-file-test.sh` tests installing a .deb with the real apt and sudo in a container on this Mac (Docker must run; seconds, no password); `… page` uses the page *From a file*
@@ -152,7 +152,7 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/app-icons-test.sh` installs a pretend app while the shell runs, off-screen on the Pi: its icon must show at once.
 - `tools/terminal-test.py` tests the colours of the Terminal and the Chromium look of a new profile (this Mac); `tools/look.sh fc…` pictures Files, Chromium and the Terminal.
 - `tools/keys-test.sh` tests the media keys and touchpad settings off-screen (`ON=docker`: also the key bindings, with `wtype`).
-- `tools/windows-test.sh [snap|desktop]` tests the shortcuts for windows (halves, quarters, Show the desktop) off-screen, the same on labwc 0.8.3 (`ON=docker`) and 0.20 (the Pi, which borrows `wtype` from the container: Docker must run).
+- `tools/windows-test.sh [snap|desktop|resize|resize-app]` tests the shortcuts for windows (halves, quarters, Show the desktop) and pulling at their edges off-screen, the same on labwc 0.8.3 (`ON=docker`) and 0.20 (the Pi, which borrows `wtype` from the container: Docker must run).
 - `tools/formats-test.sh` pictures the clock (24/12 hours) and first day of the week everywhere, off-screen.
 - `tools/login-test.sh [setup]` uses the login screen (one, three and many people, light and dark) and Setup off-screen, with pretend
   keys and clicks (a minute; pictures in `shots/login/`). Both and the lock screen in `tools/look.sh`: `setup-small`, `de-login-small-big`, `lock-hc`…

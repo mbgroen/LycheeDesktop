@@ -18,6 +18,7 @@ F = QVideoFrameFormat.PixelFormat
 RAW = {F.Format_YUYV: ("YUY2", lambda w: [w * 2]), F.Format_UYVY: ("UYVY", lambda w: [w * 2]),
        F.Format_NV12: ("NV12", lambda w: [w, w]), F.Format_YUV420P: ("I420", lambda w: [w, w // 2, w // 2]),
        F.Format_BGRX8888: ("BGRx", lambda w: [w * 4])}
+BT709 = QVideoFrameFormat.ColorSpace.ColorSpace_BT709
 # Plain 4:2:0 with the usual colours: many webcams send 4:2:2, and a phone does not play that
 ENCODE = ("videoconvert n-threads=2 ! video/x-raw,format=I420,colorimetry=bt709 ! queue ! "
           "x264enc speed-preset={} pass=qual quantizer=23 key-int-max=60 ! video/x-h264,stream-format=avc,alignment=au ! mux. ")
@@ -35,7 +36,8 @@ def describe(frame):
                 return f"image/jpeg,width={width},height={height},framerate=0/1", bytes(frame.bits(0))
             name, lines = RAW[kind]
             if width % 4 == 0 and [frame.bytesPerLine(p) for p in parts] == lines(width):
-                return f"video/x-raw,format={name},width={width},height={height},framerate=0/1", b"".join(bytes(frame.bits(p)) for p in parts)
+                colours = ",colorimetry=bt709" if name == "I420" and frame.surfaceFormat().colorSpace() == BT709 else ""
+                return f"video/x-raw,format={name},width={width},height={height},framerate=0/1{colours}", b"".join(bytes(frame.bits(p)) for p in parts)
         finally:
             frame.unmap()
     image = frame.toImage().convertToFormat(QImage.Format.Format_RGB32)

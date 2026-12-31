@@ -13,23 +13,37 @@ SettingsPage {
     readonly property bool working: drives.busy.id !== undefined
     readonly property string doing: mine && drives.busy.id === disk.id ? drives.busy.what : ""
     property bool formatting: false      // the form is open
+    readonly property bool imaging: mine && drives.image.id === disk.id      // an image is chosen for this drive
+    property bool parting: false         // the card with the partitions is open
+    readonly property bool asking: formatting || imaging || parting
     property string fstype: "exfat"
     property string renaming: ""         // the partition whose name is being changed
+    property bool encrypting: false      // the new file system gets a password
+    property string unlocking: ""        // the encrypted partition whose password is asked
+    property string repairing: ""        // the partition that is asked about: repair it?
     property bool details: false
+    readonly property var found: mine && drives.checked.id === disk.id ? drives.checked.parts : []    // by the last check
     readonly property var main: disk.parts.filter(p => p.main)
     // One thing on it: its name and room are at the top, so it needs no line of its own
     readonly property bool single: main.length === 1 && !main[0].locked && main[0].fstype !== ""
     readonly property var only: single ? main[0] : ({ name: "", path: "" })
 
+    readonly property string onIt: {
+        const on = disk.parts.map(p => p.name + " (" + p.size + ")").join(", ");
+        return on ? qsTr("On it now: %1.").arg(on) + " " : "";
+    }
+
     // Another drive, also one that takes the place of this one: nothing stays open
     readonly property string which: disk.device + disk.id
-    onWhichChanged: { formatting = false; renaming = ""; details = false; contentY = 0; }
+    onWhichChanged: { formatting = false; parting = false; renaming = ""; unlocking = ""; repairing = ""; details = false; contentY = 0; }
 
     Connections {
         target: drives
         function onDone(what, _text) {
             if (what === "format") page.formatting = false;
             if (what === "rename") page.renaming = "";
+            if (what === "unlock") page.unlocking = "";
+            if (what === "repair") { page.repairing = ""; checkButton.forceActiveFocus(); }
         }
     }
 
@@ -81,7 +95,7 @@ SettingsPage {
             width: parent.width
             spacing: 8
             opacity: page.working ? 0.5 : 1
-            readonly property bool forOne: page.single && !page.formatting && page.renaming === "" && page.only.path !== ""
+            readonly property bool forOne: page.single && !page.asking && page.renaming === "" && page.only.path !== ""
             Btn {
                 objectName: "open"
                 visible: buttons.forOne
@@ -98,14 +112,52 @@ SettingsPage {
                 Accessible.name: label + " " + page.only.name
                 onClicked: if (!page.working) rows.itemAt(0).startRename()
             }
+            Btn {
+                objectName: "lock"
+                visible: buttons.forOne && page.only.canLock === true
+                label: qsTr("Lock")
+                Accessible.name: label + " " + page.only.name
+                onClicked: if (!page.working) drives.lock(page.disk.id, page.only.path)
+            }
             Btn { objectName: "eject"; visible: page.disk.internal !== true; label: qsTr("Eject"); onClicked: if (!page.working) drives.eject(page.disk.id) }
+            Btn {
+                id: checkButton
+                objectName: "check"
+                visible: !page.asking && page.disk.parts.some(p => p.path !== "")
+                label: qsTr("Check")
+                onClicked: if (!page.working) { page.renaming = ""; page.unlocking = ""; page.repairing = ""; drives.check(page.disk.id); }
+            }
+            Btn {
+                id: imageButton
+                objectName: "image"
+                visible: !page.disk.readOnly && !page.asking && page.disk.internal !== true
+                label: qsTr("Write an image…")
+                onClicked: if (!page.working) {
+                    page.renaming = ""; page.unlocking = ""; page.repairing = "";
+                    drives.chooseImage(page.disk.id);
+                }
+            }
+            Btn {
+                id: partsButton
+                objectName: "partitions"
+                visible: !page.disk.readOnly && !page.asking
+                label: qsTr("Partitions…")
+                onClicked: if (!page.working) {
+                    page.renaming = ""; page.unlocking = ""; page.repairing = "";
+                    page.parting = true;
+                    Qt.callLater(partitions.start);
+                }
+            }
             Btn {
                 id: formatButton
                 objectName: "format"
-                visible: !page.disk.readOnly && !page.formatting && drives.formats.length > 0
+                visible: !page.disk.readOnly && !page.asking && drives.formats.length > 0
                 label: qsTr("Format…")
                 onClicked: if (!page.working) {
                     page.renaming = "";
+                    page.repairing = "";
+                    page.unlocking = "";
+                    page.encrypting = false;
                     page.fstype = drives.formats[0];
                     newName.text = "";
                     page.formatting = true;
@@ -118,11 +170,198 @@ SettingsPage {
     Small {
         topPadding: 6; bottomPadding: 12
         text: page.doing === "format" ? qsTr("Formatting…")
+            : page.doing === "write" ? qsTr("Do not take the drive out.")
+            : page.doing === "look" ? qsTr("Looking how much room the files need…")
+            : page.doing === "add" ? qsTr("Making the partition…")
+            : page.doing === "remove" ? qsTr("Removing the partition…")
+            : page.doing === "resize" ? qsTr("Changing the size… Do not take the drive out. This can take many minutes.")
+            : page.doing === "check" ? qsTr("Checking… The drive is closed for a moment, and nothing on it changes. A large drive can take many minutes.")
+            : page.doing === "unlock" ? qsTr("Opening the drive… This takes a few seconds.")
+            : page.doing === "repair" ? qsTr("Repairing… Do not take the drive out.")
             : page.doing === "eject" ? qsTr("Writing the last files…")
             : page.disk.internal ? qsTr("This disk is built into the Pi. Formatting it erases everything on it, also another system such as Windows. You may be asked for your password.")
             : page.mine ? qsTr("Eject a drive before you take it out, so everything is written to it.")
             : page.disk.system ? qsTr("The Pi runs from this disk, so here you can only look at it.")
             : qsTr("This disk is built in or in use by the system, so here you can only look at it.")
+    }
+
+    // ---- an image: first the file is looked at, then the question, then writing -----
+    Item {
+        visible: page.doing === "read" || page.imaging
+        width: parent.width
+        height: visible ? imageForm.implicitHeight + 46 : 0
+        Rectangle {
+            width: parent.width
+            height: imageForm.implicitHeight + 32
+            radius: theme.radiusCard
+            color: theme.subtle
+            border.color: theme.line
+            Column {
+                id: imageForm
+                x: 16; y: 16
+                width: parent.width - 32
+                spacing: 12
+                readonly property bool moving: page.doing === "read" || page.doing === "write"
+                readonly property real part: drives.progress.part ?? 0
+                function close() { drives.forgetImage(); imageButton.forceActiveFocus(); }
+                Keys.onEscapePressed: if (!page.working) close()
+                Text {
+                    objectName: "imageName"
+                    visible: page.imaging
+                    width: parent.width; wrapMode: Text.WrapAnywhere
+                    text: page.imaging ? drives.image.name + " (" + drives.image.size + ")" : ""
+                    font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.ink
+                    Accessible.role: Accessible.StaticText
+                    Accessible.name: text
+                }
+                Small { visible: page.imaging && !imageForm.moving; text: qsTr("An image is a copy of a whole card, such as a system for a Raspberry Pi. It takes the place of everything on the drive.") }
+                Text {
+                    visible: page.imaging && !imageForm.moving
+                    width: parent.width; wrapMode: Text.WordWrap
+                    text: qsTr("Erase %1?").arg(page.disk.full + " (" + page.disk.size + ")")
+                    font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.ink
+                    Accessible.role: Accessible.StaticText
+                    Accessible.name: text
+                }
+                Small {
+                    visible: page.imaging && !imageForm.moving
+                    text: page.onIt + qsTr("Everything on this drive is lost and cannot be brought back.") + " " + qsTr("You are asked for your password.")
+                }
+                Text {
+                    objectName: "step"
+                    visible: imageForm.moving
+                    text: (drives.progress.step === "write" ? qsTr("Writing…")
+                         : drives.progress.step === "compare" ? qsTr("Comparing the drive with the image…")
+                         : page.doing === "read" ? qsTr("Looking at the file…") : qsTr("Waiting for your password…"))
+                         + (imageForm.part > 0 ? " " + Math.floor(imageForm.part * 100) + " %" : "")
+                    width: parent.width; wrapMode: Text.WordWrap
+                    font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.ink
+                    Accessible.role: Accessible.StaticText
+                    Accessible.name: text
+                }
+                ProgressBar { visible: imageForm.moving; width: parent.width; value: imageForm.part }
+                Row {
+                    anchors.right: parent.right
+                    spacing: 8
+                    Btn { objectName: "stop"; visible: imageForm.moving; label: qsTr("Stop"); onClicked: drives.stop() }
+                    Btn { objectName: "noImage"; visible: !imageForm.moving; label: qsTr("Cancel"); onClicked: if (!page.working) imageForm.close() }
+                    Btn {
+                        objectName: "yesImage"
+                        visible: !imageForm.moving
+                        primary: true
+                        label: qsTr("Erase and write")
+                        onClicked: if (!page.working) drives.writeImage(page.disk.id)
+                    }
+                }
+            }
+        }
+    }
+
+    PartitionsCard {
+        id: partitions
+        visible: page.parting && page.mine
+        width: parent.width
+        page: page
+        onClosed: { page.parting = false; partsButton.forceActiveFocus(); }
+    }
+
+    // ---- what the check found ------------------------------------------------------
+    Item {
+        visible: page.found.length > 0 && !page.asking
+        width: parent.width
+        height: visible ? results.implicitHeight + 46 : 0
+        Rectangle {
+            width: parent.width
+            height: results.implicitHeight + 32
+            radius: theme.radiusCard
+            color: theme.subtle
+            border.color: theme.line
+            Column {
+                id: results
+                x: 16; y: 16
+                width: parent.width - 32
+                spacing: 14
+                Repeater {
+                    model: page.found.length
+                    delegate: Column {
+                        id: result
+                        required property int index
+                        readonly property var one: page.found[index] ?? ({ path: "", state: "", repair: false })
+                        readonly property var part: page.disk.parts.find(p => p.path === one.path) ?? ({ name: "", fstype: "" })
+                        readonly property bool wrong: ["errors", "unsure", "broken"].includes(one.state)
+                        readonly property bool asking: page.repairing !== "" && page.repairing === one.path
+                        width: results.width
+                        spacing: 8
+                        function ask() { page.repairing = one.path; no.forceActiveFocus(); Qt.callLater(page.reveal, question); }
+                        function close() { page.repairing = ""; repairButton.forceActiveFocus(); }
+                        Text {
+                            objectName: "result"
+                            width: parent.width; wrapMode: Text.WordWrap
+                            text: (page.found.length > 1 ? result.part.name + ": " : "")
+                                + (result.one.state === "good" ? qsTr("No errors found.")
+                                 : result.one.state === "errors" ? qsTr("Errors found.")
+                                 : result.one.state === "unsure" ? qsTr("The check could not be finished.")
+                                 : result.one.state === "repaired" ? qsTr("Repaired. There are no errors any more.")
+                                 : result.one.state === "broken" ? qsTr("Not everything could be repaired.")
+                                 : qsTr("Not checked."))
+                            font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold
+                            color: result.wrong ? theme.danger : theme.ink
+                            Accessible.role: Accessible.StaticText
+                            Accessible.name: text
+                        }
+                        Small {
+                            visible: text !== ""
+                            text: result.one.state === "locked" ? qsTr("It is encrypted. Open it with its password first.")
+                                : result.one.state === "unknown" ? (result.part.fstype === "ntfs" ? qsTr("NTFS belongs to Windows: only Windows can check it properly.")
+                                                                                                  : qsTr("The Pi cannot check this kind of file system (%1).").arg(result.part.fstype))
+                                : result.one.state === "broken" ? qsTr("Copy the files you can still open to another drive, and then format this one.")
+                                : !result.wrong ? ""
+                                : (result.one.state === "unsure" ? qsTr("The drive may be damaged.") + " " : "")
+                                  + (result.one.repair ? qsTr("This often happens when a drive is taken out without ejecting it.")
+                                   : page.disk.readOnly ? qsTr("This drive cannot be written to, so it cannot be repaired.")
+                                   : qsTr("The Pi cannot repair this kind of file system (%1). Copy your files to another drive, and then format this one.").arg(result.part.fstype))
+                        }
+                        Btn {
+                            id: repairButton
+                            objectName: "repair"
+                            visible: result.one.repair && !page.disk.readOnly && !result.asking
+                            opacity: page.working ? 0.5 : 1
+                            label: qsTr("Repair…")
+                            Accessible.name: label + " " + result.part.name
+                            onClicked: if (!page.working) result.ask()
+                        }
+                        // Repairing writes to the drive, so it never happens with one click
+                        Column {
+                            id: question
+                            visible: result.asking
+                            width: parent.width
+                            spacing: 8
+                            Keys.onEscapePressed: if (!page.working) result.close()
+                            Text {
+                                width: parent.width; wrapMode: Text.WordWrap
+                                text: qsTr("Repair %1?").arg(result.part.name + ", " + page.disk.model + " (" + page.disk.size + ")")
+                                font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.ink
+                                Accessible.role: Accessible.StaticText
+                                Accessible.name: text
+                            }
+                            Small { text: qsTr("Repairing changes what is on the drive, and damaged files can get lost. Copy your files to another drive first, if you can still open them.") }
+                            Row {
+                                anchors.right: parent.right
+                                spacing: 8
+                                opacity: page.working ? 0.5 : 1
+                                Btn { id: no; objectName: "noRepair"; label: qsTr("Cancel"); onClicked: if (!page.working) result.close() }
+                                Btn {
+                                    objectName: "yesRepair"
+                                    primary: true
+                                    label: page.doing === "repair" ? qsTr("Repairing…") : qsTr("Repair")
+                                    onClicked: if (!page.working) drives.repair(page.disk.id, result.one.path)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 
     // ---- formatting: a form, so it never happens with one click --------------------
@@ -141,10 +380,23 @@ SettingsPage {
                 x: 16; y: 16
                 width: parent.width - 32
                 spacing: 12
+                property string problem: ""         // with the password, before anything is erased
+                onVisibleChanged: if (!visible) { secret.text = secretAgain.text = problem = ""; }
                 function close() { page.formatting = false; formatButton.forceActiveFocus(); }
+                function start() {
+                    if (!page.encrypting) return drives.format(page.disk.id, page.fstype, newName.text);
+                    problem = secret.text.length < drives.shortest ? qsTr("Use a password of at least 8 characters.")
+                            : secret.text !== secretAgain.text ? qsTr("The two passwords are not the same.") : "";
+                    if (problem) {
+                        const wrong = secret.text.length < drives.shortest ? secret : secretAgain;
+                        wrong.forceActiveFocus();
+                        wrong.selectAll();
+                    } else drives.formatEncrypted(page.disk.id, newName.text, secret.text);
+                }
                 Keys.onEscapePressed: if (!page.working) close()
                 Seg {
                     id: kinds
+                    visible: !page.encrypting         // encrypted is always ext4
                     objectName: "kinds"
                     name: qsTr("Kind of file system")
                     width: parent.width
@@ -153,6 +405,7 @@ SettingsPage {
                     onPicked: (v) => { if (!page.working) page.fstype = v }
                 }
                 Small {
+                    visible: !page.encrypting
                     text: page.fstype === "exfat" ? qsTr("Works on Windows, Mac and Linux. The best choice for most drives.")
                         : page.fstype === "vfat" ? qsTr("Works on almost everything, also old devices. No files larger than 4 GB.")
                         : qsTr("Only for Linux, such as this Pi. Best for a drive that stays connected.")
@@ -162,7 +415,67 @@ SettingsPage {
                     objectName: "newName"
                     width: 280
                     enabled: !page.working
-                    maximumLength: drives.longestName(page.fstype)
+                    maximumLength: drives.longestName(page.encrypting ? "ext4" : page.fstype)
+                }
+                Item {
+                    visible: drives.canEncrypt
+                    width: parent.width
+                    height: Math.max(encryptSwitch.height, encryptText.implicitHeight)
+                    Switch {
+                        id: encryptSwitch
+                        objectName: "encrypt"
+                        anchors.verticalCenter: parent.verticalCenter
+                        name: encryptText.text
+                        on: page.encrypting
+                        onClicked: if (!page.working) { page.encrypting = !page.encrypting; form.problem = ""; }
+                    }
+                    Text {
+                        id: encryptText
+                        anchors { left: encryptSwitch.right; leftMargin: 12; right: parent.right; verticalCenter: parent.verticalCenter }
+                        wrapMode: Text.WordWrap
+                        text: qsTr("Encrypt with a password")
+                        font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.ink
+                    }
+                }
+                Column {
+                    visible: page.encrypting
+                    width: parent.width
+                    spacing: 12
+                    Small { text: qsTr("Without the password nobody can open the drive. If you forget it, your files are lost for good. The drive opens only on Linux, such as this Pi, not on Windows or a Mac.") }
+                    Flow {
+                        width: parent.width
+                        spacing: 8
+                        Field {
+                            id: secret
+                            objectName: "secret"
+                            width: 280
+                            enabled: !page.working
+                            echoMode: TextInput.Password
+                            inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoPredictiveText
+                            placeholderText: qsTr("Password")
+                            onTextEdited: form.problem = ""
+                            onAccepted: secretAgain.forceActiveFocus()
+                        }
+                        Field {
+                            id: secretAgain
+                            objectName: "secretAgain"
+                            width: 280
+                            enabled: !page.working
+                            echoMode: TextInput.Password
+                            inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoPredictiveText
+                            placeholderText: qsTr("Password again")
+                            onTextEdited: form.problem = ""
+                        }
+                    }
+                    Text {
+                        objectName: "problem"
+                        visible: text !== ""
+                        width: parent.width; wrapMode: Text.WordWrap
+                        text: form.problem
+                        font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.danger
+                        Accessible.role: Accessible.AlertMessage
+                        Accessible.name: text
+                    }
                 }
                 Text {
                     width: parent.width; wrapMode: Text.WordWrap
@@ -172,10 +485,7 @@ SettingsPage {
                     Accessible.name: text
                 }
                 Small {
-                    text: {
-                        const on = page.disk.parts.map(p => p.name + " (" + p.size + ")").join(", ");
-                        return (on ? qsTr("On it now: %1.").arg(on) + " " : "") + qsTr("Everything on this drive is lost and cannot be brought back.");
-                    }
+                    text: page.onIt + qsTr("Everything on this drive is lost and cannot be brought back.")
                 }
                 Row {
                     anchors.right: parent.right
@@ -186,14 +496,14 @@ SettingsPage {
                         objectName: "erase"
                         primary: true
                         label: page.doing === "format" ? qsTr("Formatting…") : qsTr("Erase and format")
-                        onClicked: if (!page.working) drives.format(page.disk.id, page.fstype, newName.text)
+                        onClicked: if (!page.working) form.start()
                     }
                 }
             }
         }
     }
 
-    // ---- what is on it ---------------------------------------------------------------
+    // ---- what is on it (the card with the partitions tells it itself) ---------------------------------------------------------------
     Small {
         visible: page.disk.parts.length === 0
         topPadding: 6; bottomPadding: 14
@@ -204,12 +514,18 @@ SettingsPage {
         model: page.main.length
         delegate: Item {
             id: row
+            visible: !page.parting           // the card tells it already
             required property int index
             readonly property var part: page.main[index] ?? ({ name: "", label: "", path: "", fstype: "", usage: "", size: "", fraction: -1 })
+            readonly property bool opening: page.unlocking !== "" && page.unlocking === part.path
             readonly property bool naming: page.renaming !== "" && page.renaming === part.path
+            readonly property Item active: naming ? editor : opening ? opener : tools       // what stands on the right
+            // No room next to the name, with large letters: then under it
+            readonly property bool below: !page.single && active.implicitWidth > 0 && width - active.implicitWidth < 170
             width: parent.width
             height: page.single ? (naming ? editor.height + 16 : 0)
-                                : Math.max(texts.implicitHeight, naming ? editor.height : tools.height) + 26
+                                : (below ? texts.implicitHeight + 10 + active.height : Math.max(texts.implicitHeight, active.height)) + 26
+            function middle(item) { return below ? height - 13 - item.height : (height - item.height) / 2; }
             function startRename() {
                 nameField.text = part.label;
                 page.renaming = part.path;
@@ -220,7 +536,8 @@ SettingsPage {
             Column {
                 id: texts
                 visible: !page.single
-                anchors { left: parent.left; right: row.naming ? editor.left : tools.left; rightMargin: 16; verticalCenter: parent.verticalCenter }
+                x: 0; y: row.below ? 13 : (row.height - implicitHeight) / 2
+                width: parent.width - (row.below || !row.active.visible ? 0 : row.active.width + 16)
                 spacing: 4
                 Accessible.role: Accessible.StaticText
                 Accessible.name: [row.part.name, about.text].join(". ")
@@ -233,32 +550,80 @@ SettingsPage {
                 Text {
                     id: about
                     width: parent.width; wrapMode: Text.WordWrap
-                    text: row.part.locked ? row.part.size + "  ·  " + (page.mine ? qsTr("Encrypted: open it in Files with its password.") : qsTr("Encrypted"))
+                    text: row.part.locked ? row.part.size + "  ·  " + (page.mine ? qsTr("Opens with its password") : qsTr("Encrypted"))
                         : row.part.usage || row.part.size
                     font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
                 }
             }
             Row {
                 id: tools
-                visible: !page.single && !row.naming && !page.formatting && row.part.path !== "" && !row.part.locked
+                visible: !page.single && !row.naming && !row.opening && !page.asking && row.part.path !== ""
                 width: visible ? implicitWidth : 0
-                anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                anchors.right: parent.right
+                y: row.middle(this)
                 spacing: 8
                 opacity: page.working ? 0.5 : 1
                 Btn {
                     id: renameButton
                     objectName: "rename"
-                    visible: row.part.canRename === true && !page.disk.readOnly
+                    visible: row.part.canRename === true && !page.disk.readOnly && !row.part.locked
                     label: qsTr("Rename…")
                     Accessible.name: label + " " + row.part.name
                     onClicked: if (!page.working) row.startRename()
                 }
-                Btn { objectName: "open"; label: qsTr("Open"); Accessible.name: label + " " + row.part.name; onClicked: if (!page.working) drives.openVolume(page.disk.id, row.part.path) }
+                Btn {
+                    objectName: "lock"
+                    visible: row.part.canLock === true
+                    label: qsTr("Lock")
+                    Accessible.name: label + " " + row.part.name
+                    onClicked: if (!page.working) drives.lock(page.disk.id, row.part.path)
+                }
+                Btn {
+                    id: unlockButton
+                    objectName: "unlock"
+                    visible: row.part.locked === true
+                    primary: true
+                    label: qsTr("Open…")
+                    Accessible.name: label + " " + row.part.name
+                    onClicked: if (!page.working) { page.renaming = ""; page.unlocking = row.part.path; password.forceActiveFocus(); }
+                }
+                Btn { objectName: "open"; visible: !row.part.locked; label: qsTr("Open"); Accessible.name: label + " " + row.part.name; onClicked: if (!page.working) drives.openVolume(page.disk.id, row.part.path) }
+            }
+            // The password of an encrypted one
+            Row {
+                id: opener
+                visible: row.opening
+                anchors.right: parent.right
+                y: row.middle(this)
+                spacing: 8
+                opacity: page.working ? 0.5 : 1
+                onVisibleChanged: if (!visible) password.text = ""
+                function close() { page.unlocking = ""; unlockButton.forceActiveFocus(); }
+                function open() { if (!page.working && password.text !== "") drives.unlock(page.disk.id, row.part.path, password.text); }
+                Keys.onEscapePressed: if (!page.working) close()
+                Connections {
+                    target: drives
+                    enabled: row.opening
+                    function onFailed(_text) { password.forceActiveFocus(); password.selectAll(); }
+                }
+                Field {
+                    id: password
+                    objectName: "password"
+                    width: 200
+                    enabled: !page.working
+                    echoMode: TextInput.Password
+                    inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoPredictiveText
+                    placeholderText: qsTr("Password")
+                    onAccepted: opener.open()
+                }
+                Btn { label: qsTr("Cancel"); onClicked: if (!page.working) opener.close() }
+                Btn { objectName: "yesUnlock"; primary: true; label: qsTr("Open"); onClicked: opener.open() }
             }
             Row {
                 id: editor
                 visible: row.naming
-                anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                anchors.right: parent.right
+                y: row.middle(this)
                 spacing: 8
                 opacity: page.working ? 0.5 : 1
                 function close() { page.renaming = ""; (page.single ? oneRename : renameButton).forceActiveFocus(); }

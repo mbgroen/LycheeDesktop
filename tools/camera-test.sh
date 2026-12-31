@@ -4,7 +4,7 @@
 # shots/camera-*.png. Where Qt's camera parts are not installed they are unpacked for the test.
 #
 #   tools/camera-test.sh                all parts (ON=docker: in the container on this Mac)
-#   tools/camera-test.sh photo de       only these: photo video timelapse full close keys none busy sound (only on the Pi) dark largest small, or a language
+#   tools/camera-test.sh photo de       only these: photo video timelapse full close keys none busy sound (only on the Pi) flat flat-none (a camera module) dark largest small, or a language
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 mkdir -p "$REPO_DIR/shots"
@@ -15,7 +15,7 @@ rm -f "$REPO_DIR"/shots/camera-*.png
 code=0
 pi "bash -s" "$there" "$@" <<'REMOTE' || code=$?
 export there=$1 LYCHEE_TEST=1 LANG=en_GB.UTF-8; shift
-[ $# -gt 0 ] || set -- photo video timelapse full close keys none busy sound dark largest small nl de fi
+[ $# -gt 0 ] || set -- photo video timelapse full close keys none busy sound flat flat-none dark largest small nl de fi
 unset DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY DISPLAY
 mkdir $there/out
 . $there/camera/env.sh

@@ -24,5 +24,6 @@ Låt fönstret vara öppet och Pi:n på. Skärmen får släckas eller låsas.
 
 ## När det inte finns någon bild
 - Bara ett program i taget kan använda en kamera. Stäng till exempel ett videosamtal i webbläsaren och välj **Försök igen**.
-- Anslut kameran direkt till Pi:n, inte till en hubb.
-- Camera Studio är för USB-kameror. Kameramodulerna på Pi:ns flatkabel fungerar inte med den än.
+- Anslut en USB-kamera direkt till Pi:n, inte till en hubb.
+- En kameramodul på flatkabeln: stäng av Pi:n innan du ansluter den och kontrollera att kabeln sitter rakt och stadigt i båda ändar. Den hittas när Pi:n startar.
+- Med en kameramodul blir fotona så stora som storleken du väljer, högst 1920 × 1080.

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Camera Studio: photos, videos and timelapses with a USB camera.
+"""Camera Studio: photos, videos and timelapses with a USB camera or a camera module of the Pi.
 
-Qt Multimedia shows the picture, recorder.py writes the videos, and what the camera itself can set is
-in controls.py.
+Qt Multimedia shows the picture, recorder.py writes the videos, and what a USB camera itself can set is
+in controls.py. The cameras on the flat cable of the Pi are in pi_camera.py.
 Photos go to Pictures and videos to Videos. Nothing leaves the Pi, and the camera is only on
 while the app is open.
 """
@@ -26,6 +26,7 @@ from PySide6.QtMultimedia import (QCamera, QCameraDevice, QMediaCaptureSession, 
                                   QVideoFrameFormat)
 
 import controls   # noqa: E402
+import pi_camera   # noqa: E402
 from recorder import Recorder   # noqa: E402
 
 SETTINGS = Path.home() / ".config/lychee/camera.json"
@@ -38,7 +39,7 @@ START_SPACE, STOP_SPACE = 500_000_000, 200_000_000            # bytes that have 
 
 def on_usb(device):
     """Whether /dev/videoN is a USB camera. A Pi has more than ten of them that are no camera
-    (parts of its graphics chip), and its own camera needs other software."""
+    (parts of its graphics chip), and its own camera needs other software (pi_camera.py)."""
     name = Path(device).name
     return "/usb" in str((Path("/sys/class/video4linux") / name / "device").resolve())
 
@@ -54,6 +55,7 @@ class Source:
     def __init__(self, parent, session, failed):
         self._session, self._failed, self._camera = session, failed, None
         self._parent = parent
+        self._pi = pi_camera.PiCamera(parent, session, failed)
 
     def cameras(self):
         """[{id, name, sizes: [(width, height)]}]"""
@@ -64,7 +66,7 @@ class Source:
             sizes = sorted((s for s in sizes if s[0] >= 320 and s[1] >= 240), key=lambda s: (-s[0] * s[1], -s[0]))
             if sizes and on_usb(path):
                 found.append({"id": path, "name": device.description(), "sizes": sizes})
-        return found
+        return found + pi_camera.cameras()
 
     def _format(self, device, size):
         """The way of sending this size that is the most fluid; if equal, the one that needs no unpacking."""
@@ -73,6 +75,8 @@ class Source:
                                         f.pixelFormat() != QVideoFrameFormat.PixelFormat.Format_Jpeg), default=None)
 
     def rate(self, camera_id, size):
+        if pi_camera.is_pi_camera(camera_id):
+            return pi_camera.FPS
         device = self._device(camera_id)
         best = self._format(device, size) if device else None
         return min(round(best.maxFrameRate()), 30) if best else 0
@@ -83,6 +87,9 @@ class Source:
 
     def start(self, camera_id, size):
         self.stop()
+        if pi_camera.is_pi_camera(camera_id):
+            self._pi.start(camera_id, size)
+            return
         device = self._device(camera_id)
         if device is None:
             return
@@ -95,11 +102,18 @@ class Source:
         self._camera.start()
 
     def stop(self):
+        self._pi.stop()
         if self._camera is not None:
             self._camera.stop()
             self._session.setCamera(None)
             shiboken6.delete(self._camera)      # not deleteLater: until it is gone, the camera is "in use" for the next one
             self._camera = None
+
+    def controls(self, camera_id):
+        return self._pi.controls(camera_id) if pi_camera.is_pi_camera(camera_id) else controls.controls(camera_id)
+
+    def set_control(self, camera_id, key, value):
+        return (self._pi if pi_camera.is_pi_camera(camera_id) else controls).set_control(camera_id, key, value)
 
 
 def folder(where):
@@ -226,7 +240,7 @@ class Studio(QObject):
         self.changed.emit()
 
     def _look(self):
-        self._controls = controls.controls(self._camera) if self._camera else []
+        self._controls = self._source.controls(self._camera) if self._camera else []
         self.controlsChanged.emit()
 
     def _camera_failed(self):
@@ -258,7 +272,7 @@ class Studio(QObject):
 
     @Slot(str, int)
     def setControl(self, key, value):
-        if controls.set_control(self._camera, key, value):
+        if self._source.set_control(self._camera, key, value):
             for c in self._controls:
                 if c["key"] == key:
                     c["value"] = value
@@ -270,7 +284,7 @@ class Studio(QObject):
     @Slot()
     def resetControls(self):
         for c in self._controls:
-            controls.set_control(self._camera, c["key"], c["default"])
+            self._source.set_control(self._camera, c["key"], c["default"])
         self._look()
 
     # ---- choices ----

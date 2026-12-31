@@ -67,5 +67,17 @@
   "Large": "Velký",
   "Largest": "Největší",
   "Readability": "Čitelnost",
-  "Show the password": "Zobrazit heslo"
+  "Show the password": "Zobrazit heslo",
+  "That password is not right.": "To heslo není správné.",
+  "Use a password of at least 8 characters.": "Použijte heslo s alespoň 8 znaky.",
+  "The file could not be opened.": "Soubor se nepodařilo otevřít.",
+  "This file is not an image of a card or a drive.": "Tento soubor není obraz karty ani disku.",
+  "The file is damaged, or it changed meanwhile. Download it again.": "Soubor je poškozený nebo se mezitím změnil. Stáhněte ho znovu.",
+  "The image is bigger than this drive.": "Obraz je větší než tento disk.",
+  "The image is on this drive itself. Copy it to another place first.": "Obraz je přímo na tomto disku. Nejprve ho zkopírujte jinam.",
+  "Stopped. The drive cannot be used now: write the image again, or format it.": "Zastaveno. Disk teď nelze používat: zapište obraz znovu, nebo ho naformátujte.",
+  "The drive does not keep what is written to it. It is probably worn out: use another one.": "Disk neudrží, co se na něj zapíše. Nejspíš je opotřebovaný: použijte jiný.",
+  "There are errors on it, so its size was not changed. Check the drive first.": "Jsou na něm chyby, proto se velikost nezměnila. Nejprve disk zkontrolujte.",
+  "Its files do not fit in that size. Nothing was changed.": "Soubory se do této velikosti nevejdou. Nic se nezměnilo.",
+  "This drive cannot have more than four partitions.": "Tento disk nemůže mít více než čtyři oddíly."
 }

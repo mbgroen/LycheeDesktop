@@ -29,13 +29,13 @@ AppWindow {
 
     Connections {
         target: drives
-        function onDone(_what, t) { toast.say(t, false) }
+        function onDone(_what, t) { if (t) toast.say(t, false) }
         function onFailed(t) { toast.say(t, true) }
     }
 
-    // Closing the window would leave a drive half formatted
+    // Closing the window would leave a drive half formatted or repaired
     onClosing: (close) => {
-        if (["format", "rename"].includes(drives.busy.what)) {
+        if (["format", "rename", "check", "repair", "lock", "write", "look", "add", "remove", "resize"].includes(drives.busy.what)) {
             close.accepted = false;
             toast.say(qsTr("Drives is still busy. Wait until it is ready."), true);
         }

@@ -67,5 +67,17 @@
   "Large": "Groß",
   "Largest": "Am größten",
   "Readability": "Lesbarkeit",
-  "Show the password": "Passwort anzeigen"
+  "Show the password": "Passwort anzeigen",
+  "That password is not right.": "Das Passwort ist nicht richtig.",
+  "Use a password of at least 8 characters.": "Verwenden Sie ein Passwort mit mindestens 8 Zeichen.",
+  "The file could not be opened.": "Die Datei konnte nicht geöffnet werden.",
+  "This file is not an image of a card or a drive.": "Diese Datei ist kein Abbild einer Karte oder eines Laufwerks.",
+  "The file is damaged, or it changed meanwhile. Download it again.": "Die Datei ist beschädigt oder hat sich inzwischen geändert. Laden Sie sie erneut herunter.",
+  "The image is bigger than this drive.": "Das Abbild ist größer als dieses Laufwerk.",
+  "The image is on this drive itself. Copy it to another place first.": "Das Abbild liegt auf diesem Laufwerk selbst. Kopieren Sie es zuerst an einen anderen Ort.",
+  "Stopped. The drive cannot be used now: write the image again, or format it.": "Angehalten. Das Laufwerk ist jetzt nicht benutzbar: Schreiben Sie das Abbild erneut oder formatieren Sie es.",
+  "The drive does not keep what is written to it. It is probably worn out: use another one.": "Das Laufwerk behält nicht, was darauf geschrieben wird. Es ist wahrscheinlich verschlissen: Verwenden Sie ein anderes.",
+  "There are errors on it, so its size was not changed. Check the drive first.": "Es sind Fehler darauf, deshalb wurde die Größe nicht geändert. Prüfen Sie zuerst das Laufwerk.",
+  "Its files do not fit in that size. Nothing was changed.": "Die Dateien passen nicht in diese Größe. Es wurde nichts geändert.",
+  "This drive cannot have more than four partitions.": "Dieses Laufwerk kann nicht mehr als vier Partitionen haben."
 }

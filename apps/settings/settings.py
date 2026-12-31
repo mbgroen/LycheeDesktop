@@ -63,7 +63,7 @@ THEMES = theme_list(themes.THEMES)
 
 # Languages offered first: those Raspberry Pi OS itself is translated into.
 LANGUAGES = ["en_GB", "en_US", "nl_NL", "de_DE", "fr_FR", "es_ES", "it_IT", "pt_PT", "pt_BR",
-             "pl_PL", "sv_SE", "da_DK", "nb_NO", "fi_FI", "cs_CZ", "hu_HU", "ru_RU", "uk_UA",
+             "pl_PL", "sv_SE", "da_DK", "nb_NO", "fi_FI", "cs_CZ", "sk_SK", "hu_HU", "ru_RU", "uk_UA",
              "tr_TR", "el_GR", "ja_JP", "ko_KR", "zh_CN", "zh_TW"]
 
 # Pictures for the background: the Raspberry Pi ones and your own.

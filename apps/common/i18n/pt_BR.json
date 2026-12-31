@@ -67,5 +67,17 @@
   "Large": "Grande",
   "Largest": "Máximo",
   "Readability": "Legibilidade",
-  "Show the password": "Mostrar a senha"
+  "Show the password": "Mostrar a senha",
+  "That password is not right.": "Essa senha não está certa.",
+  "Use a password of at least 8 characters.": "Use uma senha com pelo menos 8 caracteres.",
+  "The file could not be opened.": "Não foi possível abrir o arquivo.",
+  "This file is not an image of a card or a drive.": "Este arquivo não é uma imagem de um cartão ou de uma unidade.",
+  "The file is damaged, or it changed meanwhile. Download it again.": "O arquivo está danificado ou mudou nesse meio-tempo. Baixe-o de novo.",
+  "The image is bigger than this drive.": "A imagem é maior que esta unidade.",
+  "The image is on this drive itself. Copy it to another place first.": "A imagem está nesta mesma unidade. Copie-a antes para outro lugar.",
+  "Stopped. The drive cannot be used now: write the image again, or format it.": "Parado. A unidade não pode ser usada agora: grave a imagem de novo ou formate-a.",
+  "The drive does not keep what is written to it. It is probably worn out: use another one.": "A unidade não guarda o que é gravado nela. Provavelmente está gasta: use outra.",
+  "There are errors on it, so its size was not changed. Check the drive first.": "Ela tem erros, por isso o tamanho não foi alterado. Verifique a unidade primeiro.",
+  "Its files do not fit in that size. Nothing was changed.": "Os arquivos não cabem nesse tamanho. Nada foi alterado.",
+  "This drive cannot have more than four partitions.": "Esta unidade não pode ter mais de quatro partições."
 }
