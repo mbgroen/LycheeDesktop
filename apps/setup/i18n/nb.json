@@ -60,5 +60,9 @@
   "Joining this network did not work. Try again.": "Det gikk ikke å koble til dette nettverket. Prøv igjen.",
   "Step %1 of %2": "Trinn %1 av %2",
   "asks for a password": "ber om et passord",
-  "This network also asks for a user name, as at a school or a company. Choose another one.": "Dette nettverket ber også om et brukernavn, som på en skole eller i en bedrift. Velg et annet."
+  "This network also asks for a user name, as at a school or a company. Choose another one.": "Dette nettverket ber også om et brukernavn, som på en skole eller i en bedrift. Velg et annet.",
+  "Name of this Pi": "Navnet på Pi-en",
+  "Other computers find the Pi as %1.": "Andre datamaskiner finner denne som %1.",
+  "The new name is used everywhere after a restart.": "Det nye navnet brukes overalt etter omstart.",
+  "Setting the name of the Pi…": "Stiller inn navnet på Pi-en…"
 }

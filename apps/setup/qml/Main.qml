@@ -40,6 +40,7 @@ Window {
 
     onStepChanged: {
         if (step === 2) setup.startWifi(); else setup.stopWifi();
+        if (step === 4) setup.lookPi();
         page.contentY = 0;
         begin.restart();
         page.Accessible.announce(heading + ". " + words);
@@ -433,6 +434,17 @@ Window {
                     Field { id: password; secret: true; Accessible.name: qsTr("Password"); onAccepted: again.forceActiveFocus() }
                     FieldLabel { text: qsTr("Password again") }
                     Field { id: again; secret: true; Accessible.name: qsTr("Password again"); onAccepted: win.next() }
+                    FieldLabel { text: qsTr("Name of this Pi") }
+                    Field { id: piName; text: setup.piName; Accessible.name: qsTr("Name of this Pi"); Accessible.description: piHint.text
+                            readonly property string wanted: text.replace(/-+$/, "") || setup.hostName     // empty: the name it has
+                            property bool edited: false
+                            validator: RegularExpressionValidator { regularExpression: /([A-Za-z0-9][A-Za-z0-9-]{0,62})?/ }
+                            onTextEdited: edited = text !== ""
+                            onAccepted: win.next()
+                            Connections { target: setup; function onPiChanged() { if (!piName.edited) piName.text = setup.piName; } } }
+                    Hint { id: piHint
+                           text: qsTr("Other computers find the Pi as %1.").arg(piName.wanted + "." + setup.piDomain)
+                                 + (piName.wanted !== setup.hostName ? " " + qsTr("The new name is used everywhere after a restart.") : "") }
                     Problem { id: problem; topPadding: 4 }
                 }
 
@@ -496,7 +508,7 @@ Window {
             if (problem.text !== "") { showProblem.restart(); return; }
             finalProblem.text = "";
             step = 5;
-            setup.finish(fullName.text, userName.text, password.text);
+            setup.finish(fullName.text, userName.text, password.text, piName.wanted);
             return;
         }
         step += 1;

@@ -265,7 +265,7 @@ https://mbgroen.github.io/LycheeDesktop/imager.json
 
 and choose **Apply & Restart**. **Lychee Desktop** is then in the list of systems, and Imager offers to set your user name and password, Wi-Fi, SSH, time zone, keyboard and computer name. With a user set there, the Pi starts at the login screen.
 
-**Without that list**, download the image, write it with Imager (*Use custom*) and start the Pi: **Setup** asks for your language, keyboard, Wi-Fi, theme and account. With a screen, you do that on the Pi itself; without one, over VNC (the address is `raspberrypi.local`).
+**Without that list**, download the image, write it with Imager (*Use custom*) and start the Pi: **Setup** asks for your language, keyboard, Wi-Fi, theme, account and the name of the Pi. With a screen, you do that on the Pi itself; without one, over VNC (the address is `raspberrypi.local`).
 
 ![Setup: choosing a theme](docs/screenshots/setup.png)
 

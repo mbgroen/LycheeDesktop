@@ -60,5 +60,9 @@
   "Joining this network did not work. Try again.": "Det lykkedes ikke at forbinde til dette netværk. Prøv igen.",
   "Step %1 of %2": "Trin %1 af %2",
   "asks for a password": "kræver en adgangskode",
-  "This network also asks for a user name, as at a school or a company. Choose another one.": "Dette netværk beder også om et brugernavn, som på en skole eller i en virksomhed. Vælg et andet."
+  "This network also asks for a user name, as at a school or a company. Choose another one.": "Dette netværk beder også om et brugernavn, som på en skole eller i en virksomhed. Vælg et andet.",
+  "Name of this Pi": "Pi'ens navn",
+  "Other computers find the Pi as %1.": "Andre computere finder denne som %1.",
+  "The new name is used everywhere after a restart.": "Det nye navn bruges overalt efter genstart.",
+  "Setting the name of the Pi…": "Indstiller Pi'ens navn…"
 }

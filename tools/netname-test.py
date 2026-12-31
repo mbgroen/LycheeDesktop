@@ -40,4 +40,20 @@ check("the domain of a VPN", "search work.example\n", {"pi5.work.example": "10.8
 check("the second domain", "search work.example home.arpa.\n", {"pi5.home.arpa": HERE}, "pi5.home.arpa")
 check("not connected", "search lan\n", {"pi5.lan": HERE}, "pi5.local", "")
 check("a strange domain", "search -x;y\n", {}, "pi5.local")
+
+
+def dhcp(what, out, wanted):
+    global bad
+    netname._run = lambda *a: out
+    got = netname.dhcp_name()
+    if got != wanted:
+        bad = 1
+    print("ok   " + what if got == wanted else f"FAIL {what}: {got!r}, not {wanted!r}")
+
+
+ASKED = "DHCP4.OPTION[1]:requested_host_name = 1\n"
+dhcp("the name the router gives", ASKED + "DHCP4.OPTION[2]:host_name = kitchen\n", "kitchen")
+dhcp("without its domain", "DHCP4.OPTION[2]:host_name = kitchen.lan\n", "kitchen")
+dhcp("the router gives no name", ASKED, "")
+dhcp("a strange name", "DHCP4.OPTION[2]:host_name = -x;y\n", "")
 sys.exit(bad)

@@ -8,6 +8,7 @@
 #   lychee-setup language nl_NL.UTF-8    language of the whole Pi        (lychee-system)
 #   lychee-setup keyboard us             keyboard layout                 (lychee-system)
 #   lychee-setup timezone Europe/Amsterdam                               (lychee-time)
+#   lychee-setup hostname pi-kitchen     the name of the Pi on the network (lychee-system)
 #   lychee-setup wifi-country NL         the country for Wi-Fi rules; turns Wi-Fi on
 #   lychee-setup wifi-list               the Wi-Fi networks nearby: SIGNAL:SECURITY:IN-USE:SSID
 #   lychee-setup wifi-connect SSID       join a network; the password on stdin (empty: open network)
@@ -63,6 +64,10 @@ case "$cmd" in
   language)     helper lychee-system language "${1:-}" ;;
   keyboard)     helper lychee-system keyboard "${1:-}" ;;
   timezone)     helper lychee-time zone "${1:-}" ;;
+  hostname)
+    helper lychee-system hostname "${1:-}"
+    # Avahi (name.local) reads the name only when it starts; the router learns it at the next restart
+    run systemctl try-restart --no-block avahi-daemon.service || true ;;
   wifi-country)
     helper lychee-system wifi-country "${1:-}"
     wifi_on ;;
@@ -148,7 +153,7 @@ case "$cmd" in
         mkdir -p /etc/lychee && echo "$1" > /etc/lychee/screen-size
     fi ;;
   *)
-    echo "Usage: lychee-setup [--dry-run] needed | language CODE | keyboard LAYOUT | timezone ZONE" >&2
+    echo "Usage: lychee-setup [--dry-run] needed | language CODE | keyboard LAYOUT | timezone ZONE | hostname NAME" >&2
     echo "       | wifi-country XX | wifi-list | wifi-connect SSID | user NAME FULLNAME THEME [TEXT [high|normal]] | screen-size WxH" >&2
     exit 2 ;;
 esac

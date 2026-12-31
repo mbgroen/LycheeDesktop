@@ -131,7 +131,18 @@ def test(app, engine):
     wait(400)
     check("two passwords that differ", ask("problem.text"), "The two passwords are not the same.")
     check("that is in sight", ask("problem.mapToItem(card, 0, 0).y + problem.height <= buttons.y + 1"), True)
+    check("the name of the Pi is filled in", ask("piName.text"), "raspberrypi")
+    check("and by which name others find it", ask("piHint.text"), "Other computers find the Pi as raspberrypi.local.")
+    tab_to("Name of this Pi")
+    key(K.Key_A, 1, Qt.ControlModifier)
+    QTest.keyClicks(win, "pi-kit_chen-")
+    check("only letters, digits and hyphens, none at the end", ask("piName.wanted"), "pi-kitchen")
+    check("a new name needs a restart", ask("piHint.text"),
+          "Other computers find the Pi as pi-kitchen.local. The new name is used everywhere after a restart.")
+    setup.lookPi()
+    check("your own name stays", ask("piName.text"), "pi-kitchen-")
     grab("you")
+    ask("again.forceActiveFocus()")
     key(K.Key_Backspace, 5)
     QTest.keyClicks(win, "secret")
     leave, sys.exit = sys.exit, lambda *a: None
@@ -144,6 +155,7 @@ def test(app, engine):
     sys.exit = leave
     said = said.getvalue()
     check("the choices go along to the account", all(t in said for t in ("/theme", "1.5 to", '{"highContrast": true} to')), True)
+    check("the name of the Pi goes before the account", 0 < said.find("lychee-system hostname pi-kitchen") < said.find("userconf"), True)
     check("no password is shown", "secret" in said, False)
     check("and it logs in", "would log in as anna" in said, True)
 

@@ -21,6 +21,7 @@ import re
 import socket
 import subprocess
 import sys
+import threading
 import unicodedata
 from pathlib import Path
 
@@ -31,6 +32,7 @@ sys.path.insert(0, str(HERE.parent / "common"))
 sys.path.insert(0, str(HERE.parent / "greeter"))
 sys.path.insert(0, str(HERE.parent / "settings"))
 
+import netname                                          # noqa: E402
 import lychee_app                                       # noqa: E402
 import screens      # noqa: E402
 from lychee_app import _, load_window, make_app, run_app      # noqa: E402
@@ -90,11 +92,18 @@ def suggest_user_name(full):
     return name
 
 
+def host_name():
+    """The name the Pi has now; in the demo the one of a new Pi, so pictures never show a real one."""
+    return "raspberrypi" if DEMO else socket.gethostname().split(".")[0]
+
+
 class Setup(QObject):
     changed = Signal()
     wifiChanged = Signal()
     networksChanged = Signal()
     failed = Signal(str)
+    piChanged = Signal()
+    _piFound = Signal(str, str)
 
     def __init__(self, engine_ref, look):
         super().__init__()
@@ -120,6 +129,8 @@ class Setup(QObject):
         self._hold = False              # a password is being typed: the list stands still
         self._cable = False
         self._hotspot = ""
+        self._pi = (host_name(), "local")      # the suggested name of the Pi, and its domain
+        self._piFound.connect(self._take_pi)
         self._busy = False
         self._progress = ""
         self._password = ""
@@ -195,7 +206,7 @@ class Setup(QObject):
         self._helper(["screen-size", size], lambda ok, _out, err: None if ok else self.failed.emit(err))
 
     hotspot = Property(str, lambda self: self._hotspot, notify=wifiChanged)
-    hostName = Property(str, lambda self: socket.gethostname(), constant=True)
+    hostName = Property(str, lambda self: host_name(), constant=True)
     virtualScreen = Property(bool, lambda self: bool(self._virtual), constant=True)
     screenSize = Property(str, lambda self: self._screen, notify=changed)
 
@@ -399,9 +410,26 @@ class Setup(QObject):
             return _("The two passwords are not the same.")
         return ""
 
+    @Slot()
+    def lookPi(self):
+        """The name the router has for this Pi, and the domain of the network. In a thread: a DNS
+        server that does not answer must not hold up typing."""
+        if DEMO:
+            self._take_pi("raspberrypi", "local")
+            return
+        threading.Thread(target=lambda: self._piFound.emit(netname.dhcp_name(), netname.network_name().partition(".")[2]),
+                         daemon=True).start()
+
+    def _take_pi(self, name, domain):
+        self._pi = (name or host_name(), domain)
+        self.piChanged.emit()
+
+    piName = Property(str, lambda self: self._pi[0], notify=piChanged)
+    piDomain = Property(str, lambda self: self._pi[1], notify=piChanged)
+
     # -- finishing ------------------------------------------------------------------
-    @Slot(str, str, str)
-    def finish(self, full, user, password):
+    @Slot(str, str, str, str)
+    def finish(self, full, user, password, pi):
         if self._busy or self.check(user, password, password):
             return
         self._busy = True
@@ -414,6 +442,8 @@ class Setup(QObject):
         ]
         if c["country"] and c["country"] != self._country_done:
             steps.append((_("Setting the Wi-Fi country…"), ["wifi-country", c["country"]], None))
+        if pi and pi != host_name():      # before the account: after that the helper refuses everything
+            steps.append((_("Setting the name of the Pi…"), ["hostname", pi], None))
         steps.append((_("Making your account…"), ["user", user, full.strip(), c["theme"], self._look.textChoice,
                                                  "high" if self._look.highContrast else "normal"], password + "\n"))
         self._run_steps(steps)
