@@ -62,7 +62,7 @@ def walk(app, engine):
                 if item.objectName() == name:
                     found.append(item)
                 todo += item.childItems()
-        return sorted(found, key=lambda i: i.mapToScene(QPointF(0, 0)).y())
+        return sorted(found, key=lambda i: (round(i.mapToScene(QPointF(0, 0)).y()), i.mapToScene(QPointF(0, 0)).x()))
 
     def click(name, n=0):
         item = items(name)[n]
@@ -134,9 +134,13 @@ def walk(app, engine):
         key(K.Key_Escape)
         check("and Escape goes back to the button", (focus(), len(items("nameField"))), ("rename", 0))
         click("disk-/dev/sdb")
-        click("open", 1)
+        click("piece", 1)
+        click("open")
         idle()
         check("Open is for the second partition", started[-1][0], "nemo")
+        check("every disk has a map with names, also to look at only", [(click("disk-" + d), [i.property("text") for i in items("piece")])[1] for d in ("/dev/sda", "/dev/mmcblk0", "/dev/sdb")],
+              [["HOLIDAY"], ["bootfs", "rootfs"], ["Backup", "Photos"]])
+        check("the largest is chosen, and only that one has buttons", ([i.property("text") for i in items("chosen")], len(items("open"))), (["Backup"], 1))
         # a new name
         click("rename")
         check("the name is in the field, ready to be replaced", (focus(), items("nameField")[0].property("text")), ("nameField", "Backup"))
@@ -402,44 +406,28 @@ def walk(app, engine):
         check("not for the disk of the system", len(items("remove")), 0)
         click("disk-/dev/nvme0n1")
         check("not for a disk the system uses", len(items("remove")), 0)
-        # straight from the list of the drive
+        chosen = lambda: items("chosen")[0].property("text")
         click("disk-/dev/sda")
-        check("one exFAT partition: it is in the list too, and can only be removed", (pieces(), [len(items(n)) for n in ("resize", "remove", "add", "open")]), (["HOLIDAY"], [0, 1, 0, 1]))
+        check("one exFAT partition: it can only be removed", (pieces(), [len(items(n)) for n in ("resize", "remove", "add", "open")]), (["HOLIDAY"], [0, 1, 0, 1]))
         click("disk-/dev/sdb")
-        check("in the list: the size only of ext4, removing for each", [len(items(n)) for n in ("resize", "remove", "add", "open")], [1, 2, 0, 2])
+        check("the size only of ext4", (pieces(), chosen(), [len(items(n)) for n in ("resize", "remove", "add", "open")]), (["Backup", "Photos"], "Backup", [1, 1, 0, 1]))
         picture("list")
-        click("remove", 1)
-        check("Remove asks at once, and the list stays", (len(items("yesRemove")), pieces(), focus(), len(items("open"))), (1, ["Backup", "Photos"], "noPart", 0))
-        below = lambda name, i: items(name)[0].mapToScene(QPointF(0, 0)).y() > items("piece")[i].mapToScene(QPointF(0, 0)).y()
-        check("no gap between the lines while it is open", items("piece")[1].mapToScene(QPointF(0, 0)).y() - items("piece")[0].mapToScene(QPointF(0, 0)).y() < 100, True)
-        check("the question is under its own line", below("yesRemove", 1), True)
+        click("piece", 1)
+        check("the other one: its own buttons, and why its size stays", (chosen(), [len(items(n)) for n in ("resize", "remove", "open")], any(t.startswith("Only the size of ext4") for t in texts())), ("Photos", [0, 1, 1], True))
+        click("remove")
+        check("Remove asks at once, and the map stays", (len(items("yesRemove")), pieces(), focus(), len(items("open"))), (1, ["Backup", "Photos"], "noPart", 0))
         picture("direct")
+        click("piece", 0)
+        check("another block: the question is gone", (chosen(), len(items("yesRemove"))), ("Backup", 0))
+        click("piece", 1)
+        click("remove")
         key(K.Key_Escape)
-        check("Escape goes back to the list", ([len(items(n)) for n in ("yesRemove", "open")], focus()), ([0, 2], "remove"))
+        check("Escape goes back to the button", ([len(items(n)) for n in ("yesRemove", "open")], focus()), ([0, 1], "remove"))
+        click("piece", 0)
         Pretend.problem = "busy"
         click("resize")
         idle()
-        check("looking fails: it says so, and the list is back", (said[-1][:18], [len(items(n)) for n in ("yesResize", "open")]), ("A file or folder o", [0, 2]))
-        click("resize")
-        idle()
-        check("Change size opens when the limits are known, between the two lines", (len(items("yesResize")), pieces(), below("yesResize", 0), below("yesResize", 1)), (1, ["Backup", "Photos"], True, False))
-        size("300")
-        click("yesResize")
-        idle()
-        check("changed, once, and back to the list with the empty space in it",
-              (did(), [len(items(n)) for n in ("yesResize", "open", "add")]), ([("resize", "/dev/sdb|1", f"/sdb1|0|{380 * gb}", 300 * gb)], [0, 2, 1]))
-        picture("room")
-        click("add")
-        check("New partition: all of the empty space is proposed", (items("size")[0].property("text"), pieces()), ("80.0", ["Backup", "Empty space", "Photos"]))
-        click("noPart")
-        check("Cancel: the list again", [len(items(n)) for n in ("yesAdd", "add", "open")], [0, 1, 2])
-        sdb["children"][0].update(size=380 * gb, fsavail=380 * gb - sdb["children"][0]["fsused"])
-        Pretend.log.clear()
-        Pretend.changed()
-        pump(1.5)
-        # all of it together
-        check("the list shows both", (pieces(), len(items("format"))), (["Backup", "Photos"], 1))
-        check("the size only of ext4", (len(items("resize")), len(items("remove")), len(items("add"))), (1, 2, 0))
+        check("looking fails: it says so, and the buttons are back", (said[-1][:18], [len(items(n)) for n in ("yesResize", "open")]), ("A file or folder o", [0, 1]))
         # smaller
         click("resize")
         idle()
@@ -461,6 +449,9 @@ def walk(app, engine):
         check("smaller, once", did(), [("resize", "/dev/sdb|1", f"/sdb1|0|{380 * gb}", 300 * gb)])
         check("the empty space is where it was", (pieces(), said[-1]), (["Backup", "Empty space", "Photos"], "The size is changed."))
         # a new one
+        click("piece", 1)
+        check("empty space: only a new partition", (chosen(), [len(items(n)) for n in ("add", "remove", "open", "rename")]), ("Empty space", [1, 0, 0, 0]))
+        picture("room")
         click("add")
         check("all of it is proposed", items("size")[0].property("text"), "80.0")
         items("sizeSlider")[0].forceActiveFocus()
@@ -474,6 +465,8 @@ def walk(app, engine):
         click("yesAdd")
         idle()
         check("made, once, in that place", (did()[1:], pieces()), ([("add", "/dev/sdb|1", 300 * gb, 50 * gb, "exfat", "music")], ["Backup", "music", "Empty space", "Photos"]))
+        check("and it is the chosen one", chosen(), "music")
+        click("piece", 2)
         click("add")
         items("partName")[0].forceActiveFocus()
         items("partName")[0].setProperty("text", "a/b")
@@ -483,13 +476,14 @@ def walk(app, engine):
         key(K.Key_Escape)
         check("Escape closes only the form", (len(items("yesAdd")), len(pieces()), focus()), (0, 4, "add"))
         # removing
-        click("remove", 1)
+        click("piece", 1)
+        click("remove")
         check("the question names it", "Remove music (50.0 GB) from Backup, Photos, music, Example Portable SSD (500.0 GB)?" in texts(), True)
         check("the keyboard is on Cancel", focus(), "noPart")
         picture("remove")
         click("noPart")
         check("Cancel: nothing", (len(did()), len(items("yesRemove"))), (2, 0))
-        click("remove", 1)
+        click("remove")
         Pretend.problem = "busy"
         click("yesRemove")
         idle()
@@ -502,6 +496,7 @@ def walk(app, engine):
         Pretend.slow = 0
         check("removed, only that one", (did()[2:], pieces()), ([("remove", "/dev/sdb|1", f"/sdb7|{300 * gb}|{50 * gb}")], ["Backup", "Empty space", "Photos"]))
         # a partition becomes smaller elsewhere while its form is open
+        click("piece", 0)
         click("resize")
         idle()
         sdb["children"][0]["size"] -= gb
@@ -509,7 +504,8 @@ def walk(app, engine):
         pump(1.5)
         check("divided in another way: the form closes", len(items("yesResize")), 0)
         # another partition while the question is open
-        click("remove", 1)
+        click("piece", 2)
+        click("remove")
         DISKS[DISKS.index(sdb)] = {**sdb, "children": sdb["children"][:1]}
         Pretend.changed()
         pump(1.5)
@@ -530,10 +526,16 @@ def walk(app, engine):
         key(K.Key_Down)
         check("Down chooses the next one", (focus(), win.property("device")), ("disk-/dev/sdb", "/dev/sdb"))
         seen = []
-        for _ in range(14):
+        for _ in range(12):
             key(K.Key_Tab)
             seen.append(focus())
-        check("Tab goes along the buttons", [s for s in seen if s], ["plugged", "helpButton", "eject", "check", "image", "format", "rename", "resize", "remove", "open", "rename", "remove", "open", "details"])
+        check("Tab goes along the buttons", [s for s in seen if s], ["plugged", "helpButton", "piece", "open", "rename", "resize", "remove", "eject", "check", "image", "format", "details"])
+        while focus() != "piece":
+            key(K.Key_Tab)
+        key(K.Key_Right)
+        check("Right chooses the next block", (focus(), items("chosen")[0].property("text")), ("piece", "Photos"))
+        key(K.Key_Left)
+        check("Left goes back", (focus(), items("chosen")[0].property("text")), ("piece", "Backup"))
         for _ in range(20):
             if focus() == "rename":
                 break

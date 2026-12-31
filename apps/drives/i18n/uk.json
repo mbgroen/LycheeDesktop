@@ -133,5 +133,6 @@
   "Connect again": "Під’єднати знову",
   "Connecting… This can take half a minute.": "Під’єднання… Це може тривати пів хвилини.",
   "This drive is switched off, so you can take it out. Is it still in the Pi? Then you can connect it again here.": "Цей накопичувач вимкнено, тож його можна вийняти. Він досі в Pi? Тоді його можна знову під’єднати тут.",
-  "The drive is connected again.": "Накопичувач знову під’єднано."
+  "The drive is connected again.": "Накопичувач знову під’єднано.",
+  "Whole drive": "Увесь накопичувач"
 }
