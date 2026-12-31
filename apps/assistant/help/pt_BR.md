@@ -26,3 +26,15 @@ Um modelo gratuito às vezes está ocupado ou lento; escolha então outro. Algun
 ## O que ele pode ver
 <!-- pages: setup -->
 O Pit Crew só vê os arquivos da pasta que você escolher, não seus outros arquivos, e não tem internet. O que ele lê é enviado para o provedor. Por isso, mantenha senhas e assuntos privados de outros fora dessa pasta, e guarde uma cópia dos arquivos que você não pode perder.
+
+## Adicionar uma extensão
+<!-- pages: extensions -->
+Uma extensão permite que o Pit Crew faça algo novo. Clique em **Adicionar uma extensão** e cole o que o site dela informa para outros assistentes: um comando, um endereço web ou um trecho de configurações. Digite a chave se for necessária, escolha o que ela pode fazer e clique em **Verificar e adicionar**. O Pit Crew a inicia uma vez e mostra o que ela sabe fazer. Se isso falhar, nada é salvo.
+
+O interruptor a liga e desliga. Clique em uma extensão para alterá-la ou removê-la. Algumas precisam antes de um programa: para um comando que começa com `npx`, instale o pacote `npm`.
+
+## O que uma extensão pode fazer
+<!-- pages: extensions -->
+Uma extensão é um programa de outra pessoa, por isso fica isolada. Ela só vê as pastas que você escolhe e só usa a rede se você permitir. As chaves dela ficam no chaveiro. O Pit Crew pergunta antes de usar uma extensão; **Permitir isto sempre nesta conversa** vale então para uma só coisa que a extensão sabe fazer, não para todas.
+
+Uma extensão com um endereço web funciona no computador de outra pessoa, e o que o Pit Crew pede vai para lá. Por isso, adicione apenas uma extensão em que você confia.

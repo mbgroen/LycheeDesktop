@@ -68,7 +68,8 @@ Depends: lychee-pi (= @VERSION@),
 Provides: gnome-disk-utility, yelp, inxi, gnome-online-accounts-gtk, evolution-ews-core
 Breaks: lychee-pi (<< 1.21.0~~)
 Replaces: lychee-pi (<< 1.21.0~~)
-Recommends: gstreamer1.0-libav,
+Recommends: passt,
+ gstreamer1.0-libav,
  gstreamer1.0-plugins-bad,
  cups,
  cups-client,

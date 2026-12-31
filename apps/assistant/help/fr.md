@@ -26,3 +26,15 @@ Un modèle gratuit est parfois occupé ou lent ; choisissez-en alors un autre. C
 ## Ce qu'il peut voir
 <!-- pages: setup -->
 Pit Crew ne voit que les fichiers du dossier que vous choisissez, pas vos autres fichiers, et n'a pas lui-même internet. Ce qu'il lit est envoyé au fournisseur. Gardez donc les mots de passe et les affaires privées d'autrui hors de ce dossier, et conservez une copie des fichiers auxquels vous tenez.
+
+## Ajouter une extension
+<!-- pages: extensions -->
+Une extension permet à Pit Crew de faire quelque chose de nouveau. Cliquez sur **Ajouter une extension** et collez ce que son site web donne pour d'autres assistants : une commande, une adresse web ou un morceau de réglages. Saisissez sa clé s'il en faut une, choisissez ce qu'elle peut faire et cliquez sur **Vérifier et ajouter**. Pit Crew la démarre une fois et montre ce qu'elle sait faire. Si cela échoue, rien n'est gardé.
+
+L'interrupteur l'active et la désactive. Cliquez sur une extension pour la modifier ou la supprimer. Certaines ont d'abord besoin d'un programme : pour une commande qui commence par `npx`, installez le paquet `npm`.
+
+## Ce qu'une extension peut faire
+<!-- pages: extensions -->
+Une extension est un programme de quelqu'un d'autre, elle est donc isolée. Elle ne voit que les dossiers que vous choisissez et n'utilise le réseau que si vous l'autorisez. Ses clés sont dans le trousseau. Pit Crew demande avant d'utiliser une extension ; **Toujours autoriser ceci dans cette conversation** vaut alors pour une seule chose que l'extension sait faire, pas pour toutes.
+
+Une extension avec une adresse web fonctionne sur l'ordinateur de quelqu'un d'autre, et ce que demande Pit Crew y est envoyé. N'ajoutez donc qu'une extension en laquelle vous avez confiance.

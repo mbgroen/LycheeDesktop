@@ -30,15 +30,15 @@ class FenceError(Exception):
     """str(error) is a code, for the texts of the window: folder-missing, folder-home…"""
 
 
-def check_folder(folder, home=None):
-    """The real path of a folder the assistant may work in, or a FenceError."""
+def check_folder(folder, home=None, write=True):
+    """The real path of a folder the assistant (or an extension) may work in, or a FenceError."""
     home = os.path.realpath(home or os.path.expanduser("~"))
     real = os.path.realpath(folder)
     if not os.path.isdir(real):
         raise FenceError("folder-missing")
     if home == real or home.startswith(real.rstrip("/") + "/"):
         raise FenceError("folder-home")      # everything of the user, keys and settings too
-    if not os.access(real, os.R_OK | os.W_OK | os.X_OK):
+    if not os.access(real, os.R_OK | os.X_OK | (os.W_OK if write else 0)):
         raise FenceError("folder-closed")
     if real.startswith(home + "/"):
         parts = os.path.relpath(real, home).split("/")
@@ -53,6 +53,17 @@ def check_folder(folder, home=None):
     return real
 
 
+def system():
+    """The programs of the system, read-only, and the few files of /etc they need."""
+    line = ["--ro-bind", "/usr", "/usr"]
+    for name in ("bin", "sbin", "lib", "lib64"):
+        if os.path.islink("/" + name):
+            line += ["--symlink", os.readlink("/" + name), "/" + name]
+    for name in ETC:
+        line += ["--ro-bind-try", "/etc/" + name, "/etc/" + name]
+    return line
+
+
 def command(folder, state, sockets, environment, goose=None):
     """The command line that starts goose behind the fence.
 
@@ -63,12 +74,7 @@ def command(folder, state, sockets, environment, goose=None):
     here = os.path.dirname(os.path.realpath(__file__))
     line = ["bwrap", "--unshare-all", "--unshare-user", "--disable-userns", "--die-with-parent",
             "--new-session", "--cap-drop", "ALL", "--clearenv", "--hostname", "lychee",
-            "--ro-bind", "/usr", "/usr"]
-    for name in ("bin", "sbin", "lib", "lib64"):
-        if os.path.islink("/" + name):
-            line += ["--symlink", os.readlink("/" + name), "/" + name]
-    for name in ETC:
-        line += ["--ro-bind-try", "/etc/" + name, "/etc/" + name]
+            *system()]
     line += ["--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp", "--tmpfs", home,
              "--ro-bind", goose or GOOSE, INSIDE + "/goose",
              "--ro-bind", os.path.join(here, "relay.py"), INSIDE + "/relay.py",

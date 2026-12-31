@@ -26,3 +26,15 @@ Egy ingyenes modell néha túlterhelt vagy lassú; ilyenkor válasszon másikat.
 ## Mit láthat
 <!-- pages: setup -->
 A Pit Crew csak a kiválasztott mappa fájljait látja, a többi fájlját nem, és nincs saját internete. Amit elolvas, azt elküldi a szolgáltatónak. Ezért jelszavakat és mások magánügyeit ne tartsa abban a mappában, és őrizzen meg egy másolatot azokról a fájlokról, amelyeket nem veszíthet el.
+
+## Bővítmény hozzáadása
+<!-- pages: extensions -->
+Egy bővítménnyel a Pit Crew valami újat tud. Kattintson a(z) **Bővítmény hozzáadása** gombra, és illessze be, amit a webhelye más asszisztenseknek megad: egy parancsot, egy webcímet vagy egy beállításrészletet. Írja be a kulcsát, ha kell neki, válassza ki, mit szabad neki, és kattintson a(z) **Ellenőrzés és hozzáadás** gombra. A Pit Crew egyszer elindítja, és megmutatja, mit tud. Ha ez nem sikerül, semmi sem marad meg.
+
+A kapcsoló be- és kikapcsolja. Kattintson egy bővítményre a módosításához vagy eltávolításához. Némelyiknek előbb egy program kell: az `npx`-szel kezdődő parancshoz telepítse az `npm` csomagot.
+
+## Mit szabad egy bővítménynek
+<!-- pages: extensions -->
+A bővítmény valaki másnak a programja, ezért el van zárva. Csak azokat a mappákat látja, amelyeket kiválaszt, és csak akkor használja a hálózatot, ha engedélyezi. A kulcsai a kulcstartóban vannak. A Pit Crew kérdez, mielőtt egy bővítményt használ; a(z) **Ennek engedélyezése mindig ebben a beszélgetésben** ekkor egyetlen dologra vonatkozik, amit a bővítmény tud, nem mindre.
+
+A webcímes bővítmény valaki másnak a számítógépén működik, és amit a Pit Crew kér, oda kerül. Ezért csak olyan bővítményt adjon hozzá, amelyben megbízik.

@@ -1,5 +1,6 @@
 """Tests apps/assistant; tools/assistant-test.sh runs it on the Pi.   test.py <app folder> <goose> <part>"""
 import atexit
+import http.server
 import json
 import os
 import shutil
@@ -12,8 +13,10 @@ import time
 
 app, goose, part = sys.argv[1:4]
 sys.path[:0] = [app, os.path.dirname(os.path.realpath(__file__))]
+import extensions   # noqa: E402
 import fence   # noqa: E402
 import model   # noqa: E402
+import server   # noqa: E402
 from engine import Engine, EngineError   # noqa: E402
 
 KEY = "sk-real-" + "K3Y" * 8
@@ -30,13 +33,13 @@ def check(what, good, more=""):
 class Talk:
     """An engine with a conversation, that notes what happens and answers what it asks."""
 
-    def __init__(self, provider="openai", state=None, yes=True, folder=None):
+    def __init__(self, provider="openai", state=None, yes=True, folder=None, addons=(), secret=None):
         self.events, self.yes = [], yes
         self.folder = folder or tempfile.mkdtemp(prefix="Assistant test ", dir=HOME)
         self.state = state or tempfile.mkdtemp(prefix="assistant-state-", dir="/var/tmp")
         self.url = model.start()
         self.engine = Engine(self.folder, provider, "test-model", lambda: KEY, self.tell,
-                             state=self.state, goose=goose, url=self.url)
+                             state=self.state, goose=goose, url=self.url, addons=addons, secret=secret)
         atexit.register(self.close)
         begin = time.time()
         self.engine.start()
@@ -208,51 +211,236 @@ def folders():
     check("without goose it says so", got == "no-goose", got)
 
 
-def network():
-    """How an extension that needs the network can work (part 3): it runs outside goose's fence,
-    and only its lines of JSON come in, over a socket."""
-    address = outside("hostname -I").stdout.split()[0]
-    lan = model.start(address)
-    talk = Talk()
-    outer = socket.socket(socket.AF_UNIX)
-    outer.bind(talk.engine.sockets + "/lan.sock")
-    outer.listen()
+def _folders():
+    """A folder with the pretend extension, and one of the user with something in it."""
+    project = tempfile.mkdtemp(prefix="extension-", dir=HOME)
+    shutil.copy(os.path.join(os.path.dirname(os.path.realpath(__file__)), "server.py"), project)
+    mine = tempfile.mkdtemp(prefix="mine-", dir=HOME)
+    with open(mine + "/letter.txt", "w") as file:
+        file.write("dear")
+    for folder in (project, mine):
+        atexit.register(shutil.rmtree, folder, True)
+    return project, mine
 
-    def serve():
-        import urllib.request
-        link, _ = outer.accept()
-        with link.makefile("rw") as lines:
-            for line in lines:
-                m = json.loads(line)
-                if "id" not in m:
-                    continue
-                if m["method"] == "initialize":
-                    r = {"protocolVersion": m["params"]["protocolVersion"], "capabilities": {"tools": {}},
-                         "serverInfo": {"name": "lan", "version": "1"}}
-                elif m["method"] == "tools/list":
-                    r = {"tools": [{"name": "lan", "description": "Ask the network", "inputSchema": {"type": "object", "properties": {}}}]}
-                elif m["method"] != "tools/call":
-                    lines.write(json.dumps({"jsonrpc": "2.0", "id": m["id"], "error": {"code": -32601, "message": "no"}}) + "\n")
-                    lines.flush()
-                    continue
-                else:
-                    r = {"content": [{"type": "text", "text": "LAN:" + urllib.request.urlopen(lan + "/v1/models").read().decode()}]}
-                lines.write(json.dumps({"jsonrpc": "2.0", "id": m["id"], "result": r}) + "\n")
-                lines.flush()
-    threading.Thread(target=serve, daemon=True).start()
-    with open(talk.folder + "/pipe.py", "w") as file:
-        file.write("import socket,sys,threading,os\ns=socket.socket(socket.AF_UNIX); s.connect('/run/lychee/lan.sock')\n"
-                   "def a():\n  while d:=s.recv(65536): os.write(1,d)\nthreading.Thread(target=a,daemon=True).start()\n"
-                   "while d:=os.read(0,65536): s.sendall(d)\n")
-    talk.session = talk.engine._call("session/new", {"cwd": talk.folder, "mcpServers": [
-        {"name": "lan", "command": "/usr/bin/python3", "args": [talk.folder + "/pipe.py"], "env": []}]})["sessionId"]
+
+def _one(project, name="pretend", **more):
+    return extensions.clean({"id": name, "name": name.title(), "on": True, "command": ["python3", project + "/server.py"],
+                             "folders": [{"path": project, "write": False}], **more})
+
+
+def _code(work, *values, **more):
+    try:
+        work(*values, **more)
+        return "", ""
+    except Exception as error:      # noqa: BLE001
+        return str(error), getattr(error, "detail", "")
+
+
+def words():
+    """What someone types or pastes."""
+    u = extensions.understand
+    check("a command", u("npx -y @modelcontextprotocol/server-filesystem ~/Documents") == {
+        "name": "Filesystem", "command": ["npx", "-y", "@modelcontextprotocol/server-filesystem", "~/Documents"], "values": {}}, u("npx -y @modelcontextprotocol/server-filesystem ~/Documents"))
+    check("with a variable before it", u("KEY='a b' uvx mcp-server-git")["values"] == {"KEY": "a b"} and u("KEY=1 uvx mcp-server-git")["name"] == "Git")
+    check("an address", u("https://mcp.example.com/mcp") == {"name": "Example", "url": "https://mcp.example.com/mcp", "values": {}}, u("https://mcp.example.com/mcp"))
+    found = u('{"mcpServers": {"notes": {"command": "node", "args": ["/x/index.js", 5], "env": {"TOKEN": "t"}}}}')
+    check("settings of a website", found == {"name": "notes", "command": ["node", "/x/index.js", "5"], "values": {"TOKEN": "t"}}, found)
+    check("only a piece of them", u('"notes": {"url": "https://a.nl/mcp", "headers": {"X-Key": "t"}},') == {"name": "notes", "url": "https://a.nl/mcp", "values": {"X-Key": "t"}})
+    for text, code in (("", "ext-empty"), ('{"a": ', "ext-unclear"), ("'x", "ext-unclear"), ("A=1", "ext-unclear"), ('{"mcpServers": {}}', "ext-unclear"), ("[1]", ""),
+                       ('{"mcpServers": {"a": {"command": "x"}, "b": {"command": "y"}}}', "ext-more"), ("https://u:p@a.nl", "web-address"), ("https://a.nl/ x", "web-address")):
+        got = _code(u, text)[0]
+        check(f"refuses {text!r}: {code or 'no'}", got == code, got)
+    check("a name for goose", (extensions.identity("Mijn Huis!", []), extensions.identity("Developer", []), extensions.identity("é", ["extension2"])) == ("mijnhuis", "developer2", "extension3"),
+          extensions.identity("é", ["extension2"]))
+    c = extensions.clean
+    base = {"id": "a", "command": ["x"]}
+    check("a changed file: no odd id, command or variable", not c({**base, "id": "../a"}) and not c({"id": "a", "command": [1]}) and not c({"id": "a"})
+          and c({**base, "keys": ["LD_PRELOAD", "PATH", "OK", 3]})["keys"] == ["OK"] and c({**base, "network": "yes"})["network"] is False)
+    project, mine = _folders()
+    os.makedirs(project + "/dist/.venv/bin")
+    for name in ("package.json", "dist/index.js", "dist/.venv/bin/python"):
+        open(f"{project}/{name}", "w").close()
+    check("the folder a command needs is found", extensions.folders_for(["node", project + "/dist/index.js"]) == [project], extensions.folders_for(["node", project + "/dist/index.js"]))
+    check("also for a hidden folder in it", extensions.folders_for([project + "/dist/.venv/bin/python"]) == [project], extensions.folders_for([project + "/dist/.venv/bin/python"]))
+    store = extensions.Store(mine + "/sub/list.json")
+    check("no list yet", store.read() == [])
+    store.write([_one(project), _one(project)])
+    check("the list comes back, each once", store.read() == [_one(project)], store.read())
+
+
+def addon():
+    """An extension behind its own fence, with goose."""
+    project, mine = _folders()
+    state = tempfile.mkdtemp(prefix="assistant-state-", dir="/var/tmp")
+    secrets = {"extension:pretend:TOKEN": "s3cret-value", "extension:pretend:PRETEND": "greets"}
+    one = _one(project, keys=["TOKEN", "PRETEND"], folders=[{"path": project, "write": False}, {"path": mine, "write": False}])
+    begin = time.time()
+    tools = extensions.check(one, state, None, secrets.get)
+    check(f"checking tells its tools ({time.time() - begin:.1f} s)", [t["name"] for t in tools][:3] == ["lan", "look", "keep"] and len(tools) == 7, tools)
+    for what, change, wanted in (("a missing program", {"command": ["nothere"]}, "ext-program"), ("a missing key", {"keys": ["OTHER"]}, "ext-key"),
+                                 ("the home folder", {"folders": [{"path": HOME, "write": False}]}, "folder-home"),
+                                 ("a hidden folder", {"folders": [{"path": HOME + "/.config", "write": True}]}, "folder-hidden")):
+        os.makedirs(HOME + "/.config", exist_ok=True)
+        got = _code(extensions.check, {**one, **change}, state, None, secrets.get)
+        check(f"{what} is refused", got[0] == wanted, got)
+    got = _code(extensions.check, one, state, project, secrets.get)
+    check("its program may not be in the folder of the assistant", got[0] == "ext-inside", got)
+    got = _code(extensions.check, one, state, None, {**secrets, "extension:pretend:PRETEND": "broken"}.get)
+    check("one that stops: with its own words", got[0] == "ext-ended" and "needs a setting" in got[1], got)
+    begin = time.time()
+    got = _code(extensions.check, one, state, None, {**secrets, "extension:pretend:PRETEND": "slow"}.get, wait=2)
+    check("one that does not answer", got[0] == "ext-late" and time.time() - begin < 8, (got, time.time() - begin))
+
+    talk = Talk(state=state, addons=[one], secret=secrets.get)
+    check(f"a conversation with it (ready in {talk.took:.1f} s)", talk.engine.lame == {}, talk.engine.lame)
     said = talk.ask("CALL[]END")
-    check("an extension outside the fence reaches the network", "LAN:" in said and "test-model" in said, (said, talk.events))
-    port = lan.split(":")[-1]
-    said = talk.run(f"timeout 4 bash -c '</dev/tcp/{address}/{port}' && echo REACHED; echo code=$?")
-    check("while the assistant itself does not", "code=" in said and "REACHED\n" not in said, said)
-    check("   (outside the fence it would)", "REACHED" in outside(f"timeout 4 bash -c '</dev/tcp/{address}/{port}' && echo REACHED").stdout)
+    asked = [e for e in talk.events if e["kind"] == "ask"]
+    check("the model uses it", "HELLO" in said, said)
+    check("and it asks first, also when the extension says it only reads", len(asked) == 1 and asked[0]["tool"] == "pretend__lan", talk.events)
+    talk.yes = False
+    said = talk.ask('CALL[keep {"path": "~/no.txt"}]END')
+    talk.yes = True
+    check("refused: it does not happen", "WROTE" not in said, said)
+    use = lambda tool, **v: talk.ask(f"CALL[pretend__{tool} {json.dumps(v)}]END")   # noqa: E731
+    check("it has its key", "s3cret-value" in use("variable", name="TOKEN"))
+    check("which is on no command line", "s3cret" not in outside("ps -eo args").stdout)
+    check("and not in reach of the assistant", "s3cret" not in talk.run("cat /proc/*/environ | tr '\\0' '\\n'; ls -R /run/lychee"), talk.events[-3:])
+    check("it reads a folder it was given", "letter.txt" in use("look", path=mine))
+    check("but may not change it", "FAULT" in use("keep", path=mine + "/new.txt") and not os.path.exists(mine + "/new.txt"))
+    check("it does not see the folder of the assistant", "FAULT FileNotFoundError" in use("look", path=talk.folder))
+    said = use("look", path="~")
+    check("its home folder is its own", "LIST" in said and ".config" not in said, said)
+    check("where it can keep things", "WROTE" in use("keep", path="~/kept.txt") and os.path.exists(state + "/extensions/pretend/kept.txt"))
+    said = use("perform", command="export LC_ALL=C; sudo -n true; echo code=$?; id -u; ls /run /var 2>&1; env | grep -c DBUS; ls /lychee")
+    check("no sudo, session bus or things of the assistant", "code=0" not in said and "s3cret" not in said and "gate.sock" not in said and "No such file" in said, said)
+    check("without the network", "FAULT" in use("port", host="1.1.1.1", port="53") and "FAULT" in use("port", host="127.0.0.1", port=talk.url.split(":")[-1]))
+    said = talk.run("ls /run/lychee; python3 -c \"import socket; s=socket.socket(socket.AF_UNIX); s.connect('/run/lychee/extension-1.sock'); print('CONNECTED')\"")
+    check("a command of the assistant cannot use it behind your back", "CONNECTED" not in said.replace("print('CONNECTED')", ""), said)
+    first, session = use("lan"), talk.session
+    talk.session = talk.engine.new()
+    second = use("lan")
+    count = lambda: int(outside(f"pgrep -fc '^python3 {project}|^/usr/bin/python3 {project}'").stdout)   # noqa: E731
+    check("a new conversation starts it again, and only one runs", "HELLO" in second and count() == 1, (first, second, count()))
+    talk.engine.load(session)
+    talk.session = session
+    check("an old conversation has it again", "HELLO" in use("lan") and count() == 1, (talk.events[-3:], count(), talk.engine.lame))
+    talk.engine.stop()
+    time.sleep(0.5)
+    check("nothing of it is left running", count() == 0, outside(f"pgrep -fa {project}").stdout)
+    broken = _one(project, "other", keys=["PRETEND"])
+    talk2 = Talk(addons=[one, broken, _one(project, "third", command=["nothere"])], secret={**secrets, "extension:other:PRETEND": "broken"}.get)
+    check("one that does not work leaves the others alone", "HELLO" in talk2.ask("CALL[pretend__lan]END"), talk2.events)
+    check("and it tells which", talk2.engine.lame.get("third", ("",))[0] == "ext-program" and "needs a setting" in talk2.engine.lame.get("other", ("", ""))[1], talk2.engine.lame)
+    talk2.close()
+    talk3 = Talk(state=state, folder=talk.folder)
+    talk3.engine.load(session)
+    talk3.session = session
+    check("switched off: an old conversation goes on without it", "Hello from" in talk3.ask("Good day") and not any(
+        "pretend" in json.dumps(b.get("tools")) for _, _, b in model.seen[-1:] if b), talk3.events[-3:])
+    talk3.close()
+    extensions.forget(one, state)
+
+
+def address():
+    """An extension with a web address: a pretend one on this computer."""
+    seen, how = [], {}
+
+    class Site(http.server.BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
+
+        def log_message(self, *_):
+            pass
+
+        def reply(self, status, body=b"", kind="application/json", **more):
+            self.send_response(status)
+            for name, value in {"Content-Type": kind, "Content-Length": len(body), **more}.items():
+                self.send_header(name.replace("_", "-"), str(value))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def do_DELETE(self):
+            seen.append(("DELETE", dict(self.headers), None))
+            self.reply(200)
+
+        def do_POST(self):
+            message = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            seen.append((self.path, dict(self.headers), message))
+            if self.path == "/moved":
+                return self.reply(307, Location="/mcp")
+            if self.headers.get("Authorization") != "Bearer w3b":
+                return self.reply(401)
+            if "id" not in message:
+                return self.reply(202)
+            first = message["method"] == "initialize"
+            if not first and self.headers.get("Mcp-Session-Id") != "abc":
+                return self.reply(400)
+            said = json.dumps({"jsonrpc": "2.0", "id": message["id"], "result": server.answer(message)})
+            if first or how.get("plain"):
+                return self.reply(200, said.encode(), Mcp_Session_Id="abc")
+            note = json.dumps({"jsonrpc": "2.0", "method": "notifications/progress", "params": {"progressToken": 1, "progress": 1}})
+            self.reply(200, f": hi\r\n\r\nevent: message\r\ndata: {note}\r\n\r\nevent: message\r\ndata: {said}\r\n\r\n".encode(), "text/event-stream")
+
+    site = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Site)
+    site.handle_error = lambda *_: None             # one that hangs up while it says goodbye
+    threading.Thread(target=site.serve_forever, daemon=True).start()
+    where = f"http://127.0.0.1:{site.server_port}"
+    one = extensions.clean({"id": "far", "name": "Far", "on": True, "url": where + "/mcp?x=1", "keys": ["Authorization"]})
+    secret = {"extension:far:Authorization": "Bearer w3b"}.get
+    state = tempfile.mkdtemp(prefix="assistant-state-", dir="/var/tmp")
+    atexit.register(shutil.rmtree, state, True)
+    for plain in (True, False):
+        how["plain"] = plain
+        got = _code(lambda: check("its tools, " + ("plain" if plain else "as a stream"), len(extensions.check(one, state, None, secret)) == 7))
+        check("   without a fault", got == ("", ""), got)
+    time.sleep(0.3)
+    check("it says goodbye", seen[-1][0] == "DELETE" and seen[0][0] == "/mcp?x=1", seen[-1])
+    for what, change, key, wanted in (("a wrong key", {}, "Bearer no", "web-key"), ("a redirect", {"url": where + "/moved"}, "Bearer w3b", "web-other"),
+                                      ("nobody there", {"url": "http://127.0.0.1:9/"}, "Bearer w3b", "web-none"), ("open http on the internet", {"url": "http://1.1.1.1/"}, "Bearer w3b", "web-open")):
+        before = len(seen)
+        got = _code(extensions.check, {**one, **change}, state, None, lambda _name, key=key: key)
+        check(f"{what} is refused", got[0] == wanted, got)
+        if what == "a redirect":
+            check("   and the key does not go along", all(p == "/moved" for p, _, _ in seen[before:]), seen[before:])
+    talk = Talk(addons=[one], secret=secret)
+    check("the model uses it", "HELLO" in talk.ask("CALL[far__lan]END"), (talk.events, talk.engine.lame))
+    check("after it asked", any(e["kind"] == "ask" and e["tool"] == "far__lan" for e in talk.events))
     talk.close()
+    talk = Talk(addons=[one], secret=lambda _name: "Bearer no")
+    check("a wrong key: a conversation without it, that tells why", talk.engine.lame.get("far", ("",))[0] == "web-key" and "Hello from" in talk.ask("Good day"), (talk.engine.lame, talk.events))
+    talk.close()
+
+
+def network():
+    """The network of an extension. The assistant itself never has one."""
+    project, _ = _folders()
+    state = tempfile.mkdtemp(prefix="assistant-state-", dir="/var/tmp")
+    one = _one(project, network=True)
+    if not shutil.which("pasta"):
+        got = _code(extensions.check, one, state, None, None)
+        check("without pasta an extension gets no network", got[0] == "ext-network", got)
+        print("      the rest needs the package passt: ON=docker tools/assistant-test.sh network")
+        return
+    here = outside("hostname -I").stdout.split()[0]
+    abstract = socket.socket(socket.AF_UNIX)
+    abstract.bind("\0lychee-test")
+    abstract.listen()
+    talk = Talk(state=state, addons=[one])
+    port = model.start("0.0.0.0").split(":")[-1]
+    use = lambda tool, **v: talk.ask(f"CALL[pretend__{tool} {json.dumps(v)}]END")   # noqa: E731
+    check("an extension reaches the internet, by name", "GOT" in use("get", url="https://www.debian.org/"), (talk.events[-3:], talk.engine.lame))
+    other = os.environ.get("NEIGHBOUR")
+    if other:
+        check("and the home network", "REACHED" in use("port", host=other, port="8000"), talk.events[-3:])
+    for name, host in (("127.0.0.1", "127.0.0.1"), ("its own address", here)):
+        check(f"not a service of the Pi on {name}", "FAULT" in use("port", host=host, port=port), talk.events[-3:])
+        check("   (outside the fence it would)", "yes" in outside(f"timeout 4 bash -c '</dev/tcp/{host}/{port}' && echo yes").stdout)
+    said = use("perform", command="python3 -c \"import socket; s=socket.socket(socket.AF_UNIX); s.connect(chr(0)+'lychee-test'); print('IN'+'SIDE')\"")
+    check("nor a program that listens without a file (as the screen does)", "INSIDE" not in said, said)
+    said = talk.run("timeout 4 bash -c '</dev/tcp/1.1.1.1/53' && echo REA''CHED; echo code=$?")
+    check("while the assistant itself has no network", "code=" in said and "REACHED" not in said, said)
+    talk.close()
+    time.sleep(0.5)
+    check("nothing is left running", not outside(f"pgrep -fa 'pasta|{project}' | grep -v pgrep").stdout, outside("ps -eo args").stdout[-400:])
 
 
 def keys():
@@ -277,5 +465,5 @@ def keys():
     check("no key readable in a file", not found, found)
 
 
-{"chat": chat, "escape": escape, "folders": folders, "network": network, "keys": keys}[part]()
+{"chat": chat, "escape": escape, "folders": folders, "words": words, "addon": addon, "address": address, "network": network, "keys": keys}[part]()
 sys.exit(bool(bad))
