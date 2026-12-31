@@ -48,7 +48,7 @@ Si vous arrêtez en cours de route, le lecteur est inutilisable jusqu'à ce que 
 - Vous voulez régler d'avance un nom, un mot de passe ou le Wi-Fi ? Raspberry Pi Imager sait le faire.
 
 ## Diviser un lecteur en partitions
-Une partition est une partie d'un lecteur qui se comporte comme un lecteur à part. **Partitions…** montre comment le lecteur est divisé, du début à la fin.
+Une partition est une partie d'un lecteur qui se comporte comme un lecteur à part. **Partitions…** montre comment le lecteur est divisé, du début à la fin. Les mêmes boutons se trouvent aussi dans la liste du lecteur, à côté de chaque partition et de l'espace vide.
 
 - **Nouvelle partition…** en crée une dans l'espace vide. Les autres restent telles quelles.
 - **Supprimer…** efface une partition avec tout ce qu'elle contient, après une question.

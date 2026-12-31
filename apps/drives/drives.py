@@ -85,6 +85,7 @@ def layout_shown(drive, parts):
             "name": _("Empty space") if free else part["name"] if part else _("Not formatted"),
             "size": size_text(piece["size"]), "share": piece["size"] / max(1, drive["size"]),
             "fstype": "" if not on_it else "crypto_LUKS" if len(on_it) > 1 or on_it[0]["locked"] else on_it[0]["fstype"],
+            "part": part["path"] if part else "",        # its line in the list of the drive
             "canAdd": free and piece["size"] >= SMALLEST and not layout["full"],
             "canResize": len(on_it) == 1 and on_it[0]["fstype"] in RESIZES})
     # The crumbs between partitions say nothing
