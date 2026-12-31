@@ -51,7 +51,9 @@ An extension that was added over ACP worked at once in goose's own terminal comm
 | 4 | **MCPB files**: open a `.mcpb`, see who made it and what it can do, fill in its settings (a form made from its `manifest.json`, secrets to the keyring), install. Says so when a file is only for a Mac. Node comes from Debian (20.19) when one needs it; `uv` files are looked into | At least three of the owner's own files work, such as Zonneplan, UniFi and OpenMediaVault | Opus | planned |
 | 5 | **The terminal version**: the command `lychee-assistant`, the same conversations, models and extensions, permission with one key; also over SSH, where the keyring may be locked | A conversation started in the window goes on in the terminal, and the other way round | Opus | planned |
 | 6 | **More models and costs**: signing in with ChatGPT, Ollama on another computer, what a conversation used | Each tried by the owner | Sonnet | planned |
-| 7 | **For everyone**: in Market, Dock and Compass; removing it cleanly; tried on a Pi 4 | Installs on a clean image, and a Pi 4 is usable, if a little slower | Sonnet | planned |
+| 7 | **For everyone**: in Market, Dock and Compass; removing it cleanly; tried on a Pi 4 | Installs on a clean image, and a Pi 4 is usable, if a little slower; then 4.0.0 | Sonnet | planned |
+
+**The version.** When part 7 is done, Lychee Desktop 4.0.0 comes out: a new major release (decided by the owner on 31 December 2026). Until then each part raises the second number as usual. Item 66 (the AI HAT+ 2) does not hold it up.
 
 **To find out in part 1**
 
