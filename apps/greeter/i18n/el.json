@@ -1,0 +1,18 @@
+{
+  "Log in": "Σύνδεση",
+  "One moment…": "Μια στιγμή…",
+  "Password": "Κωδικός πρόσβασης",
+  "That password is not right. Try again.": "Ο κωδικός δεν είναι σωστός. Δοκιμάστε ξανά.",
+  "The desktop did not start: %s": "Η επιφάνεια εργασίας δεν ξεκίνησε: %s",
+  "On-screen keyboard": "Πληκτρολόγιο οθόνης",
+  "Shift": "Shift",
+  "Erase": "Σβήσιμο",
+  "Space": "Διάστημα",
+  "Who logs in": "Ποιος συνδέεται",
+  "Language": "Γλώσσα",
+  "Logged in": "Συνδεδεμένος/η",
+  "Still logged in: %1.": "Ακόμη συνδεδεμένοι: %1.",
+  "Programs that are open there will be closed.": "Τα ανοιχτά προγράμματα εκεί θα κλείσουν.",
+  "The VNC connection ends when %1 logs in.": "Η σύνδεση VNC τερματίζεται όταν συνδεθεί ο χρήστης %1.",
+  "Then connect again with the user name “%1”.": "Έπειτα συνδεθείτε ξανά με το όνομα χρήστη «%1»."
+}

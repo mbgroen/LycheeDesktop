@@ -110,6 +110,8 @@ def check_tables(lang, show_same):
                 continue
             # the singular is the English key; the plural's placeholders are those of the Dutch plural
             wanted = [text] + ([dutch[1]] * (len(value) - 1) if isinstance(value, list) else [])
+            if isinstance(value, list) and lang in ("ru", "uk"):
+                wanted[0] = dutch[1]     # also used for 21, 31…: it keeps the number
             # in a singular the number may be written out ("1 update" for "%n update(s)")
             def kept(f, w, one):
                 got, want = marks(f), marks(w)

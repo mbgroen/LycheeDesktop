@@ -1,0 +1,18 @@
+{
+  "Log in": "Увійти",
+  "One moment…": "Зачекайте…",
+  "Password": "Пароль",
+  "That password is not right. Try again.": "Неправильний пароль. Спробуйте ще раз.",
+  "The desktop did not start: %s": "Стільниця не запустилася: %s",
+  "On-screen keyboard": "Екранна клавіатура",
+  "Shift": "Shift",
+  "Erase": "Стерти",
+  "Space": "Пробіл",
+  "Who logs in": "Хто входить",
+  "Language": "Мова",
+  "Logged in": "У системі",
+  "Still logged in: %1.": "Досі в системі: %1.",
+  "Programs that are open there will be closed.": "Відкриті там програми буде закрито.",
+  "The VNC connection ends when %1 logs in.": "З’єднання VNC завершиться, коли увійде %1.",
+  "Then connect again with the user name “%1”.": "Потім під’єднайтеся знову з іменем користувача «%1»."
+}
