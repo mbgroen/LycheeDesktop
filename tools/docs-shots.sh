@@ -98,9 +98,9 @@ app drives-partitions 6 python3 -B $there/pretend.py $code /dev/sdb resize
 app drives-ejected 6 python3 -B $there/pretend.py $code /dev/sda ejected
 wanted camera && . $there/camera/env.sh
 app camera 7 python3 -B $there/camera/pretend.py $code photo
-if wanted photos || wanted photos-editor; then . $there/photos/env.sh; fi
-app photos 12 python3 -B $there/photos/pretend.py $code all
-app photos-editor 12 python3 -B $there/photos/pretend.py $code editor
+if wanted photos || wanted photos-editor; then
+    (. $there/photos/env.sh; app photos 12 python3 -B $there/photos/pretend.py $code all; app photos-editor 12 python3 -B $there/photos/pretend.py $code editor)
+fi
 app pit-crew 7 python3 -B $there/assistant/pretend.py $code ask
 app pit-crew-setup 6 python3 -B $there/assistant/pretend.py $code setup
 app pit-crew-extensions 6 python3 -B $there/assistant/pretend.py $code extensions
