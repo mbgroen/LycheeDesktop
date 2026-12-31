@@ -38,6 +38,14 @@ A meghajtó csatlakoztatása után válassza a **Megnyitás…** lehetőséget, 
 - Az ilyen meghajtó ext4-et használ, és csak Linuxon nyílik meg, például ezen a Pi-n, Windowson vagy Macen nem.
 - A megnyitáshoz akár 1 GB memória is kell. Kevés memóriájú Pi-n lehet, hogy a nagyobb Pi-n készített meghajtó nem nyílik meg.
 
+## Lemezkép kiírása kártyára
+A **Lemezkép kiírása…** egy lemezképet tesz kártyára vagy pendrive-ra, például egy letöltött Raspberry Pi-rendszert. **Ez az egész meghajtón mindent töröl**. A Lemezek előbb megnézi, hogy a fájl ép-e és elfér-e, és csak utána kérdez. Beírja a jelszavát, az írás után pedig mindent újra beolvas és összehasonlít.
+
+Ha félúton leállítja, a meghajtó nem használható, amíg újra ki nem írja a lemezképet, vagy meg nem formázza.
+
+- .img és .iso fájlokkal működik, .xz, .zst, .gz, .bz2 vagy .zip tömörítésben is.
+- Előre szeretne nevet, jelszót vagy Wi-Fit beállítani? Erre a Raspberry Pi Imager képes.
+
 ## A lemez állapota
 Sok lemez figyeli saját magát (SMART). Ha a lemez jelez valamit, a **Részletek** alatt látja, az **Állapot** után. Ha azt jelzi, hogy hamarosan meghibásodhat, az fent jelenik meg: azonnal másolja át a fájljait másik lemezre, például a Biztonsági mentés alkalmazással. A pendrive-ok, memóriakártyák és egyes USB-házak semmit sem jeleznek; ilyenkor nincs ilyen sor.
 

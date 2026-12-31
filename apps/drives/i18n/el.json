@@ -83,5 +83,17 @@
   "Password": "Κωδικός",
   "Password again": "Ξανά ο κωδικός",
   "Opens with its password": "Ανοίγει με τον κωδικό της",
-  "Open…": "Άνοιγμα…"
+  "Open…": "Άνοιγμα…",
+  "The image is written and compared. You can eject the drive.": "Το είδωλο γράφτηκε και συγκρίθηκε. Μπορείτε να κάνετε εξαγωγή της μονάδας.",
+  "Choose an image": "Επιλέξτε είδωλο",
+  "Write an image…": "Εγγραφή ειδώλου…",
+  "Do not take the drive out.": "Μην αφαιρέσετε τη μονάδα.",
+  "An image is a copy of a whole card, such as a system for a Raspberry Pi. It takes the place of everything on the drive.": "Το είδωλο είναι αντίγραφο ολόκληρης κάρτας, όπως ένα σύστημα για Raspberry Pi. Αντικαθιστά τα πάντα στη μονάδα.",
+  "You are asked for your password.": "Θα σας ζητηθεί ο κωδικός σας.",
+  "Writing…": "Εγγραφή…",
+  "Comparing the drive with the image…": "Σύγκριση της μονάδας με το είδωλο…",
+  "Looking at the file…": "Εξέταση του αρχείου…",
+  "Waiting for your password…": "Αναμονή για τον κωδικό σας…",
+  "Stop": "Διακοπή",
+  "Erase and write": "Σβήσιμο και εγγραφή"
 }

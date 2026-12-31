@@ -83,5 +83,17 @@
   "Password": "Parola",
   "Password again": "Parola (yeniden)",
   "Opens with its password": "Parolasıyla açılır",
-  "Open…": "Aç…"
+  "Open…": "Aç…",
+  "The image is written and compared. You can eject the drive.": "Kalıp yazıldı ve karşılaştırıldı. Sürücüyü çıkarabilirsiniz.",
+  "Choose an image": "Bir kalıp seçin",
+  "Write an image…": "Kalıp yaz…",
+  "Do not take the drive out.": "Sürücüyü çıkarmayın.",
+  "An image is a copy of a whole card, such as a system for a Raspberry Pi. It takes the place of everything on the drive.": "Kalıp, Raspberry Pi sistemi gibi bütün bir kartın kopyasıdır. Sürücüdeki her şeyin yerini alır.",
+  "You are asked for your password.": "Parolanız sorulacak.",
+  "Writing…": "Yazılıyor…",
+  "Comparing the drive with the image…": "Sürücü kalıpla karşılaştırılıyor…",
+  "Looking at the file…": "Dosyaya bakılıyor…",
+  "Waiting for your password…": "Parolanız bekleniyor…",
+  "Stop": "Durdur",
+  "Erase and write": "Sil ve yaz"
 }

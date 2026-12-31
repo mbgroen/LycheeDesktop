@@ -69,5 +69,12 @@
   "Readability": "Αναγνωσιμότητα",
   "Show the password": "Εμφάνιση κωδικού",
   "That password is not right.": "Ο κωδικός δεν είναι σωστός.",
-  "Use a password of at least 8 characters.": "Χρησιμοποιήστε κωδικό με τουλάχιστον 8 χαρακτήρες."
+  "Use a password of at least 8 characters.": "Χρησιμοποιήστε κωδικό με τουλάχιστον 8 χαρακτήρες.",
+  "The file could not be opened.": "Το αρχείο δεν άνοιξε.",
+  "This file is not an image of a card or a drive.": "Αυτό το αρχείο δεν είναι είδωλο κάρτας ή μονάδας.",
+  "The file is damaged, or it changed meanwhile. Download it again.": "Το αρχείο έχει βλάβη ή άλλαξε στο μεταξύ. Κατεβάστε το ξανά.",
+  "The image is bigger than this drive.": "Το είδωλο είναι μεγαλύτερο από αυτή τη μονάδα.",
+  "The image is on this drive itself. Copy it to another place first.": "Το είδωλο βρίσκεται στην ίδια τη μονάδα. Αντιγράψτε το πρώτα αλλού.",
+  "Stopped. The drive cannot be used now: write the image again, or format it.": "Διακόπηκε. Η μονάδα δεν μπορεί να χρησιμοποιηθεί τώρα: γράψτε ξανά το είδωλο ή διαμορφώστε την.",
+  "The drive does not keep what is written to it. It is probably worn out: use another one.": "Η μονάδα δεν κρατά όσα γράφονται σε αυτήν. Μάλλον έχει φθαρεί: χρησιμοποιήστε άλλη."
 }

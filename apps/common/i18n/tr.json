@@ -69,5 +69,12 @@
   "Readability": "Okunabilirlik",
   "Show the password": "Parolayı göster",
   "That password is not right.": "Parola doğru değil.",
-  "Use a password of at least 8 characters.": "En az 8 karakterli bir parola kullanın."
+  "Use a password of at least 8 characters.": "En az 8 karakterli bir parola kullanın.",
+  "The file could not be opened.": "Dosya açılamadı.",
+  "This file is not an image of a card or a drive.": "Bu dosya bir kartın veya sürücünün kalıbı değil.",
+  "The file is damaged, or it changed meanwhile. Download it again.": "Dosya hasarlı ya da bu arada değişti. Yeniden indirin.",
+  "The image is bigger than this drive.": "Kalıp bu sürücüden büyük.",
+  "The image is on this drive itself. Copy it to another place first.": "Kalıp bu sürücünün üzerinde. Önce başka bir yere kopyalayın.",
+  "Stopped. The drive cannot be used now: write the image again, or format it.": "Durduruldu. Sürücü şu an kullanılamaz: kalıbı yeniden yazın ya da sürücüyü biçimlendirin.",
+  "The drive does not keep what is written to it. It is probably worn out: use another one.": "Sürücü yazılanı tutmuyor. Büyük olasılıkla yıpranmış: başka bir tane kullanın."
 }

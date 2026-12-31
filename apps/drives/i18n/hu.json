@@ -83,5 +83,17 @@
   "Password": "Jelszó",
   "Password again": "Jelszó újra",
   "Opens with its password": "Jelszóval nyílik meg",
-  "Open…": "Megnyitás…"
+  "Open…": "Megnyitás…",
+  "The image is written and compared. You can eject the drive.": "A lemezkép kiírva és összehasonlítva. A meghajtó kiadható.",
+  "Choose an image": "Lemezkép kiválasztása",
+  "Write an image…": "Lemezkép kiírása…",
+  "Do not take the drive out.": "Ne vegye ki a meghajtót.",
+  "An image is a copy of a whole card, such as a system for a Raspberry Pi. It takes the place of everything on the drive.": "A lemezkép egy egész kártya másolata, például egy Raspberry Pi rendszeré. A meghajtó teljes tartalmának helyére lép.",
+  "You are asked for your password.": "A rendszer a jelszavát kéri.",
+  "Writing…": "Írás…",
+  "Comparing the drive with the image…": "A meghajtó összehasonlítása a lemezképpel…",
+  "Looking at the file…": "A fájl vizsgálata…",
+  "Waiting for your password…": "Várakozás a jelszóra…",
+  "Stop": "Leállítás",
+  "Erase and write": "Törlés és írás"
 }

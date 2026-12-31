@@ -38,6 +38,14 @@ Sürücüyü bağladığınızda **Aç…** seçeneğine basıp parolayı yazın
 - Böyle bir sürücü ext4 kullanır ve yalnızca bu Pi gibi Linux’ta açılır; Windows’ta veya Mac’te açılmaz.
 - Açmak 1 GB’a kadar bellek kullanır. Az bellekli bir Pi’de, daha büyük bir Pi’de hazırlanan sürücü açılmayabilir.
 
+## Karta kalıp yazma
+**Kalıp yaz…**, indirdiğiniz bir Raspberry Pi sistemi gibi bir kalıbı bir karta ya da belleğe koyar. **Bu, sürücünün tamamındaki her şeyi siler**. Diskler önce dosyanın sağlam olup olmadığına ve sığıp sığmadığına bakar, ancak sonra sorar. Parolanızı yazarsınız; yazma bitince her şey yeniden okunup karşılaştırılır.
+
+Yarıda durdurursanız, kalıbı yeniden yazana ya da biçimlendirene dek sürücü kullanılamaz.
+
+- .img ve .iso ile çalışır; .xz, .zst, .gz, .bz2 veya .zip olarak paketlenmiş olanlarla da.
+- Önceden ad, parola veya Wi-Fi ayarlamak mı istiyorsunuz? Bunu Raspberry Pi Imager yapabilir.
+
 ## Diskin sağlığı
 Birçok disk kendini izler (SMART). Disk bir şey bildirirse bunu **Ayrıntılar** altında, **Sağlık** satırında görürsünüz. Yakında bozulabileceğini bildirirse bu en üstte gösterilir: dosyalarınızı hemen başka bir diske kopyalayın, örneğin Yedekleme uygulamasıyla. Bellekler, bellek kartları ve bazı USB kutuları hiçbir şey bildirmez; o zaman böyle bir satır olmaz.
 

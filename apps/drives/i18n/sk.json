@@ -83,5 +83,17 @@
   "Password": "Heslo",
   "Password again": "Heslo znova",
   "Opens with its password": "Otvára sa heslom",
-  "Open…": "Otvoriť…"
+  "Open…": "Otvoriť…",
+  "The image is written and compared. You can eject the drive.": "Obraz je zapísaný a porovnaný. Disk môžete vysunúť.",
+  "Choose an image": "Vyberte obraz",
+  "Write an image…": "Zapísať obraz…",
+  "Do not take the drive out.": "Disk nevyberajte.",
+  "An image is a copy of a whole card, such as a system for a Raspberry Pi. It takes the place of everything on the drive.": "Obraz je kópia celej karty, napríklad systému pre Raspberry Pi. Nahradí všetko na disku.",
+  "You are asked for your password.": "Budete požiadaní o heslo.",
+  "Writing…": "Zapisuje sa…",
+  "Comparing the drive with the image…": "Disk sa porovnáva s obrazom…",
+  "Looking at the file…": "Kontroluje sa súbor…",
+  "Waiting for your password…": "Čaká sa na heslo…",
+  "Stop": "Zastaviť",
+  "Erase and write": "Vymazať a zapísať"
 }

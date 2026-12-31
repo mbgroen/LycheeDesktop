@@ -69,5 +69,12 @@
   "Readability": "Читаемость",
   "Show the password": "Показать пароль",
   "That password is not right.": "Неверный пароль.",
-  "Use a password of at least 8 characters.": "Задайте пароль не короче 8 символов."
+  "Use a password of at least 8 characters.": "Задайте пароль не короче 8 символов.",
+  "The file could not be opened.": "Не удалось открыть файл.",
+  "This file is not an image of a card or a drive.": "Этот файл не является образом карты или накопителя.",
+  "The file is damaged, or it changed meanwhile. Download it again.": "Файл повреждён или изменился за это время. Скачайте его ещё раз.",
+  "The image is bigger than this drive.": "Образ больше этого накопителя.",
+  "The image is on this drive itself. Copy it to another place first.": "Образ лежит на этом же накопителе. Сначала скопируйте его в другое место.",
+  "Stopped. The drive cannot be used now: write the image again, or format it.": "Остановлено. Накопитель сейчас не годится: запишите образ заново или отформатируйте его.",
+  "The drive does not keep what is written to it. It is probably worn out: use another one.": "Накопитель не сохраняет записанное. Вероятно, он изношен: возьмите другой."
 }

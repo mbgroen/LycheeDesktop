@@ -83,5 +83,17 @@
   "Password": "Пароль",
   "Password again": "Пароль ще раз",
   "Opens with its password": "Відкривається з паролем",
-  "Open…": "Відкрити…"
+  "Open…": "Відкрити…",
+  "The image is written and compared. You can eject the drive.": "Образ записано й перевірено. Накопичувач можна витягти.",
+  "Choose an image": "Виберіть образ",
+  "Write an image…": "Записати образ…",
+  "Do not take the drive out.": "Не виймайте накопичувач.",
+  "An image is a copy of a whole card, such as a system for a Raspberry Pi. It takes the place of everything on the drive.": "Образ — це копія цілої картки, наприклад системи для Raspberry Pi. Він замінює все на накопичувачі.",
+  "You are asked for your password.": "Вас запитають пароль.",
+  "Writing…": "Записування…",
+  "Comparing the drive with the image…": "Порівняння накопичувача з образом…",
+  "Looking at the file…": "Перевірка файлу…",
+  "Waiting for your password…": "Очікування пароля…",
+  "Stop": "Зупинити",
+  "Erase and write": "Стерти й записати"
 }

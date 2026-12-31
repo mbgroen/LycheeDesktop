@@ -69,5 +69,12 @@
   "Readability": "Čitateľnosť",
   "Show the password": "Zobraziť heslo",
   "That password is not right.": "Heslo nie je správne.",
-  "Use a password of at least 8 characters.": "Použite heslo aspoň s 8 znakmi."
+  "Use a password of at least 8 characters.": "Použite heslo aspoň s 8 znakmi.",
+  "The file could not be opened.": "Súbor sa nepodarilo otvoriť.",
+  "This file is not an image of a card or a drive.": "Tento súbor nie je obrazom karty ani disku.",
+  "The file is damaged, or it changed meanwhile. Download it again.": "Súbor je poškodený alebo sa medzitým zmenil. Stiahnite ho znova.",
+  "The image is bigger than this drive.": "Obraz je väčší ako tento disk.",
+  "The image is on this drive itself. Copy it to another place first.": "Obraz je na samotnom disku. Najprv ho skopírujte inam.",
+  "Stopped. The drive cannot be used now: write the image again, or format it.": "Zastavené. Disk sa teraz nedá použiť: zapíšte obraz znova alebo ho naformátujte.",
+  "The drive does not keep what is written to it. It is probably worn out: use another one.": "Disk neudrží, čo sa naň zapíše. Pravdepodobne je opotrebovaný: použite iný."
 }

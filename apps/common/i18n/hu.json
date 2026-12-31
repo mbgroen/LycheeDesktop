@@ -69,5 +69,12 @@
   "Readability": "Olvashatóság",
   "Show the password": "Jelszó megjelenítése",
   "That password is not right.": "A jelszó nem megfelelő.",
-  "Use a password of at least 8 characters.": "Legalább 8 karakteres jelszót adjon meg."
+  "Use a password of at least 8 characters.": "Legalább 8 karakteres jelszót adjon meg.",
+  "The file could not be opened.": "A fájlt nem sikerült megnyitni.",
+  "This file is not an image of a card or a drive.": "Ez a fájl nem kártya vagy meghajtó lemezképe.",
+  "The file is damaged, or it changed meanwhile. Download it again.": "A fájl sérült, vagy közben megváltozott. Töltse le újra.",
+  "The image is bigger than this drive.": "A lemezkép nagyobb ennél a meghajtónál.",
+  "The image is on this drive itself. Copy it to another place first.": "A lemezkép ezen a meghajtón van. Előbb másolja máshová.",
+  "Stopped. The drive cannot be used now: write the image again, or format it.": "Leállítva. A meghajtó most nem használható: írja ki újra a lemezképet, vagy formázza.",
+  "The drive does not keep what is written to it. It is probably worn out: use another one.": "A meghajtó nem tartja meg, amit ráírnak. Valószínűleg elhasználódott: használjon másikat."
 }
