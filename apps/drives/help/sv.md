@@ -48,7 +48,7 @@ Stoppar du halvvägs går disken inte att använda förrän du skriver en avbild
 - Vill du ställa in namn, lösenord eller wifi i förväg? Det kan Raspberry Pi Imager.
 
 ## Dela in en disk i partitioner
-En partition är en del av en disk som fungerar som en egen disk. Välj en disk: under den finns alla dess partitioner och det tomma utrymmet, från början till slut, var och en med egna knappar.
+En partition är en del av en disk som fungerar som en egen disk. Välj en disk: bilden visar alla dess partitioner och det tomma utrymmet, från början till slut. Klicka på ett block; under det står vad du kan göra med det. Det som gäller hela disken står under **Hela disken**.
 
 - **Ny partition…** skapar en i tomt utrymme. De andra förblir som de är.
 - **Ta bort…** raderar en partition med allt på den, efter en fråga.
