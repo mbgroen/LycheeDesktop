@@ -412,6 +412,8 @@ A window of a Lychee app has four round corners. labwc rounds only the two of th
 
 Windows of other programs (Files, Terminal, Chromium) have the same title bar and stay square at the bottom.
 
+**Making a window larger or smaller** (3.15.1). Pull at an edge or a corner; the pointer turns into a double arrow there. As there is no line to aim at, two strips do this together: labwc has an invisible one of 12 just outside every window (`<resize>` in `rc.xml`; by itself it is 8), and `AppWindow` adds one of 5 inside the window and one of 16 in the round corners at the bottom (`Grip`, which hands the pull to labwc). At the top only the strip outside does it, because the title bar moves the window. Other programs only have the strip outside. Where the Dock or top bar is, the strip stops. `tools/windows-test.sh resize` and `resize-app` test it.
+
 **Programs of others** (2.0.0-rc.19, part 11 of Horizon):
 
 - *Files* follows the GTK theme (`themes/lychee/gtk-3.0`); its corners are those of `themes/design.json`. With high contrast GTK takes its own `HighContrast` theme for GTK 3 apps.

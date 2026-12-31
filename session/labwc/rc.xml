@@ -28,6 +28,12 @@
   <snapping>
     <notifyClient>never</notifyClient>
   </snapping>
+  <!-- Pulling at an edge or corner: there is no line around a window, so the invisible strip
+       just outside it is wider than the 8 of labwc. Our own apps have one inside too (AppWindow.qml) -->
+  <resize>
+    <minimumArea>12</minimumArea>
+    <cornerRange>28</cornerRange>
+  </resize>
   <keyboard>
     <default/>
     <!-- Compass: tap the Super (Windows/Command) key, or press Super+Space or Alt+Space -->
