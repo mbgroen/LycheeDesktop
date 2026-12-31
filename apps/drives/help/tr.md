@@ -8,6 +8,7 @@ Sağda, üstte ne kadar boş yer olduğunu ve **Aç**, **Yeniden adlandır…**,
 
 - **Aç** dosyaları gösterir.
 - **Çıkar** son dosyaları yazar ve sürücüyü güvenle çekilebilir yapar. Her zaman önce bunu yapın.
+- **Yeniden bağla** çıkardığınız ama hâlâ Pi'ye takılı olan bir sürücüyü geri getirir.
 - Şifreli sürücü parolasıyla açılır: **Aç…** seçeneğini kullanın.
 
 ## Adı değiştirme

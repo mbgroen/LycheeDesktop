@@ -25,6 +25,8 @@ AppWindow {
         usb: "M8 10V4h8v6M6 10h12v8a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3zM10.5 7h.01M13.5 7h.01",
         disk: "M5 5h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 14h16M16 16.5h.01"
     })
+    // Under Connected drives: what can be taken out, also when it is ejected and still in its port
+    function connected(disk) { return disk !== undefined && (disk.ejected === true || (disk.id ?? "") !== "" && !disk.internal); }
     function iconOf(disk) { return icons[disk && disk.kind] ?? icons.disk; }
 
     Connections {
@@ -74,9 +76,8 @@ AppWindow {
                         id: one
                         required property int index
                         readonly property var disk: win.disks[index] ?? ({})
-                        // Under Connected drives: what can be taken out
-                        readonly property bool mine: disk.id !== undefined && disk.id !== "" && !disk.internal
-                        readonly property bool first: index === 0 || !mine && (win.disks[index - 1] ?? {}).id !== "" && !(win.disks[index - 1] ?? {}).internal
+                        readonly property bool mine: win.connected(disk)
+                        readonly property bool first: index === 0 || !mine && win.connected(win.disks[index - 1])
                         readonly property alias entry: entry
                         width: list.width
                         Text {
@@ -119,7 +120,7 @@ AppWindow {
                                 }
                                 Text {
                                     width: parent.width; elide: Text.ElideRight
-                                    text: one.disk.free || one.disk.size || ""
+                                    text: one.disk.ejected ? qsTr("Ejected") : one.disk.free || one.disk.size || ""
                                     font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
                                 }
                             }
@@ -128,7 +129,7 @@ AppWindow {
                     }
                 }
                 Text {
-                    visible: drives.ready && !win.disks.some(d => d.id !== "" && !d.internal)
+                    visible: drives.ready && !win.disks.some(win.connected)
                     width: parent.width - 20
                     x: 10; topPadding: 14
                     wrapMode: Text.WordWrap

@@ -8,6 +8,7 @@ Po prawej, u góry, widać wolne miejsce oraz przyciski **Otwórz**, **Zmień na
 
 - **Otwórz** pokazuje pliki.
 - **Wysuń** zapisuje ostatnie pliki, aby można było bezpiecznie wyjąć dysk. Zawsze rób to najpierw.
+- **Podłącz ponownie** przywraca dysk, który został wysunięty, ale nadal jest w Pi.
 - Zaszyfrowany dysk otwiera się hasłem: wybierz **Otwórz…**.
 
 ## Zmiana nazwy

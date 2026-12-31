@@ -25,6 +25,8 @@ from pathlib import Path
 
 from gi.repository import Gio, GLib
 
+import ejected
+
 NAME = "org.freedesktop.UDisks2"
 ROOT = "/org/freedesktop/UDisks2"
 BLOCK, DRIVE = NAME + ".Block", NAME + ".Drive"
@@ -373,12 +375,24 @@ class UDisks:
         drive = self.find(drive_id)
         if drive["internal"]:
             raise DriveError("changed")      # a built-in disk cannot be taken out
+        port = ejected.port_of(drive["device"])
         self._release(drive)
         # A card reader stays on: only the card goes out
         if drive["canPowerOff"] and not drive["card"]:
             self.call(drive["drive"], DRIVE, "PowerOff", GLib.Variant("(a{sv})", ({},)), 60000)
+            if port:
+                ejected.remember(drive, port)     # so Drives can connect it again
         elif drive["ejectable"]:
             self.call(drive["drive"], DRIVE, "Eject", GLib.Variant("(a{sv})", ({},)), 60000)
+
+    def came_back(self, entry, patience=15):
+        """Waits until an ejected drive is there again; a disk needs a few seconds to start turning."""
+        end = time.monotonic() + patience
+        while time.monotonic() < end:
+            if any(d["drive"] == entry["drive"] for d in self.drives()):
+                return True
+            time.sleep(0.3)
+        return False
 
     # -- the name ----------------------------------------------------------------
     def rename(self, drive_id, volume_path, name):

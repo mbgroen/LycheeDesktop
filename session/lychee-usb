@@ -1,0 +1,94 @@
+#!/usr/bin/python3 -I
+"""Lets an ejected USB drive come back without pulling its plug, for Drives. Runs as root via
+sudo (see the sudoers file). Ejecting makes the kernel forget the drive until something changes
+at its port; turning that port off and on is such a change.
+
+    lychee-usb again <port>        for example usb3-port1 or 1-1-port2
+
+It has a sudo rule without a password, so it is harmless in the hands of any program: it only
+touches a port where nothing is connected as far as the kernel knows. A drive, keyboard or
+anything else in use is never on such a port. Ends with 3 when nothing came back.
+"""
+import os
+import re
+import signal
+import sys
+import time
+from pathlib import Path
+
+DEVICES = Path(os.environ.get("LYCHEE_USB_TEST") or "/sys/bus/usb/devices")     # sudo does not pass this on
+PORT = re.compile(r"(usb\d{1,3}|\d{1,3}-\d{1,2}(\.\d{1,2}){0,5})-port\d{1,2}")
+OFF = 2                      # seconds without power
+PATIENCE = 12                # seconds that a drive gets to say it is there
+
+
+def stop(text, code=3):
+    print(text, file=sys.stderr)
+    sys.exit(code)
+
+
+def find(name):
+    """The folder of a port in /sys, or None."""
+    return next((p for p in DEVICES.glob(f"*/{name}") if (p / "disable").exists()), None)
+
+
+def state(port):
+    try:
+        return (port / "state").read_text().strip()
+    except OSError:
+        return ""
+
+
+def power(port, on):
+    try:
+        (port / "disable").write_text("0" if on else "1")
+    except OSError as e:
+        print(f"{port.name}: {e.strerror}", file=sys.stderr)
+
+
+def again(name):
+    port = find(name)
+    if port is None:
+        stop("There is no such USB port, or it cannot be turned off.")
+    if state(port) != "not attached":
+        stop("Something is connected to this port.")
+    # A USB 3 socket is two ports, one for each speed. Off together, and the fast one on first:
+    # otherwise a fast drive comes back at the slow one.
+    ports = [port]
+    peer = port / "peer"
+    if peer.exists():
+        peer = peer.resolve()
+        if (peer / "disable").exists() and state(peer) == "not attached":
+            ports.append(peer)
+
+    def speed(p):
+        try:                 # <hub>/<interface>/<port>
+            return float((p.resolve().parent.parent / "speed").read_text())
+        except (OSError, ValueError):
+            return 0
+    ports.sort(key=speed, reverse=True)
+    for number in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+        signal.signal(number, lambda *_: sys.exit(1))       # through "finally" below
+    try:
+        for p in ports:
+            power(p, False)
+        time.sleep(OFF)
+    finally:
+        for p in ports:
+            power(p, True)
+            if len(ports) > 1:
+                time.sleep(1)
+    end = time.monotonic() + PATIENCE
+    while time.monotonic() < end:
+        if any(state(p) == "configured" for p in ports):
+            return
+        time.sleep(0.2)
+    stop("Nothing came back at this port.")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 3 or sys.argv[1] != "again" or not PORT.fullmatch(sys.argv[2]):
+        stop("Use: lychee-usb again <port>", 2)
+    if os.geteuid() != 0 and "LYCHEE_USB_TEST" not in os.environ:
+        stop("Run this with sudo.", 1)
+    again(sys.argv[2])

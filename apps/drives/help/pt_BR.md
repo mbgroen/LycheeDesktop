@@ -8,6 +8,7 @@
 
 - **Abrir** mostra os arquivos.
 - **Ejetar** grava os últimos arquivos, para você retirar a unidade com segurança. Faça isso sempre antes.
+- **Conectar de novo** traz de volta uma unidade que você ejetou e que ainda está no Pi.
 - Uma unidade criptografada abre com a senha: escolha **Abrir…**.
 
 ## Mudar o nome

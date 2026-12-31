@@ -1,7 +1,7 @@
 """Starts the app Drives with pretend disks: for the pictures in the documentation
 (tools/docs-shots.sh) and for tools/drives-pages-test.sh. Nothing real is touched.
 
-    python3 pretend.py <lychee folder> [device to show, such as /dev/sda [format|details|check|encrypt|locked|image|writing|parts|add|resize|remove]]
+    python3 pretend.py <lychee folder> [device to show, such as /dev/sda [format|details|check|encrypt|locked|ejected|image|writing|parts|add|resize|remove]]
 """
 import json
 import sys
@@ -19,6 +19,7 @@ asked_for = sys.argv[3:]
 sys.argv = [code + "/apps/drives/drives.py"]     # its help is next to it
 import disks      # noqa: E402
 import drives     # noqa: E402
+import ejected    # noqa: E402
 import udisks     # noqa: E402
 
 GB = 1024 ** 3
@@ -84,7 +85,7 @@ class Pretend:
         return {"/dev/sdb": {"bad": False, "celsius": 34, "hours": 1240}, "/dev/nvme0n1": {"bad": True, "celsius": 51, "hours": 40210}}
 
     def drives(self, _objects=None):
-        return [{"id": d["path"] + "|1", "device": d["path"], "model": d["model"], "card": False, "internal": d["name"] == "sdc", "size": d["size"], "readOnly": False, "layout": self.layout(d),
+        return [{"id": d["path"] + "|1", "drive": d["path"], "device": d["path"], "model": d["model"], "card": False, "internal": d["name"] == "sdc", "size": d["size"], "readOnly": False, "layout": self.layout(d),
                  "volumes": [{"inside": "/outer" if p.get("secret") and p["fstype"] != "crypto_LUKS" else "", "path": "/" + p["name"], "device": p["path"], "label": p["label"] or "", "fstype": p["fstype"],
                               "size": p["size"], "free": p["fsavail"] if p["fsavail"] is not None else -1,
                               "mount": p["mountpoint"] or "", "mounts": 1, "locked": p["fstype"] == "crypto_LUKS"} for p in d["children"]]}
@@ -144,7 +145,24 @@ class Pretend:
         return next(p["mountpoint"] for d in DISKS for p in d["children"] if "/" + p["name"] == volume)
 
     def eject(self, drive_id):
-        DISKS.remove(self._do("eject", drive_id))
+        dev = self._do("eject", drive_id)
+        ejected.remember(self.find(drive_id), "usb3-port1")
+        DISKS.remove(dev)
+        Pretend.out = dev
+
+    out = None           # the drive that was ejected; None: somebody took it out
+
+    def came_back(self, _entry):
+        return True
+
+    @staticmethod
+    def again(port):
+        Pretend.log.append(("again", port))
+        time.sleep(Pretend.slow)
+        if Pretend.out is None:
+            raise udisks.DriveError("gone")
+        DISKS.insert(1, Pretend.out)
+        Pretend.out = None
 
     def rename(self, drive_id, volume, name):
         found = next(p for d in DISKS for p in d["children"] if "/" + p["name"] == volume)
@@ -203,6 +221,8 @@ class PretendImage:
 
 drives.Image = PretendImage
 drives.UDisks = Pretend
+drives.connect_again = Pretend.again
+ejected._empty = lambda _port: True
 drives.can_rename = lambda fstype: fstype in udisks.NAMES
 disks.run = lambda *a, **k: json.dumps({"blockdevices": DISKS}) if a[0] == "lsblk" else "/dev/mmcblk0p2" if a[0] == "findmnt" else ""
 
@@ -240,6 +260,8 @@ if __name__ == "__main__":
                     card.setProperty("what", what)
             QTimer.singleShot(1500, lambda: engine.rootObjects()[0].findChild(QObject, "page").setProperty("parting", True))
             QTimer.singleShot(2000, ask)
+        if "ejected" in asked_for:
+            QTimer.singleShot(1500, lambda: engine._context["drives"].eject(show + "|1"))
         if checked:
             Pretend.states = {"/sda1": "errors", "/sdb2": "errors"}
             QTimer.singleShot(1500, lambda: engine._context["drives"].check(show + "|1"))

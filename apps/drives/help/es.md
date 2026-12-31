@@ -8,6 +8,7 @@ A la derecha, arriba, ves el espacio libre, con los botones **Abrir**, **Cambiar
 
 - **Abrir** muestra los archivos.
 - **Expulsar** escribe los últimos archivos para que puedas sacar la unidad sin peligro. Hazlo siempre antes.
+- **Volver a conectar** recupera una unidad que has expulsado y que sigue en la Pi.
 - Una unidad cifrada se abre con su contraseña: elige **Abrir…**.
 
 ## Cambiar el nombre

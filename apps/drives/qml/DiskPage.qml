@@ -11,7 +11,8 @@ SettingsPage {
     property var disk
     readonly property bool mine: disk.id !== ""
     readonly property bool working: drives.busy.id !== undefined
-    readonly property string doing: mine && drives.busy.id === disk.id ? drives.busy.what : ""
+    readonly property bool ejected: disk.ejected === true       // switched off, but maybe still in its port
+    readonly property string doing: working && drives.busy.id === (ejected ? disk.port : disk.id) ? drives.busy.what : ""
     property bool formatting: false      // the form is open
     readonly property bool imaging: mine && drives.image.id === disk.id      // an image is chosen for this drive
     property bool parting: false         // the card with the partitions is open
@@ -81,6 +82,22 @@ SettingsPage {
             font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.dark
             Accessible.role: Accessible.StaticText
             Accessible.name: qsTr("Health") + ". " + text
+        }
+    }
+
+    // ---- an ejected drive can come back ------------------------------------------
+    Item {
+        visible: page.ejected
+        width: parent.width
+        height: visible ? againButton.height + 16 : 0
+        Btn {
+            id: againButton
+            objectName: "again"
+            y: 12
+            primary: true
+            opacity: page.working ? 0.5 : 1
+            label: qsTr("Connect again")
+            onClicked: if (!page.working) drives.connectAgain(page.disk.port)
         }
     }
 
@@ -179,6 +196,8 @@ SettingsPage {
             : page.doing === "unlock" ? qsTr("Opening the drive… This takes a few seconds.")
             : page.doing === "repair" ? qsTr("Repairing… Do not take the drive out.")
             : page.doing === "eject" ? qsTr("Writing the last files…")
+            : page.doing === "again" ? qsTr("Connecting… This can take half a minute.")
+            : page.ejected ? qsTr("This drive is switched off, so you can take it out. Is it still in the Pi? Then you can connect it again here.")
             : page.disk.internal ? qsTr("This disk is built into the Pi. Formatting it erases everything on it, also another system such as Windows. You may be asked for your password.")
             : page.mine ? qsTr("Eject a drive before you take it out, so everything is written to it.")
             : page.disk.system ? qsTr("The Pi runs from this disk, so here you can only look at it.")
@@ -505,7 +524,7 @@ SettingsPage {
 
     // ---- what is on it (the card with the partitions tells it itself) ---------------------------------------------------------------
     Small {
-        visible: page.disk.parts.length === 0
+        visible: !page.ejected && page.disk.parts.length === 0
         topPadding: 6; bottomPadding: 14
         text: page.mine ? qsTr("Nothing on it that the Pi can read. Format it to use it.") : qsTr("Nothing on it that the Pi can read.")
     }
@@ -646,8 +665,9 @@ SettingsPage {
 
     // ---- the technical things ----------------------------------------------------------
     Item {
+        visible: !page.ejected
         width: parent.width
-        height: more.height + 12
+        height: visible ? more.height + 12 : 0
         Btn {
             id: more
             objectName: "details"

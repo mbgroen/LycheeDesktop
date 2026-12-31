@@ -8,6 +8,7 @@ Rechts zie je bovenaan hoeveel ruimte er vrij is, met de knoppen **Openen**, **N
 
 - **Openen** laat de bestanden zien.
 - **Uitwerpen** schrijft de laatste bestanden weg, zodat je de schijf veilig kunt weghalen. Doe dit altijd eerst.
+- **Opnieuw koppelen** haalt een schijf terug die je hebt uitgeworpen en die nog in de Pi zit.
 - Een versleutelde schijf gaat open met het wachtwoord: kies **Openen…**.
 
 ## De naam wijzigen

@@ -131,5 +131,10 @@
   "Only the size of ext4 can be changed. For another kind: copy the files, remove the partition and make it again.": "Изменить можно только размер ext4. Для другого типа: скопируйте файлы, удалите раздел и создайте его заново.",
   "Done": "Готово",
   "Size": "Размер",
-  "Size in GB": "Размер в ГБ"
+  "Size in GB": "Размер в ГБ",
+  "Ejected": "Извлечён",
+  "Connect again": "Подключить снова",
+  "Connecting… This can take half a minute.": "Подключение… Это может занять полминуты.",
+  "This drive is switched off, so you can take it out. Is it still in the Pi? Then you can connect it again here.": "Этот накопитель выключен, поэтому его можно отсоединить. Он всё ещё в Pi? Тогда его можно снова подключить здесь.",
+  "The drive is connected again.": "Накопитель снова подключён."
 }

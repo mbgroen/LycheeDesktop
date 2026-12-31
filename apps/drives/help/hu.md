@@ -8,6 +8,7 @@ Jobbra fent látja, mennyi a szabad hely, a **Megnyitás**, **Átnevezés…**, 
 
 - A **Megnyitás** megmutatja a fájlokat.
 - A **Kiadás** kiírja az utolsó fájlokat, és a meghajtó biztonságosan kihúzható. Mindig ezt tegye először.
+- Az **Újracsatlakoztatás** visszahoz egy kiadott meghajtót, amely még a Pi-ben van.
 - A titkosított meghajtó a jelszavával nyílik meg: válassza a **Megnyitás…** lehetőséget.
 
 ## A név módosítása
