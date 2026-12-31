@@ -11,7 +11,7 @@ PORTAL = "org.freedesktop.portal.Desktop"
 
 
 class FileWindow(QObject):
-    """One question at a time: open() or save(), then chosen(path) or problem(text).
+    """One question at a time: open(), folder() or save(), then chosen(path) or problem(text).
     Nothing is called when the window is closed without choosing."""
 
     def __init__(self, parent, chosen, problem):
@@ -26,6 +26,10 @@ class FileWindow(QObject):
             name, mime = kind
             options["filters"] = GLib.Variant("a(sa(us))", [(name, [(1, mime)])])
         self._ask("OpenFile", title, button, options, folder)
+
+    def folder(self, title, button, folder=None):
+        """Choosing a folder instead of a file."""
+        self._ask("OpenFile", title, button, {"directory": GLib.Variant("b", True)}, folder)
 
     def save(self, title, button, name):
         self._ask("SaveFile", title, button, {"current_name": GLib.Variant("s", name)})

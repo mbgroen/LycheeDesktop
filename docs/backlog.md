@@ -46,7 +46,7 @@ An extension that was added over ACP worked at once in goose's own terminal comm
 | Part | What | Done when | Model | State |
 |---|---|---|---|---|
 | 1 | **Engine and fence**: `engine.py`, the fence, keys in the keyring, installing the fixed version of goose. No window yet | On the Pi a question gets an answer; tests show that the assistant cannot use `sudo`, cannot write outside its folder and cannot read the key | Opus | 3.20.0 |
-| 2 | **The window**: conversations, the answer while it comes in, asking permission (allow, always allow, refuse), stop, choosing a folder; a key of Anthropic or OpenAI and a model | The owner has a real conversation with both, and it stays fluid on the Pi 5 | Opus | planned |
+| 2 | **The window**: conversations, the answer while it comes in, asking permission (allow, always allow, refuse), stop, choosing a folder; a key of OpenRouter (free), Anthropic or OpenAI and a model | The owner has a real conversation, and it stays fluid on the Pi 5 | Opus | 3.24.0; the real conversation is still to be had |
 | 3 | **Extensions**: add an ordinary MCP by command or web address, test it, switch it on and off, remove it; which folders and network it may use | An MCP added in the window works | Opus | planned |
 | 4 | **MCPB files**: open a `.mcpb`, see who made it and what it can do, fill in its settings (a form made from its `manifest.json`, secrets to the keyring), install. Says so when a file is only for a Mac. Node comes from Debian (20.19) when one needs it; `uv` files are looked into | At least three of the owner's own files work, such as Zonneplan, UniFi and OpenMediaVault | Opus | planned |
 | 5 | **The terminal version**: the command `pitcrew`, the same conversations, models and extensions, permission with one key; also over SSH, where the keyring may be locked | A conversation started in the window goes on in the terminal, and the other way round | Opus | planned |
@@ -60,7 +60,13 @@ An extension that was added over ACP worked at once in goose's own terminal comm
 - *How goose reaches the Pi:* a package of its own, `lychee-goose` (38 MB, 196 MB installed), in our repository. It is built only when `packaging/goose.json` changes, and one version stays.
 - *The key stays outside the fence,* for Anthropic and OpenAI: goose gets a pretend key, and the gate puts the real one in. The pretend model searched the environment, files and memory of everything inside the fence and did not find it.
 - *Extensions that need the network can have it* while the assistant has none: the extension runs outside goose's fence, and only its lines of JSON come in, over a socket. Tried with a pretend extension on the network of the Pi; part 3 builds it, with a fence for the extension too.
-- *Still untested:* a real key (part 2; both providers do answer through the gate, and refuse a wrong key), and a keyring that is locked, as after logging in automatically.
+- *Still untested:* a real key (all three providers do answer, and refuse a wrong key), and a keyring that is locked, as after logging in automatically.
+
+**Found out in part 2**
+
+- *Something must work without paying* (the owner, 31 December 2026). That is OpenRouter: an account is enough, about 50 questions a day and 20 a minute. The gate lets only models through whose name ends in `:free`, so it cannot cost money. Which models are free changes often; `FREE` in `assistant.py` says which one to begin with. Google Gemini also has a free tier, but its terms do not allow that for users in Europe. Groq is free too, but allows only about 8000 tokens a minute, which is little for an assistant.
+- *A long answer stays fluid* on the Pi 5: 12% of one core, and the window never waited longer than 56 ms, with other tests running at the same time.
+- *goose keeps the provider and model with a conversation,* so after opening one the window sets the chosen ones again.
 
 ## Done
 

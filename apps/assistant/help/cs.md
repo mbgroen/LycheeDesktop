@@ -1,0 +1,28 @@
+# Nápověda k Pit Crew
+
+## Jak se zeptat
+<!-- pages: chat -->
+Napište otázku dole a stiskněte Enter; Shift+Enter začne nový řádek. Odpověď se objevuje, zatímco se píše, a **Zastavit** ji přeruší. Vlevo jsou vaše rozhovory. **Nový rozhovor** (Ctrl+N) začne prázdný; koš rozhovor smaže, ale soubory ve vaší složce zůstanou.
+
+## Jak něco povolit
+<!-- pages: chat -->
+Pit Crew může ve vaší složce vytvářet a měnit soubory a spouštět tam příkazy. Nejdříve se zeptá a ukáže přesně, co chce udělat.
+
+- **Povolit**: jen tentokrát.
+- **Vždy povolit v tomto rozhovoru**: zde se na to už neptá, dokud nekliknete na **Znovu se ptát**.
+- **Odmítnout**: nestane se to.
+
+V případě pochybností odmítněte a zeptejte se Pit Crew, k čemu to je.
+
+## Jak získat klíč
+<!-- pages: setup -->
+Vyberte poskytovatele a klikněte na **Vytvořit klíč…**. Na webu si vytvoříte účet a klíč. Klíč zkopírujte, vložte do Pit Crew a klikněte na **Zkontrolovat a uložit**. Klíč nikdy nedávejte nikomu jinému.
+
+- **OpenRouter** je zdarma: stačí účet. Máte asi 50 otázek denně a jeden úkol jich může spotřebovat několik. Poskytovatel může toto číslo změnit.
+- **Anthropic** a **OpenAI** účtují peníze za to, co spotřebujete. Předplatné jejich vlastní aplikace se sem nepočítá.
+
+Model zdarma je někdy vytížený nebo pomalý; pak vyberte jiný. Některé fungují jen tehdy, když v nastavení soukromí na webu OpenRouter povolíte, aby se vaše otázky používaly k jejich zlepšování.
+
+## Co může vidět
+<!-- pages: setup -->
+Pit Crew vidí jen soubory ve složce, kterou vyberete, ne vaše ostatní soubory, a sám nemá internet. Co přečte, posílá se poskytovateli. Hesla a soukromé věci jiných lidí proto do té složky nedávejte a uchovejte si kopii souborů, o které nesmíte přijít.

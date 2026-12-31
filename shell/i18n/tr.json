@@ -284,5 +284,6 @@
   "Switch person": "Kişi değiştir",
   "The login screen could not be opened.": "Giriş ekranı açılamadı.",
   "Still logged in: %1.": "Hâlâ oturumu açık: %1.",
-  "Programs that are open there will be closed.": "Orada açık olan programlar kapatılacak."
+  "Programs that are open there will be closed.": "Orada açık olan programlar kapatılacak.",
+  "ai assistant chat ask question help claude chatgpt goose agent": "yapay zeka ai yardımcı asistan sohbet soru yardım claude chatgpt goose"
 }

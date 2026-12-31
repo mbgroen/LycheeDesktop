@@ -2,7 +2,7 @@
 
 A desktop for Raspberry Pi OS Lite: a Quickshell shell (`shell/`, QML), labwc
 session files and root helpers (`session/`), and PySide6 + QML apps (`apps/`:
-settings, music, market, backup, drives, camera, pilab, setup, greeter, assistant (only its engine, item 20); shared parts in `apps/common`).
+settings, music, market, backup, drives, camera, pilab, setup, greeter, assistant (Pit Crew, item 20: being made); shared parts in `apps/common`).
 The design is in `docs/technical-design.md`; read only the section you need.
 "Backlog item N" is in `docs/backlog.md`. When merged, move the item to Done there.
 
@@ -123,6 +123,7 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/airplay-real-test.sh <name.local>` tests the volume with a real Yamaha, in silence and never above 27 of 161 (the user's limit: below 30); it stops what plays, so ask first.
 - `tools/assistant-test.sh [chat|escape|folders|network|keys]` tests the engine of the assistant (`apps/assistant`) on the Pi with the real goose and a pretend model (ten seconds, no key or password). `escape` must stay good: goose only runs behind `fence.py`, and the key only passes `gate.py`.
   Another goose: `packaging/goose.json`, then this test. `~/.cache/lychee-test` on the Pi holds goose for it.
+- `tools/assistant-window-test.sh [talk|faults|flow|look-…]` uses the window of Pit Crew with the real goose, a pretend model and pretend keys (half a minute; `tools/look.sh pc…`: pictures). Never with a real key: the user tries those.
 - `tools/camera-test.sh [part…]` uses Camera Studio off-screen with a pretend camera (`flat`: a camera module, `pi_camera.py`; 20 seconds; `ON=docker`: all but `sound`); `tools/camera-measure.sh` measures recording on the Pi
   (a minute, one after another: run nothing else there). `tools/camera-real-test.sh` uses the real USB camera in the Pi (a minute, only numbers; close the app there first). Videos are written by GStreamer, never by Qt's recorder (too heavy for a Pi).
 - `tools/market-test.sh` uses Market with the keyboard and a screen reader, off-screen; installing is only noted (half a minute).

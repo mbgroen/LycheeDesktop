@@ -6,8 +6,9 @@ and the terminal version both use this class; it knows nothing of Qt. What happe
 
     text, thought     session, text: the answer, while it is made
     said              session, text: what the user said, when a conversation is loaded
-    tool              session, id, and what is known of title, status, input, content
-    ask               session, id, title, input: may it do this? Reply with answer(id, yes)
+    tool              session, id, and what is known of tool, title, status, input, content
+    ask               session, id, tool, title, input: may it do this? Reply with answer(id, yes)
+    title             session, text: the name goose made up for a conversation
     stopped           goose ended by itself; `code` is its exit code
 
 The methods wait for goose, so call them from a thread; `ask` waits until the answer is complete.
@@ -22,11 +23,19 @@ from collections import deque
 from concurrent.futures import Future, TimeoutError as Late
 
 import fence
-from gate import Gate
+from gate import PROVIDERS, Gate
 
 WAIT = 30                      # seconds for anything but an answer of the model
-HOSTS = {"anthropic": "ANTHROPIC_HOST", "openai": "OPENAI_HOST"}
 PRETEND = "added-outside-the-fence"
+# goose gives a model that it does not know yet 4096, too few when the model also thinks
+MORE = {"anthropic": {"GOOSE_MAX_TOKENS": "32000"},
+        # Free, but with few questions a day: none is spent on making up a title
+        "openrouter": {"GOOSE_DISABLE_SESSION_NAMING": "true"}}
+# Goes along with every question, so the assistant does not try what cannot work
+ABOUT = ("You are Pit Crew, the assistant of Lychee Desktop on a Raspberry Pi. Commands run in a "
+         "sandbox: only the working directory can be changed, there is no network, no sudo and no "
+         "access to the desktop or other files. If a task needs one of those, explain in plain words "
+         "what the user can do.")
 
 # goose's settings, read-only for goose itself: the tools to look, change files and run commands.
 # What goose turns on by itself is off: changing its own extensions, making apps, starting
@@ -64,7 +73,7 @@ class Engine:
         self.process = self.gate = self.sockets = None
         self.words = deque(maxlen=40)          # the last lines goose wrote, for a fault
         self._lock = threading.Lock()
-        self._number, self._waiting, self._asked = 0, {}, {}
+        self._number, self._waiting, self._asked, self._tools = 0, {}, {}, {}
         self._closing = False
 
     # Starting and stopping
@@ -97,12 +106,14 @@ class Engine:
             raise
 
     def _environment(self):
-        return {"GOOSE_PROVIDER": self.provider, "GOOSE_MODEL": self.model,
-                HOSTS[self.provider]: f"http://127.0.0.1:{fence.PORT}",
-                self.provider.upper() + "_API_KEY": PRETEND,
+        name = PROVIDERS[self.provider]["goose"]
+        return {"GOOSE_PROVIDER": name, "GOOSE_MODEL": self.model,
+                name.upper() + "_HOST": f"http://127.0.0.1:{fence.PORT}",
+                name.upper() + "_API_KEY": PRETEND,
                 "GOOSE_MODE": "approve",             # goose's own default asks nothing
                 "GOOSE_DISABLE_KEYRING": "1",        # there is none in the fence, and no key
                 "GOOSE_TELEMETRY_ENABLED": "false", "OTEL_SDK_DISABLED": "true",
+                "GOOSE_MOIM_MESSAGE_TEXT": ABOUT, **MORE.get(self.provider, {}),
                 "LANG": os.environ.get("LANG", "C.UTF-8")}
 
     def stop(self):
@@ -135,8 +146,20 @@ class Engine:
         return self._call("session/list", {"cwd": self.folder}).get("sessions", [])
 
     def load(self, session):
-        """Go on with a conversation; what was said comes as events first."""
+        """Go on with a conversation; what was said comes as events first. It remembers its own
+        provider and model, so it is told the ones that are chosen now."""
         self._call("session/load", {"sessionId": session, "cwd": self.folder, "mcpServers": []})
+        for name, value in (("provider", PROVIDERS[self.provider]["goose"]), ("model", self.model)):
+            self._call("session/set_config_option",
+                       {"sessionId": session, "configId": name, "value": value})
+
+    def delete(self, session):
+        self._call("session/delete", {"sessionId": session})
+
+    @property
+    def fault(self):
+        """Why the provider did not answer the last question: (code, its words), or None."""
+        return self.gate.fault if self.gate else None
 
     def ask(self, session, text):
         """Returns why it ended: end_turn, cancelled, max_tokens, refusal…"""
@@ -224,7 +247,7 @@ class Engine:
             call = params.get("toolCall") or {}
             self._asked[number] = (params.get("sessionId"), params.get("options") or [])
             self.tell({"kind": "ask", "session": params.get("sessionId"), "id": number,
-                       "title": call.get("title") or "", "input": call.get("rawInput")})
+                       "tool": self._tools.get(call.get("toolCallId"), ""), "title": call.get("title") or "", "input": call.get("rawInput")})
         elif number is not None:                     # something we do not offer
             self._send({"id": number, "error": {"code": -32601, "message": "not supported"}})
 
@@ -235,8 +258,13 @@ class Engine:
             if text:
                 kind = {"agent_message_chunk": "text", "agent_thought_chunk": "thought"}.get(what, "said")
                 self.tell({"kind": kind, "session": session, "text": text})
+        elif what == "session_info_update" and update.get("title"):
+            self.tell({"kind": "title", "session": session, "text": update["title"]})
         elif what in ("tool_call", "tool_call_update"):
             event = {"kind": "tool", "session": session, "id": update.get("toolCallId")}
+            about = ((update.get("_meta") or {}).get("goose") or {}).get("toolCall") or {}
+            if about.get("toolName"):
+                event["tool"] = self._tools[event["id"]] = about["toolName"]
             for name, ours in (("title", "title"), ("status", "status"), ("rawInput", "input"),
                                ("content", "content")):
                 if update.get(name) is not None:

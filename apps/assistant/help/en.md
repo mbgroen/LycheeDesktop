@@ -1,0 +1,28 @@
+# Pit Crew help
+
+## Asking something
+<!-- pages: chat -->
+Type your question at the bottom and press Enter; Shift+Enter starts a new line. The answer appears while it is being written, and **Stop** ends it. Your conversations are on the left. **New conversation** (Ctrl+N) starts an empty one; the bin throws one away, but the files in your folder stay.
+
+## Allowing something
+<!-- pages: chat -->
+Pit Crew can make and change files in your folder and run commands there. It asks first and shows exactly what it wants to do.
+
+- **Allow**: only this time.
+- **Always allow this in this conversation**: it does not ask this again here, until you click **Ask again**.
+- **Refuse**: it does not happen.
+
+When in doubt, refuse, and ask Pit Crew what it is for.
+
+## Getting a key
+<!-- pages: setup -->
+Choose a provider and click **Make a key…**. On the website you make an account and a key. Copy the key, paste it in Pit Crew and click **Check and save**. Never give a key to someone else.
+
+- **OpenRouter** is free: an account is enough. You get about 50 questions a day, and one task can take several. The provider can change that number.
+- **Anthropic** and **OpenAI** ask money for what you use. A subscription to their own app does not count for this.
+
+A free model is sometimes busy or slow; then choose another one. Some only work when you allow, in the privacy settings on the website of OpenRouter, that your questions are used to improve them.
+
+## What it can see
+<!-- pages: setup -->
+Pit Crew only sees the files in the folder you choose, not your other files, and it has no internet itself. What it reads is sent to the provider. So keep passwords and private things of others out of that folder, and keep a copy of files you cannot miss.
