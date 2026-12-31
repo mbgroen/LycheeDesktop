@@ -6,6 +6,7 @@
 # and runtime folder; nobody logs in. Pictures go to shots/; look at them.
 #
 #   tools/login-test.sh
+#   tools/login-test.sh setup     only Setup
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 mkdir -p "$REPO_DIR/shots"
@@ -36,6 +37,14 @@ own() {   # own NAME COMMAND…
     timeout 110 python3 -X faulthandler -uB "$@" 2>$out/$name.log || echo "FAIL stopped with code $?"
     kill $mine; rm -rf "$XDG_RUNTIME_DIR"
 }
+if [ "$ONLY" = setup ]; then
+    mkdir -p $out/setup
+    (own setup $code/login/setup.py $code $out/setup) > $out/setup.txt 2>&1
+    cat $out/setup.txt; ! grep -q ^FAIL $out/setup.txt || status=1
+    grep -hiE "traceback|^\w*error|\.qml:[0-9]+" $out/setup.log | grep -v "of null\$" | sort | uniq -c | head
+    echo $status > $out/status; kill $labwc; wait $labwc 2>/dev/null
+    exit 0
+fi
 # All at the same time; each reads the theme of its own copy of the code
 for case in "one:Anna" "three:Anna,Bob Jansen,Carla" "many:$many"; do
     name=${case%%:*}
@@ -71,7 +80,7 @@ kill $labwc; wait $labwc 2>/dev/null
 INNER
 
 pi "bash -s" <<REMOTE
-export there=$there
+export there=$there ONLY=${1:-}
 export HOME=\$(mktemp -d) XDG_RUNTIME_DIR=\$(mktemp -d) LANG=en_GB.UTF-8 LANGUAGE=en
 unset DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY DISPLAY XDG_CACHE_HOME XDG_CONFIG_HOME XDG_DATA_HOME
 chmod 700 "\$XDG_RUNTIME_DIR"

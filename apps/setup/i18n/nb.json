@@ -64,5 +64,6 @@
   "Name of this Pi": "Navnet på Pi-en",
   "Other computers find the Pi as %1.": "Andre datamaskiner finner denne som %1.",
   "The new name is used everywhere after a restart.": "Det nye navnet brukes overalt etter omstart.",
-  "Setting the name of the Pi…": "Stiller inn navnet på Pi-en…"
+  "Setting the name of the Pi…": "Stiller inn navnet på Pi-en…",
+  "Wi-Fi and network": "Wi-Fi og nettverk"
 }

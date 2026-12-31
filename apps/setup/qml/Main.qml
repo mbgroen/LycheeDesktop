@@ -19,7 +19,7 @@ Window {
     property int step: startStep
     readonly property int count: 5
     readonly property bool done: step >= count
-    readonly property string heading: [qsTr("Welcome to Lychee Desktop"), qsTr("Keyboard and time zone"), qsTr("Wi-Fi"), qsTr("Choose a theme"),
+    readonly property string heading: [qsTr("Welcome to Lychee Desktop"), qsTr("Keyboard and time zone"), qsTr("Wi-Fi and network"), qsTr("Choose a theme"),
                                        qsTr("About you"), qsTr("Getting your Pi ready")][Math.min(step, count)]
     readonly property bool roomy: height >= 560 * theme.textScale      // on a low screen the language comes first
     readonly property string words: [
@@ -40,14 +40,13 @@ Window {
 
     onStepChanged: {
         if (step === 2) setup.startWifi(); else setup.stopWifi();
-        if (step === 4) setup.lookPi();
         page.contentY = 0;
         begin.restart();
         page.Accessible.announce(heading + ". " + words);
     }
     Component.onCompleted: { if (step === 2) setup.startWifi(); begin.restart(); }
     // The keyboard starts at the first choice of a step
-    Timer { id: begin; interval: 50; onTriggered: { const first = [language, keyboard, country, themes, fullName][win.step]; if (first) first.forceActiveFocus(); page.contentY = 0; } }
+    Timer { id: begin; interval: 50; onTriggered: { const first = [language, keyboard, piName, themes, fullName][win.step]; if (first) first.forceActiveFocus(); page.contentY = 0; } }
 
     Shell.Landscape { anchors.fill: parent; colors: theme.scene; fade: theme.slow }
 
@@ -184,9 +183,14 @@ Window {
                     property string tried: ""        // the network joined last
                     property string at: ""           // the network that has the keyboard
                     onOpenChanged: setup.holdWifi(open !== "")
+                    // What went wrong appears above the password, and a new list draws it again: keep it in sight
+                    readonly property string error: setup.wifiError
+                    onErrorChanged: if (error !== "") inSight.restart()
+                    Timer { id: inSight; interval: 50; onTriggered: page.reveal(win.activeFocusItem) }
                     function join(name, password) { if (setup.wifiState === "joining") return; tried = name; setup.joinWifi(name, password); }
                     Connections {
                         target: setup
+                        function onNetworksChanged() { if (wifiPage.open !== "") inSight.restart(); }
                         function onWifiChanged() { if (setup.joined !== "" && setup.joined === wifiPage.open) { wifiPage.open = ""; wifiPage.typed = ""; } }
                     }
                     Rectangle {   // reached through the Pi's own Wi-Fi network (lychee-firstnet)
@@ -202,6 +206,28 @@ Window {
                             color: theme.ink
                             text: qsTr("You are connected through the Pi's own network, %1. Once the Pi joins your network, that one closes and VNC disconnects: put your computer back on your own network and connect VNC to %2.local.")
                                   .arg(setup.hotspot).arg(setup.hostName)
+                        }
+                    }
+                    Setting {
+                        id: naming
+                        title: qsTr("Name of this Pi")
+                        hint: qsTr("Other computers find the Pi as %1.").arg(piName.wanted + "." + setup.piDomain)
+                              + (piName.wanted !== setup.hostName ? " " + qsTr("The new name is used everywhere after a restart.") : "")
+                        Field {
+                            id: piName
+                            readonly property string wanted: text.replace(/-+$/, "") || setup.hostName     // empty: the name it has
+                            property bool edited: false
+                            // Another network can have another name for the Pi, and another domain
+                            readonly property string network: win.step === 2 ? setup.joined + " " + setup.cable : ""
+                            onNetworkChanged: if (network !== "") setup.lookPi()
+                            width: Math.min(260, wifiPage.width)
+                            text: setup.piName
+                            validator: RegularExpressionValidator { regularExpression: /([A-Za-z0-9][A-Za-z0-9-]{0,62})?/ }
+                            Accessible.name: qsTr("Name of this Pi")
+                            Accessible.description: naming.hint
+                            onTextEdited: edited = text !== ""
+                            onAccepted: country.forceActiveFocus()
+                            Connections { target: setup; function onPiChanged() { if (!piName.edited) piName.text = setup.piName; } }
                         }
                     }
                     Setting {
@@ -434,17 +460,6 @@ Window {
                     Field { id: password; secret: true; Accessible.name: qsTr("Password"); onAccepted: again.forceActiveFocus() }
                     FieldLabel { text: qsTr("Password again") }
                     Field { id: again; secret: true; Accessible.name: qsTr("Password again"); onAccepted: win.next() }
-                    FieldLabel { text: qsTr("Name of this Pi") }
-                    Field { id: piName; text: setup.piName; Accessible.name: qsTr("Name of this Pi"); Accessible.description: piHint.text
-                            readonly property string wanted: text.replace(/-+$/, "") || setup.hostName     // empty: the name it has
-                            property bool edited: false
-                            validator: RegularExpressionValidator { regularExpression: /([A-Za-z0-9][A-Za-z0-9-]{0,62})?/ }
-                            onTextEdited: edited = text !== ""
-                            onAccepted: win.next()
-                            Connections { target: setup; function onPiChanged() { if (!piName.edited) piName.text = setup.piName; } } }
-                    Hint { id: piHint
-                           text: qsTr("Other computers find the Pi as %1.").arg(piName.wanted + "." + setup.piDomain)
-                                 + (piName.wanted !== setup.hostName ? " " + qsTr("The new name is used everywhere after a restart.") : "") }
                     Problem { id: problem; topPadding: 4 }
                 }
 
@@ -495,7 +510,7 @@ Window {
                 visible: !win.done
                 primary: true
                 label: win.step === 4 ? qsTr("Start")
-                     : (win.step === 2 && setup.joined === "" ? qsTr("Skip") : qsTr("Next"))
+                     : (win.step === 2 && setup.joined === "" && piName.wanted === setup.hostName ? qsTr("Skip") : qsTr("Next"))
                 onClicked: win.next()
             }
         }

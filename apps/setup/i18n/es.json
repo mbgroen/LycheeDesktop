@@ -64,5 +64,6 @@
   "Name of this Pi": "Nombre de esta Pi",
   "Other computers find the Pi as %1.": "Otros ordenadores encuentran este como %1.",
   "The new name is used everywhere after a restart.": "El nombre nuevo se usa en todas partes tras reiniciar.",
-  "Setting the name of the Pi…": "Configurando el nombre de la Pi…"
+  "Setting the name of the Pi…": "Configurando el nombre de la Pi…",
+  "Wi-Fi and network": "Wi-Fi y red"
 }
