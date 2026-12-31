@@ -48,7 +48,7 @@ Ak zápis zastavíte v polovici, disk sa nedá použiť, kým obraz nezapíšete
 - Chcete vopred nastaviť meno, heslo alebo Wi-Fi? To dokáže Raspberry Pi Imager.
 
 ## Rozdelenie disku na oddiely
-Oddiel je časť disku, ktorá sa správa ako samostatný disk. **Oddiely…** ukáže, ako je disk rozdelený, od začiatku do konca.
+Oddiel je časť disku, ktorá sa správa ako samostatný disk. **Oddiely…** ukáže, ako je disk rozdelený, od začiatku do konca. Rovnaké tlačidlá sú aj v zozname disku, pri každom oddiele a pri prázdnom mieste.
 
 - **Nový oddiel…** vytvorí oddiel vo voľnom mieste. Ostatné ostanú, ako sú.
 - **Odstrániť…** po otázke vymaže jeden oddiel so všetkým, čo na ňom je.
