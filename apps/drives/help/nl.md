@@ -48,7 +48,7 @@ Stop je halverwege, dan is de schijf niet te gebruiken tot je opnieuw een image 
 - Wil je vooraf een naam, een wachtwoord of wifi instellen? Dat kan Raspberry Pi Imager.
 
 ## Een schijf in partities verdelen
-Een partitie is een deel van een schijf dat werkt als een eigen schijf. Kies een schijf: eronder staan al zijn partities en de lege ruimte, van begin tot eind, elk met eigen knoppen.
+Een partitie is een deel van een schijf dat werkt als een eigen schijf. Kies een schijf: het figuur laat al zijn partities en de lege ruimte zien, van begin tot eind. Klik op een blok; eronder staat wat je ermee kunt doen. Wat voor de hele schijf geldt, staat onder **Hele schijf**.
 
 - **Nieuwe partitie…** maakt er een in lege ruimte. De andere blijven zoals ze zijn.
 - **Verwijderen…** wist één partitie met alles erop, na een vraag.

@@ -133,5 +133,6 @@
   "Connect again": "Подключить снова",
   "Connecting… This can take half a minute.": "Подключение… Это может занять полминуты.",
   "This drive is switched off, so you can take it out. Is it still in the Pi? Then you can connect it again here.": "Этот накопитель выключен, поэтому его можно отсоединить. Он всё ещё в Pi? Тогда его можно снова подключить здесь.",
-  "The drive is connected again.": "Накопитель снова подключён."
+  "The drive is connected again.": "Накопитель снова подключён.",
+  "Whole drive": "Весь накопитель"
 }

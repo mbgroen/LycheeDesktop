@@ -133,5 +133,6 @@
   "Connect again": "Volver a conectar",
   "Connecting… This can take half a minute.": "Conectando… Puede tardar medio minuto.",
   "This drive is switched off, so you can take it out. Is it still in the Pi? Then you can connect it again here.": "Esta unidad está apagada, así que puedes sacarla. ¿Sigue en la Pi? Entonces puedes volver a conectarla aquí.",
-  "The drive is connected again.": "La unidad está conectada de nuevo."
+  "The drive is connected again.": "La unidad está conectada de nuevo.",
+  "Whole drive": "Toda la unidad"
 }

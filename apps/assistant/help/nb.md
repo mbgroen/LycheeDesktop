@@ -26,3 +26,15 @@ En gratis modell er noen ganger opptatt eller treg; velg da en annen. Noen virke
 ## Hva det kan se
 <!-- pages: setup -->
 Pit Crew ser bare filene i mappen du velger, ikke de andre filene dine, og har ikke internett selv. Det det leser, sendes til leverandøren. Hold derfor passord og andres private ting utenfor mappen, og ta vare på en kopi av filer du ikke kan miste.
+
+## Legge til en utvidelse
+<!-- pages: extensions -->
+En utvidelse gir Pit Crew noe nytt det kan gjøre. Klikk på **Legg til en utvidelse** og lim inn det nettstedet dens oppgir for andre assistenter: en kommando, en nettadresse eller et stykke innstillinger. Fyll inn nøkkelen hvis den trenger en, velg hva den får gjøre, og klikk på **Sjekk og legg til**. Pit Crew starter den én gang og viser hva den kan. Hvis det mislykkes, lagres ingenting.
+
+Bryteren slår den av og på. Klikk på en utvidelse for å endre eller fjerne den. Noen trenger et program først: for en kommando som begynner med `npx`, installer pakken `npm`.
+
+## Hva en utvidelse får gjøre
+<!-- pages: extensions -->
+En utvidelse er et program fra noen andre, så den er skjermet. Den ser bare mappene du velger, og bruker bare nettverket når du tillater det. Nøklene dens er i nøkkelringen. Pit Crew spør før det bruker en utvidelse; **Tillat alltid dette i denne samtalen** gjelder da for én ting utvidelsen kan, ikke for alle.
+
+En utvidelse med en nettadresse kjører på datamaskinen til noen andre, og det Pit Crew spør om, går dit. Legg derfor bare til en utvidelse du stoler på.

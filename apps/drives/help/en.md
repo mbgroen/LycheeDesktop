@@ -48,7 +48,7 @@ When you stop halfway, the drive cannot be used until you write an image again o
 - Do you want to set a name, a password or Wi-Fi beforehand? Raspberry Pi Imager can do that.
 
 ## Dividing a drive into partitions
-A partition is a part of a drive that acts as a drive of its own. Choose a drive: below it are all its partitions and its empty space, from its beginning to its end, each with its own buttons.
+A partition is a part of a drive that acts as a drive of its own. Choose a drive: the picture shows all its partitions and its empty space, from its beginning to its end. Click a block; below it is what you can do with it. What is for the whole drive is under **Whole drive**.
 
 - **New partition…** makes one in empty space. The others stay as they are.
 - **Remove…** erases one partition with everything on it, after a question.

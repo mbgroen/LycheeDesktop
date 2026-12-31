@@ -22,6 +22,7 @@ import threading
 from collections import deque
 from concurrent.futures import Future, TimeoutError as Late
 
+import extensions
 import fence
 from gate import PROVIDERS, Gate
 
@@ -62,14 +63,17 @@ def state_folder():
 
 
 class Engine:
-    def __init__(self, folder, provider, model, key, tell, state=None, goose=None, url=None):
+    def __init__(self, folder, provider, model, key, tell, state=None, goose=None, url=None,
+                 addons=(), secret=None):
         """key: a function that gives the key of the provider (Keys().get).
+        addons: the extensions that are on (extensions.Store); secret: gives a key of one by its name.
         state, goose and url are for the tests."""
         self.folder = fence.check_folder(folder)
         self.provider, self.model, self.key, self.tell = provider, model, key, tell
         self.state = state or state_folder()
         self.goose = goose or fence.GOOSE
         self.url = url
+        self.addons, self.secret, self.outlets = list(addons), secret, None
         self.process = self.gate = self.sockets = None
         self.words = deque(maxlen=40)          # the last lines goose wrote, for a fault
         self._lock = threading.Lock()
@@ -93,6 +97,7 @@ class Engine:
         try:
             self.gate = Gate(os.path.join(self.sockets, "gate.sock"), self.provider,
                              self.key, self.url)
+            self.outlets = extensions.Outlets(self.addons, self.state, self.folder, self.secret, self.sockets)
             self.process = subprocess.Popen(
                 fence.command(self.folder, self.state, self.sockets, self._environment(), self.goose),
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -130,6 +135,9 @@ class Engine:
                 process.stdin.close()
             except OSError:
                 pass                                 # what goose no longer read
+        if self.outlets:
+            self.outlets.close()
+            self.outlets = None
         if self.gate:
             self.gate.close()
             self.gate = None
@@ -139,8 +147,24 @@ class Engine:
 
     # Conversations
 
+    def _open(self, method, **values):
+        """A conversation, with the extensions that are on. One that does not work is left out;
+        why is in `lame`: {id: (code, detail)}."""
+        outlets = self.outlets
+        if not outlets:
+            raise EngineError("not-running")
+        try:
+            return self._call(method, {**values, "cwd": self.folder, "mcpServers": outlets.open()},
+                              wait=WAIT + (150 if self.addons else 0))
+        finally:
+            outlets.shut()
+
+    @property
+    def lame(self):
+        return dict(self.outlets.faults) if self.outlets else {}
+
     def new(self):
-        return self._call("session/new", {"cwd": self.folder, "mcpServers": []})["sessionId"]
+        return self._open("session/new")["sessionId"]
 
     def sessions(self):
         return self._call("session/list", {"cwd": self.folder}).get("sessions", [])
@@ -148,7 +172,7 @@ class Engine:
     def load(self, session):
         """Go on with a conversation; what was said comes as events first. It remembers its own
         provider and model, so it is told the ones that are chosen now."""
-        self._call("session/load", {"sessionId": session, "cwd": self.folder, "mcpServers": []})
+        self._open("session/load", sessionId=session)
         for name, value in (("provider", PROVIDERS[self.provider]["goose"]), ("model", self.model)):
             self._call("session/set_config_option",
                        {"sessionId": session, "configId": name, "value": value})

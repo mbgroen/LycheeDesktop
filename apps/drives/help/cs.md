@@ -48,7 +48,7 @@ Když zápis zastavíte, disk nelze používat, dokud znovu nezapíšete obraz n
 - Chcete předem nastavit název, heslo nebo Wi-Fi? To umí Raspberry Pi Imager.
 
 ## Rozdělení disku na oddíly
-Oddíl je část disku, která se chová jako samostatný disk. Vyberte disk: pod ním jsou všechny jeho oddíly a prázdné místo, od začátku do konce, každé s vlastními tlačítky.
+Oddíl je část disku, která se chová jako samostatný disk. Vyberte disk: obrázek ukazuje všechny jeho oddíly a prázdné místo, od začátku do konce. Klikněte na blok; pod ním je, co s ním můžete dělat. Co platí pro celý disk, je pod **Celý disk**.
 
 - **Nový oddíl…** vytvoří oddíl ve volném místě. Ostatní zůstanou, jak jsou.
 - **Odstranit…** po dotazu smaže jeden oddíl se vším, co na něm je.

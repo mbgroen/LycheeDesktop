@@ -26,3 +26,15 @@ Model zdarma je někdy vytížený nebo pomalý; pak vyberte jiný. Některé fu
 ## Co může vidět
 <!-- pages: setup -->
 Pit Crew vidí jen soubory ve složce, kterou vyberete, ne vaše ostatní soubory, a sám nemá internet. Co přečte, posílá se poskytovateli. Hesla a soukromé věci jiných lidí proto do té složky nedávejte a uchovejte si kopii souborů, o které nesmíte přijít.
+
+## Přidání rozšíření
+<!-- pages: extensions -->
+Díky rozšíření umí Pit Crew něco nového. Klikněte na **Přidat rozšíření** a vložte to, co jeho web uvádí pro jiné asistenty: příkaz, webovou adresu nebo kus nastavení. Vyplňte klíč, pokud ho potřebuje, vyberte, co smí dělat, a klikněte na **Zkontrolovat a přidat**. Pit Crew ho jednou spustí a ukáže, co umí. Když se to nepovede, nic se neuloží.
+
+Přepínačem ho zapnete a vypnete. Kliknutím na rozšíření ho změníte nebo odeberete. Některá potřebují nejdřív program: pro příkaz, který začíná na `npx`, nainstalujte balíček `npm`.
+
+## Co rozšíření smí
+<!-- pages: extensions -->
+Rozšíření je program někoho jiného, proto je oddělené. Vidí jen složky, které vyberete, a síť používá, jen když to povolíte. Jeho klíče jsou v klíčence. Pit Crew se zeptá, než rozšíření použije; **Vždy povolit v tomto rozhovoru** pak platí pro jednu věc, kterou rozšíření umí, ne pro všechny.
+
+Rozšíření s webovou adresou běží na počítači někoho jiného a na co se Pit Crew ptá, jde tam. Přidávejte proto jen rozšíření, kterému důvěřujete.
