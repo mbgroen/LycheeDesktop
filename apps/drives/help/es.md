@@ -8,7 +8,7 @@ A la derecha, arriba, ves el espacio libre, con los botones **Abrir**, **Cambiar
 
 - **Abrir** muestra los archivos.
 - **Expulsar** escribe los últimos archivos para que puedas sacar la unidad sin peligro. Hazlo siempre antes.
-- Una unidad cifrada se abre en Archivos, con su contraseña.
+- Una unidad cifrada se abre con su contraseña: elige **Abrir…**.
 
 ## Cambiar el nombre
 **Cambiar nombre…** da otro nombre a una unidad. Los archivos se quedan. La unidad se cierra un momento, así que cierra antes los archivos que tengas abiertos en ella.
@@ -29,6 +29,14 @@ Si hay errores, puedes elegir **Reparar…**. Eso sí cambia la unidad, y los ar
 - **exFAT** funciona en Windows, Mac y Linux: la mejor opción para la mayoría.
 - **FAT32** funciona también en aparatos antiguos, pero no con archivos de más de 4 GB.
 - **ext4** es solo para Linux: lo mejor para una unidad que se queda conectada a esta Pi.
+
+## Una unidad con contraseña
+Al formatear, activa **Cifrar con una contraseña**. Así nadie puede leer sin la contraseña lo que guardas en la unidad, tampoco si la pierdes. **Si olvidas la contraseña, pierdes tus archivos**: nadie puede recuperarla.
+
+Al conectar la unidad, elige **Abrir…** y escribe la contraseña. **Bloquear** la cierra otra vez, igual que expulsarla.
+
+- Una unidad así usa ext4 y solo se abre en Linux, como esta Pi, no en Windows ni en un Mac.
+- Abrirla necesita hasta 1 GB de memoria. En una Pi con poca memoria puede fallar con una unidad creada en una Pi más grande.
 
 ## La salud de un disco
 Muchos discos se vigilan a sí mismos (SMART). Cuando un disco informa de algo, lo ves en **Detalles**, en **Estado de salud**. Si avisa de que puede fallar pronto, aparece arriba: copia enseguida tus archivos a otro disco, por ejemplo con la aplicación Copia de seguridad. Las memorias, las tarjetas y algunas cajas USB no informan de nada; entonces no hay esa línea.

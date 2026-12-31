@@ -8,7 +8,7 @@ Rechts zie je bovenaan hoeveel ruimte er vrij is, met de knoppen **Openen**, **N
 
 - **Openen** laat de bestanden zien.
 - **Uitwerpen** schrijft de laatste bestanden weg, zodat je de schijf veilig kunt weghalen. Doe dit altijd eerst.
-- Een versleutelde schijf open je in Bestanden, met het wachtwoord.
+- Een versleutelde schijf gaat open met het wachtwoord: kies **Openen…**.
 
 ## De naam wijzigen
 **Naam wijzigen…** geeft een schijf een andere naam. De bestanden blijven staan. De schijf wordt even gesloten, dus sluit eerst bestanden die erop open staan.
@@ -29,6 +29,14 @@ Zijn er fouten, dan kun je **Herstellen…** kiezen. Dat verandert de schijf wel
 - **exFAT** werkt op Windows, Mac en Linux: de beste keuze voor de meeste schijven.
 - **FAT32** werkt ook op oude apparaten, maar niet met bestanden groter dan 4 GB.
 - **ext4** is alleen voor Linux: het best voor een schijf die op deze Pi aangesloten blijft.
+
+## Een schijf met een wachtwoord
+Zet bij het formatteren **Versleutelen met een wachtwoord** aan. Wat je op de schijf bewaart, kan niemand dan zonder het wachtwoord lezen, ook niet als je hem kwijtraakt. **Vergeet je het wachtwoord, dan zijn je bestanden weg**: niemand kan het herstellen.
+
+Als je de schijf aansluit, kies je **Openen…** en typ je het wachtwoord. **Vergrendelen** sluit hem weer, net als uitwerpen.
+
+- Zo'n schijf gebruikt ext4 en gaat alleen open op Linux, zoals deze Pi, niet op Windows of een Mac.
+- Openen kost tot 1 GB geheugen. Op een Pi met weinig geheugen lukt het misschien niet met een schijf die op een grotere Pi is gemaakt.
 
 ## De gezondheid van een schijf
 Veel schijven houden zichzelf in de gaten (SMART). Meldt een schijf iets, dan zie je dat onder **Details**, bij **Gezondheid**. Meldt hij dat hij binnenkort kapot kan gaan, dan staat dat bovenaan: kopieer je bestanden meteen naar een andere schijf, bijvoorbeeld met de app Back-up. Sticks, geheugenkaarten en sommige USB-behuizingen melden niets; dan staat die regel er niet.

@@ -8,7 +8,7 @@
 
 - **Abrir** mostra os arquivos.
 - **Ejetar** grava os últimos arquivos, para você retirar a unidade com segurança. Faça isso sempre antes.
-- Uma unidade criptografada é aberta em Arquivos, com a senha.
+- Uma unidade criptografada abre com a senha: escolha **Abrir…**.
 
 ## Mudar o nome
 **Renomear…** dá outro nome a uma unidade. Os arquivos ficam. A unidade é fechada por um momento, então feche antes os arquivos abertos nela.
@@ -29,6 +29,14 @@ Se houver erros, você pode escolher **Reparar…**. Isso altera a unidade, e ar
 - **exFAT** funciona no Windows, Mac e Linux: a melhor escolha para a maioria.
 - **FAT32** funciona também em aparelhos antigos, mas não com arquivos maiores que 4 GB.
 - **ext4** é só para Linux: o melhor para uma unidade que fica conectada a este Pi.
+
+## Uma unidade com senha
+Ao formatar, ative **Criptografar com uma senha**. Assim, ninguém consegue ler sem a senha o que você guarda na unidade, mesmo que você a perca. **Se você esquecer a senha, seus arquivos estarão perdidos**: ninguém pode recuperá-la.
+
+Ao conectar a unidade, escolha **Abrir…** e digite a senha. **Bloquear** a fecha de novo, assim como ejetar.
+
+- Uma unidade assim usa ext4 e só abre no Linux, como neste Pi, não no Windows nem em um Mac.
+- Abrir precisa de até 1 GB de memória. Em um Pi com pouca memória pode falhar com uma unidade criada em um Pi maior.
 
 ## A saúde de um disco
 Muitos discos se monitoram (SMART). Quando um disco informa algo, você vê em **Detalhes**, em **Estado de saúde**. Se ele disser que pode falhar em breve, isso aparece no alto: copie já seus arquivos para outro disco, por exemplo com o aplicativo Backup. Pendrives, cartões de memória e algumas gavetas USB não informam nada; então essa linha não existe.

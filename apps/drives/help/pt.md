@@ -8,7 +8,7 @@
 
 - **Abrir** mostra os ficheiros.
 - **Ejetar** escreve os últimos ficheiros, para poder retirar a unidade em segurança. Faça-o sempre primeiro.
-- Uma unidade encriptada abre-se em Ficheiros, com a palavra-passe.
+- Uma unidade encriptada abre com a palavra-passe: escolha **Abrir…**.
 
 ## Mudar o nome
 **Mudar o nome…** dá outro nome a uma unidade. Os ficheiros ficam. A unidade é fechada por um momento, por isso feche primeiro os ficheiros abertos nela.
@@ -29,6 +29,14 @@ Se houver erros, pode escolher **Reparar…**. Isso já altera a unidade, e os f
 - **exFAT** funciona no Windows, Mac e Linux: a melhor escolha para a maioria.
 - **FAT32** funciona também em aparelhos antigos, mas não com ficheiros maiores do que 4 GB.
 - **ext4** é só para Linux: o melhor para uma unidade que fica ligada a este Pi.
+
+## Uma unidade com palavra-passe
+Ao formatar, ligue **Encriptar com uma palavra-passe**. Assim, ninguém consegue ler sem a palavra-passe o que guarda na unidade, mesmo que a perca. **Se esquecer a palavra-passe, perde os seus ficheiros**: ninguém a pode recuperar.
+
+Ao ligar a unidade, escolha **Abrir…** e escreva a palavra-passe. **Bloquear** volta a fechá-la, tal como ejetar.
+
+- Uma unidade destas usa ext4 e só abre em Linux, como neste Pi, não no Windows nem num Mac.
+- Abrir precisa de até 1 GB de memória. Num Pi com pouca memória pode falhar com uma unidade criada num Pi maior.
 
 ## A saúde de um disco
 Muitos discos vigiam-se a si próprios (SMART). Quando um disco informa algo, vê-o em **Detalhes**, em **Estado de saúde**. Se disser que pode avariar em breve, isso aparece em cima: copie já os ficheiros para outro disco, por exemplo com a aplicação Cópia de segurança. Pens, cartões de memória e algumas caixas USB não informam nada; então essa linha não existe.

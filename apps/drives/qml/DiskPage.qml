@@ -273,8 +273,11 @@ SettingsPage {
                     if (!page.encrypting) return drives.format(page.disk.id, page.fstype, newName.text);
                     problem = secret.text.length < drives.shortest ? qsTr("Use a password of at least 8 characters.")
                             : secret.text !== secretAgain.text ? qsTr("The two passwords are not the same.") : "";
-                    if (problem) secret.forceActiveFocus();
-                    else drives.formatEncrypted(page.disk.id, newName.text, secret.text);
+                    if (problem) {
+                        const wrong = secret.text.length < drives.shortest ? secret : secretAgain;
+                        wrong.forceActiveFocus();
+                        wrong.selectAll();
+                    } else drives.formatEncrypted(page.disk.id, newName.text, secret.text);
                 }
                 Keys.onEscapePressed: if (!page.working) close()
                 Seg {
@@ -404,9 +407,13 @@ SettingsPage {
             readonly property var part: page.main[index] ?? ({ name: "", label: "", path: "", fstype: "", usage: "", size: "", fraction: -1 })
             readonly property bool opening: page.unlocking !== "" && page.unlocking === part.path
             readonly property bool naming: page.renaming !== "" && page.renaming === part.path
+            readonly property Item active: naming ? editor : opening ? opener : tools       // what stands on the right
+            // No room next to the name, with large letters: then under it
+            readonly property bool below: !page.single && active.implicitWidth > 0 && width - active.implicitWidth < 170
             width: parent.width
             height: page.single ? (naming ? editor.height + 16 : 0)
-                                : Math.max(texts.implicitHeight, naming ? editor.height : opening ? opener.height : tools.height) + 26
+                                : (below ? texts.implicitHeight + 10 + active.height : Math.max(texts.implicitHeight, active.height)) + 26
+            function middle(item) { return below ? height - 13 - item.height : (height - item.height) / 2; }
             function startRename() {
                 nameField.text = part.label;
                 page.renaming = part.path;
@@ -417,7 +424,8 @@ SettingsPage {
             Column {
                 id: texts
                 visible: !page.single
-                anchors { left: parent.left; right: row.naming ? editor.left : row.opening ? opener.left : tools.left; rightMargin: 16; verticalCenter: parent.verticalCenter }
+                x: 0; y: row.below ? 13 : (row.height - implicitHeight) / 2
+                width: parent.width - (row.below || !row.active.visible ? 0 : row.active.width + 16)
                 spacing: 4
                 Accessible.role: Accessible.StaticText
                 Accessible.name: [row.part.name, about.text].join(". ")
@@ -430,7 +438,7 @@ SettingsPage {
                 Text {
                     id: about
                     width: parent.width; wrapMode: Text.WordWrap
-                    text: row.part.locked ? row.part.size + "  ·  " + (page.mine ? qsTr("Encrypted: opens with its password") : qsTr("Encrypted"))
+                    text: row.part.locked ? row.part.size + "  ·  " + (page.mine ? qsTr("Opens with its password") : qsTr("Encrypted"))
                         : row.part.usage || row.part.size
                     font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
                 }
@@ -439,7 +447,8 @@ SettingsPage {
                 id: tools
                 visible: !page.single && !row.naming && !row.opening && !page.formatting && row.part.path !== ""
                 width: visible ? implicitWidth : 0
-                anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                anchors.right: parent.right
+                y: row.middle(this)
                 spacing: 8
                 opacity: page.working ? 0.5 : 1
                 Btn {
@@ -472,7 +481,8 @@ SettingsPage {
             Row {
                 id: opener
                 visible: row.opening
-                anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                anchors.right: parent.right
+                y: row.middle(this)
                 spacing: 8
                 opacity: page.working ? 0.5 : 1
                 onVisibleChanged: if (!visible) password.text = ""
@@ -500,7 +510,8 @@ SettingsPage {
             Row {
                 id: editor
                 visible: row.naming
-                anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                anchors.right: parent.right
+                y: row.middle(this)
                 spacing: 8
                 opacity: page.working ? 0.5 : 1
                 function close() { page.renaming = ""; (page.single ? oneRename : renameButton).forceActiveFocus(); }

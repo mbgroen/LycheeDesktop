@@ -67,5 +67,7 @@
   "Large": "Stor",
   "Largest": "Størst",
   "Readability": "Lesbarhet",
-  "Show the password": "Vis passordet"
+  "Show the password": "Vis passordet",
+  "That password is not right.": "Passordet er ikke riktig.",
+  "Use a password of at least 8 characters.": "Bruk et passord på minst 8 tegn."
 }

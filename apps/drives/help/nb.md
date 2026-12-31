@@ -8,7 +8,7 @@ Til høyre, øverst, ser du ledig plass, med knappene **Åpne**, **Gi nytt navn�
 
 - **Åpne** viser filene.
 - **Løs ut** skriver de siste filene, så du trygt kan ta ut disken. Gjør alltid dette først.
-- En kryptert disk åpnes i Filer, med passordet.
+- En kryptert disk åpnes med passordet: Velg **Åpne…**.
 
 ## Endre navnet
 **Gi nytt navn…** gir en disk et annet navn. Filene blir værende. Disken lukkes et øyeblikk, så lukk først filer som er åpne på den.
@@ -29,6 +29,14 @@ Er det feil, kan du velge **Reparer…**. Det endrer disken, og skadede filer ka
 - **exFAT** virker på Windows, Mac og Linux: det beste valget for de fleste disker.
 - **FAT32** virker også på gamle enheter, men ikke med filer over 4 GB.
 - **ext4** er bare for Linux: best for en disk som blir stående i denne Pi-en.
+
+## En disk med passord
+Slå på **Krypter med et passord** når du formaterer. Da kan ingen lese det du lagrer på disken, uten passordet, heller ikke om du mister den. **Glemmer du passordet, er filene dine tapt**: Ingen kan gjenopprette det.
+
+Når du kobler til disken, velger du **Åpne…** og skriver passordet. **Lås** lukker den igjen, akkurat som når du løser den ut.
+
+- En slik disk bruker ext4 og åpnes bare på Linux, som denne Pi-en, ikke på Windows eller en Mac.
+- Å åpne den krever opptil 1 GB minne. På en Pi med lite minne går det kanskje ikke med en disk som er laget på en større Pi.
 
 ## Helsen til en disk
 Mange disker passer på seg selv (SMART). Når en disk melder noe, ser du det under **Detaljer** ved **Helse**. Melder den at den snart kan svikte, står det øverst: kopier filene til en annen disk med en gang, for eksempel med appen Sikkerhetskopi. Minnepinner, minnekort og noen USB-kabinetter melder ingenting; da finnes ikke linjen.

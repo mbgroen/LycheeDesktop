@@ -8,7 +8,7 @@ Till höger, överst, ser du det lediga utrymmet med knapparna **Öppna**, **Byt
 
 - **Öppna** visar filerna.
 - **Mata ut** skriver de sista filerna så att du tryggt kan ta ut disken. Gör alltid det först.
-- En krypterad disk öppnas i Filer, med sitt lösenord.
+- En krypterad disk öppnas med sitt lösenord: välj **Öppna…**.
 
 ## Ändra namnet
 **Byt namn…** ger en disk ett annat namn. Filerna blir kvar. Disken stängs en kort stund, så stäng först filer som är öppna på den.
@@ -29,6 +29,14 @@ Finns det fel kan du välja **Reparera…**. Det ändrar disken, och skadade fil
 - **exFAT** fungerar på Windows, Mac och Linux: det bästa valet för de flesta diskar.
 - **FAT32** fungerar även på gamla enheter, men inte med filer över 4 GB.
 - **ext4** är bara för Linux: bäst för en disk som sitter kvar i den här Pi:n.
+
+## En disk med lösenord
+Slå på **Kryptera med ett lösenord** när du formaterar. Då kan ingen läsa det du sparar på disken utan lösenordet, inte ens om du tappar bort den. **Glömmer du lösenordet är dina filer borta**: ingen kan återställa det.
+
+När du ansluter disken väljer du **Öppna…** och skriver lösenordet. **Lås** stänger den igen, precis som när du matar ut den.
+
+- En sådan disk använder ext4 och öppnas bara i Linux, som på den här Pi:n, inte i Windows eller på en Mac.
+- Att öppna den kräver upp till 1 GB minne. På en Pi med lite minne går det kanske inte med en disk som har gjorts på en större Pi.
 
 ## En disks hälsa
 Många diskar håller koll på sig själva (SMART). När en disk meddelar något ser du det under **Detaljer** vid **Hälsa**. Meddelar den att den snart kan gå sönder visas det överst: kopiera genast dina filer till en annan disk, till exempel med appen Säkerhetskopia. USB-minnen, minneskort och vissa USB-kabinett meddelar ingenting; då finns inte raden.
