@@ -11,7 +11,6 @@ from pathlib import Path
 sys.argv = sys.argv[:2]
 sys.path.insert(0, str(Path(sys.argv[1]) / "apps/camera"))
 import camera      # noqa: E402
-import controls    # noqa: E402
 from PySide6.QtCore import QStandardPaths   # noqa: E402
 from PySide6.QtGui import QImage   # noqa: E402
 
@@ -86,7 +85,7 @@ def run(app, engine):
     say(bool(studio._cameras), "found: " + ", ".join(f"{c['name']} ({len(c['sizes'])} sizes)" for c in studio._cameras))
     if not studio._cameras:
         return 1
-    kept = {c["key"]: c["value"] for c in controls.controls(studio._camera)}
+    kept = {c["key"]: c["value"] for c in studio._source.controls(studio._camera)}
     studio._sink.videoFrameChanged.connect(lambda f: frames.append((time.time(), str(f.pixelFormat()).split("_")[-1])))
     print("       microphones:", [m["label"] for m in studio.property("microphones")], "chosen:", studio.property("microphone"))
     try:
@@ -94,8 +93,8 @@ def run(app, engine):
     finally:
         for key, value in kept.items():
             if key != "focus" or not kept.get("autofocus"):
-                controls.set_control(studio._camera, key, value)
-        now = {c["key"]: c["value"] for c in controls.controls(studio._camera)}
+                studio._source.set_control(studio._camera, key, value)
+        now = {c["key"]: c["value"] for c in studio._source.controls(studio._camera)}
         if kept.get("autofocus"):       # then the camera chooses the distance itself
             now.pop("focus", None), kept.pop("focus", None)
         say(now == kept, "the settings of the camera are as they were")
@@ -172,7 +171,7 @@ def steps(studio, pump, told, frames, newest, light):
         for value in (c["low"], c["high"]):
             studio.setControl(key, value)
             pump(1)
-            real = next(x["value"] for x in controls.controls(studio._camera) if x["key"] == key)
+            real = next(x["value"] for x in studio._source.controls(studio._camera) if x["key"] == key)
             seen.append((real == value, *light()))
         studio.setControl(key, c["default"])
         say(seen[0][0] and seen[1][0], f"{key}: lowest light {seen[0][1]:.0f} detail {seen[0][2]:.1f}, highest light {seen[1][1]:.0f} detail {seen[1][2]:.1f}")

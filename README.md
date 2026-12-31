@@ -102,7 +102,7 @@ Every disk, USB drive, stick and memory card of the Pi, by the name you gave it,
 
 ### Camera Studio
 
-Photos, videos and timelapses with a USB camera. One round button takes the photo or starts and stops the recording; the choices are beside it: the size of the picture, a self-timer, the microphone, how often a timelapse takes a photo, and what your camera lets you set itself (brightness, sharpness, zoom…). On a Pi 5 it records 1920 × 1080 with 30 pictures a second. Photos go to Pictures and videos to Videos, as MP4. The camera modules on the flat cable of the Pi do not work in it yet.
+Photos, videos and timelapses with a USB camera or a camera module on the flat cable of the Pi. One round button takes the photo or starts and stops the recording; the choices are beside it: the size of the picture, a self-timer, the microphone, how often a timelapse takes a photo, and what your camera lets you set itself (brightness, sharpness, zoom…). On a Pi 5 it records 1920 × 1080 with 30 pictures a second. Photos go to Pictures and videos to Videos, as MP4. Photos of a camera module are 1920 × 1080 at most. The camera modules are so far only tested with a pretend one.
 
 ![Camera Studio](docs/screenshots/camera.png)
 

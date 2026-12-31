@@ -24,5 +24,6 @@ Nechte okno otevřené a Pi zapnuté. Obrazovka se může vypnout nebo zamknout.
 
 ## Když není obraz
 - Kameru může používat vždy jen jeden program. Zavřete třeba videohovor v prohlížeči a zvolte **Zkusit znovu**.
-- Připojte kameru přímo k Pi, ne do rozbočovače.
-- Camera Studio je pro USB kamery. Kamerové moduly na plochém kabelu Pi s ním zatím nefungují.
+- Připojte USB kameru přímo k Pi, ne do rozbočovače.
+- Kamerový modul na plochém kabelu: před připojením Pi vypněte a zkontrolujte, že kabel je na obou stranách rovně a pevně zasunutý. Modul se najde při startu Pi.
+- S kamerovým modulem jsou fotky tak velké jako zvolená velikost, nejvýše 1920 × 1080.
