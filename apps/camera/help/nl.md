@@ -25,5 +25,6 @@ Laat het venster open en de Pi aan. Het scherm mag uitgaan of op slot.
 ## Als er geen beeld is
 - Een camera kan maar door één programma tegelijk worden gebruikt. Sluit bijvoorbeeld een videogesprek in de browser en kies **Opnieuw proberen**.
 - Steek een USB-camera rechtstreeks in de Pi, niet in een hub.
+- Wordt een USB-camera niet gezien? **Opnieuw zoeken** zet de lege USB-poorten uit en weer aan, alsof je hem opnieuw aansluit.
 - Een cameramodule aan de platte kabel: zet de Pi uit voordat je hem aansluit, en kijk of de kabel aan beide kanten recht en stevig vastzit. Hij wordt gevonden als de Pi start.
 - Met een cameramodule zijn foto's zo groot als het formaat dat je kiest, hooguit 1920 × 1080.

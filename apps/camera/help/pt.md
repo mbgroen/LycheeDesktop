@@ -25,5 +25,6 @@ Deixe a janela aberta e o Pi ligado. O ecrã pode desligar-se ou bloquear.
 ## Quando não há imagem
 - Só um programa de cada vez pode usar uma câmara. Feche, por exemplo, uma videochamada no navegador e escolha **Tentar de novo**.
 - Ligue uma câmara USB diretamente ao Pi, não a um hub.
+- Uma câmara USB não é vista? **Procurar de novo** desliga e volta a ligar as portas USB vazias, como se a ligasse de novo.
 - Um módulo de câmara com cabo plano: desligue o Pi antes de o ligar e verifique se o cabo está direito e bem preso dos dois lados. É encontrado quando o Pi arranca.
 - Com um módulo de câmara, as fotografias têm o tamanho que escolher, no máximo 1920 × 1080.

@@ -13,6 +13,7 @@ Item {
     readonly property bool ready: layout.why === ""
     property string what: ""             // the form that is open: "add", "remove" or "resize"
     property real where: -1              // the offset of the piece it is about
+    property bool direct: false          // asked for in the list of the drive: only that form, and then back
     property string fstype: "exfat"
 
     implicitHeight: visible ? content.implicitHeight + 46 : 0
@@ -22,8 +23,19 @@ Item {
     readonly property string divided: layout.pieces.map(p => p.key + p.offset + "|" + p.bytes).join()
     onDividedChanged: if (what !== "") shut()
 
-    function start() { done.forceActiveFocus(); }
-    function shut() { what = ""; done.forceActiveFocus(); }
+    function start() { direct = false; done.forceActiveFocus(); }
+    function shut() {
+        what = "";
+        if (direct) closed(); else done.forceActiveFocus();
+    }
+    /// Opens the form for one piece: "add", "remove" or "resize"
+    function ask(form, piece) {
+        what = "";
+        where = piece.offset;
+        if (form === "resize") drives.lookPartition(page.disk.id, piece.key);    // the form opens when the limits are known
+        else what = form;
+    }
+    function askDirect(form, piece) { direct = true; ask(form, piece); }
 
     Connections {
         target: drives
@@ -32,7 +44,7 @@ Item {
             if (did === "look") card.what = "resize";
             else if (["add", "remove", "resize"].includes(did)) card.shut();
         }
-        function onFailed(_text) { if (card.visible && card.what === "") done.forceActiveFocus(); }
+        function onFailed(_text) { if (card.visible && card.what === "") card.shut(); }
     }
 
     component Small: Text {
@@ -64,6 +76,7 @@ Item {
             Keys.onEscapePressed: if (!card.page.working) { if (card.what !== "") card.shut(); else card.closed(); }
 
             Small {
+                visible: !card.direct
                 text: card.layout.why === "none" ? qsTr("This drive is not divided into partitions. Format it to use all of it.")
                     : card.layout.why === "old" ? qsTr("This drive has partitions inside another partition, as old computers made them. The Pi leaves those alone. Format the drive to divide it again.")
                     : qsTr("A partition is a part of the drive that acts as a drive of its own.")
@@ -101,16 +114,11 @@ Item {
                     readonly property string form: card.where === piece.offset ? card.what : ""
                     readonly property string named: card.page.disk.full + " (" + card.page.disk.size + ")"
                     readonly property string kind: ({ exfat: "exFAT", vfat: "FAT32", ntfs: "NTFS", crypto_LUKS: qsTr("Encrypted") })[piece.fstype] ?? piece.fstype
+                    visible: !card.direct || card.where === piece.offset
                     width: content.width
                     spacing: 10
 
-                    function ask(what) {
-                        if (card.page.working) return;
-                        card.what = "";
-                        card.where = piece.offset;
-                        if (what === "resize") return drives.lookPartition(card.page.disk.id, piece.key);
-                        card.what = what;
-                    }
+                    function ask(what) { if (!card.page.working) card.ask(what, piece); }
 
                     Item {
                         width: parent.width
@@ -126,7 +134,7 @@ Item {
                         }
                         Row {
                             id: tools
-                            visible: row.form === ""
+                            visible: row.form === "" && !card.direct
                             anchors.right: parent.right
                             y: parent.below ? parent.height - height : (parent.height - height) / 2
                             spacing: 8
@@ -277,14 +285,15 @@ Item {
                             }
                         }
                     }
-                    Rectangle { width: parent.width; height: 1; color: theme.line }
+                    Rectangle { visible: !card.direct; width: parent.width; height: 1; color: theme.line }
                 }
             }
             Small {
-                visible: card.ready && card.layout.pieces.some(p => !p.free && !p.canResize)
+                visible: !card.direct && card.ready && card.layout.pieces.some(p => !p.free && !p.canResize)
                 text: qsTr("Only the size of ext4 can be changed. For another kind: copy the files, remove the partition and make it again.")
             }
             Row {
+                visible: !card.direct
                 anchors.right: parent.right
                 Btn { id: done; objectName: "partsDone"; label: qsTr("Done"); opacity: card.page.working ? 0.5 : 1; onClicked: if (!card.page.working) card.closed() }
             }

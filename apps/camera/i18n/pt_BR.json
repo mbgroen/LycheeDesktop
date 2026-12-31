@@ -50,5 +50,8 @@
   "That was too short for a video. The photo is in Videos.": "Foi curto demais para um vídeo. A foto está em Vídeos.",
   "The timelapse is in Videos.": "O time-lapse está em Vídeos.",
   "The video could not be made. The photos are in a folder in Videos.": "Não foi possível criar o vídeo. As fotos estão em uma pasta em Vídeos.",
-  "It is not there any more.": "Não está mais lá."
+  "It is not there any more.": "Não está mais lá.",
+  "Search again": "Procurar de novo",
+  "Searching…": "Procurando…",
+  "No USB camera found. Check the plug, or try another USB port.": "Nenhuma câmera USB encontrada. Verifique o plugue ou tente outra porta USB."
 }

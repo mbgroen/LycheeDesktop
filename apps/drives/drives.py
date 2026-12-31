@@ -24,7 +24,7 @@ import ejected   # noqa: E402
 from disks import drive_problem, kind_name, model_name, parts_of, read_devices, size_text   # noqa: E402
 from filewindow import FileWindow   # noqa: E402
 from images import Image   # noqa: E402
-from lychee_app import HELPERS, Computer, Theme, _, load_window, make_app, run_app   # noqa: E402
+from lychee_app import Computer, Theme, _, load_window, make_app, run_app   # noqa: E402
 from udisks import NAMES, RESIZES, SHORTEST, SMALLEST, DriveError, UDisks, can_rename   # noqa: E402
 
 SETTINGS = HERE.parent / "settings" / "settings.py"
@@ -85,6 +85,7 @@ def layout_shown(drive, parts):
             "name": _("Empty space") if free else part["name"] if part else _("Not formatted"),
             "size": size_text(piece["size"]), "share": piece["size"] / max(1, drive["size"]),
             "fstype": "" if not on_it else "crypto_LUKS" if len(on_it) > 1 or on_it[0]["locked"] else on_it[0]["fstype"],
+            "part": part["path"] if part else "",        # its line in the list of the drive
             "canAdd": free and piece["size"] >= SMALLEST and not layout["full"],
             "canResize": len(on_it) == 1 and on_it[0]["fstype"] in RESIZES})
     # The crumbs between partitions say nothing
@@ -156,15 +157,9 @@ def ejected_shown(entry, taken):
 
 def connect_again(port):
     """Turns its USB port off and on, with the root helper."""
-    try:
-        done = subprocess.run(["sudo", "-n", str(HELPERS / "lychee-usb"), "again", port],
-                              capture_output=True, text=True, timeout=60)
-    except (OSError, subprocess.TimeoutExpired) as e:
-        raise DriveError("other", str(e)) from None
-    if done.returncode == 3:
-        raise DriveError("gone")
-    if done.returncode:
-        raise DriveError("denied")
+    problem = ejected.turn_off_and_on(port)
+    if problem:
+        raise DriveError(problem)
 
 
 class Drives(QObject):

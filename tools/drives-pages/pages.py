@@ -120,7 +120,7 @@ def walk(app, engine):
                     todo += item.childItems()
             return " | ".join(found)
         click("disk-/dev/sdb")
-        check("no device, file system or folder until you ask", [t in texts() for t in ("/dev/sdb", "ext4", "/media/")], [False] * 3)
+        check("no device, file system or folder until you ask", [t in texts() for t in ("/dev/sdb", "·  ext4", "/media/")], [False] * 3)     # (why a size cannot be changed does name it)
         check("the name and the room come first", ("Backup, Photos" in texts(), "283.0 GB free of 500.0 GB" in texts()), (True, True))
         click("details")
         check("Details shows them", [t in texts() for t in ("/dev/sdb", "ext4", "/media/", "Example Portable SSD", "Temperature: 34")], [True] * 5)
@@ -402,7 +402,39 @@ def walk(app, engine):
         check("not for the disk of the system", len(items("partitions")), 0)
         click("disk-/dev/nvme0n1")
         check("not for a disk the system uses", len(items("partitions")), 0)
+        # straight from the list of the drive
+        click("disk-/dev/sda")
+        check("one exFAT partition: nothing extra at the top", [len(items(n)) for n in ("resize", "remove", "add")], [0, 0, 0])
         click("disk-/dev/sdb")
+        check("in the list: the size only of ext4, removing for each", [len(items(n)) for n in ("resize", "remove", "add", "open")], [1, 2, 0, 2])
+        picture("list")
+        click("remove", 1)
+        check("Remove asks at once, about that one only", (len(items("yesRemove")), pieces(), focus(), len(items("partsDone")), len(items("open"))), (1, ["Photos"], "noPart", 0, 0))
+        picture("direct")
+        key(K.Key_Escape)
+        check("Escape goes back to the list", ([len(items(n)) for n in ("yesRemove", "open")], focus()), ([0, 2], "partitions"))
+        Pretend.problem = "busy"
+        click("resize")
+        idle()
+        check("looking fails: it says so, and the list is back", (said[-1][:18], [len(items(n)) for n in ("yesResize", "open")]), ("A file or folder o", [0, 2]))
+        click("resize")
+        idle()
+        check("Change size opens when the limits are known", (len(items("yesResize")), pieces()), (1, ["Backup"]))
+        size("300")
+        click("yesResize")
+        idle()
+        check("changed, once, and back to the list with the empty space in it",
+              (did(), [len(items(n)) for n in ("yesResize", "open", "add")]), ([("resize", "/dev/sdb|1", f"/sdb1|0|{380 * gb}", 300 * gb)], [0, 2, 1]))
+        picture("room")
+        click("add")
+        check("New partition: all of the empty space is proposed", (items("size")[0].property("text"), pieces()), ("80.0", ["Empty space"]))
+        click("noPart")
+        check("Cancel: the list again", [len(items(n)) for n in ("yesAdd", "add", "open")], [0, 1, 2])
+        sdb["children"][0].update(size=380 * gb, fsavail=380 * gb - sdb["children"][0]["fsused"])
+        Pretend.log.clear()
+        Pretend.changed()
+        pump(1.5)
+        # all of it together
         click("partitions")
         check("the card shows both, and the keyboard is in it", (pieces(), focus(), len(items("format"))), (["Backup", "Photos"], "partsDone", 0))
         check("the size only of ext4", (len(items("resize")), len(items("remove")), len(items("add"))), (1, 2, 0))
@@ -496,10 +528,10 @@ def walk(app, engine):
         key(K.Key_Down)
         check("Down chooses the next one", (focus(), win.property("device")), ("disk-/dev/sdb", "/dev/sdb"))
         seen = []
-        for _ in range(12):
+        for _ in range(15):
             key(K.Key_Tab)
             seen.append(focus())
-        check("Tab goes along the buttons", [s for s in seen if s], ["plugged", "helpButton", "eject", "check", "image", "partitions", "format", "rename", "open", "rename", "open", "details"])
+        check("Tab goes along the buttons", [s for s in seen if s], ["plugged", "helpButton", "eject", "check", "image", "partitions", "format", "rename", "resize", "remove", "open", "rename", "remove", "open", "details"])
         for _ in range(20):
             if focus() == "rename":
                 break

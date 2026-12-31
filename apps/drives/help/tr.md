@@ -48,7 +48,7 @@ Yarıda durdurursanız, kalıbı yeniden yazana ya da biçimlendirene dek sürü
 - Önceden ad, parola veya Wi-Fi ayarlamak mı istiyorsunuz? Bunu Raspberry Pi Imager yapabilir.
 
 ## Sürücüyü bölümlere ayırma
-Bölüm, bir sürücünün kendi başına bir sürücü gibi çalışan parçasıdır. **Bölümler…** sürücünün baştan sona nasıl bölündüğünü gösterir.
+Bölüm, bir sürücünün kendi başına bir sürücü gibi çalışan parçasıdır. **Bölümler…** sürücünün baştan sona nasıl bölündüğünü gösterir. Aynı düğmeler sürücünün listesinde de vardır: her bölümün ve boş alanın yanında.
 
 - **Yeni bölüm…** boş alanda bir bölüm oluşturur. Ötekiler olduğu gibi kalır.
 - **Kaldır…** sorduktan sonra bir bölümü üzerindeki her şeyle birlikte siler.

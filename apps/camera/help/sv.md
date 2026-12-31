@@ -25,5 +25,6 @@ Låt fönstret vara öppet och Pi:n på. Skärmen får släckas eller låsas.
 ## När det inte finns någon bild
 - Bara ett program i taget kan använda en kamera. Stäng till exempel ett videosamtal i webbläsaren och välj **Försök igen**.
 - Anslut en USB-kamera direkt till Pi:n, inte till en hubb.
+- Hittas inte en USB-kamera? **Sök igen** stänger av och slår på de tomma USB-portarna, som om du ansluter den igen.
 - En kameramodul på flatkabeln: stäng av Pi:n innan du ansluter den och kontrollera att kabeln sitter rakt och stadigt i båda ändar. Den hittas när Pi:n startar.
 - Med en kameramodul blir fotona så stora som storleken du väljer, högst 1920 × 1080.

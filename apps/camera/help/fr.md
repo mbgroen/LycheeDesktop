@@ -25,5 +25,6 @@ Laissez la fenêtre ouverte et le Pi allumé. L’écran peut s’éteindre ou s
 ## Quand il n’y a pas d’image
 - Un seul programme à la fois peut utiliser une caméra. Fermez par exemple un appel vidéo dans le navigateur et choisissez **Réessayer**.
 - Branchez une caméra USB directement sur le Pi, pas sur un hub.
+- Une caméra USB n'est pas vue ? **Chercher à nouveau** éteint puis rallume les ports USB vides, comme si vous la rebranchiez.
 - Un module caméra sur nappe : éteignez le Pi avant de le brancher et vérifiez que la nappe est droite et bien fixée des deux côtés. Il est détecté au démarrage du Pi.
 - Avec un module caméra, les photos ont la taille que vous choisissez, 1920 × 1080 au maximum.

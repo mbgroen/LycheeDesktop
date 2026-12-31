@@ -25,5 +25,6 @@ Lascia la finestra aperta e il Pi acceso. Lo schermo può spegnersi o bloccarsi.
 ## Quando non c’è immagine
 - Un solo programma alla volta può usare una fotocamera. Chiudi per esempio una videochiamata nel browser e scegli **Riprova**.
 - Collega una fotocamera USB direttamente al Pi, non a un hub.
+- Una fotocamera USB non viene vista? **Cerca di nuovo** spegne e riaccende le porte USB vuote, come se la ricollegassi.
 - Un modulo fotocamera con cavo piatto: spegni il Pi prima di collegarlo e controlla che il cavo sia dritto e ben fissato da entrambi i lati. Viene trovato all'avvio del Pi.
 - Con un modulo fotocamera le foto hanno la dimensione che scegli, al massimo 1920 × 1080.
