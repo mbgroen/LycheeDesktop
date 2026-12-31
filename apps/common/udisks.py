@@ -14,6 +14,7 @@ For a test without a spare drive, LYCHEE_DRIVES_TEST=/dev/loop7 makes that one
 loop device count as a drive (see tools/drives-test.sh).
 """
 
+import hashlib
 import json
 import os
 import re
@@ -64,6 +65,7 @@ NOTHING = GLib.Variant("(a{sv})", ({},))
 
 class DriveError(Exception):
     """code: busy, changed, system, name, readonly, password, weak, denied, cancelled or other;
+    and with an image nofile, notimage, damaged, toobig, ondrive, stopped or unequal;
     text: what UDisks said."""
     def __init__(self, code, text=""):
         super().__init__(text or code)
@@ -152,14 +154,18 @@ class UDisks:
             return self.bus.call_sync(NAME, path, interface, method, args, None,
                                       Gio.DBusCallFlags.NONE, timeout, None).unpack()
         except GLib.Error as e:
-            kind = Gio.DBusError.get_remote_error(e) or ""
-            text = e.message.split(": ", 1)[-1].strip()
-            code = ("cancelled" if kind.endswith(".NotAuthorizedDismissed")   # no password given
-                    else "busy" if kind.endswith(".DeviceBusy") or "target is busy" in text or "resource busy" in text
-                    else "denied" if ".NotAuthorized" in kind else "other")
-            error = DriveError(code, text)
-            error.declined = kind.endswith(".NotAuthorized")
-            raise error from None
+            raise self._problem(e) from None
+
+    @staticmethod
+    def _problem(e):
+        kind = Gio.DBusError.get_remote_error(e) or ""
+        text = e.message.split(": ", 1)[-1].strip()
+        code = ("cancelled" if kind.endswith(".NotAuthorizedDismissed")   # no password given
+                else "busy" if kind.endswith(".DeviceBusy") or "target is busy" in text or "resource busy" in text
+                else "denied" if ".NotAuthorized" in kind else "other")
+        error = DriveError(code, text)
+        error.declined = kind.endswith(".NotAuthorized")
+        return error
 
     def watch(self, changed):
         """Calls changed() for every signal of UDisks (needs a GLib main loop, which Qt has)."""
@@ -524,6 +530,113 @@ class UDisks:
                 return ""
         finally:
             flag.unlink(missing_ok=True)
+
+    # -- writing an image --------------------------------------------------------
+    def _open_device(self, path):
+        """The whole drive, to read and write. polkit asks for the password of an administrator. O_EXCL:
+        the kernel refuses it when anything of the drive is mounted, and nothing can be mounted meanwhile."""
+        options = {"flags": GLib.Variant("i", os.O_EXCL | os.O_CLOEXEC)}
+        try:
+            handles, fds = self.bus.call_with_unix_fd_list_sync(
+                NAME, path, BLOCK, "OpenDevice", GLib.Variant("(sa{sv})", ("rw", options)), None,
+                Gio.DBusCallFlags.NONE, FOREVER, None, None)
+        except GLib.Error as e:
+            raise self._problem(e) from None
+        return fds.get(handles.unpack()[0])
+
+    def write_image(self, drive_id, image, progress=lambda _step, _part: None, stopped=lambda: False):
+        """Writes an image (images.py, prepared) over a whole drive that can be taken out, and reads it
+        again to compare. The beginning goes last, so a drive that is not finished never looks like one
+        that starts."""
+        def look():
+            drive = self.find(drive_id)
+            if drive["internal"]:
+                raise DriveError("changed")
+            if drive["readOnly"]:
+                raise DriveError("readonly")
+            if image.on_drive(drive):
+                raise DriveError("ondrive")
+            if not 0 < image.size <= drive["size"]:
+                raise DriveError("toobig")
+            return drive
+
+        look()
+        flag = formatting_flag()
+        flag.write_text(str(os.getpid()))
+        fd, block = -1, ""
+        try:
+            self._release(look())
+            drive = look()
+            if any(v["mount"] for v in drive["volumes"]):
+                raise DriveError("busy")
+            block = drive["block"]
+            fd = self._open_device(block)
+            look()                           # typing the password took a while
+            if os.fstat(fd).st_rdev != self.objects().get(block, {}).get(BLOCK, {}).get("DeviceNumber"):
+                raise DriveError("changed")
+            self._write(fd, image, progress, stopped, flag)
+        except OSError as e:                 # taken out, or worn out
+            raise DriveError("other", e.strerror) from None
+        finally:
+            if fd >= 0:
+                os.close(fd)
+                try:
+                    self.call(block, BLOCK, "Rescan", NOTHING, 60000)
+                except DriveError:
+                    pass
+            flag.unlink(missing_ok=True)
+
+    @staticmethod
+    def _write(fd, image, progress, stopped, flag):
+        def all_of(data, at):
+            data = memoryview(data)
+            while data:
+                n = os.pwrite(fd, data, at)
+                data, at = data[n:], at + n
+
+        def settle():
+            """Really on the drive, and not only in memory: that also keeps the progress honest."""
+            os.fsync(fd)
+            os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED)
+            flag.touch()
+
+        digest, done, start = hashlib.sha256(), 0, b""
+        for chunk in image.chunks():
+            if stopped():
+                raise DriveError("stopped")
+            if done + len(chunk) > image.size:
+                raise DriveError("damaged")
+            digest.update(chunk)
+            if not done:
+                start = chunk
+                all_of(bytes(len(chunk)), 0)
+                settle()
+            else:
+                all_of(chunk, done)
+            done += len(chunk)
+            if done % (32 * 1024 ** 2) < len(chunk):
+                settle()
+            progress("write", done / image.size)
+        if done != image.size or image.digest and image.digest != digest.hexdigest():
+            raise DriveError("damaged")
+        all_of(start, 0)
+        settle()
+        again, there = hashlib.sha256(), 0
+        while there < done:
+            if stopped():                    # not compared, so it may not look ready
+                all_of(bytes(len(start)), 0)
+                settle()
+                raise DriveError("stopped")
+            part = os.pread(fd, min(4 * 1024 ** 2, done - there), there)
+            if not part:
+                break
+            again.update(part)
+            there += len(part)
+            progress("compare", there / done)
+        if again.digest() != digest.digest():
+            all_of(bytes(len(start)), 0)
+            settle()
+            raise DriveError("unequal")
 
     def _wait_for(self, path, interface):
         for _n in range(50):
