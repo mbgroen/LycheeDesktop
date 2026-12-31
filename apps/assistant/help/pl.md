@@ -26,3 +26,15 @@ Darmowy model bywa zajęty lub wolny; wybierz wtedy inny. Niektóre działają t
 ## Co może zobaczyć
 <!-- pages: setup -->
 Pit Crew widzi tylko pliki w wybranym folderze, a nie inne Twoje pliki, i sam nie ma internetu. To, co czyta, jest wysyłane do dostawcy. Trzymaj więc hasła i prywatne sprawy innych osób poza tym folderem i zachowaj kopię plików, których nie możesz stracić.
+
+## Dodawanie rozszerzenia
+<!-- pages: extensions -->
+Dzięki rozszerzeniu Pit Crew potrafi coś nowego. Kliknij **Dodaj rozszerzenie** i wklej to, co jego strona podaje dla innych asystentów: polecenie, adres internetowy lub fragment ustawień. Wpisz klucz, jeśli jest potrzebny, wybierz, co mu wolno, i kliknij **Sprawdź i dodaj**. Pit Crew uruchamia je raz i pokazuje, co potrafi. Jeśli to się nie uda, nic nie zostaje zapisane.
+
+Przełącznik włącza je i wyłącza. Kliknij rozszerzenie, aby je zmienić lub usunąć. Niektóre wymagają najpierw programu: dla polecenia, które zaczyna się od `npx`, zainstaluj pakiet `npm`.
+
+## Co wolno rozszerzeniu
+<!-- pages: extensions -->
+Rozszerzenie to program kogoś innego, dlatego jest odizolowane. Widzi tylko foldery, które wybierzesz, i korzysta z sieci tylko wtedy, gdy na to pozwolisz. Jego klucze są w pęku kluczy. Pit Crew pyta, zanim użyje rozszerzenia; **Zawsze pozwalaj na to w tej rozmowie** dotyczy wtedy jednej rzeczy, którą potrafi rozszerzenie, a nie wszystkich.
+
+Rozszerzenie z adresem internetowym działa na czyimś komputerze i tam trafia to, o co pyta Pit Crew. Dlatego dodawaj tylko rozszerzenia, którym ufasz.

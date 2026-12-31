@@ -26,3 +26,15 @@ Een gratis model is soms druk of traag; kies dan een ander. Sommige werken allee
 ## Wat het kan zien
 <!-- pages: setup -->
 Pit Crew ziet alleen de bestanden in de map die je kiest, niet je andere bestanden, en heeft zelf geen internet. Wat het leest, wordt naar de aanbieder gestuurd. Houd wachtwoorden en privézaken van anderen dus buiten die map, en bewaar een kopie van bestanden die je niet kunt missen.
+
+## Een uitbreiding toevoegen
+<!-- pages: extensions -->
+Een uitbreiding geeft Pit Crew iets nieuws dat het kan. Klik op **Uitbreiding toevoegen** en plak wat de website ervan voor andere assistenten geeft: een opdracht, een webadres of een stukje instellingen. Vul de sleutel in als die nodig is, kies wat ze mag en klik op **Controleren en toevoegen**. Pit Crew start haar één keer en laat zien wat ze kan. Lukt dat niet, dan wordt er niets bewaard.
+
+Met de schakelaar zet je haar aan en uit. Klik op een uitbreiding om haar te veranderen of te verwijderen. Sommige hebben eerst een programma nodig: installeer voor een opdracht die met `npx` begint het pakket `npm`.
+
+## Wat een uitbreiding mag
+<!-- pages: extensions -->
+Een uitbreiding is een programma van iemand anders en wordt daarom afgeschermd. Ze ziet alleen de mappen die jij kiest, en gebruikt het netwerk alleen als jij dat toestaat. De sleutels staan in de sleutelbos. Pit Crew vraagt het eerst voordat het een uitbreiding gebruikt; **Dit in dit gesprek altijd toestaan** geldt dan voor één ding dat de uitbreiding kan, niet voor alles.
+
+Een uitbreiding met een webadres werkt op de computer van iemand anders, en wat Pit Crew vraagt gaat daarheen. Voeg dus alleen een uitbreiding toe die je vertrouwt.

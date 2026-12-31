@@ -1,23 +1,46 @@
 #!/usr/bin/env bash
 # Tests the engine of the assistant (apps/assistant) on the test Pi with the real goose and a
-# pretend model, so it costs nothing and needs no key (under half a minute, no password):
+# pretend model, so it costs nothing and needs no key (half a minute, no password):
 #
-#   tools/assistant-test.sh [chat|escape|folders|network|keys…]
+#   tools/assistant-test.sh [chat|escape|folders|words|addon|address|network|keys…]
+#   ON=docker tools/assistant-test.sh    the parts about extensions in a container on this Mac, with the network
 #
 #   chat      questions and commands with both providers, permission, going on after a restart
 #   escape    the pretend model tries to get out of the fence and to find the key
 #   folders   which folders it may not work in
-#   network   an extension outside the fence reaches the network, the assistant itself does not
+#   words     what someone pastes to add an extension
+#   addon     an extension: its fence, folders and key, and what the assistant cannot do with it
+#   address   an extension with a web address
+#   network   an extension reaches the internet but not the Pi itself, and the assistant neither (needs passt)
 #   keys      the keyring, with a session bus, keyring and HOME of its own
 #
 # Where lychee-goose is not installed, goose is fetched once into ~/.cache/lychee-test (packaging/goose.json).
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
-parts="${*:-chat escape folders network keys}"
+if [ "${ON:-pi}" = docker ]; then      # a container of its own: with pasta, and a neighbour for the home network
+    [ $# -gt 0 ] || set -- words addon address network
+    docker build -q -t lychee-assistant-test - >/dev/null <<'FILE'
+FROM debian:trixie-slim
+RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-gi bubblewrap passt ca-certificates curl bzip2 procps rsync hostname && useradd -m michiel
+FILE
+    box="lychee-assistant-$$"; there=/tmp/lychee-assistant.docker
+    trap 'docker rm -f "$box" "$box-next" >/dev/null 2>&1' EXIT
+    docker run -d --name "$box-next" --init lychee-assistant-test python3 -m http.server 8000 >/dev/null
+    docker run -d --name "$box" --init --security-opt seccomp=unconfined --security-opt apparmor=unconfined --security-opt systempaths=unconfined \
+        --device /dev/net/tun -v lychee-assistant-goose:/home/michiel/.cache lychee-assistant-test sleep 1000 >/dev/null
+    next="$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$box-next")"
+    docker exec "$box" sh -c "chown michiel /home/michiel/.cache; mkdir -p $there/app"
+    docker cp -q "$REPO_DIR/apps/assistant" "$box:$there/app/"; docker cp -q "$TOOLS_DIR/assistant" "$box:$there/"; docker cp -q "$REPO_DIR/packaging/goose.json" "$box:$there/"
+    docker exec "$box" chown -R michiel "$there"
+    pi() { docker exec -i -u michiel -e NEIGHBOUR="$next" "$box" bash -c "$1"; }
+    parts="$*"
+else
+parts="${*:-chat escape folders words addon address network keys}"
 there="$(pi 'mktemp -d /tmp/lychee-assistant.XXXXXX')"
 trap 'pi "rm -rf $there"' EXIT
 rsync -a --exclude __pycache__ -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/apps/assistant" "$PI:$there/app/"
 rsync -a --exclude __pycache__ -e "ssh ${SSH_OPTS[*]}" "$TOOLS_DIR/assistant" "$REPO_DIR/packaging/goose.json" "$PI:$there/"
+fi
 pi "there=$there parts='$parts' bash -s" <<'OUTER'
 set -u
 export PYTHONDONTWRITEBYTECODE=1

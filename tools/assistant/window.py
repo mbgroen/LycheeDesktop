@@ -1,8 +1,8 @@
 """Uses the window of Pit Crew with a pretend mouse and keyboard; run by tools/assistant-window-test.sh.
 
-    python3 window.py <lychee folder> <folder for the pictures> <goose> talk|faults|flow|look-<name>
+    python3 window.py <lychee folder> <folder for the pictures> <goose> talk|faults|flow|extensions|look-<name>
 
-talk, faults and flow: the real goose with a pretend model; look-…: pretend data, only pictures."""
+talk, faults, flow and extensions: the real goose with a pretend model; look-…: pretend data, only pictures."""
 import json
 import os
 import sys
@@ -93,14 +93,22 @@ def walk(app, engine):
     idle()
     if part.startswith("look"):
         name = part[5:]
-        for show in ("chat", "ask", "setup", "key"):
+        for show in ("chat", "ask", "setup", "key", "extensions", "adding", "extension", "extension-end"):
             pretend.show = show
-            if show in ("chat", "ask"):
+            if show in ("extensions", "adding", "extension", "extension-end"):
+                win.setProperty("chosen", "extensions")
+                if show == "adding":
+                    click("add")
+                elif show == "extension":
+                    crew.addons.edit("recipes")
+                elif show == "extension-end":
+                    items("extensions")[0].setProperty("contentY", items("extensions")[0].property("contentHeight") - items("extensions")[0].height())
+            elif show in ("chat", "ask"):
                 crew.newChat()
                 crew.open("0")
                 idle()
             else:
-                win.setProperty("choosing", True)
+                win.setProperty("chosen", "setup")
                 crew._has = {} if show == "key" else {"openrouter": True}
                 crew.changed.emit()
             picture(f"{name}-{show}")
@@ -136,6 +144,108 @@ def walk(app, engine):
               f"longest wait {gaps[-1] * 1000:.0f} ms, 99 of 100 under {gaps[len(gaps) * 99 // 100] * 1000:.0f} ms")
         check("a long answer comes in fluidly", len(rows()) > 12 and gaps[-1] < 0.15, gaps[-5:])
         check("and its end is in sight", items("rows")[0].property("atYEnd"))
+        return
+
+    if part == "extensions":
+        away = Path.home() / "Extensions" / "pretend"
+        away.mkdir(parents=True)
+        server = away / "server.py"
+        server.write_text((Path(__file__).resolve().parent / "server.py").read_text())
+        page = lambda: items("extensions")[0]   # noqa: E731
+        store = Path.home() / ".config/lychee/assistant-extensions.json"
+        folders = lambda: [i.property("title") for i in items("folderRow")]   # noqa: E731
+
+        def reach(name, n=0):                    # a click only counts where it can be seen
+            item = items(name)[n]
+            item.forceActiveFocus()
+            pump(0.1)
+            click(name, n)
+
+        click("extensionsRow")
+        check("the page Extensions opens", win.property("page") == "extensions" and items("add") and not items("addon"))
+        reach("add")
+        write("https://user:pass@example.com")
+        key(K.Key_Return, "\r")
+        check("an address that cannot be used is refused", "cannot be used" in said[-1] and items("what"), said)
+        items("what")[0].setProperty("text", "")
+        write(json.dumps({"mcpServers": {"Pretend": {"command": "python3", "args": [str(server)], "env": {"PRETEND": "broken"}}}}))
+        reach("next")
+        check("settings of a website: its name, folder and key are filled in",
+              items("called")[0].property("text") == "Pretend" and folders() == ["~/Extensions/pretend"] and items("value")[0].property("text") == "broken", (folders(), said))
+        check("without the network and without the folder of Pit Crew", not items("network")[0].property("on") and not items("work")[0].property("on"))
+        picture("extension-new")
+        reach("check")
+        idle()
+        check("one that does not start is not kept, and shows what it said", "stopped" in said[-1] and items("said") and "needs a setting" in items("said")[0].property("text") and not store.exists(), said)
+        value = items("value")[0]
+        value.forceActiveFocus()
+        key(K.Key_A, "\x01", Qt.KeyboardModifier.ControlModifier)
+        write("greets")
+        items("newKey")[0].forceActiveFocus()
+        write("TOKEN")
+        key(K.Key_Return, "\r")
+        items("value")[1].forceActiveFocus()
+        write("s3cret")
+        reach("work")
+        check("what was typed stays when something else changes", [i.property("text") for i in items("value")] == ["greets", "s3cret"] and items("work")[0].property("on"), [i.property("text") for i in items("value")])
+        reach("check")
+        idle()
+        check("one that works is in the list", said[-1].endswith("Pretend works.") and len(items("addon")) == 1, said)
+        check("its key is in the keyring and not in the file", pretend.Keys.kept.get("extension:pretend:TOKEN") == "s3cret" and "s3cret" not in store.read_text(), pretend.Keys.kept)
+        click("extensionsRow")
+        send("CALL[pretend__lan]END")
+        asked()
+        check("it asks, with the name of the extension", crew.property("asks") and crew.property("asks")[0]["what"] == "Use lan of the extension Pretend", crew.property("asks"))
+        picture("extension-asks")
+        click("always")
+        idle()
+        check("Pit Crew uses it", any("HELLO" in r["text"] for r in rows()), rows()[-3:])
+        send('CALL[pretend__keep {"path": "' + str(folder) + '/by-extension.txt"}]END')
+        asked()
+        check("always is only for that one thing it can do", bool(crew.property("asks")), rows()[-3:])
+        click("allow")
+        idle()
+        check("it may change the folder of Pit Crew, as chosen", (folder / "by-extension.txt").exists(), rows()[-3:])
+        talk = crew.property("current")
+        click("extensionsRow")
+        reach("turn")
+        idle()
+        check("switched off, in the same conversation", not items("turn")[0].property("on") and crew.property("current") == talk, said)
+        send_to = lambda text: (click("extensionsRow"), send(text), idle(), click("extensionsRow"))   # noqa: E731
+        send_to("Good day")
+        check("then the model does not know it", "pretend__" not in json.dumps(model.seen[-1][2].get("tools")), rows()[-2:])
+        reach("turn")
+        idle()
+        send_to("Good day")
+        check("and switched on it does", "pretend__" in json.dumps(model.seen[-1][2].get("tools")), rows()[-2:])
+        reach("addon")
+        check("its page shows what it can do", len(items("tool")) == 7 and [i.property("text") for i in items("value")] == ["", ""], len(items("tool")))
+        reach("write")
+        reach("work")
+        reach("check")
+        idle()
+        kept = json.loads(store.read_text())[0]
+        check("a change is kept, the keys too", kept["folders"][0]["write"] and not kept["work"] and pretend.Keys.kept.get("extension:pretend:TOKEN") == "s3cret", (kept, said))
+        own = Path(assistant.state_folder()) / "extensions" / "pretend"
+        check("it has a folder of its own", own.is_dir())
+        server.rename(away / "gone.py")
+        click("extensionsRow")
+        key(K.Key_N, "\x0e", Qt.KeyboardModifier.ControlModifier)
+        send("Good day")
+        idle()
+        check("one that stops working is told, and the conversation goes on", any("Pretend does not work" in s for s in said) and rows()[-1]["text"].startswith("Hello from"), (said[-2:], rows()[-1]))
+        click("extensionsRow")
+        check("and it shows in the list", crew.addons.property("list")[0]["wrong"], crew.addons.property("list"))
+        picture("extension-wrong")
+        reach("addon")
+        reach("removeAddon")
+        pump(0.5)
+        check("removing asks first", len(items("yes")) == 1)
+        items("yes")[0].forceActiveFocus()
+        key(K.Key_Return, "\r")
+        idle()
+        pump(1)
+        check("then it is gone, with its keys and folder", not items("addon") and list(pretend.Keys.kept) == ["openrouter"] and not own.exists() and json.loads(store.read_text()) == [], (pretend.Keys.kept, own.exists()))
         return
 
     if part == "faults":
@@ -287,8 +397,8 @@ else:
     assistant.Keys = pretend.Keys
 
     class Real(assistant.Engine):
-        def __init__(self, *args, url=None):
-            super().__init__(*args, goose=goose, url=url)
+        def __init__(self, *args, **more):
+            super().__init__(*args, goose=goose, **more)
     assistant.Crew.engine_class, assistant.Crew.url = Real, model.start()
     assistant.Crew._open = lambda self, what: opened.append(what)
     crew = assistant.Crew()

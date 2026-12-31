@@ -133,5 +133,6 @@
   "Connect again": "Koble til igjen",
   "Connecting… This can take half a minute.": "Kobler til… Dette kan ta et halvt minutt.",
   "This drive is switched off, so you can take it out. Is it still in the Pi? Then you can connect it again here.": "Denne disken er slått av, så du kan ta den ut. Sitter den fortsatt i Pi-en? Da kan du koble den til igjen her.",
-  "The drive is connected again.": "Disken er koblet til igjen."
+  "The drive is connected again.": "Disken er koblet til igjen.",
+  "Whole drive": "Hele disken"
 }

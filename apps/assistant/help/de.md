@@ -26,3 +26,15 @@ Ein kostenloses Modell ist manchmal ausgelastet oder langsam; wählen Sie dann e
 ## Was es sehen kann
 <!-- pages: setup -->
 Pit Crew sieht nur die Dateien in dem Ordner, den Sie wählen, nicht Ihre anderen Dateien, und hat selbst kein Internet. Was es liest, wird an den Anbieter gesendet. Halten Sie Passwörter und Privates von anderen aus diesem Ordner heraus, und behalten Sie eine Kopie von Dateien, die Sie nicht verlieren dürfen.
+
+## Eine Erweiterung hinzufügen
+<!-- pages: extensions -->
+Mit einer Erweiterung kann Pit Crew etwas Neues. Klicken Sie auf **Erweiterung hinzufügen** und fügen Sie ein, was ihre Website für andere Assistenten angibt: einen Befehl, eine Webadresse oder ein Stück Einstellungen. Tragen Sie den Schlüssel ein, falls sie einen braucht, wählen Sie, was sie darf, und klicken Sie auf **Prüfen und hinzufügen**. Pit Crew startet sie einmal und zeigt, was sie kann. Gelingt das nicht, wird nichts gespeichert.
+
+Mit dem Schalter schalten Sie sie ein und aus. Klicken Sie auf eine Erweiterung, um sie zu ändern oder zu entfernen. Manche brauchen zuerst ein Programm: Installieren Sie für einen Befehl, der mit `npx` beginnt, das Paket `npm`.
+
+## Was eine Erweiterung darf
+<!-- pages: extensions -->
+Eine Erweiterung ist ein Programm von jemand anderem und wird deshalb abgeschirmt. Sie sieht nur die Ordner, die Sie wählen, und nutzt das Netzwerk nur, wenn Sie es erlauben. Ihre Schlüssel sind im Schlüsselbund. Pit Crew fragt, bevor es eine Erweiterung verwendet; **Dies in diesem Gespräch immer erlauben** gilt dann für eine Sache, die die Erweiterung kann, nicht für alle.
+
+Eine Erweiterung mit einer Webadresse arbeitet auf dem Computer von jemand anderem, und was Pit Crew fragt, geht dorthin. Fügen Sie also nur eine Erweiterung hinzu, der Sie vertrauen.

@@ -133,5 +133,6 @@
   "Connect again": "Yhdistä uudelleen",
   "Connecting… This can take half a minute.": "Yhdistetään… Tämä voi kestää puoli minuuttia.",
   "This drive is switched off, so you can take it out. Is it still in the Pi? Then you can connect it again here.": "Tämä asema on sammutettu, joten voit irrottaa sen. Onko se vielä kiinni Pi:ssä? Silloin voit yhdistää sen uudelleen tästä.",
-  "The drive is connected again.": "Asema on taas yhdistetty."
+  "The drive is connected again.": "Asema on taas yhdistetty.",
+  "Whole drive": "Koko asema"
 }

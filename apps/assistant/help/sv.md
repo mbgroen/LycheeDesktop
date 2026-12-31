@@ -26,3 +26,15 @@ En gratismodell är ibland upptagen eller långsam; välj då en annan. En del f
 ## Vad det kan se
 <!-- pages: setup -->
 Pit Crew ser bara filerna i mappen du väljer, inte dina andra filer, och har inget eget internet. Det som läses skickas till leverantören. Håll därför lösenord och andras privata saker utanför mappen, och behåll en kopia av filer du inte kan vara utan.
+
+## Lägga till ett tillägg
+<!-- pages: extensions -->
+Ett tillägg ger Pit Crew något nytt som det kan göra. Klicka på **Lägg till ett tillägg** och klistra in det som dess webbplats anger för andra assistenter: ett kommando, en webbadress eller ett stycke inställningar. Fyll i nyckeln om det behövs en, välj vad det får göra och klicka på **Kontrollera och lägg till**. Pit Crew startar det en gång och visar vad det kan. Om det misslyckas sparas ingenting.
+
+Reglaget slår på och av det. Klicka på ett tillägg för att ändra eller ta bort det. En del behöver ett program först: för ett kommando som börjar med `npx`, installera paketet `npm`.
+
+## Vad ett tillägg får göra
+<!-- pages: extensions -->
+Ett tillägg är ett program från någon annan, så det är avskärmat. Det ser bara de mappar du väljer och använder bara nätverket när du tillåter det. Dess nycklar finns i nyckelringen. Pit Crew frågar innan det använder ett tillägg; **Tillåt alltid detta i den här konversationen** gäller då för en sak som tillägget kan, inte för alla.
+
+Ett tillägg med en webbadress körs på någon annans dator, och det Pit Crew frågar går dit. Lägg därför bara till ett tillägg som du litar på.

@@ -48,7 +48,7 @@ Wenn Sie mittendrin anhalten, ist das Laufwerk nicht benutzbar, bis Sie wieder e
 - Sie möchten vorher einen Namen, ein Passwort oder WLAN einstellen? Das kann Raspberry Pi Imager.
 
 ## Ein Laufwerk in Partitionen aufteilen
-Eine Partition ist ein Teil eines Laufwerks, der sich wie ein eigenes Laufwerk verhält. Wählen Sie ein Laufwerk: Darunter stehen alle Partitionen und der freie Platz, von Anfang bis Ende, jeweils mit eigenen Knöpfen.
+Eine Partition ist ein Teil eines Laufwerks, der sich wie ein eigenes Laufwerk verhält. Wählen Sie ein Laufwerk: Das Bild zeigt alle Partitionen und den freien Platz, von Anfang bis Ende. Klicken Sie auf einen Block; darunter steht, was Sie damit tun können. Was für das ganze Laufwerk gilt, steht unter **Ganzes Laufwerk**.
 
 - **Neue Partition…** erstellt eine im freien Platz. Die anderen bleiben, wie sie sind.
 - **Entfernen…** löscht nach einer Frage eine Partition mit allem darauf.

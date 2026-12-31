@@ -26,3 +26,15 @@ Bir sağlayıcı seçip **Anahtar oluştur…** düğmesine tıklayın. Web site
 ## Neleri görebilir
 <!-- pages: setup -->
 Pit Crew yalnızca seçtiğiniz klasördeki dosyaları görür, diğer dosyalarınızı görmez ve kendisinin interneti yoktur. Okudukları sağlayıcıya gönderilir. Bu yüzden parolaları ve başkalarının özel bilgilerini o klasörün dışında tutun ve kaybetmek istemediğiniz dosyaların bir kopyasını saklayın.
+
+## Uzantı ekleme
+<!-- pages: extensions -->
+Bir uzantı, Pit Crew'a yapabileceği yeni bir şey kazandırır. **Uzantı ekle** düğmesine tıklayın ve web sitesinin diğer asistanlar için verdiğini yapıştırın: bir komut, bir web adresi veya bir ayar parçası. Gerekiyorsa anahtarını girin, neler yapabileceğini seçin ve **Kontrol et ve ekle** düğmesine tıklayın. Pit Crew onu bir kez başlatır ve neler yapabildiğini gösterir. Bu başarısız olursa hiçbir şey saklanmaz.
+
+Anahtar düğmesi onu açar ve kapatır. Değiştirmek veya kaldırmak için bir uzantıya tıklayın. Bazıları önce bir program ister: `npx` ile başlayan bir komut için `npm` paketini yükleyin.
+
+## Bir uzantı neler yapabilir
+<!-- pages: extensions -->
+Uzantı başka birinin programıdır, bu yüzden yalıtılmıştır. Yalnızca seçtiğiniz klasörleri görür ve ağı yalnızca izin verirseniz kullanır. Anahtarları anahtarlıktadır. Pit Crew bir uzantıyı kullanmadan önce sorar; **Bu konuşmada buna her zaman izin ver** o zaman uzantının yapabildiği tek bir şey için geçerlidir, hepsi için değil.
+
+Web adresi olan bir uzantı başka birinin bilgisayarında çalışır ve Pit Crew'un sordukları oraya gider. Bu yüzden yalnızca güvendiğiniz bir uzantıyı ekleyin.

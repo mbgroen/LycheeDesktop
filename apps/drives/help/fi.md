@@ -48,7 +48,7 @@ Jos pysäytät kesken, asemaa ei voi käyttää ennen kuin kirjoitat levykuvan u
 - Haluatko asettaa nimen, salasanan tai Wi-Fin etukäteen? Sen osaa Raspberry Pi Imager.
 
 ## Aseman jakaminen osioihin
-Osio on aseman osa, joka toimii kuin oma asemansa. Valitse asema: sen alla ovat kaikki sen osiot ja tyhjä tila alusta loppuun, jokaisella omat painikkeensa.
+Osio on aseman osa, joka toimii kuin oma asemansa. Valitse asema: kuva näyttää kaikki sen osiot ja tyhjän tilan alusta loppuun. Napsauta lohkoa; sen alla on, mitä voit tehdä sille. Koko asemaa koskevat toiminnot ovat kohdassa **Koko asema**.
 
 - **Uusi osio…** luo osion tyhjään tilaan. Muut pysyvät ennallaan.
 - **Poista…** poistaa kysymyksen jälkeen yhden osion ja kaiken sillä olevan.

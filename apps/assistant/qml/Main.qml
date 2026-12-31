@@ -15,19 +15,19 @@ AppWindow {
     visible: true
     title: "Pit Crew"
 
-    property bool choosing: false          // the page with the key, the model and the folder
-    readonly property bool setup: choosing || crew.looked && !crew.hasKey
-    readonly property string page: setup ? "setup" : "chat"
+    property string chosen: ""             // "setup" (key, model and folder), "extensions", or "": the conversation
+    readonly property string page: chosen || (crew.looked && !crew.hasKey ? "setup" : "chat")
+    readonly property bool talking: page === "chat"
     readonly property string wrench: "M14.7 6.3a4.5 4.5 0 0 0-5.9 5.7L3.6 17.2a2 2 0 0 0 3.2 3.2L12 15.2a4.5 4.5 0 0 0 5.7-5.9l-2.7 2.7-2.5-.5-.5-2.5zM19 3v4M17 5h4"
     readonly property string name: {
         const c = crew.chats.find(x => x.id === crew.current);
-        return setup ? qsTr("Key, model and folder") : c ? c.title : qsTr("New conversation");
+        return page === "setup" ? qsTr("Key, model and folder") : page === "extensions" ? qsTr("Extensions") : c ? c.title : qsTr("New conversation");
     }
 
     Connections {
         target: crew
         function onFailed(text) { toast.say(text, true) }
-        function onDone(text) { toast.say(text, false); win.choosing = false }
+        function onDone(text) { toast.say(text, false); if (win.chosen === "setup") win.chosen = "" }
     }
     Shortcut { sequence: "Ctrl+N"; onActivated: side.fresh() }
 
@@ -38,13 +38,13 @@ AppWindow {
         width: Math.min(Math.round(250 * Math.max(1, theme.textScale)), Math.round(win.width * 0.34))
         function fresh() {
             if (crew.busy !== "" || !crew.hasKey) return;
-            win.choosing = false;
+            win.chosen = "";
             crew.newChat();
             chat.begin();
         }
         function show(id) {
             if (crew.busy !== "") return;
-            win.choosing = false;
+            win.chosen = "";
             if (id !== crew.current) crew.open(id);
         }
 
@@ -79,7 +79,7 @@ AppWindow {
                 id: entry
                 required property var modelData
                 required property int index
-                readonly property bool chosen: !win.setup && modelData.id === crew.current
+                readonly property bool chosen: win.talking && modelData.id === crew.current
                 readonly property bool reached: list.activeFocus && list.currentIndex === index
                 width: list.width
                 height: names.implicitHeight + 16
@@ -121,38 +121,60 @@ AppWindow {
         }
 
         // What it works with
-        Rectangle {
-            id: choices
-            objectName: "choices"
-            anchors { left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 10; rightMargin: 10 }
-            height: about.implicitHeight + 20
+        component SideRow: Rectangle {
+            id: row
+            property string where
+            property string label
+            property string about
+            property string icon
+            width: parent.width
+            height: texts.implicitHeight + 20
             radius: theme.radiusControl
-            color: win.setup ? theme.soft : choicesArea.containsMouse ? theme.field : "transparent"
+            color: win.page === where ? theme.soft : rowArea.containsMouse ? theme.field : "transparent"
             Behavior on color { ColorAnimation { duration: theme.fast } }
-            function toggle() { win.choosing = !win.choosing }
+            function toggle() { win.chosen = win.chosen === where ? "" : where }
             activeFocusOnTab: true
             Accessible.role: Accessible.Button
-            Accessible.name: qsTr("Key, model and folder")
+            Accessible.name: label
             Accessible.onPressAction: toggle()
             Keys.onSpacePressed: toggle()
             Keys.onReturnPressed: toggle()
             FocusRing { anchors.margins: 0 }
-            Icon { id: gear; x: 14; anchors.verticalCenter: parent.verticalCenter; size: 18; color: theme.muted; path: "M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4" }
+            Icon { id: sign; x: 14; anchors.verticalCenter: parent.verticalCenter; size: 18; color: theme.muted; path: row.icon }
             Column {
-                id: about
-                anchors { left: gear.right; leftMargin: 13; right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
+                id: texts
+                anchors { left: sign.right; leftMargin: 13; right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
                 Text {
                     width: parent.width; wrapMode: Text.WordWrap
-                    text: qsTr("Key, model and folder")
-                    font.family: "Inter"; font.pixelSize: theme.textBody; color: win.setup ? theme.dark : theme.ink
+                    text: row.label
+                    font.family: "Inter"; font.pixelSize: theme.textBody; color: win.page === row.where ? theme.dark : theme.ink
                 }
                 Text {
-                    width: parent.width; elide: Text.ElideMiddle; visible: crew.hasKey; textFormat: Text.PlainText
-                    text: crew.folder
+                    width: parent.width; elide: Text.ElideMiddle; visible: text !== ""; textFormat: Text.PlainText
+                    text: row.about
                     font.family: "Inter"; font.pixelSize: theme.textSmall; color: theme.muted
                 }
             }
-            MouseArea { id: choicesArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: choices.toggle() }
+            MouseArea { id: rowArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: row.toggle() }
+        }
+        Column {
+            id: choices
+            anchors { left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 10; rightMargin: 10 }
+            spacing: 2
+            SideRow {
+                objectName: "extensionsRow"
+                where: "extensions"
+                label: qsTr("Extensions")
+                about: crew.addons.list.filter(a => a.on).map(a => a.name).join(", ")
+                icon: "M9 4a2 2 0 0 1 4 0v2h5v5h-2a2 2 0 0 0 0 4h2v5H4V6h5z"
+            }
+            SideRow {
+                objectName: "choices"
+                where: "setup"
+                label: qsTr("Key, model and folder")
+                about: crew.hasKey ? crew.folder : ""
+                icon: "M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"
+            }
         }
     }
 
@@ -177,7 +199,7 @@ AppWindow {
             }
             Text {
                 width: parent.width; elide: Text.ElideRight; textFormat: Text.PlainText
-                visible: !win.setup
+                visible: win.talking
                 text: {
                     const m = crew.models.find(x => x.value === crew.chosenModel);
                     return crew.providerName + (crew.chosenModel ? "  ·  " + (m ? m.label : crew.chosenModel) : "");
@@ -190,14 +212,20 @@ AppWindow {
         Chat {
             id: chat
             objectName: "chat"
-            visible: !win.setup
+            visible: win.talking
             anchors { top: tile.bottom; topMargin: 14; left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 26; rightMargin: 26; bottomMargin: 20 }
             onLink: (address) => question.askLink(address)
         }
         Setup {
             objectName: "setup"
-            visible: win.setup
+            visible: win.page === "setup"
             anchors { top: tile.bottom; topMargin: 14; left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 26; rightMargin: 26; bottomMargin: 20 }
+        }
+        Extensions {
+            objectName: "extensions"
+            visible: win.page === "extensions"
+            anchors { top: tile.bottom; topMargin: 14; left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 26; rightMargin: 26; bottomMargin: 20 }
+            onRemoving: (addon) => question.askRemove(addon)
         }
     }
 
@@ -207,11 +235,13 @@ AppWindow {
         objectName: "question"
         property string gone: ""
         property string address: ""
+        property string addon: ""
         property string heading: ""
         property string words: ""
-        function askAbout(c) { if (crew.busy !== "") return; gone = c.id; address = ""; heading = qsTr("Delete this conversation?"); words = c.title + "\n\n" + qsTr("This cannot be undone. The files in your folder stay."); open() }
-        function askLink(a) { gone = ""; address = a; heading = qsTr("Open this address in your browser?"); words = crew.plain(a); open() }
-        function yes() { close(); if (gone) crew.remove(gone); else crew.openLink(address) }
+        function askAbout(c) { if (crew.busy !== "") return; gone = c.id; addon = ""; heading = qsTr("Delete this conversation?"); words = c.title + "\n\n" + qsTr("This cannot be undone. The files in your folder stay."); open() }
+        function askLink(a) { gone = addon = ""; address = a; heading = qsTr("Open this address in your browser?"); words = crew.plain(a); open() }
+        function askRemove(a) { gone = ""; addon = a.id; heading = qsTr("Remove this extension?"); words = crew.plain(a.name) + "\n\n" + qsTr("Its keys and what it kept in its own folder are deleted too."); open() }
+        function yes() { close(); if (gone) crew.remove(gone); else if (addon) crew.addons.remove(addon); else crew.openLink(address) }
         modal: true
         focus: true
         anchors.centerIn: Basic.Overlay.overlay
@@ -228,7 +258,7 @@ AppWindow {
                 width: parent.width
                 spacing: 10
                 layoutDirection: Qt.RightToLeft
-                Btn { objectName: "yes"; primary: true; label: question.gone ? qsTr("Delete") : qsTr("Open"); onClicked: question.yes() }
+                Btn { objectName: "yes"; primary: true; label: question.gone ? qsTr("Delete") : question.addon ? qsTr("Remove") : qsTr("Open"); onClicked: question.yes() }
                 Btn { id: no; label: qsTr("Cancel"); onClicked: question.close() }
             }
         }

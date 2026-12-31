@@ -48,7 +48,7 @@ Se interrompi a metà, l'unità non si può usare finché non scrivi di nuovo un
 - Vuoi impostare prima un nome, una password o il Wi-Fi? Lo fa Raspberry Pi Imager.
 
 ## Dividere un'unità in partizioni
-Una partizione è una parte di un'unità che si comporta come un'unità a sé. Scegli un'unità: sotto ci sono tutte le sue partizioni e lo spazio vuoto, dall'inizio alla fine, ognuno con i propri pulsanti.
+Una partizione è una parte di un'unità che si comporta come un'unità a sé. Scegli un'unità: lo schema mostra tutte le sue partizioni e lo spazio vuoto, dall'inizio alla fine. Fai clic su un blocco; sotto c'è che cosa puoi farne. Ciò che vale per tutta l'unità è sotto **Unità intera**.
 
 - **Nuova partizione…** ne crea una nello spazio vuoto. Le altre restano come sono.
 - **Rimuovi…** cancella una partizione con tutto ciò che contiene, dopo una domanda.
