@@ -4,7 +4,7 @@
 <!-- pages: drives -->
 À gauche se trouvent les disques de ce Pi. Les **Lecteurs branchés** sont les disques USB, clés et cartes mémoire que vous pouvez retirer ou formater. **Dans ce Pi** se trouvent les disques internes ou utilisés par le système. Un disque interne que le système n’utilise pas peut aussi être ouvert, renommé et formaté ; votre mot de passe peut être demandé et il ne peut pas être éjecté. Un disque utilisé par le système peut seulement être consulté.
 
-À droite, en haut, vous voyez la place libre, avec les boutons **Ouvrir**, **Renommer…**, **Éjecter** et **Formater…**. Quand un disque contient plusieurs parties, chacune a sa propre ligne. **Détails** montre les informations techniques : le modèle, le périphérique, le système de fichiers, le dossier et la division du disque.
+À droite, en haut, vous voyez la place libre, avec les boutons **Ouvrir**, **Renommer…**, **Éjecter**, **Vérifier** et **Formater…**. Quand un disque contient plusieurs parties, chacune a sa propre ligne. **Détails** montre les informations techniques : le modèle, le périphérique, le système de fichiers, le dossier et la division du disque.
 
 - **Ouvrir** montre les fichiers.
 - **Éjecter** écrit les derniers fichiers, pour retirer le lecteur sans risque. Faites-le toujours d'abord.
@@ -14,6 +14,14 @@
 **Renommer…** donne un autre nom à un lecteur. Les fichiers restent. Le lecteur est fermé un instant : fermez d'abord les fichiers ouverts qu'il contient.
 
 Un nom peut avoir 11 caractères en FAT32 et exFAT, et 16 en ext4 ; en FAT32, il est toujours en majuscules.
+
+## Vérifier et réparer
+**Vérifier** cherche des erreurs sur un lecteur, par exemple quand des fichiers ne s'ouvrent plus ou quand il a été retiré sans être éjecté. Rien ne change sur le lecteur. Il est fermé un instant : fermez d'abord les fichiers ouverts qu'il contient. Avec un grand lecteur, cela peut prendre de nombreuses minutes.
+
+S'il y a des erreurs, vous pouvez choisir **Réparer…**. Cela modifie le lecteur, et des fichiers endommagés peuvent être perdus : copiez d'abord vos fichiers sur un autre lecteur, si vous pouvez encore les ouvrir.
+
+- **exFAT**, **FAT32** et **ext4** peuvent être vérifiés et réparés.
+- **NTFS** appartient à Windows : seul Windows peut bien le vérifier.
 
 ## Formater
 **Formater…** rend un lecteur vide et prêt à l'emploi. **Cela efface tout sur le lecteur entier** et c'est irréversible : vérifiez d'abord la marque, la taille et les noms.

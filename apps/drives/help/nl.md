@@ -4,7 +4,7 @@
 <!-- pages: drives -->
 Links staan de schijven van deze Pi. **Aangesloten schijven** zijn de USB-schijven, sticks en geheugenkaarten die je eruit kunt halen of formatteren. **In deze Pi** staan de schijven die ingebouwd zijn of die het systeem gebruikt. Een ingebouwde schijf die het systeem niet gebruikt, kun je ook openen, een andere naam geven en formatteren; er kan om je wachtwoord worden gevraagd, en uitwerpen kan niet. Een schijf die het systeem gebruikt, kun je alleen bekijken.
 
-Rechts zie je bovenaan hoeveel ruimte er vrij is, met de knoppen **Openen**, **Naam wijzigen…**, **Uitwerpen** en **Formatteren…**. Staat er meer dan één ding op een schijf, dan heeft elk deel een eigen regel. **Details** toont de technische dingen: het model, het apparaat, het bestandssysteem, de map en hoe de schijf is ingedeeld.
+Rechts zie je bovenaan hoeveel ruimte er vrij is, met de knoppen **Openen**, **Naam wijzigen…**, **Uitwerpen**, **Controleren** en **Formatteren…**. Staat er meer dan één ding op een schijf, dan heeft elk deel een eigen regel. **Details** toont de technische dingen: het model, het apparaat, het bestandssysteem, de map en hoe de schijf is ingedeeld.
 
 - **Openen** laat de bestanden zien.
 - **Uitwerpen** schrijft de laatste bestanden weg, zodat je de schijf veilig kunt weghalen. Doe dit altijd eerst.
@@ -14,6 +14,14 @@ Rechts zie je bovenaan hoeveel ruimte er vrij is, met de knoppen **Openen**, **N
 **Naam wijzigen…** geeft een schijf een andere naam. De bestanden blijven staan. De schijf wordt even gesloten, dus sluit eerst bestanden die erop open staan.
 
 Een naam mag 11 tekens hebben bij FAT32 en exFAT, en 16 bij ext4; bij FAT32 is hij altijd in hoofdletters.
+
+## Controleren en herstellen
+**Controleren** zoekt naar fouten op een schijf, bijvoorbeeld als bestanden niet meer opengaan, of als de schijf eruit is gehaald zonder hem uit te werpen. Er verandert niets op de schijf. Hij wordt even gesloten, dus sluit eerst bestanden die erop open zijn. Bij een grote schijf kan het vele minuten duren.
+
+Zijn er fouten, dan kun je **Herstellen…** kiezen. Dat verandert de schijf wel, en beschadigde bestanden kunnen verloren gaan: kopieer je bestanden eerst naar een andere schijf, als je ze nog kunt openen.
+
+- **exFAT**, **FAT32** en **ext4** kunnen worden gecontroleerd en hersteld.
+- **NTFS** hoort bij Windows: alleen Windows kan het goed controleren.
 
 ## Formatteren
 **Formatteren…** maakt een schijf leeg en klaar voor gebruik. **Dit wist alles op de hele schijf** en kan niet ongedaan worden gemaakt. Kijk dus eerst goed naar het merk, de grootte en de namen die erop staan.

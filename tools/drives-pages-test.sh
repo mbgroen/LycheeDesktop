@@ -3,7 +3,7 @@
 # nothing real is touched. All at the same time, half a minute. Pictures go to shots/drives-*.png.
 #
 #   tools/drives-pages-test.sh             all parts
-#   tools/drives-pages-test.sh keys de     only these: mouse, keys, dark, largest, or a language
+#   tools/drives-pages-test.sh keys de     only these: mouse, keys, check, dark, largest, or a language
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 mkdir -p "$REPO_DIR/shots"
@@ -14,7 +14,7 @@ rm -f "$REPO_DIR"/shots/drives-*.png
 code=0
 pi "bash -s" "$there" "$@" <<'REMOTE' || code=$?
 export there=$1 LYCHEE_TEST=1 LANG=en_GB.UTF-8; shift
-[ $# -gt 0 ] || set -- mouse keys dark largest nl de fi
+[ $# -gt 0 ] || set -- mouse keys check dark largest nl de fi
 unset DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY DISPLAY
 mkdir $there/out
 one() (
@@ -23,7 +23,7 @@ one() (
     case $part in
         dark) echo '{"mode": "dark", "accent": "#D9506A", "dark": "#F4A6B7", "soft": "#46242F", "deep": "#B8304F"}' > $HOME/.config/lychee/colors ;;
         largest) echo 1.5 > $HOME/.config/lychee/text-size ;;
-        mouse|keys) ;;
+        mouse|keys|check) ;;
         *) LANGUAGE=$part ;;
     esac
     timeout -k 5 60 dbus-run-session -- bash -c '

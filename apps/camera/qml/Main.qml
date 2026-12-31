@@ -125,7 +125,7 @@ AppWindow {
                 width: parent.width
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WordWrap
-                text: win.there ? qsTr("The camera gives no picture") : qsTr("Connect a USB camera")
+                text: win.there ? qsTr("The camera gives no picture") : qsTr("Connect a camera")
                 font.family: "Inter"; font.pixelSize: theme.textTitle; font.weight: Font.Bold; color: theme.ink
                 Accessible.role: Accessible.Heading
                 Accessible.name: text
@@ -135,7 +135,7 @@ AppWindow {
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WordWrap
                 text: win.there ? qsTr("Maybe another program is using it. Close that program and try again.")
-                                : qsTr("It starts by itself as soon as it is connected.")
+                                : qsTr("A USB camera starts by itself. Connect a camera with a flat cable only while the Pi is off.")
                 font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.muted
                 Accessible.role: Accessible.StaticText
                 Accessible.name: text

@@ -33,9 +33,9 @@ AppWindow {
         function onFailed(t) { toast.say(t, true) }
     }
 
-    // Closing the window would leave a drive half formatted
+    // Closing the window would leave a drive half formatted or repaired
     onClosing: (close) => {
-        if (["format", "rename"].includes(drives.busy.what)) {
+        if (["format", "rename", "check", "repair"].includes(drives.busy.what)) {
             close.accepted = false;
             toast.say(qsTr("Drives is still busy. Wait until it is ready."), true);
         }

@@ -4,7 +4,7 @@
 <!-- pages: drives -->
 Till vänster finns Pi:ns diskar. **Anslutna diskar** är USB-diskar, minnen och minneskort som du kan ta ut eller formatera. **I den här Pi:n** finns diskar som är inbyggda eller används av systemet. En inbyggd disk som systemet inte använder kan också öppnas, byta namn och formateras; du kan bli ombedd att ange lösenordet, och den kan inte matas ut. En disk som systemet använder går bara att titta på.
 
-Till höger, överst, ser du det lediga utrymmet med knapparna **Öppna**, **Byt namn…**, **Mata ut** och **Formatera…**. Har disken mer än en del får varje del en egen rad. **Detaljer** visar det tekniska: modell, enhet, filsystem, mapp och hur disken är indelad.
+Till höger, överst, ser du det lediga utrymmet med knapparna **Öppna**, **Byt namn…**, **Mata ut**, **Kontrollera** och **Formatera…**. Har disken mer än en del får varje del en egen rad. **Detaljer** visar det tekniska: modell, enhet, filsystem, mapp och hur disken är indelad.
 
 - **Öppna** visar filerna.
 - **Mata ut** skriver de sista filerna så att du tryggt kan ta ut disken. Gör alltid det först.
@@ -14,6 +14,14 @@ Till höger, överst, ser du det lediga utrymmet med knapparna **Öppna**, **Byt
 **Byt namn…** ger en disk ett annat namn. Filerna blir kvar. Disken stängs en kort stund, så stäng först filer som är öppna på den.
 
 Ett namn kan ha 11 tecken med FAT32 och exFAT, och 16 med ext4; med FAT32 är det alltid med versaler.
+
+## Kontrollera och reparera
+**Kontrollera** letar efter fel på en disk, till exempel när filer inte längre går att öppna eller när disken har tagits ut utan att matas ut. Inget på disken ändras. Den stängs en kort stund, så stäng först filer som är öppna på den. En stor disk kan ta många minuter.
+
+Finns det fel kan du välja **Reparera…**. Det ändrar disken, och skadade filer kan gå förlorade: kopiera först dina filer till en annan disk, om du fortfarande kan öppna dem.
+
+- **exFAT**, **FAT32** och **ext4** kan kontrolleras och repareras.
+- **NTFS** hör till Windows: bara Windows kan kontrollera det ordentligt.
 
 ## Formatera
 **Formatera…** gör en disk tom och klar att använda. **Det raderar allt på hela disken** och kan inte ångras, så titta först på märket, storleken och namnen.
