@@ -220,7 +220,7 @@ import settings  # noqa: E402
 class PretendSystem(settings.System):
     def refresh(self):
         super().refresh()
-        self._state.update(hostname="raspberrypi", ssh=True, vnc=True)
+        self._state.update(hostname="raspberrypi", networkName="raspberrypi.local", ssh=True, vnc=True)
         self.changed.emit()
 
 

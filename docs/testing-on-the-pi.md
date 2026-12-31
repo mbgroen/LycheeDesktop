@@ -70,6 +70,7 @@ You see the test window on the Pi's screen, or over VNC.
 | The login screen with one, three and many people, light and dark: keys, clicks, who logged in last, who is still logged in, what a screen reader gets; and Setup from the first to the last step with the keyboard, on normal and small screens with large letters, off-screen (a minute) | `tools/login-test.sh` |
 | Switch person with two people, in virtual machines with the real LightDM, labwc, logind and VNC server on the Mac (Docker and QEMU; a minute and a half, the first time ten minutes more; nothing on the Pi changes) | `tools/switch-test.sh` |
 | Who counts as logged in and when a restart asks first, on the Mac | `tools/people-test.py` |
+| By which name other computers find the Pi (`pi5.lan` or `pi5.local`), with a pretend network, on the Mac | `tools/netname-test.py` |
 | Notifications, lock screen, idle and power button, off-screen | `tools/power-test.sh` |
 | More screens, off-screen: labwc plugs pretend screens in and out, with the windows, the lock screen, Super+P, Settings and the login screen (a minute and a half; or only the parts you name). Needs `wtype`: `ON=docker` has it, or take it along with `WTYPE=<file>` | `tools/screens-test.sh` |
 | Which arrangement and scale is chosen and kept, with pretend monitors, on this Mac | `tools/screens-test.py` |

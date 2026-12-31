@@ -38,6 +38,7 @@ from accounts import Accounts   # noqa: E402
 from advanced import Advanced   # noqa: E402
 from tweaks import Tweaks   # noqa: E402
 from hardware import computer   # noqa: E402
+from netname import network_name   # noqa: E402
 from people import restart_pi   # noqa: E402
 from lychee_app import HELPERS, Computer, Theme, _, forgets_changes, formats, load_window, locale_hour12, make_app, run_helper, run_app   # noqa: E402
 from boot import Boot   # noqa: E402
@@ -147,6 +148,7 @@ class System(QObject):
                 pass
         self._state = {
             "hostname": socket.gethostname(),
+            "networkName": network_name(),
             "autologin": raspi_get("autologin") == "0",
             "desktop": raspi_get("boot_cli") == "1",
             "splash": raspi_get("boot_splash") == "0",
