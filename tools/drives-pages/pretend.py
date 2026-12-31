@@ -251,14 +251,13 @@ if __name__ == "__main__":
         if {"parts", "add", "resize", "remove"} & set(asked_for):
             what = asked_for[0]
             def ask():
-                card = next(c for c in engine.rootObjects()[0].findChildren(QObject) if c.metaObject().className().startswith("PartitionsCard"))
                 piece = next(p for p in engine._context["drives"].property("disks") if p["device"] == show)["layout"]["pieces"][-1 if what == "add" else 0]
-                card.setProperty("where", piece["offset"])
+                page = engine.rootObjects()[0].findChild(QObject, "page")
+                page.setProperty("where", piece["offset"])
                 if what == "resize":
                     engine._context["drives"].lookPartition(show + "|1", piece["key"])
                 elif what != "parts":
-                    card.setProperty("what", what)
-            QTimer.singleShot(1500, lambda: engine.rootObjects()[0].findChild(QObject, "page").setProperty("parting", True))
+                    page.setProperty("task", what)
             QTimer.singleShot(2000, ask)
         if "ejected" in asked_for:
             QTimer.singleShot(1500, lambda: engine._context["drives"].eject(show + "|1"))

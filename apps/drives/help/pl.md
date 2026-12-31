@@ -48,7 +48,7 @@ Po zatrzymaniu w połowie dysku nie można używać, dopóki nie zapiszesz obraz
 - Chcesz wcześniej ustawić nazwę, hasło lub Wi-Fi? Potrafi to Raspberry Pi Imager.
 
 ## Dzielenie dysku na partycje
-Partycja to część dysku, która działa jak osobny dysk. **Partycje…** pokazuje, jak dysk jest podzielony, od początku do końca. Te same przyciski są też na liście dysku, przy każdej partycji i przy pustym miejscu.
+Partycja to część dysku, która działa jak osobny dysk. Wybierz dysk: pod nim są wszystkie jego partycje i puste miejsce, od początku do końca, każde z własnymi przyciskami.
 
 - **Nowa partycja…** tworzy partycję w pustym miejscu. Pozostałe zostają bez zmian.
 - **Usuń…** po pytaniu wymazuje jedną partycję ze wszystkim, co na niej jest.

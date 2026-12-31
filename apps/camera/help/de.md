@@ -25,6 +25,5 @@ Lassen Sie das Fenster offen und den Pi an. Der Bildschirm darf ausgehen oder ge
 ## Wenn kein Bild da ist
 - Nur ein Programm zur Zeit kann eine Kamera benutzen. Schließen Sie zum Beispiel ein Videogespräch im Browser und wählen Sie **Noch einmal versuchen**.
 - Stecken Sie eine USB-Kamera direkt in den Pi, nicht in einen Hub.
-- Wird eine USB-Kamera nicht erkannt? **Erneut suchen** schaltet die leeren USB-Anschlüsse aus und wieder ein, als würden Sie sie neu anschließen.
 - Ein Kameramodul am Flachkabel: Schalten Sie den Pi aus, bevor Sie es anschließen, und prüfen Sie, ob das Kabel auf beiden Seiten gerade und fest sitzt. Es wird beim Start des Pi gefunden.
 - Mit einem Kameramodul sind Fotos so groß wie die gewählte Größe, höchstens 1920 × 1080.

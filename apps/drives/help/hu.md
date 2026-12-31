@@ -48,7 +48,7 @@ Ha félúton leállítja, a meghajtó nem használható, amíg újra ki nem írj
 - Előre szeretne nevet, jelszót vagy Wi-Fit beállítani? Erre a Raspberry Pi Imager képes.
 
 ## Meghajtó felosztása partíciókra
-A partíció a meghajtó egy része, amely önálló meghajtóként működik. A **Partíciók…** megmutatja, hogyan van felosztva a meghajtó az elejétől a végéig. Ugyanezek a gombok a meghajtó listájában is ott vannak, minden partíciónál és az üres helynél.
+A partíció a meghajtó egy része, amely önálló meghajtóként működik. Válasszon egy meghajtót: alatta látható az összes partíciója és az üres hely, az elejétől a végéig, mindegyik saját gombokkal.
 
 - Az **Új partíció…** üres helyen hoz létre egyet. A többi változatlan marad.
 - Az **Eltávolítás…** kérdés után töröl egy partíciót mindennel, ami rajta van.

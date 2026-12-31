@@ -25,6 +25,5 @@ Deja la ventana abierta y la Pi encendida. La pantalla puede apagarse o bloquear
 ## Cuando no hay imagen
 - Solo un programa a la vez puede usar una cámara. Cierra, por ejemplo, una videollamada en el navegador y elige **Intentar de nuevo**.
 - Conecta una cámara USB directamente a la Pi, no a un hub.
-- ¿No se ve una cámara USB? **Buscar de nuevo** apaga y enciende los puertos USB vacíos, como si la enchufaras de nuevo.
 - Un módulo de cámara con cable plano: apaga la Pi antes de conectarlo y comprueba que el cable esté recto y bien sujeto en ambos lados. Se detecta cuando la Pi arranca.
 - Con un módulo de cámara, las fotos tienen el tamaño que elijas, como máximo 1920 × 1080.

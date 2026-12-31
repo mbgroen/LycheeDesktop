@@ -15,8 +15,10 @@ SettingsPage {
     readonly property string doing: working && drives.busy.id === (ejected ? disk.port : disk.id) ? drives.busy.what : ""
     property bool formatting: false      // the form is open
     readonly property bool imaging: mine && drives.image.id === disk.id      // an image is chosen for this drive
-    property bool parting: false         // the card with the partitions is open
-    readonly property bool asking: formatting || imaging || parting
+    property string task: ""             // about one piece of the drive, under its line: "add", "remove" or "resize"
+    property real where: -1              // the offset of that piece
+    property Item asker: null            // the button it was asked with
+    readonly property bool asking: formatting || imaging || task !== ""
     property string fstype: "exfat"
     property string renaming: ""         // the partition whose name is being changed
     property bool encrypting: false      // the new file system gets a password
@@ -25,19 +27,31 @@ SettingsPage {
     property bool details: false
     readonly property var found: mine && drives.checked.id === disk.id ? drives.checked.parts : []    // by the last check
     readonly property var main: disk.parts.filter(p => p.main)
-    // One thing on it: its name and room are at the top, so it needs no line of its own
+    // One thing on it: its name and room are at the top already
     readonly property bool single: main.length === 1 && !main[0].locked && main[0].fstype !== ""
-    readonly property var only: single ? main[0] : ({ name: "", path: "" })
 
-    // Its partitions can be changed right here in the list: a piece of the drive for each line
-    readonly property var pieces: mine && !disk.readOnly && disk.layout && disk.layout.why === "" ? disk.layout.pieces : []
-    readonly property var rooms: pieces.filter(p => p.canAdd)        // empty space for a new one
-    function pieceOf(part) { return part.path === "" ? undefined : pieces.find(p => p.part === part.path); }
-    function change(form, piece) {
+    // One list, from the beginning of the drive to its end: every partition and the empty space, with
+    // what you can do with it. Where that cannot be told (a disk to look at, no partitions): what is on it.
+    readonly property var layout: disk.layout ?? ({ why: "", full: false, pieces: [] })
+    readonly property var pieces: mine && !disk.readOnly && layout.why === "" ? layout.pieces : []
+    readonly property var lines: {
+        const told = pieces.map(p => ({ piece: p, part: disk.parts.find(one => p.part !== "" && one.path === p.part) }));
+        return told.concat(main.filter(one => one.path === "" || !told.some(l => l.part?.path === one.path)).map(one => ({ part: one })));
+    }
+    // Divided in another way meanwhile: the form was about something that is not there any more
+    readonly property string divided: pieces.map(p => p.key + p.offset + "|" + p.bytes).join()
+    onDividedChanged: if (task !== "") shut()
+
+    function ask(what, piece, button) {
         if (working) return;
         renaming = ""; unlocking = ""; repairing = "";
-        parting = true;
-        partitions.askDirect(form, piece);
+        asker = button; where = piece.offset;
+        if (what === "resize") drives.lookPartition(disk.id, piece.key);    // the form opens when the limits are known
+        else task = what;
+    }
+    function shut() {
+        task = "";
+        (asker && asker.visible ? asker : more).forceActiveFocus();
     }
 
     readonly property string onIt: {
@@ -47,12 +61,14 @@ SettingsPage {
 
     // Another drive, also one that takes the place of this one: nothing stays open
     readonly property string which: disk.device + disk.id
-    onWhichChanged: { formatting = false; parting = false; renaming = ""; unlocking = ""; repairing = ""; details = false; contentY = 0; }
+    onWhichChanged: { formatting = false; task = ""; where = -1; renaming = ""; unlocking = ""; repairing = ""; details = false; contentY = 0; }
 
     Connections {
         target: drives
         function onDone(what, _text) {
             if (what === "format") page.formatting = false;
+            if (what === "look" && page.where >= 0) page.task = "resize";
+            if (page.task !== "" && ["add", "remove", "resize"].includes(what)) page.shut();
             if (what === "rename") page.renaming = "";
             if (what === "unlock") page.unlocking = "";
             if (what === "repair") { page.repairing = ""; checkButton.forceActiveFocus(); }
@@ -123,38 +139,6 @@ SettingsPage {
             width: parent.width
             spacing: 8
             opacity: page.working ? 0.5 : 1
-            readonly property bool forOne: page.single && !page.asking && page.renaming === "" && page.only.path !== ""
-            Btn {
-                objectName: "open"
-                visible: buttons.forOne
-                primary: true
-                label: qsTr("Open")
-                Accessible.name: label + " " + page.only.name
-                onClicked: if (!page.working) drives.openVolume(page.disk.id, page.only.path)
-            }
-            Btn {
-                id: oneRename
-                objectName: "rename"
-                visible: buttons.forOne && page.only.canRename === true && !page.disk.readOnly
-                label: qsTr("Rename…")
-                Accessible.name: label + " " + page.only.name
-                onClicked: if (!page.working) rows.itemAt(0).startRename()
-            }
-            Btn {
-                readonly property var piece: page.pieceOf(page.only)
-                objectName: "resize"
-                visible: buttons.forOne && piece !== undefined && piece.canResize
-                label: qsTr("Change size…")
-                Accessible.name: label + " " + page.only.name
-                onClicked: page.change("resize", piece)
-            }
-            Btn {
-                objectName: "lock"
-                visible: buttons.forOne && page.only.canLock === true
-                label: qsTr("Lock")
-                Accessible.name: label + " " + page.only.name
-                onClicked: if (!page.working) drives.lock(page.disk.id, page.only.path)
-            }
             Btn { objectName: "eject"; visible: page.disk.internal !== true; label: qsTr("Eject"); onClicked: if (!page.working) drives.eject(page.disk.id) }
             Btn {
                 id: checkButton
@@ -171,17 +155,6 @@ SettingsPage {
                 onClicked: if (!page.working) {
                     page.renaming = ""; page.unlocking = ""; page.repairing = "";
                     drives.chooseImage(page.disk.id);
-                }
-            }
-            Btn {
-                id: partsButton
-                objectName: "partitions"
-                visible: !page.disk.readOnly && !page.asking
-                label: qsTr("Partitions…")
-                onClicked: if (!page.working) {
-                    page.renaming = ""; page.unlocking = ""; page.repairing = "";
-                    page.parting = true;
-                    Qt.callLater(partitions.start);
                 }
             }
             Btn {
@@ -293,14 +266,6 @@ SettingsPage {
                 }
             }
         }
-    }
-
-    PartitionsCard {
-        id: partitions
-        visible: page.parting && page.mine
-        width: parent.width
-        page: page
-        onClosed: { page.parting = false; partsButton.forceActiveFocus(); }
     }
 
     // ---- what the check found ------------------------------------------------------
@@ -541,211 +506,229 @@ SettingsPage {
         }
     }
 
-    // ---- what is on it (the card with the partitions tells it itself) ---------------------------------------------------------------
+    // ---- what is on it -----------------------------------------------------------------
     Small {
         visible: !page.ejected && page.disk.parts.length === 0
         topPadding: 6; bottomPadding: 14
         text: page.mine ? qsTr("Nothing on it that the Pi can read. Format it to use it.") : qsTr("Nothing on it that the Pi can read.")
     }
-    Repeater {
-        id: rows
-        model: page.main.length
-        delegate: Item {
-            id: row
-            visible: !page.parting           // the card tells it already
-            required property int index
-            readonly property var part: page.main[index] ?? ({ name: "", label: "", path: "", fstype: "", usage: "", size: "", fraction: -1 })
-            readonly property bool opening: page.unlocking !== "" && page.unlocking === part.path
-            readonly property bool naming: page.renaming !== "" && page.renaming === part.path
-            readonly property Item active: naming ? editor : opening ? opener : tools       // what stands on the right
-            // No room next to the name, with large letters: then under it
-            readonly property real need: active === tools ? tools.full : active.implicitWidth
-            readonly property bool below: !page.single && need > 0 && width - need < 170
-            readonly property var piece: page.pieceOf(part)
-            width: parent.width
-            height: page.single ? (naming ? editor.height + 16 : 0)
-                                : (below ? texts.implicitHeight + 10 + active.height : Math.max(texts.implicitHeight, active.height)) + 26
-            function middle(item) { return below ? height - 13 - item.height : (height - item.height) / 2; }
-            function startRename() {
-                nameField.text = part.label;
-                page.renaming = part.path;
-                nameField.forceActiveFocus();
-                nameField.selectAll();
+    // How it is divided, in the same order as the list. Small pieces stay visible; the others share what is left
+    Item {
+        id: strip
+        visible: page.pieces.length > 1
+        width: parent.width
+        height: visible ? 28 : 0
+        Row {
+            id: bar
+            y: 6
+            width: parent.width; height: 14
+            spacing: 3
+            readonly property real room: width - (page.pieces.length - 1) * spacing
+            readonly property var shares: {
+                const s = page.pieces.map(p => Math.max(0.02, p.share)), total = s.reduce((a, b) => a + b, 0);
+                return s.map(x => x / Math.max(0.01, total));
             }
-
-            Column {
-                id: texts
-                visible: !page.single
-                x: 0; y: row.below ? 13 : (row.height - implicitHeight) / 2
-                width: parent.width - (row.below || !row.active.visible ? 0 : row.active.width + 16)
-                spacing: 4
-                Accessible.role: Accessible.StaticText
-                Accessible.name: [row.part.name, about.text].join(". ")
-                Text {
-                    width: parent.width; elide: Text.ElideRight
-                    text: row.part.name
-                    font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.ink
-                }
-                ProgressBar { visible: row.part.fraction >= 0; width: Math.min(300, parent.width); value: row.part.fraction }
-                Text {
-                    id: about
-                    width: parent.width; wrapMode: Text.WordWrap
-                    text: row.part.locked ? row.part.size + "  ·  " + (page.mine ? qsTr("Opens with its password") : qsTr("Encrypted"))
-                        : row.part.usage || row.part.size
-                    font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
+            Repeater {
+                model: page.pieces.length
+                delegate: Rectangle {
+                    required property int index
+                    readonly property var piece: page.pieces[index] ?? ({ free: true, offset: -2 })
+                    width: bar.room * (bar.shares[index] ?? 0); height: bar.height; radius: 5
+                    color: piece.free ? "transparent" : theme.accent
+                    opacity: page.task === "" || piece.offset === page.where ? 1 : 0.4
+                    border.color: piece.free ? theme.muted : theme.accent
                 }
             }
-            Flow {
-                id: tools
-                visible: !page.single && !row.naming && !row.opening && !page.asking && row.part.path !== ""
-                // On one line; with large letters on more
-                readonly property real full: {
-                    const shown = visible ? Array.from(children).filter(c => c.visible) : [];
-                    return shown.reduce((sum, c) => sum + c.width, 0) + Math.max(0, shown.length - 1) * spacing;
-                }
-                width: Math.min(full, row.width)
-                anchors.right: parent.right
-                y: row.middle(this)
-                spacing: 8
-                opacity: page.working ? 0.5 : 1
-                Btn {
-                    id: renameButton
-                    objectName: "rename"
-                    visible: row.part.canRename === true && !page.disk.readOnly && !row.part.locked
-                    label: qsTr("Rename…")
-                    Accessible.name: label + " " + row.part.name
-                    onClicked: if (!page.working) row.startRename()
-                }
-                Btn {
-                    objectName: "resize"
-                    visible: row.piece !== undefined && row.piece.canResize
-                    label: qsTr("Change size…")
-                    Accessible.name: label + " " + row.part.name
-                    onClicked: page.change("resize", row.piece)
-                }
-                Btn {
-                    objectName: "remove"
-                    visible: row.piece !== undefined
-                    label: qsTr("Remove…")
-                    Accessible.name: label + " " + row.part.name
-                    onClicked: page.change("remove", row.piece)
-                }
-                Btn {
-                    objectName: "lock"
-                    visible: row.part.canLock === true
-                    label: qsTr("Lock")
-                    Accessible.name: label + " " + row.part.name
-                    onClicked: if (!page.working) drives.lock(page.disk.id, row.part.path)
-                }
-                Btn {
-                    id: unlockButton
-                    objectName: "unlock"
-                    visible: row.part.locked === true
-                    primary: true
-                    label: qsTr("Open…")
-                    Accessible.name: label + " " + row.part.name
-                    onClicked: if (!page.working) { page.renaming = ""; page.unlocking = row.part.path; password.forceActiveFocus(); }
-                }
-                Btn { objectName: "open"; visible: !row.part.locked; label: qsTr("Open"); Accessible.name: label + " " + row.part.name; onClicked: if (!page.working) drives.openVolume(page.disk.id, row.part.path) }
-            }
-            // The password of an encrypted one
-            Row {
-                id: opener
-                visible: row.opening
-                anchors.right: parent.right
-                y: row.middle(this)
-                spacing: 8
-                opacity: page.working ? 0.5 : 1
-                onVisibleChanged: if (!visible) password.text = ""
-                function close() { page.unlocking = ""; unlockButton.forceActiveFocus(); }
-                function open() { if (!page.working && password.text !== "") drives.unlock(page.disk.id, row.part.path, password.text); }
-                Keys.onEscapePressed: if (!page.working) close()
-                Connections {
-                    target: drives
-                    enabled: row.opening
-                    function onFailed(_text) { password.forceActiveFocus(); password.selectAll(); }
-                }
-                Field {
-                    id: password
-                    objectName: "password"
-                    width: 200
-                    enabled: !page.working
-                    echoMode: TextInput.Password
-                    inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoPredictiveText
-                    placeholderText: qsTr("Password")
-                    onAccepted: opener.open()
-                }
-                Btn { label: qsTr("Cancel"); onClicked: if (!page.working) opener.close() }
-                Btn { objectName: "yesUnlock"; primary: true; label: qsTr("Open"); onClicked: opener.open() }
-            }
-            Row {
-                id: editor
-                visible: row.naming
-                anchors.right: parent.right
-                y: row.middle(this)
-                spacing: 8
-                opacity: page.working ? 0.5 : 1
-                function close() { page.renaming = ""; (page.single ? oneRename : renameButton).forceActiveFocus(); }
-                function save() { if (!page.working) drives.rename(page.disk.id, row.part.path, nameField.text); }
-                Keys.onEscapePressed: if (!page.working) close()
-                Field {
-                    id: nameField
-                    objectName: "nameField"
-                    width: 200
-                    enabled: !page.working
-                    maximumLength: drives.longestName(row.part.fstype)
-                    onAccepted: editor.save()
-                }
-                Btn { label: qsTr("Cancel"); onClicked: if (!page.working) editor.close() }
-                Btn { objectName: "saveName"; primary: true; label: qsTr("Save"); onClicked: editor.save() }
-            }
-            Rectangle { visible: !page.single; anchors.bottom: parent.bottom; width: parent.width; height: 1; color: theme.line }
         }
     }
-
-    // Empty space is a line too: room for a new partition
     Repeater {
-        model: page.asking ? 0 : page.rooms.length
-        delegate: Item {
-            id: room
+        model: page.lines.length
+        delegate: Column {
+            id: line
             required property int index
-            readonly property var piece: page.rooms[index] ?? ({ name: "", size: "" })
-            readonly property bool below: width - addButton.width < 170
+            readonly property var told: page.lines[index] ?? ({})
+            readonly property var piece: told.piece ?? ({ key: "", free: false, name: "", size: "", offset: -2, bytes: 0, canAdd: false, canResize: false })
+            readonly property var part: told.part ?? ({ name: piece.name, label: "", path: "", fstype: "", usage: "", size: piece.size, fraction: -1 })
+            visible: page.mine || !page.single       // to look at only: the top says it all
             width: parent.width
-            height: (below ? roomTexts.implicitHeight + 10 + addButton.height : Math.max(roomTexts.implicitHeight, addButton.height)) + 26
-            Column {
-                id: roomTexts
-                y: room.below ? 13 : (room.height - implicitHeight) / 2
-                width: parent.width - (room.below ? 0 : addButton.width + 16)
-                spacing: 4
-                Text {
-                    width: parent.width; elide: Text.ElideRight
-                    text: room.piece.name
-                    font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.muted
+
+            Item {
+                id: row
+                readonly property var part: line.part
+                readonly property bool opening: page.unlocking !== "" && page.unlocking === part.path
+                readonly property bool naming: page.renaming !== "" && page.renaming === part.path
+                readonly property Item active: naming ? editor : opening ? opener : tools       // what stands on the right
+                // No room next to the name, with large letters: then under it
+                readonly property real need: active === tools ? tools.full : active.implicitWidth
+                readonly property bool below: need > 0 && width - need < 170
+                width: parent.width
+                height: (below ? texts.implicitHeight + 10 + active.height : Math.max(texts.implicitHeight, need > 0 ? active.height : 0)) + 26
+                function middle(item) { return below ? height - 13 - item.height : (height - item.height) / 2; }
+                function startRename() {
+                    nameField.text = part.label;
+                    page.renaming = part.path;
+                    nameField.forceActiveFocus();
+                    nameField.selectAll();
+                }
+
+                Column {
+                    id: texts
+                    x: 0; y: row.below ? 13 : (row.height - implicitHeight) / 2
+                    width: parent.width - (row.below || !row.active.visible ? 0 : row.active.width + 16)
+                    spacing: 4
                     Accessible.role: Accessible.StaticText
-                    Accessible.name: text + ". " + room.piece.size
+                    Accessible.name: [row.part.name, about.text].join(". ")
+                    Text {
+                        objectName: "piece"
+                        width: parent.width; elide: Text.ElideRight
+                        text: row.part.name
+                        font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: line.piece.free ? theme.muted : theme.ink
+                    }
+                    ProgressBar { visible: row.part.fraction >= 0 && !page.single; width: Math.min(300, parent.width); value: row.part.fraction }
+                    Text {
+                        id: about
+                        width: parent.width; wrapMode: Text.WordWrap
+                        text: row.part.locked ? row.part.size + "  ·  " + (page.mine ? qsTr("Opens with its password") : qsTr("Encrypted"))
+                            : page.single ? row.part.size : row.part.usage || row.part.size
+                        font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
+                    }
                 }
-                Text { text: room.piece.size; font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted }
+                Flow {
+                    id: tools
+                    visible: !row.naming && !row.opening && !page.asking && page.mine
+                    // On one line; with large letters on more
+                    readonly property real full: {
+                        const shown = visible ? Array.from(children).filter(c => c.visible) : [];
+                        return shown.reduce((sum, c) => sum + c.width, 0) + Math.max(0, shown.length - 1) * spacing;
+                    }
+                    width: Math.min(full, row.width)
+                    anchors.right: parent.right
+                    y: row.middle(this)
+                    spacing: 8
+                    opacity: page.working ? 0.5 : 1
+                    Btn {
+                        id: addButton
+                        objectName: "add"
+                        visible: line.piece.canAdd
+                        label: qsTr("New partition…")
+                        Accessible.name: label + " " + line.piece.size
+                        onClicked: page.ask("add", line.piece, addButton)
+                    }
+                    Btn {
+                        id: renameButton
+                        objectName: "rename"
+                        visible: row.part.canRename === true && !page.disk.readOnly && !row.part.locked
+                        label: qsTr("Rename…")
+                        Accessible.name: label + " " + row.part.name
+                        onClicked: if (!page.working) row.startRename()
+                    }
+                    Btn {
+                        id: resizeButton
+                        objectName: "resize"
+                        visible: line.piece.canResize
+                        label: qsTr("Change size…")
+                        Accessible.name: label + " " + row.part.name
+                        onClicked: page.ask("resize", line.piece, resizeButton)
+                    }
+                    Btn {
+                        id: removeButton
+                        objectName: "remove"
+                        visible: line.piece.key !== ""
+                        label: qsTr("Remove…")
+                        Accessible.name: label + " " + row.part.name
+                        onClicked: page.ask("remove", line.piece, removeButton)
+                    }
+                    Btn {
+                        objectName: "lock"
+                        visible: row.part.canLock === true
+                        label: qsTr("Lock")
+                        Accessible.name: label + " " + row.part.name
+                        onClicked: if (!page.working) drives.lock(page.disk.id, row.part.path)
+                    }
+                    Btn {
+                        id: unlockButton
+                        objectName: "unlock"
+                        visible: row.part.locked === true && row.part.path !== ""
+                        primary: true
+                        label: qsTr("Open…")
+                        Accessible.name: label + " " + row.part.name
+                        onClicked: if (!page.working) { page.renaming = ""; page.unlocking = row.part.path; password.forceActiveFocus(); }
+                    }
+                    Btn {
+                        objectName: "open"
+                        visible: !row.part.locked && row.part.path !== "" && row.part.fstype !== "" && row.part.swap !== true
+                        label: qsTr("Open")
+                        Accessible.name: label + " " + row.part.name
+                        onClicked: if (!page.working) drives.openVolume(page.disk.id, row.part.path)
+                    }
+                }
+                // The password of an encrypted one
+                Row {
+                    id: opener
+                    visible: row.opening
+                    anchors.right: parent.right
+                    y: row.middle(this)
+                    spacing: 8
+                    opacity: page.working ? 0.5 : 1
+                    onVisibleChanged: if (!visible) password.text = ""
+                    function close() { page.unlocking = ""; unlockButton.forceActiveFocus(); }
+                    function open() { if (!page.working && password.text !== "") drives.unlock(page.disk.id, row.part.path, password.text); }
+                    Keys.onEscapePressed: if (!page.working) close()
+                    Connections {
+                        target: drives
+                        enabled: row.opening
+                        function onFailed(_text) { password.forceActiveFocus(); password.selectAll(); }
+                    }
+                    Field {
+                        id: password
+                        objectName: "password"
+                        width: 200
+                        enabled: !page.working
+                        echoMode: TextInput.Password
+                        inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoPredictiveText
+                        placeholderText: qsTr("Password")
+                        onAccepted: opener.open()
+                    }
+                    Btn { label: qsTr("Cancel"); onClicked: if (!page.working) opener.close() }
+                    Btn { objectName: "yesUnlock"; primary: true; label: qsTr("Open"); onClicked: opener.open() }
+                }
+                Row {
+                    id: editor
+                    visible: row.naming
+                    anchors.right: parent.right
+                    y: row.middle(this)
+                    spacing: 8
+                    opacity: page.working ? 0.5 : 1
+                    function close() { page.renaming = ""; renameButton.forceActiveFocus(); }
+                    function save() { if (!page.working) drives.rename(page.disk.id, row.part.path, nameField.text); }
+                    Keys.onEscapePressed: if (!page.working) close()
+                    Field {
+                        id: nameField
+                        objectName: "nameField"
+                        width: 200
+                        enabled: !page.working
+                        maximumLength: drives.longestName(row.part.fstype)
+                        onAccepted: editor.save()
+                    }
+                    Btn { label: qsTr("Cancel"); onClicked: if (!page.working) editor.close() }
+                    Btn { objectName: "saveName"; primary: true; label: qsTr("Save"); onClicked: editor.save() }
+                }
             }
-            Btn {
-                id: addButton
-                objectName: "add"
-                anchors.right: parent.right
-                y: room.below ? room.height - 13 - height : (room.height - height) / 2
-                opacity: page.working ? 0.5 : 1
-                label: qsTr("New partition…")
-                Accessible.name: label + " " + room.piece.size
-                onClicked: page.change("add", room.piece)
-            }
-            Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: theme.line }
+            PieceForm { width: parent.width; host: page; piece: line.piece }
+            Rectangle { width: parent.width; height: 1; color: theme.line }
         }
     }
 
-    // Why one has no button for its size
+    // Why something is not possible here
     Small {
-        visible: !page.asking && !page.single && page.main.some(p => page.pieceOf(p)?.canResize === false)
+        readonly property bool some: page.mine && !page.disk.readOnly && !page.asking && page.disk.parts.length > 0
+        visible: some && text !== ""
         topPadding: 10
-        text: qsTr("Only the size of ext4 can be changed. For another kind: copy the files, remove the partition and make it again.")
+        text: page.layout.why === "none" ? qsTr("This drive is not divided into partitions. Format it to use all of it.")
+            : page.layout.why === "old" ? qsTr("This drive has partitions inside another partition, as old computers made them. The Pi leaves those alone. Format the drive to divide it again.")
+            : [page.layout.full && page.pieces.some(p => p.free) ? qsTr("This drive cannot have more than four partitions.") : "",
+               page.pieces.length > 1 && page.pieces.some(p => !p.free && !p.canResize) ? qsTr("Only the size of ext4 can be changed. For another kind: copy the files, remove the partition and make it again.") : ""]
+              .filter(t => t).join(" ")
     }
 
     // ---- the technical things ----------------------------------------------------------
@@ -775,7 +758,7 @@ SettingsPage {
         // How the disk is divided
         Row {
             id: map
-            visible: page.disk.parts.length > 1
+            visible: page.disk.parts.length > 1 && !strip.visible
             width: parent.width; height: visible ? 18 : 0
             spacing: 3
             readonly property real room: width - (page.disk.parts.length - 1) * spacing

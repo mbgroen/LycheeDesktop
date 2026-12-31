@@ -48,7 +48,7 @@ Stopper du halvvejs, kan drevet ikke bruges, før du skriver et image igen eller
 - Vil du på forhånd indstille navn, adgangskode eller wi-fi? Det kan Raspberry Pi Imager.
 
 ## Dele et drev i partitioner
-En partition er en del af et drev, der virker som et selvstændigt drev. **Partitioner…** viser, hvordan drevet er delt, fra start til slut. De samme knapper findes også i drevets liste, ved hver partition og ved tom plads.
+En partition er en del af et drev, der virker som et selvstændigt drev. Vælg et drev: under det står alle dets partitioner og den tomme plads, fra begyndelsen til slutningen, hver med sine egne knapper.
 
 - **Ny partition…** opretter en i tom plads. De andre forbliver, som de er.
 - **Fjern…** sletter én partition med alt på den, efter et spørgsmål.
