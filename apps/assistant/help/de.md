@@ -33,8 +33,20 @@ Mit einer Erweiterung kann Pit Crew etwas Neues. Klicken Sie auf **Erweiterung h
 
 Mit dem Schalter schalten Sie sie ein und aus. Klicken Sie auf eine Erweiterung, um sie zu ändern oder zu entfernen. Manche brauchen zuerst ein Programm: Installieren Sie für einen Befehl, der mit `npx` beginnt, das Paket `npm`.
 
+## Eine Erweiterungsdatei hinzufügen
+<!-- pages: extensions -->
+Manche Erweiterungen sind eine Datei, die auf `.mcpb` endet. Doppelklicken Sie darauf in Dateien, oder klicken Sie auf **Erweiterung hinzufügen** und dann auf **Datei auswählen…**. Sie sehen, wer angibt, sie gemacht zu haben, und was sie kann; niemand hat das geprüft. Füllen Sie die Einstellungen aus und klicken Sie auf **Prüfen und hinzufügen**. Eine neuere Datei derselben Erweiterung ersetzt die alte und behält Ihre Einstellungen.
+
+Braucht sie Node, installiert Pit Crew es mit einem Klick. Manche Dateien sind nur für Mac oder Windows; dann sagt Pit Crew das. Fragt eine Einstellung nach einer versteckten Datei, etwa einem Schlüssel für SSH, tippen Sie ein, wo sie liegt, zum Beispiel `~/.ssh/id_ed25519`: Dann darf die Erweiterung nur diese Datei lesen.
+
 ## Was eine Erweiterung darf
 <!-- pages: extensions -->
 Eine Erweiterung ist ein Programm von jemand anderem und wird deshalb abgeschirmt. Sie sieht nur die Ordner, die Sie wählen, und nutzt das Netzwerk nur, wenn Sie es erlauben. Ihre Schlüssel sind im Schlüsselbund. Pit Crew fragt, bevor es eine Erweiterung verwendet; **Dies in diesem Gespräch immer erlauben** gilt dann für eine Sache, die die Erweiterung kann, nicht für alle.
 
 Eine Erweiterung mit einer Webadresse arbeitet auf dem Computer von jemand anderem, und was Pit Crew fragt, geht dorthin. Fügen Sie also nur eine Erweiterung hinzu, der Sie vertrauen.
+
+## Im Terminal
+<!-- pages: terminal -->
+Pit Crew funktioniert auch in einem Terminal, und von einem anderen Computer aus über SSH: Geben Sie `pitcrew` ein. Die Gespräche, das Modell und die Erweiterungen sind dieselben wie im Fenster. `pitcrew -c` macht mit Ihrem letzten Gespräch weiter, und `pitcrew "Ihre Frage"` fragt sofort etwas. Unten stehen die Tasten, die Sie verwenden können.
+
+Wenn Pit Crew um Erlaubnis bittet, drücken Sie **1** zum Erlauben, **2**, um es in diesem Gespräch immer zu erlauben, oder **3** zum Ablehnen. Über SSH kann der Schlüsselbund gesperrt sein: Geben Sie dann sein Passwort ein, meist das, mit dem Sie sich anmelden. Erweiterungen fügen Sie im Fenster hinzu.

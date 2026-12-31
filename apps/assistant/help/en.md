@@ -33,8 +33,20 @@ An extension gives Pit Crew something new it can do. Click **Add an extension** 
 
 The switch turns it on and off. Click an extension to change or remove it. Some need a program first: for a command that begins with `npx`, install the package `npm`.
 
+## Adding an extension file
+<!-- pages: extensions -->
+Some extensions are a file that ends in `.mcpb`. Double-click it in Files, or click **Add an extension** and then **Choose a file…**. You see who says to have made it and what it can do; nobody has checked that. Fill in its settings and click **Check and add**. A newer file of the same extension takes the place of the old one and keeps your settings.
+
+If it needs Node, Pit Crew installs that with one click. Some files are only for a Mac or Windows; then Pit Crew says so. When a setting asks for a hidden file, such as a key for SSH, type where it is, for example `~/.ssh/id_ed25519`: then the extension may read only that file.
+
 ## What an extension may do
 <!-- pages: extensions -->
 An extension is a program of someone else, so it is shut in. It only sees the folders you choose, and only uses the network when you allow it. Its keys are in the keyring. Pit Crew asks before it uses an extension; **Always allow this in this conversation** then counts for one thing the extension can do, not for all of them.
 
 An extension with a web address works on the computer of someone else, and what Pit Crew asks goes there. So only add an extension that you trust.
+
+## In the terminal
+<!-- pages: terminal -->
+Pit Crew also works in a terminal, and from another computer over SSH: type `pitcrew`. The conversations, the model and the extensions are the same as in the window. `pitcrew -c` goes on with your last conversation, and `pitcrew "your question"` asks something at once. The keys you can use are at the bottom.
+
+When Pit Crew asks for permission, press **1** to allow it, **2** to always allow it in this conversation or **3** to refuse. Over SSH the keyring can be locked: then type its password, usually the one you log in with. You add extensions in the window.

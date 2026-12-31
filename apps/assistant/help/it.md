@@ -33,8 +33,20 @@ Un'estensione permette a Pit Crew di fare qualcosa di nuovo. Fai clic su **Aggiu
 
 L'interruttore la attiva e la disattiva. Fai clic su un'estensione per modificarla o rimuoverla. Alcune hanno prima bisogno di un programma: per un comando che inizia con `npx`, installa il pacchetto `npm`.
 
+## Aggiungere un file di estensione
+<!-- pages: extensions -->
+Alcune estensioni sono un file che finisce con `.mcpb`. Fai doppio clic su di esso in File, oppure fai clic su **Aggiungi un'estensione** e poi su **Scegli un file…**. Vedi chi dice di averla creata e che cosa può fare; nessuno l'ha controllato. Compila le impostazioni e fai clic su **Controlla e aggiungi**. Un file più recente della stessa estensione prende il posto del vecchio e mantiene le tue impostazioni.
+
+Se serve Node, Pit Crew lo installa con un clic. Alcuni file sono solo per Mac o Windows; in quel caso Pit Crew lo dice. Se un'impostazione chiede un file nascosto, come una chiave per SSH, scrivi dove si trova, per esempio `~/.ssh/id_ed25519`: l'estensione può leggere solo quel file.
+
 ## Cosa può fare un'estensione
 <!-- pages: extensions -->
 Un'estensione è un programma di qualcun altro, perciò è isolata. Vede solo le cartelle che scegli e usa la rete solo se lo permetti. Le sue chiavi sono nel portachiavi. Pit Crew chiede prima di usare un'estensione; **Consenti sempre in questa conversazione** vale allora per una sola cosa che l'estensione sa fare, non per tutte.
 
 Un'estensione con un indirizzo web funziona sul computer di qualcun altro, e ciò che Pit Crew chiede va lì. Aggiungi quindi solo un'estensione di cui ti fidi.
+
+## Nel terminale
+<!-- pages: terminal -->
+Pit Crew funziona anche in un terminale, e da un altro computer tramite SSH: scrivi `pitcrew`. Le conversazioni, il modello e le estensioni sono gli stessi della finestra. `pitcrew -c` continua la tua ultima conversazione, e `pitcrew "la tua domanda"` chiede subito qualcosa. In basso ci sono i tasti che puoi usare.
+
+Quando Pit Crew chiede il permesso, premi **1** per consentire, **2** per consentire sempre in questa conversazione o **3** per rifiutare. Tramite SSH il portachiavi può essere bloccato: scrivi allora la sua password, di solito quella con cui accedi. Le estensioni si aggiungono nella finestra.

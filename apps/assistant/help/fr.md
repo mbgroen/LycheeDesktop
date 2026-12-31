@@ -33,8 +33,20 @@ Une extension permet à Pit Crew de faire quelque chose de nouveau. Cliquez sur 
 
 L'interrupteur l'active et la désactive. Cliquez sur une extension pour la modifier ou la supprimer. Certaines ont d'abord besoin d'un programme : pour une commande qui commence par `npx`, installez le paquet `npm`.
 
+## Ajouter un fichier d'extension
+<!-- pages: extensions -->
+Certaines extensions sont un fichier qui se termine par `.mcpb`. Double-cliquez dessus dans Fichiers, ou cliquez sur **Ajouter une extension** puis sur **Choisir un fichier…**. Vous voyez qui dit l'avoir créée et ce qu'elle peut faire ; personne ne l'a vérifié. Remplissez ses réglages et cliquez sur **Vérifier et ajouter**. Un fichier plus récent de la même extension remplace l'ancien et garde vos réglages.
+
+Si elle a besoin de Node, Pit Crew l'installe en un clic. Certains fichiers sont réservés à Mac ou à Windows ; Pit Crew le dit alors. Si un réglage demande un fichier caché, comme une clé pour SSH, saisissez son emplacement, par exemple `~/.ssh/id_ed25519` : l'extension ne peut alors lire que ce fichier.
+
 ## Ce qu'une extension peut faire
 <!-- pages: extensions -->
 Une extension est un programme de quelqu'un d'autre, elle est donc isolée. Elle ne voit que les dossiers que vous choisissez et n'utilise le réseau que si vous l'autorisez. Ses clés sont dans le trousseau. Pit Crew demande avant d'utiliser une extension ; **Toujours autoriser ceci dans cette conversation** vaut alors pour une seule chose que l'extension sait faire, pas pour toutes.
 
 Une extension avec une adresse web fonctionne sur l'ordinateur de quelqu'un d'autre, et ce que demande Pit Crew y est envoyé. N'ajoutez donc qu'une extension en laquelle vous avez confiance.
+
+## Dans le terminal
+<!-- pages: terminal -->
+Pit Crew fonctionne aussi dans un terminal, et depuis un autre ordinateur par SSH : tapez `pitcrew`. Les conversations, le modèle et les extensions sont les mêmes que dans la fenêtre. `pitcrew -c` continue votre dernière conversation, et `pitcrew "votre question"` pose tout de suite une question. Les touches utilisables sont affichées en bas.
+
+Quand Pit Crew demande la permission, appuyez sur **1** pour autoriser, **2** pour toujours autoriser dans cette conversation ou **3** pour refuser. Par SSH, le trousseau peut être verrouillé : tapez alors son mot de passe, en général celui de votre session. Les extensions s'ajoutent dans la fenêtre.

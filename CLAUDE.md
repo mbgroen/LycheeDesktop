@@ -68,6 +68,7 @@ A feature is not finished until its documentation is, in the same pull request:
   `/usr/libexec/lychee`; a new helper goes in the list in `packaging/build.sh`.
   Their sudo rules are `session/<helper>.sudoers` (all joined into one file).
   What only a Pi needs is listed in `packaging/pi.files` and goes in the package `lychee-pi`.
+  An app that people may remove is a package of its own: `packaging/app-<folder>.control.in` (what else it needs: technical design §5.1).
   A helper checks every value itself. Never add a password-free sudo rule
   that lets someone become root or an administrator (see `lychee-users`). The one exception the user chose:
   Settings → Advanced can turn sudo's password off, and asks for that password first; so never a rule for `lychee-advanced admin-password never`.
@@ -106,6 +107,8 @@ A feature is not finished until its documentation is, in the same pull request:
   runs a real automatic update (asks for the sudo password).
 - `tools/apps-test.sh` checks with apt dry runs that `lychee-desktop`, `lychee-pi` and `lychee-apps` install
   and upgrade with every way to update, without losing anything (under a minute); `… real` updates the Pi for real (sudo: Terminal tab).
+- `tools/own-apps-test.sh [case…]` tests that our own apps are packages of their own (updating from 3.26.0, removing, coming back, Setup without the internet) with the real apt,
+  in containers on this Mac (Docker must run; half a minute, no password).
 - `tools/backup-helper-test.sh` tests the helper of the home folder backup on a file that acts as a disk, in a container on this Mac (Docker must run; no password).
 - `tools/share-test.sh` tests sharing folders with the real Samba and a test person
   (asks for the sudo password: run it in a Terminal tab).
@@ -121,9 +124,9 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/airplay-titles-test.sh [part]` tests the titles on an AirPlay receiver (`session/lychee_airplay_titles.py`) and `lychee-airplay` in containers on this Mac
   with pretend receivers, and that their volume is never louder than chosen (`volume`, `stubborn`, `yamaha`; Docker must run; three minutes); `… long 3600`: an hour. A gap at a moment that Docker stood still (it says so) is not ours.
 - `tools/airplay-real-test.sh <name.local>` tests the volume with a real Yamaha, in silence and never above 27 of 161 (the user's limit: below 30); it stops what plays, so ask first.
-- `tools/assistant-test.sh [chat|escape|folders|words|addon|address|network|keys]` tests the engine of the assistant (`apps/assistant`) and its extensions on the Pi with the real goose and a pretend model (half a minute, no key or password); `ON=docker` (Docker must run) also the network of an extension, which needs `passt`. `escape` must stay good: goose only runs behind `fence.py`, and the key only passes `gate.py`.
-  Another goose: `packaging/goose.json`, then this test. `~/.cache/lychee-test` on the Pi holds goose for it.
-- `tools/assistant-window-test.sh [talk|faults|flow|extensions|look-…]` uses the window of Pit Crew with the real goose, a pretend model and pretend keys (half a minute; `tools/look.sh pc…`: pictures). Never with a real key: the user tries those.
+- `tools/assistant-test.sh [chat|escape|folders|words|addon|address|file|terminal|network|keys]` tests the engine of the assistant (`apps/assistant`) and its extensions on the Pi with the real goose and a pretend model (half a minute, no key or password); `ON=docker` (Docker must run) also the network of an extension (needs `passt`), Node and `uv`; `terminal` uses `pitcrew` with pretend keys, also beside the window and over a broken connection; `OWN="a.mcpb b.mcpb" … own` starts real extension files without the network. `escape` must stay good: goose only runs behind `fence.py`, and the key only passes `gate.py`.
+  Another goose: `packaging/goose.json`, then this test. `~/.cache/lychee-test` on the Pi holds goose and Textual for it.
+- `tools/assistant-window-test.sh [talk|faults|flow|extensions|file|start|look-…]` uses the window of Pit Crew with the real goose, a pretend model and pretend keys (half a minute; `tools/look.sh pc…`: pictures). Never with a real key: the user tries those.
 - `tools/camera-test.sh [part…]` uses Camera Studio off-screen with a pretend camera (`flat`: a camera module, `pi_camera.py`; 20 seconds; `ON=docker`: all but `sound`); `tools/camera-measure.sh` measures recording on the Pi
   (a minute, one after another: run nothing else there). `tools/camera-real-test.sh` uses the real USB camera in the Pi (a minute, only numbers; close the app there first). Videos are written by GStreamer, never by Qt's recorder (too heavy for a Pi).
 - `tools/photos-test.sh [part…]` uses Photos off-screen with pretend photos, videos and devices (20 seconds with `ON=docker`; `many`: 6000 photos, how fluid). Never with the user's real photos: `tools/photos/pretend.py` only starts with a HOME in /tmp.

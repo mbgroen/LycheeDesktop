@@ -143,5 +143,14 @@
   "To build software yourself, with “apt source” in the Terminal. Looking for updates takes a little longer.": "Ohjelmistojen kääntämiseen itse komennolla ”apt source” päätteessä. Päivitysten etsiminen kestää hieman kauemmin.",
   "Options": "Valinnat",
   "Fewer options": "Vähemmän valintoja",
-  "Always on: %1": "Aina käytössä: %1"
+  "Always on: %1": "Aina käytössä: %1",
+  "From Lychee": "Lycheeltä",
+  "This app is part of Lychee Desktop. You can remove it; your own files stay. To install it again later, your Pi needs an internet connection.": "Tämä sovellus kuuluu Lychee Desktopiin. Voit poistaa sen; omat tiedostosi säilyvät. Jotta voit asentaa sen myöhemmin uudelleen, Pi tarvitsee internetyhteyden.",
+  "Photos": "Kuvat",
+  "Music": "Musiikki",
+  "Look at, sort and edit your photos and videos": "Katsele, järjestä ja muokkaa kuviasi ja videoitasi",
+  "Internet radio, your own music and music on your network": "Internetradio, oma musiikki ja verkon musiikki",
+  "Take photos, videos and timelapses with your camera": "Ota kuvia, videoita ja time-lapseja kamerallasi",
+  "Look at and try out the GPIO pins, with example code": "Tutki ja kokeile GPIO-nastoja esimerkkikoodilla",
+  "Ask questions and let an assistant work with your files": "Kysy ja anna avustajan työskennellä tiedostojesi kanssa"
 }

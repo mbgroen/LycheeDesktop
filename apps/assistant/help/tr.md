@@ -33,8 +33,20 @@ Bir uzantı, Pit Crew'a yapabileceği yeni bir şey kazandırır. **Uzantı ekle
 
 Anahtar düğmesi onu açar ve kapatır. Değiştirmek veya kaldırmak için bir uzantıya tıklayın. Bazıları önce bir program ister: `npx` ile başlayan bir komut için `npm` paketini yükleyin.
 
+## Uzantı dosyası ekleme
+<!-- pages: extensions -->
+Bazı uzantılar `.mcpb` ile biten bir dosyadır. Dosyalar'da ona çift tıklayın veya **Uzantı ekle** ve ardından **Dosya seç…** düğmesine tıklayın. Onu kimin yaptığını söylediğini ve neler yapabildiğini görürsünüz; bunu kimse denetlememiştir. Ayarlarını doldurun ve **Kontrol et ve ekle** düğmesine tıklayın. Aynı uzantının daha yeni bir dosyası eskisinin yerine geçer ve ayarlarınızı korur.
+
+Node gerekiyorsa Pit Crew onu tek tıklamayla yükler. Bazı dosyalar yalnızca Mac veya Windows içindir; o zaman Pit Crew bunu söyler. Bir ayar SSH anahtarı gibi gizli bir dosya isterse nerede olduğunu yazın, örneğin `~/.ssh/id_ed25519`: o zaman uzantı yalnızca o dosyayı okuyabilir.
+
 ## Bir uzantı neler yapabilir
 <!-- pages: extensions -->
 Uzantı başka birinin programıdır, bu yüzden yalıtılmıştır. Yalnızca seçtiğiniz klasörleri görür ve ağı yalnızca izin verirseniz kullanır. Anahtarları anahtarlıktadır. Pit Crew bir uzantıyı kullanmadan önce sorar; **Bu konuşmada buna her zaman izin ver** o zaman uzantının yapabildiği tek bir şey için geçerlidir, hepsi için değil.
 
 Web adresi olan bir uzantı başka birinin bilgisayarında çalışır ve Pit Crew'un sordukları oraya gider. Bu yüzden yalnızca güvendiğiniz bir uzantıyı ekleyin.
+
+## Terminalde
+<!-- pages: terminal -->
+Pit Crew bir terminalde de çalışır, başka bir bilgisayardan da SSH ile: `pitcrew` yazın. Konuşmalar, model ve uzantılar penceredekiyle aynıdır. `pitcrew -c` son konuşmanıza devam eder, `pitcrew "sorunuz"` hemen bir şey sorar. Kullanabileceğiniz tuşlar altta yazar.
+
+Pit Crew izin istediğinde izin vermek için **1**, bu konuşmada her zaman izin vermek için **2**, reddetmek için **3** tuşuna basın. SSH ile anahtarlık kilitli olabilir: o zaman parolasını yazın, bu genellikle oturum açtığınız paroladır. Uzantılar pencerede eklenir.

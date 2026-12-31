@@ -33,8 +33,20 @@ Vďaka rozšíreniu vie Pit Crew niečo nové. Kliknite na **Pridať rozšíreni
 
 Prepínačom ho zapnete a vypnete. Kliknutím na rozšírenie ho zmeníte alebo odstránite. Niektoré potrebujú najprv program: pre príkaz, ktorý sa začína na `npx`, nainštalujte balík `npm`.
 
+## Pridanie súboru rozšírenia
+<!-- pages: extensions -->
+Niektoré rozšírenia sú súbor, ktorý sa končí na `.mcpb`. Dvakrát naň kliknite v Súboroch, alebo kliknite na **Pridať rozšírenie** a potom na **Vybrať súbor…**. Uvidíte, kto sa uvádza ako autor a čo rozšírenie vie; nikto to neoveril. Vyplňte nastavenia a kliknite na **Skontrolovať a pridať**. Novší súbor rovnakého rozšírenia nahradí starý a zachová vaše nastavenia.
+
+Ak potrebuje Node, Pit Crew ho nainštaluje jedným kliknutím. Niektoré súbory sú len pre Mac alebo Windows; to vám Pit Crew povie. Keď nastavenie chce skrytý súbor, napríklad kľúč pre SSH, napíšte, kde je, napríklad `~/.ssh/id_ed25519`: rozšírenie potom smie čítať len tento súbor.
+
 ## Čo rozšírenie smie
 <!-- pages: extensions -->
 Rozšírenie je program niekoho iného, preto je oddelené. Vidí len priečinky, ktoré vyberiete, a sieť používa, len keď to povolíte. Jeho kľúče sú vo zväzku kľúčov. Pit Crew sa opýta, skôr než rozšírenie použije; **Vždy povoliť v tomto rozhovore** potom platí pre jednu vec, ktorú rozšírenie vie, nie pre všetky.
 
 Rozšírenie s webovou adresou beží na počítači niekoho iného a čo sa Pit Crew pýta, ide tam. Pridávajte preto len rozšírenie, ktorému dôverujete.
+
+## V termináli
+<!-- pages: terminal -->
+Pit Crew funguje aj v termináli a z iného počítača cez SSH: napíšte `pitcrew`. Rozhovory, model a rozšírenia sú rovnaké ako v okne. `pitcrew -c` pokračuje v poslednom rozhovore a `pitcrew "vaša otázka"` sa hneď na niečo opýta. Dole sú klávesy, ktoré môžete použiť.
+
+Keď Pit Crew žiada o povolenie, stlačte **1** na povolenie, **2** na trvalé povolenie v tomto rozhovore alebo **3** na odmietnutie. Cez SSH môže byť zväzok kľúčov zamknutý: vtedy zadajte jeho heslo, zvyčajne to, ktorým sa prihlasujete. Rozšírenia sa pridávajú v okne.

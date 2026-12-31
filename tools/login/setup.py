@@ -133,8 +133,31 @@ def test(app, engine):
     key(K.Key_Return)
     wait(300)
 
+    # apps: all of them are on, and what turning one off means is told
+    check("step 5 starts at the first app", name(), "Photos")
+    on = lambda: [a["key"] for a in setup.property("apps") if a["on"]]
+    everything = [a["key"] for a in setup.property("apps")]
+    check("every app is on", (on(), "assistant" in everything), (everything, True))
+    check("it says that you need the internet to get one back", "internet connection" in ask("laterText.text"), True)
+    grab("apps")
+    key(K.Key_Space)
+    check("one is turned off", on(), everything[1:])
+    check("the keyboard stays there", name(), "Photos")
+    key(K.Key_Tab, 4)
+    check("Tab goes to the next ones", name(), "Pit Crew")
+    key(K.Key_Space)
+    tab_to("Code")
+    y, bottom = ask("activeFocusItem.mapToItem(card, 0, 0).y + activeFocusItem.height"), ask("buttons.y")
+    check("the last one is in sight", 0 < y <= bottom, True)
+    key(K.Key_Space, 2)
+    check("off and on again", on(), [k for k in everything if k not in ("photos", "assistant")])
+    grab("apps-off")
+    tab_to("Next")
+    key(K.Key_Return)
+    wait(300)
+
     # you
-    check("step 5 starts at the name", name(), "Your name")
+    check("step 6 starts at the name", name(), "Your name")
     QTest.keyClicks(win, "Anna")
     key(K.Key_Return)
     check("a user name is suggested", (name(), ask("userName.text")), ("User name", "anna"))
@@ -160,6 +183,7 @@ def test(app, engine):
     said = said.getvalue()
     check("the choices go along to the account", all(t in said for t in ("/theme", "1.5 to", '{"highContrast": true} to')), True)
     check("the name of the Pi goes before the account", 0 < said.find("lychee-system hostname pi-kitchen") < said.find("userconf"), True)
+    check("the apps go before the account", 0 < said.find("lychee-packages remove --tidy lychee-photos lychee-assistant\n") < said.find("userconf"), True)
     check("no password is shown", "secret" in said, False)
     check("and it logs in", "would log in as anna" in said, True)
 
@@ -174,7 +198,7 @@ def test(app, engine):
                 win.setWidth(w)
                 win.setHeight(h)
                 wait(100)
-            for step in range(5):
+            for step in range(6):
                 ask(f"step = {step}")
                 wait(150)
                 box = ask("[card.x, card.y, card.x + card.width, card.y + card.height, readability.y, buttons.x]")

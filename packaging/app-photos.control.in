@@ -1,0 +1,24 @@
+Package: lychee-photos
+Version: @VERSION@
+Architecture: all
+Maintainer: Lychee Desktop <46729648+mbgroen@users.noreply.github.com>
+Section: graphics
+Priority: optional
+Installed-Size: @SIZE@
+Depends: lychee-desktop (= @VERSION@),
+ gir1.2-gstreamer-1.0,
+ gstreamer1.0-plugins-base,
+ gstreamer1.0-plugins-good,
+ python3-pyside6.qtmultimedia,
+ qml6-module-qtmultimedia,
+ python3-pil,
+ qt6-image-formats-plugins,
+ kimageformat6-plugins
+Recommends: gstreamer1.0-libav,
+ gstreamer1.0-plugins-bad
+Breaks: lychee-desktop (<< 3.27.0~~)
+Replaces: lychee-desktop (<< 3.27.0~~)
+Homepage: https://github.com/mbgroen/LycheeDesktop
+Description: Photos, the photo library of Lychee Desktop
+ All photos and videos in your folders by day, with albums, editing, and
+ importing from a camera, phone or memory card.

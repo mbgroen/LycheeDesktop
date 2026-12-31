@@ -33,8 +33,20 @@ Een uitbreiding geeft Pit Crew iets nieuws dat het kan. Klik op **Uitbreiding to
 
 Met de schakelaar zet je haar aan en uit. Klik op een uitbreiding om haar te veranderen of te verwijderen. Sommige hebben eerst een programma nodig: installeer voor een opdracht die met `npx` begint het pakket `npm`.
 
+## Een uitbreidingsbestand toevoegen
+<!-- pages: extensions -->
+Sommige uitbreidingen zijn een bestand dat op `.mcpb` eindigt. Dubbelklik erop in Bestanden, of klik op **Uitbreiding toevoegen** en dan op **Bestand kiezen…**. Je ziet wie zegt het gemaakt te hebben en wat het kan; niemand heeft dat gecontroleerd. Vul de instellingen in en klik op **Controleren en toevoegen**. Een nieuwer bestand van dezelfde uitbreiding komt in de plaats van het oude en houdt je instellingen.
+
+Is Node nodig, dan installeert Pit Crew dat met één klik. Sommige bestanden zijn alleen voor een Mac of Windows; dan zegt Pit Crew dat. Vraagt een instelling om een verborgen bestand, zoals een sleutel voor SSH, typ dan waar het staat, bijvoorbeeld `~/.ssh/id_ed25519`: de uitbreiding mag dan alleen dat bestand lezen.
+
 ## Wat een uitbreiding mag
 <!-- pages: extensions -->
 Een uitbreiding is een programma van iemand anders en wordt daarom afgeschermd. Ze ziet alleen de mappen die jij kiest, en gebruikt het netwerk alleen als jij dat toestaat. De sleutels staan in de sleutelbos. Pit Crew vraagt het eerst voordat het een uitbreiding gebruikt; **Dit in dit gesprek altijd toestaan** geldt dan voor één ding dat de uitbreiding kan, niet voor alles.
 
 Een uitbreiding met een webadres werkt op de computer van iemand anders, en wat Pit Crew vraagt gaat daarheen. Voeg dus alleen een uitbreiding toe die je vertrouwt.
+
+## In de terminal
+<!-- pages: terminal -->
+Pit Crew werkt ook in een terminal, en vanaf een andere computer via SSH: typ `pitcrew`. De gesprekken, het model en de uitbreidingen zijn dezelfde als in het venster. `pitcrew -c` gaat verder met je laatste gesprek, en `pitcrew "je vraag"` stelt meteen een vraag. Onderaan staan de toetsen die je kunt gebruiken.
+
+Vraagt Pit Crew om toestemming, druk dan op **1** om het toe te staan, **2** om het in dit gesprek altijd toe te staan of **3** om te weigeren. Via SSH kan de sleutelbos op slot zitten: typ dan het wachtwoord ervan, meestal dat waarmee je inlogt. Uitbreidingen voeg je toe in het venster.

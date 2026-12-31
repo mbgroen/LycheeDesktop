@@ -33,8 +33,20 @@ En utvidelse gir Pit Crew noe nytt det kan gjøre. Klikk på **Legg til en utvid
 
 Bryteren slår den av og på. Klikk på en utvidelse for å endre eller fjerne den. Noen trenger et program først: for en kommando som begynner med `npx`, installer pakken `npm`.
 
+## Legge til en utvidelsesfil
+<!-- pages: extensions -->
+Noen utvidelser er en fil som slutter på `.mcpb`. Dobbeltklikk på den i Filer, eller klikk på **Legg til en utvidelse** og så på **Velg en fil…**. Du ser hvem som sier de har laget den, og hva den kan; ingen har kontrollert det. Fyll inn innstillingene og klikk på **Sjekk og legg til**. En nyere fil av samme utvidelse erstatter den gamle og beholder innstillingene dine.
+
+Trenger den Node, installerer Pit Crew det med ett klikk. Noen filer er bare for Mac eller Windows; da sier Pit Crew det. Ber en innstilling om en skjult fil, som en nøkkel for SSH, skriver du hvor den ligger, for eksempel `~/.ssh/id_ed25519`: da får utvidelsen bare lese den filen.
+
 ## Hva en utvidelse får gjøre
 <!-- pages: extensions -->
 En utvidelse er et program fra noen andre, så den er skjermet. Den ser bare mappene du velger, og bruker bare nettverket når du tillater det. Nøklene dens er i nøkkelringen. Pit Crew spør før det bruker en utvidelse; **Tillat alltid dette i denne samtalen** gjelder da for én ting utvidelsen kan, ikke for alle.
 
 En utvidelse med en nettadresse kjører på datamaskinen til noen andre, og det Pit Crew spør om, går dit. Legg derfor bare til en utvidelse du stoler på.
+
+## I terminalen
+<!-- pages: terminal -->
+Pit Crew virker også i en terminal, og fra en annen datamaskin over SSH: skriv `pitcrew`. Samtalene, modellen og utvidelsene er de samme som i vinduet. `pitcrew -c` fortsetter den siste samtalen, og `pitcrew "spørsmålet ditt"` spør om noe med en gang. Nederst står tastene du kan bruke.
+
+Når Pit Crew ber om tillatelse, trykker du **1** for å tillate, **2** for alltid å tillate det i denne samtalen eller **3** for å avslå. Over SSH kan nøkkelringen være låst: skriv da passordet til den, som regel det du logger inn med. Du legger til utvidelser i vinduet.

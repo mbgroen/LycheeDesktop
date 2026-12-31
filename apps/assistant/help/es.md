@@ -33,8 +33,20 @@ Una extensión permite a Pit Crew hacer algo nuevo. Haz clic en **Añadir una ex
 
 El interruptor la activa y la desactiva. Haz clic en una extensión para cambiarla o quitarla. Algunas necesitan antes un programa: para un comando que empieza por `npx`, instala el paquete `npm`.
 
+## Añadir un archivo de extensión
+<!-- pages: extensions -->
+Algunas extensiones son un archivo que termina en `.mcpb`. Haz doble clic en él en Archivos, o haz clic en **Añadir una extensión** y luego en **Elegir un archivo…**. Ves quién dice haberla creado y qué puede hacer; nadie lo ha comprobado. Rellena sus ajustes y haz clic en **Comprobar y añadir**. Un archivo más nuevo de la misma extensión sustituye al anterior y conserva tus ajustes.
+
+Si necesita Node, Pit Crew lo instala con un clic. Algunos archivos son solo para Mac o Windows; entonces Pit Crew lo dice. Si un ajuste pide un archivo oculto, como una clave para SSH, escribe dónde está, por ejemplo `~/.ssh/id_ed25519`: la extensión solo puede leer ese archivo.
+
 ## Lo que puede hacer una extensión
 <!-- pages: extensions -->
 Una extensión es un programa de otra persona, así que está aislada. Solo ve las carpetas que eliges y solo usa la red si lo permites. Sus claves están en el llavero. Pit Crew pregunta antes de usar una extensión; **Permitir esto siempre en esta conversación** vale entonces para una sola cosa que sabe hacer la extensión, no para todas.
 
 Una extensión con una dirección web funciona en el ordenador de otra persona, y lo que pide Pit Crew va allí. Por eso, añade solo una extensión en la que confíes.
+
+## En la terminal
+<!-- pages: terminal -->
+Pit Crew también funciona en una terminal, y desde otro ordenador por SSH: escribe `pitcrew`. Las conversaciones, el modelo y las extensiones son los mismos que en la ventana. `pitcrew -c` continúa tu última conversación, y `pitcrew "tu pregunta"` pregunta algo enseguida. Abajo están las teclas que puedes usar.
+
+Cuando Pit Crew pida permiso, pulsa **1** para permitirlo, **2** para permitirlo siempre en esta conversación o **3** para rechazarlo. Por SSH el llavero puede estar bloqueado: escribe entonces su contraseña, normalmente la misma con la que inicias sesión. Las extensiones se añaden en la ventana.

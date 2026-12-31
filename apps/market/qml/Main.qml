@@ -28,6 +28,7 @@ AppWindow {
     readonly property var pages: [
         { key: "picks", label: qsTr("Recommended"), icon: "M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" },
         { key: "all", label: qsTr("All apps"), icon: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" },
+        { key: "lychee", label: qsTr("From Lychee"), icon: "M12 6.5a7 7 0 1 0 0 14a7 7 0 1 0 0-14M12 6.5c0-2.500 1.500-4 4-4M12 6.500c-1-1.700-2.500-2.300-4.500-2.300" },
         { key: "internet", label: qsTr("Internet"), icon: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.5 9h17M3.5 15h17M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z" },
         { key: "office", label: qsTr("Office"), icon: "M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM14 3v5h5M9 13h6M9 17h6" },
         { key: "graphics", label: qsTr("Graphics"), icon: "M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4M15 9h.01" },

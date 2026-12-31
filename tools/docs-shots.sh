@@ -15,8 +15,8 @@
 # (not for the documentation):  DOCS_LANGUAGE=de_DE tools/docs-shots.sh settings setup
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
-ALL="desktop desktop-icons files terminal compass compass-search calendar quick-panel quick-computer quick-power settings-input keys themes dark high-contrast lock-screen login setup
-     market market-updates market-file market-sources pi-lab pi-lab-projects music backup backup-system drives drives-format drives-check drives-encrypt drives-image drives-partitions drives-ejected camera photos photos-editor pit-crew pit-crew-setup pit-crew-extensions pit-crew-extension
+ALL="desktop desktop-icons files terminal compass compass-search calendar quick-panel quick-computer quick-power settings-input keys themes dark high-contrast lock-screen login setup setup-apps
+     market market-updates market-file market-sources pi-lab pi-lab-projects music backup backup-system drives drives-format drives-check drives-encrypt drives-image drives-partitions drives-ejected camera photos photos-editor pit-crew pit-crew-setup pit-crew-extensions pit-crew-extension pit-crew-file pit-crew-terminal
      settings settings-appearance settings-screens settings-theme-editor settings-power settings-notifications settings-sound settings-bluetooth settings-accessibility
      settings-region settings-defaults settings-boot settings-performance settings-advanced settings-network settings-wifi settings-vpn settings-accounts settings-firewall settings-access settings-printers settings-users
      help help-pictures"
@@ -106,6 +106,8 @@ app pit-crew 7 python3 -B $there/assistant/pretend.py $code ask
 app pit-crew-setup 6 python3 -B $there/assistant/pretend.py $code setup
 app pit-crew-extensions 6 python3 -B $there/assistant/pretend.py $code extensions
 app pit-crew-extension 6 python3 -B $there/assistant/pretend.py $code extension
+app pit-crew-file 6 python3 -B $there/assistant/pretend.py $code file
+GDK_BACKEND=wayland app pit-crew-terminal 8 lxterminal --no-remote -t "Pit Crew" --geometry=100x32 -e python3 -B $there/assistant/pretend_terminal.py $code ask
 app help 9 python3 -B $there/docs-settings.py $code help
 
 if wanted files; then            # not the real drives of this computer
@@ -237,7 +239,7 @@ window pilab-pins 960 560 6 python3 -B $code/apps/pilab/pilab.py
 window pilab-projects 960 560 6 python3 -B $code/apps/pilab/pilab.py --projects
 
 # The login screen and Setup: each in its own labwc, as on a real Pi
-for part in login setup; do
+for part in login setup setup-apps; do
     wanted $part || continue
     settings=$code/session/$([ $part = login ] && echo greeter || echo setup)
     mkdir -p $there/$part; cp $settings/* $there/$part/; rm -f $there/$part/autostart
@@ -253,7 +255,7 @@ for part in login setup; do
         sed -i 's|^def network_name():|&\n    return "raspberrypi.lan"|' $code/apps/common/netname.py
         LYCHEE_GREETER_PEOPLE="Anna,Bob,Carla" LYCHEE_GREETER_HERE="Anna" python3 -B $code/apps/greeter/greeter.py --demo > $out/$part.log 2>&1 &
     else
-        python3 -B $code/apps/setup/setup.py --demo --step 3 > $out/$part.log 2>&1 &
+        python3 -B $code/apps/setup/setup.py --demo --step $([ $part = setup ] && echo 3 || echo 4) > $out/$part.log 2>&1 &
     fi
     pid=$!; sleep 8; grab $part; kill $pid; wait $pid 2>/dev/null
     kill $labwc; wait $labwc 2>/dev/null

@@ -11,8 +11,10 @@ Klik op een app om erover te lezen en dan op **Installeren**. Met **Openen** sta
 Bovenaan de **Aanraders** staat de **App van de week**: elke week een andere. Met de knop op een kaart installeer of open je een app meteen.
 
 ## Een app verwijderen
-<!-- pages: installed -->
+<!-- pages: installed lychee -->
 Onder **Geïnstalleerd** staan de apps die je met Markt hebt toegevoegd, ook die uit een bestand. Open er een en klik op **Verwijderen**, en dan op **Echt verwijderen?** om te bevestigen. Bij elke app staat waar die vandaan komt: een softwarebron, zoals Debian of Raspberry Pi, of een bestand.
+
+Onder **Van Lychee** staan de apps van Lychee Desktop zelf die je kunt missen: Foto's, Muziek, Camera Studio, Pi Lab en Pit Crew. Verwijder je er een, of heb je er een uitgezet in de installatie, dan installeer je hem hier weer. Daarvoor heb je een internetverbinding nodig. Je eigen bestanden blijven staan.
 
 ## Een pakket uit een bestand installeren
 <!-- pages: file -->

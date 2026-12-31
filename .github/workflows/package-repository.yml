@@ -44,7 +44,7 @@ jobs:
           pool=site/apt/pool/main/l/lychee-desktop
           mkdir -p "$pool"
           cp build/*.deb "$pool/"
-          for name in lychee-desktop lychee-pi lychee-apps; do
+          for name in $(ls build/*.deb | sed 's|.*/||; s/_.*//'); do
               ls -1 "$pool/$name"_*.deb | sort -V | head -n -5 | xargs -r rm -f
           done
 
@@ -53,12 +53,14 @@ jobs:
           pool=site/apt/pool/main/l/lychee-desktop
           deb="lychee-goose_$(sh packaging/goose.sh version)_arm64.deb"
           [ -f "$pool/$deb" ] || sh packaging/goose.sh build "$pool"
-          find "$pool" -name 'lychee-goose_*.deb' ! -name "$deb" -delete
+          sh packaging/goose.sh empty "$pool"     # for 32-bit, where there is no goose
+          find "$pool" -name 'lychee-goose_*.deb' ! -name "${deb%_arm64.deb}_*" -delete
 
       - name: Keep only our own packages
         run: |
           pool=site/apt/pool/main/l/lychee-desktop
-          find site/apt/pool -name '*.deb' ! -path "$pool/lychee-desktop_*" ! -path "$pool/lychee-pi_*" ! -path "$pool/lychee-apps_*" ! -path "$pool/lychee-goose_*" -delete
+          ours="$(ls build/*.deb | sed 's|.*/||; s/_.*//' | paste -sd'|')|lychee-goose"
+          find site/apt/pool -name '*.deb' | grep -vE "^$pool/($ours)_[^/]*$" | xargs -r rm -f
           find site/apt/pool -type d -empty -delete
 
       - name: Sign and build the package repository

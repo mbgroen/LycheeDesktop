@@ -29,6 +29,13 @@ AppWindow {
         function onFailed(text) { toast.say(text, true) }
         function onDone(text) { toast.say(text, false); if (win.chosen === "setup") win.chosen = "" }
     }
+    Connections { target: crew.addons; function onShowing() { win.chosen = "extensions" } }
+    onClosing: close => {
+        if (crew.busy === "installing") {       // stopping in the middle would leave it half installed
+            close.accepted = false;
+            toast.say(qsTr("Pit Crew is still installing. Wait until it is ready."), true);
+        }
+    }
     Shortcut { sequence: "Ctrl+N"; onActivated: side.fresh() }
 
     // ---- the conversations -------------------------------------------------------

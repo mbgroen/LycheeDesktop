@@ -154,16 +154,17 @@ If the Pi could not join your network (a wrong password, for example), `Lychee-S
 
 Are the letters too small? **Readability**, at the bottom left, makes them larger and the contrast higher. The choice goes along to your account.
 
-Setup has five steps:
+Setup has six steps:
 
 1. **Language:** the language of the whole Pi.
 2. **Keyboard and time zone.**
 3. **Wi-Fi and network:** the name of this Pi, your country and your network. The name is filled in with the one your router has for the Pi; change it when you have more than one. Setup shows how other computers find it, such as `pi-kitchen.local`, or with the domain of your own network. If you came in through `Lychee-Setup`, a pink note says so: see 4B for what happens next. With a cable, you can skip this step.
 4. **Theme:** Lychee, Blueberry, Kiwi, Orange or Plum.
    Without a screen, Setup also asks how big your VNC window is. Choose the size that fits; it changes at once.
-5. **You:** your name, user name and password. Remember the password: you need it to log in, over VNC too.
+5. **Your apps:** every app is on. Turn off the ones you do not want; Setup then removes them, which needs no internet connection. **Do you want one back later?** Install it again with Market; for that your Pi does need an internet connection. Our own apps are there under **From Lychee**.
+6. **You:** your name, user name and password. Remember the password: you need it to log in, over VNC too.
 
-When you click **Start**, the Pi makes your account and logs you in.
+When you click **Start**, the Pi removes the apps you turned off, makes your account and logs you in.
 
 **Over VNC, the connection closes once at this point.** Connect again to `raspberrypi.local`, or to the new name when you changed it (`pi-kitchen.local`; a name with the domain of your network works after a restart). VNC now asks for a user name and password: use the **user name and password you just chose** in Setup. From now on, VNC always asks for them.
 

@@ -70,6 +70,8 @@ A pin map of the GPIO header that shows what each pin does and lets you use it a
 
 Find, install and remove software: the apps from Debian's catalogue, Raspberry Pi's own apps and a list of recommended ones, with an **app of the week** on top. Every card has its own **Install** or **Open** button. **Updates** is the one place for everything: Raspberry Pi OS and your apps, Lychee Desktop itself and the Pi's bootloader, with your applications and the system listed apart and one button, **Update all**. It can also install updates every day by itself. **Advanced** shows every package for those who want it.
 
+**From Lychee** has our own apps that you can do without: Photos, Music, Camera Studio, Pi Lab and Pit Crew. Remove the ones you do not use; your own files stay. To install one again, your Pi needs an internet connection.
+
 An app that its maker offers as a **.deb** file can be installed too: double-click it in Files, or choose **From a file**. Market first shows what is in it (name, version, maker, website and what else would be installed or removed), warns that nobody has checked it, and asks for your password. Afterwards it is under **Installed**, like every other app. There you also see where each app came from: Debian, Raspberry Pi, Lychee, another source, or a file.
 
 With **Advanced** on, **Software sources** shows where all software comes from. You can turn a source off, choose parts of the Debian and Raspberry Pi sources (such as test updates and source code), or add one by pasting what its maker's website says for Debian: Market checks it first and then asks for your password.
@@ -140,7 +142,11 @@ It works with a model on the internet, with a key that you make yourself. [OpenR
 
 With **extensions** (MCP servers, as other assistants use them) it can do more, such as looking in your notes or on a website. You paste a command, a web address or the settings a website gives, choose which folders it may see and whether it may use the network, and Pit Crew tries it before it is added. Each extension is shut in on its own, and its keys go in the keyring too.
 
-Pit Crew is still being made ([the plan](docs/backlog.md#the-ai-assistant)), so it is not in Market yet. It shows in Compass once its engine is installed: `sudo apt install lychee-goose`.
+An extension can also be a file (`.mcpb`, as for Claude Desktop). Double-click it in Files: Pit Crew shows who says to have made it and what it can do, asks for its settings, and installs Node when it needs that. A newer file takes the place of the old one and keeps your settings. It says so when a file is only for a Mac or Windows.
+
+It works **in the terminal** too, also from another computer over SSH: type `pitcrew`. A conversation from the window goes on there, and the other way round. It asks permission with one key: 1, 2 or 3. When the keyring of the Pi is locked, as over SSH, it asks for its password first.
+
+Pit Crew is still being made ([the plan](docs/backlog.md#the-ai-assistant)), but you can use it already. It needs a 64-bit system. Do you not want it? Leave it out in Setup, or remove it in Market.
 
 | A conversation | Key, model and folder |
 |---|---|
@@ -149,6 +155,10 @@ Pit Crew is still being made ([the plan](docs/backlog.md#the-ai-assistant)), so 
 | The extensions | What an extension may do |
 |---|---|
 | ![Pit Crew: the extensions](docs/screenshots/pit-crew-extensions.png) | ![Pit Crew: one extension](docs/screenshots/pit-crew-extension.png) |
+
+| An extension from a file | In the terminal |
+|---|---|
+| ![Pit Crew: an extension file](docs/screenshots/pit-crew-file.png) | ![Pit Crew in the terminal](docs/screenshots/pit-crew-terminal.png) |
 
 ### Settings
 
@@ -295,7 +305,7 @@ You need a Raspberry Pi 4, 400, 5, 500, CM4 or CM5 with a fresh **Raspberry Pi O
 
 3. Restart the Pi. It starts in Lychee Desktop.
 
-The web browser (Chromium), text editor (Mousepad), media player (VLC) and code editor (Geany) come in a package of their own, `lychee-apps`, which the desktop brings along. You can remove any of them in Market without losing the others. Pi Lab and the boot settings are in the package `lychee-pi`, which comes along by itself.
+The web browser (Chromium), text editor (Mousepad), media player (VLC) and code editor (Geany) come in a package of their own, `lychee-apps`, which the desktop brings along. You can remove any of them in Market without losing the others, and the same goes for our own apps Photos, Music, Camera Studio, Pi Lab and Pit Crew. Files, the Terminal, Settings, Market, Backup and Drives always stay.
 
 The installer adds Lychee's signed package repository, so updates arrive like every other update: in Market, or with `sudo apt update && sudo apt full-upgrade`. It refuses a Pi that already has the Raspberry Pi desktop.
 
@@ -311,9 +321,13 @@ https://mbgroen.github.io/LycheeDesktop/imager.json
 
 and choose **Apply & Restart**. **Lychee Desktop** is then in the list of systems, and Imager offers to set your user name and password, Wi-Fi, SSH, time zone, keyboard and computer name. With a user set there, the Pi starts at the login screen.
 
-**Without that list**, download the image, write it with Imager (*Use custom*) and start the Pi: **Setup** asks for your language, keyboard, the name of the Pi, Wi-Fi, theme and account. With a screen, you do that on the Pi itself; without one, over VNC (the address is `raspberrypi.local`).
+**Without that list**, download the image, write it with Imager (*Use custom*) and start the Pi: **Setup** asks for your language, keyboard, the name of the Pi, Wi-Fi, theme, apps and account. With a screen, you do that on the Pi itself; without one, over VNC (the address is `raspberrypi.local`).
 
 ![Setup: choosing a theme](docs/screenshots/setup.png)
+
+Everything is in the image, so Setup needs no internet connection. In the step **Your apps** every app is on; turn off what you do not want, and Setup removes it. You can always install it again with Market, but then your Pi needs an internet connection. (When Raspberry Pi Imager made your account, Setup does not appear: remove apps in Market instead.)
+
+![Setup: choosing your apps](docs/screenshots/setup-apps.png)
 
 A Pi without a screen and without a network cable can still get on Wi-Fi:
 

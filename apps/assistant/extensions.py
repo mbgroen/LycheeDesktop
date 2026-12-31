@@ -12,6 +12,7 @@ What an extension gets, and nothing more:
   The internet and the home network can be reached, the services of the Pi itself cannot;
 - its own keys, from the keyring, as variables. They are never in a file or on a command line.
 
+An extension from a file (.mcpb, bundle.py) is /extension in its fence, read-only.
 An extension with a web address runs on a computer of someone else; web.py speaks to it.
 This knows nothing of Qt; the terminal version will use it too.
 """
@@ -27,12 +28,14 @@ import time
 from collections import deque
 from urllib.parse import urlsplit
 
+import bundle
 import fence
 import web
 
 PATH = "/usr/local/bin:/usr/bin:/bin"
 RESOLVER = "169.254.1.1"       # inside the network of an extension: pasta asks the resolver of the Pi
 LARGEST = 16 * 1024 * 1024     # one line of an extension
+NEW = ".new-"                   # the files of a bundle until it has been checked
 ROOTS = ("package.json", "pyproject.toml", "setup.py", ".git")
 
 
@@ -152,7 +155,8 @@ def folders_for(command):
 class Store:
     """~/.config/lychee/assistant-extensions.json. The names of keys are in it, never a key.
 
-    An extension: id, name, on, command [words] or url, keys [names], network, work (the folder
+    An extension: id, name, on, command [words], url or bundle (a folder of
+    unpacked files), settings {name: value} of a bundle, keys [names], network, work (the folder
     of the assistant), folders [{path, write}], tools [{name, about}] of the last check."""
 
     def __init__(self, path=None):
@@ -186,13 +190,19 @@ def clean(one):
     made = {"id": one["id"], "name": str(one.get("name") or one["id"])[:60]}
     if isinstance(one.get("url"), str):
         made["url"] = one["url"]
+    elif isinstance(one.get("bundle"), str) and re.fullmatch(r"[a-z0-9]{1,24}-[a-z0-9]{1,16}", one["bundle"]):
+        made["bundle"] = one["bundle"]
+        chosen = one.get("settings") if isinstance(one.get("settings"), dict) else {}
+        made["settings"] = {k: v for k, v in chosen.items() if bundle.KEY.fullmatch(k) and (
+            isinstance(v, (str, bool)) or isinstance(v, list) and all(isinstance(p, str) for p in v))}
     elif isinstance(one.get("command"), list) and one["command"] and all(isinstance(w, str) for w in one["command"]):
         made["command"] = one["command"]
     else:
         return None
     for name in ("on", "network", "work"):
         made[name] = one.get(name) is True
-    made["keys"] = [k for k in one.get("keys") or [] if isinstance(k, str) and _allowed(k, "url" in made)]
+    made["keys"] = [k for k in one.get("keys") or [] if isinstance(k, str) and (
+        bundle.KEY.fullmatch(k) if "bundle" in made else _allowed(k, "url" in made))]
     made["folders"] = [{"path": f["path"], "write": f.get("write") is True} for f in one.get("folders") or []
                        if isinstance(f, dict) and isinstance(f.get("path"), str)]
     made["tools"] = [{"name": str(t.get("name")), "about": str(t.get("about") or "")} for t in one.get("tools") or [] if isinstance(t, dict)]
@@ -214,20 +224,27 @@ def key_name(one, name):
 
 # ---- running one --------------------------------------------------------------------------------
 
-def command(one, home, work, resolver):
+def files_folder(one, state):
+    """Where the files of an extension from a .mcpb are."""
+    return os.path.join(state, "bundles", one["bundle"])
+
+
+def command(one, home, work, resolver, files="", words=None):
     """The command line of an extension behind its own fence. home: its own folder; work: the
-    folder of the assistant; resolver: a file that takes the place of /etc/resolv.conf."""
-    words = [os.path.expanduser(w) if w.startswith("~/") else w for w in one["command"]]
+    folder of the assistant; resolver: a file that takes the place of /etc/resolv.conf;
+    files: of a bundle; words: what to start, else the command of the extension."""
+    words = [os.path.expanduser(w) if w.startswith("~/") else w for w in words or one["command"]]
     program = words[0] if "/" in words[0] else shutil.which(words[0], path=PATH)
-    if not program or not os.access(program, os.X_OK):
-        raise ExtensionError("ext-program", one["command"][0])
+    # What only exists in the fence says itself that it cannot start
+    if not program or not files and not os.access(program, os.X_OK):
+        raise ExtensionError("ext-program", words[0])
     folders = []
     for folder in one["folders"]:
-        folders.append((fence.check_folder(folder["path"], write=folder["write"]), folder["write"]))
+        folders.append((fence.check_reach(folder["path"], write=folder["write"]), folder["write"]))
     if work:
         work = os.path.realpath(work)
         # What the assistant can change may not run outside its fence: it could give itself the network
-        for path in files_of(one["command"]):
+        for path in files_of(one.get("command", [])):
             if path.startswith(work + "/"):
                 raise ExtensionError("ext-inside", path)
         if one["work"]:
@@ -245,7 +262,33 @@ def command(one, home, work, resolver):
     # The folder with the most in it first, so one inside it keeps its own rule
     for path, write in sorted(set(folders)):
         line += ["--bind" if write else "--ro-bind", path, path]
-    return [*line, "--remount-ro", "/", "--chdir", own, "--", program, *words[1:]]
+    if files:
+        line += ["--ro-bind", files, bundle.INSIDE]
+    return [*line, "--remount-ro", "/", "--chdir", bundle.INSIDE if files else own, "--", program, *words[1:]]
+
+
+def _plain():
+    return {"PATH": PATH, "HOME": os.path.expanduser("~"), "TMPDIR": "/tmp", "SHELL": "/bin/sh",
+            "LANG": os.environ.get("LANG", "C.UTF-8")}
+
+
+def _prepare(one, home, resolver, files):
+    """The packages of a "uv" extension, fetched once into its own folder. It runs with the network
+    and without its keys or your folders, so what it installs cannot take those along."""
+    script = ["/usr/bin/python3", "-I", "-c", bundle.PREPARE]
+    ready = os.path.join(home, bundle.VENV, "ready")
+    alone = {**one, "folders": [], "work": False, "network": not os.path.exists(ready)}
+    for again in (True, False):
+        try:
+            done = subprocess.run(command(alone, home, None, resolver, files, script), env=_plain(), stdin=subprocess.DEVNULL,
+                                  capture_output=True, text=True, errors="replace", timeout=900, start_new_session=True)
+        except subprocess.TimeoutExpired:
+            raise ExtensionError("ext-late") from None
+        if done.returncode == 0:
+            return
+        if alone["network"] or not again:
+            raise ExtensionError("ext-ended", done.stderr[-1500:])
+        alone["network"] = True                        # another Python or other packages since then
 
 
 class Running:
@@ -270,12 +313,22 @@ class Running:
             resolver = os.path.join(state, "extensions", "resolv.conf")
             with open(resolver, "w") as file:
                 file.write(f"nameserver {RESOLVER}\n")
-            line = command(one, home, work, resolver)
+            files, words = "", None
+            if "bundle" in one:
+                files = files_folder(one, state)
+                about = bundle.load(files)
+                if package := bundle.missing(about):
+                    raise ExtensionError("ext-program", package)
+                bundle.fits(about)
+                words, extra = bundle.launch(about, {**one["settings"], **values}, os.path.expanduser("~"))
+                values = {k: v for k, v in extra.items() if _allowed(k, False)}
+                if about["type"] == "uv":
+                    _prepare(one, home, resolver, files)
+            line = command(one, home, work, resolver, files, words)
             self.process = subprocess.Popen(
                 line, stdin=ours, stdout=ours, stderr=subprocess.PIPE, text=True, errors="replace",
                 start_new_session=True,
-                env={"PATH": PATH, "HOME": os.path.expanduser("~"), "TMPDIR": "/tmp", "SHELL": "/bin/sh",
-                     "LANG": os.environ.get("LANG", "C.UTF-8"), **values})
+                env={**_plain(), **values})
             threading.Thread(target=self._listen, daemon=True).start()
         except BaseException:
             self.link.close()
@@ -471,7 +524,17 @@ def _carry(source, target, end=True):
         pass
 
 
+def tidy(state):
+    """Files that were unpacked for an extension that was never added."""
+    base = os.path.join(state, "bundles")
+    for name in os.listdir(base) if os.path.isdir(base) else ():
+        if name.startswith(NEW):
+            shutil.rmtree(os.path.join(base, name), ignore_errors=True)
+
+
 def forget(one, state):
     """What a removed extension kept in its own folder."""
     if re.fullmatch(r"[a-z0-9]{1,24}", one["id"]):
         shutil.rmtree(os.path.join(state, "extensions", one["id"]), ignore_errors=True)
+        if "bundle" in one:
+            shutil.rmtree(files_folder(one, state), ignore_errors=True)

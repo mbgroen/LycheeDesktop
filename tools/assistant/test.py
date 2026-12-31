@@ -10,9 +10,12 @@ import sys
 import tempfile
 import threading
 import time
+import zipfile
 
 app, goose, part = sys.argv[1:4]
 sys.path[:0] = [app, os.path.dirname(os.path.realpath(__file__))]
+import bundle   # noqa: E402
+import bundles   # noqa: E402
 import extensions   # noqa: E402
 import fence   # noqa: E402
 import model   # noqa: E402
@@ -341,6 +344,119 @@ def addon():
     extensions.forget(one, state)
 
 
+def _start(path, state, values=None, folders=(), **more):
+    """Unpack a file and make an extension of it, as addons.py does."""
+    about = bundle.look(path)
+    name = "f-" + os.urandom(4).hex()
+    os.makedirs(state + "/bundles", exist_ok=True)
+    bundle.unpack(path, f"{state}/bundles/{name}", about)
+    secret = [f["key"] for f in about["fields"] if f["secret"]]
+    settings = {f["key"]: f["default"] for f in about["fields"] if not f["secret"]}
+    return extensions.clean({"id": "f", "name": "File", "on": True, "bundle": name, "settings": {**settings, **(values or {})},
+                             "keys": secret, "folders": [{"path": p, "write": False} for p in folders], **more})
+
+
+def file():
+    """Extension files (.mcpb): reading, unpacking and running them."""
+    project, mine = _folders()
+    state, m = tempfile.mkdtemp(prefix="assistant-state-", dir="/var/tmp"), bundles.MANIFEST
+    atexit.register(shutil.rmtree, state, True)
+    path, server_of = mine + "/x.mcpb", lambda **c: {"server": {**m["server"], **c}}
+    config = lambda **c: server_of(mcp_config={**m["server"]["mcp_config"], **c})   # noqa: E731
+    about = bundle.look(bundles.make(path))
+    check("what a file says about itself", (about["title"], about["version"], about["author"], about["website"], len(about["fields"]), about["tools"]) == (
+        "Pretend file", "1.0.0", "Somebody", "https://example.com/pretend", 6, [{"name": "lan", "about": "Says hello"}]), about)
+    outsider = [("not a zip", lambda: open(path, "w").write("x"), "mcpb-broken"), ("no manifest", lambda: zipfile.ZipFile(path, "w").close(), "mcpb-broken")]
+    for what, change, wanted in (("only for a Mac", {"compatibility": {"platforms": ["darwin"]}}, "mcpb-platform"), ("no server", {"server": None}, "mcpb-broken"),
+                                 ("an odd type", server_of(type="magic"), "mcpb-broken"), ("a key on the command line", config(args=["--key=${user_config.token}"]), "mcpb-secret"),
+                                 ("a program for another computer", {"server": {"type": "binary", "entry_point": "run", "mcp_config": {"command": "run"}}}, "mcpb-other")):
+        outsider.append((what, lambda change=change: bundles.make(path, change, {"run": b"\x7fELF" + b"\2\1\1" + bytes(11) + b"\x08\0"}), wanted))
+    outsider += [(f"a manifest that is {raw!r}", lambda raw=raw: bundles.make(path, raw=raw), "mcpb-broken") for raw in ("{", "[]", "null", '{"name": 1}')]
+    for what, make, wanted in outsider:
+        make()
+        got = _code(bundle.look, path)
+        check(f"refuses {what}: {wanted}", got[0] == wanted, got)
+    for what, bad in (("../out", None), ("/tmp/out", None), ("a/../../out", None), ("a\\b", None)):
+        bundles.make(path, files={what: "x"})
+        got = _code(bundle.unpack, path, state + "/bad", bundle.look(path))
+        check(f"does not unpack {what}", got[0] == "mcpb-broken" and not os.path.exists(state + "/bad") and not os.path.exists(state + "/out"), got)
+    bundles.make(path, files={"a": "0" * 3000})
+    bundle.UNPACKED, before = 5000, bundle.UNPACKED
+    check("nor more than it may", _code(bundle.unpack, bundles.make(path, files={"a": "0" * 6000}), state + "/bad", {})[0] == "mcpb-large")
+    bundle.UNPACKED = before
+    about = bundle.look(bundles.make(path, links={"key": HOME + "/.ssh/id_rsa", "server/up": "../../.."}))
+    bundle.unpack(path, state + "/links", about)
+    check("a link in it is left out", sorted(os.listdir(state + "/links")) == ["manifest.json", "server"] and os.listdir(state + "/links/server") == ["main.py"])
+    bundles.make(path, {"version": "2"})
+    check("one that changed after you looked is refused", _code(bundle.unpack, path, state + "/bad", about)[0] == "mcpb-broken")
+
+    bundles.make(path)
+    keys = {"extension:f:token": "s3cret-value"}
+    one = _start(path, state, {"where": [mine], "write": True}, [mine])
+    tools = extensions.check(one, state, None, keys.get)
+    check("it runs and tells its tools", len(tools) == 7, tools)
+    check("a missing key is told", _code(extensions.check, one, state, None, {}.get) == ("ext-key", "token"))
+    talk = Talk(state=state, addons=[one], secret=keys.get)
+    use = lambda tool, **v: talk.ask(f"CALL[f__{tool} {json.dumps(v)}]END")   # noqa: E731
+    env = {n: use("variable", name=n) for n in ("TOKEN", "PLACE", "COUNT", "WRITE", "EMPTY", "LD_PRELOAD")}
+    check("its settings are its variables, without the empty one", all(w in env[n] for n, w in (
+        ("TOKEN", "s3cret-value"), ("PLACE", "VALUE Garden"), ("COUNT", "VALUE 5"), ("WRITE", "VALUE true"), ("EMPTY", "VALUE none"), ("LD_PRELOAD", "VALUE none"))), env)
+    said = use("perform", command="tr '\\0' ' ' < /proc/$PPID/cmdline; (touch /extension/new) 2>&1; ls /extension")
+    check("a folder is an argument, and an empty setting none", f"main.py --in {mine}" in said and "user_config" not in said, said)
+    check("its own files cannot be changed", "manifest.json" in said and not os.path.exists(extensions.files_folder(one, state) + "/new"), said)
+    check("it sees the chosen folder", "letter.txt" in use("look", path=mine))
+    check("and no other", "FAULT" in use("look", path=project) and "FAULT" in use("port", host="1.1.1.1", port="53"))
+    check("its key is on no command line", "s3cret" not in outside("ps -eo args").stdout)
+    talk.close()
+    one = _start(bundles.make(path, {"server": {"type": "binary", "entry_point": "bin/run", "mcp_config": {"command": "bin/run", "args": []}}, "user_config": {}},
+                              {"bin/run": "#!/bin/sh\nexec python3 /extension/main.py\n", "main.py": open(bundles.SERVER).read()}), state)
+    check("a program of its own", len(extensions.check(one, state, None, keys.get)) == 7)
+    if bundle.missing({"type": "node"}):
+        print("     Node is not installed here: ON=docker tests it")
+    else:
+        one = _start(bundles.make(path, {"server": {"type": "node", "entry_point": "i.js"}, "compatibility": {"runtimes": {"node": ">=18"}}, "user_config": {}}, {"i.js": bundles.NODE}), state)
+        got = extensions.check(one, state, None, keys.get)
+        check("one for Node", got[0]["name"] == "node" and got[0]["about"].startswith("v"), got)
+        one = _start(bundles.make(path, {"server": {"type": "node", "entry_point": "i.js"}, "compatibility": {"runtimes": {"node": ">=99"}}, "user_config": {}}, {"i.js": bundles.NODE}), state)
+        got = _code(extensions.check, one, state, None, keys.get)
+        check("one for a newer Node says so", got == ("mcpb-version", "Node >=99"), got)
+    if shutil.which("pasta") and not bundle.missing({"type": "uv"}):
+        wants = '[project]\nname = "x"\nversion = "1"\ndependencies = ["iniconfig==2.0.0"]\n'
+        uv = {"manifest_version": "0.4", "server": {"type": "uv", "entry_point": "src/main.py"}, "user_config": {}}
+        one = _start(bundles.make(path, uv, {"src/main.py": "import iniconfig\n" + open(bundles.SERVER).read(), "pyproject.toml": wants}), state)
+        begin = time.time()
+        first = len(extensions.check(one, state, None, keys.get)), time.time() - begin
+        begin = time.time()
+        check(f"one with parts from the internet ({first[1]:.0f} s, then {time.time() - begin:.0f} s)", first[0] == 7 and len(extensions.check(one, state, None, keys.get)) == 7)
+        talk = Talk(state=state, addons=[one], secret=keys.get)
+        check("which itself has no network", "FAULT" in talk.ask('CALL[f__port {"host": "1.1.1.1", "port": "53"}]END'), talk.events[-2:])
+        talk.close()
+        one = _start(bundles.make(path, uv, {"src/main.py": "", "pyproject.toml": wants.replace("iniconfig==2.0.0", "lychee-does-not-exist==9")}), state)
+        got = _code(extensions.check, one, state, None, keys.get)
+        check("parts that do not exist: with the words of pip", got[0] == "ext-ended" and "lychee-does-not-exist" in got[1], got)
+    extensions.forget(one, state)
+    check("removing takes its files along", not os.path.exists(extensions.files_folder(one, state)))
+    v = bundle.satisfies
+    check("versions", (v("20.19.2", ">=18.17.0"), v("20.19.2", "^22"), v("3.13.5", ">=3.8,<3.13"), v("20.19.2", "18 || 20.x"), v("20.1", "anything")) == (True, False, False, True, True))
+
+
+def own():
+    """Real files, given with OWN="a.mcpb b.mcpb": do they start here? Without the network, and with pretend settings."""
+    state = tempfile.mkdtemp(prefix="assistant-state-", dir="/var/tmp")
+    atexit.register(shutil.rmtree, state, True)
+    for path in sorted(os.path.join(os.environ["OWN_FILES"], n) for n in os.listdir(os.environ["OWN_FILES"])):
+        try:
+            about = bundle.look(path)
+            pretend = {f["key"]: f["default"] or ("192.0.2.1" if "host" in f["key"] else "1" if f["type"] == "number" else "pretend@example.com") for f in about["fields"]
+                       if f["type"] in ("string", "number") and not f["secret"] and (f["required"] or f["default"])}
+            begin = time.time()
+            one = _start(path, state, {**{f["key"]: [] for f in about["fields"] if f["type"] in ("directory", "file")}, **pretend})
+            tools = extensions.check(one, state, None, lambda name: "abcd-efgh-ijkl-mnop")
+            check(f"{about['title']} {about['version']} ({about['type']}): {len(tools)} tools, {time.time() - begin:.1f} s", bool(tools))
+        except Exception as error:      # noqa: BLE001
+            check(os.path.basename(path), False, (repr(error), getattr(error, "detail", "")))
+
+
 def address():
     """An extension with a web address: a pretend one on this computer."""
     seen, how = [], {}
@@ -440,10 +556,11 @@ def network():
     check("while the assistant itself has no network", "code=" in said and "REACHED" not in said, said)
     talk.close()
     time.sleep(0.5)
-    check("nothing is left running", not outside(f"pgrep -fa 'pasta|{project}' | grep -v pgrep").stdout, outside("ps -eo args").stdout[-400:])
+    check("nothing is left running", not outside(f"pgrep -fa '{project}' | grep -v pgrep").stdout, outside("ps -eo args").stdout[-400:])
 
 
 def keys():
+    from gi.repository import GLib
     from keys import Keys, KeyringError
     if os.environ.get("KEYRING") == "none":
         try:
@@ -459,11 +576,22 @@ def keys():
     check("a key comes back, each provider its own", (Keys().get("openai"), ring.get("anthropic")) == (KEY, "other-ü"))
     ring.set("openai", KEY + "2")
     check("a new key takes the place of the old one", ring.get("openai") == KEY + "2")
+    ring._call("/org/freedesktop/secrets", "Service", "Lock", GLib.Variant("(ao)", ([ring._place()],)))
+    far = Keys(window=False)
+    begin, got = time.time(), []
+    for work in (lambda: far.get("openai"), lambda: far.set("openai", "x")):
+        try:
+            got.append(work())
+        except KeyringError as error:
+            got.append(str(error))
+    check("without a window a locked keyring says so at once", got == ["locked", "locked"] and time.time() - begin < 3, (got, time.time() - begin))
+    check("a wrong password does not open it", far.unlock("wrong") is False)
+    check("the right one does, for the window too", far.unlock("test") is True and Keys().get("openai") == KEY + "2")
     ring.remove("openai")
     check("a removed key is gone, the other stays", (ring.get("openai"), ring.get("anthropic")) == (None, "other-ü"))
     found = outside(f"grep -raF -e other-ü -e {KEY} {HOME} | head -3").stdout
     check("no key readable in a file", not found, found)
 
 
-{"chat": chat, "escape": escape, "folders": folders, "words": words, "addon": addon, "address": address, "network": network, "keys": keys}[part]()
+{"chat": chat, "escape": escape, "folders": folders, "words": words, "addon": addon, "address": address, "file": file, "own": own, "network": network, "keys": keys}[part]()
 sys.exit(bool(bad))

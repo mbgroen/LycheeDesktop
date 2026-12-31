@@ -1,12 +1,13 @@
 [Default Applications]
 inode/directory=nemo.desktop
-image/png=lychee-photos.desktop
-image/jpeg=lychee-photos.desktop
-image/gif=lychee-photos.desktop
-image/webp=lychee-photos.desktop
-image/bmp=lychee-photos.desktop
+image/png=lychee-photos.desktop;chromium.desktop;
+image/jpeg=lychee-photos.desktop;chromium.desktop;
+image/gif=lychee-photos.desktop;chromium.desktop;
+image/webp=lychee-photos.desktop;chromium.desktop;
+image/bmp=lychee-photos.desktop;chromium.desktop;
 image/tiff=lychee-photos.desktop
 image/heif=lychee-photos.desktop
-image/avif=lychee-photos.desktop
+image/avif=lychee-photos.desktop;chromium.desktop;
 application/vnd.debian.binary-package=lychee-market.desktop
 application/x-deb=lychee-market.desktop
+application/x-mcpb=lychee-assistant.desktop

@@ -11,8 +11,10 @@ Napsauta sovellusta saadaksesi lisätietoja ja sitten **Asenna**. **Avaa** käyn
 **Suositeltujen** yläosassa on **Viikon sovellus**: joka viikko eri. Kortin painikkeella asennat tai avaat sovelluksen heti.
 
 ## Sovelluksen poistaminen
-<!-- pages: installed -->
+<!-- pages: installed lychee -->
 **Asennetut**-kohdassa ovat Kaupan kautta lisätyt sovellukset, myös tiedostosta asennetut. Avaa yksi, napsauta **Poista** ja vahvista **Poistetaanko varmasti?**. Jokaisen kohdalla lukee, mistä se on peräisin: ohjelmistolähteestä, kuten Debian tai Raspberry Pi, tai tiedostosta.
+
+**Lycheeltä**-kohdassa ovat ne Lychee Desktopin omat sovellukset, joita ilman pärjää: Kuvat, Musiikki, Camera Studio, Pi Lab ja Pit Crew. Jos poistit sovelluksen täällä tai käyttöönotossa, asenna se täältä uudelleen. Siihen tarvitaan internetyhteys. Omat tiedostosi säilyvät.
 
 ## Paketin asentaminen tiedostosta
 <!-- pages: file -->
