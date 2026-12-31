@@ -73,14 +73,29 @@ def test(app, engine):
 
     tab_to("Next")
     key(K.Key_Return)
-    wait(300)
+    for _ in range(20):         # the Pi is busy with the login screens at the same time
+        wait(100)
+        if name().startswith("Keyboard: "):
+            break
     check("step 2 starts at the keyboard", name().startswith("Keyboard: "), True)
     tab_to("Next")
     key(K.Key_Return)
     wait(1200)
 
     # Wi-Fi
-    check("step 3 starts at the country", name().startswith("Country: "), True)
+    check("step 3 starts at the name of the Pi", (name(), ask("piName.text")), ("Name of this Pi", "raspberrypi"))
+    find = "Other computers find the Pi as "
+    check("and by which name others find it", ask("piName.Accessible.description"), find + "raspberrypi.local.")
+    key(K.Key_A, 1, Qt.ControlModifier)
+    QTest.keyClicks(win, "pi-kit_chen-")
+    check("only letters, digits and hyphens, none at the end", ask("piName.wanted"), "pi-kitchen")
+    check("a new name needs a restart", ask("piName.Accessible.description"),
+          find + "pi-kitchen.local. The new name is used everywhere after a restart.")
+    setup.lookPi()
+    check("your own name stays", ask("piName.text"), "pi-kitchen-")
+    grab("name")
+    key(K.Key_Return)
+    check("then the country", name().startswith("Country: "), True)
     check("a network is reached", tab_to("Kitchen 5G"), True)
     check("and says that it asks for a password", name(), "Kitchen 5G, asks for a password")
     key(K.Key_Return)
@@ -144,6 +159,7 @@ def test(app, engine):
     sys.exit = leave
     said = said.getvalue()
     check("the choices go along to the account", all(t in said for t in ("/theme", "1.5 to", '{"highContrast": true} to')), True)
+    check("the name of the Pi goes before the account", 0 < said.find("lychee-system hostname pi-kitchen") < said.find("userconf"), True)
     check("no password is shown", "secret" in said, False)
     check("and it logs in", "would log in as anna" in said, True)
 
@@ -152,13 +168,19 @@ def test(app, engine):
     for scale in ("1", "1.5"):
         theme.read(scale, False)
         for w, h in ((1024, 600), (800, 480), (1600, 900)):
-            win.setWidth(w)
-            win.setHeight(h)
+            for _ in range(30):         # the window gets its new size a little later
+                if (win.width(), win.height()) == (w, h):
+                    break
+                win.setWidth(w)
+                win.setHeight(h)
+                wait(100)
             for step in range(5):
                 ask(f"step = {step}")
                 wait(150)
                 box = ask("[card.x, card.y, card.x + card.width, card.y + card.height, readability.y, buttons.x]")
                 fits = box[0] >= 0 and box[1] >= 0 and box[2] <= w and box[3] <= box[4] and box[5] > 0
+                if (w, step, scale) == (1600, 2, "1"):
+                    grab("network")
                 if not fits:
                     check(f"{w}x{h}, letters {scale}, step {step + 1} fits", box, True)
     check("every step fits on every screen", len(failed), before)

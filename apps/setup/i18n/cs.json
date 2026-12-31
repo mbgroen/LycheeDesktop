@@ -60,5 +60,10 @@
   "Joining this network did not work. Try again.": "Připojení k této síti se nepodařilo. Zkuste to znovu.",
   "Step %1 of %2": "Krok %1 z %2",
   "asks for a password": "vyžaduje heslo",
-  "This network also asks for a user name, as at a school or a company. Choose another one.": "Tato síť vyžaduje také uživatelské jméno, jako ve škole nebo ve firmě. Vyberte jinou."
+  "This network also asks for a user name, as at a school or a company. Choose another one.": "Tato síť vyžaduje také uživatelské jméno, jako ve škole nebo ve firmě. Vyberte jinou.",
+  "Name of this Pi": "Název Pi",
+  "Other computers find the Pi as %1.": "Ostatní počítače ho najdou jako %1.",
+  "The new name is used everywhere after a restart.": "Nový název se po restartu použije všude.",
+  "Setting the name of the Pi…": "Nastavuje se název Pi…",
+  "Wi-Fi and network": "Wi-Fi a síť"
 }

@@ -60,5 +60,10 @@
   "Joining this network did not work. Try again.": "Die Verbindung mit diesem Netzwerk hat nicht geklappt. Versuchen Sie es noch einmal.",
   "Step %1 of %2": "Schritt %1 von %2",
   "asks for a password": "fragt nach einem Passwort",
-  "This network also asks for a user name, as at a school or a company. Choose another one.": "Dieses Netzwerk fragt auch nach einem Benutzernamen, wie in einer Schule oder Firma. Wählen Sie ein anderes."
+  "This network also asks for a user name, as at a school or a company. Choose another one.": "Dieses Netzwerk fragt auch nach einem Benutzernamen, wie in einer Schule oder Firma. Wählen Sie ein anderes.",
+  "Name of this Pi": "Name dieses Pi",
+  "Other computers find the Pi as %1.": "Andere Computer finden den Pi als %1.",
+  "The new name is used everywhere after a restart.": "Der neue Name wird nach einem Neustart überall verwendet.",
+  "Setting the name of the Pi…": "Name des Pi wird eingestellt…",
+  "Wi-Fi and network": "WLAN und Netzwerk"
 }

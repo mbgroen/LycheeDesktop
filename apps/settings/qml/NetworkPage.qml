@@ -13,12 +13,12 @@ SettingsPage {
         font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.Bold; color: theme.ink
     }
 
-    Component.onCompleted: { network.refresh(); tweaks.refresh(); }
+    Component.onCompleted: { system.refresh(); network.refresh(); tweaks.refresh(); }
 
     // ---- 1. The name of this Pi --------------------------------------------
     Setting {
         title: qsTr("Name of this Pi")
-        hint: qsTr("Other computers find the Pi as %1.local.").arg(system.state.hostname)
+        hint: qsTr("Other computers find the Pi as %1.").arg(system.state.networkName)
         Row {
             spacing: 8
             PageField {

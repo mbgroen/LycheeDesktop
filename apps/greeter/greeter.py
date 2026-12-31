@@ -21,8 +21,10 @@ user lightdm.
 
 import json
 import os
+import socket
 import subprocess
 import sys
+import threading
 from pathlib import Path
 
 from PySide6.QtCore import QLocale, QObject, Property, QTimer, Signal, Slot
@@ -31,6 +33,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))
 
 import lychee_app                                                   # noqa: E402
+from netname import network_name                                             # noqa: E402
 from themes import SCENE, THEMES, is_night, palette, read_greeter          # noqa: E402,F401  (Setup uses THEMES)
 import people                                                                # noqa: E402
 import screens                                                               # noqa: E402
@@ -116,24 +119,6 @@ def available_languages():
     return out
 
 
-def network_name():
-    """The name of the Pi on the network with its domain, like pi5.lan: from the
-    system, or else the search domain the router gave (resolv.conf)."""
-    import socket
-    name = socket.gethostname()
-    full = socket.getfqdn()
-    if "." in full and full.split(".")[0] == name:
-        return full
-    try:
-        for line in Path("/etc/resolv.conf").read_text().splitlines():
-            parts = line.split()
-            if len(parts) > 1 and parts[0] in ("search", "domain"):
-                return f"{name}.{parts[1]}"
-    except OSError:
-        pass
-    return name
-
-
 def cache(name):
     folder = os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache"
     return Path(folder) / "lychee-greeter" / name
@@ -214,20 +199,24 @@ class Greeter(QObject):
     hereChanged = Signal()
     viewersChanged = Signal()
     hostnameChanged = Signal()
+    _hostnameFound = Signal(str)
     failed = Signal(str)
 
     def __init__(self, engine_ref):
         super().__init__()
         self._engine = engine_ref
         self._busy = False
-        # The login screen often starts before Wi-Fi is up, when the Pi does not know
-        # its domain yet: look again every few seconds until the name has one.
-        self._hostname = network_name()
+        # The login screen often starts before Wi-Fi is up, when the Pi does not know its domain
+        # yet: look again every few seconds, for two minutes, until the network has one. In a thread:
+        # a DNS server that does not answer must not hold up typing the password.
+        self._hostname = socket.gethostname().split(".")[0] + ".local"
+        self._hostname_tries = 40
         self._hostname_timer = QTimer(self)
         self._hostname_timer.setInterval(3000)
-        self._hostname_timer.timeout.connect(self._check_hostname)
-        if "." not in self._hostname:
-            self._hostname_timer.start()
+        self._hostname_timer.timeout.connect(self._look_hostname)
+        self._hostnameFound.connect(self._take_hostname)
+        self._hostname_timer.start()
+        self._look_hostname()
         self._users = []
         self._user = ""
         self._language = ""
@@ -377,13 +366,18 @@ class Greeter(QObject):
         self._busy = False
         self.changed.emit()
 
-    def _check_hostname(self):
-        name = network_name()
+    def _look_hostname(self):
+        self._hostname_tries -= 1
+        if self._hostname_tries <= 0:
+            self._hostname_timer.stop()
+        threading.Thread(target=lambda: self._hostnameFound.emit(network_name()), daemon=True).start()
+
+    def _take_hostname(self, name):
+        if not name.endswith(".local"):
+            self._hostname_timer.stop()
         if name != self._hostname:
             self._hostname = name
             self.hostnameChanged.emit()
-        if "." in name:
-            self._hostname_timer.stop()
 
     # -- the power buttons ------------------------------------------------------
     @Slot(str)

@@ -258,7 +258,7 @@
   "The router has to be in the same network as the address.": "Router musí být ve stejné síti jako adresa.",
   "The new address is in use.": "Nová adresa se používá.",
   "Copied.": "Zkopírováno.",
-  "Other computers find the Pi as %1.local.": "Ostatní počítače ho najdou jako %1.local.",
+  "Other computers find the Pi as %1.": "Ostatní počítače ho najdou jako %1.",
   "This Pi on the network": "Toto Pi v síti",
   "Wi-Fi · %1": "Wi-Fi · %1",
   "Network cable": "Síťový kabel",

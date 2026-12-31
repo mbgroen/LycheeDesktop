@@ -4,7 +4,6 @@ checks them again and only shares folders of your own."""
 
 import json
 import os
-import socket
 import subprocess
 import time
 from pathlib import Path
@@ -13,6 +12,7 @@ from gi.repository import Gio, GLib
 from PySide6.QtCore import QObject, QProcess, Property, Signal, Slot
 
 from lychee_app import HELPERS, _
+from netname import network_name
 
 STATE = Path("/var/lib/lychee/shares.json")
 SMBD = Path("/usr/sbin/smbd")
@@ -51,7 +51,7 @@ class Sharing(QObject):
             "password": saved.get("people", {}).get(self._me) == os.getuid(),
             "shares": [dict(s, place=self._short(s["path"]), missing=not os.path.isdir(s["path"]))
                        for s in saved.get("shares", []) if s["owner"] == self._me],
-            "user": self._me, "address": socket.gethostname().split(".")[0] + ".local",
+            "user": self._me, "address": network_name(),
         }
         self.changed.emit()
 

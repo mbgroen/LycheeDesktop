@@ -64,7 +64,7 @@ Column {
             width: qrBox.visible ? qrBox.x - 8 : parent.width
             Repeater {
                 model: [
-                    [I18n.tr("Name"), Remote.hostname ? Remote.hostname + ".local" : "–"],
+                    [I18n.tr("Name"), Remote.networkName || "–"],
                     [I18n.tr("IP address"), Remote.ip || I18n.tr("no network")],
                     [I18n.tr("User"), Remote.user]
                 ]

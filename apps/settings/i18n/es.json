@@ -258,7 +258,7 @@
   "The router has to be in the same network as the address.": "El router debe estar en la misma red que la dirección.",
   "The new address is in use.": "La nueva dirección está en uso.",
   "Copied.": "Copiado.",
-  "Other computers find the Pi as %1.local.": "Otros ordenadores encuentran este como %1.local.",
+  "Other computers find the Pi as %1.": "Otros ordenadores encuentran este como %1.",
   "This Pi on the network": "Esta Pi en la red",
   "Wi-Fi · %1": "Wi-Fi · %1",
   "Network cable": "Cable de red",

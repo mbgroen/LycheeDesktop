@@ -15,7 +15,7 @@ Singleton {
     property bool connectInstalled: false
     property bool connect: false          // Raspberry Pi Connect is running
     property bool connectSignedIn: false
-    property string hostname: ""
+    property string networkName: ""       // pi5.lan or pi5.local: apps/common/netname.py
     property string ip: ""
     property string user: ""
     property var busy: ({})               // services being switched right now
@@ -41,10 +41,11 @@ Singleton {
         command: ["sh", "-c",
             "echo ssh=$(systemctl is-active ssh 2>/dev/null);" +
             "echo vnc=$(systemctl is-active wayvnc 2>/dev/null);" +
-            "echo host=$(hostname);" +
+            "echo name=$(python3 -B \"$1\");" +
             "echo ip=$(hostname -I 2>/dev/null | cut -d' ' -f1);" +
             "echo user=$(id -un);" +
-            "if command -v rpi-connect >/dev/null; then echo connect-installed=yes; rpi-connect status 2>&1; fi"]
+            "if command -v rpi-connect >/dev/null; then echo connect-installed=yes; rpi-connect status 2>&1; fi",
+            "sh", Theme.lycheeDir + "/apps/common/netname.py"]
         stdout: StdioCollector {
             onStreamFinished: {
                 const v = {};
@@ -54,7 +55,7 @@ Singleton {
                 }
                 root.ssh = v["ssh"] === "active";
                 root.vnc = v["vnc"] === "active";
-                root.hostname = v["host"] ?? "";
+                root.networkName = v["name"] ?? "";
                 root.ip = v["ip"] ?? "";
                 root.user = v["user"] ?? "";
                 root.connectInstalled = v["connect-installed"] === "yes";
