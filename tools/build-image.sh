@@ -31,10 +31,14 @@ out="$(readlink -f "${2:?Usage: $0 [--xz] <lychee-desktop.deb> <output folder>}"
 [ -f "$deb" ] || { echo "Package not found: $deb" >&2; exit 1; }
 beside() { printf '%s\n' "$deb" | sed "s|lychee-desktop_\([^/]*\)\$|$1_\1|"; }
 pi="$(beside lychee-pi)"
-apps="$(beside lychee-apps)"
-for other in "$pi" "$apps"; do
-    [ "$other" != "$deb" ] && [ -f "$other" ] || { echo "lychee-pi and lychee-apps of the same version are not next to $deb" >&2; exit 1; }
+others="$pi"
+for name in lychee-apps lychee-music lychee-photos lychee-camera lychee-pilab lychee-assistant; do others="$others $(beside "$name")"; done
+# Pit Crew needs goose, which has a version of its own (packaging/goose.sh build)
+others="$others $(ls "$(dirname "$deb")"/lychee-goose_*_arm64.deb 2>/dev/null | sort -V | tail -1)"
+for other in $others; do
+    [ "$other" != "$deb" ] && [ -f "$other" ] || { echo "Not next to $deb: $(basename "$other")" >&2; exit 1; }
 done
+case "$others" in *lychee-goose_*) ;; *) echo "lychee-goose is not next to $deb: packaging/goose.sh build <that folder>" >&2; exit 1 ;; esac
 packer=zstd; [ "$pack" = xz ] && packer=xz
 for tool in parted sfdisk resize2fs dumpe2fs e2fsck losetup fstrim python3 "$packer"; do
     command -v "$tool" >/dev/null || { echo "Missing: $tool" >&2; exit 1; }
@@ -85,8 +89,9 @@ mv "$mnt/etc/resolv.conf" "$mnt/etc/resolv.conf.orig" 2>/dev/null || true
 cp /etc/resolv.conf "$mnt/etc/resolv.conf"
 
 step "Installing Lychee Desktop"
-# Keep the names: install.sh finds the other two by the name of lychee-desktop
-cp "$deb" "$pi" "$apps" "$mnt/tmp/"
+# Keep the names: install.sh finds the others by the name of lychee-desktop
+# shellcheck disable=SC2086   # a list of files
+cp "$deb" $others "$mnt/tmp/"
 cp "$src/packaging/install.sh" "$mnt/tmp/lychee-install.sh"
 # Services must not start inside the image while it is built
 printf '#!/bin/sh\nexit 101\n' > "$mnt/usr/sbin/policy-rc.d"
@@ -94,6 +99,10 @@ chmod 755 "$mnt/usr/sbin/policy-rc.d"
 in_image "sh /tmp/lychee-install.sh '/tmp/$(basename "$deb")'"
 # Updates later come from our package repository (the package adds it)
 in_image 'apt-get update -qq && apt-get clean'
+# Everything you can leave out in Setup is there: Setup must not need the internet
+for name in lychee-music lychee-photos lychee-camera lychee-pilab lychee-assistant lychee-goose; do
+    in_image "dpkg-query -W -f '\${db:Status-Status}' $name | grep -qx installed" || { echo "$name is not in the image" >&2; exit 1; }
+done
 
 step "Preparing the first start"
 # Packages that set up "start to the desktop" (rpd-common) also turn on automatic
@@ -158,7 +167,7 @@ else
 fi
 
 step "Tidying up"
-rm -f "$mnt/usr/sbin/policy-rc.d" "$mnt/tmp/$(basename "$deb")" "$mnt/tmp/$(basename "$pi")" "$mnt/tmp/$(basename "$apps")" "$mnt/tmp/lychee-install.sh"
+rm -f "$mnt/usr/sbin/policy-rc.d" "$mnt"/tmp/lychee-*.deb "$mnt/tmp/lychee-install.sh"
 rm -f "$mnt/etc/resolv.conf"
 mv "$mnt/etc/resolv.conf.orig" "$mnt/etc/resolv.conf" 2>/dev/null || true
 rm -rf "$mnt/var/lib/apt/lists/partial"/* "$mnt/var/cache/apt/archives"/*.deb

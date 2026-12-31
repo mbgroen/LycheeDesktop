@@ -1,0 +1,15 @@
+Package: lychee-pilab
+Version: @VERSION@
+Architecture: all
+Maintainer: Lychee Desktop <46729648+mbgroen@users.noreply.github.com>
+Section: electronics
+Priority: optional
+Installed-Size: @SIZE@
+Depends: lychee-desktop (= @VERSION@),
+ lychee-pi (= @VERSION@),
+ python3-lgpio
+Breaks: lychee-desktop (<< 3.27.0~~), lychee-pi (<< 3.27.0~~)
+Replaces: lychee-desktop (<< 3.27.0~~), lychee-pi (<< 3.27.0~~)
+Homepage: https://github.com/mbgroen/LycheeDesktop
+Description: Pi Lab, the GPIO pins of the Raspberry Pi in Lychee Desktop
+ Look at the 40 pins and try them out, with projects and example code.

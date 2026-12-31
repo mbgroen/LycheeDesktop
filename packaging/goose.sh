@@ -4,6 +4,9 @@
 #
 #   packaging/goose.sh version              prints the version of the package
 #   packaging/goose.sh build <folder>       fetches goose, checks its SHA-256, builds
+#   packaging/goose.sh empty <folder>       the package for 32-bit (armhf), which holds nothing: its makers
+#                                           have no goose for it, and apt holds every update of Lychee back
+#                                           while something it recommends cannot be found
 #
 # It has a version of its own, so an update of Lychee does not download goose again. A newer
 # goose: change version, url and sha256 in goose.json, set package to 1, and run
@@ -17,7 +20,25 @@ version="$(value version)-$(value package)"
 case "${1:-}" in
     version) echo "$version"; exit ;;
     build) out="${2:?Usage: $0 build <folder>}" ;;
-    *) sed -n '2,12s/^# \{0,1\}//p' "$0"; exit 1 ;;
+    empty)
+        out="${2:?Usage: $0 empty <folder>}"; work="$(mktemp -d)"; trap 'rm -rf "$work"' EXIT
+        mkdir -p "$work/DEBIAN" "$out"; chmod 755 "$work"
+        cat > "$work/DEBIAN/control" <<EOF
+Package: lychee-goose
+Version: $version
+Architecture: armhf
+Maintainer: Lychee Desktop <46729648+mbgroen@users.noreply.github.com>
+Section: utils
+Priority: optional
+Homepage: https://github.com/aaif-goose/goose
+Description: goose, the engine of the assistant of Lychee Desktop (not for 32-bit)
+ This package holds nothing: goose is only made for 64-bit systems. Without it
+ Pit Crew is not in the menu.
+EOF
+        dpkg-deb --root-owner-group -Znone --build "$work" "$out/lychee-goose_${version}_armhf.deb" >/dev/null
+        echo "$out/lychee-goose_${version}_armhf.deb"
+        exit ;;
+    *) sed -n '2,15s/^# \{0,1\}//p' "$0"; exit 1 ;;
 esac
 
 work="$(mktemp -d)"
