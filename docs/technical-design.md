@@ -731,6 +731,7 @@ What is still to do and what is done is in the [backlog](backlog.md). How a chan
 - [ ] A domain name for the package repository (optional)
 - [x] ~~Extend the themes to 5–6~~ → five built-in themes, and everyone can add their own — 22 December 2026
 - [x] ~~Minimum: 2 GB or 4 GB of memory?~~ → the measure is a Pi 5 with 8 GB; less works, a Pi 4 with 4 GB a little slower — 25 December 2026
+- [x] **AI assistant: goose as the engine, with a window and a terminal version of our own** ([plan](backlog.md#the-ai-assistant)) — 31 December 2026
 
 ---
 
