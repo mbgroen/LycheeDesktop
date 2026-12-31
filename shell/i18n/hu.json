@@ -285,5 +285,7 @@
   "The login screen could not be opened.": "A bejelentkezési képernyő nem nyitható meg.",
   "Still logged in: %1.": "Még be van jelentkezve: %1.",
   "Programs that are open there will be closed.": "Az ott megnyitott programok bezárulnak.",
-  "ai assistant chat ask question help claude chatgpt goose agent": "mi ai mesterséges intelligencia asszisztens csevegés kérdés segítség claude chatgpt goose ügynök"
+  "ai assistant chat ask question help claude chatgpt goose agent": "mi ai mesterséges intelligencia asszisztens csevegés kérdés segítség claude chatgpt goose ügynök",
+  "Photos": "Fényképek",
+  "photos pictures images album library gallery edit crop import viewer": "fényképek fotó képek album könyvtár galéria szerkesztés vágás importálás"
 }
