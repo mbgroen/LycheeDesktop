@@ -24,5 +24,6 @@ Jätä ikkuna auki ja Pi päälle. Näyttö saa sammua tai lukittua.
 
 ## Kun kuvaa ei näy
 - Vain yksi ohjelma kerrallaan voi käyttää kameraa. Sulje esimerkiksi videopuhelu selaimesta ja valitse **Yritä uudelleen**.
-- Liitä kamera suoraan Pi:hin, ei keskittimeen.
-- Camera Studio on USB-kameroille. Pi:n lattakaapeliin liitettävät kameramoduulit eivät vielä toimi sen kanssa.
+- Liitä USB-kamera suoraan Pi:hin, ei keskittimeen.
+- Lattakaapeliin liitettävä kameramoduuli: sammuta Pi ennen liittämistä ja tarkista, että kaapeli on suorassa ja tukevasti kiinni molemmista päistä. Se löytyy, kun Pi käynnistyy.
+- Kameramoduulilla kuvat ovat valitsemasi koon kokoisia, enintään 1920 × 1080.

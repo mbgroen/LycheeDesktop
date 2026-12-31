@@ -15,7 +15,9 @@ SettingsPage {
     property bool formatting: false      // the form is open
     property string fstype: "exfat"
     property string renaming: ""         // the partition whose name is being changed
+    property string repairing: ""        // the partition that is asked about: repair it?
     property bool details: false
+    readonly property var found: mine && drives.checked.id === disk.id ? drives.checked.parts : []    // by the last check
     readonly property var main: disk.parts.filter(p => p.main)
     // One thing on it: its name and room are at the top, so it needs no line of its own
     readonly property bool single: main.length === 1 && !main[0].locked && main[0].fstype !== ""
@@ -23,13 +25,14 @@ SettingsPage {
 
     // Another drive, also one that takes the place of this one: nothing stays open
     readonly property string which: disk.device + disk.id
-    onWhichChanged: { formatting = false; renaming = ""; details = false; contentY = 0; }
+    onWhichChanged: { formatting = false; renaming = ""; repairing = ""; details = false; contentY = 0; }
 
     Connections {
         target: drives
         function onDone(what, _text) {
             if (what === "format") page.formatting = false;
             if (what === "rename") page.renaming = "";
+            if (what === "repair") { page.repairing = ""; checkButton.forceActiveFocus(); }
         }
     }
 
@@ -100,12 +103,20 @@ SettingsPage {
             }
             Btn { objectName: "eject"; visible: page.disk.internal !== true; label: qsTr("Eject"); onClicked: if (!page.working) drives.eject(page.disk.id) }
             Btn {
+                id: checkButton
+                objectName: "check"
+                visible: !page.formatting && page.disk.parts.some(p => p.path !== "")
+                label: qsTr("Check")
+                onClicked: if (!page.working) { page.renaming = ""; page.repairing = ""; drives.check(page.disk.id); }
+            }
+            Btn {
                 id: formatButton
                 objectName: "format"
                 visible: !page.disk.readOnly && !page.formatting && drives.formats.length > 0
                 label: qsTr("Format…")
                 onClicked: if (!page.working) {
                     page.renaming = "";
+                    page.repairing = "";
                     page.fstype = drives.formats[0];
                     newName.text = "";
                     page.formatting = true;
@@ -118,11 +129,112 @@ SettingsPage {
     Small {
         topPadding: 6; bottomPadding: 12
         text: page.doing === "format" ? qsTr("Formatting…")
+            : page.doing === "check" ? qsTr("Checking… The drive is closed for a moment, and nothing on it changes. A large drive can take many minutes.")
+            : page.doing === "repair" ? qsTr("Repairing… Do not take the drive out.")
             : page.doing === "eject" ? qsTr("Writing the last files…")
             : page.disk.internal ? qsTr("This disk is built into the Pi. Formatting it erases everything on it, also another system such as Windows. You may be asked for your password.")
             : page.mine ? qsTr("Eject a drive before you take it out, so everything is written to it.")
             : page.disk.system ? qsTr("The Pi runs from this disk, so here you can only look at it.")
             : qsTr("This disk is built in or in use by the system, so here you can only look at it.")
+    }
+
+    // ---- what the check found ------------------------------------------------------
+    Item {
+        visible: page.found.length > 0 && !page.formatting
+        width: parent.width
+        height: visible ? results.implicitHeight + 46 : 0
+        Rectangle {
+            width: parent.width
+            height: results.implicitHeight + 32
+            radius: theme.radiusCard
+            color: theme.subtle
+            border.color: theme.line
+            Column {
+                id: results
+                x: 16; y: 16
+                width: parent.width - 32
+                spacing: 14
+                Repeater {
+                    model: page.found.length
+                    delegate: Column {
+                        id: result
+                        required property int index
+                        readonly property var one: page.found[index] ?? ({ path: "", state: "", repair: false })
+                        readonly property var part: page.disk.parts.find(p => p.path === one.path) ?? ({ name: "", fstype: "" })
+                        readonly property bool wrong: ["errors", "unsure", "broken"].includes(one.state)
+                        readonly property bool asking: page.repairing !== "" && page.repairing === one.path
+                        width: results.width
+                        spacing: 8
+                        function ask() { page.repairing = one.path; no.forceActiveFocus(); Qt.callLater(page.reveal, question); }
+                        function close() { page.repairing = ""; repairButton.forceActiveFocus(); }
+                        Text {
+                            objectName: "result"
+                            width: parent.width; wrapMode: Text.WordWrap
+                            text: (page.found.length > 1 ? result.part.name + ": " : "")
+                                + (result.one.state === "good" ? qsTr("No errors found.")
+                                 : result.one.state === "errors" ? qsTr("Errors found.")
+                                 : result.one.state === "unsure" ? qsTr("The check could not be finished.")
+                                 : result.one.state === "repaired" ? qsTr("Repaired. There are no errors any more.")
+                                 : result.one.state === "broken" ? qsTr("Not everything could be repaired.")
+                                 : qsTr("Not checked."))
+                            font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold
+                            color: result.wrong ? theme.danger : theme.ink
+                            Accessible.role: Accessible.StaticText
+                            Accessible.name: text
+                        }
+                        Small {
+                            visible: text !== ""
+                            text: result.one.state === "locked" ? qsTr("It is encrypted. Open it with its password first.")
+                                : result.one.state === "unknown" ? (result.part.fstype === "ntfs" ? qsTr("NTFS belongs to Windows: only Windows can check it properly.")
+                                                                                                  : qsTr("The Pi cannot check this kind of file system (%1).").arg(result.part.fstype))
+                                : result.one.state === "broken" ? qsTr("Copy the files you can still open to another drive, and then format this one.")
+                                : !result.wrong ? ""
+                                : (result.one.state === "unsure" ? qsTr("The drive may be damaged.") + " " : "")
+                                  + (result.one.repair ? qsTr("This often happens when a drive is taken out without ejecting it.")
+                                   : page.disk.readOnly ? qsTr("This drive cannot be written to, so it cannot be repaired.")
+                                   : qsTr("The Pi cannot repair this kind of file system (%1). Copy your files to another drive, and then format this one.").arg(result.part.fstype))
+                        }
+                        Btn {
+                            id: repairButton
+                            objectName: "repair"
+                            visible: result.one.repair && !page.disk.readOnly && !result.asking
+                            opacity: page.working ? 0.5 : 1
+                            label: qsTr("Repair…")
+                            Accessible.name: label + " " + result.part.name
+                            onClicked: if (!page.working) result.ask()
+                        }
+                        // Repairing writes to the drive, so it never happens with one click
+                        Column {
+                            id: question
+                            visible: result.asking
+                            width: parent.width
+                            spacing: 8
+                            Keys.onEscapePressed: if (!page.working) result.close()
+                            Text {
+                                width: parent.width; wrapMode: Text.WordWrap
+                                text: qsTr("Repair %1?").arg(result.part.name + ", " + page.disk.model + " (" + page.disk.size + ")")
+                                font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.ink
+                                Accessible.role: Accessible.StaticText
+                                Accessible.name: text
+                            }
+                            Small { text: qsTr("Repairing changes what is on the drive, and damaged files can get lost. Copy your files to another drive first, if you can still open them.") }
+                            Row {
+                                anchors.right: parent.right
+                                spacing: 8
+                                opacity: page.working ? 0.5 : 1
+                                Btn { id: no; objectName: "noRepair"; label: qsTr("Cancel"); onClicked: if (!page.working) result.close() }
+                                Btn {
+                                    objectName: "yesRepair"
+                                    primary: true
+                                    label: page.doing === "repair" ? qsTr("Repairing…") : qsTr("Repair")
+                                    onClicked: if (!page.working) drives.repair(page.disk.id, result.one.path)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 
     // ---- formatting: a form, so it never happens with one click --------------------

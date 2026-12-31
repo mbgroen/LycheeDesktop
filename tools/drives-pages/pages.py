@@ -1,7 +1,7 @@
 """Uses the app Drives with a pretend mouse and keyboard and pretend disks; run by
 tools/drives-pages-test.sh.
 
-    python3 pages.py <lychee folder> <folder for the pictures> mouse|keys|dark|largest|<language>
+    python3 pages.py <lychee folder> <folder for the pictures> mouse|keys|check|dark|largest|<language>
 """
 import os
 import subprocess
@@ -75,6 +75,15 @@ def walk(app, engine):
         item = win.activeFocusItem()
         return item.objectName() if item else ""
 
+    def texts():
+        found, todo = [], [win.contentItem()]
+        while todo:
+            item = todo.pop()
+            if item.isVisible():
+                found.append(str(item.property("text")))
+                todo += item.childItems()
+        return found
+
     def picture(name):
         pump(0.6)
         subprocess.run(["grim", f"{out}/drives-{name}.png"])
@@ -85,11 +94,11 @@ def walk(app, engine):
         for device, buttons in (("/dev/mmcblk0", 0), ("/dev/nvme0n1", 0), ("/dev/sdb", 1)):
             click("disk-" + device)
             check(f"{device}: buttons only on a drive the system does not use",
-                  [len(items(n)) for n in ("eject", "format")] + [len(items("open")) > 0, len(items("rename")) > 0], [buttons] * 2 + [bool(buttons)] * 2)
+                  [len(items(n)) for n in ("eject", "format", "check")] + [len(items("open")) > 0, len(items("rename")) > 0], [buttons] * 3 + [bool(buttons)] * 2)
             picture(device[5:])
         click("disk-/dev/sdc")
-        check("/dev/sdc: a built-in disk can be formatted and renamed, not ejected",
-              [len(items(n)) for n in ("eject", "format", "rename", "open")], [0, 1, 1, 1])
+        check("/dev/sdc: a built-in disk can be checked, formatted and renamed, not ejected",
+              [len(items(n)) for n in ("eject", "check", "format", "rename", "open")], [0, 1, 1, 1, 1])
         picture("sdc")
         # the technical things are tucked away
         def texts():
@@ -176,6 +185,65 @@ def walk(app, engine):
         click("plugged")
         check("the button goes to Settings", started[-1][-2:], ["--defaults", "--plugged"])
 
+    def checking():
+        def results():
+            return [i.property("text") for i in items("result")]
+        click("disk-/dev/sda")
+        click("check")
+        idle()
+        check("nothing wrong: it says so, and offers nothing", (said[-1], results(), len(items("repair"))), ("No errors found.", ["No errors found."], 0))
+        click("disk-/dev/sdb")
+        check("another disk shows nothing of it", results(), [])
+        Pretend.states = {"/sdb1": "errors", "/sdb2": "unsure"}
+        Pretend.slow = 1
+        click("check")
+        win.close()
+        pump()
+        check("the window stays open while it checks", win.isVisible())
+        click("eject")
+        idle()
+        Pretend.slow = 0
+        check("checked once, and nothing else meanwhile", Pretend.log[1:], [("check", "/dev/sdb|1")])
+        check("each part has its result", results(), ["Backup: Errors found.", "Photos: The check could not be finished."])
+        check("and can be repaired", len(items("repair")), 2)
+        picture("check")
+        click("repair")
+        check("Repair asks first, with the keyboard on Cancel", (len(items("yesRepair")), focus(), len(Pretend.log)), (1, "noRepair", 2))
+        check("it names the part, the maker and the size", [i for i in texts() if i.startswith("Repair ")], ["Repair Backup, Example Portable SSD (500.0 GB)?"])
+        picture("repair")
+        key(K.Key_Escape)
+        check("Escape goes back", (len(items("yesRepair")), focus(), len(Pretend.log)), (0, "repair", 2))
+        click("repair")
+        click("yesRepair")
+        idle()
+        check("repaired: only that part", (Pretend.log[-1], results()), (("repair", "/dev/sdb|1", "/sdb1"), ["Backup: Repaired. There are no errors any more.", "Photos: The check could not be finished."]))
+        check("the keyboard is on Check", focus(), "check")
+        Pretend.problem = "busy"
+        click("repair")
+        click("yesRepair")
+        idle()
+        check("a file is open on it: it says so, and nothing is lost", (said[-1].startswith("A file or folder"), len(results())), (True, 2))
+        Pretend.mends = False
+        click("yesRepair")
+        idle()
+        check("not everything repaired: it says so, and does not offer it again", (results()[1], len(items("repair"))), ("Photos: Not everything could be repaired.", 0))
+        picture("repaired")
+        click("rename")
+        write("Films")
+        click("saveName")
+        idle()
+        check("after another change the old result is gone", results(), [])
+        Pretend.states = {"/sdb1": "locked", "/sdb2": "unknown"}
+        click("check")
+        idle()
+        check("what cannot be checked is said plainly", (said[-1], results(), any("(exfat)" in t for t in texts()), len(items("repair"))),
+              ("The Pi cannot check this drive.", ["Films: Not checked.", "Photos: Not checked."], True, 0))
+        picture("unchecked")
+        DISKS[:] = [d for d in DISKS if d["path"] != "/dev/sdb"]
+        Pretend.changed()
+        pump(1.5)
+        check("pulled out: the result is gone", (results(), dict(model.property("checked"))), ([], {}))
+
     def keys():
         for _ in range(12):
             key(K.Key_Tab)
@@ -185,10 +253,10 @@ def walk(app, engine):
         key(K.Key_Down)
         check("Down chooses the next one", (focus(), win.property("device")), ("disk-/dev/sdb", "/dev/sdb"))
         seen = []
-        for _ in range(9):
+        for _ in range(10):
             key(K.Key_Tab)
             seen.append(focus())
-        check("Tab goes along the buttons", [s for s in seen if s], ["plugged", "helpButton", "eject", "format", "rename", "open", "rename", "open", "details"])
+        check("Tab goes along the buttons", [s for s in seen if s], ["plugged", "helpButton", "eject", "check", "format", "rename", "open", "rename", "open", "details"])
         for _ in range(20):
             if focus() == "rename":
                 break
@@ -222,6 +290,8 @@ def walk(app, engine):
         mouse()
     elif part == "keys":
         keys()
+    elif part == "check":
+        checking()
     else:
         if part == "largest":
             win.setWidth(840)
@@ -230,6 +300,13 @@ def walk(app, engine):
         picture(part)
         click("format")
         picture(part + "-format")
+        key(K.Key_Escape)
+        Pretend.states = {"/sdb1": "errors", "/sdb2": "unsure"}
+        click("check")
+        idle()
+        picture(part + "-check")
+        click("repair")
+        picture(part + "-repair")
 
 
 def run(app, engine):

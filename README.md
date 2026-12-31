@@ -30,6 +30,10 @@ Type, and Compass finds apps, the pages of Settings (*printer*, *wallpaper*) and
 |---|---|
 | ![Compass](docs/screenshots/compass.png) | ![Searching in Compass](docs/screenshots/compass-search.png) |
 
+### Windows
+
+Pull at an edge or a corner of a window to make it larger or smaller; the pointer turns into a double arrow where you can. **Super** with the arrow keys puts a window on a half or a quarter of the screen.
+
 ### Files
 
 Your folders, drives and network, in the colours of your theme. Press **F3** for two folders next to each other and drag files from one to the other, **Ctrl+T** for a tab, and choose icons, a list or a compact view at the top right. Right-click to pack or unpack files, to open a folder in the Terminal, or for more. The **Alt** key shows the menu, with the preferences. Files is [Nemo](https://github.com/linuxmint/nemo), the file manager of Linux Mint.
@@ -94,15 +98,19 @@ Internet radio, the music in your Music folder and the music on media servers in
 
 ### Drives
 
-Every disk, USB drive, stick and memory card of the Pi, by the name you gave it, with how much space is free; the technical things (device, file system, partitions) are under **Details**. Open, eject, rename or format the drives you plug in; renaming keeps your files, and formatting first shows the maker, the size and what is on the drive. A second disk built into the Pi can be opened, renamed and formatted too, after your password. The disks the computer itself uses can only be looked at. Disks that keep an eye on themselves (SMART) also tell their health.
+Every disk, USB drive, stick and memory card of the Pi, by the name you gave it, with how much space is free; the technical things (device, file system, partitions) are under **Details**. Open, eject, rename, check or format the drives you plug in; renaming keeps your files, and formatting first shows the maker, the size and what is on the drive. **Check** looks for errors without changing anything, and when there are any the drive can be repaired, after a question (exFAT, FAT32 and ext4; for NTFS you need Windows). A second disk built into the Pi can be opened, renamed and formatted too, after your password. The disks the computer itself uses can only be looked at. Disks that keep an eye on themselves (SMART) also tell their health.
 
 | A drive | Formatting |
 |---|---|
 | ![Drives](docs/screenshots/drives.png) | ![Drives: formatting](docs/screenshots/drives-format.png) |
 
+| Checking and repairing | |
+|---|---|
+| ![Drives: checking and repairing](docs/screenshots/drives-check.png) | |
+
 ### Camera Studio
 
-Photos, videos and timelapses with a USB camera. One round button takes the photo or starts and stops the recording; the choices are beside it: the size of the picture, a self-timer, the microphone, how often a timelapse takes a photo, and what your camera lets you set itself (brightness, sharpness, zoom…). On a Pi 5 it records 1920 × 1080 with 30 pictures a second. Photos go to Pictures and videos to Videos, as MP4. The camera modules on the flat cable of the Pi do not work in it yet.
+Photos, videos and timelapses with a USB camera or a camera module on the flat cable of the Pi. One round button takes the photo or starts and stops the recording; the choices are beside it: the size of the picture, a self-timer, the microphone, how often a timelapse takes a photo, and what your camera lets you set itself (brightness, sharpness, zoom…). On a Pi 5 it records 1920 × 1080 with 30 pictures a second. Photos go to Pictures and videos to Videos, as MP4. Photos of a camera module are 1920 × 1080 at most. The camera modules are so far only tested with a pretend one.
 
 ![Camera Studio](docs/screenshots/camera.png)
 

@@ -24,5 +24,6 @@ Zostaw okno otwarte, a Pi włączone. Ekran może się wyłączyć lub zablokowa
 
 ## Gdy nie ma obrazu
 - Kamery może używać tylko jeden program naraz. Zamknij na przykład rozmowę wideo w przeglądarce i wybierz **Spróbuj ponownie**.
-- Podłącz kamerę bezpośrednio do Pi, nie do huba.
-- Camera Studio jest dla kamer USB. Moduły kamer na płaskiej taśmie Pi jeszcze z nim nie działają.
+- Podłącz kamerę USB bezpośrednio do Pi, nie do huba.
+- Moduł kamery na płaskiej taśmie: wyłącz Pi przed podłączeniem i sprawdź, czy taśma jest prosto i mocno osadzona z obu stron. Jest wykrywany podczas uruchamiania Pi.
+- Z modułem kamery zdjęcia mają wybrany rozmiar, najwyżej 1920 × 1080.

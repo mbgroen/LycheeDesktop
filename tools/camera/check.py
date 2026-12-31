@@ -20,6 +20,20 @@ from PySide6.QtMultimedia import QMediaPlayer   # noqa: E402
 
 if part == "none":
     Pretend.plugged = []
+if part.startswith("flat"):          # the real Source, with a test picture of GStreamer in the place of libcamera
+    import pi_camera
+    kernel = Path(os.environ["HOME"]) / "kernel"
+    for n, name in enumerate(["pispbe-input", "rp1-cfe-csi2_ch0", "imx708", "dw9807 10-000c"][:4 if part == "flat" else 1]):
+        (kernel / f"video{n}").mkdir(parents=True)
+        (kernel / f"video{n}/name").write_text(name + "\n")
+    pi_camera.DEVICES = kernel
+    asked, put = [], []
+    pi_camera._devices = lambda: asked.append(1) or [
+        ("/base/axi/pcie@1000120000/rp1/i2c@88000/imx708@1a", "video/x-raw, format=(string)NV12, width=(int)[ 32, 4608, 2 ], height=(int)[ 32, 2592, 2 ]"),
+        ("/base/axi/pcie@1000120000/rp1/i2c@80000/imx296@1a", "video/x-raw, format=(string)NV12, width=(int)[ 32, 1456, 2 ], height=(int)[ 32, 1088, 2 ]"),
+        ("/base/axi/pcie@1000120000/rp1/usb@200000-1:1.0-045e:0772", "image/jpeg, width=(int)1920, height=(int)1080")]
+    pi_camera.SOURCE = "videotestsrc name=camera is-live=true pattern=smpte75 ! identity name=\"{}\""
+    pi_camera.put = lambda _element, name, value: put.append((name, value))
 started = []
 camera.subprocess = type("Pretend", (), {"Popen": lambda *a, **k: started.append(a[0]), "DEVNULL": None})
 K = Qt.Key
@@ -105,6 +119,12 @@ def walk(app, engine):
         check("trying again shows it", item("nothing") is None)
         return
 
+    if part == "flat-none":
+        pump(0.5)
+        check("nothing on the connector: libcamera is not started", (asked, item("nothing") is not None), ([], True))
+        grab("")
+        return
+
     pump(1.5)
     check("HD to begin with", studio.property("size"), "1280x720")
 
@@ -153,6 +173,47 @@ def walk(app, engine):
         studio.refresh()
         doing("")
         check("a camera taken out: the video is kept", (len(list(videos.glob("*.mp4"))), item("nothing") is not None), (2, True))
+    elif part == "flat":
+        check("both modules by name, no USB camera of libcamera", [c["label"] for c in studio.property("cameras")], ["Camera Module 3", "Global Shutter Camera"])
+        check("there is a picture", item("nothing") is None and not studio._picture().isNull())
+        check("it focuses by itself from the start", ("af-mode", "continuous") in put)
+        click("shutter")
+        photo = QImage(str(next(pictures.glob("*.jpg"))))
+        check("a photo of the whole size", (photo.width(), photo.height()), (1280, 720))
+        # the bars: white, yellow, cyan, green, magenta, red, blue (75%)
+        right = {0: (191, 191, 191), 1: (191, 191, 0), 3: (0, 191, 0), 5: (191, 0, 0), 6: (0, 0, 191)}
+        colours = {n: photo.pixelColor(int((n + 0.5) * 1280 / 7), 200).getRgb()[:3] for n in right}
+        check(f"the colours are right {colours}", all(abs(a - b) < 16 for n in right for a, b in zip(colours[n], right[n])))
+        studio.chooseMode("video")
+        for size in ("1920x1080", "1440x1080", "640x480"):
+            studio.chooseSize(size)
+            pump(1.5)
+            click("shutter")
+            pump(3)
+            click("shutter")
+            doing("")
+            newest = max(videos.glob("*.mp4"), key=lambda p: p.stat().st_mtime_ns)
+            length, got = film(newest)
+            check(f"a video of {size} ({length:.1f} s)", (2 < length < 4.5, got, wrong), (True, tuple(int(n) for n in size.split("x")), []))
+        studio.setControl("brightness", 20)
+        studio.setControl("autofocus", 0)
+        check("settings go to the camera", put[-3:], [("brightness", "0.2"), ("af-mode", "manual"), ("lens-position", "1.0")])
+        check("then the distance can be set", next(c["active"] for c in studio.property("controls") if c["key"] == "focus"))
+        del put[:]
+        studio.chooseSize("1280x720")
+        check("and stay with another size", ("brightness", "0.2") in put and ("af-mode", "manual") in put)
+        grab("")
+        studio.chooseCamera(studio.property("cameras")[1]["value"])
+        pump(1.5)
+        check("the other module, no larger than it can", ([s["value"] for s in studio.property("sizes")], item("nothing") is None), (["1440x1080", "1280x720", "640x480"], True))
+        works, pi_camera.SOURCE = pi_camera.SOURCE, "filesrc name=camera location=/nothing ! identity name=\"{}\""
+        studio.again()
+        pump(1.5)
+        check("a camera in use is told, with a button", item("nothing") is not None and item("again") is not None)
+        pi_camera.SOURCE = works
+        click("again")
+        pump(1.5)
+        check("trying again shows it", item("nothing") is None)
     elif part == "sound":
         names = [m["label"] for m in studio.property("microphones")]
         check("the microphone is there, what a speaker plays is not", names, ["Pretend microphone"])
@@ -267,4 +328,4 @@ def run(app, engine):
     os._exit(1 if failed else 0)
 
 
-camera.main(Pretend, run)
+camera.main(camera.Source if part.startswith("flat") else Pretend, run)
