@@ -37,4 +37,12 @@ helper logs forget; is "logs only in memory" "$? $(storage)" "0 Storage=volatile
 helper logs x;      is "refused: logs x" "$?" 2
 is "the journal hears it" "$(grep -c "restart systemd-journald" /tmp/asked)" 2
 helper led on;      is "no light here: it says so" "$?" 2
+
+# The name of the Pi, from Setup (there is no person here yet); raspi-config writes these two files
+export MOCK_HOSTNAME_FILE=/tmp/hostname MOCK_HOSTS_FILE=/tmp/hosts
+echo raspberrypi > /tmp/hostname; printf '127.0.0.1\tlocalhost\n127.0.1.1\traspberrypi\n' > /tmp/hosts
+setup() { sh /lychee/session/lychee-setup "$@" >/tmp/out 2>&1; }
+setup hostname pi-kitchen; is "Setup: the name of the Pi" "$? $(cat /tmp/hostname) $(awk '/127.0.1.1/ { print $2 }' /tmp/hosts)" "0 pi-kitchen pi-kitchen"
+is "and name.local follows" "$(grep -c "try-restart.*avahi-daemon" /tmp/asked)" 1
+setup hostname "-x;id"; is "refused: a strange name" "$? $(cat /tmp/hostname)" "2 pi-kitchen"
 exit $bad

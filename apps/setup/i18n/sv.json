@@ -60,5 +60,10 @@
   "Joining this network did not work. Try again.": "Det gick inte att ansluta till det här nätverket. Försök igen.",
   "Step %1 of %2": "Steg %1 av %2",
   "asks for a password": "frågar efter ett lösenord",
-  "This network also asks for a user name, as at a school or a company. Choose another one.": "Det här nätverket frågar också efter ett användarnamn, som på en skola eller ett företag. Välj ett annat."
+  "This network also asks for a user name, as at a school or a company. Choose another one.": "Det här nätverket frågar också efter ett användarnamn, som på en skola eller ett företag. Välj ett annat.",
+  "Name of this Pi": "Pi:ns namn",
+  "Other computers find the Pi as %1.": "Andra datorer hittar den som %1.",
+  "The new name is used everywhere after a restart.": "Det nya namnet används överallt efter omstart.",
+  "Setting the name of the Pi…": "Ställer in Pi:ns namn…",
+  "Wi-Fi and network": "Wi-Fi och nätverk"
 }

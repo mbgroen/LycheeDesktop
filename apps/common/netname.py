@@ -54,5 +54,15 @@ def network_name():
     return host + ".local"
 
 
+def dhcp_name():
+    """The name the router has for this Pi (it can keep one for it), without its domain; "" when it gives none."""
+    for line in _run("nmcli", "-t", "-f", "DHCP4.OPTION", "device", "show").splitlines():
+        found = re.search(r":host_name = (\S+)$", line)
+        name = found.group(1).split(".")[0] if found else ""
+        if re.fullmatch(r"[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?", name) and name.lower() != "localhost":
+            return name
+    return ""
+
+
 if __name__ == "__main__":
     print(network_name())

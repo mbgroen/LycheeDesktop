@@ -154,7 +154,7 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/keys-test.sh` tests the media keys and touchpad settings off-screen (`ON=docker`: also the key bindings, with `wtype`).
 - `tools/windows-test.sh [snap|desktop]` tests the shortcuts for windows (halves, quarters, Show the desktop) off-screen, the same on labwc 0.8.3 (`ON=docker`) and 0.20 (the Pi, which borrows `wtype` from the container: Docker must run).
 - `tools/formats-test.sh` pictures the clock (24/12 hours) and first day of the week everywhere, off-screen.
-- `tools/login-test.sh` uses the login screen (one, three and many people, light and dark) and Setup off-screen, with pretend
+- `tools/login-test.sh [setup]` uses the login screen (one, three and many people, light and dark) and Setup off-screen, with pretend
   keys and clicks (a minute; pictures in `shots/login/`). Both and the lock screen in `tools/look.sh`: `setup-small`, `de-login-small-big`, `lock-hc`…
 - `tools/switch-test.sh [there|sound|safe|asked|automatic|vnc|remove]` tests Switch person (`shell/Seat.qml`) with two people and the real LightDM, logind and VNC in virtual machines on this Mac
   (Docker must run, QEMU installed; a minute and a half, no password; `build` after a change in `packaging/`); `tools/people-test.py` who counts as logged in. Restart or turn off in an app: `restart_pi()` of `apps/common/people.py`, which warns first.

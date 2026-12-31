@@ -60,5 +60,10 @@
   "Joining this network did not work. Try again.": "Verbinden met dit netwerk is niet gelukt. Probeer het opnieuw.",
   "Step %1 of %2": "Stap %1 van %2",
   "asks for a password": "vraagt een wachtwoord",
-  "This network also asks for a user name, as at a school or a company. Choose another one.": "Dit netwerk vraagt ook een gebruikersnaam, zoals op een school of bij een bedrijf. Kies een ander."
+  "This network also asks for a user name, as at a school or a company. Choose another one.": "Dit netwerk vraagt ook een gebruikersnaam, zoals op een school of bij een bedrijf. Kies een ander.",
+  "Name of this Pi": "Naam van deze Pi",
+  "Other computers find the Pi as %1.": "Andere computers vinden de Pi als %1.",
+  "The new name is used everywhere after a restart.": "De nieuwe naam geldt overal na een herstart.",
+  "Setting the name of the Pi…": "De naam van de Pi instellen…",
+  "Wi-Fi and network": "Wifi en netwerk"
 }

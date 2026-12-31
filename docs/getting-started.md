@@ -158,14 +158,14 @@ Setup has five steps:
 
 1. **Language:** the language of the whole Pi.
 2. **Keyboard and time zone.**
-3. **Wi-Fi:** your country and your network. If you came in through `Lychee-Setup`, a pink note says so: see 4B for what happens next. With a cable, you can skip this step.
+3. **Wi-Fi and network:** the name of this Pi, your country and your network. The name is filled in with the one your router has for the Pi; change it when you have more than one. Setup shows how other computers find it, such as `pi-kitchen.local`, or with the domain of your own network. If you came in through `Lychee-Setup`, a pink note says so: see 4B for what happens next. With a cable, you can skip this step.
 4. **Theme:** Lychee, Blueberry, Kiwi, Orange or Plum.
    Without a screen, Setup also asks how big your VNC window is. Choose the size that fits; it changes at once.
 5. **You:** your name, user name and password. Remember the password: you need it to log in, over VNC too.
 
 When you click **Start**, the Pi makes your account and logs you in.
 
-**Over VNC, the connection closes once at this point.** Connect again to `raspberrypi.local`. VNC now asks for a user name and password: use the **user name and password you just chose** in Setup. From now on, VNC always asks for them.
+**Over VNC, the connection closes once at this point.** Connect again to `raspberrypi.local`, or to the new name when you changed it (`pi-kitchen.local`; a name with the domain of your network works after a restart). VNC now asks for a user name and password: use the **user name and password you just chose** in Setup. From now on, VNC always asks for them.
 
 ## 6. After Setup
 

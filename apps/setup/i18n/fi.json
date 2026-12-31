@@ -60,5 +60,10 @@
   "Joining this network did not work. Try again.": "Yhdistäminen tähän verkkoon ei onnistunut. Yritä uudelleen.",
   "Step %1 of %2": "Vaihe %1/%2",
   "asks for a password": "kysyy salasanaa",
-  "This network also asks for a user name, as at a school or a company. Choose another one.": "Tämä verkko kysyy myös käyttäjänimeä, kuten koulussa tai yrityksessä. Valitse toinen."
+  "This network also asks for a user name, as at a school or a company. Choose another one.": "Tämä verkko kysyy myös käyttäjänimeä, kuten koulussa tai yrityksessä. Valitse toinen.",
+  "Name of this Pi": "Pi:n nimi",
+  "Other computers find the Pi as %1.": "Muut tietokoneet löytävät sen nimellä %1.",
+  "The new name is used everywhere after a restart.": "Uusi nimi otetaan käyttöön kaikkialla uudelleenkäynnistyksen jälkeen.",
+  "Setting the name of the Pi…": "Asetetaan Pi:n nimi…",
+  "Wi-Fi and network": "Wi-Fi ja verkko"
 }
