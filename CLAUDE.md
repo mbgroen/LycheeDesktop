@@ -152,7 +152,7 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/app-icons-test.sh` installs a pretend app while the shell runs, off-screen on the Pi: its icon must show at once.
 - `tools/terminal-test.py` tests the colours of the Terminal and the Chromium look of a new profile (this Mac); `tools/look.sh fc…` pictures Files, Chromium and the Terminal.
 - `tools/keys-test.sh` tests the media keys and touchpad settings off-screen (`ON=docker`: also the key bindings, with `wtype`).
-- `tools/windows-test.sh [snap|desktop]` tests the shortcuts for windows (halves, quarters, Show the desktop) off-screen, the same on labwc 0.8.3 (`ON=docker`) and 0.20 (the Pi, which borrows `wtype` from the container: Docker must run).
+- `tools/windows-test.sh [snap|desktop|resize|resize-app]` tests the shortcuts for windows (halves, quarters, Show the desktop) and pulling at their edges off-screen, the same on labwc 0.8.3 (`ON=docker`) and 0.20 (the Pi, which borrows `wtype` from the container: Docker must run).
 - `tools/formats-test.sh` pictures the clock (24/12 hours) and first day of the week everywhere, off-screen.
 - `tools/login-test.sh [setup]` uses the login screen (one, three and many people, light and dark) and Setup off-screen, with pretend
   keys and clicks (a minute; pictures in `shots/login/`). Both and the lock screen in `tools/look.sh`: `setup-small`, `de-login-small-big`, `lock-hc`…

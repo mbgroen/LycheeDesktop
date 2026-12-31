@@ -1,18 +1,22 @@
 #!/usr/bin/env bash
-# Tests the shortcuts for windows (halves, quarters, Show the desktop) and pictures the title
+# Tests the shortcuts for windows (halves, quarters, Show the desktop) and pulling at the edges and
+# corners (resize: of any window, resize-app: of our own apps, also just inside), and pictures the title
 # bars and the list of Alt+Tab, off-screen: its own copy of the code, headless labwc, D-Bus
 # session, HOME and runtime folder. Meant for both labwc versions: ON=docker has the
 # 0.8.3 of Debian, the Pi 0.20. The Pi has no wtype: it borrows the one of the container
-# (tools/docker.sh start). Pictures go to shots/windows-*.png. A minute.
+# (tools/docker.sh start). Pictures go to shots/windows-*.png. A minute and a half.
 #
-#   ON=docker tools/windows-test.sh [snap|desktop]    one part, or both at the same time
+#   ON=docker tools/windows-test.sh [snap|desktop|resize|resize-app]    one part, or all, two at a time
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 mkdir -p "$REPO_DIR/shots"
 case "${1:-}" in
-    snap|desktop) part=$1 ;;
+    snap|desktop|resize|resize-app) part=$1 ;;
     *) "$0" snap & snap=$!; "$0" desktop & desktop=$!
-       bad=0; wait $snap || bad=1; wait $desktop || bad=1; exit $bad ;;
+       bad=0; wait $snap || bad=1; wait $desktop || bad=1
+       # Not all four at once: the keys of snap come too late then
+       "$0" resize & resize=$!; "$0" resize-app & app=$!
+       wait $resize || bad=1; wait $app || bad=1; exit $bad ;;
 esac
 there="$(pi 'mktemp -d /tmp/lychee-windows.XXXXXX')"
 trap 'pi "rm -rf $there"' EXIT
@@ -20,7 +24,7 @@ pi "mkdir -p $there/code $there/out $there/bin"
 for dir in shell session branding themes apps; do
     rsync -az -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/$dir/" "$PI:$there/code/$dir/"
 done
-rsync -az -e "ssh ${SSH_OPTS[*]}" "$TOOLS_DIR/windows/" "$PI:$there/code/windows/"
+rsync -az -e "ssh ${SSH_OPTS[*]}" "$TOOLS_DIR/windows/" "$TOOLS_DIR/desktop-icons/mouse.py" "$PI:$there/code/windows/"
 if ! pi 'command -v wtype >/dev/null'; then
     docker info >/dev/null 2>&1 || { echo "No wtype there: start Docker and tools/docker.sh first, to borrow it."; exit 1; }
     docker exec "lychee-test${DOCKER_PORT:+-$DOCKER_PORT}" cat /usr/bin/wtype | pi "cat > $there/bin/wtype && chmod +x $there/bin/wtype"
@@ -46,7 +50,8 @@ timeout -k 5 110 dbus-run-session -- bash -c '
   sed -i "s#</keyboard>#<keybind key=\"W-u\"><action name=\"UnMaximize\"/><action name=\"UnSnap\"/></keybind></keyboard>#" $HOME/.config/lychee/labwc/rc.xml
   cp $HOME/.config/lychee/labwc/rc.xml $out/rc.xml
   kill -HUP $labwc; sleep 1
-  python3 -B $code/windows/window.py red "#ff0000" 2>>$out/window.log & red=$!
+  if [ $part = resize-app ]; then python3 -B $code/windows/app.py 2>>$out/window.log & red=$!
+  else python3 -B $code/windows/window.py red "#ff0000" 2>>$out/window.log & red=$!; fi
   sleep 2
   press() { for k in $1; do case $k in
       Super+*) wtype -M logo -k ${k#Super+} -m logo ;;
@@ -59,6 +64,10 @@ timeout -k 5 110 dbus-run-session -- bash -c '
       press "$(printf "Super+%s " $keys)"; note "$keys"
       press Super+u
   done
+  elif [ $part != desktop ]; then
+      # 44: the title bar. Just outside a window labwc pulls, in the outermost strip of our own apps the window
+      if [ $part = resize ]; then grips="1 10"; else grips="-3 0"; fi
+      python3 -B $code/windows/resize.py 44 $grips >$out/result.txt 2>>$out/window.log
   else
   python3 -B $code/windows/window.py blue "#0000ff" 2>>$out/window.log & blue=$!
   sleep 2
@@ -106,6 +115,14 @@ Left Up Down Down: bottom left
 a Left: left
 a Up: top
 SNAP
+elif [ $part != desktop ]; then
+    if [ $part = resize ]; then grips="+1 +10"; else grips="-3 +0"; fi
+    for grip in $grips; do
+        printf '%s\n' "left $grip: width" "right $grip: width" "bottom $grip: height"
+        [ $part = resize-app ] || echo "top $grip: height"
+        for corner in "bottom left" "bottom right"; do echo "$corner $grip: width and height"; done
+        [ $part = resize-app ] || for corner in "top left" "top right"; do echo "$corner $grip: width and height"; done
+    done > $out/wanted.txt
 else cat > $out/wanted.txt <<'DESKTOP'
 two windows: red loose, blue right
 show desktop: red hidden, blue hidden
@@ -118,9 +135,10 @@ bad=0
 if diff $out/wanted.txt $out/result.txt; then echo "ok   $part: all $(wc -l < $out/wanted.txt) as wanted"; else echo "FAIL $part (< wanted, > what it did)"; bad=1; fi
 grep -E "ERROR.*(rcxml|theme|action)" $out/labwc.log | cut -d"]" -f3- | sort -u | head
 grep -E "Windows\.qml|shell\.qml" $out/shell.log | grep -iE "error|warn" | head -5
+[ $bad = 0 ] || tail -18 $out/window.log
 exit $bad
 REMOTE
 for picture in titles alt-tab; do      # a name for each computer: they can run at the same time
-    [ "$part" = snap ] || rsync -a -e "ssh ${SSH_OPTS[*]}" "$PI:$there/out/windows-$picture.png" "$REPO_DIR/shots/windows-$picture-${ON:-pi}.png"
+    [ "$part" != desktop ] || rsync -a -e "ssh ${SSH_OPTS[*]}" "$PI:$there/out/windows-$picture.png" "$REPO_DIR/shots/windows-$picture-${ON:-pi}.png"
 done
 exit $code
