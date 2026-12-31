@@ -63,6 +63,12 @@ class Pretend:
     def rate(self, _camera, _size):
         return self.fps
 
+    def controls(self, camera_id):
+        return camera.controls.controls(camera_id)
+
+    def set_control(self, camera_id, key, value):
+        return camera.controls.set_control(camera_id, key, value)
+
     def start(self, _camera, size):
         self.stop()
         if MODE == "busy":
