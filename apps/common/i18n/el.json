@@ -76,5 +76,8 @@
   "The image is bigger than this drive.": "Το είδωλο είναι μεγαλύτερο από αυτή τη μονάδα.",
   "The image is on this drive itself. Copy it to another place first.": "Το είδωλο βρίσκεται στην ίδια τη μονάδα. Αντιγράψτε το πρώτα αλλού.",
   "Stopped. The drive cannot be used now: write the image again, or format it.": "Διακόπηκε. Η μονάδα δεν μπορεί να χρησιμοποιηθεί τώρα: γράψτε ξανά το είδωλο ή διαμορφώστε την.",
-  "The drive does not keep what is written to it. It is probably worn out: use another one.": "Η μονάδα δεν κρατά όσα γράφονται σε αυτήν. Μάλλον έχει φθαρεί: χρησιμοποιήστε άλλη."
+  "The drive does not keep what is written to it. It is probably worn out: use another one.": "Η μονάδα δεν κρατά όσα γράφονται σε αυτήν. Μάλλον έχει φθαρεί: χρησιμοποιήστε άλλη.",
+  "There are errors on it, so its size was not changed. Check the drive first.": "Υπάρχουν σφάλματα, γι' αυτό το μέγεθος δεν άλλαξε. Ελέγξτε πρώτα τη μονάδα.",
+  "Its files do not fit in that size. Nothing was changed.": "Τα αρχεία δεν χωρούν σε αυτό το μέγεθος. Δεν άλλαξε τίποτα.",
+  "This drive cannot have more than four partitions.": "Αυτή η μονάδα δεν μπορεί να έχει πάνω από τέσσερα διαμερίσματα."
 }

@@ -76,5 +76,8 @@
   "The image is bigger than this drive.": "Образ більший за цей накопичувач.",
   "The image is on this drive itself. Copy it to another place first.": "Образ лежить на самому накопичувачі. Спочатку скопіюйте його в інше місце.",
   "Stopped. The drive cannot be used now: write the image again, or format it.": "Зупинено. Накопичувачем зараз не можна користуватися: запишіть образ знову або відформатуйте його.",
-  "The drive does not keep what is written to it. It is probably worn out: use another one.": "Накопичувач не зберігає записане. Мабуть, він зношений: візьміть інший."
+  "The drive does not keep what is written to it. It is probably worn out: use another one.": "Накопичувач не зберігає записане. Мабуть, він зношений: візьміть інший.",
+  "There are errors on it, so its size was not changed. Check the drive first.": "На ньому є помилки, тому розмір не змінено. Спершу перевірте накопичувач.",
+  "Its files do not fit in that size. Nothing was changed.": "Файли не вмістяться в такий розмір. Нічого не змінено.",
+  "This drive cannot have more than four partitions.": "На цьому накопичувачі може бути не більше чотирьох розділів."
 }

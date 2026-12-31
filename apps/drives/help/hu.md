@@ -46,6 +46,15 @@ Ha félúton leállítja, a meghajtó nem használható, amíg újra ki nem írj
 - .img és .iso fájlokkal működik, .xz, .zst, .gz, .bz2 vagy .zip tömörítésben is.
 - Előre szeretne nevet, jelszót vagy Wi-Fit beállítani? Erre a Raspberry Pi Imager képes.
 
+## Meghajtó felosztása partíciókra
+A partíció a meghajtó egy része, amely önálló meghajtóként működik. A **Partíciók…** megmutatja, hogyan van felosztva a meghajtó az elejétől a végéig.
+
+- Az **Új partíció…** üres helyen hoz létre egyet. A többi változatlan marad.
+- Az **Eltávolítás…** kérdés után töröl egy partíciót mindennel, ami rajta van.
+- A **Méret módosítása…** egy ext4 partíciót nagyobbá vagy kisebbé tesz; a fájljai megmaradnak. Csak akkor nőhet, ha közvetlenül mögötte üres hely van. A fontos fájlokat előbb másolja egy másik meghajtóra.
+
+Az exFAT, FAT32, NTFS és titkosított partíciók méretét a Pi nem tudja módosítani. Ilyenkor másolja ki a fájlokat, távolítsa el a partíciót, és hozzon létre újat.
+
 ## A lemez állapota
 Sok lemez figyeli saját magát (SMART). Ha a lemez jelez valamit, a **Részletek** alatt látja, az **Állapot** után. Ha azt jelzi, hogy hamarosan meghibásodhat, az fent jelenik meg: azonnal másolja át a fájljait másik lemezre, például a Biztonsági mentés alkalmazással. A pendrive-ok, memóriakártyák és egyes USB-házak semmit sem jeleznek; ilyenkor nincs ilyen sor.
 
