@@ -50,5 +50,8 @@
   "That was too short for a video. The photo is in Videos.": "Dat was te kort voor een video. De foto staat in Video's.",
   "The timelapse is in Videos.": "De timelapse staat in Video's.",
   "The video could not be made. The photos are in a folder in Videos.": "De video kon niet worden gemaakt. De foto's staan in een map in Video's.",
-  "It is not there any more.": "Die is er niet meer."
+  "It is not there any more.": "Die is er niet meer.",
+  "Search again": "Opnieuw zoeken",
+  "Searching…": "Zoeken…",
+  "No USB camera found. Check the plug, or try another USB port.": "Geen USB-camera gevonden. Controleer de stekker of probeer een andere USB-poort."
 }

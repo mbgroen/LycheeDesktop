@@ -25,5 +25,6 @@ Pencereyi ve Pi'yi açık bırakın. Ekran kapanabilir veya kilitlenebilir.
 ## Görüntü yoksa
 - Bir kamerayı aynı anda yalnızca bir program kullanabilir. Örneğin tarayıcıdaki görüntülü görüşmeyi kapatıp **Yeniden dene** düğmesine basın.
 - USB kamerayı hub’a değil, doğrudan Pi’ye takın.
+- USB kamera görünmüyor mu? **Yeniden ara** boş USB bağlantı noktalarını kapatıp açar; kamerayı yeniden takmışsınız gibi olur.
 - Yassı kablolu kamera modülü: bağlamadan önce Pi’yi kapatın ve kablonun iki tarafta da düz ve sıkıca oturduğunu denetleyin. Kamera, Pi açılırken bulunur.
 - Kamera modülünde fotoğraflar seçtiğiniz boyuttadır; en fazla 1920 × 1080.

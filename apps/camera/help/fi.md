@@ -25,5 +25,6 @@ Jätä ikkuna auki ja Pi päälle. Näyttö saa sammua tai lukittua.
 ## Kun kuvaa ei näy
 - Vain yksi ohjelma kerrallaan voi käyttää kameraa. Sulje esimerkiksi videopuhelu selaimesta ja valitse **Yritä uudelleen**.
 - Liitä USB-kamera suoraan Pi:hin, ei keskittimeen.
+- Eikö USB-kameraa löydy? **Etsi uudelleen** sammuttaa tyhjät USB-portit ja käynnistää ne taas, aivan kuin kytkisit kameran uudelleen.
 - Lattakaapeliin liitettävä kameramoduuli: sammuta Pi ennen liittämistä ja tarkista, että kaapeli on suorassa ja tukevasti kiinni molemmista päistä. Se löytyy, kun Pi käynnistyy.
 - Kameramoduulilla kuvat ovat valitsemasi koon kokoisia, enintään 1920 × 1080.
