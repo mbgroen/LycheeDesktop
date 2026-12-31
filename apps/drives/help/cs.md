@@ -8,6 +8,7 @@ Vpravo nahoře vidíte volné místo a tlačítka **Otevřít**, **Přejmenovat�
 
 - **Otevřít** ukáže soubory.
 - **Vysunout** zapíše poslední soubory, abyste mohli disk bezpečně vyjmout. Vždy to udělejte jako první.
+- **Znovu připojit** vrátí disk, který jste vysunuli a který je stále v Pi.
 - Šifrovaný disk se otevírá heslem: zvolte **Otevřít…**.
 
 ## Změna názvu

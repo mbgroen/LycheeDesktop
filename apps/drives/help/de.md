@@ -8,6 +8,7 @@ Rechts oben sehen Sie, wie viel Platz frei ist, mit den Knöpfen **Öffnen**, **
 
 - **Öffnen** zeigt die Dateien.
 - **Auswerfen** schreibt die letzten Dateien, sodass Sie das Laufwerk sicher abziehen können. Tun Sie das immer zuerst.
+- **Wieder verbinden** holt ein Laufwerk zurück, das Sie ausgeworfen haben und das noch im Pi steckt.
 - Ein verschlüsseltes Laufwerk öffnet sich mit seinem Passwort: Wählen Sie **Öffnen…**.
 
 ## Den Namen ändern

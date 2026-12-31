@@ -131,5 +131,10 @@
   "Only the size of ext4 can be changed. For another kind: copy the files, remove the partition and make it again.": "Seule la taille d'ext4 peut être modifiée. Pour un autre type : copiez les fichiers, supprimez la partition et recréez-la.",
   "Done": "Terminé",
   "Size": "Taille",
-  "Size in GB": "Taille en Go"
+  "Size in GB": "Taille en Go",
+  "Ejected": "Éjecté",
+  "Connect again": "Reconnecter",
+  "Connecting… This can take half a minute.": "Connexion… Cela peut prendre une demi-minute.",
+  "This drive is switched off, so you can take it out. Is it still in the Pi? Then you can connect it again here.": "Ce lecteur est éteint : vous pouvez le retirer. Est-il encore branché au Pi ? Alors vous pouvez le reconnecter ici.",
+  "The drive is connected again.": "Le lecteur est reconnecté."
 }

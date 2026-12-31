@@ -131,5 +131,10 @@
   "Only the size of ext4 can be changed. For another kind: copy the files, remove the partition and make it again.": "Kun størrelsen på ext4 kan ændres. Ved en anden type: Kopiér filerne, fjern partitionen, og opret den igen.",
   "Done": "Færdig",
   "Size": "Størrelse",
-  "Size in GB": "Størrelse i GB"
+  "Size in GB": "Størrelse i GB",
+  "Ejected": "Skubbet ud",
+  "Connect again": "Tilslut igen",
+  "Connecting… This can take half a minute.": "Tilslutter… Det kan tage et halvt minut.",
+  "This drive is switched off, so you can take it out. Is it still in the Pi? Then you can connect it again here.": "Dette drev er slukket, så du kan tage det ud. Sidder det stadig i Pi'en? Så kan du tilslutte det igen her.",
+  "The drive is connected again.": "Drevet er tilsluttet igen."
 }

@@ -8,6 +8,7 @@
 
 - **Ouvrir** montre les fichiers.
 - **Éjecter** écrit les derniers fichiers, pour retirer le lecteur sans risque. Faites-le toujours d'abord.
+- **Reconnecter** fait revenir un lecteur que vous avez éjecté et qui est encore branché au Pi.
 - Un lecteur chiffré s'ouvre avec son mot de passe : choisissez **Ouvrir…**.
 
 ## Changer le nom

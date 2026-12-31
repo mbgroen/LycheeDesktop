@@ -8,6 +8,7 @@
 
 - **Abrir** mostra os ficheiros.
 - **Ejetar** escreve os últimos ficheiros, para poder retirar a unidade em segurança. Faça-o sempre primeiro.
+- **Ligar de novo** traz de volta uma unidade que ejetou e que ainda está no Pi.
 - Uma unidade encriptada abre com a palavra-passe: escolha **Abrir…**.
 
 ## Mudar o nome

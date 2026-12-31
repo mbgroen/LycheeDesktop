@@ -131,5 +131,10 @@
   "Only the size of ext4 can be changed. For another kind: copy the files, remove the partition and make it again.": "Zmeniť sa dá len veľkosť ext4. Pri inom druhu: skopírujte súbory, odstráňte oddiel a vytvorte ho znova.",
   "Done": "Hotovo",
   "Size": "Veľkosť",
-  "Size in GB": "Veľkosť v GB"
+  "Size in GB": "Veľkosť v GB",
+  "Ejected": "Vysunuté",
+  "Connect again": "Znova pripojiť",
+  "Connecting… This can take half a minute.": "Pripája sa… Môže to trvať pol minúty.",
+  "This drive is switched off, so you can take it out. Is it still in the Pi? Then you can connect it again here.": "Tento disk je vypnutý, takže ho môžete vybrať. Je stále v Pi? Potom ho tu môžete znova pripojiť.",
+  "The drive is connected again.": "Disk je znova pripojený."
 }

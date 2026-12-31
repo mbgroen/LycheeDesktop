@@ -8,6 +8,7 @@ A destra, in alto, vedi lo spazio libero, con i pulsanti **Apri**, **Rinomina…
 
 - **Apri** mostra i file.
 - **Espelli** scrive gli ultimi file, così puoi togliere l'unità senza rischi. Fallo sempre prima.
+- **Ricollega** fa tornare un'unità che hai espulso e che è ancora nel Pi.
 - Un'unità cifrata si apre con la sua password: scegli **Apri…**.
 
 ## Cambiare il nome

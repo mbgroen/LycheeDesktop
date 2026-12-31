@@ -1,0 +1,3 @@
+# Lets users in the sudo group connect an ejected USB drive again from Drives in Lychee
+# Desktop without a password. The helper only touches a USB port where nothing is connected.
+%sudo ALL=(root) NOPASSWD: /usr/libexec/lychee/lychee-usb again *

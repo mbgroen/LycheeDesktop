@@ -8,6 +8,7 @@ Till höger, överst, ser du det lediga utrymmet med knapparna **Öppna**, **Byt
 
 - **Öppna** visar filerna.
 - **Mata ut** skriver de sista filerna så att du tryggt kan ta ut disken. Gör alltid det först.
+- **Anslut igen** hämtar tillbaka en disk som du har matat ut och som sitter kvar i Pi:n.
 - En krypterad disk öppnas med sitt lösenord: välj **Öppna…**.
 
 ## Ändra namnet

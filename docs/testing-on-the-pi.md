@@ -101,6 +101,7 @@ You see the test window on the Pi's screen, or over VNC.
 | How many pictures a second Camera Studio records, and how busy the Pi is then | `tools/camera-measure.sh` |
 | Camera Studio with the real USB camera and its microphone, off-screen: every size, photo, video, timelapse and the settings of the camera; prints only numbers and keeps nothing (a minute; close the app first) | `tools/camera-real-test.sh` |
 | The app Drives, used with a pretend mouse and keyboard and pretend disks, off-screen; also dark, with the largest text and in other languages | `tools/drives-pages-test.sh` |
+| Connecting an ejected USB drive again: the root helper and the list of ejected drives with a pretend `/sys`, on the Mac; then the helper on the Pi with a really ejected drive (asks for the sudo password) | `tools/usb-test.py`, `tools/usb-again-test.sh` |
 | Copying the system, on files that act as disks, and what is refused. In a container on the Mac (Docker must run), or on the Pi itself (asks for the sudo password) | `tools/copy-test.sh`, `tools/copy-test.sh real` |
 | The app Backup (also without a disk) and the page Startup and speed, the proxy server, *Completely off* and Advanced, clicked through with a pretend `sudo` | `tools/boot-pages-test.sh` |
 | Forgetting changes at restart (overlay file system), with the real `raspi-config` on pretend files, and its page; no restart | `tools/overlay-test.sh` |

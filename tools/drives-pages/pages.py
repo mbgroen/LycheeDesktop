@@ -92,6 +92,8 @@ def walk(app, engine):
                 todo += item.childItems()
         return found
 
+    words = texts                            # mouse() has one of its own
+
     def picture(name):
         pump(0.6)
         subprocess.run(["grim", f"{out}/drives-{name}.png"])
@@ -183,7 +185,25 @@ def walk(app, engine):
         Pretend.slow = 0
         click("eject")
         idle()
-        check("ejected: another disk is shown", (said[-1], len(items("disk-/dev/sda"))), ("You can take the drive out.", 0))
+        check("ejected: it stays in the list, with only one button",
+              (said[-1], [len(items(n)) for n in ("disk-/dev/sda", "again", "eject", "format", "open", "details")]), ("You can take the drive out.", [1, 1, 0, 0, 0, 0]))
+        check("and says so", ("Ejected" in words(), any("switched off" in t for t in words()), any("Nothing on it" in t for t in words())), (True, True, False))
+        picture("ejected")
+        Pretend.slow = 1
+        click("again")
+        check("it says that it is busy", any(t.startswith("Connecting") for t in words()))
+        click("again")
+        idle()
+        Pretend.slow = 0
+        check("connected again, once, and still the chosen one",
+              (said[-1], Pretend.log.count(("again", "usb3-port1")), [len(items(n)) for n in ("disk-/dev/sda", "again", "eject", "format")]),
+              ("The drive is connected again.", 1, [1, 0, 1, 1]))
+        click("eject")
+        idle()
+        Pretend.out = None
+        click("again")
+        idle()
+        check("taken out meanwhile: it says so and leaves the list", (said[-1][:32], len(items("disk-/dev/sda"))), ("The Pi does not find the drive. ", 0))
         click("format")
         DISKS[:] = [d for d in DISKS if d["path"] != "/dev/sdb"]
         Pretend.changed()
