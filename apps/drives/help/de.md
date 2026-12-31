@@ -38,6 +38,14 @@ Wenn Sie das Laufwerk anschließen, wählen Sie **Öffnen…** und geben das Pas
 - Ein solches Laufwerk verwendet ext4 und öffnet sich nur unter Linux, wie auf diesem Pi, nicht unter Windows oder auf einem Mac.
 - Das Öffnen braucht bis zu 1 GB Speicher. Auf einem Pi mit wenig Speicher gelingt es vielleicht nicht, wenn das Laufwerk auf einem größeren Pi erstellt wurde.
 
+## Ein Abbild auf eine Karte schreiben
+**Abbild schreiben…** bringt ein Abbild auf eine Karte oder einen Stick, etwa ein heruntergeladenes System für einen Raspberry Pi. **Dabei wird alles auf dem ganzen Laufwerk gelöscht**. Laufwerke sieht zuerst nach, ob die Datei in Ordnung ist und passt, und fragt erst dann. Sie geben Ihr Passwort ein, und nach dem Schreiben wird alles noch einmal gelesen und verglichen.
+
+Wenn Sie mittendrin anhalten, ist das Laufwerk nicht benutzbar, bis Sie wieder ein Abbild schreiben oder es formatieren.
+
+- Es geht mit .img und .iso, auch gepackt als .xz, .zst, .gz, .bz2 oder .zip.
+- Sie möchten vorher einen Namen, ein Passwort oder WLAN einstellen? Das kann Raspberry Pi Imager.
+
 ## Der Zustand eines Datenträgers
 Viele Festplatten überwachen sich selbst (SMART). Meldet ein Datenträger etwas, sehen Sie es unter **Details** bei **Zustand**. Meldet er, dass er bald ausfallen könnte, steht das ganz oben: Kopieren Sie Ihre Dateien sofort auf eine andere Festplatte, zum Beispiel mit der App Sicherung. Sticks, Speicherkarten und manche USB-Gehäuse melden nichts; dann fehlt die Zeile.
 

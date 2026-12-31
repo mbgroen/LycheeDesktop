@@ -98,7 +98,7 @@ Internet radio, the music in your Music folder and the music on media servers in
 
 ### Drives
 
-Every disk, USB drive, stick and memory card of the Pi, by the name you gave it, with how much space is free; the technical things (device, file system, partitions) are under **Details**. Open, eject, rename, check or format the drives you plug in; renaming keeps your files, and formatting first shows the maker, the size and what is on the drive. **Check** looks for errors without changing anything, and when there are any the drive can be repaired, after a question (exFAT, FAT32 and ext4; for NTFS you need Windows). A drive can be encrypted with a password when you format it; Drives then opens it with that password and locks it again. A second disk built into the Pi can be opened, renamed and formatted too, after your password. The disks the computer itself uses can only be looked at. Disks that keep an eye on themselves (SMART) also tell their health.
+Every disk, USB drive, stick and memory card of the Pi, by the name you gave it, with how much space is free; the technical things (device, file system, partitions) are under **Details**. Open, eject, rename, check or format the drives you plug in; renaming keeps your files, and formatting first shows the maker, the size and what is on the drive. **Check** looks for errors without changing anything, and when there are any the drive can be repaired, after a question (exFAT, FAT32 and ext4; for NTFS you need Windows). A drive can be encrypted with a password when you format it; Drives then opens it with that password and locks it again. **Write an image** puts a downloaded system on a card or stick: Drives first looks whether the file is good and fits, and compares everything after writing. A second disk built into the Pi can be opened, renamed and formatted too, after your password. The disks the computer itself uses can only be looked at. Disks that keep an eye on themselves (SMART) also tell their health.
 
 | A drive | Formatting |
 |---|---|
@@ -107,6 +107,10 @@ Every disk, USB drive, stick and memory card of the Pi, by the name you gave it,
 | Checking and repairing | A drive with a password |
 |---|---|
 | ![Drives: checking and repairing](docs/screenshots/drives-check.png) | ![Drives: encrypting](docs/screenshots/drives-encrypt.png) |
+
+| Writing an image | |
+|---|---|
+| ![Drives: writing an image](docs/screenshots/drives-image.png) | |
 
 ### Camera Studio
 

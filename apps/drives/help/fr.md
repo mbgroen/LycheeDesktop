@@ -38,6 +38,14 @@ Quand vous branchez le lecteur, choisissez **Ouvrir…** et tapez le mot de pass
 - Un tel lecteur utilise ext4 et ne s'ouvre que sous Linux, comme sur ce Pi, pas sous Windows ni sur un Mac.
 - L'ouverture demande jusqu'à 1 Go de mémoire. Sur un Pi qui en a peu, elle peut échouer avec un lecteur créé sur un Pi plus grand.
 
+## Écrire une image sur une carte
+**Écrire une image…** met une image sur une carte ou une clé, par exemple un système pour Raspberry Pi que vous avez téléchargé. **Cela efface tout sur le lecteur entier**. Lecteurs regarde d'abord si le fichier est bon et s'il tient, et ne pose la question qu'ensuite. Vous tapez votre mot de passe et, après l'écriture, tout est relu et comparé.
+
+Si vous arrêtez en cours de route, le lecteur est inutilisable jusqu'à ce que vous écriviez à nouveau une image ou que vous le formatiez.
+
+- Cela marche avec .img et .iso, même compressés en .xz, .zst, .gz, .bz2 ou .zip.
+- Vous voulez régler d'avance un nom, un mot de passe ou le Wi-Fi ? Raspberry Pi Imager sait le faire.
+
 ## La santé d'un disque
 Beaucoup de disques se surveillent eux-mêmes (SMART). Quand un disque signale quelque chose, vous le voyez sous **Détails**, à **État de santé**. S’il annonce une panne proche, c’est affiché en haut : copiez aussitôt vos fichiers sur un autre disque, par exemple avec l’application Sauvegarde. Les clés, les cartes mémoire et certains boîtiers USB ne signalent rien ; la ligne n’apparaît alors pas.
 

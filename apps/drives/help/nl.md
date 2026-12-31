@@ -38,6 +38,14 @@ Als je de schijf aansluit, kies je **Openen…** en typ je het wachtwoord. **Ver
 - Zo'n schijf gebruikt ext4 en gaat alleen open op Linux, zoals deze Pi, niet op Windows of een Mac.
 - Openen kost tot 1 GB geheugen. Op een Pi met weinig geheugen lukt het misschien niet met een schijf die op een grotere Pi is gemaakt.
 
+## Een image op een kaart zetten
+**Image schrijven…** zet een image op een kaart of stick, zoals een systeem voor een Raspberry Pi dat je hebt gedownload. **Dit wist alles op de hele schijf**. Schijven kijkt eerst of het bestand goed is en past, en vraagt dan pas of het mag. Je typt je wachtwoord, en na het schrijven wordt alles nog eens gelezen en vergeleken.
+
+Stop je halverwege, dan is de schijf niet te gebruiken tot je opnieuw een image schrijft of hem formatteert.
+
+- Het kan met .img en .iso, ook ingepakt als .xz, .zst, .gz, .bz2 of .zip.
+- Wil je vooraf een naam, een wachtwoord of wifi instellen? Dat kan Raspberry Pi Imager.
+
 ## De gezondheid van een schijf
 Veel schijven houden zichzelf in de gaten (SMART). Meldt een schijf iets, dan zie je dat onder **Details**, bij **Gezondheid**. Meldt hij dat hij binnenkort kapot kan gaan, dan staat dat bovenaan: kopieer je bestanden meteen naar een andere schijf, bijvoorbeeld met de app Back-up. Sticks, geheugenkaarten en sommige USB-behuizingen melden niets; dan staat die regel er niet.
 

@@ -83,5 +83,17 @@
   "Password": "Salasana",
   "Password again": "Salasana uudelleen",
   "Opens with its password": "Aukeaa salasanalla",
-  "Open…": "Avaa…"
+  "Open…": "Avaa…",
+  "The image is written and compared. You can eject the drive.": "Levykuva on kirjoitettu ja verrattu. Voit poistaa aseman.",
+  "Choose an image": "Valitse levykuva",
+  "Write an image…": "Kirjoita levykuva…",
+  "Do not take the drive out.": "Älä irrota asemaa.",
+  "An image is a copy of a whole card, such as a system for a Raspberry Pi. It takes the place of everything on the drive.": "Levykuva on kopio kokonaisesta kortista, esimerkiksi Raspberry Pi:n järjestelmästä. Se korvaa kaiken asemalla olevan.",
+  "You are asked for your password.": "Sinulta kysytään salasanaa.",
+  "Writing…": "Kirjoitetaan…",
+  "Comparing the drive with the image…": "Asemaa verrataan levykuvaan…",
+  "Looking at the file…": "Tiedostoa tarkastellaan…",
+  "Waiting for your password…": "Odotetaan salasanaasi…",
+  "Stop": "Pysäytä",
+  "Erase and write": "Tyhjennä ja kirjoita"
 }

@@ -38,6 +38,14 @@ Quando colleghi l'unità, scegli **Apri…** e scrivi la password. **Blocca** la
 - Un'unità così usa ext4 e si apre solo su Linux, come questo Pi, non su Windows o su un Mac.
 - Per aprirla serve fino a 1 GB di memoria. Su un Pi con poca memoria potrebbe non riuscire con un'unità creata su un Pi più grande.
 
+## Scrivere un'immagine su una scheda
+**Scrivi un'immagine…** mette un'immagine su una scheda o una chiavetta, per esempio un sistema per Raspberry Pi che hai scaricato. **Questo cancella tutto sull'intera unità**. Unità guarda prima se il file è a posto e ci sta, e solo dopo chiede. Scrivi la tua password e, dopo la scrittura, tutto viene riletto e confrontato.
+
+Se interrompi a metà, l'unità non si può usare finché non scrivi di nuovo un'immagine o la formatti.
+
+- Funziona con .img e .iso, anche compressi come .xz, .zst, .gz, .bz2 o .zip.
+- Vuoi impostare prima un nome, una password o il Wi-Fi? Lo fa Raspberry Pi Imager.
+
 ## La salute di un disco
 Molti dischi si controllano da soli (SMART). Quando un disco segnala qualcosa, lo vedi in **Dettagli**, alla voce **Stato di salute**. Se segnala che potrebbe guastarsi presto, è mostrato in alto: copia subito i file su un altro disco, per esempio con l'app Backup. Chiavette, schede di memoria e alcuni box USB non segnalano nulla; allora la riga non c'è.
 
