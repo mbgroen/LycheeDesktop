@@ -148,14 +148,6 @@ AppWindow {
                 primary: true
                 onClicked: studio.again()
             }
-            Btn {
-                objectName: "search"
-                visible: !win.there
-                anchors.horizontalCenter: parent.horizontalCenter
-                opacity: studio.searching ? 0.5 : 1
-                label: studio.searching ? qsTr("Searching…") : qsTr("Search again")
-                onClicked: studio.search()
-            }
         }
     }
 

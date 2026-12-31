@@ -25,6 +25,5 @@ Nechajte okno otvorené a Pi zapnuté. Obrazovka sa môže vypnúť alebo zamkn�
 ## Keď nie je obraz
 - Kameru môže naraz používať len jeden program. Zavrite napríklad videohovor v prehliadači a zvoľte **Skúsiť znova**.
 - USB kameru zapojte priamo do Pi, nie do rozbočovača.
-- USB kameru nevidno? **Hľadať znova** vypne a zapne prázdne porty USB, akoby ste ju znova pripojili.
 - Kamerový modul na plochom kábli: pred pripojením vypnite Pi a skontrolujte, či je kábel na oboch stranách rovno a pevne zasunutý. Nájde sa pri štarte Pi.
 - S kamerovým modulom majú fotky zvolenú veľkosť, najviac 1920 × 1080.

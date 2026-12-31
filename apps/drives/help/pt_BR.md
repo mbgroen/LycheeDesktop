@@ -48,7 +48,7 @@ Se você parar no meio, a unidade não pode ser usada até você gravar uma imag
 - Quer definir antes um nome, uma senha ou o Wi-Fi? O Raspberry Pi Imager faz isso.
 
 ## Dividir uma unidade em partições
-Uma partição é uma parte de uma unidade que funciona como uma unidade própria. **Partições…** mostra como a unidade está dividida, do começo ao fim. Os mesmos botões também estão na lista da unidade, ao lado de cada partição e do espaço vazio.
+Uma partição é uma parte de uma unidade que funciona como uma unidade própria. Escolha uma unidade: abaixo dela estão todas as suas partições e o espaço vazio, do início ao fim, cada um com seus próprios botões.
 
 - **Nova partição…** cria uma em espaço vazio. As outras ficam como estão.
 - **Remover…** apaga uma partição com tudo o que há nela, depois de uma pergunta.
