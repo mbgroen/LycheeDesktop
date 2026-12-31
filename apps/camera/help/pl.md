@@ -25,6 +25,5 @@ Zostaw okno otwarte, a Pi włączone. Ekran może się wyłączyć lub zablokowa
 ## Gdy nie ma obrazu
 - Kamery może używać tylko jeden program naraz. Zamknij na przykład rozmowę wideo w przeglądarce i wybierz **Spróbuj ponownie**.
 - Podłącz kamerę USB bezpośrednio do Pi, nie do huba.
-- Kamera USB nie jest widoczna? **Szukaj ponownie** wyłącza i włącza puste porty USB, tak jakby kamera została podłączona ponownie.
 - Moduł kamery na płaskiej taśmie: wyłącz Pi przed podłączeniem i sprawdź, czy taśma jest prosto i mocno osadzona z obu stron. Jest wykrywany podczas uruchamiania Pi.
 - Z modułem kamery zdjęcia mają wybrany rozmiar, najwyżej 1920 × 1080.

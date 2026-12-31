@@ -24,7 +24,7 @@ import ejected   # noqa: E402
 from disks import drive_problem, kind_name, model_name, parts_of, read_devices, size_text   # noqa: E402
 from filewindow import FileWindow   # noqa: E402
 from images import Image   # noqa: E402
-from lychee_app import Computer, Theme, _, load_window, make_app, run_app   # noqa: E402
+from lychee_app import HELPERS, Computer, Theme, _, load_window, make_app, run_app   # noqa: E402
 from udisks import NAMES, RESIZES, SHORTEST, SMALLEST, DriveError, UDisks, can_rename   # noqa: E402
 
 SETTINGS = HERE.parent / "settings" / "settings.py"
@@ -157,9 +157,15 @@ def ejected_shown(entry, taken):
 
 def connect_again(port):
     """Turns its USB port off and on, with the root helper."""
-    problem = ejected.turn_off_and_on(port)
-    if problem:
-        raise DriveError(problem)
+    try:
+        done = subprocess.run(["sudo", "-n", str(HELPERS / "lychee-usb"), "again", port],
+                              capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        raise DriveError("other", str(e)) from None
+    if done.returncode == 3:
+        raise DriveError("gone")
+    if done.returncode:
+        raise DriveError("denied")
 
 
 class Drives(QObject):
