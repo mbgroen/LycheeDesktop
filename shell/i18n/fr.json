@@ -284,5 +284,6 @@
   "Switch person": "Changer de personne",
   "The login screen could not be opened.": "L’écran de connexion n’a pas pu s’ouvrir.",
   "Still logged in: %1.": "Encore connecté : %1.",
-  "Programs that are open there will be closed.": "Les programmes ouverts dans cette session seront fermés."
+  "Programs that are open there will be closed.": "Les programmes ouverts dans cette session seront fermés.",
+  "ai assistant chat ask question help claude chatgpt goose agent": "ia assistant chat question aide claude chatgpt goose agent"
 }

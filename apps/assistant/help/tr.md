@@ -1,0 +1,28 @@
+# Pit Crew yardımı
+
+## Bir şey sormak
+<!-- pages: chat -->
+Sorunuzu alta yazıp Enter'a basın; Shift+Enter yeni bir satır başlatır. Yanıt yazılırken görünür, **Durdur** onu keser. Solda konuşmalarınız vardır. **Yeni konuşma** (Ctrl+N) boş bir konuşma başlatır; çöp kutusu birini siler, ama klasörünüzdeki dosyalar kalır.
+
+## İzin vermek
+<!-- pages: chat -->
+Pit Crew klasörünüzde dosya oluşturabilir, değiştirebilir ve orada komut çalıştırabilir. Önce sorar ve tam olarak ne yapmak istediğini gösterir.
+
+- **İzin ver**: yalnızca bu kez.
+- **Bu konuşmada buna her zaman izin ver**: **Yeniden sor** düğmesine tıklayana kadar burada bunu bir daha sormaz.
+- **Reddet**: yapılmaz.
+
+Emin değilseniz reddedin ve Pit Crew'a bunun ne işe yaradığını sorun.
+
+## Anahtar almak
+<!-- pages: setup -->
+Bir sağlayıcı seçip **Anahtar oluştur…** düğmesine tıklayın. Web sitesinde bir hesap ve bir anahtar oluşturursunuz. Anahtarı kopyalayın, Pit Crew'a yapıştırın ve **Kontrol et ve kaydet** düğmesine tıklayın. Anahtarı asla başkasına vermeyin.
+
+- **OpenRouter** ücretsizdir: bir hesap yeter. Günde yaklaşık 50 sorunuz olur ve bir iş birkaçını harcayabilir. Sağlayıcı bu sayıyı değiştirebilir.
+- **Anthropic** ve **OpenAI** kullandığınız kadarı için para alır. Kendi uygulamalarının aboneliği burada geçmez.
+
+Ücretsiz bir model bazen yoğun veya yavaş olur; o zaman başkasını seçin. Bazıları yalnızca OpenRouter'ın web sitesindeki gizlilik ayarlarında sorularınızın onları geliştirmek için kullanılmasına izin verirseniz çalışır.
+
+## Neleri görebilir
+<!-- pages: setup -->
+Pit Crew yalnızca seçtiğiniz klasördeki dosyaları görür, diğer dosyalarınızı görmez ve kendisinin interneti yoktur. Okudukları sağlayıcıya gönderilir. Bu yüzden parolaları ve başkalarının özel bilgilerini o klasörün dışında tutun ve kaybetmek istemediğiniz dosyaların bir kopyasını saklayın.

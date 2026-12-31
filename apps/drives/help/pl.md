@@ -8,6 +8,7 @@ Po prawej, u góry, widać wolne miejsce oraz przyciski **Otwórz**, **Zmień na
 
 - **Otwórz** pokazuje pliki.
 - **Wysuń** zapisuje ostatnie pliki, aby można było bezpiecznie wyjąć dysk. Zawsze rób to najpierw.
+- **Podłącz ponownie** przywraca dysk, który został wysunięty, ale nadal jest w Pi.
 - Zaszyfrowany dysk otwiera się hasłem: wybierz **Otwórz…**.
 
 ## Zmiana nazwy
@@ -47,7 +48,7 @@ Po zatrzymaniu w połowie dysku nie można używać, dopóki nie zapiszesz obraz
 - Chcesz wcześniej ustawić nazwę, hasło lub Wi-Fi? Potrafi to Raspberry Pi Imager.
 
 ## Dzielenie dysku na partycje
-Partycja to część dysku, która działa jak osobny dysk. **Partycje…** pokazuje, jak dysk jest podzielony, od początku do końca.
+Partycja to część dysku, która działa jak osobny dysk. **Partycje…** pokazuje, jak dysk jest podzielony, od początku do końca. Te same przyciski są też na liście dysku, przy każdej partycji i przy pustym miejscu.
 
 - **Nowa partycja…** tworzy partycję w pustym miejscu. Pozostałe zostają bez zmian.
 - **Usuń…** po pytaniu wymazuje jedną partycję ze wszystkim, co na niej jest.

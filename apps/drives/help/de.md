@@ -8,6 +8,7 @@ Rechts oben sehen Sie, wie viel Platz frei ist, mit den Knöpfen **Öffnen**, **
 
 - **Öffnen** zeigt die Dateien.
 - **Auswerfen** schreibt die letzten Dateien, sodass Sie das Laufwerk sicher abziehen können. Tun Sie das immer zuerst.
+- **Wieder verbinden** holt ein Laufwerk zurück, das Sie ausgeworfen haben und das noch im Pi steckt.
 - Ein verschlüsseltes Laufwerk öffnet sich mit seinem Passwort: Wählen Sie **Öffnen…**.
 
 ## Den Namen ändern
@@ -47,7 +48,7 @@ Wenn Sie mittendrin anhalten, ist das Laufwerk nicht benutzbar, bis Sie wieder e
 - Sie möchten vorher einen Namen, ein Passwort oder WLAN einstellen? Das kann Raspberry Pi Imager.
 
 ## Ein Laufwerk in Partitionen aufteilen
-Eine Partition ist ein Teil eines Laufwerks, der sich wie ein eigenes Laufwerk verhält. **Partitionen…** zeigt, wie das Laufwerk aufgeteilt ist, von Anfang bis Ende.
+Eine Partition ist ein Teil eines Laufwerks, der sich wie ein eigenes Laufwerk verhält. **Partitionen…** zeigt, wie das Laufwerk aufgeteilt ist, von Anfang bis Ende. Dieselben Knöpfe stehen auch in der Liste des Laufwerks, bei jeder Partition und bei freiem Platz.
 
 - **Neue Partition…** erstellt eine im freien Platz. Die anderen bleiben, wie sie sind.
 - **Entfernen…** löscht nach einer Frage eine Partition mit allem darauf.

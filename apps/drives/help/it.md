@@ -8,6 +8,7 @@ A destra, in alto, vedi lo spazio libero, con i pulsanti **Apri**, **Rinomina…
 
 - **Apri** mostra i file.
 - **Espelli** scrive gli ultimi file, così puoi togliere l'unità senza rischi. Fallo sempre prima.
+- **Ricollega** fa tornare un'unità che hai espulso e che è ancora nel Pi.
 - Un'unità cifrata si apre con la sua password: scegli **Apri…**.
 
 ## Cambiare il nome
@@ -47,7 +48,7 @@ Se interrompi a metà, l'unità non si può usare finché non scrivi di nuovo un
 - Vuoi impostare prima un nome, una password o il Wi-Fi? Lo fa Raspberry Pi Imager.
 
 ## Dividere un'unità in partizioni
-Una partizione è una parte di un'unità che si comporta come un'unità a sé. **Partizioni…** mostra com'è divisa l'unità, dall'inizio alla fine.
+Una partizione è una parte di un'unità che si comporta come un'unità a sé. **Partizioni…** mostra com'è divisa l'unità, dall'inizio alla fine. Gli stessi pulsanti sono anche nell'elenco dell'unità, accanto a ogni partizione e allo spazio vuoto.
 
 - **Nuova partizione…** ne crea una nello spazio vuoto. Le altre restano come sono.
 - **Rimuovi…** cancella una partizione con tutto ciò che contiene, dopo una domanda.

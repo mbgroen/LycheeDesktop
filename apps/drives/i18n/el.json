@@ -131,5 +131,10 @@
   "Only the size of ext4 can be changed. For another kind: copy the files, remove the partition and make it again.": "Μόνο το μέγεθος του ext4 μπορεί να αλλάξει. Για άλλον τύπο: αντιγράψτε τα αρχεία, αφαιρέστε το διαμέρισμα και δημιουργήστε το ξανά.",
   "Done": "Τέλος",
   "Size": "Μέγεθος",
-  "Size in GB": "Μέγεθος σε GB"
+  "Size in GB": "Μέγεθος σε GB",
+  "Ejected": "Έγινε εξαγωγή",
+  "Connect again": "Σύνδεση ξανά",
+  "Connecting… This can take half a minute.": "Σύνδεση… Μπορεί να διαρκέσει μισό λεπτό.",
+  "This drive is switched off, so you can take it out. Is it still in the Pi? Then you can connect it again here.": "Αυτή η μονάδα είναι απενεργοποιημένη, οπότε μπορείτε να την αφαιρέσετε. Είναι ακόμη στο Pi; Τότε μπορείτε να τη συνδέσετε ξανά εδώ.",
+  "The drive is connected again.": "Η μονάδα συνδέθηκε ξανά."
 }

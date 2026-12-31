@@ -79,5 +79,6 @@
   "The drive does not keep what is written to it. It is probably worn out: use another one.": "Η μονάδα δεν κρατά όσα γράφονται σε αυτήν. Μάλλον έχει φθαρεί: χρησιμοποιήστε άλλη.",
   "There are errors on it, so its size was not changed. Check the drive first.": "Υπάρχουν σφάλματα, γι' αυτό το μέγεθος δεν άλλαξε. Ελέγξτε πρώτα τη μονάδα.",
   "Its files do not fit in that size. Nothing was changed.": "Τα αρχεία δεν χωρούν σε αυτό το μέγεθος. Δεν άλλαξε τίποτα.",
-  "This drive cannot have more than four partitions.": "Αυτή η μονάδα δεν μπορεί να έχει πάνω από τέσσερα διαμερίσματα."
+  "This drive cannot have more than four partitions.": "Αυτή η μονάδα δεν μπορεί να έχει πάνω από τέσσερα διαμερίσματα.",
+  "The Pi does not find the drive. Take the plug out and put it in again.": "Το Pi δεν βρίσκει τη μονάδα. Βγάλτε το βύσμα και βάλτε το ξανά."
 }

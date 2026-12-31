@@ -68,6 +68,8 @@ You see the test window on the Pi's screen, or over VNC.
 | One Settings page as a picture, off-screen, with the errors it gives | `tools/settings-shot.sh <page>` |
 | Settings: every page, and every piece of a page with a name of its own (`--firewall`), by mouse, keyboard, name and search, and what the overview says, with pictures of it | `tools/settings-nav-test.sh` |
 | The login screen with one, three and many people, light and dark: keys, clicks, who logged in last, who is still logged in, what a screen reader gets; and Setup from the first to the last step with the keyboard, on normal and small screens with large letters, off-screen (a minute) | `tools/login-test.sh` |
+| The window of Pit Crew with the real goose and a pretend model, keyring, mouse and keyboard; `look-…`: pictures (half a minute, no key needed) | `tools/assistant-window-test.sh [talk\|faults\|flow\|look-light\|look-dark\|look-largest\|look-<language>]` |
+| The engine of the assistant with a pretend model: questions, permission, and trying to get out of its fence and to find the key (ten seconds, no key needed) | `tools/assistant-test.sh [chat\|escape\|folders\|network\|keys]` |
 | Switch person with two people, in virtual machines with the real LightDM, labwc, logind and VNC server on the Mac (Docker and QEMU; a minute and a half, the first time ten minutes more; nothing on the Pi changes) | `tools/switch-test.sh` |
 | Who counts as logged in and when a restart asks first, on the Mac | `tools/people-test.py` |
 | By which name other computers find the Pi (`pi5.lan` or `pi5.local`), with a pretend network, on the Mac | `tools/netname-test.py` |
@@ -99,6 +101,7 @@ You see the test window on the Pi's screen, or over VNC.
 | How many pictures a second Camera Studio records, and how busy the Pi is then | `tools/camera-measure.sh` |
 | Camera Studio with the real USB camera and its microphone, off-screen: every size, photo, video, timelapse and the settings of the camera; prints only numbers and keeps nothing (a minute; close the app first) | `tools/camera-real-test.sh` |
 | The app Drives, used with a pretend mouse and keyboard and pretend disks, off-screen; also dark, with the largest text and in other languages | `tools/drives-pages-test.sh` |
+| Connecting an ejected USB drive again: the root helper and the list of ejected drives with a pretend `/sys`, on the Mac; then the helper on the Pi with a really ejected drive (asks for the sudo password) | `tools/usb-test.py`, `tools/usb-again-test.sh` |
 | Copying the system, on files that act as disks, and what is refused. In a container on the Mac (Docker must run), or on the Pi itself (asks for the sudo password) | `tools/copy-test.sh`, `tools/copy-test.sh real` |
 | The app Backup (also without a disk) and the page Startup and speed, the proxy server, *Completely off* and Advanced, clicked through with a pretend `sudo` | `tools/boot-pages-test.sh` |
 | Forgetting changes at restart (overlay file system), with the real `raspi-config` on pretend files, and its page; no restart | `tools/overlay-test.sh` |

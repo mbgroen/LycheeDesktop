@@ -79,5 +79,6 @@
   "The drive does not keep what is written to it. It is probably worn out: use another one.": "L'unità non conserva quello che ci viene scritto. Probabilmente è consumata: usane un'altra.",
   "There are errors on it, so its size was not changed. Check the drive first.": "Ci sono errori, quindi la dimensione non è stata cambiata. Controlla prima l'unità.",
   "Its files do not fit in that size. Nothing was changed.": "I file non ci stanno in quella dimensione. Non è stato cambiato nulla.",
-  "This drive cannot have more than four partitions.": "Questa unità non può avere più di quattro partizioni."
+  "This drive cannot have more than four partitions.": "Questa unità non può avere più di quattro partizioni.",
+  "The Pi does not find the drive. Take the plug out and put it in again.": "Il Pi non trova l'unità. Stacca la spina e inseriscila di nuovo."
 }

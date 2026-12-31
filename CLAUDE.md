@@ -2,7 +2,7 @@
 
 A desktop for Raspberry Pi OS Lite: a Quickshell shell (`shell/`, QML), labwc
 session files and root helpers (`session/`), and PySide6 + QML apps (`apps/`:
-settings, music, market, backup, drives, camera, pilab, setup, greeter; shared parts in `apps/common`).
+settings, music, market, backup, drives, camera, pilab, setup, greeter, assistant (Pit Crew, item 20: being made); shared parts in `apps/common`).
 The design is in `docs/technical-design.md`; read only the section you need.
 "Backlog item N" is in `docs/backlog.md`. When merged, move the item to Done there.
 
@@ -95,6 +95,7 @@ A feature is not finished until its documentation is, in the same pull request:
   and prints the QML warnings; `tools/measure.sh [commit]` compares fluidity, rest and memory with `develop` on the graphics chip of the Pi.
 - `tools/drives-test.sh [test|check|crypt|image|parts]` tests ejecting, renaming, formatting, checking, repairing, encrypting, writing images and partitions with the real UDisks on a file that acts as a drive, in a container on this
   Mac (Docker must run; `… real` on the Pi, `… disk <model> <GB>` erases a real, empty USB disk there; sudo: Terminal tab); `tools/drives-pages-test.sh` uses the app Drives with pretend disks, off-screen.
+- `tools/usb-test.py` tests *Connect again* of an ejected drive (`session/lychee-usb`, `apps/common/ejected.py`) with a pretend `/sys` on this Mac (half a minute); `tools/usb-again-test.sh` on the Pi with a really ejected drive (sudo: Terminal tab).
 - `tools/copy-test.sh` tests copying the system on files that act as disks, in a container on this Mac (Docker must run); `… real` on the Pi, `… disk <model>` really copies the Pi to a USB disk and erases that (sudo: Terminal tab). `tools/boot-pages-test.sh` clicks through the app Backup
   and Settings → Startup and speed and Advanced with a pretend sudo; `tools/bootconfig-test.py` tests config.txt on this Mac.
 - `tools/raspi-settings-test.sh` tests what `lychee-system`, `lychee-boot` and `lychee-advanced` change with the real raspi-config (read from the Pi), in a container on this Mac (Docker must run; seconds, no password).
@@ -120,6 +121,9 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/airplay-titles-test.sh [part]` tests the titles on an AirPlay receiver (`session/lychee_airplay_titles.py`) and `lychee-airplay` in containers on this Mac
   with pretend receivers, and that their volume is never louder than chosen (`volume`, `stubborn`, `yamaha`; Docker must run; three minutes); `… long 3600`: an hour. A gap at a moment that Docker stood still (it says so) is not ours.
 - `tools/airplay-real-test.sh <name.local>` tests the volume with a real Yamaha, in silence and never above 27 of 161 (the user's limit: below 30); it stops what plays, so ask first.
+- `tools/assistant-test.sh [chat|escape|folders|network|keys]` tests the engine of the assistant (`apps/assistant`) on the Pi with the real goose and a pretend model (ten seconds, no key or password). `escape` must stay good: goose only runs behind `fence.py`, and the key only passes `gate.py`.
+  Another goose: `packaging/goose.json`, then this test. `~/.cache/lychee-test` on the Pi holds goose for it.
+- `tools/assistant-window-test.sh [talk|faults|flow|look-…]` uses the window of Pit Crew with the real goose, a pretend model and pretend keys (half a minute; `tools/look.sh pc…`: pictures). Never with a real key: the user tries those.
 - `tools/camera-test.sh [part…]` uses Camera Studio off-screen with a pretend camera (`flat`: a camera module, `pi_camera.py`; 20 seconds; `ON=docker`: all but `sound`); `tools/camera-measure.sh` measures recording on the Pi
   (a minute, one after another: run nothing else there). `tools/camera-real-test.sh` uses the real USB camera in the Pi (a minute, only numbers; close the app there first). Videos are written by GStreamer, never by Qt's recorder (too heavy for a Pi).
 - `tools/market-test.sh` uses Market with the keyboard and a screen reader, off-screen; installing is only noted (half a minute).

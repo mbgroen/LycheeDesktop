@@ -25,5 +25,6 @@ La vinduet være åpent og Pi-en på. Skjermen kan slås av eller låses.
 ## Når det ikke er noe bilde
 - Bare ett program om gangen kan bruke et kamera. Lukk for eksempel en videosamtale i nettleseren og velg **Prøv igjen**.
 - Koble et USB-kamera rett i Pi-en, ikke i en hub.
+- Blir ikke et USB-kamera funnet? **Søk igjen** slår de tomme USB-portene av og på, som om du kobler det til på nytt.
 - En kameramodul på flatkabelen: slå av Pi-en før du kobler den til, og se etter at kabelen sitter rett og godt fast i begge ender. Den blir funnet når Pi-en starter.
 - Med en kameramodul blir bildene så store som størrelsen du velger, høyst 1920 × 1080.

@@ -8,6 +8,7 @@ Oikealla ylhäällä näet vapaan tilan ja painikkeet **Avaa**, **Nimeä uudelle
 
 - **Avaa** näyttää tiedostot.
 - **Poista asema** kirjoittaa viimeiset tiedostot, jotta aseman voi irrottaa turvallisesti. Tee se aina ensin.
+- **Yhdistä uudelleen** palauttaa aseman, jonka olet poistanut mutta joka on vielä kiinni Pi:ssä.
 - Salattu asema aukeaa salasanalla: valitse **Avaa…**.
 
 ## Nimen vaihtaminen
@@ -47,7 +48,7 @@ Jos pysäytät kesken, asemaa ei voi käyttää ennen kuin kirjoitat levykuvan u
 - Haluatko asettaa nimen, salasanan tai Wi-Fin etukäteen? Sen osaa Raspberry Pi Imager.
 
 ## Aseman jakaminen osioihin
-Osio on aseman osa, joka toimii kuin oma asemansa. **Osiot…** näyttää, miten asema on jaettu alusta loppuun.
+Osio on aseman osa, joka toimii kuin oma asemansa. **Osiot…** näyttää, miten asema on jaettu alusta loppuun. Samat painikkeet ovat myös aseman luettelossa, jokaisen osion ja tyhjän tilan kohdalla.
 
 - **Uusi osio…** luo osion tyhjään tilaan. Muut pysyvät ennallaan.
 - **Poista…** poistaa kysymyksen jälkeen yhden osion ja kaiken sillä olevan.

@@ -11,7 +11,8 @@ SettingsPage {
     property var disk
     readonly property bool mine: disk.id !== ""
     readonly property bool working: drives.busy.id !== undefined
-    readonly property string doing: mine && drives.busy.id === disk.id ? drives.busy.what : ""
+    readonly property bool ejected: disk.ejected === true       // switched off, but maybe still in its port
+    readonly property string doing: working && drives.busy.id === (ejected ? disk.port : disk.id) ? drives.busy.what : ""
     property bool formatting: false      // the form is open
     readonly property bool imaging: mine && drives.image.id === disk.id      // an image is chosen for this drive
     property bool parting: false         // the card with the partitions is open
@@ -27,6 +28,17 @@ SettingsPage {
     // One thing on it: its name and room are at the top, so it needs no line of its own
     readonly property bool single: main.length === 1 && !main[0].locked && main[0].fstype !== ""
     readonly property var only: single ? main[0] : ({ name: "", path: "" })
+
+    // Its partitions can be changed right here in the list: a piece of the drive for each line
+    readonly property var pieces: mine && !disk.readOnly && disk.layout && disk.layout.why === "" ? disk.layout.pieces : []
+    readonly property var rooms: pieces.filter(p => p.canAdd)        // empty space for a new one
+    function pieceOf(part) { return part.path === "" ? undefined : pieces.find(p => p.part === part.path); }
+    function change(form, piece) {
+        if (working) return;
+        renaming = ""; unlocking = ""; repairing = "";
+        parting = true;
+        partitions.askDirect(form, piece);
+    }
 
     readonly property string onIt: {
         const on = disk.parts.map(p => p.name + " (" + p.size + ")").join(", ");
@@ -84,6 +96,22 @@ SettingsPage {
         }
     }
 
+    // ---- an ejected drive can come back ------------------------------------------
+    Item {
+        visible: page.ejected
+        width: parent.width
+        height: visible ? againButton.height + 16 : 0
+        Btn {
+            id: againButton
+            objectName: "again"
+            y: 12
+            primary: true
+            opacity: page.working ? 0.5 : 1
+            label: qsTr("Connect again")
+            onClicked: if (!page.working) drives.connectAgain(page.disk.port)
+        }
+    }
+
     // ---- what you can do with the drive ------------------------------------------
     Item {
         visible: page.mine
@@ -111,6 +139,14 @@ SettingsPage {
                 label: qsTr("Rename…")
                 Accessible.name: label + " " + page.only.name
                 onClicked: if (!page.working) rows.itemAt(0).startRename()
+            }
+            Btn {
+                readonly property var piece: page.pieceOf(page.only)
+                objectName: "resize"
+                visible: buttons.forOne && piece !== undefined && piece.canResize
+                label: qsTr("Change size…")
+                Accessible.name: label + " " + page.only.name
+                onClicked: page.change("resize", piece)
             }
             Btn {
                 objectName: "lock"
@@ -179,6 +215,8 @@ SettingsPage {
             : page.doing === "unlock" ? qsTr("Opening the drive… This takes a few seconds.")
             : page.doing === "repair" ? qsTr("Repairing… Do not take the drive out.")
             : page.doing === "eject" ? qsTr("Writing the last files…")
+            : page.doing === "again" ? qsTr("Connecting… This can take half a minute.")
+            : page.ejected ? qsTr("This drive is switched off, so you can take it out. Is it still in the Pi? Then you can connect it again here.")
             : page.disk.internal ? qsTr("This disk is built into the Pi. Formatting it erases everything on it, also another system such as Windows. You may be asked for your password.")
             : page.mine ? qsTr("Eject a drive before you take it out, so everything is written to it.")
             : page.disk.system ? qsTr("The Pi runs from this disk, so here you can only look at it.")
@@ -505,7 +543,7 @@ SettingsPage {
 
     // ---- what is on it (the card with the partitions tells it itself) ---------------------------------------------------------------
     Small {
-        visible: page.disk.parts.length === 0
+        visible: !page.ejected && page.disk.parts.length === 0
         topPadding: 6; bottomPadding: 14
         text: page.mine ? qsTr("Nothing on it that the Pi can read. Format it to use it.") : qsTr("Nothing on it that the Pi can read.")
     }
@@ -521,7 +559,9 @@ SettingsPage {
             readonly property bool naming: page.renaming !== "" && page.renaming === part.path
             readonly property Item active: naming ? editor : opening ? opener : tools       // what stands on the right
             // No room next to the name, with large letters: then under it
-            readonly property bool below: !page.single && active.implicitWidth > 0 && width - active.implicitWidth < 170
+            readonly property real need: active === tools ? tools.full : active.implicitWidth
+            readonly property bool below: !page.single && need > 0 && width - need < 170
+            readonly property var piece: page.pieceOf(part)
             width: parent.width
             height: page.single ? (naming ? editor.height + 16 : 0)
                                 : (below ? texts.implicitHeight + 10 + active.height : Math.max(texts.implicitHeight, active.height)) + 26
@@ -555,10 +595,15 @@ SettingsPage {
                     font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
                 }
             }
-            Row {
+            Flow {
                 id: tools
                 visible: !page.single && !row.naming && !row.opening && !page.asking && row.part.path !== ""
-                width: visible ? implicitWidth : 0
+                // On one line; with large letters on more
+                readonly property real full: {
+                    const shown = visible ? Array.from(children).filter(c => c.visible) : [];
+                    return shown.reduce((sum, c) => sum + c.width, 0) + Math.max(0, shown.length - 1) * spacing;
+                }
+                width: Math.min(full, row.width)
                 anchors.right: parent.right
                 y: row.middle(this)
                 spacing: 8
@@ -570,6 +615,20 @@ SettingsPage {
                     label: qsTr("Rename…")
                     Accessible.name: label + " " + row.part.name
                     onClicked: if (!page.working) row.startRename()
+                }
+                Btn {
+                    objectName: "resize"
+                    visible: row.piece !== undefined && row.piece.canResize
+                    label: qsTr("Change size…")
+                    Accessible.name: label + " " + row.part.name
+                    onClicked: page.change("resize", row.piece)
+                }
+                Btn {
+                    objectName: "remove"
+                    visible: row.piece !== undefined
+                    label: qsTr("Remove…")
+                    Accessible.name: label + " " + row.part.name
+                    onClicked: page.change("remove", row.piece)
                 }
                 Btn {
                     objectName: "lock"
@@ -644,10 +703,56 @@ SettingsPage {
         }
     }
 
+    // Empty space is a line too: room for a new partition
+    Repeater {
+        model: page.asking ? 0 : page.rooms.length
+        delegate: Item {
+            id: room
+            required property int index
+            readonly property var piece: page.rooms[index] ?? ({ name: "", size: "" })
+            readonly property bool below: width - addButton.width < 170
+            width: parent.width
+            height: (below ? roomTexts.implicitHeight + 10 + addButton.height : Math.max(roomTexts.implicitHeight, addButton.height)) + 26
+            Column {
+                id: roomTexts
+                y: room.below ? 13 : (room.height - implicitHeight) / 2
+                width: parent.width - (room.below ? 0 : addButton.width + 16)
+                spacing: 4
+                Text {
+                    width: parent.width; elide: Text.ElideRight
+                    text: room.piece.name
+                    font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.muted
+                    Accessible.role: Accessible.StaticText
+                    Accessible.name: text + ". " + room.piece.size
+                }
+                Text { text: room.piece.size; font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted }
+            }
+            Btn {
+                id: addButton
+                objectName: "add"
+                anchors.right: parent.right
+                y: room.below ? room.height - 13 - height : (room.height - height) / 2
+                opacity: page.working ? 0.5 : 1
+                label: qsTr("New partition…")
+                Accessible.name: label + " " + room.piece.size
+                onClicked: page.change("add", room.piece)
+            }
+            Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: theme.line }
+        }
+    }
+
+    // Why one has no button for its size
+    Small {
+        visible: !page.asking && !page.single && page.main.some(p => page.pieceOf(p)?.canResize === false)
+        topPadding: 10
+        text: qsTr("Only the size of ext4 can be changed. For another kind: copy the files, remove the partition and make it again.")
+    }
+
     // ---- the technical things ----------------------------------------------------------
     Item {
+        visible: !page.ejected
         width: parent.width
-        height: more.height + 12
+        height: visible ? more.height + 12 : 0
         Btn {
             id: more
             objectName: "details"

@@ -8,6 +8,7 @@ Vpravo nahoře vidíte volné místo a tlačítka **Otevřít**, **Přejmenovat�
 
 - **Otevřít** ukáže soubory.
 - **Vysunout** zapíše poslední soubory, abyste mohli disk bezpečně vyjmout. Vždy to udělejte jako první.
+- **Znovu připojit** vrátí disk, který jste vysunuli a který je stále v Pi.
 - Šifrovaný disk se otevírá heslem: zvolte **Otevřít…**.
 
 ## Změna názvu
@@ -47,7 +48,7 @@ Když zápis zastavíte, disk nelze používat, dokud znovu nezapíšete obraz n
 - Chcete předem nastavit název, heslo nebo Wi-Fi? To umí Raspberry Pi Imager.
 
 ## Rozdělení disku na oddíly
-Oddíl je část disku, která se chová jako samostatný disk. **Oddíly…** ukáže, jak je disk rozdělen, od začátku do konce.
+Oddíl je část disku, která se chová jako samostatný disk. **Oddíly…** ukáže, jak je disk rozdělen, od začátku do konce. Stejná tlačítka jsou také v seznamu disku, u každého oddílu a u prázdného místa.
 
 - **Nový oddíl…** vytvoří oddíl ve volném místě. Ostatní zůstanou, jak jsou.
 - **Odstranit…** po dotazu smaže jeden oddíl se vším, co na něm je.

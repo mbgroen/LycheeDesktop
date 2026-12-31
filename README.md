@@ -98,7 +98,7 @@ Internet radio, the music in your Music folder and the music on media servers in
 
 ### Drives
 
-Every disk, USB drive, stick and memory card of the Pi, by the name you gave it, with how much space is free; the technical things (device, file system, partitions) are under **Details**. Open, eject, rename, check or format the drives you plug in; renaming keeps your files, and formatting first shows the maker, the size and what is on the drive. **Check** looks for errors without changing anything, and when there are any the drive can be repaired, after a question (exFAT, FAT32 and ext4; for NTFS you need Windows). A drive can be encrypted with a password when you format it; Drives then opens it with that password and locks it again. **Write an image** puts a downloaded system on a card or stick: Drives first looks whether the file is good and fits, and compares everything after writing. **Partitions** shows how a drive is divided: make a partition in empty space, remove one, or make an ext4 partition bigger or smaller while its files stay. A second disk built into the Pi can be opened, renamed and formatted too, after your password. The disks the computer itself uses can only be looked at. Disks that keep an eye on themselves (SMART) also tell their health.
+Every disk, USB drive, stick and memory card of the Pi, by the name you gave it, with how much space is free; the technical things (device, file system, partitions) are under **Details**. Open, eject, rename, check or format the drives you plug in; an ejected drive that is still in the Pi comes back with **Connect again**; renaming keeps your files, and formatting first shows the maker, the size and what is on the drive. **Check** looks for errors without changing anything, and when there are any the drive can be repaired, after a question (exFAT, FAT32 and ext4; for NTFS you need Windows). A drive can be encrypted with a password when you format it; Drives then opens it with that password and locks it again. **Write an image** puts a downloaded system on a card or stick: Drives first looks whether the file is good and fits, and compares everything after writing. **Partitions** shows how a drive is divided, and the list of the drive has the same buttons: make a partition in empty space, remove one, or make an ext4 partition bigger or smaller while its files stay. A second disk built into the Pi can be opened, renamed and formatted too, after your password. The disks the computer itself uses can only be looked at. Disks that keep an eye on themselves (SMART) also tell their health.
 
 | A drive | Formatting |
 |---|---|
@@ -112,11 +112,27 @@ Every disk, USB drive, stick and memory card of the Pi, by the name you gave it,
 |---|---|
 | ![Drives: writing an image](docs/screenshots/drives-image.png) | ![Drives: partitions](docs/screenshots/drives-partitions.png) |
 
+| Connecting an ejected drive again |
+|---|
+| ![Drives: connecting an ejected drive again](docs/screenshots/drives-ejected.png) |
+
 ### Camera Studio
 
-Photos, videos and timelapses with a USB camera or a camera module on the flat cable of the Pi. One round button takes the photo or starts and stops the recording; the choices are beside it: the size of the picture, a self-timer, the microphone, how often a timelapse takes a photo, and what your camera lets you set itself (brightness, sharpness, zoom…). On a Pi 5 it records 1920 × 1080 with 30 pictures a second. Photos go to Pictures and videos to Videos, as MP4. Photos of a camera module are 1920 × 1080 at most. The camera modules are so far only tested with a pretend one.
+Photos, videos and timelapses with a USB camera or a camera module on the flat cable of the Pi. One round button takes the photo or starts and stops the recording; the choices are beside it: the size of the picture, a self-timer, the microphone, how often a timelapse takes a photo, and what your camera lets you set itself (brightness, sharpness, zoom…). On a Pi 5 it records 1920 × 1080 with 30 pictures a second. Photos go to Pictures and videos to Videos, as MP4. Photos of a camera module are 1920 × 1080 at most. The camera modules are so far only tested with a pretend one. Is a USB camera not seen, then **Search again** turns the empty USB ports off and on.
 
 ![Camera Studio](docs/screenshots/camera.png)
+
+### Pit Crew
+
+An assistant that can also do things for you: it answers questions, and in a folder that you choose it can make and change files and run commands. It asks first and shows exactly what it wants to do; you allow it once, always in that conversation, or not at all. It is shut in: it sees only that folder, has no internet of its own and cannot use `sudo`.
+
+It works with a model on the internet, with a key that you make yourself. [OpenRouter](https://openrouter.ai/) is free, with an account but without a subscription (about 50 questions a day at the end of 2026; only free models are used). With Anthropic and OpenAI you pay for what you use. The key goes in the keyring of the Pi. What the assistant reads is sent to the provider you chose.
+
+Pit Crew is still being made ([the plan](docs/backlog.md#the-ai-assistant)), so it is not in Market yet. It shows in Compass once its engine is installed: `sudo apt install lychee-goose`.
+
+| A conversation | Key, model and folder |
+|---|---|
+| ![Pit Crew](docs/screenshots/pit-crew.png) | ![Pit Crew: key, model and folder](docs/screenshots/pit-crew-setup.png) |
 
 ### Settings
 
@@ -244,6 +260,7 @@ Every app of its own has a help with pictures that also works without internet: 
 | Backup | [Backup help](apps/backup/help/en.md) | [Hulp bij Back-up](apps/backup/help/nl.md) |
 | Camera Studio | [Camera Studio help](apps/camera/help/en.md) | [Hulp bij Camera Studio](apps/camera/help/nl.md) |
 | Drives | [Drives help](apps/drives/help/en.md) | [Hulp bij Schijven](apps/drives/help/nl.md) |
+| Pit Crew | [Pit Crew help](apps/assistant/help/en.md) | [Hulp bij Pit Crew](apps/assistant/help/nl.md) |
 | Pi Lab | [Pi Lab help](apps/pilab/help/en.md) | [Hulp bij Pi Lab](apps/pilab/help/nl.md) |
 
 ![The help of Settings, next to the app](docs/screenshots/help.png)

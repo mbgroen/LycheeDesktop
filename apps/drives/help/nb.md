@@ -8,6 +8,7 @@ Til høyre, øverst, ser du ledig plass, med knappene **Åpne**, **Gi nytt navn�
 
 - **Åpne** viser filene.
 - **Løs ut** skriver de siste filene, så du trygt kan ta ut disken. Gjør alltid dette først.
+- **Koble til igjen** henter tilbake en disk som du har løst ut, og som fortsatt sitter i Pi-en.
 - En kryptert disk åpnes med passordet: Velg **Åpne…**.
 
 ## Endre navnet
@@ -47,7 +48,7 @@ Stopper du halvveis, kan ikke disken brukes før du skriver et avbilde på nytt 
 - Vil du stille inn navn, passord eller wifi på forhånd? Det kan Raspberry Pi Imager.
 
 ## Dele en disk i partisjoner
-En partisjon er en del av en disk som virker som en egen disk. **Partisjoner…** viser hvordan disken er delt, fra start til slutt.
+En partisjon er en del av en disk som virker som en egen disk. **Partisjoner…** viser hvordan disken er delt, fra start til slutt. De samme knappene finnes også i listen for disken, ved hver partisjon og ved tom plass.
 
 - **Ny partisjon…** oppretter en i tom plass. De andre blir som de er.
 - **Fjern…** sletter én partisjon med alt på den, etter et spørsmål.

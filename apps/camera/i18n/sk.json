@@ -50,5 +50,8 @@
   "That was too short for a video. The photo is in Videos.": "Na video to bolo prikrátke. Fotka je vo Videách.",
   "The timelapse is in Videos.": "Časozber je vo Videách.",
   "The video could not be made. The photos are in a folder in Videos.": "Video sa nepodarilo vytvoriť. Fotky sú v priečinku vo Videách.",
-  "It is not there any more.": "Už tam nie je."
+  "It is not there any more.": "Už tam nie je.",
+  "Search again": "Hľadať znova",
+  "Searching…": "Hľadá sa…",
+  "No USB camera found. Check the plug, or try another USB port.": "Nenašla sa žiadna USB kamera. Skontrolujte konektor alebo skúste iný port USB."
 }

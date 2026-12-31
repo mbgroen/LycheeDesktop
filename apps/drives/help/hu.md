@@ -8,6 +8,7 @@ Jobbra fent látja, mennyi a szabad hely, a **Megnyitás**, **Átnevezés…**, 
 
 - A **Megnyitás** megmutatja a fájlokat.
 - A **Kiadás** kiírja az utolsó fájlokat, és a meghajtó biztonságosan kihúzható. Mindig ezt tegye először.
+- Az **Újracsatlakoztatás** visszahoz egy kiadott meghajtót, amely még a Pi-ben van.
 - A titkosított meghajtó a jelszavával nyílik meg: válassza a **Megnyitás…** lehetőséget.
 
 ## A név módosítása
@@ -47,7 +48,7 @@ Ha félúton leállítja, a meghajtó nem használható, amíg újra ki nem írj
 - Előre szeretne nevet, jelszót vagy Wi-Fit beállítani? Erre a Raspberry Pi Imager képes.
 
 ## Meghajtó felosztása partíciókra
-A partíció a meghajtó egy része, amely önálló meghajtóként működik. A **Partíciók…** megmutatja, hogyan van felosztva a meghajtó az elejétől a végéig.
+A partíció a meghajtó egy része, amely önálló meghajtóként működik. A **Partíciók…** megmutatja, hogyan van felosztva a meghajtó az elejétől a végéig. Ugyanezek a gombok a meghajtó listájában is ott vannak, minden partíciónál és az üres helynél.
 
 - Az **Új partíció…** üres helyen hoz létre egyet. A többi változatlan marad.
 - Az **Eltávolítás…** kérdés után töröl egy partíciót mindennel, ami rajta van.

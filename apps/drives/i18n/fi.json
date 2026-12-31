@@ -131,5 +131,10 @@
   "Only the size of ext4 can be changed. For another kind: copy the files, remove the partition and make it again.": "Vain ext4:n kokoa voi muuttaa. Muu tyyppi: kopioi tiedostot, poista osio ja luo se uudelleen.",
   "Done": "Valmis",
   "Size": "Koko",
-  "Size in GB": "Koko gigatavuina"
+  "Size in GB": "Koko gigatavuina",
+  "Ejected": "Poistettu",
+  "Connect again": "Yhdistä uudelleen",
+  "Connecting… This can take half a minute.": "Yhdistetään… Tämä voi kestää puoli minuuttia.",
+  "This drive is switched off, so you can take it out. Is it still in the Pi? Then you can connect it again here.": "Tämä asema on sammutettu, joten voit irrottaa sen. Onko se vielä kiinni Pi:ssä? Silloin voit yhdistää sen uudelleen tästä.",
+  "The drive is connected again.": "Asema on taas yhdistetty."
 }

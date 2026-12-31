@@ -8,6 +8,7 @@ Till höger, överst, ser du det lediga utrymmet med knapparna **Öppna**, **Byt
 
 - **Öppna** visar filerna.
 - **Mata ut** skriver de sista filerna så att du tryggt kan ta ut disken. Gör alltid det först.
+- **Anslut igen** hämtar tillbaka en disk som du har matat ut och som sitter kvar i Pi:n.
 - En krypterad disk öppnas med sitt lösenord: välj **Öppna…**.
 
 ## Ändra namnet
@@ -47,7 +48,7 @@ Stoppar du halvvägs går disken inte att använda förrän du skriver en avbild
 - Vill du ställa in namn, lösenord eller wifi i förväg? Det kan Raspberry Pi Imager.
 
 ## Dela in en disk i partitioner
-En partition är en del av en disk som fungerar som en egen disk. **Partitioner…** visar hur disken är indelad, från början till slut.
+En partition är en del av en disk som fungerar som en egen disk. **Partitioner…** visar hur disken är indelad, från början till slut. Samma knappar finns också i diskens lista, vid varje partition och vid tomt utrymme.
 
 - **Ny partition…** skapar en i tomt utrymme. De andra förblir som de är.
 - **Ta bort…** raderar en partition med allt på den, efter en fråga.
