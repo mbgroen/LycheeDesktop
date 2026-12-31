@@ -151,7 +151,7 @@ Frosted glass (blur) needs a protocol labwc does not support yet; we use a plain
 | People and groups | `lychee-users` | Settings → People and login |
 | Slow keys | `lychee-keys` | Settings → Accessibility |
 | Sharing folders with a Mac or PC | `lychee-share` | Settings → Access from outside |
-| Connecting an ejected USB drive again | `lychee-usb` | Drives |
+| Turning empty USB ports off and on: connecting an ejected drive again, looking for a camera | `lychee-usb` | Drives, Camera Studio |
 | Firewall | `lychee-firewall` | Settings → Access from outside |
 | Certificates of OpenVPN | `lychee-vpn` | Settings → VPN |
 
@@ -261,7 +261,7 @@ Pi health and remote access live partly in the quick panel and partly in **Setti
 - *Finding it*: a search in Settings also finds the apps that were pages there, Drives and Backup (`apps` in `apps/settings/pages.json`), and opens them; the overview does not show them.
 - *Tests*: `tools/backup-helper-test.sh` (the helper of the home folder backup), `tools/drives-test.sh` (the real UDisks, on a file that acts as a drive, also with real damage, encryption, images, partitions and everything that must be refused; `… disk <model> <GB>` on a real, empty USB disk) and `tools/drives-pages-test.sh` (the app, with pretend disks).
 
-**Camera Studio** (`apps/camera`) makes photos, videos and timelapses with a USB camera or a camera module of the Pi, as the logged-in user (`/dev/video*` belongs to the person at the screen): no root helper.
+**Camera Studio** (`apps/camera`) makes photos, videos and timelapses with a USB camera or a camera module of the Pi, as the logged-in user (`/dev/video*` belongs to the person at the screen). Only *Search again* has a root helper.
 
 - *Looking*: Qt Multimedia (`QCamera`, `VideoOutput`). Of `/dev/video*` only cameras on USB are shown: a Pi has more than ten `/dev/video*` that are parts of its graphics chip. For a size it takes the way of sending with the most pictures a second, up to 30; to begin with 1280 × 720. The camera is only on while the window is open.
 - *Recording*: `recorder.py`, with GStreamer. The pictures of the camera go into it as they come, mostly JPEG, and become H.264 (`x264enc`, 4:2:0, which phones need) with AAC in MP4. Not Qt's own recorder: its fixed setting of x264 is too heavy. Measured on a Pi 5 with grainy pictures (`tools/camera-measure.sh`): Qt 11 pictures a second at 1280 × 720 and 14 seconds of waiting after stopping; ours 30 at 1920 × 1080, in about three cores, and no waiting. A Pi that cannot keep up leaves pictures out; they never pile up in memory.
@@ -269,6 +269,7 @@ Pi health and remote access live partly in the quick panel and partly in **Setti
 - *Timelapse*: photos in a folder in Videos, so a power cut loses nothing; at the end one video of them (25 pictures a second, fewer when there are few photos), and the folder goes away.
 - *A camera module on the flat cable* (`pi_camera.py`, 3.14.0): sends raw pictures that libcamera has to make into a photo, so Qt cannot open it. GStreamer does (`libcamerasrc`, package `gstreamer1.0-libcamera`), and its pictures go into the session of Qt (`QVideoFrameInput`); photos, videos and timelapses are then the same as with USB. libcamera is only started when the kernel has something on the connector (`rp1-cfe` or `unicam`), and it looks once: such a cable is never connected while the Pi is on. Sizes up to 1920 × 1080 with 30 pictures a second, no larger than the sensor; full-size photos are for later. It can set brightness, contrast, colour and sharpness, and the focus when there is a lens motor; the app remembers those until it closes. Never read `af-mode` in Python: that crashes in PyGObject. **Tested with a test picture in the place of libcamera (`tools/camera-test.sh flat`), not yet with a real module.**
 - *What a USB camera can set*: `controls.py` asks the camera through the kernel (V4L2) and shows only what it has: brightness, contrast, colour, sharpness, zoom and focus.
+- *A USB camera that is not seen*: **Search again** turns every empty USB port off and on (`lychee-usb again`, the helper of Drives), as if the plug was pulled out and put back. That can wake up a camera that hangs, not repair a bad plug or cable. It leaves out a socket where something works and one where an ejected drive may be (`empty_ports()` in `apps/common/ejected.py`).
 - *Choices* are in `~/.config/lychee/camera.json`; a camera is remembered by its name.
 - *Tests*: `tools/camera-test.sh`, with a pretend camera (`tools/camera/pretend.py`), and `tools/camera-real-test.sh`, with the real one in the Pi (tried with a Microsoft LifeCam Studio). A real camera can be opened once: the old `QCamera` has to be gone before the next starts, else it is "in use". In little light it sends fewer pictures a second than it says (7 to 15 instead of 30); the video then simply has fewer.
 

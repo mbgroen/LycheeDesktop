@@ -120,7 +120,7 @@ def walk(app, engine):
                     todo += item.childItems()
             return " | ".join(found)
         click("disk-/dev/sdb")
-        check("no device, file system or folder until you ask", [t in texts() for t in ("/dev/sdb", "ext4", "/media/")], [False] * 3)
+        check("no device, file system or folder until you ask", [t in texts() for t in ("/dev/sdb", "·  ext4", "/media/")], [False] * 3)     # (why a size cannot be changed does name it)
         check("the name and the room come first", ("Backup, Photos" in texts(), "283.0 GB free of 500.0 GB" in texts()), (True, True))
         click("details")
         check("Details shows them", [t in texts() for t in ("/dev/sdb", "ext4", "/media/", "Example Portable SSD", "Temperature: 34")], [True] * 5)

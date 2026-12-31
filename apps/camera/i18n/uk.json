@@ -50,5 +50,8 @@
   "That was too short for a video. The photo is in Videos.": "Замало для відео. Фото в теці «Відео».",
   "The timelapse is in Videos.": "Таймлапс у теці «Відео».",
   "The video could not be made. The photos are in a folder in Videos.": "Не вдалося створити відео. Фото лежать у теці всередині «Відео».",
-  "It is not there any more.": "Цього вже немає."
+  "It is not there any more.": "Цього вже немає.",
+  "Search again": "Шукати знову",
+  "Searching…": "Пошук…",
+  "No USB camera found. Check the plug, or try another USB port.": "USB-камеру не знайдено. Перевірте роз’єм або спробуйте інший порт USB."
 }

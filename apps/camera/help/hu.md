@@ -25,5 +25,6 @@ Hagyja nyitva az ablakot és a Pit bekapcsolva. A képernyő kikapcsolhat vagy z
 ## Ha nincs kép
 - Egyszerre csak egy program használhat egy kamerát. Zárja be például a böngészőben a videohívást, és válassza az **Újra** lehetőséget.
 - Az USB-kamerát közvetlenül a Pi-hez csatlakoztassa, ne elosztóhoz.
+- Nem látszik egy USB-kamera? A **Keresés újra** ki-, majd bekapcsolja az üres USB-portokat, mintha újra csatlakoztatná.
 - Szalagkábeles kameramodul: csatlakoztatás előtt kapcsolja ki a Pi-t, és ellenőrizze, hogy a kábel mindkét oldalon egyenesen és szorosan ül. A Pi induláskor találja meg.
 - Kameramodullal a fényképek a választott méretűek, legfeljebb 1920 × 1080.

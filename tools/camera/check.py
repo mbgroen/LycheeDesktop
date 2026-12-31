@@ -100,6 +100,15 @@ def walk(app, engine):
 
     if part == "none":
         pump(1)
+        camera.ejected.empty_ports, searched = lambda: ["usb1-port1", "usb3-port2"], []
+        camera.ejected.turn_off_and_on = lambda *ports: searched.append(ports) or time.sleep(0.5) or "gone"
+        click("search")
+        check("looking again: it says so", item("search").property("label"), "Searching…")
+        click("search")
+        pump(5, lambda: not studio.property("searching"))
+        check("all empty ports once, and nothing found is told", (searched, [w[:20] for w in wrong], item("search").property("label")),
+              ([("usb1-port1", "usb3-port2")], ["No USB camera found."], "Search again"))
+        wrong.clear()
         check("it asks for a camera", item("nothing") is not None and item("again") is None)
         key(K.Key_Space)
         check("the button does nothing", (studio.property("doing"), wrong), ("", []))
