@@ -11,8 +11,10 @@ Kliknij program, aby dowiedzieć się więcej, a potem **Zainstaluj**. **Otwórz
 Na górze **Polecanych** jest **Aplikacja tygodnia**: co tydzień inna. Przyciskiem na karcie od razu zainstalujesz lub otworzysz program.
 
 ## Usuwanie programu
-<!-- pages: installed -->
+<!-- pages: installed lychee -->
 W **Zainstalowane** są programy dodane przez Sklep, także te z pliku. Otwórz jeden, kliknij **Usuń**, a potem **Na pewno usunąć?**, aby potwierdzić. Przy każdym widać, skąd pochodzi: ze źródła oprogramowania, takiego jak Debian lub Raspberry Pi, albo z pliku.
+
+W **Od Lychee** są programy samego Lychee Desktop, bez których można się obejść: Zdjęcia, Muzyka, Camera Studio, Pi Lab i Pit Crew. Program usunięty tutaj lub wyłączony podczas pierwszej konfiguracji zainstalujesz ponownie w tym miejscu. Potrzebne jest do tego połączenie z internetem. Twoje pliki pozostaną.
 
 ## Instalowanie pakietu z pliku
 <!-- pages: file -->

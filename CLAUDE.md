@@ -68,6 +68,7 @@ A feature is not finished until its documentation is, in the same pull request:
   `/usr/libexec/lychee`; a new helper goes in the list in `packaging/build.sh`.
   Their sudo rules are `session/<helper>.sudoers` (all joined into one file).
   What only a Pi needs is listed in `packaging/pi.files` and goes in the package `lychee-pi`.
+  An app that people may remove is a package of its own: `packaging/app-<folder>.control.in` (what else it needs: technical design §5.1).
   A helper checks every value itself. Never add a password-free sudo rule
   that lets someone become root or an administrator (see `lychee-users`). The one exception the user chose:
   Settings → Advanced can turn sudo's password off, and asks for that password first; so never a rule for `lychee-advanced admin-password never`.
@@ -106,6 +107,8 @@ A feature is not finished until its documentation is, in the same pull request:
   runs a real automatic update (asks for the sudo password).
 - `tools/apps-test.sh` checks with apt dry runs that `lychee-desktop`, `lychee-pi` and `lychee-apps` install
   and upgrade with every way to update, without losing anything (under a minute); `… real` updates the Pi for real (sudo: Terminal tab).
+- `tools/own-apps-test.sh [case…]` tests that our own apps are packages of their own (updating from 3.26.0, removing, coming back, Setup without the internet) with the real apt,
+  in containers on this Mac (Docker must run; half a minute, no password).
 - `tools/backup-helper-test.sh` tests the helper of the home folder backup on a file that acts as a disk, in a container on this Mac (Docker must run; no password).
 - `tools/share-test.sh` tests sharing folders with the real Samba and a test person
   (asks for the sudo password: run it in a Terminal tab).

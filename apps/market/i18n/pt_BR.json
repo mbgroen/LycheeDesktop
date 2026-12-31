@@ -143,5 +143,14 @@
   "To build software yourself, with “apt source” in the Terminal. Looking for updates takes a little longer.": "Para compilar software, com “apt source” no Terminal. Procurar atualizações demora um pouco mais.",
   "Options": "Opções",
   "Fewer options": "Menos opções",
-  "Always on: %1": "Sempre ativo: %1"
+  "Always on: %1": "Sempre ativo: %1",
+  "From Lychee": "Do Lychee",
+  "This app is part of Lychee Desktop. You can remove it; your own files stay. To install it again later, your Pi needs an internet connection.": "Este app faz parte do Lychee Desktop. Você pode removê-lo; seus arquivos ficam. Para instalá-lo de novo mais tarde, o seu Pi precisa de uma conexão com a internet.",
+  "Photos": "Fotos",
+  "Music": "Música",
+  "Look at, sort and edit your photos and videos": "Veja, organize e edite suas fotos e vídeos",
+  "Internet radio, your own music and music on your network": "Rádio pela internet, suas músicas e músicas da rede",
+  "Take photos, videos and timelapses with your camera": "Fotos, vídeos e time-lapses com a sua câmera",
+  "Look at and try out the GPIO pins, with example code": "Veja e teste os pinos GPIO, com código de exemplo",
+  "Ask questions and let an assistant work with your files": "Faça perguntas e deixe um assistente trabalhar com seus arquivos"
 }

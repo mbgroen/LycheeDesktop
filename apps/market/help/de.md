@@ -11,8 +11,10 @@ Klicken Sie auf eine App, um mehr über sie zu lesen, und dann auf **Installiere
 Oben bei **Empfohlen** steht die **App der Woche**: jede Woche eine andere. Mit der Taste auf einer Karte installieren oder öffnen Sie eine App direkt.
 
 ## Eine App entfernen
-<!-- pages: installed -->
+<!-- pages: installed lychee -->
 Unter **Installiert** stehen die Apps, die Sie mit Markt hinzugefügt haben, auch die aus einer Datei. Öffnen Sie eine und klicken Sie auf **Entfernen**, dann zur Bestätigung auf **Wirklich entfernen?** Bei jeder steht, woher sie kommt: aus einer Softwarequelle wie Debian oder Raspberry Pi oder aus einer Datei.
+
+Unter **Von Lychee** stehen die Apps von Lychee Desktop selbst, auf die Sie verzichten können: Fotos, Musik, Camera Studio, Pi Lab und Pit Crew. Haben Sie eine entfernt oder bei der Einrichtung ausgeschaltet, installieren Sie sie hier wieder. Dafür ist eine Internetverbindung nötig. Ihre eigenen Dateien bleiben erhalten.
 
 ## Ein Paket aus einer Datei installieren
 <!-- pages: file -->

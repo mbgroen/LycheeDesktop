@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the lychee-desktop, lychee-pi and lychee-apps packages on the test Pi and puts them in build/.
+# Builds the packages of Lychee (lychee-desktop, lychee-pi, lychee-apps and our own apps) on the test Pi and puts them in build/.
 #
 #   tools/package.sh            build
 #   tools/package.sh install    build and install it there
@@ -19,7 +19,7 @@ COPYFILE_DISABLE=1 tar -C "$REPO_DIR" --no-xattrs --exclude __pycache__ --exclud
     shell session themes branding apps packaging | pi 'tar -C lychee-build/src -xzf -'
 deb=$(pi "sh ~/lychee-build/src/packaging/build.sh '$version' ~/lychee-build/out")
 mkdir -p "$REPO_DIR/build"
-for name in lychee-desktop lychee-pi lychee-apps; do
+for name in lychee-desktop lychee-pi lychee-apps $(sed -n 's/^Package: //p' "$REPO_DIR"/packaging/app-*.control.in); do
     file="${name}_${deb##*/lychee-desktop_}"
     scp -q "${SSH_OPTS[@]}" "$PI:${deb%/*}/$file" "$REPO_DIR/build/"
     echo "$REPO_DIR/build/$file"

@@ -5,14 +5,14 @@ Raspberry Pi Imager offers no settings (user, Wi-Fi) for an image it does not
 list itself, so the image starts without anyone who can log in. Then LightDM
 starts this app instead of the login screen (session/lychee-greeter-start), as
 the user lightdm, in a labwc of its own. It asks for the language, keyboard,
-time zone, Wi-Fi, theme and the first person, makes that person through the
+time zone, Wi-Fi, theme, the apps to keep and the first person, makes that person through the
 root helper lychee-setup (which uses lychee-system, lychee-time and Raspberry
 Pi's own userconf), and then logs in to Lychee Desktop through LightDM.
 
     setup.py           as LightDM's greeter, on the first start
     setup.py --demo    a window to try it in a normal session: the helper only
                        says what it would do (--dry-run), nothing changes
-    setup.py --demo --step 2    start at a step (0-4), for screenshots
+    setup.py --demo --step 2    start at a step (0-5), for screenshots
 """
 
 import json
@@ -97,6 +97,19 @@ def host_name():
     return "raspberrypi" if DEMO else socket.gethostname().split(".")[0]
 
 
+# The apps you can leave out (lychee-setup knows the same packages), each with the packages that are it
+APPS = [("photos", ["lychee-photos"]), ("music", ["lychee-music"]), ("camera", ["lychee-camera"]), ("pilab", ["lychee-pilab"]),
+        ("assistant", ["lychee-assistant"]), ("web", ["chromium", "rpi-chromium-mods"]), ("mail", ["geary"]),
+        ("calendar", ["gnome-calendar"]), ("media", ["vlc"]), ("text", ["mousepad"]), ("code", ["code", "geany"])]
+
+
+def installed(packages):
+    if DEMO:
+        return set(packages)
+    out = subprocess.run(["dpkg-query", "-W", "-f", "${Package} ${db:Status-Status}\n", *packages], capture_output=True, text=True)
+    return {line.split()[0] for line in out.stdout.splitlines() if line.endswith(" installed")}
+
+
 class Setup(QObject):
     changed = Signal()
     wifiChanged = Signal()
@@ -120,6 +133,8 @@ class Setup(QObject):
             "theme": "Lychee",
         }
         self._c["country"] = self._country_of(self._c["language"])
+        self._there = installed([p for _key, packages in APPS for p in packages])
+        self._without = set()           # the apps you leave out: every app is on until you turn it off
         self._touched = set()           # chosen by hand: not suggested any more
         self._country_done = ""         # the Wi-Fi country the helper has set
         self._networks = []
@@ -427,6 +442,29 @@ class Setup(QObject):
     piName = Property(str, lambda self: self._pi[0], notify=piChanged)
     piDomain = Property(str, lambda self: self._pi[1], notify=piChanged)
 
+    # -- the apps -------------------------------------------------------------------
+    def _apps(self):
+        """What the list shows: [{"key", "name", "hint", "on"}]."""
+        words = {
+            "photos": (_("Photos"), _("Look at, sort and edit your photos and videos")),
+            "music": (_("Music"), _("Internet radio, your own music and music on your network")),
+            "camera": ("Camera Studio", _("Take photos, videos and timelapses with your camera")),
+            "pilab": ("Pi Lab", _("Look at and try out the GPIO pins, with example code")),
+            "assistant": ("Pit Crew", _("Ask questions and let an assistant work with your files")),
+            "web": (_("Web"), "Chromium"), "mail": (_("Mail"), "Geary"), "calendar": (_("Calendar"), "GNOME Calendar"),
+            "media": (_("Media"), "VLC"), "text": (_("Text editor"), "Mousepad"),
+            "code": (_("Code"), "Visual Studio Code" if "code" in self._there and not DEMO else "Geany"),
+        }
+        return [{"key": key, "name": words[key][0], "hint": words[key][1], "on": key not in self._without}
+                for key, packages in APPS if self._there & set(packages)]
+
+    apps = Property("QVariantList", _apps, notify=changed)
+
+    @Slot(str)
+    def toggleApp(self, key):
+        self._without ^= {key}
+        self.changed.emit()
+
     # -- finishing ------------------------------------------------------------------
     @Slot(str, str, str, str)
     def finish(self, full, user, password, pi):
@@ -444,6 +482,9 @@ class Setup(QObject):
             steps.append((_("Setting the Wi-Fi country…"), ["wifi-country", c["country"]], None))
         if pi and pi != host_name():      # before the account: after that the helper refuses everything
             steps.append((_("Setting the name of the Pi…"), ["hostname", pi], None))
+        gone = [p for key, packages in APPS if key in self._without for p in packages if p in self._there]
+        if gone:                          # the same: only while nobody can log in
+            steps.append((_("Removing the apps you left out…"), ["remove-apps", *gone], None))
         steps.append((_("Making your account…"), ["user", user, full.strip(), c["theme"], self._look.textChoice,
                                                  "high" if self._look.highContrast else "normal"], password + "\n"))
         self._run_steps(steps)
@@ -533,7 +574,7 @@ def greeter_module_error():
 def start_step():
     if DEMO and "--step" in sys.argv[:-1]:
         try:
-            return max(0, min(4, int(sys.argv[sys.argv.index("--step") + 1])))
+            return max(0, min(5, int(sys.argv[sys.argv.index("--step") + 1])))
         except ValueError:
             pass
     return 0

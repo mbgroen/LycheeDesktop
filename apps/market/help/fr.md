@@ -11,8 +11,10 @@ Cliquez sur une appli pour en savoir plus, puis sur **Installer**. **Ouvrir** la
 En haut des **Recommandées** se trouve l’**Application de la semaine** : une autre chaque semaine. Le bouton d’une carte installe ou ouvre une appli directement.
 
 ## Supprimer une appli
-<!-- pages: installed -->
+<!-- pages: installed lychee -->
 Sous **Installées** se trouvent les applis ajoutées avec la Boutique, y compris celles d’un fichier. Ouvrez-en une, cliquez sur **Supprimer**, puis sur **Vraiment supprimer ?** pour confirmer. Chacune indique d’où elle vient : une source de logiciels, comme Debian ou Raspberry Pi, ou un fichier.
+
+Sous **De Lychee** se trouvent les applis de Lychee Desktop dont vous pouvez vous passer : Photos, Musique, Camera Studio, Pi Lab et Pit Crew. Si vous en avez supprimé une, ou l’avez désactivée lors de la configuration, réinstallez-la ici. Il faut pour cela une connexion Internet. Vos fichiers restent.
 
 ## Installer un paquet depuis un fichier
 <!-- pages: file -->
