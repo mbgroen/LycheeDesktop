@@ -11,7 +11,6 @@ import json
 import shutil
 import subprocess
 import sys
-import threading
 import time
 from pathlib import Path
 
@@ -27,7 +26,6 @@ from PySide6.QtMultimedia import (QCamera, QCameraDevice, QMediaCaptureSession, 
                                   QVideoFrameFormat)
 
 import controls   # noqa: E402
-import ejected   # noqa: E402
 import pi_camera   # noqa: E402
 from recorder import Recorder   # noqa: E402
 
@@ -149,7 +147,6 @@ class Studio(QObject):
     saved = Signal(str)            # what to say
     failed = Signal(str)
     closeNow = Signal()
-    _searched = Signal(str)        # from the thread: "", or what went wrong
 
     def __init__(self, source=Source):
         super().__init__()
@@ -162,9 +159,6 @@ class Studio(QObject):
         self._devices = QMediaDevices(self)
         self._devices.videoInputsChanged.connect(self.refresh)
         self._devices.audioInputsChanged.connect(self.changed)
-
-        self._searched.connect(self._after_search)
-        self._searching = False
 
         self._cameras, self._controls = [], []
         self._camera, self._size, self._problem = "", (0, 0), False
@@ -258,31 +252,6 @@ class Studio(QObject):
     def again(self):
         """Try again a camera that another program used."""
         self._start(next((c for c in self._cameras if c["id"] == self._camera), None))
-
-    @Slot()
-    def search(self):
-        """A USB camera is not seen: turn the empty USB ports off and on, as if it was plugged in again."""
-        if self._searching:
-            return
-        self._searching = True
-        self.changed.emit()
-
-        def work():
-            try:
-                ports = ejected.empty_ports()
-                self._searched.emit(ejected.turn_off_and_on(*ports) if ports else "gone")
-            except Exception:                # never leave the window waiting
-                self._searched.emit("gone")
-        threading.Thread(target=work, daemon=True).start()
-
-    def _after_search(self, problem):
-        """Something came back: a camera needs a moment more before it is in the list."""
-        def ready():
-            self._searching = False
-            self.refresh()
-            if not self._cameras:
-                self.failed.emit(_("No USB camera found. Check the plug, or try another USB port."))
-        QTimer.singleShot(0 if problem or self._cameras else 3000, self, ready)
 
     @Slot(str)
     def chooseCamera(self, camera_id):
@@ -599,7 +568,6 @@ class Studio(QObject):
 
     cameras = Property("QVariantList", lambda self: [{"value": c["id"], "label": c["name"]} for c in self._cameras], notify=changed)
     camera = Property(str, lambda self: self._camera, notify=changed)
-    searching = Property(bool, lambda self: self._searching, notify=changed)
     problem = Property(bool, lambda self: self._problem, notify=changed)
     sizes = Property("QVariantList", _size_options, notify=changed)
     size = Property(str, lambda self: "{}x{}".format(*self._size), notify=changed)
