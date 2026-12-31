@@ -83,5 +83,17 @@
   "Password": "Lösenord",
   "Password again": "Lösenord igen",
   "Opens with its password": "Öppnas med sitt lösenord",
-  "Open…": "Öppna…"
+  "Open…": "Öppna…",
+  "The image is written and compared. You can eject the drive.": "Avbilden är skriven och jämförd. Du kan mata ut disken.",
+  "Choose an image": "Välj en avbild",
+  "Write an image…": "Skriv en avbild…",
+  "Do not take the drive out.": "Ta inte ut disken.",
+  "An image is a copy of a whole card, such as a system for a Raspberry Pi. It takes the place of everything on the drive.": "En avbild är en kopia av ett helt kort, till exempel ett system för en Raspberry Pi. Den ersätter allt på disken.",
+  "You are asked for your password.": "Du blir ombedd att ange ditt lösenord.",
+  "Writing…": "Skriver…",
+  "Comparing the drive with the image…": "Disken jämförs med avbilden…",
+  "Looking at the file…": "Filen undersöks…",
+  "Waiting for your password…": "Väntar på ditt lösenord…",
+  "Stop": "Stoppa",
+  "Erase and write": "Radera och skriv"
 }

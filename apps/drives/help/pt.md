@@ -38,6 +38,14 @@ Ao ligar a unidade, escolha **Abrir…** e escreva a palavra-passe. **Bloquear**
 - Uma unidade destas usa ext4 e só abre em Linux, como neste Pi, não no Windows nem num Mac.
 - Abrir precisa de até 1 GB de memória. Num Pi com pouca memória pode falhar com uma unidade criada num Pi maior.
 
+## Escrever uma imagem num cartão
+**Escrever uma imagem…** põe uma imagem num cartão ou numa pen, por exemplo um sistema para Raspberry Pi que transferiu. **Isto apaga tudo na unidade inteira**. A app Unidades vê primeiro se o ficheiro está bom e se cabe, e só depois pergunta. Escreve a sua palavra-passe e, depois da escrita, tudo é lido de novo e comparado.
+
+Se parar a meio, a unidade não pode ser usada até escrever de novo uma imagem ou a formatar.
+
+- Funciona com .img e .iso, também comprimidos como .xz, .zst, .gz, .bz2 ou .zip.
+- Quer definir antes um nome, uma palavra-passe ou o Wi-Fi? O Raspberry Pi Imager faz isso.
+
 ## A saúde de um disco
 Muitos discos vigiam-se a si próprios (SMART). Quando um disco informa algo, vê-o em **Detalhes**, em **Estado de saúde**. Se disser que pode avariar em breve, isso aparece em cima: copie já os ficheiros para outro disco, por exemplo com a aplicação Cópia de segurança. Pens, cartões de memória e algumas caixas USB não informam nada; então essa linha não existe.
 

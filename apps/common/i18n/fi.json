@@ -69,5 +69,12 @@
   "Readability": "Luettavuus",
   "Show the password": "Näytä salasana",
   "That password is not right.": "Salasana ei ole oikein.",
-  "Use a password of at least 8 characters.": "Käytä vähintään 8 merkin salasanaa."
+  "Use a password of at least 8 characters.": "Käytä vähintään 8 merkin salasanaa.",
+  "The file could not be opened.": "Tiedostoa ei voitu avata.",
+  "This file is not an image of a card or a drive.": "Tämä tiedosto ei ole kortin tai aseman levykuva.",
+  "The file is damaged, or it changed meanwhile. Download it again.": "Tiedosto on vaurioitunut tai muuttunut sillä välin. Lataa se uudelleen.",
+  "The image is bigger than this drive.": "Levykuva on suurempi kuin tämä asema.",
+  "The image is on this drive itself. Copy it to another place first.": "Levykuva on tällä samalla asemalla. Kopioi se ensin muualle.",
+  "Stopped. The drive cannot be used now: write the image again, or format it.": "Pysäytetty. Asemaa ei voi nyt käyttää: kirjoita levykuva uudelleen tai alusta asema.",
+  "The drive does not keep what is written to it. It is probably worn out: use another one.": "Asema ei säilytä sille kirjoitettua. Se on luultavasti kulunut loppuun: käytä toista."
 }

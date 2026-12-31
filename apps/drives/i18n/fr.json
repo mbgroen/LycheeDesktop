@@ -83,5 +83,17 @@
   "Password": "Mot de passe",
   "Password again": "Mot de passe, encore",
   "Opens with its password": "S'ouvre avec son mot de passe",
-  "Open…": "Ouvrir…"
+  "Open…": "Ouvrir…",
+  "The image is written and compared. You can eject the drive.": "L'image est écrite et comparée. Vous pouvez éjecter le lecteur.",
+  "Choose an image": "Choisir une image",
+  "Write an image…": "Écrire une image…",
+  "Do not take the drive out.": "Ne retirez pas le lecteur.",
+  "An image is a copy of a whole card, such as a system for a Raspberry Pi. It takes the place of everything on the drive.": "Une image est la copie d'une carte entière, par exemple un système pour un Raspberry Pi. Elle remplace tout ce qui est sur le lecteur.",
+  "You are asked for your password.": "Votre mot de passe vous sera demandé.",
+  "Writing…": "Écriture…",
+  "Comparing the drive with the image…": "Comparaison du lecteur avec l'image…",
+  "Looking at the file…": "Examen du fichier…",
+  "Waiting for your password…": "En attente de votre mot de passe…",
+  "Stop": "Arrêter",
+  "Erase and write": "Effacer et écrire"
 }

@@ -104,5 +104,12 @@ def drive_problem(code, text=""):
         "readonly": _("This drive cannot be written to. Some memory cards have a lock switch."),
         "password": _("That password is not right."),
         "weak": _("Use a password of at least 8 characters."),
+        "nofile": _("The file could not be opened."),
+        "notimage": _("This file is not an image of a card or a drive."),
+        "damaged": _("The file is damaged, or it changed meanwhile. Download it again."),
+        "toobig": _("The image is bigger than this drive."),
+        "ondrive": _("The image is on this drive itself. Copy it to another place first."),
+        "stopped": _("Stopped. The drive cannot be used now: write the image again, or format it."),
+        "unequal": _("The drive does not keep what is written to it. It is probably worn out: use another one."),
         "denied": _("You have no permission to do this."),
     }.get(code) or _("That did not work: %s") % text

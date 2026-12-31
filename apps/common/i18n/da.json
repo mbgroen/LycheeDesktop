@@ -69,5 +69,12 @@
   "Readability": "Læsbarhed",
   "Show the password": "Vis adgangskoden",
   "That password is not right.": "Adgangskoden er ikke rigtig.",
-  "Use a password of at least 8 characters.": "Brug en adgangskode på mindst 8 tegn."
+  "Use a password of at least 8 characters.": "Brug en adgangskode på mindst 8 tegn.",
+  "The file could not be opened.": "Filen kunne ikke åbnes.",
+  "This file is not an image of a card or a drive.": "Denne fil er ikke et image af et kort eller et drev.",
+  "The file is damaged, or it changed meanwhile. Download it again.": "Filen er beskadiget eller er ændret imens. Hent den igen.",
+  "The image is bigger than this drive.": "Imaget er større end dette drev.",
+  "The image is on this drive itself. Copy it to another place first.": "Imaget ligger på selve dette drev. Kopiér det først til et andet sted.",
+  "Stopped. The drive cannot be used now: write the image again, or format it.": "Stoppet. Drevet kan ikke bruges nu: Skriv imaget igen, eller formater det.",
+  "The drive does not keep what is written to it. It is probably worn out: use another one.": "Drevet beholder ikke det, der skrives på det. Det er nok slidt op: Brug et andet."
 }

@@ -13,6 +13,8 @@ SettingsPage {
     readonly property bool working: drives.busy.id !== undefined
     readonly property string doing: mine && drives.busy.id === disk.id ? drives.busy.what : ""
     property bool formatting: false      // the form is open
+    readonly property bool imaging: mine && drives.image.id === disk.id      // an image is chosen for this drive
+    readonly property bool asking: formatting || imaging
     property string fstype: "exfat"
     property string renaming: ""         // the partition whose name is being changed
     property bool encrypting: false      // the new file system gets a password
@@ -24,6 +26,11 @@ SettingsPage {
     // One thing on it: its name and room are at the top, so it needs no line of its own
     readonly property bool single: main.length === 1 && !main[0].locked && main[0].fstype !== ""
     readonly property var only: single ? main[0] : ({ name: "", path: "" })
+
+    readonly property string onIt: {
+        const on = disk.parts.map(p => p.name + " (" + p.size + ")").join(", ");
+        return on ? qsTr("On it now: %1.").arg(on) + " " : "";
+    }
 
     // Another drive, also one that takes the place of this one: nothing stays open
     readonly property string which: disk.device + disk.id
@@ -87,7 +94,7 @@ SettingsPage {
             width: parent.width
             spacing: 8
             opacity: page.working ? 0.5 : 1
-            readonly property bool forOne: page.single && !page.formatting && page.renaming === "" && page.only.path !== ""
+            readonly property bool forOne: page.single && !page.asking && page.renaming === "" && page.only.path !== ""
             Btn {
                 objectName: "open"
                 visible: buttons.forOne
@@ -115,14 +122,24 @@ SettingsPage {
             Btn {
                 id: checkButton
                 objectName: "check"
-                visible: !page.formatting && page.disk.parts.some(p => p.path !== "")
+                visible: !page.asking && page.disk.parts.some(p => p.path !== "")
                 label: qsTr("Check")
                 onClicked: if (!page.working) { page.renaming = ""; page.unlocking = ""; page.repairing = ""; drives.check(page.disk.id); }
             }
             Btn {
+                id: imageButton
+                objectName: "image"
+                visible: !page.disk.readOnly && !page.asking && page.disk.internal !== true
+                label: qsTr("Write an image…")
+                onClicked: if (!page.working) {
+                    page.renaming = ""; page.unlocking = ""; page.repairing = "";
+                    drives.chooseImage(page.disk.id);
+                }
+            }
+            Btn {
                 id: formatButton
                 objectName: "format"
-                visible: !page.disk.readOnly && !page.formatting && drives.formats.length > 0
+                visible: !page.disk.readOnly && !page.asking && drives.formats.length > 0
                 label: qsTr("Format…")
                 onClicked: if (!page.working) {
                     page.renaming = "";
@@ -141,6 +158,7 @@ SettingsPage {
     Small {
         topPadding: 6; bottomPadding: 12
         text: page.doing === "format" ? qsTr("Formatting…")
+            : page.doing === "write" ? qsTr("Do not take the drive out.")
             : page.doing === "check" ? qsTr("Checking… The drive is closed for a moment, and nothing on it changes. A large drive can take many minutes.")
             : page.doing === "unlock" ? qsTr("Opening the drive… This takes a few seconds.")
             : page.doing === "repair" ? qsTr("Repairing… Do not take the drive out.")
@@ -151,9 +169,81 @@ SettingsPage {
             : qsTr("This disk is built in or in use by the system, so here you can only look at it.")
     }
 
+    // ---- an image: first the file is looked at, then the question, then writing -----
+    Item {
+        visible: page.doing === "read" || page.imaging
+        width: parent.width
+        height: visible ? imageForm.implicitHeight + 46 : 0
+        Rectangle {
+            width: parent.width
+            height: imageForm.implicitHeight + 32
+            radius: theme.radiusCard
+            color: theme.subtle
+            border.color: theme.line
+            Column {
+                id: imageForm
+                x: 16; y: 16
+                width: parent.width - 32
+                spacing: 12
+                readonly property bool moving: page.doing === "read" || page.doing === "write"
+                readonly property real part: drives.progress.part ?? 0
+                function close() { drives.forgetImage(); imageButton.forceActiveFocus(); }
+                Keys.onEscapePressed: if (!page.working) close()
+                Text {
+                    objectName: "imageName"
+                    visible: page.imaging
+                    width: parent.width; wrapMode: Text.WrapAnywhere
+                    text: page.imaging ? drives.image.name + " (" + drives.image.size + ")" : ""
+                    font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.ink
+                    Accessible.role: Accessible.StaticText
+                    Accessible.name: text
+                }
+                Small { visible: page.imaging && !imageForm.moving; text: qsTr("An image is a copy of a whole card, such as a system for a Raspberry Pi. It takes the place of everything on the drive.") }
+                Text {
+                    visible: page.imaging && !imageForm.moving
+                    width: parent.width; wrapMode: Text.WordWrap
+                    text: qsTr("Erase %1?").arg(page.disk.full + " (" + page.disk.size + ")")
+                    font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.ink
+                    Accessible.role: Accessible.StaticText
+                    Accessible.name: text
+                }
+                Small {
+                    visible: page.imaging && !imageForm.moving
+                    text: page.onIt + qsTr("Everything on this drive is lost and cannot be brought back.") + " " + qsTr("You are asked for your password.")
+                }
+                Text {
+                    objectName: "step"
+                    visible: imageForm.moving
+                    text: (drives.progress.step === "write" ? qsTr("Writing…")
+                         : drives.progress.step === "compare" ? qsTr("Comparing the drive with the image…")
+                         : page.doing === "read" ? qsTr("Looking at the file…") : qsTr("Waiting for your password…"))
+                         + (imageForm.part > 0 ? " " + Math.floor(imageForm.part * 100) + " %" : "")
+                    width: parent.width; wrapMode: Text.WordWrap
+                    font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.ink
+                    Accessible.role: Accessible.StaticText
+                    Accessible.name: text
+                }
+                ProgressBar { visible: imageForm.moving; width: parent.width; value: imageForm.part }
+                Row {
+                    anchors.right: parent.right
+                    spacing: 8
+                    Btn { objectName: "stop"; visible: imageForm.moving; label: qsTr("Stop"); onClicked: drives.stop() }
+                    Btn { objectName: "noImage"; visible: !imageForm.moving; label: qsTr("Cancel"); onClicked: if (!page.working) imageForm.close() }
+                    Btn {
+                        objectName: "yesImage"
+                        visible: !imageForm.moving
+                        primary: true
+                        label: qsTr("Erase and write")
+                        onClicked: if (!page.working) drives.writeImage(page.disk.id)
+                    }
+                }
+            }
+        }
+    }
+
     // ---- what the check found ------------------------------------------------------
     Item {
-        visible: page.found.length > 0 && !page.formatting
+        visible: page.found.length > 0 && !page.asking
         width: parent.width
         height: visible ? results.implicitHeight + 46 : 0
         Rectangle {
@@ -371,10 +461,7 @@ SettingsPage {
                     Accessible.name: text
                 }
                 Small {
-                    text: {
-                        const on = page.disk.parts.map(p => p.name + " (" + p.size + ")").join(", ");
-                        return (on ? qsTr("On it now: %1.").arg(on) + " " : "") + qsTr("Everything on this drive is lost and cannot be brought back.");
-                    }
+                    text: page.onIt + qsTr("Everything on this drive is lost and cannot be brought back.")
                 }
                 Row {
                     anchors.right: parent.right
@@ -445,7 +532,7 @@ SettingsPage {
             }
             Row {
                 id: tools
-                visible: !page.single && !row.naming && !row.opening && !page.formatting && row.part.path !== ""
+                visible: !page.single && !row.naming && !row.opening && !page.asking && row.part.path !== ""
                 width: visible ? implicitWidth : 0
                 anchors.right: parent.right
                 y: row.middle(this)
