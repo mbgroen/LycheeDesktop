@@ -89,8 +89,7 @@ class Engine:
             raise EngineError("no-bubblewrap")
         for name in ("config", "data", "state"):
             os.makedirs(os.path.join(self.state, name), mode=0o700, exist_ok=True)
-        with open(os.path.join(self.state, "config", "config.yaml"), "w") as file:
-            file.write(SETTINGS)
+        self._settle_in(os.path.join(self.state, "config", "config.yaml"))
         self._closing = False
         self.sockets = tempfile.mkdtemp(prefix="lychee-assistant-",
                                         dir=os.environ.get("XDG_RUNTIME_DIR"))
@@ -109,6 +108,19 @@ class Engine:
         except BaseException:
             self.stop()
             raise
+
+    @staticmethod
+    def _settle_in(path):
+        """goose's settings; left alone when they are right, since another Pit Crew (the window and
+        the terminal) may be reading them."""
+        try:
+            with open(path) as file:
+                if file.read() == SETTINGS:
+                    return
+        except OSError:
+            pass
+        with open(path, "w") as file:
+            file.write(SETTINGS)
 
     def _environment(self):
         name = PROVIDERS[self.provider]["goose"]

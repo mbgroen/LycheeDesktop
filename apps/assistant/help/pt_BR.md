@@ -44,3 +44,9 @@ Se ela precisar do Node, o Pit Crew o instala com um clique. Alguns arquivos sã
 Uma extensão é um programa de outra pessoa, por isso fica isolada. Ela só vê as pastas que você escolhe e só usa a rede se você permitir. As chaves dela ficam no chaveiro. O Pit Crew pergunta antes de usar uma extensão; **Permitir isto sempre nesta conversa** vale então para uma só coisa que a extensão sabe fazer, não para todas.
 
 Uma extensão com um endereço web funciona no computador de outra pessoa, e o que o Pit Crew pede vai para lá. Por isso, adicione apenas uma extensão em que você confia.
+
+## No terminal
+<!-- pages: terminal -->
+O Pit Crew também funciona em um terminal, e a partir de outro computador por SSH: digite `pitcrew`. As conversas, o modelo e as extensões são os mesmos da janela. `pitcrew -c` continua sua última conversa, e `pitcrew "sua pergunta"` já pergunta algo. Embaixo estão as teclas que você pode usar.
+
+Quando o Pit Crew pedir permissão, pressione **1** para permitir, **2** para permitir sempre nesta conversa ou **3** para recusar. Por SSH o chaveiro pode estar bloqueado: digite então a senha dele, normalmente a mesma com que você entra. As extensões são adicionadas na janela.

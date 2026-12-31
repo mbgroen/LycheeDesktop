@@ -44,3 +44,9 @@ Trenger den Node, installerer Pit Crew det med ett klikk. Noen filer er bare for
 En utvidelse er et program fra noen andre, så den er skjermet. Den ser bare mappene du velger, og bruker bare nettverket når du tillater det. Nøklene dens er i nøkkelringen. Pit Crew spør før det bruker en utvidelse; **Tillat alltid dette i denne samtalen** gjelder da for én ting utvidelsen kan, ikke for alle.
 
 En utvidelse med en nettadresse kjører på datamaskinen til noen andre, og det Pit Crew spør om, går dit. Legg derfor bare til en utvidelse du stoler på.
+
+## I terminalen
+<!-- pages: terminal -->
+Pit Crew virker også i en terminal, og fra en annen datamaskin over SSH: skriv `pitcrew`. Samtalene, modellen og utvidelsene er de samme som i vinduet. `pitcrew -c` fortsetter den siste samtalen, og `pitcrew "spørsmålet ditt"` spør om noe med en gang. Nederst står tastene du kan bruke.
+
+Når Pit Crew ber om tillatelse, trykker du **1** for å tillate, **2** for alltid å tillate det i denne samtalen eller **3** for å avslå. Over SSH kan nøkkelringen være låst: skriv da passordet til den, som regel det du logger inn med. Du legger til utvidelser i vinduet.

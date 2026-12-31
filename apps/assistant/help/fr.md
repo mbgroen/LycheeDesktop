@@ -44,3 +44,9 @@ Si elle a besoin de Node, Pit Crew l'installe en un clic. Certains fichiers sont
 Une extension est un programme de quelqu'un d'autre, elle est donc isolée. Elle ne voit que les dossiers que vous choisissez et n'utilise le réseau que si vous l'autorisez. Ses clés sont dans le trousseau. Pit Crew demande avant d'utiliser une extension ; **Toujours autoriser ceci dans cette conversation** vaut alors pour une seule chose que l'extension sait faire, pas pour toutes.
 
 Une extension avec une adresse web fonctionne sur l'ordinateur de quelqu'un d'autre, et ce que demande Pit Crew y est envoyé. N'ajoutez donc qu'une extension en laquelle vous avez confiance.
+
+## Dans le terminal
+<!-- pages: terminal -->
+Pit Crew fonctionne aussi dans un terminal, et depuis un autre ordinateur par SSH : tapez `pitcrew`. Les conversations, le modèle et les extensions sont les mêmes que dans la fenêtre. `pitcrew -c` continue votre dernière conversation, et `pitcrew "votre question"` pose tout de suite une question. Les touches utilisables sont affichées en bas.
+
+Quand Pit Crew demande la permission, appuyez sur **1** pour autoriser, **2** pour toujours autoriser dans cette conversation ou **3** pour refuser. Par SSH, le trousseau peut être verrouillé : tapez alors son mot de passe, en général celui de votre session. Les extensions s'ajoutent dans la fenêtre.

@@ -180,6 +180,9 @@ for app in $own_apps; do
     install -D -m 644 "$src/apps/$app/$app.svg" "$share/apps/market/own/$app.svg"
     split "$work/app-$app" "apps/$app"
 done
+# Pit Crew in the terminal
+install -D -m 755 "$src/apps/assistant/pitcrew" "$work/app-assistant/usr/bin/pitcrew"
+rm -f "$work/app-assistant/usr/share/lychee/apps/assistant/pitcrew"
 install -D -m 644 "$root/usr/share/doc/lychee-desktop/copyright" "$pi/usr/share/doc/lychee-pi/copyright"
 
 # Nobody but root may change what is installed

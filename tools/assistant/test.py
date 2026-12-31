@@ -560,6 +560,7 @@ def network():
 
 
 def keys():
+    from gi.repository import GLib
     from keys import Keys, KeyringError
     if os.environ.get("KEYRING") == "none":
         try:
@@ -575,6 +576,17 @@ def keys():
     check("a key comes back, each provider its own", (Keys().get("openai"), ring.get("anthropic")) == (KEY, "other-ü"))
     ring.set("openai", KEY + "2")
     check("a new key takes the place of the old one", ring.get("openai") == KEY + "2")
+    ring._call("/org/freedesktop/secrets", "Service", "Lock", GLib.Variant("(ao)", ([ring._place()],)))
+    far = Keys(window=False)
+    begin, got = time.time(), []
+    for work in (lambda: far.get("openai"), lambda: far.set("openai", "x")):
+        try:
+            got.append(work())
+        except KeyringError as error:
+            got.append(str(error))
+    check("without a window a locked keyring says so at once", got == ["locked", "locked"] and time.time() - begin < 3, (got, time.time() - begin))
+    check("a wrong password does not open it", far.unlock("wrong") is False)
+    check("the right one does, for the window too", far.unlock("test") is True and Keys().get("openai") == KEY + "2")
     ring.remove("openai")
     check("a removed key is gone, the other stays", (ring.get("openai"), ring.get("anthropic")) == (None, "other-ü"))
     found = outside(f"grep -raF -e other-ü -e {KEY} {HOME} | head -3").stdout

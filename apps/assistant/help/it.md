@@ -44,3 +44,9 @@ Se serve Node, Pit Crew lo installa con un clic. Alcuni file sono solo per Mac o
 Un'estensione è un programma di qualcun altro, perciò è isolata. Vede solo le cartelle che scegli e usa la rete solo se lo permetti. Le sue chiavi sono nel portachiavi. Pit Crew chiede prima di usare un'estensione; **Consenti sempre in questa conversazione** vale allora per una sola cosa che l'estensione sa fare, non per tutte.
 
 Un'estensione con un indirizzo web funziona sul computer di qualcun altro, e ciò che Pit Crew chiede va lì. Aggiungi quindi solo un'estensione di cui ti fidi.
+
+## Nel terminale
+<!-- pages: terminal -->
+Pit Crew funziona anche in un terminale, e da un altro computer tramite SSH: scrivi `pitcrew`. Le conversazioni, il modello e le estensioni sono gli stessi della finestra. `pitcrew -c` continua la tua ultima conversazione, e `pitcrew "la tua domanda"` chiede subito qualcosa. In basso ci sono i tasti che puoi usare.
+
+Quando Pit Crew chiede il permesso, premi **1** per consentire, **2** per consentire sempre in questa conversazione o **3** per rifiutare. Tramite SSH il portachiavi può essere bloccato: scrivi allora la sua password, di solito quella con cui accedi. Le estensioni si aggiungono nella finestra.

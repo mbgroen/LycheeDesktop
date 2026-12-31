@@ -18,6 +18,7 @@ import model   # noqa: E402
 import bundles   # noqa: E402
 import pretend   # noqa: E402
 from pretend import assistant   # noqa: E402
+from engine import Engine, EngineError   # noqa: E402
 from PySide6.QtCore import QCoreApplication, QEvent, QPointF, Qt   # noqa: E402
 from PySide6.QtGui import QKeyEvent, QMouseEvent   # noqa: E402
 
@@ -402,10 +403,10 @@ def walk(app, engine):
         try:
             free.ask(chat, "Good day")
             got = "answered"
-        except assistant.EngineError:
+        except EngineError:
             got = "refused"
         check("a model that costs money is not let through", got == "refused" and not any(b for _, _, b in model.seen[before:]), got)
-        crew._folder_chosen(str(Path.home()))
+        crew.useFolder(str(Path.home()))
         check("not the whole home folder", "home folder" in said[-1], said[-1])
         crew.openLink("file:///etc/passwd")
         crew.openLink("https://example.com/")
@@ -525,7 +526,7 @@ if part.startswith("look"):
 else:
     assistant.Keys = pretend.Keys
 
-    class Real(assistant.Engine):
+    class Real(Engine):
         def __init__(self, *args, **more):
             super().__init__(*args, goose=goose, **more)
     assistant.Crew.engine_class, assistant.Crew.url = Real, model.start()
