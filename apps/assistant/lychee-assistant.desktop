@@ -42,7 +42,8 @@ Comment[sk]=Pýtajte sa a nechajte asistenta pracovať s vašimi súbormi
 Comment[el]=Κάντε ερωτήσεις και αφήστε έναν βοηθό να δουλέψει με τα αρχεία σας
 # Only in the menu where goose, its engine, is installed (the package lychee-goose)
 TryExec=/usr/lib/lychee-goose/goose
-Exec=python3 @DIR@/assistant.py
+Exec=python3 @DIR@/assistant.py %f
+MimeType=application/x-mcpb;
 Icon=@DIR@/assistant.svg
 Categories=Utility;
 Keywords=ai;assistant;chat;question;help;agent;

@@ -1,11 +1,12 @@
 """Uses the window of Pit Crew with a pretend mouse and keyboard; run by tools/assistant-window-test.sh.
 
-    python3 window.py <lychee folder> <folder for the pictures> <goose> talk|faults|flow|extensions|look-<name>
+    python3 window.py <lychee folder> <folder for the pictures> <goose> talk|faults|flow|extensions|file|look-<name>
 
-talk, faults, flow and extensions: the real goose with a pretend model; look-…: pretend data, only pictures."""
+talk, faults, flow, extensions and file: the real goose with a pretend model; look-…: pretend data, only pictures."""
 import json
 import os
 import sys
+import threading
 import time
 import traceback
 from pathlib import Path
@@ -14,6 +15,7 @@ code, out, goose, part = sys.argv[1:5]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.argv = ["pretend.py", code, "key"]
 import model   # noqa: E402
+import bundles   # noqa: E402
 import pretend   # noqa: E402
 from pretend import assistant   # noqa: E402
 from PySide6.QtCore import QCoreApplication, QEvent, QPointF, Qt   # noqa: E402
@@ -93,14 +95,17 @@ def walk(app, engine):
     idle()
     if part.startswith("look"):
         name = part[5:]
-        for show in ("chat", "ask", "setup", "key", "extensions", "adding", "extension", "extension-end"):
+        for show in ("chat", "ask", "setup", "key", "extensions", "adding", "extension", "extension-end", "file"):
             pretend.show = show
-            if show in ("extensions", "adding", "extension", "extension-end"):
+            if show in ("extensions", "adding", "extension", "extension-end", "file"):
                 win.setProperty("chosen", "extensions")
                 if show == "adding":
                     click("add")
                 elif show == "extension":
                     crew.addons.edit("recipes")
+                elif show == "file":
+                    pretend.open_file(crew)
+                    pump()
                 elif show == "extension-end":
                     items("extensions")[0].setProperty("contentY", items("extensions")[0].property("contentHeight") - items("extensions")[0].height())
             elif show in ("chat", "ask"):
@@ -144,6 +149,129 @@ def walk(app, engine):
               f"longest wait {gaps[-1] * 1000:.0f} ms, 99 of 100 under {gaps[len(gaps) * 99 // 100] * 1000:.0f} ms")
         check("a long answer comes in fluidly", len(rows()) > 12 and gaps[-1] < 0.15, gaps[-5:])
         check("and its end is in sight", items("rows")[0].property("atYEnd"))
+        return
+
+    if part == "file":           # an extension file (.mcpb)
+        page, addons, where = lambda: items("extensions")[0], crew.addons, Path.home() / "Downloads"   # noqa: E731
+        where.mkdir()
+        path, store = where / "pretend.mcpb", Path.home() / ".config/lychee/assistant-extensions.json"
+        there = lambda: sorted(p.name for p in (Path(assistant.state_folder()) / "bundles").glob("*"))   # noqa: E731
+        entry = lambda title: next(i for i in items("entry") if i.parentItem().property("label").startswith(title))   # noqa: E731
+
+        def reach(name, n=0):
+            items(name)[n].forceActiveFocus()
+            pump(0.1)
+            click(name, n)
+
+        def fill(title, text):
+            entry(title).forceActiveFocus()
+            key(K.Key_A, "\x01", Qt.KeyboardModifier.ControlModifier)
+            write(text)
+
+        # One Pit Crew at a time: a second one hands its file over
+        first, given = assistant.Only(), []
+        check("the first Pit Crew goes on", first.given("") is False and first.server)
+        first.listen(lambda *said: given.append(said))
+        second = threading.Thread(target=lambda: given.append(assistant.Only().given(str(path))))
+        second.start()
+        pump(5, lambda: len(given) == 2)
+        check("a second gives its file to the first", True in given and (str(path), "") in given, given)
+
+        click("extensionsRow")
+        path.write_text("no zip")
+        addons.openFile(str(path))
+        check("a broken file is refused", "cannot be read" in said[-1] and not addons.draft, said)
+        bundles.make(path, {"compatibility": {"platforms": ["darwin"]}})
+        addons.openFile(str(path))
+        check("one for a Mac says so", "only for macOS" in said[-1], said)
+        bundles.make(folder / "own.mcpb")
+        addons.openFile(str(folder / "own.mcpb"))
+        check("not one in the folder of Pit Crew", "could change it" in said[-1] and not addons.draft, said)
+        bundles.make(path)
+        win.setProperty("chosen", "")
+        addons.openFile(str(path))
+        pump()
+        check("a file opens on the page Extensions, with who made it", win.property("page") == "extensions" and "made by Somebody" in items("from")[0].property("text") and not there(), said)
+        check("its settings are filled in, but not the whole home folder", [entry(t).property("text") for t in ("Key", "Place", "Count")] == ["", "Garden", "5"] and not addons.draft["fields"][4]["paths"] and not items("folderRow"), addons.draft)
+        picture("file-new")
+        missing, done = assistant.addons.bundle.missing, Path.home() / "installed"
+        assistant.addons.bundle.missing = lambda about: "" if done.exists() else "nodejs"
+        bin = Path.home() / "bin"
+        bin.mkdir()
+        (bin / "sudo").write_text(f"#!/bin/sh\necho \"$@\" > {done}.new\nsleep 1\nmv {done}.new {done}\n")
+        (bin / "sudo").chmod(0o755)
+        os.environ["PATH"] = f"{bin}:{os.environ['PATH']}"
+        addons.changed.emit()
+        pump()
+        check("it tells that Node is needed", items("install") and "Node" in items("needs")[0].property("text"))
+        reach("install")
+        win.close()
+        pump(0.2)
+        check("the window stays while it installs", win.isVisible(), said)
+        idle()
+        check("Node is installed through the helper", "lychee-packages install nodejs" in done.read_text() and said[-1] == "Node is installed." and not items("install"), said)
+        assistant.addons.bundle.missing = missing
+        reach("check")
+        check("a setting that must be there is asked for", said[-1] == "Fill in Key first.", said)
+        fill("Key", "s3cret")
+        fill("Count", "50")
+        reach("check")
+        check("a number outside its range is refused", "Count" in said[-1] and "number" in said[-1], said)
+        fill("Count", "7")
+        reach("option")
+        (Path.home() / ".ssh").mkdir()
+        (Path.home() / ".ssh/key").write_text("k")
+        fill("Empty", "~/.ssh/key")
+        addons._for = ("setting", "where")
+        addons._chosen(str(where))
+        pump()
+        check("a folder chosen for a setting is one it may read", [i.property("title") for i in items("folderRow")] == ["~/Downloads"], addons.draft)
+        check("what was typed is still there", [entry(t).property("text") for t in ("Key", "Count", "Empty")] == ["s3cret", "7", "~/.ssh/key"], addons.draft)
+        addons.allow("network", False)          # passt is not on the test Pi
+        reach("check")
+        idle()
+        check("it is added", said[-1].endswith("Pretend file works.") and len(items("addon")) == 1, said)
+        one = json.loads(store.read_text())[0]
+        check("the key only in the keyring", pretend.Keys.kept.get("extension:pretendfile:token") == "s3cret" and "s3cret" not in store.read_text(), pretend.Keys.kept)
+        check("the typed file and the folder may be read, not more", one["folders"] == [{"path": str(where), "write": False}, {"path": str(Path.home() / ".ssh/key"), "write": False}], one)
+        check("its files are kept, once", there() == [one["bundle"]], there())
+        path.unlink()
+        click("extensionsRow")
+        send('CALL[pretendfile__variable {"name": "PLACE"}]END')
+        asked()
+        click("allow")
+        idle()
+        check("Pit Crew uses it, also without the file", any("VALUE Garden" in r["text"] for r in rows()), rows()[-3:])
+
+        bundles.make(path, {"version": "2.0.0", "author": {"name": "Other"}})
+        addons.openFile(str(path))
+        pump()
+        check("a newer one takes its place, and says whose", items("replaces") and "Somebody" in items("replaces")[0].property("text") and entry("Count").property("text") == "7", addons.draft)
+        picture("file-newer")
+        reach("separate")
+        check("or is another extension, without the settings and key", not items("replaces") and addons.draft["id"] == "" and entry("Count").property("text") == "5" and not addons.draft["fields"][0]["kept"], addons.draft)
+        addons.openFile(str(path))
+        pump()
+        reach("check")
+        idle()
+        pump(3, lambda: len(there()) == 1)
+        new = json.loads(store.read_text())
+        check("then there is still one, with its key and new files", len(new) == 1 and new[0]["bundle"] != one["bundle"] and there() == [new[0]["bundle"]] and said[-1].endswith("works."), (new, there(), said[-2:]))
+        bundles.make(path, {"version": "3"}, {"server/main.py": "import sys; sys.exit('It is broken')"})
+        addons.openFile(str(path))
+        idle()
+        items("check")[0].forceActiveFocus()
+        key(K.Key_Space, " ")              # the toast of the last one is over the button
+        idle()
+        check("a newer one that does not work leaves the old one alone", items("said") and "It is broken" in items("said")[0].property("text") and json.loads(store.read_text()) == new and there() == [new[0]["bundle"]], (there(), said[-1], crew.property("busy"), [i.property("text") for i in items("said")]))
+        reach("leave")
+        reach("addon")
+        check("changing it shows its settings, and the key only as kept", entry("Count").property("text") == "7" and entry("Key").property("text") == "" and addons.draft["fields"][0]["kept"], addons.draft)
+        reach("removeAddon")
+        click("yes")
+        idle()
+        pump(3, lambda: not there())
+        check("removing takes its key and files along", not there() and not items("addon") and list(pretend.Keys.kept) == ["openrouter"], (there(), pretend.Keys.kept))
         return
 
     if part == "extensions":

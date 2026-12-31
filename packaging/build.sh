@@ -122,7 +122,8 @@ done
 # Files (Nemo): how it looks and works in Lychee until you choose otherwise, and what opens folders and package files
 install -D -m 644 "$src/session/lychee-files.gschema.override" "$root/usr/share/glib-2.0/schemas/50_lychee-desktop.gschema.override"
 install -D -m 644 "$src/session/lychee-mimeapps.list" "$root/usr/share/applications/lychee-mimeapps.list"
-rm -f "$share/session/lychee-files.gschema.override" "$share/session/lychee-mimeapps.list"
+install -D -m 644 "$src/session/lychee-mime.xml" "$root/usr/share/mime/packages/lychee-desktop.xml"
+rm -f "$share/session/lychee-files.gschema.override" "$share/session/lychee-mimeapps.list" "$share/session/lychee-mime.xml"
 
 # Where updates come from, and the key they are signed with
 install -D -m 644 "$src/packaging/lychee.sources" "$root/etc/apt/sources.list.d/lychee.sources"

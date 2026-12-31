@@ -33,6 +33,12 @@ Laajennus antaa Pit Crew'lle jotain uutta, mitä se osaa. Napsauta **Lisää laa
 
 Kytkin ottaa sen käyttöön ja pois käytöstä. Napsauta laajennusta, kun haluat muuttaa sitä tai poistaa sen. Jotkin tarvitsevat ensin ohjelman: jos komento alkaa `npx`, asenna paketti `npm`.
 
+## Laajennustiedoston lisääminen
+<!-- pages: extensions -->
+Jotkin laajennukset ovat tiedosto, jonka nimi päättyy `.mcpb`. Kaksoisnapsauta sitä Tiedostoissa, tai napsauta **Lisää laajennus** ja sitten **Valitse tiedosto…**. Näet, kuka sanoo tehneensä sen ja mitä se osaa; kukaan ei ole tarkistanut sitä. Täytä asetukset ja napsauta **Tarkista ja lisää**. Saman laajennuksen uudempi tiedosto korvaa vanhan ja säilyttää asetuksesi.
+
+Jos se tarvitsee Noden, Pit Crew asentaa sen yhdellä napsautuksella. Jotkin tiedostot ovat vain Macille tai Windowsille; silloin Pit Crew kertoo sen. Jos asetus kysyy piilotettua tiedostoa, kuten SSH-avainta, kirjoita sen sijainti, esimerkiksi `~/.ssh/id_ed25519`: silloin laajennus saa lukea vain sen tiedoston.
+
 ## Mitä laajennus saa tehdä
 <!-- pages: extensions -->
 Laajennus on jonkun muun tekemä ohjelma, joten se on eristetty. Se näkee vain valitsemasi kansiot ja käyttää verkkoa vain, kun sallit sen. Sen avaimet ovat avainnipussa. Pit Crew kysyy, ennen kuin se käyttää laajennusta; **Salli tämä aina tässä keskustelussa** koskee silloin yhtä asiaa, jonka laajennus osaa, ei kaikkia.

@@ -16,7 +16,7 @@
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 ALL="desktop desktop-icons files terminal compass compass-search calendar quick-panel quick-computer quick-power settings-input keys themes dark high-contrast lock-screen login setup
-     market market-updates market-file market-sources pi-lab pi-lab-projects music backup backup-system drives drives-format drives-check drives-encrypt drives-image drives-partitions drives-ejected camera pit-crew pit-crew-setup pit-crew-extensions pit-crew-extension
+     market market-updates market-file market-sources pi-lab pi-lab-projects music backup backup-system drives drives-format drives-check drives-encrypt drives-image drives-partitions drives-ejected camera pit-crew pit-crew-setup pit-crew-extensions pit-crew-extension pit-crew-file
      settings settings-appearance settings-screens settings-theme-editor settings-power settings-notifications settings-sound settings-bluetooth settings-accessibility
      settings-region settings-defaults settings-boot settings-performance settings-advanced settings-network settings-wifi settings-vpn settings-accounts settings-firewall settings-access settings-printers settings-users
      help help-pictures"
@@ -102,6 +102,7 @@ app pit-crew 7 python3 -B $there/assistant/pretend.py $code ask
 app pit-crew-setup 6 python3 -B $there/assistant/pretend.py $code setup
 app pit-crew-extensions 6 python3 -B $there/assistant/pretend.py $code extensions
 app pit-crew-extension 6 python3 -B $there/assistant/pretend.py $code extension
+app pit-crew-file 6 python3 -B $there/assistant/pretend.py $code file
 app help 9 python3 -B $there/docs-settings.py $code help
 
 if wanted files; then            # not the real drives of this computer

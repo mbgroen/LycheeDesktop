@@ -8,9 +8,11 @@ the choices (~/.config/lychee/assistant.json), shows what happens and asks for p
 keys are only in the keyring (keys.py).
 """
 
+import contextlib
 import json
 import os
 import queue
+import socket
 import subprocess
 import sys
 import threading
@@ -21,7 +23,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))
 
 from gi.repository import GLib   # noqa: E402
-from PySide6.QtCore import (QAbstractListModel, QByteArray, QLocale, QModelIndex, QObject, Qt, QTimer,   # noqa: E402
+from PySide6.QtCore import (QAbstractListModel, QByteArray, QLocale, QModelIndex, QObject, QSocketNotifier, Qt, QTimer,   # noqa: E402
                             Property, Signal, Slot)
 from PySide6.QtGui import QColor, QGuiApplication, QPalette   # noqa: E402
 
@@ -355,6 +357,11 @@ class Crew(QObject):
 
     def free(self):
         self._busy = ""
+        self.changed.emit()
+
+    def hold(self, busy):
+        """Something that does not wait its turn, until free()."""
+        self._busy = busy
         self.changed.emit()
 
     def later(self, work):
@@ -726,7 +733,50 @@ def colour_links(app, theme):
     app.setPalette(palette)
 
 
+class Only:
+    """One Pit Crew at a time: two would overwrite each other's list of extensions. A second one
+    gives its file to the first, which comes to the front, and ends."""
+
+    def __init__(self):
+        self.path = os.path.join(os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}", "lychee-assistant.sock")
+        self.server = None
+
+    def given(self, file):
+        """True when another one runs; it has the file now."""
+        with contextlib.suppress(OSError), socket.socket(socket.AF_UNIX) as other:
+            other.settimeout(5)
+            other.connect(self.path)
+            other.sendall(json.dumps({"file": file, "token": os.environ.get("XDG_ACTIVATION_TOKEN", "")}).encode())
+            return True
+        with contextlib.suppress(OSError):
+            os.unlink(self.path)
+        with contextlib.suppress(OSError):              # without it, it works as an ordinary app
+            self.server = socket.socket(socket.AF_UNIX)
+            self.server.bind(self.path)
+            self.server.listen(4)
+        return False
+
+    def listen(self, opened):
+        self.notifier = QSocketNotifier(self.server.fileno(), QSocketNotifier.Type.Read)
+
+        def ask():
+            with contextlib.suppress(OSError, ValueError, AttributeError):
+                other, _where = self.server.accept()
+                with other:
+                    other.settimeout(1)
+                    said = b""
+                    while piece := other.recv(65536):
+                        said += piece
+                said = json.loads(said)
+                opened(str(said.get("file") or ""), str(said.get("token") or ""))
+        self.notifier.activated.connect(ask)
+
+
 def main(crew=None):
+    file = next((os.path.abspath(a) for a in sys.argv[1:] if not a.startswith("-")), "") if crew is None else ""
+    only = Only() if crew is None else None
+    if only and only.given(file):
+        return 0
     app = make_app("Pit Crew", "lychee-assistant", HERE / "assistant.svg")
     theme = Theme()
     colour_links(app, theme)
@@ -734,6 +784,22 @@ def main(crew=None):
     crew = crew or Crew()
     engine = load_window(app, HERE / "qml" / "Main.qml", {"theme": theme, "crew": crew})
     crew.start()
+    if engine and only:
+        window = engine.rootObjects()[0]
+
+        def opened(path, token):
+            if token:
+                os.environ["XDG_ACTIVATION_TOKEN"] = token        # Qt shows it to the desktop, that lets it come forward
+            window.show()
+            window.raise_()
+            window.requestActivate()
+            os.environ.pop("XDG_ACTIVATION_TOKEN", None)
+            if path:
+                crew.addons.openFile(path)
+        if only.server:
+            only.listen(opened)
+        if file:
+            crew.addons.openFile(file)
     code = run_app(app, engine)
     crew.close()
     return code
