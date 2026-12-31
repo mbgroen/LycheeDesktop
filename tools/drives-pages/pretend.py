@@ -1,7 +1,7 @@
 """Starts the app Drives with pretend disks: for the pictures in the documentation
 (tools/docs-shots.sh) and for tools/drives-pages-test.sh. Nothing real is touched.
 
-    python3 pretend.py <lychee folder> [device to show, such as /dev/sda [format|details|check|encrypt|locked]]
+    python3 pretend.py <lychee folder> [device to show, such as /dev/sda [format|details|check|encrypt|locked|image|writing]]
 """
 import json
 import sys
@@ -15,6 +15,7 @@ encrypt = "encrypt" in sys.argv[3:]  # to be made with a password
 locked = "locked" in sys.argv[3:]    # the drive is an encrypted one
 details = "details" in sys.argv[3:]
 checked = "check" in sys.argv[3:]    # after a check that found errors
+asked_for = sys.argv[3:]
 sys.argv = [code + "/apps/drives/drives.py"]     # its help is next to it
 import disks      # noqa: E402
 import drives     # noqa: E402
@@ -51,6 +52,7 @@ class Pretend:
     log = []
     states = {}          # what a check finds: {"/sda1": "errors"}; the others are good
     secret = "lychee123"     # opens the encrypted drives
+    pace = 0             # seconds for each step of writing an image
     mends = True         # repairing works
 
     def objects(self):
@@ -64,6 +66,19 @@ class Pretend:
 
     def can_encrypt(self):
         return True
+
+    def find(self, drive_id):
+        return next(d for d in self.drives() if d["id"] == drive_id)
+
+    def write_image(self, drive_id, image, progress, stopped):
+        dev = self._do("write", drive_id, image.name)
+        for step in ("write", "compare"):
+            for n in range(1, 11):
+                progress(step, n / 10)
+                time.sleep(self.pace)
+                if stopped():
+                    raise udisks.DriveError("stopped")
+        dev["children"] = [part(dev["name"] + "1", "bootfs", "vfat", GB // 2), part(dev["name"] + "2", "rootfs", "ext4", 3 * GB)]
 
     def health(self, _objects=None):
         return {"/dev/sdb": {"bad": False, "celsius": 34, "hours": 1240}, "/dev/nvme0n1": {"bad": True, "celsius": 51, "hours": 40210}}
@@ -123,6 +138,28 @@ class Pretend:
         dev["children"][0]["secret"] = bool(passphrase)
 
 
+class PretendImage:
+    """What the file window chose: its name says what is wrong with it."""
+    pace = 0
+
+    def __init__(self, path):
+        self.name, self.size = path.split("/")[-1], 3 * GB
+        if self.name in ("notimage", "toobig", "damaged"):
+            raise udisks.DriveError(self.name)
+
+    def on_drive(self, _drive):
+        return self.name == "ondrive"
+
+    def prepare(self, _limit, progress, stopped):
+        for n in range(1, 11):
+            progress(n / 10)
+            time.sleep(self.pace)
+            if stopped():
+                raise udisks.DriveError("stopped")
+        return self
+
+
+drives.Image = PretendImage
 drives.UDisks = Pretend
 drives.can_rename = lambda fstype: fstype in udisks.NAMES
 disks.run = lambda *a, **k: json.dumps({"blockdevices": DISKS}) if a[0] == "lsblk" else "/dev/mmcblk0p2" if a[0] == "findmnt" else ""
@@ -141,6 +178,12 @@ if __name__ == "__main__":
         for name, asked in (("formatting", form), ("details", details)):
             if asked:
                 QTimer.singleShot(1500, lambda n=name: engine.rootObjects()[0].findChild(QObject, "page").setProperty(n, True))
+        if {"image", "writing"} & set(asked_for):
+            model = engine._context["drives"]
+            model._window_of, Pretend.pace = show + "|1", 0.6
+            QTimer.singleShot(1500, lambda: model._chosen("/home/pi/Downloads/lychee-desktop-arm64.img.zst"))
+            if "writing" in asked_for:
+                QTimer.singleShot(2500, lambda: model.writeImage(show + "|1"))
         if checked:
             Pretend.states = {"/sda1": "errors", "/sdb2": "errors"}
             QTimer.singleShot(1500, lambda: engine._context["drives"].check(show + "|1"))

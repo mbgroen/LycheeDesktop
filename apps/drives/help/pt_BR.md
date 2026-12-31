@@ -38,6 +38,14 @@ Ao conectar a unidade, escolha **Abrir…** e digite a senha. **Bloquear** a fec
 - Uma unidade assim usa ext4 e só abre no Linux, como neste Pi, não no Windows nem em um Mac.
 - Abrir precisa de até 1 GB de memória. Em um Pi com pouca memória pode falhar com uma unidade criada em um Pi maior.
 
+## Gravar uma imagem em um cartão
+**Gravar uma imagem…** coloca uma imagem em um cartão ou pendrive, por exemplo um sistema para Raspberry Pi que você baixou. **Isto apaga tudo na unidade inteira**. O app Unidades vê primeiro se o arquivo está bom e se cabe, e só depois pergunta. Você digita sua senha e, depois da gravação, tudo é lido de novo e comparado.
+
+Se você parar no meio, a unidade não pode ser usada até você gravar uma imagem de novo ou formatá-la.
+
+- Funciona com .img e .iso, também compactados como .xz, .zst, .gz, .bz2 ou .zip.
+- Quer definir antes um nome, uma senha ou o Wi-Fi? O Raspberry Pi Imager faz isso.
+
 ## A saúde de um disco
 Muitos discos se monitoram (SMART). Quando um disco informa algo, você vê em **Detalhes**, em **Estado de saúde**. Se ele disser que pode falhar em breve, isso aparece no alto: copie já seus arquivos para outro disco, por exemplo com o aplicativo Backup. Pendrives, cartões de memória e algumas gavetas USB não informam nada; então essa linha não existe.
 

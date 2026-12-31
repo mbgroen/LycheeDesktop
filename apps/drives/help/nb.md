@@ -38,6 +38,14 @@ Når du kobler til disken, velger du **Åpne…** og skriver passordet. **Lås**
 - En slik disk bruker ext4 og åpnes bare på Linux, som denne Pi-en, ikke på Windows eller en Mac.
 - Å åpne den krever opptil 1 GB minne. På en Pi med lite minne går det kanskje ikke med en disk som er laget på en større Pi.
 
+## Skrive et avbilde til et kort
+**Skriv et avbilde…** legger et avbilde på et kort eller en minnepinne, for eksempel et system for en Raspberry Pi som du har lastet ned. **Dette sletter alt på hele disken**. Disker ser først om filen er i orden og får plass, og spør først da. Du skriver passordet ditt, og etter skrivingen leses alt på nytt og sammenlignes.
+
+Stopper du halvveis, kan ikke disken brukes før du skriver et avbilde på nytt eller formaterer den.
+
+- Det virker med .img og .iso, også pakket som .xz, .zst, .gz, .bz2 eller .zip.
+- Vil du stille inn navn, passord eller wifi på forhånd? Det kan Raspberry Pi Imager.
+
 ## Helsen til en disk
 Mange disker passer på seg selv (SMART). Når en disk melder noe, ser du det under **Detaljer** ved **Helse**. Melder den at den snart kan svikte, står det øverst: kopier filene til en annen disk med en gang, for eksempel med appen Sikkerhetskopi. Minnepinner, minnekort og noen USB-kabinetter melder ingenting; da finnes ikke linjen.
 

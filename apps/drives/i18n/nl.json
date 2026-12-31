@@ -83,5 +83,17 @@
   "Password": "Wachtwoord",
   "Password again": "Wachtwoord nogmaals",
   "Opens with its password": "Gaat open met het wachtwoord",
-  "Open…": "Openen…"
+  "Open…": "Openen…",
+  "The image is written and compared. You can eject the drive.": "De image is geschreven en vergeleken. Je kunt de schijf uitwerpen.",
+  "Choose an image": "Kies een image",
+  "Write an image…": "Image schrijven…",
+  "Do not take the drive out.": "Haal de schijf er niet uit.",
+  "An image is a copy of a whole card, such as a system for a Raspberry Pi. It takes the place of everything on the drive.": "Een image is een kopie van een hele kaart, zoals een systeem voor een Raspberry Pi. Hij komt in de plaats van alles op de schijf.",
+  "You are asked for your password.": "Er wordt om je wachtwoord gevraagd.",
+  "Writing…": "Schrijven…",
+  "Comparing the drive with the image…": "De schijf wordt met de image vergeleken…",
+  "Looking at the file…": "Het bestand wordt bekeken…",
+  "Waiting for your password…": "Wachten op je wachtwoord…",
+  "Stop": "Stoppen",
+  "Erase and write": "Wissen en schrijven"
 }

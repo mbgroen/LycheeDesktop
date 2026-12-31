@@ -38,6 +38,14 @@ Po připojení disku zvolte **Otevřít…** a zadejte heslo. **Zamknout** ho za
 - Takový disk používá ext4 a otevře se jen v Linuxu, jako na tomto Pi, ne ve Windows ani na Macu.
 - Otevření potřebuje až 1 GB paměti. Na Pi s malou pamětí se nemusí podařit otevřít disk vytvořený na větším Pi.
 
+## Zápis obrazu na kartu
+**Zapsat obraz…** zapíše obraz na kartu nebo klíčenku, například stažený systém pro Raspberry Pi. **Smaže to vše na celém disku**. Aplikace nejprve zjistí, zda je soubor v pořádku a vejde se, a teprve pak se zeptá. Zadáte heslo a po zápisu se vše znovu přečte a porovná.
+
+Když zápis zastavíte, disk nelze používat, dokud znovu nezapíšete obraz nebo ho nenaformátujete.
+
+- Funguje to s .img a .iso, i zabalenými jako .xz, .zst, .gz, .bz2 nebo .zip.
+- Chcete předem nastavit název, heslo nebo Wi-Fi? To umí Raspberry Pi Imager.
+
 ## Stav disku
 Mnoho disků se hlídá samo (SMART). Když disk něco hlásí, uvidíte to v části **Podrobnosti** u položky **Stav disku**. Pokud hlásí, že se může brzy porouchat, je to vidět nahoře: hned zkopírujte soubory na jiný disk, například aplikací Záloha. Flash disky, paměťové karty a některé USB boxy nic nehlásí; pak tento řádek chybí.
 

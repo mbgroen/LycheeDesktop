@@ -1,6 +1,6 @@
 """Run as root by tools/drives-test.sh: python3 image.py <folder with udisks.py>
 Writing an image to a drive: every kind of file, and everything that must be refused."""
-import bz2, gzip, hashlib, lzma, os, subprocess, sys, tempfile, zipfile
+import bz2, gzip, hashlib, lzma, os, subprocess, sys, tempfile, time, zipfile
 os.environ["XDG_RUNTIME_DIR"] = tempfile.mkdtemp()
 sys.path.insert(0, sys.argv[1])
 import udisks
@@ -104,7 +104,10 @@ try:
         f.write("hello")
         f.flush()
         check("not while a file is open", refused("busy", lambda: u.write_image(mine()["id"], good)))
-    kept = lambda: open(u.mount(mine()["volumes"][0]["path"]) + "/file").read() == "hello"
+    def kept():
+        sh("udevadm", "settle")              # closing the drive makes the kernel read its partitions again
+        time.sleep(0.5)
+        return open(u.mount(mine()["volumes"][0]["path"]) + "/file").read() == "hello"
     check("another drive in its place", refused("changed", lambda: u.write_image(mine()["id"] + "0", good)) and kept())
     with open(folder + "/lychee.img", "wb") as f:
         f.write(data)

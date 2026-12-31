@@ -38,6 +38,14 @@ When you connect the drive, choose **Open…** and type the password. **Lock** c
 - Such a drive uses ext4 and opens only on Linux, such as this Pi, not on Windows or a Mac.
 - Opening takes up to 1 GB of memory. On a Pi with little memory it may not work with a drive that was made on a bigger Pi.
 
+## Writing an image to a card
+**Write an image…** puts an image on a card or stick, such as a system for a Raspberry Pi that you downloaded. **This erases everything on the whole drive**. Drives first looks whether the file is good and fits, and only then asks. You type your password, and after writing everything is read again and compared.
+
+When you stop halfway, the drive cannot be used until you write an image again or format it.
+
+- It works with .img and .iso, also packed as .xz, .zst, .gz, .bz2 or .zip.
+- Do you want to set a name, a password or Wi-Fi beforehand? Raspberry Pi Imager can do that.
+
 ## The health of a disk
 Many disks keep an eye on themselves (SMART). When a disk tells something, you see it under **Details**, after **Health**. If it says that it may fail soon, that is shown at the top: copy your files to another disk at once, for example with the app Backup. Sticks, memory cards and some USB cases tell nothing; then there is no such line.
 

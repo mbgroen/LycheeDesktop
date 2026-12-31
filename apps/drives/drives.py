@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Drives: every disk, USB drive, stick and memory card of this computer with what is on
-it; opening, ejecting, naming, checking and formatting those that the system does not use itself.
+it; opening, ejecting, naming, checking and formatting those, writing an image to them, that the system does not use itself.
 Part of Lychee Desktop.
 
 It shows what lsblk and UDisks tell, and UDisks does the work as the person who is logged
@@ -21,6 +21,8 @@ from gi.repository import GLib   # noqa: E402
 from PySide6.QtCore import QLocale, QObject, QTimer, Property, Signal, Slot   # noqa: E402
 
 from disks import drive_problem, kind_name, model_name, parts_of, read_devices, size_text   # noqa: E402
+from filewindow import FileWindow   # noqa: E402
+from images import Image   # noqa: E402
 from lychee_app import Computer, Theme, _, load_window, make_app, run_app   # noqa: E402
 from udisks import NAMES, SHORTEST, DriveError, UDisks, can_rename   # noqa: E402
 
@@ -118,9 +120,11 @@ def disk_shown(dev, drive, told):
 
 class Drives(QObject):
     changed = Signal()
+    progressed = Signal()
     failed = Signal(str)
     done = Signal(str, str)                  # what was done, and the text to say
     _signal = Signal()                       # UDisks said something
+    _far = Signal(str, float)                # how far reading or writing an image is
     _read = Signal("QVariantList", "QVariantList")
     _finished = Signal(str, str, object)     # what, error code ("" when it worked), text or what was found
 
@@ -128,8 +132,14 @@ class Drives(QObject):
         super().__init__()
         self._list, self._formats = [], []
         self._ready = self._encrypts = False
-        self._busy = {}                      # {"id": drive, "what": "open", "eject", "rename", "check", "repair", "unlock", "lock" or "format"}
+        self._busy = {}                      # {"id": drive, "what": "open", "eject", "rename", "check", "repair", "unlock", "lock",
+                                             # "read" or "write" (an image) or "format"}
         self._checked = {}                   # what the last check found: {"id": drive, "parts": see check() of udisks.py}
+        self._image, self._image_of = None, ""     # the chosen image, and for which drive
+        self._progress = {}                  # {"step": "read", "write" or "compare", "part": 0 to 1}
+        self._stop = threading.Event()
+        self._window = FileWindow(self, self._chosen, lambda text: self.failed.emit(drive_problem("other", text)))
+        self._window_of = ""
         self._disks = None
         self._reading = self._again = False
         self._timer = QTimer(self, interval=400, singleShot=True)
@@ -137,6 +147,7 @@ class Drives(QObject):
         self._signal.connect(self._timer.start)
         self._read.connect(self._got)
         self._finished.connect(self._on_finished)
+        self._far.connect(self._on_far)
         try:
             self._disks = UDisks()
             self._disks.watch(self._signal.emit)
@@ -182,6 +193,8 @@ class Drives(QObject):
             self._list, self._formats, self._ready = disks, formats, True
             if self._checked and not any(d["id"] == self._checked["id"] for d in disks):
                 self._checked = {}           # taken out
+            if self._image and not any(d["id"] == self._image_of for d in disks):
+                self._image = None
             self.changed.emit()
         if self._again:
             self._again = False
@@ -195,8 +208,8 @@ class Drives(QObject):
         if what not in ("open", "repair"):   # what was found may not be true any more
             self._checked = {}
         self.changed.emit()
-        # Only a built-in disk asks for a password; refused then means: none was given
-        asked = any(d["id"] == drive_id and d["internal"] for d in self._list)
+        # Only a built-in disk, and writing an image, asks for a password; refused then means: none was given
+        asked = what == "write" or any(d["id"] == drive_id and d["internal"] for d in self._list)
 
         def work():
             try:
@@ -210,6 +223,15 @@ class Drives(QObject):
     def _on_finished(self, what, code, text):
         drive_id = self._busy.get("id")
         self._busy = {}
+        self._progress = {}
+        if what == "read":
+            self._image, self._image_of = (None, "") if code else (text, drive_id)
+            self.changed.emit()
+            if code and code != "stopped":
+                self.failed.emit(drive_problem(code))
+            return
+        if what == "write" and code != "cancelled":
+            self._image = None
         if what == "check" and not code:
             self._checked = {"id": drive_id, "parts": text}
             states = [p["state"] for p in text]
@@ -237,6 +259,7 @@ class Drives(QObject):
             self.done.emit(what, {"eject": _("You can take the drive out."),
                                   "lock": _("The drive is locked. It opens only with its password."),
                                   "rename": _("The name is changed."),
+                                  "write": _("The image is written and compared. You can eject the drive."),
                                   "format": _("The drive is formatted and ready to use.")}.get(what, text))
         self.refresh()
 
@@ -276,6 +299,62 @@ class Drives(QObject):
     def formatEncrypted(self, drive_id, name, passphrase):
         self._start("format", drive_id, lambda: self._disks.format_drive(drive_id, "ext4", name, passphrase))
 
+    # -- an image ---------------------------------------------------------------
+    @Slot(str)
+    def chooseImage(self, drive_id):
+        if self._busy:
+            return
+        self._window_of = drive_id
+        downloads = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DOWNLOAD)
+        self._window.open(_("Choose an image"), _("Open"), None, downloads if downloads and os.path.isdir(downloads) else None)
+
+    def _chosen(self, path):
+        """Looks whether it is one that fits, before anything is asked."""
+        drive_id = self._window_of
+        self._image = None
+        self._stop.clear()
+
+        def job():
+            drive = self._disks.find(drive_id)
+            image = Image(path)
+            if image.on_drive(drive):
+                raise DriveError("ondrive")
+            return image.prepare(drive["size"], lambda part: self._tell("read", part), self._stop.is_set)
+        self._start("read", drive_id, job)
+
+    @Slot(str)
+    def writeImage(self, drive_id):
+        image = self._image
+        if image and self._image_of == drive_id:
+            self._stop.clear()
+            self._start("write", drive_id, lambda: self._disks.write_image(drive_id, image, self._tell, self._stop.is_set))
+
+    @Slot()
+    def forgetImage(self):
+        if not self._busy:
+            self._image = None
+            self.changed.emit()
+
+    @Slot()
+    def stop(self):
+        self._stop.set()
+
+    def _tell(self, step, part):
+        """From the thread; only when there is something new to see."""
+        if self._told != (step, int(part * 100)):
+            self._told = (step, int(part * 100))
+            self._far.emit(step, part)
+
+    _told = None
+
+    def _on_far(self, step, part):
+        if self._busy:
+            self._progress = {"step": step, "part": part}
+            self.progressed.emit()
+
+    def _shown_image(self):
+        return {"id": self._image_of, "name": self._image.name, "size": size_text(self._image.size)} if self._image else {}
+
     @Slot(str, result=int)
     def longestName(self, fstype):
         return NAMES[fstype][0] if fstype in NAMES else 11
@@ -288,6 +367,8 @@ class Drives(QObject):
 
     disks = Property("QVariantList", lambda self: self._list, notify=changed)
     formats = Property("QVariantList", lambda self: self._formats, notify=changed)
+    image = Property("QVariantMap", _shown_image, notify=changed)
+    progress = Property("QVariantMap", lambda self: self._progress, notify=progressed)
     canEncrypt = Property(bool, lambda self: self._encrypts and "ext4" in self._formats, notify=changed)
     shortest = Property(int, lambda self: SHORTEST, constant=True)      # password of a new encrypted drive
     ready = Property(bool, lambda self: self._ready, notify=changed)

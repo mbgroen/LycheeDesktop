@@ -69,5 +69,12 @@
   "Readability": "Leggibilità",
   "Show the password": "Mostra la password",
   "That password is not right.": "Quella password non è giusta.",
-  "Use a password of at least 8 characters.": "Usa una password di almeno 8 caratteri."
+  "Use a password of at least 8 characters.": "Usa una password di almeno 8 caratteri.",
+  "The file could not be opened.": "Non è stato possibile aprire il file.",
+  "This file is not an image of a card or a drive.": "Questo file non è l'immagine di una scheda o di un'unità.",
+  "The file is damaged, or it changed meanwhile. Download it again.": "Il file è danneggiato o nel frattempo è cambiato. Scaricalo di nuovo.",
+  "The image is bigger than this drive.": "L'immagine è più grande di questa unità.",
+  "The image is on this drive itself. Copy it to another place first.": "L'immagine si trova proprio su questa unità. Copiala prima in un altro posto.",
+  "Stopped. The drive cannot be used now: write the image again, or format it.": "Interrotto. Ora l'unità non si può usare: scrivi di nuovo l'immagine o formattala.",
+  "The drive does not keep what is written to it. It is probably worn out: use another one.": "L'unità non conserva quello che ci viene scritto. Probabilmente è consumata: usane un'altra."
 }

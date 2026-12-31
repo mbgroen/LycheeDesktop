@@ -38,6 +38,14 @@ Po podłączeniu dysku wybierz **Otwórz…** i wpisz hasło. **Zablokuj** zamyk
 - Taki dysk używa ext4 i otwiera się tylko w systemie Linux, jak na tym Pi, a nie w Windows ani na Macu.
 - Otwarcie wymaga do 1 GB pamięci. Na Pi z małą pamięcią może się nie udać, jeśli dysk utworzono na większym Pi.
 
+## Zapisywanie obrazu na karcie
+**Zapisz obraz…** umieszcza obraz na karcie lub pendrivie, na przykład pobrany system dla Raspberry Pi. **To kasuje wszystko na całym dysku**. Program najpierw sprawdza, czy plik jest dobry i się zmieści, a dopiero potem pyta. Wpisujesz hasło, a po zapisie wszystko jest jeszcze raz odczytywane i porównywane.
+
+Po zatrzymaniu w połowie dysku nie można używać, dopóki nie zapiszesz obrazu ponownie albo go nie sformatujesz.
+
+- Działa z plikami .img i .iso, także spakowanymi jako .xz, .zst, .gz, .bz2 lub .zip.
+- Chcesz wcześniej ustawić nazwę, hasło lub Wi-Fi? Potrafi to Raspberry Pi Imager.
+
 ## Stan dysku
 Wiele dysków samo się pilnuje (SMART). Gdy dysk coś zgłasza, widać to w **Szczegóły**, przy **Stan dysku**. Jeśli zgłasza, że może się wkrótce zepsuć, widać to u góry: od razu skopiuj pliki na inny dysk, na przykład aplikacją Kopia zapasowa. Pendrive'y, karty pamięci i niektóre obudowy USB nic nie zgłaszają; wtedy tego wiersza nie ma.
 

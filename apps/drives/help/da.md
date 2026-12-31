@@ -38,6 +38,14 @@ Når du tilslutter drevet, vælger du **Åbn…** og skriver adgangskoden. **Lå
 - Sådan et drev bruger ext4 og åbnes kun på Linux, som denne Pi, ikke på Windows eller en Mac.
 - Det kræver op til 1 GB hukommelse at åbne det. På en Pi med lidt hukommelse lykkes det måske ikke med et drev, der er lavet på en større Pi.
 
+## Skrive et image på et kort
+**Skriv et image…** lægger et image på et kort eller en USB-nøgle, for eksempel et system til en Raspberry Pi, som du har hentet. **Det sletter alt på hele drevet**. Drev ser først, om filen er i orden og passer, og spørger først derefter. Du skriver din adgangskode, og efter skrivningen læses og sammenlignes alt igen.
+
+Stopper du halvvejs, kan drevet ikke bruges, før du skriver et image igen eller formaterer det.
+
+- Det virker med .img og .iso, også pakket som .xz, .zst, .gz, .bz2 eller .zip.
+- Vil du på forhånd indstille navn, adgangskode eller wi-fi? Det kan Raspberry Pi Imager.
+
 ## Et drevs tilstand
 Mange diske holder øje med sig selv (SMART). Når en disk melder noget, ser du det under **Detaljer** ved **Tilstand**. Melder den, at den snart kan svigte, står det øverst: kopiér straks dine filer til en anden disk, for eksempel med appen Sikkerhedskopi. USB-stik, hukommelseskort og nogle USB-kabinetter melder intet; så er linjen der ikke.
 

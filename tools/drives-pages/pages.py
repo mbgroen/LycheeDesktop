@@ -1,7 +1,7 @@
 """Uses the app Drives with a pretend mouse and keyboard and pretend disks; run by
 tools/drives-pages-test.sh.
 
-    python3 pages.py <lychee folder> <folder for the pictures> mouse|keys|check|crypt|dark|largest|<language>
+    python3 pages.py <lychee folder> <folder for the pictures> mouse|keys|check|crypt|image|dark|largest|<language>
 """
 import os
 import subprocess
@@ -12,7 +12,7 @@ from pathlib import Path
 
 out, part = sys.argv[2], sys.argv[3]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from pretend import DISKS, Pretend, drives   # noqa: E402
+from pretend import DISKS, Pretend, PretendImage, drives   # noqa: E402
 from PySide6.QtCore import QCoreApplication, QEvent, QPointF, Qt   # noqa: E402
 from PySide6.QtGui import QFocusEvent, QKeyEvent, QMouseEvent   # noqa: E402
 
@@ -301,6 +301,66 @@ def walk(app, engine):
         key(K.Key_Escape)
         check("Escape closes the field, back to the button", (focus(), len(items("password"))), ("unlock", 0))
 
+    def image():
+        asked = []
+        model._window.open = lambda *what: asked.append(what)
+        def choose(name):
+            click("image")
+            model._chosen("/home/pi/" + name)
+            idle()
+        click("disk-/dev/sdc")
+        check("not for a built-in disk", len(items("image")), 0)
+        click("disk-/dev/sda")
+        for name, says in (("notimage", "This file is not an image"), ("toobig", "The image is bigger"), ("damaged", "The file is damaged"), ("ondrive", "The image is on this drive")):
+            choose(name)
+            check(f"{name}: it says so, and asks nothing", (said[-1].startswith(says), len(items("yesImage")), Pretend.log), (True, 0, []))
+        check("the file window was asked", len(asked), 4)
+        PretendImage.pace = 0.2
+        click("image")
+        model._chosen("/home/pi/lychee.img.xz")
+        pump(1)
+        check("it looks at the file, with a way to stop", (items("step")[0].property("text")[:21], len(items("stop")), len(items("yesImage"))), ("Looking at the file… 5"[:21], 1, 0))
+        click("stop")
+        idle()
+        check("stopped: nothing is said, nothing happened", (len(said), len(items("stop")), Pretend.log), (4, 0, []))
+        PretendImage.pace = 0
+        choose("lychee.img.xz")
+        check("a good one: the question, and still nothing written", (items("imageName")[0].property("text"), len(items("yesImage")), Pretend.log), ("lychee.img.xz (3.0 GB)", 1, []))
+        check("it names the maker, the size and what is on it", ("Erase HOLIDAY, Example USB stick (32.0 GB)?" in texts(), any(t.startswith("On it now: HOLIDAY (32.0 GB).") for t in texts())), (True, True))
+        picture("image")
+        click("disk-/dev/sdb")
+        check("another drive does not get the question", len(items("yesImage")), 0)
+        click("disk-/dev/sda")
+        click("noImage")
+        check("Cancel: gone, and nothing written", (len(items("yesImage")), focus(), Pretend.log), (0, "image", []))
+        choose("lychee.img.xz")
+        Pretend.problem = "cancelled"
+        click("yesImage")
+        idle()
+        check("no password given: nothing is said, and you can try again", (len(said), len(items("yesImage")), Pretend.log), (4, 1, []))
+        Pretend.pace = 0.2
+        click("yesImage")
+        win.close()
+        pump(1)
+        check("the window stays open while it writes", win.isVisible())
+        check("and it tells how far it is", items("step")[0].property("text").startswith("Writing… "), True)
+        picture("writing")
+        click("stop")
+        idle()
+        check("stopped halfway: it says what that means", (said[-1].startswith("Stopped. The drive cannot be used now"), len(items("yesImage"))), (True, 0))
+        Pretend.pace = 0
+        choose("lychee.img.xz")
+        click("yesImage")
+        idle()
+        check("written, once", (Pretend.log[-1], said[-1]), (("write", "/dev/sda|1", "lychee.img.xz"), "The image is written and compared. You can eject the drive."))
+        pump(1)
+        check("and you see what is on it now", "bootfs" in texts(), True)
+        choose("lychee.img.xz")
+        DISKS[:] = [d for d in DISKS if d["path"] != "/dev/sda"]
+        Pretend.changed()
+        pump(1.5)
+        check("pulled out: the question is gone", (len(items("yesImage")), dict(model.property("image"))), (0, {}))
+
     def keys():
         for _ in range(12):
             key(K.Key_Tab)
@@ -310,10 +370,10 @@ def walk(app, engine):
         key(K.Key_Down)
         check("Down chooses the next one", (focus(), win.property("device")), ("disk-/dev/sdb", "/dev/sdb"))
         seen = []
-        for _ in range(10):
+        for _ in range(11):
             key(K.Key_Tab)
             seen.append(focus())
-        check("Tab goes along the buttons", [s for s in seen if s], ["plugged", "helpButton", "eject", "check", "format", "rename", "open", "rename", "open", "details"])
+        check("Tab goes along the buttons", [s for s in seen if s], ["plugged", "helpButton", "eject", "check", "image", "format", "rename", "open", "rename", "open", "details"])
         for _ in range(20):
             if focus() == "rename":
                 break
@@ -351,6 +411,8 @@ def walk(app, engine):
         checking()
     elif part == "crypt":
         crypt()
+    elif part == "image":
+        image()
     else:
         if part == "largest":
             win.setWidth(840)
@@ -377,6 +439,11 @@ def walk(app, engine):
         pump(1.5)
         click("unlock")
         picture(part + "-unlock")
+        key(K.Key_Escape)
+        model._window_of = "/dev/sda|1"
+        model._chosen("/home/pi/lychee-desktop-3.17.0-arm64.img.zst")
+        idle()
+        picture(part + "-image")
 
 
 def run(app, engine):
