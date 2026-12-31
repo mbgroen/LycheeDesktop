@@ -50,7 +50,7 @@ Row {
     Text {
         id: unit
         anchors.verticalCenter: parent.verticalCenter
-        text: "GB"
+        text: drives.sizeText(picker.gb).split(/\s/).pop()       // ГБ, Go, Gt…
         font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.muted
     }
 }
