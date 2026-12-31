@@ -46,6 +46,10 @@ locked = lambda: next(v for v in mine()["volumes"] if v["locked"])
 inner = lambda: next((v for v in mine()["volumes"] if v["inside"]), None)
 unlock = lambda secret: u.unlock(mine()["id"], locked()["path"], secret)
 lock = lambda: u.lock(mine()["id"], inner()["path"])
+for _n in range(50):                 # UDisks has to notice it first
+    if mine():
+        break
+    time.sleep(0.1)
 try:
     sh("udevadm", "settle")
     check("this UDisks can encrypt", u.can_encrypt())

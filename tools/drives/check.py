@@ -57,6 +57,10 @@ def damage(fstype):
             f.write(bytes(64))
     sh("sync")
 
+for _n in range(50):                 # UDisks has to notice it first
+    if mine():
+        break
+    time.sleep(0.1)
 try:
     sh("udevadm", "settle")
     for fstype in ("exfat", "vfat", "ext4"):

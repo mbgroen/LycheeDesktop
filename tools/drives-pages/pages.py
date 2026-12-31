@@ -447,6 +447,13 @@ def walk(app, engine):
         idle()
         Pretend.slow = 0
         check("removed, only that one", (did()[2:], pieces()), ([("remove", "/dev/sdb|1", f"/sdb7|{300 * gb}|{50 * gb}")], ["Backup", "Empty space", "Photos"]))
+        # a partition becomes smaller elsewhere while its form is open
+        click("resize")
+        idle()
+        sdb["children"][0]["size"] -= gb
+        Pretend.changed()
+        pump(1.5)
+        check("divided in another way: the form closes", len(items("yesResize")), 0)
         # another partition while the question is open
         click("remove", 1)
         DISKS[DISKS.index(sdb)] = {**sdb, "children": sdb["children"][:1]}

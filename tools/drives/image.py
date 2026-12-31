@@ -58,6 +58,10 @@ def on_it(count=len(data)):
     with open(loop, "rb") as f:
         os.posix_fadvise(f.fileno(), 0, 0, os.POSIX_FADV_DONTNEED)
         return f.read(count)
+for _n in range(50):                 # UDisks has to notice it first
+    if mine():
+        break
+    time.sleep(0.1)
 try:
     sh("udevadm", "settle")
     for name in ("lychee.img", "a.img.xz", "a.img.zst", "a.img.gz", "a.img.bz2", "a.zip"):

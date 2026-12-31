@@ -208,6 +208,8 @@ disks.run = lambda *a, **k: json.dumps({"blockdevices": DISKS}) if a[0] == "lsbl
 
 if __name__ == "__main__":
     from PySide6.QtCore import QObject, QTimer
+    if {"parts", "add", "resize", "remove"} & set(asked_for):
+        next(d for d in DISKS if d["path"] == show)["children"][-1].update(size=80 * GB, fsused=51 * GB, fsavail=29 * GB)     # some empty space
     load = drives.load_window
 
     def load_and_choose(*args):
@@ -228,8 +230,6 @@ if __name__ == "__main__":
                 QTimer.singleShot(2500, lambda: model.writeImage(show + "|1"))
         if {"parts", "add", "resize", "remove"} & set(asked_for):
             what = asked_for[0]
-            dev = next(d for d in DISKS if d["path"] == show)
-            dev["children"][-1]["size"] -= 40 * GB     # some empty space
             def ask():
                 card = next(c for c in engine.rootObjects()[0].findChildren(QObject) if c.metaObject().className().startswith("PartitionsCard"))
                 piece = next(p for p in engine._context["drives"].property("disks") if p["device"] == show)["layout"]["pieces"][-1 if what == "add" else 0]

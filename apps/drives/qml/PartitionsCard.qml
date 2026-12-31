@@ -18,6 +18,9 @@ Item {
     implicitHeight: visible ? content.implicitHeight + 46 : 0
     height: implicitHeight
     onVisibleChanged: if (!visible) what = ""
+    // Divided in another way meanwhile: the form was about something that is not there any more
+    readonly property string divided: layout.pieces.map(p => p.key + p.offset + "|" + p.bytes).join()
+    onDividedChanged: if (what !== "") shut()
 
     function start() { done.forceActiveFocus(); }
     function shut() { what = ""; done.forceActiveFocus(); }
