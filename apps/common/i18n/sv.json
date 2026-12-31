@@ -76,5 +76,8 @@
   "The image is bigger than this drive.": "Avbilden är större än den här disken.",
   "The image is on this drive itself. Copy it to another place first.": "Avbilden ligger på just den här disken. Kopiera den först till en annan plats.",
   "Stopped. The drive cannot be used now: write the image again, or format it.": "Stoppat. Disken går inte att använda nu: skriv avbilden igen eller formatera den.",
-  "The drive does not keep what is written to it. It is probably worn out: use another one.": "Disken behåller inte det som skrivs på den. Den är förmodligen utsliten: använd en annan."
+  "The drive does not keep what is written to it. It is probably worn out: use another one.": "Disken behåller inte det som skrivs på den. Den är förmodligen utsliten: använd en annan.",
+  "There are errors on it, so its size was not changed. Check the drive first.": "Det finns fel på den, så storleken ändrades inte. Kontrollera disken först.",
+  "Its files do not fit in that size. Nothing was changed.": "Filerna får inte plats i den storleken. Inget ändrades.",
+  "This drive cannot have more than four partitions.": "Den här disken kan inte ha fler än fyra partitioner."
 }

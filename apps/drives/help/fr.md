@@ -46,6 +46,15 @@ Si vous arrêtez en cours de route, le lecteur est inutilisable jusqu'à ce que 
 - Cela marche avec .img et .iso, même compressés en .xz, .zst, .gz, .bz2 ou .zip.
 - Vous voulez régler d'avance un nom, un mot de passe ou le Wi-Fi ? Raspberry Pi Imager sait le faire.
 
+## Diviser un lecteur en partitions
+Une partition est une partie d'un lecteur qui se comporte comme un lecteur à part. **Partitions…** montre comment le lecteur est divisé, du début à la fin.
+
+- **Nouvelle partition…** en crée une dans l'espace vide. Les autres restent telles quelles.
+- **Supprimer…** efface une partition avec tout ce qu'elle contient, après une question.
+- **Modifier la taille…** agrandit ou réduit une partition ext4 ; vos fichiers restent. Elle ne peut s'agrandir que s'il y a de l'espace vide juste derrière. Copiez d'abord les fichiers importants sur un autre lecteur.
+
+Le Pi ne peut pas modifier la taille d'exFAT, de FAT32, de NTFS ni des partitions chiffrées. Copiez alors les fichiers, supprimez la partition et créez-en une nouvelle.
+
 ## La santé d'un disque
 Beaucoup de disques se surveillent eux-mêmes (SMART). Quand un disque signale quelque chose, vous le voyez sous **Détails**, à **État de santé**. S’il annonce une panne proche, c’est affiché en haut : copiez aussitôt vos fichiers sur un autre disque, par exemple avec l’application Sauvegarde. Les clés, les cartes mémoire et certains boîtiers USB ne signalent rien ; la ligne n’apparaît alors pas.
 

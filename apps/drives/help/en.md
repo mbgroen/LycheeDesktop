@@ -46,6 +46,15 @@ When you stop halfway, the drive cannot be used until you write an image again o
 - It works with .img and .iso, also packed as .xz, .zst, .gz, .bz2 or .zip.
 - Do you want to set a name, a password or Wi-Fi beforehand? Raspberry Pi Imager can do that.
 
+## Dividing a drive into partitions
+A partition is a part of a drive that acts as a drive of its own. **Partitions…** shows how the drive is divided, from its beginning to its end.
+
+- **New partition…** makes one in empty space. The others stay as they are.
+- **Remove…** erases one partition with everything on it, after a question.
+- **Change size…** makes an ext4 partition bigger or smaller; your files stay. It can only become bigger when there is empty space right behind it. Copy important files to another drive first.
+
+The Pi cannot change the size of exFAT, FAT32, NTFS and encrypted partitions. Copy the files then, remove the partition and make a new one.
+
 ## The health of a disk
 Many disks keep an eye on themselves (SMART). When a disk tells something, you see it under **Details**, after **Health**. If it says that it may fail soon, that is shown at the top: copy your files to another disk at once, for example with the app Backup. Sticks, memory cards and some USB cases tell nothing; then there is no such line.
 

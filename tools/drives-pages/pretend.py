@@ -1,7 +1,7 @@
 """Starts the app Drives with pretend disks: for the pictures in the documentation
 (tools/docs-shots.sh) and for tools/drives-pages-test.sh. Nothing real is touched.
 
-    python3 pretend.py <lychee folder> [device to show, such as /dev/sda [format|details|check|encrypt|locked|image|writing]]
+    python3 pretend.py <lychee folder> [device to show, such as /dev/sda [format|details|check|encrypt|locked|image|writing|parts|add|resize|remove]]
 """
 import json
 import sys
@@ -84,11 +84,53 @@ class Pretend:
         return {"/dev/sdb": {"bad": False, "celsius": 34, "hours": 1240}, "/dev/nvme0n1": {"bad": True, "celsius": 51, "hours": 40210}}
 
     def drives(self, _objects=None):
-        return [{"id": d["path"] + "|1", "device": d["path"], "model": d["model"], "card": False, "internal": d["name"] == "sdc", "size": d["size"], "readOnly": False,
+        return [{"id": d["path"] + "|1", "device": d["path"], "model": d["model"], "card": False, "internal": d["name"] == "sdc", "size": d["size"], "readOnly": False, "layout": self.layout(d),
                  "volumes": [{"inside": "/outer" if p.get("secret") and p["fstype"] != "crypto_LUKS" else "", "path": "/" + p["name"], "device": p["path"], "label": p["label"] or "", "fstype": p["fstype"],
                               "size": p["size"], "free": p["fsavail"] if p["fsavail"] is not None else -1,
                               "mount": p["mountpoint"] or "", "mounts": 1, "locked": p["fstype"] == "crypto_LUKS"} for p in d["children"]]}
                 for d in DISKS if d["path"] in self.free]
+
+    old = ""             # why the partitions cannot be changed
+
+    @staticmethod
+    def layout(dev):
+        """Its partitions one after another, unless one says where it is"""
+        at, parts, free = 0, [], []
+        for p in sorted(dev["children"], key=lambda p: p.get("offset", -1)):
+            p.setdefault("offset", at)
+            if p["offset"] > at:
+                free.append({"offset": at, "size": p["offset"] - at})
+            parts.append({"path": "/" + p["name"], "key": f"/{p['name']}|{p['offset']}|{p['size']}", "offset": p["offset"], "size": p["size"]})
+            at = p["offset"] + p["size"]
+        if dev["size"] > at:
+            free.append({"offset": at, "size": dev["size"] - at})
+        return {"why": Pretend.old, "full": len(parts) >= 4, "parts": parts, "free": free}
+
+    def _piece(self, drive_id, key):
+        dev = next(d for d in DISKS if d["path"] + "|1" == drive_id)
+        return dev, next(p for p in dev["children"] if f"/{p['name']}|{p['offset']}|{p['size']}" == key)
+
+    def limits(self, drive_id, key):
+        self._do("look", drive_id, key)
+        dev, p = self._piece(drive_id, key)
+        behind = next((f["size"] for f in self.layout(dev)["free"] if f["offset"] == p["offset"] + p["size"]), 0)
+        return {"min": min(p["size"], (p["fsused"] or 0) + GB), "max": p["size"] + behind, "now": p["size"]}
+
+    def add_partition(self, drive_id, offset, size, fstype, name):
+        name = udisks.check_name(fstype, name)
+        dev = self._do("add", drive_id, offset, size, fstype, name)
+        dev["children"].append({**part(f"{dev['name']}{len(dev['children']) + 5}", name, fstype, size, 0, "/media/pi/" + name), "offset": offset})
+        return "/media/pi/" + name
+
+    def remove_partition(self, drive_id, key):
+        dev, p = self._piece(drive_id, key)
+        self._do("remove", drive_id, key)
+        dev["children"].remove(p)
+
+    def resize_partition(self, drive_id, key, size):
+        _dev, p = self._piece(drive_id, key)
+        self._do("resize", drive_id, key, size)
+        p.update(size=size, fsavail=size - (p["fsused"] or 0))
 
     def _do(self, *what):
         time.sleep(self.slow)
@@ -184,6 +226,20 @@ if __name__ == "__main__":
             QTimer.singleShot(1500, lambda: model._chosen("/home/pi/Downloads/lychee-desktop-arm64.img.zst"))
             if "writing" in asked_for:
                 QTimer.singleShot(2500, lambda: model.writeImage(show + "|1"))
+        if {"parts", "add", "resize", "remove"} & set(asked_for):
+            what = asked_for[0]
+            dev = next(d for d in DISKS if d["path"] == show)
+            dev["children"][-1]["size"] -= 40 * GB     # some empty space
+            def ask():
+                card = next(c for c in engine.rootObjects()[0].findChildren(QObject) if c.metaObject().className().startswith("PartitionsCard"))
+                piece = next(p for p in engine._context["drives"].property("disks") if p["device"] == show)["layout"]["pieces"][-1 if what == "add" else 0]
+                card.setProperty("where", piece["offset"])
+                if what == "resize":
+                    engine._context["drives"].lookPartition(show + "|1", piece["key"])
+                elif what != "parts":
+                    card.setProperty("what", what)
+            QTimer.singleShot(1500, lambda: engine.rootObjects()[0].findChild(QObject, "page").setProperty("parting", True))
+            QTimer.singleShot(2000, ask)
         if checked:
             Pretend.states = {"/sda1": "errors", "/sdb2": "errors"}
             QTimer.singleShot(1500, lambda: engine._context["drives"].check(show + "|1"))

@@ -46,6 +46,15 @@ Se parar a meio, a unidade não pode ser usada até escrever de novo uma imagem 
 - Funciona com .img e .iso, também comprimidos como .xz, .zst, .gz, .bz2 ou .zip.
 - Quer definir antes um nome, uma palavra-passe ou o Wi-Fi? O Raspberry Pi Imager faz isso.
 
+## Dividir uma unidade em partições
+Uma partição é uma parte de uma unidade que funciona como uma unidade própria. **Partições…** mostra como a unidade está dividida, do princípio ao fim.
+
+- **Nova partição…** cria uma em espaço vazio. As outras ficam como estão.
+- **Remover…** apaga uma partição com tudo o que contém, depois de uma pergunta.
+- **Alterar tamanho…** aumenta ou diminui uma partição ext4; os seus ficheiros ficam. Só pode aumentar se houver espaço vazio logo atrás. Copie primeiro os ficheiros importantes para outra unidade.
+
+O Pi não consegue alterar o tamanho de exFAT, FAT32, NTFS nem de partições encriptadas. Nesse caso, copie os ficheiros, remova a partição e crie uma nova.
+
 ## A saúde de um disco
 Muitos discos vigiam-se a si próprios (SMART). Quando um disco informa algo, vê-o em **Detalhes**, em **Estado de saúde**. Se disser que pode avariar em breve, isso aparece em cima: copie já os ficheiros para outro disco, por exemplo com a aplicação Cópia de segurança. Pens, cartões de memória e algumas caixas USB não informam nada; então essa linha não existe.
 

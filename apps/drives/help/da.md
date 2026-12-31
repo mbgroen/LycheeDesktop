@@ -46,6 +46,15 @@ Stopper du halvvejs, kan drevet ikke bruges, før du skriver et image igen eller
 - Det virker med .img og .iso, også pakket som .xz, .zst, .gz, .bz2 eller .zip.
 - Vil du på forhånd indstille navn, adgangskode eller wi-fi? Det kan Raspberry Pi Imager.
 
+## Dele et drev i partitioner
+En partition er en del af et drev, der virker som et selvstændigt drev. **Partitioner…** viser, hvordan drevet er delt, fra start til slut.
+
+- **Ny partition…** opretter en i tom plads. De andre forbliver, som de er.
+- **Fjern…** sletter én partition med alt på den, efter et spørgsmål.
+- **Skift størrelse…** gør en ext4-partition større eller mindre; dine filer bliver. Større kan den kun blive, når der er tom plads lige bagved. Kopiér først vigtige filer til et andet drev.
+
+Pi'en kan ikke ændre størrelsen på exFAT, FAT32, NTFS og krypterede partitioner. Kopiér så filerne, fjern partitionen, og opret en ny.
+
 ## Et drevs tilstand
 Mange diske holder øje med sig selv (SMART). Når en disk melder noget, ser du det under **Detaljer** ved **Tilstand**. Melder den, at den snart kan svigte, står det øverst: kopiér straks dine filer til en anden disk, for eksempel med appen Sikkerhedskopi. USB-stik, hukommelseskort og nogle USB-kabinetter melder intet; så er linjen der ikke.
 

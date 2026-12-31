@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Tests ejecting, naming, formatting, checking, repairing, encrypting and writing images (apps/common/udisks.py) with the real UDisks, on a
+# Tests ejecting, naming, formatting, checking, repairing, encrypting, writing images and partitions (apps/common/udisks.py) with the real UDisks, on a
 # file of 300 MB that acts as a drive: no real drive is touched.
 #
 #   tools/drives-test.sh         in a container of its own on this Mac (Docker must run; no password)
-#   tools/drives-test.sh check   only that part (test: ejecting, naming, formatting; check: checking, repairing; crypt: encrypted drives; image: images)
+#   tools/drives-test.sh check   only that part (test: ejecting, naming, formatting; check: checking, repairing; crypt: encrypted drives; image: images; parts: partitions)
 #   tools/drives-test.sh real    on the test Pi. Making such a drive needs root, so
 #                                sudo asks for your password there: run it in a Terminal tab
 #   tools/drives-test.sh disk <model> <GB>
@@ -18,7 +18,7 @@ if [ "${1:-}" = disk ]; then
     what=disk.py args="$2 $3"
 elif [ "${1:-}" != real ]; then
     docker build -q -t lychee-drives "$TOOLS_DIR/drives" >/dev/null
-    [ $# -gt 0 ] || set -- test check crypt image
+    [ $# -gt 0 ] || set -- test check crypt image parts
     out="$(mktemp -d)"; trap 'rm -rf "$out"' EXIT
     jobs=() code=0
     for part in "$@"; do             # each in a container of its own, at the same time

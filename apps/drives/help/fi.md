@@ -46,6 +46,15 @@ Jos pysäytät kesken, asemaa ei voi käyttää ennen kuin kirjoitat levykuvan u
 - Se toimii .img- ja .iso-tiedostoilla, myös pakattuina: .xz, .zst, .gz, .bz2 tai .zip.
 - Haluatko asettaa nimen, salasanan tai Wi-Fin etukäteen? Sen osaa Raspberry Pi Imager.
 
+## Aseman jakaminen osioihin
+Osio on aseman osa, joka toimii kuin oma asemansa. **Osiot…** näyttää, miten asema on jaettu alusta loppuun.
+
+- **Uusi osio…** luo osion tyhjään tilaan. Muut pysyvät ennallaan.
+- **Poista…** poistaa kysymyksen jälkeen yhden osion ja kaiken sillä olevan.
+- **Muuta kokoa…** suurentaa tai pienentää ext4-osiota; tiedostosi säilyvät. Suurentaa voi vain, jos heti perässä on tyhjää tilaa. Kopioi tärkeät tiedostot ensin toiselle asemalle.
+
+Pi ei voi muuttaa exFAT-, FAT32-, NTFS- eikä salattujen osioiden kokoa. Kopioi silloin tiedostot, poista osio ja luo uusi.
+
 ## Levyn kunto
 Monet levyt tarkkailevat itseään (SMART). Kun levy kertoo jotain, näet sen kohdassa **Tiedot**, rivillä **Kunto**. Jos se ilmoittaa voivansa pian hajota, se näkyy ylhäällä: kopioi tiedostosi heti toiselle levylle, esimerkiksi Varmuuskopio-sovelluksella. USB-tikut, muistikortit ja jotkin USB-kotelot eivät kerro mitään; silloin riviä ei ole.
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Drives: every disk, USB drive, stick and memory card of this computer with what is on
-it; opening, ejecting, naming, checking and formatting those, writing an image to them, that the system does not use itself.
+it; opening, ejecting, naming, checking and formatting those, writing an image to them and changing their partitions, that the system does not use itself.
 Part of Lychee Desktop.
 
 It shows what lsblk and UDisks tell, and UDisks does the work as the person who is logged
@@ -24,7 +24,7 @@ from disks import drive_problem, kind_name, model_name, parts_of, read_devices, 
 from filewindow import FileWindow   # noqa: E402
 from images import Image   # noqa: E402
 from lychee_app import Computer, Theme, _, load_window, make_app, run_app   # noqa: E402
-from udisks import NAMES, SHORTEST, DriveError, UDisks, can_rename   # noqa: E402
+from udisks import NAMES, RESIZES, SHORTEST, SMALLEST, DriveError, UDisks, can_rename   # noqa: E402
 
 SETTINGS = HERE.parent / "settings" / "settings.py"
 
@@ -67,6 +67,28 @@ def part_shown(node, whole, volume=None):
         "main": fstype != "swap" and bool(volume or fstype),
         "canRename": bool(volume) and not volume["locked"] and can_rename(fstype),
     }
+
+
+def layout_shown(drive, parts):
+    """How the drive is divided, from its beginning to its end: its partitions and its empty space."""
+    layout = drive["layout"]
+    pieces = [{**f, "key": "", "path": ""} for f in layout["free"]] + layout["parts"]
+    shown = []
+    for piece in sorted(pieces, key=lambda p: p["offset"]):
+        on_it = [v for v in drive["volumes"] if piece["path"] and piece["path"] in (v["path"], v["inside"])]
+        paths = [v["path"] for v in on_it]
+        part = next((p for p in parts if p["path"] in paths), None)
+        free = not piece["path"]
+        shown.append({
+            "key": piece["key"], "free": free, "offset": float(piece["offset"]), "bytes": float(piece["size"]),
+            "name": _("Empty space") if free else part["name"] if part else _("Not formatted"),
+            "size": size_text(piece["size"]), "share": piece["size"] / max(1, drive["size"]),
+            "fstype": "" if not on_it else "crypto_LUKS" if len(on_it) > 1 or on_it[0]["locked"] else on_it[0]["fstype"],
+            "canAdd": free and piece["size"] >= SMALLEST and not layout["full"],
+            "canResize": len(on_it) == 1 and on_it[0]["fstype"] in RESIZES})
+    # The crumbs between partitions say nothing
+    shown = [p for p in shown if not p["free"] or p["bytes"] >= SMALLEST]
+    return {"why": layout["why"], "full": layout["full"], "pieces": shown}
 
 
 def health_text(told):
@@ -114,6 +136,7 @@ def disk_shown(dev, drive, told):
         "internal": bool(drive and drive["internal"]),
         "readOnly": bool(drive["readOnly"] if drive else dev.get("ro")),
         "parts": parts,
+        "layout": layout_shown(drive, parts) if drive else {"why": "", "full": False, "pieces": []},
         "health": health_text(told), "failing": bool(told and told["bad"]),
     }
 
@@ -133,10 +156,12 @@ class Drives(QObject):
         self._list, self._formats = [], []
         self._ready = self._encrypts = False
         self._busy = {}                      # {"id": drive, "what": "open", "eject", "rename", "check", "repair", "unlock", "lock",
-                                             # "read" or "write" (an image) or "format"}
+                                             # "read" or "write" (an image) "look", "add", "remove", "resize" (partitions)
+                                             # or "format"}
         self._checked = {}                   # what the last check found: {"id": drive, "parts": see check() of udisks.py}
         self._image, self._image_of = None, ""     # the chosen image, and for which drive
         self._progress = {}                  # {"step": "read", "write" or "compare", "part": 0 to 1}
+        self._limits = {}                    # how small and big the partition that was looked at can be
         self._stop = threading.Event()
         self._window = FileWindow(self, self._chosen, lambda text: self.failed.emit(drive_problem("other", text)))
         self._window_of = ""
@@ -230,6 +255,9 @@ class Drives(QObject):
             if code and code != "stopped":
                 self.failed.emit(drive_problem(code))
             return
+        if what == "look":
+            self._limits = {} if code else text
+            text = ""
         if what == "write" and code != "cancelled":
             self._image = None
         if what == "check" and not code:
@@ -259,6 +287,9 @@ class Drives(QObject):
             self.done.emit(what, {"eject": _("You can take the drive out."),
                                   "lock": _("The drive is locked. It opens only with its password."),
                                   "rename": _("The name is changed."),
+                                  "add": _("The partition is ready to use."),
+                                  "remove": _("The partition is removed."),
+                                  "resize": _("The size is changed."),
                                   "write": _("The image is written and compared. You can eject the drive."),
                                   "format": _("The drive is formatted and ready to use.")}.get(what, text))
         self.refresh()
@@ -298,6 +329,29 @@ class Drives(QObject):
     @Slot(str, str, str)
     def formatEncrypted(self, drive_id, name, passphrase):
         self._start("format", drive_id, lambda: self._disks.format_drive(drive_id, "ext4", name, passphrase))
+
+    # -- partitions ------------------------------------------------------------
+    @Slot(str, str)
+    def lookPartition(self, drive_id, key):
+        """How small and how big can it be? The answer is in `limits`."""
+        self._limits = {}
+        self._start("look", drive_id, lambda: {"key": key, **{k: float(v) for k, v in self._disks.limits(drive_id, key).items()}})
+
+    @Slot(str, float, float, str, str)
+    def addPartition(self, drive_id, offset, size, fstype, name):
+        self._start("add", drive_id, lambda: self._disks.add_partition(drive_id, int(offset), int(size), fstype, name) and "")
+
+    @Slot(str, str)
+    def removePartition(self, drive_id, key):
+        self._start("remove", drive_id, lambda: self._disks.remove_partition(drive_id, key))
+
+    @Slot(str, str, float)
+    def resizePartition(self, drive_id, key, size):
+        self._start("resize", drive_id, lambda: self._disks.resize_partition(drive_id, key, int(size)))
+
+    @Slot(float, result=str)
+    def sizeText(self, size):
+        return size_text(size)
 
     # -- an image ---------------------------------------------------------------
     @Slot(str)
@@ -368,6 +422,8 @@ class Drives(QObject):
     disks = Property("QVariantList", lambda self: self._list, notify=changed)
     formats = Property("QVariantList", lambda self: self._formats, notify=changed)
     image = Property("QVariantMap", _shown_image, notify=changed)
+    limits = Property("QVariantMap", lambda self: self._limits, notify=changed)
+    smallest = Property(float, lambda self: float(SMALLEST), constant=True)
     progress = Property("QVariantMap", lambda self: self._progress, notify=progressed)
     canEncrypt = Property(bool, lambda self: self._encrypts and "ext4" in self._formats, notify=changed)
     shortest = Property(int, lambda self: SHORTEST, constant=True)      # password of a new encrypted drive
