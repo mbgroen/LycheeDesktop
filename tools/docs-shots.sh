@@ -107,7 +107,7 @@ app pit-crew-setup 6 python3 -B $there/assistant/pretend.py $code setup
 app pit-crew-extensions 6 python3 -B $there/assistant/pretend.py $code extensions
 app pit-crew-extension 6 python3 -B $there/assistant/pretend.py $code extension
 app pit-crew-file 6 python3 -B $there/assistant/pretend.py $code file
-GDK_BACKEND=wayland app pit-crew-terminal 8 lxterminal --no-remote -e python3 -B $there/assistant/pretend_terminal.py $code ask
+GDK_BACKEND=wayland app pit-crew-terminal 8 lxterminal --no-remote -t "Pit Crew" --geometry=100x32 -e python3 -B $there/assistant/pretend_terminal.py $code ask
 app help 9 python3 -B $there/docs-settings.py $code help
 
 if wanted files; then            # not the real drives of this computer

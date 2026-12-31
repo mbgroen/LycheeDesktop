@@ -218,16 +218,28 @@ class View(VerticalScroll, can_focus=False):
         super().watch_scroll_y(old, new)
         if new >= self.max_scroll_y - 1:
             self.follow = True
-        elif new < old:
-            self.follow = False
 
-    def on_mount(self):
-        self.watch(self, "virtual_size", self.end)       # it became longer
-        self.watch(self, "size", self.end)
+    def _size_updated(self, *args, **more):
+        """The conversation became longer, or its place smaller, as for a question. Textual says
+        so with no message that always comes (2.1.2), so this looks where it is told itself."""
+        changed = super()._size_updated(*args, **more)
+        if changed and self.follow:
+            self.call_after_refresh(self.end)
+        return changed
+
+    def on_mouse_scroll_up(self, _event):
+        self.follow = False
+
+    def on_scroll_up(self, _event):                      # the bar beside it
+        self.follow = False
+
+    def on_scroll_to(self, message):
+        if message.y is not None and message.y < self.max_scroll_y - 1:
+            self.follow = False
 
     def end(self):
         if self.follow:
-            self.scroll_end(animate=False)
+            self.scroll_to(y=self.max_scroll_y, animate=False, force=True, immediate=True)
 
 
 class Box(TextArea):
@@ -604,7 +616,11 @@ class PitCrew(App):
     def action_page(self, way):
         if len(self.screen_stack) > 1 or self.focused is self.may:
             raise SkipAction()
-        (self.view.scroll_page_up if int(way) < 0 else self.view.scroll_page_down)(animate=False)
+        if int(way) < 0:
+            self.view.follow = False
+            self.view.scroll_page_up(animate=False)
+        else:
+            self.view.scroll_page_down(animate=False)
 
     def action_whole(self):
         Row.all_whole = not Row.all_whole
