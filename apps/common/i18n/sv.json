@@ -67,5 +67,7 @@
   "Large": "Stor",
   "Largest": "Störst",
   "Readability": "Läsbarhet",
-  "Show the password": "Visa lösenordet"
+  "Show the password": "Visa lösenordet",
+  "That password is not right.": "Lösenordet är inte rätt.",
+  "Use a password of at least 8 characters.": "Använd ett lösenord med minst 8 tecken."
 }

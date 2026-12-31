@@ -8,7 +8,7 @@ On the right, at the top, you see how much room is free, with the buttons **Open
 
 - **Open** shows the files.
 - **Eject** writes the last files and makes the drive safe to take out. Always do this first.
-- An encrypted drive opens in Files, with its password.
+- An encrypted drive opens with its password: choose **Open…**.
 
 ## Changing the name
 **Rename…** gives a drive another name. The files on it stay. The drive is closed for a moment, so first close files that are open on it.
@@ -29,6 +29,14 @@ When there are errors, you can choose **Repair…**. That does change the drive,
 - **exFAT** works on Windows, Mac and Linux: the best choice for most drives.
 - **FAT32** also works on old devices, but not with files larger than 4 GB.
 - **ext4** is only for Linux: the best for a drive that stays connected to this Pi.
+
+## A drive with a password
+Turn on **Encrypt with a password** when you format. Without the password nobody can then read what you keep on the drive, also when you lose it. **If you forget the password, your files are lost**: nobody can recover it.
+
+When you connect the drive, choose **Open…** and type the password. **Lock** closes it again, and so does ejecting.
+
+- Such a drive uses ext4 and opens only on Linux, such as this Pi, not on Windows or a Mac.
+- Opening takes up to 1 GB of memory. On a Pi with little memory it may not work with a drive that was made on a bigger Pi.
 
 ## The health of a disk
 Many disks keep an eye on themselves (SMART). When a disk tells something, you see it under **Details**, after **Health**. If it says that it may fail soon, that is shown at the top: copy your files to another disk at once, for example with the app Backup. Sticks, memory cards and some USB cases tell nothing; then there is no such line.

@@ -28,7 +28,6 @@
   "Erase and format": "Slet og formater",
   "Nothing on it that the Pi can read. Format it to use it.": "Intet, Pi'en kan læse. Formater det for at bruge det.",
   "Nothing on it that the Pi can read.": "Der er intet på det, som Pi'en kan læse.",
-  "Encrypted: open it in Files with its password.": "Krypteret: åbn det i Filer med adgangskoden.",
   "Encrypted": "Krypteret",
   "Swap space of the system": "Systemets swapplads",
   "not in use": "ikke i brug",
@@ -74,5 +73,15 @@
   "Repair %1?": "Reparer %1?",
   "Repairing changes what is on the drive, and damaged files can get lost. Copy your files to another drive first, if you can still open them.": "Reparation ændrer det, der er på drevet, og beskadigede filer kan gå tabt. Kopiér først dine filer til et andet drev, hvis du stadig kan åbne dem.",
   "Repairing…": "Reparerer…",
-  "Repair": "Reparer"
+  "Repair": "Reparer",
+  "The drive is locked. It opens only with its password.": "Drevet er låst. Det åbnes kun med adgangskoden.",
+  "Lock": "Lås",
+  "Opening the drive… This takes a few seconds.": "Drevet åbnes… Det tager nogle sekunder.",
+  "The two passwords are not the same.": "De to adgangskoder er ikke ens.",
+  "Encrypt with a password": "Kryptér med en adgangskode",
+  "Without the password nobody can open the drive. If you forget it, your files are lost for good. The drive opens only on Linux, such as this Pi, not on Windows or a Mac.": "Uden adgangskoden kan ingen åbne drevet. Glemmer du den, er dine filer tabt for altid. Drevet åbnes kun på Linux, som denne Pi, ikke på Windows eller en Mac.",
+  "Password": "Adgangskode",
+  "Password again": "Adgangskode igen",
+  "Opens with its password": "Åbnes med adgangskoden",
+  "Open…": "Åbn…"
 }

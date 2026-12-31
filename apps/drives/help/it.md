@@ -8,7 +8,7 @@ A destra, in alto, vedi lo spazio libero, con i pulsanti **Apri**, **Rinomina…
 
 - **Apri** mostra i file.
 - **Espelli** scrive gli ultimi file, così puoi togliere l'unità senza rischi. Fallo sempre prima.
-- Un'unità cifrata si apre in File, con la sua password.
+- Un'unità cifrata si apre con la sua password: scegli **Apri…**.
 
 ## Cambiare il nome
 **Rinomina…** dà un altro nome a un'unità. I file restano. L'unità viene chiusa per un momento, quindi chiudi prima i file aperti che contiene.
@@ -29,6 +29,14 @@ Se ci sono errori, puoi scegliere **Ripara…**. Questo cambia l'unità, e i fil
 - **exFAT** funziona su Windows, Mac e Linux: la scelta migliore per quasi tutte le unità.
 - **FAT32** funziona anche su apparecchi vecchi, ma non con file più grandi di 4 GB.
 - **ext4** è solo per Linux: il migliore per un'unità che resta collegata a questo Pi.
+
+## Un'unità con password
+Quando formatti, attiva **Cifra con una password**. Così nessuno può leggere senza la password quello che salvi sull'unità, neanche se la perdi. **Se dimentichi la password, i tuoi file sono persi**: nessuno può recuperarla.
+
+Quando colleghi l'unità, scegli **Apri…** e scrivi la password. **Blocca** la richiude, come fa l'espulsione.
+
+- Un'unità così usa ext4 e si apre solo su Linux, come questo Pi, non su Windows o su un Mac.
+- Per aprirla serve fino a 1 GB di memoria. Su un Pi con poca memoria potrebbe non riuscire con un'unità creata su un Pi più grande.
 
 ## La salute di un disco
 Molti dischi si controllano da soli (SMART). Quando un disco segnala qualcosa, lo vedi in **Dettagli**, alla voce **Stato di salute**. Se segnala che potrebbe guastarsi presto, è mostrato in alto: copia subito i file su un altro disco, per esempio con l'app Backup. Chiavette, schede di memoria e alcuni box USB non segnalano nulla; allora la riga non c'è.

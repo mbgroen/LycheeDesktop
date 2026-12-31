@@ -1,7 +1,7 @@
 """Starts the app Drives with pretend disks: for the pictures in the documentation
 (tools/docs-shots.sh) and for tools/drives-pages-test.sh. Nothing real is touched.
 
-    python3 pretend.py <lychee folder> [device to show, such as /dev/sda [format|details|check]]
+    python3 pretend.py <lychee folder> [device to show, such as /dev/sda [format|details|check|encrypt|locked]]
 """
 import json
 import sys
@@ -10,7 +10,9 @@ import time
 code = sys.argv[1]
 sys.path[:0] = [code + "/apps/drives", code + "/apps/common"]
 show = sys.argv[2] if len(sys.argv) > 2 else "/dev/sdb"
-form = "format" in sys.argv[3:]      # with the form to format it open
+form = {"format", "encrypt"} & set(sys.argv[3:])      # with the form to format it open
+encrypt = "encrypt" in sys.argv[3:]  # to be made with a password
+locked = "locked" in sys.argv[3:]    # the drive is an encrypted one
 details = "details" in sys.argv[3:]
 checked = "check" in sys.argv[3:]    # after a check that found errors
 sys.argv = [code + "/apps/drives/drives.py"]     # its help is next to it
@@ -48,6 +50,7 @@ class Pretend:
     free = ["/dev/sda", "/dev/sdb", "/dev/sdc"]     # sdc is built in
     log = []
     states = {}          # what a check finds: {"/sda1": "errors"}; the others are good
+    secret = "lychee123"     # opens the encrypted drives
     mends = True         # repairing works
 
     def objects(self):
@@ -59,14 +62,17 @@ class Pretend:
     def can_format(self):
         return ["exfat", "vfat", "ext4"]
 
+    def can_encrypt(self):
+        return True
+
     def health(self, _objects=None):
         return {"/dev/sdb": {"bad": False, "celsius": 34, "hours": 1240}, "/dev/nvme0n1": {"bad": True, "celsius": 51, "hours": 40210}}
 
     def drives(self, _objects=None):
         return [{"id": d["path"] + "|1", "device": d["path"], "model": d["model"], "card": False, "internal": d["name"] == "sdc", "size": d["size"], "readOnly": False,
-                 "volumes": [{"path": "/" + p["name"], "device": p["path"], "label": p["label"] or "", "fstype": p["fstype"],
+                 "volumes": [{"inside": "/outer" if p.get("secret") and p["fstype"] != "crypto_LUKS" else "", "path": "/" + p["name"], "device": p["path"], "label": p["label"] or "", "fstype": p["fstype"],
                               "size": p["size"], "free": p["fsavail"] if p["fsavail"] is not None else -1,
-                              "mount": p["mountpoint"] or "", "mounts": 1, "locked": False} for p in d["children"]]}
+                              "mount": p["mountpoint"] or "", "mounts": 1, "locked": p["fstype"] == "crypto_LUKS"} for p in d["children"]]}
                 for d in DISKS if d["path"] in self.free]
 
     def _do(self, *what):
@@ -98,10 +104,23 @@ class Pretend:
         self._do("repair", drive_id, volume)
         return self.mends
 
-    def format_drive(self, drive_id, fstype, name):
+    def unlock(self, drive_id, volume, secret):
+        dev = self._do("unlock", drive_id, volume)
+        if secret != self.secret:
+            raise udisks.DriveError("password")
+        found = next(p for p in dev["children"] if "/" + p["name"] == volume)
+        found.update(part(found["name"], "Diary", "ext4", found["size"], found["size"] // 5, "/media/pi/Diary"), secret=True)
+        return found["mountpoint"]
+
+    def lock(self, drive_id, volume):
+        found = next(p for p in self._do("lock", drive_id, volume)["children"] if "/" + p["name"] == volume)
+        found.update(part(found["name"], None, "crypto_LUKS", found["size"]), secret=True)
+
+    def format_drive(self, drive_id, fstype, name, passphrase=None):
         name = udisks.check_name(fstype, name)
-        dev = self._do("format", drive_id, fstype, name)
+        dev = self._do("format", drive_id, fstype, name, *([passphrase] if passphrase else []))
         dev["children"] = [part(dev["name"] + "1", name, fstype, dev["size"], 0, "/media/pi/" + name)]
+        dev["children"][0]["secret"] = bool(passphrase)
 
 
 drives.UDisks = Pretend
@@ -115,6 +134,10 @@ if __name__ == "__main__":
     def load_and_choose(*args):
         engine = load(*args)
         engine.rootObjects()[0].setProperty("device", show)
+        if locked:
+            next(d for d in DISKS if d["path"] == show)["children"][0].update(label=None, fstype="crypto_LUKS", fsused=None, fsavail=None, mountpoint=None)
+        if encrypt:
+            QTimer.singleShot(2000, lambda: engine.rootObjects()[0].findChild(QObject, "page").setProperty("encrypting", True))
         for name, asked in (("formatting", form), ("details", details)):
             if asked:
                 QTimer.singleShot(1500, lambda n=name: engine.rootObjects()[0].findChild(QObject, "page").setProperty(n, True))

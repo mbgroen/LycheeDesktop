@@ -67,5 +67,7 @@
   "Large": "Suuri",
   "Largest": "Suurin",
   "Readability": "Luettavuus",
-  "Show the password": "Näytä salasana"
+  "Show the password": "Näytä salasana",
+  "That password is not right.": "Salasana ei ole oikein.",
+  "Use a password of at least 8 characters.": "Käytä vähintään 8 merkin salasanaa."
 }

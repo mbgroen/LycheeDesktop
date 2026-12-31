@@ -28,7 +28,6 @@
   "Erase and format": "Radera och formatera",
   "Nothing on it that the Pi can read. Format it to use it.": "Inget Pi:n kan läsa. Formatera för att använda den.",
   "Nothing on it that the Pi can read.": "Det finns inget på den som Pi:n kan läsa.",
-  "Encrypted: open it in Files with its password.": "Krypterad: öppna den i Filer med lösenordet.",
   "Encrypted": "Krypterad",
   "Swap space of the system": "Systemets växlingsutrymme",
   "not in use": "används inte",
@@ -74,5 +73,15 @@
   "Repair %1?": "Reparera %1?",
   "Repairing changes what is on the drive, and damaged files can get lost. Copy your files to another drive first, if you can still open them.": "Reparationen ändrar det som finns på disken, och skadade filer kan gå förlorade. Kopiera först dina filer till en annan disk, om du fortfarande kan öppna dem.",
   "Repairing…": "Reparerar…",
-  "Repair": "Reparera"
+  "Repair": "Reparera",
+  "The drive is locked. It opens only with its password.": "Disken är låst. Den öppnas bara med sitt lösenord.",
+  "Lock": "Lås",
+  "Opening the drive… This takes a few seconds.": "Disken öppnas… Det tar några sekunder.",
+  "The two passwords are not the same.": "De två lösenorden är inte likadana.",
+  "Encrypt with a password": "Kryptera med ett lösenord",
+  "Without the password nobody can open the drive. If you forget it, your files are lost for good. The drive opens only on Linux, such as this Pi, not on Windows or a Mac.": "Utan lösenordet kan ingen öppna disken. Glömmer du det är dina filer borta för alltid. Disken öppnas bara i Linux, som på den här Pi:n, inte i Windows eller på en Mac.",
+  "Password": "Lösenord",
+  "Password again": "Lösenord igen",
+  "Opens with its password": "Öppnas med sitt lösenord",
+  "Open…": "Öppna…"
 }

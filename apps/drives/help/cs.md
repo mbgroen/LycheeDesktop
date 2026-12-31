@@ -8,7 +8,7 @@ Vpravo nahoře vidíte volné místo a tlačítka **Otevřít**, **Přejmenovat�
 
 - **Otevřít** ukáže soubory.
 - **Vysunout** zapíše poslední soubory, abyste mohli disk bezpečně vyjmout. Vždy to udělejte jako první.
-- Šifrovaný disk se otevírá v Souborech, s heslem.
+- Šifrovaný disk se otevírá heslem: zvolte **Otevřít…**.
 
 ## Změna názvu
 **Přejmenovat…** dá disku jiný název. Soubory zůstanou. Disk se na chvíli zavře, takže nejprve zavřete soubory, které jsou na něm otevřené.
@@ -29,6 +29,14 @@ Pokud se najdou chyby, můžete zvolit **Opravit…**. To už disk mění a poš
 - **exFAT** funguje ve Windows, na Macu i v Linuxu: nejlepší volba pro většinu disků.
 - **FAT32** funguje i na starých zařízeních, ale ne se soubory většími než 4 GB.
 - **ext4** je jen pro Linux: nejlepší pro disk, který zůstává připojený k tomuto Pi.
+
+## Disk s heslem
+Při formátování zapněte **Zašifrovat heslem**. Co na disk uložíte, pak bez hesla nikdo nepřečte, ani když disk ztratíte. **Pokud heslo zapomenete, soubory jsou ztracené**: nikdo ho neobnoví.
+
+Po připojení disku zvolte **Otevřít…** a zadejte heslo. **Zamknout** ho zase zavře, stejně jako vysunutí.
+
+- Takový disk používá ext4 a otevře se jen v Linuxu, jako na tomto Pi, ne ve Windows ani na Macu.
+- Otevření potřebuje až 1 GB paměti. Na Pi s malou pamětí se nemusí podařit otevřít disk vytvořený na větším Pi.
 
 ## Stav disku
 Mnoho disků se hlídá samo (SMART). Když disk něco hlásí, uvidíte to v části **Podrobnosti** u položky **Stav disku**. Pokud hlásí, že se může brzy porouchat, je to vidět nahoře: hned zkopírujte soubory na jiný disk, například aplikací Záloha. Flash disky, paměťové karty a některé USB boxy nic nehlásí; pak tento řádek chybí.

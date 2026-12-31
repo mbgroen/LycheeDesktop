@@ -8,7 +8,7 @@ Rechts oben sehen Sie, wie viel Platz frei ist, mit den Knöpfen **Öffnen**, **
 
 - **Öffnen** zeigt die Dateien.
 - **Auswerfen** schreibt die letzten Dateien, sodass Sie das Laufwerk sicher abziehen können. Tun Sie das immer zuerst.
-- Ein verschlüsseltes Laufwerk öffnen Sie in „Dateien“ mit seinem Passwort.
+- Ein verschlüsseltes Laufwerk öffnet sich mit seinem Passwort: Wählen Sie **Öffnen…**.
 
 ## Den Namen ändern
 **Umbenennen…** gibt einem Laufwerk einen anderen Namen. Die Dateien bleiben erhalten. Das Laufwerk wird kurz geschlossen; schließen Sie also zuerst Dateien, die darauf geöffnet sind.
@@ -29,6 +29,14 @@ Gibt es Fehler, können Sie **Reparieren…** wählen. Das ändert das Laufwerk,
 - **exFAT** funktioniert mit Windows, Mac und Linux: die beste Wahl für die meisten Laufwerke.
 - **FAT32** funktioniert auch mit alten Geräten, aber nicht mit Dateien über 4 GB.
 - **ext4** ist nur für Linux: am besten für ein Laufwerk, das an diesem Pi bleibt.
+
+## Ein Laufwerk mit Passwort
+Schalten Sie beim Formatieren **Mit einem Passwort verschlüsseln** ein. Was Sie auf dem Laufwerk speichern, kann dann ohne das Passwort niemand lesen, auch nicht, wenn Sie es verlieren. **Wenn Sie das Passwort vergessen, sind Ihre Dateien verloren**: Niemand kann es wiederherstellen.
+
+Wenn Sie das Laufwerk anschließen, wählen Sie **Öffnen…** und geben das Passwort ein. **Sperren** schließt es wieder, ebenso das Auswerfen.
+
+- Ein solches Laufwerk verwendet ext4 und öffnet sich nur unter Linux, wie auf diesem Pi, nicht unter Windows oder auf einem Mac.
+- Das Öffnen braucht bis zu 1 GB Speicher. Auf einem Pi mit wenig Speicher gelingt es vielleicht nicht, wenn das Laufwerk auf einem größeren Pi erstellt wurde.
 
 ## Der Zustand eines Datenträgers
 Viele Festplatten überwachen sich selbst (SMART). Meldet ein Datenträger etwas, sehen Sie es unter **Details** bei **Zustand**. Meldet er, dass er bald ausfallen könnte, steht das ganz oben: Kopieren Sie Ihre Dateien sofort auf eine andere Festplatte, zum Beispiel mit der App Sicherung. Sticks, Speicherkarten und manche USB-Gehäuse melden nichts; dann fehlt die Zeile.

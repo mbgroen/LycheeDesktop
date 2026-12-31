@@ -67,5 +67,7 @@
   "Large": "Duży",
   "Largest": "Największy",
   "Readability": "Czytelność",
-  "Show the password": "Pokaż hasło"
+  "Show the password": "Pokaż hasło",
+  "That password is not right.": "To hasło jest nieprawidłowe.",
+  "Use a password of at least 8 characters.": "Użyj hasła, które ma co najmniej 8 znaków."
 }

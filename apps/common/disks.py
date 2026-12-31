@@ -102,5 +102,7 @@ def drive_problem(code, text=""):
         "changed": _("This drive has changed or is not there any more. Nothing was done."),
         "name": _("This name cannot be used on the drive. Use a shorter one, without special characters."),
         "readonly": _("This drive cannot be written to. Some memory cards have a lock switch."),
+        "password": _("That password is not right."),
+        "weak": _("Use a password of at least 8 characters."),
         "denied": _("You have no permission to do this."),
     }.get(code) or _("That did not work: %s") % text

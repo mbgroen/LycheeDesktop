@@ -15,6 +15,8 @@ SettingsPage {
     property bool formatting: false      // the form is open
     property string fstype: "exfat"
     property string renaming: ""         // the partition whose name is being changed
+    property bool encrypting: false      // the new file system gets a password
+    property string unlocking: ""        // the encrypted partition whose password is asked
     property string repairing: ""        // the partition that is asked about: repair it?
     property bool details: false
     readonly property var found: mine && drives.checked.id === disk.id ? drives.checked.parts : []    // by the last check
@@ -25,13 +27,14 @@ SettingsPage {
 
     // Another drive, also one that takes the place of this one: nothing stays open
     readonly property string which: disk.device + disk.id
-    onWhichChanged: { formatting = false; renaming = ""; repairing = ""; details = false; contentY = 0; }
+    onWhichChanged: { formatting = false; renaming = ""; unlocking = ""; repairing = ""; details = false; contentY = 0; }
 
     Connections {
         target: drives
         function onDone(what, _text) {
             if (what === "format") page.formatting = false;
             if (what === "rename") page.renaming = "";
+            if (what === "unlock") page.unlocking = "";
             if (what === "repair") { page.repairing = ""; checkButton.forceActiveFocus(); }
         }
     }
@@ -101,13 +104,20 @@ SettingsPage {
                 Accessible.name: label + " " + page.only.name
                 onClicked: if (!page.working) rows.itemAt(0).startRename()
             }
+            Btn {
+                objectName: "lock"
+                visible: buttons.forOne && page.only.canLock === true
+                label: qsTr("Lock")
+                Accessible.name: label + " " + page.only.name
+                onClicked: if (!page.working) drives.lock(page.disk.id, page.only.path)
+            }
             Btn { objectName: "eject"; visible: page.disk.internal !== true; label: qsTr("Eject"); onClicked: if (!page.working) drives.eject(page.disk.id) }
             Btn {
                 id: checkButton
                 objectName: "check"
                 visible: !page.formatting && page.disk.parts.some(p => p.path !== "")
                 label: qsTr("Check")
-                onClicked: if (!page.working) { page.renaming = ""; page.repairing = ""; drives.check(page.disk.id); }
+                onClicked: if (!page.working) { page.renaming = ""; page.unlocking = ""; page.repairing = ""; drives.check(page.disk.id); }
             }
             Btn {
                 id: formatButton
@@ -117,6 +127,8 @@ SettingsPage {
                 onClicked: if (!page.working) {
                     page.renaming = "";
                     page.repairing = "";
+                    page.unlocking = "";
+                    page.encrypting = false;
                     page.fstype = drives.formats[0];
                     newName.text = "";
                     page.formatting = true;
@@ -130,6 +142,7 @@ SettingsPage {
         topPadding: 6; bottomPadding: 12
         text: page.doing === "format" ? qsTr("Formatting…")
             : page.doing === "check" ? qsTr("Checking… The drive is closed for a moment, and nothing on it changes. A large drive can take many minutes.")
+            : page.doing === "unlock" ? qsTr("Opening the drive… This takes a few seconds.")
             : page.doing === "repair" ? qsTr("Repairing… Do not take the drive out.")
             : page.doing === "eject" ? qsTr("Writing the last files…")
             : page.disk.internal ? qsTr("This disk is built into the Pi. Formatting it erases everything on it, also another system such as Windows. You may be asked for your password.")
@@ -253,10 +266,23 @@ SettingsPage {
                 x: 16; y: 16
                 width: parent.width - 32
                 spacing: 12
+                property string problem: ""         // with the password, before anything is erased
+                onVisibleChanged: if (!visible) { secret.text = secretAgain.text = problem = ""; }
                 function close() { page.formatting = false; formatButton.forceActiveFocus(); }
+                function start() {
+                    if (!page.encrypting) return drives.format(page.disk.id, page.fstype, newName.text);
+                    problem = secret.text.length < drives.shortest ? qsTr("Use a password of at least 8 characters.")
+                            : secret.text !== secretAgain.text ? qsTr("The two passwords are not the same.") : "";
+                    if (problem) {
+                        const wrong = secret.text.length < drives.shortest ? secret : secretAgain;
+                        wrong.forceActiveFocus();
+                        wrong.selectAll();
+                    } else drives.formatEncrypted(page.disk.id, newName.text, secret.text);
+                }
                 Keys.onEscapePressed: if (!page.working) close()
                 Seg {
                     id: kinds
+                    visible: !page.encrypting         // encrypted is always ext4
                     objectName: "kinds"
                     name: qsTr("Kind of file system")
                     width: parent.width
@@ -265,6 +291,7 @@ SettingsPage {
                     onPicked: (v) => { if (!page.working) page.fstype = v }
                 }
                 Small {
+                    visible: !page.encrypting
                     text: page.fstype === "exfat" ? qsTr("Works on Windows, Mac and Linux. The best choice for most drives.")
                         : page.fstype === "vfat" ? qsTr("Works on almost everything, also old devices. No files larger than 4 GB.")
                         : qsTr("Only for Linux, such as this Pi. Best for a drive that stays connected.")
@@ -274,7 +301,67 @@ SettingsPage {
                     objectName: "newName"
                     width: 280
                     enabled: !page.working
-                    maximumLength: drives.longestName(page.fstype)
+                    maximumLength: drives.longestName(page.encrypting ? "ext4" : page.fstype)
+                }
+                Item {
+                    visible: drives.canEncrypt
+                    width: parent.width
+                    height: Math.max(encryptSwitch.height, encryptText.implicitHeight)
+                    Switch {
+                        id: encryptSwitch
+                        objectName: "encrypt"
+                        anchors.verticalCenter: parent.verticalCenter
+                        name: encryptText.text
+                        on: page.encrypting
+                        onClicked: if (!page.working) { page.encrypting = !page.encrypting; form.problem = ""; }
+                    }
+                    Text {
+                        id: encryptText
+                        anchors { left: encryptSwitch.right; leftMargin: 12; right: parent.right; verticalCenter: parent.verticalCenter }
+                        wrapMode: Text.WordWrap
+                        text: qsTr("Encrypt with a password")
+                        font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.ink
+                    }
+                }
+                Column {
+                    visible: page.encrypting
+                    width: parent.width
+                    spacing: 12
+                    Small { text: qsTr("Without the password nobody can open the drive. If you forget it, your files are lost for good. The drive opens only on Linux, such as this Pi, not on Windows or a Mac.") }
+                    Flow {
+                        width: parent.width
+                        spacing: 8
+                        Field {
+                            id: secret
+                            objectName: "secret"
+                            width: 280
+                            enabled: !page.working
+                            echoMode: TextInput.Password
+                            inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoPredictiveText
+                            placeholderText: qsTr("Password")
+                            onTextEdited: form.problem = ""
+                            onAccepted: secretAgain.forceActiveFocus()
+                        }
+                        Field {
+                            id: secretAgain
+                            objectName: "secretAgain"
+                            width: 280
+                            enabled: !page.working
+                            echoMode: TextInput.Password
+                            inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoPredictiveText
+                            placeholderText: qsTr("Password again")
+                            onTextEdited: form.problem = ""
+                        }
+                    }
+                    Text {
+                        objectName: "problem"
+                        visible: text !== ""
+                        width: parent.width; wrapMode: Text.WordWrap
+                        text: form.problem
+                        font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.danger
+                        Accessible.role: Accessible.AlertMessage
+                        Accessible.name: text
+                    }
                 }
                 Text {
                     width: parent.width; wrapMode: Text.WordWrap
@@ -298,7 +385,7 @@ SettingsPage {
                         objectName: "erase"
                         primary: true
                         label: page.doing === "format" ? qsTr("Formatting…") : qsTr("Erase and format")
-                        onClicked: if (!page.working) drives.format(page.disk.id, page.fstype, newName.text)
+                        onClicked: if (!page.working) form.start()
                     }
                 }
             }
@@ -318,10 +405,15 @@ SettingsPage {
             id: row
             required property int index
             readonly property var part: page.main[index] ?? ({ name: "", label: "", path: "", fstype: "", usage: "", size: "", fraction: -1 })
+            readonly property bool opening: page.unlocking !== "" && page.unlocking === part.path
             readonly property bool naming: page.renaming !== "" && page.renaming === part.path
+            readonly property Item active: naming ? editor : opening ? opener : tools       // what stands on the right
+            // No room next to the name, with large letters: then under it
+            readonly property bool below: !page.single && active.implicitWidth > 0 && width - active.implicitWidth < 170
             width: parent.width
             height: page.single ? (naming ? editor.height + 16 : 0)
-                                : Math.max(texts.implicitHeight, naming ? editor.height : tools.height) + 26
+                                : (below ? texts.implicitHeight + 10 + active.height : Math.max(texts.implicitHeight, active.height)) + 26
+            function middle(item) { return below ? height - 13 - item.height : (height - item.height) / 2; }
             function startRename() {
                 nameField.text = part.label;
                 page.renaming = part.path;
@@ -332,7 +424,8 @@ SettingsPage {
             Column {
                 id: texts
                 visible: !page.single
-                anchors { left: parent.left; right: row.naming ? editor.left : tools.left; rightMargin: 16; verticalCenter: parent.verticalCenter }
+                x: 0; y: row.below ? 13 : (row.height - implicitHeight) / 2
+                width: parent.width - (row.below || !row.active.visible ? 0 : row.active.width + 16)
                 spacing: 4
                 Accessible.role: Accessible.StaticText
                 Accessible.name: [row.part.name, about.text].join(". ")
@@ -345,32 +438,80 @@ SettingsPage {
                 Text {
                     id: about
                     width: parent.width; wrapMode: Text.WordWrap
-                    text: row.part.locked ? row.part.size + "  ·  " + (page.mine ? qsTr("Encrypted: open it in Files with its password.") : qsTr("Encrypted"))
+                    text: row.part.locked ? row.part.size + "  ·  " + (page.mine ? qsTr("Opens with its password") : qsTr("Encrypted"))
                         : row.part.usage || row.part.size
                     font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
                 }
             }
             Row {
                 id: tools
-                visible: !page.single && !row.naming && !page.formatting && row.part.path !== "" && !row.part.locked
+                visible: !page.single && !row.naming && !row.opening && !page.formatting && row.part.path !== ""
                 width: visible ? implicitWidth : 0
-                anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                anchors.right: parent.right
+                y: row.middle(this)
                 spacing: 8
                 opacity: page.working ? 0.5 : 1
                 Btn {
                     id: renameButton
                     objectName: "rename"
-                    visible: row.part.canRename === true && !page.disk.readOnly
+                    visible: row.part.canRename === true && !page.disk.readOnly && !row.part.locked
                     label: qsTr("Rename…")
                     Accessible.name: label + " " + row.part.name
                     onClicked: if (!page.working) row.startRename()
                 }
-                Btn { objectName: "open"; label: qsTr("Open"); Accessible.name: label + " " + row.part.name; onClicked: if (!page.working) drives.openVolume(page.disk.id, row.part.path) }
+                Btn {
+                    objectName: "lock"
+                    visible: row.part.canLock === true
+                    label: qsTr("Lock")
+                    Accessible.name: label + " " + row.part.name
+                    onClicked: if (!page.working) drives.lock(page.disk.id, row.part.path)
+                }
+                Btn {
+                    id: unlockButton
+                    objectName: "unlock"
+                    visible: row.part.locked === true
+                    primary: true
+                    label: qsTr("Open…")
+                    Accessible.name: label + " " + row.part.name
+                    onClicked: if (!page.working) { page.renaming = ""; page.unlocking = row.part.path; password.forceActiveFocus(); }
+                }
+                Btn { objectName: "open"; visible: !row.part.locked; label: qsTr("Open"); Accessible.name: label + " " + row.part.name; onClicked: if (!page.working) drives.openVolume(page.disk.id, row.part.path) }
+            }
+            // The password of an encrypted one
+            Row {
+                id: opener
+                visible: row.opening
+                anchors.right: parent.right
+                y: row.middle(this)
+                spacing: 8
+                opacity: page.working ? 0.5 : 1
+                onVisibleChanged: if (!visible) password.text = ""
+                function close() { page.unlocking = ""; unlockButton.forceActiveFocus(); }
+                function open() { if (!page.working && password.text !== "") drives.unlock(page.disk.id, row.part.path, password.text); }
+                Keys.onEscapePressed: if (!page.working) close()
+                Connections {
+                    target: drives
+                    enabled: row.opening
+                    function onFailed(_text) { password.forceActiveFocus(); password.selectAll(); }
+                }
+                Field {
+                    id: password
+                    objectName: "password"
+                    width: 200
+                    enabled: !page.working
+                    echoMode: TextInput.Password
+                    inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoPredictiveText
+                    placeholderText: qsTr("Password")
+                    onAccepted: opener.open()
+                }
+                Btn { label: qsTr("Cancel"); onClicked: if (!page.working) opener.close() }
+                Btn { objectName: "yesUnlock"; primary: true; label: qsTr("Open"); onClicked: opener.open() }
             }
             Row {
                 id: editor
                 visible: row.naming
-                anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                anchors.right: parent.right
+                y: row.middle(this)
                 spacing: 8
                 opacity: page.working ? 0.5 : 1
                 function close() { page.renaming = ""; (page.single ? oneRename : renameButton).forceActiveFocus(); }

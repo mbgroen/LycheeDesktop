@@ -8,7 +8,7 @@ Oikealla ylhäällä näet vapaan tilan ja painikkeet **Avaa**, **Nimeä uudelle
 
 - **Avaa** näyttää tiedostot.
 - **Poista asema** kirjoittaa viimeiset tiedostot, jotta aseman voi irrottaa turvallisesti. Tee se aina ensin.
-- Salattu asema avataan Tiedostoissa sen salasanalla.
+- Salattu asema aukeaa salasanalla: valitse **Avaa…**.
 
 ## Nimen vaihtaminen
 **Nimeä uudelleen…** antaa asemalle toisen nimen. Tiedostot säilyvät. Asema suljetaan hetkeksi, joten sulje ensin siinä avoinna olevat tiedostot.
@@ -29,6 +29,14 @@ Jos virheitä on, voit valita **Korjaa…**. Se muuttaa asemaa, ja vaurioituneit
 - **exFAT** toimii Windowsissa, Macissa ja Linuxissa: paras valinta useimmille asemille.
 - **FAT32** toimii myös vanhoissa laitteissa, mutta ei yli 4 Gt:n tiedostoilla.
 - **ext4** on vain Linuxille: paras asemalle, joka pysyy tässä Pi:ssä.
+
+## Asema, jolla on salasana
+Ota alustaessasi käyttöön **Salaa salasanalla**. Silloin kukaan ei voi lukea aseman tiedostoja ilman salasanaa, vaikka asema katoaisi. **Jos unohdat salasanan, tiedostosi on menetetty**: kukaan ei voi palauttaa sitä.
+
+Kun liität aseman, valitse **Avaa…** ja kirjoita salasana. **Lukitse** sulkee sen taas, samoin aseman poistaminen.
+
+- Tällainen asema käyttää ext4:ää ja aukeaa vain Linuxissa, kuten tässä Pi:ssä, ei Windowsissa eikä Macissa.
+- Avaaminen vaatii jopa 1 Gt muistia. Pi:llä, jossa on vähän muistia, isommalla Pi:llä tehty asema ei ehkä aukea.
 
 ## Levyn kunto
 Monet levyt tarkkailevat itseään (SMART). Kun levy kertoo jotain, näet sen kohdassa **Tiedot**, rivillä **Kunto**. Jos se ilmoittaa voivansa pian hajota, se näkyy ylhäällä: kopioi tiedostosi heti toiselle levylle, esimerkiksi Varmuuskopio-sovelluksella. USB-tikut, muistikortit ja jotkin USB-kotelot eivät kerro mitään; silloin riviä ei ole.
