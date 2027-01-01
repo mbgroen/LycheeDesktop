@@ -29,9 +29,10 @@ Obchod nejdřív ukáže, co v něm je: název, verzi, autora a co dalšího se 
 - Odebrání: otevřete ho v části **Nainstalované**, nebo vyberte soubor znovu. Balíček, který není v nabídce, je tam také, pod svým vlastním názvem.
 
 ## Aplikace z Flathubu
-<!-- pages: flathub -->
 **Flathub** je velká sbírka aplikací, mnohé jsou přímo od výrobců a novější než ty z Debianu. Zapněte **Zobrazit aplikace z Flathubu** a uvidíte je mezi ostatními, s nápisem *Flathub* a velikostí na kartě. Dokud to neuděláte a žádnou nenainstalujete, nic se odtud nestahuje.
 
+- Přepínač je na stránce **Zdroje softwaru**, která se ukáže, když je zapnuto **Pokročilé**.
+- Když aplikaci má Debian i Flathub, je v seznamu jen jednou. Otevřete ji a vyberte v části **Která verze**. Ta z Debianu je předvybraná a bývá menší; ta z Flathubu bývá novější. Obě nesdílejí nastavení.
 - První aplikace přinese i části, které aplikace z Flathubu sdílejí, často 1 GB. Obchod předem řekne, kolik to je a zda je na to místo.
 - Otevřete aplikaci a uvidíte, zda Flathub ověřil, kdo ji vytvořil, a co smí používat, například vaše soubory nebo internet.
 - Aplikace jsou jen pro vás, ne pro ostatní lidi na tomto Pi, a nepotřebují heslo.

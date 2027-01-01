@@ -29,9 +29,10 @@ Sklep najpierw pokazuje, co zawiera: nazwę, wersję, autora oraz co jeszcze zos
 - Usuwanie: otwórz go w **Zainstalowane** albo wybierz plik ponownie. Pakiet, którego nie ma w menu, też tam jest, pod własną nazwą.
 
 ## Programy z Flathuba
-<!-- pages: flathub -->
 **Flathub** to duży zbiór programów, często prosto od producentów i nowszych niż te z Debiana. Włącz **Pokaż programy z Flathuba**, aby widzieć je wśród innych, z napisem *Flathub* i rozmiarem na karcie. Dopóki tego nie zrobisz i nie zainstalujesz żadnego, nic się stamtąd nie pobiera.
 
+- Przełącznik jest w **Źródła oprogramowania**; ta strona pojawia się, gdy **Zaawansowane** jest włączone.
+- Gdy aplikację ma i Debian, i Flathub, jest ona na liście tylko raz. Otwórz ją i wybierz w **Która wersja**. Ta z Debiana jest wybrana z góry i często mniejsza; ta z Flathuba jest często nowsza. Obie nie mają wspólnych ustawień.
 - Pierwszy program przynosi też części wspólne dla programów z Flathuba, często 1 GB. Sklep mówi z góry, ile to jest i czy jest miejsce.
 - Otwórz program, aby zobaczyć, czy Flathub sprawdził, kto go zrobił, i czego może używać, na przykład Twoich plików lub internetu.
 - Programy są tylko dla Ciebie, nie dla innych osób na tym Pi, i nie wymagają hasła.
