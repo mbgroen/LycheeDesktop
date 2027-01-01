@@ -153,7 +153,7 @@ def helper():
     """The real one, a copy: PipeWire 1.4.2 cannot do the encryption shairport-sync asks for (RSA, with
     today's OpenSSL), so that is turned off, except for the strict receiver."""
     subprocess.run("mkdir -p /tmp/session /tmp/home/.config/lychee; cp /src/session/*airplay* /tmp/session", shell=True)
-    if not part.endswith(("auth", "race", "volume", "stubborn", "yamaha")):
+    if not part.endswith(("auth", "race", "volume", "stubborn", "yamaha", "switch", "switch-late")):
         p = Path("/tmp/session/lychee-airplay")
         p.write_text(p.read_text().replace("create-stream = { ", "create-stream = { raop.encryption.type = none "))
     if part in ("direct", "direct-slow", "direct-busy", "direct-speaker-gone"):
@@ -161,7 +161,13 @@ def helper():
         Path("/tmp/session/lychee_airplay_titles.py").unlink()
     if PASSWORD:
         Path("/tmp/home/.config/lychee/airplay-passwords").write_text(json.dumps({"speaker.local": PASSWORD}))
-    start("helper", "python3", "/tmp/session/lychee-airplay", env={**os.environ, "LYCHEE_AIRPLAY_LOG": "1"})
+    path = os.environ["PATH"]
+    if part == "switch-late":       # as on a Pi: PipeWire is not there again at once
+        Path("/tmp/slower").mkdir(exist_ok=True)
+        Path("/tmp/slower/pipewire").write_text('#!/bin/sh\nsleep 1\nexec /usr/bin/pipewire "$@"\n')
+        Path("/tmp/slower/pipewire").chmod(0o755)
+        path = "/tmp/slower:" + path
+    start("helper", "python3", "/tmp/session/lychee-airplay", env={**os.environ, "PATH": path, "LYCHEE_AIRPLAY_LOG": "1"})
 
 
 def helper_log():
@@ -296,11 +302,12 @@ def main():
     if part.endswith("slow"):
         start("pulse", "pipewire-pulse")
     play_now(title="Dream Ünïted 夢", artist="Zoë & the Test", album="Radio Pretend", position=30, duration=200)
-    start("player", "python3", "-B", PLAYER, "one", str(NOW))
+    if part != "late":
+        start("player", "python3", "-B", PLAYER, "one", str(NOW))
     began = time.time()
     helper()
     found = wait(node, 40)
-    ok("the speaker is found, under its own address", bool(found) and found[0] == f"raop_sink.speaker.local.{SPEAKER}.{PORT}", found and found[0])
+    ok("the speaker is found, under its own address", bool(found) and (found[0] == f"raop_sink.speaker.local.{SPEAKER}.{PORT}" or part == "switch"), found and found[0])
     if not found:
         return
     # WirePlumber must know the speaker too, or the first sound goes nowhere
@@ -315,6 +322,14 @@ def main():
         wait(lambda: node() is None, 3)
         wait(node)
         time.sleep(3)
+        start("player", "python3", "-B", PLAYER, "one", str(NOW))      # PipeWire does not start again while something says it plays
+        began = time.time()
+    if part.startswith("switch"):
+        start("pulse", "pipewire-pulse")
+        time.sleep(2)
+        global bad
+        bad += subprocess.run(["python3", "-B", "/src/tools/airplay/switch.py", part], stderr=open(OUT / "music.log", "w")).returncode != 0
+        return
     if part.endswith(("volume", "stubborn", "yamaha")):
         yamaha() if part == "yamaha" else volumes()
         wrong = [e["text"] for e in news("wrong")]
