@@ -1,8 +1,8 @@
 # Writes the list for Raspberry Pi Imager (imager.json, tools/imager-list.py) to
 # GitHub Pages (branch gh-pages), next to the package source: it points to the
-# image of the newest full release that applies Imager's settings. Runs after
-# the image of a release is built (image.yml), when a release candidate becomes
-# a full release or a release is deleted, and by hand.
+# image of the newest full release that applies Imager's settings, and to that of
+# a newer beta. Runs after the image of a release is built (image.yml), when a
+# beta becomes a full release or a release is deleted, and by hand.
 name: Imager list
 
 on:

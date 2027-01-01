@@ -11,8 +11,9 @@ https://github.com/raspberrypi/rpi-imager/tree/main/doc (json-schema).
       that applies Imager's settings; a release without this file is not listed.
 
   imager-list.py build [--repo OWNER/NAME] -o imager.json
-      Writes the list for the newest full release that has such a file (never a
-      release candidate, unless --candidates). Exit 3: no release has one.
+      Writes the list: the newest full release that has such a file, and under it
+      the newest beta or release candidate, when that is newer than the
+      full one. Each says which version it is. Exit 3: no release has one.
 
   imager-list.py check imager.json [--download]
       Checks a list the way Imager reads it, and that the sizes and checksums
@@ -105,17 +106,33 @@ def version_key(tag):
     return int(major), int(minor), int(patch), int(rc) if rc else 1 << 30
 
 
-def candidates_of(releases, candidates=False):
-    """The releases that may be listed, the newest first."""
+def is_beta(release):
+    return bool(release.get("prerelease")) or "-rc" in release["tag_name"]
+
+
+def newest_first(releases):
+    """The releases that may be listed."""
     found = []
     for release in releases:
         key = version_key(release["tag_name"])
         if key is None or release.get("draft"):
             continue
-        if not candidates and (release.get("prerelease") or "-rc" in release["tag_name"]):
-            continue
         found.append((key, release))
     return [release for _, release in sorted(found, key=lambda pair: pair[0], reverse=True)]
+
+
+def entries_of(releases, fetcher=fetch):
+    """The newest full release, and a beta that is newer than that."""
+    beta = None
+    for release in newest_first(releases):
+        if is_beta(release) and beta:
+            continue
+        entry = entry_of(release, fetcher)
+        if entry and is_beta(release):
+            beta = entry
+        elif entry:
+            return [entry] + ([beta] if beta else [])
+    return [beta] if beta else []
 
 
 def entry_of(release, fetcher=fetch):
@@ -132,8 +149,9 @@ def entry_of(release, fetcher=fetch):
             sys.exit(f"{release['tag_name']}: the checksum of {name} is not the one of its description")
         version = release["tag_name"].lstrip("v")
         return {
-            "name": f"Lychee Desktop {version}",
-            "description": "A cheerful, simple desktop on Raspberry Pi OS Lite (64-bit), for the Pi 4 and newer",
+            "name": f"Lychee Desktop {version}" + (" (beta)" if is_beta(release) else ""),
+            "description": ("To try what is new; not everything is tested yet. " if is_beta(release) else "The latest full release. ") +
+                           "A cheerful, simple desktop on Raspberry Pi OS Lite (64-bit), for the Pi 4 and newer",
             "icon": PAGES + "/imager.svg",
             "website": f"https://github.com/{REPO}",
             "url": image["browser_download_url"],
@@ -149,20 +167,19 @@ def entry_of(release, fetcher=fetch):
     return None
 
 
-def make_list(entry):
-    return {"imager": {"devices": BOARDS}, "os_list": [entry]}
+def make_list(entries):
+    return {"imager": {"devices": BOARDS}, "os_list": entries}
 
 
 def build(args):
     releases = fetch(f"https://api.github.com/repos/{args.repo}/releases?per_page=100")
-    for release in candidates_of(releases, args.candidates):
-        entry = entry_of(release)
-        if entry:
-            with open(args.output, "w") as f:
-                json.dump(make_list(entry), f, indent=2)
-                f.write("\n")
-            print(f"{args.output}: {entry['name']}")
-            return
+    entries = entries_of(releases)
+    if entries:
+        with open(args.output, "w") as f:
+            json.dump(make_list(entries), f, indent=2)
+            f.write("\n")
+        print(f"{args.output}: {', '.join(entry['name'] for entry in entries)}")
+        return
     print("No release has an image that can be listed yet.", file=sys.stderr)
     sys.exit(3)
 
@@ -267,7 +284,6 @@ def main():
     p.set_defaults(run=describe)
     p = commands.add_parser("build")
     p.add_argument("--repo", default=REPO)
-    p.add_argument("--candidates", action="store_true", help="release candidates too, to try the list")
     p.add_argument("-o", "--output", required=True)
     p.set_defaults(run=build)
     p = commands.add_parser("check")

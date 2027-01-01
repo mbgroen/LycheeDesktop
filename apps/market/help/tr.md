@@ -39,9 +39,9 @@ Market önce içinde ne olduğunu gösterir: adı, sürümü, kimin yaptığın�
 - Birini kaldırdığınızda, başka türlü seçmedikçe ayarları kalır. Başka hiçbir uygulamanın gerek duymadığı paylaşılan parçalar da kaldırılabilir.
 
 ## OrcaSlicer ile 3B baskı
-**OrcaSlicer** bir 3B modeli yazıcınızın anladığı bir dosyaya dönüştürür. Önerilen uygulamalar arasındadır ve Flathub'dan gelir. Düğme adları burada İngilizcedir.
+**OrcaSlicer** bir 3B modeli yazıcınızın anladığı bir dosyaya dönüştürür. Flathub'dan gelir; bu yüzden onu ancak **Flathub uygulamalarını göster** açıkken bulursunuz. O zaman önerilen uygulamalar arasında da yer alır. Düğme adları burada İngilizcedir.
 
-1. İlk seferinde SSL sertifikaları hakkında bir şey sorar: **Yes** seçin. Ardından bölgenizi, yazıcınızı (örneğin *Bambu Lab P2S*) ve filamentinizi seçin. *Bambu Network plug-in* gerekmez.
+1. İlk seferinde SSL sertifikaları hakkında bir şey sorar: **Yes** seçin. Ardından bölgenizi, yazıcınızı (örneğin *Bambu Lab*) ve filamentinizi seçin. *Bambu Network plug-in* gerekmez.
 2. Dosyalar'da bir STL, 3MF veya STEP dosyasına çift tıklayın ve **Slice plate** düğmesine tıklayın.
 3. **Print plate** yanındaki oka tıklayın, **Export plate sliced file** seçin ve düğmeye tıklayın. Dosyayı bir USB belleğe kaydedin. Belleği yazıcıya takın ve dosyayı yazıcının ekranında seçin.
 

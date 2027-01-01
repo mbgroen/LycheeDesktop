@@ -39,9 +39,9 @@ Markt laat eerst zien wat erin zit: de naam, de versie, de maker, en wat er verd
 - Verwijder je er een, dan blijven de instellingen staan, tenzij je anders kiest. Gedeelde onderdelen die geen andere app nodig heeft, kunnen mee weg.
 
 ## 3D-printen met OrcaSlicer
-**OrcaSlicer** maakt van een 3D-model een bestand dat je printer begrijpt. Het staat bij de **Aanraders** en komt van Flathub. De namen van de knoppen staan hier in het Engels.
+**OrcaSlicer** maakt van een 3D-model een bestand dat je printer begrijpt. Het komt van Flathub, dus je vindt het pas als **Apps van Flathub tonen** aan staat; dan staat het ook bij de **Aanraders**. De namen van de knoppen staan hier in het Engels.
 
-1. De eerste keer vraagt het iets over SSL-certificaten: kies **Yes**. Kies daarna je regio, je printer (bijvoorbeeld *Bambu Lab P2S*) en je filament. De *Bambu Network plug-in* heb je niet nodig.
+1. De eerste keer vraagt het iets over SSL-certificaten: kies **Yes**. Kies daarna je regio, je printer (bijvoorbeeld *Bambu Lab*) en je filament. De *Bambu Network plug-in* heb je niet nodig.
 2. Dubbelklik in Bestanden op een STL-, 3MF- of STEP-bestand en klik op **Slice plate**.
 3. Klik op het pijltje naast **Print plate**, kies **Export plate sliced file** en klik op de knop. Bewaar het bestand op een USB-stick. Steek die in de printer en kies het bestand op het scherm van de printer.
 

@@ -59,7 +59,7 @@ jobs:
           compression-level: 0
           retention-days: 7
 
-  # The list for Raspberry Pi Imager points to the newest full release
+  # The list for Raspberry Pi Imager points to the newest full release and a newer beta
   list:
     needs: image
     if: github.event_name == 'release'

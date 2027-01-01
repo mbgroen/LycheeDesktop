@@ -39,9 +39,9 @@ Sklep najpierw pokazuje, co zawiera: nazwę, wersję, autora oraz co jeszcze zos
 - Gdy usuniesz program, jego ustawienia zostaną, chyba że wybierzesz inaczej. Wspólne części, których nie potrzebuje żaden inny program, też można usunąć.
 
 ## Druk 3D z OrcaSlicerem
-**OrcaSlicer** robi z modelu 3D plik, który Twoja drukarka rozumie. Jest wśród polecanych programów i pochodzi z Flathuba. Nazwy przycisków są tu po angielsku.
+**OrcaSlicer** robi z modelu 3D plik, który Twoja drukarka rozumie. Pochodzi z Flathuba, więc znajdziesz go dopiero, gdy włączone jest **Pokaż programy z Flathuba**; wtedy jest też wśród polecanych programów. Nazwy przycisków są tu po angielsku.
 
-1. Za pierwszym razem pyta o certyfikaty SSL: wybierz **Yes**. Potem wybierz region, drukarkę (na przykład *Bambu Lab P2S*) i filament. *Bambu Network plug-in* nie jest potrzebny.
+1. Za pierwszym razem pyta o certyfikaty SSL: wybierz **Yes**. Potem wybierz region, drukarkę (na przykład *Bambu Lab*) i filament. *Bambu Network plug-in* nie jest potrzebny.
 2. W Plikach kliknij dwukrotnie plik STL, 3MF lub STEP i kliknij **Slice plate**.
 3. Kliknij strzałkę obok **Print plate**, wybierz **Export plate sliced file** i kliknij przycisk. Zapisz plik na pendrivie. Włóż go do drukarki i wybierz plik na jej ekranie.
 

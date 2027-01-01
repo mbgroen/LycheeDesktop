@@ -78,7 +78,7 @@ With **Advanced** on, **Software sources** shows where all software comes from. 
 
 **Flathub**, a large collection of apps, is there for who wants it. With **Advanced** on, *Show apps from Flathub* is under **Software sources**; then the apps that are made for a Pi stand between the others. Every card says where its app comes from. When Debian and Flathub both have an app, it is there once, and on its page you **choose which version** you want, with the number and the size of each. Market says how much there is to download (the first app brings shared parts, often 1 GB), whether Flathub checked that the app comes from its maker, and what it may use. They need no password, are only for you, and get their updates on the same page. Until you turn it on or install one, nothing of Flathub is fetched.
 
-**OrcaSlicer**, among the recommended apps, prepares 3D models for a 3D printer such as the Bambu Lab P2S. Open an STL, 3MF or STEP file from Files, and save the result on a USB stick for the printer. Sending straight to a Bambu Lab printer is not possible from a Pi yet; the [help](apps/market/help/en.md) tells why.
+**OrcaSlicer** prepares 3D models for 3D printers of Bambu Lab, Prusa, Creality and many others. It comes from Flathub, so it is among the recommended apps once you turn Flathub on. Open an STL, 3MF or STEP file from Files, and save the result on a USB stick for the printer. Sending straight to a Bambu Lab printer is not possible from a Pi yet; the [help](apps/market/help/en.md) tells why.
 
 ![Software sources in Market: Debian, Lychee and Raspberry Pi are needed, others can be turned off](docs/screenshots/market-sources.png)
 
@@ -337,7 +337,7 @@ Each [release](https://github.com/mbgroen/LycheeDesktop/releases) has an image w
 https://mbgroen.github.io/LycheeDesktop/imager.json
 ```
 
-and choose **Apply & Restart**. **Lychee Desktop** is then in the list of systems, and Imager offers to set your user name and password, Wi-Fi, SSH, time zone, keyboard and computer name. With a user set there, the Pi starts at the login screen.
+and choose **Apply & Restart**. **Lychee Desktop** is then in the list of systems, the latest full release and a newer beta if there is one, and Imager offers to set your user name and password, Wi-Fi, SSH, time zone, keyboard and computer name. With a user set there, the Pi starts at the login screen.
 
 **Without that list**, download the image, write it with Imager (*Use custom*) and start the Pi: **Setup** asks for your language, keyboard, the name of the Pi, Wi-Fi, theme, apps and account. With a screen, you do that on the Pi itself; without one, over VNC (the address is `raspberrypi.local`).
 

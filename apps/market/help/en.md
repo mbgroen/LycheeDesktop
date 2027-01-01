@@ -39,9 +39,9 @@ Market first shows what is in it: the name, the version, who made it, and what e
 - When you remove one, its settings stay, unless you choose otherwise. Shared parts that no other app needs can go too.
 
 ## 3D printing with OrcaSlicer
-**OrcaSlicer** turns a 3D model into a file that your printer understands. It is among the recommended apps and comes from Flathub.
+**OrcaSlicer** turns a 3D model into a file that your printer understands. It comes from Flathub, so you find it once **Show apps from Flathub** is on; then it is also among the recommended apps.
 
-1. The first time, it asks something about SSL certificates: choose **Yes**. Then choose your region, your printer (for example *Bambu Lab P2S*) and your filament. You do not need the *Bambu Network plug-in*.
+1. The first time, it asks something about SSL certificates: choose **Yes**. Then choose your region, your printer (for example *Bambu Lab*) and your filament. You do not need the *Bambu Network plug-in*.
 2. Double-click an STL, 3MF or STEP file in Files, and click **Slice plate**.
 3. Click the arrow next to **Print plate**, choose **Export plate sliced file** and click the button. Save the file on a USB stick. Put it in the printer and choose the file on the printer's screen.
 

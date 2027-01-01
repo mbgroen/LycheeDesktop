@@ -39,9 +39,9 @@ O **Flathub** é uma grande coleção de apps, muitas diretamente dos criadores 
 - Quando remove uma, as definições ficam, a não ser que escolha o contrário. As partes partilhadas de que nenhuma outra app precisa também podem sair.
 
 ## Imprimir em 3D com o OrcaSlicer
-O **OrcaSlicer** transforma um modelo 3D num ficheiro que a sua impressora entende. Está entre as apps recomendadas e vem do Flathub. Os nomes dos botões estão aqui em inglês.
+O **OrcaSlicer** transforma um modelo 3D num ficheiro que a sua impressora entende. Vem do Flathub, por isso só o encontra quando **Mostrar apps do Flathub** está ligado; nessa altura está também entre as apps recomendadas. Os nomes dos botões estão aqui em inglês.
 
-1. Da primeira vez pergunta algo sobre certificados SSL: escolha **Yes**. Depois escolha a região, a impressora (por exemplo *Bambu Lab P2S*) e o filamento. Não precisa do *Bambu Network plug-in*.
+1. Da primeira vez pergunta algo sobre certificados SSL: escolha **Yes**. Depois escolha a região, a impressora (por exemplo *Bambu Lab*) e o filamento. Não precisa do *Bambu Network plug-in*.
 2. Em Ficheiros, faça duplo clique num ficheiro STL, 3MF ou STEP e clique em **Slice plate**.
 3. Clique na seta ao lado de **Print plate**, escolha **Export plate sliced file** e clique no botão. Guarde o ficheiro numa pen USB. Ponha-a na impressora e escolha o ficheiro no ecrã dela.
 

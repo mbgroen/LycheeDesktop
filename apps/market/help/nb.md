@@ -39,9 +39,9 @@ Butikk viser først hva som er i den: navnet, versjonen, hvem som har laget den,
 - Når du fjerner en, blir innstillingene værende, hvis du ikke velger noe annet. Delte deler som ingen annen app trenger, kan også fjernes.
 
 ## 3D-utskrift med OrcaSlicer
-**OrcaSlicer** gjør en 3D-modell om til en fil som skriveren din forstår. Den er blant de anbefalte appene og kommer fra Flathub. Navnene på knappene står her på engelsk.
+**OrcaSlicer** gjør en 3D-modell om til en fil som skriveren din forstår. Den kommer fra Flathub, så du finner den først når **Vis apper fra Flathub** er slått på; da er den også blant de anbefalte appene. Navnene på knappene står her på engelsk.
 
-1. Første gang spør den om noe med SSL-sertifikater: velg **Yes**. Velg deretter region, skriver (for eksempel *Bambu Lab P2S*) og filament. Du trenger ikke *Bambu Network plug-in*.
+1. Første gang spør den om noe med SSL-sertifikater: velg **Yes**. Velg deretter region, skriver (for eksempel *Bambu Lab*) og filament. Du trenger ikke *Bambu Network plug-in*.
 2. Dobbeltklikk i Filer på en STL-, 3MF- eller STEP-fil, og klikk på **Slice plate**.
 3. Klikk på pilen ved siden av **Print plate**, velg **Export plate sliced file** og klikk på knappen. Lagre filen på en minnepinne. Sett den i skriveren og velg filen på skjermen der.
 

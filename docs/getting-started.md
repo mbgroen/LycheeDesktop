@@ -23,11 +23,11 @@ There are two ways. With **our list in Raspberry Pi Imager** you fill in your ac
 This needs Raspberry Pi Imager **2.0 or newer** (older versions seem to accept the settings, but the Pi ignores them) and Lychee Desktop 1.20.0 or newer.
 
 1. Open [Raspberry Pi Imager](https://www.raspberrypi.com/software/) and choose **App Options** → **Content Repository** → **Edit** → **Use custom URL**. Fill in `https://mbgroen.github.io/LycheeDesktop/imager.json` and choose **Apply & Restart**. Imager remembers it. (Choose the Raspberry Pi list there again to get the other systems back.)
-2. Choose your Pi (4 or 5), then **Lychee Desktop**, then your card.
+2. Choose your Pi (4 or 5), then **Lychee Desktop** with the version you want, then your card. There is the latest full release and, when there is a newer one, a *(beta)* to try what is coming. Older versions are only with *Use custom*. On the Pi, Market → Updates says which version it runs.
 3. In Imager's settings:
-   - **User:** choose a user name **and a password**. You need the password to log in on the screen and over VNC; with only an SSH key you cannot log in there.
+   - **User:** choose a user name **and a password**. You need the password to log in on the screen and over VNC; with only an SSH key you cannot log in there. Imager does not ask for your full name; add it afterwards in Settings → People.
    - **Wi-Fi:** your network and country.
-   - **Time zone, keyboard and computer name** as you like.
+   - **Time zone, keyboard and computer name** as you like. Choosing a capital city also fills in the keyboard of that country. For another one, open the list *Keyboard layout* and type its code, such as `us`: the list is longer than what you see.
    - **SSH:** SSH and VNC are on in the Lychee image whether you choose this or not. You can turn them off later in Settings → Access from outside.
 4. Write the card, put it in the Pi and start it (step 3 below). Setup does not appear: the login screen does, with your account. Over the network, connect VNC to the computer name you chose (`<name>.local`).
 
