@@ -16,7 +16,7 @@ Item {
         id: picture
         anchors.fill: parent
         visible: root.source !== "" && status === Image.Ready
-        source: root.source ? "file://" + root.source : ""
+        source: root.source.startsWith("/") ? "file://" + root.source : root.source      // or an address, from Flathub
         sourceSize.width: root.size * 2
         sourceSize.height: root.size * 2
         fillMode: Image.PreserveAspectFit

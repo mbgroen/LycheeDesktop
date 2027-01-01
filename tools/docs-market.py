@@ -12,7 +12,8 @@ sys.path[:0] = [code + "/apps/market", code + "/apps/common"]
 file = sys.argv[2:] == ["file"]
 sources = sys.argv[2:] == ["sources"]
 queue = sys.argv[2:] == ["queue"]
-sys.argv = [code + "/apps/market/market.py", "/home/pi/Downloads/star-map_2.4.1_arm64.deb" if file else "--sources" if sources else "--installed" if queue else "--updates"]
+flathub = sys.argv[2:] == ["flathub"]
+sys.argv = [code + "/apps/market/market.py", "/home/pi/Downloads/star-map_2.4.1_arm64.deb" if file else "--sources" if sources else "--installed" if queue else "--flathub" if flathub else "--updates"]
 
 import market  # noqa: E402
 

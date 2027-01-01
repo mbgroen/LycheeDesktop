@@ -875,8 +875,8 @@ class Shortcuts(QObject):
         "Semicolon": "semicolon", "Apostrophe": "apostrophe", "BracketLeft": "bracketleft",
         "BracketRight": "bracketright", "QuoteLeft": "grave",
     }
-    APP_DIRS = [Path.home() / ".local" / "share" / "applications", Path("/usr/local/share/applications"),
-                Path("/usr/share/applications"), Path("/var/lib/flatpak/exports/share/applications")]
+    APP_DIRS = [Path.home() / ".local" / "share" / "applications", Path.home() / ".local/share/flatpak/exports/share/applications",
+                Path("/usr/local/share/applications"), Path("/usr/share/applications"), Path("/var/lib/flatpak/exports/share/applications")]
 
     def __init__(self):
         super().__init__()

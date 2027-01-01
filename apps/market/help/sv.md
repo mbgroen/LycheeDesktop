@@ -28,6 +28,25 @@ Butik visar först vad som finns i den: namnet, versionen, vem som gjort den och
 - Välj filen för **arm64** på en webbplats. En fil för **amd64** är för en vanlig pc.
 - Ta bort det: öppna det under **Installerade**, eller välj filen igen. Ett paket som inte finns i menyn står också där, under sitt eget namn.
 
+## Appar från Flathub
+<!-- pages: flathub -->
+**Flathub** är en stor samling appar, många direkt från utgivarna och nyare än Debians. Slå på **Visa appar från Flathub** för att se dem bland de andra, med *Flathub* och storleken på kortet. Så länge du inte gör det och inte installerar någon därifrån hämtas ingenting.
+
+- Den första appen tar också med delar som appar från Flathub delar, ofta 1 GB. Butik säger i förväg hur mycket det är och om det finns plats.
+- Öppna en app för att se om Flathub har kontrollerat vem som gjort den, och vad den får använda, som dina filer eller internet.
+- Apparna är bara för dig, inte för andra personer på den här Pi:n, och kräver inget lösenord.
+- När du tar bort en finns inställningarna kvar, om du inte väljer något annat. Delade delar som ingen annan app behöver kan också tas bort.
+
+## 3D-utskrift med OrcaSlicer
+**OrcaSlicer** gör en 3D-modell till en fil som din skrivare förstår. Den finns bland de rekommenderade apparna och kommer från Flathub. Knapparnas namn står här på engelska.
+
+1. Första gången frågar den något om SSL-certifikat: välj **Yes**. Välj sedan region, skrivare (till exempel *Bambu Lab P2S*) och filament. Du behöver inte *Bambu Network plug-in*.
+2. Dubbelklicka i Filer på en STL-, 3MF- eller STEP-fil och klicka på **Slice plate**.
+3. Klicka på pilen bredvid **Print plate**, välj **Export plate sliced file** och klicka på knappen. Spara filen på ett USB-minne. Sätt det i skrivaren och välj filen på dess skärm.
+
+- En skrivare från Bambu Lab läser ett USB-minne med FAT32 eller exFAT. Med appen Diskar kan du formatera ett så.
+- Det går inte att skicka direkt från en Pi till en skrivare från Bambu Lab: Bambu Lab kräver Bambu Connect för det, och det finns ännu inte för Linux (januari 2027). Använd USB-minnet, eller öppna filen på en dator med Bambu Studio.
+
 ## Uppdateringar
 <!-- pages: updates -->
 Allt som kan uppdateras finns här: dina program, systemet, Lychee Desktop och **starthanteraren** (programmet som startar Pi:n).

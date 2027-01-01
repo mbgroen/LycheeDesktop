@@ -28,6 +28,25 @@ A Loja mostra primeiro o que contém: o nome, a versão, o autor e o que mais é
 - Num site, escolha o ficheiro para **arm64**. Um ficheiro para **amd64** é para um PC normal.
 - Para o remover: abra-o em **Instaladas**, ou escolha o ficheiro de novo. Um pacote que não está no menu também aparece aí, com o seu próprio nome.
 
+## Apps do Flathub
+<!-- pages: flathub -->
+O **Flathub** é uma grande coleção de apps, muitas diretamente dos criadores e mais recentes do que as da Debian. Ligue **Mostrar apps do Flathub** para as ver entre as outras, com *Flathub* e o tamanho no cartão. Enquanto não o fizer nem instalar nenhuma, nada é transferido de lá.
+
+- A primeira app traz também partes que as apps do Flathub partilham, muitas vezes 1 GB. A Loja diz antes quanto é e se há espaço.
+- Abra uma app para ver se o Flathub verificou quem a fez e o que pode usar, como os seus ficheiros ou a Internet.
+- As apps são só para si, não para outras pessoas neste Pi, e não pedem palavra-passe.
+- Quando remove uma, as definições ficam, a não ser que escolha o contrário. As partes partilhadas de que nenhuma outra app precisa também podem sair.
+
+## Imprimir em 3D com o OrcaSlicer
+O **OrcaSlicer** transforma um modelo 3D num ficheiro que a sua impressora entende. Está entre as apps recomendadas e vem do Flathub. Os nomes dos botões estão aqui em inglês.
+
+1. Da primeira vez pergunta algo sobre certificados SSL: escolha **Yes**. Depois escolha a região, a impressora (por exemplo *Bambu Lab P2S*) e o filamento. Não precisa do *Bambu Network plug-in*.
+2. Em Ficheiros, faça duplo clique num ficheiro STL, 3MF ou STEP e clique em **Slice plate**.
+3. Clique na seta ao lado de **Print plate**, escolha **Export plate sliced file** e clique no botão. Guarde o ficheiro numa pen USB. Ponha-a na impressora e escolha o ficheiro no ecrã dela.
+
+- Uma impressora da Bambu Lab lê uma pen em FAT32 ou exFAT. Com a app Unidades pode formatar uma pen assim.
+- Enviar diretamente de um Pi para uma impressora da Bambu Lab não é possível: a Bambu Lab exige para isso o Bambu Connect, que ainda não existe para Linux (janeiro de 2027). Use a pen, ou abra o ficheiro num computador com o Bambu Studio.
+
 ## Atualizações
 <!-- pages: updates -->
 Tudo o que pode ser atualizado está aqui: as suas apps, o sistema, o Lychee Desktop e o **carregador de arranque** (o programa de arranque do Pi).

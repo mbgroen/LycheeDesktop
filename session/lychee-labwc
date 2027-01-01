@@ -29,7 +29,7 @@ ACCESSIBILITY = HOME / ".config" / "lychee" / "accessibility.json"
 SHORTCUTS = HOME / ".config" / "lychee" / "shortcuts.json"
 # A labwc key: modifiers (W Super, C Ctrl, A Alt, S Shift) and a key name
 KEY = re.compile(r"^(?:[WCAS]-)*[A-Za-z0-9_]+$")
-APP_DIRS = [HOME / ".local" / "share" / "applications", Path("/usr/local/share/applications"),
+APP_DIRS = [HOME / ".local" / "share" / "applications", HOME / ".local/share/flatpak/exports/share/applications", Path("/usr/local/share/applications"),
             Path("/usr/share/applications"), Path("/var/lib/flatpak/exports/share/applications")]
 
 # The icons and pointer of Raspberry Pi OS; Debian does not have them

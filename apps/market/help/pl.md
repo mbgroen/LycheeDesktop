@@ -28,6 +28,25 @@ Sklep najpierw pokazuje, co zawiera: nazwę, wersję, autora oraz co jeszcze zos
 - Na stronie internetowej wybierz plik dla **arm64**. Plik dla **amd64** jest przeznaczony dla zwykłego PC.
 - Usuwanie: otwórz go w **Zainstalowane** albo wybierz plik ponownie. Pakiet, którego nie ma w menu, też tam jest, pod własną nazwą.
 
+## Programy z Flathuba
+<!-- pages: flathub -->
+**Flathub** to duży zbiór programów, często prosto od producentów i nowszych niż te z Debiana. Włącz **Pokaż programy z Flathuba**, aby widzieć je wśród innych, z napisem *Flathub* i rozmiarem na karcie. Dopóki tego nie zrobisz i nie zainstalujesz żadnego, nic się stamtąd nie pobiera.
+
+- Pierwszy program przynosi też części wspólne dla programów z Flathuba, często 1 GB. Sklep mówi z góry, ile to jest i czy jest miejsce.
+- Otwórz program, aby zobaczyć, czy Flathub sprawdził, kto go zrobił, i czego może używać, na przykład Twoich plików lub internetu.
+- Programy są tylko dla Ciebie, nie dla innych osób na tym Pi, i nie wymagają hasła.
+- Gdy usuniesz program, jego ustawienia zostaną, chyba że wybierzesz inaczej. Wspólne części, których nie potrzebuje żaden inny program, też można usunąć.
+
+## Druk 3D z OrcaSlicerem
+**OrcaSlicer** robi z modelu 3D plik, który Twoja drukarka rozumie. Jest wśród polecanych programów i pochodzi z Flathuba. Nazwy przycisków są tu po angielsku.
+
+1. Za pierwszym razem pyta o certyfikaty SSL: wybierz **Yes**. Potem wybierz region, drukarkę (na przykład *Bambu Lab P2S*) i filament. *Bambu Network plug-in* nie jest potrzebny.
+2. W Plikach kliknij dwukrotnie plik STL, 3MF lub STEP i kliknij **Slice plate**.
+3. Kliknij strzałkę obok **Print plate**, wybierz **Export plate sliced file** i kliknij przycisk. Zapisz plik na pendrivie. Włóż go do drukarki i wybierz plik na jej ekranie.
+
+- Drukarka Bambu Lab czyta pendrive z FAT32 lub exFAT. Programem Dyski możesz go tak sformatować.
+- Wysyłanie prosto z Pi do drukarki Bambu Lab nie jest możliwe: Bambu Lab wymaga do tego Bambu Connect, którego jeszcze nie ma dla Linuksa (styczeń 2027). Użyj pendrive’a albo otwórz plik na komputerze z Bambu Studio.
+
 ## Aktualizacje
 <!-- pages: updates -->
 Tu jest wszystko, co można zaktualizować: Twoje aplikacje, system, Lychee Desktop i **program rozruchowy** (program startowy Pi).

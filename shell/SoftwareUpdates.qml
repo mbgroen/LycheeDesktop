@@ -26,7 +26,10 @@ Singleton {
         command: ["sh", "-c", "[ \"$(findmnt -no FSTYPE / | tail -n 1)\" = overlay ] && { echo 0; exit; }; "
                               + "n=$(LC_ALL=C apt-get -s -q -o Debug::NoLocking=1 upgrade --with-new-pkgs 2>/dev/null | grep -c '^Inst '); "
                               + "if [ \"$0\" = true ] && [ ! -e /run/rpi-eeprom-update-pending ] && command -v rpi-eeprom-update >/dev/null; then "
-                              + "rpi-eeprom-update >/dev/null 2>&1; [ $? -eq 1 ] && n=$((n+1)); fi; echo $n", String(Computer.bootloader)]
+                              + "rpi-eeprom-update >/dev/null 2>&1; [ $? -eq 1 ] && n=$((n+1)); fi; "
+                              // Apps from Flathub: only asked when you have any
+                              + "[ -n \"$(ls \"${XDG_DATA_HOME:-$HOME/.local/share}/flatpak/app\" 2>/dev/null)\" ] && n=$((n+$(timeout 60 python3 -B \"$1\" count 2>/dev/null || echo 0))); "
+                              + "echo $n", String(Computer.bootloader), Theme.lycheeDir + "/apps/market/flathub.py"]
         stdout: StdioCollector { onStreamFinished: root.count = parseInt(text) || 0 }
     }
 

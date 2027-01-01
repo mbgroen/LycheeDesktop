@@ -6,7 +6,7 @@ import os
 import shutil
 import sys
 
-CHANGING = ("sudo", "su", "pkexec", "apt-get", "apt", "dpkg")
+CHANGING = ("sudo", "su", "pkexec", "apt-get", "apt", "dpkg", "flatpak")
 SYSTEM = ("/usr/", "/bin/", "/sbin/", "/opt/", "/snap/")
 
 

@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""A pretend apps/market/flathub.py for tools/flathub/window.py: notes what was asked and makes the files that
+Market looks at. $HOME/says: what goes wrong the next time; $HOME/new: there is an update."""
+import json
+import os
+import shutil
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, os.environ["MARKET"])
+import flathub  # noqa: E402
+
+home, (command, *rest) = Path.home(), sys.argv[1:]
+with open(home / "asked", "a") as f:
+    f.write(" ".join(["flathub", command, *rest]) + "\n")
+app = rest[-1] if rest else ""
+place = flathub.FOLDER / "app" / app
+if (home / "says").exists():
+    print((home / "says").read_text(), file=sys.stderr)
+    (home / "says").unlink()
+    sys.exit(1)
+if command == "setup":
+    one = lambda i, name, summary, group, size, verified, maker, may: {
+        "package": "flatpak:" + i, "name": name, "summary": summary, "description": summary + ".", "categories": [group], "keywords": "", "icon": "", "homepage": "https://example.org",
+        "screenshot": "", "pick": False, "version_new": "2.5.5", "verified": verified, "maker": maker, "download": size, "size": size * 3, "reach": may}
+    flathub.CACHE.mkdir(parents=True, exist_ok=True)
+    flathub.LIST.write_text(json.dumps({"form": flathub.FORM, "langs": flathub.system_languages(), "when": time.time(), "apps": [
+        one("com.orcaslicer.OrcaSlicer", "OrcaSlicer", "Get even more perfect prints!", "Graphics", 249702382, True, "orcaslicer.com", ["files", "network", "devices"]),
+        one("org.example.Gimp", "GIMP", "Edit photos and drawings", "Graphics", 120000000, False, "", ["folders"]),
+        one("org.example.Calm", "Calm Garden", "A quiet game with plants", "Game", 31000000, True, "example.org", [])]}))
+elif command == "install":
+    for step in range(1, 5):
+        print(f"progress {step * 20} {step * 200} of 980 MB", flush=True)
+        time.sleep(0.15)
+    (place / "current/active/files/share/metainfo").mkdir(parents=True)
+    (place / "current/active/metadata").write_text("")
+    (place / f"current/active/files/share/metainfo/{app}.metainfo.xml").write_text('<release version="2.5.4"/>')
+    flathub.MENU.mkdir(parents=True, exist_ok=True)
+    (flathub.MENU / f"{app}.desktop").write_text(f"[Desktop Entry]\nType=Application\nName=OrcaSlicer\nExec=true\n")
+    (flathub.FOLDER / "runtime/org.example.Platform").mkdir(parents=True, exist_ok=True)
+    (home / "new").touch()
+elif command == "remove":
+    shutil.rmtree(place)
+    (flathub.MENU / f"{app}.desktop").unlink()
+elif command == "upgrade":
+    (home / "new").unlink()
+elif command == "updates":
+    print(json.dumps([{"package": "flatpak:com.orcaslicer.OrcaSlicer", "name": "OrcaSlicer", "from": "2.5.4", "to": "2.5.5"}, {"package": "flatpak:", "name": "", "from": "", "to": ""}]
+                     if (home / "new").exists() else []))
+elif command == "about":
+    first = flathub.first_time()
+    print(json.dumps({"download": 980252904 if first else 31000000, "size": 2800326860 if first else 93000000, "own": 249702382 if first else 31000000, "room": 9 * 10**9, "fits": "Gimp" not in app}))
+elif command == "unused":
+    print(2100000000)

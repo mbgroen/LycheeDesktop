@@ -1,0 +1,6 @@
+#!/bin/sh
+# A pretend sudo for tools/flathub/window.py: notes what was asked, and "installs" Flatpak.
+while [ "${1#-}" != "$1" ]; do shift; done
+echo "sudo $(basename "$1") $2 $3 $4" >> "$HOME/asked"
+echo "progress 50 Unpacking flatpak"
+case "$*" in *"install flatpak"*) touch "$HOME/flatpak-is-here" ;; esac

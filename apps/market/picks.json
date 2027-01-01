@@ -19,5 +19,31 @@
   {"package": "kodi"},
   {"package": "stellarium"},
   {"package": "luanti"},
-  {"package": "thunderbird"}
+  {"package": "thunderbird"},
+ {
+  "package": "flatpak:com.orcaslicer.OrcaSlicer",
+  "name": "OrcaSlicer",
+  "summary": "Prepare 3D models for your 3D printer",
+  "description": "Open a model (STL, 3MF or STEP), choose your printer and filament, and OrcaSlicer turns it into a file the printer understands. It knows printers of Bambu Lab, such as the P2S, and of Prusa, Creality, Voron and many others. Save the file to a USB stick for the printer, or send it over the network to a printer that allows that.",
+  "categories": [
+   "Graphics",
+   "3DGraphics",
+   "Engineering"
+  ],
+  "keywords": "3d printer 3d-printer printing slicer bambu bambulab p2s stl 3mf step gcode filament",
+  "homepage": "https://www.orcaslicer.com",
+  "download": 249702382,
+  "size": 612826624,
+  "first": [
+   980000000,
+   2800000000
+  ],
+  "verified": true,
+  "maker": "orcaslicer.com",
+  "reach": [
+   "files",
+   "network",
+   "devices"
+  ]
+ }
 ]

@@ -28,6 +28,25 @@ Obchod najprv ukáže, čo v ňom je: názov, verziu, kto ho vytvoril a čo sa e
 - Na webe si vyberte súbor pre **arm64**. Súbor pre **amd64** je pre bežný PC.
 - Odstránenie: otvorte ho pod **Nainštalované** alebo súbor vyberte znova. Aj balík bez položky v ponuke je tam, pod vlastným názvom.
 
+## Aplikácie z Flathubu
+<!-- pages: flathub -->
+**Flathub** je veľká zbierka aplikácií, mnohé sú priamo od tvorcov a novšie ako tie z Debianu. Zapnite **Zobraziť aplikácie z Flathubu** a uvidíte ich medzi ostatnými, s nápisom *Flathub* a veľkosťou na karte. Kým to neurobíte a žiadnu nenainštalujete, nič sa odtiaľ nesťahuje.
+
+- Prvá aplikácia prinesie aj časti, ktoré aplikácie z Flathubu zdieľajú, často 1 GB. Obchod vopred povie, koľko to je a či je na to miesto.
+- Otvorte aplikáciu a uvidíte, či Flathub overil, kto ju vytvoril, a čo smie používať, napríklad vaše súbory alebo internet.
+- Aplikácie sú len pre vás, nie pre ostatných ľudí na tomto Pi, a nepotrebujú heslo.
+- Keď niektorú odstránite, jej nastavenia zostanú, ak nezvolíte inak. Zdieľané časti, ktoré žiadna iná aplikácia nepotrebuje, možno odstrániť tiež.
+
+## 3D tlač s OrcaSlicerom
+**OrcaSlicer** urobí z 3D modelu súbor, ktorému vaša tlačiareň rozumie. Je medzi odporúčanými aplikáciami a pochádza z Flathubu. Názvy tlačidiel sú tu po anglicky.
+
+1. Prvýkrát sa opýta na certifikáty SSL: zvoľte **Yes**. Potom zvoľte oblasť, tlačiareň (napríklad *Bambu Lab P2S*) a filament. *Bambu Network plug-in* nepotrebujete.
+2. V Súboroch dvakrát kliknite na súbor STL, 3MF alebo STEP a kliknite na **Slice plate**.
+3. Kliknite na šípku vedľa **Print plate**, zvoľte **Export plate sliced file** a kliknite na tlačidlo. Uložte súbor na USB kľúč. Zasuňte ho do tlačiarne a vyberte súbor na jej obrazovke.
+
+- Tlačiareň Bambu Lab číta USB kľúč s FAT32 alebo exFAT. Aplikáciou Disky ho tak môžete naformátovať.
+- Posielať priamo z Pi do tlačiarne Bambu Lab sa nedá: Bambu Lab na to vyžaduje Bambu Connect, ktorý pre Linux zatiaľ nie je (január 2027). Použite USB kľúč, alebo otvorte súbor na počítači s Bambu Studiom.
+
 ## Aktualizácie
 <!-- pages: updates -->
 Všetko, čo sa dá aktualizovať, je na jednom mieste: aplikácie, systém, Lychee Desktop a **zavádzač** (vlastný spúšťací program Pi).
