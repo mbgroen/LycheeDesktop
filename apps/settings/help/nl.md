@@ -96,6 +96,8 @@ Microsoft (Outlook, Hotmail) staat er niet bij: Microsoft wil een manier van inl
 
 Op een Mac zie je de Pi in de Finder onder *Netwerk*; in Windows typ je `\\` en de naam van de Pi in de adresbalk van Verkenner.
 
+**Verbindt VNC niet meer, of zegt je VNC-app dat dit een andere Pi is?** Die app kan nog de Pi van vóór een nieuwe installatie of een nieuwe naam onthouden. Haal de Pi daar uit de lijst en maak verbinding met de naam op de pagina **Netwerk**. Heb je niets veranderd, accepteer de waarschuwing dan niet.
+
 ![De pagina Op afstand](images/access-nl.png)
 
 ## Firewall

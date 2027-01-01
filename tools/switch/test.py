@@ -301,11 +301,11 @@ def automatic():
     check("Anna is back in the same session", (bool(desktop("anna")), sessions("anna")), (True, first))
 
 
-def viewer(who):
+def viewer(who, host="localhost"):
     """A real VNC viewer (TigerVNC, on an X screen of its own) logs in as someone."""
     ssh("pgrep -x Xvfb >/dev/null || (setsid Xvfb :9 -screen 0 1280x800x24 >/dev/null 2>&1 &); sleep 0.5; "
         f"DISPLAY=:9 VNC_USERNAME={who} VNC_PASSWORD={WORD[who]} setsid xtigervncviewer -SecurityTypes=X509Plain "
-        "-X509CA=/etc/wayvnc/tls_cert.pem -AlertOnFatalError=0 -ReconnectOnError=0 -FullScreen localhost::5900 >/tmp/viewer.log 2>&1 &")
+        f"-X509CA=/etc/wayvnc/tls_cert.pem -AlertOnFatalError=0 -ReconnectOnError=0 -FullScreen {host}::5900 >/tmp/viewer.log 2>&1 &")
 
 
 def watching():
@@ -373,7 +373,41 @@ def remove():
     check("Anna's desktop is still there, locked", locked("anna"))
 
 
-PARTS = {"there": there_and_back, "sound": sound, "safe": safe, "asked": asked, "automatic": automatic, "vnc": vnc, "remove": remove}
+def name_of_pi():
+    """A new name in Setup (backlog item 69): at once the Pi is found by it and no longer by the old one, and a VNC
+    app that checks the certificate connects to it. The last part: the machine has another name after it."""
+    def found(host):
+        return bool(ssh(f"timeout 2 avahi-resolve -4 -n {host} 2>/dev/null"))
+
+    def certificate(what):
+        return ssh(f"openssl x509 -in /etc/wayvnc/tls_cert.pem -noout {what}")
+
+    def connects(host):
+        viewer("anna", host)
+        return until(lambda: "pixel format" in (log := ssh("cat /tmp/viewer.log")) and "connected"
+                     or "match given server name" in log and "another name", 6)
+
+    helper = "/usr/libexec/lychee/lychee-setup hostname"
+    ssh("hostnamectl hostname raspberrypi; printf '127.0.0.1 localhost\\n127.0.1.1\\traspberrypi\\n' > /etc/hosts; rm -f /etc/wayvnc/*.pem; "
+        "/usr/sbin/wayvnc-generate-keys.sh; systemctl restart avahi-daemon wayvnc; usermod -s /usr/sbin/nologin anna; usermod -s /usr/sbin/nologin bob")
+    key = certificate("-pubkey")
+    check("the first name is found", bool(until(lambda: found("raspberrypi.local"))))
+    check("a space is refused", "letters, digits and hyphens" in ssh(f"{helper} 'Pi 5' 2>&1") and ssh("hostname") == "raspberrypi")
+    ssh(f"{helper} pi5; usermod -s /bin/bash anna; usermod -s /bin/bash bob; systemctl restart wayvnc")      # as the step that makes the account does
+    check("the new name is found", bool(until(lambda: found("pi5.local"))))
+    check("the old one is not", found("raspberrypi.local"), False)
+    check("Lychee shows the new one", ssh("python3 -B /usr/share/lychee/apps/common/netname.py"), "pi5.local")
+    check("the certificate is for the new name", "DNS:pi5.local" in certificate("-ext subjectAltName"))
+    check("with the same key, so apps that know this Pi still do", certificate("-pubkey") == key and bool(key))
+    check("VNC connects to the new name", connects("pi5.local"), "connected")
+    ssh("/usr/libexec/lychee/lychee-system hostname kitchen")       # as Settings does: used everywhere after a restart
+    check("after a new name in Settings, Lychee shows the one that works until the restart",
+          ssh("hostname; python3 -B /usr/share/lychee/apps/common/netname.py").split(), ["kitchen", "pi5.local"])
+    ssh("openssl req -x509 -key /etc/wayvnc/tls_key.pem -days 9 -subj /CN=my.own -out /etc/wayvnc/tls_cert.pem; /usr/libexec/lychee/lychee-system hostname pi6")
+    check("a certificate of your own stays", "my.own" in certificate("-subject"))
+
+
+PARTS = {"there": there_and_back, "sound": sound, "safe": safe, "asked": asked, "automatic": automatic, "vnc": vnc, "remove": remove, "name": name_of_pi}
 
 if __name__ == "__main__":
     for part in sys.argv[1:] or PARTS:

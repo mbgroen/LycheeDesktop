@@ -96,6 +96,8 @@ Microsoftu (Outlook, Hotmail) nie ma: Microsoft wymaga logowania, którego Poczt
 
 Na Macu Pi widać w Finderze w *Sieci*; w Windows wpisz `\\` i nazwę Pi w pasku adresu Eksploratora.
 
+**VNC już się nie łączy albo aplikacja VNC twierdzi, że to inne Pi?** Aplikacja może nadal pamiętać Pi sprzed ponownej instalacji lub zmiany nazwy. Usuń tam Pi z listy i połącz się z nazwą ze strony **Sieć**. Jeśli nic nie zostało zmienione, nie akceptuj ostrzeżenia.
+
 ![Strona Dostęp zdalny](images/access.png)
 
 ## Zapora

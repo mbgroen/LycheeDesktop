@@ -63,7 +63,6 @@
   "This network also asks for a user name, as at a school or a company. Choose another one.": "Dit netwerk vraagt ook een gebruikersnaam, zoals op een school of bij een bedrijf. Kies een ander.",
   "Name of this Pi": "Naam van deze Pi",
   "Other computers find the Pi as %1.": "Andere computers vinden de Pi als %1.",
-  "The new name is used everywhere after a restart.": "De nieuwe naam geldt overal na een herstart.",
   "Setting the name of the Pi…": "De naam van de Pi instellen…",
   "Wi-Fi and network": "Wifi en netwerk",
   "Your apps": "Je apps",
@@ -83,5 +82,7 @@
   "Take photos, videos and timelapses with your camera": "Maak foto's, video's en timelapses met je camera",
   "Look at and try out the GPIO pins, with example code": "GPIO-pinnen bekijken en uitproberen, met voorbeeldcode",
   "Ask questions and let an assistant work with your files": "Stel vragen en laat een assistent met je bestanden werken",
-  "Removing the apps you left out…": "De apps verwijderen die je niet wilt…"
+  "Removing the apps you left out…": "De apps verwijderen die je niet wilt…",
+  "That works as soon as Setup is done; %1 then no longer does.": "Dat werkt zodra Instellen klaar is; %1 werkt dan niet meer.",
+  "Do you use VNC? Then connect again to %1, the new name of the Pi.": "Gebruik je VNC? Maak dan opnieuw verbinding met %1, de nieuwe naam van de Pi."
 }

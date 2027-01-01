@@ -71,6 +71,7 @@ You see the test window on the Pi's screen, or over VNC.
 | The window of Pit Crew with the real goose and a pretend model, keyring, mouse and keyboard; `look-…`: pictures (half a minute, no key needed) | `tools/assistant-window-test.sh [talk\|faults\|flow\|extensions\|file\|start\|look-light\|look-dark\|look-largest\|look-<language>]` |
 | The engine of the assistant with a pretend model: questions, permission, trying to get out of its fence and to find the key, extensions and extension files in theirs, and the terminal version (half a minute, no key needed). `ON=docker`: extensions with the network and Node, in a container on the Mac | `tools/assistant-test.sh [chat\|escape\|folders\|words\|addon\|address\|file\|terminal\|network\|keys]`; `OWN="a.mcpb b.mcpb" … own`: do real extension files start |
 | Switch person with two people, in virtual machines with the real LightDM, labwc, logind and VNC server on the Mac (Docker and QEMU; a minute and a half, the first time ten minutes more; nothing on the Pi changes) | `tools/switch-test.sh` |
+| A new name of the Pi: found by it at once, and VNC connects to it with a certificate for that name, in the same virtual machine (half a minute; the name of the Pi itself never changes) | `tools/switch-test.sh name` |
 | Who counts as logged in and when a restart asks first, on the Mac | `tools/people-test.py` |
 | By which name other computers find the Pi (`pi5.lan` or `pi5.local`), with a pretend network, on the Mac | `tools/netname-test.py` |
 | Notifications, lock screen, idle and power button, off-screen | `tools/power-test.sh` |
@@ -218,6 +219,13 @@ In the quick panel, click the line about the Pi and then **Remote access** for a
 - Online accounts are in Settings → Online accounts. `tools/accounts-test.sh` tests them in Docker on the Mac with pretend providers (a minute, no password, nothing on the Pi changes). By hand on the Pi, with accounts of your own: add iCloud (with an app-specific password), Google (it goes on in the browser) and a Nextcloud or other mail account; open Mail and Calendar and look that mail and appointments come in; send a mail; turn an account off for one app; log out and in, also with automatic login, and look that both still work; use the button for online accounts in Calendar, which must open Settings; remove an account. Keep pictures of it out of the repository.
 - Raspberry Pi Connect is turned on with `rpi-connect on`. If you are not signed in yet, "Sign in in the browser…" opens the sign-in page.
 - The QR code is made with `qrencode`.
+
+**A new name in Setup** (backlog item 69), once with a new image, over VNC:
+
+1. In Setup, give the Pi another name (`pi5`). The page says which address works when Setup is done; the last page repeats it.
+2. After **Start**, connect VNC to that address, with your user name and password. Then it must work without a restart.
+3. Not? Note what the VNC app says, and try the Pi's IP address. If that works, it is the name. If the app says that the identity or certificate changed, it remembers the Pi from before: remove the Pi from the app's list and try again.
+4. Restart the Pi and connect to the same address again.
 
 ## Market
 

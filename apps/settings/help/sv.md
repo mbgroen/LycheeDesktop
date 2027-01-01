@@ -96,6 +96,8 @@ Microsoft (Outlook, Hotmail) finns inte med: Microsoft kräver en inloggning som
 
 På Mac syns Pi:n i Finder under *Nätverk*; i Windows skriver du `\\` och Pi:ns namn i Utforskarens adressfält.
 
+**Ansluter VNC inte längre, eller säger din VNC-app att det är en annan Pi?** Appen kan fortfarande minnas Pi:n från före en ny installation eller ett nytt namn. Ta bort Pi:n från listan där och anslut till namnet på sidan **Nätverk**. Har du inte ändrat något, godkänn inte varningen.
+
 ![Sidan Fjärråtkomst](images/access.png)
 
 ## Brandvägg

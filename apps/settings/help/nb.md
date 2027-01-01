@@ -96,6 +96,8 @@ Microsoft (Outlook, Hotmail) er ikke med: Microsoft krever en innlogging som E-p
 
 På en Mac vises Pi-en i Finder under *Nettverk*; i Windows skriver du `\\` og Pi-ens navn i adressefeltet i Utforsker.
 
+**Kobler ikke VNC til lenger, eller sier VNC-appen at dette er en annen Pi?** Appen kan fortsatt huske Pi-en fra før en ny installasjon eller et nytt navn. Fjern Pi-en fra listen der, og koble til navnet på siden **Nettverk**. Har du ikke endret noe, må du ikke godta advarselen.
+
 ![Siden Fjerntilgang](images/access.png)
 
 ## Brannmur

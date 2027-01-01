@@ -164,7 +164,7 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/formats-test.sh` pictures the clock (24/12 hours) and first day of the week everywhere, off-screen.
 - `tools/login-test.sh [setup]` uses the login screen (one, three and many people, light and dark) and Setup off-screen, with pretend
   keys and clicks (a minute; pictures in `shots/login/`). Both and the lock screen in `tools/look.sh`: `setup-small`, `de-login-small-big`, `lock-hc`…
-- `tools/switch-test.sh [there|sound|safe|asked|automatic|vnc|remove]` tests Switch person (`shell/Seat.qml`) with two people and the real LightDM, logind and VNC in virtual machines on this Mac
+- `tools/switch-test.sh [there|sound|safe|asked|automatic|vnc|remove|name]` tests Switch person (`shell/Seat.qml`) with two people and the real LightDM, logind and VNC in virtual machines on this Mac
   (Docker must run, QEMU installed; a minute and a half, no password; `build` after a change in `packaging/`); `tools/people-test.py` who counts as logged in. Restart or turn off in an app: `restart_pi()` of `apps/common/people.py`, which warns first.
 - `tools/screens-test.py` tests choosing and keeping the arrangement of screens (`apps/common/screens.py`) on this Mac; `ON=docker tools/screens-test.sh [part…]`
   plugs pretend screens in and out of labwc. Docker's default 64 MB of shared memory crashes labwc with several screens; `tools/docker.sh` gives 1 GB.

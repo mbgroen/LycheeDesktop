@@ -63,7 +63,6 @@
   "This network also asks for a user name, as at a school or a company. Choose another one.": "Dette nettverket ber også om et brukernavn, som på en skole eller i en bedrift. Velg et annet.",
   "Name of this Pi": "Navnet på Pi-en",
   "Other computers find the Pi as %1.": "Andre datamaskiner finner denne som %1.",
-  "The new name is used everywhere after a restart.": "Det nye navnet brukes overalt etter omstart.",
   "Setting the name of the Pi…": "Stiller inn navnet på Pi-en…",
   "Wi-Fi and network": "Wi-Fi og nettverk",
   "Your apps": "Appene dine",
@@ -83,5 +82,7 @@
   "Take photos, videos and timelapses with your camera": "Ta bilder, videoer og timelapser med kameraet ditt",
   "Look at and try out the GPIO pins, with example code": "Se og prøv GPIO-pinnene, med eksempelkode",
   "Ask questions and let an assistant work with your files": "Still spørsmål og la en assistent arbeide med filene dine",
-  "Removing the apps you left out…": "Fjerner appene du har valgt bort…"
+  "Removing the apps you left out…": "Fjerner appene du har valgt bort…",
+  "That works as soon as Setup is done; %1 then no longer does.": "Det virker så snart oppsettet er ferdig; %1 virker da ikke lenger.",
+  "Do you use VNC? Then connect again to %1, the new name of the Pi.": "Bruker du VNC? Koble da til igjen med %1, det nye navnet på Pi-en."
 }

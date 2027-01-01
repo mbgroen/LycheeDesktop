@@ -96,6 +96,8 @@ Microsoft (Outlook, Hotmail) is not there: Microsoft wants a sign-in that Mail d
 
 On a Mac the Pi shows in the Finder under *Network*; on Windows, type `\\` and the name of the Pi in the address bar of Explorer.
 
+**Does VNC no longer connect, or does your VNC app say that this is another Pi?** That app may still remember the Pi from before a new installation or a new name. Remove the Pi from its list and connect to the name on the page **Network**. If you changed nothing, do not accept the warning.
+
 ![The Remote access page](images/access.png)
 
 ## Firewall

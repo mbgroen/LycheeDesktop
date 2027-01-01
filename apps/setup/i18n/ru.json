@@ -63,7 +63,6 @@
   "This network also asks for a user name, as at a school or a company. Choose another one.": "Эта сеть просит ещё и имя пользователя, как в школе или компании. Выберите другую.",
   "Name of this Pi": "Имя этого Pi",
   "Other computers find the Pi as %1.": "Другие компьютеры находят Pi как %1.",
-  "The new name is used everywhere after a restart.": "Новое имя будет использоваться везде после перезагрузки.",
   "Setting the name of the Pi…": "Настройка имени Pi…",
   "Wi-Fi and network": "Wi-Fi и сеть",
   "Your apps": "Ваши приложения",
@@ -83,5 +82,7 @@
   "Take photos, videos and timelapses with your camera": "Снимайте фото, видео и таймлапсы своей камерой",
   "Look at and try out the GPIO pins, with example code": "Изучайте и пробуйте контакты GPIO с примерами кода",
   "Ask questions and let an assistant work with your files": "Задавайте вопросы и поручайте помощнику работу с вашими файлами",
-  "Removing the apps you left out…": "Удаление ненужных приложений…"
+  "Removing the apps you left out…": "Удаление ненужных приложений…",
+  "That works as soon as Setup is done; %1 then no longer does.": "Это заработает, как только настройка закончится; %1 тогда перестанет работать.",
+  "Do you use VNC? Then connect again to %1, the new name of the Pi.": "Пользуетесь VNC? Тогда подключитесь снова к %1, это новое имя Pi."
 }

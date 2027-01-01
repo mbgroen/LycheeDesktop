@@ -96,6 +96,8 @@ Microsoft (Outlook, Hotmail) non c’è: Microsoft vuole un accesso che Posta no
 
 Su un Mac il Pi compare nel Finder in *Rete*; su Windows scrivi `\\` e il nome del Pi nella barra degli indirizzi di Esplora.
 
+**VNC non si collega più, o la tua app VNC dice che è un altro Pi?** L'app può ricordare ancora il Pi di prima di una nuova installazione o di un nuovo nome. Togli lì il Pi dall'elenco e collegati al nome nella pagina **Rete**. Se non hai cambiato nulla, non accettare l'avviso.
+
 ![La pagina Accesso remoto](images/access.png)
 
 ## Firewall

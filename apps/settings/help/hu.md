@@ -96,6 +96,8 @@ A Microsoft (Outlook, Hotmail) nincs a listán: a Microsoft olyan bejelentkezés
 
 Macen a Pi a Finderben, a *Hálózat* alatt jelenik meg; Windowson írja be az Intéző címsorába a `\\` jelet és a Pi nevét.
 
+**A VNC már nem csatlakozik, vagy a VNC-alkalmazás szerint ez egy másik Pi?** Az alkalmazás talán még az újratelepítés vagy az új név előtti Pire emlékszik. Törölje ott a Pit a listából, és csatlakozzon a **Hálózat** oldalon látható névhez. Ha semmit sem változtatott, ne fogadja el a figyelmeztetést.
+
 ![A Távoli elérés oldal](images/access.png)
 
 ## Tűzfal

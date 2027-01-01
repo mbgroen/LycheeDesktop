@@ -227,11 +227,12 @@ Window {
                     Setting {
                         id: naming
                         title: qsTr("Name of this Pi")
-                        hint: qsTr("Other computers find the Pi as %1.").arg(piName.wanted + "." + setup.piDomain)
-                              + (piName.wanted !== setup.hostName ? " " + qsTr("The new name is used everywhere after a restart.") : "")
+                        hint: qsTr("Other computers find the Pi as %1.").arg(piName.address)
+                              + (piName.wanted !== setup.hostName ? " " + qsTr("That works as soon as Setup is done; %1 then no longer does.").arg(setup.hostName + ".local") : "")
                         Field {
                             id: piName
                             readonly property string wanted: text.replace(/-+$/, "") || setup.hostName     // empty: the name it has
+                            readonly property string address: setup.piAddresses[wanted.toLowerCase()] ?? wanted + ".local"
                             property bool edited: false
                             // Another network can have another name for the Pi, and another domain
                             readonly property string network: win.step === 2 ? setup.joined + " " + setup.cable : ""
@@ -526,6 +527,8 @@ Window {
                     Field { id: password; secret: true; Accessible.name: qsTr("Password"); onAccepted: again.forceActiveFocus() }
                     FieldLabel { text: qsTr("Password again") }
                     Field { id: again; secret: true; Accessible.name: qsTr("Password again"); onAccepted: win.next() }
+                    Hint { visible: piName.wanted !== setup.hostName; width: parent.width; topPadding: 8; color: theme.ink
+                           text: qsTr("Do you use VNC? Then connect again to %1, the new name of the Pi.").arg(piName.address) }
                     Problem { id: problem; topPadding: 4 }
                 }
 

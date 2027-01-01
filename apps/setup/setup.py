@@ -116,7 +116,7 @@ class Setup(QObject):
     networksChanged = Signal()
     failed = Signal(str)
     piChanged = Signal()
-    _piFound = Signal(str, str)
+    _piFound = Signal(str, dict)
 
     def __init__(self, engine_ref, look):
         super().__init__()
@@ -144,7 +144,7 @@ class Setup(QObject):
         self._hold = False              # a password is being typed: the list stands still
         self._cable = False
         self._hotspot = ""
-        self._pi = (host_name(), "local")      # the suggested name of the Pi, and its domain
+        self._pi = (host_name(), {})           # the suggested name of the Pi, and the addresses that work already
         self._piFound.connect(self._take_pi)
         self._busy = False
         self._progress = ""
@@ -427,20 +427,26 @@ class Setup(QObject):
 
     @Slot()
     def lookPi(self):
-        """The name the router has for this Pi, and the domain of the network. In a thread: a DNS
-        server that does not answer must not hold up typing."""
+        """The name the router has for this Pi, and by which address others find it with that name or the
+        one it has now. In a thread: a DNS server that does not answer must not hold up typing."""
         if DEMO:
-            self._take_pi("raspberrypi", "local")
+            self._take_pi("raspberrypi", {})
             return
-        threading.Thread(target=lambda: self._piFound.emit(netname.dhcp_name(), netname.network_name().partition(".")[2]),
-                         daemon=True).start()
 
-    def _take_pi(self, name, domain):
-        self._pi = (name or host_name(), domain)
+        def look():
+            name = netname.dhcp_name()
+            found = {n.lower(): netname.dns_name(n) for n in {name, host_name()} if n}
+            self._piFound.emit(name, {n: a for n, a in found.items() if a})
+        threading.Thread(target=look, daemon=True).start()
+
+    def _take_pi(self, name, addresses):
+        self._pi = (name or host_name(), addresses)
         self.piChanged.emit()
 
     piName = Property(str, lambda self: self._pi[0], notify=piChanged)
-    piDomain = Property(str, lambda self: self._pi[1], notify=piChanged)
+    # {"pi5": "pi5.lan"}; any other name is found as name.local as soon as Setup has given it: the DNS
+    # server of the network learns a new name only when the Pi restarts
+    piAddresses = Property("QVariantMap", lambda self: self._pi[1], notify=piChanged)
 
     # -- the apps -------------------------------------------------------------------
     def _apps(self):

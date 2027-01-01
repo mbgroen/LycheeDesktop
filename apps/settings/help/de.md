@@ -96,6 +96,8 @@ Microsoft (Outlook, Hotmail) ist nicht dabei: Microsoft verlangt eine Anmeldung,
 
 Auf einem Mac erscheint der Pi im Finder unter *Netzwerk*; unter Windows geben Sie `\\` und den Namen des Pi in die Adressleiste des Explorers ein.
 
+**Verbindet VNC nicht mehr, oder meldet Ihre VNC-App einen anderen Pi?** Die App erinnert sich vielleicht noch an den Pi vor einer Neuinstallation oder einem neuen Namen. Entfernen Sie den Pi dort aus der Liste und verbinden Sie sich mit dem Namen auf der Seite **Netzwerk**. Haben Sie nichts geändert, nehmen Sie die Warnung nicht an.
+
 ![Die Seite Fernzugriff](images/access.png)
 
 ## Firewall

@@ -15,6 +15,8 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommend
 # What a Pi has through Recommends, what makes the keys of the VNC server, and a viewer to try it with
 RUN DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends openssl tigervnc-viewer xvfb imagemagick \
     qt6-wayland qt6-svg-plugins qml6-module-qtquick-shapes qml6-module-qtquick-effects pixtrix-icons rfkill python-is-python3
+# Found by its name (name.local), for the part "name"
+RUN DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends avahi-daemon avahi-utils libnss-mdns
 # Two people, VNC on, and root over SSH for the test (the machine listens only on this Mac)
 RUN useradd -m -s /bin/bash -G sudo,audio,video,render,input,plugdev -c "Anna Test" anna \
  && useradd -m -s /bin/bash -G audio,video,render,input,plugdev -c "Bob Test" bob \

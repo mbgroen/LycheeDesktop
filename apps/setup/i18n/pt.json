@@ -63,7 +63,6 @@
   "This network also asks for a user name, as at a school or a company. Choose another one.": "Esta rede também pede um nome de utilizador, como numa escola ou empresa. Escolha outra.",
   "Name of this Pi": "Nome deste Pi",
   "Other computers find the Pi as %1.": "Outros computadores encontram este como %1.",
-  "The new name is used everywhere after a restart.": "O novo nome é usado em todo o lado após reiniciar.",
   "Setting the name of the Pi…": "A definir o nome do Pi…",
   "Wi-Fi and network": "Wi-Fi e rede",
   "Your apps": "As suas apps",
@@ -83,5 +82,7 @@
   "Take photos, videos and timelapses with your camera": "Fotografias, vídeos e time-lapses com a sua câmara",
   "Look at and try out the GPIO pins, with example code": "Ver e experimentar os pinos GPIO, com código de exemplo",
   "Ask questions and let an assistant work with your files": "Faça perguntas e deixe um assistente trabalhar com os seus ficheiros",
-  "Removing the apps you left out…": "A remover as apps que não quer…"
+  "Removing the apps you left out…": "A remover as apps que não quer…",
+  "That works as soon as Setup is done; %1 then no longer does.": "Isso funciona assim que a configuração terminar; %1 deixa então de funcionar.",
+  "Do you use VNC? Then connect again to %1, the new name of the Pi.": "Usa VNC? Então volte a ligar-se a %1, o novo nome do Pi."
 }
