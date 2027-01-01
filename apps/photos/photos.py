@@ -28,6 +28,7 @@ from PySide6.QtQuick import QQuickImageProvider   # noqa: E402
 
 import edit   # noqa: E402
 import reading   # noqa: E402
+import wastebasket   # noqa: E402
 from filewindow import FileWindow   # noqa: E402
 from library import (HEIGHT, INDEX, LENGTH, PATH, PICTURES, SIZE, SMALL, TAKEN, VIDEOS, WIDTH, Library,   # noqa: E402
                      month_title, small_of)
@@ -142,6 +143,7 @@ class Photos(QObject):
     smallReady = Signal(str)
     said = Signal(str)
     failed = Signal(str)
+    deleted = Signal(str, bool, bool)       # what to tell, whether it is bad news, whether it can be undone
 
     def __init__(self):
         super().__init__()
@@ -150,6 +152,7 @@ class Photos(QObject):
         self._small.ready.connect(self.smallReady)
         self._page, self._query, self._rows, self._outside = "all", "", [], []
         self._chosen, self._version, self._groups = {}, 0, []
+        self._undo = []                                     # what was deleted last
         self._scan, self._again = None, False
         self._window = FileWindow(self, self._add_folder, self.failed.emit)
         self._watch = QFileSystemWatcher(self)
@@ -299,6 +302,11 @@ class Photos(QObject):
         row = self._row(i)
         return [row[PATH]] if row else [p for p in self._chosen] if i < 0 else []
 
+    @Slot(int, result=bool)
+    def allFavourite(self, i):
+        paths = self._targets(i)
+        return bool(paths) and all(p in self._library.favourites for p in paths)
+
     # ---- favourites and albums ----
 
     @Slot(int)
@@ -368,10 +376,12 @@ class Photos(QObject):
 
     @Slot(int)
     def trash(self, i):
-        gone, stay = [], 0
+        gone, stay, undo = [], 0, []
         for path in self._targets(i):
+            kept = edit.folder_of(path) if edit.original(path) else None
+            entry = originals = None
             try:
-                Gio.File.new_for_path(path).trash(None)
+                entry = wastebasket.put(path)
                 gone.append(path)
             except GLib.Error as e:
                 if e.matches(Gio.io_error_quark(), Gio.IOErrorEnum.NOT_FOUND):
@@ -379,19 +389,59 @@ class Photos(QObject):
                 else:
                     stay += 1
                 continue
-            if edit.original(path):
+            if kept:                                        # the original of an edited photo goes along
                 try:
-                    Gio.File.new_for_path(str(edit.folder_of(path))).trash(None)
+                    originals = wastebasket.put(str(kept))
                 except GLib.Error:
                     pass
+            if entry:                                       # all that is needed to bring it back
+                undo.append({"path": path, "entry": entry, "originals": originals, "row": self._library.by_path.get(path),
+                             "outside": next(((n, r) for n, r in enumerate(self._outside) if r[PATH] == path), None),
+                             "favourite": path in self._library.favourites,
+                             "albums": [a["id"] for a in self._library.albums if path in a["photos"]]})
+        if gone:
+            self._undo = undo
         self._outside = [r for r in self._outside if r[PATH] not in gone]
         self._library.drop(gone)
         self.listsChanged.emit()
         self._show()
         if stay:
-            self.failed.emit(_("This drive has no Wastebasket. Delete it in Files."))
+            self.deleted.emit(_("This drive has no Wastebasket. Delete it in Files."), True, bool(gone and undo))
         else:
-            self.said.emit(_("In the Wastebasket."))
+            self.deleted.emit(_("In the Wastebasket."), False, bool(undo))
+
+    @Slot()
+    def undoTrash(self):
+        """Back from the Wastebasket, with favourite, albums and the original of an edited photo."""
+        back, lost, rows, outside, favourites, albums = 0, 0, [], [], [], {}
+        for item in self._undo:
+            path = item["path"]
+            new = str(edit.free_name(path)) if os.path.lexists(path) else path     # never over another file
+            if not wastebasket.back(item["entry"], new):
+                lost += 1
+                continue
+            back += 1
+            if item["originals"] and not wastebasket.back(item["originals"], str(edit.folder_of(new))):
+                lost += 1
+            if item["row"]:
+                rows.append((new, *item["row"][1:]))
+            if item["outside"]:
+                outside.append((item["outside"][0], (new, *item["outside"][1][1:])))
+            if item["favourite"]:
+                favourites.append(new)
+            for key in item["albums"]:
+                albums.setdefault(key, []).append(new)
+        self._undo = []
+        self._library.bring_back(rows, favourites, albums)
+        for n, row in sorted(outside):
+            self._outside.insert(n, row)
+        self.listsChanged.emit()
+        self._show()
+        self._soon.start()                                  # a scan that was running has not seen them
+        if lost:
+            self.failed.emit(_("Not everything could be put back. Look in the Wastebasket."))
+        elif back:
+            self.said.emit(_("Put back."))
 
     @Slot(int)
     def showInFiles(self, i):
@@ -489,6 +539,7 @@ class Photos(QObject):
     total = Property(int, lambda self: len(self._library.photos), notify=changed)
     groups = Property("QVariantList", lambda self: self._groups, notify=changed)
     chosen = Property(int, lambda self: len(self._chosen), notify=changed)
+    canUndo = Property(bool, lambda self: bool(self._undo), notify=changed)
     scanning = Property(bool, lambda self: self._scan is not None, notify=changed)
     albums = Property("QVariantList", lambda self: [{"id": a["id"], "name": a["name"]} for a in self._library.albums], notify=listsChanged)
     folders = Property("QVariantList", _folders, notify=listsChanged)

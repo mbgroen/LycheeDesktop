@@ -7,6 +7,10 @@
 - Napsauta kuvaa nähdäksesi sen suurena.
 - Hae ylhäältä nimen osalla, kansiolla, albumilla tai päiväyksellä, kuten *heinäkuu 2025*.
 - Vedä oikean reunan palkkia siirtyäksesi nopeasti toiseen kuukauteen.
+- **Napsauta hiiren oikealla** kuvaa tai videota (kosketusnäytöllä: pidä sormea sen päällä), niin näet valikon: avaa, merkitse suosikiksi, lisää albumiin, muokkaa, näytä Tiedostoissa, valitse tai **Poista**. Näppäimistöllä: **valikkonäppäin** tai **Vaihto+F10**. Kun valikko avataan yhdestä monesta valitusta kuvasta, se koskee kaikkia.
+
+## Poistaminen
+Valitse **Poista** valikosta tai alhaalta, kun kuvia on valittu, tai paina **Delete**. Ne siirtyvät roskakoriin; mitään ei poisteta pysyvästi. Heti sen jälkeen **Kumoa** tai **Ctrl+Z** palauttaa ne sydämineen ja albumeineen. Myöhemmin voit palauttaa ne työpöydän roskakorista. Asemalta, jolla ei ole roskakoria, ne jäävät paikalleen: poista ne Tiedostoissa.
 
 ## Suosikit ja albumit
 Avaa kuva ja napsauta sydäntä, niin siitä tulee suosikki. Vasemmalla kohdasta **Uusi albumi…** teet albumin. Kuva voi olla useassa albumissa; sitä ei kopioida, joten se ei vie lisää tilaa. Kun poistat albumin, kuvat jäävät.
@@ -19,7 +23,7 @@ Jos haluat tehdä jotain usealle kuvalle kerralla, vie hiiri kuvan päälle ja n
 - Hiiren rulla tai **+** ja **-** lähentää ja loitontaa; vedä kuvaa nähdäksesi toisen osan.
 - **F** tai kaksoisnapsautus käyttää koko näyttöä; **Esc** palaa takaisin.
 - Pyöreä **i** näyttää, milloin ja millä kameralla kuva otettiin ja missä tiedosto on.
-- **Delete** siirtää kuvan roskakoriin.
+- **Poista** ylhäällä tai **Delete**-näppäin siirtää kuvan roskakoriin; **Kumoa** tai **Ctrl+Z** tuo sen takaisin. Hiiren oikea painike (tai sormen pitäminen päällä) näyttää, mitä muuta voit tehdä.
 
 ## Kuvan muokkaus
 <!-- pages: editor -->

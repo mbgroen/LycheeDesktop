@@ -111,5 +111,10 @@
   "This photo cannot be shown.": "Det här fotot kan inte visas.",
   "Previous": "Föregående",
   "Next": "Nästa",
-  "Show in Files": "Visa i Filer"
+  "Show in Files": "Visa i Filer",
+  "Not everything could be put back. Look in the Wastebasket.": "Allt kunde inte läggas tillbaka. Titta i papperskorgen.",
+  "Put back.": "Tillbakalagt.",
+  "Undo": "Ångra",
+  "Open": "Öppna",
+  "Choose": "Välj"
 }

@@ -7,6 +7,10 @@
 - Click a photo to see it large.
 - Search at the top by a part of the name, a folder, an album or a date, such as *July 2025* or *12 July*.
 - Drag the bar on the right to go to another month quickly.
+- **Right-click** a photo or video (on a touchscreen: hold your finger on it) for a menu: open it, make it a favourite, add it to an album, edit it, show it in Files, choose it or **Delete** it. With the keyboard: the **Menu** key or **Shift+F10**. On one of several chosen photos the menu is about all of them.
+
+## Deleting
+Choose **Delete** in the menu or at the bottom when photos are chosen, or press the **Delete** key. They go to the Wastebasket, nothing is deleted for good. Right after that, **Undo** or **Ctrl+Z** puts them back, with their hearts and albums. Later you can still put them back from the Wastebasket on the desktop. A drive without a Wastebasket keeps them: delete those in Files.
 
 ## Favourites and albums
 Open a photo and click the heart to make it a favourite. With **New album…** on the left you make an album. A photo can be in several albums; it is not copied, so it takes no extra room. When you delete an album, the photos stay.
@@ -19,7 +23,7 @@ To do something with several photos at once, move the mouse over a photo and cli
 - The mouse wheel, or **+** and **-**, zooms in and out; drag the photo to see another part.
 - **F** or a double click uses the whole screen; **Esc** goes back.
 - The round **i** shows when and with which camera the photo was taken, and where the file is.
-- **Delete** puts the photo in the Wastebasket.
+- **Delete**, at the top or on the keyboard, puts the photo in the Wastebasket; **Undo** or **Ctrl+Z** brings it back. A right-click (or holding your finger on it) shows what else you can do.
 
 ## Editing a photo
 <!-- pages: editor -->

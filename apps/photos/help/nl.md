@@ -7,6 +7,10 @@
 - Klik op een foto om die groot te zien.
 - Zoek bovenaan op een deel van de naam, een map, een album of een datum, zoals *juli 2025* of *12 juli*.
 - Sleep de balk rechts om snel naar een andere maand te gaan.
+- **Klik met de rechtermuisknop** op een foto of video (op een aanraakscherm: houd je vinger erop) voor een menu: openen, als favoriet markeren, in een album zetten, bewerken, tonen in Bestanden, kiezen of **Verwijderen**. Met het toetsenbord: de **Menu**-toets of **Shift+F10**. Op een van meerdere gekozen foto's geldt het menu voor allemaal.
+
+## Verwijderen
+Kies **Verwijderen** in het menu of onderaan wanneer er foto's gekozen zijn, of druk op **Delete**. Ze gaan naar de Prullenmand; niets wordt voorgoed verwijderd. Direct daarna zet **Ongedaan maken** of **Ctrl+Z** ze terug, met hun hartjes en albums. Later kun je ze nog terugzetten vanuit de Prullenmand op het bureaublad. Van een schijf zonder Prullenmand blijven ze staan: verwijder die in Bestanden.
 
 ## Favorieten en albums
 Open een foto en klik op het hartje om er een favoriet van te maken. Met **Nieuw album…** links maak je een album. Een foto kan in meer albums zitten; die wordt niet gekopieerd en kost dus geen extra ruimte. Verwijder je een album, dan blijven de foto's.
@@ -19,7 +23,7 @@ Wil je iets met meer foto's tegelijk doen, ga dan met de muis over een foto en k
 - Het muiswiel, of **+** en **-**, zoomt in en uit; sleep de foto om een ander stuk te zien.
 - **F** of dubbelklikken gebruikt het hele scherm; **Esc** gaat terug.
 - De ronde **i** toont wanneer en met welke camera de foto is gemaakt, en waar het bestand staat.
-- **Delete** doet de foto in de Prullenmand.
+- **Verwijderen**, bovenaan of met **Delete**, doet de foto in de Prullenmand; **Ongedaan maken** of **Ctrl+Z** haalt hem terug. Een rechtsklik (of je vinger erop houden) laat zien wat je nog meer kunt doen.
 
 ## Een foto bewerken
 <!-- pages: editor -->

@@ -7,6 +7,10 @@
 - Fai clic su una foto per vederla in grande.
 - Cerca in alto una parte del nome, una cartella, un album o una data, come *luglio 2025* o *12 luglio*.
 - Trascina la barra a destra per andare in fretta a un altro mese.
+- Fai **clic con il tasto destro** su una foto o un video (su uno schermo tattile: tienici il dito) per un menu: aprire, mettere tra i preferiti, aggiungere a un album, modificare, mostrare in File, scegliere o **Elimina**. Con la tastiera: il tasto **Menu** o **Maiusc+F10**. Su una di più foto scelte il menu vale per tutte.
+
+## Eliminare
+Scegli **Elimina** nel menu o in basso quando ci sono foto scelte, oppure premi **Canc**. Vanno nel cestino, nulla viene eliminato per sempre. Subito dopo, **Annulla** o **Ctrl+Z** le rimette a posto, con i cuori e gli album. Più tardi puoi ancora ripristinarle dal cestino sulla scrivania. Un disco senza cestino le tiene: eliminale in File.
 
 ## Preferiti e album
 Apri una foto e fai clic sul cuore per renderla un preferito. Con **Nuovo album…** a sinistra crei un album. Una foto può stare in più album; non viene copiata, quindi non occupa altro spazio. Se elimini un album, le foto restano.
@@ -19,7 +23,7 @@ Per fare qualcosa con più foto insieme, passa il mouse su una foto e fai clic s
 - La rotellina, o **+** e **-**, ingrandisce e rimpicciolisce; trascina la foto per vederne un’altra parte.
 - **F** o un doppio clic usa tutto lo schermo; **Esc** torna indietro.
 - La **i** rotonda mostra quando e con quale fotocamera è stata scattata la foto, e dov’è il file.
-- **Canc** mette la foto nel cestino.
+- **Elimina**, in alto o con **Canc**, mette la foto nel cestino; **Annulla** o **Ctrl+Z** la riporta. Un clic destro (o tenendoci il dito) mostra che altro puoi fare.
 
 ## Modificare una foto
 <!-- pages: editor -->

@@ -111,5 +111,10 @@
   "This photo cannot be shown.": "Αυτή η φωτογραφία δεν μπορεί να εμφανιστεί.",
   "Previous": "Προηγούμενο",
   "Next": "Επόμενο",
-  "Show in Files": "Εμφάνιση στα Αρχεία"
+  "Show in Files": "Εμφάνιση στα Αρχεία",
+  "Not everything could be put back. Look in the Wastebasket.": "Δεν ήταν δυνατό να επανέλθουν όλα. Δείτε στα Απορρίμματα.",
+  "Put back.": "Επανήλθαν.",
+  "Undo": "Αναίρεση",
+  "Open": "Άνοιγμα",
+  "Choose": "Επιλογή"
 }

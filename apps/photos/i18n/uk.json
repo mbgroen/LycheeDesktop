@@ -111,5 +111,10 @@
   "This photo cannot be shown.": "Це фото не можна показати.",
   "Previous": "Попередня",
   "Next": "Далі",
-  "Show in Files": "Показати у «Файлах»"
+  "Show in Files": "Показати у «Файлах»",
+  "Not everything could be put back. Look in the Wastebasket.": "Не все вдалося повернути. Перегляньте смітник.",
+  "Put back.": "Повернено.",
+  "Undo": "Скасувати",
+  "Open": "Відкрити",
+  "Choose": "Вибрати"
 }

@@ -7,6 +7,10 @@
 - Clique em uma foto para vê-la grande.
 - Procure em cima por uma parte do nome, uma pasta, um álbum ou uma data, como *julho 2025* ou *12 julho*.
 - Arraste a barra à direita para ir rápido a outro mês.
+- **Clique com o botão direito** em uma foto ou vídeo (em uma tela sensível ao toque: mantenha o dedo sobre ele) para um menu: abrir, marcar como favorita, adicionar a um álbum, editar, mostrar em Arquivos, escolher ou **Apagar**. Com o teclado: a tecla **Menu** ou **Shift+F10**. Em uma de várias fotos escolhidas, o menu vale para todas.
+
+## Apagar
+Escolha **Apagar** no menu ou embaixo quando houver fotos escolhidas, ou pressione **Delete**. Elas vão para a Lixeira; nada é apagado para sempre. Logo em seguida, **Desfazer** ou **Ctrl+Z** as traz de volta, com os corações e álbuns. Depois você ainda pode restaurá-las pela Lixeira na área de trabalho. Um disco sem Lixeira fica com elas: apague essas em Arquivos.
 
 ## Favoritos e álbuns
 Abra uma foto e clique no coração para torná-la favorita. Com **Novo álbum…**, à esquerda, você cria um álbum. Uma foto pode estar em vários álbuns; ela não é copiada, então não ocupa mais espaço. Se você excluir um álbum, as fotos ficam.
@@ -19,7 +23,7 @@ Para fazer algo com várias fotos, passe o mouse sobre uma foto e clique no cír
 - A roda do mouse, ou **+** e **-**, aproxima e afasta; arraste a foto para ver outra parte.
 - **F** ou um clique duplo usa a tela cheia; **Esc** volta.
 - O **i** redondo mostra quando e com qual câmera a foto foi tirada, e onde está o arquivo.
-- **Delete** põe a foto na Lixeira.
+- **Apagar**, no alto ou com **Delete**, põe a foto na Lixeira; **Desfazer** ou **Ctrl+Z** a traz de volta. Um clique direito (ou manter o dedo) mostra o que mais dá para fazer.
 
 ## Editar uma foto
 <!-- pages: editor -->

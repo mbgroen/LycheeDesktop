@@ -13,6 +13,7 @@ Item {
     readonly property bool whole: win.visibility === Window.FullScreen
     property bool details: false
     signal closed(string was)
+    signal menu(Item at, real x, real y, bool keys)    // right-click, long press or the Menu key
 
     function show(i) {
         index = i;
@@ -59,7 +60,9 @@ Item {
         case Qt.Key_F: win.wholeScreen(); break;
         case Qt.Key_Space: if (film.item) film.item.toggle(); else step(1); break;
         case Qt.Key_Delete: win.askTrash(index); break;
-        default: e.accepted = false;
+        case Qt.Key_Menu: menu(flick, flick.width / 2, flick.height / 2, true); break;
+        case Qt.Key_F10: if (e.modifiers & Qt.ShiftModifier) menu(flick, flick.width / 2, flick.height / 2, true); else e.accepted = false; break;
+        default: e.accepted = false; win.undoKey(e);
         }
     }
 
@@ -110,7 +113,7 @@ Item {
                 RoundBtn { id: toAlbum; objectName: "toAlbum"; visible: root.about.ours === true; label: qsTr("Add to an album"); icon: win.icons.album; onClicked: albumMenu.openFor(root.index, toAlbum) }
                 RoundBtn { objectName: "edit"; visible: root.about.editable === true; label: qsTr("Edit"); icon: win.icons.pencil; onClicked: win.edit(root.path) }
                 RoundBtn { objectName: "about"; label: qsTr("About this photo"); icon: win.icons.about; on: root.details; onClicked: root.details = !root.details }
-                RoundBtn { objectName: "trash"; label: qsTr("Delete"); icon: win.icons.trash; onClicked: win.askTrash(root.index) }
+                Btn { objectName: "trash"; anchors.verticalCenter: parent.verticalCenter; label: qsTr("Delete"); icon: win.icons.trash; onClicked: win.askTrash(root.index) }
                 RoundBtn { objectName: "whole"; label: qsTr("Whole screen"); icon: win.icons.whole; onClicked: win.wholeScreen() }
                 HelpButton { anchors.verticalCenter: parent.verticalCenter; page: "viewer" }
             }
@@ -143,7 +146,11 @@ Item {
                 anchors.fill: photo
                 enabled: !root.about.video
                 cursorShape: root.zoom > 1 ? Qt.OpenHandCursor : Qt.ArrowCursor
-                onDoubleClicked: win.wholeScreen()
+                acceptedButtons: Qt.LeftButton | Qt.RightButton
+                function ask(e) { root.forceActiveFocus(); root.menu(this, e.x, e.y, false); }
+                onClicked: e => { if (e.button === Qt.RightButton) ask(e); }
+                onPressAndHold: e => ask(e)
+                onDoubleClicked: e => { if (e.button === Qt.LeftButton) win.wholeScreen(); }
                 onWheel: e => { const p = mapToItem(flick, e.x, e.y); root.grow(e.angleDelta.y > 0 ? 1.2 : 1 / 1.2, p.x, p.y); }
             }
             PinchHandler {
@@ -169,6 +176,10 @@ Item {
             onAddressChanged: if (active) { active = false; active = Qt.binding(() => root.open && root.about.video === true); }
             source: "Film.qml"
             onLoaded: item.source = Qt.binding(() => film.address)
+        }
+        Connections {
+            target: film.item
+            function onMenu(at, x, y) { root.forceActiveFocus(); root.menu(at, x, y, false); }
         }
 
         // Before and next

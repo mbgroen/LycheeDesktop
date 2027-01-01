@@ -111,5 +111,10 @@
   "This photo cannot be shown.": "Dette bildet kan ikke vises.",
   "Previous": "Forrige",
   "Next": "Neste",
-  "Show in Files": "Vis i Filer"
+  "Show in Files": "Vis i Filer",
+  "Not everything could be put back. Look in the Wastebasket.": "Ikke alt kunne legges tilbake. Se i papirkurven.",
+  "Put back.": "Lagt tilbake.",
+  "Undo": "Angre",
+  "Open": "Åpne",
+  "Choose": "Velg"
 }

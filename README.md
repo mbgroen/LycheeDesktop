@@ -128,6 +128,8 @@ Photos, videos and timelapses with a USB camera or a camera module on the flat c
 
 All your photos and videos in one place, newest first, with the months above them. It shows what is in Pictures and Videos, so the photos of Camera Studio and your screenshots are in it by themselves, and you can add folders of your own, also on a USB drive. Search by name, album or date ("July 2025"), give a photo a heart, and put photos together in albums without copying them. **Import** copies photos from a USB stick, a memory card, a camera or a phone into a folder for each month, leaves out what you already have and deletes nothing from the device.
 
+A right-click on a photo or video (on a touchscreen: hold your finger on it) shows what you can do with it. **Delete** is there, at the top of a photo you look at, below the photos you have chosen, and on the Delete key. What you delete goes to the Wastebasket, and **Undo** or Ctrl+Z puts it back.
+
 Editing is simple: turn, mirror, straighten and crop, and change the brightness, contrast, colour and warmth. The original is always kept, so you can go back to it, also months later. Photos of an iPhone (HEIC) can be looked at and edited too; videos only be looked at. Importing is so far only tested with pretend devices. More is in [its help](apps/photos/help/en.md).
 
 | Your library | Editing |

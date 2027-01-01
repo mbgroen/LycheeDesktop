@@ -2,7 +2,8 @@ import QtQuick
 import QtQuick.Controls.Basic as Basic
 import "../../common/qml"
 
-// The albums to put a photo in, and a new one: openFor(photo, button). photo -1: the chosen ones.
+// The albums to put a photo in, and a new one: openFor(photo, button),
+// or openAt(photo, point in the window) from the menu. photo -1: the chosen ones.
 Basic.Popup {
     id: root
     property int photo: -1
@@ -11,6 +12,16 @@ Basic.Popup {
         parent = button;
         x = Math.round((button.width - width) / 2);
         y = button.mapToItem(null, 0, 0).y > win.height / 2 ? -height - 8 : button.height + 8;
+        open();
+        list.currentIndex = 0;
+        list.forceActiveFocus();
+    }
+    function openAt(i, point) {
+        photo = i;
+        parent = win.contentItem;
+        const p = win.contentItem.mapFromItem(null, point.x, point.y);
+        x = Math.round(p.x);
+        y = Math.round(p.y);
         open();
         list.currentIndex = 0;
         list.forceActiveFocus();

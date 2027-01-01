@@ -7,6 +7,10 @@
 - Klicken Sie auf ein Foto, um es groß zu sehen.
 - Suchen Sie oben nach einem Teil des Namens, einem Ordner, einem Album oder einem Datum, etwa *Juli 2025* oder *12. Juli*.
 - Ziehen Sie den Balken rechts, um schnell zu einem anderen Monat zu kommen.
+- **Rechtsklick** auf ein Foto oder Video (auf einem Touchscreen: den Finger darauf halten) öffnet ein Menü: öffnen, als Favorit markieren, in ein Album legen, bearbeiten, in Dateien zeigen, auswählen oder **Löschen**. Mit der Tastatur: die **Menü**-Taste oder **Umschalt+F10**. Auf einem von mehreren ausgewählten Fotos gilt das Menü für alle.
+
+## Löschen
+Wähle **Löschen** im Menü oder unten, wenn Fotos ausgewählt sind, oder drücke **Entf**. Sie kommen in den Papierkorb, nichts wird endgültig gelöscht. Direkt danach legt **Rückgängig** oder **Strg+Z** sie zurück, mit ihren Herzen und Alben. Später kannst du sie noch aus dem Papierkorb auf dem Schreibtisch zurücklegen. Von einem Laufwerk ohne Papierkorb bleiben sie dort: lösche diese in Dateien.
 
 ## Favoriten und Alben
 Öffnen Sie ein Foto und klicken Sie auf das Herz, um es zum Favoriten zu machen. Mit **Neues Album…** links legen Sie ein Album an. Ein Foto kann in mehreren Alben sein; es wird nicht kopiert und braucht keinen zusätzlichen Platz. Wenn Sie ein Album löschen, bleiben die Fotos.
@@ -19,7 +23,7 @@ Um etwas mit mehreren Fotos zu tun, bewegen Sie die Maus über ein Foto und klic
 - Das Mausrad oder **+** und **-** vergrößert und verkleinert; ziehen Sie das Foto, um einen anderen Teil zu sehen.
 - **F** oder ein Doppelklick nutzt den ganzen Bildschirm; **Esc** geht zurück.
 - Das runde **i** zeigt, wann und mit welcher Kamera das Foto gemacht wurde und wo die Datei liegt.
-- **Entf** legt das Foto in den Papierkorb.
+- **Löschen**, oben oder mit **Entf**, legt das Foto in den Papierkorb; **Rückgängig** oder **Strg+Z** holt es zurück. Ein Rechtsklick (oder den Finger darauf halten) zeigt, was noch möglich ist.
 
 ## Ein Foto bearbeiten
 <!-- pages: editor -->
