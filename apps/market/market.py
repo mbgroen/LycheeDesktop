@@ -664,6 +664,8 @@ class Market(QObject):
                                  if "password is required" in err or "not allowed" in err
                                  else _("Updating did not work: %1").replace("%1", err.splitlines()[-1]))
             self.checkUpdates()
+        if jobs.sudo() != "sudo":       # a test
+            return self.checkUpdates()
         run_helper(self, ["lychee-packages", "auto", "on" if on else "off"], finished)
 
     @Slot()
@@ -716,6 +718,9 @@ class Market(QObject):
         if "a password is required" in err or "not allowed" in err:
             return _("You are not allowed to install software. Ask the owner of this Pi.")
         why = err.splitlines()[-1] if err else "?"
+        # apt's own words say a lot here, and nothing that helps
+        if re.search("held broken packages|unmet dependencies|Unable to satisfy dependencies", err):
+            why = _("This package does not fit with the software on this Pi.")
         if job["action"] == "upgrade":
             return _("Updating did not work: %1").replace("%1", why)
         return (_("%1 could not be removed: %2") if job["action"] == "remove"
@@ -884,7 +889,7 @@ class Market(QObject):
         proc.finished.connect(lambda *_a: file.close())
         helper = str(HELPERS / "lychee-packages")
         # -k: never a remembered sudo; -S: the password from stdin, -p "": no prompt
-        proc.start("sudo", ["-k", "-S", "-p", "", "--", helper, *args] if secret else ["-n", helper, *args])
+        proc.start(jobs.sudo(), ["-k", "-S", "-p", "", "--", helper, *args] if secret else ["-n", helper, *args])
         return proc
 
     @Slot()
@@ -1009,7 +1014,7 @@ class Market(QObject):
                 self.failed.emit(_("The password is not right."))
         proc.finished.connect(checked)
         proc.started.connect(lambda: (proc.write((secret + "\n").encode()), proc.closeWriteChannel()))
-        proc.start("sudo", ["-k", "-S", "-p", "", "-v"])
+        proc.start(jobs.sudo(), ["-k", "-S", "-p", "", "-v"])
 
     # ---- the sources of software ----------------------------------------------
 
@@ -1022,7 +1027,7 @@ class Market(QObject):
     def readSources(self):
         def work():
             # sudo -k: also when it remembers your password
-            self._sources_read.emit(sources.read_sources(), debfile.run("sudo", "-n", "-k", "true").returncode != 0)
+            self._sources_read.emit(sources.read_sources(), debfile.run(jobs.sudo(), "-n", "-k", "true").returncode != 0)
         threading.Thread(target=work, daemon=True).start()
 
     def _take_sources(self, rows, ask):

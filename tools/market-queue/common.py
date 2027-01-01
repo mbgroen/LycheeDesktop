@@ -3,6 +3,9 @@ import os
 import time
 from pathlib import Path
 
+import guard  # tools/market-safe
+
+guard.only_pretend()
 T = Path(os.environ["T"])
 failed = []
 

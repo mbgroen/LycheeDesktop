@@ -3,10 +3,15 @@ opening only noted, never done. Used on the Pi by tools/market-test.sh:
 
     python3 market-test.py <lychee folder>
 """
+import json
 import subprocess
 import sys
 import types
+from pathlib import Path
 
+import guard  # tools/market-safe
+
+guard.only_pretend()
 code = sys.argv[1]
 sys.path[:0] = [code + "/apps/market", code + "/apps/common"]
 sys.argv = [code + "/apps/market/market.py"]
@@ -17,6 +22,13 @@ from PySide6.QtGui import QAccessible, QGuiApplication, QKeyEvent  # noqa: E402
 
 done, failed = [], []
 market.Market._lists_old = lambda self: False
+# The software catalogue of this test: our picks, so it is the same on every computer
+market.FORGETS = False
+PICKS = json.loads(Path(code, "apps/market/picks.json").read_text())
+market.kept_catalogue = lambda langs: (None, False)
+market.read_catalogue = lambda langs: [{"icon": "", "screenshot": "", "homepage": "", "description": "", "keywords": "", "categories": [],
+                                       "name": p["package"].title(), "summary": "An app", **p, "pick": False} for p in PICKS]
+market.apt_names = lambda: {p["package"] for p in PICKS}
 market.jobs.start = lambda: None        # never the real queue: it would change the software of this Pi
 change = market.Market._change
 market.Market._change = lambda self, action, package: done.append((action, package))

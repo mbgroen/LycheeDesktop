@@ -151,9 +151,14 @@ def bootloader():
     return {"from": date("CURRENT"), "to": date("LATEST"), "waiting": waiting}
 
 
+def sudo():
+    """The command sudo. In a test never the real one: a test once removed apps of the test Pi."""
+    return "false" if TEST and os.path.realpath(shutil.which("sudo") or "/nowhere").startswith(("/usr/", "/bin/")) else "sudo"
+
+
 def helper(args, tell):
     """Runs a root helper to its end and passes on its progress: (did it work, what it said about that)."""
-    if TEST and (shutil.which("sudo") or "").startswith("/usr/bin/"):      # a test once removed apps of the test Pi
+    if sudo() != "sudo":
         return False, "a test never changes the software of the computer it runs on"
     try:
         proc = subprocess.Popen(["sudo", "-n", str(HELPERS / args[0]), *args[1:]], stdin=subprocess.DEVNULL,

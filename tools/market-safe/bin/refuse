@@ -1,0 +1,5 @@
+#!/bin/sh
+# Stands for sudo, su, pkexec, apt and dpkg in every test of Market (tools/market-safe/guard.py): notes that it was asked, does nothing.
+echo "$(basename "$0") $*" >> "${HOME:-/tmp}/refused"
+echo "a test never changes the software of the computer it runs on" >&2
+exit 1

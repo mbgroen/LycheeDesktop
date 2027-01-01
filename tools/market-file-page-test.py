@@ -27,6 +27,8 @@ echo done
 """)
 (home / "bin/sudo").chmod(0o755)
 os.environ["PATH"] = f"{home}/bin:" + os.environ["PATH"]
+import guard  # noqa: E402 (tools/market-safe)
+guard.only_pretend()
 
 build = home / "build"
 for folder in ("DEBIAN", "usr/share/applications", "usr/share/icons/hicolor/scalable/apps", "opt"):

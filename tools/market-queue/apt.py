@@ -9,6 +9,9 @@ import subprocess
 import time
 from pathlib import Path
 
+import guard  # tools/market-safe
+
+guard.only_container()
 bad = 0
 REPO, SHARE, FOLDER = Path("/repo"), Path("/usr/share/lychee/apps"), Path("/run/user/1000/lychee-queue")
 
@@ -58,8 +61,8 @@ def anna(code):
     return out.stdout.strip()
 
 
-def add(*changes):
-    anna("".join(f"jobs.add(kind='apt', action={a!r}, package={p!r}, name={p!r})\n" for a, p in changes))
+def add(*changes, **more):
+    anna("".join(f"jobs.add(kind='apt', action={a!r}, package={p!r}, name={p!r}, **{more!r})\n" for a, p in changes))
 
 
 def state():
@@ -101,6 +104,7 @@ deb("third-app", Depends="a-library")
 deb("a-library")
 deb("removed-app")
 deb("leaving", Conflicts="lychee-desktop")
+deb("lychee-old", Depends="lychee-desktop (= 2.9)")
 sh("useradd", "-m", "-u", "1000", "-s", "/bin/bash", "-G", "sudo", "anna")
 Path("/run/user/1000").mkdir(parents=True)
 os.chown("/run/user/1000", 1000, 1000)
@@ -153,6 +157,30 @@ check("with the new program", (SHARE / "market/jobs.py").read_text().endswith("#
 check("nothing is half done", sh("dpkg", "--audit").stdout, "")
 check("one notification for both", until(lambda: "last-app" in Path("/tmp/told").read_text()) and Path("/tmp/told").read_text().splitlines()[-3:],
       ["Market is finished", "The updates are installed.", "Installed: last-app"])
+
+print("-- an app that does not fit with this Lychee, as after installing from an image")
+add(("install", "lychee-old"), ("install", "second-app"))
+ended()
+error = next(j["error"] for j in state()["jobs"] if j["package"] == "lychee-old")
+print(error)
+pattern = re.search(r're\.search\("([^"]+)", err\)', Path("/apps/market/market.py").read_text())[1]
+check("Market knows these words of apt", bool(re.search(pattern, error)))
+check("the next one is done", version("second-app"), "1.0")
+
+print("-- removing one of ours, with what was only there for it")
+deb("shared-library")
+deb("own-library")
+deb("old-program", Depends="shared-library")      # was left over already; somebody may still use it
+deb("lychee-toy", Depends="shared-library, own-library")
+sh("apt-get", "update")
+sh("apt-get", "install", "-y", "old-program", "lychee-toy")
+sh("apt-mark", "auto", "old-program")
+marks = Path("/var/lib/apt/extended_states").read_text()
+add(("remove", "lychee-toy"), tidy=True)
+ended()
+check("gone with its own library", [version(p) for p in ("lychee-toy", "own-library")], ["", ""])
+check("what was left over already stays, with what it needs", [version(p) for p in ("old-program", "shared-library")], ["1.0", "1.0"])
+check("still marked as before", "old-program" in sh("apt-mark", "showauto").stdout)
 
 print("-- what may not go without a password")
 for args in (("file", "0" * 64), ("source", "add"), ("source", "remove", "market-x.sources")):

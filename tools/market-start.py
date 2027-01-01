@@ -8,6 +8,9 @@ import time
 
 t0 = time.time()
 code = sys.argv[1]
+import guard  # noqa: E402 (tools/market-safe)
+
+guard.only_pretend()
 sys.path[:0] = [code + "/apps/market", code + "/apps/common"]
 sys.argv = [code + "/apps/market/market.py"]
 

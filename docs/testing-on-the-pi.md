@@ -250,6 +250,8 @@ apt-get -s remove <package>       # a dry run: shows what would be removed
 
 `tools/market-queue-test.sh` tests the queue of Market with pretend commands, off-screen (half a minute, also `ON=docker`): several jobs, one that fails, taking one out, closing and opening Market, another program that is busy with apt, the notification, an update of Lychee itself and restarting meanwhile. Pictures, light and dark, are in `shots/market-queue/`. `tools/market-queue-test.sh apt` does it with the real apt and sudo in a container on the Mac.
 
+`tools/market-guard-test.sh` proves that no test of Market can change the computer it runs on: where the real `sudo` or `apt` is found first, each one stops before it starts anything (in a container on the Mac, seconds). A new test of Market starts with `guard.only_pretend()` or `guard.only_container()` too; it finds the ones that do not.
+
 `tools/market-file-test.sh` tests installing a package file (`.deb`) with the real apt and sudo, in a container on the Mac: what Market says about good, wrong and harmful packages, that it never goes without a password, and that a file that changed is refused (seconds). `tools/market-file-test.sh page` uses the page *From a file* off-screen on the Pi with a pretend sudo, so nothing is installed (half a minute).
 
 The top bar shows the updates icon when `apt` has updates; Market's **Check again** fetches the lists of software at once.

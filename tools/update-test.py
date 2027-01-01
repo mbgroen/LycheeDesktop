@@ -8,6 +8,9 @@ import sys
 import tempfile
 from pathlib import Path
 
+import guard  # tools/market-safe
+
+guard.only_pretend()
 code = Path(sys.argv[1])
 sys.path[:0] = [str(code / "apps/market"), str(code / "apps/common")]
 import jobs  # noqa: E402

@@ -190,6 +190,10 @@ def steps(shop, window):
     wait(200)
     check("its card offers it again", named("Try again: Star Map") is not None)
 
+    check("what does not fit is said in plain words", shop._problem({"action": "install", "name": "Photos", "error":
+          "Unable to correct problems, you have held broken packages.\nThe following information from --solver 3.0 may provide additional context:"}),
+          "Photos could not be installed: This package does not fit with the software on this Pi.")
+
     print("-- closing and opening")
     shop.install("inkscape")
     until(lambda: ("inkscape", "waiting") in stand())
