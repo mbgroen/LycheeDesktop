@@ -138,11 +138,13 @@ Editing is simple: turn, mirror, straighten and crop, and change the brightness,
 
 An assistant that can also do things for you: it answers questions, and in a folder that you choose it can make and change files and run commands. It asks first and shows exactly what it wants to do; you allow it once, always in that conversation, or not at all. It is shut in: it sees only that folder, has no internet of its own and cannot use `sudo`.
 
+You can add **files and pictures** to a question: click the paperclip, drop them or paste a copied picture. It gets a copy of those files only, not the folder they are in. With **Options** you choose what counts for one conversation: the model, how long it thinks, which extensions take part, and the internet: off, only for extensions, or on.
+
 It works with a model on the internet, with a key that you make yourself. [OpenRouter](https://openrouter.ai/) is free, with an account but without a subscription (about 50 questions a day at the end of 2026; only free models are used). With Anthropic and OpenAI you pay for what you use. The key goes in the keyring of the Pi. What the assistant reads is sent to the provider you chose.
 
 With **extensions** (MCP servers, as other assistants use them) it can do more, such as looking in your notes or on a website. You paste a command, a web address or the settings a website gives, choose which folders it may see and whether it may use the network, and Pit Crew tries it before it is added. Each extension is shut in on its own, and its keys go in the keyring too.
 
-An extension can also be a file (`.mcpb`, as for Claude Desktop). Double-click it in Files: Pit Crew shows who says to have made it and what it can do, asks for its settings, and installs Node when it needs that. A newer file takes the place of the old one and keeps your settings. It says so when a file is only for a Mac or Windows.
+An extension can also be a file (`.mcpb`, as for Claude Desktop). Double-click it in Files: Pit Crew shows who says to have made it and what it can do, asks for its settings, and installs Node when it needs that. After that it is in the list of extensions, where you can change its settings or remove it. A newer file takes the place of the old one and keeps your settings. It says so when a file is only for a Mac or Windows.
 
 It works **in the terminal** too, also from another computer over SSH: type `pitcrew`. A conversation from the window goes on there, and the other way round. It asks permission with one key: 1, 2 or 3. When the keyring of the Pi is locked, as over SSH, it asks for its password first.
 
