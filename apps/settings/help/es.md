@@ -98,6 +98,8 @@ En un Mac la Pi aparece en el Finder, en *Red*; en Windows escribe `\\` y el nom
 
 **¿VNC ya no se conecta, o tu app de VNC dice que es otra Pi?** Puede que esa app aún recuerde la Pi de antes de reinstalar o de cambiar el nombre. Quita allí la Pi de la lista y conéctate al nombre de la página **Red**. Si no has cambiado nada, no aceptes el aviso.
 
+**Copiar y pegar por VNC** funciona en los dos sentidos si tu aplicación de VNC comparte su portapapeles. Si no llega nada, busca *portapapeles* o *clipboard* en los ajustes de esa aplicación. Algunas aplicaciones antiguas solo pasan letras de Europa occidental, y ningún emoji.
+
 ![La página Acceso remoto](images/access.png)
 
 ## Cortafuegos
@@ -125,6 +127,8 @@ Ajusta la velocidad del puntero y lo rápido que debe ser el doble clic, elige e
 Si hay **touchpad**, tiene su propia velocidad y desplazamiento: tocar para hacer clic (dos dedos: clic derecho), tocar y arrastrar, cómo hacer clic derecho al pulsarlo, ignorarlo mientras escribes y apagarlo con un ratón conectado. Desplaza con dos dedos. Pellizcar para ampliar funciona en apps que lo admiten, como el navegador; cambiar de ventana deslizando tres o cuatro dedos no es posible.
 
 **Las teclas de brillo, sonido y multimedia** de un teclado funcionan solas y muestran brevemente lo que ha cambiado. Las multimedia controlan lo que suena, como Música o un vídeo del navegador. La tecla de modo avión apaga y enciende el Wi-Fi y el Bluetooth.
+
+**Copiar y pegar** funciona igual en todas partes: selecciona texto y pulsa **Ctrl+C** para copiar, **Ctrl+X** para cortar y **Ctrl+V** para pegar, o haz clic derecho para abrir un menú (con el teclado: la tecla Menú o Mayús+F10). En el terminal es **Ctrl+Mayús+C** y **Ctrl+Mayús+V**. Lo que has copiado se conserva al cerrar el programa de origen, hasta que copies otra cosa o cierres la sesión. Una contraseña no se puede copiar de su campo, y lo que copia un gestor de contraseñas no se conserva.
 
 ## Atajos de teclado
 <!-- pages: shortcuts -->

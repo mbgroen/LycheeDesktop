@@ -378,6 +378,7 @@ SettingsPage {
         }
     }
     component Field: TextField {
+        EditMenu {}
         width: 240; height: theme.heightControl
         font.family: "Inter"; font.pixelSize: theme.textBody
         background: Rectangle { radius: theme.radiusControl; color: theme.field; border.color: parent.activeFocus ? theme.accent : "transparent" }

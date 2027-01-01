@@ -47,6 +47,6 @@ Un'estensione con un indirizzo web funziona sul computer di qualcun altro, e ci√
 
 ## Nel terminale
 <!-- pages: terminal -->
-Pit Crew funziona anche in un terminale, e da un altro computer tramite SSH: scrivi `pitcrew`. Le conversazioni, il modello e le estensioni sono gli stessi della finestra. `pitcrew -c` continua la tua ultima conversazione, e `pitcrew "la tua domanda"` chiede subito qualcosa. In basso ci sono i tasti che puoi usare.
+Pit Crew funziona anche in un terminale, e da un altro computer tramite SSH: scrivi `pitcrew`. Le conversazioni, il modello e le estensioni sono gli stessi della finestra. `pitcrew -c` continua la tua ultima conversazione, e `pitcrew "la tua domanda"` chiede subito qualcosa. In basso ci sono i tasti che puoi usare. Sul Pi stesso si incolla con **Ctrl+V** o con un clic destro; via SSH, con i tasti del tuo programma di terminale.
 
 Quando Pit Crew chiede il permesso, premi **1** per consentire, **2** per consentire sempre in questa conversazione o **3** per rifiutare. Tramite SSH il portachiavi pu√≤ essere bloccato: scrivi allora la sua password, di solito quella con cui accedi. Le estensioni si aggiungono nella finestra.

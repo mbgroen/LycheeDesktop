@@ -65,6 +65,7 @@ Column {
                     border.color: pw.activeFocus ? Theme.accent : Theme.line
                     TextInput {
                         id: pw
+                        EditMenu { area: parent.parent }
                         anchors { fill: parent; leftMargin: 12; rightMargin: 12 }
                         verticalAlignment: TextInput.AlignVCenter
                         echoMode: TextInput.Password

@@ -71,6 +71,7 @@ SettingsPage {
                     spacing: 8
                     TextField {
                         id: nameField
+                        EditMenu {}
                         width: 220; height: theme.heightControl
                         font.family: "Inter"; font.pixelSize: theme.textBody
                         background: Rectangle { radius: theme.radiusControl; color: theme.field }

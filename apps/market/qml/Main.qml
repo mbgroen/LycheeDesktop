@@ -193,6 +193,7 @@ AppWindow {
             Icon { x: 12; anchors.verticalCenter: parent.verticalCenter; size: 16; color: win.muted; path: "M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M20 20l-3.5-3.5" }
             TextInput {
                 id: field
+                EditMenu { area: search }
                 anchors { left: parent.left; leftMargin: 36; right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
                 font.family: "Inter"; font.pixelSize: theme.textBody; color: win.ink
                 selectionColor: theme.soft; selectedTextColor: win.ink

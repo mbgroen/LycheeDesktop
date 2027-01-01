@@ -98,6 +98,8 @@ Mac'te Pi, Finder'da *Ağ* altında görünür; Windows'ta Gezgin'in adres çubu
 
 **VNC artık bağlanmıyor mu, ya da VNC uygulamanız bunun başka bir Pi olduğunu mu söylüyor?** Uygulama, yeni bir kurulumdan veya yeni bir addan önceki Pi'yi hatırlıyor olabilir. Pi'yi oradaki listeden kaldırın ve **Ağ** sayfasındaki ada bağlanın. Hiçbir şey değiştirmediyseniz uyarıyı kabul etmeyin.
 
+**VNC üzerinden kopyalama ve yapıştırma**, VNC uygulamanız panosunu paylaşıyorsa iki yönde de çalışır. Hiçbir şey gelmiyorsa o uygulamanın ayarlarında *pano* veya *clipboard* sözcüğünü arayın. Bazı eski uygulamalar yalnızca Batı Avrupa harflerini iletir, emoji iletmez.
+
 ![Uzaktan erişim sayfası](images/access.png)
 
 ## Güvenlik duvarı
@@ -125,6 +127,8 @@ Zaten sahip olduğunuz aygıtı bağlayabilir, bağlantısını kesebilir, ona b
 **Dokunmatik yüzey** varsa kendi hızı ve kaydırması vardır: tıklamak için dokun (iki parmak: sağ tıklama), dokun ve sürükle, bastırınca nasıl sağ tıkladığınız, yazarken yok sayma ve fare takılıyken kapatma. İki parmakla kaydırın. Kıstırarak yakınlaştırma, tarayıcı gibi destekleyen uygulamalarda çalışır; üç veya dört parmakla pencere değiştirme yoktur.
 
 Klavyedeki **parlaklık, ses ve ortam tuşları** kendiliğinden çalışır ve neyin değiştiğini kısaca gösterir. Ortam tuşları, Müzik veya tarayıcıdaki video gibi çalanı yönetir. Uçak kipi tuşu Wi-Fi ve Bluetooth'u kapatıp yeniden açar.
+
+**Kopyalama ve yapıştırma** her yerde aynı çalışır: metni seçin ve kopyalamak için **Ctrl+C**, kesmek için **Ctrl+X**, yapıştırmak için **Ctrl+V** tuşlarına basın ya da menü için sağ tıklayın (klavyeyle: Menü tuşu veya Shift+F10). Terminalde bunlar **Ctrl+Shift+C** ve **Ctrl+Shift+V** tuşlarıdır. Kopyaladığınız şey, geldiği programı kapattığınızda da kalır; başka bir şey kopyalayana veya oturumu kapatana kadar. Bir parola kendi alanından kopyalanamaz ve bir parola yöneticisinin kopyaladığı şey saklanmaz.
 
 ## Klavye kısayolları
 <!-- pages: shortcuts -->

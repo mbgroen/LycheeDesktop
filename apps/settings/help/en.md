@@ -98,6 +98,8 @@ On a Mac the Pi shows in the Finder under *Network*; on Windows, type `\\` and t
 
 **Does VNC no longer connect, or does your VNC app say that this is another Pi?** That app may still remember the Pi from before a new installation or a new name. Remove the Pi from its list and connect to the name on the page **Network**. If you changed nothing, do not accept the warning.
 
+**Copying and pasting over VNC** works both ways, when your VNC app shares its clipboard. If nothing arrives, look for *clipboard* in the settings of that app. Some older apps only pass on Western European letters, and no emoji.
+
 ![The Remote access page](images/access.png)
 
 ## Firewall
@@ -125,6 +127,8 @@ Set how fast the pointer moves and how quickly you must double-click, choose nat
 When there is a **touchpad**, it has its own speed and scrolling: tap to click (two fingers: right-click), tap and drag, how you right-click when you press it down, ignoring it while you type, and turning it off while a mouse is plugged in. Scroll with two fingers. Pinching to zoom works in apps that support it, such as the browser; swiping with three or four fingers to switch windows is not possible.
 
 **Keys for brightness, sound and media** on a keyboard work by themselves and show a short picture of what changed. The media keys control what is playing, such as Music or a video in the browser. The flight-mode key turns Wi-Fi and Bluetooth off and on again.
+
+**Copy and paste** works the same everywhere: select text and press **Ctrl+C** to copy, **Ctrl+X** to cut and **Ctrl+V** to paste, or right-click for a menu (with the keyboard: the Menu key or Shift+F10). In the terminal it is **Ctrl+Shift+C** and **Ctrl+Shift+V**. What you copied stays when you close the program it came from, until you copy something else or log out. A password cannot be copied out of its field, and what a password manager copies is not kept.
 
 ## Keyboard shortcuts
 <!-- pages: shortcuts -->

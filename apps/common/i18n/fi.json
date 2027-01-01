@@ -80,5 +80,9 @@
   "There are errors on it, so its size was not changed. Check the drive first.": "Siinä on virheitä, joten kokoa ei muutettu. Tarkista ensin asema.",
   "Its files do not fit in that size. Nothing was changed.": "Tiedostot eivät mahdu siihen kokoon. Mitään ei muutettu.",
   "This drive cannot have more than four partitions.": "Tällä asemalla voi olla enintään neljä osiota.",
-  "The Pi does not find the drive. Take the plug out and put it in again.": "Pi ei löydä asemaa. Irrota liitin ja kytke se uudelleen."
+  "The Pi does not find the drive. Take the plug out and put it in again.": "Pi ei löydä asemaa. Irrota liitin ja kytke se uudelleen.",
+  "Cut": "Leikkaa",
+  "Copy": "Kopioi",
+  "Paste": "Liitä",
+  "Select all": "Valitse kaikki"
 }

@@ -58,6 +58,7 @@ Column {
     }
 
     component PasswordField: TextField {
+        EditMenu {}
         width: 240; height: theme.heightControl
         echoMode: TextInput.Password
         font.family: "Inter"; font.pixelSize: theme.textBody

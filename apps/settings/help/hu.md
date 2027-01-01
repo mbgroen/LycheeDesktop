@@ -98,6 +98,8 @@ Macen a Pi a Finderben, a *Hálózat* alatt jelenik meg; Windowson írja be az I
 
 **A VNC már nem csatlakozik, vagy a VNC-alkalmazás szerint ez egy másik Pi?** Az alkalmazás talán még az újratelepítés vagy az új név előtti Pire emlékszik. Törölje ott a Pit a listából, és csatlakozzon a **Hálózat** oldalon látható névhez. Ha semmit sem változtatott, ne fogadja el a figyelmeztetést.
 
+A **másolás és beillesztés VNC-n keresztül** mindkét irányban működik, ha a VNC-alkalmazása megosztja a vágólapját. Ha semmi sem érkezik meg, keresse az alkalmazás beállításaiban a *vágólap* vagy a *clipboard* szót. Néhány régebbi alkalmazás csak nyugat-európai betűket ad tovább, emojikat nem.
+
 ![A Távoli elérés oldal](images/access.png)
 
 ## Tűzfal
@@ -125,6 +127,8 @@ Egy meglévő eszközt csatlakoztathat vagy bonthat, átnevezhet, vagy az **Eszk
 Ha van **érintőpad**, saját sebessége és görgetése van: koppintás kattintásként (két ujj: jobb kattintás), koppintás és húzás, hogyan kattint jobb gombbal lenyomáskor, figyelmen kívül hagyás gépelés közben, kikapcsolás csatlakoztatott egér mellett. Két ujjal görgethet. A kétujjas nagyítás a támogató alkalmazásokban működik, például a böngészőben; a három- vagy négyujjas ablakváltás nem lehetséges.
 
 A billentyűzet **fényerő-, hang- és médiabillentyűi** maguktól működnek, és röviden mutatják, mi változott. A médiabillentyűk a lejátszást vezérlik, például a Zene alkalmazást vagy a böngészőben futó videót. A repülő mód billentyűje ki- és bekapcsolja a Wi-Fit és a Bluetooth-t.
+
+A **másolás és beillesztés** mindenhol ugyanúgy működik: jelölje ki a szöveget, és nyomja meg a **Ctrl+C** billentyűket a másoláshoz, a **Ctrl+X** billentyűket a kivágáshoz és a **Ctrl+V** billentyűket a beillesztéshez, vagy kattintson a jobb gombbal a menühöz (billentyűzettel: a Menü billentyű vagy a Shift+F10). A terminálban ez **Ctrl+Shift+C** és **Ctrl+Shift+V**. Amit kimásolt, megmarad, ha bezárja a programot, amelyből származik, amíg mást nem másol vagy ki nem jelentkezik. Jelszót nem lehet kimásolni a mezőjéből, és amit egy jelszókezelő másol, azt a rendszer nem őrzi meg.
 
 ## Gyorsbillentyűk
 <!-- pages: shortcuts -->

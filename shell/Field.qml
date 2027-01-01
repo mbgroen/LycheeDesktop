@@ -17,6 +17,7 @@ Rectangle {
 
     TextInput {
         id: input
+        EditMenu { area: root }
         activeFocusOnTab: true
         Accessible.role: Accessible.EditableText
         Accessible.name: root.hint

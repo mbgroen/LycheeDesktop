@@ -5,6 +5,7 @@ import QtQuick.Controls.Basic
 // was typed; it is hidden again when the field is emptied.
 TextField {
     id: root
+    EditMenu { secret: root.secret }
 
     property bool secret: false
     property bool seen: false

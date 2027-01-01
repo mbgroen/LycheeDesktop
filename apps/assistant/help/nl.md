@@ -47,6 +47,6 @@ Een uitbreiding met een webadres werkt op de computer van iemand anders, en wat 
 
 ## In de terminal
 <!-- pages: terminal -->
-Pit Crew werkt ook in een terminal, en vanaf een andere computer via SSH: typ `pitcrew`. De gesprekken, het model en de uitbreidingen zijn dezelfde als in het venster. `pitcrew -c` gaat verder met je laatste gesprek, en `pitcrew "je vraag"` stelt meteen een vraag. Onderaan staan de toetsen die je kunt gebruiken.
+Pit Crew werkt ook in een terminal, en vanaf een andere computer via SSH: typ `pitcrew`. De gesprekken, het model en de uitbreidingen zijn dezelfde als in het venster. `pitcrew -c` gaat verder met je laatste gesprek, en `pitcrew "je vraag"` stelt meteen een vraag. Onderaan staan de toetsen die je kunt gebruiken. Op de Pi zelf plak je met **Ctrl+V** of een rechtermuisklik; via SSH met de toetsen van je eigen terminalprogramma.
 
 Vraagt Pit Crew om toestemming, druk dan op **1** om het toe te staan, **2** om het in dit gesprek altijd toe te staan of **3** om te weigeren. Via SSH kan de sleutelbos op slot zitten: typ dan het wachtwoord ervan, meestal dat waarmee je inlogt. Uitbreidingen voeg je toe in het venster.

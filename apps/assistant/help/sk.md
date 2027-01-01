@@ -47,6 +47,6 @@ Rozšírenie s webovou adresou beží na počítači niekoho iného a čo sa Pit
 
 ## V termináli
 <!-- pages: terminal -->
-Pit Crew funguje aj v termináli a z iného počítača cez SSH: napíšte `pitcrew`. Rozhovory, model a rozšírenia sú rovnaké ako v okne. `pitcrew -c` pokračuje v poslednom rozhovore a `pitcrew "vaša otázka"` sa hneď na niečo opýta. Dole sú klávesy, ktoré môžete použiť.
+Pit Crew funguje aj v termináli a z iného počítača cez SSH: napíšte `pitcrew`. Rozhovory, model a rozšírenia sú rovnaké ako v okne. `pitcrew -c` pokračuje v poslednom rozhovore a `pitcrew "vaša otázka"` sa hneď na niečo opýta. Dole sú klávesy, ktoré môžete použiť. Na samotnom Pi prilepíte pomocou **Ctrl+V** alebo pravým tlačidlom myši; cez SSH klávesmi vlastného terminálového programu.
 
 Keď Pit Crew žiada o povolenie, stlačte **1** na povolenie, **2** na trvalé povolenie v tomto rozhovore alebo **3** na odmietnutie. Cez SSH môže byť zväzok kľúčov zamknutý: vtedy zadajte jeho heslo, zvyčajne to, ktorým sa prihlasujete. Rozšírenia sa pridávajú v okne.

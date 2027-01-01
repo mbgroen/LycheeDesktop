@@ -98,6 +98,8 @@ På en Mac vises Pi-en i Finder under *Nettverk*; i Windows skriver du `\\` og P
 
 **Kobler ikke VNC til lenger, eller sier VNC-appen at dette er en annen Pi?** Appen kan fortsatt huske Pi-en fra før en ny installasjon eller et nytt navn. Fjern Pi-en fra listen der, og koble til navnet på siden **Nettverk**. Har du ikke endret noe, må du ikke godta advarselen.
 
+**Kopier og lim inn over VNC** virker begge veier når VNC-appen din deler utklippstavlen sin. Kommer det ikke noe, se etter *utklippstavle* eller *clipboard* i innstillingene til appen. Noen eldre apper sender bare vesteuropeiske bokstaver videre, og ingen emojier.
+
 ![Siden Fjerntilgang](images/access.png)
 
 ## Brannmur
@@ -125,6 +127,8 @@ Still pekerens hastighet og dobbeltklikket, velg naturlig rulling (som på telef
 Finnes det en **styreplate**, har den egen hastighet og rulling: trykk for å klikke (to fingre for høyreklikk), trykk og dra, hvordan du høyreklikker ved å trykke den ned, ignorer mens du skriver og av når en mus er koblet til. Rull med to fingre. Zooming med klypebevegelse virker i apper som støtter det, som nettleseren; å bytte vindu med tre eller fire fingre går ikke.
 
 **Tastene for lysstyrke, lyd og media** på et tastatur virker av seg selv og viser kort hva som endres. Medietastene styrer det som spilles, som Musikk eller en video i nettleseren. Flymodustasten slår Wi-Fi og Bluetooth av og på.
+
+**Kopier og lim inn** virker likt overalt: merk tekst og trykk **Ctrl+C** for å kopiere, **Ctrl+X** for å klippe ut og **Ctrl+V** for å lime inn, eller høyreklikk for å få en meny (med tastaturet: Meny-tasten eller Shift+F10). I terminalen er det **Ctrl+Shift+C** og **Ctrl+Shift+V**. Det du har kopiert, blir værende når du lukker programmet det kom fra, til du kopierer noe annet eller logger ut. Et passord kan ikke kopieres ut av feltet sitt, og det en passordbehandler kopierer, blir ikke tatt vare på.
 
 ## Hurtigtaster
 <!-- pages: shortcuts -->

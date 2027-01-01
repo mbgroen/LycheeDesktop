@@ -98,6 +98,8 @@ Su un Mac il Pi compare nel Finder in *Rete*; su Windows scrivi `\\` e il nome d
 
 **VNC non si collega più, o la tua app VNC dice che è un altro Pi?** L'app può ricordare ancora il Pi di prima di una nuova installazione o di un nuovo nome. Togli lì il Pi dall'elenco e collegati al nome nella pagina **Rete**. Se non hai cambiato nulla, non accettare l'avviso.
 
+**Copiare e incollare con VNC** funziona in entrambe le direzioni, se la tua app VNC condivide i suoi appunti. Se non arriva nulla, cerca *appunti* o *clipboard* nelle impostazioni di quell'app. Alcune app più vecchie trasmettono solo lettere dell'Europa occidentale e nessuna emoji.
+
 ![La pagina Accesso remoto](images/access.png)
 
 ## Firewall
@@ -125,6 +127,8 @@ Regola la velocità del puntatore e del doppio clic, scegli lo scorrimento natur
 Se c'è un **touchpad**, ha velocità e scorrimento propri: tocca per cliccare (due dita: clic destro), tocca e trascina, come fare clic destro premendolo, ignorarlo mentre scrivi e spegnerlo con un mouse collegato. Scorri con due dita. Lo zoom a due dita funziona nelle app che lo supportano, come il browser; cambiare finestra scorrendo con tre o quattro dita non è possibile.
 
 **I tasti di luminosità, audio e media** di una tastiera funzionano da soli e mostrano cosa è cambiato. I tasti media controllano ciò che suona, come Musica o un video nel browser. Il tasto modalità aereo spegne e riaccende Wi-Fi e Bluetooth.
+
+**Copiare e incollare** funziona ovunque allo stesso modo: seleziona il testo e premi **Ctrl+C** per copiare, **Ctrl+X** per tagliare e **Ctrl+V** per incollare, oppure fai clic destro per aprire un menu (con la tastiera: il tasto Menu o Maiusc+F10). Nel terminale è **Ctrl+Maiusc+C** e **Ctrl+Maiusc+V**. Ciò che hai copiato resta quando chiudi il programma da cui proviene, finché non copi altro o esci dalla sessione. Una password non si può copiare dal suo campo, e ciò che copia un gestore di password non viene conservato.
 
 ## Scorciatoie da tastiera
 <!-- pages: shortcuts -->

@@ -47,6 +47,6 @@ Ett tillägg med en webbadress körs på någon annans dator, och det Pit Crew f
 
 ## I terminalen
 <!-- pages: terminal -->
-Pit Crew fungerar också i en terminal, och från en annan dator över SSH: skriv `pitcrew`. Konversationerna, modellen och tilläggen är desamma som i fönstret. `pitcrew -c` fortsätter din senaste konversation, och `pitcrew "din fråga"` frågar något direkt. Längst ner står tangenterna du kan använda.
+Pit Crew fungerar också i en terminal, och från en annan dator över SSH: skriv `pitcrew`. Konversationerna, modellen och tilläggen är desamma som i fönstret. `pitcrew -c` fortsätter din senaste konversation, och `pitcrew "din fråga"` frågar något direkt. Längst ner står tangenterna du kan använda. På själva Pi:n klistrar du in med **Ctrl+V** eller ett högerklick; över SSH med tangenterna i ditt eget terminalprogram.
 
 När Pit Crew ber om tillåtelse trycker du på **1** för att tillåta, **2** för att alltid tillåta det i den här konversationen eller **3** för att neka. Över SSH kan nyckelringen vara låst: skriv då lösenordet till den, oftast det du loggar in med. Tillägg lägger du till i fönstret.

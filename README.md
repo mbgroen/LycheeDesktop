@@ -201,6 +201,8 @@ Plug in a monitor, a projector or a second screen and it works at once, next to 
 
 ### Media keys and touchpad
 
+**Copy and paste** works the same in every field, with Ctrl+C and Ctrl+V or the right-click menu, and what you copied stays when you close the program it came from. Passwords are not kept. It works over VNC too, when your VNC app shares its clipboard.
+
 The keys of a keyboard for brightness, sound, media and flight mode work, and a short picture shows what changed. The media keys control whatever plays: Music, a video in the browser, VLC. **Mouse and keyboard** has settings of its own for a touchpad: tap to click and drag, right-click with two fingers or in the corner, scrolling direction and speed, ignoring it while you type, and off while a mouse is plugged in. Swiping with three or four fingers is not possible (labwc, the window manager, cannot do that); pinch to zoom works in apps that support it.
 
 | ![The brightness key](docs/screenshots/keys.png) | ![Settings: the touchpad](docs/screenshots/settings-input.png) |

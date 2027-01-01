@@ -98,6 +98,8 @@ På Mac syns Pi:n i Finder under *Nätverk*; i Windows skriver du `\\` och Pi:ns
 
 **Ansluter VNC inte längre, eller säger din VNC-app att det är en annan Pi?** Appen kan fortfarande minnas Pi:n från före en ny installation eller ett nytt namn. Ta bort Pi:n från listan där och anslut till namnet på sidan **Nätverk**. Har du inte ändrat något, godkänn inte varningen.
 
+**Kopiera och klistra in över VNC** fungerar åt båda hållen, om din VNC-app delar sitt urklipp. Kommer inget fram, leta efter *urklipp* eller *clipboard* i appens inställningar. En del äldre appar skickar bara vidare västeuropeiska bokstäver, och inga emojier.
+
 ![Sidan Fjärråtkomst](images/access.png)
 
 ## Brandvägg
@@ -125,6 +127,8 @@ Ställ pekarens och dubbelklickets hastighet, välj naturlig rullning (som på t
 Finns en **styrplatta** har den egen hastighet och rullning: tryck för att klicka (två fingrar för högerklick), tryck och dra, hur du högerklickar genom att trycka ner den, ignorera vid skrivning och av när en mus är ansluten. Rulla med två fingrar. Nypzoom fungerar i appar som stöder det, som webbläsaren; att byta fönster med tre eller fyra fingrar går inte.
 
 **Tangenterna för ljusstyrka, ljud och media** på ett tangentbord fungerar direkt och visar kort vad som ändras. Mediatangenterna styr det som spelas, som Musik eller en video i webbläsaren. Flygplanstangenten stänger av och slår på wifi och Bluetooth.
+
+**Kopiera och klistra in** fungerar likadant överallt: markera text och tryck på **Ctrl+C** för att kopiera, **Ctrl+X** för att klippa ut och **Ctrl+V** för att klistra in, eller högerklicka för en meny (med tangentbordet: Meny-tangenten eller Skift+F10). I terminalen är det **Ctrl+Skift+C** och **Ctrl+Skift+V**. Det du har kopierat finns kvar när du stänger programmet det kom från, tills du kopierar något annat eller loggar ut. Ett lösenord kan inte kopieras ur sitt fält, och det som en lösenordshanterare kopierar sparas inte.
 
 ## Kortkommandon
 <!-- pages: shortcuts -->

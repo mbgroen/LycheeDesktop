@@ -98,6 +98,8 @@ Na Macu Pi widać w Finderze w *Sieci*; w Windows wpisz `\\` i nazwę Pi w pasku
 
 **VNC już się nie łączy albo aplikacja VNC twierdzi, że to inne Pi?** Aplikacja może nadal pamiętać Pi sprzed ponownej instalacji lub zmiany nazwy. Usuń tam Pi z listy i połącz się z nazwą ze strony **Sieć**. Jeśli nic nie zostało zmienione, nie akceptuj ostrzeżenia.
 
+**Kopiowanie i wklejanie przez VNC** działa w obie strony, jeśli twoja aplikacja VNC udostępnia swój schowek. Jeśli nic nie dociera, poszukaj w ustawieniach tej aplikacji słowa *schowek* lub *clipboard*. Niektóre starsze aplikacje przekazują tylko litery zachodnioeuropejskie i żadnych emoji.
+
 ![Strona Dostęp zdalny](images/access.png)
 
 ## Zapora
@@ -125,6 +127,8 @@ Ustaw szybkość wskaźnika i dwukliku, naturalne przewijanie (jak w telefonie) 
 Jeśli jest **gładzik**, ma własną szybkość i przewijanie: stuknięcie jako kliknięcie (dwa palce: prawy przycisk), stuknij i przeciągnij, sposób kliknięcia prawym przez wciśnięcie, ignorowanie podczas pisania i wyłączanie przy podłączonej myszy. Przewijaj dwoma palcami. Powiększanie szczypnięciem działa w programach, które to obsługują, np. w przeglądarce; przełączanie okien trzema lub czterema palcami nie jest możliwe.
 
 **Klawisze jasności, dźwięku i multimediów** na klawiaturze działają same i na chwilę pokazują zmianę. Klawisze multimediów sterują tym, co gra, np. Muzyką lub filmem w przeglądarce. Klawisz trybu samolotowego wyłącza i włącza Wi-Fi oraz Bluetooth.
+
+**Kopiowanie i wklejanie** działa wszędzie tak samo: zaznacz tekst i naciśnij **Ctrl+C**, aby skopiować, **Ctrl+X**, aby wyciąć, i **Ctrl+V**, aby wkleić, albo kliknij prawym przyciskiem, aby otworzyć menu (z klawiatury: klawisz Menu lub Shift+F10). W terminalu są to **Ctrl+Shift+C** i **Ctrl+Shift+V**. To, co skopiujesz, pozostaje po zamknięciu programu, z którego pochodzi, dopóki nie skopiujesz czegoś innego lub się nie wylogujesz. Hasła nie można skopiować z jego pola, a to, co kopiuje menedżer haseł, nie jest przechowywane.
 
 ## Skróty klawiszowe
 <!-- pages: shortcuts -->

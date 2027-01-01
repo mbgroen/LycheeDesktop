@@ -322,6 +322,9 @@ ShellRoot {
                                     Accessible.passwordEdit: true
                                     Accessible.name: I18n.tr("Password")
                                     Keys.onEscapePressed: root.password = ""
+                                    // No pasting here, on purpose: with the eye, anyone could read what was copied. And a password is never copied
+                                    Keys.onPressed: e => { if ([StandardKey.Paste, StandardKey.Copy, StandardKey.Cut].some(k => e.matches(k))) e.accepted = true; }
+                                    MouseArea { anchors.fill: parent; acceptedButtons: Qt.MiddleButton }
                                     Text {
                                         visible: input.text === ""
                                         anchors.verticalCenter: parent.verticalCenter

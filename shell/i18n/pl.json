@@ -290,5 +290,8 @@
   "Programs that are open there will be closed.": "Otwarte tam programy zostaną zamknięte.",
   "ai assistant chat ask question help claude chatgpt goose agent": "ai sztuczna inteligencja asystent czat pytanie pomoc claude chatgpt goose agent",
   "Photos": "Zdjęcia",
-  "photos pictures images album library gallery edit crop import viewer": "zdjęcia zdjęcie obrazy album biblioteka galeria edytuj kadruj importuj"
+  "photos pictures images album library gallery edit crop import viewer": "zdjęcia zdjęcie obrazy album biblioteka galeria edytuj kadruj importuj",
+  "Cut": "Wytnij",
+  "Paste": "Wklej",
+  "Select all": "Zaznacz wszystko"
 }

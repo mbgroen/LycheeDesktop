@@ -47,6 +47,6 @@ A webcímes bővítmény valaki másnak a számítógépén működik, és amit 
 
 ## A terminálban
 <!-- pages: terminal -->
-A Pit Crew terminálban is működik, másik számítógépről pedig SSH-n keresztül: írja be, hogy `pitcrew`. A beszélgetések, a modell és a bővítmények ugyanazok, mint az ablakban. A `pitcrew -c` az utolsó beszélgetést folytatja, a `pitcrew "a kérdése"` pedig rögtön kérdez valamit. Alul láthatók a használható billentyűk.
+A Pit Crew terminálban is működik, másik számítógépről pedig SSH-n keresztül: írja be, hogy `pitcrew`. A beszélgetések, a modell és a bővítmények ugyanazok, mint az ablakban. A `pitcrew -c` az utolsó beszélgetést folytatja, a `pitcrew "a kérdése"` pedig rögtön kérdez valamit. Alul láthatók a használható billentyűk. Magán a Pi-n a **Ctrl+V** billentyűkkel vagy jobb kattintással illeszt be; SSH-n keresztül a saját terminálprogramja billentyűivel.
 
 Amikor a Pit Crew engedélyt kér, nyomja meg az **1** billentyűt az engedélyezéshez, a **2** billentyűt, hogy ebben a beszélgetésben mindig engedélyezze, vagy a **3** billentyűt az elutasításhoz. SSH-n keresztül a kulcstartó zárolva lehet: ilyenkor írja be a jelszavát, ez általában az, amellyel bejelentkezik. Bővítményeket az ablakban adhat hozzá.

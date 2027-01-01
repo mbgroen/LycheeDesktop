@@ -98,6 +98,8 @@ Macissa Pi näkyy Finderin *Verkossa*; Windowsissa kirjoita Resurssienhallinnan 
 
 **Eikö VNC enää yhdistä, tai sanooko VNC-sovellus, että tämä on toinen Pi?** Sovellus voi yhä muistaa Pi:n ajalta ennen uutta asennusta tai uutta nimeä. Poista Pi sovelluksen luettelosta ja yhdistä nimeen, joka on sivulla **Verkko**. Jos et ole muuttanut mitään, älä hyväksy varoitusta.
 
+**Kopioiminen ja liittäminen VNC:n kautta** toimii molempiin suuntiin, jos VNC-sovelluksesi jakaa leikepöytänsä. Jos mitään ei tule perille, etsi sovelluksen asetuksista *leikepöytä* tai *clipboard*. Jotkin vanhemmat sovellukset välittävät vain länsieurooppalaisia kirjaimia, eivät emojeja.
+
 ![Etäkäyttö-sivu](images/access.png)
 
 ## Palomuuri
@@ -125,6 +127,8 @@ Säädä osoittimen ja kaksoisnapsautuksen nopeus, luonnollinen vieritys (kuin p
 **Kosketuslevyllä** on oma nopeus ja vieritys: napauta napsauttaaksesi (kaksi sormea: oikea), napauta ja vedä, oikean napsautuksen tapa painettaessa, ohita kirjoittaessa ja pois hiiren ollessa liitetty. Vieritä kahdella sormella. Nipistyszoomaus toimii sitä tukevissa sovelluksissa, kuten selaimessa; ikkunoiden vaihtaminen kolmella tai neljällä sormella ei onnistu.
 
 Näppäimistön **kirkkaus-, ääni- ja medianäppäimet** toimivat itsestään ja näyttävät hetken muutoksen. Medianäppäimet ohjaavat soivaa, kuten Musiikkia tai selaimen videota. Lentotilanäppäin kytkee Wi-Fin ja Bluetoothin pois ja päälle.
+
+**Kopioiminen ja liittäminen** toimii kaikkialla samalla tavalla: valitse tekstiä ja paina **Ctrl+C** kopioidaksesi, **Ctrl+X** leikataksesi ja **Ctrl+V** liittääksesi, tai avaa valikko hiiren oikealla painikkeella (näppäimistöllä: valikkonäppäin tai Vaihto+F10). Päätteessä näppäimet ovat **Ctrl+Vaihto+C** ja **Ctrl+Vaihto+V**. Kopioimasi säilyy, kun suljet ohjelman, josta se on peräisin, kunnes kopioit jotain muuta tai kirjaudut ulos. Salasanaa ei voi kopioida kentästään, eikä salasanojen hallintaohjelman kopioimaa säilytetä.
 
 ## Pikanäppäimet
 <!-- pages: shortcuts -->

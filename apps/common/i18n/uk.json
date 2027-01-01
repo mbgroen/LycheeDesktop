@@ -80,5 +80,9 @@
   "There are errors on it, so its size was not changed. Check the drive first.": "На ньому є помилки, тому розмір не змінено. Спершу перевірте накопичувач.",
   "Its files do not fit in that size. Nothing was changed.": "Файли не вмістяться в такий розмір. Нічого не змінено.",
   "This drive cannot have more than four partitions.": "На цьому накопичувачі може бути не більше чотирьох розділів.",
-  "The Pi does not find the drive. Take the plug out and put it in again.": "Pi не знаходить накопичувач. Вийміть роз’єм і вставте його знову."
+  "The Pi does not find the drive. Take the plug out and put it in again.": "Pi не знаходить накопичувач. Вийміть роз’єм і вставте його знову.",
+  "Cut": "Вирізати",
+  "Copy": "Копіювати",
+  "Paste": "Вставити",
+  "Select all": "Вибрати все"
 }

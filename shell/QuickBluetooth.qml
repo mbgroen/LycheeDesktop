@@ -86,6 +86,7 @@ Column {
                 border.color: code.activeFocus ? Theme.accent : "transparent"
                 TextInput {
                     id: code
+                    EditMenu { area: parent.parent }
                     anchors { fill: parent; leftMargin: 10; rightMargin: 10 }
                     verticalAlignment: TextInput.AlignVCenter
                     font { family: Theme.font; pixelSize: Theme.textBody }

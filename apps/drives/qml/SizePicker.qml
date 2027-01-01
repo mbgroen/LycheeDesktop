@@ -37,6 +37,7 @@ Row {
     Basic.TextField {
         id: number
         objectName: "size"
+        EditMenu {}
         width: Math.round(90 * Math.max(1, theme.textScale))
         height: Math.round(36 * Math.max(1, theme.textScale))
         enabled: picker.active

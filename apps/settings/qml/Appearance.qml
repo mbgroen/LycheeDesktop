@@ -203,6 +203,7 @@ SettingsPage {
             spacing: 8
             TextField {
                 id: saveName
+                EditMenu {}
                 width: 170; height: theme.heightControl
                 text: look.suggestedName
                 maximumLength: 30

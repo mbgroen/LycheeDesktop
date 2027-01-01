@@ -80,5 +80,9 @@
   "There are errors on it, so its size was not changed. Check the drive first.": "Er staan fouten op, dus de grootte is niet veranderd. Controleer de schijf eerst.",
   "Its files do not fit in that size. Nothing was changed.": "De bestanden passen niet in die grootte. Er is niets veranderd.",
   "This drive cannot have more than four partitions.": "Deze schijf kan niet meer dan vier partities hebben.",
-  "The Pi does not find the drive. Take the plug out and put it in again.": "De Pi vindt de schijf niet. Haal de stekker eruit en steek hem er weer in."
+  "The Pi does not find the drive. Take the plug out and put it in again.": "De Pi vindt de schijf niet. Haal de stekker eruit en steek hem er weer in.",
+  "Cut": "Knippen",
+  "Copy": "Kopiëren",
+  "Paste": "Plakken",
+  "Select all": "Alles selecteren"
 }

@@ -47,6 +47,6 @@ Laajennus, jolla on verkko-osoite, toimii jonkun muun tietokoneella, ja se, mit�
 
 ## Päätteessä
 <!-- pages: terminal -->
-Pit Crew toimii myös päätteessä, ja toiselta tietokoneelta SSH-yhteydellä: kirjoita `pitcrew`. Keskustelut, malli ja laajennukset ovat samat kuin ikkunassa. `pitcrew -c` jatkaa viimeisintä keskustelua, ja `pitcrew "kysymyksesi"` kysyy jotain heti. Käytettävät näppäimet näkyvät alhaalla.
+Pit Crew toimii myös päätteessä, ja toiselta tietokoneelta SSH-yhteydellä: kirjoita `pitcrew`. Keskustelut, malli ja laajennukset ovat samat kuin ikkunassa. `pitcrew -c` jatkaa viimeisintä keskustelua, ja `pitcrew "kysymyksesi"` kysyy jotain heti. Käytettävät näppäimet näkyvät alhaalla. Itse Pi:llä liität näppäimillä **Ctrl+V** tai hiiren oikealla painikkeella; SSH:n kautta oman pääteohjelmasi näppäimillä.
 
 Kun Pit Crew pyytää lupaa, paina **1** salliaksesi, **2** salliaksesi aina tässä keskustelussa tai **3** kieltääksesi. SSH-yhteydellä avainnippu voi olla lukossa: kirjoita silloin sen salasana, yleensä se, jolla kirjaudut sisään. Laajennukset lisätään ikkunassa.

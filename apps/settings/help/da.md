@@ -98,6 +98,8 @@ På en Mac vises Pi'en i Finder under *Netværk*; i Windows skriver du `\\` og P
 
 **Forbinder VNC ikke længere, eller siger din VNC-app, at det er en anden Pi?** Appen husker måske stadig Pi'en fra før en ny installation eller et nyt navn. Fjern Pi'en fra listen dér, og opret forbindelse til navnet på siden **Netværk**. Har du ikke ændret noget, så accepter ikke advarslen.
 
+**Kopiér og sæt ind via VNC** virker begge veje, hvis din VNC-app deler sin udklipsholder. Kommer der ikke noget, så se efter *udklipsholder* eller *clipboard* i appens indstillinger. Nogle ældre apps sender kun vesteuropæiske bogstaver videre og ingen emojier.
+
 ![Siden Fjernadgang](images/access.png)
 
 ## Firewall
@@ -125,6 +127,8 @@ Indstil markørens og dobbeltklikkets hastighed, vælg naturlig rulning (som på
 Har Pi'en et **pegefelt**, har det egen hastighed og rulning: tryk for at klikke (to fingre for højreklik), tryk og træk, hvordan du højreklikker ved at trykke det ned, ignorer under indtastning og fra når en mus er tilsluttet. Rul med to fingre. Knibezoom virker i programmer, der understøtter det, som browseren; at skifte vindue med tre eller fire fingre kan man ikke.
 
 **Tasterne til lysstyrke, lyd og medier** på et tastatur virker af sig selv og viser kort, hvad der ændres. Medietasterne styrer det, der spiller, som Musik eller en video i browseren. Flytilstandstasten slår wifi og Bluetooth fra og til.
+
+**Kopiér og sæt ind** virker ens overalt: markér tekst, og tryk på **Ctrl+C** for at kopiere, **Ctrl+X** for at klippe og **Ctrl+V** for at sætte ind, eller højreklik for at få en menu (med tastaturet: Menu-tasten eller Shift+F10). I terminalen er det **Ctrl+Shift+C** og **Ctrl+Shift+V**. Det, du har kopieret, bliver, når du lukker det program, det kom fra, indtil du kopierer noget andet eller logger ud. En adgangskode kan ikke kopieres ud af sit felt, og det, en adgangskodeadministrator kopierer, bliver ikke gemt.
 
 ## Tastaturgenveje
 <!-- pages: shortcuts -->
