@@ -1,7 +1,7 @@
 """Starts Market on its Updates page with pretend updates, or with a pretend
 package file, software sources or a queue, for the pictures in the documentation. Used on the Pi by tools/docs-shots.sh:
 
-    python3 docs-market.py <lychee folder> [file|sources|queue]
+    python3 docs-market.py <lychee folder> [file|sources|queue|flathub|picks]
 """
 import sys
 import tempfile
@@ -13,10 +13,12 @@ file = sys.argv[2:] == ["file"]
 sources = sys.argv[2:] == ["sources"]
 queue = sys.argv[2:] == ["queue"]
 flathub = sys.argv[2:] == ["flathub"]
-sys.argv = [code + "/apps/market/market.py", "/home/pi/Downloads/star-map_2.4.1_arm64.deb" if file else "--sources" if sources else "--installed" if queue else "--flathub" if flathub else "--updates"]
+picks = sys.argv[2:] == ["picks"]
+sys.argv = [code + "/apps/market/market.py", "/home/pi/Downloads/star-map_2.4.1_arm64.deb" if file else "--sources" if sources else "--installed" if queue else "--flathub" if flathub else "--picks" if picks else "--updates"]
 
 import market  # noqa: E402
 
+market.FORGETS = False       # the container of ON=docker has an overlay file system
 market.source_packages = lambda: {}
 market.pending_updates = lambda: [
     ("lychee-desktop", "0.11.0", "0.12.0"),

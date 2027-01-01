@@ -241,7 +241,10 @@ def walk(app, engine):
     pump(5)
     check("away from the page it no longer looks for networks", len(asked("RequestScan")), n)
     net.card = False
-    settings_page = [i for i in items("page-network")]
+    if not items("page-network"):        # back on the overview its group is closed
+        press(next(i for i in (x for n in range(20) for x in items(f"group-{n}")) if "Network and internet" in said(i)))
+        until(lambda: items("page-network"))
+    settings_page = items("page-network")
     press(settings_page[0])
     check("a computer without Wi-Fi has no list", (until(lambda: not wifi.property("available")), "Wi-Fi networks nearby" in texts()), (True, False))
 

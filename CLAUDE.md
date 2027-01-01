@@ -60,6 +60,7 @@ A feature is not finished until its documentation is, in the same pull request:
   Changes to the top bar, Dock or themes change almost every picture: retake all.
   A new page or screen gets its own picture: add its name to `ALL` in the script,
   pretend data to `tools/docs-settings.py`, and the picture to the README.
+- Pictures of Market (`market…`, `help-market-…`): with `ON=docker`, never on the Pi; the others on the Pi.
 - Look at every new picture before committing: no real Wi-Fi, server or device
   names, addresses or user name. Run it only with a clean working folder, since
   it copies the code that is there.
@@ -108,7 +109,7 @@ A feature is not finished until its documentation is, in the same pull request:
   runs a real automatic update (asks for the sudo password).
 - `tools/apps-test.sh` checks with apt dry runs that `lychee-desktop`, `lychee-pi` and `lychee-apps` install
   and upgrade with every way to update, without losing anything (under a minute); `… real` updates the Pi for real (sudo: Terminal tab).
-- `tools/own-apps-test.sh [case…]` tests that our own apps are packages of their own (updating from 3.26.0, removing, coming back, Setup without the internet) with the real apt,
+- `tools/own-apps-test.sh [case…]` tests that our own apps are packages of their own (updating from 3.26.0, removing, coming back, also on a fresh image, Setup without the internet) and the version of the packages (`packaging/version.sh`) with the real apt,
   in containers on this Mac (Docker must run; half a minute, no password).
 - `tools/backup-helper-test.sh` tests the helper of the home folder backup on a file that acts as a disk, in a container on this Mac (Docker must run; no password).
 - `tools/share-test.sh` tests sharing folders with the real Samba and a test person

@@ -6,6 +6,8 @@
 #
 #   packaging/build.sh <version> [output folder]
 #
+# The version comes from packaging/version.sh: the same for the same commit.
+#
 # It prints the path of lychee-desktop; the others are put next to it with the
 # same version.
 #
@@ -196,7 +198,9 @@ done
 
 control() {   # control <folder of the package> <its .control.in>
     mkdir -p -m 755 "$1/DEBIAN"
-    size=$(du -sk --exclude=DEBIAN "$1" | cut -f1)
+    # By the sizes of the files, not the blocks of this disk: for apt a package with the same version
+    # and another size is another package, which it would install over the one of the image
+    size=$(find "$1" -path "$1/DEBIAN" -prune -o -type f -printf '%s\n' -o -printf '1\n' | awk '{ n += int(($1 + 1023) / 1024) } END { print n }')
     sed "s/@VERSION@/$version/g; s/@SIZE@/$size/" "$src/packaging/$2" > "$1/DEBIAN/control"
 }
 conffiles() { (cd "$1" && find etc -type f | sed 's|^|/|') > "$1/DEBIAN/conffiles"; }

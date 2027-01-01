@@ -703,7 +703,7 @@ The repository itself is English: code, comments, file names, commands and docum
 
 ### 5.1 The package
 
-Eight packages (architecture `all`), all built by `packaging/build.sh` with the same version: `lychee-desktop`, the desktop, `lychee-pi`, the parts for the hardware of the Raspberry Pi, `lychee-apps`, the basic apps, and one for each of our own apps that can be removed (all below). `lychee-desktop` holds:
+Eight packages (architecture `all`), all built by `packaging/build.sh` with the same version (`packaging/version.sh`: of the commit and not of the moment, so the image and the package repository of one release have the same packages; the installed size is counted from the files for the same reason, since apt takes a package with the same version and another size for another package): `lychee-desktop`, the desktop, `lychee-pi`, the parts for the hardware of the Raspberry Pi, `lychee-apps`, the basic apps, and one for each of our own apps that can be removed (all below). `lychee-desktop` holds:
 
 | Where | What |
 |---|---|

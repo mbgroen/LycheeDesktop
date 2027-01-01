@@ -298,6 +298,13 @@ tools/docs-shots.sh help-pictures                # all of them
 tools/docs-shots.sh help-market-updates          # one
 ```
 
+The pictures of Market are taken in the container on the Mac, never on a Pi in use (a test of Market once removed an app there); the container has the software catalogue with its icons:
+
+```bash
+tools/docker.sh start
+ON=docker tools/docs-shots.sh market market-updates market-file market-sources market-queue market-flathub help-market-recommended help-market-updates
+```
+
 A new picture is a new name in the script. Before a picture goes into the repository, look at it for anything private: names of Wi-Fi networks or servers in your network, IP addresses and your user name. The script already replaces the Wi-Fi name in the quick panel and hides media servers in Music.
 
 To open a part of the shell by hand, use its IPC:

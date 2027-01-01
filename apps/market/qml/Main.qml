@@ -79,6 +79,13 @@ AppWindow {
             // The pages of Advanced come at the end: in sight when it is turned on
             readonly property bool more: win.advanced
             onContentHeightChanged: if (more) Qt.callLater(() => contentY = Math.max(0, contentHeight - height))
+            // And so is the page that is open, such as Updates from a notification
+            onHeightChanged: Qt.callLater(showChosen)
+            function showChosen() {
+                const i = win.shownPages.findIndex(p => p.key === win.page);
+                if (i >= 0 && entries.itemAt(i)) show(entries.itemAt(i));
+            }
+            Connections { target: win; function onPageChanged() { Qt.callLater(groups.showChosen); } }
             function show(item) {       // the one with the keyboard stays in view
                 if (item.y < contentY) contentY = item.y;
                 else if (item.y + item.height > contentY + height) contentY = item.y + item.height - height;
@@ -90,6 +97,7 @@ AppWindow {
             spacing: 2
 
             Repeater {
+                id: entries
                 model: win.shownPages
                 delegate: Rectangle {
                     required property var modelData
