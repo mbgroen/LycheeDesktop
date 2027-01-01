@@ -1,0 +1,4 @@
+#!/bin/sh
+# Only noted in $T/told: the title and the text on a line of their own
+while [ $# -gt 2 ]; do shift; done
+printf '%s\n%s\n' "$1" "$2" >> "$T/told"

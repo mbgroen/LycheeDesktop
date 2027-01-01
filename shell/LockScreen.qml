@@ -80,11 +80,11 @@ Scope {
     function pressed() {
         if (powerButton === "nothing") return;
         // Someone else still has programs open: ask first
-        if (powerButton === "shutdown" && !Seat.others.length) Quickshell.execDetached(["systemctl", "poweroff"]);
+        if (powerButton === "shutdown" && !Seat.others.length) Software.leave("poweroff");
         else if (keep.locked) screenOff.running = true;   // nothing can be asked on a locked screen
         else if (powerButton === "lock") lock();
         else if (powerButton === "off") screenOff.running = true;
-        else if (ShellState.powerOpen) Quickshell.execDetached(["systemctl", "poweroff"]);   // pressed twice
+        else if (ShellState.powerOpen) Software.leave("poweroff");   // pressed twice
         else ShellState.openPower();
     }
     // Turns off every screen but a virtual one (see the top)

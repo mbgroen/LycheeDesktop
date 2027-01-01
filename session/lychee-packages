@@ -45,7 +45,7 @@ INSTALLED_NAME = re.compile(r"^[a-z0-9][a-z0-9+.-]{0,99}(:[a-z0-9]{1,20})?$")
 KEEP = {"lychee-desktop", "lychee-pi"}   # removing these would take the desktop away
 ENV = dict(os.environ, DEBIAN_FRONTEND="noninteractive", LC_ALL="C.UTF-8")
 APT = ["apt-get", "-y", "-q",
-       "-o", "DPkg::Lock::Timeout=120",
+       "-o", "DPkg::Lock::Timeout=900",     # the queue of Market can be busy with something large
        "-o", "Dpkg::Options::=--force-confdef", "-o", "Dpkg::Options::=--force-confold"]
 UPGRADE = ["upgrade", "--with-new-pkgs"]
 TIMER = "lychee-update.timer"

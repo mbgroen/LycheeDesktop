@@ -1,0 +1,3 @@
+#!/bin/sh
+# Notes when the Pi is kept on, and when no more
+echo "guard on" >> "$T/asked"; cat; echo "guard off" >> "$T/asked"

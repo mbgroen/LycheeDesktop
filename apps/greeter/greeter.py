@@ -385,6 +385,9 @@ class Greeter(QObject):
         if DEMO:
             print("would", what)
             return
+        if people.guarded():        # the queue of Market goes on behind the login screen
+            self.failed.emit(_("Software is being installed. Try again when that is finished."))
+            return
         if what == "restart" and self._LightDM.get_can_restart():
             self._LightDM.restart()
         elif what == "shutdown" and self._LightDM.get_can_shutdown():

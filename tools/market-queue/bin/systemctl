@@ -1,0 +1,3 @@
+#!/bin/sh
+# Only noted in $T/asked
+echo "systemctl $*" >> "$T/asked"

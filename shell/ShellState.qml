@@ -38,7 +38,7 @@ Singleton {
     }
 
     signal lockRequested()             // lock the screen (LockScreen.qml)
-    function openPower() { compassOpen = false; quickOpen = false; calendarOpen = false; powerOpen = true; Seat.look(); }
+    function openPower() { compassOpen = false; quickOpen = false; calendarOpen = false; powerOpen = true; Seat.look(); Software.look(); }
     function openCompassWith(text) { compassQuery = text; quickOpen = false; calendarOpen = false; compassOpen = true; }
     function toggleCompass() { quickOpen = false; calendarOpen = false; compassOpen = !compassOpen; }
     function toggleQuick() { compassOpen = false; calendarOpen = false; quickOpen = !quickOpen; }

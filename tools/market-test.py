@@ -17,6 +17,7 @@ from PySide6.QtGui import QAccessible, QGuiApplication, QKeyEvent  # noqa: E402
 
 done, failed = [], []
 market.Market._lists_old = lambda self: False
+market.jobs.start = lambda: None        # never the real queue: it would change the software of this Pi
 change = market.Market._change
 market.Market._change = lambda self, action, package: done.append((action, package))
 # Only Market's "open" is noted; subprocess.run goes on working
@@ -144,12 +145,10 @@ def steps(shop, window):
     QGuiApplication.processEvents()
     check("an installed one can be removed", named("Remove") is not None)
     asked = []
-    shop._helper = lambda args, *rest: asked.append(args)
+    market.jobs.add = lambda **job: asked.append((job["action"], job["package"], job["tidy"]))
     change(shop, "remove", "lychee-photos")
-    shop._busy = ""
     change(shop, "remove", "vlc")
-    shop._busy = ""
-    check("with what is only there for it", asked, [["remove", "--tidy", "lychee-photos"], ["remove", "vlc"]])
+    check("with what is only there for it", asked, [("remove", "lychee-photos", True), ("remove", "vlc", False)])
     if was is None:
         del shop._installed["lychee-photos"]
     shop.stateChanged.emit()

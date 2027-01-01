@@ -7,7 +7,9 @@ Flickable {
     id: page
 
     readonly property var app: { win.tick; return win.open ? market.details(win.open) : ({}) }
-    readonly property bool mine: market.busy === win.open && win.open !== ""
+    readonly property string turn: { market.queue; return win.open !== "" ? market.turn(win.open) : "" }
+    readonly property bool mine: turn === "running" || (market.busy === win.open && win.open !== "")
+    readonly property bool waits: turn === "waiting"
     readonly property bool canOpen: { win.tick; return win.open !== "" && market.state(win.open) === "open" }
 
     readonly property bool gone: { win.tick; return market.state(win.open) === "gone" }     // it came from a file
@@ -71,7 +73,14 @@ Flickable {
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 8
                 Btn {
-                    visible: !page.app.installed && !page.mine && !page.gone
+                    visible: page.waits
+                    icon: win.clock
+                    label: qsTr("Waiting")
+                    Accessible.name: qsTr("%1 is waiting. Take it out of the queue").arg(page.app.name || "")
+                    onClicked: market.cancel(win.open)
+                }
+                Btn {
+                    visible: !page.app.installed && !page.mine && !page.gone && !page.waits
                     primary: true
                     label: qsTr("Install")
                     onClicked: market.install(win.open)
@@ -83,7 +92,7 @@ Flickable {
                     onClicked: market.open(win.open)
                 }
                 Btn {
-                    visible: !!page.app.installed && !page.mine && !page.app.keep
+                    visible: !!page.app.installed && !page.mine && !page.app.keep && !page.waits
                     label: confirm ? qsTr("Really remove?") : qsTr("Remove")
                     property bool confirm: false
                     onClicked: { if (confirm) { confirm = false; market.remove(win.open) } else { confirm = true; forget.restart() } }
@@ -94,6 +103,23 @@ Flickable {
                     text: market.progress + "%"
                     font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.dark
                 }
+            }
+        }
+
+        Rectangle {     // the last time it did not work: why
+            visible: page.turn === "failed"
+            width: parent.width
+            height: why.implicitHeight + 24
+            radius: theme.radiusControl
+            color: theme.soft
+            Text {
+                id: why
+                x: 14; width: parent.width - 28; anchors.verticalCenter: parent.verticalCenter
+                wrapMode: Text.Wrap
+                text: { market.queue; return page.turn === "failed" ? market.problem(win.open) : "" }
+                Accessible.role: Accessible.StaticText
+                Accessible.name: text
+                font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.dark
             }
         }
 

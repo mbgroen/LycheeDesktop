@@ -1,5 +1,4 @@
 import QtQuick
-import Quickshell
 
 // The page behind "Turn off…" in the quick panel: sleep, log out, restart and turn off.
 // What closes your apps asks once more, right under the row you clicked.
@@ -9,21 +8,21 @@ Column {
     signal done()
 
     property string confirm: ""
-    Component.onCompleted: Seat.look()
+    Component.onCompleted: { Seat.look(); Software.look(); }
     function run(action) {
         root.done();
-        Quickshell.execDetached(action.command);
+        Software.leave(action.leave);
     }
 
     Repeater {
         model: [
             { key: "logout", icon: Icons.logout, label: I18n.tr("Log out"),
-              question: I18n.tr("Log out? Open apps will be closed."), command: ["labwc", "--exit"] },
+              question: I18n.tr("Log out? Open apps will be closed."), leave: "logout" },
             { key: "restart", icon: Icons.restart, label: I18n.tr("Restart"),
-              question: I18n.tr("Restart the Pi?"), command: ["systemctl", "reboot"] },
+              question: I18n.tr("Restart the Pi?"), leave: "reboot" },
             { key: "poweroff", icon: Icons.power, label: I18n.tr("Turn off"),
               question: I18n.tr("Turn the Pi off? Only unplug the power after that."),
-              command: ["systemctl", "poweroff"] }
+              leave: "poweroff" }
         ]
         Column {
             id: action
@@ -44,8 +43,9 @@ Column {
             PanelQuestion {
                 visible: root.confirm === action.modelData.key
                 width: parent.width
-                warning: action.modelData.key === "logout" ? "" : Seat.stillHere
-                warningText: Seat.whatCloses
+                // Software first: it also matters for logging out
+                warning: Software.busy || (action.modelData.key === "logout" ? "" : Seat.stillHere)
+                warningText: Software.busy !== "" ? Software.meaning + (action.modelData.key !== "logout" && Seat.stillHere !== "" ? "\n" + Seat.stillHere + " " + Seat.whatCloses : "") : Seat.whatCloses
                 text: action.modelData.question
                 yes: action.modelData.label
                 onRefused: root.confirm = ""

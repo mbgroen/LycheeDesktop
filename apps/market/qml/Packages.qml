@@ -49,10 +49,13 @@ ListView {
         Btn {
             id: button
             anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
-            visible: market.busy !== row.modelData.package && !(row.modelData.installed && row.modelData.keep)
-            primary: !row.modelData.installed
-            label: row.modelData.installed ? qsTr("Remove") : qsTr("Install")
-            onClicked: row.modelData.installed ? market.remove(row.modelData.package) : market.install(row.modelData.package)
+            readonly property string turn: { market.queue; return market.turn(row.modelData.package) }
+            visible: turn !== "running" && market.busy !== row.modelData.package && !(row.modelData.installed && row.modelData.keep)
+            primary: !row.modelData.installed && turn !== "waiting"
+            icon: turn === "waiting" ? win.clock : ""
+            label: turn === "waiting" ? qsTr("Waiting") : row.modelData.installed ? qsTr("Remove") : qsTr("Install")
+            Accessible.name: turn === "waiting" ? qsTr("%1 is waiting. Take it out of the queue").arg(row.modelData.package) : label
+            onClicked: turn === "waiting" ? market.cancel(row.modelData.package) : row.modelData.installed ? market.remove(row.modelData.package) : market.install(row.modelData.package)
         }
         // The desktop itself cannot be removed here: say so instead of a button.
         Text {
