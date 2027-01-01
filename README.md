@@ -88,6 +88,10 @@ With **Advanced** on, **Software sources** shows where all software comes from. 
 
 ![Market with a package file: what is in it, a warning and the password](docs/screenshots/market-file.png)
 
+| The queue | Flathub |
+|---|---|
+| ![Market: one app is being installed, others wait](docs/screenshots/market-queue.png) | ![Market: the page Flathub, which is off until you turn it on](docs/screenshots/market-flathub.png) |
+
 ### Music
 
 Internet radio, the music in your Music folder and the music on media servers in your network, in the colours of your theme. Radio comes from [radio-browser.info](https://www.radio-browser.info), a free list of some 50,000 stations: the popular stations of your country, a search of all of them, and your favourites, two stations next to each other where there is room. Everything in Music works with the keyboard too. **My music** shows your albums with their covers. Media servers (DLNA/UPnP: a NAS, Plex, Jellyfin) appear on their own in the side bar. Choose the speaker in the player bar or in the quick panel (they are the same setting), AirPlay speakers included; the volume slider sets the speaker's own volume, and the music never jumps to another speaker on its own. AirPlay receivers and speakers work (Yamaha, Denon, AirPort Express and many more), and a receiver with a display shows the title and artist of what plays; Macs, Apple TVs and HomePods need AirPlay 2, which is planned: see [AirPlay speakers](docs/airplay.md). Apple Music and Spotify play in the web browser, to the same speakers.
@@ -167,6 +171,10 @@ Pit Crew is still being made ([the plan](docs/backlog.md#the-ai-assistant)), but
 | An extension from a file | In the terminal |
 |---|---|
 | ![Pit Crew: an extension file](docs/screenshots/pit-crew-file.png) | ![Pit Crew in the terminal](docs/screenshots/pit-crew-terminal.png) |
+
+| The options of a conversation |
+|---|
+| ![Pit Crew: the model, the internet, thinking and the extensions of one conversation](docs/screenshots/pit-crew-options.png) |
 
 ### Settings
 
