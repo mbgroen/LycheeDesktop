@@ -17,4 +17,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends python3-pyside6
 RUN apt-get update && apt-get install -y --no-install-recommends python3-pil qt6-image-formats-plugins kimageformat6-plugins
 # Copy and paste: other programs to copy from and paste in, one of them on Xwayland, and a VNC server
 RUN apt-get update && apt-get install -y --no-install-recommends wl-clipboard mousepad xclip wayvnc python3-textual gir1.2-gtk-3.0 python3-pil
+# The software catalogue with its icons, and pictures from the internet: for the pictures of Market (docs-shots.sh)
+RUN echo 'Acquire::IndexTargets::deb::DEP-11-icons::DefaultEnabled "true";' > /etc/apt/apt.conf.d/60icons \
+ && apt-get update && apt-get install -y --no-install-recommends appstream ca-certificates && apt-get update
 CMD ["/usr/sbin/sshd", "-D"]
