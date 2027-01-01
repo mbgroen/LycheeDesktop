@@ -16,7 +16,7 @@ if look == "dark":
     (T / ".config/lychee/colors").write_text(json.dumps({"mode": "dark", "accent": "#C9405F", "dark": "#F2A3B6", "soft": "#4A2A3A", "deep": "#A82C4A"}))
 sys.argv = [str(code / "apps/market/market.py")]
 import market  # noqa: E402
-from PySide6.QtCore import QEvent, QEventLoop, QPointF, QTimer, Qt  # noqa: E402
+from PySide6.QtCore import QObject, QEvent, QEventLoop, QPointF, QTimer, Qt  # noqa: E402
 from PySide6.QtGui import QAccessible, QGuiApplication, QKeyEvent, QMouseEvent  # noqa: E402
 
 app_ = lambda package, name, summary, group: {"package": package, "name": name, "summary": summary, "description": summary, "categories": [group], "keywords": "",
@@ -79,6 +79,7 @@ def until(true, seconds=8):
 
 
 def steps(shop, window):
+    check("nothing busy: no bar at the bottom", window.findChild(QObject, "busyBar").isVisible(), False)
     see = lambda: list(items(window.contentItem()))
     named = lambda text: next((i for i in see() if spoken(i) == text and i.activeFocusOnTab()), None)
     texts = lambda: [i.property("text") for i in see() if i.property("text")]
@@ -200,7 +201,10 @@ def steps(shop, window):
           ([("bad-app", "failed"), ("*", "running"), ("old-app", "waiting"), ("inkscape", "waiting")], "*", 2))
     later = []
     again.done.connect(later.append)
-    go("upgrade", "old-app", "inkscape")
+    again._by_pkg = {}      # the apps are not read yet
+    go("upgrade")
+    check("it says the name of the app that is busy, also before the apps are read", until(lambda: again.busyName == "Old Game"))
+    go("old-app", "inkscape")
     check("it goes on to the end", until(lambda: not again.queued))
     wait(300)
     check("nothing started twice", sorted(a.split()[2:][-1] for a in asked()), sorted(["firefox", "gimp", "bad-app", "upgrade", "old-app", "inkscape"]))

@@ -672,7 +672,13 @@ class Market(QObject):
 
     # ---- the queue (jobs.py) ---------------------------------------------------
 
+    def _busy_name(self):
+        """The name of the app that is busy; the queue knows it also when the apps are not read yet."""
+        job = next((j for j in self._active() if j["state"] == "running" and j["package"] == self._busy), None)
+        return job["name"] if job else self.details(self._busy)["name"]
+
     busy = Property(str, lambda self: self._busy, notify=stateChanged)
+    busyName = Property(str, _busy_name, notify=stateChanged)
     action = Property(str, lambda self: self._action, notify=stateChanged)
     progress = Property(int, lambda self: self._progress, notify=stateChanged)
     step = Property(str, lambda self: self._step, notify=stateChanged)

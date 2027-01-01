@@ -50,7 +50,7 @@ def restart_pi():
     me = pwd.getpwuid(os.getuid()).pw_name
     code = Path(os.environ.get("LYCHEE_DIR") or Path(__file__).resolve().parent.parent.parent)
     jobs = [sys.executable, "-B", str(code / "apps/market/jobs.py")]
-    if [name for name in logged_in() if name != me] or subprocess.run([*jobs, "busy"], capture_output=True).stdout.strip():
+    if [name for name in logged_in() if name != me] or subprocess.run([*jobs, "busy"], stdout=subprocess.PIPE).stdout.strip():
         shell = code / "shell"
         try:
             if subprocess.run(["qs", "-p", str(shell), "ipc", "call", "power", "ask"], timeout=5,

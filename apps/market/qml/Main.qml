@@ -229,26 +229,27 @@ AppWindow {
         // What is being installed, removed or updated, and how many wait. It opens the list.
         Rectangle {
             id: busyBar
-            readonly property bool list: market.queue.some(j => j.state !== "failed")
-            visible: market.busy !== "" || list
+            objectName: "busyBar"
+            readonly property bool filled: market.queue.some(j => j.state !== "failed")
+            visible: market.busy !== "" || filled
             anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 14 }
             height: Math.max(50, busyText.implicitHeight + 34); radius: theme.radiusCard
-            color: list && busyArea.containsMouse ? theme.hover : theme.field
-            function show() { if (!list) return; field.text = ""; win.choose("installed"); }
-            activeFocusOnTab: list
-            Accessible.role: list ? Accessible.Button : Accessible.StaticText
+            color: filled && busyArea.containsMouse ? theme.hover : theme.field
+            function show() { if (!filled) return; field.text = ""; win.choose("installed"); }
+            activeFocusOnTab: filled
+            Accessible.role: filled ? Accessible.Button : Accessible.StaticText
             Accessible.name: [busyText.what, waitText.text].filter(t => t !== "").join(", ")
             Accessible.onPressAction: show()
             Keys.onSpacePressed: show()
             Keys.onReturnPressed: show()
             FocusRing { anchors.margins: 0 }
-            MouseArea { id: busyArea; anchors.fill: parent; hoverEnabled: true; enabled: busyBar.list; cursorShape: Qt.PointingHandCursor; onClicked: busyBar.show() }
+            MouseArea { id: busyArea; anchors.fill: parent; hoverEnabled: true; enabled: busyBar.filled; cursorShape: Qt.PointingHandCursor; onClicked: busyBar.show() }
             Text {
                 id: busyText
                 readonly property string what: market.busy === "" ? (market.hold ? qsTr("Waiting for other software that is being installed") : qsTr("Starting…"))
                        : market.action === "source" ? qsTr("Getting the newest list of software…")
                        : market.action === "upgrade" ? qsTr("Installing updates")
-                       : (market.action === "install" ? qsTr("Installing %1") : qsTr("Removing %1")).arg(market.details(market.busy).name)
+                       : (market.action === "install" ? qsTr("Installing %1") : qsTr("Removing %1")).arg(market.busyName)
                 anchors { left: parent.left; leftMargin: 16; right: waitText.left; rightMargin: 12; top: parent.top; topMargin: 8 }
                 elide: Text.ElideRight
                 text: what + (market.step ? " · " + market.step : "")

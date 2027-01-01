@@ -1,15 +1,18 @@
 """Starts Market on its Updates page with pretend updates, or with a pretend
-package file or software sources, for the pictures in the documentation. Used on the Pi by tools/docs-shots.sh:
+package file, software sources or a queue, for the pictures in the documentation. Used on the Pi by tools/docs-shots.sh:
 
-    python3 docs-market.py <lychee folder> [file|sources]
+    python3 docs-market.py <lychee folder> [file|sources|queue]
 """
 import sys
+import tempfile
+from pathlib import Path
 
 code = sys.argv[1]
 sys.path[:0] = [code + "/apps/market", code + "/apps/common"]
 file = sys.argv[2:] == ["file"]
 sources = sys.argv[2:] == ["sources"]
-sys.argv = [code + "/apps/market/market.py", "/home/pi/Downloads/star-map_2.4.1_arm64.deb" if file else "--sources" if sources else "--updates"]
+queue = sys.argv[2:] == ["queue"]
+sys.argv = [code + "/apps/market/market.py", "/home/pi/Downloads/star-map_2.4.1_arm64.deb" if file else "--sources" if sources else "--installed" if queue else "--updates"]
 
 import market  # noqa: E402
 
@@ -46,4 +49,16 @@ if file:
         "summary": "Shows the stars above you", "maker": "Anna Example", "website": "https://example.org/star-map",
         "description": "Choose where you are and see which stars, planets and constellations are in the sky tonight.",
         "adds": ["libnova-0.16-0", "star-map-data"], "removes": [], "askPassword": True}
+if queue:       # a few apps that wait, in a folder of its own; nothing is really done
+    jobs = market.jobs
+    jobs.FOLDER = Path(tempfile.mkdtemp(prefix="lychee-docs-"))
+    jobs.start = lambda: None
+    with jobs.change() as state:
+        for action, package, name in (("install", "stellarium", "Stellarium"), ("install", "inkscape", "Inkscape"),
+                                      ("upgrade", "*", "Updates"), ("remove", "vlc", "VLC")):
+            icon = next(Path("/var/lib/swcatalog/icons").glob(f"*/64x64/{package}_*.png"), "") if package != "*" \
+                else code + "/apps/market/market.svg"
+            jobs.enqueue(state, {"kind": "apt", "action": action, "package": package, "name": name, "icon": str(icon)})
+        state["jobs"][0].update(state="running", progress=40)
+    runner = jobs.hold_lock("runner")       # as if the program that does the jobs is there
 sys.exit(market.main())
