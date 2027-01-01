@@ -89,12 +89,28 @@ Megváltoztatta a jelszavát? Kattintson az **Új jelszó…** gombra. A fiók t
 
 A Microsoft (Outlook, Hotmail) nincs a listán: a Microsoft olyan bejelentkezést kér, amilyet a Levelezés nem tud. Azokat a leveleket a böngészőben olvassa. A fiók névjegyeit és fájljait nem használja.
 
+## Levelezés: olvasatlan levelek és beállítások
+**A még olvasatlan** levél félkövér betűs, és színes csík van előtte. Egy levél akkor számít olvasottnak, amikor megnyitja. Ha későbbre hagyná, kattintson rá a jobb gombbal, és válassza ezt: **Megjelölés olvasatlanként**.
+
+A beállítások magában a Levelezésben vannak: kattintson a három vonalas gombra, majd erre: **Beállítások**.
+
+- **Következő levél automatikus kiválasztása**: itt ki van kapcsolva. Bekapcsolva a Levelezés magától megnyitja a legújabb levelet, és az akkor olvasottnak számít.
+- **Beszélgetés előnézetének megjelenítése**: a listában minden levél első szavait mutatja.
+- **Zárt állapotban is figyeljen az új levél érkezésére**: bezárt ablaknál is szól az új levelekről. A Levelezés ilyenkor tovább fut, és használ némi memóriát.
+- **Fiókok**, ugyanebben a menüben: itt van az aláírása, és az, hogy mennyi régi levél töltődik le.
+
+**Nem látszanak a képek egy levélben?** Ez szándékos: a betöltésükből a feladó megtudja, hogy olvassa a levelet. Ha megbízik a feladóban, kattintson erre: **Megjelenítés**.
+
 ## Elérés kívülről
 <!-- pages: access -->
 - **SSH** és **VNC**: a Pi használata másik számítógépről, terminállal vagy a teljes asztallal.
 - **Mappák megosztása**: a Pi egy mappájának megnyitása Macen vagy PC-n. Először adjon meg **megosztási jelszót** (mást, mint a bejelentkezési jelszó), majd **Mappa választása…**, és azt, hogy mások csak olvashatják vagy módosíthatják is a fájlokat.
 
 Macen a Pi a Finderben, a *Hálózat* alatt jelenik meg; Windowson írja be az Intéző címsorába a `\\` jelet és a Pi nevét.
+
+**A VNC már nem csatlakozik, vagy a VNC-alkalmazás szerint ez egy másik Pi?** Az alkalmazás talán még az újratelepítés vagy az új név előtti Pire emlékszik. Törölje ott a Pit a listából, és csatlakozzon a **Hálózat** oldalon látható névhez. Ha semmit sem változtatott, ne fogadja el a figyelmeztetést.
+
+A **másolás és beillesztés VNC-n keresztül** mindkét irányban működik, ha a VNC-alkalmazása megosztja a vágólapját. Ha semmi sem érkezik meg, keresse az alkalmazás beállításaiban a *vágólap* vagy a *clipboard* szót. Néhány régebbi alkalmazás csak nyugat-európai betűket ad tovább, emojikat nem.
 
 ![A Távoli elérés oldal](images/access.png)
 
@@ -124,6 +140,8 @@ Ha van **érintőpad**, saját sebessége és görgetése van: koppintás kattin
 
 A billentyűzet **fényerő-, hang- és médiabillentyűi** maguktól működnek, és röviden mutatják, mi változott. A médiabillentyűk a lejátszást vezérlik, például a Zene alkalmazást vagy a böngészőben futó videót. A repülő mód billentyűje ki- és bekapcsolja a Wi-Fit és a Bluetooth-t.
 
+A **másolás és beillesztés** mindenhol ugyanúgy működik: jelölje ki a szöveget, és nyomja meg a **Ctrl+C** billentyűket a másoláshoz, a **Ctrl+X** billentyűket a kivágáshoz és a **Ctrl+V** billentyűket a beillesztéshez, vagy kattintson a jobb gombbal a menühöz (billentyűzettel: a Menü billentyű vagy a Shift+F10). A terminálban ez **Ctrl+Shift+C** és **Ctrl+Shift+V**. Amit kimásolt, megmarad, ha bezárja a programot, amelyből származik, amíg mást nem másol vagy ki nem jelentkezik. Jelszót nem lehet kimásolni a mezőjéből, és amit egy jelszókezelő másol, azt a rendszer nem őrzi meg.
+
 ## Gyorsbillentyűk
 <!-- pages: shortcuts -->
 Az *Egér és billentyűzet* oldalon.
@@ -140,7 +158,7 @@ Nincs a listában? Ellenőrizze, hogy a nyomtató be van-e kapcsolva, és USB-n 
 
 ## Alapalkalmazások
 <!-- pages: defaults -->
-Válassza ki, melyik alkalmazás nyissa meg a weblapokat, leveleket, zenét, videót, képeket és szöveget. Az **Egy fájltípus** alatt egy fájlfajtához másik alkalmazást választhat.
+Válassza ki, melyik alkalmazás nyissa meg a weblapokat, leveleket, zenét, videót, képeket és szöveget. Az **Egy fájltípus** alatt egy fájlfajtához másik alkalmazást választhat. Az RTF-fájlok a LibreOffice Writerben nyílnak meg, ha telepítve van, egyébként ebben: **Szövegszerkesztő**.
 
 Alatta azt választhatja ki, mi történjen **meghajtó csatlakoztatásakor**: értesítés, megnyitás a Fájlokban vagy semmi. Maguk a meghajtók a **Meghajtók** alkalmazásban vannak: megnyitás, kiadás, átnevezés és formázás.
 
@@ -149,6 +167,7 @@ Alatta azt választhatja ki, mi történjen **meghajtó csatlakoztatásakor**: �
 - **Ne zavarjanak**: nincs felugró ablak és hang. Az üzenetek a jobb felső gyorspanelen várnak.
 - **Megjelenítés a zárképernyőn**: bárki, aki látja a képernyőt, elolvashatja az alkalmazást és a címet.
 - **Alkalmazások**: kapcsolja ki egy alkalmazás értesítéseit. Az alkalmazás az első értesítése után jelenik meg itt.
+- **Számok a Dockban**: az ikon mutatja, hány új értesítése van az alkalmazásnak, amíg meg nem nyitja az alkalmazást vagy a gyorspanelt. A Levelezés az olvasatlan leveleket mutatja, ahogy legutóbb látta őket. Nincsenek számok a *Ne zavarjanak* módban, sem az itt kikapcsolt alkalmazásoknál.
 
 ## Személyek
 <!-- pages: users -->

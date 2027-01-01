@@ -287,5 +287,13 @@
   "Programs that are open there will be closed.": "Programmer som er åpne der, lukkes.",
   "ai assistant chat ask question help claude chatgpt goose agent": "ki ai assistent chat spørsmål hjelp claude chatgpt goose agent",
   "Photos": "Bilder",
-  "photos pictures images album library gallery edit crop import viewer": "bilder bilde foto album bibliotek galleri redigere beskjære importere"
+  "photos pictures images album library gallery edit crop import viewer": "bilder bilde foto album bibliotek galleri redigere beskjære importere",
+  "Cut": "Klipp ut",
+  "Paste": "Lim inn",
+  "Select all": "Merk alt",
+  "1 unread mail": [
+    "1 ulest e-post",
+    "%1 uleste e-poster"
+  ],
+  "That is finished first. What waits after it is left out.": "Det gjøres ferdig først. Det som venter etterpå, utelates."
 }

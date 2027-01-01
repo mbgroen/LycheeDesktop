@@ -16,7 +16,7 @@
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 ALL="desktop desktop-icons files terminal compass compass-search calendar quick-panel quick-computer quick-power settings-input keys themes dark high-contrast lock-screen login setup setup-apps
-     market market-updates market-file market-sources pi-lab pi-lab-projects music backup backup-system drives drives-format drives-check drives-encrypt drives-image drives-partitions drives-ejected camera photos photos-editor pit-crew pit-crew-setup pit-crew-extensions pit-crew-extension pit-crew-file pit-crew-terminal
+     market market-updates market-file market-sources market-queue market-flathub pi-lab pi-lab-projects music backup backup-system drives drives-format drives-check drives-encrypt drives-image drives-partitions drives-ejected camera photos photos-editor pit-crew pit-crew-options pit-crew-setup pit-crew-extensions pit-crew-extension pit-crew-file pit-crew-terminal
      settings settings-appearance settings-screens settings-theme-editor settings-power settings-notifications settings-sound settings-bluetooth settings-accessibility
      settings-region settings-defaults settings-boot settings-performance settings-advanced settings-network settings-wifi settings-vpn settings-accounts settings-firewall settings-access settings-printers settings-users
      help help-pictures"
@@ -74,6 +74,10 @@ for entry in $code/apps/*/lychee-*.desktop; do app=${entry%/*}; sed "/^Icon/s|@D
 update-desktop-database "$menu"          # which files they open, as after a real installation
 
 python3 -B $code/session/lychee-labwc    # the icons of the title bars
+# The lock screen with the button Switch person: two people, and a seat, only for the lock screen. Before the
+# shell starts: it does not always notice a change afterwards
+printf 'pi:x:1000:1000:Anna:/:/bin/bash\nbob:x:1001:1001:Bob:/:/bin/bash\n' > $there/people
+sed -i 's|"qs", "-p", Quickshell.shellDir|"LYCHEE_PASSWD='$there'/people", "XDG_SEAT_PATH=/pretend", "XDG_SESSION_ID=pretend", &|' $code/shell/LockScreen.qml
 # The autostart of the Lychee session starts the shell
 headless $code/session/labwc
 sleep 8
@@ -81,10 +85,12 @@ for page in overview appearance screens theme-editor power notifications sound b
     name=settings-$page; [ $page = overview ] && name=settings
     app $name 6 python3 -B $there/docs-settings.py $code $page
 done
-app market 14 python3 -B $code/apps/market/market.py
+app market 14 python3 -B $there/docs-market.py $code picks
 app market-updates 14 python3 -B $there/docs-market.py $code
 app market-file 14 python3 -B $there/docs-market.py $code file
 app market-sources 14 python3 -B $there/docs-market.py $code sources
+app market-queue 14 python3 -B $there/docs-market.py $code queue
+app market-flathub 14 python3 -B $there/docs-market.py $code flathub
 app pi-lab 6 python3 -B $code/apps/pilab/pilab.py
 app pi-lab-projects 6 python3 -B $code/apps/pilab/pilab.py --projects
 app music 14 python3 -B $code/apps/music/music.py
@@ -103,6 +109,7 @@ if wanted photos || wanted photos-editor; then
     (. $there/photos/env.sh; app photos 12 python3 -B $there/photos/pretend.py $code all; app photos-editor 12 python3 -B $there/photos/pretend.py $code editor)
 fi
 app pit-crew 7 python3 -B $there/assistant/pretend.py $code ask
+app pit-crew-options 6 python3 -B $there/assistant/pretend.py $code options
 app pit-crew-setup 6 python3 -B $there/assistant/pretend.py $code setup
 app pit-crew-extensions 6 python3 -B $there/assistant/pretend.py $code extensions
 app pit-crew-extension 6 python3 -B $there/assistant/pretend.py $code extension
@@ -185,9 +192,7 @@ if wanted high-contrast; then
     echo '{"highContrast": true}' > $choices; ipc quickpanel open; sleep 5; grab high-contrast; ipc quickpanel close
     echo '{"highContrast": false}' > $choices; sleep 3
 fi
-# with the button Switch person: two people, and a seat, only for the lock screen
-printf 'pi:x:1000:1000:Anna:/:/bin/bash\nbob:x:1001:1001:Bob:/:/bin/bash\n' > $there/people
-if wanted lock-screen; then sed -i 's|"qs", "-p", Quickshell.shellDir|"LYCHEE_PASSWD='$there'/people", "XDG_SEAT_PATH=/pretend", "XDG_SESSION_ID=pretend", &|' $code/shell/LockScreen.qml; sleep 3; ipc lock lock; sleep 5; grab lock-screen; fi
+if wanted lock-screen; then ipc lock lock; sleep 5; grab lock-screen; fi
 pkill_test() {
     for p in $(pgrep -f "$1"); do
         grep -qz "^XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR$" /proc/$p/environ 2>/dev/null && kill $p
@@ -232,7 +237,7 @@ window settings-appearance 980 640 6 python3 -B $there/docs-settings.py $code ap
 window settings-theme-editor 980 640 6 python3 -B $there/docs-settings.py $code theme-editor
 window settings-sound 980 640 6 python3 -B $there/docs-settings.py $code sound
 window settings-access 980 640 6 python3 -B $there/docs-settings.py $code access
-window market-recommended 1060 700 14 python3 -B $code/apps/market/market.py
+window market-recommended 1060 700 14 python3 -B $there/docs-market.py $code picks
 window market-updates 1060 700 14 python3 -B $there/docs-market.py $code
 window music-stations 1100 720 14 python3 -B $code/apps/music/music.py
 window pilab-pins 960 560 6 python3 -B $code/apps/pilab/pilab.py

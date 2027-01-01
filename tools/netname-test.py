@@ -21,10 +21,10 @@ LINKS = json.dumps([{"ifname": "wlan0", "addr_info": [{"local": "192.168.1.20"}]
                     {"ifname": "tun0", "addr_info": [{"local": "10.8.0.2"}]}])
 
 
-def check(what, resolv, dns, wanted, links=LINKS):
+def check(what, resolv, dns, wanted, links=LINKS, avahi=""):
     global bad
     netname.RESOLV.write_text(resolv)
-    netname._run = lambda *a: links if a[0] == "ip" else dns.get(a[-1], "")
+    netname._run = lambda *a: {"ip": links, "busctl": avahi}.get(a[0], dns.get(a[-1], ""))
     got = netname.network_name()
     if got != wanted:
         bad = 1
@@ -40,6 +40,10 @@ check("the domain of a VPN", "search work.example\n", {"pi5.work.example": "10.8
 check("the second domain", "search work.example home.arpa.\n", {"pi5.home.arpa": HERE}, "pi5.home.arpa")
 check("not connected", "search lan\n", {"pi5.lan": HERE}, "pi5.local", "")
 check("a strange domain", "search -x;y\n", {}, "pi5.local")
+check("a new name that is not in use yet", "search lan\n", {}, "raspberrypi.local", avahi='s "raspberrypi.local"\n')
+check("the name is taken by another device", "", {}, "pi5-2.local", avahi='s "pi5-2.local"\n')
+check("the DNS server goes first", "search lan\n", {"pi5.lan": HERE}, "pi5.lan", avahi='s "raspberrypi.local"\n')
+check("Avahi says something strange", "", {}, "pi5.local", avahi='s "x;y.local"\n')
 
 
 def dhcp(what, out, wanted):

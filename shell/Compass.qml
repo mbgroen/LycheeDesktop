@@ -69,7 +69,7 @@ PanelWindow {
     onQueryChanged: { current = 0; list.contentY = 0; if (visible) Search.look(query); }
 
     // The search field keeps the keyboard, so the screen reader is told what is chosen
-    readonly property string selectedName: selected ? selected.name + ", " + selected.sub : ""
+    readonly property string selectedName: selected ? [selected.name, selected.sub, selected.desktopId ? Badges.words(selected.desktopId) : ""].filter(t => t).join(", ") : ""
     onSelectedNameChanged: if (visible && Accessibility.screenReader && selected) sayLater.restart()
     Timer { id: sayLater; interval: 300; onTriggered: if (root.visible && root.selected) Speech.say(root.selectedName) }
 
@@ -211,6 +211,7 @@ PanelWindow {
 
                 TextInput {
                     id: input
+                    EditMenu { area: field; menuKey: false }
                     anchors { left: parent.left; leftMargin: 34 + Math.round(22 * root.grow); right: esc.left; rightMargin: 12; verticalCenter: parent.verticalCenter }
                     font { family: Theme.font; pixelSize: Theme.textLarge; weight: Font.Medium }
                     color: Theme.ink

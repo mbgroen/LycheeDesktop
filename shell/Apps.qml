@@ -82,6 +82,13 @@ Singleton {
         }
     }
 
+    // Opens a file with its default app, the same one as in Files (Nemo). xdg-open only looks for exactly this kind
+    // of file: it finds nothing for notes.md or README, where gio sees that they are plain text. What no app
+    // opens is left to xdg-open, which tries the browser.
+    function openFile(path) {
+        return ["sh", "-c", 'gio open "$1" 2>/dev/null || exec xdg-open "$1"', "sh", path];
+    }
+
     // The standard apps in the Dock, in this order.
     // For code: Visual Studio Code when it is installed, otherwise Geany (lighter, always there).
     readonly property string codeEditor: DesktopEntries.byId("code") ? "code" : "geany"

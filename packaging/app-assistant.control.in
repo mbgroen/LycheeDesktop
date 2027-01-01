@@ -8,6 +8,7 @@ Installed-Size: @SIZE@
 Depends: lychee-desktop (= @VERSION@)
 Recommends: lychee-goose,
  passt,
+ python3-pil,
  python3-textual
 Breaks: lychee-desktop (<< 3.27.0~~)
 Replaces: lychee-desktop (<< 3.27.0~~)

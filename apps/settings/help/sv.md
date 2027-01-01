@@ -89,12 +89,28 @@ Bytt lösenord? Klicka på **Nytt lösenord…**. Att ta bort ett konto tar bort
 
 Microsoft (Outlook, Hotmail) finns inte med: Microsoft kräver en inloggning som E-post inte har. Läs den e-posten i webbläsaren. Ett kontos kontakter och filer används inte.
 
+## E-post: oläst post och inställningar
+**Inte läst än** är ett brev med fet stil och ett färgat streck framför. Ett brev räknas som läst så fort du öppnar det. Vill du spara det till senare, högerklicka på det och välj **Markera som oläst**.
+
+Inställningarna finns i själva E-post: klicka på knappen med de tre strecken och sedan på **Inställningar**.
+
+- **Välj nästa meddelande automatiskt** är av här. När det är på öppnar E-post det nyaste brevet av sig självt, och det räknas då som läst.
+- **Visa förhandsvisning av konversation** visar de första orden i varje brev i listan.
+- **Kontrollera om det finns ny e-post vid avslut** berättar om ny post även när fönstret är stängt. E-post fortsätter då att köra och använder lite minne.
+- **Konton**, i samma meny, har din signatur och hur mycket gammal post som hämtas.
+
+**Visas inte bilderna i ett brev?** Det är med avsikt: när de läses in får avsändaren veta att du läser brevet. Klicka på **Visa** om du litar på avsändaren.
+
 ## Åtkomst utifrån
 <!-- pages: access -->
 - **SSH** och **VNC**: använd Pi:n från en annan dator, i terminal eller med hela skrivbordet.
 - **Dela mappar**: öppna en mapp på en Mac eller PC. Välj först ett **Lösenord för delning** (annat än inloggningen), sedan **Välj en mapp…** och om andra bara får titta eller även ändra.
 
 På Mac syns Pi:n i Finder under *Nätverk*; i Windows skriver du `\\` och Pi:ns namn i Utforskarens adressfält.
+
+**Ansluter VNC inte längre, eller säger din VNC-app att det är en annan Pi?** Appen kan fortfarande minnas Pi:n från före en ny installation eller ett nytt namn. Ta bort Pi:n från listan där och anslut till namnet på sidan **Nätverk**. Har du inte ändrat något, godkänn inte varningen.
+
+**Kopiera och klistra in över VNC** fungerar åt båda hållen, om din VNC-app delar sitt urklipp. Kommer inget fram, leta efter *urklipp* eller *clipboard* i appens inställningar. En del äldre appar skickar bara vidare västeuropeiska bokstäver, och inga emojier.
 
 ![Sidan Fjärråtkomst](images/access.png)
 
@@ -124,6 +140,8 @@ Finns en **styrplatta** har den egen hastighet och rullning: tryck för att klic
 
 **Tangenterna för ljusstyrka, ljud och media** på ett tangentbord fungerar direkt och visar kort vad som ändras. Mediatangenterna styr det som spelas, som Musik eller en video i webbläsaren. Flygplanstangenten stänger av och slår på wifi och Bluetooth.
 
+**Kopiera och klistra in** fungerar likadant överallt: markera text och tryck på **Ctrl+C** för att kopiera, **Ctrl+X** för att klippa ut och **Ctrl+V** för att klistra in, eller högerklicka för en meny (med tangentbordet: Meny-tangenten eller Skift+F10). I terminalen är det **Ctrl+Skift+C** och **Ctrl+Skift+V**. Det du har kopierat finns kvar när du stänger programmet det kom från, tills du kopierar något annat eller loggar ut. Ett lösenord kan inte kopieras ur sitt fält, och det som en lösenordshanterare kopierar sparas inte.
+
 ## Kortkommandon
 <!-- pages: shortcuts -->
 På sidan *Mus och tangentbord*.
@@ -140,7 +158,7 @@ Inte i listan? Kontrollera att skrivaren är på och ansluten via USB eller till
 
 ## Standardappar
 <!-- pages: defaults -->
-Välj vilken app som öppnar webbsidor, e-post, musik, video, bilder och text. Under **En filtyp** väljer du en annan app för en viss typ.
+Välj vilken app som öppnar webbsidor, e-post, musik, video, bilder och text. Under **En filtyp** väljer du en annan app för en viss typ. RTF-filer öppnas i LibreOffice Writer om det är installerat, annars i **Textredigerare**.
 
 Därunder väljer du vad som händer när du ansluter en disk: en notis, öppna den i Filer eller ingenting. Själva diskarna finns i appen **Diskar**: öppna, mata ut, byta namn och formatera.
 
@@ -149,6 +167,7 @@ Därunder väljer du vad som händer när du ansluter en disk: en notis, öppna 
 - **Stör ej**: inga popup-fönster eller ljud. Meddelanden väntar i snabbpanelen uppe till höger.
 - **Visa på låsskärmen**: alla som ser skärmen kan läsa app och rubrik.
 - **Appar**: stäng av notiser för en app. En app visas här efter sin första notis.
+- **Siffror i Dockan**: en ikon visar hur många nya notiser appen har, tills du öppnar appen eller snabbpanelen. E-post visar olästa mejl, så som appen senast såg dem. Inga siffror visas med *Stör ej* eller för en app som är avstängd här.
 
 ## Personer
 <!-- pages: users -->

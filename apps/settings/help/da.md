@@ -89,12 +89,28 @@ Skiftet adgangskode? Klik på **Ny adgangskode…**. At fjerne en konto tager de
 
 Microsoft (Outlook, Hotmail) er ikke med: Microsoft kræver et login, som Mail ikke har. Læs den mail i browseren. En kontos kontakter og filer bruges ikke.
 
+## Mail: ulæst mail og indstillinger
+**Ikke læst endnu** er en mail med fede bogstaver og en farvet streg foran. En mail tæller som læst, når du åbner den. Vil du gemme den til senere, så højreklik på den og vælg **Markér som ulæst**.
+
+Indstillingerne er i selve Mail: klik på knappen med de tre streger og derefter på **Indstillinger**.
+
+- **Vælg automatisk næste besked** er slået fra her. Er det slået til, åbner Mail selv den nyeste mail, og den tæller så som læst.
+- **Vis samtaleforudvisning** viser de første ord af hver mail på listen.
+- **Tjek for ny mail når lukket** fortæller også om ny mail, når vinduet er lukket. Mail kører så videre og bruger lidt hukommelse.
+- **Konti**, i samme menu, har din signatur og hvor meget gammel mail der hentes.
+
+**Vises billederne i en mail ikke?** Det er med vilje: når de hentes, kan afsenderen se, at du læser mailen. Klik på **Vis**, hvis du stoler på afsenderen.
+
 ## Adgang udefra
 <!-- pages: access -->
 - **SSH** og **VNC**: brug Pi'en fra en anden computer, i en terminal eller med hele skrivebordet.
 - **Del mapper**: åbn en mappe på en Mac eller PC. Vælg først en **Adgangskode til deling** (en anden end login), så **Vælg en mappe…** og om andre kun må se eller også ændre.
 
 På en Mac vises Pi'en i Finder under *Netværk*; i Windows skriver du `\\` og Pi'ens navn i Stifinders adresselinje.
+
+**Forbinder VNC ikke længere, eller siger din VNC-app, at det er en anden Pi?** Appen husker måske stadig Pi'en fra før en ny installation eller et nyt navn. Fjern Pi'en fra listen dér, og opret forbindelse til navnet på siden **Netværk**. Har du ikke ændret noget, så accepter ikke advarslen.
+
+**Kopiér og sæt ind via VNC** virker begge veje, hvis din VNC-app deler sin udklipsholder. Kommer der ikke noget, så se efter *udklipsholder* eller *clipboard* i appens indstillinger. Nogle ældre apps sender kun vesteuropæiske bogstaver videre og ingen emojier.
 
 ![Siden Fjernadgang](images/access.png)
 
@@ -124,6 +140,8 @@ Har Pi'en et **pegefelt**, har det egen hastighed og rulning: tryk for at klikke
 
 **Tasterne til lysstyrke, lyd og medier** på et tastatur virker af sig selv og viser kort, hvad der ændres. Medietasterne styrer det, der spiller, som Musik eller en video i browseren. Flytilstandstasten slår wifi og Bluetooth fra og til.
 
+**Kopiér og sæt ind** virker ens overalt: markér tekst, og tryk på **Ctrl+C** for at kopiere, **Ctrl+X** for at klippe og **Ctrl+V** for at sætte ind, eller højreklik for at få en menu (med tastaturet: Menu-tasten eller Shift+F10). I terminalen er det **Ctrl+Shift+C** og **Ctrl+Shift+V**. Det, du har kopieret, bliver, når du lukker det program, det kom fra, indtil du kopierer noget andet eller logger ud. En adgangskode kan ikke kopieres ud af sit felt, og det, en adgangskodeadministrator kopierer, bliver ikke gemt.
+
 ## Tastaturgenveje
 <!-- pages: shortcuts -->
 På siden *Mus og tastatur*.
@@ -140,7 +158,7 @@ Ikke på listen? Tjek at printeren er tændt og forbundet med USB eller på samm
 
 ## Standardprogrammer
 <!-- pages: defaults -->
-Vælg, hvilket program der åbner websider, mail, musik, video, billeder og tekst. Under **Én filtype** vælger du et andet program til en bestemt type.
+Vælg, hvilket program der åbner websider, mail, musik, video, billeder og tekst. Under **Én filtype** vælger du et andet program til en bestemt type. RTF-filer åbnes i LibreOffice Writer, når det er installeret, og ellers i **Teksteditor**.
 
 Nedenunder vælger du, hvad der sker, når du tilslutter et drev: en meddelelse, åbn det i Filer eller ingenting. Selve drevene finder du i appen **Drev**: åbne, skubbe ud, omdøbe og formatere.
 
@@ -149,6 +167,7 @@ Nedenunder vælger du, hvad der sker, når du tilslutter et drev: en meddelelse,
 - **Forstyr ikke**: ingen pop op-vinduer eller lyd. Beskeder venter i hurtigpanelet øverst til højre.
 - **Vis på låseskærmen**: alle, der ser skærmen, kan læse program og titel.
 - **Programmer**: slå meddelelser fra for et program. Et program vises her efter sin første meddelelse.
+- **Tal i Dock**: et ikon viser, hvor mange nye meddelelser programmet har, indtil du åbner programmet eller hurtigpanelet. Mail viser sine ulæste mails, som Mail sidst så dem. Der er ingen tal med *Forstyr ikke* eller for et program, der er slået fra her.
 
 ## Personer
 <!-- pages: users -->

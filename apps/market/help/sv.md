@@ -10,6 +10,8 @@ Klicka på en app för att läsa mer och sedan på **Installera**. **Öppna** st
 
 Överst bland **Rekommenderade** finns **Veckans app**: en ny varje vecka. Med knappen på ett kort installerar eller öppnar du en app direkt.
 
+Du kan välja nästa app direkt: Butik gör allt en sak i taget. En app som ännu inte är på tur visar **Väntar**; klicka där för att ta ut den igen. Raden längst ned säger vad som pågår och hur många som väntar; ett klick öppnar listan överst under **Installerade**. Du kan stänga Butik: arbetet fortsätter och du får en avisering när allt är klart. Om en inte fungerar fortsätter resten, och orsaken står vid den appen. Borttagning och uppdateringar hamnar också i kön; ett paket från en fil frågar efter ditt lösenord och kan börja när kön är klar.
+
 ## Ta bort en app
 <!-- pages: installed lychee -->
 Under **Installerade** finns apparna du lagt till med Butik, även de från en fil. Öppna en, klicka på **Ta bort** och sedan **Ta verkligen bort?** för att bekräfta. Vid varje app står varifrån den kommer: en programkälla, som Debian eller Raspberry Pi, eller en fil.
@@ -25,6 +27,25 @@ Butik visar först vad som finns i den: namnet, versionen, vem som gjort den och
 - Ett paket kan ändra allt på din Pi, och varken Debian eller Lychee har kontrollerat det. Installera bara paket från någon du litar på.
 - Välj filen för **arm64** på en webbplats. En fil för **amd64** är för en vanlig pc.
 - Ta bort det: öppna det under **Installerade**, eller välj filen igen. Ett paket som inte finns i menyn står också där, under sitt eget namn.
+
+## Appar från Flathub
+<!-- pages: flathub -->
+**Flathub** är en stor samling appar, många direkt från utgivarna och nyare än Debians. Slå på **Visa appar från Flathub** för att se dem bland de andra, med *Flathub* och storleken på kortet. Så länge du inte gör det och inte installerar någon därifrån hämtas ingenting.
+
+- Den första appen tar också med delar som appar från Flathub delar, ofta 1 GB. Butik säger i förväg hur mycket det är och om det finns plats.
+- Öppna en app för att se om Flathub har kontrollerat vem som gjort den, och vad den får använda, som dina filer eller internet.
+- Apparna är bara för dig, inte för andra personer på den här Pi:n, och kräver inget lösenord.
+- När du tar bort en finns inställningarna kvar, om du inte väljer något annat. Delade delar som ingen annan app behöver kan också tas bort.
+
+## 3D-utskrift med OrcaSlicer
+**OrcaSlicer** gör en 3D-modell till en fil som din skrivare förstår. Den finns bland de rekommenderade apparna och kommer från Flathub. Knapparnas namn står här på engelska.
+
+1. Första gången frågar den något om SSL-certifikat: välj **Yes**. Välj sedan region, skrivare (till exempel *Bambu Lab P2S*) och filament. Du behöver inte *Bambu Network plug-in*.
+2. Dubbelklicka i Filer på en STL-, 3MF- eller STEP-fil och klicka på **Slice plate**.
+3. Klicka på pilen bredvid **Print plate**, välj **Export plate sliced file** och klicka på knappen. Spara filen på ett USB-minne. Sätt det i skrivaren och välj filen på dess skärm.
+
+- En skrivare från Bambu Lab läser ett USB-minne med FAT32 eller exFAT. Med appen Diskar kan du formatera ett så.
+- Det går inte att skicka direkt från en Pi till en skrivare från Bambu Lab: Bambu Lab kräver Bambu Connect för det, och det finns ännu inte för Linux (januari 2027). Använd USB-minnet, eller öppna filen på en dator med Bambu Studio.
 
 ## Uppdateringar
 <!-- pages: updates -->

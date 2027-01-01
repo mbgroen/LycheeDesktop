@@ -63,7 +63,6 @@
   "This network also asks for a user name, as at a school or a company. Choose another one.": "Bu ağ, okul veya şirketlerdeki gibi kullanıcı adı da istiyor. Başka bir ağ seçin.",
   "Name of this Pi": "Bu Pi'nin adı",
   "Other computers find the Pi as %1.": "Diğer bilgisayarlar Pi'yi şu adla bulur: %1.",
-  "The new name is used everywhere after a restart.": "Yeni ad yeniden başlatınca her yerde kullanılır.",
   "Setting the name of the Pi…": "Pi'nin adı ayarlanıyor…",
   "Wi-Fi and network": "Wi-Fi ve ağ",
   "Your apps": "Uygulamalarınız",
@@ -83,5 +82,7 @@
   "Take photos, videos and timelapses with your camera": "Kameranızla fotoğraf, video ve hızlandırılmış video çekin",
   "Look at and try out the GPIO pins, with example code": "GPIO pinlerine bakın ve örnek kodlarla deneyin",
   "Ask questions and let an assistant work with your files": "Soru sorun ve bir yardımcının dosyalarınızla çalışmasına izin verin",
-  "Removing the apps you left out…": "İstemediğiniz uygulamalar kaldırılıyor…"
+  "Removing the apps you left out…": "İstemediğiniz uygulamalar kaldırılıyor…",
+  "That works as soon as Setup is done; %1 then no longer does.": "Bu, kurulum biter bitmez çalışır; %1 artık çalışmaz.",
+  "Do you use VNC? Then connect again to %1, the new name of the Pi.": "VNC mi kullanıyorsunuz? O zaman Pi'nin yeni adı olan %1 adresine yeniden bağlanın."
 }

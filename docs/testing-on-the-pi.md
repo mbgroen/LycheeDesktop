@@ -68,16 +68,21 @@ You see the test window on the Pi's screen, or over VNC.
 | One Settings page as a picture, off-screen, with the errors it gives | `tools/settings-shot.sh <page>` |
 | Settings: every page, and every piece of a page with a name of its own (`--firewall`), by mouse, keyboard, name and search, and what the overview says, with pictures of it | `tools/settings-nav-test.sh` |
 | The login screen with one, three and many people, light and dark: keys, clicks, who logged in last, who is still logged in, what a screen reader gets; and Setup from the first to the last step with the keyboard, on normal and small screens with large letters, off-screen (a minute) | `tools/login-test.sh` |
-| The window of Pit Crew with the real goose and a pretend model, keyring, mouse and keyboard; `look-…`: pictures (half a minute, no key needed) | `tools/assistant-window-test.sh [talk\|faults\|flow\|extensions\|file\|start\|look-light\|look-dark\|look-largest\|look-<language>]` |
-| The engine of the assistant with a pretend model: questions, permission, trying to get out of its fence and to find the key, extensions and extension files in theirs, and the terminal version (half a minute, no key needed). `ON=docker`: extensions with the network and Node, in a container on the Mac | `tools/assistant-test.sh [chat\|escape\|folders\|words\|addon\|address\|file\|terminal\|network\|keys]`; `OWN="a.mcpb b.mcpb" … own`: do real extension files start |
+| Copy and paste by menu and keys in every app and the shell, between programs (Xwayland, the terminal, Chromium, LibreOffice), after a program has closed, and over VNC (a minute; `ON=docker` without `office`; the Pi borrows `wl-clipboard` from the container when it is not there) | `tools/copy-paste-test.sh [fields\|<app>\|between\|keep\|terminal\|shell\|lock\|office\|vnc]` |
+| The window of Pit Crew with the real goose and a pretend model, keyring, mouse and keyboard; `look-…`: pictures (half a minute, no key needed) | `tools/assistant-window-test.sh [talk\|faults\|flow\|options\|extensions\|file\|start\|look-light\|look-dark\|look-largest\|look-<language>]` |
+| The engine of the assistant with a pretend model: questions, permission, trying to get out of its fence and to find the key, extensions and extension files in theirs, files with a question, the internet of a conversation, and the terminal version (half a minute, no key needed). `ON=docker`: extensions with the network and Node, in a container on the Mac | `tools/assistant-test.sh [chat\|escape\|folders\|words\|addon\|address\|file\|files\|options\|terminal\|network\|keys]`; `OWN="a.mcpb b.mcpb" … own`: do real extension files start |
 | Switch person with two people, in virtual machines with the real LightDM, labwc, logind and VNC server on the Mac (Docker and QEMU; a minute and a half, the first time ten minutes more; nothing on the Pi changes) | `tools/switch-test.sh` |
+| A new name of the Pi: found by it at once, and VNC connects to it with a certificate for that name, in the same virtual machine (half a minute; the name of the Pi itself never changes) | `tools/switch-test.sh name` |
 | Who counts as logged in and when a restart asks first, on the Mac | `tools/people-test.py` |
 | By which name other computers find the Pi (`pi5.lan` or `pi5.local`), with a pretend network, on the Mac | `tools/netname-test.py` |
 | Notifications, lock screen, idle and power button, off-screen | `tools/power-test.sh` |
 | More screens, off-screen: labwc plugs pretend screens in and out, with the windows, the lock screen, Super+P, Settings and the login screen (a minute and a half; or only the parts you name). Needs `wtype`: `ON=docker` has it, or take it along with `WTYPE=<file>` | `tools/screens-test.sh` |
 | Which arrangement and scale is chosen and kept, with pretend monitors, on this Mac | `tools/screens-test.py` |
 | A screen that was turned off always comes back; a virtual one (no monitor) stays on, off-screen | `tools/blank-test.sh` |
+| The numbers on the icons in the Dock: notifications, apps that give a number themselves and the unread mails of a pretend mailbox, off-screen (a minute) | `tools/dock-numbers-test.sh` |
 | The Wastebasket on the desktop and in the Dock shows when it is full, off-screen | `tools/wastebasket-test.sh` |
+| Which app opens a text and an RTF file, with and without LibreOffice, with pretend apps | `tools/open-with-test.sh` |
+| Whether messages, buttons and the list of Mail can be read in GTK 3 apps, in every theme (half a minute) | `tools/gtk-test.sh` |
 | Files (Nemo): opening folders, our defaults, the Dock, the theme, the clock, the terminal, unpacking, off-screen; where Nemo is not installed it is unpacked for the test, without packing and Dutch | `tools/files-test.sh` |
 | The colours of the Terminal and the look of a new Chromium profile, on any computer | `tools/terminal-test.py` |
 | Mail starts at someone's first login and later ones (the keyring is there), off-screen | `tools/keyring-test.sh` |
@@ -92,7 +97,8 @@ You see the test window on the Pi's screen, or over VNC.
 | Slow keys, on a pretend keyboard (asks for the sudo password) | `tools/accessibility-test.sh slow` |
 | Every app really ends when its window is closed; how busy Music is | `tools/close-test.sh`, `tools/close-test.sh load` |
 | Music plays, pauses and moves to another speaker, and goes on when its playing part hangs or a station goes silent or its speaker goes away, never on another speaker; the AirPlay helper ends with the shell, and an AirPlay speaker gets sound again after a pause (a pretend one; no sound) | `tools/music-test.sh` |
-| Title, artist and progress reach an AirPlay receiver, and the sound to it stays whole, also with a password, a busy Pi, a receiver that goes away or comes later; its volume is never louder than chosen, and follows the knob on the receiver (on this Mac, in Docker, with pretend receivers) | `tools/airplay-titles-test.sh` |
+| Title, artist and progress reach an AirPlay receiver, and the sound to it stays whole, also with a password, a busy Pi, a receiver that goes away or comes later; its volume is never louder than chosen, and follows the knob on the receiver; Music moves to another speaker once, and never back, also when that one turned up later (on this Mac, in Docker, with pretend receivers) | `tools/airplay-titles-test.sh` |
+| Another AirPlay speaker with two real receivers, softly: start a station on the first and choose the second. It plays there within about ten seconds, and the list stays still. Also with one of them switched on only after logging in, and while two computers watch over VNC | by hand |
 | The slider and the knob of a real Yamaha follow each other; it plays silence and stays below 27 of 161, but what plays on AirPlay stops | `tools/airplay-real-test.sh Name.local` |
 | Ejecting, renaming, formatting, checking and repairing (also of real damage), encrypted drives, writing an image (every kind of file) and making, removing and resizing partitions, with everything that must be refused, with the real UDisks, on a file that acts as a drive: in a container on the Mac (Docker must run); the first three also on the Pi itself (asks for the sudo password) | `tools/drives-test.sh`, `tools/drives-test.sh real` |
 | The helper of the home folder backup on a file that acts as a disk, in a container on the Mac (Docker must run) | `tools/backup-helper-test.sh` |
@@ -100,7 +106,7 @@ You see the test window on the Pi's screen, or over VNC.
 | Camera Studio with a pretend camera, mouse and keyboard, off-screen: photos, videos (also with sound), timelapses, a full disk, closing halfway, a camera taken out, a camera module on the flat cable (`flat`); also dark, with the largest text and in other languages | `tools/camera-test.sh` |
 | How many pictures a second Camera Studio records, and how busy the Pi is then | `tools/camera-measure.sh` |
 | Camera Studio with the real USB camera and its microphone, off-screen: every size, photo, video, timelapse and the settings of the camera; prints only numbers and keeps nothing (a minute; close the app first) | `tools/camera-real-test.sh` |
-| Photos with pretend photos, videos and devices, off-screen: finding, small pictures, editing and going back, importing, albums, mouse and keyboard, 6000 photos (`many`: how fluid it is); also dark, with the largest text and in other languages. Installs nothing: what the Pi misses is unpacked for the test | `tools/photos-test.sh` |
+| Photos with pretend photos, videos and devices, off-screen: finding, small pictures, editing and going back, importing, albums, mouse and keyboard, the right-click menu, deleting and undo (`deleting`), 6000 photos (`many`: how fluid it is); also dark, with the largest text and in other languages. Installs nothing: what the Pi misses is unpacked for the test | `tools/photos-test.sh` |
 | The app Drives, used with a pretend mouse and keyboard and pretend disks, off-screen; also dark, with the largest text and in other languages | `tools/drives-pages-test.sh` |
 | Connecting an ejected USB drive again: the root helper and the list of ejected drives with a pretend `/sys`, on the Mac; then the helper on the Pi with a really ejected drive (asks for the sudo password) | `tools/usb-test.py`, `tools/usb-again-test.sh` |
 | Copying the system, on files that act as disks, and what is refused. In a container on the Mac (Docker must run), or on the Pi itself (asks for the sudo password) | `tools/copy-test.sh`, `tools/copy-test.sh real` |
@@ -219,6 +225,13 @@ In the quick panel, click the line about the Pi and then **Remote access** for a
 - Raspberry Pi Connect is turned on with `rpi-connect on`. If you are not signed in yet, "Sign in in the browser…" opens the sign-in page.
 - The QR code is made with `qrencode`.
 
+**A new name in Setup** (backlog item 69), once with a new image, over VNC:
+
+1. In Setup, give the Pi another name (`pi5`). The page says which address works when Setup is done; the last page repeats it.
+2. After **Start**, connect VNC to that address, with your user name and password. Then it must work without a restart.
+3. Not? Note what the VNC app says, and try the Pi's IP address. If that works, it is the name. If the app says that the identity or certificate changed, it remembers the Pi from before: remove the Pi from the app's list and try again.
+4. Restart the Pi and connect to the same address again.
+
 ## Market
 
 Market installs and removes software through the root helper `lychee-packages` (sudo without a password, only for its own commands). It never removes `lychee-desktop` or `lychee-pi`. Try what a removal would do without doing it:
@@ -234,6 +247,12 @@ apt-get -s remove <package>       # a dry run: shows what would be removed
 `tools/own-apps-test.sh` tests, in containers on the Mac (Docker must run; half a minute, no password), that Photos, Music, Camera Studio, Pi Lab and Pit Crew are packages of their own: updating from 3.26.0 keeps them all, a removed one goes completely and does not come back with an update, it can be installed again, and Setup removes what you leave out without the internet. It uses the real apt and dpkg, with empty packages for what the apps need.
 
 `tools/market-test.sh` uses Market off-screen with the keyboard and reads it as a screen reader does: the app of the week, **Install** on the cards, one **Update all** button. Installing is only noted, never done (half a minute). `tools/market-start.sh` measures how long Market takes to show its window and its apps, off-screen, without and with the kept list (half a minute; `… <commit>`: also that commit, to compare).
+
+`tools/market-queue-test.sh` tests the queue of Market with pretend commands, off-screen (half a minute, also `ON=docker`): several jobs, one that fails, taking one out, closing and opening Market, another program that is busy with apt, the notification, an update of Lychee itself and restarting meanwhile. Pictures, light and dark, are in `shots/market-queue/`. `tools/market-queue-test.sh apt` does it with the real apt and sudo in a container on the Mac.
+
+`tools/flathub-test.sh` tests the apps from Flathub with the real Flatpak and a small signed Flathub of its own, in a container on the Mac (20 seconds): installing, updating, removing, a full disk, no internet, an app that is not for arm64, a wrong signature and a wrong key. `… real` does it with the real Flathub and one small app (some 700 MB to download). `… window` (`ON=docker`) uses the window of Market with a pretend Flathub, light and dark; pictures in `shots/flathub/`. `ON=docker tools/app-icons-test.sh flathub` checks that the first app shows in the menu at once, with its icon.
+
+`tools/market-guard-test.sh` proves that no test of Market can change the computer it runs on: where the real `sudo`, `apt` or `flatpak` is found first, each one stops before it starts anything (in a container on the Mac, seconds). A new test of Market starts with `guard.only_pretend()` or `guard.only_container()` too; it finds the ones that do not.
 
 `tools/market-file-test.sh` tests installing a package file (`.deb`) with the real apt and sudo, in a container on the Mac: what Market says about good, wrong and harmful packages, that it never goes without a password, and that a file that changed is refused (seconds). `tools/market-file-test.sh page` uses the page *From a file* off-screen on the Pi with a pretend sudo, so nothing is installed (half a minute).
 
@@ -277,6 +296,13 @@ The pictures in the help of the apps (`apps/<app>/help/images`) come from the sa
 ```bash
 tools/docs-shots.sh help-pictures                # all of them
 tools/docs-shots.sh help-market-updates          # one
+```
+
+The pictures of Market are taken in the container on the Mac, never on a Pi in use (a test of Market once removed an app there); the container has the software catalogue with its icons:
+
+```bash
+tools/docker.sh start
+ON=docker tools/docs-shots.sh market market-updates market-file market-sources market-queue market-flathub help-market-recommended help-market-updates
 ```
 
 A new picture is a new name in the script. Before a picture goes into the repository, look at it for anything private: names of Wi-Fi networks or servers in your network, IP addresses and your user name. The script already replaces the Wi-Fi name in the quick panel and hides media servers in Music.

@@ -111,5 +111,10 @@
   "This photo cannot be shown.": "Это фото нельзя показать.",
   "Previous": "Назад",
   "Next": "Далее",
-  "Show in Files": "Показать в «Файлах»"
+  "Show in Files": "Показать в «Файлах»",
+  "Not everything could be put back. Look in the Wastebasket.": "Не всё удалось вернуть. Посмотрите в корзине.",
+  "Put back.": "Возвращено.",
+  "Undo": "Отменить",
+  "Open": "Открыть",
+  "Choose": "Выбрать"
 }

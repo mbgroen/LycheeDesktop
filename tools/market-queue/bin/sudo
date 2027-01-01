@@ -1,0 +1,24 @@
+#!/bin/sh
+# A pretend sudo: notes what was asked in $T/asked, and lets a job last until $T/go-<package> is there when $T/slow is.
+# Packages that start with "bad" do not work; $T/first-busy makes the first one meet the lock of apt.
+while [ "${1#-}" != "$1" ]; do shift; done
+name="$(basename "$1")"; shift
+echo "start $name $*" >> "$T/asked"
+for last; do :; done
+echo "progress 1 Starting"
+echo "progress 40 Unpacking $last"
+if [ "$1" != refresh ]; then
+    while [ -e "$T/slow" ] && [ ! -e "$T/go-$last" ]; do sleep 0.05; done
+    rm -f "$T/go-$last"
+fi
+if [ -e "$T/first-busy" ]; then
+    rm "$T/first-busy"; echo "busy $last" >> "$T/asked"
+    echo "Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 1 (apt)" >&2; exit 1
+fi
+case "$last" in bad*) echo "Unable to locate package $last" >&2; echo "end $last" >> "$T/asked"; exit 1 ;; esac
+case "$1" in
+    install) echo "$last 1.0 installed" >> "$T/installed" ;;
+    remove) grep -v "^$last " "$T/installed" > "$T/installed.new"; mv "$T/installed.new" "$T/installed" ;;
+esac
+echo "end $last" >> "$T/asked"
+echo done

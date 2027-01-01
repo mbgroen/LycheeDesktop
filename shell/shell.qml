@@ -42,6 +42,9 @@ ShellRoot {
         function move(id: string, to: int): string { Apps.moveTo(id, to); return Apps.docked.join(" "); }
         function reset(): string { Apps.reset(); return Apps.docked.join(" "); }
         function width(): int { return ShellState.shelfWidth; }
+        // For tests: the number of an app and its words, as on its icon; and which app a notification is from
+        function number(id: string): string { return Badges.number(id) + " " + Badges.words(id); }
+        function appOf(hint: string, name: string): string { return Badges.appOf(hint, name); }
     }
 
     // Open or close Compass from a key binding:  qs -p <folder> ipc call compass toggle

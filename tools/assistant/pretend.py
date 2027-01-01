@@ -1,7 +1,7 @@
 """Pit Crew with a pretend engine and keyring: for the pictures of the documentation
 (tools/docs-shots.sh, tools/look.sh) and tools/assistant-window-test.sh. No goose, key or network.
 
-    python3 pretend.py <lychee folder> [chat|ask|new|setup|key|extensions|extension|file]
+    python3 pretend.py <lychee folder> [chat|ask|new|options|setup|key|extensions|extension|file]
 """
 import sys
 import time
@@ -47,8 +47,8 @@ class Engine:
     fault = None
     lame = {}
 
-    def __init__(self, folder, provider, model, key, tell, url=None, addons=(), secret=None):
-        self.tell = tell
+    def __init__(self, folder, provider, model, key, tell, url=None, addons=(), secret=None, **more):
+        self.tell, self.efforts = tell, []
 
     def start(self):
         pass
@@ -91,7 +91,7 @@ class Engine:
 
 def make():
     assistant.Keys = Keys
-    assistant.gate.models = lambda provider, key, url=None: [("z-ai/glm-5.3:free", "Z.ai: GLM 5.3"), ("test:free", "Example: small model")]
+    assistant.gate.models = lambda provider, key, url=None: [("z-ai/glm-5.3:free", "Z.ai: GLM 5.3", False), ("test:free", "Example: small model", True)]
     assistant.Crew.engine_class = Engine
     crew = assistant.Crew()
     base = {"on": True, "network": False, "work": False, "keys": [], "folders": [], "tools": []}
@@ -127,7 +127,7 @@ if __name__ == "__main__":
         engine, crew = load(app, qml, context), context["crew"]
         if show in ("chat", "ask"):
             QTimer.singleShot(1500, lambda: crew.open("0"))
-        engine.rootObjects()[0].setProperty("chosen", "setup" if show == "setup" else "extensions" if show.startswith("extension") or show == "file" else "")
+        engine.rootObjects()[0].setProperty("chosen", show if show in ("setup", "options") else "extensions" if show.startswith("extension") or show == "file" else "")
         if show == "extension":
             crew.addons.edit("recipes")
         if show == "file":

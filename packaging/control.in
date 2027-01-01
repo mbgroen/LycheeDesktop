@@ -18,6 +18,7 @@ Depends: lychee-pi (= @VERSION@),
  qt5ct,
  qt6ct,
  wayvnc,
+ wl-clipboard,
  lightdm,
  sudo,
  rsync,
@@ -80,7 +81,9 @@ Suggests: network-manager-openvpn,
  rpi-chromium-mods,
  mousepad,
  vlc,
- geany | code
+ geany | code,
+ flatpak,
+ gir1.2-flatpak-1.0
 Homepage: https://github.com/mbgroen/LycheeDesktop
 Description: Lychee Desktop, a playful desktop for Raspberry Pi OS Lite
  A desktop for the Raspberry Pi 4 and newer: the labwc window manager with

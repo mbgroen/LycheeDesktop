@@ -133,6 +133,7 @@ SettingsPage {
                 spacing: 8
                 TextField {
                     id: secret
+                    EditMenu {}
                     width: 260; height: theme.heightControl
                     echoMode: TextInput.Password
                     placeholderText: qsTr("Your password")

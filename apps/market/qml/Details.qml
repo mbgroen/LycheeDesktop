@@ -7,10 +7,21 @@ Flickable {
     id: page
 
     readonly property var app: { win.tick; return win.open ? market.details(win.open) : ({}) }
-    readonly property bool mine: market.busy === win.open && win.open !== ""
+    readonly property string turn: { market.queue; return win.open !== "" ? market.turn(win.open) : "" }
+    readonly property bool mine: turn === "running" || (market.busy === win.open && win.open !== "")
+    readonly property bool waits: turn === "waiting"
     readonly property bool canOpen: { win.tick; return win.open !== "" && market.state(win.open) === "open" }
 
     readonly property bool gone: { win.tick; return market.state(win.open) === "gone" }     // it came from a file
+
+    readonly property bool flathub: !!app.flathub
+    property var cost: ({})         // of an app from Flathub: what it takes, or what removing it gives
+    readonly property bool fits: !flathub || !!app.installed || cost.fits !== false
+    property bool removing: false
+    function look() { if (app.flathub) market.lookCost(win.open); cost = market.cost(win.open); }
+    onAppChanged: look()
+    Connections { target: market; function onCostChanged() { page.cost = market.cost(win.open) } }
+    Connections { target: win; function onOpenChanged() { page.removing = false; page.contentY = 0 } }
 
     contentHeight: body.implicitHeight + 20
     clip: true
@@ -71,7 +82,14 @@ Flickable {
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 8
                 Btn {
-                    visible: !page.app.installed && !page.mine && !page.gone
+                    visible: page.waits
+                    icon: win.clock
+                    label: qsTr("Waiting")
+                    Accessible.name: qsTr("%1 is waiting. Take it out of the queue").arg(page.app.name || "")
+                    onClicked: market.cancel(win.open)
+                }
+                Btn {
+                    visible: !page.app.installed && !page.mine && !page.gone && !page.waits && page.fits
                     primary: true
                     label: qsTr("Install")
                     onClicked: market.install(win.open)
@@ -83,10 +101,10 @@ Flickable {
                     onClicked: market.open(win.open)
                 }
                 Btn {
-                    visible: !!page.app.installed && !page.mine && !page.app.keep
+                    visible: !!page.app.installed && !page.mine && !page.app.keep && !page.waits
                     label: confirm ? qsTr("Really remove?") : qsTr("Remove")
                     property bool confirm: false
-                    onClicked: { if (confirm) { confirm = false; market.remove(win.open) } else { confirm = true; forget.restart() } }
+                    onClicked: { if (page.flathub) page.removing = !page.removing; else if (confirm) { confirm = false; market.remove(win.open) } else { confirm = true; forget.restart() } }
                     Timer { id: forget; interval: 4000; onTriggered: parent.confirm = false }
                 }
                 Text {
@@ -94,6 +112,95 @@ Flickable {
                     text: market.progress + "%"
                     font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.dark
                 }
+            }
+        }
+
+        Rectangle {     // removing an app from Flathub: what else may go
+            visible: page.removing && !!page.app.installed && !page.mine && !page.waits
+            width: parent.width
+            height: choices.implicitHeight + 28
+            radius: theme.radiusControl
+            color: theme.subtle
+            onVisibleChanged: { data_.on = false; unused.on = true }
+            Column {
+                id: choices
+                x: 14; y: 14; width: parent.width - 28
+                spacing: 12
+                Row {
+                    width: parent.width; spacing: 12
+                    Switch { id: data_; name: dataText.text; onClicked: on = !on; anchors.verticalCenter: parent.verticalCenter }
+                    Text {
+                        id: dataText
+                        width: parent.width - data_.width - 12; wrapMode: Text.WordWrap; anchors.verticalCenter: parent.verticalCenter
+                        text: qsTr("Also remove its settings and what it kept for you. This cannot be undone. Files in your own folders stay.")
+                        font.family: "Inter"; font.pixelSize: theme.textBody; color: win.ink
+                    }
+                }
+                Row {
+                    visible: !!page.cost.unused
+                    width: parent.width; spacing: 12
+                    Switch { id: unused; on: true; name: unusedText.text; onClicked: on = !on; anchors.verticalCenter: parent.verticalCenter }
+                    Text {
+                        id: unusedText
+                        width: parent.width - unused.width - 12; wrapMode: Text.WordWrap; anchors.verticalCenter: parent.verticalCenter
+                        text: qsTr("Also remove shared parts that no other app needs: %1").arg(page.cost.unused || "")
+                        font.family: "Inter"; font.pixelSize: theme.textBody; color: win.ink
+                    }
+                }
+                Row {
+                    spacing: 8
+                    Btn {
+                        primary: true
+                        label: qsTr("Remove")
+                        onClicked: { page.removing = false; market.removeWith(win.open, data_.on, unused.on && !!page.cost.unused) }
+                    }
+                    Btn { label: qsTr("Cancel"); onClicked: page.removing = false }
+                }
+            }
+        }
+
+        Rectangle {     // from Flathub: what it takes, who made it and what it may reach
+            visible: page.flathub
+            width: parent.width
+            height: about.implicitHeight + 28
+            radius: theme.radiusControl
+            color: theme.subtle
+            Column {
+                id: about
+                x: 14; y: 14; width: parent.width - 28
+                spacing: 8
+                component Line: Text {
+                    width: about.width; wrapMode: Text.WordWrap
+                    visible: text !== ""
+                    Accessible.role: Accessible.StaticText
+                    Accessible.name: text
+                    font.family: "Inter"; font.pixelSize: theme.textBody; color: win.ink
+                }
+                Line { text: page.app.installed ? "" : page.cost.words || ""; font.weight: Font.DemiBold; color: page.fits ? win.ink : theme.danger }
+                Line { text: page.app.makerWords || "" }
+                Line {
+                    readonly property var words: page.app.reachWords || []
+                    text: words.length > 0 ? qsTr("It may use this without asking you: %1.").arg(words.join(" · "))
+                                           : page.app.reach ? qsTr("It reaches nothing of yours without asking you.") : ""
+                }
+                Line { text: qsTr("It is only for you, not for other people on this Pi."); font.pixelSize: theme.textHint; color: win.muted }
+            }
+        }
+
+        Rectangle {     // the last time it did not work: why
+            visible: page.turn === "failed"
+            width: parent.width
+            height: why.implicitHeight + 24
+            radius: theme.radiusControl
+            color: theme.soft
+            Text {
+                id: why
+                x: 14; width: parent.width - 28; anchors.verticalCenter: parent.verticalCenter
+                wrapMode: Text.Wrap
+                text: { market.queue; return page.turn === "failed" ? market.problem(win.open) : "" }
+                Accessible.role: Accessible.StaticText
+                Accessible.name: text
+                font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.dark
             }
         }
 
@@ -129,7 +236,7 @@ Flickable {
                 MouseArea { anchors.fill: parent; acceptedButtons: Qt.NoButton; cursorShape: Qt.PointingHandCursor }
             }
             Text {
-                text: qsTr("Package: %1").arg(win.open)
+                text: qsTr("Package: %1").arg(win.open.replace("flatpak:", ""))
                 font.family: "Inter"; font.pixelSize: theme.textHint; color: win.muted
             }
             Text {   // the full version numbers, for whoever wants them

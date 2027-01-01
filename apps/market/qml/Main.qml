@@ -9,7 +9,7 @@ AppWindow {
     id: win
 
     width: 1060
-    height: 700
+    height: 748
     minimumWidth: 900
     minimumHeight: 580
     visible: true
@@ -23,6 +23,7 @@ AppWindow {
     property string page: startPage || "picks"
     property string open: ""            // the package shown in full, "" = the list
     property string query: ""
+    readonly property string clock: "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v4.5l3 1.500"       // the icon of what waits
     property int tick: 0                // goes up when the catalogue or what is installed changes
 
     readonly property var pages: [
@@ -37,6 +38,7 @@ AppWindow {
         { key: "programming", label: qsTr("Programming"), icon: "M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14" },
         { key: "games", label: qsTr("Games"), icon: "M6 9h12a4 4 0 0 1 0 8c-1.5 0-2.5-1-3.5-2h-5c-1 1-2 2-3.5 2a4 4 0 0 1 0-8zM8 11v4M6 13h4M16 12h.01M18 14h.01" },
         { key: "tools", label: qsTr("Tools"), icon: "M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.5 2.5-2.5-.5-.5-2.5z" },
+        ...(market.flathubOffered ? [{ key: "flathub", label: "Flathub", icon: "M4 7l8-4 8 4-8 4zM4 7v10l8 4 8-4V7M12 11v10" }] : []),
         { key: "installed", label: qsTr("Installed"), icon: "M5 12.5l4.5 4.5L19 7" },
         { key: "file", label: qsTr("From a file"), icon: "M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM12 10v6M9.5 13.5L12 16l2.5-2.5" },
         { key: "updates", label: qsTr("Updates"), icon: "M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5" }
@@ -46,6 +48,9 @@ AppWindow {
     readonly property var shownPages: advanced ? pages.concat([packagesPage, sourcesPage]) : pages
     readonly property var current: shownPages.find(p => p.key === page) || pages[0]
     readonly property bool cards: !["packages", "updates", "file", "sources"].includes(page)     // a page with apps
+
+    onActiveChanged: market.watch(active)
+    Component.onCompleted: market.watch(active)
 
     function choose(key) { page = key; open = ""; }
     function say(text, bad) { toast.text = text; toast.bad = bad; toast.opacity = 1; toastTimer.restart(); }
@@ -74,6 +79,13 @@ AppWindow {
             // The pages of Advanced come at the end: in sight when it is turned on
             readonly property bool more: win.advanced
             onContentHeightChanged: if (more) Qt.callLater(() => contentY = Math.max(0, contentHeight - height))
+            // And so is the page that is open, such as Updates from a notification
+            onHeightChanged: Qt.callLater(showChosen)
+            function showChosen() {
+                const i = win.shownPages.findIndex(p => p.key === win.page);
+                if (i >= 0 && entries.itemAt(i)) show(entries.itemAt(i));
+            }
+            Connections { target: win; function onPageChanged() { Qt.callLater(groups.showChosen); } }
             function show(item) {       // the one with the keyboard stays in view
                 if (item.y < contentY) contentY = item.y;
                 else if (item.y + item.height > contentY + height) contentY = item.y + item.height - height;
@@ -85,6 +97,7 @@ AppWindow {
             spacing: 2
 
             Repeater {
+                id: entries
                 model: win.shownPages
                 delegate: Rectangle {
                     required property var modelData
@@ -193,6 +206,7 @@ AppWindow {
             Icon { x: 12; anchors.verticalCenter: parent.verticalCenter; size: 16; color: win.muted; path: "M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M20 20l-3.5-3.5" }
             TextInput {
                 id: field
+                EditMenu { area: search }
                 anchors { left: parent.left; leftMargin: 36; right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
                 font.family: "Inter"; font.pixelSize: theme.textBody; color: win.ink
                 selectionColor: theme.soft; selectedTextColor: win.ink
@@ -221,28 +235,46 @@ AppWindow {
             Details { anchors.fill: parent; visible: win.open !== "" }
         }
 
-        // What is being installed, removed or updated
+        // What is being installed, removed or updated, and how many wait. It opens the list.
         Rectangle {
             id: busyBar
-            visible: market.busy !== ""
+            objectName: "busyBar"
+            readonly property bool filled: market.queue.some(j => j.state !== "failed")
+            visible: market.busy !== "" || filled
             anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 14 }
-            height: 50; radius: theme.radiusCard
-            color: theme.field
+            height: Math.max(50, busyText.implicitHeight + 34); radius: theme.radiusCard
+            color: filled && busyArea.containsMouse ? theme.hover : theme.field
+            function show() { if (!filled) return; field.text = ""; win.choose("installed"); }
+            activeFocusOnTab: filled
+            Accessible.role: filled ? Accessible.Button : Accessible.StaticText
+            Accessible.name: [busyText.what, waitText.text].filter(t => t !== "").join(", ")
+            Accessible.onPressAction: show()
+            Keys.onSpacePressed: show()
+            Keys.onReturnPressed: show()
+            FocusRing { anchors.margins: 0 }
+            MouseArea { id: busyArea; anchors.fill: parent; hoverEnabled: true; enabled: busyBar.filled; cursorShape: Qt.PointingHandCursor; onClicked: busyBar.show() }
             Text {
                 id: busyText
-                anchors { left: parent.left; leftMargin: 16; top: parent.top; topMargin: 8 }
-                width: parent.width - 32
-                elide: Text.ElideRight
-                text: (market.action === "source" ? qsTr("Getting the newest list of software…")
+                readonly property string what: market.busy === "" ? (market.hold ? qsTr("Waiting for other software that is being installed") : qsTr("Starting…"))
+                       : market.action === "source" ? qsTr("Getting the newest list of software…")
                        : market.action === "upgrade" ? qsTr("Installing updates")
-                       : (market.action === "install" ? qsTr("Installing %1") : qsTr("Removing %1")).arg(market.busy ? market.details(market.busy).name : ""))
-                      + (market.step ? " · " + market.step : "")
+                       : (market.action === "install" ? qsTr("Installing %1") : qsTr("Removing %1")).arg(market.busyName)
+                anchors { left: parent.left; leftMargin: 16; right: waitText.left; rightMargin: 12; top: parent.top; topMargin: 8 }
+                elide: Text.ElideRight
+                text: what + (market.step ? " · " + market.step : "")
                 font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold; color: win.ink
+            }
+            Text {
+                id: waitText
+                anchors { right: parent.right; rightMargin: 16; baseline: busyText.baseline }
+                text: market.waiting > 0 ? qsTr("%n waiting", "", market.waiting) : ""
+                font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold; color: theme.dark
             }
             Rectangle {
                 anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 16; bottomMargin: 12 }
                 height: 6; radius: 3; color: theme.line
                 Rectangle {
+                    visible: market.busy !== ""
                     width: parent.width * Math.max(0.03, market.progress / 100)
                     height: parent.height; radius: 3; color: theme.accent
                     Behavior on width { NumberAnimation { duration: theme.slow } }
@@ -255,7 +287,7 @@ AppWindow {
         id: toast
         property alias text: toastText.text
         property bool bad: false
-        anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 32 }
+        anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: busyBar.visible ? busyBar.height + 42 : 32 }
         width: Math.min(toastText.implicitWidth + 36, parent.width - 80)
         height: toastText.implicitHeight + 20
         radius: theme.radiusCard

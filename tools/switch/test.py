@@ -301,11 +301,11 @@ def automatic():
     check("Anna is back in the same session", (bool(desktop("anna")), sessions("anna")), (True, first))
 
 
-def viewer(who):
+def viewer(who, host="localhost", more=""):
     """A real VNC viewer (TigerVNC, on an X screen of its own) logs in as someone."""
     ssh("pgrep -x Xvfb >/dev/null || (setsid Xvfb :9 -screen 0 1280x800x24 >/dev/null 2>&1 &); sleep 0.5; "
         f"DISPLAY=:9 VNC_USERNAME={who} VNC_PASSWORD={WORD[who]} setsid xtigervncviewer -SecurityTypes=X509Plain "
-        "-X509CA=/etc/wayvnc/tls_cert.pem -AlertOnFatalError=0 -ReconnectOnError=0 -FullScreen localhost::5900 >/tmp/viewer.log 2>&1 &")
+        f"-X509CA=/etc/wayvnc/tls_cert.pem -AlertOnFatalError=0 -ReconnectOnError=0 -FullScreen {more} {host}::5900 >/tmp/viewer.log 2>&1 &")
 
 
 def watching():
@@ -333,6 +333,20 @@ def vnc():
     viewer("anna")
     check("Anna watches", until(watching), ["anna"])
     check("and sees her desktop", shows(), ["anna"])
+    # Taken over from a second computer, while the first one stays connected (backlog item 70)
+    as_("anna", "sh -c 'mkdir -p ~/.config/lychee; echo on >~/.config/lychee/airplay'")
+    parts = lambda: [ssh(f"pgrep -u anna -f '{p}'").split() for p in ("session/lychee-airplay", "^wireplumber$|/wireplumber$", "lychee/shell")]
+    before = until(lambda: (lambda p: p if all(p) else None)(parts()))
+    time.sleep(3)
+    before = parts()
+    viewer("anna", more="-Shared=1")
+    check("a second computer: both watch", until(lambda: len(watching()) == 2 and watching()), ["anna", "anna"])
+    time.sleep(3)
+    check("the shell, sound and AirPlay parts go on, each once", (all(before), parts()), (True, before))
+    viewer("anna", more="-Shared=0")
+    check("a third one takes over", bool(until(lambda: len(watching()) == 1)))
+    time.sleep(3)
+    check("they go on then too", (watching(), parts()), (["anna"], before))
     switch("anna")
     time.sleep(3)
     check("she sees the login screen", (watching(), shows()), (["anna"], ["lightdm"]))
@@ -373,7 +387,41 @@ def remove():
     check("Anna's desktop is still there, locked", locked("anna"))
 
 
-PARTS = {"there": there_and_back, "sound": sound, "safe": safe, "asked": asked, "automatic": automatic, "vnc": vnc, "remove": remove}
+def name_of_pi():
+    """A new name in Setup (backlog item 69): at once the Pi is found by it and no longer by the old one, and a VNC
+    app that checks the certificate connects to it. The last part: the machine has another name after it."""
+    def found(host):
+        return bool(ssh(f"timeout 2 avahi-resolve -4 -n {host} 2>/dev/null"))
+
+    def certificate(what):
+        return ssh(f"openssl x509 -in /etc/wayvnc/tls_cert.pem -noout {what}")
+
+    def connects(host):
+        viewer("anna", host)
+        return until(lambda: "pixel format" in (log := ssh("cat /tmp/viewer.log")) and "connected"
+                     or "match given server name" in log and "another name", 6)
+
+    helper = "/usr/libexec/lychee/lychee-setup hostname"
+    ssh("hostnamectl hostname raspberrypi; printf '127.0.0.1 localhost\\n127.0.1.1\\traspberrypi\\n' > /etc/hosts; rm -f /etc/wayvnc/*.pem; "
+        "/usr/sbin/wayvnc-generate-keys.sh; systemctl restart avahi-daemon wayvnc; usermod -s /usr/sbin/nologin anna; usermod -s /usr/sbin/nologin bob")
+    key = certificate("-pubkey")
+    check("the first name is found", bool(until(lambda: found("raspberrypi.local"))))
+    check("a space is refused", "letters, digits and hyphens" in ssh(f"{helper} 'Pi 5' 2>&1") and ssh("hostname") == "raspberrypi")
+    ssh(f"{helper} pi5; usermod -s /bin/bash anna; usermod -s /bin/bash bob; systemctl restart wayvnc")      # as the step that makes the account does
+    check("the new name is found", bool(until(lambda: found("pi5.local"))))
+    check("the old one is not", found("raspberrypi.local"), False)
+    check("Lychee shows the new one", ssh("python3 -B /usr/share/lychee/apps/common/netname.py"), "pi5.local")
+    check("the certificate is for the new name", "DNS:pi5.local" in certificate("-ext subjectAltName"))
+    check("with the same key, so apps that know this Pi still do", certificate("-pubkey") == key and bool(key))
+    check("VNC connects to the new name", connects("pi5.local"), "connected")
+    ssh("/usr/libexec/lychee/lychee-system hostname kitchen")       # as Settings does: used everywhere after a restart
+    check("after a new name in Settings, Lychee shows the one that works until the restart",
+          ssh("hostname; python3 -B /usr/share/lychee/apps/common/netname.py").split(), ["kitchen", "pi5.local"])
+    ssh("openssl req -x509 -key /etc/wayvnc/tls_key.pem -days 9 -subj /CN=my.own -out /etc/wayvnc/tls_cert.pem; /usr/libexec/lychee/lychee-system hostname pi6")
+    check("a certificate of your own stays", "my.own" in certificate("-subject"))
+
+
+PARTS = {"there": there_and_back, "sound": sound, "safe": safe, "asked": asked, "automatic": automatic, "vnc": vnc, "remove": remove, "name": name_of_pi}
 
 if __name__ == "__main__":
     for part in sys.argv[1:] or PARTS:

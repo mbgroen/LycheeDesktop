@@ -45,6 +45,7 @@ the design language only when the user asks, and then everywhere.
 - Calm windows: always `AppWindow` (`apps/common/qml`), with four round corners; the name of the app only in the title bar, never
   as a heading in the window; the title bar runs from the soft theme colour into the window;
   a list on the left lies on the window and only the page is a card.
+- Every text field has `EditMenu {}` (`apps/common/qml`, `shell/`): the right-click menu and the keys for copying and pasting. `tools/copy-paste-test.sh fields` finds one that has not.
 - Whatever scrolls has `Basic.ScrollBar.vertical: ScrollLine { flick: … }` (`apps/common/qml`; import Controls `as Basic`, or it hides our own `Switch`): always in sight while there is more.
 - Details: `docs/technical-design.md` §3.6 Themes. Reuse the shared parts there
   and in `apps/common/qml` before drawing a new one.
@@ -59,6 +60,7 @@ A feature is not finished until its documentation is, in the same pull request:
   Changes to the top bar, Dock or themes change almost every picture: retake all.
   A new page or screen gets its own picture: add its name to `ALL` in the script,
   pretend data to `tools/docs-settings.py`, and the picture to the README.
+- Pictures of Market (`market…`, `help-market-…`): with `ON=docker`, never on the Pi; the others on the Pi.
 - Look at every new picture before committing: no real Wi-Fi, server or device
   names, addresses or user name. Run it only with a clean working folder, since
   it copies the code that is there.
@@ -107,7 +109,7 @@ A feature is not finished until its documentation is, in the same pull request:
   runs a real automatic update (asks for the sudo password).
 - `tools/apps-test.sh` checks with apt dry runs that `lychee-desktop`, `lychee-pi` and `lychee-apps` install
   and upgrade with every way to update, without losing anything (under a minute); `… real` updates the Pi for real (sudo: Terminal tab).
-- `tools/own-apps-test.sh [case…]` tests that our own apps are packages of their own (updating from 3.26.0, removing, coming back, Setup without the internet) with the real apt,
+- `tools/own-apps-test.sh [case…]` tests that our own apps are packages of their own (updating from 3.26.0, removing, coming back, also on a fresh image, Setup without the internet) and the version of the packages (`packaging/version.sh`) with the real apt,
   in containers on this Mac (Docker must run; half a minute, no password).
 - `tools/backup-helper-test.sh` tests the helper of the home folder backup on a file that acts as a disk, in a container on this Mac (Docker must run; no password).
 - `tools/share-test.sh` tests sharing folders with the real Samba and a test person
@@ -117,25 +119,28 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/wifi-test.sh` tests choosing a Wi-Fi network in Settings off-screen with a pretend NetworkManager (`tools/wifi/nm.py`), so the Pi stays connected, and `session/lychee-wifi-join` of the first start (a minute).
 - `tools/vpn-test.sh [files|keys|wireguard|openvpn|page|install]` tests VPN connections in containers of its own on this Mac, with a WireGuard
   and an OpenVPN server (Docker must run; a minute, no password). `LYCHEE_VPN=Name` pretends one in the top bar.
-- `tools/accounts-test.sh [servers|page|apps|google]` tests Online accounts in containers of its own on this Mac, with the real Mail, Calendar, GNOME Online Accounts and keyring
-  and pretend providers (Docker must run; a minute, no password). Never with a real account: the user tries those.
+- `tools/accounts-test.sh [servers|page|apps|google|look]` tests Online accounts in containers of its own on this Mac, with the real Mail, Calendar, GNOME Online Accounts and keyring
+  and pretend providers (Docker must run; a minute, no password). Never with a real account: the user tries those. `SHOT=1 … look`: pictures of Mail with read and unread mails in every theme.
 - `tools/imager-list.py` makes and checks the list for Raspberry Pi Imager; `tools/imager-test.sh <image.img.zst>` starts an image in Docker with
   Imager's settings and checks the first start (this Mac, five minutes, 20 GB free; `docker rmi lychee-imager-root` for a new image).
 - `tools/airplay-titles-test.sh [part]` tests the titles on an AirPlay receiver (`session/lychee_airplay_titles.py`) and `lychee-airplay` in containers on this Mac
-  with pretend receivers, and that their volume is never louder than chosen (`volume`, `stubborn`, `yamaha`; Docker must run; three minutes); `… long 3600`: an hour. A gap at a moment that Docker stood still (it says so) is not ours.
+  with pretend receivers, and that their volume is never louder than chosen (`volume`, `stubborn`, `yamaha`); `switch` and `switch-late`: choosing another of two speakers in Music (Docker must run; three minutes); `… long 3600`: an hour. A gap at a moment that Docker stood still (it says so) is not ours.
 - `tools/airplay-real-test.sh <name.local>` tests the volume with a real Yamaha, in silence and never above 27 of 161 (the user's limit: below 30); it stops what plays, so ask first.
-- `tools/assistant-test.sh [chat|escape|folders|words|addon|address|file|terminal|network|keys]` tests the engine of the assistant (`apps/assistant`) and its extensions on the Pi with the real goose and a pretend model (half a minute, no key or password); `ON=docker` (Docker must run) also the network of an extension (needs `passt`), Node and `uv`; `terminal` uses `pitcrew` with pretend keys, also beside the window and over a broken connection; `OWN="a.mcpb b.mcpb" … own` starts real extension files without the network. `escape` must stay good: goose only runs behind `fence.py`, and the key only passes `gate.py`.
+- `tools/assistant-test.sh [chat|escape|folders|words|addon|address|file|files|options|terminal|network|keys]` tests the engine of the assistant (`apps/assistant`) and its extensions on the Pi with the real goose and a pretend model (half a minute, no key or password); `ON=docker` (Docker must run) also the network of an extension and of a conversation (needs `passt`), Node and `uv`; `terminal` uses `pitcrew` with pretend keys, also beside the window and over a broken connection; `OWN="a.mcpb b.mcpb" … own` starts real extension files without the network. `escape` must stay good: goose only runs behind `fence.py`, and the key only passes `gate.py`.
   Another goose: `packaging/goose.json`, then this test. `~/.cache/lychee-test` on the Pi holds goose and Textual for it.
-- `tools/assistant-window-test.sh [talk|faults|flow|extensions|file|start|look-…]` uses the window of Pit Crew with the real goose, a pretend model and pretend keys (half a minute; `tools/look.sh pc…`: pictures). Never with a real key: the user tries those.
+- `tools/assistant-window-test.sh [talk|faults|flow|options|extensions|file|start|look-…]` uses the window of Pit Crew with the real goose, a pretend model and pretend keys (half a minute; `tools/look.sh pc…`: pictures). Never with a real key: the user tries those.
 - `tools/camera-test.sh [part…]` uses Camera Studio off-screen with a pretend camera (`flat`: a camera module, `pi_camera.py`; 20 seconds; `ON=docker`: all but `sound`); `tools/camera-measure.sh` measures recording on the Pi
   (a minute, one after another: run nothing else there). `tools/camera-real-test.sh` uses the real USB camera in the Pi (a minute, only numbers; close the app there first). Videos are written by GStreamer, never by Qt's recorder (too heavy for a Pi).
 - `tools/photos-test.sh [part…]` uses Photos off-screen with pretend photos, videos and devices (20 seconds with `ON=docker`; `many`: 6000 photos, how fluid). Never with the user's real photos: `tools/photos/pretend.py` only starts with a HOME in /tmp.
+- `tools/market-queue-test.sh [program|window]` tests the queue of Market (`apps/market/jobs.py`) with pretend commands, off-screen (half a minute; also `ON=docker`); `… apt` with the real apt in a container on this Mac (Docker must run; half a minute, no password).
+  Every test that starts Market sets `LYCHEE_TEST=1`: then the queue never uses the real sudo (a test once removed Photos from the Pi).
 - `tools/market-test.sh` uses Market with the keyboard and a screen reader, off-screen; installing is only noted (half a minute).
 - `tools/market-file-test.sh` tests installing a .deb with the real apt and sudo in a container on this Mac (Docker must run; seconds, no password); `… page` uses the page *From a file*
   off-screen with a pretend sudo (half a minute; also `ON=docker`). `lychee-packages file` must never get a sudo rule without a password.
 - `tools/market-sources-test.sh` tests the sources of software (`lychee-packages source`, `sources.py`) with a signed source of its own in a container on this Mac (Docker must run; seconds, no password); `… page` uses the page
   off-screen with a pretend sudo (also `ON=docker`). `lychee-packages source` must never get a sudo rule without a password.
 - `tools/market-start.sh [commit]` measures the start of Market (window and apps) off-screen on the Pi, also of that commit.
+- `tools/copy-paste-test.sh [part…]` tests copying and pasting by menu and keys in every app and the shell, between programs and over VNC, with a pretend mouse and keyboard, each part with a clipboard of its own (a minute, also `ON=docker`; `office`: Chromium and LibreOffice, on the Pi; `CODE=<folder>`: older code).
 - `tools/keyboard-test.sh` uses Music, Pi Lab and the calendar with the keyboard only, off-screen.
 - `tools/music-test.sh [part…]` tests the player of Music with a PipeWire of its own and a pretend speaker, also when it hangs, and playing again after a pause on a pretend AirPlay speaker (`again`) and its volume in Music and the bar (`volume`; a minute, no sound).
 - `tools/close-test.sh` checks that every app really ends when its window closes;
@@ -147,11 +152,16 @@ A feature is not finished until its documentation is, in the same pull request:
   with pretend data (see Documentation above).
 - `tools/help-test.sh` tests the help of every app; a new page in an app needs a
   topic in `apps/<app>/help/*.md` (pictures: `tools/docs-shots.sh help-pictures`).
+- `tools/gtk-test.sh [all]` measures whether texts can be read in GTK 3 apps (message bars, Mail's list) in every theme, off-screen (half a minute, also `ON=docker`; `CODE=<folder>`: older code).
+  The GTK 3 of Raspberry Pi OS leaves out `font-weight`: ask for `Inter SemiBold` in `gtk.css`.
+- `tools/open-with-test.sh` tests which app opens a text and an RTF file, with and without LibreOffice (seconds, also `ON=docker`).
 - `tools/themes-test.sh` tests own themes (half a minute; `files`: only the theme files, on this Mac).
 - `tools/netname-test.py` tests by which name others find the Pi (`apps/common/netname.py`: `pi5.lan` or `pi5.local`; this Mac, a second). Show that name, never a fixed `.local`.
 - `tools/sun-test.py` tests the times of sunrise and sunset (`apps/common/sun.py`; this Mac, a second).
 - `tools/daynight-test.sh [part…]` tests that *Automatic* changes the desktop, apps and login screen by itself at sunset and sunrise, with a pretend clock
   (`tools/daynight/clock.c`) in the container on this Mac (`tools/docker.sh start` first; under a minute).
+- `tools/dock-numbers-test.sh [notes|own|mail|look]` tests the numbers in the Dock (`shell/Badges.qml`) off-screen with pretend apps and mailboxes (a minute, also `ON=docker`);
+  `tools/accounts-test.sh look` with the real Geary. Never read the user's mail.
 - `tools/wastebasket-test.sh` checks off-screen that the Wastebasket shows when it is full.
 - `tools/keyring-test.sh` checks off-screen that Mail starts at a first and a later login (half a minute).
 - `tools/desktop-icons-test.sh` tests placing the desktop icons: the places on this Mac
@@ -164,7 +174,7 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/formats-test.sh` pictures the clock (24/12 hours) and first day of the week everywhere, off-screen.
 - `tools/login-test.sh [setup]` uses the login screen (one, three and many people, light and dark) and Setup off-screen, with pretend
   keys and clicks (a minute; pictures in `shots/login/`). Both and the lock screen in `tools/look.sh`: `setup-small`, `de-login-small-big`, `lock-hc`…
-- `tools/switch-test.sh [there|sound|safe|asked|automatic|vnc|remove]` tests Switch person (`shell/Seat.qml`) with two people and the real LightDM, logind and VNC in virtual machines on this Mac
+- `tools/switch-test.sh [there|sound|safe|asked|automatic|vnc|remove|name]` tests Switch person (`shell/Seat.qml`) with two people and the real LightDM, logind and VNC in virtual machines on this Mac
   (Docker must run, QEMU installed; a minute and a half, no password; `build` after a change in `packaging/`); `tools/people-test.py` who counts as logged in. Restart or turn off in an app: `restart_pi()` of `apps/common/people.py`, which warns first.
 - `tools/screens-test.py` tests choosing and keeping the arrangement of screens (`apps/common/screens.py`) on this Mac; `ON=docker tools/screens-test.sh [part…]`
   plugs pretend screens in and out of labwc. Docker's default 64 MB of shared memory crashes labwc with several screens; `tools/docker.sh` gives 1 GB.

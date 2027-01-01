@@ -42,10 +42,19 @@ AppWindow {
         ask.ask({ title: n === 1 ? qsTr("Delete this?") : qsTr("Delete these %1?").arg(n), text: qsTr("It goes to the Wastebasket, so you can get it back."), button: qsTr("Delete"), done: () => photos.trash(i) });
     }
 
+    function undoTrash() {
+        photos.undoTrash();
+        if (viewer.open) viewer.forceActiveFocus(); else grid.forceActiveFocus();
+    }
+    // Ctrl+Z, from wherever in the window; a text field keeps it for itself
+    function undoKey(e) { if (e.matches(StandardKey.Undo) && photos.canUndo) { undoTrash(); e.accepted = true; } }
+
     Component.onCompleted: { if (firstPhoto >= 0) look(firstPhoto); else grid.forceActiveFocus(); }
     onClosing: close => { if (editing.open && editor.different && !editor.busy) { close.accepted = false; editing.leave(); } }
 
-    Connections { target: photos; function onSaid(t) { toast.say(t); } function onFailed(t) { toast.say(t, true); } function onChanged() { if (win.listing) win.page = photos.page; } }
+    Connections { target: photos; function onSaid(t) { toast.say(t); } function onFailed(t) { toast.say(t, true); } function onChanged() { if (win.listing) win.page = photos.page; }
+        function onDeleted(t, bad, undo) { toast.say(t, bad, undo ? { label: qsTr("Undo"), run: () => win.undoTrash() } : null); }
+    }
     Connections { target: bring; function onSaid(t) { toast.say(t); } function onFailed(t) { toast.say(t, true); } function onDone() { win.choose("all"); } }
     Shortcut { sequence: "Ctrl+F"; enabled: win.listing && !viewer.open; onActivated: field.forceActiveFocus() }
 
@@ -54,6 +63,7 @@ AppWindow {
         anchors.fill: parent
         visible: !viewer.open
         enabled: !ask.visible
+        Keys.onPressed: e => win.undoKey(e)
 
         // ---- the list on the left -------------------------------------------------------
         Flickable {
@@ -190,6 +200,7 @@ AppWindow {
                     TextInput {
                         id: field
                         objectName: "search"
+                        EditMenu { area: search }
                         anchors { left: parent.left; leftMargin: 36; right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
                         font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.ink
                         selectionColor: theme.soft; selectedTextColor: theme.ink
@@ -213,6 +224,7 @@ AppWindow {
                     anchors { fill: parent; bottomMargin: chosenBar.visible ? chosenBar.height + 10 : 0 }
                     visible: win.listing && photos.count > 0
                     onOpened: i => win.look(i)
+                    onMenu: (i, at, x, y, keys) => photoMenu.show(i, at, x, y, false, keys)
                 }
                 ImportPage { anchors { fill: parent; rightMargin: 16 } visible: win.page === "import" }
                 FoldersPage { anchors { fill: parent; rightMargin: 16 } visible: win.page === "folders" }
@@ -269,7 +281,7 @@ AppWindow {
                         RoundBtn { objectName: "chosenFavourite"; visible: win.page !== "outside"; label: qsTr("Favourite"); icon: win.icons.heart; onClicked: photos.favourite(-1) }
                         RoundBtn { id: many; objectName: "chosenAlbum"; visible: win.page !== "outside"; label: qsTr("Add to an album"); icon: win.icons.album; onClicked: albumMenu.openFor(-1, many) }
                         SmallBtn { objectName: "takeOut"; visible: win.album !== null; anchors.verticalCenter: parent.verticalCenter; label: qsTr("Take out of the album"); onClicked: photos.takeOut(-1) }
-                        RoundBtn { objectName: "chosenTrash"; label: qsTr("Delete"); icon: win.icons.trash; onClicked: win.askTrash(-1) }
+                        SmallBtn { objectName: "chosenTrash"; warn: true; anchors.verticalCenter: parent.verticalCenter; label: qsTr("Delete"); onClicked: win.askTrash(-1) }
                         RoundBtn { objectName: "chooseNone"; label: qsTr("Choose none"); icon: win.icons.close; onClicked: photos.chooseNone() }
                     }
                 }
@@ -283,6 +295,7 @@ AppWindow {
         anchors { fill: parent; margins: whole ? 0 : 18; topMargin: whole ? 0 : 8 }
         visible: open && !editing.open
         enabled: !ask.visible
+        onMenu: (at, x, y, keys) => photoMenu.show(viewer.index, at, x, y, true, keys)
         onClosed: was => {
             if (win.visibility === Window.FullScreen) win.wholeScreen();
             grid.current = Math.max(0, photos.indexOf(was));
@@ -297,6 +310,11 @@ AppWindow {
         onClosed: path => { const i = photos.indexOf(path); if (i >= 0) { viewer.show(i); viewer.reload(); } viewer.forceActiveFocus(); }
     }
     AlbumMenu { id: albumMenu }
+    PhotoMenu {
+        id: photoMenu
+        onOpenPhoto: i => win.look(i)
+        onAlbum: (i, at) => albumMenu.openAt(i, at)
+    }
     Ask { id: ask; objectName: "ask"; anchors.fill: parent }
     Toast { id: toast; anchors.bottomMargin: viewer.open || chosenBar.visible ? 100 : 32 }
 }

@@ -89,12 +89,28 @@ Vaihtuiko salasana? Napsauta **Uusi salasana…**. Tilin poistaminen poistaa sen
 
 Microsoft (Outlook, Hotmail) ei ole mukana: Microsoft vaatii kirjautumisen, jota Sähköpostissa ei ole. Lue se posti selaimessa. Tilin yhteystietoja ja tiedostoja ei käytetä.
 
+## Sähköposti: lukemattomat viestit ja asetukset
+**Vielä lukematon** viesti on lihavoitu, ja sen edessä on värillinen viiva. Viesti lasketaan luetuksi, kun avaat sen. Jos haluat jättää sen myöhemmäksi, napsauta sitä hiiren oikealla painikkeella ja valitse **Merkitse lukemattomaksi**.
+
+Asetukset ovat itse Sähköpostissa: napsauta painiketta, jossa on kolme viivaa, ja sitten **Asetukset**.
+
+- **Valitse automaattisesti seuraava viesti** on täällä pois päältä. Kun se on päällä, Sähköposti avaa uusimman viestin itsestään, ja se lasketaan silloin luetuksi.
+- **Näytä keskustelun esikatselu** näyttää luettelossa jokaisen viestin ensimmäiset sanat.
+- **Tarkkaile uusia viestejä suljettuna** kertoo uusista viesteistä myös silloin, kun ikkuna on kiinni. Sähköposti jää silloin käyntiin ja käyttää hieman muistia.
+- **Tilit** samassa valikossa sisältää allekirjoituksesi ja sen, paljonko vanhaa postia ladataan.
+
+**Eivätkö viestin kuvat näy?** Se on tarkoituksellista: kun ne ladataan, lähettäjä saa tietää, että luet viestin. Napsauta **Näytä**, jos luotat lähettäjään.
+
 ## Pääsy ulkoa
 <!-- pages: access -->
 - **SSH** ja **VNC**: käytä Pi:tä toiselta tietokoneelta, päätteessä tai koko työpöydällä.
 - **Jaa kansioita**: avaa kansio Macilla tai PC:llä. Valitse ensin **Jakosalasana** (muu kuin kirjautumissalasana), sitten **Valitse kansio…** ja saavatko muut vain lukea vai myös muuttaa.
 
 Macissa Pi näkyy Finderin *Verkossa*; Windowsissa kirjoita Resurssienhallinnan osoiteriville `\\` ja Pi:n nimi.
+
+**Eikö VNC enää yhdistä, tai sanooko VNC-sovellus, että tämä on toinen Pi?** Sovellus voi yhä muistaa Pi:n ajalta ennen uutta asennusta tai uutta nimeä. Poista Pi sovelluksen luettelosta ja yhdistä nimeen, joka on sivulla **Verkko**. Jos et ole muuttanut mitään, älä hyväksy varoitusta.
+
+**Kopioiminen ja liittäminen VNC:n kautta** toimii molempiin suuntiin, jos VNC-sovelluksesi jakaa leikepöytänsä. Jos mitään ei tule perille, etsi sovelluksen asetuksista *leikepöytä* tai *clipboard*. Jotkin vanhemmat sovellukset välittävät vain länsieurooppalaisia kirjaimia, eivät emojeja.
 
 ![Etäkäyttö-sivu](images/access.png)
 
@@ -124,6 +140,8 @@ Säädä osoittimen ja kaksoisnapsautuksen nopeus, luonnollinen vieritys (kuin p
 
 Näppäimistön **kirkkaus-, ääni- ja medianäppäimet** toimivat itsestään ja näyttävät hetken muutoksen. Medianäppäimet ohjaavat soivaa, kuten Musiikkia tai selaimen videota. Lentotilanäppäin kytkee Wi-Fin ja Bluetoothin pois ja päälle.
 
+**Kopioiminen ja liittäminen** toimii kaikkialla samalla tavalla: valitse tekstiä ja paina **Ctrl+C** kopioidaksesi, **Ctrl+X** leikataksesi ja **Ctrl+V** liittääksesi, tai avaa valikko hiiren oikealla painikkeella (näppäimistöllä: valikkonäppäin tai Vaihto+F10). Päätteessä näppäimet ovat **Ctrl+Vaihto+C** ja **Ctrl+Vaihto+V**. Kopioimasi säilyy, kun suljet ohjelman, josta se on peräisin, kunnes kopioit jotain muuta tai kirjaudut ulos. Salasanaa ei voi kopioida kentästään, eikä salasanojen hallintaohjelman kopioimaa säilytetä.
+
 ## Pikanäppäimet
 <!-- pages: shortcuts -->
 Sivulla *Hiiri ja näppäimistö*.
@@ -140,7 +158,7 @@ Ei luettelossa? Tarkista, että tulostin on päällä ja liitetty USB:llä tai s
 
 ## Oletussovellukset
 <!-- pages: defaults -->
-Valitse sovellus verkkosivuille, sähköpostille, musiikille, videoille, kuville ja tekstille. **Yksi tiedostotyyppi** -kohdassa valitset muun tietylle tyypille.
+Valitse sovellus verkkosivuille, sähköpostille, musiikille, videoille, kuville ja tekstille. **Yksi tiedostotyyppi** -kohdassa valitset muun tietylle tyypille. RTF-tiedostot avautuvat LibreOffice Writerissa, jos se on asennettu, ja muuten sovelluksessa **Tekstieditori**.
 
 Sen alla valitset, mitä tapahtuu, kun liität aseman: ilmoitus, avaaminen Tiedostoissa tai ei mitään. Itse asemat löydät **Asemat**-sovelluksesta: avaaminen, irrottaminen, nimeäminen ja alustaminen.
 
@@ -149,6 +167,7 @@ Sen alla valitset, mitä tapahtuu, kun liität aseman: ilmoitus, avaaminen Tiedo
 - **Älä häiritse**: ei ponnahduksia eikä ääntä. Viestit odottavat oikean yläkulman pikapaneelissa.
 - **Näytä lukitusnäytöllä**: näytön näkevä lukee sovelluksen ja otsikon.
 - **Sovellukset**: poista sovelluksen ilmoitukset käytöstä. Sovellus näkyy täällä ensimmäisen ilmoituksensa jälkeen.
+- **Numerot Dockissa**: kuvake näyttää sovelluksen uusien ilmoitusten määrän, kunnes avaat sovelluksen tai pikapaneelin. Sähköposti näyttää lukemattomat viestit sellaisina kuin se ne viimeksi näki. Numeroita ei ole, kun *Älä häiritse* on päällä, eikä täällä pois käytöstä otetulla sovelluksella.
 
 ## Henkilöt
 <!-- pages: users -->

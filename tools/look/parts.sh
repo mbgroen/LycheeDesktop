@@ -90,6 +90,9 @@ remove|de-remove|de-remove-small-big) reading; start; set_ $part users-remove; s
 others|others-dark|others-hc|de-others-small-big)     # someone else is still logged in: the warnings before turning off
   reading; export LYCHEE_OTHERS="Bob Jansen"; case $part in *dark) echo dark > $HOME/.config/lychee/mode ;; esac; start; ipc power button; sleep 2; grab $part-window; key Escape; sleep 1
   sed -i 's|property string confirm: ""|property string confirm: "poweroff"|' $code/shell/QuickPower.qml; sleep 4; ipc quickpanel open; sleep 2; ipc quickpanel page power; sleep 2; grab $part-quick; stop ;;
+installing|installing-dark|installing-hc|de-installing-small-big)     # Market is installing software: the warnings before turning off
+  reading; case $part in *dark) echo dark > $HOME/.config/lychee/mode ;; esac; python3 -B $there/installing.py $code & i=$!; start; ipc power button; sleep 3; grab $part-window; key Escape; sleep 1
+  sed -i 's|property string confirm: ""|property string confirm: "poweroff"|' $code/shell/QuickPower.qml; sleep 4; ipc quickpanel open; sleep 2; ipc quickpanel page power; sleep 3; grab $part-quick; kill $i; stop ;;
 lock|lock-dark|lock-small|lock-big|lock-hc|de-lock|de-lock-small|de-lock-small-big) reading; echo '{"blank":0}' > $HOME/.config/lychee/lock.json; echo '{"lockScreen":true}' > $HOME/.config/lychee/notifications.json
   case $part in *dark) echo dark > $HOME/.config/lychee/mode ;; esac
   # with the button Switch person, but not in the dark one: there is only one person there

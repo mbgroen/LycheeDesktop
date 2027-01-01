@@ -3,7 +3,8 @@
 # importing, the window, 6000 photos. The parts run at the same time, under a minute. Pictures go to shots/photos-*.png.
 #
 #   tools/photos-test.sh                 all parts (ON=docker: in the container on this Mac)
-#   tools/photos-test.sh editor de       only these: editing finding bringing (without a window) window editor import open
+#   tools/photos-test.sh editor de       only these: editing finding bringing (without a window) window deleting
+#                                        editor import open
 #                                        empty many dark hc largest small, or a language
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
@@ -15,7 +16,7 @@ rm -f "$REPO_DIR"/shots/photos-*.png
 code=0
 pi "bash -s" "$there" "$@" <<'REMOTE' || code=$?
 export there=$1 LYCHEE_TEST=1 LANG=en_GB.UTF-8; shift
-[ $# -gt 0 ] || set -- editing finding bringing window editor import open empty many dark hc largest small nl de
+[ $# -gt 0 ] || set -- editing finding bringing window deleting editor import open empty many dark hc largest small nl de
 unset DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY DISPLAY
 mkdir $there/out
 . $there/photos/env.sh

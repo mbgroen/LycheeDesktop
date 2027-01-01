@@ -80,5 +80,9 @@
   "There are errors on it, so its size was not changed. Check the drive first.": "Üzerinde hatalar var, bu yüzden boyutu değiştirilmedi. Önce sürücüyü denetleyin.",
   "Its files do not fit in that size. Nothing was changed.": "Dosyalar bu boyuta sığmıyor. Hiçbir şey değiştirilmedi.",
   "This drive cannot have more than four partitions.": "Bu sürücüde dörtten fazla bölüm olamaz.",
-  "The Pi does not find the drive. Take the plug out and put it in again.": "Pi sürücüyü bulamıyor. Fişi çekip yeniden takın."
+  "The Pi does not find the drive. Take the plug out and put it in again.": "Pi sürücüyü bulamıyor. Fişi çekip yeniden takın.",
+  "Cut": "Kes",
+  "Copy": "Kopyala",
+  "Paste": "Yapıştır",
+  "Select all": "Tümünü seç"
 }

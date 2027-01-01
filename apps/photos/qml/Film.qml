@@ -6,6 +6,7 @@ import "../../common/qml"
 Item {
     id: root
     property url source
+    signal menu(Item at, real x, real y)    // right-click or long press on the video
     readonly property bool playing: player.playbackState === MediaPlayer.PlayingState
     function toggle() { if (playing) player.pause(); else player.play(); }
     function clock(ms) {
@@ -25,7 +26,14 @@ Item {
     Component.onDestruction: player.stop()
 
     VideoOutput { id: out; anchors { fill: parent; bottomMargin: controls.height + 8 } fillMode: VideoOutput.PreserveAspectFit }
-    MouseArea { anchors.fill: out; onClicked: root.toggle(); onDoubleClicked: win.wholeScreen() }
+    MouseArea {
+        objectName: "filmArea"
+        anchors.fill: out
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        onClicked: e => { if (e.button === Qt.RightButton) root.menu(this, e.x, e.y); else root.toggle(); }
+        onPressAndHold: e => root.menu(this, e.x, e.y)
+        onDoubleClicked: e => { if (e.button === Qt.LeftButton) win.wholeScreen(); }
+    }
     Text {
         id: problem
         visible: false

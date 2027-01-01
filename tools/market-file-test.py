@@ -7,6 +7,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+import guard  # noqa: E402 (tools/market-safe)
+
+guard.only_container()
 HELPER = "/usr/libexec/lychee/lychee-packages"
 PASSWORD = "only-in-this-container"
 bad = 0

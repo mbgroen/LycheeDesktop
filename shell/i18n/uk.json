@@ -290,5 +290,14 @@
   "Programs that are open there will be closed.": "Відкриті там програми буде закрито.",
   "ai assistant chat ask question help claude chatgpt goose agent": "ші ai штучний інтелект помічник чат запитання допомога claude chatgpt goose агент",
   "Photos": "Фото",
-  "photos pictures images album library gallery edit crop import viewer": "фото фотографії зображення світлини альбом медіатека галерея змінити обрізати імпорт"
+  "photos pictures images album library gallery edit crop import viewer": "фото фотографії зображення світлини альбом медіатека галерея змінити обрізати імпорт",
+  "Cut": "Вирізати",
+  "Paste": "Вставити",
+  "Select all": "Вибрати все",
+  "1 unread mail": [
+    "%1 непрочитаний лист",
+    "%1 непрочитані листи",
+    "%1 непрочитаних листів"
+  ],
+  "That is finished first. What waits after it is left out.": "Спершу це буде закінчено. Те, що чекає далі, буде пропущено."
 }

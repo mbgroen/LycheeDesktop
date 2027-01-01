@@ -1,0 +1,10 @@
+/* Lychee Desktop: Mail with high contrast. Mail (libhandy) then always takes GNOME's own theme for it, not ours. So
+   lychee-theme puts this in ~/.config/gtk-3.0/gtk.css, which every theme leaves alone, and takes it away again.
+   Only colours that every theme has. */
+row.conversation-list.unread { box-shadow: inset 6px 0 @theme_fg_color; }
+row.conversation-list.unread:selected { box-shadow: inset 6px 0 @theme_selected_fg_color; }
+row.conversation-list.unread .participants, row.conversation-list.unread .subject { font-family: "Inter SemiBold", "Inter", sans-serif; }
+row.conversation-list .tertiary { opacity: 1; }
+row.conversation-list .count-badge { background: @theme_fg_color; box-shadow: none; color: @theme_base_color; }
+infobar label:backdrop { color: @theme_fg_color; }
+.geary-headers .dim-label { opacity: 1; color: @theme_fg_color; }

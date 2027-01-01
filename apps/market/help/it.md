@@ -10,6 +10,8 @@ Clicca un'app per leggerne, poi **Installa**. **Apri** avvia un'app installata. 
 
 In cima ai **Consigliati** c’è l’**App della settimana**: ogni settimana una diversa. Con il pulsante su una scheda installi o apri subito un’app.
 
+Puoi scegliere subito l’app successiva: il Negozio fa tutto una cosa alla volta. Un’app che deve ancora aspettare il suo turno mostra **In attesa**; fai clic lì per toglierla. La riga in basso dice che cosa è in corso e quante aspettano; un clic apre l’elenco, in cima a **Installate**. Puoi chiudere il Negozio: il lavoro continua e arriva una notifica quando tutto è finito. Se una non riesce, le altre continuano e il motivo è indicato accanto a quell’app. Anche rimozioni e aggiornamenti vanno in coda; un pacchetto da un file chiede la tua password e può iniziare quando la coda è finita.
+
 ## Rimuovere un'app
 <!-- pages: installed lychee -->
 In **Installate** ci sono le app aggiunte con il Negozio, anche quelle da un file. Aprine una, clicca **Rimuovi**, poi **Rimuovere davvero?** per confermare. Ognuna indica da dove viene: una fonte di software, come Debian o Raspberry Pi, o un file.
@@ -25,6 +27,25 @@ Il Negozio mostra prima che cosa contiene: il nome, la versione, l’autore e ch
 - Un pacchetto può cambiare tutto sul tuo Pi, e né Debian né Lychee l’hanno controllato. Installa solo pacchetti di autori di cui ti fidi.
 - Su un sito web scegli il file per **arm64**. Un file per **amd64** è per un normale PC.
 - Per rimuoverlo: aprilo in **Installate**, o scegli di nuovo il file. Anche un pacchetto che non è nel menu si trova lì, con il suo nome.
+
+## App di Flathub
+<!-- pages: flathub -->
+**Flathub** è una grande raccolta di app, molte direttamente dai produttori e più nuove di quelle di Debian. Attiva **Mostra le app di Flathub** per vederle tra le altre, con *Flathub* e la loro dimensione sulla scheda. Finché non lo fai e non ne installi una, non si scarica nulla.
+
+- La prima app porta anche parti che le app di Flathub condividono, spesso 1 GB. Il Negozio dice prima quanto è e se c’è spazio.
+- Apri un’app per vedere se Flathub ha verificato chi l’ha fatta e che cosa può usare, come i tuoi file o Internet.
+- Le app sono solo per te, non per le altre persone su questo Pi, e non chiedono la password.
+- Se ne rimuovi una, le sue impostazioni restano, a meno che tu scelga diversamente. Anche le parti condivise che nessun’altra app usa si possono togliere.
+
+## Stampare in 3D con OrcaSlicer
+**OrcaSlicer** trasforma un modello 3D in un file che la tua stampante capisce. È tra le app consigliate e viene da Flathub. I nomi dei pulsanti qui sono in inglese.
+
+1. La prima volta chiede qualcosa sui certificati SSL: scegli **Yes**. Poi scegli la regione, la stampante (per esempio *Bambu Lab P2S*) e il filamento. Il *Bambu Network plug-in* non serve.
+2. In File, fai doppio clic su un file STL, 3MF o STEP e clicca **Slice plate**.
+3. Clicca la freccia accanto a **Print plate**, scegli **Export plate sliced file** e clicca il pulsante. Salva il file su una chiavetta USB. Inseriscila nella stampante e scegli il file sul suo schermo.
+
+- Una stampante di Bambu Lab legge chiavette FAT32 o exFAT. Con l’app Unità puoi formattarne una così.
+- Inviare direttamente da un Pi a una stampante di Bambu Lab non si può: Bambu Lab richiede Bambu Connect, che per Linux non c’è ancora (gennaio 2027). Usa la chiavetta, o apri il file su un computer con Bambu Studio.
 
 ## Aggiornamenti
 <!-- pages: updates -->

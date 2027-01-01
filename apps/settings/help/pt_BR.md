@@ -89,12 +89,28 @@ Mudou a senha? Clique em **Nova senha…**. Remover uma conta a tira deste Pi; s
 
 A Microsoft (Outlook, Hotmail) não está: ela pede um login que o E-mail não tem. Leia esses e-mails no navegador. Os contatos e arquivos de uma conta não são usados.
 
+## E-mail: mensagens não lidas e configurações
+**Ainda não lida** é uma mensagem em negrito com uma linha colorida na frente. Uma mensagem conta como lida assim que você a abre. Para deixá-la para depois, clique nela com o botão direito e escolha **Marcar como não lida**.
+
+As configurações ficam no próprio E-mail: clique no botão das três linhas e depois em **Preferências**.
+
+- **Selecionar automaticamente a próxima mensagem** está desligado aqui. Se estiver ligado, o E-mail abre sozinho a mensagem mais recente, que então conta como lida.
+- **Exibir visualização de conversa** mostra as primeiras palavras de cada mensagem na lista.
+- **Monitorar por um novo e-mail quando fechado** avisa de mensagens novas também com a janela fechada. O E-mail continua então funcionando e usa um pouco de memória.
+- **Contas**, no mesmo menu, tem sua assinatura e quanto e-mail antigo é baixado.
+
+**As imagens de uma mensagem não aparecem?** É de propósito: ao carregá-las, o remetente fica sabendo que você lê a mensagem. Clique em **Mostrar** se confia no remetente.
+
 ## Acesso de fora
 <!-- pages: access -->
 - **SSH** e **VNC**: usar este Pi a partir de outro computador, com terminal ou com todo a área de trabalho.
 - **Compartilhar pastas**: abrir uma pasta deste Pi num Mac ou PC. Escolha primeiro uma **Senha de compartilha** (diferente da de sessão), depois **Escolher uma pasta…** e se os outros só podem ver ou também alterar arquivos.
 
 Num Mac o Pi aparece no Finder em *Rede*; no Windows escreva `\\` e o nome do Pi na barra de endereços do Explorador.
+
+**O VNC não conecta mais, ou seu app de VNC diz que é outro Pi?** O app pode ainda se lembrar do Pi de antes de uma nova instalação ou de um novo nome. Remova o Pi da lista do app e conecte-se ao nome da página **Rede**. Se você não mudou nada, não aceite o aviso.
+
+**Copiar e colar por VNC** funciona nos dois sentidos, se o seu aplicativo de VNC compartilhar a área de transferência. Se não chegar nada, procure *área de transferência* ou *clipboard* nas configurações desse aplicativo. Alguns aplicativos mais antigos só passam letras da Europa Ocidental, e nenhum emoji.
 
 ![A página Acesso remoto](images/access.png)
 
@@ -124,6 +140,8 @@ Se houver **touchpad**, tem velocidade e rolagem próprias: tocar para clicar (d
 
 **As teclas de brilho, som e multimídia** de um teclado funcionam sozinhas e mostram o que mudou. As multimídia controlam o que toca, como a Música ou um vídeo no navegador. A tecla de modo de voo desliga e liga o Wi-Fi e o Bluetooth.
 
+**Copiar e colar** funciona do mesmo jeito em todo lugar: selecione o texto e pressione **Ctrl+C** para copiar, **Ctrl+X** para recortar e **Ctrl+V** para colar, ou clique com o botão direito para abrir um menu (com o teclado: a tecla Menu ou Shift+F10). No terminal é **Ctrl+Shift+C** e **Ctrl+Shift+V**. O que você copiou continua lá quando você fecha o programa de origem, até copiar outra coisa ou encerrar a sessão. Uma senha não pode ser copiada do seu campo, e o que um gerenciador de senhas copia não é guardado.
+
 ## Atalhos de teclado
 <!-- pages: shortcuts -->
 Na página *Mouse e teclado*.
@@ -140,7 +158,7 @@ Não está na lista? Verifique se está ligada, por USB ou na mesma rede do Pi.
 
 ## Apps padrão
 <!-- pages: defaults -->
-Escolha que app abre páginas web, e-mail, música, vídeo, imagens e texto. Em **Um tipo de arquivo** pode escolher outra app para um género de arquivo.
+Escolha que app abre páginas web, e-mail, música, vídeo, imagens e texto. Em **Um tipo de arquivo** pode escolher outra app para um género de arquivo. Arquivos RTF abrem no LibreOffice Writer se ele estiver instalado, e senão em **Editor de texto**.
 
 Abaixo você escolhe o que acontece ao conectar uma unidade: uma notificação, abri-la em Arquivos ou nada. As próprias unidades estão no app **Unidades**: abrir, ejetar, renomear e formatar.
 
@@ -149,6 +167,7 @@ Abaixo você escolhe o que acontece ao conectar uma unidade: uma notificação, 
 - **Não incomodar**: sem janelas emergentes nem som. As mensagens esperam no painel rápido em cima à direita.
 - **Mostrar na tela de bloqueio**: quem vir a tela pode ler a app e o título.
 - **Apps**: desligue as notificações de uma app. Aparece aqui após a primeira notificação.
+- **Números na Dock**: um ícone mostra quantas notificações novas a app tem, até você abrir a app ou o painel rápido. O E-mail mostra os e-mails não lidos, como os viu da última vez. Não há números com *Não incomodar*, nem para uma app desligada aqui.
 
 ## Pessoas
 <!-- pages: users -->

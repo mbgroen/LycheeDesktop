@@ -31,6 +31,7 @@ Rectangle {
 
     component Label: Text { font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted }
     component Field: TextField {
+        EditMenu {}
         height: theme.heightControl; color: theme.ink
         font.family: "Inter"; font.pixelSize: theme.textBody
         background: Rectangle { radius: theme.radiusControl; color: theme.card; border.color: parent.activeFocus ? theme.accent : theme.line }

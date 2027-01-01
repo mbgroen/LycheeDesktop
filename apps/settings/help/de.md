@@ -89,12 +89,28 @@ Passwort geändert? Klicken Sie auf **Neues Passwort…**. Ein Konto zu entferne
 
 Microsoft (Outlook, Hotmail) ist nicht dabei: Microsoft verlangt eine Anmeldung, die Mail nicht hat. Lesen Sie diese Mail im Browser. Kontakte und Dateien eines Kontos werden nicht verwendet.
 
+## Mail: ungelesene Mails und Einstellungen
+**Noch nicht gelesen** ist eine Mail in fetter Schrift mit einem farbigen Strich davor. Eine Mail gilt als gelesen, sobald Sie sie öffnen. Um sie für später aufzuheben, klicken Sie mit der rechten Maustaste darauf und wählen **Als ungelesen markieren**.
+
+Die Einstellungen sind in Mail selbst: Klicken Sie auf den Knopf mit den drei Strichen und dann auf **Einstellungen**.
+
+- **Automatisch die nächste Nachricht wählen** ist hier aus. Ist es an, öffnet Mail die neueste Mail von selbst, und die gilt dann als gelesen.
+- **Konversationsvorschau anzeigen** zeigt in der Liste die ersten Wörter jeder Mail.
+- **Im geschlossenen Zustand auf neue E-Mails prüfen** meldet neue Mails auch bei geschlossenem Fenster. Mail läuft dann weiter und braucht etwas Speicher.
+- **Konten**, im selben Menü, enthält Ihre Signatur und wie viel alte Mail heruntergeladen wird.
+
+**Werden die Bilder in einer Mail nicht gezeigt?** Das ist Absicht: Beim Laden erfährt der Absender, dass Sie die Mail lesen. Klicken Sie auf **Anzeigen**, wenn Sie dem Absender vertrauen.
+
 ## Zugriff von außen
 <!-- pages: access -->
 - **SSH** und **VNC**: diesen Pi von einem anderen Computer aus benutzen, mit Terminal oder dem ganzen Desktop.
 - **Ordner freigeben**: einen Ordner dieses Pi auf einem Mac oder PC öffnen. Wählen Sie zuerst ein **Freigabepasswort** (ein anderes als Ihr Anmeldepasswort), dann **Ordner wählen…** und ob andere nur ansehen oder auch Dateien ändern dürfen.
 
 Auf einem Mac erscheint der Pi im Finder unter *Netzwerk*; unter Windows geben Sie `\\` und den Namen des Pi in die Adressleiste des Explorers ein.
+
+**Verbindet VNC nicht mehr, oder meldet Ihre VNC-App einen anderen Pi?** Die App erinnert sich vielleicht noch an den Pi vor einer Neuinstallation oder einem neuen Namen. Entfernen Sie den Pi dort aus der Liste und verbinden Sie sich mit dem Namen auf der Seite **Netzwerk**. Haben Sie nichts geändert, nehmen Sie die Warnung nicht an.
+
+**Kopieren und Einfügen über VNC** geht in beide Richtungen, wenn Ihre VNC-App ihre Zwischenablage teilt. Kommt nichts an, suchen Sie in den Einstellungen dieser App nach *Zwischenablage* oder *clipboard*. Manche älteren Apps geben nur westeuropäische Buchstaben weiter und keine Emojis.
 
 ![Die Seite Fernzugriff](images/access.png)
 
@@ -124,6 +140,8 @@ Gibt es ein **Touchpad**, hat es eigenes Tempo und Scrollen: Tippen zum Klicken 
 
 **Tasten für Helligkeit, Ton und Medien** an der Tastatur funktionieren von selbst und zeigen kurz, was sich geändert hat. Die Medientasten steuern, was gerade läuft, etwa Musik oder ein Video im Browser. Die Flugmodus-Taste schaltet WLAN und Bluetooth aus und wieder ein.
 
+**Kopieren und Einfügen** geht überall gleich: Text auswählen und **Strg+C** zum Kopieren, **Strg+X** zum Ausschneiden und **Strg+V** zum Einfügen drücken, oder mit der rechten Maustaste ein Menü öffnen (mit der Tastatur: die Menütaste oder Umschalt+F10). Im Terminal sind es **Strg+Umschalt+C** und **Strg+Umschalt+V**. Was Sie kopiert haben, bleibt erhalten, wenn Sie das Programm schließen, aus dem es stammt, bis Sie etwas anderes kopieren oder sich abmelden. Ein Passwort lässt sich nicht aus seinem Feld kopieren, und was ein Passwortmanager kopiert, wird nicht aufbewahrt.
+
 ## Tastenkürzel
 <!-- pages: shortcuts -->
 Auf der Seite *Maus und Tastatur*.
@@ -140,7 +158,7 @@ Nicht in der Liste? Ist der Drucker eingeschaltet und per USB oder im selben Net
 
 ## Standard-Apps
 <!-- pages: defaults -->
-Wählen Sie, welche App Webseiten, Mail, Musik, Video, Bilder und Text öffnet. Unter **Ein Dateityp** wählen Sie für eine Dateiart eine andere App.
+Wählen Sie, welche App Webseiten, Mail, Musik, Video, Bilder und Text öffnet. Unter **Ein Dateityp** wählen Sie für eine Dateiart eine andere App. RTF-Dateien öffnen sich in LibreOffice Writer, wenn es installiert ist, sonst in **Texteditor**.
 
 Darunter wählen Sie, was beim Anschließen eines Laufwerks passiert: eine Benachrichtigung, in „Dateien“ öffnen oder nichts. Die Laufwerke selbst finden Sie in der App **Laufwerke**: öffnen, auswerfen, umbenennen und formatieren.
 
@@ -149,6 +167,7 @@ Darunter wählen Sie, was beim Anschließen eines Laufwerks passiert: eine Benac
 - **Nicht stören**: keine Einblendungen und kein Ton. Meldungen warten in den Schnelleinstellungen oben rechts.
 - **Auf dem Sperrbildschirm zeigen**: Dann kann jeder, der den Bildschirm sieht, App und Titel lesen.
 - **Apps**: Die Mitteilungen einer App ausschalten. Eine App erscheint hier nach ihrer ersten Mitteilung.
+- **Zahlen im Dock**: Ein Symbol zeigt, wie viele neue Mitteilungen die App hat, bis Sie die App oder die Schnelleinstellungen öffnen. Mail zeigt die ungelesenen E-Mails, so wie Mail sie zuletzt gesehen hat. Bei *Nicht stören* und für eine App, die hier ausgeschaltet ist, gibt es keine Zahlen.
 
 ## Personen
 <!-- pages: users -->

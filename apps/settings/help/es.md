@@ -89,12 +89,28 @@ La contraseña se prueba primero, y solo por una conexión segura. Está en el l
 
 Microsoft (Outlook, Hotmail) no está: Microsoft pide un inicio de sesión que Correo no tiene. Lee ese correo en el navegador. Los contactos y archivos de una cuenta no se usan.
 
+## Correo: mensajes sin leer y ajustes
+**Sin leer** es un mensaje en negrita con una línea de color delante. Un mensaje cuenta como leído en cuanto lo abres. Para dejarlo para luego, haz clic en él con el botón derecho y elige **Marcar como no leído**.
+
+Los ajustes están en el propio Correo: haz clic en el botón de las tres líneas y luego en **Preferencias**.
+
+- **Seleccionar el siguiente mensaje automáticamente** está desactivado aquí. Si está activado, Correo abre solo el mensaje más nuevo, y ese cuenta entonces como leído.
+- **Mostrar la vista previa de la conversación** enseña las primeras palabras de cada mensaje en la lista.
+- **Revisar si hay mensajes nuevos al cerrar** te avisa de correo nuevo también con la ventana cerrada. Correo sigue entonces en marcha y usa algo de memoria.
+- **Cuentas**, en el mismo menú, tiene tu firma y cuánto correo antiguo se descarga.
+
+**¿No se ven las imágenes de un mensaje?** Es a propósito: al cargarlas, el remitente sabe que lees el mensaje. Haz clic en **Mostrar** si confías en el remitente.
+
 ## Acceso desde fuera
 <!-- pages: access -->
 - **SSH** y **VNC**: usar esta Pi desde otro ordenador, con terminal o con todo el escritorio.
 - **Compartir carpetas**: abrir una carpeta de esta Pi en un Mac o PC. Elige primero una **Contraseña para compartir** (distinta de la de inicio de sesión), luego **Elegir carpeta…** y si los demás solo pueden ver o también cambiar archivos.
 
 En un Mac la Pi aparece en el Finder, en *Red*; en Windows escribe `\\` y el nombre de la Pi en la barra de direcciones del Explorador.
+
+**¿VNC ya no se conecta, o tu app de VNC dice que es otra Pi?** Puede que esa app aún recuerde la Pi de antes de reinstalar o de cambiar el nombre. Quita allí la Pi de la lista y conéctate al nombre de la página **Red**. Si no has cambiado nada, no aceptes el aviso.
+
+**Copiar y pegar por VNC** funciona en los dos sentidos si tu aplicación de VNC comparte su portapapeles. Si no llega nada, busca *portapapeles* o *clipboard* en los ajustes de esa aplicación. Algunas aplicaciones antiguas solo pasan letras de Europa occidental, y ningún emoji.
 
 ![La página Acceso remoto](images/access.png)
 
@@ -124,6 +140,8 @@ Si hay **touchpad**, tiene su propia velocidad y desplazamiento: tocar para hace
 
 **Las teclas de brillo, sonido y multimedia** de un teclado funcionan solas y muestran brevemente lo que ha cambiado. Las multimedia controlan lo que suena, como Música o un vídeo del navegador. La tecla de modo avión apaga y enciende el Wi-Fi y el Bluetooth.
 
+**Copiar y pegar** funciona igual en todas partes: selecciona texto y pulsa **Ctrl+C** para copiar, **Ctrl+X** para cortar y **Ctrl+V** para pegar, o haz clic derecho para abrir un menú (con el teclado: la tecla Menú o Mayús+F10). En el terminal es **Ctrl+Mayús+C** y **Ctrl+Mayús+V**. Lo que has copiado se conserva al cerrar el programa de origen, hasta que copies otra cosa o cierres la sesión. Una contraseña no se puede copiar de su campo, y lo que copia un gestor de contraseñas no se conserva.
+
 ## Atajos de teclado
 <!-- pages: shortcuts -->
 En la página *Ratón y teclado*.
@@ -140,7 +158,7 @@ Las impresoras de tu red o por USB se encuentran solas. Haz clic en **Añadir im
 
 ## Apps predeterminadas
 <!-- pages: defaults -->
-Elige qué app abre páginas web, correo, música, vídeo, imágenes y texto. En **Un tipo de archivo** puedes elegir otra app para una clase de archivo.
+Elige qué app abre páginas web, correo, música, vídeo, imágenes y texto. En **Un tipo de archivo** puedes elegir otra app para una clase de archivo. Los archivos RTF se abren en LibreOffice Writer si está instalado, y si no en **Editor de texto**.
 
 Debajo eliges qué pasa al conectar una unidad: una notificación, abrirla en Archivos o nada. Las propias unidades están en la app **Unidades**: abrir, expulsar, cambiar el nombre y formatear.
 
@@ -149,6 +167,7 @@ Debajo eliges qué pasa al conectar una unidad: una notificación, abrirla en Ar
 - **No molestar**: sin avisos emergentes ni sonido. Los mensajes esperan en el panel rápido arriba a la derecha.
 - **Mostrar en la pantalla de bloqueo**: quien vea la pantalla puede leer la app y el título.
 - **Apps**: desactiva las notificaciones de una app. Aparece aquí tras su primera notificación.
+- **Números en el Dock**: un icono muestra cuántas notificaciones nuevas tiene su app, hasta que abras la app o el panel rápido. Correo muestra los correos sin leer, según la última vez que los miró. No hay números con *No molestar* ni para una app desactivada aquí.
 
 ## Personas
 <!-- pages: users -->

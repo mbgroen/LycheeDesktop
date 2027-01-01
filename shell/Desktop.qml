@@ -9,7 +9,7 @@ import "desktop-layout.js" as Layout
 // An icon can be dragged to any place; from then on every icon stays where it is,
 // until "Put the icons back in columns" in the right-click menu.
 // A folder opens in Files (Nemo), an app launcher (.desktop) starts its app,
-// another file opens with its default app (xdg-open).
+// another file opens with its default app (Apps.openFile).
 // A single click selects, a double click or Enter opens, Escape deselects,
 // F2 renames, Delete moves to the Wastebasket. A right click opens a menu
 // (new folder or text file; open, rename, Wastebasket). Files can be dragged
@@ -194,7 +194,7 @@ PanelWindow {
         if (entry.kind === "trash") Quickshell.execDetached(["nemo", "trash:///"]);
         else if (entry.kind === "folder") Quickshell.execDetached(["nemo", path]);
         else if (entry.kind === "app") Quickshell.execDetached(["gio", "launch", path]);
-        else Quickshell.execDetached(["xdg-open", path]);
+        else Quickshell.execDetached(Apps.openFile(path));
     }
     function look() { lookSoon.restart(); }
     // A file of the desktop as a file:// link, the way Files and other apps read dragged files
@@ -566,6 +566,7 @@ PanelWindow {
                             // The name is selected without its extension, so typing keeps ".txt".
                             TextInput {
                                 id: nameField
+                                EditMenu {}
                                 visible: item.isRenaming
                                 anchors { fill: parent; leftMargin: 6; rightMargin: 6 }
                                 verticalAlignment: TextInput.AlignVCenter

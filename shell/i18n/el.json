@@ -287,5 +287,13 @@
   "Programs that are open there will be closed.": "Τα ανοιχτά προγράμματα εκεί θα κλείσουν.",
   "ai assistant chat ask question help claude chatgpt goose agent": "τεχνητή νοημοσύνη ai βοηθός συνομιλία ερώτηση βοήθεια claude chatgpt goose",
   "Photos": "Φωτογραφίες",
-  "photos pictures images album library gallery edit crop import viewer": "φωτογραφίες φωτογραφία εικόνες άλμπουμ βιβλιοθήκη συλλογή επεξεργασία περικοπή εισαγωγή"
+  "photos pictures images album library gallery edit crop import viewer": "φωτογραφίες φωτογραφία εικόνες άλμπουμ βιβλιοθήκη συλλογή επεξεργασία περικοπή εισαγωγή",
+  "Cut": "Αποκοπή",
+  "Paste": "Επικόλληση",
+  "Select all": "Επιλογή όλων",
+  "1 unread mail": [
+    "1 μη αναγνωσμένο μήνυμα",
+    "%1 μη αναγνωσμένα μηνύματα"
+  ],
+  "That is finished first. What waits after it is left out.": "Αυτό θα ολοκληρωθεί πρώτα. Ό,τι περιμένει μετά παραλείπεται."
 }

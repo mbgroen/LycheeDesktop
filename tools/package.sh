@@ -4,14 +4,12 @@
 #   tools/package.sh            build
 #   tools/package.sh install    build and install it there
 #
-# The version is packaging/VERSION plus the time (UTC, like the package
-# repository) and the commit; ".modified" when there are uncommitted changes.
+# The version comes from packaging/version.sh, as in the image and the package repository:
+# the same commit gives the same version; ".modified" when there are uncommitted changes.
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 
-base=$(cat "$REPO_DIR/packaging/VERSION")
-version="$base~$(date -u +%Y%m%d%H%M).$(git -C "$REPO_DIR" rev-parse --short HEAD)"
-[ -z "$(git -C "$REPO_DIR" status --porcelain -- shell session themes branding apps packaging)" ] || version="$version.modified"
+version=$(sh "$REPO_DIR/packaging/version.sh")
 
 pi 'rm -rf ~/lychee-build && mkdir -p ~/lychee-build/src ~/lychee-build/out'
 # With tar: a fresh system has no rsync yet

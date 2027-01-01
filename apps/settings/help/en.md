@@ -89,12 +89,28 @@ Changed your password? Click **New password…**. Removing an account takes it o
 
 Microsoft (Outlook, Hotmail) is not there: Microsoft wants a sign-in that Mail does not have. Read that mail in the browser. Contacts and files of an account are not used.
 
+## Mail: unread mail and settings
+**Not read yet** is a mail in bold letters with a coloured line in front. A mail counts as read once you open it. To keep it for later, click it with the right mouse button and choose **Mark as Unread**.
+
+The settings are in Mail itself: click the button with the three lines and then **Preferences**.
+
+- **Automatically select next message** is off here. When it is on, Mail opens the newest mail by itself, and that one then counts as read.
+- **Display conversation preview** shows the first words of every mail in the list.
+- **Watch for new mail when closed** also tells you about new mail when the window is closed. Mail then keeps running and uses some memory.
+- **Accounts**, in the same menu, has your signature and how much old mail is downloaded.
+
+**Are the pictures in a mail not shown?** That is on purpose: loading them tells the sender that you read the mail. Click **Show** if you trust the sender.
+
 ## Access from outside
 <!-- pages: access -->
 - **SSH** and **VNC**: use this Pi from another computer, with a terminal or with the whole desktop.
 - **Share folders**: open a folder of this Pi on a Mac or PC. First choose a **password for sharing** (another one than your login password), then **Choose a folder…** and whether others may only look or also change files.
 
 On a Mac the Pi shows in the Finder under *Network*; on Windows, type `\\` and the name of the Pi in the address bar of Explorer.
+
+**Does VNC no longer connect, or does your VNC app say that this is another Pi?** That app may still remember the Pi from before a new installation or a new name. Remove the Pi from its list and connect to the name on the page **Network**. If you changed nothing, do not accept the warning.
+
+**Copying and pasting over VNC** works both ways, when your VNC app shares its clipboard. If nothing arrives, look for *clipboard* in the settings of that app. Some older apps only pass on Western European letters, and no emoji.
 
 ![The Remote access page](images/access.png)
 
@@ -124,6 +140,8 @@ When there is a **touchpad**, it has its own speed and scrolling: tap to click (
 
 **Keys for brightness, sound and media** on a keyboard work by themselves and show a short picture of what changed. The media keys control what is playing, such as Music or a video in the browser. The flight-mode key turns Wi-Fi and Bluetooth off and on again.
 
+**Copy and paste** works the same everywhere: select text and press **Ctrl+C** to copy, **Ctrl+X** to cut and **Ctrl+V** to paste, or right-click for a menu (with the keyboard: the Menu key or Shift+F10). In the terminal it is **Ctrl+Shift+C** and **Ctrl+Shift+V**. What you copied stays when you close the program it came from, until you copy something else or log out. A password cannot be copied out of its field, and what a password manager copies is not kept.
+
 ## Keyboard shortcuts
 <!-- pages: shortcuts -->
 On the page *Mouse and keyboard*.
@@ -140,7 +158,7 @@ Not in the list? Check that the printer is on, and connected with USB or to the 
 
 ## Default apps
 <!-- pages: defaults -->
-Choose which app opens web pages, mail, music, video, pictures and text. Under **One file type** you can choose another app for one kind of file.
+Choose which app opens web pages, mail, music, video, pictures and text. Under **One file type** you can choose another app for one kind of file. RTF files open in LibreOffice Writer when it is installed, and otherwise in **Text editor**.
 
 Below that you choose what happens **when you plug in a drive**: a notification, opening it in Files, or nothing. The drives themselves are in the app **Drives**: opening, ejecting, renaming and formatting.
 
@@ -149,6 +167,7 @@ Below that you choose what happens **when you plug in a drive**: a notification,
 - **Do not disturb**: no pop-ups and no sound. Messages wait in the quick panel at the top right.
 - **Show on the lock screen**: anyone who sees the screen can then read the app and title.
 - **Apps**: turn off the notifications of one app. An app appears here after its first notification.
+- **Numbers in the Dock**: an icon shows how many new notifications its app has, until you open the app or the quick panel. Mail shows its unread mails, as Mail last saw them. There are no numbers with *Do not disturb*, or for an app that is turned off here.
 
 ## People
 <!-- pages: users -->

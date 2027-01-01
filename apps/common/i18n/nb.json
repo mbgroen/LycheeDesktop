@@ -80,5 +80,9 @@
   "There are errors on it, so its size was not changed. Check the drive first.": "Det er feil på den, så størrelsen ble ikke endret. Kontroller disken først.",
   "Its files do not fit in that size. Nothing was changed.": "Filene får ikke plass i den størrelsen. Ingenting ble endret.",
   "This drive cannot have more than four partitions.": "Denne disken kan ikke ha mer enn fire partisjoner.",
-  "The Pi does not find the drive. Take the plug out and put it in again.": "Pi-en finner ikke disken. Ta ut pluggen og sett den inn igjen."
+  "The Pi does not find the drive. Take the plug out and put it in again.": "Pi-en finner ikke disken. Ta ut pluggen og sett den inn igjen.",
+  "Cut": "Klipp ut",
+  "Copy": "Kopier",
+  "Paste": "Lim inn",
+  "Select all": "Merk alt"
 }

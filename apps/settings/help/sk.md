@@ -89,12 +89,28 @@ Zmenili ste heslo? Kliknite na **Nové heslo…**. Odstránenie účtu ho zruš�
 
 Microsoft (Outlook, Hotmail) tu nie je: Microsoft chce prihlásenie, ktoré Pošta nemá. Túto poštu čítajte v prehliadači. Kontakty a súbory účtu sa nepoužívajú.
 
+## Pošta: neprečítané správy a nastavenia
+**Ešte neprečítaná** správa má tučné písmo a vpredu farebný prúžok. Správa sa počíta ako prečítaná, keď ju otvoríte. Ak si ju chcete nechať na neskôr, kliknite na ňu pravým tlačidlom a zvoľte **Označiť ako neprečítanú**.
+
+Nastavenia sú priamo v Pošte: kliknite na tlačidlo s tromi čiarkami a potom na **Nastavenia**.
+
+- **Automaticky vybrať ďalšiu správu** je tu vypnuté. Keď je zapnuté, Pošta sama otvorí najnovšiu správu a tá sa potom počíta ako prečítaná.
+- **Zobraziť náhľad rozhovoru** ukazuje v zozname prvé slová každej správy.
+- **Sledovať novú poštu, keď je aplikácia zavretá** hlási novú poštu aj pri zavretom okne. Pošta potom beží ďalej a zaberá trochu pamäte.
+- **Účty** v tej istej ponuke obsahujú váš podpis a to, koľko starej pošty sa sťahuje.
+
+**Nezobrazujú sa v správe obrázky?** Je to zámer: ich načítaním sa odosielateľ dozvie, že správu čítate. Ak mu dôverujete, kliknite na **Zobraziť**.
+
 ## Prístup zvonka
 <!-- pages: access -->
 - **SSH** a **VNC**: používajte toto Pi z iného počítača, cez terminál alebo s celou plochou.
 - **Zdieľať priečinky**: otvorte priečinok tohto Pi na Macu alebo PC. Najprv zvoľte **heslo na zdieľanie** (iné ako prihlasovacie), potom **Vybrať priečinok…** a to, či ostatní smú len prezerať, alebo aj meniť súbory.
 
 Na Macu sa Pi ukáže vo Finderi v časti *Sieť*; vo Windows napíšte `\\` a názov Pi do riadka adresy Prieskumníka.
+
+**VNC sa už nepripojí alebo aplikácia VNC hlási iné Pi?** Aplikácia si možno ešte pamätá Pi spred novej inštalácie alebo nového názvu. Odstráňte tam Pi zo zoznamu a pripojte sa k názvu na stránke **Sieť**. Ak ste nič nezmenili, varovanie neprijímajte.
+
+**Kopírovanie a prilepenie cez VNC** funguje oboma smermi, ak vaša aplikácia VNC zdieľa svoju schránku. Ak nič nepríde, hľadajte v nastaveniach tej aplikácie *schránka* alebo *clipboard*. Niektoré staršie aplikácie odovzdávajú len západoeurópske písmená a žiadne emoji.
 
 ![Stránka Vzdialený prístup](images/access.png)
 
@@ -124,6 +140,8 @@ Ak máte **touchpad**, má vlastnú rýchlosť a rolovanie: kliknutie ťuknutím
 
 **Klávesy jasu, zvuku a médií** na klávesnici fungujú samy a krátko ukážu, čo sa zmenilo. Klávesy médií ovládajú to, čo hrá, napríklad Hudbu alebo video v prehliadači. Kláves režimu v lietadle vypne a znova zapne Wi-Fi a Bluetooth.
 
+**Kopírovanie a prilepenie** funguje všade rovnako: vyberte text a stlačte **Ctrl+C** na kopírovanie, **Ctrl+X** na vystrihnutie a **Ctrl+V** na prilepenie, alebo kliknite pravým tlačidlom a otvorí sa ponuka (na klávesnici: kláves Menu alebo Shift+F10). V termináli je to **Ctrl+Shift+C** a **Ctrl+Shift+V**. Čo ste skopírovali, zostane aj po zatvorení programu, z ktorého to pochádza, kým neskopírujete niečo iné alebo sa neodhlásite. Heslo sa z jeho poľa nedá skopírovať a to, čo kopíruje správca hesiel, sa neuchováva.
+
 ## Klávesové skratky
 <!-- pages: shortcuts -->
 Na stránke *Myš a klávesnica*.
@@ -140,7 +158,7 @@ Nie je v zozname? Skontrolujte, či je zapnutá a pripojená cez USB alebo v tej
 
 ## Predvolené aplikácie
 <!-- pages: defaults -->
-Vyberte, ktorá aplikácia otvára webové stránky, poštu, hudbu, video, obrázky a text. Pod **Jeden typ súboru** zvolíte pre určitý druh súboru inú aplikáciu.
+Vyberte, ktorá aplikácia otvára webové stránky, poštu, hudbu, video, obrázky a text. Pod **Jeden typ súboru** zvolíte pre určitý druh súboru inú aplikáciu. Súbory RTF sa otvárajú v LibreOffice Writer, ak je nainštalovaný, inak v aplikácii **Textový editor**.
 
 Nižšie vyberiete, čo sa stane, **keď pripojíte disk**: upozornenie, otvorenie v Súboroch alebo nič. Samotné disky sú v aplikácii **Disky**: otváranie, vysúvanie, premenovanie a formátovanie.
 
@@ -149,6 +167,7 @@ Nižšie vyberiete, čo sa stane, **keď pripojíte disk**: upozornenie, otvoren
 - **Nerušiť**: bez vyskakovacích okien a zvuku. Správy počkajú v rýchlom paneli vpravo hore.
 - **Zobraziť na zamknutej obrazovke**: kto vidí obrazovku, môže prečítať aplikáciu a názov.
 - **Aplikácie**: vypnite upozornenia jednej aplikácie. Aplikácia sa tu zobrazí po prvom upozornení.
+- **Čísla v Docku**: ikona ukazuje, koľko nových upozornení aplikácia má, kým neotvoríte aplikáciu alebo rýchly panel. Pošta ukazuje neprečítané e-maily tak, ako ich naposledy videla. Čísla nie sú v režime *Nerušiť* ani pri aplikácii, ktorá je tu vypnutá.
 
 ## Ľudia
 <!-- pages: users -->

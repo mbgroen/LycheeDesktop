@@ -9,6 +9,7 @@ Item {
     id: root
 
     signal opened(int index)
+    signal menu(int index, Item at, real x, real y, bool keys)    // right-click, long press or the Menu key
     property int current: 0             // the photo the keyboard is on
     property int anchor: 0              // where Shift + click began
 
@@ -68,6 +69,12 @@ Item {
         const other = months[months.indexOf(m) + by];
         if (other) go(other.first + Math.min(other.count - 1, (by > 0 ? 0 : (other.rows - 1) * columns) + p.column));
     }
+    function menuByKeys() {
+        if (!photos.count) return;
+        reveal(current);
+        const p = placeOf(current);
+        menu(current, flick.contentItem, p.column * step + cell / 2, p.y + cell / 2, true);
+    }
     function toTop() { flick.contentY = 0; current = 0; }
     function press(i, keys) {
         current = i;
@@ -96,7 +103,9 @@ Item {
         case Qt.Key_End: go(photos.count - 1); break;
         case Qt.Key_Return: case Qt.Key_Enter: opened(current); break;
         case Qt.Key_Space: photos.choose(current); anchor = current; break;
-        case Qt.Key_Delete: if (photos.chosen === 0) photos.choose(current); win.askTrash(-1); break;
+        case Qt.Key_Delete: win.askTrash(photos.chosen > 0 ? -1 : current); break;
+        case Qt.Key_Menu: menuByKeys(); break;
+        case Qt.Key_F10: if (e.modifiers & Qt.ShiftModifier) menuByKeys(); else e.accepted = false; break;
         case Qt.Key_Escape: if (photos.chosen > 0) photos.chooseNone(); else e.accepted = false; break;
         case Qt.Key_A: if (e.modifiers & Qt.ControlModifier) photos.chooseRange(0, photos.count - 1); else e.accepted = false; break;
         default: e.accepted = false;
@@ -218,8 +227,10 @@ Item {
                             anchors.fill: parent
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
-                            onClicked: e => { root.forceActiveFocus(); root.press(tile.photo, e.modifiers); }
-                            onPressAndHold: { photos.choose(tile.photo); root.anchor = root.current = tile.photo; }
+                            acceptedButtons: Qt.LeftButton | Qt.RightButton
+                            function ask(e) { root.forceActiveFocus(); root.current = tile.photo; root.menu(tile.photo, area, e.x, e.y, false); }
+                            onClicked: e => { if (e.button === Qt.RightButton) ask(e); else { root.forceActiveFocus(); root.press(tile.photo, e.modifiers); } }
+                            onPressAndHold: e => ask(e)          // on a touchscreen: the same menu
                         }
                         Rectangle {         // choosing with the mouse alone
                             objectName: "mark" + tile.photo

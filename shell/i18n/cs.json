@@ -290,5 +290,14 @@
   "Programs that are open there will be closed.": "Programy, které tam jsou otevřené, se zavřou.",
   "ai assistant chat ask question help claude chatgpt goose agent": "ai umělá inteligence asistent chat otázka pomoc claude chatgpt goose agent",
   "Photos": "Fotky",
-  "photos pictures images album library gallery edit crop import viewer": "fotky fotka obrázky album knihovna galerie upravit oříznout importovat"
+  "photos pictures images album library gallery edit crop import viewer": "fotky fotka obrázky album knihovna galerie upravit oříznout importovat",
+  "Cut": "Vyjmout",
+  "Paste": "Vložit",
+  "Select all": "Vybrat vše",
+  "1 unread mail": [
+    "1 nepřečtený e-mail",
+    "%1 nepřečtené e-maily",
+    "%1 nepřečtených e-mailů"
+  ],
+  "That is finished first. What waits after it is left out.": "To se nejdřív dokončí. Co čeká potom, se vynechá."
 }

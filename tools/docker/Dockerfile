@@ -15,4 +15,9 @@ RUN echo 'deb http://deb.debian.org/debian trixie-backports main' > /etc/apt/sou
 RUN apt-get update && apt-get install -y --no-install-recommends python3-pyside6.qtmultimedia qml6-module-qtmultimedia gstreamer1.0-plugins-ugly gstreamer1.0-libav
 # Photos, also with HEIC
 RUN apt-get update && apt-get install -y --no-install-recommends python3-pil qt6-image-formats-plugins kimageformat6-plugins
+# Copy and paste: other programs to copy from and paste in, one of them on Xwayland, and a VNC server
+RUN apt-get update && apt-get install -y --no-install-recommends wl-clipboard mousepad xclip wayvnc python3-textual gir1.2-gtk-3.0 python3-pil
+# The software catalogue with its icons, and pictures from the internet: for the pictures of Market (docs-shots.sh)
+RUN echo 'Acquire::IndexTargets::deb::DEP-11-icons::DefaultEnabled "true";' > /etc/apt/apt.conf.d/60icons \
+ && apt-get update && apt-get install -y --no-install-recommends appstream ca-certificates && apt-get update
 CMD ["/usr/sbin/sshd", "-D"]

@@ -22,6 +22,7 @@ Flickable {
     function back() { adding = false; addons.leave() }
     onOneChanged: if (one) adding = false
     readonly property string shows: one ? "one" + one.id : adding ? "adding" : "list"
+    onVisibleChanged: if (!visible) Qt.callLater(addons.seen)       // what it said about a new one was there to read
     onShowsChanged: {
         contentY = 0;
         newKey.clear();
@@ -62,6 +63,28 @@ Flickable {
         opacity: root.idle ? 1 : 0.6
 
         // ---- the list -----------------------------------------------------------------
+        Rectangle {
+            id: fresh
+            objectName: "fresh"
+            readonly property var addon: root.addons.list.find(a => a.id === root.addons.added)
+            visible: root.listing && !!addon
+            width: parent.width
+            height: freshWords.implicitHeight + 28
+            radius: theme.radiusCard
+            color: theme.okSoft
+            border.color: theme.ok
+            Accessible.role: Accessible.StaticText
+            Accessible.name: freshTitle.text + " " + freshText.text
+            Icon { x: 16; anchors.verticalCenter: parent.verticalCenter; size: 24; stroke: 2; color: theme.ok; path: "M5 12.500l4.500 4.500L19 7.500" }
+            Column {
+                id: freshWords
+                x: 54; y: 14
+                width: parent.width - 70
+                spacing: 3
+                Text { id: freshTitle; width: parent.width; wrapMode: Text.Wrap; textFormat: Text.PlainText; text: fresh.addon ? qsTr("%1 is added to your extensions").arg(fresh.addon.name) : ""; font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.Bold; color: theme.ok }
+                Text { id: freshText; width: parent.width; wrapMode: Text.WordWrap; textFormat: Text.PlainText; text: qsTr("It stays in this list. Click Settings beside it to change or remove it later, and use the switch to turn it off for a while."); font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.ink }
+            }
+        }
         Words { visible: root.listing; text: qsTr("An extension gives Pit Crew something new it can do, such as looking in your notes or on a website. Extensions are made by others, for many assistants, and are also called MCP servers.") }
         Repeater {
             model: root.addons.list.length
@@ -74,6 +97,7 @@ Flickable {
                 height: names.implicitHeight + 24
                 radius: theme.radiusCard
                 color: rowArea.containsMouse ? theme.hover : theme.field
+                border { width: addon.id !== "" && addon.id === root.addons.added ? 2 : 0; color: theme.ok }
                 Behavior on color { ColorAnimation { duration: theme.fast } }
                 function show() { if (root.idle) root.addons.edit(addon.id) }
                 objectName: "addon"
@@ -87,7 +111,7 @@ Flickable {
                 MouseArea { id: rowArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: row.show() }
                 Column {
                     id: names
-                    anchors { left: parent.left; leftMargin: 16; right: turn.left; rightMargin: 14; verticalCenter: parent.verticalCenter }
+                    anchors { left: parent.left; leftMargin: 16; right: change.left; rightMargin: 14; verticalCenter: parent.verticalCenter }
                     spacing: 2
                     Text { width: parent.width; elide: Text.ElideRight; textFormat: Text.PlainText; maximumLineCount: 1; text: row.addon.name; font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: theme.ink }
                     Text {
@@ -96,6 +120,8 @@ Flickable {
                         font.family: "Inter"; font.pixelSize: theme.textHint; color: row.addon.wrong ? theme.danger : theme.muted
                     }
                 }
+                // The row does the same; this says that it can
+                SmallBtn { id: change; objectName: "change"; anchors { right: turn.left; rightMargin: 14; verticalCenter: parent.verticalCenter } color: theme.card; activeFocusOnTab: false; Accessible.ignored: true; label: qsTr("Settings"); onClicked: row.show() }
                 Switch {
                     id: turn
                     objectName: "turn"
@@ -132,6 +158,7 @@ Flickable {
         }
 
         // ---- what one may do ----------------------------------------------------------------
+        Words { objectName: "isNew"; visible: !!root.one && root.one.id === ""; text: qsTr("This becomes a new extension in your list. You can change all of this later: open Extensions and click Settings beside it.") }
         Heading { visible: !!root.one; text: qsTr("Name") }
         LoginField { id: called; objectName: "called"; visible: !!root.one; width: Math.min(parent.width, 420); font.pixelSize: theme.textBody; placeholderText: qsTr("Name"); maximumLength: 60 }
         Heading { visible: !!root.one; topPadding: 6; text: root.file ? qsTr("Extension file") : root.one && root.one.web ? qsTr("Web address") : qsTr("Command") }

@@ -287,5 +287,13 @@
   "Programs that are open there will be closed.": "Os programas abertos lá serão fechados.",
   "ai assistant chat ask question help claude chatgpt goose agent": "ia assistente chat pergunta ajuda claude chatgpt goose agente",
   "Photos": "Fotos",
-  "photos pictures images album library gallery edit crop import viewer": "fotos foto imagens álbum biblioteca galeria editar cortar importar"
+  "photos pictures images album library gallery edit crop import viewer": "fotos foto imagens álbum biblioteca galeria editar cortar importar",
+  "Cut": "Recortar",
+  "Paste": "Colar",
+  "Select all": "Selecionar tudo",
+  "1 unread mail": [
+    "1 e-mail não lido",
+    "%1 e-mails não lidos"
+  ],
+  "That is finished first. What waits after it is left out.": "Isso termina primeiro. O que está esperando depois é deixado de fora."
 }

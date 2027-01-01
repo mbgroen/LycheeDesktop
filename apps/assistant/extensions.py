@@ -33,7 +33,6 @@ import fence
 import web
 
 PATH = "/usr/local/bin:/usr/bin:/bin"
-RESOLVER = "169.254.1.1"       # inside the network of an extension: pasta asks the resolver of the Pi
 LARGEST = 16 * 1024 * 1024     # one line of an extension
 NEW = ".new-"                   # the files of a bundle until it has been checked
 ROOTS = ("package.json", "pyproject.toml", "setup.py", ".git")
@@ -209,6 +208,12 @@ def clean(one):
     return made
 
 
+def without_internet(every):
+    """The extensions for a conversation without the internet. One with a web address cannot take
+    part; the others run without a network, also when they have to fetch their parts first."""
+    return [{**one, "network": False, "offline": True} for one in every if "url" not in one]
+
+
 def _allowed(name, header):
     if header:
         return bool(re.fullmatch(r"[A-Za-z0-9-]{1,60}", name)) and name.lower() not in web.OURS
@@ -229,9 +234,9 @@ def files_folder(one, state):
     return os.path.join(state, "bundles", one["bundle"])
 
 
-def command(one, home, work, resolver, files="", words=None):
+def command(one, home, work, state, files="", words=None):
     """The command line of an extension behind its own fence. home: its own folder; work: the
-    folder of the assistant; resolver: a file that takes the place of /etc/resolv.conf;
+    folder of the assistant; state: of its own things;
     files: of a bundle; words: what to start, else the command of the extension."""
     words = [os.path.expanduser(w) if w.startswith("~/") else w for w in words or one["command"]]
     program = words[0] if "/" in words[0] else shutil.which(words[0], path=PATH)
@@ -253,10 +258,10 @@ def command(one, home, work, resolver, files="", words=None):
             "--disable-userns", "--die-with-parent", "--new-session", "--cap-drop", "ALL", "--hostname", "lychee",
             *fence.system()]
     if one["network"]:
-        if not shutil.which("pasta"):
+        if not fence.has_network():
             raise ExtensionError("ext-network")
-        line = ["pasta", "--config-net", "--no-map-gw", "--dns-forward", RESOLVER, "-t", "none", "-u", "none",
-                "-T", "none", "-U", "none", "-q", "--", *line, "--share-net", "--ro-bind", resolver, "/etc/resolv.conf"]
+        before, more = fence.network(state)
+        line = [*before, *line, *more]
     own = os.path.realpath(os.path.expanduser("~"))
     line += ["--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp", "--bind", home, own]
     # The folder with the most in it first, so one inside it keeps its own rule
@@ -272,21 +277,24 @@ def _plain():
             "LANG": os.environ.get("LANG", "C.UTF-8")}
 
 
-def _prepare(one, home, resolver, files):
+def _prepare(one, home, state, files):
     """The packages of a "uv" extension, fetched once into its own folder. It runs with the network
     and without its keys or your folders, so what it installs cannot take those along."""
     script = ["/usr/bin/python3", "-I", "-c", bundle.PREPARE]
     ready = os.path.join(home, bundle.VENV, "ready")
     alone = {**one, "folders": [], "work": False, "network": not os.path.exists(ready)}
+    offline = one.get("offline")
+    if offline and alone["network"]:
+        raise ExtensionError("ext-offline")
     for again in (True, False):
         try:
-            done = subprocess.run(command(alone, home, None, resolver, files, script), env=_plain(), stdin=subprocess.DEVNULL,
+            done = subprocess.run(command(alone, home, None, state, files, script), env=_plain(), stdin=subprocess.DEVNULL,
                                   capture_output=True, text=True, errors="replace", timeout=900, start_new_session=True)
         except subprocess.TimeoutExpired:
             raise ExtensionError("ext-late") from None
         if done.returncode == 0:
             return
-        if alone["network"] or not again:
+        if alone["network"] or not again or offline:
             raise ExtensionError("ext-ended", done.stderr[-1500:])
         alone["network"] = True                        # another Python or other packages since then
 
@@ -306,13 +314,12 @@ class Running:
                     raise ExtensionError("ext-key", name)
                 values[name] = value
             if "url" in one:
+                if one.get("offline"):
+                    raise ExtensionError("ext-offline")
                 self.bridge = web.Bridge(one["url"], values, ours)
                 return
             home = os.path.join(state, "extensions", one["id"])
             os.makedirs(home, mode=0o700, exist_ok=True)
-            resolver = os.path.join(state, "extensions", "resolv.conf")
-            with open(resolver, "w") as file:
-                file.write(f"nameserver {RESOLVER}\n")
             files, words = "", None
             if "bundle" in one:
                 files = files_folder(one, state)
@@ -323,8 +330,8 @@ class Running:
                 words, extra = bundle.launch(about, {**one["settings"], **values}, os.path.expanduser("~"))
                 values = {k: v for k, v in extra.items() if _allowed(k, False)}
                 if about["type"] == "uv":
-                    _prepare(one, home, resolver, files)
-            line = command(one, home, work, resolver, files, words)
+                    _prepare(one, home, state, files)
+            line = command(one, home, work, state, files, words)
             self.process = subprocess.Popen(
                 line, stdin=ours, stdout=ours, stderr=subprocess.PIPE, text=True, errors="replace",
                 start_new_session=True,

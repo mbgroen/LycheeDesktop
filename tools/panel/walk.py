@@ -126,7 +126,7 @@ check("Enter opens the folder in Files", opened().endswith("/Documents/Zebra tri
 found = find("cafe zeb")
 check("two words, without accents, find the file", found == ["file Zebra (1) & café.txt (Documents)"], found)
 press("Return")
-check("Enter opens the file", opened().endswith("/Documents/Zebra (1) & café.txt") and opened().startswith("xdg-open /"), opened())
+check("Enter opens the file", opened().endswith("/Documents/Zebra (1) & café.txt") and opened().startswith("gio open /"), opened())
 time.sleep(0.5)
 ours = [p for p in Path("/proc").glob("[0-9]*/cmdline") if str(code).encode() in p.read_bytes() and b"lychee-find-files" in p.read_bytes()]
 check("the search for files ends with Compass", not [p for p in ours if os.environ["XDG_RUNTIME_DIR"].encode() in (p.parent / "environ").read_bytes()], ours)

@@ -1,9 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Files that Debian does not know by itself: an extension for Pit Crew (apps/assistant/bundle.py) -->
+<!-- Files that Debian does not know by itself: an extension for Pit Crew (apps/assistant/bundle.py), and 3D models
+     of CAD programs, which OrcaSlicer and FreeCAD open -->
 <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
   <mime-type type="application/x-mcpb">
     <comment>MCP extension</comment>
     <sub-class-of type="application/zip"/>
     <glob pattern="*.mcpb" weight="60"/>
+  </mime-type>
+  <mime-type type="model/step">
+    <comment>STEP 3D model</comment>
+    <alias type="application/step"/>
+    <glob pattern="*.step" weight="60"/>
+    <glob pattern="*.stp" weight="60"/>
   </mime-type>
 </mime-info>

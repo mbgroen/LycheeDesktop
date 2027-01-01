@@ -1,6 +1,7 @@
 #!/bin/sh
 # The part of tools/own-apps-test.sh that runs in the container. Do not run it by itself.
 set -u
+[ -e /.dockerenv ] || [ "$1" = prepare ] || { echo "FAIL  this is not a container"; exit 3; }
 export DEBIAN_FRONTEND=noninteractive LC_ALL=C
 OWN="lychee-music lychee-photos lychee-camera lychee-pilab lychee-assistant"
 H=/usr/libexec/lychee
@@ -27,9 +28,11 @@ stub() {   # stub <folder> <package> <version> [more control lines]
 case "$1" in
 prepare)
     set -e
-    mkdir -p /repo/old /repo/new /repo/newer /repo/32-bit
-    sh /src/old/packaging/build.sh 3.26.0~202601010000.aaaaaaa /repo/old
+    mkdir -p /repo/old /repo/new /repo/newer /repo/32-bit /image
+    sh /src/old/packaging/build.sh "$(cat /src/old/packaging/VERSION)~202601010000.aaaaaaa" /repo/old
     sh /src/new/packaging/build.sh "$(cat /src/new/packaging/VERSION)~202601020000.bbbbbbb" /repo/new
+    # The same commit, built apart for the image
+    cp -R /src/new /src/again; sh /src/again/packaging/build.sh "$(cat /src/new/packaging/VERSION)~202601020000.bbbbbbb" /image
     sh /src/new/packaging/build.sh 99.0.0~202601030000.ccccccc /repo/newer
     # Empty packages for everything else they name, unless the container has it
     for d in old new newer; do
@@ -115,6 +118,16 @@ remove)
     $H/lychee-packages remove --tidy lychee-pi >/dev/null 2>&1 && no "lychee-pi can be removed" || ok "Lychee Desktop itself is refused"
     $H/lychee-packages install lychee-music lychee-assistant >/dev/null
     bad="$(whole lychee-music lychee-assistant)"; [ -z "$bad" ] && is lychee-goose && ok "they come back when asked" || no "do not come back:$bad" ;;
+image)                # an image and the package repository of the same release
+    start
+    rm -f /var/cache/apt/archives/*.deb
+    dpkg -i /image/lychee-*.deb >/dev/null 2>&1; is lychee-desktop || no "the packages of the image do not install"
+    offer new
+    again="$(apt-get -s upgrade | grep -c '^Inst lychee-')"; [ "$again" = 0 ] && ok "a fresh image has nothing of ours to update" || no "updates $again packages to the same version"
+    $H/lychee-packages remove --tidy lychee-photos >/dev/null; $H/lychee-packages remove --tidy lychee-pilab >/dev/null
+    ! is lychee-photos && ! is lychee-pilab || no "not removed"
+    $H/lychee-packages install lychee-photos lychee-pilab >/dev/null 2>&1
+    bad="$(whole $OWN)"; [ -z "$bad" ] && ok "a removed app comes back from the package repository" || no "does not come back:$bad" ;;
 setup)
     start
     rm -rf /repo /etc/apt/sources.list.d/*      # no internet, no packages anywhere

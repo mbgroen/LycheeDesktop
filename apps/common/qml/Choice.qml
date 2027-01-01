@@ -83,6 +83,7 @@ Item {
 
         TextField {
             id: search
+            EditMenu {}
             visible: root.options.length > 12
             width: parent.width
             height: visible ? theme.heightControl : 0

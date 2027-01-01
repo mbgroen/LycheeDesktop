@@ -14,5 +14,6 @@
   "Still logged in: %1.": "Ακόμη συνδεδεμένοι: %1.",
   "Programs that are open there will be closed.": "Τα ανοιχτά προγράμματα εκεί θα κλείσουν.",
   "The VNC connection ends when %1 logs in.": "Η σύνδεση VNC τερματίζεται όταν συνδεθεί ο χρήστης %1.",
-  "Then connect again with the user name “%1”.": "Έπειτα συνδεθείτε ξανά με το όνομα χρήστη «%1»."
+  "Then connect again with the user name “%1”.": "Έπειτα συνδεθείτε ξανά με το όνομα χρήστη «%1».",
+  "Software is being installed. Try again when that is finished.": "Εγκαθίσταται λογισμικό. Δοκιμάστε ξανά όταν τελειώσει."
 }

@@ -22,7 +22,7 @@ A top bar with the date and the state of the Pi, and the Dock at the bottom. The
 
 ### Compass and the Dock
 
-The Dock holds your favourite apps and the apps that are open. Right-click an app to keep it in the Dock or take it out, and drag apps to change their order; Settings → Appearance puts back the standard apps. The round search button at the start of the Dock opens **Compass**, and so do the Lychee logo and **Super+Space**; you can type at once. Compass fills the whole screen with your apps, on the landscape of your theme. A click opens an app; the button with three dots on it (or a right-click) tells what the app is and keeps it in the Dock. The buttons above the apps show one category (Internet, Office, Games…), and **Settings** is next to the search field.
+The Dock holds your favourite apps and the apps that are open. Right-click an app to keep it in the Dock or take it out, and drag apps to change their order; Settings → Appearance puts back the standard apps. A number on an icon tells how many new notifications an app has, and on Mail how many unread mails. The round search button at the start of the Dock opens **Compass**, and so do the Lychee logo and **Super+Space**; you can type at once. Compass fills the whole screen with your apps, on the landscape of your theme. A click opens an app; the button with three dots on it (or a right-click) tells what the app is and keeps it in the Dock. The buttons above the apps show one category (Internet, Office, Games…), and **Settings** is next to the search field.
 
 Type, and Compass finds apps, the pages of Settings (*printer*, *wallpaper*) and the files and folders in your home folder, by name. It also works out sums like `12*7` and runs actions such as changing the theme or taking a screenshot.
 
@@ -68,13 +68,17 @@ A pin map of the GPIO header that shows what each pin does and lets you use it a
 
 ### Market
 
-Find, install and remove software: the apps from Debian's catalogue, Raspberry Pi's own apps and a list of recommended ones, with an **app of the week** on top. Every card has its own **Install** or **Open** button. **Updates** is the one place for everything: Raspberry Pi OS and your apps, Lychee Desktop itself and the Pi's bootloader, with your applications and the system listed apart and one button, **Update all**. It can also install updates every day by itself. **Advanced** shows every package for those who want it.
+Find, install and remove software: the apps from Debian's catalogue, Raspberry Pi's own apps and a list of recommended ones, with an **app of the week** on top. Every card has its own **Install** or **Open** button. **Updates** is the one place for everything: Raspberry Pi OS and your apps, Lychee Desktop itself and the Pi's bootloader, with your applications and the system listed apart and one button, **Update all**. Choose as many apps as you like: they go in a **queue** and are done one after another, also when you close Market, and a notification says when everything is ready. It can also install updates every day by itself. **Advanced** shows every package for those who want it.
 
 **From Lychee** has our own apps that you can do without: Photos, Music, Camera Studio, Pi Lab and Pit Crew. Remove the ones you do not use; your own files stay. To install one again, your Pi needs an internet connection.
 
 An app that its maker offers as a **.deb** file can be installed too: double-click it in Files, or choose **From a file**. Market first shows what is in it (name, version, maker, website and what else would be installed or removed), warns that nobody has checked it, and asks for your password. Afterwards it is under **Installed**, like every other app. There you also see where each app came from: Debian, Raspberry Pi, Lychee, another source, or a file.
 
 With **Advanced** on, **Software sources** shows where all software comes from. You can turn a source off, choose parts of the Debian and Raspberry Pi sources (such as test updates and source code), or add one by pasting what its maker's website says for Debian: Market checks it first and then asks for your password.
+
+**Flathub**, a large collection of apps, is there for who wants it. Turn on *Show apps from Flathub*, and the apps that are made for a Pi stand between the others, with *Flathub* and their size on the card. Market says how much there is to download (the first app brings shared parts, often 1 GB), whether Flathub checked that the app comes from its maker, and what it may use. They need no password, are only for you, and get their updates on the same page. Until you turn it on or install one, nothing of Flathub is fetched.
+
+**OrcaSlicer**, among the recommended apps, prepares 3D models for a 3D printer such as the Bambu Lab P2S. Open an STL, 3MF or STEP file from Files, and save the result on a USB stick for the printer. Sending straight to a Bambu Lab printer is not possible from a Pi yet; the [help](apps/market/help/en.md) tells why.
 
 ![Software sources in Market: Debian, Lychee and Raspberry Pi are needed, others can be turned off](docs/screenshots/market-sources.png)
 
@@ -83,6 +87,10 @@ With **Advanced** on, **Software sources** shows where all software comes from. 
 ![Market's Updates page: the bootloader, Lychee Desktop and other updates, with a switch for automatic updates](docs/screenshots/market-updates.png)
 
 ![Market with a package file: what is in it, a warning and the password](docs/screenshots/market-file.png)
+
+| The queue | Flathub |
+|---|---|
+| ![Market: one app is being installed, others wait](docs/screenshots/market-queue.png) | ![Market: the page Flathub, which is off until you turn it on](docs/screenshots/market-flathub.png) |
 
 ### Music
 
@@ -128,6 +136,8 @@ Photos, videos and timelapses with a USB camera or a camera module on the flat c
 
 All your photos and videos in one place, newest first, with the months above them. It shows what is in Pictures and Videos, so the photos of Camera Studio and your screenshots are in it by themselves, and you can add folders of your own, also on a USB drive. Search by name, album or date ("July 2025"), give a photo a heart, and put photos together in albums without copying them. **Import** copies photos from a USB stick, a memory card, a camera or a phone into a folder for each month, leaves out what you already have and deletes nothing from the device.
 
+A right-click on a photo or video (on a touchscreen: hold your finger on it) shows what you can do with it. **Delete** is there, at the top of a photo you look at, below the photos you have chosen, and on the Delete key. What you delete goes to the Wastebasket, and **Undo** or Ctrl+Z puts it back.
+
 Editing is simple: turn, mirror, straighten and crop, and change the brightness, contrast, colour and warmth. The original is always kept, so you can go back to it, also months later. Photos of an iPhone (HEIC) can be looked at and edited too; videos only be looked at. Importing is so far only tested with pretend devices. More is in [its help](apps/photos/help/en.md).
 
 | Your library | Editing |
@@ -138,11 +148,13 @@ Editing is simple: turn, mirror, straighten and crop, and change the brightness,
 
 An assistant that can also do things for you: it answers questions, and in a folder that you choose it can make and change files and run commands. It asks first and shows exactly what it wants to do; you allow it once, always in that conversation, or not at all. It is shut in: it sees only that folder, has no internet of its own and cannot use `sudo`.
 
+You can add **files and pictures** to a question: click the paperclip, drop them or paste a copied picture. It gets a copy of those files only, not the folder they are in. With **Options** you choose what counts for one conversation: the model, how long it thinks, which extensions take part, and the internet: off, only for extensions, or on.
+
 It works with a model on the internet, with a key that you make yourself. [OpenRouter](https://openrouter.ai/) is free, with an account but without a subscription (about 50 questions a day at the end of 2026; only free models are used). With Anthropic and OpenAI you pay for what you use. The key goes in the keyring of the Pi. What the assistant reads is sent to the provider you chose.
 
 With **extensions** (MCP servers, as other assistants use them) it can do more, such as looking in your notes or on a website. You paste a command, a web address or the settings a website gives, choose which folders it may see and whether it may use the network, and Pit Crew tries it before it is added. Each extension is shut in on its own, and its keys go in the keyring too.
 
-An extension can also be a file (`.mcpb`, as for Claude Desktop). Double-click it in Files: Pit Crew shows who says to have made it and what it can do, asks for its settings, and installs Node when it needs that. A newer file takes the place of the old one and keeps your settings. It says so when a file is only for a Mac or Windows.
+An extension can also be a file (`.mcpb`, as for Claude Desktop). Double-click it in Files: Pit Crew shows who says to have made it and what it can do, asks for its settings, and installs Node when it needs that. After that it is in the list of extensions, where you can change its settings or remove it. A newer file takes the place of the old one and keeps your settings. It says so when a file is only for a Mac or Windows.
 
 It works **in the terminal** too, also from another computer over SSH: type `pitcrew`. A conversation from the window goes on there, and the other way round. It asks permission with one key: 1, 2 or 3. When the keyring of the Pi is locked, as over SSH, it asks for its password first.
 
@@ -159,6 +171,10 @@ Pit Crew is still being made ([the plan](docs/backlog.md#the-ai-assistant)), but
 | An extension from a file | In the terminal |
 |---|---|
 | ![Pit Crew: an extension file](docs/screenshots/pit-crew-file.png) | ![Pit Crew in the terminal](docs/screenshots/pit-crew-terminal.png) |
+
+| The options of a conversation |
+|---|
+| ![Pit Crew: the model, the internet, thinking and the extensions of one conversation](docs/screenshots/pit-crew-options.png) |
 
 ### Settings
 
@@ -201,6 +217,8 @@ Plug in a monitor, a projector or a second screen and it works at once, next to 
 
 ### Media keys and touchpad
 
+**Copy and paste** works the same in every field, with Ctrl+C and Ctrl+V or the right-click menu, and what you copied stays when you close the program it came from. Passwords are not kept. It works over VNC too, when your VNC app shares its clipboard.
+
 The keys of a keyboard for brightness, sound, media and flight mode work, and a short picture shows what changed. The media keys control whatever plays: Music, a video in the browser, VLC. **Mouse and keyboard** has settings of its own for a touchpad: tap to click and drag, right-click with two fingers or in the corner, scrolling direction and speed, ignoring it while you type, and off while a mouse is plugged in. Swiping with three or four fingers is not possible (labwc, the window manager, cannot do that); pinch to zoom works in apps that support it.
 
 | ![The brightness key](docs/screenshots/keys.png) | ![Settings: the touchpad](docs/screenshots/settings-input.png) |
@@ -218,7 +236,7 @@ The keys of a keyboard for brightness, sound, media and flight mode work, and a 
 |---|---|
 | ![Settings: Accessibility](docs/screenshots/settings-accessibility.png) | ![The desktop in high contrast](docs/screenshots/high-contrast.png) |
 
-**Default apps** chooses which app opens web pages, mail, music and so on, or one kind of file, and what happens when you plug in a drive: a notification, opening it in Files, or nothing.
+**Default apps** chooses which app opens web pages, mail, music and so on, or one kind of file, and what happens when you plug in a drive: a notification, opening it in Files, or nothing. Texts open in the text editor, and RTF in LibreOffice Writer when it is installed.
 
 ![Settings: Default apps](docs/screenshots/settings-defaults.png)
 
@@ -248,7 +266,7 @@ The same page shows the temperature, and lets USB devices use more power on a Pi
 |---|---|
 | ![Settings: Access from outside](docs/screenshots/settings-access.png) | ![Settings: the firewall](docs/screenshots/settings-firewall.png) |
 
-**Wi-Fi and network** shows the Pi's address with a QR code and the Wi-Fi networks nearby: click one and type its password. Below them are the networks it knows, in the order it tries them. A proxy server, for a school or company, is there too. **VPN** connects WireGuard or OpenVPN, with the file of your provider or by hand; while one is connected, the top bar shows a shield. **Online accounts** signs you in once for Mail and Calendar, with Google, iCloud, Nextcloud, or any other provider with IMAP or CalDAV. The passwords are in the keyring of the Pi. Mail from Microsoft (Outlook, Hotmail) does not work. **Printers** adds a printer it finds on the network or on USB, and shows its ink. **People and login** has your password and logging in, and adds and removes people; an administrator unlocks it with their own password.
+**Wi-Fi and network** shows the Pi's address with a QR code and the Wi-Fi networks nearby: click one and type its password. Below them are the networks it knows, in the order it tries them. A proxy server, for a school or company, is there too. **VPN** connects WireGuard or OpenVPN, with the file of your provider or by hand; while one is connected, the top bar shows a shield. **Online accounts** signs you in once for Mail and Calendar, with Google, iCloud, Nextcloud, or any other provider with IMAP or CalDAV. In Mail, what you have not read is bold, with a coloured line in front. The passwords are in the keyring of the Pi. Mail from Microsoft (Outlook, Hotmail) does not work. **Printers** adds a printer it finds on the network or on USB, and shows its ink. **People and login** has your password and logging in, and adds and removes people; an administrator unlocks it with their own password.
 
 | Wi-Fi and network | Printers |
 |---|---|

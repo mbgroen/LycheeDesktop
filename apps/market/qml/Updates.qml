@@ -22,10 +22,13 @@ Item {
         SmallBtn { id: check; label: qsTr("Check again"); onClicked: market.refresh(); anchors.verticalCenter: parent.verticalCenter }
         Btn {
             id: all
-            visible: market.updateCount > 0 && market.busy === ""
-            primary: true
-            label: qsTr("Update all")
-            onClicked: market.upgradeAll()
+            readonly property string turn: { market.queue; return market.turn("*") }
+            visible: turn !== "running" && (market.updateCount > 0 || turn === "waiting")
+            primary: turn !== "waiting"
+            icon: turn === "waiting" ? win.clock : ""
+            label: turn === "waiting" ? qsTr("Waiting") : qsTr("Update all")
+            Accessible.name: turn === "waiting" ? qsTr("%1 is waiting. Take it out of the queue").arg(qsTr("Updates")) : label
+            onClicked: turn === "waiting" ? market.cancel("*") : market.upgradeAll()
             anchors.verticalCenter: parent.verticalCenter
         }
     }
@@ -48,7 +51,7 @@ Item {
             }
         }
         Rectangle {
-            visible: market.restartNeeded && market.busy === ""
+            visible: market.restartNeeded && !market.queued
             width: parent.width; height: restart.implicitHeight + 20; radius: theme.radiusControl
             color: theme.soft
             Text {
@@ -144,6 +147,7 @@ Item {
             Text {
                 width: parent.width; wrapMode: Text.WordWrap
                 text: qsTr("Every day, in the background. The bootloader is only updated when you choose Update all.")
+                      + (market.updates.some(u => u.package.startsWith("flatpak:")) ? " " + qsTr("The same goes for apps from Flathub.") : "")
                 font.family: "Inter"; font.pixelSize: theme.textSmall; color: win.muted
             }
             Text {

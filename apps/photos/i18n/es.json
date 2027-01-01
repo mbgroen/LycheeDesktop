@@ -111,5 +111,10 @@
   "This photo cannot be shown.": "Esta foto no se puede mostrar.",
   "Previous": "Anterior",
   "Next": "Siguiente",
-  "Show in Files": "Mostrar en Archivos"
+  "Show in Files": "Mostrar en Archivos",
+  "Not everything could be put back. Look in the Wastebasket.": "No se pudo devolver todo. Mira en la papelera.",
+  "Put back.": "Devuelto.",
+  "Undo": "Deshacer",
+  "Open": "Abrir",
+  "Choose": "Elegir"
 }

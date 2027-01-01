@@ -89,12 +89,28 @@ Password cambiata? Clicca **Nuova password…**. Rimuovere un account lo toglie 
 
 Microsoft (Outlook, Hotmail) non c’è: Microsoft vuole un accesso che Posta non ha. Leggi quella posta nel browser. Contatti e file di un account non vengono usati.
 
+## Posta: messaggi non letti e impostazioni
+**Non ancora letto** è un messaggio in grassetto con una linea colorata davanti. Un messaggio conta come letto appena lo apri. Per tenerlo per dopo, fai clic destro e scegli **Contrassegna come non letto**.
+
+Le impostazioni sono in Posta stessa: fai clic sul pulsante con le tre linee e poi su **Preferenze**.
+
+- **Selezionare automaticamente il messaggio successivo** qui è disattivato. Se è attivo, Posta apre da sola il messaggio più recente, che allora conta come letto.
+- **Visualizzare l'anteprima della conversazione** mostra le prime parole di ogni messaggio nell'elenco.
+- **Controllare la nuova posta dopo la chiusura** avvisa dei nuovi messaggi anche a finestra chiusa. Posta resta allora in funzione e usa un po' di memoria.
+- **Account**, nello stesso menu, contiene la tua firma e quanta posta vecchia viene scaricata.
+
+**Le immagini di un messaggio non si vedono?** È voluto: caricandole, il mittente sa che leggi il messaggio. Fai clic su **Mostra** se ti fidi del mittente.
+
 ## Accesso dall’esterno
 <!-- pages: access -->
 - **SSH** e **VNC**: usare questo Pi da un altro computer, con terminale o con tutto il desktop.
 - **Condividi cartelle**: aprire una cartella di questo Pi da un Mac o PC. Scegli prima una **Password di condivisione** (diversa da quella di accesso), poi **Scegli una cartella…** e se gli altri possono solo vedere o anche modificare i file.
 
 Su un Mac il Pi compare nel Finder in *Rete*; su Windows scrivi `\\` e il nome del Pi nella barra degli indirizzi di Esplora.
+
+**VNC non si collega più, o la tua app VNC dice che è un altro Pi?** L'app può ricordare ancora il Pi di prima di una nuova installazione o di un nuovo nome. Togli lì il Pi dall'elenco e collegati al nome nella pagina **Rete**. Se non hai cambiato nulla, non accettare l'avviso.
+
+**Copiare e incollare con VNC** funziona in entrambe le direzioni, se la tua app VNC condivide i suoi appunti. Se non arriva nulla, cerca *appunti* o *clipboard* nelle impostazioni di quell'app. Alcune app più vecchie trasmettono solo lettere dell'Europa occidentale e nessuna emoji.
 
 ![La pagina Accesso remoto](images/access.png)
 
@@ -124,6 +140,8 @@ Se c'è un **touchpad**, ha velocità e scorrimento propri: tocca per cliccare (
 
 **I tasti di luminosità, audio e media** di una tastiera funzionano da soli e mostrano cosa è cambiato. I tasti media controllano ciò che suona, come Musica o un video nel browser. Il tasto modalità aereo spegne e riaccende Wi-Fi e Bluetooth.
 
+**Copiare e incollare** funziona ovunque allo stesso modo: seleziona il testo e premi **Ctrl+C** per copiare, **Ctrl+X** per tagliare e **Ctrl+V** per incollare, oppure fai clic destro per aprire un menu (con la tastiera: il tasto Menu o Maiusc+F10). Nel terminale è **Ctrl+Maiusc+C** e **Ctrl+Maiusc+V**. Ciò che hai copiato resta quando chiudi il programma da cui proviene, finché non copi altro o esci dalla sessione. Una password non si può copiare dal suo campo, e ciò che copia un gestore di password non viene conservato.
+
 ## Scorciatoie da tastiera
 <!-- pages: shortcuts -->
 Nella pagina *Mouse e tastiera*.
@@ -140,7 +158,7 @@ Non è in elenco? Controlla che sia accesa e collegata via USB o alla stessa ret
 
 ## App predefinite
 <!-- pages: defaults -->
-Scegli quale app apre pagine web, posta, musica, video, immagini e testo. In **Un tipo di file** puoi scegliere un'altra app per un genere di file.
+Scegli quale app apre pagine web, posta, musica, video, immagini e testo. In **Un tipo di file** puoi scegliere un'altra app per un genere di file. I file RTF si aprono in LibreOffice Writer se è installato, altrimenti in **Editor di testo**.
 
 Sotto scegli cosa succede quando colleghi un'unità: una notifica, aprirla in File o niente. Le unità stesse sono nell'app **Unità**: aprire, espellere, rinominare e formattare.
 
@@ -149,6 +167,7 @@ Sotto scegli cosa succede quando colleghi un'unità: una notifica, aprirla in Fi
 - **Non disturbare**: niente popup né suono. I messaggi aspettano nel pannello rapido in alto a destra.
 - **Mostra nella schermata di blocco**: chi vede lo schermo può leggere app e titolo.
 - **App**: disattiva le notifiche di un'app. Compare qui dopo la prima notifica.
+- **Numeri nel Dock**: un'icona mostra quante nuove notifiche ha la sua app, finché non apri l'app o il pannello rapido. Posta mostra le e-mail non lette, come le ha viste l'ultima volta. Non ci sono numeri con *Non disturbare*, né per un'app disattivata qui.
 
 ## Persone
 <!-- pages: users -->

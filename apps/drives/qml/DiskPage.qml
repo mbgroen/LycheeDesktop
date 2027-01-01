@@ -101,6 +101,7 @@ SettingsPage {
     }
     component Field: TextField {
         id: field
+        EditMenu {}
         height: Math.round(36 * Math.max(1, theme.textScale))
         placeholderText: qsTr("Name of the drive")
         Accessible.name: placeholderText

@@ -245,8 +245,8 @@ def walk(app, engine):
                     return i
                 todo += i.childItems()
 
-    def mouse(kind, spot, down=True, keys=Qt.KeyboardModifier.NoModifier):
-        b, none = Qt.MouseButton.LeftButton, Qt.MouseButton.NoButton
+    def mouse(kind, spot, down=True, keys=Qt.KeyboardModifier.NoModifier, b=Qt.MouseButton.LeftButton):
+        none = Qt.MouseButton.NoButton
         QCoreApplication.sendEvent(win, QMouseEvent(kind, spot, win.mapToGlobal(spot), none if kind == QEvent.Type.MouseMove else b, b if down else none, keys))
 
     def spot(name, across=0.5, down=0.5):
@@ -261,6 +261,52 @@ def walk(app, engine):
         mouse(QEvent.Type.MouseButtonRelease, p, False, keys)
         pump(0.15)
 
+    def right(name, across=0.5, down=0.5):
+        p = spot(name, across, down)
+        mouse(QEvent.Type.MouseButtonPress, p, True, b=Qt.MouseButton.RightButton)
+        mouse(QEvent.Type.MouseButtonRelease, p, False, b=Qt.MouseButton.RightButton)
+        pump(0.2)
+
+    def hold(name):                      # a finger that stays
+        p = spot(name)
+        mouse(QEvent.Type.MouseButtonPress, p)
+        pump(1.2)
+        mouse(QEvent.Type.MouseButtonRelease, p, False)
+        pump(0.2)
+
+    def menu():
+        """The names of what the menu offers, or None when there is none."""
+        top = win.contentItem()
+        while top.parentItem():
+            top = top.parentItem()
+        sheet = next((i for i in top.childItems() if i.objectName() == "photoMenu" and i.isVisible()), None)
+        if sheet is None:
+            return None
+        todo, found = [sheet], []
+        while todo:
+            i = todo.pop(0)
+            if i.objectName().startswith("menu-"):
+                found.append((i.mapToScene(QPointF(0, 0)).y(), i.objectName()[5:]))
+            todo += i.childItems()
+        return [n for _y, n in sorted(found)]
+
+    def entry(name):
+        """Clicks in the menu, which lies over the window."""
+        top = win.contentItem()
+        while top.parentItem():
+            top = top.parentItem()
+        todo = [top]
+        while todo:
+            i = todo.pop()
+            if i.objectName() == "menu-" + name and i.isVisible():
+                p = i.mapToScene(QPointF(i.width() / 2, i.height() / 2))
+                mouse(QEvent.Type.MouseButtonPress, p)
+                mouse(QEvent.Type.MouseButtonRelease, p, False)
+                pump(0.4)
+                return
+            todo += i.childItems()
+        raise LookupError(f"no {name} in the menu")
+
     def grab(name):
         win.grabWindow().save(str(out / f"photos-{part}{name}.png"))
 
@@ -270,6 +316,150 @@ def walk(app, engine):
     def drawn(count=1):
         """The small pictures in sight are there."""
         return pump(20, lambda: sum(1 for i in range(count) if photos.at(i).get("small")) == count)
+
+    def deleting():
+        trash = Path.home() / ".local/share/Trash"
+        trashed = lambda: sorted(p.name for p in (trash / "files").iterdir()) if (trash / "files").is_dir() else []    # noqa: E731
+        path = lambda i: photos.at(i)["path"]       # noqa: E731
+        albums = lambda: [list(a["photos"]) for a in photos._library.albums]       # noqa: E731
+        shift = Qt.KeyboardModifier.ShiftModifier
+        drawn(8)
+
+        # ---- the menu
+        first = path(0)
+        right("photo0")
+        check("a right-click gives a menu, and does not open the photo", (menu(), item("viewer")),
+              (["open", "favourite", "album", "edit", "files", "choose", "delete"], None))
+        pump(0.2)
+        grab("-menu")
+        key(K.Key_Escape)
+        check("Escape closes it", menu(), None)
+        hold("photo0")
+        check("a long press too, and chooses nothing", (menu() is not None, photos.property("chosen")), (True, 0))
+        click("chooseNone") if item("chooseNone") else key(K.Key_Escape)
+        item("page-all").forceActiveFocus()
+        grid = item("grid").parentItem()
+        grid.forceActiveFocus()
+        key(K.Key_Right)
+        key(K.Key_Menu)
+        check("the Menu key, on the photo the keyboard is on", menu() is not None)
+        key(K.Key_Return)
+        check("and its first line is ready: it opens", item("viewer") is not None and item("viewer").property("index"), 1)
+        key(K.Key_F10, shift)
+        check("Shift+F10 on the photo shown large", menu(), ["favourite", "album", "edit", "files", "delete"])
+        key(K.Key_Down)
+        key(K.Key_Up)
+        key(K.Key_Return)
+        check("the arrows and Return choose: a favourite", path(1) in photos._library.favourites)
+        right("large")
+        check("a right-click on the photo too", menu(), ["favourite", "album", "edit", "files", "delete"])
+        entry("album")
+        key(K.Key_Return)
+        pump(0.3)
+        write("Summer")
+        key(K.Key_Return)
+        pump(0.3)
+        check("add to an album from the menu", albums(), [[path(1)]])
+        click("back")
+        pump(0.3)
+        click("page-album:1")
+        right("photo0")
+        check("in an album you can take it out", "takeOut" in (menu() or []))
+        entry("takeOut")
+        check("and it is out, the file stays", (albums(), os.path.exists(first)), ([[]], True))
+        click("page-all")
+
+        # ---- one photo away and back
+        second = path(1)
+        data = Path(second).read_bytes()
+        photos.addToAlbum("1", 1)
+        right("photo1")
+        entry("delete")
+        check("delete in the menu asks first", item("ask") is not None and os.path.exists(second))
+        click("askYes")
+        pump(0.4)
+        check("then it is in the Wastebasket", (os.path.exists(second), count(), trashed()), (False, 30, [Path(second).name]))
+        check("out of the album and the favourites", (albums(), list(photos._library.favourites)), ([[]], []))
+        check("the message offers Undo", item("toastAction") is not None)
+        grab("-undo")
+        click("toastAction")
+        pump(0.5)
+        check("and it is back as it was", (Path(second).read_bytes() == data, count(), path(1), trashed(), list((trash / "info").iterdir())), (True, 31, second, [], []))
+        check("with its heart and in its album", (albums(), list(photos._library.favourites)), ([[second]], [second]))
+        check("and that is saved", (json.loads(CHOICES.read_text())["favourites"], json.loads(CHOICES.read_text())["albums"][0]["photos"]), ([second], [second]))
+
+        # ---- an edited photo: the original goes and comes with it
+        hills = str(PICTURES / "Hills.jpg")
+        before = Path(hills).read_bytes()
+        edit.save(hills, {"turn": 1})
+        photos.edited(hills, hills)
+        now = Path(hills).read_bytes()
+        win.look(photos.indexOf(hills))
+        pump(0.5)
+        click("trash")
+        click("askYes")
+        pump(0.4)
+        check("the button with its name: the edited photo and its original are away", (os.path.exists(hills), edit.original(hills), len(trashed())), (False, None, 2))
+        grab("-viewer-undo")
+        key(K.Key_Z, Qt.KeyboardModifier.ControlModifier)
+        pump(0.5)
+        check("Ctrl+Z brings both back", (Path(hills).read_bytes() == now, edit.original(hills).read_bytes() == before, trashed()), (True, True, []))
+        key(K.Key_Escape)
+        pump(0.3)
+
+        # ---- several at once
+        three = [path(i) for i in (0, 2, 3)]
+        click("photo0", keys=Qt.KeyboardModifier.ControlModifier)
+        click("photo2", keys=Qt.KeyboardModifier.ControlModifier)
+        click("photo3", keys=Qt.KeyboardModifier.ControlModifier)
+        right("photo2")
+        check("on one of the chosen ones the menu is about all", menu(), ["favourite", "album", "none", "delete"])
+        key(K.Key_Escape)
+        right("photo5")
+        check("on another one about that one alone", menu(), ["open", "favourite", "album", "edit", "files", "choose", "delete"])
+        key(K.Key_Escape)
+        pump(0.2)
+        grab("-several")
+        click("chosenTrash")
+        check("the button below asks", item("ask") is not None)
+        click("askYes")
+        pump(0.4)
+        check("three are away", ([os.path.exists(p) for p in three], count()), ([False] * 3, 28))
+        taken = Path(three[0])
+        taken.write_bytes(b"another file with that name")
+        click("toastAction")
+        pump(0.5)
+        check("all three are back", ([os.path.exists(p) for p in three], trashed()), ([True] * 3, []))
+        check("never over another file: it gets a number", (taken.read_bytes(), taken.with_name(f"{taken.stem} 2{taken.suffix}").exists()), (b"another file with that name", True))
+        grid.forceActiveFocus()
+        pump(0.2)
+        key(K.Key_Delete)
+        check("the Delete key in the grid", item("ask") is not None)
+        key(K.Key_Escape)
+        check("Escape: nothing is chosen or gone", (photos.property("chosen"), trashed()), (0, []))
+
+        # ---- a drive without a Wastebasket
+        from gi.repository import Gio, GLib
+        import wastebasket
+
+        def refuse(_path):
+            raise GLib.Error.new_literal(Gio.io_error_quark(), "no", Gio.IOErrorEnum.NOT_SUPPORTED)
+        real, wastebasket.put = wastebasket.put, refuse
+        kept = path(4)
+        photos.trash(4)
+        pump(0.3)
+        wastebasket.put = real
+        check("a drive without one: told, kept, and nothing to undo", (wrong == [], os.path.exists(kept), item("toastAction")), (True, True, None))
+
+        # ---- a video
+        film = str(next(VIDEOS.glob("*.mp4")))
+        win.look(photos.indexOf(film))
+        pump(2)
+        right("filmArea")
+        check("a right-click on a video", menu(), ["favourite", "album", "files", "delete"])
+        key(K.Key_Escape)
+        check("and the video is still shown", item("viewer") is not None)
+        check("no complaints", wrong, [])
 
     count = lambda: photos.property("count")       # noqa: E731
     names = lambda: [Path(photos.at(i)["path"]).stem for i in range(count())]       # noqa: E731
@@ -294,6 +484,10 @@ def walk(app, engine):
         return
 
     check("it finds the photos", pump(40, ready) and count(), {"many": 6000}.get(part, 31))
+
+    if part == "deleting":
+        deleting()
+        return
 
     if part == "window":
         check("newest first, months above them", ([g["title"] for g in photos.property("groups")], names()[0]), (["December 2026", "November 2026", "October 2026", "September 2026"], "Beach"))

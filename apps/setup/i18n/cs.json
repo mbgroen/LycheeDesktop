@@ -63,7 +63,6 @@
   "This network also asks for a user name, as at a school or a company. Choose another one.": "Tato síť vyžaduje také uživatelské jméno, jako ve škole nebo ve firmě. Vyberte jinou.",
   "Name of this Pi": "Název Pi",
   "Other computers find the Pi as %1.": "Ostatní počítače ho najdou jako %1.",
-  "The new name is used everywhere after a restart.": "Nový název se po restartu použije všude.",
   "Setting the name of the Pi…": "Nastavuje se název Pi…",
   "Wi-Fi and network": "Wi-Fi a síť",
   "Your apps": "Vaše aplikace",
@@ -83,5 +82,7 @@
   "Take photos, videos and timelapses with your camera": "Foťte, natáčejte videa a časosběry svou kamerou",
   "Look at and try out the GPIO pins, with example code": "Prohlédněte a vyzkoušejte piny GPIO s ukázkovým kódem",
   "Ask questions and let an assistant work with your files": "Ptejte se a nechte asistenta pracovat s vašimi soubory",
-  "Removing the apps you left out…": "Odebírání nechtěných aplikací…"
+  "Removing the apps you left out…": "Odebírání nechtěných aplikací…",
+  "That works as soon as Setup is done; %1 then no longer does.": "Funguje to, jakmile nastavení skončí; %1 pak už fungovat nebude.",
+  "Do you use VNC? Then connect again to %1, the new name of the Pi.": "Používáte VNC? Pak se znovu připojte k %1, to je nový název Pi."
 }

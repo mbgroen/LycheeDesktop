@@ -10,10 +10,13 @@ import json
 import locale
 import os
 import re
+import shlex
 import signal
+import subprocess
 import sys
 import time
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))
@@ -55,6 +58,20 @@ def clean(text):
 def short(path):
     home = str(Path.home())
     return "~" + path[len(home):] if path == home or path.startswith(home + "/") else path
+
+
+def typed_path(text):
+    """A file as someone types or drops it in a terminal: with quotes, backslashes, ~ or file://."""
+    text = text.strip()
+    if not os.path.exists(os.path.expanduser(text)):
+        try:
+            words = shlex.split(text)
+        except ValueError:
+            words = []
+        text = words[0] if len(words) == 1 else text
+    if text.startswith("file://"):
+        text = unquote(urlsplit(text).path)
+    return os.path.abspath(os.path.expanduser(text))
 
 
 def colours():
@@ -113,9 +130,6 @@ class Extensions:
 
     def every(self):
         return self.store.read()
-
-    def active(self):
-        return [a for a in self.every() if a["on"]]
 
     def names(self):
         return {a["id"]: a["name"] for a in self.every()}
@@ -193,6 +207,8 @@ class Row(Static):
         kind, text = row["kind"], row["text"]
         if kind == "text":
             return Markdown(clean(text), hyperlinks=False)      # the address is there to read, behind the words
+        if kind == "me" and row.get("detail"):
+            return Text.assemble(shown(text).expandtabs(4), *(("\n+ " + shown(name), "italic") for name in row["detail"].split("\n")))
         if kind != "tool":
             return Text(shown(text).expandtabs(4))
         state = {"completed": _("Done"), "failed": _("Did not work"), "stopped": _("Stopped")}.get(row["state"], _("Busy…"))
@@ -251,6 +267,10 @@ class Box(TextArea):
             event.stop()
             event.prevent_default()
             self.app.send()
+
+    def on_click(self, event):
+        if event.button == 3:                   # the terminal shows no menu of its own while Pit Crew has the mouse
+            self.action_paste()
 
     def action_line(self):
         self.insert("\n")
@@ -351,7 +371,7 @@ class Choose(Page):
             if self.about:
                 yield Static(Text(self.about), classes="about")
             if len(self.options) > 12 and not self.may_delete:
-                yield Input(placeholder=_("Search"), id="find")
+                yield Line(placeholder=_("Search"), id="find")
             yield OptionList(id="list", markup=False)
             if self.hint:
                 yield Static(Text(self.hint), classes="hint")
@@ -389,6 +409,33 @@ class Choose(Page):
         self.dismiss(("delete", self.there[n][0]))
 
 
+class Line(Input):
+    """A field of one line. What is pasted may begin or end with a line break; a password is never copied out of it."""
+    @staticmethod
+    def one_line(text):
+        return re.sub(r"[\r\n\t]+", " ", text.strip("\r\n\t"))
+
+    def _on_paste(self, event):
+        event.stop()
+        event.prevent_default()                 # Textual takes the first line, also when that is empty
+        self.replace(self.one_line(event.text), *self.selection)
+
+    def action_paste(self):
+        self.replace(self.one_line(self.app.clipboard), *self.selection)
+
+    def on_click(self, event):
+        if event.button == 3:
+            self.action_paste()
+
+    def action_copy(self):
+        if not self.password:
+            super().action_copy()
+
+    def action_cut(self):
+        if not self.password:
+            super().action_cut()
+
+
 class Fill(Page):
     """One field to fill in."""
     def __init__(self, title, about="", text="", secret=False):
@@ -400,7 +447,7 @@ class Fill(Page):
             yield Static(Text(self.head), classes="head")
             if self.about:
                 yield Static(Text(self.about), classes="about")
-            yield Input(self.text, password=self.secret, id="field")
+            yield Line(self.text, password=self.secret, id="field")
 
     def on_input_submitted(self, event):
         if event.value.strip():
@@ -431,7 +478,28 @@ def help_text():
     return ""
 
 
-class PitCrew(App):
+class Desktop(App):
+    """Ctrl+V and Ctrl+C with what every program copies. Textual only knows what was copied in here itself, and the terminal
+    of Lychee does not pass on what it copies. Over SSH there is no desktop to ask, and it stays as it was."""
+    @property
+    def clipboard(self):
+        if os.environ.get("WAYLAND_DISPLAY"):
+            try:
+                return subprocess.run(["wl-paste", "--no-newline", "--type", "text"], stdin=subprocess.DEVNULL, capture_output=True, timeout=2).stdout.decode(errors="replace")
+            except (OSError, subprocess.SubprocessError):
+                pass
+        return super().clipboard
+
+    def copy_to_clipboard(self, text):
+        super().copy_to_clipboard(text)
+        if os.environ.get("WAYLAND_DISPLAY") and text:
+            try:
+                subprocess.run(["wl-copy", "--type", "text/plain"], input=text.encode(), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=2)
+            except (OSError, subprocess.SubprocessError):
+                pass
+
+
+class PitCrew(Desktop):
     TITLE = "Pit Crew"
     ENABLE_COMMAND_PALETTE = False
     CSS = """
@@ -453,7 +521,7 @@ class PitCrew(App):
     May #exactly { height: auto; max-height: 14; background: $surface; margin: 1 0; padding: 0 1; scrollbar-size-vertical: 1; }
     May.early .answer { opacity: 50%; }
     Page { align: center middle; }
-    .page { width: 76; max-width: 96%; height: auto; max-height: 90%; background: $surface; border: round $accent; padding: 1 2; }
+    .page { width: 76; max-width: 96%; height: auto; max-height: 100%; background: $surface; border: round $accent; padding: 1 2; }
     .page .head { text-style: bold; margin-bottom: 1; }
     .page .about, .page .hint { color: $quiet; margin-bottom: 1; }
     .page .hint { margin: 1 0 0 0; }
@@ -469,6 +537,8 @@ class PitCrew(App):
         Binding("f3", "setup", _("Settings")),
         Binding("f4", "extensions", _("Extensions")),
         Binding("f5", "whole", show=False),
+        Binding("f6", "options", show=False, priority=True),      # named in the line at the top: the one at the bottom is full
+        Binding("ctrl+o", "file", show=False, priority=True),
         Binding("ctrl+q", "quit", _("Quit"), priority=True),
         Binding("escape", "stop", show=False),
         Binding("pageup", "page(-1)", show=False, priority=True),
@@ -501,7 +571,7 @@ class PitCrew(App):
         self.box, self.may, self.view = self.query_one("#box"), self.query_one("#may"), self.query_one("#talk")
         self.box.highlight_cursor_line = False
         self.box.border_title = _("Type your question")
-        self.box.border_subtitle = _("Enter: send · Ctrl+J: new line · Esc: stop")
+        self.box.border_subtitle = _("Enter: send · Ctrl+J: new line · Ctrl+O: add a file · Esc: stop")
         self.box.focus()
         self.crew = self.crew_class(self)
         self.crew.changed.connect(self.look)
@@ -543,8 +613,10 @@ class PitCrew(App):
     def look(self):
         """Something else changed: what it is doing, a question for permission, the choices."""
         crew = self.crew
-        model = dict(crew._models.get(crew._provider, [])).get(crew._model.get(crew._provider), crew._model.get(crew._provider, ""))
-        self.query_one("#top").update(Text(" · ".join(x for x in ("Pit Crew", shown(model), shown(short(crew._folder))) if x), no_wrap=True, overflow="ellipsis"))
+        internet = {"off": _("Internet off"), "on": _("Internet on")}.get(crew._mine.get("internet"), "")
+        self.query_one("#top").update(Text(" · ".join(x for x in ("Pit Crew", self.model_name(), internet, "F6: " + _("Options"), shown(short(crew._folder))) if x), no_wrap=True, overflow="ellipsis"))
+        added = ", ".join(shown(f["name"]) for f in crew._files)
+        self.box.border_title = escape(_("With your question: %s") % added if added else _("Type your question"))
         ask = crew._asks[0] if crew._asks else None
         self.may.ask(ask)
         self.box.display = not ask
@@ -575,6 +647,10 @@ class PitCrew(App):
             question, self.question = self.question, ""
             if question:
                 crew.ask(question)
+
+    def model_name(self):
+        now = self.crew.modelNow()
+        return shown(next((m[1] for m in self.crew._models.get(self.crew._provider, []) if m[0] == now), now))
 
     # ---- the keyring ------------------------------------------------------------------------
 
@@ -681,6 +757,77 @@ class PitCrew(App):
                                 hint=_("Enter: turn on or off · Esc: back") if every else "",
                                 about=_("You add and change extensions in the window of Pit Crew.")), chosen)
 
+    # ---- what counts for this conversation, and files with the question ------------------------------
+
+    def action_options(self):
+        crew = self.crew
+        if not self.free():
+            return
+        if not crew._has.get(crew._provider):
+            self.action_setup()
+            return
+        mine = crew._mine
+        rows = [("model", _("Model"), self.model_name()), ("internet", _("Internet"), self.internets()[mine.get("internet", "extensions")])]
+        if not crew._engine or not crew._engine.efforts or len(crew._engine.efforts) > 1:
+            rows += [("effort", _("Thinking"), self.efforts()[mine.get("effort", "")])]
+        every = crew._addons.every()
+        if every:
+            rows += [("addons", _("Extensions"), ", ".join(shown(a["name"]) for a in crew._taking_part()) or "–")]
+        rows += [("file", _("Add a file…"), "")]
+        rows += [(n, _("Do not add %1").replace("%1", shown(f["name"])), "") for n, f in enumerate(crew._files)]
+
+        def chosen(answer):
+            if answer and isinstance(answer[1], int):
+                crew.dropFile(answer[1])
+            elif answer:
+                {"file": self.action_file}.get(answer[1], getattr(self, "here_" + answer[1], None))()
+        self.push_screen(Choose(_("Options of this conversation"), [(what, name + (": " + value if value else "")) for what, name, value in rows],
+                                about=_("These choices count for this conversation only. A new conversation begins with the standard ones.")), chosen)
+
+    @staticmethod
+    def internets():
+        return {"off": _("Off"), "extensions": _("Only extensions"), "on": _("On")}
+
+    @staticmethod
+    def efforts():
+        return {"low": _("Short"), "": _("Standard"), "high": _("Long")}
+
+    def here_model(self):
+        crew = self.crew
+        self.push_screen(Choose(_("Model"), [(m[0], shown(m[1])) for m in crew._models.get(crew._provider, [])], crew.modelNow()),
+                         lambda answer: answer and crew.chatModel(answer[1]))
+
+    def here_internet(self):
+        names = self.internets()
+        self.push_screen(Choose(_("Internet"), list(names.items()), self.crew._mine.get("internet", "extensions"), hint="\n".join((
+            names["off"] + ": " + _("Nothing in this conversation can use the internet, extensions neither. An extension with a web address does not take part. Only your questions still go to the provider of the model."),
+            names["extensions"] + ": " + _("Pit Crew itself has no internet. An extension has it only where you allowed it."),
+            names["on"] + ": " + _("Commands of Pit Crew can use the internet and your home network, and extensions where you allowed it.")
+            + " " + _("What Pit Crew can read, a command could send to the internet. So look closely at what it asks before you allow it.")))),
+                         lambda answer: answer and self.crew.chatInternet(answer[1]))
+
+    def here_effort(self):
+        self.push_screen(Choose(_("Thinking"), list(self.efforts().items()), self.crew._mine.get("effort", ""),
+                                about=_("Thinking longer helps with difficult questions, but it takes more time and can cost more. Not every model can choose.")),
+                         lambda answer: answer and self.crew.chatEffort(answer[1]))
+
+    def here_addons(self):
+        on = [a["id"] for a in self.crew._taking_part()]
+        self.push_screen(Choose(_("Extensions"), [(a["id"], ("[x] " if a["id"] in on else "[ ] ") + shown(a["name"])) for a in self.crew._addons.every()],
+                                hint=_("Enter: turn on or off · Esc: back")),
+                         lambda answer: answer and self.crew.chatAddon(answer[1], answer[1] not in on))
+
+    def action_file(self):
+        if len(self.screen_stack) > 1:
+            raise SkipAction()
+        if self.crew._busy != "answering" and not self.free():
+            return
+
+        def typed(path):
+            if path and self.crew.addFile(typed_path(path)) and self.crew.blind() and self.crew._files[-1]["picture"]:
+                self.say(_("This model cannot look at pictures."), "warning")
+        self.push_screen(Fill(_("Add a file…"), _("Type where the file is, or drag it into this window. Pit Crew gets that file only, and cannot change it.")), typed)
+
     # ---- key, model and folder ----------------------------------------------------------------------
 
     def action_setup(self):
@@ -718,12 +865,12 @@ class PitCrew(App):
 
     def set_model(self):
         crew = self.crew
-        self.push_screen(Choose(_("Model"), [(i, shown(name)) for i, name in crew._models.get(crew._provider, [])], crew._model.get(crew._provider),
+        self.push_screen(Choose(_("Model"), [(m[0], shown(m[1])) for m in crew._models.get(crew._provider, [])], crew._model.get(crew._provider),
                                 about=_("A smaller model is faster and uses less; a larger one is better at difficult tasks.")),
                          lambda answer: answer and crew.chooseModel(answer[1]))
 
     def set_folder(self):
-        self.push_screen(Fill(_("Folder for Pit Crew"), _("Pit Crew can only see and change the files in this folder, and has no internet itself. Keep a copy of files you cannot miss."),
+        self.push_screen(Fill(_("Folder for Pit Crew"), _("Pit Crew can only see and change the files in this folder. Keep a copy of files you cannot miss."),
                               short(self.crew._folder)), lambda path: path and self.crew.useFolder(os.path.expanduser(path.strip())))
 
     def set_remove(self):

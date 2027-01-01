@@ -89,12 +89,28 @@ Mot de passe changé ? Cliquez sur **Nouveau mot de passe…**. Supprimer un com
 
 Microsoft (Outlook, Hotmail) n’y est pas : Microsoft exige une connexion que Courriel n’a pas. Lisez ce courrier dans le navigateur. Les contacts et les fichiers d’un compte ne sont pas utilisés.
 
+## Courriel : messages non lus et réglages
+**Pas encore lu** : un message en caractères gras, avec un trait de couleur devant. Un message compte comme lu dès que vous l'ouvrez. Pour le garder pour plus tard, faites un clic droit dessus et choisissez **Marquer comme non Lu**.
+
+Les réglages sont dans Courriel même : cliquez sur le bouton aux trois traits, puis sur **Préférences**.
+
+- **Sélectionner automatiquement le message suivant** est désactivé ici. S'il est activé, Courriel ouvre de lui-même le message le plus récent, qui compte alors comme lu.
+- **Afficher l’aperçu de la conversation** montre les premiers mots de chaque message dans la liste.
+- **Vérifier s’il y a de nouveaux messages après la fermeture** vous prévient aussi quand la fenêtre est fermée. Courriel continue alors de tourner et utilise un peu de mémoire.
+- **Comptes**, dans le même menu, contient votre signature et la quantité d'anciens messages à télécharger.
+
+**Les images d'un message ne s'affichent pas ?** C'est voulu : les charger apprend à l'expéditeur que vous lisez le message. Cliquez sur **Afficher** si vous lui faites confiance.
+
 ## Accès de l’extérieur
 <!-- pages: access -->
 - **SSH** et **VNC** : utiliser ce Pi depuis un autre ordinateur, en terminal ou avec tout le bureau.
 - **Partager des dossiers** : ouvrir un dossier sur un Mac ou un PC. Choisissez d’abord un **Mot de passe de partage** (différent de celui de connexion), puis **Choisir un dossier…** et si les autres peuvent seulement lire ou aussi modifier.
 
 Sur Mac, le Pi apparaît dans le Finder sous *Réseau* ; sous Windows, tapez `\\` et le nom du Pi dans la barre d’adresse de l’Explorateur.
+
+**VNC ne se connecte plus, ou votre appli VNC signale un autre Pi ?** Elle se souvient peut-être encore du Pi d’avant une réinstallation ou un changement de nom. Retirez-y le Pi de la liste et connectez-vous au nom indiqué sur la page **Réseau**. Si vous n’avez rien changé, n’acceptez pas l’avertissement.
+
+**Copier et coller par VNC** fonctionne dans les deux sens, si votre application VNC partage son presse-papiers. Si rien n'arrive, cherchez *presse-papiers* ou *clipboard* dans les réglages de cette application. Certaines applications plus anciennes ne transmettent que les lettres d'Europe occidentale, et pas les émojis.
 
 ![La page Accès à distance](images/access.png)
 
@@ -124,6 +140,8 @@ S’il y a un **pavé tactile**, il a sa vitesse et son défilement : toucher p
 
 **Les touches de luminosité, son et média** d’un clavier fonctionnent seules et montrent brièvement ce qui change. Les touches média commandent ce qui joue, comme Musique ou une vidéo du navigateur. La touche mode avion coupe et réactive Wi-Fi et Bluetooth.
 
+**Copier et coller** fonctionne partout de la même façon : sélectionnez du texte et appuyez sur **Ctrl+C** pour copier, **Ctrl+X** pour couper et **Ctrl+V** pour coller, ou faites un clic droit pour ouvrir un menu (au clavier : la touche Menu ou Maj+F10). Dans le terminal, c'est **Ctrl+Maj+C** et **Ctrl+Maj+V**. Ce que vous avez copié reste disponible quand vous fermez le programme d'origine, jusqu'à ce que vous copiiez autre chose ou fermiez la session. Un mot de passe ne peut pas être copié depuis son champ, et ce que copie un gestionnaire de mots de passe n'est pas conservé.
+
 ## Raccourcis clavier
 <!-- pages: shortcuts -->
 Sur la page *Souris et clavier*.
@@ -140,7 +158,7 @@ Pas dans la liste ? Vérifiez qu’elle est allumée, en USB ou sur le même r�
 
 ## Applis par défaut
 <!-- pages: defaults -->
-Choisissez quelle appli ouvre pages web, courriel, musique, vidéo, images et texte. Sous **Un type de fichier**, choisissez une autre appli pour un type donné.
+Choisissez quelle appli ouvre pages web, courriel, musique, vidéo, images et texte. Sous **Un type de fichier**, choisissez une autre appli pour un type donné. Les fichiers RTF s'ouvrent dans LibreOffice Writer s'il est installé, sinon dans **Éditeur de texte**.
 
 En dessous, choisissez ce qui se passe quand vous branchez un lecteur : une notification, l'ouvrir dans Fichiers ou rien. Les lecteurs eux-mêmes sont dans l'appli **Lecteurs** : ouvrir, éjecter, renommer et formater.
 
@@ -149,6 +167,7 @@ En dessous, choisissez ce qui se passe quand vous branchez un lecteur : une noti
 - **Ne pas déranger** : ni fenêtres ni son. Les messages attendent dans le panneau rapide en haut à droite.
 - **Afficher sur l’écran verrouillé** : qui voit l’écran peut lire l’appli et le titre.
 - **Applis** : désactivez les notifications d’une appli. Elle apparaît ici après sa première notification.
+- **Nombres dans le Dock** : une icône montre combien de nouvelles notifications a son appli, jusqu’à ce que vous ouvriez l’appli ou le panneau rapide. Courriel montre ses e-mails non lus, tels qu’il les a vus la dernière fois. Pas de nombres avec *Ne pas déranger*, ni pour une appli désactivée ici.
 
 ## Personnes
 <!-- pages: users -->

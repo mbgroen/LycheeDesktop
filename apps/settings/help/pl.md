@@ -89,12 +89,28 @@ Zmienione hasło? Kliknij **Nowe hasło…**. Usunięcie konta usuwa je z tego P
 
 Microsoftu (Outlook, Hotmail) nie ma: Microsoft wymaga logowania, którego Poczta nie ma. Czytaj tę pocztę w przeglądarce. Kontakty i pliki konta nie są używane.
 
+## Poczta: nieprzeczytane wiadomości i ustawienia
+**Jeszcze nieprzeczytana** wiadomość ma pogrubione litery i kolorowy pasek z przodu. Wiadomość liczy się jako przeczytana, gdy ją otworzysz. Aby zostawić ją na później, kliknij ją prawym przyciskiem i wybierz **Oznacz jako nieprzeczytane**.
+
+Ustawienia są w samej Poczcie: kliknij przycisk z trzema kreskami, a potem **Preferencje**.
+
+- **Automatyczne wybieranie następnej wiadomości** jest tu wyłączone. Gdy jest włączone, Poczta sama otwiera najnowszą wiadomość i ta liczy się wtedy jako przeczytana.
+- **Podgląd wątku** pokazuje na liście pierwsze słowa każdej wiadomości.
+- **Monitorowanie nowych wiadomości po zamknięciu** powiadamia o nowej poczcie także przy zamkniętym oknie. Poczta działa wtedy dalej i zajmuje trochę pamięci.
+- **Konta** w tym samym menu zawierają Twój podpis i to, ile starej poczty jest pobierane.
+
+**Nie widać obrazów w wiadomości?** To celowe: po ich wczytaniu nadawca wie, że czytasz wiadomość. Kliknij **Wyświetl**, jeśli ufasz nadawcy.
+
 ## Dostęp z zewnątrz
 <!-- pages: access -->
 - **SSH** i **VNC**: używaj tego Pi z innego komputera, w terminalu lub z całym pulpitem.
 - **Udostępniaj foldery**: otwórz folder na Macu lub PC. Najpierw wybierz **Hasło udostępniania** (inne niż logowania), potem **Wybierz folder…** i czy inni mogą tylko czytać, czy też zmieniać.
 
 Na Macu Pi widać w Finderze w *Sieci*; w Windows wpisz `\\` i nazwę Pi w pasku adresu Eksploratora.
+
+**VNC już się nie łączy albo aplikacja VNC twierdzi, że to inne Pi?** Aplikacja może nadal pamiętać Pi sprzed ponownej instalacji lub zmiany nazwy. Usuń tam Pi z listy i połącz się z nazwą ze strony **Sieć**. Jeśli nic nie zostało zmienione, nie akceptuj ostrzeżenia.
+
+**Kopiowanie i wklejanie przez VNC** działa w obie strony, jeśli twoja aplikacja VNC udostępnia swój schowek. Jeśli nic nie dociera, poszukaj w ustawieniach tej aplikacji słowa *schowek* lub *clipboard*. Niektóre starsze aplikacje przekazują tylko litery zachodnioeuropejskie i żadnych emoji.
 
 ![Strona Dostęp zdalny](images/access.png)
 
@@ -124,6 +140,8 @@ Jeśli jest **gładzik**, ma własną szybkość i przewijanie: stuknięcie jako
 
 **Klawisze jasności, dźwięku i multimediów** na klawiaturze działają same i na chwilę pokazują zmianę. Klawisze multimediów sterują tym, co gra, np. Muzyką lub filmem w przeglądarce. Klawisz trybu samolotowego wyłącza i włącza Wi-Fi oraz Bluetooth.
 
+**Kopiowanie i wklejanie** działa wszędzie tak samo: zaznacz tekst i naciśnij **Ctrl+C**, aby skopiować, **Ctrl+X**, aby wyciąć, i **Ctrl+V**, aby wkleić, albo kliknij prawym przyciskiem, aby otworzyć menu (z klawiatury: klawisz Menu lub Shift+F10). W terminalu są to **Ctrl+Shift+C** i **Ctrl+Shift+V**. To, co skopiujesz, pozostaje po zamknięciu programu, z którego pochodzi, dopóki nie skopiujesz czegoś innego lub się nie wylogujesz. Hasła nie można skopiować z jego pola, a to, co kopiuje menedżer haseł, nie jest przechowywane.
+
 ## Skróty klawiszowe
 <!-- pages: shortcuts -->
 Na stronie *Mysz i klawiatura*.
@@ -140,7 +158,7 @@ Nie ma na liście? Sprawdź, czy drukarka jest włączona i podłączona przez U
 
 ## Domyślne programy
 <!-- pages: defaults -->
-Wybierz program do stron WWW, poczty, muzyki, wideo, obrazów i tekstu. W **Jeden typ pliku** wybierzesz inny program dla wybranego typu.
+Wybierz program do stron WWW, poczty, muzyki, wideo, obrazów i tekstu. W **Jeden typ pliku** wybierzesz inny program dla wybranego typu. Pliki RTF otwierają się w LibreOffice Writer, jeśli jest zainstalowany, a w przeciwnym razie w programie **Edytor tekstu**.
 
 Poniżej wybierasz, co ma się stać po podłączeniu dysku: powiadomienie, otwarcie w Plikach albo nic. Same dyski są w programie **Dyski**: otwieranie, wysuwanie, zmiana nazwy i formatowanie.
 
@@ -149,6 +167,7 @@ Poniżej wybierasz, co ma się stać po podłączeniu dysku: powiadomienie, otwa
 - **Nie przeszkadzać**: bez okienek i dźwięku. Wiadomości czekają w panelu szybkim u góry po prawej.
 - **Pokazuj na ekranie blokady**: każdy, kto widzi ekran, przeczyta program i tytuł.
 - **Programy**: wyłącz powiadomienia programu. Program pojawia się tu po pierwszym powiadomieniu.
+- **Liczby w Docku**: ikona pokazuje, ile nowych powiadomień ma program, dopóki nie otworzysz programu lub panelu szybkiego. Poczta pokazuje nieprzeczytane e-maile według ostatniego sprawdzenia. Liczb nie ma w trybie *Nie przeszkadzać* ani przy programie wyłączonym tutaj.
 
 ## Osoby
 <!-- pages: users -->

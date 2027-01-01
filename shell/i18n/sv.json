@@ -287,5 +287,13 @@
   "Programs that are open there will be closed.": "Program som är öppna där stängs.",
   "ai assistant chat ask question help claude chatgpt goose agent": "ai assistent chatt fråga hjälp claude chatgpt goose agent",
   "Photos": "Foton",
-  "photos pictures images album library gallery edit crop import viewer": "foton foto bilder album bibliotek galleri redigera beskära importera"
+  "photos pictures images album library gallery edit crop import viewer": "foton foto bilder album bibliotek galleri redigera beskära importera",
+  "Cut": "Klipp ut",
+  "Paste": "Klistra in",
+  "Select all": "Markera allt",
+  "1 unread mail": [
+    "1 oläst mejl",
+    "%1 olästa mejl"
+  ],
+  "That is finished first. What waits after it is left out.": "Det görs klart först. Det som väntar därefter utelämnas."
 }

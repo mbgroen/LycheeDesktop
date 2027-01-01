@@ -7,6 +7,10 @@
 - Cliquez sur une photo pour la voir en grand.
 - Cherchez en haut une partie du nom, un dossier, un album ou une date, comme *juillet 2025* ou *12 juillet*.
 - Faites glisser la barre de droite pour aller vite à un autre mois.
+- Un **clic droit** sur une photo ou une vidéo (sur un écran tactile : gardez le doigt dessus) ouvre un menu : ouvrir, mettre en favori, ajouter à un album, modifier, afficher dans Fichiers, choisir ou **Supprimer**. Au clavier : la touche **Menu** ou **Maj+F10**. Sur l’une de plusieurs photos choisies, le menu vaut pour toutes.
+
+## Supprimer
+Choisissez **Supprimer** dans le menu ou en bas quand des photos sont choisies, ou appuyez sur **Suppr**. Elles vont dans la corbeille, rien n’est supprimé définitivement. Juste après, **Annuler** ou **Ctrl+Z** les remet en place, avec leurs cœurs et leurs albums. Plus tard, vous pouvez encore les restaurer depuis la corbeille du bureau. Un disque sans corbeille les garde : supprimez-les dans Fichiers.
 
 ## Favoris et albums
 Ouvrez une photo et cliquez sur le cœur pour en faire un favori. Avec **Nouvel album…** à gauche, vous créez un album. Une photo peut être dans plusieurs albums ; elle n’est pas copiée et ne prend donc pas plus de place. Quand vous supprimez un album, les photos restent.
@@ -19,7 +23,7 @@ Pour agir sur plusieurs photos à la fois, passez la souris sur une photo et cli
 - La molette, ou **+** et **-**, agrandit et réduit ; faites glisser la photo pour voir une autre partie.
 - **F** ou un double clic utilise tout l’écran ; **Échap** revient en arrière.
 - Le **i** rond montre quand et avec quel appareil la photo a été prise, et où est le fichier.
-- **Suppr** met la photo dans la corbeille.
+- **Supprimer**, en haut ou avec **Suppr**, met la photo dans la corbeille ; **Annuler** ou **Ctrl+Z** la ramène. Un clic droit (ou le doigt gardé dessus) montre ce que vous pouvez faire d’autre.
 
 ## Modifier une photo
 <!-- pages: editor -->

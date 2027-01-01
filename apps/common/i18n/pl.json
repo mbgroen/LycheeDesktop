@@ -80,5 +80,9 @@
   "There are errors on it, so its size was not changed. Check the drive first.": "Są na niej błędy, więc rozmiar nie został zmieniony. Najpierw sprawdź dysk.",
   "Its files do not fit in that size. Nothing was changed.": "Pliki nie zmieszczą się w tym rozmiarze. Nic nie zostało zmienione.",
   "This drive cannot have more than four partitions.": "Ten dysk nie może mieć więcej niż cztery partycje.",
-  "The Pi does not find the drive. Take the plug out and put it in again.": "Pi nie znajduje dysku. Wyjmij wtyczkę i włóż ją ponownie."
+  "The Pi does not find the drive. Take the plug out and put it in again.": "Pi nie znajduje dysku. Wyjmij wtyczkę i włóż ją ponownie.",
+  "Cut": "Wytnij",
+  "Copy": "Kopiuj",
+  "Paste": "Wklej",
+  "Select all": "Zaznacz wszystko"
 }

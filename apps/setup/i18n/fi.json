@@ -63,7 +63,6 @@
   "This network also asks for a user name, as at a school or a company. Choose another one.": "Tämä verkko kysyy myös käyttäjänimeä, kuten koulussa tai yrityksessä. Valitse toinen.",
   "Name of this Pi": "Pi:n nimi",
   "Other computers find the Pi as %1.": "Muut tietokoneet löytävät sen nimellä %1.",
-  "The new name is used everywhere after a restart.": "Uusi nimi otetaan käyttöön kaikkialla uudelleenkäynnistyksen jälkeen.",
   "Setting the name of the Pi…": "Asetetaan Pi:n nimi…",
   "Wi-Fi and network": "Wi-Fi ja verkko",
   "Your apps": "Sovelluksesi",
@@ -83,5 +82,7 @@
   "Take photos, videos and timelapses with your camera": "Ota kuvia, videoita ja time-lapseja kamerallasi",
   "Look at and try out the GPIO pins, with example code": "Tutki ja kokeile GPIO-nastoja esimerkkikoodilla",
   "Ask questions and let an assistant work with your files": "Kysy ja anna avustajan työskennellä tiedostojesi kanssa",
-  "Removing the apps you left out…": "Poistetaan sovellukset, joita et halua…"
+  "Removing the apps you left out…": "Poistetaan sovellukset, joita et halua…",
+  "That works as soon as Setup is done; %1 then no longer does.": "Se toimii heti, kun käyttöönotto on valmis; %1 ei silloin enää toimi.",
+  "Do you use VNC? Then connect again to %1, the new name of the Pi.": "Käytätkö VNC:tä? Yhdistä silloin uudelleen osoitteeseen %1, joka on Pi:n uusi nimi."
 }

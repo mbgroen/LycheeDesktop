@@ -111,5 +111,10 @@
   "This photo cannot be shown.": "Bu fotoğraf gösterilemiyor.",
   "Previous": "Önceki",
   "Next": "İleri",
-  "Show in Files": "Dosyalar'da göster"
+  "Show in Files": "Dosyalar'da göster",
+  "Not everything could be put back. Look in the Wastebasket.": "Her şey geri konulamadı. Çöp kutusuna bakın.",
+  "Put back.": "Geri konuldu.",
+  "Undo": "Geri al",
+  "Open": "Aç",
+  "Choose": "Seç"
 }

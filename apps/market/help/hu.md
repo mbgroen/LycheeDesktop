@@ -10,6 +10,8 @@ Kattintson egy alkalmazásra, hogy olvasson róla, majd **Telepítés**. A **Meg
 
 Az **Ajánlott** tetején **A hét alkalmazása** látható: minden héten más. A kártya gombja rögtön telepíti vagy megnyitja az alkalmazást.
 
+Rögtön választhatja a következő alkalmazást: a Piactér mindent egymás után végez el. Amelyik még nem került sorra, azon a **Várakozik** felirat áll; kattintson rá, ha ki szeretné venni. Az alsó sor megmondja, mi folyik éppen és hány várakozik; kattintásra megnyílik a lista a **Telepítve** oldal tetején. A Piacteret bezárhatja: a munka folytatódik, és értesítés érkezik, amikor minden elkészült. Ha valamelyik nem sikerül, a többi folytatódik, és az ok az adott alkalmazásnál olvasható. Az eltávolítás és a frissítés is a sorba kerül; a fájlból telepített csomag a jelszavát kéri, és akkor kezdődhet, amikor a sor elkészült.
+
 ## Alkalmazás eltávolítása
 <!-- pages: installed lychee -->
 A **Telepítve** alatt a Piactérrel hozzáadott alkalmazások vannak, a fájlból telepítettek is. Nyisson meg egyet, kattintson az **Eltávolítás** gombra, majd a **Biztosan törli?** gombbal erősítse meg. Mindegyiknél látható, honnan származik: egy szoftverforrásból, például a Debianból vagy a Raspberry Pitől, vagy egy fájlból.
@@ -25,6 +27,25 @@ A Piactér először megmutatja, mi van benne: a nevet, a verziót, a készítő
 - Egy csomag bármit módosíthat a Pin, és a Debian és a Lychee nem ellenőrizte. Csak megbízható készítőtől telepítsen csomagot.
 - Webhelyen az **arm64** fájlt válassza. Az **amd64** fájl hagyományos PC-hez való.
 - Eltávolítás: nyissa meg a **Telepítve** alatt, vagy válassza ki újra a fájlt. A menüben nem szereplő csomag is ott van, a saját nevén.
+
+## A Flathub alkalmazásai
+<!-- pages: flathub -->
+A **Flathub** alkalmazások nagy gyűjteménye, sok közvetlenül a készítőtől jön, és újabb, mint a Debiané. Kapcsolja be **A Flathub alkalmazásainak megjelenítése** lehetőséget, és a többi között látja őket, a kártyán a *Flathub* szóval és a méretükkel. Amíg ezt nem teszi meg, és nem telepít onnan semmit, semmi sem töltődik le.
+
+- Az első alkalmazás a Flathub alkalmazásainak közös részeit is magával hozza, gyakran 1 GB-ot. A Piactér előre megmondja, mennyi ez, és van-e hozzá hely.
+- Nyisson meg egy alkalmazást, és látja, ellenőrizte-e a Flathub, ki készítette, és mit használhat, például a fájljait vagy az internetet.
+- Az alkalmazások csak az Önéi, a Pi többi használójáé nem, és nem kérnek jelszót.
+- Ha eltávolít egyet, a beállításai megmaradnak, hacsak nem dönt másképp. A másnak nem kellő közös részek is eltávolíthatók.
+
+## 3D-nyomtatás az OrcaSlicerrel
+Az **OrcaSlicer** olyan fájlt készít egy 3D-modellből, amelyet a nyomtatója megért. Az ajánlott alkalmazások között van, és a Flathubról jön. A gombok neve itt angolul szerepel.
+
+1. Először SSL-tanúsítványokról kérdez: válassza a **Yes** lehetőséget. Ezután válassza ki a régióját, a nyomtatóját (például *Bambu Lab P2S*) és a filamentjét. A *Bambu Network plug-in* nem szükséges.
+2. A Fájlokban kattintson duplán egy STL-, 3MF- vagy STEP-fájlra, majd kattintson a **Slice plate** gombra.
+3. Kattintson a **Print plate** melletti nyílra, válassza az **Export plate sliced file** lehetőséget, és kattintson a gombra. Mentse a fájlt USB-meghajtóra. Dugja be a nyomtatóba, és válassza ki a fájlt annak képernyőjén.
+
+- A Bambu Lab nyomtatói FAT32 vagy exFAT formátumú meghajtót olvasnak. A Meghajtók alkalmazással így formázhatja.
+- Pi-ről közvetlenül Bambu Lab nyomtatóra küldeni nem lehet: a Bambu Lab ehhez a Bambu Connectet kéri, amely Linuxra még nincs (2027. január). Használja az USB-meghajtót, vagy nyissa meg a fájlt egy számítógépen a Bambu Studióval.
 
 ## Frissítések
 <!-- pages: updates -->

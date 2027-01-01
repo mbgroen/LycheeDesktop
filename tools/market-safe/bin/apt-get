@@ -1,0 +1,4 @@
+#!/bin/sh
+# Market only asks apt-get what it would do (-s); anything else is refused, see refuse.
+for word; do [ "$word" != -s ] || exec /usr/bin/apt-get "$@"; done
+exec "$(dirname "$0")/refuse" apt-get "$@"

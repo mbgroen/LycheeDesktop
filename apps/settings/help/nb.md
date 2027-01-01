@@ -89,12 +89,28 @@ Byttet passord? Klikk på **Nytt passord…**. Å fjerne en konto tar den bort f
 
 Microsoft (Outlook, Hotmail) er ikke med: Microsoft krever en innlogging som E-post ikke har. Les den e-posten i nettleseren. Kontakter og filer fra en konto brukes ikke.
 
+## E-post: ulest e-post og innstillinger
+**Ikke lest ennå** er en e-post med fete bokstaver og en farget strek foran. En e-post regnes som lest når du åpner den. Vil du spare den til senere, høyreklikk på den og velg **Marker som ulest**.
+
+Innstillingene er i selve E-post: klikk på knappen med de tre strekene og deretter på **Innstillinger**.
+
+- **Velg neste melding automatisk** er av her. Når det er på, åpner E-post den nyeste e-posten av seg selv, og den regnes da som lest.
+- **Forhåndsvisning av samtale** viser de første ordene i hver e-post i listen.
+- **Watch for new mail when closed** sier også fra om ny e-post når vinduet er lukket. E-post kjører da videre og bruker litt minne.
+- **Accounts**, i samme meny, har signaturen din og hvor mye gammel e-post som hentes.
+
+**Vises ikke bildene i en e-post?** Det er med vilje: når de lastes inn, får avsenderen vite at du leser e-posten. Klikk på **Show** hvis du stoler på avsenderen.
+
 ## Tilgang utenfra
 <!-- pages: access -->
 - **SSH** og **VNC**: bruk Pi-en fra en annen datamaskin, i en terminal eller med hele skrivebordet.
 - **Del mapper**: åpne en mappe på en Mac eller PC. Velg først et **Passord for deling** (et annet enn innloggingen), så **Velg en mappe…** og om de andre bare kan se eller også endre.
 
 På en Mac vises Pi-en i Finder under *Nettverk*; i Windows skriver du `\\` og Pi-ens navn i adressefeltet i Utforsker.
+
+**Kobler ikke VNC til lenger, eller sier VNC-appen at dette er en annen Pi?** Appen kan fortsatt huske Pi-en fra før en ny installasjon eller et nytt navn. Fjern Pi-en fra listen der, og koble til navnet på siden **Nettverk**. Har du ikke endret noe, må du ikke godta advarselen.
+
+**Kopier og lim inn over VNC** virker begge veier når VNC-appen din deler utklippstavlen sin. Kommer det ikke noe, se etter *utklippstavle* eller *clipboard* i innstillingene til appen. Noen eldre apper sender bare vesteuropeiske bokstaver videre, og ingen emojier.
 
 ![Siden Fjerntilgang](images/access.png)
 
@@ -124,6 +140,8 @@ Finnes det en **styreplate**, har den egen hastighet og rulling: trykk for å kl
 
 **Tastene for lysstyrke, lyd og media** på et tastatur virker av seg selv og viser kort hva som endres. Medietastene styrer det som spilles, som Musikk eller en video i nettleseren. Flymodustasten slår Wi-Fi og Bluetooth av og på.
 
+**Kopier og lim inn** virker likt overalt: merk tekst og trykk **Ctrl+C** for å kopiere, **Ctrl+X** for å klippe ut og **Ctrl+V** for å lime inn, eller høyreklikk for å få en meny (med tastaturet: Meny-tasten eller Shift+F10). I terminalen er det **Ctrl+Shift+C** og **Ctrl+Shift+V**. Det du har kopiert, blir værende når du lukker programmet det kom fra, til du kopierer noe annet eller logger ut. Et passord kan ikke kopieres ut av feltet sitt, og det en passordbehandler kopierer, blir ikke tatt vare på.
+
 ## Hurtigtaster
 <!-- pages: shortcuts -->
 På siden *Mus og tastatur*.
@@ -140,7 +158,7 @@ Ikke i listen? Sjekk at skriveren er på og koblet med USB eller i samme nettver
 
 ## Standardapper
 <!-- pages: defaults -->
-Velg hvilken app som åpner nettsider, e-post, musikk, video, bilder og tekst. Under **Én filtype** velger du en annen app for én type.
+Velg hvilken app som åpner nettsider, e-post, musikk, video, bilder og tekst. Under **Én filtype** velger du en annen app for én type. RTF-filer åpnes i LibreOffice Writer når det er installert, og ellers i **Tekstredigering**.
 
 Nedenfor velger du hva som skjer når du kobler til en disk: et varsel, åpne den i Filer, eller ingenting. Selve diskene finner du i appen **Disker**: åpne, løse ut, gi nytt navn og formatere.
 
@@ -149,6 +167,7 @@ Nedenfor velger du hva som skjer når du kobler til en disk: et varsel, åpne de
 - **Ikke forstyrr**: ingen sprettopp-vinduer eller lyd. Meldingene venter i hurtigpanelet øverst til høyre.
 - **Vis på låseskjermen**: alle som ser skjermen kan lese appen og tittelen.
 - **Apper**: slå av varsler for en app. En app vises her etter sitt første varsel.
+- **Tall i Dock**: et ikon viser hvor mange nye varsler appen har, til du åpner appen eller hurtigpanelet. E-post viser uleste e-poster, slik appen sist så dem. Det er ingen tall med *Ikke forstyrr*, eller for en app som er slått av her.
 
 ## Personer
 <!-- pages: users -->

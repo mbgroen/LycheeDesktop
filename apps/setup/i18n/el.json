@@ -63,7 +63,6 @@
   "This network also asks for a user name, as at a school or a company. Choose another one.": "Το δίκτυο ζητά και όνομα χρήστη, όπως σε σχολείο ή εταιρεία. Επιλέξτε άλλο.",
   "Name of this Pi": "Όνομα αυτού του Pi",
   "Other computers find the Pi as %1.": "Οι άλλοι υπολογιστές βρίσκουν το Pi ως %1.",
-  "The new name is used everywhere after a restart.": "Το νέο όνομα ισχύει παντού μετά από επανεκκίνηση.",
   "Setting the name of the Pi…": "Ρύθμιση του ονόματος του Pi…",
   "Wi-Fi and network": "Wi-Fi και δίκτυο",
   "Your apps": "Οι εφαρμογές σας",
@@ -83,5 +82,7 @@
   "Take photos, videos and timelapses with your camera": "Φωτογραφίες, βίντεο και timelapse με την κάμερά σας",
   "Look at and try out the GPIO pins, with example code": "Δείτε και δοκιμάστε τους ακροδέκτες GPIO, με παραδείγματα κώδικα",
   "Ask questions and let an assistant work with your files": "Κάντε ερωτήσεις και αφήστε έναν βοηθό να δουλέψει με τα αρχεία σας",
-  "Removing the apps you left out…": "Αφαίρεση των εφαρμογών που δεν θέλετε…"
+  "Removing the apps you left out…": "Αφαίρεση των εφαρμογών που δεν θέλετε…",
+  "That works as soon as Setup is done; %1 then no longer does.": "Αυτό λειτουργεί μόλις τελειώσει η ρύθμιση· το %1 τότε δεν λειτουργεί πια.",
+  "Do you use VNC? Then connect again to %1, the new name of the Pi.": "Χρησιμοποιείτε VNC; Τότε συνδεθείτε ξανά στο %1, το νέο όνομα του Pi."
 }

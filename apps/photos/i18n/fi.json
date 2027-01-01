@@ -111,5 +111,10 @@
   "This photo cannot be shown.": "Tätä kuvaa ei voi näyttää.",
   "Previous": "Edellinen",
   "Next": "Seuraava",
-  "Show in Files": "Näytä Tiedostoissa"
+  "Show in Files": "Näytä Tiedostoissa",
+  "Not everything could be put back. Look in the Wastebasket.": "Kaikkea ei voitu palauttaa. Katso roskakorista.",
+  "Put back.": "Palautettu.",
+  "Undo": "Kumoa",
+  "Open": "Avaa",
+  "Choose": "Valitse"
 }

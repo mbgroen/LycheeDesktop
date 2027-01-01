@@ -49,7 +49,8 @@ def choice():
 def notify(title, body, actions=()):
     try:
         return session.call_sync(SERVICE, SERVICE_PATH, SERVICE, "Notify", GLib.Variant(
-            "(susssasa{sv}i)", (text("app", "Drives"), 0, "drive-removable-media", title, body, list(actions), {}, -1)),
+            "(susssasa{sv}i)", (text("app", "Drives"), 0, "drive-removable-media", title, body, list(actions),
+            {"desktop-entry": GLib.Variant("s", "lychee-drives")}, -1)),
             None, Gio.DBusCallFlags.NONE, 5000, None).unpack()[0]
     except GLib.Error as e:
         print("lychee-drives:", e.message, file=sys.stderr)

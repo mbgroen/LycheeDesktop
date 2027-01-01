@@ -4,7 +4,10 @@
 It shows the apps of the software catalogue (AppStream, from Debian), the picks
 in picks.json (Raspberry Pi's own apps and favourites) and, under Advanced, every
 package, and it installs a package file (.deb) from a disk (debfile.py).
-Installing and removing goes through the root helper lychee-packages.
+Installing and removing goes into a queue (jobs.py), which goes on when this window closes, and
+through the root helper lychee-packages. What asks for your password (a file, a source) is done here.
+Apps from Flathub (flathub.py) are between the others once you turn that on; their package is called
+"flatpak:" with their id, and they are for you alone.
 The Updates page is the one place for all updates: apt (Lychee Desktop comes
 that way too) and the Pi's bootloader (through lychee-boot).
 """
@@ -13,6 +16,7 @@ import gzip
 import html
 import io
 import json
+import locale
 import os
 import re
 import subprocess
@@ -26,12 +30,14 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))
 
 from gi.repository import GLib   # noqa: E402
-from PySide6.QtCore import QObject, QProcess, QProcessEnvironment, Property, Signal, Slot  # noqa: E402
+from PySide6.QtCore import QFileSystemWatcher, QObject, QProcess, QProcessEnvironment, Property, Signal, Slot  # noqa: E402
 
 import debfile   # noqa: E402
+import flathub   # noqa: E402
+import jobs   # noqa: E402
 import sources   # noqa: E402
 from filewindow import FileWindow   # noqa: E402
-from hardware import computer   # noqa: E402
+from jobs import BOOTLOADER_WAITS, bootloader   # noqa: E402
 from lychee_app import (HELPERS, Theme, _, forgets_changes, helper_problem, load_window, make_app, system_languages,   # noqa: E402
                         run_app, run_helper, time_format)
 
@@ -40,7 +46,6 @@ ICONS = Path("/var/lib/swcatalog/icons")
 CACHE = Path.home() / ".cache" / "lychee"
 LISTS = Path("/var/lib/apt/lists")
 REFRESH_AFTER = 24 * 3600   # fetch new lists of software when they are older than this
-BOOTLOADER_WAITS = Path("/run/rpi-eeprom-update-pending")
 AUTO_LAST = Path("/var/lib/lychee/auto-update.json")   # written by the automatic update
 
 # Our groups, from the main categories of freedesktop.org
@@ -121,6 +126,18 @@ def installed_packages():
     return found
 
 
+def all_installed():
+    """The same, with your apps from Flathub."""
+    return {**installed_packages(), **flathub.installed()}
+
+
+def size_words(size):
+    """1234567890 bytes: "1.2 GB"."""
+    if size >= 999_500_000:
+        return locale.format_string("%.1f", size / 1e9) + " GB"
+    return f"{max(1, round(size / 1e6))} MB"
+
+
 def source_packages():
     """The installed packages, with the source package each is built from."""
     out = subprocess.run(["dpkg-query", "-W", "-f", "${Package} ${source:Package}\n"], capture_output=True, text=True)
@@ -159,27 +176,6 @@ def pending_updates():
         if m:
             found.append((m.group(1), m.group(2) or "", m.group(3)))
     return found
-
-
-def bootloader():
-    """The Pi's bootloader: {} when there is nothing to do, else {"from", "to", "waiting"}.
-    "waiting" means it is installed and works from the next restart. No root needed."""
-    if not computer()["bootloader"]:
-        return {}
-    try:
-        out = subprocess.run(["rpi-eeprom-update"], capture_output=True, text=True,
-                             env=dict(os.environ, LC_ALL="C"))
-    except OSError:
-        return {}
-    waiting = BOOTLOADER_WAITS.exists()
-    if out.returncode != 1 and not waiting:     # 1: a newer one is ready
-        return {}
-
-    def date(key):
-        m = re.search(rf"^\s*{key}:.*\((\d+)\)", out.stdout, re.M)
-        return time.strftime("%Y-%m-%d", time.localtime(int(m.group(1)))) if m else ""
-
-    return {"from": date("CURRENT"), "to": date("LATEST"), "waiting": waiting}
 
 
 def newer_kernel(running, installed):
@@ -320,6 +316,7 @@ class Market(QObject):
     changed = Signal()          # the catalogue or what is installed changed
     catalogueChanged = Signal()     # only the catalogue: the lists of apps are made again
     stateChanged = Signal()     # busy, progress
+    queueChanged = Signal()     # which jobs there are, and how each of them stands
     packagesFound = Signal("QVariantList")
     done = Signal(str)
     failed = Signal(str)
@@ -329,8 +326,12 @@ class Market(QObject):
     fileChanged = Signal()      # the package file on the page From a file
     _file_read = Signal(str, "QVariantMap")
     _own_read = Signal("QVariantList", "QVariantMap", "QVariantMap")
+    costChanged = Signal()      # what an app from Flathub takes, or what removing it gives
+    _cost_read = Signal(str, "QVariantMap")
+    _flathub_read = Signal()
 
     sourcesChanged = Signal()   # the page Software sources
+    sourceDone = Signal()       # a source was changed
     _sources_read = Signal("QVariantList", bool)
     _source_checked = Signal(int, "QVariantMap")
 
@@ -348,12 +349,21 @@ class Market(QObject):
         self._listed = None     # what the lists were made of
         self._version = 0
         self._starts = {}       # package: its menu entry (desktop_file), asked once
-        self._busy = ""         # the package being installed or removed ("" = none)
+        self._busy = ""         # the package being installed or removed ("" = none, "*": updates or a source)
         self._action = ""
         self._progress = 0
         self._step = ""
-        self._refreshing = False
-        self._proc = None
+        self._guard = jobs.Inhibitor()
+        self._flathub_shown = False     # whether the list has the apps of Flathub
+        self._costs = {}        # app from Flathub: what flathub.py says about it, kept until something changes
+        self._turn = None       # held while this window itself changes something (_take_turn)
+        self._watched = None
+        self._queue = jobs.read()
+        self._seen = self._queue["last"] + 1        # jobs from before this window: their news is old
+        self._news = {j["id"] for j in self._queue["jobs"] if j["state"] != "failed"}
+        jobs.FOLDER.mkdir(mode=0o700, parents=True, exist_ok=True)
+        self._watcher = QFileSystemWatcher([str(jobs.FOLDER)], self)
+        self._watcher.directoryChanged.connect(self._look_queue)
         self._updates = []
         self._system = {"bootloader": {}, "restart": False, "auto": False, "last": {}}
         self._checking = False
@@ -372,8 +382,13 @@ class Market(QObject):
         self._file_read.connect(self._take_file)
         self._loaded.connect(self._take)
         self._own_read.connect(self._take_own)
+        self._cost_read.connect(self._take_cost)
+        self._flathub_read.connect(self.load)
         self._checked.connect(self._take_updates)
         self.load()
+        self._show_running()
+        if self._active():      # broken off (the power went, or someone stopped it): go on
+            jobs.start()
         if self._lists_old():
             self.refresh()
         if file:
@@ -388,12 +403,20 @@ class Market(QObject):
                 picks = json.loads((HERE / "picks.json").read_text())
             except (OSError, ValueError):
                 picks = []
-            picks = [p for p in picks if p["package"] in names]
-            self._installed = installed_packages()
+            picks = [p for p in picks if p["package"] in names or p["package"].startswith(flathub.PREFIX) and flathub.offered()]
+            self._installed = all_installed()
+            self._flathub_shown = flathub.chosen()
+            more, recent = flathub.kept(self._langs) if self._flathub_shown else ([], True)
+            listed = {a["package"] for a in more}
+            for a in more:
+                if a["package"] in self._installed:
+                    a["icon"] = flathub.own_icon(a["package"].removeprefix(flathub.PREFIX)) or a["icon"]
+            more += [flathub.own_app(p.removeprefix(flathub.PREFIX)) for p in self._installed
+                     if p.startswith(flathub.PREFIX) and p not in listed]
 
             def show(apps):
                 own = [a for a in own_apps() if a["package"] in names]
-                self._loaded.emit([a for a in apps if a["package"] in names] + own, picks)
+                self._loaded.emit([a for a in apps if a["package"] in names] + own + [dict(a) for a in more], picks)
 
             # The kept list first, so the apps are there at once; then a newer one if the
             # lists of software have changed since.
@@ -404,6 +427,8 @@ class Market(QObject):
                 apps = read_catalogue(self._langs)
                 show(apps)
             self._read_own({a["package"] for a in apps or []} | {p["package"] for p in picks})
+            if not recent and flathub.here() and self._flathub("list") is not None:
+                self._flathub_read.emit()
         threading.Thread(target=work, daemon=True).start()
 
     def _take(self, apps, picks):
@@ -419,6 +444,11 @@ class Market(QObject):
                      "screenshot": ""}
                 apps.append(a)
                 by_pkg[a["package"]] = a
+            elif p["package"].startswith(flathub.PREFIX):   # in our words, and found by them too
+                a.update(summary=_(p["summary"]), description=_(p["description"]), keywords=a["keywords"] + " " + p["keywords"])
+            if p["package"].startswith(flathub.PREFIX):
+                for key in ("verified", "maker", "download", "size", "reach", "first"):
+                    a.setdefault(key, p.get(key))
             a["pick"] = True
         self._apps = apps
         self._by_pkg = by_pkg
@@ -471,7 +501,9 @@ class Market(QObject):
 
     def _row(self, a):
         return {"package": a["package"], "name": a["name"], "summary": a["summary"],
-                "icon": a["icon"], "installed": a["package"] in self._installed}
+                "icon": a["icon"], "installed": a["package"] in self._installed,
+                "note": "Flathub" + (" · " + size_words(a["download"]) if a.get("download") else "")
+                if a["package"].startswith(flathub.PREFIX) else ""}
 
     ready = Property(bool, lambda self: self._ready, notify=catalogueChanged)
     version = Property(int, lambda self: self._version, notify=catalogueChanged)
@@ -479,7 +511,7 @@ class Market(QObject):
 
     @Slot(str, str, result="QVariantList")
     def apps(self, group, text):
-        """The apps of a group ("picks", "installed", "lychee" for our own, a key of GROUPS, or "" for all), matching text."""
+        """The apps of a group ("picks", "installed", "lychee" for our own, "flathub", a key of GROUPS, or "" for all), matching text."""
         q = text.strip().lower()
         if group == "picks" and not q:
             return [self._row(self._by_pkg[p]) for p in self._picks if p in self._by_pkg]
@@ -491,6 +523,8 @@ class Market(QObject):
                and (q or group == "installed")]
         for a in self._apps + own:
             if group == "installed" and a["package"] not in self._installed:
+                continue
+            if group == "flathub" and not a["package"].startswith(flathub.PREFIX):
                 continue
             if group in GROUPS and not any(c in GROUPS[group] for c in a["categories"]):
                 continue
@@ -520,9 +554,13 @@ class Market(QObject):
             return "gone" if package in self._own and package not in self._by_pkg else "install"
         return "open" if self._start_of(package) else "installed"
 
+    @staticmethod
+    def _menu_entry(package):
+        return flathub.menu_entry(package.removeprefix(flathub.PREFIX)) if package.startswith(flathub.PREFIX) else desktop_file(package)
+
     def _start_of(self, package):
         if package not in self._starts:
-            self._starts[package] = desktop_file(package)
+            self._starts[package] = self._menu_entry(package)
         return self._starts[package]
 
     @Slot(result="QVariant")
@@ -561,6 +599,8 @@ class Market(QObject):
         """Add the installed version, the version apt offers, and whether it may be removed."""
         package = d["package"]
         d["version"] = self._installed.get(package, "")
+        if package.startswith(flathub.PREFIX):
+            return self._about_flathub(d)
         about = debfile.policy([package]).get(package)
         d["candidate"] = about["candidate"] if about else ""
         self._makers = self._makers or debfile.source_names()
@@ -569,6 +609,96 @@ class Market(QObject):
         d["candidateShort"] = short_version(d["candidate"])
         d["keep"] = package in KEEP
         return d
+
+    # ---- Flathub (flathub.py) ---------------------------------------------------
+
+    flathubOffered = Property(bool, lambda self: flathub.offered(), constant=True)
+    flathubOn = Property(bool, lambda self: flathub.chosen(), notify=changed)
+
+    @Slot(bool)
+    def setFlathub(self, on):
+        """Shows the apps of Flathub, or not. What you installed from it stays, and keeps its updates."""
+        if on:
+            self._add(kind="flatpak", action="install", package=flathub.PREFIX, name="Flathub", icon="")
+        else:
+            flathub.choose(False)
+            self.load()
+
+    def _flathub(self, *args):
+        """What flathub.py answers, or None. It takes a second, and asks Flathub: never while the window waits."""
+        own = os.environ.get("LYCHEE_FLATHUB_PROGRAM") if jobs.TEST else None
+        out = subprocess.run([*([own] if own else [sys.executable, "-B", str(HERE / "flathub.py")]), *args], capture_output=True, text=True)
+        return out.stdout if out.returncode == 0 else None
+
+    def _about_flathub(self, d):
+        """The details of an app from Flathub: who made it, what it takes and what it may reach."""
+        names = {
+            "everything": _("Everything on this Pi that you can reach yourself"),
+            "files": _("All your files"),
+            "folders": _("Some of your folders"),
+            "network": _("The internet and your network"),
+            "devices": _("Devices, such as a camera or what is connected to USB"),
+            "sound": _("Sound and the microphone"),
+            "printers": _("Your printers"),
+            "windows": _("Other windows that are made for X11"),
+        }
+        new, have = d.get("version_new", ""), d["version"]
+        d.update(flathub=True, source=_("From %1").replace("%1", "Flathub"), keep=False, candidate=new, versionShort=have, candidateShort=new,
+                 reachWords=[names[r] for r in d.get("reach") or [] if r in names],
+                 makerWords="" if d.get("verified") is None else
+                 _("Flathub has checked that this app comes from its maker: %1").replace("%1", d.get("maker") or "?") if d["verified"]
+                 else _("Flathub has not checked who made this package. It can be by someone else than the maker of the app."))
+        return d
+
+    @Slot(str)
+    def lookCost(self, package):
+        """Finds out what installing this app takes, or what removing it gives; costChanged tells when."""
+        if not package.startswith(flathub.PREFIX) or package in self._costs:
+            return
+        a, gone = self._by_pkg.get(package, {}), package in self._installed
+        # What is known already: all of it the first time, which the pick in picks.json knows
+        self._costs[package] = {} if gone else {"words": self._cost_words(*(a.get("first") or [a.get("download"), a.get("size")])), "fits": True}
+        self.costChanged.emit()
+        if not flathub.here():
+            return
+
+        def work():
+            out = self._flathub("unused" if gone else "about", package.removeprefix(flathub.PREFIX))
+            if out:
+                self._cost_read.emit(package, {"unused": json.loads(out)} if gone else json.loads(out))
+        threading.Thread(target=work, daemon=True).start()
+
+    @staticmethod
+    def _cost_words(download, size):
+        return _("%1 to download, %2 on the disk.").replace("%1", size_words(download)).replace("%2", size_words(size)) if download and size else ""
+
+    def _take_cost(self, package, found):
+        if (package in self._installed) != ("unused" in found):     # it was installed or removed meanwhile
+            return
+        if "unused" in found:
+            self._costs[package] = {"unused": size_words(found["unused"]) if found["unused"] else ""}
+        else:
+            words = self._cost_words(found["download"], found["size"])
+            if found["download"] > 1.2 * found["own"]:
+                words += " " + _("That is with parts that apps from Flathub share; the next app needs less.")
+            if not found["fits"]:
+                words += " " + _("There is not enough room for it: %1 is free.").replace("%1", size_words(found["room"]))
+            self._costs[package] = {"words": words, "fits": found["fits"]}
+        self.costChanged.emit()
+
+    @Slot(str, result="QVariantMap")
+    def cost(self, package):
+        return self._costs.get(package, {})
+
+    @Slot(str, result=bool)
+    def tellsFirst(self, package):
+        """Whether Install on a card first shows the app in full: the first one brings much more than itself."""
+        return package.startswith(flathub.PREFIX) and package not in self._installed and flathub.first_time()
+
+    @Slot(str, bool, bool)
+    def removeWith(self, package, data, unused):
+        """Removes an app from Flathub; data: also what it kept of you, unused: also shared parts nobody needs."""
+        self._change("remove", package, data=data, unused=unused)
 
     @Slot(str)
     def searchPackages(self, text):
@@ -608,6 +738,8 @@ class Market(QObject):
             rows = [{"package": p, "from": a, "to": b,
                      "fromShort": short_version(a), "toShort": short_version(b)}
                     for p, a, b in pending_updates()]
+            out = self._flathub("updates") if flathub.installed() else None
+            rows += [{**r, "fromShort": r["from"], "toShort": r["to"]} for r in json.loads(out or "[]")]
             auto = automatic_updates()
             self._checked.emit(rows, {"bootloader": bootloader(), "restart": restart_needed(),
                                       "auto": auto["on"], "last": auto["last"]})
@@ -616,6 +748,9 @@ class Market(QObject):
     def _take_updates(self, rows, system):
         sources = source_packages()
         for r in rows:
+            if r["package"].startswith(flathub.PREFIX):
+                r.update(group="apps", name=r["name"] or _("Shared parts of Flathub"), icon=self._by_pkg.get(r["package"], {}).get("icon", ""))
+                continue
             r["group"] = update_group(r["package"], self._by_pkg, self._installed, sources)
             a = self._by_pkg.get(r["package"])
             r["name"] = a["name"] if a else r["package"]
@@ -672,54 +807,206 @@ class Market(QObject):
                                  if "password is required" in err or "not allowed" in err
                                  else _("Updating did not work: %1").replace("%1", err.splitlines()[-1]))
             self.checkUpdates()
+        if jobs.sudo() != "sudo":       # a test
+            return self.checkUpdates()
         run_helper(self, ["lychee-packages", "auto", "on" if on else "off"], finished)
 
     @Slot()
     def upgradeAll(self):
-        if self._busy or self._refreshing:
-            self.failed.emit(_("Wait until the other change is finished."))
-            return
-        self._busy, self._action, self._progress, self._step = "*", "upgrade", 0, ""
-        self.stateChanged.emit()
+        flat = [r for r in self._updates if r["package"].startswith(flathub.PREFIX)]
+        if self._count() > len(flat):
+            self._add(kind="apt", action="upgrade", package="*", name=_("Updates"), icon=str(HERE / "market.svg"))
+        if flat:
+            self._add(kind="flatpak", action="upgrade", package="*", name=_("Updates") + " (Flathub)", icon=str(HERE / "market.svg"))
 
-        def finished(ok, err):
-            self._busy, self._action, self._progress, self._step = "", "", 0, ""
-            self._installed, self._starts = installed_packages(), {}
-            self.stateChanged.emit()
-            self.changed.emit()
-            self.checkUpdates()
-            if ok:
-                text = _("Everything is up to date.")
-                self.done.emit(text + " " + _("Restart the Pi to finish.") if restart_needed() else text)
-            else:
-                self.failed.emit(_("Updating did not work: %1").replace("%1", err.splitlines()[-1] if err else "?"))
+    # ---- the queue (jobs.py) ---------------------------------------------------
 
-        def then_bootloader(ok, err):
-            # Asked again here: the apt updates can bring a newer bootloader.
-            boot = bootloader() if ok else {}
-            if not boot or boot["waiting"]:
-                finished(ok, err)
-                return
-            self._progress, self._step = 100, _("Bootloader")
-            self.stateChanged.emit()
-            run_helper(self, ["lychee-boot", "firmware", "update"], finished)
-
-        if self._updates:
-            self._helper(["upgrade"], then_bootloader)
-        else:
-            then_bootloader(True, "")
-
-    # ---- installing and removing --------------------------------------------
+    def _busy_name(self):
+        """The name of the app that is busy; the queue knows it also when the apps are not read yet."""
+        job = next((j for j in self._active() if j["state"] == "running" and j["package"] == self._busy), None)
+        return job["name"] if job else self.details(self._busy)["name"]
 
     busy = Property(str, lambda self: self._busy, notify=stateChanged)
+    busyName = Property(str, _busy_name, notify=stateChanged)
     action = Property(str, lambda self: self._action, notify=stateChanged)
     progress = Property(int, lambda self: self._progress, notify=stateChanged)
     step = Property(str, lambda self: self._step, notify=stateChanged)
-    refreshing = Property(bool, lambda self: self._refreshing, notify=stateChanged)
 
-    def _helper(self, args, finished, secret=None, file=None):
-        """Runs lychee-packages. secret: your password, for what has no sudo rule without one ("" when
-        sudo asks for none). file: an open file that the helper reads."""
+    def _active(self):
+        """The jobs that wait or are busy, with the lists of software, which nobody asked for."""
+        return [j for j in self._queue["jobs"] if j["state"] != "failed"]
+
+    def _shown(self):
+        """The queue for the screen: what is busy, what waits and what did not work."""
+        return [{"id": j["id"], "package": j["package"], "name": j["name"], "icon": j["icon"], "action": j["action"],
+                 "state": j["state"], "error": self._problem(j) if j["state"] == "failed" else ""}
+                for j in self._queue["jobs"] if j["kind"] != "refresh"]
+
+    queue = Property("QVariantList", _shown, notify=queueChanged)
+    waiting = Property(int, lambda self: sum(j["state"] == "waiting" for j in self._shown()), notify=queueChanged)
+    queued = Property(bool, lambda self: bool(self._active()), notify=queueChanged)
+    refreshing = Property(bool, lambda self: any(j["kind"] == "refresh" for j in self._active()), notify=queueChanged)
+    # another program is installing software: the queue waits for that
+    hold = Property(bool, lambda self: bool(self._queue["hold"] and self._shown()), notify=queueChanged)
+    leaving = Property(str, lambda self: self._queue["after"], notify=queueChanged)     # "reboot"… after this job
+
+    @Slot(str, result=str)
+    def turn(self, package):
+        """How this package stands in the queue: "waiting", "running", "failed" or ""."""
+        return next((j["state"] for j in reversed(self._shown()) if j["package"] == package), "")
+
+    @Slot(str, result=str)
+    def problem(self, package):
+        """Why the last job of this package did not work, or ""."""
+        return next((j["error"] for j in reversed(self._shown()) if j["package"] == package), "")
+
+    def _problem(self, job):
+        err, name = helper_problem(job["error"]), job["name"]
+        if "a password is required" in err or "not allowed" in err:
+            return _("You are not allowed to install software. Ask the owner of this Pi.")
+        why = err.splitlines()[-1] if err else "?"
+        # apt's own words say a lot here, and nothing that helps
+        if re.search("held broken packages|unmet dependencies|Unable to satisfy dependencies", err):
+            why = _("This package does not fit with the software on this Pi.")
+        if job.get("kind") == "flatpak":
+            code, *more = why.split() or ["?"]
+            why = {"offline": _("Flathub cannot be reached. Is there an internet connection?"),
+                   "signature": _("The signature is not right, so nothing was installed."),
+                   "not-found": _("Flathub does not have this app for a Pi."),
+                   "no-room": _("There is not enough room on the disk.")}.get(code, why)
+            if code == "no-room" and len(more) == 2 and more[0] != "0":
+                why = _("It needs %1 on the disk, and %2 is free.").replace("%1", size_words(int(more[0]))).replace("%2", size_words(int(more[1])))
+        if job["action"] == "upgrade":
+            return _("Updating did not work: %1").replace("%1", why)
+        return (_("%1 could not be removed: %2") if job["action"] == "remove"
+                else _("%1 could not be installed: %2")).replace("%1", name).replace("%2", why)
+
+    def _show_running(self):
+        """What the line at the bottom says, unless this window itself is changing something."""
+        if self._turn:
+            return
+        job = next((j for j in self._active() if j["state"] == "running" and j["kind"] != "refresh"), {})
+        self._busy, self._action = job.get("package", ""), job.get("action", "")
+        self._progress, self._step = job.get("progress", 0), job.get("step", "")
+        self.stateChanged.emit()
+
+    def _look_queue(self, _path=""):
+        before, self._queue = self._queue, jobs.read()
+        self._show_running()
+
+        def stands(state):
+            return [(j["id"], j["state"]) for j in state["jobs"]], state["hold"], state["after"]
+        if stands(before) == stands(self._queue):
+            return          # only the progress
+        ready = [j for j in self._queue["done"] + self._queue["jobs"] if j["state"] in ("done", "failed")
+                 and (j["id"] >= self._seen or j["id"] in self._news)]
+        self._seen = max([self._seen, *(j["id"] + 1 for j in ready)])
+        self._news -= {j["id"] for j in ready}
+        self._news |= {j["id"] for j in self._active()}
+        self.queueChanged.emit()
+        for job in ready:
+            self._finished(job)
+        if ready and not self._active():
+            self._look_again()
+
+    def _finished(self, job):
+        if job["kind"] == "refresh":
+            if job["state"] == "done":
+                self.load()
+            if self._path:          # what it needs may be known now
+                self.readFile(self._path)
+            return
+        self._installed, self._starts, self._costs = all_installed(), {}, {}
+        self.changed.emit()
+        if job["kind"] == "flatpak" and job["state"] == "done" and job["action"] == "install" and \
+                self._flathub_shown != flathub.chosen():
+            self.load()         # Flathub was turned on with it
+        if job["state"] == "failed":
+            self.failed.emit(self._problem(job))
+        elif job["package"] == flathub.PREFIX:
+            self.done.emit(_("%1 is turned on.").replace("%1", "Flathub"))
+        elif job["action"] == "upgrade":
+            if any(j["action"] == "upgrade" for j in self._active()):       # those of Flathub come after these
+                return
+            text = _("Everything is up to date.")
+            self.done.emit(text + " " + _("Restart the Pi to finish.") if restart_needed() else text)
+        else:
+            self._say_done(job["action"], job["name"])
+
+    def _say_done(self, action, name):
+        text = (_("%1 is removed.") if action == "remove" else _("%1 is installed.")).replace("%1", name)
+        self.done.emit(text + " " + _("This Pi forgets that at the next restart.") if FORGETS else text)
+
+    def _look_again(self):
+        """After a change: the updates, where apps came from, and the file that is shown."""
+        threading.Thread(target=self._read_own, args=(set(self._by_pkg),), daemon=True).start()
+        self.checkUpdates()
+        if self._path:
+            self.readFile(self._path)
+
+    def _add(self, **job):
+        jobs.add(**job)
+        self._look_queue()      # the button changes at once
+
+    @Slot(int)
+    def takeOut(self, number):
+        job = next((j for j in self._queue["jobs"] if j["id"] == number), None)
+        # The second half of a double click on Install is not meant to take it out again
+        if job and (job["state"] == "failed" or time.time() - job["since"] > 0.6):
+            jobs.take_out(number)
+            self._look_queue()
+
+    @Slot(str)
+    def cancel(self, package):
+        """Takes the job of this package out of the queue, when it still waits."""
+        for job in self._active():
+            if job["package"] == package and job["state"] == "waiting":
+                self.takeOut(job["id"])
+
+    @Slot(int)
+    def tryAgain(self, number):
+        job = next((j for j in self._queue["jobs"] if j["id"] == number and j["state"] == "failed"), None)
+        if job:
+            self._add(**{k: v for k, v in job.items() if k in ("kind", "action", "package", "name", "icon", "tidy", "data", "unused")})
+
+    @Slot()
+    def stay(self):
+        """Do not restart, turn off or log out after this job after all."""
+        with jobs.change() as state:
+            state["after"] = ""
+
+    @Slot(bool)
+    def watch(self, on):
+        """This window is in front: what is done shows here, so the queue sends no notification."""
+        if not on and self._watched:
+            self._watched.close()
+        self._watched = (self._watched or jobs.hold_lock("watching", shared=True)) if on else None
+
+    def _take_turn(self):
+        """Before this window changes something itself, with your password: nothing of the queue starts
+        meanwhile. That job itself cannot wait, or the password would have to be kept."""
+        if self._turn or self._active():
+            self.failed.emit(_("This can start when the queue is finished."))
+            return False
+        self._turn = jobs.hold_lock("turn")
+        if not self._turn:      # another window of Market
+            self.failed.emit(_("Wait until the other change is finished."))
+            return False
+        self._guard.on()
+        return True
+
+    def _end_turn(self):
+        if self._turn:
+            self._turn.close()
+        self._guard.off()
+        self._turn, self._busy, self._action, self._progress, self._step = None, "", "", 0, ""
+        self._show_running()
+
+    # ---- installing and removing --------------------------------------------
+
+    def _helper(self, args, finished, secret, file):
+        """Runs lychee-packages for what has no sudo rule without a password. secret: yours ("" when sudo
+        asks for none). file: an open file that the helper reads."""
         proc = QProcess(self)
         buf = {"out": b""}
 
@@ -740,85 +1027,43 @@ class Market(QObject):
 
         proc.readyReadStandardOutput.connect(read)
         proc.finished.connect(end)
-        if file:
-            def feed(_written=0):       # a piece at a time: a package can be hundreds of megabytes
-                if proc.bytesToWrite() or file.closed:
-                    return
-                try:
-                    part = file.read(1 << 20)
-                except OSError:         # the disk was taken out: the helper sees it is not complete
-                    part = b""
-                if part:
-                    proc.write(part)
-                else:
-                    file.close()
-                    proc.closeWriteChannel()
 
-            def begin():
-                if secret:              # sudo reads this one line, the helper the rest
-                    proc.write((secret + "\n").encode())
-                else:
-                    feed()
-            proc.started.connect(begin)
-            proc.bytesWritten.connect(feed)
-            proc.finished.connect(lambda *_a: file.close())
+        def feed(_written=0):       # a piece at a time: a package can be hundreds of megabytes
+            if proc.bytesToWrite() or file.closed:
+                return
+            try:
+                part = file.read(1 << 20)
+            except OSError:         # the disk was taken out: the helper sees it is not complete
+                part = b""
+            if part:
+                proc.write(part)
+            else:
+                file.close()
+                proc.closeWriteChannel()
+
+        def begin():
+            if secret:              # sudo reads this one line, the helper the rest
+                proc.write((secret + "\n").encode())
+            else:
+                feed()
+        proc.started.connect(begin)
+        proc.bytesWritten.connect(feed)
+        proc.finished.connect(lambda *_a: file.close())
         helper = str(HELPERS / "lychee-packages")
         # -k: never a remembered sudo; -S: the password from stdin, -p "": no prompt
-        proc.start("sudo", ["-k", "-S", "-p", "", "--", helper, *args] if secret else ["-n", helper, *args])
+        proc.start(jobs.sudo(), ["-k", "-S", "-p", "", "--", helper, *args] if secret else ["-n", helper, *args])
         return proc
 
     @Slot()
     def refresh(self):
-        if self._refreshing or self._busy:
-            return
-        self._refreshing = True
-        self.stateChanged.emit()
+        self._add(kind="refresh", action="refresh", package="")
 
-        def finished(ok, err):
-            self._refreshing = False
-            self.stateChanged.emit()
-            if ok:
-                self.load()
-            else:
-                self.checkUpdates()
-            if self._path:          # what it needs may be known now
-                self.readFile(self._path)
-
-        self._helper(["refresh"], finished)
-
-    def _change(self, action, package):
+    def _change(self, action, package, **more):
         # With one of ours also goes what was only there for it (the engine of Pit Crew is large)
-        self._run(action, package, [action] + (["--tidy"] if action == "remove" and package in OWN else []) + [package])
-
-    def _run(self, action, package, args, secret=None, file=None):
-        if self._busy or self._refreshing:
-            self.failed.emit(_("Wait until the other change is finished."))
-            return
-        name = (self._file.get("name") if file else "") or self._known(package).get("name") or package
-        self._busy, self._action, self._progress, self._step = package, action, 0, ""
-        self.stateChanged.emit()
-
-        def finished(ok, err):
-            self._busy, self._action, self._progress, self._step = "", "", 0, ""
-            self._installed, self._starts = installed_packages(), {}
-            self.stateChanged.emit()
-            self.changed.emit()
-            threading.Thread(target=self._read_own, args=(set(self._by_pkg),), daemon=True).start()
-            self.checkUpdates()
-            if self._path:
-                self.readFile(self._path)
-            if ok:
-                text = (_("%1 is installed.") if action == "install" else _("%1 is removed.")).replace("%1", name)
-                self.done.emit(text + " " + _("This Pi forgets that at the next restart.") if FORGETS else text)
-            elif err == "changed":
-                self.failed.emit(_("The file has changed or is gone. Choose it again."))
-            elif "a password is required" in err or "not allowed" in err:
-                self.failed.emit(_("You are not allowed to install software. Ask the owner of this Pi."))
-            else:
-                self.failed.emit((_("%1 could not be installed: %2") if action == "install"
-                                  else _("%1 could not be removed: %2")).replace("%1", name).replace("%2", err.splitlines()[-1] if err else "?"))
-
-        self._helper(args, finished, secret, file)
+        app = self._known(package)
+        ours = {"tidy": True} if action == "remove" and package in OWN else {}
+        self._add(kind="flatpak" if package.startswith(flathub.PREFIX) else "apt", action=action, package=package,
+                  name=app.get("name") or package, icon=app.get("icon") or "", **ours, **more)
 
     # ---- a package file from a disk -----------------------------------------
 
@@ -876,22 +1121,39 @@ class Market(QObject):
         found = self._file
         if self._reading or not found or found["problem"] or (found["askPassword"] and not secret):
             return
-        if self._busy or self._refreshing:
-            self.failed.emit(_("Wait until the other change is finished."))
+        if not self._take_turn():
             return
+
+        def finished(ok, err):
+            self._installed, self._starts = all_installed(), {}
+            self._end_turn()
+            self.changed.emit()
+            self._look_again()
+            if ok:
+                self._say_done("install", found["name"])
+            elif err == "changed":
+                self.failed.emit(_("The file has changed or is gone. Choose it again."))
+            else:
+                self.failed.emit(self._problem({"action": "install", "name": found["name"], "error": err}))
 
         def install():
             try:
                 file = open(self._path, "rb")
             except OSError:
+                self._end_turn()
                 self.failed.emit(_("The file has changed or is gone. Choose it again."))
                 return
-            self._run("install", found["package"], ["file", found["checksum"]], secret if found["askPassword"] else "", file)
+            self._begin(found["package"], "install")
+            self._helper(["file", found["checksum"]], finished, secret if found["askPassword"] else "", file)
 
         self._with_password(secret, found["askPassword"], found["package"], "install", install)
 
+    def _begin(self, busy, action):
+        self._busy, self._action, self._progress, self._step = busy, action, 0, ""
+        self.stateChanged.emit()
+
     def _with_password(self, secret, ask, busy, action, then):
-        """Does then() when the password is right, or at once when sudo asks for none."""
+        """Does then() when the password is right, or at once when sudo asks for none. After _take_turn()."""
         if not ask:
             then()
             return
@@ -900,23 +1162,22 @@ class Market(QObject):
         env.insert("LC_ALL", "C")
         proc.setProcessEnvironment(env)
         # Nothing else may start while sudo thinks about it (a wrong password takes seconds)
-        self._busy, self._action, self._progress, self._step = busy, action, 0, ""
-        self.stateChanged.emit()
+        self._begin(busy, action)
 
         def checked(code, _status):
             err = bytes(proc.readAllStandardError()).decode(errors="replace")
             proc.deleteLater()
-            self._busy = self._action = ""
-            self.stateChanged.emit()
             if code == 0:
                 then()
-            elif "may not run sudo" in err or "not in the sudoers" in err:
+                return
+            self._end_turn()
+            if "may not run sudo" in err or "not in the sudoers" in err:
                 self.failed.emit(_("You are not allowed to install software. Ask the owner of this Pi."))
             else:
                 self.failed.emit(_("The password is not right."))
         proc.finished.connect(checked)
         proc.started.connect(lambda: (proc.write((secret + "\n").encode()), proc.closeWriteChannel()))
-        proc.start("sudo", ["-k", "-S", "-p", "", "-v"])
+        proc.start(jobs.sudo(), ["-k", "-S", "-p", "", "-v"])
 
     # ---- the sources of software ----------------------------------------------
 
@@ -929,7 +1190,7 @@ class Market(QObject):
     def readSources(self):
         def work():
             # sudo -k: also when it remembers your password
-            self._sources_read.emit(sources.read_sources(), debfile.run("sudo", "-n", "-k", "true").returncode != 0)
+            self._sources_read.emit(sources.read_sources(), debfile.run(jobs.sudo(), "-n", "-k", "true").returncode != 0)
         threading.Thread(target=work, daemon=True).start()
 
     def _take_sources(self, rows, ask):
@@ -999,19 +1260,18 @@ class Market(QObject):
         args = [*which, action] if which[:1] == ["set"] else [action, *which]
         if self._ask_password and not secret:
             return
-        if self._busy or self._refreshing:
-            self.failed.emit(_("Wait until the other change is finished."))
+        if not self._take_turn():
             return
 
         def finished(ok, err):
-            self._busy = self._action = ""
-            self.stateChanged.emit()
+            self._end_turn()
             if ok:
                 if action == "add":
                     self.checkSource("")
                 text = {"add": _("%1 is added."), "on": _("%1 is turned on."), "off": _("%1 is turned off."),
                         "remove": _("%1 is removed.")}[action].replace("%1", name)
                 self.done.emit(text + " " + _("This Pi forgets that at the next restart.") if FORGETS else text)
+                self.sourceDone.emit()
                 self._makers = {}
                 self.load()
             else:
@@ -1019,8 +1279,7 @@ class Market(QObject):
             self.readSources()
 
         def change():
-            self._busy, self._action, self._progress, self._step = "*", "source", 0, ""
-            self.stateChanged.emit()
+            self._begin("*", "source")
             self._helper(["source", *args], finished,
                          secret if self._ask_password else "", io.BytesIO(data.encode()))
 
@@ -1036,7 +1295,7 @@ class Market(QObject):
 
     @Slot(str)
     def open(self, package):
-        f = desktop_file(package)
+        f = self._menu_entry(package)
         if f:
             subprocess.Popen(["gio", "launch", f], start_new_session=True,
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -1048,9 +1307,10 @@ def main():
     file = next((a for a in sys.argv[1:] if not a.startswith("--")), "")
     if file:
         start = "file"
-    engine = load_window(app, HERE / "qml" / "Main.qml", {
-        "theme": Theme(), "market": Market(file), "startPage": start,
-    })
+    market = Market(file)
+    # The small pictures of Flathub's apps come from the internet: keep them
+    keep = {"pictures": CACHE / "market-pictures"} if flathub.chosen() else {}
+    engine = load_window(app, HERE / "qml" / "Main.qml", {"theme": Theme(), "market": market, "startPage": start}, **keep)
     return run_app(app, engine)
 
 

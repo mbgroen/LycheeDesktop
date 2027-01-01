@@ -89,12 +89,28 @@ Parolanızı mı değiştirdiniz? **Yeni parola…** düğmesine tıklayın. Bir
 
 Microsoft (Outlook, Hotmail) yoktur: Microsoft, Mail'de olmayan bir oturum açma istiyor. O e-postayı tarayıcıda okuyun. Hesabın kişileri ve dosyaları kullanılmaz.
 
+## Mail: okunmamış postalar ve ayarlar
+**Henüz okunmamış** posta kalın harflidir ve önünde renkli bir çizgi vardır. Bir posta, açtığınız anda okunmuş sayılır. Sonraya bırakmak için ona sağ tıklayın ve **Okunmamış olarak imle** seçeneğini seçin.
+
+Ayarlar Mail'in kendisindedir: üç çizgili düğmeye, ardından **Tercihler** öğesine tıklayın.
+
+- **Sonraki iletiyi kendiliğinden seç** burada kapalıdır. Açıksa Mail en yeni postayı kendiliğinden açar ve o posta okunmuş sayılır.
+- **Konuşma ön izlemesini göster** listede her postanın ilk sözcüklerini gösterir.
+- **Kapatıldığında yeni postayı gözetle** pencere kapalıyken de yeni postayı bildirir. Mail o zaman çalışmayı sürdürür ve biraz bellek kullanır.
+- Aynı menüdeki **Hesaplar** bölümünde imzanız ve ne kadar eski postanın indirileceği vardır.
+
+**Bir postadaki resimler görünmüyor mu?** Bu bilerek böyledir: resimler yüklenince gönderen postayı okuduğunuzu öğrenir. Gönderene güveniyorsanız **Göster** düğmesine tıklayın.
+
 ## Dışarıdan erişim
 <!-- pages: access -->
 - **SSH** ve **VNC**: bu Pi'yi başka bir bilgisayardan, uçbirimle veya tüm masaüstüyle kullanın.
 - **Klasörleri ağda paylaş**: bu Pi'nin bir klasörünü Mac veya PC'de açın. Önce bir **Paylaşım parolası** (giriş parolanızdan farklı), sonra **Klasör seç…** ve başkalarının yalnızca bakıp bakamayacağını veya dosyaları da değiştirebileceğini seçin.
 
 Mac'te Pi, Finder'da *Ağ* altında görünür; Windows'ta Gezgin'in adres çubuğuna `\\` ve Pi'nin adını yazın.
+
+**VNC artık bağlanmıyor mu, ya da VNC uygulamanız bunun başka bir Pi olduğunu mu söylüyor?** Uygulama, yeni bir kurulumdan veya yeni bir addan önceki Pi'yi hatırlıyor olabilir. Pi'yi oradaki listeden kaldırın ve **Ağ** sayfasındaki ada bağlanın. Hiçbir şey değiştirmediyseniz uyarıyı kabul etmeyin.
+
+**VNC üzerinden kopyalama ve yapıştırma**, VNC uygulamanız panosunu paylaşıyorsa iki yönde de çalışır. Hiçbir şey gelmiyorsa o uygulamanın ayarlarında *pano* veya *clipboard* sözcüğünü arayın. Bazı eski uygulamalar yalnızca Batı Avrupa harflerini iletir, emoji iletmez.
 
 ![Uzaktan erişim sayfası](images/access.png)
 
@@ -124,6 +140,8 @@ Zaten sahip olduğunuz aygıtı bağlayabilir, bağlantısını kesebilir, ona b
 
 Klavyedeki **parlaklık, ses ve ortam tuşları** kendiliğinden çalışır ve neyin değiştiğini kısaca gösterir. Ortam tuşları, Müzik veya tarayıcıdaki video gibi çalanı yönetir. Uçak kipi tuşu Wi-Fi ve Bluetooth'u kapatıp yeniden açar.
 
+**Kopyalama ve yapıştırma** her yerde aynı çalışır: metni seçin ve kopyalamak için **Ctrl+C**, kesmek için **Ctrl+X**, yapıştırmak için **Ctrl+V** tuşlarına basın ya da menü için sağ tıklayın (klavyeyle: Menü tuşu veya Shift+F10). Terminalde bunlar **Ctrl+Shift+C** ve **Ctrl+Shift+V** tuşlarıdır. Kopyaladığınız şey, geldiği programı kapattığınızda da kalır; başka bir şey kopyalayana veya oturumu kapatana kadar. Bir parola kendi alanından kopyalanamaz ve bir parola yöneticisinin kopyaladığı şey saklanmaz.
+
 ## Klavye kısayolları
 <!-- pages: shortcuts -->
 *Fare ve klavye* sayfasında.
@@ -140,7 +158,7 @@ Listede yok mu? Yazıcının açık olduğunu ve USB ile ya da Pi ile aynı ağa
 
 ## Varsayılan uygulamalar
 <!-- pages: defaults -->
-Web sayfalarını, e-postayı, müziği, videoyu, resimleri ve metni hangi uygulamanın açacağını seçin. **Tek dosya türü** altında bir dosya türü için başka uygulama seçebilirsiniz.
+Web sayfalarını, e-postayı, müziği, videoyu, resimleri ve metni hangi uygulamanın açacağını seçin. **Tek dosya türü** altında bir dosya türü için başka uygulama seçebilirsiniz. RTF dosyaları, kuruluysa LibreOffice Writer'da, değilse **Metin düzenleyici** uygulamasında açılır.
 
 Onun altında **Sürücü takınca** ne olacağını seçersiniz: bildirim, Dosyalar'da açma veya hiçbir şey. Sürücülerin kendisi **Sürücüler** uygulamasındadır: açma, çıkarma, yeniden adlandırma ve biçimlendirme.
 
@@ -149,6 +167,7 @@ Onun altında **Sürücü takınca** ne olacağını seçersiniz: bildirim, Dosy
 - **Rahatsız etme**: açılır pencere ve ses yok. Mesajlar sağ üstteki hızlı panelde bekler.
 - **Kilit ekranında göster**: o zaman ekranı gören herkes uygulamayı ve başlığı okuyabilir.
 - **Uygulamalar**: tek bir uygulamanın bildirimlerini kapatın. Uygulama ilk bildiriminden sonra burada görünür.
+- **Dock'taki sayılar**: simge, siz uygulamayı veya hızlı paneli açana kadar uygulamanın kaç yeni bildirimi olduğunu gösterir. E-posta, okunmamış iletileri en son gördüğü hâliyle gösterir. *Rahatsız etme* açıkken ve burada kapatılan bir uygulamada sayı yoktur.
 
 ## Kişiler
 <!-- pages: users -->

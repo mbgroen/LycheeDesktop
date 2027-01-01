@@ -15,13 +15,13 @@ AppWindow {
     visible: true
     title: "Pit Crew"
 
-    property string chosen: ""             // "setup" (key, model and folder), "extensions", or "": the conversation
+    property string chosen: ""             // "setup" (key, model and folder), "extensions", "options" (of this conversation), or "": the conversation
     readonly property string page: chosen || (crew.looked && !crew.hasKey ? "setup" : "chat")
     readonly property bool talking: page === "chat"
     readonly property string wrench: "M14.7 6.3a4.5 4.5 0 0 0-5.9 5.7L3.6 17.2a2 2 0 0 0 3.2 3.2L12 15.2a4.5 4.5 0 0 0 5.7-5.9l-2.7 2.7-2.5-.5-.5-2.5zM19 3v4M17 5h4"
     readonly property string name: {
         const c = crew.chats.find(x => x.id === crew.current);
-        return page === "setup" ? qsTr("Key, model and folder") : page === "extensions" ? qsTr("Extensions") : c ? c.title : qsTr("New conversation");
+        return page === "setup" ? qsTr("Key, model and folder") : page === "extensions" ? qsTr("Extensions") : page === "options" ? qsTr("Options of this conversation") : c ? c.title : qsTr("New conversation");
     }
 
     Connections {
@@ -196,7 +196,7 @@ AppWindow {
 
         IconTile { id: tile; x: 26; y: 20; size: 40; tint: "#4A6FA5"; path: win.wrench }
         Column {
-            anchors { left: tile.right; leftMargin: 14; right: help.left; rightMargin: 14; verticalCenter: tile.verticalCenter }
+            anchors { left: tile.right; leftMargin: 14; right: options.visible ? options.left : help.left; rightMargin: 14; verticalCenter: tile.verticalCenter }
             Text {
                 width: parent.width; elide: Text.ElideRight; textFormat: Text.PlainText; maximumLineCount: 1
                 text: win.name
@@ -205,14 +205,23 @@ AppWindow {
                 Accessible.name: text
             }
             Text {
+                objectName: "under"
                 width: parent.width; elide: Text.ElideRight; textFormat: Text.PlainText
                 visible: win.talking
                 text: {
-                    const m = crew.models.find(x => x.value === crew.chosenModel);
-                    return crew.providerName + (crew.chosenModel ? "  ·  " + (m ? m.label : crew.chosenModel) : "");
+                    const m = crew.models.find(x => x.value === crew.modelHere);
+                    return [crew.providerName, m ? m.label : crew.modelHere, crew.internet === "on" ? qsTr("Internet on") : crew.internet === "off" ? qsTr("Internet off") : ""].filter(t => t).join("  ·  ");
                 }
                 font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.muted
             }
+        }
+        SmallBtn {
+            id: options
+            objectName: "options"
+            visible: crew.hasKey && (win.talking || win.page === "options")
+            anchors { right: help.left; rightMargin: 12; verticalCenter: tile.verticalCenter }
+            label: win.talking ? qsTr("Options") : qsTr("Back")
+            onClicked: { win.chosen = win.talking ? "options" : ""; if (win.talking) chat.begin() }
         }
         HelpButton { id: help; anchors { right: parent.right; rightMargin: 22; verticalCenter: tile.verticalCenter } page: win.page }
 
@@ -222,6 +231,12 @@ AppWindow {
             visible: win.talking
             anchors { top: tile.bottom; topMargin: 14; left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 26; rightMargin: 26; bottomMargin: 20 }
             onLink: (address) => question.askLink(address)
+        }
+        Options {
+            objectName: "optionsPage"
+            visible: win.page === "options"
+            anchors { top: tile.bottom; topMargin: 14; left: parent.left; right: parent.right; bottom: parent.bottom; leftMargin: 26; rightMargin: 26; bottomMargin: 20 }
+            onSetup: win.chosen = "setup"
         }
         Setup {
             objectName: "setup"

@@ -7,6 +7,10 @@
 - Haz clic en una foto para verla grande.
 - Busca arriba por parte del nombre, una carpeta, un álbum o una fecha, como *julio 2025* o *12 julio*.
 - Arrastra la barra de la derecha para ir rápido a otro mes.
+- Haz **clic derecho** en una foto o un vídeo (en una pantalla táctil: mantén el dedo encima) para ver un menú: abrir, marcar como favorita, añadir a un álbum, editar, mostrar en Archivos, elegir o **Borrar**. Con el teclado: la tecla **Menú** o **Mayús+F10**. En una de varias fotos elegidas, el menú sirve para todas.
+
+## Borrar
+Elige **Borrar** en el menú o abajo cuando hay fotos elegidas, o pulsa **Supr**. Van a la papelera; nada se borra para siempre. Justo después, **Deshacer** o **Ctrl+Z** las devuelve, con sus corazones y álbumes. Más tarde aún puedes restaurarlas desde la papelera del escritorio. Una unidad sin papelera las conserva: bórralas en Archivos.
 
 ## Favoritos y álbumes
 Abre una foto y haz clic en el corazón para hacerla favorita. Con **Álbum nuevo…**, a la izquierda, creas un álbum. Una foto puede estar en varios álbumes; no se copia, así que no ocupa más sitio. Si eliminas un álbum, las fotos se quedan.
@@ -19,7 +23,7 @@ Para hacer algo con varias fotos a la vez, pasa el ratón por una foto y haz cli
 - La rueda del ratón, o **+** y **-**, acerca y aleja; arrastra la foto para ver otra parte.
 - **F** o un doble clic usa toda la pantalla; **Esc** vuelve.
 - La **i** redonda muestra cuándo y con qué cámara se hizo la foto, y dónde está el archivo.
-- **Supr** pone la foto en la papelera.
+- **Borrar**, arriba o con **Supr**, pone la foto en la papelera; **Deshacer** o **Ctrl+Z** la recupera. Un clic derecho (o mantener el dedo) muestra qué más puedes hacer.
 
 ## Editar una foto
 <!-- pages: editor -->

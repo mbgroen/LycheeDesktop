@@ -23,6 +23,8 @@ echo done
 """)
 (home / "bin/sudo").chmod(0o755)
 os.environ["PATH"] = f"{home}/bin:" + os.environ["PATH"]
+import guard  # noqa: E402 (tools/market-safe)
+guard.only_pretend()
 
 sys.argv = [code + "/apps/market/market.py", "--sources"]
 import market  # noqa: E402

@@ -10,6 +10,8 @@ Hakkında okumak için bir uygulamaya tıklayın, sonra **Kur** düğmesine bas�
 
 **Önerilen** sayfasının üstünde **Haftanın uygulaması** vardır: her hafta başka bir uygulama. Karttaki düğme uygulamayı hemen kurar veya açar.
 
+Hemen sonraki uygulamayı seçebilirsiniz: Market her şeyi sırayla yapar. Sırası gelmeyen uygulamada **Bekliyor** yazar; sıradan çıkarmak için ona tıklayın. Alttaki satır neyin yapıldığını ve kaçının beklediğini söyler; tıklayınca **Kurulu** sayfasının üstündeki liste açılır. Market'i kapatabilirsiniz: iş sürer ve her şey bitince bir bildirim gelir. Biri olmazsa diğerleri sürer ve nedeni o uygulamada yazar. Kaldırma ve güncellemeler de sıraya girer; dosyadan yüklenen paket parolanızı sorar ve sıra bittiğinde başlayabilir.
+
 ## Uygulama kaldırma
 <!-- pages: installed lychee -->
 **Kurulu** altında, dosyadan olanlar dahil, Market ile eklediğiniz uygulamalar vardır. Birini açıp **Kaldır** düğmesine, sonra onaylamak için **Kaldırılsın mı?** düğmesine tıklayın. Her biri nereden geldiğini söyler: Debian veya Raspberry Pi gibi bir yazılım kaynağı ya da bir dosya.
@@ -25,6 +27,25 @@ Market önce içinde ne olduğunu gösterir: adı, sürümü, kimin yaptığın�
 - Bir paket Pi'nizdeki her şeyi değiştirebilir; Debian ve Lychee onu denetlemedi. Yalnızca güvendiğiniz yapımcıların paketlerini kurun.
 - Web sitesinde **arm64** dosyasını seçin. **amd64** dosyası sıradan bir PC içindir.
 - Kaldırmak için: **Kurulu** altında açın veya dosyayı yeniden seçin. Menüde yeri olmayan paket de kendi adıyla oradadır.
+
+## Flathub uygulamaları
+<!-- pages: flathub -->
+**Flathub** büyük bir uygulama koleksiyonudur; birçoğu doğrudan yapımcısından gelir ve Debian'dakilerden daha yenidir. Onları diğerlerinin arasında görmek için **Flathub uygulamalarını göster** seçeneğini açın; kartta *Flathub* ve boyutu yazar. Bunu yapmadıkça ve oradan uygulama kurmadıkça hiçbir şey indirilmez.
+
+- İlk uygulama, Flathub uygulamalarının paylaştığı parçaları da getirir, çoğu zaman 1 GB. Market bunun ne kadar olduğunu ve yer olup olmadığını önceden söyler.
+- Flathub'ın kimin yaptığını denetleyip denetlemediğini ve dosyalarınız veya internet gibi neleri kullanabileceğini görmek için bir uygulamayı açın.
+- Uygulamalar yalnızca sizin içindir, bu Pi'deki diğer kişiler için değildir ve parola istemez.
+- Birini kaldırdığınızda, başka türlü seçmedikçe ayarları kalır. Başka hiçbir uygulamanın gerek duymadığı paylaşılan parçalar da kaldırılabilir.
+
+## OrcaSlicer ile 3B baskı
+**OrcaSlicer** bir 3B modeli yazıcınızın anladığı bir dosyaya dönüştürür. Önerilen uygulamalar arasındadır ve Flathub'dan gelir. Düğme adları burada İngilizcedir.
+
+1. İlk seferinde SSL sertifikaları hakkında bir şey sorar: **Yes** seçin. Ardından bölgenizi, yazıcınızı (örneğin *Bambu Lab P2S*) ve filamentinizi seçin. *Bambu Network plug-in* gerekmez.
+2. Dosyalar'da bir STL, 3MF veya STEP dosyasına çift tıklayın ve **Slice plate** düğmesine tıklayın.
+3. **Print plate** yanındaki oka tıklayın, **Export plate sliced file** seçin ve düğmeye tıklayın. Dosyayı bir USB belleğe kaydedin. Belleği yazıcıya takın ve dosyayı yazıcının ekranında seçin.
+
+- Bambu Lab yazıcısı FAT32 veya exFAT biçimli belleği okur. Sürücüler uygulamasıyla belleği böyle biçimlendirebilirsiniz.
+- Pi'den doğrudan bir Bambu Lab yazıcısına göndermek mümkün değildir: Bambu Lab bunun için Bambu Connect ister ve o henüz Linux için yoktur (Ocak 2027). Belleği kullanın veya dosyayı Bambu Studio olan bir bilgisayarda açın.
 
 ## Güncellemeler
 <!-- pages: updates -->
