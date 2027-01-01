@@ -215,7 +215,8 @@ Para lo que pasa al arrancar la Pi:
 
 - arrancar en el escritorio o en una pantalla de texto, con imagen o con texto;
 - **Conservar los registros tras reiniciar**, para averiguar por qué falló la Pi;
-- **Arranca desde**: si la Pi prueba primero la tarjeta SD, el SSD o una unidad USB;
+- **Arrancada desde**: la unidad desde la que funciona ahora la Pi;
+- **Probar primero**: si la Pi prueba primero la tarjeta SD, el SSD o una unidad USB;
 - actualizar el **cargador de arranque**, el programa de inicio de la Pi;
 - un procesador más rápido (solo con buena refrigeración) y hardware adicional como tarjeta de sonido, receptor infrarrojo o módulo de reloj.
 

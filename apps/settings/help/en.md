@@ -215,7 +215,8 @@ For what happens when the Pi starts:
 
 - start to the desktop or to a text screen, with a picture or with text;
 - **Keep the logs after a restart**, to find out why the Pi crashed;
-- **Starts from**: whether the Pi first tries the SD card, the SSD or a USB drive;
+- **Started from**: the drive the Pi runs from now;
+- **Try first**: whether the Pi first tries the SD card, the SSD or a USB drive;
 - updating the **bootloader**, the Pi's own start program;
 - a faster processor (only with good cooling), and extra hardware such as a sound card, infrared receiver or clock module.
 

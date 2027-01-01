@@ -215,7 +215,8 @@ Para o que acontece no arranque do Pi:
 
 - arrancar no ambiente de trabalho ou num ecrã de texto, com imagem ou com texto;
 - **Manter os registos após reiniciar**, para descobrir porque o Pi falhou;
-- **Arranca de**: se o Pi experimenta primeiro o cartão SD, o SSD ou uma unidade USB;
+- **Arrancou de**: a unidade a partir da qual o Pi funciona agora;
+- **Experimentar primeiro**: se o Pi experimenta primeiro o cartão SD, o SSD ou uma unidade USB;
 - atualizar o **carregador de arranque**, o programa de arranque do Pi;
 - um processador mais rápido (só com boa refrigeração) e hardware adicional como placa de som, recetor de infravermelhos ou módulo de relógio.
 

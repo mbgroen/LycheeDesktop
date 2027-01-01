@@ -215,7 +215,8 @@ For det som skjer under oppstart:
 
 - start til skrivebordet eller tekst, med bilde eller tekst;
 - **Behold loggene etter en omstart**, for å finne ut hvorfor Pi-en krasjet;
-- **Starter fra**: om Pi-en først prøver SD-kort, SSD eller USB-disk;
+- **Startet fra**: disken Pi-en kjører fra nå;
+- **Prøv først**: om Pi-en først prøver SD-kort, SSD eller USB-disk;
 - oppdater **oppstartslasteren**;
 - raskere prosessor (bare med god kjøling) og ekstra maskinvare: lydkort, infrarød mottaker eller klokkemodul.
 

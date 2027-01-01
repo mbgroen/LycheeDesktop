@@ -215,7 +215,8 @@ Para o que acontece na inicialização do Pi:
 
 - iniciar na área de trabalho ou num tela de texto, com imagem ou com texto;
 - **Manter os registros após reiniciar**, para descobrir por que o Pi travou;
-- **Inicia de**: se o Pi experimenta primeiro o cartão SD, o SSD ou uma unidade USB;
+- **Iniciado de**: a unidade da qual o Pi está funcionando agora;
+- **Experimentar primeiro**: se o Pi experimenta primeiro o cartão SD, o SSD ou uma unidade USB;
 - atualizar o **bootloader**, o programa de inicialização do Pi;
 - um processador mais rápido (só com boa refrigeração) e hardware adicional como placa de som, recetor de infravermelho ou módulo de relógio.
 
