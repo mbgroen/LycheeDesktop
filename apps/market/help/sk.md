@@ -29,9 +29,10 @@ Obchod najprv ukáže, čo v ňom je: názov, verziu, kto ho vytvoril a čo sa e
 - Odstránenie: otvorte ho pod **Nainštalované** alebo súbor vyberte znova. Aj balík bez položky v ponuke je tam, pod vlastným názvom.
 
 ## Aplikácie z Flathubu
-<!-- pages: flathub -->
 **Flathub** je veľká zbierka aplikácií, mnohé sú priamo od tvorcov a novšie ako tie z Debianu. Zapnite **Zobraziť aplikácie z Flathubu** a uvidíte ich medzi ostatnými, s nápisom *Flathub* a veľkosťou na karte. Kým to neurobíte a žiadnu nenainštalujete, nič sa odtiaľ nesťahuje.
 
+- Prepínač je na stránke **Zdroje softvéru**, ktorá sa ukáže, keď je zapnuté **Rozšírené**.
+- Keď aplikáciu má Debian aj Flathub, je v zozname len raz. Otvorte ju a vyberte v časti **Ktorá verzia**. Tá z Debianu je vybraná vopred a býva menšia; tá z Flathubu býva novšia. Obe nezdieľajú nastavenia.
 - Prvá aplikácia prinesie aj časti, ktoré aplikácie z Flathubu zdieľajú, často 1 GB. Obchod vopred povie, koľko to je a či je na to miesto.
 - Otvorte aplikáciu a uvidíte, či Flathub overil, kto ju vytvoril, a čo smie používať, napríklad vaše súbory alebo internet.
 - Aplikácie sú len pre vás, nie pre ostatných ľudí na tomto Pi, a nepotrebujú heslo.

@@ -27,6 +27,8 @@ printf '#!/bin/sh\necho "$@" >> $HOME/spoken\n' > $there/bin-$2/spd-say; printf 
 printf '#!/bin/sh\n[ "$1" = open ] || exec /usr/bin/gio "$@"\necho "gio $@" >> $HOME/opened\n' > $there/bin-$2/gio; chmod +x $there/bin-$2/*
 mkdir -p "$HOME/Documents/Zebra trip" $HOME/.zebra; touch "$HOME/Documents/Zebra (1) & café.txt" $HOME/.zebra/zebra-hidden.txt
 mkdir -p $HOME/.local/share/applications      # a bare computer or container has no apps of its own
+printf '[Desktop Entry]\nType=Application\nName=Htop\nExec=true\n' > $HOME/.local/share/applications/htop.desktop       # these two are left out of Compass
+printf '[Desktop Entry]\nType=Application\nName=Schermafdruk\nExec=true\n' > $HOME/.local/share/applications/org.gnome.Screenshot.desktop
 while read -r id cat name; do printf '[Desktop Entry]\nType=Application\nName=%s\nComment=Pretend app\nCategories=%s;\nExec=true\n' "$name" $cat > $HOME/.local/share/applications/lychee-test-$id.desktop; done <<'APPS'
 draw Graphics Drawing board
 paint Graphics Paint box

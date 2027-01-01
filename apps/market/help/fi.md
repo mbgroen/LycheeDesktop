@@ -29,9 +29,10 @@ Kauppa näyttää ensin, mitä siinä on: nimen, version, tekijän ja mitä muut
 - Poistaminen: avaa se kohdasta **Asennetut** tai valitse tiedosto uudelleen. Myös paketti, joka ei ole valikossa, on siellä omalla nimellään.
 
 ## Flathubin sovellukset
-<!-- pages: flathub -->
 **Flathub** on suuri kokoelma sovelluksia, joista monet tulevat suoraan tekijöiltään ja ovat uudempia kuin Debianin. Ota käyttöön **Näytä Flathubin sovellukset**, niin näet ne muiden joukossa; kortissa lukee *Flathub* ja koko. Niin kauan kuin et tee niin etkä asenna sieltä mitään, sieltä ei haeta mitään.
 
+- Kytkin on kohdassa **Ohjelmistolähteet**, joka näkyy, kun **Lisäasetukset** on päällä.
+- Kun sama sovellus on sekä Debianissa että Flathubissa, se näkyy vain kerran. Avaa se ja valitse kohdassa **Mikä versio**. Debianin versio on valittu valmiiksi ja usein pienempi; Flathubin versio on usein uudempi. Ne eivät jaa asetuksiaan.
 - Ensimmäinen sovellus tuo mukanaan myös osia, jotka Flathubin sovellukset jakavat, usein 1 Gt. Kauppa kertoo etukäteen, paljonko se on ja onko tilaa.
 - Avaa sovellus nähdäksesi, onko Flathub tarkistanut sen tekijän ja mitä se saa käyttää, kuten tiedostojasi tai internetiä.
 - Sovellukset ovat vain sinulle, eivät muille tämän Pi:n käyttäjille, eivätkä ne vaadi salasanaa.

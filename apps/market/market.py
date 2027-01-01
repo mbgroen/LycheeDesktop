@@ -36,6 +36,7 @@ import debfile   # noqa: E402
 import flathub   # noqa: E402
 import jobs   # noqa: E402
 import sources   # noqa: E402
+import twins   # noqa: E402
 from filewindow import FileWindow   # noqa: E402
 from jobs import BOOTLOADER_WAITS, bootloader   # noqa: E402
 from lychee_app import (HELPERS, Theme, _, forgets_changes, helper_problem, load_window, make_app, system_languages,   # noqa: E402
@@ -213,7 +214,7 @@ def automatic_updates():
 
 def catalogue_key(langs):
     """What the kept list was made from. Lists, not tuples: it has to be equal after JSON."""
-    return [langs, [[str(f), f.stat().st_mtime] for f in sorted(CATALOGUE.glob("*.yml.gz"))], 2]
+    return [langs, [[str(f), f.stat().st_mtime] for f in sorted(CATALOGUE.glob("*.yml.gz"))], 3]
 
 
 def kept_catalogue(langs):
@@ -266,6 +267,8 @@ def read_catalogue(langs):
             apps[pkg] = {
                 "package": pkg,
                 "name": text_for(d.get("Name"), langs),
+                "title": text_for(d.get("Name"), ["C"]),
+                "ids": [d.get("ID") or "", *((d.get("Provides") or {}).get("ids") or []), *((d.get("Launchable") or {}).get("desktop-id") or [])],
                 "summary": text_for(d.get("Summary"), langs),
                 "description": plain(text_for(d.get("Description"), langs)),
                 "categories": d.get("Categories") or [],
@@ -275,6 +278,8 @@ def read_catalogue(langs):
                 "screenshot": shots[0] if shots else "",
                 "pick": False,
             }
+    for pkg, home in debfile.homepages([p for p, a in apps.items() if not a["homepage"]]).items():
+        apps[pkg]["homepage"] = home
     result = sorted(apps.values(), key=lambda a: a["name"].lower())
     try:
         CACHE.mkdir(parents=True, exist_ok=True)
@@ -416,7 +421,7 @@ class Market(QObject):
 
             def show(apps):
                 own = [a for a in own_apps() if a["package"] in names]
-                self._loaded.emit([a for a in apps if a["package"] in names] + own + [dict(a) for a in more], picks)
+                self._loaded.emit(self._join([a for a in apps if a["package"] in names], [dict(a) for a in more], picks, names) + own, picks)
 
             # The kept list first, so the apps are there at once; then a newer one if the
             # lists of software have changed since.
@@ -430,6 +435,30 @@ class Market(QObject):
             if not recent and flathub.here() and self._flathub("list") is not None:
                 self._flathub_read.emit()
         threading.Thread(target=work, daemon=True).start()
+
+    @staticmethod
+    def _join(apt, flat, picks, names):
+        """The two lists as one. An app that is in both knows the other one as its "twin"."""
+        if not flat:
+            return apt
+        have = {a["package"] for a in apt}
+        by_flat = {f["package"]: f for f in flat}
+        for p in picks:         # of Raspberry Pi, without an entry in the catalogue; _take fills in the words
+            if p["package"] in twins.BY_HAND and p["package"] not in have:
+                apt.append({"package": p["package"], "name": p["name"], "summary": _(p["summary"]), "description": _(p["description"]),
+                            "categories": p["categories"], "keywords": p["keywords"], "icon": "", "homepage": p["homepage"], "screenshot": "", "pick": False})
+                have.add(p["package"])
+        for package in twins.SUITES:
+            f = by_flat.get(flathub.PREFIX + twins.BY_HAND[package])
+            if f and package in names and package not in have:
+                apt.append({k: f.get(k, "") for k in ("name", "title", "summary", "description", "categories", "keywords", "icon", "homepage", "screenshot")}
+                           | {"package": package, "pick": False})
+        found = twins.pairs(apt, flat)
+        for a in apt:           # also taken away again: the kept list is used twice
+            a["twin"] = found.get(a["package"], "")
+            if a["twin"]:
+                by_flat[a["twin"]]["twin"] = a["package"]
+        return apt + flat
 
     def _take(self, apps, picks):
         by_pkg = {a["package"]: a for a in apps}
@@ -467,7 +496,7 @@ class Market(QObject):
         """Which packages came from a file, and from which source the others are; takes a
         second or two, so never while the window waits."""
         makers = debfile.source_names()
-        about = debfile.policy(sorted(apps & self._installed.keys()))
+        about = debfile.policy(sorted(a for a in apps if not a.startswith(flathub.PREFIX)))
         self._own_read.emit(debfile.own_packages(self._langs, OURS),
                             {name: debfile.source_of(a, makers) for name, a in about.items()}, makers)
 
@@ -501,9 +530,31 @@ class Market(QObject):
 
     def _row(self, a):
         return {"package": a["package"], "name": a["name"], "summary": a["summary"],
-                "icon": a["icon"], "installed": a["package"] in self._installed,
-                "note": "Flathub" + (" · " + size_words(a["download"]) if a.get("download") else "")
-                if a["package"].startswith(flathub.PREFIX) else ""}
+                "icon": a["icon"], "installed": a["package"] in self._installed}
+
+    def _twin(self, a):
+        """The same app from the other source, when it is there to choose: {} otherwise."""
+        twin = self._by_pkg.get(a.get("twin") or "", {})
+        offered = twin and (not twin["package"].startswith(flathub.PREFIX) or twin["package"] in self._installed or flathub.chosen())
+        return twin if offered else {}
+
+    @Slot(str, result=str)
+    def face(self, package):
+        """An app from two sources has one card, by its package of apt. Which of the two its button and a click are for:
+        the one you have, or that is coming; else the one of apt."""
+        twin = self._twin(self._by_pkg.get(package, {})).get("package", "")
+        if twin.startswith(flathub.PREFIX) and package not in self._installed and not self.turn(package) \
+                and (twin in self._installed or self.turn(twin)):
+            return twin
+        return package
+
+    @Slot(str, result=str)
+    def origin(self, package):
+        """Where an app comes from, for its card: "Debian", "Flathub · 120 MB", or both."""
+        a = self._by_pkg.get(package, {})
+        if package.startswith(flathub.PREFIX):
+            return "Flathub" + (" · " + size_words(a["download"]) if a.get("download") else "")
+        return ", ".join(filter(None, (self._sources.get(package, ""), "Flathub" if self._twin(a) else "")))
 
     ready = Property(bool, lambda self: self._ready, notify=catalogueChanged)
     version = Property(int, lambda self: self._version, notify=catalogueChanged)
@@ -511,7 +562,7 @@ class Market(QObject):
 
     @Slot(str, str, result="QVariantList")
     def apps(self, group, text):
-        """The apps of a group ("picks", "installed", "lychee" for our own, "flathub", a key of GROUPS, or "" for all), matching text."""
+        """The apps of a group ("picks", "installed", "lychee" for our own, a key of GROUPS, or "" for all), matching text."""
         q = text.strip().lower()
         if group == "picks" and not q:
             return [self._row(self._by_pkg[p]) for p in self._picks if p in self._by_pkg]
@@ -524,27 +575,37 @@ class Market(QObject):
         for a in self._apps + own:
             if group == "installed" and a["package"] not in self._installed:
                 continue
-            if group == "flathub" and not a["package"].startswith(flathub.PREFIX):
-                continue
-            if group in GROUPS and not any(c in GROUPS[group] for c in a["categories"]):
+            flat = a["package"].startswith(flathub.PREFIX)
+            both = [a]
+            if group != "installed":        # there each of the two that you have is listed
+                if flat and self._twin(a):
+                    continue                # it is on the card of the one of apt
+                if flat and not q and not flathub.chosen() and a["package"] not in self._installed:
+                    continue                # one of our picks: only under Recommended, and when you search
+                both = [a, self._twin(a)] if self._twin(a) else both
+            if group in GROUPS and not any(c in GROUPS[group] for b in both for c in b["categories"]):
                 continue
             if q:
-                name = a["name"].lower()
-                if name.startswith(q):
-                    score = 4
-                elif q in name or q == a["package"]:
-                    score = 3
-                elif q in a["keywords"].lower() or q in a["package"]:
-                    score = 2
-                elif q in a["summary"].lower():
-                    score = 1
-                else:
+                score = max(self._score(b, q) for b in both)
+                if score == 0:
                     continue
                 found.append((-score - (1 if a.get("pick") else 0), a["name"].lower(), a))
             else:
-                found.append((0 if a.get("pick") else 1, a["name"].lower(), a))
+                found.append((0 if a.get("pick") and not flat else 1, a["name"].lower(), a))
         found.sort(key=lambda x: (x[0], x[1]))
         return [self._row(a) for *_k, a in found[:300]]
+
+    @staticmethod
+    def _score(a, q):
+        """How well an app fits what you search for; 0: not at all."""
+        name = a["name"].lower()
+        if name.startswith(q):
+            return 4
+        if q in name or q == a["package"]:
+            return 3
+        if q in a["keywords"].lower() or q in a["package"]:
+            return 2
+        return 1 if q in a["summary"].lower() else 0
 
     @Slot(str, result=str)
     def state(self, package):
@@ -556,7 +617,8 @@ class Market(QObject):
 
     @staticmethod
     def _menu_entry(package):
-        return flathub.menu_entry(package.removeprefix(flathub.PREFIX)) if package.startswith(flathub.PREFIX) else desktop_file(package)
+        return flathub.menu_entry(package.removeprefix(flathub.PREFIX)) if package.startswith(flathub.PREFIX) \
+            else desktop_file(twins.SUITES.get(package, package))
 
     def _start_of(self, package):
         if package not in self._starts:
@@ -573,7 +635,8 @@ class Market(QObject):
             kept = kept if isinstance(kept, dict) else {}
         except (OSError, ValueError):
             kept = {}
-        package = week_pick(self._picks, self._installed, kept, week)
+        # Only what every Pi can have at once: one from Flathub is not put forward like this
+        package = week_pick([p for p in self._picks if not p.startswith(flathub.PREFIX)], self._installed, kept, week)
         if not package:
             return {}
         if kept != {"week": week, "package": package}:
@@ -591,9 +654,20 @@ class Market(QObject):
         if not a:
             return self._versions({"name": package, "summary": "", "description": "", "icon": "", "homepage": "", "screenshot": "",
                                    **self._own.get(package, {}), "package": package, "installed": package in self._installed})
-        d = dict(a)
-        d["installed"] = package in self._installed
-        return self._versions(d)
+        d = self._versions({**a, "installed": package in self._installed})
+        twin = self._twin(a)
+        if twin:
+            other = self._versions({**twin, "installed": twin["package"] in self._installed})
+            d["choices"] = [self._choice(c) for c in sorted((d, other), key=lambda c: c["package"].startswith(flathub.PREFIX))]
+            if other["installed"] and not d["installed"]:
+                d["otherWords"] = _("You have this app from %1. The two do not share their settings; you can have both, or remove the other one.").replace("%1", self._choice(other)["source"])
+        return d
+
+    def _choice(self, d):
+        """One of the two sources on the page of an app."""
+        flat = d["package"].startswith(flathub.PREFIX)
+        return {"package": d["package"], "source": "Flathub" if flat else self._sources.get(d["package"]) or d["maker_"] or "apt",
+                "installed": d["installed"], "version": d["versionShort"] if d["installed"] and d["versionShort"] else d["candidateShort"]}
 
     def _versions(self, d):
         """Add the installed version, the version apt offers, and whether it may be removed."""
@@ -604,7 +678,8 @@ class Market(QObject):
         about = debfile.policy([package]).get(package)
         d["candidate"] = about["candidate"] if about else ""
         self._makers = self._makers or debfile.source_names()
-        d["source"] = self._source_text(package, debfile.source_of(about, self._makers) if about else "")
+        d["maker_"] = debfile.source_of(about, self._makers) if about else ""
+        d["source"] = self._source_text(package, d["maker_"])
         d["versionShort"] = short_version(d["version"])
         d["candidateShort"] = short_version(d["candidate"])
         d["keep"] = package in KEEP
@@ -653,8 +728,10 @@ class Market(QObject):
     @Slot(str)
     def lookCost(self, package):
         """Finds out what installing this app takes, or what removing it gives; costChanged tells when."""
-        if not package.startswith(flathub.PREFIX) or package in self._costs:
+        if package in self._costs:
             return
+        if not package.startswith(flathub.PREFIX):
+            return self._look_cost_apt(package)
         a, gone = self._by_pkg.get(package, {}), package in self._installed
         # What is known already: all of it the first time, which the pick in picks.json knows
         self._costs[package] = {} if gone else {"words": self._cost_words(*(a.get("first") or [a.get("download"), a.get("size")])), "fits": True}
@@ -666,6 +743,18 @@ class Market(QObject):
             out = self._flathub("unused" if gone else "about", package.removeprefix(flathub.PREFIX))
             if out:
                 self._cost_read.emit(package, {"unused": json.loads(out)} if gone else json.loads(out))
+        threading.Thread(target=work, daemon=True).start()
+
+    def _look_cost_apt(self, package):
+        """The same for one of apt, to compare it with the one of Flathub."""
+        self._costs[package] = {}
+        if package in self._installed:
+            return
+
+        def work():
+            download, size = debfile.cost(package)
+            if download:
+                self._cost_read.emit(package, {"download": download, "own": download, "size": size, "fits": True})
         threading.Thread(target=work, daemon=True).start()
 
     @staticmethod

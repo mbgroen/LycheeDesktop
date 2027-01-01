@@ -38,7 +38,6 @@ AppWindow {
         { key: "programming", label: qsTr("Programming"), icon: "M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14" },
         { key: "games", label: qsTr("Games"), icon: "M6 9h12a4 4 0 0 1 0 8c-1.5 0-2.5-1-3.5-2h-5c-1 1-2 2-3.5 2a4 4 0 0 1 0-8zM8 11v4M6 13h4M16 12h.01M18 14h.01" },
         { key: "tools", label: qsTr("Tools"), icon: "M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.5 2.5-2.5-.5-.5-2.5z" },
-        ...(market.flathubOffered ? [{ key: "flathub", label: "Flathub", icon: "M4 7l8-4 8 4-8 4zM4 7v10l8 4 8-4V7M12 11v10" }] : []),
         { key: "installed", label: qsTr("Installed"), icon: "M5 12.5l4.5 4.5L19 7" },
         { key: "file", label: qsTr("From a file"), icon: "M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM12 10v6M9.5 13.5L12 16l2.5-2.5" },
         { key: "updates", label: qsTr("Updates"), icon: "M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5" }
@@ -73,6 +72,9 @@ AppWindow {
             id: groups
             anchors { top: parent.top; left: parent.left; right: parent.right; bottom: advancedBox.top; margins: 10 }
             contentHeight: list.height
+            // A little closer together when they would just not fit, as with Advanced on
+            readonly property int count: win.shownPages.length
+            readonly property real entryHeight: Math.max(theme.heightCompact, Math.min(theme.heightControl, Math.floor((height - (count - 1) * list.spacing) / count)))
             clip: true
             boundsBehavior: Flickable.StopAtBounds
             Basic.ScrollBar.vertical: ScrollLine { flick: groups; gap: 0 }
@@ -103,7 +105,7 @@ AppWindow {
                     required property var modelData
                     readonly property bool chosen: win.page === modelData.key
                     width: parent.width
-                    height: theme.heightControl
+                    height: groups.entryHeight
                     radius: theme.radiusControl
                     activeFocusOnTab: true
                     onActiveFocusChanged: if (activeFocus) groups.show(this)

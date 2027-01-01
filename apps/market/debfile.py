@@ -7,6 +7,7 @@ import re
 import subprocess
 import tarfile
 import tempfile
+from urllib.parse import unquote
 
 MIME = "application/vnd.debian.binary-package"
 ICON = re.compile(r"usr/share/(?:icons/hicolor/(\d+)x\d+(?:@\d)?/apps|icons/hicolor/(scalable)/apps|pixmaps)/([^/]+)\.(png|svg)")
@@ -159,6 +160,31 @@ def policy(names):
         if name:
             found[name.rstrip(":")] = about
     return found
+
+
+def homepages(names):
+    """The website of these packages, as apt knows it: {package: address}."""
+    found, package = {}, ""
+    for line in run("apt-cache", "show", "--no-all-versions", "--", *names).stdout.splitlines() if names else []:
+        key, _colon, value = line.partition(": ")
+        if key == "Package":
+            package = value
+        elif key == "Homepage" and value.startswith(("https://", "http://")):
+            found.setdefault(package, value)
+    return found
+
+
+def cost(package):
+    """(bytes to download, bytes on the disk) of installing this package with what it needs; (0, 0) when apt cannot."""
+    files = run("apt-get", "install", "-qq", "-y", "--print-uris", "-o", "Debug::NoLocking=1", "--", package).stdout.splitlines()
+    # 'http://deb.debian.org/…/gimp_3.0.4-3_arm64.deb' gimp_3.0.4-3_arm64.deb 4567890 SHA256:…
+    parts = [line.split() for line in files if line.startswith("'")]
+    parts = [p for p in parts if len(p) >= 3 and p[1].count("_") >= 2 and p[2].isdigit()]
+    if not parts:
+        return 0, 0
+    which = ["=".join(unquote(p[1]).split("_")[:2]) for p in parts]
+    sizes = re.findall(r"(?m)^Installed-Size: (\d+)", run("apt-cache", "show", "--", *which).stdout)
+    return sum(int(p[2]) for p in parts), sum(map(int, sizes)) * 1024
 
 
 def source_names():

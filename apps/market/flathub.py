@@ -59,7 +59,7 @@ LIST = CACHE / "market-flathub.json"
 CHOICE = Path.home() / ".config/lychee/market.json"
 REFRESH_AFTER = 7 * 24 * 3600
 SPARE = 500 * 1000 * 1000       # Flatpak itself keeps this much free too
-FORM = 1                        # of the kept list
+FORM = 2                        # of the kept list
 
 TEST = os.environ.get("LYCHEE_TEST")
 CONTAINER = os.path.exists("/.dockerenv")
@@ -254,7 +254,10 @@ def read_list(stream, langs, refs):
             first = e.find("releases/release")
             home = next((u.text or "" for u in e.iterfind("url") if u.get("type") == "homepage"), "")
             download, size, may = refs[app]
-            apps.append({"package": PREFIX + app, "name": words(e, "name") or app, "summary": words(e, "summary"), "description": prose(e.findall("description")),
+            apps.append({"package": PREFIX + app, "name": words(e, "name") or app,
+                         "title": next((n.text or "" for n in e.iterfind("name") if not lang_of(n)), ""),
+                         "ids": [i.text for i in [*e.iterfind("id"), *e.iterfind("provides/id"), *e.iterfind("launchable")] if i.text],
+                         "summary": words(e, "summary"), "description": prose(e.findall("description")),
                          "categories": [c.text for c in e.iterfind("categories/category") if c.text],
                          "keywords": " ".join(dict.fromkeys((k.text or "").lower() for part in e.iterfind("keywords") if lang_of(part) in ("", *langs)
                                                          for k in part.iterfind("keyword") if lang_of(k) in ("", *langs))),

@@ -139,6 +139,7 @@ A feature is not finished until its documentation is, in the same pull request:
   off-screen with a pretend sudo (half a minute; also `ON=docker`). `lychee-packages file` must never get a sudo rule without a password.
 - `tools/market-sources-test.sh` tests the sources of software (`lychee-packages source`, `sources.py`) with a signed source of its own in a container on this Mac (Docker must run; seconds, no password); `… page` uses the page
   off-screen with a pretend sudo (also `ON=docker`). `lychee-packages source` must never get a sudo rule without a password.
+- `tools/flathub-test.sh [window|real]` tests the apps from Flathub in a container on this Mac (`window`: Market with a choice between two sources, `ON=docker`; half a minute); `tools/twins-test.py` which apps of apt and Flathub are the same one (this Mac, a second).
 - `tools/market-start.sh [commit]` measures the start of Market (window and apps) off-screen on the Pi, also of that commit.
 - `tools/copy-paste-test.sh [part…]` tests copying and pasting by menu and keys in every app and the shell, between programs and over VNC, with a pretend mouse and keyboard, each part with a clipboard of its own (a minute, also `ON=docker`; `office`: Chromium and LibreOffice, on the Pi; `CODE=<folder>`: older code).
 - `tools/keyboard-test.sh` uses Music, Pi Lab and the calendar with the keyboard only, off-screen.

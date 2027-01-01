@@ -29,9 +29,10 @@ Butikk viser først hva som er i den: navnet, versjonen, hvem som har laget den,
 - Fjerne den: åpne den under **Installert**, eller velg filen på nytt. En pakke som ikke er i menyen, står der også, under sitt eget navn.
 
 ## Apper fra Flathub
-<!-- pages: flathub -->
 **Flathub** er en stor samling apper, mange rett fra utgiverne og nyere enn dem fra Debian. Slå på **Vis apper fra Flathub** for å se dem blant de andre, med *Flathub* og størrelsen på kortet. Så lenge du ikke gjør det og ikke installerer noen derfra, blir ingenting hentet.
 
+- Bryteren er under **Programvarekilder**, som vises når **Avansert** er på.
+- Når både Debian og Flathub har en app, står den der bare én gang. Åpne den og velg under **Hvilken versjon**. Den fra Debian er valgt på forhånd og er ofte mindre; den fra Flathub er ofte nyere. De to deler ikke innstillinger.
 - Den første appen tar også med deler som apper fra Flathub deler, ofte 1 GB. Butikk sier på forhånd hvor mye det er, og om det er plass.
 - Åpne en app for å se om Flathub har kontrollert hvem som har laget den, og hva den kan bruke, som filene dine eller internett.
 - Appene er bare for deg, ikke for andre personer på denne Pi-en, og krever ikke passord.

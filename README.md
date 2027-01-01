@@ -76,7 +76,7 @@ An app that its maker offers as a **.deb** file can be installed too: double-cli
 
 With **Advanced** on, **Software sources** shows where all software comes from. You can turn a source off, choose parts of the Debian and Raspberry Pi sources (such as test updates and source code), or add one by pasting what its maker's website says for Debian: Market checks it first and then asks for your password.
 
-**Flathub**, a large collection of apps, is there for who wants it. Turn on *Show apps from Flathub*, and the apps that are made for a Pi stand between the others, with *Flathub* and their size on the card. Market says how much there is to download (the first app brings shared parts, often 1 GB), whether Flathub checked that the app comes from its maker, and what it may use. They need no password, are only for you, and get their updates on the same page. Until you turn it on or install one, nothing of Flathub is fetched.
+**Flathub**, a large collection of apps, is there for who wants it. With **Advanced** on, *Show apps from Flathub* is under **Software sources**; then the apps that are made for a Pi stand between the others. Every card says where its app comes from. When Debian and Flathub both have an app, it is there once, and on its page you **choose which version** you want, with the number and the size of each. Market says how much there is to download (the first app brings shared parts, often 1 GB), whether Flathub checked that the app comes from its maker, and what it may use. They need no password, are only for you, and get their updates on the same page. Until you turn it on or install one, nothing of Flathub is fetched.
 
 **OrcaSlicer**, among the recommended apps, prepares 3D models for a 3D printer such as the Bambu Lab P2S. Open an STL, 3MF or STEP file from Files, and save the result on a USB stick for the printer. Sending straight to a Bambu Lab printer is not possible from a Pi yet; the [help](apps/market/help/en.md) tells why.
 
@@ -90,7 +90,7 @@ With **Advanced** on, **Software sources** shows where all software comes from. 
 
 | The queue | Flathub |
 |---|---|
-| ![Market: one app is being installed, others wait](docs/screenshots/market-queue.png) | ![Market: the page Flathub, which is off until you turn it on](docs/screenshots/market-flathub.png) |
+| ![Market: one app is being installed, others wait](docs/screenshots/market-queue.png) | ![Market: an app that Debian and Flathub both have, with the choice between the two](docs/screenshots/market-flathub.png) |
 
 ### Music
 

@@ -29,9 +29,10 @@ A Piactér először megmutatja, mi van benne: a nevet, a verziót, a készítő
 - Eltávolítás: nyissa meg a **Telepítve** alatt, vagy válassza ki újra a fájlt. A menüben nem szereplő csomag is ott van, a saját nevén.
 
 ## A Flathub alkalmazásai
-<!-- pages: flathub -->
 A **Flathub** alkalmazások nagy gyűjteménye, sok közvetlenül a készítőtől jön, és újabb, mint a Debiané. Kapcsolja be **A Flathub alkalmazásainak megjelenítése** lehetőséget, és a többi között látja őket, a kártyán a *Flathub* szóval és a méretükkel. Amíg ezt nem teszi meg, és nem telepít onnan semmit, semmi sem töltődik le.
 
+- A kapcsoló itt van: **Szoftverforrások**; ez akkor látszik, ha a(z) **Haladó** be van kapcsolva.
+- Ha egy alkalmazás a Debianban és a Flathubon is megvan, csak egyszer szerepel. Nyissa meg, és válasszon itt: **Melyik változat**. Alapból a Debiané van kiválasztva, amely gyakran kisebb; a Flathubé gyakran újabb. A kettőnek nincsenek közös beállításai.
 - Az első alkalmazás a Flathub alkalmazásainak közös részeit is magával hozza, gyakran 1 GB-ot. A Piactér előre megmondja, mennyi ez, és van-e hozzá hely.
 - Nyisson meg egy alkalmazást, és látja, ellenőrizte-e a Flathub, ki készítette, és mit használhat, például a fájljait vagy az internetet.
 - Az alkalmazások csak az Önéi, a Pi többi használójáé nem, és nem kérnek jelszót.

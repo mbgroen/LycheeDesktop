@@ -14,7 +14,7 @@ sources = sys.argv[2:] == ["sources"]
 queue = sys.argv[2:] == ["queue"]
 flathub = sys.argv[2:] == ["flathub"]
 picks = sys.argv[2:] == ["picks"]
-sys.argv = [code + "/apps/market/market.py", "/home/pi/Downloads/star-map_2.4.1_arm64.deb" if file else "--sources" if sources else "--installed" if queue else "--flathub" if flathub else "--picks" if picks else "--updates"]
+sys.argv = [code + "/apps/market/market.py", "/home/pi/Downloads/star-map_2.4.1_arm64.deb" if file else "--sources" if sources else "--installed" if queue else "--picks" if picks else "--updates"]
 
 import market  # noqa: E402
 
@@ -52,6 +52,20 @@ if file:
         "summary": "Shows the stars above you", "maker": "Anna Example", "website": "https://example.org/star-map",
         "description": "Choose where you are and see which stars, planets and constellations are in the sky tonight.",
         "adds": ["libnova-0.16-0", "star-map-data"], "removes": [], "askPassword": True}
+if flathub:     # an app that Debian and Flathub both have, on its own page; nothing is asked of Flathub
+    market.flathub.chosen, market.flathub.offered = lambda: True, lambda: True
+    market.flathub.kept = lambda langs: ([{
+        "package": "flatpak:org.gimp.GIMP", "name": "GNU Image Manipulation Program", "title": "GNU Image Manipulation Program", "ids": ["org.gimp.GIMP", "gimp.desktop"],
+        "summary": "Create images and edit photographs", "description": "", "categories": ["Graphics"], "keywords": "", "icon": "", "homepage": "https://www.gimp.org",
+        "screenshot": "", "pick": False, "version_new": "3.2.0", "verified": True, "maker": "gimp.org", "download": 148_000_000, "size": 412_000_000,
+        "first": [1_020_000_000, 2_700_000_000], "reach": ["files", "network"]}], True)
+    load = market.load_window
+
+    def on_its_page(*args, **more):
+        engine = load(*args, **more)
+        engine.rootObjects()[0].setProperty("open", "gimp")
+        return engine
+    market.load_window = on_its_page
 if queue:       # a few apps that wait, in a folder of its own; nothing is really done
     jobs = market.jobs
     jobs.FOLDER = Path(tempfile.mkdtemp(dir=jobs.FOLDER.parent))

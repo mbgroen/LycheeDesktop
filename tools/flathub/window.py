@@ -23,7 +23,7 @@ from PySide6.QtGui import QAccessible, QGuiApplication, QKeyEvent, QMouseEvent  
 ORCA, failed = "flatpak:com.orcaslicer.OrcaSlicer", []
 app_ = lambda package, name, summary, group: {"package": package, "name": name, "summary": summary, "description": summary, "categories": [group], "keywords": "",
                                               "icon": "", "homepage": "", "screenshot": "", "pick": False}
-APPS = [app_("gimp", "GIMP", "Edit photos and drawings", "Graphics"), app_("vlc", "VLC", "Plays videos", "AudioVideo")]
+APPS = [app_("gimp", "GIMP", "Edit photos and drawings", "Graphics") | {"title": "GIMP", "ids": ["org.example.Gimp"]}, app_("vlc", "VLC", "Plays videos", "AudioVideo")]
 market.FORGETS = False
 market.Market._lists_old = lambda self: False
 market.apt_names = lambda: {a["package"] for a in APPS}
@@ -35,8 +35,9 @@ market.desktop_file = lambda package: ""
 market.restart_needed = lambda: False
 market.automatic_updates = lambda: {"on": True, "last": {}}
 market.bootloader = lambda: {}
-market.debfile.policy = lambda names: {}
-market.debfile.source_names = lambda: {}
+market.debfile.policy = lambda names: {n: {"installed": "", "candidate": "1:3.0.4-3+deb13u1", "versions": {"1:3.0.4-3+deb13u1": ["debian"]}} for n in names}
+market.debfile.source_names = lambda: {"debian": "Debian"}
+market.debfile.cost = lambda package: (24_000_000, 131_000_000)
 market.debfile.own_packages = lambda *_a: []
 
 
@@ -48,7 +49,8 @@ def check(what, got, want=True):
 
 def asked():
     try:
-        return (home / "asked").read_text().splitlines()
+        # "sudo true": the page Software sources looks whether it has to ask for a password
+        return [a for a in (home / "asked").read_text().splitlines() if a.strip() != "sudo true"]
     except OSError:
         return []
 
@@ -91,13 +93,17 @@ def steps(shop, window):
     shop.failed.connect(bad.append)
 
     if os.environ.get("LANGUAGE", "en") != "en":      # only pictures: the steps go by the English names
-        show("flathub")
+        window.setProperty("advanced", True)
+        show("sources")
         grab("off")
         window.setProperty("open", ORCA)
         wait(300)
         grab("details")
         shop.install(ORCA)
         until(lambda: shop.state(ORCA) == "open")
+        window.setProperty("open", "gimp")
+        wait(600)
+        grab("choice")
         for name in ("org.example.Gimp", "com.orcaslicer.OrcaSlicer"):
             window.setProperty("open", "flatpak:" + name)
             wait(600)
@@ -125,9 +131,22 @@ def steps(shop, window):
     for word in ("3D printer", "slicer", "Bambu", "P2S", "orca"):
         check(f"OrcaSlicer is found with {word}", rows(word)[:1], [ORCA])
     check("and is among the recommended ones", ORCA in rows("", "picks"))
-    check("the page Flathub has nothing else yet", rows("", "flathub"), [ORCA])
-    show("flathub")
+    check("but not put forward anywhere else", ([g for g in ("all", "graphics", "tools", "installed") if ORCA in rows("", g)], shop.week().get("package") != ORCA), ([], True))
+    check("there is no page Flathub on the left", named("Flathub") is None and named("All apps") is not None)
+    until(lambda: shop.origin("gimp") != "")
+    check("a card says where the app comes from", shop.origin("gimp"), "Debian")
+    check("no choice while Flathub is off", "choices" in shop.details("gimp"), False)
+    groups = named("Recommended").parentItem().parentItem().parentItem()
+    fits = lambda: groups.property("contentHeight") <= groups.height()
+    wait(200)
+    check("the list on the left fits", (fits(), groups.property("contentHeight"), groups.height()), (True, groups.property("contentHeight"), groups.height()))
+    window.setProperty("advanced", True)
+    wait(200)
+    check("also with Advanced", fits() and named("Software sources") is not None)
+    show("sources")
+    check("the switch for Flathub is with the sources", named("Show apps from Flathub") is not None)
     grab("off")
+    show("picks", "orca")
     click("Install OrcaSlicer")
     check("the first one is shown in full before it is installed", (window.property("open"), asked()), (ORCA, []))
     check("with what it takes", says("980 MB to download, 2.8 GB on the disk."))
@@ -141,18 +160,46 @@ def steps(shop, window):
     check("Flatpak first, then the list, then the app", [a for a in asked() if not a.startswith("flathub u")],
           ["sudo lychee-packages install flatpak gir1.2-flatpak-1.0", "flathub setup", "flathub install com.orcaslicer.OrcaSlicer"])
     check("it says so", (news, bad), (["OrcaSlicer is installed."], []))
-    check("now the apps of Flathub are between the others", until(lambda: "flatpak:org.example.Gimp" in rows("gimp") and "gimp" in rows("gimp")))
+    check("now the apps of Flathub are between the others", until(lambda: "flatpak:org.example.Calm" in rows("") and ORCA in rows("", "graphics")))
+    check("not in front of them", rows("")[0] != ORCA)
+    check("an app of both is there once", (rows("gimp"), [r for r in rows("") if "imp" in r]), (["gimp"], ["gimp"]))
     check("our own words for OrcaSlicer stay", shop.details(ORCA)["summary"], "Prepare 3D models for your 3D printer")
     check("its version is known", (shop.details(ORCA)["version"], shop.details(ORCA)["candidate"]), ("2.5.4", "2.5.5"))
+    show("all", "calm")
+    check("a card says that it is from Flathub, and how large", says("Flathub · 31 MB"))
     show("all", "gimp")
-    check("a card says that it is from Flathub, and how large", says("Flathub · 120 MB"))
+    check("or that both have it", says("Debian, Flathub"))
     grab("search")
-    window.setProperty("open", "flatpak:org.example.Gimp")
+    press("GIMP", Qt.Key.Key_Return)
+    check("it opens with the one of Debian", window.property("open"), "gimp")
+    check("and a choice, with the versions", until(lambda: says("Which version") and says("Debian · 3.0.4") and says("Flathub · 2.5.5")))
+    check("and what each takes", until(lambda: says("Debian: 24 MB to download, 131 MB on the disk.") and says("Flathub: 31 MB to download")))
+    grab("choice")
+    press("Which version: Debian · 3.0.4", Qt.Key.Key_Right)
+    check("the other one is chosen with the keyboard", window.property("open"), "flatpak:org.example.Gimp")
     check("one that nobody checked says so", until(lambda: says("Flathub has not checked who made this package.")))
     check("no room: no Install button", until(lambda: says("There is not enough room for it: 9.0 GB is free.") and named("Install") is None))
     grab("no-room")
     window.setProperty("open", "flatpak:org.example.Calm")
     check("one that reaches nothing says so", until(lambda: says("It reaches nothing of yours without asking you.")))
+
+    calls = len(asked())
+    flatgimp = flathub.FOLDER / "app/org.example.Gimp"
+    (flatgimp / "current/active").mkdir(parents=True)
+    (flatgimp / "current/active/metadata").write_text("")
+    shop._installed = market.all_installed()
+    shop.changed.emit()
+    show("all", "gimp")
+    check("with the one of Flathub, the card is for that one", shop.face("gimp"), "flatpak:org.example.Gimp")
+    check("under Installed by itself", [r for r in rows("", "installed") if "imp" in r], ["flatpak:org.example.Gimp"])
+    window.setProperty("open", "gimp")
+    check("the page of the other one says so", until(lambda: says("You have this app from Flathub.")))
+    grab("other")
+    import shutil
+    shutil.rmtree(flatgimp)
+    shop._installed = market.all_installed()
+    shop.changed.emit()
+    check("nothing was installed by looking", [a for a in asked()[calls:] if "install" in a], [])
 
     show("updates")
     check("the updates of Flathub are in the list and the count", until(lambda: shop._count() == 2) and says("Shared parts of Flathub") and says("OrcaSlicer"))
@@ -182,10 +229,10 @@ def steps(shop, window):
         QGuiApplication.sendEvent(window, QKeyEvent(kind, Qt.Key.Key_Return, Qt.KeyboardModifier.NoModifier))
     check("it is removed", until(lambda: shop.state(ORCA) == "install"))
     check("with the shared parts, and its settings stay", [a for a in asked() if "remove" in a], ["flathub remove --unused com.orcaslicer.OrcaSlicer"])
-    show("flathub")
+    show("sources")
     grab("on")
     click("Show apps from Flathub")
-    check("turned off: the other apps are gone again", until(lambda: rows("calm") == [] and rows("", "flathub") == [ORCA]))
+    check("turned off: the other apps are gone again", until(lambda: rows("calm") == [] and rows("gimp") == ["gimp"] and "choices" not in shop.details("gimp")))
 
 
 app = market.make_app("Market", "lychee-market", code / "apps/market/market.svg")

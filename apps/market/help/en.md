@@ -29,9 +29,10 @@ Market first shows what is in it: the name, the version, who made it, and what e
 - Removing it: open it under **Installed**, or choose the file again. A package without a place in the menu is there too, under its own name.
 
 ## Apps from Flathub
-<!-- pages: flathub -->
 **Flathub** is a large collection of apps, many straight from their makers and newer than those of Debian. Turn on **Show apps from Flathub** to see them between the other apps, with *Flathub* and their size on the card. As long as you do not, and install none of them, nothing of it is fetched.
 
+- The switch is under **Software sources**, which shows when **Advanced** is on.
+- When Debian and Flathub both have an app, it is there once. Open it and choose under **Which version**. The one of Debian is chosen first and is often smaller; the one of Flathub is often newer. The two do not share their settings.
 - The first app also brings parts that apps from Flathub share, often 1 GB. Market says beforehand how much it is, and whether there is room for it.
 - Open an app to see whether Flathub has checked who made it, and what it may use, such as your files or the internet.
 - The apps are only for you, not for other people on this Pi, and need no password.
