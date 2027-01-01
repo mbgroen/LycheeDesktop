@@ -45,6 +45,7 @@ the design language only when the user asks, and then everywhere.
 - Calm windows: always `AppWindow` (`apps/common/qml`), with four round corners; the name of the app only in the title bar, never
   as a heading in the window; the title bar runs from the soft theme colour into the window;
   a list on the left lies on the window and only the page is a card.
+- Every text field has `EditMenu {}` (`apps/common/qml`, `shell/`): the right-click menu and the keys for copying and pasting. `tools/copy-paste-test.sh fields` finds one that has not.
 - Whatever scrolls has `Basic.ScrollBar.vertical: ScrollLine { flick: … }` (`apps/common/qml`; import Controls `as Basic`, or it hides our own `Switch`): always in sight while there is more.
 - Details: `docs/technical-design.md` §3.6 Themes. Reuse the shared parts there
   and in `apps/common/qml` before drawing a new one.
@@ -136,6 +137,7 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/market-sources-test.sh` tests the sources of software (`lychee-packages source`, `sources.py`) with a signed source of its own in a container on this Mac (Docker must run; seconds, no password); `… page` uses the page
   off-screen with a pretend sudo (also `ON=docker`). `lychee-packages source` must never get a sudo rule without a password.
 - `tools/market-start.sh [commit]` measures the start of Market (window and apps) off-screen on the Pi, also of that commit.
+- `tools/copy-paste-test.sh [part…]` tests copying and pasting by menu and keys in every app and the shell, between programs and over VNC, with a pretend mouse and keyboard, each part with a clipboard of its own (a minute, also `ON=docker`; `office`: Chromium and LibreOffice, on the Pi; `CODE=<folder>`: older code).
 - `tools/keyboard-test.sh` uses Music, Pi Lab and the calendar with the keyboard only, off-screen.
 - `tools/music-test.sh [part…]` tests the player of Music with a PipeWire of its own and a pretend speaker, also when it hangs, and playing again after a pause on a pretend AirPlay speaker (`again`) and its volume in Music and the bar (`volume`; a minute, no sound).
 - `tools/close-test.sh` checks that every app really ends when its window closes;

@@ -211,6 +211,7 @@ PanelWindow {
 
                 TextInput {
                     id: input
+                    EditMenu { area: field; menuKey: false }
                     anchors { left: parent.left; leftMargin: 34 + Math.round(22 * root.grow); right: esc.left; rightMargin: 12; verticalCenter: parent.verticalCenter }
                     font { family: Theme.font; pixelSize: Theme.textLarge; weight: Font.Medium }
                     color: Theme.ink

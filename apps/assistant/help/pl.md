@@ -47,6 +47,6 @@ Rozszerzenie z adresem internetowym działa na czyimś komputerze i tam trafia t
 
 ## W terminalu
 <!-- pages: terminal -->
-Pit Crew działa też w terminalu, a z innego komputera przez SSH: wpisz `pitcrew`. Rozmowy, model i rozszerzenia są takie same jak w oknie. `pitcrew -c` kontynuuje ostatnią rozmowę, a `pitcrew "twoje pytanie"` od razu o coś pyta. Na dole widać klawisze, których możesz użyć.
+Pit Crew działa też w terminalu, a z innego komputera przez SSH: wpisz `pitcrew`. Rozmowy, model i rozszerzenia są takie same jak w oknie. `pitcrew -c` kontynuuje ostatnią rozmowę, a `pitcrew "twoje pytanie"` od razu o coś pyta. Na dole widać klawisze, których możesz użyć. Na samym Pi wklejasz klawiszami **Ctrl+V** lub prawym przyciskiem myszy; przez SSH klawiszami własnego programu terminala.
 
 Gdy Pit Crew prosi o pozwolenie, naciśnij **1**, aby pozwolić, **2**, aby zawsze pozwalać w tej rozmowie, albo **3**, aby odmówić. Przez SSH pęk kluczy może być zablokowany: wpisz wtedy jego hasło, zwykle to, którym się logujesz. Rozszerzenia dodaje się w oknie.

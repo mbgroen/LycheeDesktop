@@ -80,5 +80,9 @@
   "There are errors on it, so its size was not changed. Check the drive first.": "Es sind Fehler darauf, deshalb wurde die Größe nicht geändert. Prüfen Sie zuerst das Laufwerk.",
   "Its files do not fit in that size. Nothing was changed.": "Die Dateien passen nicht in diese Größe. Es wurde nichts geändert.",
   "This drive cannot have more than four partitions.": "Dieses Laufwerk kann nicht mehr als vier Partitionen haben.",
-  "The Pi does not find the drive. Take the plug out and put it in again.": "Der Pi findet das Laufwerk nicht. Ziehen Sie den Stecker heraus und stecken Sie ihn wieder ein."
+  "The Pi does not find the drive. Take the plug out and put it in again.": "Der Pi findet das Laufwerk nicht. Ziehen Sie den Stecker heraus und stecken Sie ihn wieder ein.",
+  "Cut": "Ausschneiden",
+  "Copy": "Kopieren",
+  "Paste": "Einfügen",
+  "Select all": "Alles auswählen"
 }

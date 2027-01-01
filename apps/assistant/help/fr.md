@@ -47,6 +47,6 @@ Une extension avec une adresse web fonctionne sur l'ordinateur de quelqu'un d'au
 
 ## Dans le terminal
 <!-- pages: terminal -->
-Pit Crew fonctionne aussi dans un terminal, et depuis un autre ordinateur par SSH : tapez `pitcrew`. Les conversations, le modèle et les extensions sont les mêmes que dans la fenêtre. `pitcrew -c` continue votre dernière conversation, et `pitcrew "votre question"` pose tout de suite une question. Les touches utilisables sont affichées en bas.
+Pit Crew fonctionne aussi dans un terminal, et depuis un autre ordinateur par SSH : tapez `pitcrew`. Les conversations, le modèle et les extensions sont les mêmes que dans la fenêtre. `pitcrew -c` continue votre dernière conversation, et `pitcrew "votre question"` pose tout de suite une question. Les touches utilisables sont affichées en bas. Sur le Pi lui-même, on colle avec **Ctrl+V** ou un clic droit ; par SSH, avec les touches de votre propre programme de terminal.
 
 Quand Pit Crew demande la permission, appuyez sur **1** pour autoriser, **2** pour toujours autoriser dans cette conversation ou **3** pour refuser. Par SSH, le trousseau peut être verrouillé : tapez alors son mot de passe, en général celui de votre session. Les extensions s'ajoutent dans la fenêtre.

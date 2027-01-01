@@ -566,6 +566,7 @@ PanelWindow {
                             // The name is selected without its extension, so typing keeps ".txt".
                             TextInput {
                                 id: nameField
+                                EditMenu {}
                                 visible: item.isRenaming
                                 anchors { fill: parent; leftMargin: 6; rightMargin: 6 }
                                 verticalAlignment: TextInput.AlignVCenter

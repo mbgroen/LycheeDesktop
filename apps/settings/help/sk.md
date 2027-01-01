@@ -98,6 +98,8 @@ Na Macu sa Pi ukáže vo Finderi v časti *Sieť*; vo Windows napíšte `\\` a n
 
 **VNC sa už nepripojí alebo aplikácia VNC hlási iné Pi?** Aplikácia si možno ešte pamätá Pi spred novej inštalácie alebo nového názvu. Odstráňte tam Pi zo zoznamu a pripojte sa k názvu na stránke **Sieť**. Ak ste nič nezmenili, varovanie neprijímajte.
 
+**Kopírovanie a prilepenie cez VNC** funguje oboma smermi, ak vaša aplikácia VNC zdieľa svoju schránku. Ak nič nepríde, hľadajte v nastaveniach tej aplikácie *schránka* alebo *clipboard*. Niektoré staršie aplikácie odovzdávajú len západoeurópske písmená a žiadne emoji.
+
 ![Stránka Vzdialený prístup](images/access.png)
 
 ## Firewall
@@ -125,6 +127,8 @@ Nastavte rýchlosť ukazovateľa a dvojkliku, zvoľte prirodzené rolovanie (ako
 Ak máte **touchpad**, má vlastnú rýchlosť a rolovanie: kliknutie ťuknutím (dva prsty: pravé kliknutie), ťuknúť a ťahať, spôsob pravého kliknutia pri stlačení, ignorovanie pri písaní a vypnutie, keď je pripojená myš. Rolujte dvoma prstami. Zväčšovanie roztiahnutím prstov funguje v aplikáciách, ktoré to vedia, napríklad v prehliadači; prepínanie okien ťahom troch či štyroch prstov nie je možné.
 
 **Klávesy jasu, zvuku a médií** na klávesnici fungujú samy a krátko ukážu, čo sa zmenilo. Klávesy médií ovládajú to, čo hrá, napríklad Hudbu alebo video v prehliadači. Kláves režimu v lietadle vypne a znova zapne Wi-Fi a Bluetooth.
+
+**Kopírovanie a prilepenie** funguje všade rovnako: vyberte text a stlačte **Ctrl+C** na kopírovanie, **Ctrl+X** na vystrihnutie a **Ctrl+V** na prilepenie, alebo kliknite pravým tlačidlom a otvorí sa ponuka (na klávesnici: kláves Menu alebo Shift+F10). V termináli je to **Ctrl+Shift+C** a **Ctrl+Shift+V**. Čo ste skopírovali, zostane aj po zatvorení programu, z ktorého to pochádza, kým neskopírujete niečo iné alebo sa neodhlásite. Heslo sa z jeho poľa nedá skopírovať a to, čo kopíruje správca hesiel, sa neuchováva.
 
 ## Klávesové skratky
 <!-- pages: shortcuts -->

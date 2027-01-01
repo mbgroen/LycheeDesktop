@@ -80,5 +80,9 @@
   "There are errors on it, so its size was not changed. Check the drive first.": "Sú na ňom chyby, preto sa veľkosť nezmenila. Najprv disk skontrolujte.",
   "Its files do not fit in that size. Nothing was changed.": "Súbory sa do tejto veľkosti nezmestia. Nič sa nezmenilo.",
   "This drive cannot have more than four partitions.": "Tento disk nemôže mať viac ako štyri oddiely.",
-  "The Pi does not find the drive. Take the plug out and put it in again.": "Pi disk nenašlo. Vytiahnite konektor a znova ho zasuňte."
+  "The Pi does not find the drive. Take the plug out and put it in again.": "Pi disk nenašlo. Vytiahnite konektor a znova ho zasuňte.",
+  "Cut": "Vystrihnúť",
+  "Copy": "Kopírovať",
+  "Paste": "Prilepiť",
+  "Select all": "Vybrať všetko"
 }

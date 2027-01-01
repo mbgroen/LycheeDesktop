@@ -63,6 +63,7 @@ Flickable {
         onVisibleChanged: secret.text = ""
         Basic.TextField {
             id: secret
+            EditMenu {}
             visible: market.sourcePassword
             width: 240; height: theme.heightControl
             echoMode: TextInput.Password
@@ -235,6 +236,7 @@ Flickable {
                     Basic.ScrollBar.vertical: ScrollLine { flick: pasted; gap: 0 }
                     Basic.TextArea.flickable: Basic.TextArea {
                         id: paste
+                        EditMenu {}
                         textFormat: TextEdit.PlainText
                         wrapMode: TextEdit.Wrap
                         placeholderText: "deb https://…"

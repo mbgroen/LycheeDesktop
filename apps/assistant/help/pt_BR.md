@@ -47,6 +47,6 @@ Uma extensão com um endereço web funciona no computador de outra pessoa, e o q
 
 ## No terminal
 <!-- pages: terminal -->
-O Pit Crew também funciona em um terminal, e a partir de outro computador por SSH: digite `pitcrew`. As conversas, o modelo e as extensões são os mesmos da janela. `pitcrew -c` continua sua última conversa, e `pitcrew "sua pergunta"` já pergunta algo. Embaixo estão as teclas que você pode usar.
+O Pit Crew também funciona em um terminal, e a partir de outro computador por SSH: digite `pitcrew`. As conversas, o modelo e as extensões são os mesmos da janela. `pitcrew -c` continua sua última conversa, e `pitcrew "sua pergunta"` já pergunta algo. Embaixo estão as teclas que você pode usar. No próprio Pi você cola com **Ctrl+V** ou com um clique do botão direito; por SSH, com as teclas do seu próprio programa de terminal.
 
 Quando o Pit Crew pedir permissão, pressione **1** para permitir, **2** para permitir sempre nesta conversa ou **3** para recusar. Por SSH o chaveiro pode estar bloqueado: digite então a senha dele, normalmente a mesma com que você entra. As extensões são adicionadas na janela.

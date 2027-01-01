@@ -47,6 +47,6 @@ Web adresi olan bir uzantı başka birinin bilgisayarında çalışır ve Pit Cr
 
 ## Terminalde
 <!-- pages: terminal -->
-Pit Crew bir terminalde de çalışır, başka bir bilgisayardan da SSH ile: `pitcrew` yazın. Konuşmalar, model ve uzantılar penceredekiyle aynıdır. `pitcrew -c` son konuşmanıza devam eder, `pitcrew "sorunuz"` hemen bir şey sorar. Kullanabileceğiniz tuşlar altta yazar.
+Pit Crew bir terminalde de çalışır, başka bir bilgisayardan da SSH ile: `pitcrew` yazın. Konuşmalar, model ve uzantılar penceredekiyle aynıdır. `pitcrew -c` son konuşmanıza devam eder, `pitcrew "sorunuz"` hemen bir şey sorar. Kullanabileceğiniz tuşlar altta yazar. Pi'nin kendisinde **Ctrl+V** veya sağ tıklama ile yapıştırırsınız; SSH üzerinden ise kendi terminal programınızın tuşlarıyla.
 
 Pit Crew izin istediğinde izin vermek için **1**, bu konuşmada her zaman izin vermek için **2**, reddetmek için **3** tuşuna basın. SSH ile anahtarlık kilitli olabilir: o zaman parolasını yazın, bu genellikle oturum açtığınız paroladır. Uzantılar pencerede eklenir.

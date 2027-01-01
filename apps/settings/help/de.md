@@ -98,6 +98,8 @@ Auf einem Mac erscheint der Pi im Finder unter *Netzwerk*; unter Windows geben S
 
 **Verbindet VNC nicht mehr, oder meldet Ihre VNC-App einen anderen Pi?** Die App erinnert sich vielleicht noch an den Pi vor einer Neuinstallation oder einem neuen Namen. Entfernen Sie den Pi dort aus der Liste und verbinden Sie sich mit dem Namen auf der Seite **Netzwerk**. Haben Sie nichts geändert, nehmen Sie die Warnung nicht an.
 
+**Kopieren und Einfügen über VNC** geht in beide Richtungen, wenn Ihre VNC-App ihre Zwischenablage teilt. Kommt nichts an, suchen Sie in den Einstellungen dieser App nach *Zwischenablage* oder *clipboard*. Manche älteren Apps geben nur westeuropäische Buchstaben weiter und keine Emojis.
+
 ![Die Seite Fernzugriff](images/access.png)
 
 ## Firewall
@@ -125,6 +127,8 @@ Stellen Sie ein, wie schnell sich der Zeiger bewegt und wie schnell der Doppelkl
 Gibt es ein **Touchpad**, hat es eigenes Tempo und Scrollen: Tippen zum Klicken (zwei Finger: Rechtsklick), Tippen und ziehen, wie Sie beim Drücken rechtsklicken, es beim Tippen ignorieren und ausschalten, solange eine Maus angeschlossen ist. Scrollen mit zwei Fingern. Zoomen mit zwei Fingern geht in Apps, die das können, wie dem Browser; Fensterwechsel durch Wischen mit drei oder vier Fingern ist nicht möglich.
 
 **Tasten für Helligkeit, Ton und Medien** an der Tastatur funktionieren von selbst und zeigen kurz, was sich geändert hat. Die Medientasten steuern, was gerade läuft, etwa Musik oder ein Video im Browser. Die Flugmodus-Taste schaltet WLAN und Bluetooth aus und wieder ein.
+
+**Kopieren und Einfügen** geht überall gleich: Text auswählen und **Strg+C** zum Kopieren, **Strg+X** zum Ausschneiden und **Strg+V** zum Einfügen drücken, oder mit der rechten Maustaste ein Menü öffnen (mit der Tastatur: die Menütaste oder Umschalt+F10). Im Terminal sind es **Strg+Umschalt+C** und **Strg+Umschalt+V**. Was Sie kopiert haben, bleibt erhalten, wenn Sie das Programm schließen, aus dem es stammt, bis Sie etwas anderes kopieren oder sich abmelden. Ein Passwort lässt sich nicht aus seinem Feld kopieren, und was ein Passwortmanager kopiert, wird nicht aufbewahrt.
 
 ## Tastenkürzel
 <!-- pages: shortcuts -->

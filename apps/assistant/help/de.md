@@ -47,6 +47,6 @@ Eine Erweiterung mit einer Webadresse arbeitet auf dem Computer von jemand ander
 
 ## Im Terminal
 <!-- pages: terminal -->
-Pit Crew funktioniert auch in einem Terminal, und von einem anderen Computer aus über SSH: Geben Sie `pitcrew` ein. Die Gespräche, das Modell und die Erweiterungen sind dieselben wie im Fenster. `pitcrew -c` macht mit Ihrem letzten Gespräch weiter, und `pitcrew "Ihre Frage"` fragt sofort etwas. Unten stehen die Tasten, die Sie verwenden können.
+Pit Crew funktioniert auch in einem Terminal, und von einem anderen Computer aus über SSH: Geben Sie `pitcrew` ein. Die Gespräche, das Modell und die Erweiterungen sind dieselben wie im Fenster. `pitcrew -c` macht mit Ihrem letzten Gespräch weiter, und `pitcrew "Ihre Frage"` fragt sofort etwas. Unten stehen die Tasten, die Sie verwenden können. Auf dem Pi selbst fügen Sie mit **Strg+V** oder einem Rechtsklick ein; über SSH mit den Tasten Ihres eigenen Terminalprogramms.
 
 Wenn Pit Crew um Erlaubnis bittet, drücken Sie **1** zum Erlauben, **2**, um es in diesem Gespräch immer zu erlauben, oder **3** zum Ablehnen. Über SSH kann der Schlüsselbund gesperrt sein: Geben Sie dann sein Passwort ein, meist das, mit dem Sie sich anmelden. Erweiterungen fügen Sie im Fenster hinzu.

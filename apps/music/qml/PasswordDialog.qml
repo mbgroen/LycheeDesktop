@@ -68,6 +68,7 @@ Item {
                 border.width: 1.5
                 TextInput {
                     id: pw
+                    EditMenu { area: parent.parent }
                     anchors { left: parent.left; leftMargin: 12; right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
                     echoMode: TextInput.Password
                     font.family: "Inter"; font.pixelSize: theme.textBody; color: win.ink

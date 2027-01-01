@@ -73,6 +73,7 @@ Item {
                 Basic.TextField {
                     id: newName
                     objectName: "partName"
+                    EditMenu {}
                     width: 280
                     height: Math.round(36 * Math.max(1, theme.textScale))
                     enabled: !card.host.working

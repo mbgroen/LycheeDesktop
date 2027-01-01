@@ -287,5 +287,8 @@
   "Programs that are open there will be closed.": "Siellä avoinna olevat ohjelmat suljetaan.",
   "ai assistant chat ask question help claude chatgpt goose agent": "tekoäly ai avustaja chat kysymys apu claude chatgpt goose agentti",
   "Photos": "Kuvat",
-  "photos pictures images album library gallery edit crop import viewer": "kuvat kuva valokuvat albumi kirjasto galleria muokkaa rajaa tuo"
+  "photos pictures images album library gallery edit crop import viewer": "kuvat kuva valokuvat albumi kirjasto galleria muokkaa rajaa tuo",
+  "Cut": "Leikkaa",
+  "Paste": "Liitä",
+  "Select all": "Valitse kaikki"
 }

@@ -47,6 +47,6 @@ An extension with a web address works on the computer of someone else, and what 
 
 ## In the terminal
 <!-- pages: terminal -->
-Pit Crew also works in a terminal, and from another computer over SSH: type `pitcrew`. The conversations, the model and the extensions are the same as in the window. `pitcrew -c` goes on with your last conversation, and `pitcrew "your question"` asks something at once. The keys you can use are at the bottom.
+Pit Crew also works in a terminal, and from another computer over SSH: type `pitcrew`. The conversations, the model and the extensions are the same as in the window. `pitcrew -c` goes on with your last conversation, and `pitcrew "your question"` asks something at once. The keys you can use are at the bottom. On the Pi itself you paste with **Ctrl+V** or a right-click; over SSH, with the keys of your own terminal program.
 
 When Pit Crew asks for permission, press **1** to allow it, **2** to always allow it in this conversation or **3** to refuse. Over SSH the keyring can be locked: then type its password, usually the one you log in with. You add extensions in the window.

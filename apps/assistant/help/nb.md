@@ -47,6 +47,6 @@ En utvidelse med en nettadresse kjører på datamaskinen til noen andre, og det 
 
 ## I terminalen
 <!-- pages: terminal -->
-Pit Crew virker også i en terminal, og fra en annen datamaskin over SSH: skriv `pitcrew`. Samtalene, modellen og utvidelsene er de samme som i vinduet. `pitcrew -c` fortsetter den siste samtalen, og `pitcrew "spørsmålet ditt"` spør om noe med en gang. Nederst står tastene du kan bruke.
+Pit Crew virker også i en terminal, og fra en annen datamaskin over SSH: skriv `pitcrew`. Samtalene, modellen og utvidelsene er de samme som i vinduet. `pitcrew -c` fortsetter den siste samtalen, og `pitcrew "spørsmålet ditt"` spør om noe med en gang. Nederst står tastene du kan bruke. På selve Pi-en limer du inn med **Ctrl+V** eller et høyreklikk; over SSH med tastene i ditt eget terminalprogram.
 
 Når Pit Crew ber om tillatelse, trykker du **1** for å tillate, **2** for alltid å tillate det i denne samtalen eller **3** for å avslå. Over SSH kan nøkkelringen være låst: skriv da passordet til den, som regel det du logger inn med. Du legger til utvidelser i vinduet.

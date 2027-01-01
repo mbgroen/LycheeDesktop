@@ -80,5 +80,9 @@
   "There are errors on it, so its size was not changed. Check the drive first.": "Hibák vannak rajta, ezért a mérete nem változott. Először ellenőrizze a meghajtót.",
   "Its files do not fit in that size. Nothing was changed.": "A fájlok nem férnek el ekkora méretben. Semmi nem változott.",
   "This drive cannot have more than four partitions.": "Ezen a meghajtón legfeljebb négy partíció lehet.",
-  "The Pi does not find the drive. Take the plug out and put it in again.": "A Pi nem találja a meghajtót. Húzza ki a csatlakozót, majd dugja be újra."
+  "The Pi does not find the drive. Take the plug out and put it in again.": "A Pi nem találja a meghajtót. Húzza ki a csatlakozót, majd dugja be újra.",
+  "Cut": "Kivágás",
+  "Copy": "Másolás",
+  "Paste": "Beillesztés",
+  "Select all": "Összes kijelölése"
 }

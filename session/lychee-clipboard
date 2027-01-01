@@ -1,0 +1,49 @@
+#!/bin/sh
+# Keeps what was copied when the program it came from closes: on Wayland it is gone then.
+#
+# Run from the autostart of the session. wl-paste (wl-clipboard) starts this file again, with "note", at every
+# change, and says in CLIPBOARD_STATE what it is: data, sensitive (a password manager marked it as secret,
+# x-kde-passwordManagerHint) or nil (nothing any more). At nil wl-copy offers the last text or picture again.
+#
+# It is only in memory (the runtime folder of the session, which goes away when you log out), never on the
+# disk, and only the last one. Not kept: what is marked as secret, copied files (they would come back as
+# text), and more than 16 MB.
+set -u
+umask 077
+keep="${XDG_RUNTIME_DIR:?}/lychee-clipboard"
+largest=16777216
+
+if [ "${1:-}" != note ]; then
+    rm -rf "$keep"; mkdir -p "$keep"
+    # Kept apart from the wl-copy it starts, which would hold on to these
+    wl-paste --watch "$0" note >/dev/null 2>&1
+    rm -rf "$keep"                      # the session ended
+    exit
+fi
+
+forget() { rm -f "$keep/what" "$keep/type"; }
+case "${CLIPBOARD_STATE:-}" in
+    data)
+        types="$(timeout 3 wl-paste --list-types 2>/dev/null)"
+        has() { printf '%s\n' "$types" | grep -qixE "$1"; }
+        forget
+        if has 'x-kde-passwordManagerHint|text/uri-list|x-special/.*'; then exit; fi
+        # By the name it is offered: a VNC viewer gives only the first
+        type='' ask=''
+        for one in 'text/plain;charset=utf-8' UTF8_STRING text/plain image/png; do
+            if has "$one"; then ask="$one"; break; fi
+        done
+        case "$ask" in '') exit ;; image/png) type=image/png ;; *) type=text/plain ;; esac
+        timeout 10 wl-paste --no-newline --type "$ask" 2>/dev/null | head -c $((largest + 1)) > "$keep/new"
+        size=$(stat -c %s "$keep/new")
+        if [ "$size" -gt 0 ] && [ "$size" -le $largest ]; then mv "$keep/new" "$keep/what"; echo "$type" > "$keep/type"
+        else rm -f "$keep/new"; fi ;;
+    nil)
+        [ -s "$keep/what" ] || exit 0
+        # Something else may have been copied by now
+        [ -z "$(timeout 3 wl-paste --list-types 2>/dev/null)" ] || exit 0
+        # wl-copy has it in a file in /tmp, which is in memory on a Pi; else it is not kept
+        [ "$(stat -f -c %T /tmp)" = tmpfs ] || exit 0
+        wl-copy --type "$(cat "$keep/type")" < "$keep/what" ;;
+    *) forget ;;                        # sensitive, clear
+esac

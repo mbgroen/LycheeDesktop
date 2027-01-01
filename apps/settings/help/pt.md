@@ -98,6 +98,8 @@ Num Mac o Pi aparece no Finder em *Rede*; no Windows escreva `\\` e o nome do Pi
 
 **O VNC já não liga, ou a sua app de VNC diz que é outro Pi?** A app pode ainda lembrar-se do Pi de antes de uma nova instalação ou de um novo nome. Remova lá o Pi da lista e ligue-se ao nome da página **Rede**. Se não alterou nada, não aceite o aviso.
 
+**Copiar e colar por VNC** funciona nos dois sentidos, se a sua aplicação de VNC partilhar a área de transferência. Se não chegar nada, procure *área de transferência* ou *clipboard* nas definições dessa aplicação. Algumas aplicações mais antigas só passam letras da Europa Ocidental, e nenhum emoji.
+
 ![A página Acesso remoto](images/access.png)
 
 ## Firewall
@@ -125,6 +127,8 @@ Defina a velocidade do ponteiro e a rapidez do duplo clique, escolha a deslocaç
 Se houver **touchpad**, tem velocidade e deslocação próprias: tocar para clicar (dois dedos: clique direito), tocar e arrastar, como fazer clique direito ao premi-lo, ignorá-lo enquanto escreve e desligá-lo com um rato ligado. Desloque com dois dedos. Aproximar com dois dedos funciona em apps que o permitem, como o navegador; mudar de janela deslizando três ou quatro dedos não é possível.
 
 **As teclas de brilho, som e multimédia** de um teclado funcionam sozinhas e mostram o que mudou. As multimédia controlam o que toca, como a Música ou um vídeo no navegador. A tecla de modo de voo desliga e liga o Wi-Fi e o Bluetooth.
+
+**Copiar e colar** funciona da mesma forma em todo o lado: selecione texto e prima **Ctrl+C** para copiar, **Ctrl+X** para cortar e **Ctrl+V** para colar, ou clique com o botão direito para abrir um menu (com o teclado: a tecla Menu ou Shift+F10). No terminal é **Ctrl+Shift+C** e **Ctrl+Shift+V**. O que copiou mantém-se quando fecha o programa de origem, até copiar outra coisa ou terminar a sessão. Uma palavra-passe não pode ser copiada do seu campo, e o que um gestor de palavras-passe copia não é guardado.
 
 ## Atalhos de teclado
 <!-- pages: shortcuts -->

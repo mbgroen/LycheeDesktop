@@ -80,5 +80,9 @@
   "There are errors on it, so its size was not changed. Check the drive first.": "На нём есть ошибки, поэтому размер не изменён. Сначала проверьте накопитель.",
   "Its files do not fit in that size. Nothing was changed.": "Файлы не поместятся в такой размер. Ничего не изменено.",
   "This drive cannot have more than four partitions.": "На этом накопителе может быть не больше четырёх разделов.",
-  "The Pi does not find the drive. Take the plug out and put it in again.": "Pi не находит накопитель. Выньте разъём и вставьте его снова."
+  "The Pi does not find the drive. Take the plug out and put it in again.": "Pi не находит накопитель. Выньте разъём и вставьте его снова.",
+  "Cut": "Вырезать",
+  "Copy": "Копировать",
+  "Paste": "Вставить",
+  "Select all": "Выделить всё"
 }

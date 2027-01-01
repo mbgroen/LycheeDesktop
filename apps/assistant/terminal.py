@@ -11,6 +11,7 @@ import locale
 import os
 import re
 import signal
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -252,6 +253,10 @@ class Box(TextArea):
             event.prevent_default()
             self.app.send()
 
+    def on_click(self, event):
+        if event.button == 3:                   # the terminal shows no menu of its own while Pit Crew has the mouse
+            self.action_paste()
+
     def action_line(self):
         self.insert("\n")
 
@@ -351,7 +356,7 @@ class Choose(Page):
             if self.about:
                 yield Static(Text(self.about), classes="about")
             if len(self.options) > 12 and not self.may_delete:
-                yield Input(placeholder=_("Search"), id="find")
+                yield Line(placeholder=_("Search"), id="find")
             yield OptionList(id="list", markup=False)
             if self.hint:
                 yield Static(Text(self.hint), classes="hint")
@@ -389,6 +394,33 @@ class Choose(Page):
         self.dismiss(("delete", self.there[n][0]))
 
 
+class Line(Input):
+    """A field of one line. What is pasted may begin or end with a line break; a password is never copied out of it."""
+    @staticmethod
+    def one_line(text):
+        return re.sub(r"[\r\n\t]+", " ", text.strip("\r\n\t"))
+
+    def _on_paste(self, event):
+        event.stop()
+        event.prevent_default()                 # Textual takes the first line, also when that is empty
+        self.replace(self.one_line(event.text), *self.selection)
+
+    def action_paste(self):
+        self.replace(self.one_line(self.app.clipboard), *self.selection)
+
+    def on_click(self, event):
+        if event.button == 3:
+            self.action_paste()
+
+    def action_copy(self):
+        if not self.password:
+            super().action_copy()
+
+    def action_cut(self):
+        if not self.password:
+            super().action_cut()
+
+
 class Fill(Page):
     """One field to fill in."""
     def __init__(self, title, about="", text="", secret=False):
@@ -400,7 +432,7 @@ class Fill(Page):
             yield Static(Text(self.head), classes="head")
             if self.about:
                 yield Static(Text(self.about), classes="about")
-            yield Input(self.text, password=self.secret, id="field")
+            yield Line(self.text, password=self.secret, id="field")
 
     def on_input_submitted(self, event):
         if event.value.strip():
@@ -431,7 +463,28 @@ def help_text():
     return ""
 
 
-class PitCrew(App):
+class Desktop(App):
+    """Ctrl+V and Ctrl+C with what every program copies. Textual only knows what was copied in here itself, and the terminal
+    of Lychee does not pass on what it copies. Over SSH there is no desktop to ask, and it stays as it was."""
+    @property
+    def clipboard(self):
+        if os.environ.get("WAYLAND_DISPLAY"):
+            try:
+                return subprocess.run(["wl-paste", "--no-newline", "--type", "text"], stdin=subprocess.DEVNULL, capture_output=True, timeout=2).stdout.decode(errors="replace")
+            except (OSError, subprocess.SubprocessError):
+                pass
+        return super().clipboard
+
+    def copy_to_clipboard(self, text):
+        super().copy_to_clipboard(text)
+        if os.environ.get("WAYLAND_DISPLAY") and text:
+            try:
+                subprocess.run(["wl-copy", "--type", "text/plain"], input=text.encode(), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=2)
+            except (OSError, subprocess.SubprocessError):
+                pass
+
+
+class PitCrew(Desktop):
     TITLE = "Pit Crew"
     ENABLE_COMMAND_PALETTE = False
     CSS = """

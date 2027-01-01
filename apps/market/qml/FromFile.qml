@@ -126,6 +126,7 @@ Flickable {
             spacing: 8
             Basic.TextField {
                 id: secret
+                EditMenu {}
                 visible: !!page.file.askPassword
                 width: 240; height: theme.heightControl
                 echoMode: TextInput.Password

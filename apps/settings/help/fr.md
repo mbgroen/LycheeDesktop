@@ -98,6 +98,8 @@ Sur Mac, le Pi apparaît dans le Finder sous *Réseau* ; sous Windows, tapez `\
 
 **VNC ne se connecte plus, ou votre appli VNC signale un autre Pi ?** Elle se souvient peut-être encore du Pi d’avant une réinstallation ou un changement de nom. Retirez-y le Pi de la liste et connectez-vous au nom indiqué sur la page **Réseau**. Si vous n’avez rien changé, n’acceptez pas l’avertissement.
 
+**Copier et coller par VNC** fonctionne dans les deux sens, si votre application VNC partage son presse-papiers. Si rien n'arrive, cherchez *presse-papiers* ou *clipboard* dans les réglages de cette application. Certaines applications plus anciennes ne transmettent que les lettres d'Europe occidentale, et pas les émojis.
+
 ![La page Accès à distance](images/access.png)
 
 ## Pare-feu
@@ -125,6 +127,8 @@ Réglez la vitesse du pointeur et du double-clic, choisissez le défilement natu
 S’il y a un **pavé tactile**, il a sa vitesse et son défilement : toucher pour cliquer (deux doigts : clic droit), toucher et glisser, comment faire un clic droit en appuyant, l’ignorer pendant la saisie et le couper quand une souris est branchée. Défilez à deux doigts. Le zoom par pincement fonctionne dans les applis qui le gèrent, comme le navigateur ; changer de fenêtre à trois ou quatre doigts n’est pas possible.
 
 **Les touches de luminosité, son et média** d’un clavier fonctionnent seules et montrent brièvement ce qui change. Les touches média commandent ce qui joue, comme Musique ou une vidéo du navigateur. La touche mode avion coupe et réactive Wi-Fi et Bluetooth.
+
+**Copier et coller** fonctionne partout de la même façon : sélectionnez du texte et appuyez sur **Ctrl+C** pour copier, **Ctrl+X** pour couper et **Ctrl+V** pour coller, ou faites un clic droit pour ouvrir un menu (au clavier : la touche Menu ou Maj+F10). Dans le terminal, c'est **Ctrl+Maj+C** et **Ctrl+Maj+V**. Ce que vous avez copié reste disponible quand vous fermez le programme d'origine, jusqu'à ce que vous copiiez autre chose ou fermiez la session. Un mot de passe ne peut pas être copié depuis son champ, et ce que copie un gestionnaire de mots de passe n'est pas conservé.
 
 ## Raccourcis clavier
 <!-- pages: shortcuts -->

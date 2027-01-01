@@ -56,6 +56,7 @@ Item {
             sourceComponent: kind === "me" ? mine : kind === "text" ? words : kind === "code" ? code : kind === "tool" ? tool : bad
 
             component Selectable: TextEdit {
+                EditMenu {}
                 readOnly: true
                 selectByMouse: true
                 activeFocusOnPress: true
@@ -302,6 +303,7 @@ Item {
                 Basic.TextArea.flickable: Basic.TextArea {
                     id: field
                     objectName: "field"
+                    EditMenu {}
                     enabled: crew.ready || crew.busy !== ""
                     placeholderText: qsTr("Type your question")
                     placeholderTextColor: theme.faint

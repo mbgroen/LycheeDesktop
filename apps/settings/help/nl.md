@@ -98,6 +98,8 @@ Op een Mac zie je de Pi in de Finder onder *Netwerk*; in Windows typ je `\\` en 
 
 **Verbindt VNC niet meer, of zegt je VNC-app dat dit een andere Pi is?** Die app kan nog de Pi van vóór een nieuwe installatie of een nieuwe naam onthouden. Haal de Pi daar uit de lijst en maak verbinding met de naam op de pagina **Netwerk**. Heb je niets veranderd, accepteer de waarschuwing dan niet.
 
+**Kopiëren en plakken via VNC** werkt in beide richtingen, als je VNC-app zijn klembord deelt. Komt er niets aan, zoek dan in de instellingen van die app naar *klembord* of *clipboard*. Sommige oudere apps geven alleen West-Europese letters door, en geen emoji.
+
 ![De pagina Op afstand](images/access-nl.png)
 
 ## Firewall
@@ -125,6 +127,8 @@ Stel in hoe snel de aanwijzer beweegt en hoe snel je moet dubbelklikken, kies na
 Is er een **touchpad**, dan heeft die een eigen snelheid en scrolrichting: tikken om te klikken (twee vingers: rechtsklikken), tikken en slepen, hoe je rechtsklikt door hem in te drukken, negeren tijdens het typen, en uitzetten zolang er een muis is aangesloten. Scrollen doe je met twee vingers. Knijpen om te zoomen werkt in apps die dat kunnen, zoals de browser; vegen met drie of vier vingers om van venster te wisselen kan niet.
 
 **Toetsen voor helderheid, geluid en media** op een toetsenbord werken vanzelf en laten even zien wat er veranderde. De mediatoetsen bedienen wat er speelt, zoals Muziek of een video in de browser. De toets voor de vliegtuigstand zet wifi en Bluetooth uit en weer aan.
+
+**Kopiëren en plakken** werkt overal hetzelfde: selecteer tekst en druk op **Ctrl+C** om te kopiëren, **Ctrl+X** om te knippen en **Ctrl+V** om te plakken, of klik met rechts voor een menu (met het toetsenbord: de Menu-toets of Shift+F10). In de terminal is het **Ctrl+Shift+C** en **Ctrl+Shift+V**. Wat je hebt gekopieerd blijft als je het programma sluit waar het uit komt, tot je iets anders kopieert of uitlogt. Een wachtwoord kun je niet uit zijn veld kopiëren, en wat een wachtwoordbeheerder kopieert wordt niet bewaard.
 
 ## Sneltoetsen
 <!-- pages: shortcuts -->

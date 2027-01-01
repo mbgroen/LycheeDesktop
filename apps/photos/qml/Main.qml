@@ -190,6 +190,7 @@ AppWindow {
                     TextInput {
                         id: field
                         objectName: "search"
+                        EditMenu { area: search }
                         anchors { left: parent.left; leftMargin: 36; right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
                         font.family: "Inter"; font.pixelSize: theme.textBody; color: theme.ink
                         selectionColor: theme.soft; selectedTextColor: theme.ink
