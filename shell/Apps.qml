@@ -43,7 +43,9 @@ Singleton {
     //   runs commands), the settings of Mousepad (they are in its own menu),
     //   ImageMagick's viewer (opens with a file, not on its own)
     // - PCManFM, which comes along with rpd-common: Files is Nemo (since 2.0.0)
-    readonly property var hidden: ["qt5ct", "qt6ct", "obconf", "lxsession-default-apps", "lxsession-edit",
+    // - Htop and GNOME's Screenshot, which come along with Raspberry Pi OS and were asked by nobody:
+    //   htop is for the Terminal, and Compass has "Take a screenshot" of its own
+    readonly property var hidden: ["htop", "org.gnome.Screenshot", "qt5ct", "qt6ct", "obconf", "lxsession-default-apps", "lxsession-edit",
         "lxrandr", "pishutdown", "zutty", "gui-runcmd", "org.xfce.mousepad-settings",
         "display-im7.q16", "display-im6.q16", "lxappearance", "lxinput", "pcmanfm"]
     function isHidden(id) { return hidden.includes(id) || missing.includes(id) || useless.includes(id); }

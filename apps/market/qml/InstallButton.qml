@@ -5,13 +5,14 @@ import "../../common/qml"
 Item {
     id: root
 
-    property string pkg: ""
+    property string pkg: ""             // what the card is for
+    readonly property string it: { win.tick; market.queue; return pkg === "" ? "" : market.face(pkg) }    // which of its two sources
     property string name: ""
     property bool primary: false       // the large button of the app of the week
 
-    readonly property string state_: { win.tick; return pkg === "" ? "" : market.state(pkg) }
-    readonly property string turn: { market.queue; return pkg === "" ? "" : market.turn(pkg) }
-    readonly property bool busy: turn === "running" || (market.busy === pkg && pkg !== "")
+    readonly property string state_: { win.tick; return it === "" ? "" : market.state(it) }
+    readonly property string turn: { market.queue; return it === "" ? "" : market.turn(it) }
+    readonly property bool busy: turn === "running" || (market.busy === it && it !== "")
     readonly property bool waits: turn === "waiting"
     readonly property bool offers: !busy && (waits || state_ === "open" || state_ === "install")
     readonly property bool again: turn === "failed" && state_ === "install"
@@ -23,10 +24,10 @@ Item {
     implicitHeight: primary ? theme.heightControl : small.height
 
     function act() {
-        if (waits) market.cancel(pkg);
-        else if (state_ === "open") market.open(pkg);
-        else if (market.tellsFirst(pkg)) win.open = pkg;      // it takes much more than it says here
-        else market.install(pkg);
+        if (waits) market.cancel(it);
+        else if (state_ === "open") market.open(it);
+        else if (market.tellsFirst(it)) win.open = it;      // it takes much more than it says here
+        else market.install(it);
     }
 
     Btn {

@@ -29,9 +29,10 @@ Market önce içinde ne olduğunu gösterir: adı, sürümü, kimin yaptığın�
 - Kaldırmak için: **Kurulu** altında açın veya dosyayı yeniden seçin. Menüde yeri olmayan paket de kendi adıyla oradadır.
 
 ## Flathub uygulamaları
-<!-- pages: flathub -->
 **Flathub** büyük bir uygulama koleksiyonudur; birçoğu doğrudan yapımcısından gelir ve Debian'dakilerden daha yenidir. Onları diğerlerinin arasında görmek için **Flathub uygulamalarını göster** seçeneğini açın; kartta *Flathub* ve boyutu yazar. Bunu yapmadıkça ve oradan uygulama kurmadıkça hiçbir şey indirilmez.
 
+- Anahtar, **Gelişmiş** açıkken görünen **Yazılım kaynakları** sayfasındadır.
+- Bir uygulama hem Debian’da hem Flathub’da varsa yalnızca bir kez görünür. Açın ve **Hangi sürüm** bölümünden seçin. Önce Debian’daki seçilidir ve çoğu zaman daha küçüktür; Flathub’daki çoğu zaman daha yenidir. İkisi ayarlarını paylaşmaz.
 - İlk uygulama, Flathub uygulamalarının paylaştığı parçaları da getirir, çoğu zaman 1 GB. Market bunun ne kadar olduğunu ve yer olup olmadığını önceden söyler.
 - Flathub'ın kimin yaptığını denetleyip denetlemediğini ve dosyalarınız veya internet gibi neleri kullanabileceğini görmek için bir uygulamayı açın.
 - Uygulamalar yalnızca sizin içindir, bu Pi'deki diğer kişiler için değildir ve parola istemez.

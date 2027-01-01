@@ -94,6 +94,8 @@ Flickable {
         // It asks for your password, which is never kept: so it cannot wait in the queue itself
         Words { visible: market.queued; text: qsTr("This can start when the queue is finished.") }
 
+        Loader { width: parent.width; active: market.flathubOffered; visible: active; sourceComponent: FlathubCard {} }
+
         Repeater {
             model: market.sources
             delegate: Rectangle {

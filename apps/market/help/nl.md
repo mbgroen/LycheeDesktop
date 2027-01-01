@@ -29,9 +29,10 @@ Markt laat eerst zien wat erin zit: de naam, de versie, de maker, en wat er verd
 - Verwijderen: open het onder **Geïnstalleerd**, of kies het bestand opnieuw. Een pakket dat niet in het menu staat, vind je daar ook, onder zijn eigen naam.
 
 ## Apps van Flathub
-<!-- pages: flathub -->
 **Flathub** is een grote verzameling apps, vaak rechtstreeks van de makers en nieuwer dan die van Debian. Zet **Apps van Flathub tonen** aan om ze tussen de andere apps te zien, met *Flathub* en hun grootte op de kaart. Zolang je dat niet doet en er geen app van installeert, wordt er niets van opgehaald.
 
+- De schakelaar staat bij **Softwarebronnen**, dat je ziet als **Geavanceerd** aan staat.
+- Hebben Debian en Flathub allebei een app, dan staat hij er één keer. Open hem en kies bij **Welke versie**. Die van Debian is vooraf gekozen en vaak kleiner; die van Flathub is vaak nieuwer. De twee delen hun instellingen niet.
 - De eerste app brengt ook onderdelen mee die apps van Flathub delen, vaak 1 GB. Markt zegt vooraf hoeveel het is en of er ruimte voor is.
 - Open een app om te zien of Flathub heeft gecontroleerd wie hem maakte, en wat hij mag gebruiken, zoals je bestanden of het internet.
 - De apps zijn alleen voor jou, niet voor andere mensen op deze Pi, en vragen geen wachtwoord.

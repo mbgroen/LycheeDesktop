@@ -18,9 +18,17 @@ Flickable {
     property var cost: ({})         // of an app from Flathub: what it takes, or what removing it gives
     readonly property bool fits: !flathub || !!app.installed || cost.fits !== false
     property bool removing: false
-    function look() { if (app.flathub) market.lookCost(win.open); cost = market.cost(win.open); }
+    readonly property var versions: app.choices || []        // the same app from apt and from Flathub
+    property var costs: []          // what each of these takes, in the same order
+    function look() {
+        if (app.flathub) market.lookCost(win.open);
+        for (const c of versions) market.lookCost(c.package);
+        tell();
+    }
+    function tell() { cost = market.cost(win.open); costs = versions.map(c => c.installed ? "" : market.cost(c.package).words || ""); }
     onAppChanged: look()
-    Connections { target: market; function onCostChanged() { page.cost = market.cost(win.open) } }
+    onVersionsChanged: look()       // worked out after the app itself
+    Connections { target: market; function onCostChanged() { page.tell() } }
     Connections { target: win; function onOpenChanged() { page.removing = false; page.contentY = 0 } }
 
     contentHeight: body.implicitHeight + 20
@@ -115,6 +123,58 @@ Flickable {
             }
         }
 
+        Rectangle {     // two sources have this app: which one you want
+            visible: page.versions.length > 1
+            width: parent.width
+            height: sources.implicitHeight + 28
+            radius: theme.radiusControl
+            color: theme.subtle
+            Column {
+                id: sources
+                x: 14; y: 14; width: parent.width - 28
+                spacing: 10
+                Flow {
+                    width: parent.width
+                    spacing: 12
+                    Text {
+                        height: pick.height; verticalAlignment: Text.AlignVCenter
+                        text: qsTr("Which version")
+                        font.family: "Inter"; font.pixelSize: theme.textBody; font.weight: Font.DemiBold; color: win.ink
+                    }
+                    Seg {
+                        id: pick
+                        name: qsTr("Which version")
+                        width: implicitWidth
+                        options: page.versions.map(c => ({ value: c.package, label: c.version ? c.source + " · " + c.version : c.source }))
+                        value: win.open
+                        onPicked: value => win.open = value
+                    }
+                }
+                Repeater {
+                    model: page.versions
+                    delegate: Text {
+                        required property var modelData
+                        required property int index
+                        readonly property string words: modelData.installed ? qsTr("Installed") : page.costs[index] || ""
+                        visible: words !== ""
+                        width: sources.width; wrapMode: Text.WordWrap
+                        text: modelData.source + ": " + words
+                        Accessible.role: Accessible.StaticText
+                        Accessible.name: text
+                        font.family: "Inter"; font.pixelSize: theme.textHint; color: win.muted
+                    }
+                }
+                Text {
+                    visible: text !== ""
+                    width: parent.width; wrapMode: Text.WordWrap
+                    text: page.app.otherWords || ""
+                    Accessible.role: Accessible.StaticText
+                    Accessible.name: text
+                    font.family: "Inter"; font.pixelSize: theme.textBody; color: win.ink
+                }
+            }
+        }
+
         Rectangle {     // removing an app from Flathub: what else may go
             visible: page.removing && !!page.app.installed && !page.mine && !page.waits
             width: parent.width
@@ -176,7 +236,7 @@ Flickable {
                     Accessible.name: text
                     font.family: "Inter"; font.pixelSize: theme.textBody; color: win.ink
                 }
-                Line { text: page.app.installed ? "" : page.cost.words || ""; font.weight: Font.DemiBold; color: page.fits ? win.ink : theme.danger }
+                Line { text: page.app.installed || (page.versions.length > 1 && page.fits) ? "" : page.cost.words || ""; font.weight: Font.DemiBold; color: page.fits ? win.ink : theme.danger }
                 Line { text: page.app.makerWords || "" }
                 Line {
                     readonly property var words: page.app.reachWords || []

@@ -29,9 +29,10 @@ A Loja mostra primeiro o que contém: o nome, a versão, o autor e o que mais é
 - Para o remover: abra-o em **Instaladas**, ou escolha o ficheiro de novo. Um pacote que não está no menu também aparece aí, com o seu próprio nome.
 
 ## Apps do Flathub
-<!-- pages: flathub -->
 O **Flathub** é uma grande coleção de apps, muitas diretamente dos criadores e mais recentes do que as da Debian. Ligue **Mostrar apps do Flathub** para as ver entre as outras, com *Flathub* e o tamanho no cartão. Enquanto não o fizer nem instalar nenhuma, nada é transferido de lá.
 
+- O interruptor está em **Fontes de software**, que aparece quando **Avançado** está ligado.
+- Quando o Debian e o Flathub têm a mesma aplicação, ela aparece uma só vez. Abra-a e escolha em **Que versão**. A do Debian vem escolhida e é muitas vezes mais pequena; a do Flathub é muitas vezes mais recente. As duas não partilham as definições.
 - A primeira app traz também partes que as apps do Flathub partilham, muitas vezes 1 GB. A Loja diz antes quanto é e se há espaço.
 - Abra uma app para ver se o Flathub verificou quem a fez e o que pode usar, como os seus ficheiros ou a Internet.
 - As apps são só para si, não para outras pessoas neste Pi, e não pedem palavra-passe.

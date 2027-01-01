@@ -24,7 +24,7 @@ GridView {
     Basic.ScrollBar.vertical: ScrollLine { flick: grid; gap: 4 }
     header: Item {
         width: grid.width
-        height: week.active && week.item ? week.item.height : flathub.active && flathub.item ? flathub.item.height : line.active && line.item ? line.item.height : 0
+        height: week.active && week.item ? week.item.height : line.active && line.item ? line.item.height : 0
         onHeightChanged: if (grid.atTop) Qt.callLater(grid.positionViewAtBeginning)     // the queue came or grew: in sight
         Loader {
             id: line
@@ -39,13 +39,6 @@ GridView {
             active: win.page === "picks" && win.query.trim() === ""
             sourceComponent: WeekCard { width: week.width }
         }
-        Loader {
-            id: flathub
-            x: 5
-            width: parent.width - 10
-            active: win.page === "flathub" && win.query.trim() === ""
-            sourceComponent: FlathubCard { width: flathub.width }
-        }
     }
     onRowsChanged: Qt.callLater(positionViewAtBeginning)
     property bool atTop: true
@@ -56,6 +49,7 @@ GridView {
         required property var modelData
         width: grid.cellWidth
         height: grid.cellHeight
+        function show() { win.open = market.face(modelData.package) }      // the version you have, of an app with two sources
 
         Rectangle {
             anchors { fill: parent; margins: 5 }
@@ -65,9 +59,9 @@ GridView {
             activeFocusOnTab: true
             Accessible.role: Accessible.Button
             Accessible.name: cell.modelData.name
-            Accessible.onPressAction: win.open = cell.modelData.package
-            Keys.onSpacePressed: win.open = cell.modelData.package
-            Keys.onReturnPressed: win.open = cell.modelData.package
+            Accessible.onPressAction: cell.show()
+            Keys.onSpacePressed: cell.show()
+            Keys.onReturnPressed: cell.show()
             FocusRing { anchors.margins: 0 }
 
             AppLogo {
@@ -77,7 +71,7 @@ GridView {
                 source: cell.modelData.icon
                 name: cell.modelData.name
             }
-            MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: win.open = cell.modelData.package }
+            MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: cell.show() }
             Column {
                 anchors { left: logo.right; leftMargin: 12; right: parent.right; rightMargin: 12; top: parent.top; topMargin: 10 }
                 spacing: 3
@@ -97,11 +91,11 @@ GridView {
                     lineHeight: 1.1
                 }
             }
-            Text {      // under Installed: where it came from; elsewhere: from Flathub, and how large
+            Text {      // where it comes from; under Installed also when that was a file
                 anchors { left: logo.right; leftMargin: 12; right: button.left; rightMargin: 8; verticalCenter: button.verticalCenter }
                 visible: text !== ""
                 elide: Text.ElideRight
-                text: { win.tick; return win.page === "installed" ? market.source(cell.modelData.package) : cell.modelData.note }
+                text: { win.tick; return win.page === "installed" ? market.source(cell.modelData.package) : market.origin(cell.modelData.package) }
                 font.family: "Inter"; font.pixelSize: theme.textSmall; font.weight: Font.DemiBold; color: win.muted
             }
             InstallButton {
@@ -116,7 +110,7 @@ GridView {
 
     Text {
         anchors.centerIn: parent
-        visible: grid.count === 0 && !(win.page === "flathub" && win.query.trim() === "") && !(win.page === "installed" && market.queue.length > 0)
+        visible: grid.count === 0 && !(win.page === "installed" && market.queue.length > 0)
         width: parent.width - 80
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.WordWrap

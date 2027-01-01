@@ -1,7 +1,7 @@
 import QtQuick
 import "../../common/qml"
 
-// What Flathub is, and the switch for it, above its apps.
+// What Flathub is, and the switch for it, on the page Software sources.
 Item {
     id: root
 
@@ -9,11 +9,10 @@ Item {
     readonly property bool coming: turn === "running" || turn === "waiting"
     readonly property bool on: { win.tick; return market.flathubOn }
 
-    height: box.height + 10
+    height: box.height
 
     Rectangle {
         id: box
-        y: 5
         width: parent.width
         height: words.implicitHeight + 28
         radius: theme.radiusCard
