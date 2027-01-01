@@ -215,7 +215,8 @@ Pi açılırken olanlar için:
 
 - masaüstüne veya metin ekranına, resimle veya yazıyla açılma;
 - Pi'nin neden çöktüğünü bulmak için **Günlükleri yeniden başlatmadan sonra sakla**;
-- **Açıldığı yer**: Pi'nin önce SD kartı mı, SSD'yi mi, USB sürücüyü mü deneyeceği;
+- **Şu an açıldığı yer**: Pi'nin şu anda çalıştığı sürücü;
+- **Önce denenecek**: Pi'nin önce SD kartı mı, SSD'yi mi, USB sürücüyü mü deneyeceği;
 - Pi'nin kendi açılış programı olan **Önyükleyici** güncellemesi;
 - daha hızlı işlemci (yalnızca iyi soğutmayla) ve ses kartı, kızılötesi alıcı veya saat modülü gibi ek donanım.
 

@@ -342,6 +342,17 @@ def walk(app, engine):
         ready()
         check("with the right one", last().endswith("lychee-advanced admin-password never") and said[-1] == "The system no longer asks for your password.")
     else:
+        def order(now, chosen):     # as read from the bootloader
+            b._got_firmware({"order": now, "pendingOrder": chosen, "pending": bool(chosen), "written": bool(chosen)})
+            pump()
+            return [find("settingTitle", t).property("hint") for t in ("Started from", "Try first")]
+        now, first = order("0xf146", "")
+        check("the order is only under Try first", now == "" and first.startswith("The order it tries: NVMe SSD → USB drive → SD card."))
+        now, first = order("0xf146", "0xf461")
+        check("a new order replaces the old one at once", now == "" and first.startswith("From the next restart: SD card → NVMe SSD → USB drive.")
+              and "The order it tries" not in first)
+        show(find("settingTitle", "Try first"))
+        picture("order")
         click(switch("Keep the logs after a restart"))
         pump(seconds=1)
         check("the logs", asked.read_text() in ("lychee-system logs keep\n", "lychee-system logs forget\n"))

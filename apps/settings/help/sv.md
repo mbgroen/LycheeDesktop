@@ -215,7 +215,8 @@ För det som händer vid start:
 
 - starta till skrivbordet eller text, med bild eller text;
 - **Behåll loggarna efter en omstart**, för att ta reda på varför Pi:n kraschade;
-- **Startar från**: om Pi:n först provar SD-kort, SSD eller USB-disk;
+- **Startad från**: enheten som Pi:n körs från nu;
+- **Försök först**: om Pi:n först provar SD-kort, SSD eller USB-disk;
 - uppdatera **starthanteraren**;
 - snabbare processor (bara med god kylning) och extra maskinvara: ljudkort, infraröd mottagare eller klockmodul.
 

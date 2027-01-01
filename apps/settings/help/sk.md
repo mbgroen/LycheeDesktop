@@ -215,7 +215,8 @@ Vyberte **jazyk** ponúk, dátumov a čísel, **klávesnicu**, **časové pásmo
 
 - spustenie do plochy alebo do textovej obrazovky, s obrázkom alebo textom;
 - **Uchovať záznamy po reštarte**, aby sa dalo zistiť, prečo Pi spadlo;
-- **Spúšťa sa z**: či Pi skúša najprv SD kartu, SSD alebo USB disk;
+- **Teraz spustené z**: disk, z ktorého Pi práve beží;
+- **Skúsiť najprv**: či Pi skúša najprv SD kartu, SSD alebo USB disk;
 - aktualizácia **zavádzača**, vlastného spúšťacieho programu Pi;
 - rýchlejší procesor (len s dobrým chladením) a ďalší hardvér, napríklad zvuková karta, infračervený prijímač či modul hodín.
 

@@ -215,7 +215,8 @@ Käynnistyksen aikaiset asiat:
 
 - käynnistä työpöydälle vai tekstiin, kuvalla vai tekstillä;
 - **Säilytä lokit uudelleenkäynnistyksen jälkeen**, jotta selviää, miksi Pi kaatui;
-- **Käynnistyy laitteelta**: kokeileeko Pi ensin SD-korttia, SSD:tä vai USB-asemaa;
+- **Käynnistetty laitteelta**: asema, jolta Pi toimii nyt;
+- **Kokeile ensin**: kokeileeko Pi ensin SD-korttia, SSD:tä vai USB-asemaa;
 - päivitä **käynnistyslatain**;
 - nopeampi suoritin (vain hyvällä jäähdytyksellä) ja lisälaitteisto: äänikortti, infrapunavastaanotin tai kellomoduuli.
 

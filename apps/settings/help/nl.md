@@ -215,7 +215,8 @@ Voor wat er gebeurt als de Pi start:
 
 - opstarten naar het bureaublad of naar een tekstscherm, met een plaatje of met tekst;
 - **Logboeken bewaren na een herstart**, om uit te zoeken waarom de Pi vastliep;
-- **Start vanaf**: of de Pi eerst de SD-kaart, de SSD of een USB-schijf probeert;
+- **Nu gestart vanaf**: de schijf waar de Pi nu van draait;
+- **Eerst proberen**: of de Pi eerst de SD-kaart, de SSD of een USB-schijf probeert;
 - de **bootloader** bijwerken, het eigen startprogramma van de Pi;
 - een snellere processor (alleen met goede koeling), en extra hardware zoals een geluidskaart, infraroodontvanger of klokmodule.
 
