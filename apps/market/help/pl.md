@@ -10,6 +10,8 @@ Kliknij program, aby dowiedzieć się więcej, a potem **Zainstaluj**. **Otwórz
 
 Na górze **Polecanych** jest **Aplikacja tygodnia**: co tydzień inna. Przyciskiem na karcie od razu zainstalujesz lub otworzysz program.
 
+Od razu możesz wybrać następną aplikację: Sklep robi wszystko po kolei. Aplikacja, na którą jeszcze nie przyszła kolej, pokazuje **Czeka**; kliknij, aby ją wyjąć. Wiersz na dole mówi, co jest w toku i ile czeka; kliknięcie otwiera listę na górze strony **Zainstalowane**. Możesz zamknąć Sklep: praca trwa dalej, a gdy wszystko się skończy, przyjdzie powiadomienie. Jeśli coś się nie uda, reszta idzie dalej, a powód jest podany przy tej aplikacji. Usuwanie i aktualizacje też trafiają do kolejki; pakiet z pliku pyta o hasło i może się zacząć, gdy kolejka się skończy.
+
 ## Usuwanie programu
 <!-- pages: installed lychee -->
 W **Zainstalowane** są programy dodane przez Sklep, także te z pliku. Otwórz jeden, kliknij **Usuń**, a potem **Na pewno usunąć?**, aby potwierdzić. Przy każdym widać, skąd pochodzi: ze źródła oprogramowania, takiego jak Debian lub Raspberry Pi, albo z pliku.

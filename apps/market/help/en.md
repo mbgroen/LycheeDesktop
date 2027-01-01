@@ -10,6 +10,8 @@ Click an app to read about it, then **Install**. **Open** starts an app you have
 
 At the top of **Recommended** is the **App of the week**: a different one every week. The button on a card installs or opens an app straight away.
 
+You can choose the next app right away: Market does everything one after another. An app whose turn has not come yet says **Waiting**; click that to take it out again. The line at the bottom says what is being done and how many wait; click it for the list, at the top of **Installed**. You can close Market: it goes on, and a notification comes when everything is done. If one does not work, the rest goes on and that app says why. Removing and updating go in the queue too; a package from a file asks for your password and can start when the queue is finished.
+
 ## Removing an app
 <!-- pages: installed lychee -->
 Under **Installed** are the apps you added with Market, also those from a file. Open one and click **Remove**, then **Really remove?** to confirm. Each one says where it came from: a source of software, such as Debian or Raspberry Pi, or a file.

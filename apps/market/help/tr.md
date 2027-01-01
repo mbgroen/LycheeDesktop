@@ -10,6 +10,8 @@ Hakkında okumak için bir uygulamaya tıklayın, sonra **Kur** düğmesine bas�
 
 **Önerilen** sayfasının üstünde **Haftanın uygulaması** vardır: her hafta başka bir uygulama. Karttaki düğme uygulamayı hemen kurar veya açar.
 
+Hemen sonraki uygulamayı seçebilirsiniz: Market her şeyi sırayla yapar. Sırası gelmeyen uygulamada **Bekliyor** yazar; sıradan çıkarmak için ona tıklayın. Alttaki satır neyin yapıldığını ve kaçının beklediğini söyler; tıklayınca **Kurulu** sayfasının üstündeki liste açılır. Market'i kapatabilirsiniz: iş sürer ve her şey bitince bir bildirim gelir. Biri olmazsa diğerleri sürer ve nedeni o uygulamada yazar. Kaldırma ve güncellemeler de sıraya girer; dosyadan yüklenen paket parolanızı sorar ve sıra bittiğinde başlayabilir.
+
 ## Uygulama kaldırma
 <!-- pages: installed lychee -->
 **Kurulu** altında, dosyadan olanlar dahil, Market ile eklediğiniz uygulamalar vardır. Birini açıp **Kaldır** düğmesine, sonra onaylamak için **Kaldırılsın mı?** düğmesine tıklayın. Her biri nereden geldiğini söyler: Debian veya Raspberry Pi gibi bir yazılım kaynağı ya da bir dosya.

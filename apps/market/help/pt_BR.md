@@ -10,6 +10,8 @@ Clique numa app para saber mais e depois em **Instalar**. **Abrir** inicia uma a
 
 No topo das **Recomendadas** está o **App da semana**: um diferente a cada semana. Com o botão de um cartão você instala ou abre um app direto.
 
+Você pode escolher logo o próximo aplicativo: a Loja faz tudo um de cada vez. Um aplicativo que ainda espera a vez mostra **Em espera**; clique ali para tirá-lo. A linha embaixo diz o que está sendo feito e quantos esperam; um clique abre a lista, no topo de **Instaladas**. Você pode fechar a Loja: ela continua, e chega uma notificação quando tudo estiver pronto. Se um falhar, os outros continuam e o motivo aparece nesse aplicativo. Remover e atualizar também entram na fila; um pacote de um arquivo pede sua senha e pode começar quando a fila terminar.
+
 ## Remover uma app
 <!-- pages: installed lychee -->
 Em **Instaladas** estão as apps que adicionou com a Loja, também as de um arquivo. Abra uma, clique em **Remover** e depois em **Remover mesmo?** para confirmar. Cada uma indica de onde veio: uma fonte de software, como Debian ou Raspberry Pi, ou um arquivo.

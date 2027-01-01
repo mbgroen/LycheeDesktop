@@ -10,6 +10,8 @@ Napsauta sovellusta saadaksesi lisätietoja ja sitten **Asenna**. **Avaa** käyn
 
 **Suositeltujen** yläosassa on **Viikon sovellus**: joka viikko eri. Kortin painikkeella asennat tai avaat sovelluksen heti.
 
+Voit valita heti seuraavan sovelluksen: Kauppa tekee kaiken yksi kerrallaan. Sovellus, jonka vuoro ei ole vielä tullut, näyttää **Odottaa**; napsauta sitä, niin se poistuu jonosta. Alareunan rivi kertoo, mitä tehdään ja kuinka moni odottaa; napsautus avaa luettelon kohdan **Asennetut** yläosassa. Voit sulkea Kaupan: työ jatkuu, ja saat ilmoituksen, kun kaikki on valmista. Jos jokin ei onnistu, muut jatkuvat ja syy näkyy kyseisen sovelluksen kohdalla. Myös poistot ja päivitykset menevät jonoon; tiedostosta asennettava paketti kysyy salasanasi ja voi alkaa, kun jono on valmis.
+
 ## Sovelluksen poistaminen
 <!-- pages: installed lychee -->
 **Asennetut**-kohdassa ovat Kaupan kautta lisätyt sovellukset, myös tiedostosta asennetut. Avaa yksi, napsauta **Poista** ja vahvista **Poistetaanko varmasti?**. Jokaisen kohdalla lukee, mistä se on peräisin: ohjelmistolähteestä, kuten Debian tai Raspberry Pi, tai tiedostosta.

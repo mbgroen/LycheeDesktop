@@ -10,6 +10,8 @@ Kliknutím na aplikáciu si o nej prečítate, potom ju dáte **Inštalovať**. 
 
 Navrchu **Odporúčaných** je **Aplikácia týždňa**: každý týždeň iná. Tlačidlo na karte aplikáciu rovno nainštaluje alebo otvorí.
 
+Hneď môžete vybrať ďalšiu aplikáciu: Obchod robí všetko jedno po druhom. Aplikácia, ktorá ešte nie je na rade, ukazuje **Čaká**; kliknutím ju zasa vyberiete. Riadok dole hovorí, čo práve prebieha a koľko ich čaká; kliknutie otvorí zoznam hore na stránke **Nainštalované**. Obchod môžete zavrieť: práca pokračuje, a keď bude všetko hotové, príde oznámenie. Ak sa niečo nepodarí, ostatné pokračuje a dôvod je pri danej aplikácii. Do radu ide aj odstraňovanie a aktualizácie; balík zo súboru sa pýta na vaše heslo a môže sa začať, keď bude rad hotový.
+
 ## Odstránenie aplikácie
 <!-- pages: installed lychee -->
 Pod **Nainštalované** sú aplikácie, ktoré ste pridali cez Obchod, aj tie zo súboru. Otvorte niektorú a kliknite na **Odstrániť**, potom potvrďte cez **Naozaj odstrániť?**. Pri každej je uvedené, odkiaľ pochádza: zo zdroja softvéru, ako Debian či Raspberry Pi, alebo zo súboru.

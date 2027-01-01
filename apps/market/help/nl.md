@@ -10,6 +10,8 @@ Klik op een app om erover te lezen en dan op **Installeren**. Met **Openen** sta
 
 Bovenaan de **Aanraders** staat de **App van de week**: elke week een andere. Met de knop op een kaart installeer of open je een app meteen.
 
+Je kunt meteen de volgende app kiezen: Markt doet alles na elkaar. Een app die aan de beurt moet komen zegt **Wacht**; klik daarop om hem er weer uit te halen. De regel onderaan zegt wat er bezig is en hoeveel er wachten; klik erop voor de lijst, bovenaan **Geïnstalleerd**. Je kunt Markt sluiten: het gaat door, en je krijgt een melding als alles klaar is. Lukt er één niet, dan gaat de rest door en staat de reden bij die app. Ook verwijderen en updates gaan in de wachtrij; een pakket uit een bestand vraagt je wachtwoord en kan beginnen als de wachtrij klaar is.
+
 ## Een app verwijderen
 <!-- pages: installed lychee -->
 Onder **Geïnstalleerd** staan de apps die je met Markt hebt toegevoegd, ook die uit een bestand. Open er een en klik op **Verwijderen**, en dan op **Echt verwijderen?** om te bevestigen. Bij elke app staat waar die vandaan komt: een softwarebron, zoals Debian of Raspberry Pi, of een bestand.
