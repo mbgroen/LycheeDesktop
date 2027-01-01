@@ -33,19 +33,7 @@ Item {
         border.color: drop.containsDrag ? Theme.accent : "transparent"
         border.width: 2
         Icon { anchors.centerIn: parent; path: Trash.full ? Icons.trashFull : Icons.trash; color: drop.containsDrag ? Theme.accentDark : Theme.ink; size: 24; stroke: 1.9 }
-        Rectangle {   // something in it: a small badge
-            visible: Trash.full
-            anchors { right: parent.right; top: parent.top; margins: -3 }
-            width: Math.max(18, badge.implicitWidth + 8); height: 18; radius: Theme.radiusSmall
-            color: Theme.accent
-            Text {
-                id: badge
-                anchors.centerIn: parent
-                text: Trash.count > 99 ? "99+" : Trash.count
-                color: "white"
-                font { family: Theme.font; pixelSize: Theme.textSmall; weight: Font.Bold }
-            }
-        }
+        CountBadge { count: Trash.count; most: 99 }
     }
 
     DockLabel { shown: mouse.containsMouse && !root.menuOpen; above: tile; text: I18n.tr("Wastebasket") }

@@ -167,6 +167,7 @@ Níže zvolíte, co se stane po připojení disku: oznámení, otevření v Soub
 - **Nerušit**: bez vyskakovacích oken a zvuku. Zprávy čekají v rychlém panelu vpravo nahoře.
 - **Zobrazovat na zamčené obrazovce**: kdo vidí obrazovku, přečte aplikaci a název.
 - **Aplikace**: vypněte oznámení aplikace. Aplikace se zde objeví po prvním oznámení.
+- **Čísla v Docku**: ikona ukazuje, kolik nových oznámení aplikace má, dokud neotevřete aplikaci nebo rychlý panel. Pošta ukazuje nepřečtené e-maily podle svého posledního načtení. Čísla chybí při režimu *Nerušit* a u aplikace, která je zde vypnutá.
 
 ## Osoby
 <!-- pages: users -->

@@ -167,6 +167,7 @@ Daaronder kies je wat er gebeurt **als je een schijf aansluit**: een melding, op
 - **Niet storen**: geen pop-ups en geen geluid. Meldingen wachten in het snelpaneel rechtsboven.
 - **Op het vergrendelscherm tonen**: iedereen die het scherm ziet, kan dan de app en de titel lezen.
 - **Apps**: zet de meldingen van één app uit. Een app verschijnt hier na zijn eerste melding.
+- **Getallen in het Dock**: een pictogram toont hoeveel nieuwe meldingen de app heeft, tot je de app of het snelpaneel opent. Mail toont de ongelezen mails, zoals Mail ze het laatst zag. Er zijn geen getallen bij *Niet storen*, of voor een app die hier uit staat.
 
 ## Mensen
 <!-- pages: users -->

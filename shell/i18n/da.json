@@ -290,5 +290,9 @@
   "photos pictures images album library gallery edit crop import viewer": "fotos foto billeder album bibliotek galleri redigere beskære importere",
   "Cut": "Klip",
   "Paste": "Sæt ind",
-  "Select all": "Markér alt"
+  "Select all": "Markér alt",
+  "1 unread mail": [
+    "1 ulæst mail",
+    "%1 ulæste mails"
+  ]
 }

@@ -106,19 +106,19 @@ Singleton {
             if (root.offApps.includes(n.appName)) return;   // not tracked: it is dropped
             n.tracked = true;
             root.times[n.id] = new Date();
-            if (!n.transient) root.unread += 1;
+            if (!n.transient) { root.unread += 1; Badges.add(n); }
             if (!root.doNotDisturb && !ShellState.quickOpen) root.popups = root.popups.concat([n]);
             root.playAlert(n);
             if (root.locked && root.onLockScreen && !root.doNotDisturb && !n.transient) {
                 root.lockNotes = [{ app: n.appName, title: n.summary }].concat(root.lockNotes).slice(0, 3);
                 notesFile.setText(JSON.stringify(root.lockNotes));
             }
-            n.closed.connect(() => root.hidePopup(n));
+            n.closed.connect(() => { root.hidePopup(n); Badges.gone(n); });
         }
     }
 
     function hidePopup(n) { popups = popups.filter(p => p !== n); }
-    function markRead() { unread = 0; }
+    function markRead() { unread = 0; Badges.seenAll(); }
     function clearAll() {
         for (const n of server.trackedNotifications.values.slice()) n.dismiss();
         unread = 0;

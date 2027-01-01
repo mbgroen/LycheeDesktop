@@ -167,6 +167,7 @@ Below that you choose what happens **when you plug in a drive**: a notification,
 - **Do not disturb**: no pop-ups and no sound. Messages wait in the quick panel at the top right.
 - **Show on the lock screen**: anyone who sees the screen can then read the app and title.
 - **Apps**: turn off the notifications of one app. An app appears here after its first notification.
+- **Numbers in the Dock**: an icon shows how many new notifications its app has, until you open the app or the quick panel. Mail shows its unread mails, as Mail last saw them. There are no numbers with *Do not disturb*, or for an app that is turned off here.
 
 ## People
 <!-- pages: users -->

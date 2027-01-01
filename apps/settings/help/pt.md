@@ -167,6 +167,7 @@ Por baixo escolhe o que acontece ao ligar uma unidade: uma notificação, abri-l
 - **Não incomodar**: sem janelas emergentes nem som. As mensagens esperam no painel rápido em cima à direita.
 - **Mostrar no ecrã de bloqueio**: quem vir o ecrã pode ler a app e o título.
 - **Apps**: desligue as notificações de uma app. Aparece aqui após a primeira notificação.
+- **Números na Dock**: um ícone mostra quantas notificações novas tem a app, até abrir a app ou o painel rápido. O Correio mostra os e-mails por ler, tal como os viu da última vez. Não há números com *Não incomodar*, nem para uma app desligada aqui.
 
 ## Pessoas
 <!-- pages: users -->

@@ -167,6 +167,7 @@ Debajo eliges qué pasa al conectar una unidad: una notificación, abrirla en Ar
 - **No molestar**: sin avisos emergentes ni sonido. Los mensajes esperan en el panel rápido arriba a la derecha.
 - **Mostrar en la pantalla de bloqueo**: quien vea la pantalla puede leer la app y el título.
 - **Apps**: desactiva las notificaciones de una app. Aparece aquí tras su primera notificación.
+- **Números en el Dock**: un icono muestra cuántas notificaciones nuevas tiene su app, hasta que abras la app o el panel rápido. Correo muestra los correos sin leer, según la última vez que los miró. No hay números con *No molestar* ni para una app desactivada aquí.
 
 ## Personas
 <!-- pages: users -->

@@ -290,5 +290,9 @@
   "photos pictures images album library gallery edit crop import viewer": "fényképek fotó képek album könyvtár galéria szerkesztés vágás importálás",
   "Cut": "Kivágás",
   "Paste": "Beillesztés",
-  "Select all": "Összes kijelölése"
+  "Select all": "Összes kijelölése",
+  "1 unread mail": [
+    "1 olvasatlan levél",
+    "%1 olvasatlan levél"
+  ]
 }

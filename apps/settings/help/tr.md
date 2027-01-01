@@ -167,6 +167,7 @@ Onun altında **Sürücü takınca** ne olacağını seçersiniz: bildirim, Dosy
 - **Rahatsız etme**: açılır pencere ve ses yok. Mesajlar sağ üstteki hızlı panelde bekler.
 - **Kilit ekranında göster**: o zaman ekranı gören herkes uygulamayı ve başlığı okuyabilir.
 - **Uygulamalar**: tek bir uygulamanın bildirimlerini kapatın. Uygulama ilk bildiriminden sonra burada görünür.
+- **Dock'taki sayılar**: simge, siz uygulamayı veya hızlı paneli açana kadar uygulamanın kaç yeni bildirimi olduğunu gösterir. E-posta, okunmamış iletileri en son gördüğü hâliyle gösterir. *Rahatsız etme* açıkken ve burada kapatılan bir uygulamada sayı yoktur.
 
 ## Kişiler
 <!-- pages: users -->

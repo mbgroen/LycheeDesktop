@@ -293,5 +293,10 @@
   "photos pictures images album library gallery edit crop import viewer": "fotky fotka obrázky album knižnica galéria upraviť orezať importovať",
   "Cut": "Vystrihnúť",
   "Paste": "Prilepiť",
-  "Select all": "Vybrať všetko"
+  "Select all": "Vybrať všetko",
+  "1 unread mail": [
+    "1 neprečítaný e-mail",
+    "%1 neprečítané e-maily",
+    "%1 neprečítaných e-mailov"
+  ]
 }

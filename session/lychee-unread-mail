@@ -1,0 +1,82 @@
+#!/usr/bin/python3
+"""Print how many unread mails the inboxes of Mail (Geary) have, and what to watch, as one line of JSON:
+
+    {"count": 3, "watch": ["/home/…/geary.db", …]}
+
+The shell (MailCount.qml) puts the number on the icon of Mail in the Dock and runs this again when one of
+the watched files or folders changes. "count" is null when Mail keeps no number that can be read: no
+account yet, or a newer Mail that stores it in another way.
+
+Counted are the mails in the inbox that Mail has not marked as read. The number that Mail keeps itself
+(FolderTable.unread_count) cannot be used: after fetching mail for the first time it is twice too high. Only
+the marks are read: no text, no address and no password, and never anything is written.
+An exit code other than 0 means: busy just now, the number of before still counts.
+"""
+import configparser
+import json
+import os
+import sqlite3
+import sys
+from pathlib import Path
+from urllib.parse import quote
+
+
+# Only the newest mails of each inbox: 11 ms on a Pi 5, where a very large inbox would take long from an SD card
+NEWEST = 1000
+UNREAD = """
+    SELECT COUNT(*) FROM (
+        SELECT message_id FROM MessageLocationTable
+        WHERE remove_marker = 0 AND folder_id = (
+            SELECT id FROM FolderTable WHERE parent_id IS NULL AND name = 'INBOX' COLLATE NOCASE)
+        ORDER BY ordering DESC LIMIT ?) AS newest
+    JOIN MessageTable ON MessageTable.id = newest.message_id
+    WHERE flags IS NOT NULL AND ' ' || flags || ' ' NOT LIKE '% \\Seen %' AND ' ' || flags || ' ' NOT LIKE '% \\Deleted %'"""
+
+
+def folder(variable, standard):
+    return Path(os.environ.get(variable) or Path.home() / standard) / "geary"
+
+
+def in_use(account):
+    """Accounts that were turned off or removed in Mail stay on disk for a while."""
+    settings = configparser.ConfigParser(strict=False, interpolation=None)
+    try:
+        settings.read(folder("XDG_CONFIG_HOME", ".config") / account / "geary.ini", encoding="utf-8")
+        return settings.get("Metadata", "status", fallback="enabled").strip().lower() == "enabled"
+    except (configparser.Error, UnicodeDecodeError, OSError):
+        return True
+
+
+def unread(database):
+    """The unread mails of one inbox; None when this database does not tell."""
+    link = sqlite3.connect(f"file:{quote(str(database))}?mode=ro", uri=True, timeout=5)
+    try:
+        return link.execute(UNREAD, (NEWEST,)).fetchone()[0]
+    except sqlite3.OperationalError as e:
+        if "no such" in str(e):
+            return None
+        raise
+    except sqlite3.DatabaseError:
+        return None
+    finally:
+        link.close()
+
+
+data = folder("XDG_DATA_HOME", ".local/share")
+if not data.is_dir():      # Mail was never opened: wait for its folder
+    there = next(p for p in data.parents if p.is_dir())
+    print(json.dumps({"count": None, "watch": [str(there)]}))
+    sys.exit()
+
+watch, counts = [str(data)], []
+for account in sorted(p for p in data.iterdir() if p.is_dir()):
+    database = account / "geary.db"
+    watch += [str(database), str(folder("XDG_CONFIG_HOME", ".config") / account.name / "geary.ini")]
+    if database.is_file() and in_use(account.name):
+        try:
+            counts.append(unread(database))
+        except sqlite3.OperationalError as e:
+            print("lychee-unread-mail:", e, file=sys.stderr)
+            sys.exit(1)
+known = [n for n in counts if n is not None]
+print(json.dumps({"count": sum(known) if known else None, "watch": watch}))

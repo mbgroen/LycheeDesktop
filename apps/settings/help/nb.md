@@ -167,6 +167,7 @@ Nedenfor velger du hva som skjer når du kobler til en disk: et varsel, åpne de
 - **Ikke forstyrr**: ingen sprettopp-vinduer eller lyd. Meldingene venter i hurtigpanelet øverst til høyre.
 - **Vis på låseskjermen**: alle som ser skjermen kan lese appen og tittelen.
 - **Apper**: slå av varsler for en app. En app vises her etter sitt første varsel.
+- **Tall i Dock**: et ikon viser hvor mange nye varsler appen har, til du åpner appen eller hurtigpanelet. E-post viser uleste e-poster, slik appen sist så dem. Det er ingen tall med *Ikke forstyrr*, eller for en app som er slått av her.
 
 ## Personer
 <!-- pages: users -->

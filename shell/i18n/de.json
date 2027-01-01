@@ -290,5 +290,9 @@
   "photos pictures images album library gallery edit crop import viewer": "fotos foto bilder album bibliothek galerie bearbeiten zuschneiden importieren",
   "Cut": "Ausschneiden",
   "Paste": "Einfügen",
-  "Select all": "Alles auswählen"
+  "Select all": "Alles auswählen",
+  "1 unread mail": [
+    "1 ungelesene E-Mail",
+    "%1 ungelesene E-Mails"
+  ]
 }
