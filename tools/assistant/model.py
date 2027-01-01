@@ -54,7 +54,9 @@ class Handler(BaseHTTPRequestHandler):
         tools = {"object": "model", "supported_parameters": ["tools"], "created": 5}
         body = json.dumps({"error": {"message": "bad key"}} if wrong else {"object": "list", "data": [
             {"id": "test-model", **tools}, {"id": "test/free:free", "name": "Test: Free (free)", **tools},
-            {"id": "test/other:free", "name": "Test: Other (free)", **tools}, {"id": "test/paid", **tools}]}).encode()
+            {"id": "test/other:free", "name": "Test: Other (free)", **tools}, {"id": "test/paid", **tools},
+            {"id": "google/gemma-4-31b-it:free", "name": "Google: Gemma (free)", **tools, "created": 1, "architecture": {"input_modalities": ["text", "image"]}},
+            {"id": "small/blind:free", "name": "Blind (free)", **tools, "created": 1, "architecture": {"input_modalities": ["text"]}}]}).encode()
         self.send_response(401 if wrong else 200)
         self.send_header("Content-Type", "application/json")
         self.end_headers()

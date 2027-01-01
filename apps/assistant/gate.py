@@ -15,9 +15,10 @@ import threading
 from http.server import BaseHTTPRequestHandler
 from urllib.parse import urlsplit
 
-# goose: how goose calls it. free: only models that cost nothing are let through
+# goose: how goose calls it. free: only models that cost nothing are let through.
+# strip: what goose puts before the path of this provider, and url has already
 PROVIDERS = {
-    "openrouter": {"goose": "openai", "url": "https://openrouter.ai/api", "key": ("Authorization", "Bearer {}"),
+    "openrouter": {"goose": "openrouter", "url": "https://openrouter.ai/api", "strip": "/api", "key": ("Authorization", "Bearer {}"),
                    "post": {"/v1/chat/completions", "/v1/responses"}, "free": True},
     "anthropic": {"goose": "anthropic", "url": "https://api.anthropic.com", "key": ("x-api-key", "{}"),
                   "post": {"/v1/messages", "/v1/messages/count_tokens"}},
@@ -58,6 +59,8 @@ def fault(status, body):
     low = words.lower()
     if status == 404 and "data policy" in low:
         return "privacy", words
+    if status < 500 and "image" in low and ("support" in low or "modalit" in low):
+        return "no-pictures", words
     if status == 429 and "per-day" in low:
         return "day-limit", words
     if status == 402 or "credit balance" in low or "quota" in low or "billing" in low:
@@ -67,8 +70,8 @@ def fault(status, body):
 
 
 def models(provider, key, url=None):
-    """The models this key may use, newest first, as (id, name): a free question, that also
-    tells whether the key works. Not for goose: the window asks this itself."""
+    """The models this key may use, newest first, as (id, name, whether it can look at pictures: None
+    when that is not known): a free question, that also tells whether the key works. Not for goose: the window asks this itself."""
     about = PROVIDERS[provider]
     name, form = about["key"]
     headers = {name: form.format(key), "anthropic-version": "2023-06-01"}
@@ -93,17 +96,30 @@ def models(provider, key, url=None):
     if provider == "openrouter":         # free, and able to use tools
         found = [m for m in found if m["id"].endswith(":free") and m["id"][0] != "~" and "tools" in (m.get("supported_parameters") or [])]
         found.sort(key=lambda m: -int(m.get("created") or 0))
-        return [(m["id"], re.sub(r"\s*\(free\)$", "", str(m.get("name") or m["id"]))) for m in found]
+        return [(m["id"], re.sub(r"\s*\(free\)$", "", str(m.get("name") or m["id"])), _sees(m)) for m in found]
     if provider == "openai":             # its list also holds models for pictures, speech and search
         found = [m for m in found if re.match(r"(gpt-|o\d|chatgpt-|test-)", m["id"]) and not re.search(
             r"audio|realtime|image|tts|transcribe|search|embed|instruct|moderation|live", m["id"])]
         found.sort(key=lambda m: -int(m.get("created") or 0))
-    return [(m["id"], str(m.get("display_name") or m["id"])) for m in found]
+    return [(m["id"], str(m.get("display_name") or m["id"]), None) for m in found]
+
+
+def _sees(model):
+    """OpenRouter tells what a model takes."""
+    about = model.get("architecture")
+    takes = about.get("input_modalities") if isinstance(about, dict) else None
+    return "image" in takes if isinstance(takes, list) else None
 
 
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
     timeout = WAIT
+
+    def parse_request(self):
+        good = super().parse_request()
+        if good:
+            self.path = self.path.removeprefix(self.server.provider.get("strip", ""))
+        return good
 
     def log_message(self, *_):
         pass                   # a request holds what the user wrote

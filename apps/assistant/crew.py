@@ -17,7 +17,9 @@ from pathlib import Path
 
 from gi.repository import GLib
 
+import chats
 import fence
+import files
 import gate
 from engine import Engine, EngineError, state_folder
 from keys import Keys
@@ -83,7 +85,7 @@ class Told:
 
 
 class Rows:
-    """The conversation as rows: me, text, code, tool, bad."""
+    """The conversation as rows: me (detail: the names of added files), text, code, tool, bad."""
 
     def __init__(self):
         self.rows = []
@@ -99,6 +101,13 @@ class Rows:
 
     def _insert(self, row):
         self.rows.append(row)
+
+    def added(self, name):
+        """A file that came with the question above."""
+        if not self.rows or self.rows[-1]["kind"] != "me":
+            self.add("me")
+        before = self.rows[-1].get("detail", "")
+        self.change(len(self.rows) - 1, detail=before + "\n" * bool(before) + shown(name))
 
     def change(self, n, **values):
         """True when something is different now."""
@@ -174,9 +183,13 @@ class Core:
         self._models = {}
         self._thinks = False
         self._buffer = ""
+        self._kept = chats.Chats(state_folder())
+        self._mine = {}                # the options of this conversation (chats.py)
+        self._files = []               # added, for the next question (files.py)
         self.locked = False            # the keyring wants its password first
         self._read()
         self._work = queue.Queue()
+        self._work.put((self._kept.tidy, lambda *_: None))
         threading.Thread(target=self._worker, daemon=True).start()
 
     @staticmethod
@@ -259,7 +272,9 @@ class Core:
             self.changed.emit()
             return
         provider, model, folder = self._provider, self._model.get(self._provider), self._folder
-        on = self._addons.active()
+        mine, on = self._mine, self._taking_part()
+        own = mine.get("models", {}).get(provider)
+        box = mine.get("box") or self._kept.new_box()
 
         def work():
             if old:
@@ -274,11 +289,14 @@ class Core:
                         raise
                     models = []        # offline: the old conversations can still be read
             chosen = chosen or best(provider, models)
+            use = own if own and (not models or own in [m[0] for m in models]) else chosen
             if folder == os.path.join(documents(), "Pit Crew"):
                 os.makedirs(folder, exist_ok=True)
             holder = [None]
-            engine = holder[0] = self.engine_class(folder, provider, chosen, lambda: self.ring().get(provider), self._tell(holder), url=self.url,
-                                                   addons=on, secret=lambda name: self.ring().get(name))
+            engine = holder[0] = self.engine_class(folder, provider, use, lambda: self.ring().get(provider), self._tell(holder), url=self.url,
+                                                   addons=on, secret=lambda name: self.ring().get(name), internet=mine.get("internet", chats.STANDARD),
+                                                   effort=mine.get("effort"), files=self._kept.box(box))
+            engine.made_for, engine.box, engine.taken = self._wants(provider, on, mine), box, "box" in mine
             engine.start()
             return engine, models, chosen, engine.sessions()
 
@@ -286,6 +304,8 @@ class Core:
             self._busy = ""
             if error:
                 self._problem = problem_text(*error)
+                if not self._current:
+                    self._mine.pop("box", None)      # the files of a conversation that did not open
             else:
                 self._engine, models, chosen, chats = value
                 if models:
@@ -303,6 +323,103 @@ class Core:
         current = self._current
         self._save()
         self._begin(lambda: self.open(current) if current else None)
+
+    # ---- what counts for this conversation ------------------------------------------------
+
+    def _taking_part(self):
+        """The extensions of this conversation: those that are on, unless it says otherwise."""
+        own = self._mine.get("addons", {})
+        return [a for a in self._addons.every() if own.get(a["id"], a["on"])]
+
+    @staticmethod
+    def _wants(provider, on, mine):
+        return provider, [a["id"] for a in on], mine.get("internet", chats.STANDARD), mine.get("effort"), mine.get("models", {}).get(provider)
+
+    def _suits(self):
+        """Is goose running with the options of this conversation? The files of another one may
+        not be in its fence either."""
+        engine, box = self._engine, self._mine.get("box")
+        return bool(engine) and engine.made_for == self._wants(self._provider, self._taking_part(), self._mine) and (
+            engine.box == box if box else not engine.taken)
+
+    def _option(self, name, value):
+        """value: None for the same as all conversations."""
+        if self._busy or self._mine.get(name) == value:
+            return
+        self._mine = {k: v for k, v in {**self._mine, name: value}.items() if v is not None}
+        if self._current:
+            self._kept.set(self._current, self._mine)
+        self._again()
+
+    def modelNow(self):
+        own = self._mine.get("models", {}).get(self._provider)
+        there = [m[0] for m in self._models.get(self._provider, [])]
+        return own if own and (not there or own in there) else self._model.get(self._provider, "")
+
+    def blind(self):
+        """The model of this conversation cannot look at pictures."""
+        return any(m[0] == self.modelNow() and m[2] is False for m in self._models.get(self._provider, []))
+
+    def chatModel(self, model):
+        if model and model != self.modelNow():
+            self._option("models", {**self._mine.get("models", {}), self._provider: model})
+
+    def chatInternet(self, value):
+        if value == "on" and not fence.has_network():
+            self.failed.emit(problem_text("net-missing"))
+        elif value in chats.INTERNET:
+            self._option("internet", None if value == chats.STANDARD else value)
+
+    def chatEffort(self, value):
+        """low, high, or "" for the standard."""
+        if value in ("", "low", "high") and value != self._mine.get("effort", ""):
+            self._option("effort", value)
+
+    def chatAddon(self, which, on):
+        always = next((a["on"] for a in self._addons.every() if a["id"] == which), None)
+        if always is None:
+            return
+        own = {k: v for k, v in self._mine.get("addons", {}).items() if k != which}
+        self._option("addons", ({**own, which: on} if on != always else own) or None)
+
+    # ---- files for the next question --------------------------------------------------------
+
+    def addFile(self, path):
+        try:
+            if len(self._files) >= files.MOST:
+                raise files.FileError("file-many")
+            one = files.look(path, self._folder)
+        except files.FileError as error:
+            self.failed.emit(problem_text(str(error)))
+            return False
+        if one["path"] not in [f.get("path") for f in self._files]:
+            self._files.append(one)
+            self.changed.emit()
+        return True
+
+    def addPicture(self, data):
+        """data: a picture (PNG) that was copied."""
+        if len(self._files) >= files.MOST or len(data) > files.LARGEST:
+            self.failed.emit(problem_text("file-many" if len(self._files) >= files.MOST else "file-large"))
+            return
+        self._files.append({"name": files.safe_name(_("Picture") + ".png"), "data": data, "picture": True})
+        self.changed.emit()
+
+    def dropFile(self, n):
+        if 0 <= n < len(self._files):
+            del self._files[n]
+            self.changed.emit()
+
+    def _still_there(self):
+        """The added files, as they are now; it says so when one is not."""
+        for one in self._files:
+            try:
+                if "path" in one and files.look(one["path"], self._folder)["path"] != one["path"]:
+                    raise files.FileError("file-gone")
+            except files.FileError as error:
+                self.failed.emit(shown(one["name"]) + ": " + problem_text(str(error)))
+                return False
+        return True
 
     # ---- conversations ------------------------------------------------------------------
 
@@ -344,26 +461,37 @@ class Core:
     def _empty(self):
         self._flush()
         self._current, self._always, self._asks = "", set(), []
+        self._mine = {}
         self.talk.clear()
 
     def newChat(self):
         if not self._busy:
             self._empty()
+            if self._has.get(self._provider) and not self._suits():
+                self._begin()
             self.changed.emit()
 
     def open(self, chat):
-        engine = self._engine
-        if self._busy or not engine:
+        if self._busy or not self._engine:
             return
         self._empty()
-        self._current = chat
+        self._mine = self._kept.get(chat)
+        if self._suits():
+            self._load(chat)
+        else:
+            self._begin(lambda: self._load(chat))
+
+    def _load(self, chat):
+        engine, self._current = self._engine, chat
 
         def opened(_value, error):
             self._flush()
             self._busy = ""
             if error:
-                self._current = ""
+                self._current, self._mine = "", {}
                 self.failed.emit(problem_text(*error))
+                if not self._suits():
+                    return self._begin()
             else:
                 self._addons.told(engine.lame)
             self.changed.emit()
@@ -380,29 +508,51 @@ class Core:
                 self.failed.emit(problem_text(*error))
             else:
                 self._titles(**{chat: None})
+                self._kept.forget(chat)
                 if chat == self._current:
                     self._empty()
+                    if not self._suits():
+                        return self._begin()       # it still has what belonged to that conversation
             self._refresh()
             self.changed.emit()
         self._do("opening", lambda: engine.delete(chat), removed)
 
     def ask(self, text):
         engine = self._engine
-        if self._busy or not engine or not text.strip():
+        if self._busy or not engine or not text.strip() or not self._still_there():
             return False
+        if self._current:                        # the window and the terminal can both change them
+            self._mine = self._kept.get(self._current)
+        if not self._suits():
+            self.failed.emit(_("The options of this conversation were changed in another Pit Crew. Send your question again."))
+            self._again()
+            return False
+        added, self._files = self._files, []
         self._busy, self._thinks = "answering", True
         self.talk.add("me", text.strip())
+        for one in added:
+            self.talk.added(one["name"])
+        if any("data" in f or not f["path"].startswith(os.path.realpath(self._folder) + "/") for f in added):
+            self._mine, engine.taken = {**self._mine, "box": engine.box}, True
         self.changed.emit()
-        chat = self._current
+        chat, mine, folder = self._current, self._mine, self._folder
 
         def work():
-            return chat or engine.new()
+            # Known before the copies are there, so deleting the conversation takes them along
+            if chat and added:
+                self._kept.set(chat, mine)
+            pieces = files.put(added, self._kept.box(engine.box), folder) if added else []
+            session = chat or engine.new()
+            if not chat and mine:
+                self._kept.set(session, mine)
+            return session, pieces
 
         def begun(value, error):
             if engine is not self._engine:
                 return
             if error:
                 return self._answered(None, error)
+            value, pieces = value
             fresh, self._current = not self._current, value
             if fresh:
                 self._addons.told(engine.lame)
@@ -413,7 +563,7 @@ class Core:
                 return self._answered("cancelled", None)
             # A thread of its own: this waits until the whole answer is there
             threading.Thread(target=self._try, daemon=True, args=(
-                lambda: engine.ask(value, text.strip()),
+                lambda: engine.ask(value, text.strip(), pieces),
                 lambda why, wrong: self._answered(why, wrong) if engine is self._engine else None)).start()
         self._work.put((work, begun))
         return True
@@ -477,6 +627,8 @@ class Core:
         self._flush()
         if kind == "said":
             self.talk.add("me", event["text"])
+        elif kind == "added":
+            self.talk.added(event["name"])
         elif kind == "tool":
             self.talk.tool(event)
             self._thinking(event.get("status") in ("completed", "failed"))

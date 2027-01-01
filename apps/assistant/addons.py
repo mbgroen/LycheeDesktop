@@ -39,14 +39,15 @@ class Addons(QObject):
         self._about = None
         self._old = None               # the extension whose place that file takes
         self._abouts = {}              # what the files of the others say: {folder: about}
+        self.fresh = ""                # the one that was added just now
         self._for = None               # what the file window was opened for
         self._window = FileWindow(self, self._chosen, crew.failed.emit)
         extensions.tidy(state)
 
     # ---- for the window -----------------------------------------------------------------
 
-    def active(self):
-        return [a for a in self.all if a["on"]]
+    def every(self):
+        return self.all
 
     def names(self):
         return {a["id"]: a["name"] for a in self.all}
@@ -73,7 +74,7 @@ class Addons(QObject):
         for a in self.all:
             fault = self.lame.get(a["id"])
             rows.append({"id": a["id"], "name": shown(a["name"]), "on": a["on"], "wrong": bool(fault and a["on"]),
-                         "about": self._why(*fault) if fault and a["on"] else self._what(a)})
+                         "about": self._why(*fault) if fault and a["on"] else self._what(a), "internet": "url" in a or a["network"]})
         return rows
 
     def _about_of(self, one):
@@ -92,6 +93,13 @@ class Addons(QObject):
         home = str(Path.home()) + "/"
         return shown(one["url"] if "url" in one else " ".join(
             "~/" + w[len(home):] if w.startswith(home) and " " not in w else extensions.shlex.quote(w) for w in one["command"]))
+
+    @Slot()
+    def seen(self):
+        """What the list says about the one that was added is read."""
+        if self.fresh:
+            self.fresh = ""
+            self.changed.emit()
 
     @Slot(str, bool)
     def turn(self, which, on):
@@ -281,6 +289,7 @@ class Addons(QObject):
         one = next((a for a in self.all if a["id"] == which), None)
         if one and not self.crew.busy:
             self.leave()
+            self.fresh = ""
             if "bundle" in one:
                 self._about = self._about_of(one)
                 if not self._about:         # only removing it is left
@@ -436,6 +445,7 @@ class Addons(QObject):
                 self.all[self.all.index(old)] = made
             else:
                 self.all.append(made)
+                self.fresh = made["id"]
             self.leave()
             crew.told(_("The extension %s works.") % shown(made["name"]))
             self._keep()
@@ -511,4 +521,5 @@ class Addons(QObject):
                 "tools": [{"name": shown(t["name"])[:80], "about": shown(t["about"])} for t in d["tools"]], "words": shown(self._words)}
 
     list = Property("QVariantList", _list, notify=changed)
+    added = Property(str, lambda self: self.fresh, notify=changed)
     draft = Property("QVariant", _shown_draft, notify=changed)

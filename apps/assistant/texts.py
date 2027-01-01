@@ -26,6 +26,15 @@ def problem_text(code, detail=""):
         "folder-closed": _("You may not write in this folder. Choose another one."),
         "folder-system": _("This folder belongs to the system. Choose one in your home folder or on a drive."),
         "folder-hidden": _("This is a hidden folder, with settings of programs. Choose another one."),
+        "no-pictures": _("This model cannot look at pictures. Choose another one in the options of this conversation."),
+        "net-missing": _("The package passt is not installed. Without it Pit Crew cannot use the internet."),
+        "file-gone": _("This file is not there any more, or it cannot be read."),
+        "file-folder": _("This is a folder. Add the files in it, or choose it as the folder of Pit Crew."),
+        "file-closed": _("You may not read this file yourself, so Pit Crew cannot either."),
+        "file-private": _("Pit Crew does not get files of the system or of its keyring. Copy the file to a folder of your own first."),
+        "file-link": _("This is a link to a file in another place. Add that file itself."),
+        "file-large": _("This file is too large."),
+        "file-many": _("You can add at most 10 files to one question."),
     }.get(code) or extension_text(code, detail)
     if text is None:
         return _("It did not work: %s") % (detail or code)
@@ -42,6 +51,7 @@ def extension_text(code, detail=""):
         "ext-key": _("Fill in %s first.") % shown(detail),
         "ext-network": _("The package passt is not installed. Without it an extension cannot use the network."),
         "ext-inside": _("The program of this extension is in the folder of Pit Crew, so Pit Crew could change it. Move it to another folder."),
+        "ext-offline": _("This extension needs the internet, and that is off in this conversation."),
         "ext-ended": _("The extension stopped by itself."),
         "ext-late": _("The extension does not answer."),
         "web-address": _("This web address cannot be used."),

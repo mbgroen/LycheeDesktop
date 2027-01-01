@@ -19,11 +19,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))
 
-from PySide6.QtCore import (QAbstractListModel, QByteArray, QLocale, QModelIndex, QObject, QSocketNotifier, Qt, QTimer,   # noqa: E402
-                            Property, Signal, Slot)
+from PySide6.QtCore import (QAbstractListModel, QBuffer, QByteArray, QLocale, QModelIndex, QObject, QSocketNotifier, Qt, QTimer,   # noqa: E402
+                            QUrl, Property, Signal, Slot)
 from PySide6.QtGui import QColor, QGuiApplication, QPalette   # noqa: E402
 
 import addons   # noqa: E402
+import fence   # noqa: E402
 import gate   # noqa: E402, F401  (the tests give it a pretend provider)
 from crew import KEY_PAGES, NAMES, Core, Rows, meeting_place   # noqa: E402
 from engine import state_folder   # noqa: E402
@@ -71,6 +72,7 @@ class Crew(QObject, Core):
     titled = Signal()                  # the list of conversations
     failed = Signal(str)
     done = Signal(str)
+    copied = Signal()                  # something else can be pasted
     _event = Signal(object, object)    # from the threads
     _ready = Signal(object, object, object)
 
@@ -79,7 +81,9 @@ class Crew(QObject, Core):
         self.talk = Talk(self)
         self._addons = addons.Addons(self, state_folder())
         self.talk.names = self._addons.names
+        self._addons.changed.connect(self.changed)
         self._folders = FileWindow(self, self.useFolder, lambda text: self.failed.emit(text))
+        self._adding = FileWindow(self, self.addFile, lambda text: self.failed.emit(text))
         self._event.connect(self._happened)
         self._ready.connect(lambda done, value, error: done(value, error))
         self._pace = QTimer(self, interval=80, singleShot=True)      # the answer grows a few times a second, not at every word
@@ -121,6 +125,49 @@ class Crew(QObject, Core):
     chooseModel = Slot(str)(Core.chooseModel)
     saveKey = Slot(str)(Core.saveKey)
     removeKey = Slot()(Core.removeKey)
+    addFile = Slot(str, result=bool)(Core.addFile)
+    dropFile = Slot(int)(Core.dropFile)
+    chatModel = Slot(str)(Core.chatModel)
+    chatInternet = Slot(str)(Core.chatInternet)
+    chatEffort = Slot(str)(Core.chatEffort)
+    chatAddon = Slot(str, bool)(Core.chatAddon)
+
+    # ---- adding files ----------------------------------------------------------------
+
+    @Slot()
+    def chooseFiles(self):
+        self._adding.open(_("Files for Pit Crew"), _("Add"), several=True)
+
+    @Slot("QVariantList")
+    def addFiles(self, urls):
+        """What was dropped in the window."""
+        for url in urls:
+            url = QUrl(url)
+            if url.isLocalFile() and not self.addFile(url.toLocalFile()):
+                break
+
+    def _pasted(self):
+        """What was copied, when it is not text: [addresses of files] or a picture."""
+        there = QGuiApplication.clipboard().mimeData()
+        if there is None:
+            return None
+        if there.hasUrls() and there.urls() and all(u.isLocalFile() for u in there.urls()):
+            return there.urls()
+        return there if there.hasImage() and not there.hasText() else None
+
+    @Slot(result=bool)
+    def pasteFiles(self):
+        found = self._pasted()
+        if found is None:
+            return False
+        if isinstance(found, list):
+            self.addFiles(found)
+            return True
+        picture, out = QGuiApplication.clipboard().image(), QBuffer()
+        out.open(QBuffer.OpenModeFlag.WriteOnly)
+        if not picture.isNull() and picture.save(out, "PNG"):
+            self.addPicture(bytes(out.data()))
+        return True
 
     # ---- for the page Extensions (addons.py) ---------------------------------------------
 
@@ -198,7 +245,17 @@ class Crew(QObject, Core):
     providerName = Property(str, lambda self: NAMES[self._provider], notify=changed)
     hasKey = Property(bool, lambda self: bool(self._has.get(self._provider)), notify=changed)
     chosenModel = Property(str, lambda self: self._model.get(self._provider, ""), notify=changed)
-    models = Property("QVariantList", lambda self: [{"value": i, "label": n} for i, n in self._models.get(self._provider, [])], notify=changed)
+    models = Property("QVariantList", lambda self: [{"value": m[0], "label": m[1]} for m in self._models.get(self._provider, [])], notify=changed)
+    files = Property("QVariantList", lambda self: [{"name": f["name"], "picture": f["picture"]} for f in self._files], notify=changed)
+    canPasteFiles = Property(bool, lambda self: self._pasted() is not None, notify=copied)
+    # What counts for this conversation
+    modelHere = Property(str, Core.modelNow, notify=changed)
+    blindHere = Property(bool, Core.blind, notify=changed)
+    internet = Property(str, lambda self: self._mine.get("internet", "extensions"), notify=changed)
+    effort = Property(str, lambda self: self._mine.get("effort", ""), notify=changed)
+    # Not known before the first conversation with a model; then it is offered
+    canThink = Property(bool, lambda self: not self._engine or not self._engine.efforts or len(self._engine.efforts) > 1, notify=changed)
+    addonsHere = Property("QVariantList", lambda self: [{**row, "on": row["id"] in [a["id"] for a in self._taking_part()]} for row in self._addons.list], notify=changed)
     folder = Property(str, lambda self: self._folder.replace(str(Path.home()), "~", 1), notify=changed)
 
 
@@ -259,6 +316,7 @@ def main(crew=None):
     theme.changed.connect(lambda: colour_links(app, theme))
     crew = crew or Crew()
     engine = load_window(app, HERE / "qml" / "Main.qml", {"theme": theme, "crew": crew})
+    app.clipboard().dataChanged.connect(crew.copied)
     crew.start()
     if engine and only:
         window = engine.rootObjects()[0]

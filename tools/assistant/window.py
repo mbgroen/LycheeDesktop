@@ -97,10 +97,12 @@ def walk(app, engine):
     idle()
     if part.startswith("look"):
         name = part[5:]
-        for show in ("chat", "ask", "setup", "key", "extensions", "adding", "extension", "extension-end", "file"):
+        for show in ("chat", "ask", "setup", "key", "options", "files", "extensions", "added", "adding", "extension", "extension-end", "file"):
             pretend.show = show
-            if show in ("extensions", "adding", "extension", "extension-end", "file"):
+            if show in ("extensions", "added", "adding", "extension", "extension-end", "file"):
                 win.setProperty("chosen", "extensions")
+                crew.addons.fresh = "recipes" if show == "added" else ""
+                crew.addons.changed.emit()
                 if show == "adding":
                     click("add")
                 elif show == "extension":
@@ -110,10 +112,26 @@ def walk(app, engine):
                     pump()
                 elif show == "extension-end":
                     items("extensions")[0].setProperty("contentY", items("extensions")[0].property("contentHeight") - items("extensions")[0].height())
-            elif show in ("chat", "ask"):
+            elif show in ("chat", "ask", "options", "files"):
+                win.setProperty("chosen", "")
+                crew._has = {"openrouter": True}
                 crew.newChat()
+                idle()
                 crew.open("0")
                 idle()
+                if show == "options":
+                    crew.chatInternet("off")
+                    idle()
+                    win.setProperty("chosen", "options")
+                elif show == "files":
+                    crew._files = [{"name": n, "path": n, "picture": n.endswith("g")} for n in ("Letter to the landlord.odt", "Garden.jpg", "A very long name of a file that does not fit in here at all.txt")]
+                    crew.talk.added("Beach-01.jpg")
+                    crew.talk.added("Notes.txt")
+                    crew.changed.emit()
+                    pump(0.5)
+                    picture(f"{name}-{show}")
+                    crew._files = []
+                    continue
             else:
                 win.setProperty("chosen", "setup")
                 crew._has = {} if show == "key" else {"openrouter": True}
@@ -135,7 +153,7 @@ def walk(app, engine):
     idle()
     check("a good key is kept, without spaces", pretend.Keys.kept == {"openrouter": "good-key"}, (pretend.Keys.kept, said))
     check("and the conversation opens", win.property("page") == "chat" and crew.property("ready"), crew.property("problem"))
-    check("only free models can be chosen", [m["value"] for m in crew.property("models")] == ["test/free:free", "test/other:free"], crew.property("models"))
+    check("only free models can be chosen", [m["value"] for m in crew.property("models")] == ["test/free:free", "test/other:free", "google/gemma-4-31b-it:free", "small/blind:free"], crew.property("models"))
 
     if part == "flow":           # a long answer: does the window keep up?
         send("LONG[]END")
@@ -195,6 +213,7 @@ def walk(app, engine):
         pump()
         check("a file opens on the page Extensions, with who made it", win.property("page") == "extensions" and "made by Somebody" in items("from")[0].property("text") and not there(), said)
         check("its settings are filled in, but not the whole home folder", [entry(t).property("text") for t in ("Key", "Place", "Count")] == ["", "Garden", "5"] and not addons.draft["fields"][4]["paths"] and not items("folderRow"), addons.draft)
+        check("it says that it becomes an extension of its own", bool(items("isNew")))
         picture("file-new")
         missing, done = assistant.addons.bundle.missing, Path.home() / "installed"
         assistant.addons.bundle.missing = lambda about: "" if done.exists() else "nodejs"
@@ -233,6 +252,12 @@ def walk(app, engine):
         reach("check")
         idle()
         check("it is added", said[-1].endswith("Pretend file works.") and len(items("addon")) == 1, said)
+        picture("file-added")
+        check("the list says that it is there now, and where to change it", items("fresh") and "Pretend file" in items("fresh")[0].property("addon").toVariant()["name"] and len(items("change")) == 1)
+        reach("change")
+        check("Settings shows its settings", entry("Count").property("text") == "7" and not items("isNew"), addons.draft)
+        reach("leave")
+        check("once its settings were seen, the note is gone", not items("fresh") and len(items("addon")) == 1)
         one = json.loads(store.read_text())[0]
         check("the key only in the keyring", pretend.Keys.kept.get("extension:pretendfile:token") == "s3cret" and "s3cret" not in store.read_text(), pretend.Keys.kept)
         check("the typed file and the folder may be read, not more", one["folders"] == [{"path": str(where), "write": False}, {"path": str(Path.home() / ".ssh/key"), "write": False}], one)
@@ -274,6 +299,159 @@ def walk(app, engine):
         idle()
         pump(3, lambda: not there())
         check("removing takes its key and files along", not there() and not items("addon") and list(pretend.Keys.kept) == ["openrouter"], (there(), pretend.Keys.kept))
+        return
+
+    if part == "options":        # files with a question, and what counts for one conversation
+        mine, letter = Path.home() / "Documents", Path.home() / "Documents" / "letter.txt"
+        letter.write_text("DEAR-LANDLORD")
+        (mine / "beside.txt").write_text("NOT-THIS")
+        from PySide6.QtCore import QMimeData, QPoint, QUrl
+        from PySide6.QtGui import QDragEnterEvent, QDropEvent, QGuiApplication, QImage
+        names = lambda: [f["name"] for f in crew.property("files")]   # noqa: E731
+        sent = lambda: json.dumps([m for m in model.seen[-1][2]["messages"] if m["role"] == "user"][-1])   # noqa: E731
+        chosen = []
+        crew._adding.open = lambda *a, **more: chosen.append(more)
+        click("addFiles")
+        check("the button chooses files, more than one", chosen == [{"several": True}], chosen)
+        crew._adding._chosen(str(letter))
+        pump()
+        check("a file is there to see before it is sent", names() == ["letter.txt"] and len(items("file")) == 1)
+        click("dropFile")
+        check("and can be taken away", names() == [] and not items("file"))
+
+        def drop(*paths):
+            data = QMimeData()
+            data.setUrls([QUrl.fromLocalFile(str(p)) for p in paths])
+            for event in (QDragEnterEvent(QPoint(600, 300), Qt.DropAction.CopyAction, data, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier),
+                          QDropEvent(QPointF(600, 300), Qt.DropAction.CopyAction, data, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier)):
+                QCoreApplication.sendEvent(win, event)
+            pump()
+        drop(letter, mine)
+        check("a dropped file is added, a folder is not and it says so", names() == ["letter.txt"] and "folder" in said[-1].lower(), (names(), said))
+        drop(letter)
+        check("the same file once", names() == ["letter.txt"], names())
+        data, image = QMimeData(), QImage(20, 20, QImage.Format.Format_RGB32)
+        image.fill(Qt.GlobalColor.red)
+        data.setImageData(image)
+        QGuiApplication.clipboard().setMimeData(data)
+        pump(0.5)
+        items("field")[0].forceActiveFocus()
+        key(K.Key_V, "\x16", Qt.KeyboardModifier.ControlModifier)
+        pump()
+        check("a copied picture can be pasted", names() == ["letter.txt", "Picture.png"], names())
+        QGuiApplication.clipboard().setText("just words")
+        pump(0.5)
+        key(K.Key_V, "\x16", Qt.KeyboardModifier.ControlModifier)
+        pump()
+        check("and text is still text", items("field")[0].property("text") == "just words" and len(names()) == 2, items("field")[0].property("text"))
+        check("with an unknown model it says nothing about pictures", not items("blindHint"))
+        click("options")
+        check("the page with the options of this conversation", win.property("page") == "options" and items("internet"), win.property("page"))
+        picture("options")
+        crew.chatModel("small/blind:free")
+        idle()
+        check("the files wait while something is chosen", len(names()) == 2 and items("blind"), names())
+        click("options")
+        check("a model that cannot see: it says so", bool(items("blindHint")), names())
+        click("options")
+        crew.chatModel("google/gemma-4-31b-it:free")
+        idle()
+        click("options")
+        picture("files")
+        items("field")[0].setProperty("text", "")
+        send("What is this?")
+        idle()
+        check("they go along with the question", "DEAR-LANDLORD" in sent() and "image_url" in sent() and "NOT-THIS" not in sent() and not names(), sent()[:400])
+        check("with the model of this conversation", model.seen[-1][2]["model"] == "google/gemma-4-31b-it:free", model.seen[-1][2]["model"])
+        check("their names are under the question", [r.get("detail") for r in rows("me")] == ["letter.txt\nPicture.png"] and len(items("came")) == 2, rows("me"))
+        talk, pid = crew.property("current"), crew._engine.process.pid
+        send("RUN[ls /lychee/files; cat /lychee/files/letter.txt " + str(letter) + "]END")
+        asked()
+        click("allow")
+        idle()
+        last = "".join(r["text"] for r in rows()[-3:] if r["kind"] != "tool")
+        check("Pit Crew can read the copy and not the folder", "Picture.png" in last and last.count("DEAR-LANDLORD") == 1, last)
+
+        (Path.home() / "Extensions").mkdir()
+        server = Path.home() / "Extensions" / "server.py"
+        server.write_text((Path(__file__).resolve().parent / "server.py").read_text())
+        crew.addons.all = [{"id": "pretend", "name": "Pretend", "on": True, "command": ["python3", str(server)], "network": False, "work": False, "keys": [], "folders": [{"path": str(server.parent), "write": False}], "tools": []}]
+        crew.addons.changed.emit()
+        click("options")
+
+        def segment(name, n, of):                # a click on that piece of a Seg
+            item = items(name)[0]
+            item.forceActiveFocus()
+            pump(0.1)
+            at = item.mapToScene(QPointF(item.width() * (n + 0.5) / of, item.height() / 2))
+            for kind, held in ((QEvent.Type.MouseButtonPress, Qt.MouseButton.LeftButton), (QEvent.Type.MouseButtonRelease, Qt.MouseButton.NoButton)):
+                QCoreApplication.sendEvent(win, QMouseEvent(kind, at, win.mapToGlobal(at), Qt.MouseButton.LeftButton, held, Qt.KeyboardModifier.NoModifier))
+            pump()
+        segment("internet", 0, 3)
+        idle()
+        check("internet off, in the same conversation", crew.property("internet") == "off" and crew.property("current") == talk and crew._engine.process.pid != pid and crew._engine.internet == "off", said)
+        click("options")
+        check("and the top of the window says so", "Internet off" in items("under")[0].property("text"), items("under")[0].property("text"))
+        send("RUN[timeout 3 bash -c '</dev/tcp/1.1.1.1/53' && echo REA''CHED; echo code=$?]END")
+        asked()
+        click("allow")
+        idle()
+        check("it is really off", "code=" in rows()[-1]["text"] and "REACHED" not in rows()[-1]["text"], rows()[-1])
+        check("the extension takes part", "pretend__" in json.dumps(model.seen[-1][2]["tools"]))
+        click("options")
+        items("addonHere")[0].forceActiveFocus()
+        pump(0.1)
+        click("addonHere")
+        idle()
+        click("options")
+        send("Good day")
+        idle()
+        check("and not when it is off here", "pretend__" not in json.dumps(model.seen[-1][2]["tools"]) and crew.addons.all[0]["on"])
+        click("options")
+        segment("internet", 2, 3)
+        idle()
+        if assistant.fence.has_network() if hasattr(assistant, "fence") else __import__("fence").has_network():
+            check("internet on", crew.property("internet") == "on" and crew._engine.internet == "on", said[-1:])
+            picture("options-on")
+        else:
+            check("internet on needs a part that is missing, and it says so", crew.property("internet") == "off" and "passt" in said[-1], said[-1:])
+        click("options")
+        key(K.Key_N, "\x0e", Qt.KeyboardModifier.ControlModifier)
+        idle()
+        check("a new conversation has the standard options", crew.property("internet") == "extensions" and crew.property("modelHere") == "test/free:free" and crew._engine.internet == "extensions" and crew.property("addonsHere")[0]["on"], crew._mine)
+        send("RUN[ls /lychee/files; echo code=$?]END")
+        asked()
+        click("allow")
+        idle()
+        check("and not the files of the other", "letter" not in rows()[-1]["text"] and "code=" in rows()[-1]["text"], rows()[-1])
+        other = crew.property("current")
+        crew.open(talk)
+        idle()
+        check("the old one has its own again", crew.property("internet") != "extensions" and crew.property("modelHere") == "google/gemma-4-31b-it:free" and not crew.property("addonsHere")[0]["on"], crew._mine)
+        check("with the names of its files", rows("me")[0].get("detail") == "letter.txt\nPicture.png" and rows("me")[0]["text"] == "What is this?", rows("me")[0])
+        kept = Path(assistant.state_folder())
+        check("options and files are kept beside the conversations", list(json.loads((kept / "chats.json").read_text())) == [talk] and len(list((kept / "files").glob("*/letter.txt"))) == 1, (kept / "chats.json").read_text())
+        send("LONG[]END")
+        click("options")
+        before = crew._engine
+        segment("internet", 1, 3)
+        check("nothing changes while it answers", crew._engine is before and crew.property("busy") == "answering", crew.property("busy"))
+        idle()
+        pump(30, lambda: crew.property("busy") == "")
+        # Another Pit Crew (the terminal) turns the internet off
+        crew._kept.set(talk, {**crew._kept.get(talk), "internet": "off"})
+        crew._mine["internet"] = "on"
+        click("options")
+        count = len(model.seen)
+        send("Good day")
+        idle()
+        check("changed in another Pit Crew: first that, then the question", not [b for _, _, b in model.seen[count:] if b] and crew._engine.internet == "off" and "another Pit Crew" in said[-1], said[-1:])
+        crew.remove(talk)
+        idle()
+        check("deleting takes the files and options along", not list((kept / "files").glob("*/letter.txt")) and json.loads((kept / "chats.json").read_text()) == {}, (kept / "chats.json").read_text())
+        crew.open(other)
+        idle()
+        check("another conversation goes on", len(rows()) > 1 and crew.property("internet") == "extensions", rows())
         return
 
     if part == "extensions":

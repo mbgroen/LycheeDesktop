@@ -6,10 +6,14 @@ and the terminal version both use this class; it knows nothing of Qt. What happe
 
     text, thought     session, text: the answer, while it is made
     said              session, text: what the user said, when a conversation is loaded
+    added             session, name: a file that came with it
     tool              session, id, and what is known of tool, title, status, input, content
     ask               session, id, tool, title, input: may it do this? Reply with answer(id, yes)
     title             session, text: the name goose made up for a conversation
     stopped           goose ended by itself; `code` is its exit code
+
+A conversation has options (chats.py). What belongs to the fence (the internet, the extensions, the
+added files) is fixed while goose runs: another choice starts it again, so it cannot be half true.
 
 The methods wait for goose, so call them from a thread; `ask` waits until the answer is complete.
 """
@@ -24,6 +28,7 @@ from concurrent.futures import Future, TimeoutError as Late
 
 import extensions
 import fence
+import files
 from gate import PROVIDERS, Gate
 
 WAIT = 30                      # seconds for anything but an answer of the model
@@ -34,9 +39,11 @@ MORE = {"anthropic": {"GOOSE_MAX_TOKENS": "32000"},
         "openrouter": {"GOOSE_DISABLE_SESSION_NAMING": "true"}}
 # Goes along with every question, so the assistant does not try what cannot work
 ABOUT = ("You are Pit Crew, the assistant of Lychee Desktop on a Raspberry Pi. Commands run in a "
-         "sandbox: only the working directory can be changed, there is no network, no sudo and no "
-         "access to the desktop or other files. If a task needs one of those, explain in plain words "
+         "sandbox: only the working directory can be changed, there is %s, no sudo and no "
+         "access to the desktop or other files. Files that the user added to the conversation are in "
+         + fence.FILES + ", read-only. If a task needs something you cannot do, explain in plain words "
          "what the user can do.")
+NETWORK = {False: "no network", True: "access to the internet and the home network, but not to services of this Pi"}
 
 # goose's settings, read-only for goose itself: the tools to look, change files and run commands.
 # What goose turns on by itself is off: changing its own extensions, making apps, starting
@@ -64,16 +71,21 @@ def state_folder():
 
 class Engine:
     def __init__(self, folder, provider, model, key, tell, state=None, goose=None, url=None,
-                 addons=(), secret=None):
+                 addons=(), secret=None, internet="extensions", effort=None, files=""):
         """key: a function that gives the key of the provider (Keys().get).
         addons: the extensions that are on (extensions.Store); secret: gives a key of one by its name.
-        state, goose and url are for the tests."""
+        internet: off, extensions (only those that may) or on (commands too); effort: how long the
+        model thinks, None, low, high or "" (back to the standard); files: the folder with what the
+        user added. state, goose and url are for the tests."""
         self.folder = fence.check_folder(folder)
         self.provider, self.model, self.key, self.tell = provider, model, key, tell
         self.state = state or state_folder()
         self.goose = goose or fence.GOOSE
         self.url = url
-        self.addons, self.secret, self.outlets = list(addons), secret, None
+        self.internet, self.effort, self.files = internet if internet in ("extensions", "on") else "off", effort, files
+        self.addons = extensions.without_internet(addons) if self.internet == "off" else list(addons)
+        self.secret, self.outlets = secret, None
+        self.efforts = []                      # what goose can choose from for this model; empty: not known
         self.process = self.gate = self.sockets = None
         self.words = deque(maxlen=40)          # the last lines goose wrote, for a fault
         self._lock = threading.Lock()
@@ -90,6 +102,8 @@ class Engine:
         for name in ("config", "data", "state"):
             os.makedirs(os.path.join(self.state, name), mode=0o700, exist_ok=True)
         self._settle_in(os.path.join(self.state, "config", "config.yaml"))
+        if self.files:
+            os.makedirs(self.files, mode=0o700, exist_ok=True)
         self._closing = False
         self.sockets = tempfile.mkdtemp(prefix="lychee-assistant-",
                                         dir=os.environ.get("XDG_RUNTIME_DIR"))
@@ -98,7 +112,7 @@ class Engine:
                              self.key, self.url)
             self.outlets = extensions.Outlets(self.addons, self.state, self.folder, self.secret, self.sockets)
             self.process = subprocess.Popen(
-                fence.command(self.folder, self.state, self.sockets, self._environment(), self.goose),
+                fence.command(self.folder, self.state, self.sockets, self._environment(), self.goose, self.files, self.internet == "on"),
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                 text=True, encoding="utf-8", errors="replace", bufsize=1)
             threading.Thread(target=self._read, args=(self.process,), daemon=True).start()
@@ -130,7 +144,7 @@ class Engine:
                 "GOOSE_MODE": "approve",             # goose's own default asks nothing
                 "GOOSE_DISABLE_KEYRING": "1",        # there is none in the fence, and no key
                 "GOOSE_TELEMETRY_ENABLED": "false", "OTEL_SDK_DISABLED": "true",
-                "GOOSE_MOIM_MESSAGE_TEXT": ABOUT, **MORE.get(self.provider, {}),
+                "GOOSE_MOIM_MESSAGE_TEXT": ABOUT % NETWORK[self.internet == "on"], **MORE.get(self.provider, {}),
                 "LANG": os.environ.get("LANG", "C.UTF-8")}
 
     def stop(self):
@@ -156,6 +170,11 @@ class Engine:
         if self.sockets:
             shutil.rmtree(self.sockets, ignore_errors=True)
             self.sockets = None
+        if self.files:
+            try:
+                os.rmdir(self.files)                 # only when nothing was added
+            except OSError:
+                pass
 
     # Conversations
 
@@ -176,7 +195,22 @@ class Engine:
         return dict(self.outlets.faults) if self.outlets else {}
 
     def new(self):
-        return self._open("session/new")["sessionId"]
+        made = self._open("session/new")
+        self._think(made["sessionId"], made)
+        return made["sessionId"]
+
+    def _set(self, session, name, value):
+        return self._call("session/set_config_option", {"sessionId": session, "configId": name, "value": value})
+
+    def _think(self, session, told):
+        """How long it thinks, as far as this model has that choice. told: what goose answered last."""
+        option = next((o for o in told.get("configOptions") or [] if o.get("id") == "thinking_effort"), {})
+        self.efforts = [o.get("value") for o in option.get("options") or [] if isinstance(o, dict)]
+        if self.effort is None or not set(self.efforts) - {"off"}:
+            return
+        # goose cannot forget a choice, so the standard is then the one in the middle
+        value = next((e for e in (self.effort or "medium", "high") if e in self.efforts), self.efforts[-1])
+        self._set(session, "thinking_effort", value)
 
     def sessions(self):
         return self._call("session/list", {"cwd": self.folder}).get("sessions", [])
@@ -186,8 +220,8 @@ class Engine:
         provider and model, so it is told the ones that are chosen now."""
         self._open("session/load", sessionId=session)
         for name, value in (("provider", PROVIDERS[self.provider]["goose"]), ("model", self.model)):
-            self._call("session/set_config_option",
-                       {"sessionId": session, "configId": name, "value": value})
+            told = self._set(session, name, value)
+        self._think(session, told)
 
     def delete(self, session):
         self._call("session/delete", {"sessionId": session})
@@ -197,10 +231,11 @@ class Engine:
         """Why the provider did not answer the last question: (code, its words), or None."""
         return self.gate.fault if self.gate else None
 
-    def ask(self, session, text):
-        """Returns why it ended: end_turn, cancelled, max_tokens, refusal…"""
+    def ask(self, session, text, more=()):
+        """more: the pieces for what was added, from files.put().
+        Returns why it ended: end_turn, cancelled, max_tokens, refusal…"""
         answer = self._call("session/prompt", {"sessionId": session, "prompt": [
-            {"type": "text", "text": text}]}, wait=None)
+            {"type": "text", "text": text}, *more]}, wait=None)
         return answer.get("stopReason")
 
     def cancel(self, session):
@@ -293,7 +328,11 @@ class Engine:
             text = (update.get("content") or {}).get("text")
             if text:
                 kind = {"agent_message_chunk": "text", "agent_thought_chunk": "thought"}.get(what, "said")
-                self.tell({"kind": kind, "session": session, "text": text})
+                text, names = files.told(text) if kind == "said" else (text, [])
+                if text:
+                    self.tell({"kind": kind, "session": session, "text": text})
+                for name in names:
+                    self.tell({"kind": "added", "session": session, "name": name})
         elif what == "session_info_update" and update.get("title"):
             self.tell({"kind": "title", "session": session, "text": update["title"]})
         elif what in ("tool_call", "tool_call_update"):

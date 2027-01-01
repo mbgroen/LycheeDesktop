@@ -4,6 +4,7 @@ run by tools/assistant-test.sh (part terminal).
     python3 terminal_test.py <apps/assistant> <goose> [pictures]
     python3 terminal_test.py <apps/assistant> <goose> run        the program itself, for in a terminal"""
 import asyncio
+import base64
 import json
 import os
 import pty
@@ -33,6 +34,7 @@ from engine import Engine   # noqa: E402
 from keys import KeyringError   # noqa: E402
 
 bad = 0
+PNG = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
 KEY = "sk-pretend-0123456789"
 
 
@@ -273,6 +275,61 @@ async def walk():
         await idle()
         kept = json.loads((Path(home) / ".config/lychee/assistant.json").read_text())
         check("another model, kept for the window too", kept["models"]["openrouter"] == other == model.seen[-1][2]["model"], (kept, model.seen[-1][2]["model"]))
+        # files with a question, and what counts for this conversation only
+        letter = Path(home) / "my letter.txt"
+        letter.write_text("DEAR-LANDLORD")
+        (Path(home) / "red.png").write_bytes(base64.b64decode(PNG))
+        here = Path(home) / "Documents"
+        t = terminal.typed_path
+        check("a file typed or dragged in", {t(f"{letter}"), t(f"'{letter}' "), t(str(letter).replace(" ", "\\ ")), t("~/my letter.txt"), t("file://" + str(letter).replace(" ", "%20"))} == {str(letter)}, here)
+        await pilot.press("ctrl+n")
+        await pilot.press("ctrl+o")
+        await until(lambda: front() == "Fill")
+        app.screen.query_one("#field").value = "~/my letter.txt"
+        await pilot.press("enter")
+        await until(lambda: front() != "Fill")
+        check("Ctrl+O adds a file, and shows it", [f["name"] for f in crew._files] == ["my letter.txt"] and "With your question: my letter.txt" in seen(), seen())
+        crew.addFile(home + "/red.png")
+
+        async def option(what):
+            """Open F6 and choose a row."""
+            await pilot.press("f6")
+            await until(lambda: front() == "Choose")
+            app.screen.query_one("#list").highlighted = [v for v, _text in app.screen.there].index(what)
+            await pilot.press("enter")
+            await pilot.pause(0.2)
+        await pilot.press("f6")
+        check("F6 shows the options of this conversation", await until(lambda: "Internet: Only extensions" in seen() and "Do not add red.png" in seen()), seen())
+        picture("options")
+        await pilot.press("escape")
+        await option(1)
+        check("a file can be taken away again", [f["name"] for f in crew._files] == ["my letter.txt"], crew._files)
+        await send("What is this?")
+        await idle()
+        said = json.dumps(model.seen[-1][2]["messages"])
+        check("it goes along with the question", "DEAR-LANDLORD" in said and "+ my letter.txt" in seen() and not crew._files and "With your" not in seen(), seen())
+        chat = crew._current
+        await option("internet")
+        check("what it means is there", await until(lambda: "Nothing in this conversation" in seen() and "│   On  " in seen().replace("│  On", "│   On")), seen())
+        picture("internet")
+        await pilot.press("up", "enter")
+        await idle()
+        check("the internet off, for this conversation", crew._mine.get("internet") == "off" == crew._engine.internet and crew._current == chat and "Internet off" in seen(), (crew._mine, seen()))
+        await option("addons")
+        await pilot.press("enter")
+        await idle()
+        await option("model")
+        app.screen.query_one("#list").highlighted = [v for v, _text in app.screen.there].index("google/gemma-4-31b-it:free")
+        await pilot.press("enter")
+        await idle()
+        await send("Good day")
+        await idle()
+        check("its own model, and without the extension", model.seen[-1][2]["model"] == "google/gemma-4-31b-it:free" and "pretend__" not in json.dumps(model.seen[-1][2].get("tools")), model.seen[-1][2]["model"])
+        await pilot.press("ctrl+n")
+        await idle()
+        await send("Good day")
+        await idle()
+        check("a new conversation has the standard ones", model.seen[-1][2]["model"] == other and "pretend__" in json.dumps(model.seen[-1][2].get("tools")) and crew._engine.internet == "extensions", model.seen[-1][2]["model"])
         crew.useFolder(home)
         check("not the whole home folder", crew._folder != home)
         await pilot.press("f1")

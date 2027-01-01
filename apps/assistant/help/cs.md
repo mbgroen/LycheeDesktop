@@ -4,6 +4,10 @@
 <!-- pages: chat -->
 Napište otázku dole a stiskněte Enter; Shift+Enter začne nový řádek. Odpověď se objevuje, zatímco se píše, a **Zastavit** ji přeruší. Vlevo jsou vaše rozhovory. **Nový rozhovor** (Ctrl+N) začne prázdný; koš rozhovor smaže, ale soubory ve vaší složce zůstanou.
 
+## Přidání souborů a obrázků
+<!-- pages: chat -->
+Klikněte na sponku, přetáhněte soubory na rozhovor nebo vložte zkopírovaný obrázek. Uvidíte je nad otázkou a křížkem je zase odeberete. Pit Crew dostane jen kopii těchto souborů, ne složku, ve které jsou, a nemůže je změnit. Co přidáte, jde k poskytovateli modelu. Když rozhovor smažete, zmizí i kopie.
+
 ## Jak něco povolit
 <!-- pages: chat -->
 Pit Crew může ve vaší složce vytvářet a měnit soubory a spouštět tam příkazy. Nejdříve se zeptá a ukáže přesně, co chce udělat.
@@ -13,6 +17,17 @@ Pit Crew může ve vaší složce vytvářet a měnit soubory a spouštět tam p
 - **Odmítnout**: nestane se to.
 
 V případě pochybností odmítněte a zeptejte se Pit Crew, k čemu to je.
+
+## Možnosti rozhovoru
+<!-- pages: options -->
+Přes **Možnosti** vyberete, co platí pro tento rozhovor. Nový rozhovor začíná zase se standardními volbami.
+
+- **Model**: model tohoto rozhovoru. Ne každý model si umí prohlížet obrázky.
+- **Internet**: **Vypnuto**: nic v rozhovoru ho nemůže používat. **Jen rozšíření**: standardní volba; Pit Crew sám nemá internet. **Zapnuto**: mohou ho používat i příkazy a mohly by odeslat to, co Pit Crew může číst. Proto si dobře prohlédněte, o co žádá.
+- **Přemýšlení**: delší pomáhá u těžkých otázek, ale trvá déle a může stát víc.
+- **Rozšíření**: která se účastní.
+
+Po změně se Pit Crew znovu ptá na to, co bylo vždy povolené.
 
 ## Jak získat klíč
 <!-- pages: setup -->
@@ -25,7 +40,7 @@ Model zdarma je někdy vytížený nebo pomalý; pak vyberte jiný. Některé fu
 
 ## Co může vidět
 <!-- pages: setup -->
-Pit Crew vidí jen soubory ve složce, kterou vyberete, ne vaše ostatní soubory, a sám nemá internet. Co přečte, posílá se poskytovateli. Hesla a soukromé věci jiných lidí proto do té složky nedávejte a uchovejte si kopii souborů, o které nesmíte přijít.
+Pit Crew vidí jen soubory ve složce, kterou vyberete, a ty, které přidáte k otázce, ne vaše ostatní soubory. Sám nemá internet, pokud ho pro některý rozhovor nezapnete. Co přečte, posílá se poskytovateli. Hesla a soukromé věci jiných lidí proto do té složky nedávejte a uchovejte si kopii souborů, o které nesmíte přijít.
 
 ## Přidání rozšíření
 <!-- pages: extensions -->
@@ -37,6 +52,8 @@ Přepínačem ho zapnete a vypnete. Kliknutím na rozšíření ho změníte neb
 <!-- pages: extensions -->
 Některá rozšíření jsou soubor, který končí na `.mcpb`. Dvakrát na něj klikněte v Souborech, nebo klikněte na **Přidat rozšíření** a pak na **Vybrat soubor…**. Uvidíte, kdo se uvádí jako autor a co rozšíření umí; nikdo to neověřil. Vyplňte nastavení a klikněte na **Zkontrolovat a přidat**. Novější soubor stejného rozšíření nahradí starý a zachová vaše nastavení.
 
+Potom je to samostatné rozšíření v seznamu. Kliknutím na **Nastavení** vedle něj můžete později změnit jeho nastavení nebo ho odebrat. Samotný soubor už nepotřebujete.
+
 Pokud potřebuje Node, Pit Crew ho nainstaluje jedním kliknutím. Některé soubory jsou jen pro Mac nebo Windows; to vám Pit Crew řekne. Když nastavení chce skrytý soubor, třeba klíč pro SSH, napište, kde je, například `~/.ssh/id_ed25519`: rozšíření pak smí číst jen tento soubor.
 
 ## Co rozšíření smí
@@ -47,6 +64,6 @@ Rozšíření s webovou adresou běží na počítači někoho jiného a na co s
 
 ## V terminálu
 <!-- pages: terminal -->
-Pit Crew funguje i v terminálu a z jiného počítače přes SSH: napište `pitcrew`. Rozhovory, model a rozšíření jsou stejné jako v okně. `pitcrew -c` pokračuje v posledním rozhovoru a `pitcrew "vaše otázka"` se hned na něco zeptá. Dole jsou klávesy, které můžete použít. Na samotném Pi vkládáte pomocí **Ctrl+V** nebo pravým tlačítkem myši; přes SSH klávesami vlastního terminálového programu.
+Pit Crew funguje i v terminálu a z jiného počítače přes SSH: napište `pitcrew`. Rozhovory, model a rozšíření jsou stejné jako v okně. `pitcrew -c` pokračuje v posledním rozhovoru a `pitcrew "vaše otázka"` se hned na něco zeptá. Dole jsou klávesy, které můžete použít. Na samotném Pi vkládáte pomocí **Ctrl+V** nebo pravým tlačítkem myši; přes SSH klávesami vlastního terminálového programu. Klávesou **F6** vyberete možnosti rozhovoru a klávesami **Ctrl+O** přidáte soubor.
 
 Když Pit Crew žádá o povolení, stiskněte **1** pro povolení, **2** pro trvalé povolení v tomto rozhovoru nebo **3** pro odmítnutí. Přes SSH může být klíčenka zamčená: pak zadejte její heslo, obvykle to, kterým se přihlašujete. Rozšíření se přidávají v okně.

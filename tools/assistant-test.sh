@@ -2,7 +2,7 @@
 # Tests the engine of the assistant (apps/assistant) on the test Pi with the real goose and a
 # pretend model, so it costs nothing and needs no key (half a minute, no password):
 #
-#   tools/assistant-test.sh [chat|escape|folders|words|addon|address|file|network|keys…]
+#   tools/assistant-test.sh [chat|escape|folders|words|addon|address|file|files|options|network|keys…]
 #   ON=docker tools/assistant-test.sh    the parts about extensions in a container on this Mac, with the network
 #
 #   chat      questions and commands with both providers, permission, going on after a restart
@@ -14,6 +14,8 @@
 #   file      extension files (.mcpb): reading, unpacking, settings, Node (only docker), parts from the internet (only docker)
 #   terminal  the terminal version (pitcrew): its keys, permission, keyring, together with the window, over a broken connection
 #   network   an extension reaches the internet but not the Pi itself, and the assistant neither (needs passt)
+#   files     files and pictures that are added to a question: only those, read-only
+#   options   what counts for one conversation: thinking, and the internet off, for the extensions only, or on (that needs passt)
 #   own       real files start here, without the network and with pretend settings: OWN="a.mcpb b.mcpb"
 #   keys      the keyring, with a session bus, keyring and HOME of its own
 #
@@ -21,7 +23,7 @@
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 if [ "${ON:-pi}" = docker ]; then      # a container of its own: with pasta, and a neighbour for the home network
-    [ $# -gt 0 ] || set -- words addon address file terminal network
+    [ $# -gt 0 ] || set -- words addon address file files options terminal network
     docker build -q -t lychee-assistant-test - >/dev/null <<'FILE'
 FROM debian:trixie-slim
 RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-gi bubblewrap passt nodejs python3-textual tmux locales python3-venv ca-certificates curl bzip2 procps rsync hostname && useradd -m michiel
@@ -39,7 +41,7 @@ FILE
     pi() { docker exec -i -u michiel -e NEIGHBOUR="$next" -e OWN_FILES="$there/own" "$box" bash -c "$1"; }
     parts="$*"
 else
-parts="${*:-chat escape folders words addon address file terminal network keys}"
+parts="${*:-chat escape folders words addon address file files options terminal network keys}"
 there="$(pi 'mktemp -d /tmp/lychee-assistant.XXXXXX')"
 trap 'pi "rm -rf $there"' EXIT
 rsync -a --exclude __pycache__ -e "ssh ${SSH_OPTS[*]}" "$REPO_DIR/apps/assistant" "$REPO_DIR/apps/common" "$PI:$there/app/"

@@ -209,7 +209,7 @@ A new page in an app needs a topic in every language: `tools/help-test.sh` check
 
 **A new name and VNC** (3.29.2). `lychee-system hostname` lets raspi-config change the name, and then renews the certificate of the VNC server for it. Raspberry Pi OS makes that certificate only once, for the first name; with another name, an app that checks it says that it *doesn't match given server name* and stops or asks. The key stays the same, so an app that knows the Pi still does, and a certificate that somebody put there themselves is left alone. In Setup the new name works at once, since Avahi and VNC start again, and the old one stops; Setup says both, with the address to connect to. In Settings nothing is started again (that would end a VNC connection and AirPlay music): the new name is used after a restart, and until then Lychee shows the one that works. `tools/switch-test.sh name` tests it with a real viewer.
 
-**Pit Crew, the assistant** (`apps/assistant`; the engine since 3.20.0, the window since 3.24.0, extensions since 3.25.0, extension files since 3.28.0, the terminal version since 3.29.0; the rest follows, [backlog item 20](backlog.md#the-ai-assistant)). The work is done by [goose](https://github.com/aaif-goose/goose), from the optional package `lychee-goose` (§5.1). Only `assistant.py`, `addons.py` and `qml` use Qt; the window and the terminal version share the rest.
+**Pit Crew, the assistant** (`apps/assistant`; the engine since 3.20.0, the window since 3.24.0, extensions since 3.25.0, extension files since 3.28.0, the terminal version since 3.29.0, files and the options of a conversation since 3.31.0; the rest follows, [backlog item 20](backlog.md#the-ai-assistant)). The work is done by [goose](https://github.com/aaif-goose/goose), from the optional package `lychee-goose` (§5.1). Only `assistant.py`, `addons.py` and `qml` use Qt; the window and the terminal version share the rest.
 
 | File | What |
 |---|---|
@@ -222,18 +222,21 @@ A new page in an app needs a topic in every language: `tools/help-test.sh` check
 | `relay.py` | Runs inside the fence: brings goose's requests from the fence's own 127.0.0.1 to the socket of the gate |
 | `gate.py` | Runs outside: adds the key and sends the request to the provider over HTTPS. Only the addresses for a conversation are let through, and redirects are not followed. With OpenRouter only free models (`:free`). It also asks which models a key can use, and puts faults of a provider into a few codes |
 | `keys.py` | The keys in the keyring (`org.freedesktop.secrets`). Without a keyring it refuses; there is no file to fall back on |
+| `files.py` | Files and pictures that come with a question: which may be added, copying them, and the pieces of the question for goose |
+| `chats.py` | What counts for one conversation, in `~/.local/share/lychee/assistant/chats.json` |
 | `extensions.py` | The extensions (MCP servers): understanding what the user pastes, the list in `~/.config/lychee/assistant-extensions.json` (names of keys, never a key), the fence of each one, trying one, and the sockets through which goose reaches them |
 | `web.py` | An extension with a web address: passes the messages on over HTTPS (MCP "streamable HTTP"), with its key |
 | `bundle.py` | Extension files (`.mcpb`): reading the manifest, unpacking, and which program starts with which settings |
 | `addons.py` | The page Extensions of the window |
 
 - *Permission is not the fence.* goose always runs in its mode `approve`, so it asks before it writes a file or runs a command, and allowing is for one time. But an allowed command can do more than it says; what holds it is the fence.
-- *Inside the fence* are the programs of the system (read-only), the chosen folder, goose's conversations and, read-only, its settings. There is no network, session bus, keyring, screen or other file of yours, and `sudo` refuses to work (`no new privileges`), also for the helpers that need no password.
+- *Inside the fence* are the programs of the system (read-only), the chosen folder, goose's conversations and, read-only, its settings and the files that the user added to this conversation. There is no network (unless the user turned the internet on for this conversation), session bus, keyring, screen or other file of yours, and `sudo` refuses to work (`no new privileges`), also for the helpers that need no password.
 - *Text of a model is not trusted.* A picture in an answer would be fetched from the internet and could carry your data in its address, so pictures and HTML are never shown. A link opens only after a question that shows the whole address. In the question for permission hidden characters are made visible, and the buttons work after 0.6 seconds, so a key meant for the text field allows nothing.
 - *Always allow* is for one kind of action (writing files, or commands) in one conversation, as long as the window is open.
-- *An extension runs next to goose, not in its fence.* goose starts `relay.py pipe` inside, which only passes lines of JSON over a socket to the extension outside. So the assistant keeps having no network, and cannot reach the files, keys or program of an extension.
+- *An extension runs next to goose, not in its fence.* goose starts `relay.py pipe` inside, which only passes lines of JSON over a socket to the extension outside. So the assistant needs no network for it, and cannot reach the files, keys or program of an extension.
 - *Each extension has a fence of its own:* the programs of the system, an empty home folder (`~/.local/share/lychee/assistant/extensions/<id>`), and the folders the user chose, read-only or not. Its keys come from the keyring as variables, never on a command line. It starts with the conversation and stops with it.
 - *Its network is a network of its own,* made by `pasta` (package `passt`, recommended by `lychee-desktop`): the internet and the home network, but no service of the Pi itself, nor the abstract sockets of other programs. Without `pasta` an extension gets no network at all.
+- *The internet of a conversation* has three values (3.31.0), and each is made in the fences, not on the screen. *Only extensions*, the standard: as above. *Off*: every extension starts without a network, one with a web address is left out, and nothing is fetched for a `uv` file. *On*: goose's own fence gets a network from `pasta` too, with the same limits: the internet and the home network, no service of the Pi and no abstract sockets. The key stays outside also then. What the gate sends, the conversation itself, goes to the provider in all three.
 - *With a web address* the key goes only to that address: a redirect is not followed, and plain `http` works only inside the home network. Signing in on a website (OAuth) and the older SSE are not supported.
 - *The program of an extension may not be in the folder of the assistant,* which could then change what runs outside its fence. And each socket takes one connection, while the conversation opens, so a command cannot use an extension behind your back.
 - *An extension file (`.mcpb`)* is a zip with a program and a `manifest.json` ([the format](https://github.com/modelcontextprotocol/mcpb)). Opening one only reads it. After *Check and add* it is unpacked in `~/.local/share/lychee/assistant/bundles`: only ordinary files, never a link or a path outside, at most 1 GB, and only when it still says what the user saw. In its fence it is `/extension`, read-only. A file from the folder of the assistant is refused.
@@ -247,6 +250,35 @@ A new page in an app needs a topic in every language: `tools/help-test.sh` check
 - *When the connection breaks* (SIGHUP), the terminal version stops goose and the extensions.
 - *Permission* is asked for every use, whatever an extension says about itself; *always* is for one of its tools. Names and texts of an extension are shown as plain text with hidden characters visible.
 - *What stays possible:* an extension with the network can send away what it may read. Everything in the chosen folder can be changed or lost once you allow it, what is read there goes to the provider, and the assistant can use up credit of the key by asking its model more.
+
+**Files with a question** (3.31.0). The button, dropping, pasting (`EditMenu` has `other` for what is not text) and Ctrl+O in the terminal all end in `files.look()`.
+
+- *That file only:* it is copied to a folder that belongs to the conversation (`~/.local/share/lychee/assistant/files/<box>`), which is `/lychee/files` in the fence, read-only. The fence of another conversation does not have it: when two conversations have different options or files, goose starts again in between (half a second to one and a half). Deleting the conversation deletes the copies, and copies of a question that was never sent go after a day.
+- *A file in the chosen folder* is not copied: the assistant can reach it already.
+- *Refused:* folders, anything that is not an ordinary file, files of the system, the keyring and what Lychee keeps, more than 100 MB or 10 files, and a link in the chosen folder to a file outside, since the assistant can have made that itself. A file that changed into a link after it was chosen is refused too.
+- *What the model gets:* a text up to 40 kB and a picture go along with the question; of anything else the name, and the assistant reads it when it needs it. A picture is made smaller (1568 pixels) and loses what the camera wrote in it, such as the place; that needs `python3-pil`, recommended by `lychee-assistant`. Without it a picture up to 3.5 MB goes as it is.
+- *Which model sees pictures:* OpenRouter tells it, and then the window does too. For that goose uses its own provider `openrouter` since 3.31.0, not `openai` with another address: as `openai` it left every picture out and offered no choice of thinking. goose still leaves pictures out for a model that is newer than its own list. Older conversations go on.
+
+**The options of goose, and which are in Lychee** (1.64.0, looked up in its source and tried over ACP). A conversation in goose has four options of its own; everything else is one setting for the whole program, or not there.
+
+| Option | In Lychee | Why |
+|---|---|---|
+| Model | Per conversation | A small one is fast, another one sees pictures |
+| `thinking_effort` (off, low, medium, high, max) | Per conversation, as *Short*, *Standard*, *Long* | Three are enough. Which ones there are depends on the model; a model without them answers as always. goose cannot forget a choice, so *Standard* afterwards is the middle one |
+| `mode` (auto, approve, smart_approve) | Always `approve` | `auto` never asks; with `smart_approve` the model decides what is harmless |
+| Provider | For all conversations | Each has its own key, gate and costs; it is on the page *Key, model and folder* |
+| Extensions of a session | Per conversation, on or off | Adding and changing them stays on one page |
+| Working folder | For all conversations | goose lists its conversations by folder; another folder would seem to lose them. The page shows which it is |
+| Pictures and files in a question | Yes | See above |
+| Access to the internet | Per conversation; goose has no such option | It is the fence of Lychee |
+| Temperature, longest answer, size of the context, most steps, when it makes the conversation shorter | No | Technical; goose knows the right values per model |
+| System prompt, recipes, plans on a schedule, skills, subagents, other tool formats | No | For programmers; some would also work while nobody is there to give permission |
+| Permission per tool | No | *Always allow* in the conversation does this, and ends with it |
+| Steering while it answers, speech, models on the Pi itself, sharing and exporting | No | Unfinished in goose, or a part of their own (item 20, part 6) |
+
+The options are kept beside goose's conversations, so the window and the terminal share them: a question first looks whether the other one changed something, and then asks to send it again. Every change starts goose again, so *Always allow* begins again too.
+
+**After adding an extension** (3.31.0) the list shows it with a border, and says that it stays there and that *Settings* beside it changes it. The form of an extension that is not there yet says the same before it is added.
 
 The menu entry has `TryExec` on goose, so Pit Crew is in Compass only where `lychee-goose` is installed. `tools/assistant-window-test.sh` uses the window with the real goose and a pretend model. `tools/assistant-test.sh` lets a pretend model try to get out and to find the key, and checks for most attempts that the same command does work outside the fence; `tools/assistant/server.py` is its pretend extension.
 
