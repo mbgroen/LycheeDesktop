@@ -83,9 +83,11 @@ place = home("one")
 import flathub   # noqa: E402  (after HOME is right)
 web = serve()
 flat, menu = place / ".local/share/flatpak", place / f".local/share/flatpak/exports/share/applications/{APP}.desktop"
+menu.parent.mkdir(parents=True)          # as lychee-session does, before there is any app
 
 # ---- turning it on
-check(not flathub.chosen() and not flat.exists() and program("updates")[1].strip() == "[]" and not flat.exists(), "before it is turned on there is nothing, and nothing is made")
+nothing = lambda: [p for p in flat.rglob("*") if not p.is_dir()] == [] and os.listdir(flat) == ["exports"]
+check(not flathub.chosen() and nothing() and program("updates")[1].strip() == "[]" and nothing(), "before it is turned on there is nothing, and nothing is made")
 job = queue(action="install", package="flatpak:")
 check(job["state"] == "done" and flathub.chosen(), "Flathub is turned on, in the queue", job)
 apps = {a["package"]: a for a in flathub.kept([])[0]}
