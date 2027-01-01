@@ -26,7 +26,7 @@
   "os_list": [
     {
       "name": "Lychee Desktop 3.19.0",
-      "description": "A cheerful, simple desktop on Raspberry Pi OS Lite (64-bit), for the Pi 4 and newer",
+      "description": "The latest full release. A cheerful, simple desktop on Raspberry Pi OS Lite (64-bit), for the Pi 4 and newer",
       "icon": "https://mbgroen.github.io/LycheeDesktop/imager.svg",
       "website": "https://github.com/mbgroen/LycheeDesktop",
       "url": "https://github.com/mbgroen/LycheeDesktop/releases/download/v3.19.0/lychee-desktop-3.19.0-20261231-arm64.img.zst",
@@ -34,6 +34,24 @@
       "extract_size": 7846174720,
       "extract_sha256": "8dac892f46f354b86112c89d54e3c64a3cb9e653ed124bdd56210689a42cd326",
       "image_download_size": 1543683112,
+      "init_format": "cloudinit-rpi",
+      "devices": [
+        "pi5-64bit",
+        "pi4-64bit"
+      ],
+      "architecture": "armv8",
+      "capabilities": []
+    },
+    {
+      "name": "Lychee Desktop 3.38.0 (beta)",
+      "description": "To try what is new; not everything is tested yet. A cheerful, simple desktop on Raspberry Pi OS Lite (64-bit), for the Pi 4 and newer",
+      "icon": "https://mbgroen.github.io/LycheeDesktop/imager.svg",
+      "website": "https://github.com/mbgroen/LycheeDesktop",
+      "url": "https://github.com/mbgroen/LycheeDesktop/releases/download/v3.38.0/lychee-desktop-3.38.0-20270101-arm64.img.zst",
+      "release_date": "2027-01-01",
+      "extract_size": 8067571712,
+      "extract_sha256": "58633a3d78b06182582cf0a108d886305884ba7d5ae28f5f6fb4d750bf93d6fc",
+      "image_download_size": 1601888008,
       "init_format": "cloudinit-rpi",
       "devices": [
         "pi5-64bit",
