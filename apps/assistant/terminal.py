@@ -521,7 +521,7 @@ class PitCrew(Desktop):
     May #exactly { height: auto; max-height: 14; background: $surface; margin: 1 0; padding: 0 1; scrollbar-size-vertical: 1; }
     May.early .answer { opacity: 50%; }
     Page { align: center middle; }
-    .page { width: 76; max-width: 96%; height: auto; max-height: 90%; background: $surface; border: round $accent; padding: 1 2; }
+    .page { width: 76; max-width: 96%; height: auto; max-height: 100%; background: $surface; border: round $accent; padding: 1 2; }
     .page .head { text-style: bold; margin-bottom: 1; }
     .page .about, .page .hint { color: $quiet; margin-bottom: 1; }
     .page .hint { margin: 1 0 0 0; }
@@ -537,7 +537,7 @@ class PitCrew(Desktop):
         Binding("f3", "setup", _("Settings")),
         Binding("f4", "extensions", _("Extensions")),
         Binding("f5", "whole", show=False),
-        Binding("f6", "options", _("Options"), priority=True),
+        Binding("f6", "options", show=False, priority=True),      # named in the line at the top: the one at the bottom is full
         Binding("ctrl+o", "file", show=False, priority=True),
         Binding("ctrl+q", "quit", _("Quit"), priority=True),
         Binding("escape", "stop", show=False),
@@ -614,7 +614,7 @@ class PitCrew(Desktop):
         """Something else changed: what it is doing, a question for permission, the choices."""
         crew = self.crew
         internet = {"off": _("Internet off"), "on": _("Internet on")}.get(crew._mine.get("internet"), "")
-        self.query_one("#top").update(Text(" · ".join(x for x in ("Pit Crew", self.model_name(), internet, shown(short(crew._folder))) if x), no_wrap=True, overflow="ellipsis"))
+        self.query_one("#top").update(Text(" · ".join(x for x in ("Pit Crew", self.model_name(), internet, "F6: " + _("Options"), shown(short(crew._folder))) if x), no_wrap=True, overflow="ellipsis"))
         added = ", ".join(shown(f["name"]) for f in crew._files)
         self.box.border_title = escape(_("With your question: %s") % added if added else _("Type your question"))
         ask = crew._asks[0] if crew._asks else None
@@ -799,7 +799,7 @@ class PitCrew(Desktop):
 
     def here_internet(self):
         names = self.internets()
-        self.push_screen(Choose(_("Internet"), list(names.items()), self.crew._mine.get("internet", "extensions"), hint="\n\n".join((
+        self.push_screen(Choose(_("Internet"), list(names.items()), self.crew._mine.get("internet", "extensions"), hint="\n".join((
             names["off"] + ": " + _("Nothing in this conversation can use the internet, extensions neither. An extension with a web address does not take part. Only your questions still go to the provider of the model."),
             names["extensions"] + ": " + _("Pit Crew itself has no internet. An extension has it only where you allowed it."),
             names["on"] + ": " + _("Commands of Pit Crew can use the internet and your home network, and extensions where you allowed it.")
