@@ -215,7 +215,8 @@ Pro to, co se děje při startu:
 
 - spustit na plochu nebo do textu, s obrázkem či textem;
 - **Uchovat protokoly po restartu**, abyste zjistili, proč Pi spadlo;
-- **Spouští se z**: zda Pi nejprve zkouší kartu SD, SSD nebo USB disk;
+- **Nyní spuštěno z**: disk, ze kterého Pi právě běží;
+- **Zkusit nejdřív**: zda Pi nejprve zkouší kartu SD, SSD nebo USB disk;
 - aktualizovat **zavaděč**;
 - rychlejší procesor (jen s dobrým chlazením) a další hardware: zvuková karta, infračervený přijímač nebo modul hodin.
 

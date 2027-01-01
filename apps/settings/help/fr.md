@@ -215,7 +215,8 @@ Pour ce qui se passe au démarrage :
 
 - démarrer sur le bureau ou en mode texte, avec image ou texte ;
 - **Garder les journaux après un redémarrage**, pour comprendre pourquoi le Pi a planté ;
-- **Démarre depuis** : si le Pi essaie d’abord la carte SD, le SSD ou un disque USB ;
+- **Démarré depuis** : le disque sur lequel le Pi fonctionne en ce moment ;
+- **Essayer d’abord** : si le Pi essaie d’abord la carte SD, le SSD ou un disque USB ;
 - mettre à jour le **chargeur d’amorçage** ;
 - un processeur plus rapide (seulement bien refroidi) et du matériel en plus : carte son, récepteur infrarouge ou module horloge.
 

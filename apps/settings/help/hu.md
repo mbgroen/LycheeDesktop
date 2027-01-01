@@ -215,7 +215,8 @@ Ami a Pi indulásakor történik:
 
 - indulás az asztalra vagy szöveges képernyőre, képpel vagy szöveggel;
 - **Naplók megtartása újraindítás után**, hogy kiderüljön, miért omlott össze a Pi;
-- **Indul innen**: a Pi először az SD-kártyát, az SSD-t vagy USB-meghajtót próbálja-e;
+- **Innen indult**: a meghajtó, amelyről a Pi most fut;
+- **Először ezt próbálja**: a Pi először az SD-kártyát, az SSD-t vagy USB-meghajtót próbálja-e;
 - a **rendszerbetöltő**, a Pi saját indítóprogramjának frissítése;
 - gyorsabb processzor (csak jó hűtéssel) és extra hardver, például hangkártya, infravörös vevő vagy óramodul.
 

@@ -215,7 +215,8 @@ Per ciò che succede all'avvio:
 
 - avviare nel desktop o in una schermata di testo, con immagine o testo;
 - **Conserva i registri dopo un riavvio**, per capire perché il Pi si è bloccato;
-- **Si avvia da**: se il Pi prova prima scheda SD, SSD o unità USB;
+- **Avviato da**: l'unità da cui il Pi funziona ora;
+- **Prova prima**: se il Pi prova prima scheda SD, SSD o unità USB;
 - aggiornare il **bootloader**, il programma di avvio del Pi;
 - un processore più veloce (solo con buon raffreddamento) e hardware aggiuntivo come scheda audio, ricevitore a infrarossi o modulo orologio.
 

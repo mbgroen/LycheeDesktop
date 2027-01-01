@@ -215,7 +215,8 @@ Für das, was beim Start des Pi passiert:
 
 - zum Desktop oder in eine Textanzeige starten, mit Bild oder mit Text;
 - **Protokolle nach einem Neustart behalten**, um herauszufinden, warum der Pi abgestürzt ist;
-- **Startet von**: ob der Pi zuerst SD-Karte, SSD oder USB-Laufwerk versucht;
+- **Jetzt gestartet von**: das Laufwerk, von dem der Pi gerade läuft;
+- **Zuerst versuchen**: ob der Pi zuerst SD-Karte, SSD oder USB-Laufwerk versucht;
 - den **Bootloader** aktualisieren, das eigene Startprogramm des Pi;
 - ein schnellerer Prozessor (nur bei guter Kühlung) und zusätzliche Hardware wie Soundkarte, Infrarot-Empfänger oder Uhrenmodul.
 

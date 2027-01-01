@@ -92,17 +92,17 @@ SettingsPage {
 
     // ---- what it starts from --------------------------------------------------
     Setting {
-        title: qsTr("Starts from")
-        hint: !computer.has.bootloader ? "" : fw.loading ? qsTr("Checking…")
-            : fw.orderList && fw.orderList.length ? qsTr("The order it tries: %1.").arg(fw.orderList.join(" → ")) : ""
+        title: qsTr("Started from")     // now; what is chosen for the next start is under Try first
         Value { text: s.runsFrom || s.startedFrom || "—" }
     }
     Setting {
         visible: computer.has.bootloader
         title: qsTr("Try first")
         hint: boot.busy === "order" ? qsTr("Writing the new order to the bootloader… This takes a few seconds.")
+              : fw.loading ? qsTr("Checking…")
               : (fw.pendingList && fw.pendingList.length
-               ? qsTr("From the next restart: %1.").arg(fw.pendingList.join(" → ")) + " " : "")
+               ? qsTr("From the next restart: %1.").arg(fw.pendingList.join(" → ")) + " "
+               : fw.orderList && fw.orderList.length ? qsTr("The order it tries: %1.").arg(fw.orderList.join(" → ")) + " " : "")
               + qsTr("Works from the next restart. When the first one has no system on it, the Pi starts from the next one, so the other drive stays a fallback.")
         Seg {
             width: Math.max(300, implicitWidth)

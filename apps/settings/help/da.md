@@ -215,7 +215,8 @@ Til det, der sker under start:
 
 - start til skrivebordet eller tekst, med billede eller tekst;
 - **Behold loggene efter en genstart**, for at finde ud af, hvorfor Pi'en gik ned;
-- **Starter fra**: om Pi'en først prøver SD-kort, SSD eller USB-drev;
+- **Startet fra**: det drev, som Pi'en kører fra nu;
+- **Prøv først**: om Pi'en først prøver SD-kort, SSD eller USB-drev;
 - opdater **bootloaderen**;
 - hurtigere processor (kun med god køling) og ekstra hardware: lydkort, infrarød modtager eller urmodul.
 

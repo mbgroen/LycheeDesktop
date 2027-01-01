@@ -215,7 +215,8 @@ Dotyczy tego, co dzieje się podczas startu:
 
 - start do pulpitu lub tekstu, z obrazem lub tekstem;
 - **Zachowaj dzienniki po ponownym uruchomieniu**, aby ustalić, dlaczego Pi się zawiesiło;
-- **Startuje z**: czy Pi najpierw próbuje karty SD, SSD czy dysku USB;
+- **Uruchomiono z**: dysk, z którego Pi teraz działa;
+- **Najpierw próbuj**: czy Pi najpierw próbuje karty SD, SSD czy dysku USB;
 - aktualizacja **programu rozruchowego**;
 - szybszy procesor (tylko z dobrym chłodzeniem) i dodatkowy sprzęt: karta dźwiękowa, odbiornik podczerwieni lub moduł zegara.
 
