@@ -89,6 +89,18 @@ Změnili jste heslo? Klikněte na **Nové heslo…**. Odebrání účtu ho odstr
 
 Microsoft (Outlook, Hotmail) tu není: Microsoft chce přihlášení, které Pošta nemá. Tuto poštu čtěte v prohlížeči. Kontakty a soubory účtu se nepoužívají.
 
+## Pošta: nepřečtené zprávy a nastavení
+**Ještě nepřečtená** zpráva má tučné písmo a vpředu barevný proužek. Zpráva se počítá jako přečtená, jakmile ji otevřete. Chcete-li si ji nechat na později, klikněte na ni pravým tlačítkem a zvolte **Označit jako nepřečtené**.
+
+Nastavení je přímo v Poště: klikněte na tlačítko se třemi čárkami a pak na **Předvolby**.
+
+- **Automaticky vybírat další zprávu** je zde vypnuté. Když je zapnuté, Pošta sama otevře nejnovější zprávu a ta se pak počítá jako přečtená.
+- **Zobrazovat náhled konverzace** ukazuje v seznamu první slova každé zprávy.
+- **Sledovat novou poštu při zavřené aplikaci** hlásí novou poštu i při zavřeném okně. Pošta pak běží dál a zabírá trochu paměti.
+- **Účty** ve stejné nabídce obsahují váš podpis a to, kolik staré pošty se stahuje.
+
+**Nezobrazují se ve zprávě obrázky?** Je to záměr: jejich načtením se odesílatel dozví, že zprávu čtete. Pokud mu důvěřujete, klikněte na **Zobrazit**.
+
 ## Přístup zvenčí
 <!-- pages: access -->
 - **SSH** a **VNC**: používejte Pi z jiného počítače, v terminálu nebo s celou plochou.
@@ -146,7 +158,7 @@ Není v seznamu? Zkontrolujte, zda je tiskárna zapnutá a připojená přes USB
 
 ## Výchozí aplikace
 <!-- pages: defaults -->
-Zvolte aplikaci pro weby, poštu, hudbu, video, obrázky a text. V **Jeden typ souboru** vyberete jinou pro konkrétní typ.
+Zvolte aplikaci pro weby, poštu, hudbu, video, obrázky a text. V **Jeden typ souboru** vyberete jinou pro konkrétní typ. Soubory RTF se otevírají v LibreOffice Writer, pokud je nainstalovaný, jinak v aplikaci **Textový editor**.
 
 Níže zvolíte, co se stane po připojení disku: oznámení, otevření v Souborech, nebo nic. Samotné disky najdete v aplikaci **Disky**: otevření, vysunutí, přejmenování a formátování.
 

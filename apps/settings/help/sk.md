@@ -89,6 +89,18 @@ Zmenili ste heslo? Kliknite na **Nové heslo…**. Odstránenie účtu ho zruš�
 
 Microsoft (Outlook, Hotmail) tu nie je: Microsoft chce prihlásenie, ktoré Pošta nemá. Túto poštu čítajte v prehliadači. Kontakty a súbory účtu sa nepoužívajú.
 
+## Pošta: neprečítané správy a nastavenia
+**Ešte neprečítaná** správa má tučné písmo a vpredu farebný prúžok. Správa sa počíta ako prečítaná, keď ju otvoríte. Ak si ju chcete nechať na neskôr, kliknite na ňu pravým tlačidlom a zvoľte **Označiť ako neprečítanú**.
+
+Nastavenia sú priamo v Pošte: kliknite na tlačidlo s tromi čiarkami a potom na **Nastavenia**.
+
+- **Automaticky vybrať ďalšiu správu** je tu vypnuté. Keď je zapnuté, Pošta sama otvorí najnovšiu správu a tá sa potom počíta ako prečítaná.
+- **Zobraziť náhľad rozhovoru** ukazuje v zozname prvé slová každej správy.
+- **Sledovať novú poštu, keď je aplikácia zavretá** hlási novú poštu aj pri zavretom okne. Pošta potom beží ďalej a zaberá trochu pamäte.
+- **Účty** v tej istej ponuke obsahujú váš podpis a to, koľko starej pošty sa sťahuje.
+
+**Nezobrazujú sa v správe obrázky?** Je to zámer: ich načítaním sa odosielateľ dozvie, že správu čítate. Ak mu dôverujete, kliknite na **Zobraziť**.
+
 ## Prístup zvonka
 <!-- pages: access -->
 - **SSH** a **VNC**: používajte toto Pi z iného počítača, cez terminál alebo s celou plochou.
@@ -146,7 +158,7 @@ Nie je v zozname? Skontrolujte, či je zapnutá a pripojená cez USB alebo v tej
 
 ## Predvolené aplikácie
 <!-- pages: defaults -->
-Vyberte, ktorá aplikácia otvára webové stránky, poštu, hudbu, video, obrázky a text. Pod **Jeden typ súboru** zvolíte pre určitý druh súboru inú aplikáciu.
+Vyberte, ktorá aplikácia otvára webové stránky, poštu, hudbu, video, obrázky a text. Pod **Jeden typ súboru** zvolíte pre určitý druh súboru inú aplikáciu. Súbory RTF sa otvárajú v LibreOffice Writer, ak je nainštalovaný, inak v aplikácii **Textový editor**.
 
 Nižšie vyberiete, čo sa stane, **keď pripojíte disk**: upozornenie, otvorenie v Súboroch alebo nič. Samotné disky sú v aplikácii **Disky**: otváranie, vysúvanie, premenovanie a formátovanie.
 

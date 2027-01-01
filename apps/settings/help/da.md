@@ -89,6 +89,18 @@ Skiftet adgangskode? Klik på **Ny adgangskode…**. At fjerne en konto tager de
 
 Microsoft (Outlook, Hotmail) er ikke med: Microsoft kræver et login, som Mail ikke har. Læs den mail i browseren. En kontos kontakter og filer bruges ikke.
 
+## Mail: ulæst mail og indstillinger
+**Ikke læst endnu** er en mail med fede bogstaver og en farvet streg foran. En mail tæller som læst, når du åbner den. Vil du gemme den til senere, så højreklik på den og vælg **Markér som ulæst**.
+
+Indstillingerne er i selve Mail: klik på knappen med de tre streger og derefter på **Indstillinger**.
+
+- **Vælg automatisk næste besked** er slået fra her. Er det slået til, åbner Mail selv den nyeste mail, og den tæller så som læst.
+- **Vis samtaleforudvisning** viser de første ord af hver mail på listen.
+- **Tjek for ny mail når lukket** fortæller også om ny mail, når vinduet er lukket. Mail kører så videre og bruger lidt hukommelse.
+- **Konti**, i samme menu, har din signatur og hvor meget gammel mail der hentes.
+
+**Vises billederne i en mail ikke?** Det er med vilje: når de hentes, kan afsenderen se, at du læser mailen. Klik på **Vis**, hvis du stoler på afsenderen.
+
 ## Adgang udefra
 <!-- pages: access -->
 - **SSH** og **VNC**: brug Pi'en fra en anden computer, i en terminal eller med hele skrivebordet.
@@ -146,7 +158,7 @@ Ikke på listen? Tjek at printeren er tændt og forbundet med USB eller på samm
 
 ## Standardprogrammer
 <!-- pages: defaults -->
-Vælg, hvilket program der åbner websider, mail, musik, video, billeder og tekst. Under **Én filtype** vælger du et andet program til en bestemt type.
+Vælg, hvilket program der åbner websider, mail, musik, video, billeder og tekst. Under **Én filtype** vælger du et andet program til en bestemt type. RTF-filer åbnes i LibreOffice Writer, når det er installeret, og ellers i **Teksteditor**.
 
 Nedenunder vælger du, hvad der sker, når du tilslutter et drev: en meddelelse, åbn det i Filer eller ingenting. Selve drevene finder du i appen **Drev**: åbne, skubbe ud, omdøbe og formatere.
 

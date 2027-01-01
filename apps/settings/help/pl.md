@@ -89,6 +89,18 @@ Zmienione hasło? Kliknij **Nowe hasło…**. Usunięcie konta usuwa je z tego P
 
 Microsoftu (Outlook, Hotmail) nie ma: Microsoft wymaga logowania, którego Poczta nie ma. Czytaj tę pocztę w przeglądarce. Kontakty i pliki konta nie są używane.
 
+## Poczta: nieprzeczytane wiadomości i ustawienia
+**Jeszcze nieprzeczytana** wiadomość ma pogrubione litery i kolorowy pasek z przodu. Wiadomość liczy się jako przeczytana, gdy ją otworzysz. Aby zostawić ją na później, kliknij ją prawym przyciskiem i wybierz **Oznacz jako nieprzeczytane**.
+
+Ustawienia są w samej Poczcie: kliknij przycisk z trzema kreskami, a potem **Preferencje**.
+
+- **Automatyczne wybieranie następnej wiadomości** jest tu wyłączone. Gdy jest włączone, Poczta sama otwiera najnowszą wiadomość i ta liczy się wtedy jako przeczytana.
+- **Podgląd wątku** pokazuje na liście pierwsze słowa każdej wiadomości.
+- **Monitorowanie nowych wiadomości po zamknięciu** powiadamia o nowej poczcie także przy zamkniętym oknie. Poczta działa wtedy dalej i zajmuje trochę pamięci.
+- **Konta** w tym samym menu zawierają Twój podpis i to, ile starej poczty jest pobierane.
+
+**Nie widać obrazów w wiadomości?** To celowe: po ich wczytaniu nadawca wie, że czytasz wiadomość. Kliknij **Wyświetl**, jeśli ufasz nadawcy.
+
 ## Dostęp z zewnątrz
 <!-- pages: access -->
 - **SSH** i **VNC**: używaj tego Pi z innego komputera, w terminalu lub z całym pulpitem.
@@ -146,7 +158,7 @@ Nie ma na liście? Sprawdź, czy drukarka jest włączona i podłączona przez U
 
 ## Domyślne programy
 <!-- pages: defaults -->
-Wybierz program do stron WWW, poczty, muzyki, wideo, obrazów i tekstu. W **Jeden typ pliku** wybierzesz inny program dla wybranego typu.
+Wybierz program do stron WWW, poczty, muzyki, wideo, obrazów i tekstu. W **Jeden typ pliku** wybierzesz inny program dla wybranego typu. Pliki RTF otwierają się w LibreOffice Writer, jeśli jest zainstalowany, a w przeciwnym razie w programie **Edytor tekstu**.
 
 Poniżej wybierasz, co ma się stać po podłączeniu dysku: powiadomienie, otwarcie w Plikach albo nic. Same dyski są w programie **Dyski**: otwieranie, wysuwanie, zmiana nazwy i formatowanie.
 

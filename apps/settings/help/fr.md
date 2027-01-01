@@ -89,6 +89,18 @@ Mot de passe changé ? Cliquez sur **Nouveau mot de passe…**. Supprimer un com
 
 Microsoft (Outlook, Hotmail) n’y est pas : Microsoft exige une connexion que Courriel n’a pas. Lisez ce courrier dans le navigateur. Les contacts et les fichiers d’un compte ne sont pas utilisés.
 
+## Courriel : messages non lus et réglages
+**Pas encore lu** : un message en caractères gras, avec un trait de couleur devant. Un message compte comme lu dès que vous l'ouvrez. Pour le garder pour plus tard, faites un clic droit dessus et choisissez **Marquer comme non Lu**.
+
+Les réglages sont dans Courriel même : cliquez sur le bouton aux trois traits, puis sur **Préférences**.
+
+- **Sélectionner automatiquement le message suivant** est désactivé ici. S'il est activé, Courriel ouvre de lui-même le message le plus récent, qui compte alors comme lu.
+- **Afficher l’aperçu de la conversation** montre les premiers mots de chaque message dans la liste.
+- **Vérifier s’il y a de nouveaux messages après la fermeture** vous prévient aussi quand la fenêtre est fermée. Courriel continue alors de tourner et utilise un peu de mémoire.
+- **Comptes**, dans le même menu, contient votre signature et la quantité d'anciens messages à télécharger.
+
+**Les images d'un message ne s'affichent pas ?** C'est voulu : les charger apprend à l'expéditeur que vous lisez le message. Cliquez sur **Afficher** si vous lui faites confiance.
+
 ## Accès de l’extérieur
 <!-- pages: access -->
 - **SSH** et **VNC** : utiliser ce Pi depuis un autre ordinateur, en terminal ou avec tout le bureau.
@@ -146,7 +158,7 @@ Pas dans la liste ? Vérifiez qu’elle est allumée, en USB ou sur le même r�
 
 ## Applis par défaut
 <!-- pages: defaults -->
-Choisissez quelle appli ouvre pages web, courriel, musique, vidéo, images et texte. Sous **Un type de fichier**, choisissez une autre appli pour un type donné.
+Choisissez quelle appli ouvre pages web, courriel, musique, vidéo, images et texte. Sous **Un type de fichier**, choisissez une autre appli pour un type donné. Les fichiers RTF s'ouvrent dans LibreOffice Writer s'il est installé, sinon dans **Éditeur de texte**.
 
 En dessous, choisissez ce qui se passe quand vous branchez un lecteur : une notification, l'ouvrir dans Fichiers ou rien. Les lecteurs eux-mêmes sont dans l'appli **Lecteurs** : ouvrir, éjecter, renommer et formater.
 

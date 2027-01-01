@@ -9,4 +9,9 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-ins
     qml6-module-qtquick-effects qml6-module-qtquick-layouts
 # On every Lychee: they come with other parts
 RUN apt-get install -y --no-install-recommends libglib2.0-bin desktop-file-utils wlr-randr evolution-data-server && useradd -m -s /bin/bash tester
+# The theme of Raspberry Pi OS, which the app theme of Lychee is built on (only its files; without it: Adwaita)
+ADD --checksum=sha256:9f31eb49729adf946608db46a825f8a542522bb39715db45700d4d66c2ed80d5 http://archive.raspberrypi.com/debian/pool/main/p/pixtrix-theme/pixtrix-theme_0.7_arm64.deb /tmp/theme.deb
+RUN dpkg-deb -x /tmp/theme.deb / && rm /tmp/theme.deb
+# The icons in the pictures of Mail
+RUN apt-get install -y --no-install-recommends librsvg2-common adwaita-icon-theme
 CMD ["sleep", "infinity"]

@@ -38,9 +38,18 @@
 @define-color labwc_csd_client @BAR@;
 @define-color bar_bg_color @BAR@;
 @define-color bar_fg_color @INK@;
+@define-color success_color @OK@;
+@define-color warning_color @WARN@;
+@define-color error_color @DANGER@;
+@define-color osd_button_color #FFFFFF;
 
 /* ---- Fonts and shapes ---- */
 * { font-family: "Inter", "Nunito Sans", sans-serif; }
+/* Bold: the GTK 3 of Raspberry Pi OS (3.24.49-3+rpt9) leaves out font-weight, so what an app or theme makes bold
+   stays thin. It does listen to the name of a font, and Inter has its bolder letters under a name of their own. */
+headerbar .title, .heading, .caption-heading, .title-1, .title-2, .title-3, .title-4,
+row.conversation-list.unread .participants, row.conversation-list.unread .subject, row.conversation-list .count-badge,
+.geary-headers label.geary-from, .geary-placeholder-pane > .title, label.geary-settings-heading { font-family: "Inter SemiBold", "Inter", "Nunito Sans", sans-serif; }
 
 button { border-radius: @RADIUSSMALL@px; }
 entry, spinbutton { border-radius: @RADIUSSMALL@px; }
@@ -53,6 +62,19 @@ button.suggested-action, button.default:focus {
     color: #FFFFFF;
 }
 button.suggested-action:hover { background-color: @accent_dark; }
+
+button.suggested-action:backdrop, button.suggested-action:backdrop label { background-image: none; background-color: @accent; color: #FFFFFF; }
+button.suggested-action label:backdrop { background-color: transparent; }
+button.destructive-action:not(.flat), button.destructive-action:not(.flat):backdrop {
+    background-image: none;
+    background-color: @ALARM@;
+    border-color: @ALARM@;
+}
+button.destructive-action:not(.flat) label, button.destructive-action:not(.flat):backdrop label { color: #FFFFFF; }
+button.destructive-action.flat, button.destructive-action.flat:backdrop, button.destructive-action.flat:backdrop label { color: @DANGER@; }
+button.suggested-action:disabled, button.destructive-action:not(.flat):disabled { background-color: @HOVER@; border-color: @BORDER@; }
+button.suggested-action:disabled label, button.destructive-action:not(.flat):disabled label { color: @INSENS@; }
+entry.error selection { background-color: @ALARM@; color: #FFFFFF; }
 
 /* Switches and check boxes in the accent colour */
 switch { border-radius: 14px; }
@@ -79,6 +101,8 @@ treeview.view:selected, treeview.view:selected:focus, iconview:selected, iconvie
     background-color: @selection;
     color: @accent_dark;
 }
+row:selected:backdrop, row.activatable:selected:backdrop, list > row:selected:backdrop { background-image: none; background-color: @theme_unfocused_selected_bg_color; color: @accent_dark; }
+button:backdrop:not(:disabled):not(.suggested-action):not(.destructive-action) { color: @FAINT@; }
 placessidebar row:selected, .sidebar row:selected { background-color: @accent_soft; color: @accent_dark; }
 placessidebar row:selected label, .sidebar row:selected label,
 placessidebar row:selected image, .sidebar row:selected image { color: @accent_dark; }
@@ -92,7 +116,65 @@ menu menuitem:hover, .menu menuitem:hover { background-color: @accent_soft; colo
 menu menuitem:hover label, .menu menuitem:hover label { color: @accent_dark; }
 
 /* Links */
-*:link, button.link { color: @accent_dark; }
+*:link, button.link, *:link:backdrop, button.link:backdrop, button.link:backdrop label { color: @accent_dark; }
+
+/* Quiet lines: a quiet colour that can be read, instead of half see-through */
+.dim-label, .titlebar:not(headerbar) .subtitle, headerbar .subtitle { opacity: 1; color: @MUTED@; }
+.dim-label:backdrop, .titlebar:not(headerbar) .subtitle:backdrop, headerbar .subtitle:backdrop { color: @FAINT@; }
+
+/* ---- Messages ----
+   The bar above a page or a mail (pictures are not loaded, a server does not answer): dark text on a soft colour.
+   The theme underneath puts white on the colour of a selection, which is a soft one here. */
+infobar.info, infobar.info:backdrop, infobar.question, infobar.question:backdrop { background-color: @SOFT@; border-color: @BORDER@; }
+infobar.warning, infobar.warning:backdrop { background-color: @WARNSOFT@; border-color: @BORDER@; }
+infobar.error, infobar.error:backdrop { background-color: @DANGERSOFT@; border-color: @BORDER@; }
+/* Adwaita, where there is no theme of Raspberry Pi OS, colours the box inside */
+infobar.info > revealer > box, infobar.warning > revealer > box, infobar.question > revealer > box, infobar.error > revealer > box,
+infobar.info:backdrop > revealer > box, infobar.warning:backdrop > revealer > box, infobar.question:backdrop > revealer > box, infobar.error:backdrop > revealer > box { background-color: transparent; }
+infobar:backdrop label { color: @FAINT@; }
+infobar.info, infobar.info label, infobar.info:backdrop, infobar.info:backdrop label,
+infobar.question, infobar.question label, infobar.question:backdrop, infobar.question:backdrop label,
+infobar.warning, infobar.warning label, infobar.warning:backdrop, infobar.warning:backdrop label,
+infobar.error, infobar.error label, infobar.error:backdrop, infobar.error:backdrop label { color: @INK@; text-shadow: none; }
+infobar.info button, infobar.question button, infobar.warning button, infobar.error button,
+infobar.info button:backdrop, infobar.question button:backdrop, infobar.warning button:backdrop, infobar.error button:backdrop {
+    background-image: none;
+    background-color: @BASE@;
+    border-color: @BORDER@;
+    box-shadow: none;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+    color: @INK@;
+}
+infobar.info button:hover, infobar.question button:hover, infobar.warning button:hover, infobar.error button:hover,
+infobar.info button:active, infobar.question button:active, infobar.warning button:active, infobar.error button:active,
+infobar.info button:checked, infobar.question button:checked, infobar.warning button:checked, infobar.error button:checked {
+    background-image: none;
+    background-color: @HOVER@;
+    border-color: @BORDER@;
+    box-shadow: none;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+    color: @INK@;
+}
+infobar.info button label, infobar.question button label, infobar.warning button label, infobar.error button label,
+infobar.info button:backdrop label, infobar.question button:backdrop label, infobar.warning button:backdrop label, infobar.error button:backdrop label { color: @INK@; }
+infobar.info button:disabled, infobar.question button:disabled, infobar.warning button:disabled, infobar.error button:disabled,
+infobar.info button:backdrop:disabled, infobar.question button:backdrop:disabled, infobar.warning button:backdrop:disabled, infobar.error button:backdrop:disabled { background-image: none; background-color: @SUBTLE@; border-color: @BORDER@; }
+infobar.info button:disabled label, infobar.question button:disabled label, infobar.warning button:disabled label, infobar.error button:disabled label,
+infobar.info button:backdrop:disabled label, infobar.question button:backdrop:disabled label, infobar.warning button:backdrop:disabled label, infobar.error button:backdrop:disabled label { color: @INSENS@; }
+
+/* A short note over the window (Message sent, Undo), as the notes of our own apps */
+.app-notification, .app-notification.frame, .app-notification:backdrop, .app-notification.frame:backdrop {
+    background-image: none;
+    background-color: @TOAST@;
+    color: #FFFFFF;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+}
+.app-notification label, .app-notification label:backdrop, .app-notification button, .app-notification button:backdrop, .app-notification button:backdrop label { color: #FFFFFF; text-shadow: none; }
+.app-notification button:not(.flat), .app-notification button:not(.flat):backdrop { background-image: none; background-color: alpha(#FFFFFF, 0.08); border-color: alpha(#FFFFFF, 0.5); box-shadow: none; }
+.app-notification button:hover { background-image: none; background-color: alpha(#FFFFFF, 0.18); }
 
 /* Title bars that apps draw themselves (header bars, Chromium) */
 headerbar, .titlebar {
@@ -143,3 +225,17 @@ headerbar:backdrop, .titlebar:backdrop { background-color: @UNFOCUS@; color: @FA
 .nemo-window toolbar button:hover, .nemo-window .toolbar button:hover, .nemo-window .path-bar button:hover { background-color: mix(@WINDOW@, @SOFT@, 0.6); }
 .nemo-window toolbar button:checked, .nemo-window .toolbar button:checked, .nemo-window .path-bar button:checked { background-color: @SOFT@; color: @DARK@; }
 .nemo-window toolbar button:disabled, .nemo-window .toolbar button:disabled { color: @INSENS@; }
+
+/* ---- Mail (Geary) ----
+   The list of mails. What you have not read: a line in the theme colour in front, on a card, its sender in that colour and
+   in bold (see Fonts above). What you have read is quieter. Mail's own style goes before a theme for the same part, so the
+   number gets its colour as a shadow inside it. */
+row.conversation-list label, row.conversation-list label:backdrop,
+row.conversation-list:selected label, row.conversation-list:selected label:backdrop, row.conversation-list:selected:backdrop label { color: @INK@; }
+row.conversation-list:not(.unread):not(:selected) .participants, row.conversation-list:not(.unread):not(:selected) .subject { color: @MUTED@; }
+row.conversation-list.unread:not(:selected) { background-color: @BASE@; }
+row.conversation-list.unread, row.conversation-list.unread:backdrop { box-shadow: inset 5px 0 @DARK@; }
+row.conversation-list.unread .participants, row.conversation-list.unread .participants:backdrop, row.conversation-list.unread:selected .participants { color: @DARK@; }
+row.conversation-list .count-badge, row.conversation-list .count-badge:backdrop, row.conversation-list:selected .count-badge, row.conversation-list:selected:backdrop .count-badge { color: #FFFFFF; }
+row.conversation-list .count-badge { box-shadow: inset 0 0 0 20px @BADGE@; }
+row.conversation-list.unread .count-badge { box-shadow: inset 0 0 0 20px @DEEP@; }

@@ -224,7 +224,7 @@ The keys of a keyboard for brightness, sound, media and flight mode work, and a 
 |---|---|
 | ![Settings: Accessibility](docs/screenshots/settings-accessibility.png) | ![The desktop in high contrast](docs/screenshots/high-contrast.png) |
 
-**Default apps** chooses which app opens web pages, mail, music and so on, or one kind of file, and what happens when you plug in a drive: a notification, opening it in Files, or nothing.
+**Default apps** chooses which app opens web pages, mail, music and so on, or one kind of file, and what happens when you plug in a drive: a notification, opening it in Files, or nothing. Texts open in the text editor, and RTF in LibreOffice Writer when it is installed.
 
 ![Settings: Default apps](docs/screenshots/settings-defaults.png)
 
@@ -254,7 +254,7 @@ The same page shows the temperature, and lets USB devices use more power on a Pi
 |---|---|
 | ![Settings: Access from outside](docs/screenshots/settings-access.png) | ![Settings: the firewall](docs/screenshots/settings-firewall.png) |
 
-**Wi-Fi and network** shows the Pi's address with a QR code and the Wi-Fi networks nearby: click one and type its password. Below them are the networks it knows, in the order it tries them. A proxy server, for a school or company, is there too. **VPN** connects WireGuard or OpenVPN, with the file of your provider or by hand; while one is connected, the top bar shows a shield. **Online accounts** signs you in once for Mail and Calendar, with Google, iCloud, Nextcloud, or any other provider with IMAP or CalDAV. The passwords are in the keyring of the Pi. Mail from Microsoft (Outlook, Hotmail) does not work. **Printers** adds a printer it finds on the network or on USB, and shows its ink. **People and login** has your password and logging in, and adds and removes people; an administrator unlocks it with their own password.
+**Wi-Fi and network** shows the Pi's address with a QR code and the Wi-Fi networks nearby: click one and type its password. Below them are the networks it knows, in the order it tries them. A proxy server, for a school or company, is there too. **VPN** connects WireGuard or OpenVPN, with the file of your provider or by hand; while one is connected, the top bar shows a shield. **Online accounts** signs you in once for Mail and Calendar, with Google, iCloud, Nextcloud, or any other provider with IMAP or CalDAV. In Mail, what you have not read is bold, with a coloured line in front. The passwords are in the keyring of the Pi. Mail from Microsoft (Outlook, Hotmail) does not work. **Printers** adds a printer it finds on the network or on USB, and shows its ink. **People and login** has your password and logging in, and adds and removes people; an administrator unlocks it with their own password.
 
 | Wi-Fi and network | Printers |
 |---|---|

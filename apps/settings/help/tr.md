@@ -89,6 +89,18 @@ Parolanızı mı değiştirdiniz? **Yeni parola…** düğmesine tıklayın. Bir
 
 Microsoft (Outlook, Hotmail) yoktur: Microsoft, Mail'de olmayan bir oturum açma istiyor. O e-postayı tarayıcıda okuyun. Hesabın kişileri ve dosyaları kullanılmaz.
 
+## Mail: okunmamış postalar ve ayarlar
+**Henüz okunmamış** posta kalın harflidir ve önünde renkli bir çizgi vardır. Bir posta, açtığınız anda okunmuş sayılır. Sonraya bırakmak için ona sağ tıklayın ve **Okunmamış olarak imle** seçeneğini seçin.
+
+Ayarlar Mail'in kendisindedir: üç çizgili düğmeye, ardından **Tercihler** öğesine tıklayın.
+
+- **Sonraki iletiyi kendiliğinden seç** burada kapalıdır. Açıksa Mail en yeni postayı kendiliğinden açar ve o posta okunmuş sayılır.
+- **Konuşma ön izlemesini göster** listede her postanın ilk sözcüklerini gösterir.
+- **Kapatıldığında yeni postayı gözetle** pencere kapalıyken de yeni postayı bildirir. Mail o zaman çalışmayı sürdürür ve biraz bellek kullanır.
+- Aynı menüdeki **Hesaplar** bölümünde imzanız ve ne kadar eski postanın indirileceği vardır.
+
+**Bir postadaki resimler görünmüyor mu?** Bu bilerek böyledir: resimler yüklenince gönderen postayı okuduğunuzu öğrenir. Gönderene güveniyorsanız **Göster** düğmesine tıklayın.
+
 ## Dışarıdan erişim
 <!-- pages: access -->
 - **SSH** ve **VNC**: bu Pi'yi başka bir bilgisayardan, uçbirimle veya tüm masaüstüyle kullanın.
@@ -146,7 +158,7 @@ Listede yok mu? Yazıcının açık olduğunu ve USB ile ya da Pi ile aynı ağa
 
 ## Varsayılan uygulamalar
 <!-- pages: defaults -->
-Web sayfalarını, e-postayı, müziği, videoyu, resimleri ve metni hangi uygulamanın açacağını seçin. **Tek dosya türü** altında bir dosya türü için başka uygulama seçebilirsiniz.
+Web sayfalarını, e-postayı, müziği, videoyu, resimleri ve metni hangi uygulamanın açacağını seçin. **Tek dosya türü** altında bir dosya türü için başka uygulama seçebilirsiniz. RTF dosyaları, kuruluysa LibreOffice Writer'da, değilse **Metin düzenleyici** uygulamasında açılır.
 
 Onun altında **Sürücü takınca** ne olacağını seçersiniz: bildirim, Dosyalar'da açma veya hiçbir şey. Sürücülerin kendisi **Sürücüler** uygulamasındadır: açma, çıkarma, yeniden adlandırma ve biçimlendirme.
 

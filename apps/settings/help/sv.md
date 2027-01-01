@@ -89,6 +89,18 @@ Bytt lösenord? Klicka på **Nytt lösenord…**. Att ta bort ett konto tar bort
 
 Microsoft (Outlook, Hotmail) finns inte med: Microsoft kräver en inloggning som E-post inte har. Läs den e-posten i webbläsaren. Ett kontos kontakter och filer används inte.
 
+## E-post: oläst post och inställningar
+**Inte läst än** är ett brev med fet stil och ett färgat streck framför. Ett brev räknas som läst så fort du öppnar det. Vill du spara det till senare, högerklicka på det och välj **Markera som oläst**.
+
+Inställningarna finns i själva E-post: klicka på knappen med de tre strecken och sedan på **Inställningar**.
+
+- **Välj nästa meddelande automatiskt** är av här. När det är på öppnar E-post det nyaste brevet av sig självt, och det räknas då som läst.
+- **Visa förhandsvisning av konversation** visar de första orden i varje brev i listan.
+- **Kontrollera om det finns ny e-post vid avslut** berättar om ny post även när fönstret är stängt. E-post fortsätter då att köra och använder lite minne.
+- **Konton**, i samma meny, har din signatur och hur mycket gammal post som hämtas.
+
+**Visas inte bilderna i ett brev?** Det är med avsikt: när de läses in får avsändaren veta att du läser brevet. Klicka på **Visa** om du litar på avsändaren.
+
 ## Åtkomst utifrån
 <!-- pages: access -->
 - **SSH** och **VNC**: använd Pi:n från en annan dator, i terminal eller med hela skrivbordet.
@@ -146,7 +158,7 @@ Inte i listan? Kontrollera att skrivaren är på och ansluten via USB eller till
 
 ## Standardappar
 <!-- pages: defaults -->
-Välj vilken app som öppnar webbsidor, e-post, musik, video, bilder och text. Under **En filtyp** väljer du en annan app för en viss typ.
+Välj vilken app som öppnar webbsidor, e-post, musik, video, bilder och text. Under **En filtyp** väljer du en annan app för en viss typ. RTF-filer öppnas i LibreOffice Writer om det är installerat, annars i **Textredigerare**.
 
 Därunder väljer du vad som händer när du ansluter en disk: en notis, öppna den i Filer eller ingenting. Själva diskarna finns i appen **Diskar**: öppna, mata ut, byta namn och formatera.
 

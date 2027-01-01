@@ -23,7 +23,8 @@ export there=$1 SIZE=$2 code=$1/code out=$1/out-$2 LYCHEE_DIR=$1/code LYCHEE_TES
 unset DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY DISPLAY XDG_CONFIG_HOME XDG_DATA_HOME
 export HOME=$there/home-$2 XDG_RUNTIME_DIR=$there/run-$2 LYCHEE_COMPUTER=pi5 PATH=$there/bin:$there/bin-$2:$PATH
 mkdir -p $HOME/.config/lychee $out $there/bin-$2; mkdir -m 700 $XDG_RUNTIME_DIR
-printf '#!/bin/sh\necho "$@" >> $HOME/spoken\n' > $there/bin-$2/spd-say; printf '#!/bin/sh\nexec sleep 100\n' > $there/bin-$2/orca; for app in xdg-open nemo; do printf '#!/bin/sh\necho "%s $@" >> $HOME/opened\n' $app > $there/bin-$2/$app; done; chmod +x $there/bin-$2/*
+printf '#!/bin/sh\necho "$@" >> $HOME/spoken\n' > $there/bin-$2/spd-say; printf '#!/bin/sh\nexec sleep 100\n' > $there/bin-$2/orca; for app in xdg-open nemo; do printf '#!/bin/sh\necho "%s $@" >> $HOME/opened\n' $app > $there/bin-$2/$app; done
+printf '#!/bin/sh\n[ "$1" = open ] || exec /usr/bin/gio "$@"\necho "gio $@" >> $HOME/opened\n' > $there/bin-$2/gio; chmod +x $there/bin-$2/*
 mkdir -p "$HOME/Documents/Zebra trip" $HOME/.zebra; touch "$HOME/Documents/Zebra (1) & café.txt" $HOME/.zebra/zebra-hidden.txt
 mkdir -p $HOME/.local/share/applications      # a bare computer or container has no apps of its own
 while read -r id cat name; do printf '[Desktop Entry]\nType=Application\nName=%s\nComment=Pretend app\nCategories=%s;\nExec=true\n' "$name" $cat > $HOME/.local/share/applications/lychee-test-$id.desktop; done <<'APPS'

@@ -89,6 +89,18 @@ Passwort geändert? Klicken Sie auf **Neues Passwort…**. Ein Konto zu entferne
 
 Microsoft (Outlook, Hotmail) ist nicht dabei: Microsoft verlangt eine Anmeldung, die Mail nicht hat. Lesen Sie diese Mail im Browser. Kontakte und Dateien eines Kontos werden nicht verwendet.
 
+## Mail: ungelesene Mails und Einstellungen
+**Noch nicht gelesen** ist eine Mail in fetter Schrift mit einem farbigen Strich davor. Eine Mail gilt als gelesen, sobald Sie sie öffnen. Um sie für später aufzuheben, klicken Sie mit der rechten Maustaste darauf und wählen **Als ungelesen markieren**.
+
+Die Einstellungen sind in Mail selbst: Klicken Sie auf den Knopf mit den drei Strichen und dann auf **Einstellungen**.
+
+- **Automatisch die nächste Nachricht wählen** ist hier aus. Ist es an, öffnet Mail die neueste Mail von selbst, und die gilt dann als gelesen.
+- **Konversationsvorschau anzeigen** zeigt in der Liste die ersten Wörter jeder Mail.
+- **Im geschlossenen Zustand auf neue E-Mails prüfen** meldet neue Mails auch bei geschlossenem Fenster. Mail läuft dann weiter und braucht etwas Speicher.
+- **Konten**, im selben Menü, enthält Ihre Signatur und wie viel alte Mail heruntergeladen wird.
+
+**Werden die Bilder in einer Mail nicht gezeigt?** Das ist Absicht: Beim Laden erfährt der Absender, dass Sie die Mail lesen. Klicken Sie auf **Anzeigen**, wenn Sie dem Absender vertrauen.
+
 ## Zugriff von außen
 <!-- pages: access -->
 - **SSH** und **VNC**: diesen Pi von einem anderen Computer aus benutzen, mit Terminal oder dem ganzen Desktop.
@@ -146,7 +158,7 @@ Nicht in der Liste? Ist der Drucker eingeschaltet und per USB oder im selben Net
 
 ## Standard-Apps
 <!-- pages: defaults -->
-Wählen Sie, welche App Webseiten, Mail, Musik, Video, Bilder und Text öffnet. Unter **Ein Dateityp** wählen Sie für eine Dateiart eine andere App.
+Wählen Sie, welche App Webseiten, Mail, Musik, Video, Bilder und Text öffnet. Unter **Ein Dateityp** wählen Sie für eine Dateiart eine andere App. RTF-Dateien öffnen sich in LibreOffice Writer, wenn es installiert ist, sonst in **Texteditor**.
 
 Darunter wählen Sie, was beim Anschließen eines Laufwerks passiert: eine Benachrichtigung, in „Dateien“ öffnen oder nichts. Die Laufwerke selbst finden Sie in der App **Laufwerke**: öffnen, auswerfen, umbenennen und formatieren.
 

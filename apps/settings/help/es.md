@@ -89,6 +89,18 @@ La contraseña se prueba primero, y solo por una conexión segura. Está en el l
 
 Microsoft (Outlook, Hotmail) no está: Microsoft pide un inicio de sesión que Correo no tiene. Lee ese correo en el navegador. Los contactos y archivos de una cuenta no se usan.
 
+## Correo: mensajes sin leer y ajustes
+**Sin leer** es un mensaje en negrita con una línea de color delante. Un mensaje cuenta como leído en cuanto lo abres. Para dejarlo para luego, haz clic en él con el botón derecho y elige **Marcar como no leído**.
+
+Los ajustes están en el propio Correo: haz clic en el botón de las tres líneas y luego en **Preferencias**.
+
+- **Seleccionar el siguiente mensaje automáticamente** está desactivado aquí. Si está activado, Correo abre solo el mensaje más nuevo, y ese cuenta entonces como leído.
+- **Mostrar la vista previa de la conversación** enseña las primeras palabras de cada mensaje en la lista.
+- **Revisar si hay mensajes nuevos al cerrar** te avisa de correo nuevo también con la ventana cerrada. Correo sigue entonces en marcha y usa algo de memoria.
+- **Cuentas**, en el mismo menú, tiene tu firma y cuánto correo antiguo se descarga.
+
+**¿No se ven las imágenes de un mensaje?** Es a propósito: al cargarlas, el remitente sabe que lees el mensaje. Haz clic en **Mostrar** si confías en el remitente.
+
 ## Acceso desde fuera
 <!-- pages: access -->
 - **SSH** y **VNC**: usar esta Pi desde otro ordenador, con terminal o con todo el escritorio.
@@ -146,7 +158,7 @@ Las impresoras de tu red o por USB se encuentran solas. Haz clic en **Añadir im
 
 ## Apps predeterminadas
 <!-- pages: defaults -->
-Elige qué app abre páginas web, correo, música, vídeo, imágenes y texto. En **Un tipo de archivo** puedes elegir otra app para una clase de archivo.
+Elige qué app abre páginas web, correo, música, vídeo, imágenes y texto. En **Un tipo de archivo** puedes elegir otra app para una clase de archivo. Los archivos RTF se abren en LibreOffice Writer si está instalado, y si no en **Editor de texto**.
 
 Debajo eliges qué pasa al conectar una unidad: una notificación, abrirla en Archivos o nada. Las propias unidades están en la app **Unidades**: abrir, expulsar, cambiar el nombre y formatear.
 

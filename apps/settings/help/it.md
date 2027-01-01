@@ -89,6 +89,18 @@ Password cambiata? Clicca **Nuova password…**. Rimuovere un account lo toglie 
 
 Microsoft (Outlook, Hotmail) non c’è: Microsoft vuole un accesso che Posta non ha. Leggi quella posta nel browser. Contatti e file di un account non vengono usati.
 
+## Posta: messaggi non letti e impostazioni
+**Non ancora letto** è un messaggio in grassetto con una linea colorata davanti. Un messaggio conta come letto appena lo apri. Per tenerlo per dopo, fai clic destro e scegli **Contrassegna come non letto**.
+
+Le impostazioni sono in Posta stessa: fai clic sul pulsante con le tre linee e poi su **Preferenze**.
+
+- **Selezionare automaticamente il messaggio successivo** qui è disattivato. Se è attivo, Posta apre da sola il messaggio più recente, che allora conta come letto.
+- **Visualizzare l'anteprima della conversazione** mostra le prime parole di ogni messaggio nell'elenco.
+- **Controllare la nuova posta dopo la chiusura** avvisa dei nuovi messaggi anche a finestra chiusa. Posta resta allora in funzione e usa un po' di memoria.
+- **Account**, nello stesso menu, contiene la tua firma e quanta posta vecchia viene scaricata.
+
+**Le immagini di un messaggio non si vedono?** È voluto: caricandole, il mittente sa che leggi il messaggio. Fai clic su **Mostra** se ti fidi del mittente.
+
 ## Accesso dall’esterno
 <!-- pages: access -->
 - **SSH** e **VNC**: usare questo Pi da un altro computer, con terminale o con tutto il desktop.
@@ -146,7 +158,7 @@ Non è in elenco? Controlla che sia accesa e collegata via USB o alla stessa ret
 
 ## App predefinite
 <!-- pages: defaults -->
-Scegli quale app apre pagine web, posta, musica, video, immagini e testo. In **Un tipo di file** puoi scegliere un'altra app per un genere di file.
+Scegli quale app apre pagine web, posta, musica, video, immagini e testo. In **Un tipo di file** puoi scegliere un'altra app per un genere di file. I file RTF si aprono in LibreOffice Writer se è installato, altrimenti in **Editor di testo**.
 
 Sotto scegli cosa succede quando colleghi un'unità: una notifica, aprirla in File o niente. Le unità stesse sono nell'app **Unità**: aprire, espellere, rinominare e formattare.
 

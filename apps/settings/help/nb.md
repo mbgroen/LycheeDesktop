@@ -89,6 +89,18 @@ Byttet passord? Klikk på **Nytt passord…**. Å fjerne en konto tar den bort f
 
 Microsoft (Outlook, Hotmail) er ikke med: Microsoft krever en innlogging som E-post ikke har. Les den e-posten i nettleseren. Kontakter og filer fra en konto brukes ikke.
 
+## E-post: ulest e-post og innstillinger
+**Ikke lest ennå** er en e-post med fete bokstaver og en farget strek foran. En e-post regnes som lest når du åpner den. Vil du spare den til senere, høyreklikk på den og velg **Marker som ulest**.
+
+Innstillingene er i selve E-post: klikk på knappen med de tre strekene og deretter på **Innstillinger**.
+
+- **Velg neste melding automatisk** er av her. Når det er på, åpner E-post den nyeste e-posten av seg selv, og den regnes da som lest.
+- **Forhåndsvisning av samtale** viser de første ordene i hver e-post i listen.
+- **Watch for new mail when closed** sier også fra om ny e-post når vinduet er lukket. E-post kjører da videre og bruker litt minne.
+- **Accounts**, i samme meny, har signaturen din og hvor mye gammel e-post som hentes.
+
+**Vises ikke bildene i en e-post?** Det er med vilje: når de lastes inn, får avsenderen vite at du leser e-posten. Klikk på **Show** hvis du stoler på avsenderen.
+
 ## Tilgang utenfra
 <!-- pages: access -->
 - **SSH** og **VNC**: bruk Pi-en fra en annen datamaskin, i en terminal eller med hele skrivebordet.
@@ -146,7 +158,7 @@ Ikke i listen? Sjekk at skriveren er på og koblet med USB eller i samme nettver
 
 ## Standardapper
 <!-- pages: defaults -->
-Velg hvilken app som åpner nettsider, e-post, musikk, video, bilder og tekst. Under **Én filtype** velger du en annen app for én type.
+Velg hvilken app som åpner nettsider, e-post, musikk, video, bilder og tekst. Under **Én filtype** velger du en annen app for én type. RTF-filer åpnes i LibreOffice Writer når det er installert, og ellers i **Tekstredigering**.
 
 Nedenfor velger du hva som skjer når du kobler til en disk: et varsel, åpne den i Filer, eller ingenting. Selve diskene finner du i appen **Disker**: åpne, løse ut, gi nytt navn og formatere.
 

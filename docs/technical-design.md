@@ -170,7 +170,7 @@ A page that exists already is reused (one QML component), not built a second tim
 | Online accounts | Accounts for Mail and Calendar (Google, iCloud, Nextcloud, IMAP and SMTP, CalDAV): adding, a new password, on or off per app, removing | GNOME Settings (its page Online Accounts) |
 | People | *Login*: your password, automatic login, lock after an automatic login; people (standard or administrator), their passwords, groups | rc-gui |
 | About this Pi | The model, the system and the versions, and a button to the updates in Market | — |
-| Default apps | The app for web, mail, music, video, pictures, PDF and text, and for any single file type (`Gio.AppInfo`, kept in `~/.config/mimeapps.list`); what happens when a drive is plugged in | rc-gui (default browser) |
+| Default apps | The app for web, mail, music, video, pictures, PDF and text, and for any single file type (`Gio.AppInfo`, kept in `~/.config/mimeapps.list`; what Lychee chooses before that: §3.5, *Opening files*); what happens when a drive is plugged in | rc-gui (default browser) |
 | Screens | Arrangement, mirroring, the main screen, resolution, scale, rotation; the size without a monitor (VNC); 4K at 60 Hz on a Pi 4 | raindrop, rc-gui |
 | Access from outside | *Remote access*: SSH, VNC, Raspberry Pi Connect; sharing folders with a Mac or PC (I²C, SPI, serial and 1-Wire are in Pi Lab); *Firewall*: one switch, and what stays reachable | rc-gui (our existing pages) |
 | Startup and speed | Desktop or console, splash screen, the light, keeping the logs; what the Pi starts from and the boot order; the bootloader version and its updates; *Performance*: speed profiles, temperature, fan, USB current limit, forgetting changes at restart (overlay file system); extra hardware and rotation while starting | rc-gui, raspi-config (Boot Order, Bootloader Version), `rpi-eeprom-update` |
@@ -440,6 +440,16 @@ We use the apps of Raspberry Pi OS and give them a friendly name and our own ico
 | Mail | Geary |
 | Calendar | GNOME Calendar |
 
+**Mail is Geary.** It stays as it is; Lychee gives it a theme, defaults and help (3.33.0).
+
+- *Defaults:* `session/lychee-mail.gschema.override`, for a session called Lychee only, as with Files below. `autoselect` is off: with it, Mail opens the newest mail by itself, and that one counts as read.
+- *Read and unread:* the part *Mail* of `themes/lychee/gtk-3.0/gtk.css`. Mail's own style goes before that of a theme for the same part and property, so the number in the list gets its colour as a shadow inside it.
+- *Bold:* the GTK 3 of Raspberry Pi OS (3.24.49-3+rpt9; not the one of Debian) leaves out `font-weight` and `font-style` of a style sheet. It does listen to the name of a font, so the theme asks for `Inter SemiBold` where Mail and GTK want bold.
+- *Dark:* Mail uses libhandy, which takes GNOME's own colours when a theme has no `gtk-dark.css`. `lychee-theme` makes that file in dark mode.
+- *High contrast:* there libhandy always takes GNOME's theme. `lychee-theme` then puts `themes/lychee/mail-high-contrast.css` in `~/.config/gtk-3.0/gtk.css` (never over one of your own) with the marks of unread mail, and takes it away again. An open Mail shows them after starting again.
+
+**Opening files** (3.33.0). `session/lychee-mimeapps.list` chooses per kind of file, for this session only: pictures in Photos, packages in Market, texts in the text editor (Geany also says that it opens them), RTF in LibreOffice Writer and, when that is not there, in the text editor. The list names apps in order, and what is not installed is skipped, so installing or removing LibreOffice needs nothing more. `~/.config/mimeapps.list` (Settings → Default apps, or *Open with* in Files) goes before it. The desktop and Compass open files with `gio open` (`openFile` in `shell/Apps.qml`), as Files does: `xdg-open` looks only for exactly this kind of file, and found nothing for a `.md` or a README. `tools/open-with-test.sh` tests it.
+
 **Files is Nemo** (2.0.0; PCManFM before). It has two folders next to each other, tabs, a tree and actions of your own, and as a GTK 3 app it follows the whole theme, also in open windows. Nautilus was not chosen: it keeps its own title bar, takes only the accent and folder colours, and needs a file index.
 
 - *Defaults:* `session/lychee-files.gschema.override`, installed in `/usr/share/glib-2.0/schemas`: no menu bar (Alt shows it), a wider list on the left, *New folder* in the bar, the terminal of the system. The groups end in `:Lychee`, so they only count in a session with that name (`XDG_CURRENT_DESKTOP`), and what someone chooses in Files wins. Nothing is written in anyone's settings.
@@ -467,6 +477,8 @@ Each theme consists of a **QML theme** for the shell and our own apps (`shell/Th
 Goal: in the Lychee session everything is one whole. Window frames, title bars and the buttons to close, minimise and maximise (labwc theme), and the buttons, switches and menus in apps (GTK and Qt) have the same colours and shapes as the shell, and follow the chosen theme.
 
 Apps get the theme through the system settings for the GTK and icon theme (`lychee-gtk`). The icon theme `Lychee` is Adwaita (which apps on Raspberry Pi OS Lite use) with its folders recoloured in soft shades of the accent colour by `lychee-theme`; window title bars have an icon theme of their own, `Lychee-apps`: the icons in `session/labwc/icons` (Files, Terminal, the text editor, Geany, VLC, the archive manager and the task manager: the same as in the Dock and Compass, so change them together with `shell/Apps.qml`) on top of the colourful Raspberry Pi app icons (PiXtrix). `lychee-labwc` makes it. When you switch themes, open apps get the new colours at once.
+
+**Messages and quiet texts in GTK 3 apps.** The themes of Raspberry Pi OS underneath (PiXtrix, PiXonyx) put white letters on the colour of a selection, which is a soft one in Lychee, and make quiet lines half see-through. So `gtk.css` gives bars with messages (`infobar`), notes over a window (`.app-notification`), quiet lines, links, and the main and deleting buttons colours of their own from `themes/design.json`. `tools/gtk-test.sh` draws them in every theme and measures the contrast, with Mail's own style on top.
 
 **The landscape** is one drawing, `shell/Landscape.qml`: a sky, a sun with a soft glow, thin clouds, four rows of hills that fade into the mist and three small trees in the colour of the hills. Kept simple on purpose: nothing dark or large stands in front. The background, the lock screen, the login screen, Setup and the small pictures of the themes in Settings all use it (the apps import it from `shell/`), so it uses only plain gradients: the lock screen is drawn in software. The colours come from the theme (see below).
 
