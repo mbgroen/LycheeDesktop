@@ -11,4 +11,4 @@ rsync -az -e "ssh ${SSH_OPTS[*]}" "$TOOLS_DIR/market-safe" "$PI:$there/"
 scp -q "${SSH_OPTS[@]}" "$TOOLS_DIR/market-test.py" "$PI:$there/"
 pi "export HOME=$there/home XDG_RUNTIME_DIR=$there/rt LYCHEE_TEST=1 PATH=$there/market-safe/bin:\$PATH QT_QPA_PLATFORM=offscreen LANG=en_GB.UTF-8 LANGUAGE=en
     mkdir -p \$HOME \$XDG_RUNTIME_DIR; chmod 700 \$XDG_RUNTIME_DIR; unset DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY DISPLAY
-    timeout 90 env PYTHONPATH=$there/market-safe dbus-run-session -- python3 -B $there/market-test.py $there </dev/null 2>&1 | grep -v Spi"
+    timeout 90 env PYTHONPATH=$there/market-safe dbus-run-session -- python3 -B $there/market-test.py $there </dev/null 2>&1 | grep -v Spi; exit \${PIPESTATUS[0]}"

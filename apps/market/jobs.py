@@ -36,6 +36,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))
 
+import flathub   # noqa: E402
 from hardware import computer    # noqa: E402
 from languages import _          # noqa: E402
 from people import INSTALLER, guarded   # noqa: E402
@@ -160,8 +161,12 @@ def helper(args, tell):
     """Runs a root helper to its end and passes on its progress: (did it work, what it said about that)."""
     if sudo() != "sudo":
         return False, "a test never changes the software of the computer it runs on"
+    return follow(["sudo", "-n", str(HELPERS / args[0]), *args[1:]], tell)
+
+
+def follow(command, tell):
     try:
-        proc = subprocess.Popen(["sudo", "-n", str(HELPERS / args[0]), *args[1:]], stdin=subprocess.DEVNULL,
+        proc = subprocess.Popen(command, stdin=subprocess.DEVNULL,
                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, errors="replace")
     except OSError as e:
         return False, str(e)
@@ -226,7 +231,42 @@ class Refresh(Packages):
         return helper(["lychee-packages", "refresh"], tell)
 
 
-KINDS = {"apt": Packages, "refresh": Refresh}
+class Flathub:
+    """Apps from Flathub, for you alone, with flathub.py: no root and no password. Only Flatpak itself is a
+    package, which comes with the first one. Jobs: install, remove (with "data" and "unused") and upgrade;
+    the package "flatpak:" stands for Flathub itself, to turn it on."""
+    busy = Packages.busy
+
+    @staticmethod
+    def free(job):
+        return flathub.here() or Packages.free(job)
+
+    @staticmethod
+    def program(args, tell):
+        own = os.environ.get("LYCHEE_FLATHUB_PROGRAM") if TEST else None      # a pretend one
+        return follow([*([own] if own else [sys.executable, "-B", str(HERE / "flathub.py")]), *args], tell)
+
+    @classmethod
+    def run(cls, job, tell):
+        app = job["package"].removeprefix(flathub.PREFIX)
+        if job["action"] == "upgrade":
+            return cls.program(["upgrade"], tell)
+        if job["action"] == "remove":
+            return cls.program(["remove", *(f"--{extra}" for extra in ("data", "unused") if job.get(extra)), app], tell)
+        if not flathub.here():
+            ok, err = helper(["lychee-packages", "install", *flathub.PACKAGES], lambda percent, _step: tell(percent // 10, "Flatpak"))
+            if not ok:
+                return ok, err
+        if not flathub.chosen() or not app:
+            tell(10, _("Getting the newest list of software…"))
+            ok, err = cls.program(["setup"], lambda *_a: None)
+            if not ok:
+                return ok, err
+            flathub.choose(True)
+        return cls.program(["install", app], tell) if app else (True, "")
+
+
+KINDS = {"apt": Packages, "refresh": Refresh, "flatpak": Flathub}
 
 
 # ---- doing them ----------------------------------------------------------------

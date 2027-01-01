@@ -147,6 +147,7 @@ Item {
             Text {
                 width: parent.width; wrapMode: Text.WordWrap
                 text: qsTr("Every day, in the background. The bootloader is only updated when you choose Update all.")
+                      + (market.updates.some(u => u.package.startsWith("flatpak:")) ? " " + qsTr("The same goes for apps from Flathub.") : "")
                 font.family: "Inter"; font.pixelSize: theme.textSmall; color: win.muted
             }
             Text {

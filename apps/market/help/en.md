@@ -28,6 +28,25 @@ Market first shows what is in it: the name, the version, who made it, and what e
 - On a website, choose the file for **arm64**. A file for **amd64** is for an ordinary PC.
 - Removing it: open it under **Installed**, or choose the file again. A package without a place in the menu is there too, under its own name.
 
+## Apps from Flathub
+<!-- pages: flathub -->
+**Flathub** is a large collection of apps, many straight from their makers and newer than those of Debian. Turn on **Show apps from Flathub** to see them between the other apps, with *Flathub* and their size on the card. As long as you do not, and install none of them, nothing of it is fetched.
+
+- The first app also brings parts that apps from Flathub share, often 1 GB. Market says beforehand how much it is, and whether there is room for it.
+- Open an app to see whether Flathub has checked who made it, and what it may use, such as your files or the internet.
+- The apps are only for you, not for other people on this Pi, and need no password.
+- When you remove one, its settings stay, unless you choose otherwise. Shared parts that no other app needs can go too.
+
+## 3D printing with OrcaSlicer
+**OrcaSlicer** turns a 3D model into a file that your printer understands. It is among the recommended apps and comes from Flathub.
+
+1. The first time, it asks something about SSL certificates: choose **Yes**. Then choose your region, your printer (for example *Bambu Lab P2S*) and your filament. You do not need the *Bambu Network plug-in*.
+2. Double-click an STL, 3MF or STEP file in Files, and click **Slice plate**.
+3. Click the arrow next to **Print plate**, choose **Export plate sliced file** and click the button. Save the file on a USB stick. Put it in the printer and choose the file on the printer's screen.
+
+- A printer of Bambu Lab reads a stick with FAT32 or exFAT. The app Drives can format a stick that way.
+- Sending straight from a Pi to a printer of Bambu Lab is not possible: Bambu Lab wants that to go through Bambu Connect, which does not exist for Linux yet (January 2027). Use the stick, or open the file on a computer with Bambu Studio.
+
 ## Updates
 <!-- pages: updates -->
 Everything that can be updated is here in one place: your apps, the system, Lychee Desktop and the **bootloader** (the Pi's own start program).

@@ -45,6 +45,10 @@ export QT_QPA_PLATFORMTHEME=qt5ct
 # (there is no GNOME portal here that would pass it on)
 export ADW_DISABLE_PORTAL=1
 
+# Apps from Flathub (Market) are in the menu like the others, also when the first one comes in this session
+flathub="${XDG_DATA_HOME:-$HOME/.local/share}/flatpak/exports/share"
+export XDG_DATA_DIRS="$flathub:/var/lib/flatpak/exports/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+
 export DESKTOP_SESSION=lychee
 export XDG_CURRENT_DESKTOP=Lychee:labwc:wlroots
 export XDG_SESSION_DESKTOP=lychee

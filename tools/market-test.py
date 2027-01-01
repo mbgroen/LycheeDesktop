@@ -141,7 +141,7 @@ def steps(shop, window):
     # our own apps, which can be removed and come back (this Pi may not know their packages yet)
     known = {a["package"] for a in shop._apps}
     shop._take([a for a in shop._apps] + [a for a in market.own_apps() if a["package"] not in known],
-               [{"package": p} for p in shop._picks])
+               [p for p in PICKS if p["package"] in shop._picks])
     window.setProperty("open", "")
     window.setProperty("page", "lychee")
     QGuiApplication.processEvents()
@@ -157,7 +157,7 @@ def steps(shop, window):
     QGuiApplication.processEvents()
     check("an installed one can be removed", named("Remove") is not None)
     asked = []
-    market.jobs.add = lambda **job: asked.append((job["action"], job["package"], job["tidy"]))
+    market.jobs.add = lambda **job: asked.append((job["action"], job["package"], job.get("tidy", False)))
     change(shop, "remove", "lychee-photos")
     change(shop, "remove", "vlc")
     check("with what is only there for it", asked, [("remove", "lychee-photos", True), ("remove", "vlc", False)])

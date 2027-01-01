@@ -25,6 +25,7 @@ Item {
     function act() {
         if (waits) market.cancel(pkg);
         else if (state_ === "open") market.open(pkg);
+        else if (market.tellsFirst(pkg)) win.open = pkg;      // it takes much more than it says here
         else market.install(pkg);
     }
 

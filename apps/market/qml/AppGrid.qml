@@ -24,7 +24,7 @@ GridView {
     Basic.ScrollBar.vertical: ScrollLine { flick: grid; gap: 4 }
     header: Item {
         width: grid.width
-        height: week.active && week.item ? week.item.height : line.active && line.item ? line.item.height : 0
+        height: week.active && week.item ? week.item.height : flathub.active && flathub.item ? flathub.item.height : line.active && line.item ? line.item.height : 0
         onHeightChanged: if (grid.atTop) Qt.callLater(grid.positionViewAtBeginning)     // the queue came or grew: in sight
         Loader {
             id: line
@@ -38,6 +38,13 @@ GridView {
             width: parent.width
             active: win.page === "picks" && win.query.trim() === ""
             sourceComponent: WeekCard { width: week.width }
+        }
+        Loader {
+            id: flathub
+            x: 5
+            width: parent.width - 10
+            active: win.page === "flathub" && win.query.trim() === ""
+            sourceComponent: FlathubCard { width: flathub.width }
         }
     }
     onRowsChanged: Qt.callLater(positionViewAtBeginning)
@@ -90,11 +97,11 @@ GridView {
                     lineHeight: 1.1
                 }
             }
-            Text {      // under Installed: where it came from
+            Text {      // under Installed: where it came from; elsewhere: from Flathub, and how large
                 anchors { left: logo.right; leftMargin: 12; right: button.left; rightMargin: 8; verticalCenter: button.verticalCenter }
-                visible: win.page === "installed" && text !== ""
+                visible: text !== ""
                 elide: Text.ElideRight
-                text: { win.tick; return market.source(cell.modelData.package) }
+                text: { win.tick; return win.page === "installed" ? market.source(cell.modelData.package) : cell.modelData.note }
                 font.family: "Inter"; font.pixelSize: theme.textSmall; font.weight: Font.DemiBold; color: win.muted
             }
             InstallButton {
@@ -109,7 +116,7 @@ GridView {
 
     Text {
         anchors.centerIn: parent
-        visible: grid.count === 0 && !(win.page === "installed" && market.queue.length > 0)
+        visible: grid.count === 0 && !(win.page === "flathub" && win.query.trim() === "") && !(win.page === "installed" && market.queue.length > 0)
         width: parent.width - 80
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.WordWrap

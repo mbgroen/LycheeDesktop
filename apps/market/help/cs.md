@@ -28,6 +28,25 @@ Obchod nejdřív ukáže, co v něm je: název, verzi, autora a co dalšího se 
 - Na webu vyberte soubor pro **arm64**. Soubor pro **amd64** je pro běžné PC.
 - Odebrání: otevřete ho v části **Nainstalované**, nebo vyberte soubor znovu. Balíček, který není v nabídce, je tam také, pod svým vlastním názvem.
 
+## Aplikace z Flathubu
+<!-- pages: flathub -->
+**Flathub** je velká sbírka aplikací, mnohé jsou přímo od výrobců a novější než ty z Debianu. Zapněte **Zobrazit aplikace z Flathubu** a uvidíte je mezi ostatními, s nápisem *Flathub* a velikostí na kartě. Dokud to neuděláte a žádnou nenainstalujete, nic se odtud nestahuje.
+
+- První aplikace přinese i části, které aplikace z Flathubu sdílejí, často 1 GB. Obchod předem řekne, kolik to je a zda je na to místo.
+- Otevřete aplikaci a uvidíte, zda Flathub ověřil, kdo ji vytvořil, a co smí používat, například vaše soubory nebo internet.
+- Aplikace jsou jen pro vás, ne pro ostatní lidi na tomto Pi, a nepotřebují heslo.
+- Když nějakou odeberete, její nastavení zůstane, pokud nezvolíte jinak. Sdílené části, které žádná jiná aplikace nepotřebuje, lze odebrat také.
+
+## 3D tisk s OrcaSlicerem
+**OrcaSlicer** udělá z 3D modelu soubor, kterému vaše tiskárna rozumí. Je mezi doporučenými aplikacemi a pochází z Flathubu. Názvy tlačítek jsou zde anglicky.
+
+1. Poprvé se zeptá na certifikáty SSL: zvolte **Yes**. Pak zvolte oblast, tiskárnu (například *Bambu Lab P2S*) a filament. *Bambu Network plug-in* nepotřebujete.
+2. V Souborech dvakrát klikněte na soubor STL, 3MF nebo STEP a klikněte na **Slice plate**.
+3. Klikněte na šipku vedle **Print plate**, zvolte **Export plate sliced file** a klikněte na tlačítko. Uložte soubor na USB disk. Zasuňte ho do tiskárny a vyberte soubor na její obrazovce.
+
+- Tiskárna Bambu Lab čte USB disk s FAT32 nebo exFAT. Aplikací Disky ho tak můžete naformátovat.
+- Posílat přímo z Pi do tiskárny Bambu Lab nejde: Bambu Lab k tomu vyžaduje Bambu Connect, který pro Linux zatím není (leden 2027). Použijte USB disk, nebo otevřete soubor na počítači s Bambu Studiem.
+
 ## Aktualizace
 <!-- pages: updates -->
 Tady je vše, co lze aktualizovat: vaše aplikace, systém, Lychee Desktop a **zavaděč** (spouštěcí program Pi).

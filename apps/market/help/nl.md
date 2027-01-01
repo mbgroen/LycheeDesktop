@@ -28,6 +28,25 @@ Markt laat eerst zien wat erin zit: de naam, de versie, de maker, en wat er verd
 - Kies op een website het bestand voor **arm64**. Een bestand voor **amd64** is voor een gewone pc.
 - Verwijderen: open het onder **Geïnstalleerd**, of kies het bestand opnieuw. Een pakket dat niet in het menu staat, vind je daar ook, onder zijn eigen naam.
 
+## Apps van Flathub
+<!-- pages: flathub -->
+**Flathub** is een grote verzameling apps, vaak rechtstreeks van de makers en nieuwer dan die van Debian. Zet **Apps van Flathub tonen** aan om ze tussen de andere apps te zien, met *Flathub* en hun grootte op de kaart. Zolang je dat niet doet en er geen app van installeert, wordt er niets van opgehaald.
+
+- De eerste app brengt ook onderdelen mee die apps van Flathub delen, vaak 1 GB. Markt zegt vooraf hoeveel het is en of er ruimte voor is.
+- Open een app om te zien of Flathub heeft gecontroleerd wie hem maakte, en wat hij mag gebruiken, zoals je bestanden of het internet.
+- De apps zijn alleen voor jou, niet voor andere mensen op deze Pi, en vragen geen wachtwoord.
+- Verwijder je er een, dan blijven de instellingen staan, tenzij je anders kiest. Gedeelde onderdelen die geen andere app nodig heeft, kunnen mee weg.
+
+## 3D-printen met OrcaSlicer
+**OrcaSlicer** maakt van een 3D-model een bestand dat je printer begrijpt. Het staat bij de **Aanraders** en komt van Flathub. De namen van de knoppen staan hier in het Engels.
+
+1. De eerste keer vraagt het iets over SSL-certificaten: kies **Yes**. Kies daarna je regio, je printer (bijvoorbeeld *Bambu Lab P2S*) en je filament. De *Bambu Network plug-in* heb je niet nodig.
+2. Dubbelklik in Bestanden op een STL-, 3MF- of STEP-bestand en klik op **Slice plate**.
+3. Klik op het pijltje naast **Print plate**, kies **Export plate sliced file** en klik op de knop. Bewaar het bestand op een USB-stick. Steek die in de printer en kies het bestand op het scherm van de printer.
+
+- Een printer van Bambu Lab leest een stick met FAT32 of exFAT. Met de app Schijven kun je een stick zo formatteren.
+- Rechtstreeks van een Pi naar een printer van Bambu Lab sturen kan niet: Bambu Lab wil dat dit via Bambu Connect gaat, en dat is er nog niet voor Linux (januari 2027). Gebruik de stick, of open het bestand op een computer met Bambu Studio.
+
 ## Updates
 <!-- pages: updates -->
 Alles wat bijgewerkt kan worden staat hier bij elkaar: je apps, het systeem, Lychee Desktop en de **bootloader** (het eigen startprogramma van de Pi).

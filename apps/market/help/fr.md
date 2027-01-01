@@ -28,6 +28,25 @@ La Boutique montre d’abord ce qu’il contient : le nom, la version, l’auteu
 - Sur un site web, choisissez le fichier pour **arm64**. Un fichier pour **amd64** est destiné à un PC ordinaire.
 - Pour le supprimer : ouvrez-le sous **Installées**, ou choisissez à nouveau le fichier. Un paquet absent du menu s’y trouve aussi, sous son propre nom.
 
+## Applis de Flathub
+<!-- pages: flathub -->
+**Flathub** est une grande collection d’applis, dont beaucoup viennent directement de leur éditeur et sont plus récentes que celles de Debian. Activez **Montrer les applis de Flathub** pour les voir parmi les autres, avec *Flathub* et leur taille sur la carte. Tant que vous ne le faites pas et n’en installez aucune, rien n’en est téléchargé.
+
+- La première appli apporte aussi des éléments que les applis de Flathub partagent, souvent 1 Go. La Boutique dit d’avance combien et s’il y a la place.
+- Ouvrez une appli pour voir si Flathub a vérifié qui l’a faite, et ce qu’elle peut utiliser, comme vos fichiers ou Internet.
+- Ces applis sont seulement pour vous, pas pour les autres personnes de ce Pi, et ne demandent pas de mot de passe.
+- Quand vous en supprimez une, ses réglages restent, sauf si vous en décidez autrement. Les éléments partagés dont aucune autre appli n’a besoin peuvent partir aussi.
+
+## Imprimer en 3D avec OrcaSlicer
+**OrcaSlicer** fait d’un modèle 3D un fichier que votre imprimante comprend. Il est parmi les applis recommandées et vient de Flathub. Les noms des boutons sont donnés ici en anglais.
+
+1. La première fois, il pose une question sur des certificats SSL : choisissez **Yes**. Choisissez ensuite votre région, votre imprimante (par exemple *Bambu Lab P2S*) et votre filament. Vous n’avez pas besoin du *Bambu Network plug-in*.
+2. Dans Fichiers, double-cliquez sur un fichier STL, 3MF ou STEP, puis cliquez sur **Slice plate**.
+3. Cliquez sur la flèche à côté de **Print plate**, choisissez **Export plate sliced file** et cliquez sur le bouton. Enregistrez le fichier sur une clé USB. Branchez-la à l’imprimante et choisissez le fichier sur son écran.
+
+- Une imprimante de Bambu Lab lit une clé en FAT32 ou exFAT. L’appli Lecteurs peut formater une clé ainsi.
+- Envoyer directement d’un Pi à une imprimante de Bambu Lab n’est pas possible : Bambu Lab exige pour cela Bambu Connect, qui n’existe pas encore pour Linux (janvier 2027). Utilisez la clé, ou ouvrez le fichier sur un ordinateur avec Bambu Studio.
+
 ## Mises à jour
 <!-- pages: updates -->
 Tout ce qui peut être mis à jour est ici : vos applis, le système, Lychee Desktop et le **chargeur d’amorçage** (le programme de démarrage du Pi).

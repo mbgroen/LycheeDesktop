@@ -327,10 +327,39 @@ def make_app(name, desktop_id, icon):
     return app
 
 
-def load_window(app, qml, context):
+def keep_pictures(engine, folder):
+    """Keeps the pictures that the window gets from the internet in this folder, also to show them without
+    the internet (at most 50 MB)."""
+    from PySide6.QtNetwork import QNetworkAccessManager, QNetworkDiskCache, QNetworkRequest
+    from PySide6.QtQml import QQmlNetworkAccessManagerFactory
+
+    class Manager(QNetworkAccessManager):
+        def createRequest(self, operation, request, data=None):
+            request = QNetworkRequest(request)
+            request.setAttribute(QNetworkRequest.Attribute.CacheLoadControlAttribute, QNetworkRequest.CacheLoadControl.PreferCache)
+            return super().createRequest(operation, request, data)
+
+    class Factory(QQmlNetworkAccessManagerFactory):
+        def create(self, parent):
+            manager = Manager(parent)
+            cache = QNetworkDiskCache(manager)
+            cache.setCacheDirectory(str(folder))
+            cache.setMaximumCacheSize(50_000_000)
+            manager.setCache(cache)
+            kept.append(manager)
+            return manager
+
+    kept = []
+    engine._pictures = Factory(), kept
+    engine.setNetworkAccessManagerFactory(engine._pictures[0])
+
+
+def load_window(app, qml, context, pictures=None):
     """Loads the QML window with these objects in its context. Returns the engine,
-    or None when the window could not be made."""
+    or None when the window could not be made. pictures: see keep_pictures."""
     engine = QQmlApplicationEngine(app)
+    if pictures:
+        keep_pictures(engine, pictures)
     context = {"appHelp": Help(), **context}
     engine._context = context   # keeps the Python objects alive as long as the window
     for key, value in context.items():
