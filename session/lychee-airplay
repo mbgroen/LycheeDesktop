@@ -23,7 +23,8 @@ PipeWire, and lets a speaker that was made ready without that start begin again 
 
 A speaker that shows what plays gets the title and artist: PipeWire then plays to a relay here,
 which adds them (lychee_airplay_titles.py). Those speakers are known before PipeWire starts; for one
-that turns up later, PipeWire starts again as soon as no AirPlay speaker plays.
+that turns up later, PipeWire starts again, which takes every AirPlay speaker away for a moment. So only when
+nothing has played on them for a while: choosing another speaker, or a station that loads, is silent too.
 
 PipeWire knows no volume for a speaker that never got one: every slider then says 100%, and at the first
 sound it really sends the speaker that maximum. Such a speaker gets a calm volume here, and the volume
@@ -54,6 +55,7 @@ BASE = HERE / "pipewire-airplay.conf"
 PASSWORDS = Path.home() / ".config" / "lychee" / "airplay-passwords"
 RUNTIME = Path(os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}")
 CONF = RUNTIME / "lychee-airplay.conf"
+QUIET = 30          # seconds without sound before PipeWire may start again for a new speaker
 HOST = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.-]*$")    # a speaker's .local name
 # Macs, Apple TVs and HomePods (the model they announce, "am="): they only let in
 # AirPlay 2 with a pairing PipeWire cannot do, and answer 403. Other AirPlay
@@ -204,6 +206,8 @@ class Volumes:
         self.nodes = {}         # name of the output → (its number, its volumes)
         self.given = set()      # numbers of the outputs that got their volume
         self.child = self.saving = None
+        self.running = set()    # numbers of the outputs that play now
+        self.played = None      # when one of them played last
         try:
             data = json.loads(self.FILE.read_text())
             self.levels = {h: min(1.0, max(0.0, float(v))) for h, v in data.items()}
@@ -222,6 +226,7 @@ class Volumes:
             except OSError:
                 pass
             self.nodes, self.given = {}, set()
+            self.now_plays(self.running, False)
             time.sleep(3)
 
     def read(self, lines):
@@ -244,16 +249,28 @@ class Volumes:
         if not info:            # it went away
             self.nodes = {n: v for n, v in self.nodes.items() if v[0] != number}
             self.given.discard(number)
+            self.now_plays({number}, False)
         elif name.startswith("raop_sink.") and str(props.get("lychee.airplay", "")) != "2":
             volumes = next((p["channelVolumes"] for p in (info.get("params") or {}).get("Props", [])
                             if "channelVolumes" in p), [])
             self.nodes = {**self.nodes, name: (number, volumes)}
+            self.now_plays({number}, info.get("state") == "running")
             if volumes:
                 self.keep(self.host(name), round((sum(volumes) / len(volumes)) ** (1 / 3), 3))
             elif number not in self.given:
                 self.given.add(number)
                 self.begin(name, number)
                 threading.Timer(self.AGAIN, self.begin, (name, number)).start()
+
+    def now_plays(self, numbers, yes):
+        before = self.running
+        self.running = before | numbers if yes else before - numbers
+        if before or self.running:
+            self.played = time.monotonic()
+
+    def quiet(self, seconds):
+        """Has nothing played on an AirPlay speaker for so long? Also when nothing ever did."""
+        return not self.running and (self.played is None or time.monotonic() - self.played > seconds)
 
     @staticmethod
     def host(name):
@@ -356,12 +373,13 @@ def main():
                                  env={**os.environ, "PIPEWIRE_DEBUG": "1,mod.raop-sink:3", "PIPEWIRE_LOG_COLOR": "false"})
         Starts(child.stderr, titles.behind if titles else lambda _port: None)
         # Start again when a password is added or changed, when PipeWire stops, or when a speaker
-        # that shows what plays came or got another address, once nothing plays on any of them
+        # that shows what plays came or got another address, once nothing plays on any of them and no
+        # program says that it plays (Music says so while a station still loads)
         while child.poll() is None and stamp() == seen:
             time.sleep(1)
             if titles and titles.ways() != ways:
                 time.sleep(2)            # more may follow
-                if not plays():
+                if volumes.quiet(QUIET) and not titles.relay.now and not plays():
                     break
         if child.poll() is None:
             child.terminate()

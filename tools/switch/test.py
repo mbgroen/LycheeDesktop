@@ -301,11 +301,11 @@ def automatic():
     check("Anna is back in the same session", (bool(desktop("anna")), sessions("anna")), (True, first))
 
 
-def viewer(who, host="localhost"):
+def viewer(who, host="localhost", more=""):
     """A real VNC viewer (TigerVNC, on an X screen of its own) logs in as someone."""
     ssh("pgrep -x Xvfb >/dev/null || (setsid Xvfb :9 -screen 0 1280x800x24 >/dev/null 2>&1 &); sleep 0.5; "
         f"DISPLAY=:9 VNC_USERNAME={who} VNC_PASSWORD={WORD[who]} setsid xtigervncviewer -SecurityTypes=X509Plain "
-        f"-X509CA=/etc/wayvnc/tls_cert.pem -AlertOnFatalError=0 -ReconnectOnError=0 -FullScreen {host}::5900 >/tmp/viewer.log 2>&1 &")
+        f"-X509CA=/etc/wayvnc/tls_cert.pem -AlertOnFatalError=0 -ReconnectOnError=0 -FullScreen {more} {host}::5900 >/tmp/viewer.log 2>&1 &")
 
 
 def watching():
@@ -333,6 +333,20 @@ def vnc():
     viewer("anna")
     check("Anna watches", until(watching), ["anna"])
     check("and sees her desktop", shows(), ["anna"])
+    # Taken over from a second computer, while the first one stays connected (backlog item 70)
+    as_("anna", "sh -c 'mkdir -p ~/.config/lychee; echo on >~/.config/lychee/airplay'")
+    parts = lambda: [ssh(f"pgrep -u anna -f '{p}'").split() for p in ("session/lychee-airplay", "^wireplumber$|/wireplumber$", "lychee/shell")]
+    before = until(lambda: (lambda p: p if all(p) else None)(parts()))
+    time.sleep(3)
+    before = parts()
+    viewer("anna", more="-Shared=1")
+    check("a second computer: both watch", until(lambda: len(watching()) == 2 and watching()), ["anna", "anna"])
+    time.sleep(3)
+    check("the shell, sound and AirPlay parts go on, each once", (all(before), parts()), (True, before))
+    viewer("anna", more="-Shared=0")
+    check("a third one takes over", bool(until(lambda: len(watching()) == 1)))
+    time.sleep(3)
+    check("they go on then too", (watching(), parts()), (["anna"], before))
     switch("anna")
     time.sleep(3)
     check("she sees the login screen", (watching(), shows()), (["anna"], ["lightdm"]))

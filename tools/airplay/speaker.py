@@ -84,7 +84,7 @@ def strict():
     does as an R-N602: over AirPlay it does not tell its volume, only over its own control on the network, from
     0 to 161 (AirPlay's full volume is 121), and /out/knob is in those units."""
     volume = 0.0
-    if part == "yamaha":
+    if part.startswith(("yamaha", "switch")):
         units = [40]
 
         class Control(BaseHTTPRequestHandler):
@@ -155,10 +155,10 @@ def strict():
             elif method == "SET_PARAMETER" and body.startswith(b"volume: "):
                 volume = float(body[8:])
                 say("volume", db=volume)
-                if part == "yamaha":
+                if part.startswith(("yamaha", "switch")):
                     units[0] = round(121 * (1 + volume / 30))
             told = b""
-            if method == "GET_PARAMETER" and part != "yamaha" and body == b"volume\r\n":
+            if method == "GET_PARAMETER" and not part.startswith(("yamaha", "switch")) and body == b"volume\r\n":
                 if (knob := Path("/out/knob")).exists():
                     volume = float(knob.read_text())
                     knob.unlink()
@@ -176,9 +176,11 @@ def strict():
 
 
 part, password = sys.argv[1], sys.argv[2:]
-name = "Strict" if part.endswith(("auth", "race", "volume", "stubborn", "yamaha")) else "Speaker"
+name = "Strict" if part.endswith(("auth", "race", "volume", "stubborn", "yamaha", "switch", "switch-late")) else "Speaker"
 if part == "late":
     time.sleep(12)
+while part == "switch-late" and socket.gethostname() == "speaker2" and not Path("/out/announce").exists():
+    time.sleep(0.2)
 with open("/tmp/speaker.conf", "w") as f:
     f.write('general = { name = "%s"; output_backend = "stdout"; ignore_volume_control = "yes"; %s };\n'
             'metadata = { enabled = "%s"; include_cover_art = "no"; };\n'
@@ -187,8 +189,8 @@ with open("/tmp/speaker.conf", "w") as f:
 subprocess.run("rm -rf /run/dbus /run/avahi-daemon /tmp/shairport-sync-metadata; mkdir -p /run/dbus; dbus-daemon --system; avahi-daemon -D >/dev/null 2>&1; "
                "mkfifo /tmp/shairport-sync-metadata", shell=True)
 if name == "Strict":
-    subprocess.Popen(["avahi-publish", "-s", "001122334455@Speaker", "_raop._tcp", "5000", "cn=0,1", "da=true", "et=0,4",
-                      *(["am=WXA-50"] if part == "yamaha" else [] if part.startswith("direct") else ["md=0,2"]), "tp=UDP", "vn=65537", "vs=211.1"])
+    subprocess.Popen(["avahi-publish", "-s", "001122334455@" + socket.gethostname().capitalize(), "_raop._tcp", "5000", "cn=0,1", "da=true", "et=0,4",
+                      *(["am=WXA-50"] if part.startswith(("yamaha", "switch")) else [] if part.startswith("direct") else ["md=0,2"]), "tp=UDP", "vn=65537", "vs=211.1"])
     say("ready")
     strict()
 threading.Thread(target=titles, daemon=True).start()

@@ -26,6 +26,7 @@ import os
 import re
 import socket
 import threading
+import time
 from pathlib import Path
 
 from PySide6.QtCore import QObject, QProcess, QTimer, Property, Signal, Slot
@@ -121,6 +122,8 @@ class Speakers(QObject):
     passwordSaved = Signal(str)               # speaker name
     lost = Signal()          # the speaker that played went away: stop, never move on
 
+    ARRIVES = 6              # seconds that a choice gets to arrive on a busy Pi
+
     def __init__(self):
         super().__init__()
         self._list = []          # [{id, name, airplay}]
@@ -132,6 +135,15 @@ class Speakers(QObject):
         self._answers = {}       # AirPlay node name → ok / refused / password / gone
         self._nodes = {}         # sink id → node name
         self._node = ""          # node name of the chosen speaker
+        self._configured = ""    # node name of the choice, as PipeWire told it last
+        # A choice takes a moment to arrive. Until PipeWire tells it, what it still says about the speaker
+        # before is old news: following that would send the music back to the other room, and here again
+        self._choice = ""        # node name of a choice that is on its way
+        self._before = set()     # what PipeWire may still say meanwhile
+        self._until = 0.0        # and for how long that is believed
+        self._asked = -1         # sink id that wpctl is busy with
+        self._default = QProcess(self)
+        self._default.finished.connect(self._default_set)
         self._held = 0           # refreshes to skip while the slider is moved
         self._dump = QProcess(self)
         self._dump.finished.connect(self._parse)
@@ -182,6 +194,14 @@ class Speakers(QObject):
                               "airplay": props.get("node.name", "").startswith("raop_sink."),
                               "volumes": vol.get("channelVolumes") or [], "mute": bool(vol.get("mute"))})
         sinks.sort(key=lambda s: s["name"].lower())
+        self._configured = chosen
+        if self._choice:
+            busy = self._default.state() != QProcess.NotRunning
+            if time.monotonic() < self._until and (busy or chosen in self._before):
+                chosen = self._choice
+                QTimer.singleShot(400, self.refresh)
+            else:
+                self._choice = ""
         # A hidden (AirPlay 2) speaker that is chosen counts as none: Music then plays nowhere
         cur = next((s for s in sinks if s["node"] == (chosen or fallback)), None)
         self._nodes = {s["id"]: s["node"] for s in sinks}
@@ -288,14 +308,29 @@ class Speakers(QObject):
     # -- changing it -------------------------------------------------------------------
     @Slot(int)
     def choose(self, sink_id):
-        QProcess.startDetached("wpctl", ["set-default", str(sink_id)])
-        self._current = sink_id
         node = self._nodes.get(sink_id, "")
-        self._node = node
+        if not self._choice:
+            self._before = {self._configured}
+        elif self._choice != node:
+            self._before.add(self._choice)
+        self._before.discard(node)
+        self._choice, self._until = node, time.monotonic() + self.ARRIVES
+        self._current, self._node = sink_id, node
+        self._set_default()
         self.changed.emit()
         if node.startswith("raop_sink."):
             self._ask(node, tell=True)     # ask again: its setting may have changed
         QTimer.singleShot(400, self.refresh)
+
+    def _set_default(self):
+        """One at a time, so the last click also arrives last."""
+        if self._default.state() == QProcess.NotRunning:
+            self._asked = self._current
+            self._default.start("wpctl", ["set-default", str(self._asked)])
+
+    def _default_set(self):
+        if self._choice and self._current != self._asked:
+            self._set_default()
 
     @Slot(float)
     def setVolume(self, v):
