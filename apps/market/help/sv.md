@@ -10,6 +10,8 @@ Klicka på en app för att läsa mer och sedan på **Installera**. **Öppna** st
 
 Överst bland **Rekommenderade** finns **Veckans app**: en ny varje vecka. Med knappen på ett kort installerar eller öppnar du en app direkt.
 
+Du kan välja nästa app direkt: Butik gör allt en sak i taget. En app som ännu inte är på tur visar **Väntar**; klicka där för att ta ut den igen. Raden längst ned säger vad som pågår och hur många som väntar; ett klick öppnar listan överst under **Installerade**. Du kan stänga Butik: arbetet fortsätter och du får en avisering när allt är klart. Om en inte fungerar fortsätter resten, och orsaken står vid den appen. Borttagning och uppdateringar hamnar också i kön; ett paket från en fil frågar efter ditt lösenord och kan börja när kön är klar.
+
 ## Ta bort en app
 <!-- pages: installed lychee -->
 Under **Installerade** finns apparna du lagt till med Butik, även de från en fil. Öppna en, klicka på **Ta bort** och sedan **Ta verkligen bort?** för att bekräfta. Vid varje app står varifrån den kommer: en programkälla, som Debian eller Raspberry Pi, eller en fil.

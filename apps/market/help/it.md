@@ -10,6 +10,8 @@ Clicca un'app per leggerne, poi **Installa**. **Apri** avvia un'app installata. 
 
 In cima ai **Consigliati** c’è l’**App della settimana**: ogni settimana una diversa. Con il pulsante su una scheda installi o apri subito un’app.
 
+Puoi scegliere subito l’app successiva: il Negozio fa tutto una cosa alla volta. Un’app che deve ancora aspettare il suo turno mostra **In attesa**; fai clic lì per toglierla. La riga in basso dice che cosa è in corso e quante aspettano; un clic apre l’elenco, in cima a **Installate**. Puoi chiudere il Negozio: il lavoro continua e arriva una notifica quando tutto è finito. Se una non riesce, le altre continuano e il motivo è indicato accanto a quell’app. Anche rimozioni e aggiornamenti vanno in coda; un pacchetto da un file chiede la tua password e può iniziare quando la coda è finita.
+
 ## Rimuovere un'app
 <!-- pages: installed lychee -->
 In **Installate** ci sono le app aggiunte con il Negozio, anche quelle da un file. Aprine una, clicca **Rimuovi**, poi **Rimuovere davvero?** per confermare. Ognuna indica da dove viene: una fonte di software, come Debian o Raspberry Pi, o un file.

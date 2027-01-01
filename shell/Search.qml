@@ -118,13 +118,13 @@ Singleton {
               run: () => ShellState.lockRequested() },
             { name: I18n.tr("Log out"), words: Apps.words("log out sign out logout session end"),
               desc: I18n.tr("Closes Lychee Desktop and goes back to the login screen."), glyph: Icons.logout,
-              run: () => Quickshell.execDetached(["labwc", "--exit"]) },
+              run: () => Software.leave("logout") },
             { name: I18n.tr("Restart"), words: Apps.words("restart reboot"),
               desc: I18n.tr("Restarts the Pi."), glyph: Icons.restart,
-              run: () => Seat.others.length ? ShellState.openPower() : Quickshell.execDetached(["systemctl", "reboot"]) },
+              run: () => Seat.others.length ? ShellState.openPower() : Software.leave("reboot") },
             { name: I18n.tr("Shut down"), words: Apps.words("shut down shutdown power off turn off"),
               desc: I18n.tr("Turns the Pi off. Only unplug the power after that."), glyph: Icons.power,
-              run: () => Seat.others.length ? ShellState.openPower() : Quickshell.execDetached(["systemctl", "poweroff"]) }
+              run: () => Seat.others.length ? ShellState.openPower() : Software.leave("poweroff") }
         );
         if (!q) return [];
         return actions

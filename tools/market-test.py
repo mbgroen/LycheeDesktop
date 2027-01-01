@@ -3,10 +3,15 @@ opening only noted, never done. Used on the Pi by tools/market-test.sh:
 
     python3 market-test.py <lychee folder>
 """
+import json
 import subprocess
 import sys
 import types
+from pathlib import Path
 
+import guard  # tools/market-safe
+
+guard.only_pretend()
 code = sys.argv[1]
 sys.path[:0] = [code + "/apps/market", code + "/apps/common"]
 sys.argv = [code + "/apps/market/market.py"]
@@ -17,6 +22,14 @@ from PySide6.QtGui import QAccessible, QGuiApplication, QKeyEvent  # noqa: E402
 
 done, failed = [], []
 market.Market._lists_old = lambda self: False
+# The software catalogue of this test: our picks, so it is the same on every computer
+market.FORGETS = False
+PICKS = json.loads(Path(code, "apps/market/picks.json").read_text())
+market.kept_catalogue = lambda langs: (None, False)
+market.read_catalogue = lambda langs: [{"icon": "", "screenshot": "", "homepage": "", "description": "", "keywords": "", "categories": [],
+                                       "name": p["package"].title(), "summary": "An app", **p, "pick": False} for p in PICKS]
+market.apt_names = lambda: {p["package"] for p in PICKS}
+market.jobs.start = lambda: None        # never the real queue: it would change the software of this Pi
 change = market.Market._change
 market.Market._change = lambda self, action, package: done.append((action, package))
 # Only Market's "open" is noted; subprocess.run goes on working
@@ -144,12 +157,10 @@ def steps(shop, window):
     QGuiApplication.processEvents()
     check("an installed one can be removed", named("Remove") is not None)
     asked = []
-    shop._helper = lambda args, *rest: asked.append(args)
+    market.jobs.add = lambda **job: asked.append((job["action"], job["package"], job["tidy"]))
     change(shop, "remove", "lychee-photos")
-    shop._busy = ""
     change(shop, "remove", "vlc")
-    shop._busy = ""
-    check("with what is only there for it", asked, [["remove", "--tidy", "lychee-photos"], ["remove", "vlc"]])
+    check("with what is only there for it", asked, [("remove", "lychee-photos", True), ("remove", "vlc", False)])
     if was is None:
         del shop._installed["lychee-photos"]
     shop.stateChanged.emit()

@@ -10,6 +10,9 @@ import sys
 import threading
 from pathlib import Path
 
+import guard  # tools/market-safe
+
+guard.only_container()
 sys.path.insert(0, "/market")
 import debfile  # noqa: E402
 import sources  # noqa: E402

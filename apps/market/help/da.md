@@ -10,6 +10,8 @@ Klik på et program for at læse mere, og så på **Installer**. **Åbn** starte
 
 Øverst i **Anbefalede** står **Ugens app**: en ny hver uge. Med knappen på et kort installerer eller åbner du en app med det samme.
 
+Du kan vælge den næste app med det samme: Butik gør det hele, én ting ad gangen. En app, der ikke er nået til endnu, viser **Venter**; klik på det for at tage den ud igen. Linjen nederst siger, hvad der er i gang, og hvor mange der venter; et klik åbner listen øverst under **Installeret**. Du kan lukke Butik: det fortsætter, og du får en meddelelse, når alt er færdigt. Lykkes én ikke, fortsætter resten, og grunden står ved den app. Fjernelse og opdateringer kommer også i køen; en pakke fra en fil beder om din adgangskode og kan begynde, når køen er færdig.
+
 ## Fjern et program
 <!-- pages: installed lychee -->
 Under **Installeret** står de programmer, du har tilføjet med Butik, også dem fra en fil. Åbn et, klik på **Fjern** og så på **Virkelig fjerne?** for at bekræfte. Ved hvert står der, hvor det kommer fra: en softwarekilde som Debian eller Raspberry Pi, eller en fil.

@@ -37,22 +37,26 @@ check("each person once", people.desktops("\n".join([session("anna"), session("a
 done = []
 
 
-def run(answers):
+def run(answers, installing):
     def ask(words, **_):
+        if words[-1] == "busy":     # the queue of Market
+            return subprocess.CompletedProcess(words, 0, stdout=installing + b"\n")
         done.append(" ".join(words[:1] + words[3:] if words[0] == "qs" else words))
         return subprocess.CompletedProcess(words, answers)
     return ask
 
 
 me = pwd.getpwuid(os.getuid()).pw_name
-people.subprocess.Popen = lambda words, **_: done.append(" ".join(words))
-for what, here, shell, wanted in (
-        ("alone: restarts at once", [me], 0, ["systemctl reboot"]),
-        ("someone else is logged in: the desktop asks", [me, "someone-else"], 0, ["qs ipc call power ask"]),
-        ("and when the desktop does not answer: restarts", [me, "someone-else"], 1, ["qs ipc call power ask", "systemctl reboot"])):
+people.subprocess.Popen = lambda words, **_: done.append(" ".join([Path(words[2]).name, *words[3:]]))
+ASK, RESTART = "qs ipc call power ask", "jobs.py then reboot"
+for what, here, shell, installing, wanted in (
+        ("alone: restarts at once", [me], 0, b"", [RESTART]),
+        ("someone else is logged in: the desktop asks", [me, "someone-else"], 0, b"", [ASK]),
+        ("software is being installed: the desktop asks", [me], 0, b"Krita", [ASK]),
+        ("and when the desktop does not answer: restarts", [me, "someone-else"], 1, b"", [ASK, RESTART])):
     done.clear()
     people.logged_in = lambda here=here: here
-    people.subprocess.run = run(shell)
+    people.subprocess.run = run(shell, installing)
     people.restart_pi()
     check(what, done, wanted)
 sys.exit(bad)

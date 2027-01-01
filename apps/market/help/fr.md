@@ -10,6 +10,8 @@ Cliquez sur une appli pour en savoir plus, puis sur **Installer**. **Ouvrir** la
 
 En haut des **Recommandées** se trouve l’**Application de la semaine** : une autre chaque semaine. Le bouton d’une carte installe ou ouvre une appli directement.
 
+Vous pouvez choisir tout de suite l’application suivante : la Boutique fait tout l’un après l’autre. Une application dont ce n’est pas encore le tour indique **En attente** ; cliquez dessus pour la retirer. La ligne en bas dit ce qui est en cours et combien attendent ; un clic ouvre la liste, en haut de **Installées**. Vous pouvez fermer la Boutique : le travail continue et une notification arrive quand tout est terminé. Si l’une échoue, le reste continue et la raison est indiquée près de cette application. Les suppressions et les mises à jour passent aussi par la file ; un paquet venant d’un fichier demande votre mot de passe et peut commencer quand la file est terminée.
+
 ## Supprimer une appli
 <!-- pages: installed lychee -->
 Sous **Installées** se trouvent les applis ajoutées avec la Boutique, y compris celles d’un fichier. Ouvrez-en une, cliquez sur **Supprimer**, puis sur **Vraiment supprimer ?** pour confirmer. Chacune indique d’où elle vient : une source de logiciels, comme Debian ou Raspberry Pi, ou un fichier.

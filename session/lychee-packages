@@ -33,6 +33,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import signal
 import subprocess
 import sys
@@ -45,7 +46,7 @@ INSTALLED_NAME = re.compile(r"^[a-z0-9][a-z0-9+.-]{0,99}(:[a-z0-9]{1,20})?$")
 KEEP = {"lychee-desktop", "lychee-pi"}   # removing these would take the desktop away
 ENV = dict(os.environ, DEBIAN_FRONTEND="noninteractive", LC_ALL="C.UTF-8")
 APT = ["apt-get", "-y", "-q",
-       "-o", "DPkg::Lock::Timeout=120",
+       "-o", "DPkg::Lock::Timeout=900",     # the queue of Market can be busy with something large
        "-o", "Dpkg::Options::=--force-confdef", "-o", "Dpkg::Options::=--force-confold"]
 UPGRADE = ["upgrade", "--with-new-pkgs"]
 TIMER = "lychee-update.timer"
@@ -123,11 +124,22 @@ def would_remove(args):
 
 
 def leftovers(names):
-    """What nobody needs any more once these are removed. Not what was already left over: whoever
-    is at the Pi may still use that."""
-    def unused(args):
-        return {name.split(":")[0] for name in would_remove(args)}
-    return sorted(unused(["remove", "--auto-remove"] + names) - unused(["autoremove"]) - set(names))
+    """What nobody needs any more once these are removed. Not what was already left over, nor what that
+    needs: whoever is at the Pi may still use it. So apt looks with marks in which that was chosen by hand."""
+    before = sorted(would_remove(["autoremove"]))
+    with tempfile.TemporaryDirectory(prefix="lychee-packages-") as folder:
+        marks = os.path.join(folder, "extended_states")
+        try:
+            shutil.copyfile("/var/lib/apt/extended_states", marks)
+        except FileNotFoundError:       # nothing was installed by itself
+            return []
+        with_marks = ["-o", "Dir::State::extended_states=" + marks]
+        if before:
+            out = subprocess.run(["apt-mark"] + with_marks + ["manual"] + before, env=ENV, capture_output=True, text=True)
+            if out.returncode != 0:
+                fail(out.stderr.strip() or "apt-mark failed", 1)
+        gone = would_remove(with_marks + ["remove", "--auto-remove"] + names)
+    return sorted({name.split(":")[0] for name in gone} - set(names))
 
 
 def refresh():

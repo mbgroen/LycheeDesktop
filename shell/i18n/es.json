@@ -294,5 +294,6 @@
   "1 unread mail": [
     "1 correo sin leer",
     "%1 correos sin leer"
-  ]
+  ],
+  "That is finished first. What waits after it is left out.": "Eso se termina primero. Lo que espera después se descarta."
 }

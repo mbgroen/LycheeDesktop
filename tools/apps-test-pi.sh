@@ -88,6 +88,7 @@ before="$(for v in $versions; do dpkg --compare-versions "$v" lt 1.6.0~~ && echo
 download() { (cd "$W" && sim apt-get download "$1=$2" >/dev/null && ls "$W/$1"_"$2"_*.deb); }
 old="$(download lychee-desktop "$published")"
 oldpi="$(download lychee-pi "$published")" || oldpi=""
+oldown="$(for p in $OWN; do download "$p" "$published" || true; done)"    # packages of their own since 3.27.0
 [ -z "$before" ] || beforedeb="$(download lychee-desktop "$before")"
 
 # Changes the state: put <with> in place of the Lychee packages that are there
@@ -117,8 +118,9 @@ PY
 
 # What a new Lychee Desktop needs and is not there yet (Nemo, before 2.0.0-rc.8) comes into the
 # state too, as after a real update
-bring() {
-    new="$(sim apt-get -s install lychee-desktop lychee-pi | awk '$1 == "Inst" && $3 !~ /^\[/ && $2 !~ /^lychee-/ { print $2 }')"
+bring() {   # bring [package…]: what these need, otherwise the new Lychee Desktop with all our own apps
+    [ $# -gt 0 ] || set -- lychee-desktop lychee-pi $OWN
+    new="$(sim apt-get -s install "$@" | awk '$1 == "Inst" && $3 !~ /^\[/ && $2 !~ /^lychee-/ { print $2 }')"
     : > "$S/marks"    # nothing to bring where Nemo is installed
     for p in $new; do
         sim apt-cache show --no-all-versions "$p" | sed '/^Package:/a Status: install ok installed'; echo
@@ -127,6 +129,12 @@ bring() {
     cat "$S/brought" >> "$S/status"; cat "$S/marks" >> "$S/extended"
 }
 
+# Our own apps that an update has to bring: the ones that are there, since one that someone removed
+# stays away; all of them when none is there yet (an update from before 3.27.0)
+expected() {
+    there="$(for p in $OWN; do grep -A2 "^Package: $p$" "$S/status" | grep -q "^Status: install ok installed" && echo "$p"; done)"
+    echo ${there:-$OWN}
+}
 # Every way to update brings lychee-pi and removes nothing
 way() {   # way <from> <what> <apt command…>
     from="$1"; what="$2"; shift 2
@@ -135,7 +143,7 @@ way() {   # way <from> <what> <apt command…>
     elif ! echo "$plan" | grep -q "^Inst lychee-pi "; then no "$from, $what: does not bring lychee-pi"
     elif ! dpkg-query -W nemo >/dev/null 2>&1 && ! echo "$plan" | grep -q "^Inst nemo "; then no "$from, $what: does not bring Files (Nemo)"
     elif ! dpkg-query -W gnome-disk-utility >/dev/null 2>&1 && echo "$plan" | grep -q "^Inst gnome-disk-utility "; then no "$from, $what: brings GNOME Disks along"
-    elif [ "$(for p in $OWN; do echo "$plan" | grep "^Inst $p "; done | wc -l)" != 5 ]; then no "$from, $what: does not bring all our own apps"
+    elif [ -n "$(for p in $(expected); do echo "$plan" | grep -q "^Inst $p " || echo "$p"; done)" ]; then no "$from, $what: does not bring all our own apps"
     elif echo "$plan" | grep -q "^Remv "; then no "$from, $what: removes $(echo "$plan" | sed -n 's/^Remv \([^ ]*\).*/\1/p' | tr '\n' ' ')"
     else ok "$from, $what: brings lychee-pi, Files and our own apps, removes nothing"; fi
 }
@@ -153,7 +161,13 @@ updates() {   # updates <from>
     else ok "$1, apt-get upgrade: Lychee Desktop waits, nothing is lost"; fi
 }
 from_now() { state from-now; updates "this Pi"; }
-from_published() { state from-published; packages "$old" ${oldpi:+"$oldpi"}; updates "$(echo "$published" | cut -d~ -f1)"; }
+from_published() {
+    state from-published
+    # what its own apps need, also when one of them is not on this Pi
+    [ -z "$oldown" ] || bring $(for p in lychee-desktop lychee-pi $OWN; do echo "$p=$published"; done)
+    packages "$old" ${oldpi:+"$oldpi"} $oldown
+    updates "$(echo "$published" | cut -d~ -f1)"
+}
 from_before() {
     [ -n "$before" ] || { ok "(no version from before lychee-pi in the source any more: not tested)"; return; }
     state from-before; packages "$beforedeb"; updates "$(echo "$before" | cut -d~ -f1)"

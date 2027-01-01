@@ -10,6 +10,8 @@ Kattintson egy alkalmazásra, hogy olvasson róla, majd **Telepítés**. A **Meg
 
 Az **Ajánlott** tetején **A hét alkalmazása** látható: minden héten más. A kártya gombja rögtön telepíti vagy megnyitja az alkalmazást.
 
+Rögtön választhatja a következő alkalmazást: a Piactér mindent egymás után végez el. Amelyik még nem került sorra, azon a **Várakozik** felirat áll; kattintson rá, ha ki szeretné venni. Az alsó sor megmondja, mi folyik éppen és hány várakozik; kattintásra megnyílik a lista a **Telepítve** oldal tetején. A Piacteret bezárhatja: a munka folytatódik, és értesítés érkezik, amikor minden elkészült. Ha valamelyik nem sikerül, a többi folytatódik, és az ok az adott alkalmazásnál olvasható. Az eltávolítás és a frissítés is a sorba kerül; a fájlból telepített csomag a jelszavát kéri, és akkor kezdődhet, amikor a sor elkészült.
+
 ## Alkalmazás eltávolítása
 <!-- pages: installed lychee -->
 A **Telepítve** alatt a Piactérrel hozzáadott alkalmazások vannak, a fájlból telepítettek is. Nyisson meg egyet, kattintson az **Eltávolítás** gombra, majd a **Biztosan törli?** gombbal erősítse meg. Mindegyiknél látható, honnan származik: egy szoftverforrásból, például a Debianból vagy a Raspberry Pitől, vagy egy fájlból.

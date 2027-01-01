@@ -10,6 +10,8 @@ Klicken Sie auf eine App, um mehr über sie zu lesen, und dann auf **Installiere
 
 Oben bei **Empfohlen** steht die **App der Woche**: jede Woche eine andere. Mit der Taste auf einer Karte installieren oder öffnen Sie eine App direkt.
 
+Sie können gleich die nächste App wählen: Markt erledigt alles nacheinander. Eine App, die noch nicht an der Reihe ist, zeigt **Wartet**; klicken Sie darauf, um sie wieder herauszunehmen. Die Zeile unten sagt, was gerade läuft und wie viele warten; ein Klick öffnet die Liste oben unter **Installiert**. Sie können Markt schließen: Es geht weiter, und eine Benachrichtigung kommt, wenn alles fertig ist. Klappt etwas nicht, geht der Rest weiter und der Grund steht bei dieser App. Auch Entfernen und Updates kommen in die Warteschlange; ein Paket aus einer Datei fragt nach Ihrem Passwort und kann beginnen, wenn die Warteschlange fertig ist.
+
 ## Eine App entfernen
 <!-- pages: installed lychee -->
 Unter **Installiert** stehen die Apps, die Sie mit Markt hinzugefügt haben, auch die aus einer Datei. Öffnen Sie eine und klicken Sie auf **Entfernen**, dann zur Bestätigung auf **Wirklich entfernen?** Bei jeder steht, woher sie kommt: aus einer Softwarequelle wie Debian oder Raspberry Pi oder aus einer Datei.

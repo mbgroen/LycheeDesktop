@@ -1,0 +1,3 @@
+#!/bin/sh
+# What is installed according to the pretend sudo
+case "$*" in *Status-Status*) cat "$T/installed" ;; *) exit 0 ;; esac

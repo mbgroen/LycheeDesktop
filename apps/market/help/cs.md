@@ -10,6 +10,8 @@ Kliknutím na aplikaci se o ní dozvíte víc, pak dejte **Instalovat**. **Otev�
 
 Nahoře v **Doporučených** je **Aplikace týdne**: každý týden jiná. Tlačítkem na kartě aplikaci nainstalujete nebo otevřete hned.
 
+Hned můžete vybrat další aplikaci: Obchod dělá všechno jedno po druhém. Aplikace, která ještě není na řadě, ukazuje **Čeká**; kliknutím ji zase vyjmete. Řádek dole říká, co právě probíhá a kolik jich čeká; kliknutí otevře seznam nahoře na stránce **Nainstalované**. Obchod můžete zavřít: práce pokračuje, a až bude vše hotové, přijde oznámení. Když se něco nepodaří, zbytek pokračuje a důvod je u dané aplikace. Do fronty jde i odebírání a aktualizace; balíček ze souboru se ptá na vaše heslo a může začít, až bude fronta hotová.
+
 ## Odebrání aplikace
 <!-- pages: installed lychee -->
 V **Nainstalované** jsou aplikace přidané přes Obchod, i ty ze souboru. Otevřete jednu, klikněte na **Odebrat** a potvrďte **Opravdu odebrat?**. U každé je uvedeno, odkud pochází: ze zdroje softwaru, jako je Debian nebo Raspberry Pi, nebo ze souboru.

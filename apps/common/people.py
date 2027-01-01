@@ -1,8 +1,13 @@
-"""Who has a desktop open on this Pi: with Switch person that can be several people at once."""
+"""Who has a desktop open on this Pi: with Switch person that can be several people at once. And restarting
+without harm to them, or to software that is being installed."""
+import json
 import os
 import pwd
 import subprocess
+import sys
 from pathlib import Path
+
+INSTALLER = "Market"        # the name under which the queue of Market keeps the Pi on (apps/market/jobs.py)
 
 
 def desktops(said):
@@ -28,16 +33,29 @@ def logged_in():
         return []
 
 
+def guarded():
+    """Whether someone else is installing software with Market, and so keeps the Pi on."""
+    try:
+        out = subprocess.run(["busctl", "--json=short", "call", "org.freedesktop.login1", "/org/freedesktop/login1",
+                              "org.freedesktop.login1.Manager", "ListInhibitors"], capture_output=True, text=True, timeout=5)
+        return any(who == INSTALLER and mode == "block" and uid != os.getuid()
+                   for _what, who, _why, mode, uid, _pid in json.loads(out.stdout)["data"][0])
+    except (OSError, ValueError, KeyError, IndexError, TypeError, subprocess.TimeoutExpired):
+        return False
+
+
 def restart_pi():
-    """Restarts the Pi. When someone else still has programs open, the window of the power button asks
-    first and names them (shell/PowerDialog.qml)."""
+    """Restarts the Pi. When someone else still has programs open, or software is being installed, the window
+    of the power button asks first and says so (shell/PowerDialog.qml)."""
     me = pwd.getpwuid(os.getuid()).pw_name
-    if [name for name in logged_in() if name != me]:
-        shell = Path(os.environ.get("LYCHEE_DIR") or Path(__file__).resolve().parent.parent.parent) / "shell"
+    code = Path(os.environ.get("LYCHEE_DIR") or Path(__file__).resolve().parent.parent.parent)
+    jobs = [sys.executable, "-B", str(code / "apps/market/jobs.py")]
+    if [name for name in logged_in() if name != me] or subprocess.run([*jobs, "busy"], stdout=subprocess.PIPE).stdout.strip():
+        shell = code / "shell"
         try:
             if subprocess.run(["qs", "-p", str(shell), "ipc", "call", "power", "ask"], timeout=5,
                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
                 return
         except (OSError, subprocess.TimeoutExpired):
             pass
-    subprocess.Popen(["systemctl", "reboot"], start_new_session=True)
+    subprocess.Popen([*jobs, "then", "reboot"], start_new_session=True)     # not in the middle of an installation

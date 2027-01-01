@@ -4,7 +4,8 @@
 It shows the apps of the software catalogue (AppStream, from Debian), the picks
 in picks.json (Raspberry Pi's own apps and favourites) and, under Advanced, every
 package, and it installs a package file (.deb) from a disk (debfile.py).
-Installing and removing goes through the root helper lychee-packages.
+Installing and removing goes into a queue (jobs.py), which goes on when this window closes, and
+through the root helper lychee-packages. What asks for your password (a file, a source) is done here.
 The Updates page is the one place for all updates: apt (Lychee Desktop comes
 that way too) and the Pi's bootloader (through lychee-boot).
 """
@@ -26,12 +27,13 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common"))
 
 from gi.repository import GLib   # noqa: E402
-from PySide6.QtCore import QObject, QProcess, QProcessEnvironment, Property, Signal, Slot  # noqa: E402
+from PySide6.QtCore import QFileSystemWatcher, QObject, QProcess, QProcessEnvironment, Property, Signal, Slot  # noqa: E402
 
 import debfile   # noqa: E402
+import jobs   # noqa: E402
 import sources   # noqa: E402
 from filewindow import FileWindow   # noqa: E402
-from hardware import computer   # noqa: E402
+from jobs import BOOTLOADER_WAITS, bootloader   # noqa: E402
 from lychee_app import (HELPERS, Theme, _, forgets_changes, helper_problem, load_window, make_app, system_languages,   # noqa: E402
                         run_app, run_helper, time_format)
 
@@ -40,7 +42,6 @@ ICONS = Path("/var/lib/swcatalog/icons")
 CACHE = Path.home() / ".cache" / "lychee"
 LISTS = Path("/var/lib/apt/lists")
 REFRESH_AFTER = 24 * 3600   # fetch new lists of software when they are older than this
-BOOTLOADER_WAITS = Path("/run/rpi-eeprom-update-pending")
 AUTO_LAST = Path("/var/lib/lychee/auto-update.json")   # written by the automatic update
 
 # Our groups, from the main categories of freedesktop.org
@@ -159,27 +160,6 @@ def pending_updates():
         if m:
             found.append((m.group(1), m.group(2) or "", m.group(3)))
     return found
-
-
-def bootloader():
-    """The Pi's bootloader: {} when there is nothing to do, else {"from", "to", "waiting"}.
-    "waiting" means it is installed and works from the next restart. No root needed."""
-    if not computer()["bootloader"]:
-        return {}
-    try:
-        out = subprocess.run(["rpi-eeprom-update"], capture_output=True, text=True,
-                             env=dict(os.environ, LC_ALL="C"))
-    except OSError:
-        return {}
-    waiting = BOOTLOADER_WAITS.exists()
-    if out.returncode != 1 and not waiting:     # 1: a newer one is ready
-        return {}
-
-    def date(key):
-        m = re.search(rf"^\s*{key}:.*\((\d+)\)", out.stdout, re.M)
-        return time.strftime("%Y-%m-%d", time.localtime(int(m.group(1)))) if m else ""
-
-    return {"from": date("CURRENT"), "to": date("LATEST"), "waiting": waiting}
 
 
 def newer_kernel(running, installed):
@@ -320,6 +300,7 @@ class Market(QObject):
     changed = Signal()          # the catalogue or what is installed changed
     catalogueChanged = Signal()     # only the catalogue: the lists of apps are made again
     stateChanged = Signal()     # busy, progress
+    queueChanged = Signal()     # which jobs there are, and how each of them stands
     packagesFound = Signal("QVariantList")
     done = Signal(str)
     failed = Signal(str)
@@ -331,6 +312,7 @@ class Market(QObject):
     _own_read = Signal("QVariantList", "QVariantMap", "QVariantMap")
 
     sourcesChanged = Signal()   # the page Software sources
+    sourceDone = Signal()       # a source was changed
     _sources_read = Signal("QVariantList", bool)
     _source_checked = Signal(int, "QVariantMap")
 
@@ -348,12 +330,19 @@ class Market(QObject):
         self._listed = None     # what the lists were made of
         self._version = 0
         self._starts = {}       # package: its menu entry (desktop_file), asked once
-        self._busy = ""         # the package being installed or removed ("" = none)
+        self._busy = ""         # the package being installed or removed ("" = none, "*": updates or a source)
         self._action = ""
         self._progress = 0
         self._step = ""
-        self._refreshing = False
-        self._proc = None
+        self._guard = jobs.Inhibitor()
+        self._turn = None       # held while this window itself changes something (_take_turn)
+        self._watched = None
+        self._queue = jobs.read()
+        self._seen = self._queue["last"] + 1        # jobs from before this window: their news is old
+        self._news = {j["id"] for j in self._queue["jobs"] if j["state"] != "failed"}
+        jobs.FOLDER.mkdir(mode=0o700, parents=True, exist_ok=True)
+        self._watcher = QFileSystemWatcher([str(jobs.FOLDER)], self)
+        self._watcher.directoryChanged.connect(self._look_queue)
         self._updates = []
         self._system = {"bootloader": {}, "restart": False, "auto": False, "last": {}}
         self._checking = False
@@ -374,6 +363,9 @@ class Market(QObject):
         self._own_read.connect(self._take_own)
         self._checked.connect(self._take_updates)
         self.load()
+        self._show_running()
+        if self._active():      # broken off (the power went, or someone stopped it): go on
+            jobs.start()
         if self._lists_old():
             self.refresh()
         if file:
@@ -672,54 +664,187 @@ class Market(QObject):
                                  if "password is required" in err or "not allowed" in err
                                  else _("Updating did not work: %1").replace("%1", err.splitlines()[-1]))
             self.checkUpdates()
+        if jobs.sudo() != "sudo":       # a test
+            return self.checkUpdates()
         run_helper(self, ["lychee-packages", "auto", "on" if on else "off"], finished)
 
     @Slot()
     def upgradeAll(self):
-        if self._busy or self._refreshing:
-            self.failed.emit(_("Wait until the other change is finished."))
-            return
-        self._busy, self._action, self._progress, self._step = "*", "upgrade", 0, ""
-        self.stateChanged.emit()
+        self._add(kind="apt", action="upgrade", package="*", name=_("Updates"), icon=str(HERE / "market.svg"))
 
-        def finished(ok, err):
-            self._busy, self._action, self._progress, self._step = "", "", 0, ""
-            self._installed, self._starts = installed_packages(), {}
-            self.stateChanged.emit()
-            self.changed.emit()
-            self.checkUpdates()
-            if ok:
-                text = _("Everything is up to date.")
-                self.done.emit(text + " " + _("Restart the Pi to finish.") if restart_needed() else text)
-            else:
-                self.failed.emit(_("Updating did not work: %1").replace("%1", err.splitlines()[-1] if err else "?"))
+    # ---- the queue (jobs.py) ---------------------------------------------------
 
-        def then_bootloader(ok, err):
-            # Asked again here: the apt updates can bring a newer bootloader.
-            boot = bootloader() if ok else {}
-            if not boot or boot["waiting"]:
-                finished(ok, err)
-                return
-            self._progress, self._step = 100, _("Bootloader")
-            self.stateChanged.emit()
-            run_helper(self, ["lychee-boot", "firmware", "update"], finished)
-
-        if self._updates:
-            self._helper(["upgrade"], then_bootloader)
-        else:
-            then_bootloader(True, "")
-
-    # ---- installing and removing --------------------------------------------
+    def _busy_name(self):
+        """The name of the app that is busy; the queue knows it also when the apps are not read yet."""
+        job = next((j for j in self._active() if j["state"] == "running" and j["package"] == self._busy), None)
+        return job["name"] if job else self.details(self._busy)["name"]
 
     busy = Property(str, lambda self: self._busy, notify=stateChanged)
+    busyName = Property(str, _busy_name, notify=stateChanged)
     action = Property(str, lambda self: self._action, notify=stateChanged)
     progress = Property(int, lambda self: self._progress, notify=stateChanged)
     step = Property(str, lambda self: self._step, notify=stateChanged)
-    refreshing = Property(bool, lambda self: self._refreshing, notify=stateChanged)
 
-    def _helper(self, args, finished, secret=None, file=None):
-        """Runs lychee-packages. secret: your password, for what has no sudo rule without one ("" when
-        sudo asks for none). file: an open file that the helper reads."""
+    def _active(self):
+        """The jobs that wait or are busy, with the lists of software, which nobody asked for."""
+        return [j for j in self._queue["jobs"] if j["state"] != "failed"]
+
+    def _shown(self):
+        """The queue for the screen: what is busy, what waits and what did not work."""
+        return [{"id": j["id"], "package": j["package"], "name": j["name"], "icon": j["icon"], "action": j["action"],
+                 "state": j["state"], "error": self._problem(j) if j["state"] == "failed" else ""}
+                for j in self._queue["jobs"] if j["kind"] != "refresh"]
+
+    queue = Property("QVariantList", _shown, notify=queueChanged)
+    waiting = Property(int, lambda self: sum(j["state"] == "waiting" for j in self._shown()), notify=queueChanged)
+    queued = Property(bool, lambda self: bool(self._active()), notify=queueChanged)
+    refreshing = Property(bool, lambda self: any(j["kind"] == "refresh" for j in self._active()), notify=queueChanged)
+    # another program is installing software: the queue waits for that
+    hold = Property(bool, lambda self: bool(self._queue["hold"] and self._shown()), notify=queueChanged)
+    leaving = Property(str, lambda self: self._queue["after"], notify=queueChanged)     # "reboot"… after this job
+
+    @Slot(str, result=str)
+    def turn(self, package):
+        """How this package stands in the queue: "waiting", "running", "failed" or ""."""
+        return next((j["state"] for j in reversed(self._shown()) if j["package"] == package), "")
+
+    @Slot(str, result=str)
+    def problem(self, package):
+        """Why the last job of this package did not work, or ""."""
+        return next((j["error"] for j in reversed(self._shown()) if j["package"] == package), "")
+
+    def _problem(self, job):
+        err, name = helper_problem(job["error"]), job["name"]
+        if "a password is required" in err or "not allowed" in err:
+            return _("You are not allowed to install software. Ask the owner of this Pi.")
+        why = err.splitlines()[-1] if err else "?"
+        # apt's own words say a lot here, and nothing that helps
+        if re.search("held broken packages|unmet dependencies|Unable to satisfy dependencies", err):
+            why = _("This package does not fit with the software on this Pi.")
+        if job["action"] == "upgrade":
+            return _("Updating did not work: %1").replace("%1", why)
+        return (_("%1 could not be removed: %2") if job["action"] == "remove"
+                else _("%1 could not be installed: %2")).replace("%1", name).replace("%2", why)
+
+    def _show_running(self):
+        """What the line at the bottom says, unless this window itself is changing something."""
+        if self._turn:
+            return
+        job = next((j for j in self._active() if j["state"] == "running" and j["kind"] != "refresh"), {})
+        self._busy, self._action = job.get("package", ""), job.get("action", "")
+        self._progress, self._step = job.get("progress", 0), job.get("step", "")
+        self.stateChanged.emit()
+
+    def _look_queue(self, _path=""):
+        before, self._queue = self._queue, jobs.read()
+        self._show_running()
+
+        def stands(state):
+            return [(j["id"], j["state"]) for j in state["jobs"]], state["hold"], state["after"]
+        if stands(before) == stands(self._queue):
+            return          # only the progress
+        ready = [j for j in self._queue["done"] + self._queue["jobs"] if j["state"] in ("done", "failed")
+                 and (j["id"] >= self._seen or j["id"] in self._news)]
+        self._seen = max([self._seen, *(j["id"] + 1 for j in ready)])
+        self._news -= {j["id"] for j in ready}
+        self._news |= {j["id"] for j in self._active()}
+        self.queueChanged.emit()
+        for job in ready:
+            self._finished(job)
+        if ready and not self._active():
+            self._look_again()
+
+    def _finished(self, job):
+        if job["kind"] == "refresh":
+            if job["state"] == "done":
+                self.load()
+            if self._path:          # what it needs may be known now
+                self.readFile(self._path)
+            return
+        self._installed, self._starts = installed_packages(), {}
+        self.changed.emit()
+        if job["state"] == "failed":
+            self.failed.emit(self._problem(job))
+        elif job["action"] == "upgrade":
+            text = _("Everything is up to date.")
+            self.done.emit(text + " " + _("Restart the Pi to finish.") if restart_needed() else text)
+        else:
+            self._say_done(job["action"], job["name"])
+
+    def _say_done(self, action, name):
+        text = (_("%1 is removed.") if action == "remove" else _("%1 is installed.")).replace("%1", name)
+        self.done.emit(text + " " + _("This Pi forgets that at the next restart.") if FORGETS else text)
+
+    def _look_again(self):
+        """After a change: the updates, where apps came from, and the file that is shown."""
+        threading.Thread(target=self._read_own, args=(set(self._by_pkg),), daemon=True).start()
+        self.checkUpdates()
+        if self._path:
+            self.readFile(self._path)
+
+    def _add(self, **job):
+        jobs.add(**job)
+        self._look_queue()      # the button changes at once
+
+    @Slot(int)
+    def takeOut(self, number):
+        job = next((j for j in self._queue["jobs"] if j["id"] == number), None)
+        # The second half of a double click on Install is not meant to take it out again
+        if job and (job["state"] == "failed" or time.time() - job["since"] > 0.6):
+            jobs.take_out(number)
+            self._look_queue()
+
+    @Slot(str)
+    def cancel(self, package):
+        """Takes the job of this package out of the queue, when it still waits."""
+        for job in self._active():
+            if job["package"] == package and job["state"] == "waiting":
+                self.takeOut(job["id"])
+
+    @Slot(int)
+    def tryAgain(self, number):
+        job = next((j for j in self._queue["jobs"] if j["id"] == number and j["state"] == "failed"), None)
+        if job:
+            self._add(**{k: v for k, v in job.items() if k in ("kind", "action", "package", "name", "icon", "tidy")})
+
+    @Slot()
+    def stay(self):
+        """Do not restart, turn off or log out after this job after all."""
+        with jobs.change() as state:
+            state["after"] = ""
+
+    @Slot(bool)
+    def watch(self, on):
+        """This window is in front: what is done shows here, so the queue sends no notification."""
+        if not on and self._watched:
+            self._watched.close()
+        self._watched = (self._watched or jobs.hold_lock("watching", shared=True)) if on else None
+
+    def _take_turn(self):
+        """Before this window changes something itself, with your password: nothing of the queue starts
+        meanwhile. That job itself cannot wait, or the password would have to be kept."""
+        if self._turn or self._active():
+            self.failed.emit(_("This can start when the queue is finished."))
+            return False
+        self._turn = jobs.hold_lock("turn")
+        if not self._turn:      # another window of Market
+            self.failed.emit(_("Wait until the other change is finished."))
+            return False
+        self._guard.on()
+        return True
+
+    def _end_turn(self):
+        if self._turn:
+            self._turn.close()
+        self._guard.off()
+        self._turn, self._busy, self._action, self._progress, self._step = None, "", "", 0, ""
+        self._show_running()
+
+    # ---- installing and removing --------------------------------------------
+
+    def _helper(self, args, finished, secret, file):
+        """Runs lychee-packages for what has no sudo rule without a password. secret: yours ("" when sudo
+        asks for none). file: an open file that the helper reads."""
         proc = QProcess(self)
         buf = {"out": b""}
 
@@ -740,85 +865,42 @@ class Market(QObject):
 
         proc.readyReadStandardOutput.connect(read)
         proc.finished.connect(end)
-        if file:
-            def feed(_written=0):       # a piece at a time: a package can be hundreds of megabytes
-                if proc.bytesToWrite() or file.closed:
-                    return
-                try:
-                    part = file.read(1 << 20)
-                except OSError:         # the disk was taken out: the helper sees it is not complete
-                    part = b""
-                if part:
-                    proc.write(part)
-                else:
-                    file.close()
-                    proc.closeWriteChannel()
 
-            def begin():
-                if secret:              # sudo reads this one line, the helper the rest
-                    proc.write((secret + "\n").encode())
-                else:
-                    feed()
-            proc.started.connect(begin)
-            proc.bytesWritten.connect(feed)
-            proc.finished.connect(lambda *_a: file.close())
+        def feed(_written=0):       # a piece at a time: a package can be hundreds of megabytes
+            if proc.bytesToWrite() or file.closed:
+                return
+            try:
+                part = file.read(1 << 20)
+            except OSError:         # the disk was taken out: the helper sees it is not complete
+                part = b""
+            if part:
+                proc.write(part)
+            else:
+                file.close()
+                proc.closeWriteChannel()
+
+        def begin():
+            if secret:              # sudo reads this one line, the helper the rest
+                proc.write((secret + "\n").encode())
+            else:
+                feed()
+        proc.started.connect(begin)
+        proc.bytesWritten.connect(feed)
+        proc.finished.connect(lambda *_a: file.close())
         helper = str(HELPERS / "lychee-packages")
         # -k: never a remembered sudo; -S: the password from stdin, -p "": no prompt
-        proc.start("sudo", ["-k", "-S", "-p", "", "--", helper, *args] if secret else ["-n", helper, *args])
+        proc.start(jobs.sudo(), ["-k", "-S", "-p", "", "--", helper, *args] if secret else ["-n", helper, *args])
         return proc
 
     @Slot()
     def refresh(self):
-        if self._refreshing or self._busy:
-            return
-        self._refreshing = True
-        self.stateChanged.emit()
-
-        def finished(ok, err):
-            self._refreshing = False
-            self.stateChanged.emit()
-            if ok:
-                self.load()
-            else:
-                self.checkUpdates()
-            if self._path:          # what it needs may be known now
-                self.readFile(self._path)
-
-        self._helper(["refresh"], finished)
+        self._add(kind="refresh", action="refresh", package="")
 
     def _change(self, action, package):
         # With one of ours also goes what was only there for it (the engine of Pit Crew is large)
-        self._run(action, package, [action] + (["--tidy"] if action == "remove" and package in OWN else []) + [package])
-
-    def _run(self, action, package, args, secret=None, file=None):
-        if self._busy or self._refreshing:
-            self.failed.emit(_("Wait until the other change is finished."))
-            return
-        name = (self._file.get("name") if file else "") or self._known(package).get("name") or package
-        self._busy, self._action, self._progress, self._step = package, action, 0, ""
-        self.stateChanged.emit()
-
-        def finished(ok, err):
-            self._busy, self._action, self._progress, self._step = "", "", 0, ""
-            self._installed, self._starts = installed_packages(), {}
-            self.stateChanged.emit()
-            self.changed.emit()
-            threading.Thread(target=self._read_own, args=(set(self._by_pkg),), daemon=True).start()
-            self.checkUpdates()
-            if self._path:
-                self.readFile(self._path)
-            if ok:
-                text = (_("%1 is installed.") if action == "install" else _("%1 is removed.")).replace("%1", name)
-                self.done.emit(text + " " + _("This Pi forgets that at the next restart.") if FORGETS else text)
-            elif err == "changed":
-                self.failed.emit(_("The file has changed or is gone. Choose it again."))
-            elif "a password is required" in err or "not allowed" in err:
-                self.failed.emit(_("You are not allowed to install software. Ask the owner of this Pi."))
-            else:
-                self.failed.emit((_("%1 could not be installed: %2") if action == "install"
-                                  else _("%1 could not be removed: %2")).replace("%1", name).replace("%2", err.splitlines()[-1] if err else "?"))
-
-        self._helper(args, finished, secret, file)
+        app = self._known(package)
+        self._add(kind="apt", action=action, package=package, name=app.get("name") or package, icon=app.get("icon") or "",
+                 tidy=action == "remove" and package in OWN)
 
     # ---- a package file from a disk -----------------------------------------
 
@@ -876,22 +958,39 @@ class Market(QObject):
         found = self._file
         if self._reading or not found or found["problem"] or (found["askPassword"] and not secret):
             return
-        if self._busy or self._refreshing:
-            self.failed.emit(_("Wait until the other change is finished."))
+        if not self._take_turn():
             return
+
+        def finished(ok, err):
+            self._installed, self._starts = installed_packages(), {}
+            self._end_turn()
+            self.changed.emit()
+            self._look_again()
+            if ok:
+                self._say_done("install", found["name"])
+            elif err == "changed":
+                self.failed.emit(_("The file has changed or is gone. Choose it again."))
+            else:
+                self.failed.emit(self._problem({"action": "install", "name": found["name"], "error": err}))
 
         def install():
             try:
                 file = open(self._path, "rb")
             except OSError:
+                self._end_turn()
                 self.failed.emit(_("The file has changed or is gone. Choose it again."))
                 return
-            self._run("install", found["package"], ["file", found["checksum"]], secret if found["askPassword"] else "", file)
+            self._begin(found["package"], "install")
+            self._helper(["file", found["checksum"]], finished, secret if found["askPassword"] else "", file)
 
         self._with_password(secret, found["askPassword"], found["package"], "install", install)
 
+    def _begin(self, busy, action):
+        self._busy, self._action, self._progress, self._step = busy, action, 0, ""
+        self.stateChanged.emit()
+
     def _with_password(self, secret, ask, busy, action, then):
-        """Does then() when the password is right, or at once when sudo asks for none."""
+        """Does then() when the password is right, or at once when sudo asks for none. After _take_turn()."""
         if not ask:
             then()
             return
@@ -900,23 +999,22 @@ class Market(QObject):
         env.insert("LC_ALL", "C")
         proc.setProcessEnvironment(env)
         # Nothing else may start while sudo thinks about it (a wrong password takes seconds)
-        self._busy, self._action, self._progress, self._step = busy, action, 0, ""
-        self.stateChanged.emit()
+        self._begin(busy, action)
 
         def checked(code, _status):
             err = bytes(proc.readAllStandardError()).decode(errors="replace")
             proc.deleteLater()
-            self._busy = self._action = ""
-            self.stateChanged.emit()
             if code == 0:
                 then()
-            elif "may not run sudo" in err or "not in the sudoers" in err:
+                return
+            self._end_turn()
+            if "may not run sudo" in err or "not in the sudoers" in err:
                 self.failed.emit(_("You are not allowed to install software. Ask the owner of this Pi."))
             else:
                 self.failed.emit(_("The password is not right."))
         proc.finished.connect(checked)
         proc.started.connect(lambda: (proc.write((secret + "\n").encode()), proc.closeWriteChannel()))
-        proc.start("sudo", ["-k", "-S", "-p", "", "-v"])
+        proc.start(jobs.sudo(), ["-k", "-S", "-p", "", "-v"])
 
     # ---- the sources of software ----------------------------------------------
 
@@ -929,7 +1027,7 @@ class Market(QObject):
     def readSources(self):
         def work():
             # sudo -k: also when it remembers your password
-            self._sources_read.emit(sources.read_sources(), debfile.run("sudo", "-n", "-k", "true").returncode != 0)
+            self._sources_read.emit(sources.read_sources(), debfile.run(jobs.sudo(), "-n", "-k", "true").returncode != 0)
         threading.Thread(target=work, daemon=True).start()
 
     def _take_sources(self, rows, ask):
@@ -999,19 +1097,18 @@ class Market(QObject):
         args = [*which, action] if which[:1] == ["set"] else [action, *which]
         if self._ask_password and not secret:
             return
-        if self._busy or self._refreshing:
-            self.failed.emit(_("Wait until the other change is finished."))
+        if not self._take_turn():
             return
 
         def finished(ok, err):
-            self._busy = self._action = ""
-            self.stateChanged.emit()
+            self._end_turn()
             if ok:
                 if action == "add":
                     self.checkSource("")
                 text = {"add": _("%1 is added."), "on": _("%1 is turned on."), "off": _("%1 is turned off."),
                         "remove": _("%1 is removed.")}[action].replace("%1", name)
                 self.done.emit(text + " " + _("This Pi forgets that at the next restart.") if FORGETS else text)
+                self.sourceDone.emit()
                 self._makers = {}
                 self.load()
             else:
@@ -1019,8 +1116,7 @@ class Market(QObject):
             self.readSources()
 
         def change():
-            self._busy, self._action, self._progress, self._step = "*", "source", 0, ""
-            self.stateChanged.emit()
+            self._begin("*", "source")
             self._helper(["source", *args], finished,
                          secret if self._ask_password else "", io.BytesIO(data.encode()))
 
@@ -1048,9 +1144,8 @@ def main():
     file = next((a for a in sys.argv[1:] if not a.startswith("--")), "")
     if file:
         start = "file"
-    engine = load_window(app, HERE / "qml" / "Main.qml", {
-        "theme": Theme(), "market": Market(file), "startPage": start,
-    })
+    market = Market(file)
+    engine = load_window(app, HERE / "qml" / "Main.qml", {"theme": Theme(), "market": market, "startPage": start})
     return run_app(app, engine)
 
 

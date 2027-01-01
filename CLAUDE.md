@@ -131,6 +131,8 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/camera-test.sh [part…]` uses Camera Studio off-screen with a pretend camera (`flat`: a camera module, `pi_camera.py`; 20 seconds; `ON=docker`: all but `sound`); `tools/camera-measure.sh` measures recording on the Pi
   (a minute, one after another: run nothing else there). `tools/camera-real-test.sh` uses the real USB camera in the Pi (a minute, only numbers; close the app there first). Videos are written by GStreamer, never by Qt's recorder (too heavy for a Pi).
 - `tools/photos-test.sh [part…]` uses Photos off-screen with pretend photos, videos and devices (20 seconds with `ON=docker`; `many`: 6000 photos, how fluid). Never with the user's real photos: `tools/photos/pretend.py` only starts with a HOME in /tmp.
+- `tools/market-queue-test.sh [program|window]` tests the queue of Market (`apps/market/jobs.py`) with pretend commands, off-screen (half a minute; also `ON=docker`); `… apt` with the real apt in a container on this Mac (Docker must run; half a minute, no password).
+  Every test that starts Market sets `LYCHEE_TEST=1`: then the queue never uses the real sudo (a test once removed Photos from the Pi).
 - `tools/market-test.sh` uses Market with the keyboard and a screen reader, off-screen; installing is only noted (half a minute).
 - `tools/market-file-test.sh` tests installing a .deb with the real apt and sudo in a container on this Mac (Docker must run; seconds, no password); `… page` uses the page *From a file*
   off-screen with a pretend sudo (half a minute; also `ON=docker`). `lychee-packages file` must never get a sudo rule without a password.

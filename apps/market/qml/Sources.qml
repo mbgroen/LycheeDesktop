@@ -30,7 +30,7 @@ Flickable {
     Connections {
         target: market
         // Added: the form has done its work
-        function onDone(_t) { if (page.visible) { page.adding = false; paste.text = ""; page.asking = {}; } }
+        function onSourceDone() { if (page.visible) { page.adding = false; paste.text = ""; page.asking = {}; } }
     }
 
     contentHeight: body.implicitHeight + 20
@@ -55,7 +55,7 @@ Flickable {
         signal cancelled()
         spacing: 8
         function go() {
-            if (market.busy !== "" || (market.sourcePassword && secret.text === "")) return;
+            if (market.busy !== "" || market.queued || (market.sourcePassword && secret.text === "")) return;
             const word = secret.text;
             secret.text = "";                               // a password never stays in a field
             confirm.accepted(word);
@@ -78,7 +78,7 @@ Flickable {
         Btn {
             primary: true
             label: confirm.label
-            opacity: market.busy !== "" || (market.sourcePassword && secret.text === "") ? 0.5 : 1
+            opacity: market.busy !== "" || market.queued || (market.sourcePassword && secret.text === "") ? 0.5 : 1
             onClicked: confirm.go()
         }
         Btn { label: qsTr("Cancel"); onClicked: { secret.text = ""; confirm.cancelled(); } }
@@ -91,6 +91,8 @@ Flickable {
         spacing: 14
 
         Words { color: win.muted; text: qsTr("Software and updates come from these sources.") }
+        // It asks for your password, which is never kept: so it cannot wait in the queue itself
+        Words { visible: market.queued; text: qsTr("This can start when the queue is finished.") }
 
         Repeater {
             model: market.sources

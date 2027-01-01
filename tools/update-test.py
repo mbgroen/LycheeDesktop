@@ -8,8 +8,12 @@ import sys
 import tempfile
 from pathlib import Path
 
+import guard  # tools/market-safe
+
+guard.only_pretend()
 code = Path(sys.argv[1])
 sys.path[:0] = [str(code / "apps/market"), str(code / "apps/common")]
+import jobs  # noqa: E402
 import market  # noqa: E402
 
 failed = []
@@ -41,19 +45,19 @@ check("part of an application", group("vlc-plugin-base"), "apps")
 check("the system", group("libc6"), "system")
 
 # ---- the bootloader (also tested on a PC, which has none) ----
-real_computer, market.computer = market.computer, lambda: {**real_computer(), "bootloader": True}
+real_computer, jobs.computer = jobs.computer, lambda: {**real_computer(), "bootloader": True}
 tmp = Path(tempfile.mkdtemp())
-market.BOOTLOADER_WAITS = tmp / "waits"
+jobs.BOOTLOADER_WAITS = tmp / "waits"
 answer = ["BOOTLOADER: update available\n CURRENT: x (1793836800)\n  LATEST: y (1796169600)\n", 1]
 real_run = subprocess.run
 market.subprocess.run = lambda *a, **k: subprocess.CompletedProcess(a, answer[1], answer[0], "")
 check("bootloader update", market.bootloader(), {"from": "2026-11-05", "to": "2026-12-02", "waiting": False})
 answer[1] = 0
 check("bootloader up to date", market.bootloader(), {})
-market.BOOTLOADER_WAITS.touch()
+jobs.BOOTLOADER_WAITS.touch()
 check("bootloader waits for a restart", market.bootloader()["waiting"], True)
 market.subprocess.run = real_run
-market.computer = real_computer
+jobs.computer = real_computer
 
 # ---- updating only some packages ----
 helper = load_helper()

@@ -1,6 +1,7 @@
 #!/bin/sh
 # The part of tools/own-apps-test.sh that runs in the container. Do not run it by itself.
 set -u
+[ -e /.dockerenv ] || [ "$1" = prepare ] || { echo "FAIL  this is not a container"; exit 3; }
 export DEBIAN_FRONTEND=noninteractive LC_ALL=C
 OWN="lychee-music lychee-photos lychee-camera lychee-pilab lychee-assistant"
 H=/usr/libexec/lychee

@@ -24,7 +24,15 @@ GridView {
     Basic.ScrollBar.vertical: ScrollLine { flick: grid; gap: 4 }
     header: Item {
         width: grid.width
-        height: week.active && week.item ? week.item.height : 0
+        height: week.active && week.item ? week.item.height : line.active && line.item ? line.item.height : 0
+        onHeightChanged: if (grid.atTop) Qt.callLater(grid.positionViewAtBeginning)     // the queue came or grew: in sight
+        Loader {
+            id: line
+            x: 5
+            width: parent.width - 10
+            active: win.page === "installed" && win.query.trim() === "" && market.queue.length > 0
+            sourceComponent: QueueList { width: line.width }
+        }
         Loader {
             id: week
             width: parent.width
@@ -33,6 +41,8 @@ GridView {
         }
     }
     onRowsChanged: Qt.callLater(positionViewAtBeginning)
+    property bool atTop: true
+    onContentYChanged: atTop = atYBeginning
 
     delegate: Item {
         id: cell
@@ -99,7 +109,7 @@ GridView {
 
     Text {
         anchors.centerIn: parent
-        visible: grid.count === 0
+        visible: grid.count === 0 && !(win.page === "installed" && market.queue.length > 0)
         width: parent.width - 80
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.WordWrap

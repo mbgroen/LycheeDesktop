@@ -16,7 +16,7 @@
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 ALL="desktop desktop-icons files terminal compass compass-search calendar quick-panel quick-computer quick-power settings-input keys themes dark high-contrast lock-screen login setup setup-apps
-     market market-updates market-file market-sources pi-lab pi-lab-projects music backup backup-system drives drives-format drives-check drives-encrypt drives-image drives-partitions drives-ejected camera photos photos-editor pit-crew pit-crew-options pit-crew-setup pit-crew-extensions pit-crew-extension pit-crew-file pit-crew-terminal
+     market market-updates market-file market-sources market-queue pi-lab pi-lab-projects music backup backup-system drives drives-format drives-check drives-encrypt drives-image drives-partitions drives-ejected camera photos photos-editor pit-crew pit-crew-options pit-crew-setup pit-crew-extensions pit-crew-extension pit-crew-file pit-crew-terminal
      settings settings-appearance settings-screens settings-theme-editor settings-power settings-notifications settings-sound settings-bluetooth settings-accessibility
      settings-region settings-defaults settings-boot settings-performance settings-advanced settings-network settings-wifi settings-vpn settings-accounts settings-firewall settings-access settings-printers settings-users
      help help-pictures"
@@ -85,6 +85,7 @@ app market 14 python3 -B $code/apps/market/market.py
 app market-updates 14 python3 -B $there/docs-market.py $code
 app market-file 14 python3 -B $there/docs-market.py $code file
 app market-sources 14 python3 -B $there/docs-market.py $code sources
+app market-queue 14 python3 -B $there/docs-market.py $code queue
 app pi-lab 6 python3 -B $code/apps/pilab/pilab.py
 app pi-lab-projects 6 python3 -B $code/apps/pilab/pilab.py --projects
 app music 14 python3 -B $code/apps/music/music.py

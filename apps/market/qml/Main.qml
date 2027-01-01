@@ -23,6 +23,7 @@ AppWindow {
     property string page: startPage || "picks"
     property string open: ""            // the package shown in full, "" = the list
     property string query: ""
+    readonly property string clock: "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v4.5l3 1.500"       // the icon of what waits
     property int tick: 0                // goes up when the catalogue or what is installed changes
 
     readonly property var pages: [
@@ -46,6 +47,9 @@ AppWindow {
     readonly property var shownPages: advanced ? pages.concat([packagesPage, sourcesPage]) : pages
     readonly property var current: shownPages.find(p => p.key === page) || pages[0]
     readonly property bool cards: !["packages", "updates", "file", "sources"].includes(page)     // a page with apps
+
+    onActiveChanged: market.watch(active)
+    Component.onCompleted: market.watch(active)
 
     function choose(key) { page = key; open = ""; }
     function say(text, bad) { toast.text = text; toast.bad = bad; toast.opacity = 1; toastTimer.restart(); }
@@ -222,28 +226,46 @@ AppWindow {
             Details { anchors.fill: parent; visible: win.open !== "" }
         }
 
-        // What is being installed, removed or updated
+        // What is being installed, removed or updated, and how many wait. It opens the list.
         Rectangle {
             id: busyBar
-            visible: market.busy !== ""
+            objectName: "busyBar"
+            readonly property bool filled: market.queue.some(j => j.state !== "failed")
+            visible: market.busy !== "" || filled
             anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 14 }
-            height: 50; radius: theme.radiusCard
-            color: theme.field
+            height: Math.max(50, busyText.implicitHeight + 34); radius: theme.radiusCard
+            color: filled && busyArea.containsMouse ? theme.hover : theme.field
+            function show() { if (!filled) return; field.text = ""; win.choose("installed"); }
+            activeFocusOnTab: filled
+            Accessible.role: filled ? Accessible.Button : Accessible.StaticText
+            Accessible.name: [busyText.what, waitText.text].filter(t => t !== "").join(", ")
+            Accessible.onPressAction: show()
+            Keys.onSpacePressed: show()
+            Keys.onReturnPressed: show()
+            FocusRing { anchors.margins: 0 }
+            MouseArea { id: busyArea; anchors.fill: parent; hoverEnabled: true; enabled: busyBar.filled; cursorShape: Qt.PointingHandCursor; onClicked: busyBar.show() }
             Text {
                 id: busyText
-                anchors { left: parent.left; leftMargin: 16; top: parent.top; topMargin: 8 }
-                width: parent.width - 32
-                elide: Text.ElideRight
-                text: (market.action === "source" ? qsTr("Getting the newest list of software…")
+                readonly property string what: market.busy === "" ? (market.hold ? qsTr("Waiting for other software that is being installed") : qsTr("Starting…"))
+                       : market.action === "source" ? qsTr("Getting the newest list of software…")
                        : market.action === "upgrade" ? qsTr("Installing updates")
-                       : (market.action === "install" ? qsTr("Installing %1") : qsTr("Removing %1")).arg(market.busy ? market.details(market.busy).name : ""))
-                      + (market.step ? " · " + market.step : "")
+                       : (market.action === "install" ? qsTr("Installing %1") : qsTr("Removing %1")).arg(market.busyName)
+                anchors { left: parent.left; leftMargin: 16; right: waitText.left; rightMargin: 12; top: parent.top; topMargin: 8 }
+                elide: Text.ElideRight
+                text: what + (market.step ? " · " + market.step : "")
                 font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold; color: win.ink
+            }
+            Text {
+                id: waitText
+                anchors { right: parent.right; rightMargin: 16; baseline: busyText.baseline }
+                text: market.waiting > 0 ? qsTr("%n waiting", "", market.waiting) : ""
+                font.family: "Inter"; font.pixelSize: theme.textHint; font.weight: Font.DemiBold; color: theme.dark
             }
             Rectangle {
                 anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 16; bottomMargin: 12 }
                 height: 6; radius: 3; color: theme.line
                 Rectangle {
+                    visible: market.busy !== ""
                     width: parent.width * Math.max(0.03, market.progress / 100)
                     height: parent.height; radius: 3; color: theme.accent
                     Behavior on width { NumberAnimation { duration: theme.slow } }
@@ -256,7 +278,7 @@ AppWindow {
         id: toast
         property alias text: toastText.text
         property bool bad: false
-        anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 32 }
+        anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: busyBar.visible ? busyBar.height + 42 : 32 }
         width: Math.min(toastText.implicitWidth + 36, parent.width - 80)
         height: toastText.implicitHeight + 20
         radius: theme.radiusCard

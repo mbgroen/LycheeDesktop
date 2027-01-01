@@ -12,9 +12,10 @@ Flickable {
     readonly property bool fits: known && !file.problem
     readonly property bool mine: market.busy !== "" && market.busy === file.package
     readonly property bool installed: known && file.installed !== ""
+    readonly property bool waits: { market.queue; return known && market.turn(file.package) === "waiting" }
 
     function go() {
-        if (market.readingFile || market.busy !== "" || (page.file.askPassword && secret.text === "")) return;
+        if (market.readingFile || market.busy !== "" || market.queued || (page.file.askPassword && secret.text === "")) return;
         const word = secret.text;
         secret.text = "";                                   // a password never stays in a field
         market.installFile(word);
@@ -49,8 +50,8 @@ Flickable {
             primary: !page.known
             label: page.file.file ? qsTr("Choose another file…") : qsTr("Choose a file…")
             icon: "M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"
-            opacity: market.busy === "" ? 1 : 0.5
-            onClicked: if (market.busy === "") market.chooseFile()
+            opacity: market.busy === "" || market.queued ? 1 : 0.5     // looking is fine while the queue works
+            onClicked: if (market.busy === "" || market.queued) market.chooseFile()
         }
         Words {
             visible: market.readingFile && !page.file.file
@@ -140,7 +141,7 @@ Flickable {
             }
             Btn {
                 primary: page.file.relation !== "same"
-                opacity: market.busy !== "" || market.readingFile || (page.file.askPassword && secret.text === "") ? 0.5 : 1
+                opacity: market.busy !== "" || market.queued || market.readingFile || (page.file.askPassword && secret.text === "") ? 0.5 : 1
                 label: page.file.relation === "same" ? qsTr("Install again") : qsTr("Install")
                 onClicked: page.go()
             }
@@ -150,13 +151,16 @@ Flickable {
                 onClicked: market.open(page.file.package)
             }
             Btn {
-                visible: page.installed && !page.file.keep
+                visible: page.installed && !page.file.keep && !page.waits
                 label: confirm ? qsTr("Really remove?") : qsTr("Remove")
                 property bool confirm: false
                 onClicked: { if (confirm) { confirm = false; market.remove(page.file.package) } else { confirm = true; forget.restart() } }
                 Timer { id: forget; interval: 4000; onTriggered: parent.confirm = false }
             }
         }
+
+        // It asks for your password, which is never kept: so it cannot wait in the queue itself
+        Words { visible: page.fits && market.queued; text: qsTr("This can start when the queue is finished.") }
 
         Words { visible: text !== ""; text: page.file.description || ""; lineHeight: 1.3 }
     }
