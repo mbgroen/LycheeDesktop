@@ -4,7 +4,8 @@
 # pictures the coloured tiles of apps without an icon, in shots/app-icons.png.
 #
 #   tools/app-icons-test.sh            a package
-#   tools/app-icons-test.sh flathub    the first app from Flathub: its folders are not there when the shell starts
+#   tools/app-icons-test.sh flathub    the first app from Flathub: only what lychee-session makes is there when the
+#                                      shell starts, and the rest comes in steps, as Flatpak does it
 #                                      (also ON=docker)
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
@@ -35,10 +36,13 @@ printf '[Desktop Entry]\nType=Application\nName=Late\nExec=true\nIcon=lychee-lat
 INSTALL
 if [ $kind = flathub ]; then
     exports=$XDG_DATA_HOME/flatpak/exports/share files=$XDG_DATA_HOME/flatpak/app/late
-    eval "$(grep -E '^(flathub=|export XDG_DATA_DIRS)' $there/code/session/lychee-session)"      # the same as in a session
+    eval "$(grep -E '^(flathub=|mkdir -p "\$flathub|export XDG_DATA_DIRS)' $there/code/session/lychee-session)"      # the same as in a session
     cat > $LYCHEE_INSTALL <<INSTALL
+mkdir -p $XDG_DATA_HOME/flatpak/repo
 sleep 1
-mkdir -p $files $exports/applications $exports/icons/hicolor/48x48/apps
+mkdir -p $files; sleep 0.3
+mkdir -p $exports; sleep 0.3
+mkdir -p $exports/icons/hicolor/48x48/apps $exports/applications; sleep 0.3
 cp "$picture" $files/icon.png; printf '[Desktop Entry]\nType=Application\nName=Late\nExec=true\nIcon=lychee-late\n' > $files/late.desktop
 ln -s $files/icon.png $exports/icons/hicolor/48x48/apps/lychee-late.png
 ln -s $files/late.desktop $exports/applications/late.desktop
