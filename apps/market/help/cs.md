@@ -39,9 +39,9 @@ Obchod nejdřív ukáže, co v něm je: název, verzi, autora a co dalšího se 
 - Když nějakou odeberete, její nastavení zůstane, pokud nezvolíte jinak. Sdílené části, které žádná jiná aplikace nepotřebuje, lze odebrat také.
 
 ## 3D tisk s OrcaSlicerem
-**OrcaSlicer** udělá z 3D modelu soubor, kterému vaše tiskárna rozumí. Je mezi doporučenými aplikacemi a pochází z Flathubu. Názvy tlačítek jsou zde anglicky.
+**OrcaSlicer** udělá z 3D modelu soubor, kterému vaše tiskárna rozumí. Pochází z Flathubu, takže ho najdete, až když je zapnuto **Zobrazit aplikace z Flathubu**; pak je i mezi doporučenými aplikacemi. Názvy tlačítek jsou zde anglicky.
 
-1. Poprvé se zeptá na certifikáty SSL: zvolte **Yes**. Pak zvolte oblast, tiskárnu (například *Bambu Lab P2S*) a filament. *Bambu Network plug-in* nepotřebujete.
+1. Poprvé se zeptá na certifikáty SSL: zvolte **Yes**. Pak zvolte oblast, tiskárnu (například *Bambu Lab*) a filament. *Bambu Network plug-in* nepotřebujete.
 2. V Souborech dvakrát klikněte na soubor STL, 3MF nebo STEP a klikněte na **Slice plate**.
 3. Klikněte na šipku vedle **Print plate**, zvolte **Export plate sliced file** a klikněte na tlačítko. Uložte soubor na USB disk. Zasuňte ho do tiskárny a vyberte soubor na její obrazovce.
 

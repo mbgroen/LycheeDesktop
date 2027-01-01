@@ -408,9 +408,10 @@ class Market(QObject):
                 picks = json.loads((HERE / "picks.json").read_text())
             except (OSError, ValueError):
                 picks = []
-            picks = [p for p in picks if p["package"] in names or p["package"].startswith(flathub.PREFIX) and flathub.offered()]
             self._installed = all_installed()
             self._flathub_shown = flathub.chosen()
+            picks = [p for p in picks if p["package"] in names or    # those of Flathub only while it is on
+                     p["package"].startswith(flathub.PREFIX) and self._flathub_shown and flathub.offered()]
             more, recent = flathub.kept(self._langs) if self._flathub_shown else ([], True)
             listed = {a["package"] for a in more}
             for a in more:
@@ -580,8 +581,6 @@ class Market(QObject):
             if group != "installed":        # there each of the two that you have is listed
                 if flat and self._twin(a):
                     continue                # it is on the card of the one of apt
-                if flat and not q and not flathub.chosen() and a["package"] not in self._installed:
-                    continue                # one of our picks: only under Recommended, and when you search
                 both = [a, self._twin(a)] if self._twin(a) else both
             if group in GROUPS and not any(c in GROUPS[group] for b in both for c in b["categories"]):
                 continue

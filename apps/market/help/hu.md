@@ -39,9 +39,9 @@ A **Flathub** alkalmazások nagy gyűjteménye, sok közvetlenül a készítőt�
 - Ha eltávolít egyet, a beállításai megmaradnak, hacsak nem dönt másképp. A másnak nem kellő közös részek is eltávolíthatók.
 
 ## 3D-nyomtatás az OrcaSlicerrel
-Az **OrcaSlicer** olyan fájlt készít egy 3D-modellből, amelyet a nyomtatója megért. Az ajánlott alkalmazások között van, és a Flathubról jön. A gombok neve itt angolul szerepel.
+Az **OrcaSlicer** olyan fájlt készít egy 3D-modellből, amelyet a nyomtatója megért. A Flathubról jön, ezért csak akkor találja meg, ha **A Flathub alkalmazásainak megjelenítése** be van kapcsolva; ekkor az ajánlott alkalmazások között is ott van. A gombok neve itt angolul szerepel.
 
-1. Először SSL-tanúsítványokról kérdez: válassza a **Yes** lehetőséget. Ezután válassza ki a régióját, a nyomtatóját (például *Bambu Lab P2S*) és a filamentjét. A *Bambu Network plug-in* nem szükséges.
+1. Először SSL-tanúsítványokról kérdez: válassza a **Yes** lehetőséget. Ezután válassza ki a régióját, a nyomtatóját (például *Bambu Lab*) és a filamentjét. A *Bambu Network plug-in* nem szükséges.
 2. A Fájlokban kattintson duplán egy STL-, 3MF- vagy STEP-fájlra, majd kattintson a **Slice plate** gombra.
 3. Kattintson a **Print plate** melletti nyílra, válassza az **Export plate sliced file** lehetőséget, és kattintson a gombra. Mentse a fájlt USB-meghajtóra. Dugja be a nyomtatóba, és válassza ki a fájlt annak képernyőjén.
 
