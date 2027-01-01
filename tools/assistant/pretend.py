@@ -47,8 +47,8 @@ class Engine:
     fault = None
     lame = {}
 
-    def __init__(self, folder, provider, model, key, tell, url=None, addons=(), secret=None):
-        self.tell = tell
+    def __init__(self, folder, provider, model, key, tell, url=None, addons=(), secret=None, **more):
+        self.tell, self.efforts = tell, []
 
     def start(self):
         pass
@@ -91,7 +91,7 @@ class Engine:
 
 def make():
     assistant.Keys = Keys
-    assistant.gate.models = lambda provider, key, url=None: [("z-ai/glm-5.3:free", "Z.ai: GLM 5.3"), ("test:free", "Example: small model")]
+    assistant.gate.models = lambda provider, key, url=None: [("z-ai/glm-5.3:free", "Z.ai: GLM 5.3", False), ("test:free", "Example: small model", True)]
     assistant.Crew.engine_class = Engine
     crew = assistant.Crew()
     base = {"on": True, "network": False, "work": False, "keys": [], "folders": [], "tools": []}

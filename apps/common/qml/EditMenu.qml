@@ -12,6 +12,9 @@ Item {
     property Item area: field             // where a right-click counts: the box around the field, when it has one
     // A password never leaves its field, also when the eye shows it
     property bool secret: oneLine && field.echoMode !== TextInput.Normal
+    // What else may be pasted here, such as a picture: tried first, and true when it was
+    property var other: null              // () => bool
+    property bool canOther: false
     property bool menuKey: true           // the Menu key and Shift+F10 open it
     readonly property bool oneLine: field.echoMode !== undefined
     readonly property bool open: sheet !== null
@@ -20,13 +23,14 @@ Item {
     readonly property var actions: [
         { name: "cut", label: qsTr("Cut"), can: !field.readOnly && !secret && field.selectedText !== "", run: () => field.cut() },
         { name: "copy", label: qsTr("Copy"), can: !secret && field.selectedText !== "", run: () => field.copy() },
-        { name: "paste", label: qsTr("Paste"), can: !field.readOnly && field.canPaste, run: () => paste() },
+        { name: "paste", label: qsTr("Paste"), can: !field.readOnly && (field.canPaste || canOther), run: () => paste() },
         { name: "all", label: qsTr("Select all"), can: field.length > 0, run: () => field.selectAll() }
     ].filter(a => !field.readOnly || a.name === "copy" || a.name === "all")
 
     // A copied line often ends with an invisible line break. In a field of one line that stays behind unseen, and
     // then a password or an address is wrong
     function paste() {
+        if (other && other()) return;
         const from = field.selectionStart;
         field.paste();
         if (!oneLine) return;

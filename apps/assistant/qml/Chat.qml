@@ -17,6 +17,48 @@ Item {
     }
     Component.onCompleted: begin()
 
+    // A file with a question: its name, and a cross where it can still be taken away
+    component FileChip: Rectangle {
+        id: chip
+        property string name
+        property bool picture: /\.(png|jpe?g|gif|webp|bmp|tiff?)$/i.test(name)
+        property bool mayGo: false
+        signal gone()
+        width: Math.min(280, Math.ceil(called.implicitWidth) + 47 + (mayGo ? 22 : 0))
+        height: Math.max(theme.heightCompact, called.implicitHeight + 10)
+        radius: height / 2
+        color: theme.card
+        border.color: theme.line
+        Accessible.role: Accessible.StaticText
+        Accessible.name: name
+        Icon { id: sort; x: 12; anchors.verticalCenter: parent.verticalCenter; size: 16; color: theme.dark; path: chip.picture ? "M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 4M15 9.500h.01" : "M6 3h8l4 4v14H6zM14 3v4h4" }
+        Text {
+            id: called
+            anchors { left: sort.right; leftMargin: 6; right: parent.right; rightMargin: chip.mayGo ? 34 : 12; verticalCenter: parent.verticalCenter }
+            elide: Text.ElideMiddle; textFormat: Text.PlainText; maximumLineCount: 1
+            text: chip.name
+            font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.ink
+        }
+        Rectangle {
+            id: cross
+            objectName: "dropFile"
+            visible: chip.mayGo
+            anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
+            width: 24; height: 24; radius: height / 2
+            color: crossArea.containsMouse ? theme.hover : "transparent"
+            activeFocusOnTab: true
+            Accessible.role: Accessible.Button
+            Accessible.name: qsTr("Do not add %1").arg(chip.name)
+            Accessible.onPressAction: chip.gone()
+            Keys.onSpacePressed: chip.gone()
+            Keys.onReturnPressed: chip.gone()
+            Keys.onDeletePressed: chip.gone()
+            FocusRing { anchors.margins: 0 }
+            Icon { anchors.centerIn: parent; size: 14; stroke: 2; color: theme.muted; path: "M6 6l12 12M18 6L6 18" }
+            MouseArea { id: crossArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: chip.gone() }
+        }
+    }
+
     // ---- what was said and done ---------------------------------------------------
     ListView {
         id: rows
@@ -72,7 +114,19 @@ Item {
             Component {
                 id: mine
                 Item {
-                    implicitHeight: bubble.height
+                    implicitHeight: bubble.height + (came.visible ? came.height + 6 : 0)
+                    Flow {                    // the files that came with it
+                        id: came
+                        visible: row.detail !== ""
+                        anchors { right: parent.right; top: bubble.bottom; topMargin: 6 }
+                        width: parent.width * 0.8
+                        layoutDirection: Qt.RightToLeft
+                        spacing: 6
+                        Repeater {
+                            model: row.detail === "" ? [] : row.detail.split("\n")
+                            FileChip { required property string modelData; name: modelData; objectName: "came" }
+                        }
+                    }
                     Rectangle {
                         id: bubble
                         anchors.right: parent.right
@@ -287,14 +341,57 @@ Item {
             id: typing
             visible: root.ask === null || root.height > 400      // own: on a small screen the question for permission needs the room
             width: parent.width
-            height: Math.max(typed.height, theme.heightControl) + 16
+            height: Math.max(typed.height, theme.heightControl) + 16 + (files.visible ? files.height + 8 : 0)
             radius: theme.radiusCard
             color: theme.field
             border.width: 2
             border.color: field.activeFocus ? theme.accent : theme.highContrast ? theme.border : "transparent"
+            Flow {
+                id: files
+                objectName: "files"
+                visible: crew.files.length > 0
+                anchors { left: parent.left; right: parent.right; top: parent.top; margins: 8 }
+                spacing: 6
+                Repeater {
+                    model: crew.files.length
+                    FileChip {
+                        required property int index
+                        objectName: "file"
+                        name: crew.files[index] ? crew.files[index].name : ""
+                        mayGo: true
+                        onGone: { crew.dropFile(index); field.forceActiveFocus() }
+                    }
+                }
+                Text {
+                    objectName: "blindHint"
+                    visible: crew.blindHere && crew.files.some(f => f.picture)
+                    width: files.width; wrapMode: Text.WordWrap
+                    text: qsTr("This model cannot look at pictures. You can choose another one with Options.")
+                    font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.warn
+                    Accessible.role: Accessible.StaticText; Accessible.name: text
+                }
+            }
+            Rectangle {
+                id: clip
+                objectName: "addFiles"
+                anchors { left: parent.left; leftMargin: 8; bottom: parent.bottom; bottomMargin: 8 }
+                width: theme.heightControl; height: theme.heightControl; radius: height / 2
+                color: clipArea.containsMouse ? theme.hover : "transparent"
+                Behavior on color { ColorAnimation { duration: theme.fast } }
+                function choose() { crew.chooseFiles() }
+                activeFocusOnTab: true
+                Accessible.role: Accessible.Button
+                Accessible.name: qsTr("Add files or pictures")
+                Accessible.onPressAction: choose()
+                Keys.onSpacePressed: choose()
+                Keys.onReturnPressed: choose()
+                FocusRing { anchors.margins: 0 }
+                Icon { anchors.centerIn: parent; size: 20; color: theme.dark; path: "M20 11.500l-8.500 8.500a5 5 0 0 1-7-7L13 4.500a3.300 3.300 0 0 1 4.700 4.700l-8.400 8.300a1.600 1.600 0 0 1-2.300-2.300L14.500 7.500" }
+                MouseArea { id: clipArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: clip.choose() }
+            }
             Flickable {
                 id: typed
-                anchors { left: parent.left; right: go.left; leftMargin: 8; rightMargin: 14; verticalCenter: parent.verticalCenter }
+                anchors { left: clip.right; right: go.left; leftMargin: 2; rightMargin: 14; bottom: parent.bottom; bottomMargin: 8 + Math.max(0, (theme.heightControl - height) / 2) }
                 height: Math.min(field.implicitHeight, 150)
                 contentHeight: field.implicitHeight
                 clip: true
@@ -303,7 +400,7 @@ Item {
                 Basic.TextArea.flickable: Basic.TextArea {
                     id: field
                     objectName: "field"
-                    EditMenu {}
+                    EditMenu { other: () => crew.pasteFiles(); canOther: crew.canPasteFiles }
                     enabled: crew.ready || crew.busy !== ""
                     placeholderText: qsTr("Type your question")
                     placeholderTextColor: theme.faint
@@ -331,6 +428,29 @@ Item {
                 opacity: root.answering ? (crew.busy === "stopping" ? 0.5 : 1) : crew.ready && crew.busy === "" && field.text.trim() !== "" ? 1 : 0.5
                 onClicked: root.answering ? crew.stop() : root.send()
             }
+        }
+    }
+
+    // Files from elsewhere can be dropped anywhere on the conversation
+    DropArea {
+        id: drop
+        objectName: "drop"
+        anchors.fill: parent
+        keys: ["text/uri-list"]
+        onDropped: (e) => { if (e.hasUrls) { e.accept(Qt.CopyAction); crew.addFiles(e.urls); root.begin() } }
+    }
+    Rectangle {
+        visible: drop.containsDrag
+        anchors.fill: parent
+        radius: theme.radiusCard
+        color: theme.soft
+        border { width: 2; color: theme.accent }
+        opacity: 0.95
+        Text {
+            anchors.centerIn: parent
+            width: parent.width - 40; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
+            text: qsTr("Drop the files here to add them to your question")
+            font.family: "Inter"; font.pixelSize: theme.textLarge; font.weight: Font.DemiBold; color: theme.dark
         }
     }
 }

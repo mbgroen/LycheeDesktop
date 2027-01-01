@@ -19,9 +19,10 @@ class FileWindow(QObject):
         self._chosen, self._problem = chosen, problem
         self._signal = 0
 
-    def open(self, title, button, kind=None, folder=None):
-        """kind: (its name, a file type or a pattern as *.txt), to show only those files; folder: where to start."""
-        options = {}
+    def open(self, title, button, kind=None, folder=None, several=False):
+        """kind: (its name, a file type or a pattern as *.txt), to show only those files; folder: where to start;
+        several: more than one may be chosen, and chosen() is called for each."""
+        options = {"multiple": GLib.Variant("b", True)} if several else {}
         if kind:
             name, mime = kind
             options["filters"] = GLib.Variant("a(sa(us))", [(name, [(0 if "*" in mime else 1, mime)])])
@@ -68,6 +69,7 @@ class FileWindow(QObject):
         self._end()
         code, results = params.unpack()
         uris = results.get("uris") or []
-        path = Gio.File.new_for_uri(uris[0]).get_path() if code == 0 and uris else None
-        if path:
-            self._chosen(path)
+        for uri in uris if code == 0 else ():
+            path = Gio.File.new_for_uri(uri).get_path()
+            if path:
+                self._chosen(path)

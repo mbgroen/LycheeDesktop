@@ -6,16 +6,24 @@ more than it said. So goose, and every command it starts, sees only:
 - the programs of the system (/usr), read-only;
 - the one folder the user chose, at its own path, to read and write;
 - its own conversations, and its settings read-only;
+- the files that the user added to this conversation (files.py), read-only;
 - the socket of the gate (gate.py). There is no network at all, and no session bus, keyring,
   screen or other files of the user.
+
+Only when the user turns the internet on for a conversation does it get a network: one of its own,
+made by pasta (the package passt), as an extension can have. The internet and the home network can
+be reached, the services of the Pi itself cannot.
 
 sudo does not work in here: bubblewrap sets "no new privileges". That matters, since several
 helpers of Lychee need no password (session/*.sudoers).
 """
 import os
+import shutil
 
 GOOSE = "/usr/lib/lychee-goose/goose"
 INSIDE = "/lychee"             # goose's own things inside the fence
+FILES = INSIDE + "/files"      # what the user added to the conversation
+RESOLVER = "169.254.1.1"       # inside a network of pasta: it asks the resolver of the Pi
 PORT = 8127                    # where relay.py listens, inside only
 
 # Few files of /etc: names, the clock, how programs find their libraries, and the public
@@ -80,23 +88,47 @@ def system():
     return line
 
 
-def command(folder, state, sockets, environment, goose=None):
+def has_network():
+    """Can something in a fence have a network?"""
+    return shutil.which("pasta") is not None
+
+
+def network(state):
+    """A network of its own for a fence: (what comes before bwrap, what its command line gets).
+    A FenceError when that cannot be."""
+    if not has_network():
+        raise FenceError("net-missing")
+    folder = os.path.join(state, "extensions")
+    os.makedirs(folder, mode=0o700, exist_ok=True)
+    resolver = os.path.join(folder, "resolv.conf")
+    with open(resolver, "w") as file:
+        file.write(f"nameserver {RESOLVER}\n")
+    return (["pasta", "--config-net", "--no-map-gw", "--dns-forward", RESOLVER, "-t", "none", "-u", "none",
+             "-T", "none", "-U", "none", "-q", "--"], ["--share-net", "--ro-bind", resolver, "/etc/resolv.conf"])
+
+
+def command(folder, state, sockets, environment, goose=None, files="", online=False):
     """The command line that starts goose behind the fence.
 
     folder: from check_folder(); state: folder with config, data and state of goose;
-    sockets: folder with the socket of the gate; environment: what goose gets, all of it.
+    sockets: folder with the socket of the gate; environment: what goose gets, all of it;
+    files: folder with what the user added; online: with the internet.
     """
     home = os.path.realpath(os.path.expanduser("~"))
     here = os.path.dirname(os.path.realpath(__file__))
     line = ["bwrap", "--unshare-all", "--unshare-user", "--disable-userns", "--die-with-parent",
             "--new-session", "--cap-drop", "ALL", "--clearenv", "--hostname", "lychee",
             *system()]
+    if online:
+        before, more = network(state)
+        line = [*before, *line, "--uid", str(os.getuid()), "--gid", str(os.getgid()), *more]
     line += ["--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp", "--tmpfs", home,
              "--ro-bind", goose or GOOSE, INSIDE + "/goose",
              "--ro-bind", os.path.join(here, "relay.py"), INSIDE + "/relay.py",
              "--ro-bind", os.path.join(state, "config"), INSIDE + "/config",
              "--bind", os.path.join(state, "data"), INSIDE + "/data",
              "--bind", os.path.join(state, "state"), INSIDE + "/state",
+             *(["--ro-bind", files, FILES] if files else []),
              "--ro-bind", sockets, "/run/lychee",
              "--bind", folder, folder, "--remount-ro", "/", "--chdir", folder]
     inside = {"PATH": "/usr/bin:/bin", "HOME": home, "SHELL": "/bin/bash", "TMPDIR": "/tmp",

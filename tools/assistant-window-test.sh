@@ -4,7 +4,7 @@
 #
 # start: the program itself, started twice with a file, and which app opens an extension file.
 #
-#   tools/assistant-window-test.sh [talk|faults|flow|extensions|file|start|look-light|look-dark|look-largest|look-<language>…]
+#   tools/assistant-window-test.sh [talk|faults|flow|options|extensions|file|start|look-light|look-dark|look-largest|look-<language>…]
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 mkdir -p "$REPO_DIR/shots"
@@ -15,7 +15,7 @@ rm -f "$REPO_DIR"/shots/assistant-*.png
 code=0
 pi "bash -s" "$there" "$@" <<'REMOTE' || code=$?
 export there=$1 LYCHEE_TEST=1 LANG=en_GB.UTF-8; shift
-[ $# -gt 0 ] || set -- talk faults flow extensions file start look-light look-dark look-largest look-de
+[ $# -gt 0 ] || set -- talk faults flow options extensions file start look-light look-dark look-largest look-de
 unset DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY DISPLAY
 goose=$(bash $there/assistant/goose.sh $there/goose.json) || exit 1; export goose
 mkdir $there/out
@@ -25,7 +25,7 @@ one() (
     case $part in
         look-dark) echo '{"mode": "dark", "accent": "#D9506A", "dark": "#F4A6B7", "soft": "#46242F", "deep": "#B8304F"}' > $HOME/.config/lychee/colors ;;
         look-largest) echo 1.5 > $HOME/.config/lychee/text-size ;;
-        talk|faults|flow|extensions|file|start|look-light) ;;
+        talk|faults|flow|options|extensions|file|start|look-light) ;;
         look-*) LANGUAGE=${part#look-} ;;
     esac
     timeout -k 5 100 dbus-run-session -- bash -c '

@@ -88,7 +88,7 @@ Flickable {
         Words { visible: crew.hasKey; text: qsTr("A smaller model is faster and uses less; a larger one is better at difficult tasks.") }
 
         Heading { topPadding: 6; text: qsTr("Folder") }
-        Words { text: qsTr("Pit Crew can only see and change the files in this folder, and has no internet itself. Keep a copy of files you cannot miss.") }
+        Words { text: qsTr("Pit Crew can only see and change the files in this folder. Keep a copy of files you cannot miss.") }
         Flow {
             width: parent.width
             spacing: 10
