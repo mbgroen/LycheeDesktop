@@ -141,6 +141,15 @@ class Library:
             album["photos"] = {p: None for p in album["photos"] if p not in paths}
         self.save()
 
+    def bring_back(self, rows, favourites, albums):
+        """Undoes drop(): the rows, favourites and {album: paths} as they were."""
+        self._take([r for r in self.photos if r[PATH] not in {row[PATH] for row in rows}] + rows)
+        self.favourites.update(dict.fromkeys(favourites))
+        for key, paths in albums.items():
+            if album := self.album(key):
+                album["photos"].update(dict.fromkeys(paths))
+        self.save()
+
     # ---- albums and favourites ----
 
     def album(self, key):

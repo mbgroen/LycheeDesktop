@@ -7,6 +7,10 @@
 - Kliknij zdjęcie, aby zobaczyć je w dużym rozmiarze.
 - Szukaj u góry według części nazwy, folderu, albumu lub daty, na przykład *lipiec 2025*.
 - Przeciągnij pasek po prawej, aby szybko przejść do innego miesiąca.
+- **Kliknij prawym przyciskiem** zdjęcie lub film (na ekranie dotykowym: przytrzymaj na nim palec), aby otworzyć menu: otwórz, dodaj do ulubionych, dodaj do albumu, edytuj, pokaż w Plikach, wybierz lub **Usuń**. Z klawiatury: klawisz **Menu** lub **Shift+F10**. Na jednym z kilku wybranych zdjęć menu dotyczy wszystkich.
+
+## Usuwanie
+Wybierz **Usuń** w menu albo na dole, gdy są wybrane zdjęcia, lub naciśnij **Delete**. Trafiają do kosza; nic nie jest usuwane na zawsze. Zaraz potem **Cofnij** lub **Ctrl+Z** przywraca je razem z sercami i albumami. Później nadal można je przywrócić z kosza na pulpicie. Z dysku bez kosza nie znikają: usuń je w Plikach.
 
 ## Ulubione i albumy
 Otwórz zdjęcie i kliknij serce, aby dodać je do ulubionych. Przyciskiem **Nowy album…** po lewej tworzysz album. Zdjęcie może być w kilku albumach; nie jest kopiowane, więc nie zajmuje więcej miejsca. Gdy usuniesz album, zdjęcia zostają.
@@ -19,7 +23,7 @@ Aby zrobić coś z kilkoma zdjęciami naraz, najedź myszą na zdjęcie i klikni
 - Kółko myszy albo **+** i **-** powiększa i pomniejsza; przeciągnij zdjęcie, aby zobaczyć inną część.
 - **F** lub podwójne kliknięcie zajmuje cały ekran; **Esc** wraca.
 - Okrągłe **i** pokazuje, kiedy i jakim aparatem zrobiono zdjęcie i gdzie jest plik.
-- **Delete** przenosi zdjęcie do kosza.
+- **Usuń**, na górze lub klawiszem **Delete**, przenosi zdjęcie do kosza; **Cofnij** lub **Ctrl+Z** je przywraca. Prawy przycisk (albo przytrzymany palec) pokazuje, co jeszcze można zrobić.
 
 ## Edytowanie zdjęcia
 <!-- pages: editor -->

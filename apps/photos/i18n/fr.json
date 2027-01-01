@@ -111,5 +111,10 @@
   "This photo cannot be shown.": "Cette photo ne peut pas être affichée.",
   "Previous": "Précédent",
   "Next": "Suivant",
-  "Show in Files": "Afficher dans Fichiers"
+  "Show in Files": "Afficher dans Fichiers",
+  "Not everything could be put back. Look in the Wastebasket.": "Tout n’a pas pu être remis en place. Regardez dans la corbeille.",
+  "Put back.": "Remis en place.",
+  "Undo": "Annuler",
+  "Open": "Ouvrir",
+  "Choose": "Choisir"
 }

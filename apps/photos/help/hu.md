@@ -7,6 +7,10 @@ A **Minden fénykép** a **Képek** és a **Videók** mappa összes fényképét
 - Kattintson egy képre, hogy nagyban lássa.
 - Fent kereshet a név egy részére, mappára, albumra vagy dátumra, például *2025 július*.
 - Húzza a jobb oldali sávot, hogy gyorsan másik hónaphoz jusson.
+- **Kattintson a jobb gombbal** egy képre vagy videóra (érintőképernyőn: tartsa rajta az ujját), és megjelenik egy menü: megnyitás, kedvenc, albumhoz adás, szerkesztés, megjelenítés a Fájlokban, kiválasztás vagy **Törlés**. Billentyűzettel: a **Menü** billentyű vagy **Shift+F10**. Több kijelölt kép egyikén a menü mindegyikre vonatkozik.
+
+## Törlés
+Válassza a **Törlés** pontot a menüben vagy alul, ha képek vannak kijelölve, vagy nyomja meg a **Delete** billentyűt. A kukába kerülnek, semmi nem törlődik véglegesen. Közvetlenül utána a **Visszavonás** vagy a **Ctrl+Z** visszateszi őket a szívekkel és albumokkal együtt. Később az asztal kukájából is visszaállíthatók. A kuka nélküli meghajtón megmaradnak: azokat a Fájlokban törölje.
 
 ## Kedvencek és albumok
 Nyisson meg egy képet, és kattintson a szívre, hogy kedvenc legyen. Bal oldalt a **Új album…** gombbal készíthet albumot. Egy kép több albumban is lehet; nem másolódik, így nem foglal több helyet. Ha töröl egy albumot, a képek megmaradnak.
@@ -19,7 +23,7 @@ Ha egyszerre több képpel tenne valamit, vigye az egeret egy képre, és kattin
 - Az egérgörgő, illetve a **+** és a **-** nagyít és kicsinyít; húzza a képet, hogy más részét lássa.
 - Az **F** vagy a dupla kattintás a teljes képernyőt használja; az **Esc** visszalép.
 - A kerek **i** megmutatja, mikor és milyen kamerával készült a kép, és hol van a fájl.
-- A **Delete** a kukába teszi a képet.
+- A **Törlés** felül vagy a **Delete** billentyű a kukába teszi a képet; a **Visszavonás** vagy a **Ctrl+Z** visszahozza. A jobb gomb (vagy az ujj rajta tartása) megmutatja, mit lehet még tenni.
 
 ## Egy kép szerkesztése
 <!-- pages: editor -->

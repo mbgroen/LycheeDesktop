@@ -111,5 +111,10 @@
   "This photo cannot be shown.": "Ez a fénykép nem jeleníthető meg.",
   "Previous": "Előző",
   "Next": "Tovább",
-  "Show in Files": "Megjelenítés a Fájlokban"
+  "Show in Files": "Megjelenítés a Fájlokban",
+  "Not everything could be put back. Look in the Wastebasket.": "Nem sikerült mindent visszatenni. Nézzen a kukába.",
+  "Put back.": "Visszatéve.",
+  "Undo": "Visszavonás",
+  "Open": "Megnyitás",
+  "Choose": "Kiválasztás"
 }

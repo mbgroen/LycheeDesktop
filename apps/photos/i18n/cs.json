@@ -111,5 +111,10 @@
   "This photo cannot be shown.": "Tuto fotku nelze zobrazit.",
   "Previous": "Předchozí",
   "Next": "Další",
-  "Show in Files": "Ukázat v Souborech"
+  "Show in Files": "Ukázat v Souborech",
+  "Not everything could be put back. Look in the Wastebasket.": "Ne všechno se podařilo vrátit. Podívejte se do koše.",
+  "Put back.": "Vráceno.",
+  "Undo": "Zpět",
+  "Open": "Otevřít",
+  "Choose": "Vybrat"
 }

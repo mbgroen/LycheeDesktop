@@ -7,6 +7,10 @@
 - Clique numa fotografia para a ver em grande.
 - Procure em cima por uma parte do nome, uma pasta, um álbum ou uma data, como *julho 2025* ou *12 julho*.
 - Arraste a barra à direita para ir depressa a outro mês.
+- **Clique com o botão direito** numa fotografia ou vídeo (num ecrã tátil: mantenha o dedo em cima) para um menu: abrir, marcar como favorita, juntar a um álbum, editar, mostrar em Ficheiros, escolher ou **Apagar**. Com o teclado: a tecla **Menu** ou **Shift+F10**. Numa de várias fotografias escolhidas, o menu vale para todas.
+
+## Apagar
+Escolha **Apagar** no menu ou em baixo quando há fotografias escolhidas, ou prima **Delete**. Vão para o Lixo; nada é apagado para sempre. Logo a seguir, **Anular** ou **Ctrl+Z** repõe-nas, com os corações e os álbuns. Mais tarde ainda as pode repor a partir do Lixo na área de trabalho. Um disco sem Lixo fica com elas: apague essas em Ficheiros.
 
 ## Favoritos e álbuns
 Abra uma fotografia e clique no coração para a tornar favorita. Com **Novo álbum…**, à esquerda, cria um álbum. Uma fotografia pode estar em vários álbuns; não é copiada, por isso não ocupa mais espaço. Se eliminar um álbum, as fotografias ficam.
@@ -19,7 +23,7 @@ Para fazer algo com várias fotografias, passe o rato sobre uma e clique no cír
 - A roda do rato, ou **+** e **-**, aproxima e afasta; arraste a fotografia para ver outra parte.
 - **F** ou um duplo clique usa o ecrã inteiro; **Esc** volta atrás.
 - O **i** redondo mostra quando e com que câmara a fotografia foi tirada, e onde está o ficheiro.
-- **Delete** põe a fotografia no Lixo.
+- **Apagar**, em cima ou com **Delete**, põe a fotografia no Lixo; **Anular** ou **Ctrl+Z** traz-a de volta. Um clique direito (ou manter o dedo) mostra o que mais pode fazer.
 
 ## Editar uma fotografia
 <!-- pages: editor -->

@@ -7,6 +7,10 @@
 - Klikk på et bilde for å se det stort.
 - Søk øverst etter en del av navnet, en mappe, et album eller en dato, som *juli 2025* eller *12 juli*.
 - Dra linjen til høyre for å komme raskt til en annen måned.
+- **Høyreklikk** på et bilde eller en video (på en berøringsskjerm: hold fingeren på det) for en meny: åpne, merk som favoritt, legg i et album, rediger, vis i Filer, velg eller **Slett**. Med tastaturet: **Meny**-tasten eller **Skift+F10**. På ett av flere valgte bilder gjelder menyen alle.
+
+## Sletting
+Velg **Slett** i menyen eller nederst når bilder er valgt, eller trykk **Delete**. De legges i papirkurven; ingenting slettes for godt. Rett etterpå legger **Angre** eller **Ctrl+Z** dem tilbake, med hjerter og album. Senere kan du fortsatt gjenopprette dem fra papirkurven på skrivebordet. En stasjon uten papirkurv beholder dem: slett dem i Filer.
 
 ## Favoritter og album
 Åpne et bilde og klikk på hjertet for å gjøre det til favoritt. Med **Nytt album…** til venstre lager du et album. Et bilde kan være i flere album; det kopieres ikke og tar ikke ekstra plass. Når du sletter et album, blir bildene.
@@ -19,7 +23,7 @@ Vil du gjøre noe med flere bilder samtidig, før musen over et bilde og klikk p
 - Musehjulet, eller **+** og **-**, zoomer inn og ut; dra bildet for å se en annen del.
 - **F** eller et dobbeltklikk bruker hele skjermen; **Esc** går tilbake.
 - Den runde **i** viser når og med hvilket kamera bildet ble tatt, og hvor filen er.
-- **Delete** legger bildet i papirkurven.
+- **Slett**, øverst eller med **Delete**, legger bildet i papirkurven; **Angre** eller **Ctrl+Z** henter det tilbake. Et høyreklikk (eller en finger som holdes på) viser hva du ellers kan.
 
 ## Redigere et bilde
 <!-- pages: editor -->

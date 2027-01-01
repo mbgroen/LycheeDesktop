@@ -111,5 +111,10 @@
   "This photo cannot be shown.": "Deze foto kan niet worden getoond.",
   "Previous": "Vorige",
   "Next": "Volgende",
-  "Show in Files": "Tonen in Bestanden"
+  "Show in Files": "Tonen in Bestanden",
+  "Not everything could be put back. Look in the Wastebasket.": "Niet alles kon worden teruggezet. Kijk in de Prullenmand.",
+  "Put back.": "Teruggezet.",
+  "Undo": "Ongedaan maken",
+  "Open": "Openen",
+  "Choose": "Kiezen"
 }

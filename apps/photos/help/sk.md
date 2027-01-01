@@ -7,6 +7,10 @@
 - Kliknutím na fotku ju uvidíte veľkú.
 - Hore hľadajte podľa časti názvu, priečinka, albumu alebo dátumu, napríklad *júl 2025*.
 - Potiahnutím pruhu vpravo sa rýchlo dostanete k inému mesiacu.
+- **Kliknite pravým tlačidlom** na fotku alebo video (na dotykovej obrazovke: podržte na nej prst) a otvorí sa ponuka: otvoriť, pridať k obľúbeným, pridať do albumu, upraviť, ukázať v Súboroch, vybrať alebo **Vymazať**. Z klávesnice: kláves **Menu** alebo **Shift+F10**. Na jednej z viacerých vybraných fotiek platí ponuka pre všetky.
+
+## Mazanie
+Zvoľte **Vymazať** v ponuke alebo dole, keď sú vybrané fotky, alebo stlačte **Delete**. Presunú sa do koša; nič sa nevymaže natrvalo. Hneď potom ich **Späť** alebo **Ctrl+Z** vráti aj so srdiečkami a albumami. Neskôr ich môžete obnoviť z koša na ploche. Z disku bez koša nezmiznú: vymažte ich v Súboroch.
 
 ## Obľúbené a albumy
 Otvorte fotku a kliknutím na srdce ju zaraďte medzi obľúbené. Pomocou **Nový album…** vľavo vytvoríte album. Fotka môže byť vo viacerých albumoch; nekopíruje sa, takže nezaberá ďalšie miesto. Keď album vymažete, fotky zostanú.
@@ -19,7 +23,7 @@ Ak chcete urobiť niečo s viacerými fotkami naraz, prejdite myšou na fotku a 
 - Koliesko myši alebo **+** a **-** približuje a odďaľuje; potiahnutím fotky uvidíte inú časť.
 - **F** alebo dvojklik použije celú obrazovku; **Esc** sa vráti.
 - Okrúhle **i** ukáže, kedy a ktorým fotoaparátom fotka vznikla a kde je súbor.
-- **Delete** presunie fotku do koša.
+- **Vymazať**, hore alebo klávesom **Delete**, presunie fotku do koša; **Späť** alebo **Ctrl+Z** ju vráti. Pravé tlačidlo (alebo podržaný prst) ukáže, čo ďalšie sa dá robiť.
 
 ## Úprava fotky
 <!-- pages: editor -->
