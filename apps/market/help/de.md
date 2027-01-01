@@ -39,9 +39,9 @@ Markt zeigt zuerst, was darin ist: den Namen, die Version, den Hersteller und wa
 - Wenn Sie eine entfernen, bleiben ihre Einstellungen, sofern Sie nichts anderes wählen. Gemeinsame Teile, die keine andere App braucht, können mit entfernt werden.
 
 ## 3D-Druck mit OrcaSlicer
-**OrcaSlicer** macht aus einem 3D-Modell eine Datei, die Ihr Drucker versteht. Es steht unter den empfohlenen Apps und kommt von Flathub. Die Namen der Schaltflächen stehen hier auf Englisch.
+**OrcaSlicer** macht aus einem 3D-Modell eine Datei, die Ihr Drucker versteht. Es kommt von Flathub, Sie finden es also erst, wenn **Apps von Flathub zeigen** eingeschaltet ist; dann steht es auch unter den empfohlenen Apps. Die Namen der Schaltflächen stehen hier auf Englisch.
 
-1. Beim ersten Start fragt es etwas zu SSL-Zertifikaten: Wählen Sie **Yes**. Wählen Sie danach Ihre Region, Ihren Drucker (zum Beispiel *Bambu Lab P2S*) und Ihr Filament. Das *Bambu Network plug-in* brauchen Sie nicht.
+1. Beim ersten Start fragt es etwas zu SSL-Zertifikaten: Wählen Sie **Yes**. Wählen Sie danach Ihre Region, Ihren Drucker (zum Beispiel *Bambu Lab*) und Ihr Filament. Das *Bambu Network plug-in* brauchen Sie nicht.
 2. Doppelklicken Sie in Dateien auf eine STL-, 3MF- oder STEP-Datei und klicken Sie auf **Slice plate**.
 3. Klicken Sie auf den Pfeil neben **Print plate**, wählen Sie **Export plate sliced file** und klicken Sie auf die Schaltfläche. Speichern Sie die Datei auf einem USB-Stick. Stecken Sie ihn in den Drucker und wählen Sie die Datei auf dessen Bildschirm.
 

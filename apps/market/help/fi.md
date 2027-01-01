@@ -39,9 +39,9 @@ Kauppa näyttää ensin, mitä siinä on: nimen, version, tekijän ja mitä muut
 - Kun poistat sovelluksen, sen asetukset säilyvät, ellet valitse toisin. Myös jaetut osat, joita mikään muu sovellus ei tarvitse, voi poistaa.
 
 ## 3D-tulostus OrcaSlicerilla
-**OrcaSlicer** tekee 3D-mallista tiedoston, jota tulostimesi ymmärtää. Se on suositeltujen sovellusten joukossa ja tulee Flathubista. Painikkeiden nimet ovat tässä englanniksi.
+**OrcaSlicer** tekee 3D-mallista tiedoston, jota tulostimesi ymmärtää. Se tulee Flathubista, joten löydät sen vasta, kun **Näytä Flathubin sovellukset** on käytössä; silloin se on myös suositeltujen sovellusten joukossa. Painikkeiden nimet ovat tässä englanniksi.
 
-1. Ensimmäisellä kerralla se kysyy SSL-varmenteista: valitse **Yes**. Valitse sitten alueesi, tulostimesi (esimerkiksi *Bambu Lab P2S*) ja filamenttisi. Et tarvitse *Bambu Network plug-in* -liitännäistä.
+1. Ensimmäisellä kerralla se kysyy SSL-varmenteista: valitse **Yes**. Valitse sitten alueesi, tulostimesi (esimerkiksi *Bambu Lab*) ja filamenttisi. Et tarvitse *Bambu Network plug-in* -liitännäistä.
 2. Kaksoisnapsauta Tiedostoissa STL-, 3MF- tai STEP-tiedostoa ja napsauta **Slice plate**.
 3. Napsauta nuolta painikkeen **Print plate** vieressä, valitse **Export plate sliced file** ja napsauta painiketta. Tallenna tiedosto USB-tikulle. Laita tikku tulostimeen ja valitse tiedosto sen näytöltä.
 

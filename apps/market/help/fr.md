@@ -39,9 +39,9 @@ La Boutique montre d’abord ce qu’il contient : le nom, la version, l’auteu
 - Quand vous en supprimez une, ses réglages restent, sauf si vous en décidez autrement. Les éléments partagés dont aucune autre appli n’a besoin peuvent partir aussi.
 
 ## Imprimer en 3D avec OrcaSlicer
-**OrcaSlicer** fait d’un modèle 3D un fichier que votre imprimante comprend. Il est parmi les applis recommandées et vient de Flathub. Les noms des boutons sont donnés ici en anglais.
+**OrcaSlicer** fait d’un modèle 3D un fichier que votre imprimante comprend. Il vient de Flathub : vous le trouvez donc une fois **Montrer les applis de Flathub** activé ; il est alors aussi parmi les applis recommandées. Les noms des boutons sont donnés ici en anglais.
 
-1. La première fois, il pose une question sur des certificats SSL : choisissez **Yes**. Choisissez ensuite votre région, votre imprimante (par exemple *Bambu Lab P2S*) et votre filament. Vous n’avez pas besoin du *Bambu Network plug-in*.
+1. La première fois, il pose une question sur des certificats SSL : choisissez **Yes**. Choisissez ensuite votre région, votre imprimante (par exemple *Bambu Lab*) et votre filament. Vous n’avez pas besoin du *Bambu Network plug-in*.
 2. Dans Fichiers, double-cliquez sur un fichier STL, 3MF ou STEP, puis cliquez sur **Slice plate**.
 3. Cliquez sur la flèche à côté de **Print plate**, choisissez **Export plate sliced file** et cliquez sur le bouton. Enregistrez le fichier sur une clé USB. Branchez-la à l’imprimante et choisissez le fichier sur son écran.
 

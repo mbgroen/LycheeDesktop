@@ -128,10 +128,8 @@ def steps(shop, window):
         wait(150)
 
     check("nothing of Flathub was asked or made", (asked(), flathub.FOLDER.exists(), flathub.LIST.exists()), ([], False, False))
-    for word in ("3D printer", "slicer", "Bambu", "P2S", "orca"):
-        check(f"OrcaSlicer is found with {word}", rows(word)[:1], [ORCA])
-    check("and is among the recommended ones", ORCA in rows("", "picks"))
-    check("but not put forward anywhere else", ([g for g in ("all", "graphics", "tools", "installed") if ORCA in rows("", g)], shop.week().get("package") != ORCA), ([], True))
+    hidden = lambda: not any(ORCA in rows(*where) for where in [("", g) for g in ("picks", "all", "graphics", "tools")] + [("orca",), ("3D printer",)])
+    check("OrcaSlicer is nowhere while Flathub is off, also not under Recommended", hidden())
     check("there is no page Flathub on the left", named("Flathub") is None and named("All apps") is not None)
     until(lambda: shop.origin("gimp") != "")
     check("a card says where the app comes from", shop.origin("gimp"), "Debian")
@@ -146,9 +144,17 @@ def steps(shop, window):
     show("sources")
     check("the switch for Flathub is with the sources", named("Show apps from Flathub") is not None)
     grab("off")
+    click("Show apps from Flathub")
+    check("turned on: OrcaSlicer is among the recommended ones", until(lambda: ORCA in rows("", "picks")))
+    until(lambda: not shop._active())
+    for word in ("3D printer", "slicer", "Bambu", "orca"):
+        check(f"OrcaSlicer is found with {word}", ORCA in rows(word)[:1])
+    check("but it is not the app of the week", shop.week().get("package") != ORCA)
+    was = len(asked())
+    news.clear()
     show("picks", "orca")
     click("Install OrcaSlicer")
-    check("the first one is shown in full before it is installed", (window.property("open"), asked()), (ORCA, []))
+    check("the first one is shown in full before it is installed", (window.property("open"), [a for a in asked()[was:] if "install" in a]), (ORCA, []))
     check("with what it takes", says("980 MB to download, 2.8 GB on the disk."))
     check("who made it", says("Flathub has checked that this app comes from its maker: orcaslicer.com"))
     check("and what it may use", says("All your files · The internet and your network · Devices"))
@@ -157,7 +163,7 @@ def steps(shop, window):
     check("it is being installed", until(lambda: shop.turn(ORCA) == "running"))
     grab("busy")
     check("it is installed and can be opened", until(lambda: shop.state(ORCA) == "open"))
-    check("Flatpak first, then the list, then the app", [a for a in asked() if not a.startswith("flathub u")],
+    check("Flatpak first, then the list, then the app", [a for a in asked() if not a.startswith(("flathub u", "flathub about"))],
           ["sudo lychee-packages install flatpak gir1.2-flatpak-1.0", "flathub setup", "flathub install com.orcaslicer.OrcaSlicer"])
     check("it says so", (news, bad), (["OrcaSlicer is installed."], []))
     check("now the apps of Flathub are between the others", until(lambda: "flatpak:org.example.Calm" in rows("") and ORCA in rows("", "graphics")))
@@ -233,6 +239,7 @@ def steps(shop, window):
     grab("on")
     click("Show apps from Flathub")
     check("turned off: the other apps are gone again", until(lambda: rows("calm") == [] and rows("gimp") == ["gimp"] and "choices" not in shop.details("gimp")))
+    check("and OrcaSlicer too", until(hidden))
 
 
 app = market.make_app("Market", "lychee-market", code / "apps/market/market.svg")
