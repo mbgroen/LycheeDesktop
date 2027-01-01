@@ -772,7 +772,7 @@ class PitCrew(Desktop):
             rows += [("effort", _("Thinking"), self.efforts()[mine.get("effort", "")])]
         every = crew._addons.every()
         if every:
-            rows += [("addons", _("Extensions"), ", ".join(shown(a["name"]) for a in crew._taking_part()) or _("None"))]
+            rows += [("addons", _("Extensions"), ", ".join(shown(a["name"]) for a in crew._taking_part()) or "–")]
         rows += [("file", _("Add a file…"), "")]
         rows += [(n, _("Do not add %1").replace("%1", shown(f["name"])), "") for n, f in enumerate(crew._files)]
 
@@ -826,7 +826,7 @@ class PitCrew(Desktop):
         def typed(path):
             if path and self.crew.addFile(typed_path(path)) and self.crew.blind() and self.crew._files[-1]["picture"]:
                 self.say(_("This model cannot look at pictures."), "warning")
-        self.push_screen(Fill(_("Add a file"), _("Type where the file is, or drag it into this window. Pit Crew gets that file only, and cannot change it.")), typed)
+        self.push_screen(Fill(_("Add a file…"), _("Type where the file is, or drag it into this window. Pit Crew gets that file only, and cannot change it.")), typed)
 
     # ---- key, model and folder ----------------------------------------------------------------------
 

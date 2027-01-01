@@ -4,6 +4,10 @@
 <!-- pages: chat -->
 Wpisz pytanie na dole i naciśnij Enter; Shift+Enter zaczyna nowy wiersz. Odpowiedź pojawia się w trakcie pisania, a **Zatrzymaj** ją przerywa. Po lewej są Twoje rozmowy. **Nowa rozmowa** (Ctrl+N) zaczyna pustą; kosz usuwa rozmowę, ale pliki w Twoim folderze zostają.
 
+## Dodawanie plików i obrazów
+<!-- pages: chat -->
+Kliknij spinacz, przeciągnij pliki na rozmowę albo wklej skopiowany obraz. Widzisz je nad pytaniem i możesz je usunąć krzyżykiem. Pit Crew dostaje tylko kopię tych plików, a nie folder, w którym są, i nie może ich zmienić. To, co dodasz, trafia do dostawcy modelu. Gdy usuniesz rozmowę, znikną też kopie.
+
 ## Pozwalanie
 <!-- pages: chat -->
 Pit Crew może tworzyć i zmieniać pliki w Twoim folderze oraz uruchamiać tam polecenia. Najpierw pyta i pokazuje dokładnie, co chce zrobić.
@@ -13,6 +17,17 @@ Pit Crew może tworzyć i zmieniać pliki w Twoim folderze oraz uruchamiać tam 
 - **Odmów**: to się nie wydarzy.
 
 W razie wątpliwości odmów i zapytaj Pit Crew, do czego to służy.
+
+## Opcje rozmowy
+<!-- pages: options -->
+Przyciskiem **Opcje** wybierasz, co obowiązuje w tej rozmowie. Nowa rozmowa zaczyna się znowu ze standardowymi ustawieniami.
+
+- **Model**: model tej rozmowy. Nie każdy model potrafi oglądać obrazy.
+- **Internet**: **Wyłączony**: nic w rozmowie nie może z niego korzystać. **Tylko rozszerzenia**: ustawienie standardowe; Pit Crew sam nie ma internetu. **Włączony**: mogą z niego korzystać także polecenia i mogłyby wysłać to, co Pit Crew może czytać. Dlatego dobrze sprawdź, o co prosi.
+- **Namysł**: dłuższy pomaga przy trudnych pytaniach, ale trwa dłużej i może więcej kosztować.
+- **Rozszerzenia**: które biorą udział.
+
+Po zmianie Pit Crew znowu pyta o zgodę na to, co było zawsze dozwolone.
 
 ## Zdobycie klucza
 <!-- pages: setup -->
@@ -25,7 +40,7 @@ Darmowy model bywa zajęty lub wolny; wybierz wtedy inny. Niektóre działają t
 
 ## Co może zobaczyć
 <!-- pages: setup -->
-Pit Crew widzi tylko pliki w wybranym folderze, a nie inne Twoje pliki, i sam nie ma internetu. To, co czyta, jest wysyłane do dostawcy. Trzymaj więc hasła i prywatne sprawy innych osób poza tym folderem i zachowaj kopię plików, których nie możesz stracić.
+Pit Crew widzi tylko pliki w wybranym folderze i te, które dodasz do pytania, a nie inne Twoje pliki. Sam nie ma internetu, chyba że włączysz go dla jakiejś rozmowy. To, co czyta, jest wysyłane do dostawcy. Trzymaj więc hasła i prywatne sprawy innych osób poza tym folderem i zachowaj kopię plików, których nie możesz stracić.
 
 ## Dodawanie rozszerzenia
 <!-- pages: extensions -->
@@ -37,6 +52,8 @@ Przełącznik włącza je i wyłącza. Kliknij rozszerzenie, aby je zmienić lub
 <!-- pages: extensions -->
 Niektóre rozszerzenia to plik, który kończy się na `.mcpb`. Kliknij go dwukrotnie w Plikach albo kliknij **Dodaj rozszerzenie**, a potem **Wybierz plik…**. Widzisz, kto podaje się za autora i co ono potrafi; nikt tego nie sprawdził. Wypełnij ustawienia i kliknij **Sprawdź i dodaj**. Nowszy plik tego samego rozszerzenia zastępuje stary i zachowuje twoje ustawienia.
 
+Potem jest to osobne rozszerzenie na liście. Kliknij **Ustawienia** obok niego, aby później zmienić jego ustawienia lub je usunąć. Sam plik nie jest już potrzebny.
+
 Jeśli wymaga Node, Pit Crew zainstaluje go jednym kliknięciem. Niektóre pliki są tylko dla Maca lub Windows; wtedy Pit Crew o tym mówi. Gdy ustawienie prosi o ukryty plik, na przykład klucz SSH, wpisz, gdzie on jest, na przykład `~/.ssh/id_ed25519`: wtedy rozszerzenie może czytać tylko ten plik.
 
 ## Co wolno rozszerzeniu
@@ -47,6 +64,6 @@ Rozszerzenie z adresem internetowym działa na czyimś komputerze i tam trafia t
 
 ## W terminalu
 <!-- pages: terminal -->
-Pit Crew działa też w terminalu, a z innego komputera przez SSH: wpisz `pitcrew`. Rozmowy, model i rozszerzenia są takie same jak w oknie. `pitcrew -c` kontynuuje ostatnią rozmowę, a `pitcrew "twoje pytanie"` od razu o coś pyta. Na dole widać klawisze, których możesz użyć. Na samym Pi wklejasz klawiszami **Ctrl+V** lub prawym przyciskiem myszy; przez SSH klawiszami własnego programu terminala.
+Pit Crew działa też w terminalu, a z innego komputera przez SSH: wpisz `pitcrew`. Rozmowy, model i rozszerzenia są takie same jak w oknie. `pitcrew -c` kontynuuje ostatnią rozmowę, a `pitcrew "twoje pytanie"` od razu o coś pyta. Na dole widać klawisze, których możesz użyć. Na samym Pi wklejasz klawiszami **Ctrl+V** lub prawym przyciskiem myszy; przez SSH klawiszami własnego programu terminala. Klawiszem **F6** wybierasz opcje rozmowy, a klawiszami **Ctrl+O** dodajesz plik.
 
 Gdy Pit Crew prosi o pozwolenie, naciśnij **1**, aby pozwolić, **2**, aby zawsze pozwalać w tej rozmowie, albo **3**, aby odmówić. Przez SSH pęk kluczy może być zablokowany: wpisz wtedy jego hasło, zwykle to, którym się logujesz. Rozszerzenia dodaje się w oknie.

@@ -366,7 +366,7 @@ Item {
                     objectName: "blindHint"
                     visible: crew.blindHere && crew.files.some(f => f.picture)
                     width: files.width; wrapMode: Text.WordWrap
-                    text: qsTr("This model cannot look at pictures. You can choose another one with Options.")
+                    text: qsTr("This model cannot look at pictures. Choose another one in the options of this conversation.")
                     font.family: "Inter"; font.pixelSize: theme.textHint; color: theme.warn
                     Accessible.role: Accessible.StaticText; Accessible.name: text
                 }

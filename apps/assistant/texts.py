@@ -33,7 +33,7 @@ def problem_text(code, detail=""):
         "file-closed": _("You may not read this file yourself, so Pit Crew cannot either."),
         "file-private": _("Pit Crew does not get files of the system or of its keyring. Copy the file to a folder of your own first."),
         "file-link": _("This is a link to a file in another place. Add that file itself."),
-        "file-large": _("This file is too large. At most 100 MB is possible."),
+        "file-large": _("This file is too large."),
         "file-many": _("You can add at most 10 files to one question."),
     }.get(code) or extension_text(code, detail)
     if text is None:
