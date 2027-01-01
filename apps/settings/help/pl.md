@@ -167,6 +167,7 @@ Poniżej wybierasz, co ma się stać po podłączeniu dysku: powiadomienie, otwa
 - **Nie przeszkadzać**: bez okienek i dźwięku. Wiadomości czekają w panelu szybkim u góry po prawej.
 - **Pokazuj na ekranie blokady**: każdy, kto widzi ekran, przeczyta program i tytuł.
 - **Programy**: wyłącz powiadomienia programu. Program pojawia się tu po pierwszym powiadomieniu.
+- **Liczby w Docku**: ikona pokazuje, ile nowych powiadomień ma program, dopóki nie otworzysz programu lub panelu szybkiego. Poczta pokazuje nieprzeczytane e-maile według ostatniego sprawdzenia. Liczb nie ma w trybie *Nie przeszkadzać* ani przy programie wyłączonym tutaj.
 
 ## Osoby
 <!-- pages: users -->

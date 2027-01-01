@@ -167,6 +167,7 @@ Darunter wählen Sie, was beim Anschließen eines Laufwerks passiert: eine Benac
 - **Nicht stören**: keine Einblendungen und kein Ton. Meldungen warten in den Schnelleinstellungen oben rechts.
 - **Auf dem Sperrbildschirm zeigen**: Dann kann jeder, der den Bildschirm sieht, App und Titel lesen.
 - **Apps**: Die Mitteilungen einer App ausschalten. Eine App erscheint hier nach ihrer ersten Mitteilung.
+- **Zahlen im Dock**: Ein Symbol zeigt, wie viele neue Mitteilungen die App hat, bis Sie die App oder die Schnelleinstellungen öffnen. Mail zeigt die ungelesenen E-Mails, so wie Mail sie zuletzt gesehen hat. Bei *Nicht stören* und für eine App, die hier ausgeschaltet ist, gibt es keine Zahlen.
 
 ## Personen
 <!-- pages: users -->

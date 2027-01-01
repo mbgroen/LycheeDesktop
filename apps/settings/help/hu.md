@@ -167,6 +167,7 @@ Alatta azt választhatja ki, mi történjen **meghajtó csatlakoztatásakor**: �
 - **Ne zavarjanak**: nincs felugró ablak és hang. Az üzenetek a jobb felső gyorspanelen várnak.
 - **Megjelenítés a zárképernyőn**: bárki, aki látja a képernyőt, elolvashatja az alkalmazást és a címet.
 - **Alkalmazások**: kapcsolja ki egy alkalmazás értesítéseit. Az alkalmazás az első értesítése után jelenik meg itt.
+- **Számok a Dockban**: az ikon mutatja, hány új értesítése van az alkalmazásnak, amíg meg nem nyitja az alkalmazást vagy a gyorspanelt. A Levelezés az olvasatlan leveleket mutatja, ahogy legutóbb látta őket. Nincsenek számok a *Ne zavarjanak* módban, sem az itt kikapcsolt alkalmazásoknál.
 
 ## Személyek
 <!-- pages: users -->

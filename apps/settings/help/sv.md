@@ -167,6 +167,7 @@ Därunder väljer du vad som händer när du ansluter en disk: en notis, öppna 
 - **Stör ej**: inga popup-fönster eller ljud. Meddelanden väntar i snabbpanelen uppe till höger.
 - **Visa på låsskärmen**: alla som ser skärmen kan läsa app och rubrik.
 - **Appar**: stäng av notiser för en app. En app visas här efter sin första notis.
+- **Siffror i Dockan**: en ikon visar hur många nya notiser appen har, tills du öppnar appen eller snabbpanelen. E-post visar olästa mejl, så som appen senast såg dem. Inga siffror visas med *Stör ej* eller för en app som är avstängd här.
 
 ## Personer
 <!-- pages: users -->

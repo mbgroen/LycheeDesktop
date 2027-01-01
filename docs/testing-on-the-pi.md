@@ -79,6 +79,7 @@ You see the test window on the Pi's screen, or over VNC.
 | More screens, off-screen: labwc plugs pretend screens in and out, with the windows, the lock screen, Super+P, Settings and the login screen (a minute and a half; or only the parts you name). Needs `wtype`: `ON=docker` has it, or take it along with `WTYPE=<file>` | `tools/screens-test.sh` |
 | Which arrangement and scale is chosen and kept, with pretend monitors, on this Mac | `tools/screens-test.py` |
 | A screen that was turned off always comes back; a virtual one (no monitor) stays on, off-screen | `tools/blank-test.sh` |
+| The numbers on the icons in the Dock: notifications, apps that give a number themselves and the unread mails of a pretend mailbox, off-screen (a minute) | `tools/dock-numbers-test.sh` |
 | The Wastebasket on the desktop and in the Dock shows when it is full, off-screen | `tools/wastebasket-test.sh` |
 | Which app opens a text and an RTF file, with and without LibreOffice, with pretend apps | `tools/open-with-test.sh` |
 | Whether messages, buttons and the list of Mail can be read in GTK 3 apps, in every theme (half a minute) | `tools/gtk-test.sh` |

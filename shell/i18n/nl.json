@@ -290,5 +290,9 @@
   "photos pictures images album library gallery edit crop import viewer": "foto's foto afbeeldingen plaatjes album bibliotheek galerij bewerken bijsnijden importeren",
   "Cut": "Knippen",
   "Paste": "Plakken",
-  "Select all": "Alles selecteren"
+  "Select all": "Alles selecteren",
+  "1 unread mail": [
+    "1 ongelezen mail",
+    "%1 ongelezen mails"
+  ]
 }

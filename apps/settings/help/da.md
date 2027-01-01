@@ -167,6 +167,7 @@ Nedenunder vælger du, hvad der sker, når du tilslutter et drev: en meddelelse,
 - **Forstyr ikke**: ingen pop op-vinduer eller lyd. Beskeder venter i hurtigpanelet øverst til højre.
 - **Vis på låseskærmen**: alle, der ser skærmen, kan læse program og titel.
 - **Programmer**: slå meddelelser fra for et program. Et program vises her efter sin første meddelelse.
+- **Tal i Dock**: et ikon viser, hvor mange nye meddelelser programmet har, indtil du åbner programmet eller hurtigpanelet. Mail viser sine ulæste mails, som Mail sidst så dem. Der er ingen tal med *Forstyr ikke* eller for et program, der er slået fra her.
 
 ## Personer
 <!-- pages: users -->

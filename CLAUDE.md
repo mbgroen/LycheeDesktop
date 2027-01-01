@@ -157,6 +157,8 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/sun-test.py` tests the times of sunrise and sunset (`apps/common/sun.py`; this Mac, a second).
 - `tools/daynight-test.sh [part…]` tests that *Automatic* changes the desktop, apps and login screen by itself at sunset and sunrise, with a pretend clock
   (`tools/daynight/clock.c`) in the container on this Mac (`tools/docker.sh start` first; under a minute).
+- `tools/dock-numbers-test.sh [notes|own|mail|look]` tests the numbers in the Dock (`shell/Badges.qml`) off-screen with pretend apps and mailboxes (a minute, also `ON=docker`);
+  `tools/accounts-test.sh look` with the real Geary. Never read the user's mail.
 - `tools/wastebasket-test.sh` checks off-screen that the Wastebasket shows when it is full.
 - `tools/keyring-test.sh` checks off-screen that Mail starts at a first and a later login (half a minute).
 - `tools/desktop-icons-test.sh` tests placing the desktop icons: the places on this Mac

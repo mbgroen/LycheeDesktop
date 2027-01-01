@@ -167,6 +167,7 @@ Nižšie vyberiete, čo sa stane, **keď pripojíte disk**: upozornenie, otvoren
 - **Nerušiť**: bez vyskakovacích okien a zvuku. Správy počkajú v rýchlom paneli vpravo hore.
 - **Zobraziť na zamknutej obrazovke**: kto vidí obrazovku, môže prečítať aplikáciu a názov.
 - **Aplikácie**: vypnite upozornenia jednej aplikácie. Aplikácia sa tu zobrazí po prvom upozornení.
+- **Čísla v Docku**: ikona ukazuje, koľko nových upozornení aplikácia má, kým neotvoríte aplikáciu alebo rýchly panel. Pošta ukazuje neprečítané e-maily tak, ako ich naposledy videla. Čísla nie sú v režime *Nerušiť* ani pri aplikácii, ktorá je tu vypnutá.
 
 ## Ľudia
 <!-- pages: users -->

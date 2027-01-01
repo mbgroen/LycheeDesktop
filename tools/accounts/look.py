@@ -76,6 +76,12 @@ theme("Lychee", "light")
 mail = subprocess.Popen(["geary"], stdout=open("/tmp/geary.log", "w"), stderr=subprocess.STDOUT)
 rows = until(mail_list, 25)
 check("Mail shows the pretend mails", rows, Path("/tmp/geary.log").read_text()[-800:])
+
+
+def in_dock():      # the number that the Dock shows on the icon of Mail, from the real database of Mail
+    return json.loads(subprocess.run(["/src/session/lychee-unread-mail"], capture_output=True, text=True).stdout or "{}").get("count")
+
+
 if not rows:
     if out:
         subprocess.run(["grim", out + "/mail-failed.png"])
@@ -93,9 +99,14 @@ def chosen():
 check("no mail is opened by itself", not chosen(), chosen())
 if out:
     subprocess.run(["grim", out + "/mail-start.png"])
+unread = Path("/src/tools/accounts/mails.py").read_text().count("\n    (False, ") * len(list((Path.home() / ".local/share/geary").glob("*/geary.db")))
+check(f"the Dock knows the {unread} unread mails of all accounts", until(lambda: in_dock() == unread, 10), in_dock())
 rows.get_selection_iface().select_child(0)            # the newest, with pictures from the internet
 check("a mail can be opened", until(chosen, 5) == [0], chosen())
 time.sleep(3)
+if not out:                                        # not in the pictures: there the second one is unread
+    rows.get_selection_iface().select_child(1)
+    check("and the Dock counts one less when one is read", until(lambda: in_dock() == unread - 1, 15), in_dock())
 if out:
     for name in themes.THEMES:                     # with Mail open: it must follow at once
         for mode in ("light", "dark"):

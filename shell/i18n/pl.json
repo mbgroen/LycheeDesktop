@@ -293,5 +293,10 @@
   "photos pictures images album library gallery edit crop import viewer": "zdjęcia zdjęcie obrazy album biblioteka galeria edytuj kadruj importuj",
   "Cut": "Wytnij",
   "Paste": "Wklej",
-  "Select all": "Zaznacz wszystko"
+  "Select all": "Zaznacz wszystko",
+  "1 unread mail": [
+    "1 nieprzeczytany e-mail",
+    "%1 nieprzeczytane e-maile",
+    "%1 nieprzeczytanych e-maili"
+  ]
 }

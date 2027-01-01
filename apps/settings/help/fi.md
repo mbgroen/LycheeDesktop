@@ -167,6 +167,7 @@ Sen alla valitset, mitä tapahtuu, kun liität aseman: ilmoitus, avaaminen Tiedo
 - **Älä häiritse**: ei ponnahduksia eikä ääntä. Viestit odottavat oikean yläkulman pikapaneelissa.
 - **Näytä lukitusnäytöllä**: näytön näkevä lukee sovelluksen ja otsikon.
 - **Sovellukset**: poista sovelluksen ilmoitukset käytöstä. Sovellus näkyy täällä ensimmäisen ilmoituksensa jälkeen.
+- **Numerot Dockissa**: kuvake näyttää sovelluksen uusien ilmoitusten määrän, kunnes avaat sovelluksen tai pikapaneelin. Sähköposti näyttää lukemattomat viestit sellaisina kuin se ne viimeksi näki. Numeroita ei ole, kun *Älä häiritse* on päällä, eikä täällä pois käytöstä otetulla sovelluksella.
 
 ## Henkilöt
 <!-- pages: users -->

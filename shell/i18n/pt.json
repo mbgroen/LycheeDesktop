@@ -290,5 +290,9 @@
   "photos pictures images album library gallery edit crop import viewer": "fotografias fotos imagens álbum biblioteca galeria editar recortar importar",
   "Cut": "Cortar",
   "Paste": "Colar",
-  "Select all": "Selecionar tudo"
+  "Select all": "Selecionar tudo",
+  "1 unread mail": [
+    "1 e-mail por ler",
+    "%1 e-mails por ler"
+  ]
 }

@@ -290,5 +290,9 @@
   "photos pictures images album library gallery edit crop import viewer": "kuvat kuva valokuvat albumi kirjasto galleria muokkaa rajaa tuo",
   "Cut": "Leikkaa",
   "Paste": "Liitä",
-  "Select all": "Valitse kaikki"
+  "Select all": "Valitse kaikki",
+  "1 unread mail": [
+    "1 lukematon sähköposti",
+    "%1 lukematonta sähköpostia"
+  ]
 }

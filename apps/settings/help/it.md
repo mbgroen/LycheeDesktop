@@ -167,6 +167,7 @@ Sotto scegli cosa succede quando colleghi un'unità: una notifica, aprirla in Fi
 - **Non disturbare**: niente popup né suono. I messaggi aspettano nel pannello rapido in alto a destra.
 - **Mostra nella schermata di blocco**: chi vede lo schermo può leggere app e titolo.
 - **App**: disattiva le notifiche di un'app. Compare qui dopo la prima notifica.
+- **Numeri nel Dock**: un'icona mostra quante nuove notifiche ha la sua app, finché non apri l'app o il pannello rapido. Posta mostra le e-mail non lette, come le ha viste l'ultima volta. Non ci sono numeri con *Non disturbare*, né per un'app disattivata qui.
 
 ## Persone
 <!-- pages: users -->

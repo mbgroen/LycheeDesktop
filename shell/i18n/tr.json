@@ -290,5 +290,9 @@
   "photos pictures images album library gallery edit crop import viewer": "fotoğraflar fotoğraf resimler albüm kitaplık galeri düzenle kırp içe aktar",
   "Cut": "Kes",
   "Paste": "Yapıştır",
-  "Select all": "Tümünü seç"
+  "Select all": "Tümünü seç",
+  "1 unread mail": [
+    "1 okunmamış e-posta",
+    "%1 okunmamış e-posta"
+  ]
 }

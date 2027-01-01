@@ -167,6 +167,7 @@ En dessous, choisissez ce qui se passe quand vous branchez un lecteur : une noti
 - **Ne pas déranger** : ni fenêtres ni son. Les messages attendent dans le panneau rapide en haut à droite.
 - **Afficher sur l’écran verrouillé** : qui voit l’écran peut lire l’appli et le titre.
 - **Applis** : désactivez les notifications d’une appli. Elle apparaît ici après sa première notification.
+- **Nombres dans le Dock** : une icône montre combien de nouvelles notifications a son appli, jusqu’à ce que vous ouvriez l’appli ou le panneau rapide. Courriel montre ses e-mails non lus, tels qu’il les a vus la dernière fois. Pas de nombres avec *Ne pas déranger*, ni pour une appli désactivée ici.
 
 ## Personnes
 <!-- pages: users -->

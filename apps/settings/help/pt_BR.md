@@ -167,6 +167,7 @@ Abaixo você escolhe o que acontece ao conectar uma unidade: uma notificação, 
 - **Não incomodar**: sem janelas emergentes nem som. As mensagens esperam no painel rápido em cima à direita.
 - **Mostrar na tela de bloqueio**: quem vir a tela pode ler a app e o título.
 - **Apps**: desligue as notificações de uma app. Aparece aqui após a primeira notificação.
+- **Números na Dock**: um ícone mostra quantas notificações novas a app tem, até você abrir a app ou o painel rápido. O E-mail mostra os e-mails não lidos, como os viu da última vez. Não há números com *Não incomodar*, nem para uma app desligada aqui.
 
 ## Pessoas
 <!-- pages: users -->
