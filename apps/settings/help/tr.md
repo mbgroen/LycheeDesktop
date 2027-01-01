@@ -96,6 +96,8 @@ Microsoft (Outlook, Hotmail) yoktur: Microsoft, Mail'de olmayan bir oturum açma
 
 Mac'te Pi, Finder'da *Ağ* altında görünür; Windows'ta Gezgin'in adres çubuğuna `\\` ve Pi'nin adını yazın.
 
+**VNC artık bağlanmıyor mu, ya da VNC uygulamanız bunun başka bir Pi olduğunu mu söylüyor?** Uygulama, yeni bir kurulumdan veya yeni bir addan önceki Pi'yi hatırlıyor olabilir. Pi'yi oradaki listeden kaldırın ve **Ağ** sayfasındaki ada bağlanın. Hiçbir şey değiştirmediyseniz uyarıyı kabul etmeyin.
+
 ![Uzaktan erişim sayfası](images/access.png)
 
 ## Güvenlik duvarı

@@ -68,7 +68,8 @@ case "$cmd" in
   timezone)     helper lychee-time zone "${1:-}" ;;
   hostname)
     helper lychee-system hostname "${1:-}"
-    # Avahi (name.local) reads the name only when it starts; the router learns it at the next restart
+    # Avahi (name.local) reads the name only when it starts: from here on the new name works and the old
+    # one does not. The router learns it at the next restart
     run systemctl try-restart --no-block avahi-daemon.service || true ;;
   wifi-country)
     helper lychee-system wifi-country "${1:-}"

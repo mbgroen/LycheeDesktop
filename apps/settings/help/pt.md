@@ -96,6 +96,8 @@ A Microsoft (Outlook, Hotmail) não está: pede um início de sessão que o Corr
 
 Num Mac o Pi aparece no Finder em *Rede*; no Windows escreva `\\` e o nome do Pi na barra de endereços do Explorador.
 
+**O VNC já não liga, ou a sua app de VNC diz que é outro Pi?** A app pode ainda lembrar-se do Pi de antes de uma nova instalação ou de um novo nome. Remova lá o Pi da lista e ligue-se ao nome da página **Rede**. Se não alterou nada, não aceite o aviso.
+
 ![A página Acesso remoto](images/access.png)
 
 ## Firewall

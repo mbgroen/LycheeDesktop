@@ -96,6 +96,8 @@ Microsoft (Outlook, Hotmail) n’y est pas : Microsoft exige une connexion que C
 
 Sur Mac, le Pi apparaît dans le Finder sous *Réseau* ; sous Windows, tapez `\\` et le nom du Pi dans la barre d’adresse de l’Explorateur.
 
+**VNC ne se connecte plus, ou votre appli VNC signale un autre Pi ?** Elle se souvient peut-être encore du Pi d’avant une réinstallation ou un changement de nom. Retirez-y le Pi de la liste et connectez-vous au nom indiqué sur la page **Réseau**. Si vous n’avez rien changé, n’acceptez pas l’avertissement.
+
 ![La page Accès à distance](images/access.png)
 
 ## Pare-feu

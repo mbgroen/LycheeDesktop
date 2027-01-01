@@ -7,6 +7,7 @@
 #   tools/switch-test.sh             everything (a minute and a half; the first time ten minutes more, to build the machine)
 #   tools/switch-test.sh PART…       there (switching and coming back) | sound (the music) | safe (never unlocked) | asked (by another
 #                                    program, power button) | automatic automatic (automatic login) | vnc | remove (someone who logged out)
+#                                    | name (a new name of the Pi: found by it, and VNC connects to it)
 #   tools/switch-test.sh build       builds the machine again: after a change in packaging/ or tools/switch/Dockerfile
 #   MEMORY=1024 tools/switch-test.sh there     on a Pi with 1 GB
 #
@@ -28,7 +29,7 @@ one() {     # one MACHINE PART…
     if "$vm" start >/dev/null && "$vm" code; then python3 -u "$TOOLS_DIR/switch/test.py" "$@"; else echo "WRONG: machine $VM did not start"; false; fi
 }
 trap 'for i in 1 2 3; do VM=$i "$vm" stop; done' EXIT
-[ $# -gt 0 ] || set -- "there remove" "safe asked" "automatic vnc sound"        # three machines at the same time
+[ $# -gt 0 ] || set -- "there remove" "safe asked" "automatic vnc sound name"        # three machines at the same time
 [ $# -le 3 ] || set -- "$*"
 i=0; jobs=()
 for parts in "$@"; do

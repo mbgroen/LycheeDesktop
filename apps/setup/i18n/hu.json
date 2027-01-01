@@ -63,7 +63,6 @@
   "This network also asks for a user name, as at a school or a company. Choose another one.": "Ez a hálózat felhasználónevet is kér, mint iskolában vagy cégnél. Válasszon másikat.",
   "Name of this Pi": "A Pi neve",
   "Other computers find the Pi as %1.": "Más számítógépek így találják meg a Pit: %1.",
-  "The new name is used everywhere after a restart.": "Az új név újraindítás után lesz érvényes mindenhol.",
   "Setting the name of the Pi…": "A Pi nevének beállítása…",
   "Wi-Fi and network": "Wi-Fi és hálózat",
   "Your apps": "Az Ön alkalmazásai",
@@ -83,5 +82,7 @@
   "Take photos, videos and timelapses with your camera": "Fényképek, videók és gyorsított felvételek a kamerájával",
   "Look at and try out the GPIO pins, with example code": "A GPIO-lábak megnézése és kipróbálása, példakóddal",
   "Ask questions and let an assistant work with your files": "Kérdezzen, és hagyja, hogy egy asszisztens a fájljaival dolgozzon",
-  "Removing the apps you left out…": "A nem kért alkalmazások eltávolítása…"
+  "Removing the apps you left out…": "A nem kért alkalmazások eltávolítása…",
+  "That works as soon as Setup is done; %1 then no longer does.": "Ez a beállítás végén azonnal működik; a(z) %1 akkor már nem.",
+  "Do you use VNC? Then connect again to %1, the new name of the Pi.": "VNC-t használ? Akkor csatlakozzon újra ehhez: %1, ez a Pi új neve."
 }

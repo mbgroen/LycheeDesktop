@@ -89,6 +89,30 @@ ensure_languages() {
     [ "$added" = 0 ] || locale-gen >/dev/null
 }
 
+# The VNC server of Raspberry Pi OS makes its certificate once, for the name the Pi has then. With a new
+# name a VNC app says that the certificate is of another computer, and may refuse. So: the same certificate
+# for the new name. The key stays, so an app that knows this Pi still knows it. A certificate that somebody
+# put there themselves (of another name, or signed by another) is left alone. The VNC server reads it when
+# it starts: Setup starts it again, and otherwise it is used after the restart that the new name needs too.
+vnc_certificate() {     # vnc_certificate OLD NEW
+    vnc=/etc/wayvnc
+    [ -f "$vnc/tls_key.pem" ] && [ -f "$vnc/tls_cert.pem" ] && command -v openssl >/dev/null || return 0
+    [ "$(openssl x509 -in "$vnc/tls_cert.pem" -noout -subject -issuer -nameopt multiline | sed -n 's/^ *commonName *= //p')" = "$1
+$1" ] || return 0
+    names="DNS:localhost,DNS:$2,DNS:$2.local"
+    for domain in $(sed -n 's/^search //p' /etc/resolv.conf 2>/dev/null | tail -n 1); do    # the network's own: pi5.lan
+        if echo "$domain" | grep -Eq '^[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*$' && [ "$domain" != local ]; then names="$names,DNS:$2.$domain"; fi
+    done
+    new="$(mktemp "$vnc/.cert.XXXXXX")" || return 0
+    if openssl req -x509 -key "$vnc/tls_key.pem" -sha384 -days 3650 -out "$new" -subj "/CN=$2" \
+        -addext "subjectAltName=$names" 2>/dev/null && chown root:vnc "$new" && chmod 640 "$new"; then
+        mv -f "$new" "$vnc/tls_cert.pem"
+    else
+        rm -f "$new"
+        echo "VNC keeps its certificate for the old name." >&2
+    fi
+}
+
 current_start() { [ "$(config get_boot_cli)" = 1 ] && echo desktop || echo console; }
 current_login() { [ "$(config get_autologin)" = 0 ] && echo 1 || echo 0; }
 
@@ -96,7 +120,9 @@ case "${1:-}" in
   hostname)
     echo "$value" | grep -Eq '^[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?$' \
         || no "Use letters, digits and hyphens (not at the start or end), at most 63."
-    config do_hostname "$value" ;;
+    old="$(cat /etc/hostname)"
+    config do_hostname "$value"
+    vnc_certificate "$old" "$value" || true ;;
   login)
     case "$value" in automatic) login=1 ;; password) login=0 ;; *) no "Choose automatic or password." ;; esac
     config do_boot_behaviour "$(boot_option "$(current_start)" $login)" ;;

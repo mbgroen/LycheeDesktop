@@ -166,7 +166,7 @@ Setup has six steps:
 
 When you click **Start**, the Pi removes the apps you turned off, makes your account and logs you in.
 
-**Over VNC, the connection closes once at this point.** Connect again to `raspberrypi.local`, or to the new name when you changed it (`pi-kitchen.local`; a name with the domain of your network works after a restart). VNC now asks for a user name and password: use the **user name and password you just chose** in Setup. From now on, VNC always asks for them.
+**Over VNC, the connection closes once at this point.** Connect again to `raspberrypi.local`, or to the new name when you changed it (`pi-kitchen.local`; a name with the domain of your network works after a restart). The old name stops working at that moment. VNC now asks for a user name and password: use the **user name and password you just chose** in Setup. From now on, VNC always asks for them.
 
 ## 6. After Setup
 
@@ -189,4 +189,5 @@ When you click **Start**, the Pi removes the apps you turned off, makes your acc
 - **No `Lychee-Setup` network after two minutes:** the Pi may have found a network by itself, through a cable or the Wi-Fi file. Try `raspberrypi.local` on your own network. Also check that your device can see 2.4 GHz networks: `Lychee-Setup` uses channel 6.
 - **The Wi-Fi file didn't work:** check the file name (`lychee-wifi.txt`, not `lychee-wifi.txt.txt`), that it is at the top of bootfs, and the network name and password, including capitals. The file is gone after the first start, so make it again if you write the card again. Meanwhile the Pi opens `Lychee-Setup` after a minute, so you can still choose your network in Setup.
 - **VNC can't find `raspberrypi.local`:** use the Pi's address from your router instead.
+- **VNC no longer connects after Setup, or says that this is another Pi:** with a new name, use that one: `raspberrypi.local` no longer works. Had the Pi that name before, for example before you installed it again? Then your VNC app still remembers the old Pi: remove it from the app's list and connect again. To find out whether it is the name, connect to the Pi's address (Settings → Network) instead.
 - **Anything else:** please [open an issue](https://github.com/mbgroen/LycheeDesktop/issues) and describe what you saw.

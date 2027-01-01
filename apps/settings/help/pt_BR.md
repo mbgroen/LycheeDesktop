@@ -96,6 +96,8 @@ A Microsoft (Outlook, Hotmail) não está: ela pede um login que o E-mail não t
 
 Num Mac o Pi aparece no Finder em *Rede*; no Windows escreva `\\` e o nome do Pi na barra de endereços do Explorador.
 
+**O VNC não conecta mais, ou seu app de VNC diz que é outro Pi?** O app pode ainda se lembrar do Pi de antes de uma nova instalação ou de um novo nome. Remova o Pi da lista do app e conecte-se ao nome da página **Rede**. Se você não mudou nada, não aceite o aviso.
+
 ![A página Acesso remoto](images/access.png)
 
 ## Firewall

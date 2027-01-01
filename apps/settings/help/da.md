@@ -96,6 +96,8 @@ Microsoft (Outlook, Hotmail) er ikke med: Microsoft kræver et login, som Mail i
 
 På en Mac vises Pi'en i Finder under *Netværk*; i Windows skriver du `\\` og Pi'ens navn i Stifinders adresselinje.
 
+**Forbinder VNC ikke længere, eller siger din VNC-app, at det er en anden Pi?** Appen husker måske stadig Pi'en fra før en ny installation eller et nyt navn. Fjern Pi'en fra listen dér, og opret forbindelse til navnet på siden **Netværk**. Har du ikke ændret noget, så accepter ikke advarslen.
+
 ![Siden Fjernadgang](images/access.png)
 
 ## Firewall

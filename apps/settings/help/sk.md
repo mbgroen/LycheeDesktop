@@ -96,6 +96,8 @@ Microsoft (Outlook, Hotmail) tu nie je: Microsoft chce prihlásenie, ktoré Poš
 
 Na Macu sa Pi ukáže vo Finderi v časti *Sieť*; vo Windows napíšte `\\` a názov Pi do riadka adresy Prieskumníka.
 
+**VNC sa už nepripojí alebo aplikácia VNC hlási iné Pi?** Aplikácia si možno ešte pamätá Pi spred novej inštalácie alebo nového názvu. Odstráňte tam Pi zo zoznamu a pripojte sa k názvu na stránke **Sieť**. Ak ste nič nezmenili, varovanie neprijímajte.
+
 ![Stránka Vzdialený prístup](images/access.png)
 
 ## Firewall

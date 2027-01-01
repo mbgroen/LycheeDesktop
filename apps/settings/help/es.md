@@ -96,6 +96,8 @@ Microsoft (Outlook, Hotmail) no está: Microsoft pide un inicio de sesión que C
 
 En un Mac la Pi aparece en el Finder, en *Red*; en Windows escribe `\\` y el nombre de la Pi en la barra de direcciones del Explorador.
 
+**¿VNC ya no se conecta, o tu app de VNC dice que es otra Pi?** Puede que esa app aún recuerde la Pi de antes de reinstalar o de cambiar el nombre. Quita allí la Pi de la lista y conéctate al nombre de la página **Red**. Si no has cambiado nada, no aceptes el aviso.
+
 ![La página Acceso remoto](images/access.png)
 
 ## Cortafuegos

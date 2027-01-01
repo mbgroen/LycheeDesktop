@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """The name other computers find this Pi by: pi5.lan when the network has a domain of its own and
-its DNS server really knows this Pi by that name, otherwise pi5.local (mDNS, which Avahi answers).
+its DNS server really knows this Pi by that name, otherwise pi5.local (mDNS). Avahi answers that one, and
+it is asked which name it answers to: after a new name that is the old one until the Pi restarts, and
+pi5-2.local when another device already has the name.
 
     netname.py      prints the name (the shell uses this)
 """
@@ -41,8 +43,16 @@ def addresses():
             for a in link.get("addr_info", []) if a.get("local")}
 
 
-def network_name():
-    host = socket.gethostname().split(".")[0]
+def avahi_name():
+    """The name Avahi answers to now (pi5.local); "" when it does not run. Asking never starts it."""
+    said = re.fullmatch(r's "([A-Za-z0-9][A-Za-z0-9-]{0,62}\.local)"', _run(
+        "busctl", "--system", "--auto-start=no", "--timeout=2", "call", "org.freedesktop.Avahi", "/",
+        "org.freedesktop.Avahi.Server", "GetHostNameFqdn").strip())
+    return said.group(1) if said else ""
+
+
+def dns_name(host):
+    """host with a domain of the network (pi5.lan), when the DNS server there knows this Pi by it; else ""."""
     try:
         names = [f"{host}.{d}" for d in domains(RESOLV.read_text())]
     except (OSError, UnicodeDecodeError):
@@ -51,7 +61,12 @@ def network_name():
     for name in names[:3] if own else []:
         if own & {line.split()[0] for line in _run("getent", "ahostsv4", name).splitlines() if line.strip()}:
             return name
-    return host + ".local"
+    return ""
+
+
+def network_name():
+    host = socket.gethostname().split(".")[0]
+    return dns_name(host) or avahi_name() or host + ".local"
 
 
 def dhcp_name():

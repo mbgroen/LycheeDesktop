@@ -96,6 +96,8 @@ Microsoft (Outlook, Hotmail) ei ole mukana: Microsoft vaatii kirjautumisen, jota
 
 Macissa Pi näkyy Finderin *Verkossa*; Windowsissa kirjoita Resurssienhallinnan osoiteriville `\\` ja Pi:n nimi.
 
+**Eikö VNC enää yhdistä, tai sanooko VNC-sovellus, että tämä on toinen Pi?** Sovellus voi yhä muistaa Pi:n ajalta ennen uutta asennusta tai uutta nimeä. Poista Pi sovelluksen luettelosta ja yhdistä nimeen, joka on sivulla **Verkko**. Jos et ole muuttanut mitään, älä hyväksy varoitusta.
+
 ![Etäkäyttö-sivu](images/access.png)
 
 ## Palomuuri

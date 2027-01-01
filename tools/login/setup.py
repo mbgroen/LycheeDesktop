@@ -89,8 +89,8 @@ def test(app, engine):
     key(K.Key_A, 1, Qt.ControlModifier)
     QTest.keyClicks(win, "pi-kit_chen-")
     check("only letters, digits and hyphens, none at the end", ask("piName.wanted"), "pi-kitchen")
-    check("a new name needs a restart", ask("piName.Accessible.description"),
-          find + "pi-kitchen.local. The new name is used everywhere after a restart.")
+    check("and that the old name then stops", ask("piName.Accessible.description"),
+          find + "pi-kitchen.local. That works as soon as Setup is done; raspberrypi.local then no longer does.")
     setup.lookPi()
     check("your own name stays", ask("piName.text"), "pi-kitchen-")
     grab("name")
