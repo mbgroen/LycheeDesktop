@@ -89,6 +89,18 @@ Mudou a senha? Clique em **Nova senha…**. Remover uma conta a tira deste Pi; s
 
 A Microsoft (Outlook, Hotmail) não está: ela pede um login que o E-mail não tem. Leia esses e-mails no navegador. Os contatos e arquivos de uma conta não são usados.
 
+## E-mail: mensagens não lidas e configurações
+**Ainda não lida** é uma mensagem em negrito com uma linha colorida na frente. Uma mensagem conta como lida assim que você a abre. Para deixá-la para depois, clique nela com o botão direito e escolha **Marcar como não lida**.
+
+As configurações ficam no próprio E-mail: clique no botão das três linhas e depois em **Preferências**.
+
+- **Selecionar automaticamente a próxima mensagem** está desligado aqui. Se estiver ligado, o E-mail abre sozinho a mensagem mais recente, que então conta como lida.
+- **Exibir visualização de conversa** mostra as primeiras palavras de cada mensagem na lista.
+- **Monitorar por um novo e-mail quando fechado** avisa de mensagens novas também com a janela fechada. O E-mail continua então funcionando e usa um pouco de memória.
+- **Contas**, no mesmo menu, tem sua assinatura e quanto e-mail antigo é baixado.
+
+**As imagens de uma mensagem não aparecem?** É de propósito: ao carregá-las, o remetente fica sabendo que você lê a mensagem. Clique em **Mostrar** se confia no remetente.
+
 ## Acesso de fora
 <!-- pages: access -->
 - **SSH** e **VNC**: usar este Pi a partir de outro computador, com terminal ou com todo a área de trabalho.
@@ -146,7 +158,7 @@ Não está na lista? Verifique se está ligada, por USB ou na mesma rede do Pi.
 
 ## Apps padrão
 <!-- pages: defaults -->
-Escolha que app abre páginas web, e-mail, música, vídeo, imagens e texto. Em **Um tipo de arquivo** pode escolher outra app para um género de arquivo.
+Escolha que app abre páginas web, e-mail, música, vídeo, imagens e texto. Em **Um tipo de arquivo** pode escolher outra app para um género de arquivo. Arquivos RTF abrem no LibreOffice Writer se ele estiver instalado, e senão em **Editor de texto**.
 
 Abaixo você escolhe o que acontece ao conectar uma unidade: uma notificação, abri-la em Arquivos ou nada. As próprias unidades estão no app **Unidades**: abrir, ejetar, renomear e formatar.
 

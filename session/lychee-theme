@@ -45,8 +45,11 @@ deep="$dark"   # the dark accent of the day: under white text, and window button
 soft="$(get soft)"; dark="$(get dark)"
 ink="$(get ink)"; faint="$(get faint)"; insens="$(get disabled)"
 window="$(get window)"; bg="$window"; bar="$window"; base="$(get card)"; unfocus="$(get subtle)"
+muted="$(get muted)"; hover="$(get hover)"; subtle="$(get subtle)"; toast="$(get toast)"; alarm="$(get alarm)"
+ok="$(get ok)"; warn="$(get warn)"; danger="$(get danger)"; warnsoft="$(get warnSoft)"; dangersoft="$(get dangerSoft)"
 line="$(get line)"; border="$(get border)"; slider="$(get slider)"
-if [ "$mode" = dark ]; then btnbg="$ink"; basetheme=PiXonyx; else btnbg="#FFFFFF"; basetheme=PiXtrix; fi
+# badge: behind the white number of a mail that you have read (Mail makes that number white itself)
+if [ "$mode" = dark ]; then btnbg="$ink"; basetheme=PiXonyx; badge="$toast"; else btnbg="#FFFFFF"; basetheme=PiXtrix; badge="$faint"; fi
 frame=0
 if [ "$contrast" = high ]; then window="$soft"; frame=2; fi   # the title bar: one clear block, and a line around the window
 [ "$contrast" = high ] && on=true || on=false
@@ -59,9 +62,12 @@ new="$target.new"
 rm -rf "$new"
 mkdir -p "$new"
 cp -R "$source/." "$new/"
+rm -f "$new/mail-high-contrast.css"   # not a part of the theme: see below
 find "$new" -type f \( -name '*.svg' -o -name '*.css' -o -name 'themerc' \) -exec \
     sed -i "s/@ACCENT@/$accent/g; s/@DARK@/$dark/g; s/@SOFT@/$soft/g; s/@DEEP@/$deep/g; s/@BTNBG@/$btnbg/g; s/@INK@/$ink/g; s/@FAINT@/$faint/g
             s/@INSENS@/$insens/g; s/@BG@/$bg/g; s/@WINDOW@/$window/g; s/@BASE@/$base/g; s/@BAR@/$bar/g; s/@UNFOCUS@/$unfocus/g
+            s/@MUTED@/$muted/g; s/@HOVER@/$hover/g; s/@SUBTLE@/$subtle/g; s/@TOAST@/$toast/g; s/@ALARM@/$alarm/g; s/@BADGE@/$badge/g
+            s/@OK@/$ok/g; s/@WARN@/$warn/g; s/@DANGER@/$danger/g; s/@WARNSOFT@/$warnsoft/g; s/@DANGERSOFT@/$dangersoft/g
             s/@RADIUSSMALL@/$(get radiusSmall)/g; s/@LINE@/$line/g; s/@BORDER@/$border/g; s/@SLIDER@/$slider/g; s/@BASETHEME@/$basetheme/g; s/@FRAME@/$frame/g" {} +
 
 # Without the theme of Raspberry Pi OS (on Debian) GTK's own Adwaita is underneath
@@ -70,6 +76,9 @@ if [ ! -f /usr/share/themes/PiXtrix/gtk-3.0/gtk-contained.css ]; then
     sed -i "s#^@import url(\"file:///usr/share/themes/PiXtrix/.*#@import url(\"resource:///org/gtk/libgtk/theme/Adwaita/$adwaita_css\");#
             /^@import url(\"file:\/\/\/usr\/share\/themes\/PiX[a-z]*\/gtk-3.0\/gtk-colours.css/d" "$new/gtk-3.0/gtk.css"
 fi
+
+# Mail (libhandy) asks for the dark half of a theme by name, and takes GNOME's own colours when there is none
+[ "$mode" != dark ] || cp "$new/gtk-3.0/gtk.css" "$new/gtk-3.0/gtk-dark.css"
 
 # Qt apps (VLC, qt5ct …): the Fusion style with the colours of the theme,
 # through qt5ct and qt6ct (the session sets QT_QPA_PLATFORMTHEME=qt5ct, which
@@ -168,6 +177,11 @@ if [ ! -s "$gtk4/gtk.css" ] || head -1 "$gtk4/gtk.css" | grep -q "Lychee Desktop
 @define-color accent_bg_color $accent;
 @define-color accent_color $dark;
 EOF
+fi
+# High contrast in Mail: see the file itself. A gtk.css of your own stays as it is.
+gtk3="${XDG_CONFIG_HOME:-$HOME/.config}/gtk-3.0"
+if [ ! -s "$gtk3/gtk.css" ] || head -1 "$gtk3/gtk.css" | grep -q "Lychee Desktop"; then
+    if [ "$contrast" = high ]; then mkdir -p "$gtk3"; cp "$source/mail-high-contrast.css" "$gtk3/gtk.css"; else rm -f "$gtk3/gtk.css"; fi
 fi
 sh "$(dirname "$0")/lychee-gtk"
 # Programs of others that do not follow the theme by themselves

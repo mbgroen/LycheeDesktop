@@ -89,6 +89,18 @@ Changed your password? Click **New password…**. Removing an account takes it o
 
 Microsoft (Outlook, Hotmail) is not there: Microsoft wants a sign-in that Mail does not have. Read that mail in the browser. Contacts and files of an account are not used.
 
+## Mail: unread mail and settings
+**Not read yet** is a mail in bold letters with a coloured line in front. A mail counts as read once you open it. To keep it for later, click it with the right mouse button and choose **Mark as Unread**.
+
+The settings are in Mail itself: click the button with the three lines and then **Preferences**.
+
+- **Automatically select next message** is off here. When it is on, Mail opens the newest mail by itself, and that one then counts as read.
+- **Display conversation preview** shows the first words of every mail in the list.
+- **Watch for new mail when closed** also tells you about new mail when the window is closed. Mail then keeps running and uses some memory.
+- **Accounts**, in the same menu, has your signature and how much old mail is downloaded.
+
+**Are the pictures in a mail not shown?** That is on purpose: loading them tells the sender that you read the mail. Click **Show** if you trust the sender.
+
 ## Access from outside
 <!-- pages: access -->
 - **SSH** and **VNC**: use this Pi from another computer, with a terminal or with the whole desktop.
@@ -146,7 +158,7 @@ Not in the list? Check that the printer is on, and connected with USB or to the 
 
 ## Default apps
 <!-- pages: defaults -->
-Choose which app opens web pages, mail, music, video, pictures and text. Under **One file type** you can choose another app for one kind of file.
+Choose which app opens web pages, mail, music, video, pictures and text. Under **One file type** you can choose another app for one kind of file. RTF files open in LibreOffice Writer when it is installed, and otherwise in **Text editor**.
 
 Below that you choose what happens **when you plug in a drive**: a notification, opening it in Files, or nothing. The drives themselves are in the app **Drives**: opening, ejecting, renaming and formatting.
 

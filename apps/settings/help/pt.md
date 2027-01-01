@@ -89,6 +89,18 @@ Mudou a palavra-passe? Clique em **Nova palavra-passe…**. Remover uma conta ti
 
 A Microsoft (Outlook, Hotmail) não está: pede um início de sessão que o Correio não tem. Leia esse correio no navegador. Os contactos e ficheiros de uma conta não são usados.
 
+## Correio: mensagens por ler e definições
+**Por ler** é uma mensagem a negrito com uma linha de cor à frente. Uma mensagem conta como lida assim que a abre. Para a guardar para depois, clique nela com o botão direito e escolha **Marcar como Não lida**.
+
+As definições estão no próprio Correio: clique no botão das três linhas e depois em **Preferências**.
+
+- **Selecionar mensagem seguinte automaticamente** está desligado aqui. Se estiver ligado, o Correio abre sozinho a mensagem mais recente, que conta então como lida.
+- **Mostrar antevisão da conversa** mostra as primeiras palavras de cada mensagem na lista.
+- **Procurar novas mensagens quando o Geary está fechado** avisa de correio novo também com a janela fechada (Geary é o nome próprio do Correio). O Correio continua então a funcionar e usa alguma memória.
+- **Contas**, no mesmo menu, tem a sua assinatura e quanto correio antigo é recebido.
+
+**As imagens de uma mensagem não aparecem?** É de propósito: ao carregá-las, o remetente fica a saber que lê a mensagem. Clique em **Mostrar** se confia no remetente.
+
 ## Acesso do exterior
 <!-- pages: access -->
 - **SSH** e **VNC**: usar este Pi a partir de outro computador, com terminal ou com todo o ambiente de trabalho.
@@ -146,7 +158,7 @@ Não está na lista? Confirme que está ligada, por USB ou na mesma rede do Pi.
 
 ## Apps predefinidas
 <!-- pages: defaults -->
-Escolha que app abre páginas web, correio, música, vídeo, imagens e texto. Em **Um tipo de ficheiro** pode escolher outra app para um género de ficheiro.
+Escolha que app abre páginas web, correio, música, vídeo, imagens e texto. Em **Um tipo de ficheiro** pode escolher outra app para um género de ficheiro. Os ficheiros RTF abrem no LibreOffice Writer se estiver instalado, e senão em **Editor de texto**.
 
 Por baixo escolhe o que acontece ao ligar uma unidade: uma notificação, abri-la em Ficheiros ou nada. As próprias unidades estão na app **Unidades**: abrir, ejetar, mudar o nome e formatar.
 

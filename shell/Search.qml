@@ -227,7 +227,7 @@ Singleton {
             kind: f.kind, section: I18n.tr("Files and folders"), score: 0,
             name: f.name, sub: f.folder ? f.folder.replace(/\//g, " › ") : I18n.tr("Home folder"), desc: "",
             desktopId: "", icon: "", glyph: Icons.forFile(f.name, f.kind === "folder"),
-            run: () => Quickshell.execDetached([f.kind === "folder" ? "nemo" : "xdg-open", f.path])
+            run: () => Quickshell.execDetached(f.kind === "folder" ? ["nemo", f.path] : Apps.openFile(f.path))
         }));
     }
 

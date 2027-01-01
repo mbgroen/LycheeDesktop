@@ -118,8 +118,8 @@ A feature is not finished until its documentation is, in the same pull request:
 - `tools/wifi-test.sh` tests choosing a Wi-Fi network in Settings off-screen with a pretend NetworkManager (`tools/wifi/nm.py`), so the Pi stays connected, and `session/lychee-wifi-join` of the first start (a minute).
 - `tools/vpn-test.sh [files|keys|wireguard|openvpn|page|install]` tests VPN connections in containers of its own on this Mac, with a WireGuard
   and an OpenVPN server (Docker must run; a minute, no password). `LYCHEE_VPN=Name` pretends one in the top bar.
-- `tools/accounts-test.sh [servers|page|apps|google]` tests Online accounts in containers of its own on this Mac, with the real Mail, Calendar, GNOME Online Accounts and keyring
-  and pretend providers (Docker must run; a minute, no password). Never with a real account: the user tries those.
+- `tools/accounts-test.sh [servers|page|apps|google|look]` tests Online accounts in containers of its own on this Mac, with the real Mail, Calendar, GNOME Online Accounts and keyring
+  and pretend providers (Docker must run; a minute, no password). Never with a real account: the user tries those. `SHOT=1 … look`: pictures of Mail with read and unread mails in every theme.
 - `tools/imager-list.py` makes and checks the list for Raspberry Pi Imager; `tools/imager-test.sh <image.img.zst>` starts an image in Docker with
   Imager's settings and checks the first start (this Mac, five minutes, 20 GB free; `docker rmi lychee-imager-root` for a new image).
 - `tools/airplay-titles-test.sh [part]` tests the titles on an AirPlay receiver (`session/lychee_airplay_titles.py`) and `lychee-airplay` in containers on this Mac
@@ -149,6 +149,9 @@ A feature is not finished until its documentation is, in the same pull request:
   with pretend data (see Documentation above).
 - `tools/help-test.sh` tests the help of every app; a new page in an app needs a
   topic in `apps/<app>/help/*.md` (pictures: `tools/docs-shots.sh help-pictures`).
+- `tools/gtk-test.sh [all]` measures whether texts can be read in GTK 3 apps (message bars, Mail's list) in every theme, off-screen (half a minute, also `ON=docker`; `CODE=<folder>`: older code).
+  The GTK 3 of Raspberry Pi OS leaves out `font-weight`: ask for `Inter SemiBold` in `gtk.css`.
+- `tools/open-with-test.sh` tests which app opens a text and an RTF file, with and without LibreOffice (seconds, also `ON=docker`).
 - `tools/themes-test.sh` tests own themes (half a minute; `files`: only the theme files, on this Mac).
 - `tools/netname-test.py` tests by which name others find the Pi (`apps/common/netname.py`: `pi5.lan` or `pi5.local`; this Mac, a second). Show that name, never a fixed `.local`.
 - `tools/sun-test.py` tests the times of sunrise and sunset (`apps/common/sun.py`; this Mac, a second).

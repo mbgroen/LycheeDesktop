@@ -80,6 +80,8 @@ You see the test window on the Pi's screen, or over VNC.
 | Which arrangement and scale is chosen and kept, with pretend monitors, on this Mac | `tools/screens-test.py` |
 | A screen that was turned off always comes back; a virtual one (no monitor) stays on, off-screen | `tools/blank-test.sh` |
 | The Wastebasket on the desktop and in the Dock shows when it is full, off-screen | `tools/wastebasket-test.sh` |
+| Which app opens a text and an RTF file, with and without LibreOffice, with pretend apps | `tools/open-with-test.sh` |
+| Whether messages, buttons and the list of Mail can be read in GTK 3 apps, in every theme (half a minute) | `tools/gtk-test.sh` |
 | Files (Nemo): opening folders, our defaults, the Dock, the theme, the clock, the terminal, unpacking, off-screen; where Nemo is not installed it is unpacked for the test, without packing and Dutch | `tools/files-test.sh` |
 | The colours of the Terminal and the look of a new Chromium profile, on any computer | `tools/terminal-test.py` |
 | Mail starts at someone's first login and later ones (the keyring is there), off-screen | `tools/keyring-test.sh` |

@@ -89,6 +89,18 @@ Wachtwoord veranderd? Klik op **Nieuw wachtwoord…**. Een account verwijderen h
 
 Microsoft (Outlook, Hotmail) staat er niet bij: Microsoft wil een manier van inloggen die Mail niet heeft. Lees die mail in de browser. Contacten en bestanden van een account worden niet gebruikt.
 
+## Mail: ongelezen mail en instellingen
+**Nog niet gelezen** is een mail in vette letters met een gekleurde streep ervoor. Een mail telt als gelezen zodra je hem opent. Wil je hem voor later bewaren, klik er dan met de rechtermuisknop op en kies **Markeren als ongelezen**.
+
+De instellingen zitten in Mail zelf: klik op de knop met de drie streepjes en dan op **Voorkeuren**.
+
+- **Volgend bericht automatisch selecteren** staat hier uit. Staat het aan, dan opent Mail de nieuwste mail vanzelf, en die telt dan als gelezen.
+- **Berichtvoorbeeld weergeven** toont de eerste woorden van elke mail in de lijst.
+- **Controleren op nieuwe e-mail indien gesloten** meldt nieuwe mail ook als het venster dicht is. Mail blijft dan draaien en gebruikt wat geheugen.
+- **Accounts**, in hetzelfde menu, bevat je ondertekening en hoeveel oude mail wordt opgehaald.
+
+**Worden de afbeeldingen in een mail niet getoond?** Dat is met opzet: door ze te laden ziet de afzender dat je de mail leest. Klik op **Tonen** als je de afzender vertrouwt.
+
 ## Toegang van buiten
 <!-- pages: access -->
 - **SSH** en **VNC**: gebruik deze Pi vanaf een andere computer, met een terminal of met het hele bureaublad.
@@ -146,7 +158,7 @@ Staat hij er niet bij? Kijk of de printer aan staat, en met USB of op hetzelfde 
 
 ## Standaardapps
 <!-- pages: defaults -->
-Kies welke app webpagina's, e-mail, muziek, video, afbeeldingen en tekst opent. Onder **Eén bestandstype** kies je voor één soort bestand een andere app.
+Kies welke app webpagina's, e-mail, muziek, video, afbeeldingen en tekst opent. Onder **Eén bestandstype** kies je voor één soort bestand een andere app. RTF-bestanden openen in LibreOffice Writer als dat geïnstalleerd is, en anders in **Teksteditor**.
 
 Daaronder kies je wat er gebeurt **als je een schijf aansluit**: een melding, openen in Bestanden, of niets. De schijven zelf vind je in de app **Schijven**: openen, uitwerpen, een andere naam geven en formatteren.
 

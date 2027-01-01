@@ -1,0 +1,7 @@
+# Mail (Geary) in Lychee Desktop. Only a default, and only in a session called Lychee: what someone chooses in
+# Mail → Preferences wins. Installed in /usr/share/glib-2.0/schemas by packaging/build.sh.
+
+# Mail opens the newest conversation by itself, and that one then counts as read without anybody having seen it.
+# Here a mail is read when you open it.
+[org.gnome.Geary:Lychee]
+autoselect=false

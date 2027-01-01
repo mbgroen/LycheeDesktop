@@ -89,6 +89,18 @@ Megváltoztatta a jelszavát? Kattintson az **Új jelszó…** gombra. A fiók t
 
 A Microsoft (Outlook, Hotmail) nincs a listán: a Microsoft olyan bejelentkezést kér, amilyet a Levelezés nem tud. Azokat a leveleket a böngészőben olvassa. A fiók névjegyeit és fájljait nem használja.
 
+## Levelezés: olvasatlan levelek és beállítások
+**A még olvasatlan** levél félkövér betűs, és színes csík van előtte. Egy levél akkor számít olvasottnak, amikor megnyitja. Ha későbbre hagyná, kattintson rá a jobb gombbal, és válassza ezt: **Megjelölés olvasatlanként**.
+
+A beállítások magában a Levelezésben vannak: kattintson a három vonalas gombra, majd erre: **Beállítások**.
+
+- **Következő levél automatikus kiválasztása**: itt ki van kapcsolva. Bekapcsolva a Levelezés magától megnyitja a legújabb levelet, és az akkor olvasottnak számít.
+- **Beszélgetés előnézetének megjelenítése**: a listában minden levél első szavait mutatja.
+- **Zárt állapotban is figyeljen az új levél érkezésére**: bezárt ablaknál is szól az új levelekről. A Levelezés ilyenkor tovább fut, és használ némi memóriát.
+- **Fiókok**, ugyanebben a menüben: itt van az aláírása, és az, hogy mennyi régi levél töltődik le.
+
+**Nem látszanak a képek egy levélben?** Ez szándékos: a betöltésükből a feladó megtudja, hogy olvassa a levelet. Ha megbízik a feladóban, kattintson erre: **Megjelenítés**.
+
 ## Elérés kívülről
 <!-- pages: access -->
 - **SSH** és **VNC**: a Pi használata másik számítógépről, terminállal vagy a teljes asztallal.
@@ -146,7 +158,7 @@ Nincs a listában? Ellenőrizze, hogy a nyomtató be van-e kapcsolva, és USB-n 
 
 ## Alapalkalmazások
 <!-- pages: defaults -->
-Válassza ki, melyik alkalmazás nyissa meg a weblapokat, leveleket, zenét, videót, képeket és szöveget. Az **Egy fájltípus** alatt egy fájlfajtához másik alkalmazást választhat.
+Válassza ki, melyik alkalmazás nyissa meg a weblapokat, leveleket, zenét, videót, képeket és szöveget. Az **Egy fájltípus** alatt egy fájlfajtához másik alkalmazást választhat. Az RTF-fájlok a LibreOffice Writerben nyílnak meg, ha telepítve van, egyébként ebben: **Szövegszerkesztő**.
 
 Alatta azt választhatja ki, mi történjen **meghajtó csatlakoztatásakor**: értesítés, megnyitás a Fájlokban vagy semmi. Maguk a meghajtók a **Meghajtók** alkalmazásban vannak: megnyitás, kiadás, átnevezés és formázás.
 

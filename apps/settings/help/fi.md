@@ -89,6 +89,18 @@ Vaihtuiko salasana? Napsauta **Uusi salasana…**. Tilin poistaminen poistaa sen
 
 Microsoft (Outlook, Hotmail) ei ole mukana: Microsoft vaatii kirjautumisen, jota Sähköpostissa ei ole. Lue se posti selaimessa. Tilin yhteystietoja ja tiedostoja ei käytetä.
 
+## Sähköposti: lukemattomat viestit ja asetukset
+**Vielä lukematon** viesti on lihavoitu, ja sen edessä on värillinen viiva. Viesti lasketaan luetuksi, kun avaat sen. Jos haluat jättää sen myöhemmäksi, napsauta sitä hiiren oikealla painikkeella ja valitse **Merkitse lukemattomaksi**.
+
+Asetukset ovat itse Sähköpostissa: napsauta painiketta, jossa on kolme viivaa, ja sitten **Asetukset**.
+
+- **Valitse automaattisesti seuraava viesti** on täällä pois päältä. Kun se on päällä, Sähköposti avaa uusimman viestin itsestään, ja se lasketaan silloin luetuksi.
+- **Näytä keskustelun esikatselu** näyttää luettelossa jokaisen viestin ensimmäiset sanat.
+- **Tarkkaile uusia viestejä suljettuna** kertoo uusista viesteistä myös silloin, kun ikkuna on kiinni. Sähköposti jää silloin käyntiin ja käyttää hieman muistia.
+- **Tilit** samassa valikossa sisältää allekirjoituksesi ja sen, paljonko vanhaa postia ladataan.
+
+**Eivätkö viestin kuvat näy?** Se on tarkoituksellista: kun ne ladataan, lähettäjä saa tietää, että luet viestin. Napsauta **Näytä**, jos luotat lähettäjään.
+
 ## Pääsy ulkoa
 <!-- pages: access -->
 - **SSH** ja **VNC**: käytä Pi:tä toiselta tietokoneelta, päätteessä tai koko työpöydällä.
@@ -146,7 +158,7 @@ Ei luettelossa? Tarkista, että tulostin on päällä ja liitetty USB:llä tai s
 
 ## Oletussovellukset
 <!-- pages: defaults -->
-Valitse sovellus verkkosivuille, sähköpostille, musiikille, videoille, kuville ja tekstille. **Yksi tiedostotyyppi** -kohdassa valitset muun tietylle tyypille.
+Valitse sovellus verkkosivuille, sähköpostille, musiikille, videoille, kuville ja tekstille. **Yksi tiedostotyyppi** -kohdassa valitset muun tietylle tyypille. RTF-tiedostot avautuvat LibreOffice Writerissa, jos se on asennettu, ja muuten sovelluksessa **Tekstieditori**.
 
 Sen alla valitset, mitä tapahtuu, kun liität aseman: ilmoitus, avaaminen Tiedostoissa tai ei mitään. Itse asemat löydät **Asemat**-sovelluksesta: avaaminen, irrottaminen, nimeäminen ja alustaminen.
 

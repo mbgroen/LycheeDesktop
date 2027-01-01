@@ -11,3 +11,5 @@ image/avif=lychee-photos.desktop;chromium.desktop;
 application/vnd.debian.binary-package=lychee-market.desktop
 application/x-deb=lychee-market.desktop
 application/x-mcpb=lychee-assistant.desktop
+text/plain=org.xfce.mousepad.desktop
+application/rtf=libreoffice-writer.desktop;org.libreoffice.LibreOffice.writer.desktop;org.xfce.mousepad.desktop;
