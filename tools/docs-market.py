@@ -51,7 +51,7 @@ if file:
         "adds": ["libnova-0.16-0", "star-map-data"], "removes": [], "askPassword": True}
 if queue:       # a few apps that wait, in a folder of its own; nothing is really done
     jobs = market.jobs
-    jobs.FOLDER = Path(tempfile.mkdtemp(prefix="lychee-docs-"))
+    jobs.FOLDER = Path(tempfile.mkdtemp(dir=jobs.FOLDER.parent))
     jobs.start = lambda: None
     with jobs.change() as state:
         for action, package, name in (("install", "stellarium", "Stellarium"), ("install", "inkscape", "Inkscape"),
